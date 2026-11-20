@@ -29,5 +29,6 @@ The Fairbuds Android APK 5.3.0 contains five internal model entries. See [protoc
 
 - Protocol tests replay synthetic QXW, GAIA v2, and RACE messages. They cover firmware-derived model selection, batteries, presets, EQ, malformed packets, ANC writes, Find, and PEQ error handling.
 - PairFree Dev connected over Android emulator BLE to a synthetic Fairbuds revision 1.1. The peer answered firmware 6.6 and left/right battery 77%/83%. The Sound tab selected Bass Boost, opened a new custom EQ, then increased 100 Hz by 1 dB. The peer received and answered the preset and custom readbacks. See [virtual testing](VIRTUAL_TESTING.md).
+- PairFree Dev connected over Android emulator RFCOMM to a synthetic Fairbuds 2. The app read firmware, both buds, the case and the active preset, switched to transparency, sent and stopped a Find tone for both buds, and selected Balanced with readback.
 - The supplied vendor APK is ARMv7-only. Installing the unmodified splits on the available x86_64/arm64 emulator returned `INSTALL_FAILED_NO_MATCHING_ABIS`.
 - Physical confirmation is pending. First traces should include an original Fairbuds custom EQ readback on each firmware line, a GAIA firmware/preset and EQ round trip on each XL generation, and a Fairbuds 2 PEQ transaction with both buds and the case present.

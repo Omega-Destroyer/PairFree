@@ -15,5 +15,22 @@ The original XAPK has only an ARMv7 native split. Installing the original splits
 `INSTALL_FAILED_NO_MATCHING_ABIS` on the available x86_64/arm64 emulator. The table describes PairFree interacting
 with the synthetic peripheral. Vendor-app and physical-device confirmation are pending.
 
+## Fairbuds 2
+
+PairFree opened the Airoha RFCOMM UUID on a synthetic Fairbuds 2. The peer supplied firmware 0.4.3, agent-right
+battery 79%, partner-left battery 81%, case battery 67% and an active ANC mode at −11 dB. PairFree displayed those
+batteries on the correct sides. Both wind and environment controls appeared after the device replies.
+
+| Action | PairFree sent | Synthetic result |
+|---|---|---|
+| Read the case | `055a02001500` | `055b0300150043` displayed 67% |
+| Set transparency | `055a0700060e000a050402`, then `055a0700060e000fb4fb02` | Filter 5, preserved gain, sync byte 2 and MMI readback |
+| Play and stop the tone in both buds | `055a0500012c010002`, then `055a0500012c000002` | Both commands acknowledged |
+| Select Balanced | `055a05000009000002` after reading the PEQ subset | The running-group readback selected group 2 and the app displayed Balanced |
+
+JVM tests cover the full Fairbuds 2 custom EQ save, peer relay and readback, including failed responses.
+
+## Fairbuds XL
+
 The XL peer reached Bluetooth bonding. Its emulator RFCOMM connection did not reach GAIA frame exchange.
-XL and Fairbuds 2 are covered by JVM protocol tests, including response fragmentation and Airoha PEQ readback.
+Both firmware generations have JVM tests for model selection, serial response fragmentation, preset labels and EQ packets.

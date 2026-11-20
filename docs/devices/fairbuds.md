@@ -9,7 +9,7 @@ See the [feature audit](../fairbuds/SETTINGS.md) for control coverage and the [p
 |---|---|---|---|---|
 | Fairbuds | Original | QXW BLE | Left/right battery, firmware, presets, custom EQ | Synthetic packets |
 | Fairbuds | Revision 1.1 | QXW BLE | Left/right battery, firmware, presets, custom EQ | PairFree tested virtually |
-| Fairbuds 2 | Second generation | Airoha RACE | Left/right/case battery, firmware, presets, custom EQ where the transport supports it, noise modes and gain, wind/environment detection, Find | Synthetic packets |
+| Fairbuds 2 | Second generation | Airoha RACE | Left/right/case battery, firmware, presets, custom EQ where the transport supports it, noise modes and gain, wind/environment detection, Find | PairFree tested virtually |
 | Fairbuds XL | First generation | GAIA v2 serial | Headphone battery, firmware, city presets, custom EQ | Synthetic packets |
 | Fairbuds XL | Second generation | GAIA v2 serial | Headphone battery, firmware, presets, custom EQ | Synthetic packets |
 <!-- fairbuds-table:end -->

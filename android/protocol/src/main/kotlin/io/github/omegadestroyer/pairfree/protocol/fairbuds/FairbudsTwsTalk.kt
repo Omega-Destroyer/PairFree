@@ -11,38 +11,50 @@ import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import io.github.omegadestroyer.pairfree.protocol.Value
 
 /** Fairbuds and Fairbuds hardware revision 1.1, over the QXW characteristic. */
-public class FairbudsTwsTalk : SessionTalk<ByteArray>(), BandEq {
+public class FairbudsTwsTalk(private val mtu: Int = 512) : SessionTalk<ByteArray>(), BandEq {
     override var state: EarbudState = EarbudState()
         private set
     override val groups: List<SettingGroup> get() = emptyList()
     override val pacing: Pacing = Pacing(gapMs = 100)
-    override val eqBandsHz: List<Int> = listOf(100, 500, 2400, 5400, 12000)
+    private val legacy: Boolean get() = state.firmware?.text == "6.5"
+    private val presetIds: Map<String, Int> get() = if (legacy) LEGACY_PRESETS else PRESETS
+    private val bandsHz: List<Int> get() = if (legacy) LEGACY_BANDS else BANDS
+    override val eqBandsHz: List<Int> get() = bandsHz.takeIf { 6 + it.size * 3 <= mtu - 3 }.orEmpty()
     override val eqRangeDb: Int = 12
-    override val eqPresetNames: List<String> get() = PRESETS.keys.toList()
+    override val eqPresetNames: List<String> get() = presetIds.keys.toList()
     override val eqRestoresOnConnect: Boolean get() = false
     override val eqConfirmed: Boolean get() = false
+    override val eqReportsState: Boolean get() = !legacy
+    override val eqReportsCustom: Boolean get() = !legacy
 
     private var preset: Int? = null
     private var custom: List<Int>? = null
     override val eqReport: BandEqReport?
-        get() = when (preset) {
-            CUSTOM -> custom?.let { BandEqReport(null, it) }
-            null -> null
-            else -> PRESETS.entries.firstOrNull { it.value == preset }?.let { BandEqReport(it.key, null) }
+        get() {
+            if (legacy) return null
+            return when (preset) {
+                CUSTOM -> custom?.let { BandEqReport(null, it) }
+                null -> null
+                else -> PRESETS.entries.firstOrNull { it.value == preset }?.let { BandEqReport(it.key, null) }
+            }
         }
     override val eq: Any? get() = eqReport
 
-    override fun start(): List<ByteArray> = listOf(request(INFO), request(INFO, PRESET_TAG), request(INFO, CUSTOM_TAG))
+    override fun start(): List<ByteArray> =
+        if (legacy) poll() else listOf(request(INFO), request(INFO, PRESET_TAG), request(INFO, CUSTOM_TAG))
     override fun poll(): List<ByteArray> = listOf(request(INFO))
     override fun bytes(message: ByteArray): ByteArray = message
 
     override fun allowed(message: ByteArray): Boolean {
-        if (!message.hasQxwPrefix() || message.size < 6 || message[4].u8() != 1 || message[5].u8() != message.size - 6) return false
+        if (!message.hasQxwPrefix() || message.size !in 6..(mtu - 3) || message[5].u8() != message.size - 6) return false
+        val command = message[3].u8()
+        val type = if (legacy && command == SET_CUSTOM) 3 else 1
+        if (message[4].u8() != type) return false
         val data = message.copyOfRange(6, message.size)
-        return when (message[3].u8()) {
-            INFO -> data.isEmpty() || (data.size == 1 && data[0].u8() in INFO_TAGS)
-            SET_PRESET -> data.size == 1 && (data[0].u8() == CUSTOM || data[0].u8() in PRESETS.values)
-            SET_CUSTOM -> data.size == eqBandsHz.size * 3 && eqBandsHz.indices.all {
+        return when (command) {
+            INFO -> data.isEmpty() || (!legacy && data.size == 1 && data[0].u8() in INFO_TAGS)
+            SET_PRESET -> data.size == 1 && (data[0].u8() in presetIds.values || (!legacy && data[0].u8() == CUSTOM))
+            SET_CUSTOM -> data.size == bandsHz.size * 3 && bandsHz.indices.all {
                 data[3 * it].u8() == it && data[3 * it + 1].u8() in 0..240 && data[3 * it + 2].u8() == Q
             }
             else -> false
@@ -53,7 +65,12 @@ public class FairbudsTwsTalk : SessionTalk<ByteArray>(), BandEq {
         if (bytes.size >= 10 && bytes[0].u8() == 0x8F && VERSION_MAGIC.indices.all { bytes[it + 1] == VERSION_MAGIC[it] }) {
             val firmware = Value.Text("${bytes[8].u8()}.${bytes[9].u8()}")
             if (state.values[Command.FIRMWARE_VERSION] == firmware) return Fed(false)
+            val wasLegacy = legacy
             state = state.copy(values = state.values + (Command.FIRMWARE_VERSION to firmware))
+            if (wasLegacy != legacy) {
+                preset = null
+                custom = null
+            }
             return Fed(true)
         }
         // The reply omits the request's length byte. Each notification supplies one complete TLV list.
@@ -76,21 +93,27 @@ public class FairbudsTwsTalk : SessionTalk<ByteArray>(), BandEq {
                 Command.BATTERY_RIGHT to Value.Number(data.getOrNull(1)?.batteryPercent()),
             ))
         }
-        tags[PRESET_TAG]?.firstOrNull()?.let { preset = it.u8() }
-        tags[CUSTOM_TAG]?.takeIf { it.size == eqBandsHz.size * 3 }?.let { data ->
-            custom = eqBandsHz.indices.map { (data[it * 3 + 1].u8() - GAIN_OFFSET) / 10 }
+        if (!legacy) {
+            tags[PRESET_TAG]?.singleOrNull()?.let { preset = it.u8() }
+            tags[CUSTOM_TAG]?.takeIf { it.size == BANDS.size * 3 }?.let { data ->
+                custom = BANDS.indices.map { (data[it * 3 + 1].u8() - GAIN_OFFSET) / 10 }
+            }
         }
         return Fed(before != state || eqBefore != eqReport)
     }
 
     override fun eqPresetFrames(name: String): List<ByteArray>? =
-        PRESETS[name]?.let { listOf(request(SET_PRESET, it), request(INFO, PRESET_TAG)) }
+        presetIds[name]?.let { id ->
+            val select = request(SET_PRESET, id)
+            if (legacy) listOf(select) else listOf(select, request(INFO, PRESET_TAG))
+        }
 
     override fun eqCustomFrames(gains: List<Int>): List<ByteArray>? {
-        if (gains.size != eqBandsHz.size) return null
+        if (gains.size != bandsHz.size || eqBandsHz.isEmpty()) return null
         val data = gains.flatMapIndexed { index, gain ->
             listOf(index, gain.coerceIn(-eqRangeDb, eqRangeDb) * 10 + GAIN_OFFSET, Q)
         }.toIntArray()
+        if (legacy) return listOf(request(SET_CUSTOM, *data, type = 3))
         return listOf(request(SET_PRESET, CUSTOM), request(SET_CUSTOM, *data), request(INFO, PRESET_TAG), request(INFO, CUSTOM_TAG))
     }
 
@@ -115,10 +138,13 @@ public class FairbudsTwsTalk : SessionTalk<ByteArray>(), BandEq {
         private const val CUSTOM = 1
         private const val GAIN_OFFSET = 120
         private const val Q = 7
+        private val BANDS = listOf(100, 500, 2400, 5400, 12000)
+        private val LEGACY_BANDS = listOf(60, 100, 230, 500, 1100, 2400, 5400, 12000)
         private val PRESETS = linkedMapOf("Main" to 0, "Bass Boost" to 2, "Flat" to 3)
+        private val LEGACY_PRESETS = linkedMapOf("Main" to 1, "Bass Boost" to 2, "Flat" to 3, "Studio" to 4)
 
-        private fun request(command: Int, vararg data: Int): ByteArray =
-            PREFIX + byteArrayOf(command.toByte(), 1, data.size.toByte()) + ByteArray(data.size) { data[it].toByte() }
+        private fun request(command: Int, vararg data: Int, type: Int = 1): ByteArray =
+            PREFIX + byteArrayOf(command.toByte(), type.toByte(), data.size.toByte()) + ByteArray(data.size) { data[it].toByte() }
 
         private fun ByteArray.hasQxwPrefix(): Boolean = size >= PREFIX.size && PREFIX.indices.all { this[it] == PREFIX[it] }
         private fun Byte.batteryPercent(): Int? = (u8() and 127).takeIf { it <= 100 }

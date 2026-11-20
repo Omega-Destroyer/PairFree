@@ -47,6 +47,36 @@ class FairbudsTalkTest {
     }
 
     @Test
+    fun original65UsesTheEightRowWriterAndLeavesEqReadbackUnknown() {
+        val talk = FairbudsTwsTalk(33)
+        talk.feed(bytes("8F424553540000000605"))
+        assertEquals(listOf(60, 100, 230, 500, 1100, 2400, 5400, 12000), talk.eqBandsHz)
+        assertFalse(talk.eqReportsState)
+        assertFalse(talk.eqRestoresOnConnect)
+        assertNull(talk.eqReport)
+        assertArrayEquals(bytes("515857270100"), talk.start().single())
+        assertArrayEquals(bytes("51585710010101"), talk.eqPresetFrames("Main")!!.single())
+        assertArrayEquals(bytes("51585710010104"), talk.eqPresetFrames("Studio")!!.single())
+        val write = talk.eqCustomFrames(listOf(-12, 0, 12, -2, 2, -1, 1, 0))!!.single()
+        assertArrayEquals(bytes("51585720031800000701780702F007036407048C07056E07068207077807"), write)
+        assertTrue(talk.allowed(write))
+        assertFalse(talk.allowed(write.copyOf().also { it[4] = 1 }))
+        assertFalse(talk.allowed(bytes("51585720010F00000701780702F007036407048C07")))
+        assertFalse(talk.allowed(bytes("51585727010115")))
+        assertTrue(talk.feed(bytes("51585727020103515300020400000038030442756400")).changed)
+        assertEquals(81, talk.state.batteryLeft)
+        assertEquals(83, talk.state.batteryRight)
+        assertNull(talk.eqReport)
+
+        val smallMtu = FairbudsTwsTalk(32)
+        smallMtu.feed(bytes("8F424553540000000605"))
+        assertTrue(smallMtu.eqBandsHz.isEmpty())
+        assertNull(smallMtu.eqCustomFrames(List(8) { 0 }))
+        assertFalse(smallMtu.allowed(write))
+        assertTrue(smallMtu.allowed(smallMtu.eqPresetFrames("Main")!!.single()))
+    }
+
+    @Test
     fun xlUsesFirmwareToResolvePresetNamesAndRejectsRefusedMessages() {
         val talk = FairbudsXlTalk()
         val version200 = bytes("FF010011000A830400") + ByteArray(15) + byteArrayOf(200.toByte())
@@ -154,10 +184,16 @@ class FairbudsTalkTest {
         val sent = mutableListOf<RacePacket>()
         var selected = 1
         var custom = ByteArray(0)
+        var fragmented = false
         while (queue.isNotEmpty()) {
             for (raw in queue) {
                 assertTrue(talk.allowed(raw))
-                val request = RaceParser().feed(raw).single()
+                val chunks = Fairbuds2Talk.gattWrites(raw, 517)
+                assertTrue(chunks.all { it.size <= 512 })
+                assertArrayEquals(raw, chunks.fold(ByteArray(0)) { packet, chunk -> packet + chunk })
+                fragmented = fragmented || chunks.size > 1
+                val parser = RaceParser()
+                val request = chunks.flatMap(parser::feed).single()
                 sent += request
                 assertTrue(sent.size < 35, "PEQ should complete without a loop")
                 val payload = request.payload
@@ -184,6 +220,7 @@ class FairbudsTalkTest {
             }
             queue = talk.takeOutbox()
         }
+        assertTrue(fragmented)
         assertEquals(2, selected)
         assertTrue(sent.count { it.id == JblRace.RELAY } >= 5)
         assertEquals(0, custom.first().u8())

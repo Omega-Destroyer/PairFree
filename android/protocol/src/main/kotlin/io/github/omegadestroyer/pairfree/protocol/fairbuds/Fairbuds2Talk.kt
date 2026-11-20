@@ -22,7 +22,7 @@ import io.github.omegadestroyer.pairfree.protocol.jbl.RaceParser
 import kotlin.math.roundToInt
 
 /** Fairbuds 2 uses Airoha's MMI, ANC and PEQ stages over RACE. */
-public class Fairbuds2Talk(private val mtu: Int? = null) : SessionTalk<ByteArray>(), BandEq {
+public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
     private val parser = RaceParser()
     private var agentRight: Boolean? = null
     private val battery = mutableMapOf<Int, Int>()
@@ -49,7 +49,7 @@ public class Fairbuds2Talk(private val mtu: Int? = null) : SessionTalk<ByteArray
         private set
     override val eq: Any? get() = eqReport
     override val pacing: Pacing = Pacing(replyMs = 1000, gapMs = 65)
-    override val eqBandsHz: List<Int> get() = if (mtu == null) UI_BANDS else emptyList()
+    override val eqBandsHz: List<Int> get() = UI_BANDS
     override val eqRangeDb: Int = 12
     override val eqPresetNames: List<String> get() = PRESETS.keys.toList()
     override val eqRestoresOnConnect: Boolean get() = false
@@ -102,7 +102,7 @@ public class Fairbuds2Talk(private val mtu: Int? = null) : SessionTalk<ByteArray
     override fun allowed(message: ByteArray): Boolean {
         val packet = decode(message) ?: return false
         val data = packet.payload
-        if (packet.type != JblRace.TYPE_COMMAND || (mtu != null && message.size > mtu - 3)) return false
+        if (packet.type != JblRace.TYPE_COMMAND) return false
         if (transfer?.sent?.contains(packet) == true) return true
         return when (packet.id) {
             JblRace.AGENT_CHANNEL, CASE_BATTERY -> data.isEmpty()
@@ -311,7 +311,7 @@ public class Fairbuds2Talk(private val mtu: Int? = null) : SessionTalk<ByteArray
 
     override fun eqCustomFrames(gains: List<Int>): List<ByteArray>? {
         val modelChip = chip ?: return null
-        if (mtu != null || gains.size != UI_BANDS.size) return null
+        if (gains.size != UI_BANDS.size) return null
         val byHz = UI_BANDS.zip(gains).toMap()
         val bands = DSP_BANDS.map { hz ->
             JblEqBand(2, hz.toFloat(), (byHz[hz] ?: 0).coerceIn(-eqRangeDb, eqRangeDb).toFloat(), 1f)
@@ -359,6 +359,13 @@ public class Fairbuds2Talk(private val mtu: Int? = null) : SessionTalk<ByteArray
 
     public companion object {
         public const val SPP: String = "00000000-0000-0000-0099-aabbccddeeff"
+
+        /** The vendor's GATT byte stream uses at most 512 bytes per value, within the negotiated ATT limit. */
+        public fun gattWrites(frame: ByteArray, mtu: Int): List<ByteArray> {
+            val limit = (mtu.coerceAtLeast(23) - 3).coerceAtMost(512)
+            if (frame.size <= limit) return listOf(frame)
+            return (frame.indices step limit).map { frame.copyOfRange(it, minOf(it + limit, frame.size)) }
+        }
 
         private const val CASE_BATTERY = 0x0015
         private const val CAPABILITIES = 0x0E30

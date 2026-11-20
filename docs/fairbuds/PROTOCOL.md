@@ -17,7 +17,7 @@ through the adapters to `core.bluetooth_api.bluetooth.protocol`. See [feature au
 Both use QXW over BLE service `0000ff12-0000-1000-8000-00805f9b34fb`, notify `ff13`, write `ff14` (same base UUID),
 and CCCD `2902`. The vendor requests MTU 512 and writes with a response. Requests are `51 58 57 command 01 length payload`.
 Type `02` replies to `27` and pushes on `28` carry TLVs beginning at byte 5. Each tag and its length occupy one byte.
-The notification boundary supplies the frame length.
+The notification boundary supplies the frame length. The table below describes the format in app 5.3.0.
 
 | Command or tag | Meaning |
 |---|---|
@@ -40,10 +40,27 @@ optional version query `8e 42 45 53 54`. A reply starts with `8f 42 45 53 54` an
 Bytes 8 and 9 are the left bud major and minor version. The original covers versions through 6.5. The revision 1.1
 anchor is 6.6. This is the version query only.
 
-The independent Fairbuds EQ tool at `985dac10af87cddda509fe4bbf9bbcb2cf0d1429` matches the transport and gain arithmetic.
-It documents eight bands and different Main/Studio IDs. Blocked for that alternate write path until a device report identifies
-the firmware using it. Checked: upstream `protocol.py`, and 5.3.0 `TWSCommand.setCustomEqRequest` and `parseGetInfoResponse`.
-[Fairbuds EQ tool](https://github.com/jurf/fairbuds)
+### Eight-band QXW on firmware 6.5
+
+The firmware image bundled in app 5.3.0 as `fw_fairbuds_6_5.bin` identifies the older layout. In the Thumb code
+with image base `2c020000`, the QXW dispatcher at file offset `09a010` validates byte 5 against total length minus 6,
+then dispatches on byte 3. The `20` branch at `09a18a` consumes **24 bytes** starting at byte 6 and passes them to
+an eight-row loop at `099e20`. A five-row write would leave that firmware reading nine bytes past the payload.
+The loop applies the rows, activates mode 5 and invokes the peer/persistence path. It consumes the row's first
+byte as a DSP slot index. The DSP setter at `0f3134` computes gain as `byte / 10 − 12` and Q as `byte / 10`.
+
+| Request | Firmware 6.5 behavior |
+|---|---|
+| `51 58 57 10 01 01 preset` | Select preset. Publicly tested names are Main 1, Bass Boost 2, Flat 3 and Studio 4. PairFree exposes these four. |
+| `51 58 57 20 03 18 rows` | Write eight ordered rows `index, 120 + 10 × dB, 07` and activate custom mode. Indices 0–7 correspond to 60, 100, 230, 500, 1100, 2400, 5400 and 12000 Hz. |
+| `51 58 57 27 01 00` | General status. Reply uses the same type-2 TLV header, with battery tag `01` length 3, tag `02` length 4, and tag `03` for name. |
+
+The `27` handler at `09a0ce` requires a zero-length request and emits no preset or custom-curve tag.
+PairFree enables the eight-band path on an exact 6.5 reply, remembers the user's last setting on this phone
+and leaves the initial curve unknown. It sends the 30-byte custom packet as one value, requiring MTU 33 or
+higher. The firmware's `ff14` characteristic declaration at `140090` advertises both write modes (`0c`).
+Other firmware uses the 5.3.0 layout when it supplies the associated EQ readback. Earlier 6.x builds
+need their own verification before expanding the 6.5 gate. [Legacy command and preset evidence](https://github.com/jurf/fairbuds/tree/985dac10af87cddda509fe4bbf9bbcb2cf0d1429) [Fairphone Studio EQ band centers](https://www.fairphone.com/stories/tweak-your-fairbuds-eq-settings-like-a-pro)
 
 ## Fairbuds XL, both generations
 
@@ -115,6 +132,9 @@ PairFree reuses its [shared Airoha PEQ implementation](../jbl/PROTOCOL.md). NV `
 1568’s NVDM variant. The active `0901` module zero group is resolved through the device’s audio path and subset records.
 `0900 00 00 group` selects a preset. Custom uses `0e2b` sync, `0e03` realtime coefficients, then the reply-driven
 PEQ save stages for both earbuds, including `0d01` relay, followed by readback. A refused or unanswered command ends the transfer.
-Four-rate coefficient writes exceed a single GATT value and are offered over RFCOMM.
-Blocked for custom GATT EQ until large-value behavior is confirmed. Checked: `p7.j` characteristic
-writes, `m8.t1` PEQ stages and the shared encoder’s coefficient sizes.
+The four-rate coefficient frames exceed one GATT value. The vendor's `m7.e.n` slices the serialized frame into
+consecutive values of at most 512 bytes and posts each to `r7.c` and the GATT writer. There is one RACE header.
+PairFree follows this framing, limiting each write to the smaller of 512 and the negotiated MTU minus 3, and
+waits for the RACE reply after all chunks have been sent. It closes the GATT stream if a write fails during
+this sequence so that a later command cannot follow an incomplete RACE frame. This path also handles long
+peer relay packets. Incoming RACE bytes are reassembled from the encoded length across notifications.

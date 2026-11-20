@@ -15,6 +15,8 @@ import io.github.omegadestroyer.pairfree.protocol.fairbuds.FairbudsModel
 import io.github.omegadestroyer.pairfree.protocol.fairbuds.FairbudsTwsTalk
 import io.github.omegadestroyer.pairfree.protocol.fairbuds.FairbudsXlTalk
 import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.io.IOException
 
 object FairbudsSpec : BrandSpec(Brand.FAIRBUDS) {
@@ -75,18 +77,35 @@ object FairbudsSpec : BrandSpec(Brand.FAIRBUDS) {
         val query = if (product == FairbudsModel.ORIGINAL) GattStartupQuery(
             FairbudsTwsTalk.VERSION_SERVICE, FairbudsTwsTalk.VERSION_CHARACTERISTIC, FairbudsTwsTalk.versionRequest(),
         ) else null
-        return env.hold(transport.gatt(transport.at(device.address), GattSpec(uuids, startupQuery = query), env.linkLog)).apply { connect() }
+        val channel = transport.gatt(transport.at(device.address), GattSpec(uuids, startupQuery = query), env.linkLog)
+        val link = if (product == FairbudsModel.SECOND) FairbudsRaceGatt(channel) else channel
+        return env.hold(link).apply { connect() }
     }
 
     private fun product(device: Paired): FairbudsModel? = FairbudsModel.fromName(device.model ?: device.name)
+}
+
+/** Write one RACE packet as consecutive characteristic values, with only one RACE header. */
+private class FairbudsRaceGatt(private val link: GattChannel) : GattChannel by link {
+    private val writer = Mutex()
+
+    override suspend fun send(frame: ByteArray) = writer.withLock {
+        try {
+            for (chunk in Fairbuds2Talk.gattWrites(frame, mtu)) link.send(chunk)
+        } catch (failure: Exception) {
+            // Reopen the byte stream after a partial command instead of appending any later packet.
+            link.close()
+            throw failure
+        }
+    }
 }
 
 private class FairbudsDriver(host: DriverHost, private val product: FairbudsModel?) : TalkDriver<ByteArray, Talk<ByteArray>>(host) {
     override val followsEqReports = true
 
     override fun talk(opened: ControlLink): Talk<ByteArray>? = when (product) {
-        FairbudsModel.ORIGINAL -> FairbudsTwsTalk()
-        FairbudsModel.SECOND -> Fairbuds2Talk((opened as? GattChannel)?.mtu)
+        FairbudsModel.ORIGINAL -> FairbudsTwsTalk((opened as? GattChannel)?.mtu ?: 23)
+        FairbudsModel.SECOND -> Fairbuds2Talk()
         FairbudsModel.XL -> FairbudsXlTalk()
         null -> null
     }
@@ -98,7 +117,7 @@ private class FairbudsDriver(host: DriverHost, private val product: FairbudsMode
 
     override fun eqSource(device: Paired, model: Model?): EqSource? {
         val active = talk as? BandEq ?: return null
-        if (active.eqReport == null || active.eqPresetNames.isEmpty()) return null
+        if (active.eqPresetNames.isEmpty() || (active.eqReportsState && active.eqReport == null)) return null
         val target = BandEqTarget(active)
         return EqSource(active to active.eqPresetNames, target.layout, target) { current ->
             active.eqReport?.let { target.reportedAs(it, current) }

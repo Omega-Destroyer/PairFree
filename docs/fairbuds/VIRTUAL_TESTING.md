@@ -11,7 +11,20 @@ The peripheral used the GATT UUIDs and response formats derived from Fairbuds 5.
 | Create a custom curve | `51585710010101`, then `51585720010f007807017807027807037807047807` | Preset 1 and five zero gains |
 | Increase the 100 Hz band by 1 dB | `51585720010f008207017807027807037807047807` after preset selection | Tag `15` echoed first gain byte `82`, with the other gains at `78` |
 
-The original XAPK has only an ARMv7 native split. Installing the original splits failed with
+### Original Fairbuds, firmware 6.5
+
+The synthetic peer returned `8f424553540000000605` and supplied battery and name TLVs only. PairFree displayed
+both batteries, the four legacy presets and the eight-band curve. It showed unknown EQ before the first write.
+
+| Action | Captured GATT value |
+|---|---|
+| Select Studio | `51585710010104` |
+| Create custom curve | `515857200318007807017807027807037807047807057807067807077807` |
+| Increase 60 Hz by 1 dB | `515857200318008207017807027807037807047807057807067807077807` |
+
+The emulator test covers the host UI and transport. An acoustic check on firmware 6.5 is still pending.
+
+The supplied XAPK has only an ARMv7 native split. Installing the original splits failed with
 `INSTALL_FAILED_NO_MATCHING_ABIS` on the available x86_64/arm64 emulator. The table describes PairFree interacting
 with the synthetic peripheral. Vendor-app and physical-device confirmation are pending.
 
@@ -28,7 +41,21 @@ batteries on the correct sides. Both wind and environment controls appeared afte
 | Play and stop the tone in both buds | `055a0500012c010002`, then `055a0500012c000002` | Both commands acknowledged |
 | Select Balanced | `055a05000009000002` after reading the PEQ subset | The running-group readback selected group 2 and the app displayed Balanced |
 
-JVM tests cover the full Fairbuds 2 custom EQ save, peer relay and readback, including failed responses.
+### Fairbuds 2 BLE custom EQ
+
+The synthetic peer offered the Fairbuds 2 GATT UUIDs with no RFCOMM service. PairFree took the GATT path and
+opened the same Sound UI. Creating a new profile and then increasing 200 Hz by 1 dB each sent a complete
+reply-driven transaction. The peer reassembled consecutive values by RACE length.
+
+| Logical command | Total bytes | Captured GATT values |
+|---|---:|---|
+| `0e2b` UI sync | 195 | 195 |
+| `0e03` realtime coefficients | 851 | 512 + 339 |
+| `0d01` peer coefficient relay | 860 | 512 + 348 |
+| `0a01` agent coefficient save | 852 | 512 + 340 |
+
+The peer accepted the active custom group and returned the stored UI bytes with the 200 Hz gain at +1 dB.
+The Sound tab displayed the updated gain. JVM tests cover the complete transaction and refused responses.
 
 ## Fairbuds XL
 

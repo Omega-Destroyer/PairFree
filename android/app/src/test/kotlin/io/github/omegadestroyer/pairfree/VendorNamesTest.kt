@@ -11,6 +11,9 @@ import io.github.omegadestroyer.pairfree.eq.SoundcoreBandEq
 import io.github.omegadestroyer.pairfree.protocol.Models
 import io.github.omegadestroyer.pairfree.protocol.earfun.EarfunModels
 import io.github.omegadestroyer.pairfree.protocol.earfun.EarfunSession
+import io.github.omegadestroyer.pairfree.protocol.fairbuds.Fairbuds2Talk
+import io.github.omegadestroyer.pairfree.protocol.fairbuds.FairbudsTwsTalk
+import io.github.omegadestroyer.pairfree.protocol.fairbuds.FairbudsXlTalk
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblModels
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblSession
 import io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreModels
@@ -62,6 +65,9 @@ class VendorNamesTest {
             vendor.add("Pixel Buds", PixelBandEq(PixelSession(model.transport, model)).eqPresetNames)
         }
         vendor.add("Sennheiser", SennheiserEqTables.PRESETS.values.flatMap { list -> list.map { it.first } })
+        vendor.add("Fairbuds", FairbudsTwsTalk().eqPresetNames)
+        vendor.add("Fairbuds 2", Fairbuds2Talk().eqPresetNames)
+        vendor.add("Fairbuds XL", FairbudsXlTalk.allPresetNames)
         vendor.add("Sony", SonyEqs.ALL.filter { !it.custom }.map { it.label })
         for (model in OneplusModels.ALL) vendor.add("OnePlus", model.presets.map { it.name })
         // 1MORE preset sounds PairFree has no word for show under the vendor's key.

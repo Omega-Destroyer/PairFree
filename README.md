@@ -115,7 +115,8 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Sennheiser](docs/devices/sennheiser.md) | 28 | — |
 | [Jabra](docs/devices/jabra.md) | 34 | Jabra Elite Active 75t |
 | [Skullcandy](docs/devices/skullcandy.md) | 56 | — |
-| **Total: 17 brands** | **846** | **20 tried** |
+| [Fairphone](docs/devices/fairbuds.md) | 5 | — |
+| **Total: 18 brands** | **851** | **20 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model

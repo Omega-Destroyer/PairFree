@@ -1,6 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol
 
 import io.github.omegadestroyer.pairfree.protocol.cambridge.CambridgeModels
+import io.github.omegadestroyer.pairfree.protocol.fairbuds.FairbudsModel
 import io.github.omegadestroyer.pairfree.protocol.oneplus.OneplusModels
 import io.github.omegadestroyer.pairfree.protocol.oneplus.OneplusWire
 
@@ -30,7 +31,7 @@ import io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyServices
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreModels
 
 /** The brands PairFree controls. */
-public enum class Maker { SOUNDPEATS, SOUNDCORE, SAMSUNG, SONY, BOSE, JBL, APPLE, NOTHING, PIXEL, QCY, ONEMORE, EARFUN, CAMBRIDGE, ONEPLUS, SENNHEISER, JABRA, SKULLCANDY }
+public enum class Maker { SOUNDPEATS, SOUNDCORE, SAMSUNG, SONY, BOSE, JBL, APPLE, NOTHING, PIXEL, QCY, ONEMORE, EARFUN, CAMBRIDGE, ONEPLUS, SENNHEISER, JABRA, SKULLCANDY, FAIRBUDS }
 
 /**
  * Which brand a paired device is, from what Android keeps for it: its Bluetooth name and the services it lists
@@ -88,7 +89,7 @@ public object Identify {
             // The standard serial service, and Airoha's and JieLi's, which other brands' earbuds offer too.
             // Skullcandy's own serial services: the AT one its Airoha earbuds list and Bragi's RPC one (docs/skullcandy/PROTOCOL.md section 9).
             Maker.SKULLCANDY -> SkullcandyServices.AT.lowercase() in list || SkullcandyServices.RPC.lowercase() in list
-            Maker.SOUNDPEATS, Maker.JBL, Maker.QCY, Maker.ONEMORE, Maker.EARFUN, Maker.CAMBRIDGE, Maker.JABRA -> false
+            Maker.SOUNDPEATS, Maker.JBL, Maker.QCY, Maker.ONEMORE, Maker.EARFUN, Maker.CAMBRIDGE, Maker.JABRA, Maker.FAIRBUDS -> false
         }
     }
 
@@ -103,6 +104,7 @@ public object Identify {
         Maker.ONEMORE -> OneMoreModels.fromName(name) != null
         Maker.EARFUN -> EarfunModels.fromName(name) != null
         Maker.CAMBRIDGE -> CambridgeModels.fromName(name) != null
+        Maker.FAIRBUDS -> FairbudsModel.fromName(name) != null
         Maker.ONEPLUS -> OneplusModels.fromName(name) != null
         Maker.JABRA -> JabraModels.fromName(name) != null
         Maker.SKULLCANDY -> SkullcandyModels.fromName(name) != null

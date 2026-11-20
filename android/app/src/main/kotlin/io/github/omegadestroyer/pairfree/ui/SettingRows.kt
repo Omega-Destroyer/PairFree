@@ -739,6 +739,7 @@ private fun settingTitle(key: String): String = if (key.startsWith("jb_")) strin
     "dynamic_eq" -> stringResource(R.string.setting_dynamic_eq)
     "sleep_mode" -> stringResource(R.string.setting_sleep_mode)
     "wind_detection" -> stringResource(R.string.setting_wind_detection)
+    "fairbuds_environment" -> stringResource(R.string.setting_fairbuds_environment)
     "led" -> stringResource(R.string.setting_led)
     "transparency_mode" -> stringResource(R.string.setting_transparency_mode)
     "connection_mode" -> stringResource(R.string.setting_connection_mode)
@@ -1605,6 +1606,7 @@ private fun actionStart(key: String): Int = when (key) {
     "sh_personalized_reset" -> R.string.setting_sh_personalized_reset
     "sh_find_left" -> R.string.setting_sh_find_left
     "sh_find_right" -> R.string.setting_sh_find_right
+    "fairbuds_find_both" -> R.string.setting_fairbuds_find_both
     "sh_fit_test" -> R.string.setting_sh_fit_start
     "sh_auracast_scan" -> R.string.setting_sh_auracast_scan
     "sk_voice_on" -> R.string.setting_sk_voice_on
@@ -1615,7 +1617,7 @@ private fun actionStart(key: String): Int = when (key) {
 private fun actionStop(key: String): Int = when (key) {
     "find" -> R.string.setting_find_stop
     "nc_optimizer" -> R.string.setting_nc_optimizer_stop
-    "sh_find_left", "sh_find_right" -> R.string.setting_find_stop
+    "sh_find_left", "sh_find_right", "fairbuds_find_both" -> R.string.setting_find_stop
     "sh_fit_test" -> R.string.setting_sh_fit_cancel
     else -> R.string.setting_action_stop
 }

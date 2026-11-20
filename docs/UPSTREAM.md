@@ -86,3 +86,9 @@ explicitly untested on hardware; this finding is also static vendor-app evidence
 | What | PairFree's evidence | Reported |
 |---|---|---|
 | BOS-RPC STATUS success: Earshot's BragiConnection accepts an absent or empty status body as success, and VirtualCrusher emits an empty STATUS. Skullcandy's SDK only recognizes a STATUS success when body byte 0 exists and equals zero; a missing byte follows its error path. Use the explicit success byte when building future PairFree support, pending contrary hardware evidence. | Skullcandy 5.0.6, `com/bragi/sdk/android/transport/rpc/l.invoke` (STATUS handling and getOrNull at payload offset 4); reference `app/src/main/kotlin/dev/earshot/bt/BragiConnection.kt` around 231-235 and `virtual/VirtualCrusher.kt` around 186-188; `docs/skullcandy/PROTOCOL.md` section 4 | No |
+
+## Fairbuds EQ tool (Fairphone)
+
+[jurf/fairbuds](https://github.com/jurf/fairbuds), MIT, revision `985dac10af87cddda509fe4bbf9bbcb2cf0d1429`.
+It confirms the QXW GATT path and gain encoding on original Fairbuds. Its eight-band writer and
+presets differ from Fairbuds Android 5.3.0. See [Fairbuds protocol](fairbuds/PROTOCOL.md) for the evidence.

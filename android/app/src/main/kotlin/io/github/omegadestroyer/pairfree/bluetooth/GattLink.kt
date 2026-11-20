@@ -12,6 +12,7 @@ import android.content.Context
 import android.os.Build
 import androidx.annotation.RequiresPermission
 import io.github.omegadestroyer.pairfree.brands.GattChannel
+import io.github.omegadestroyer.pairfree.brands.GattStartupQuery
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
@@ -44,6 +45,7 @@ class GattLink(
     private val uuids: Uuids = HARMAN,
     /** Sennheiser's Bluetooth LE bonding (docs/sennheiser/PROTOCOL.md section 6), for a device that is not bonded yet: null for every other brand. */
     private val pairing: Pairing? = null,
+    private val startupQuery: GattStartupQuery? = null,
 ) : GattChannel {
     /** The characteristic Sennheiser's pairing steps are written to, and the encrypted one whose read provokes the bond. */
     class Pairing(val characteristic: UUID, val encrypted: UUID)
@@ -54,6 +56,7 @@ class GattLink(
     private var gatt: BluetoothGatt? = null
     private var write: BluetoothGattCharacteristic? = null
     private var raw: BluetoothGattCharacteristic? = null
+    private var metadata: BluetoothGattCharacteristic? = null
     private val ready = CompletableDeferred<Unit>()
     private val incoming = Channel<ByteArray>(Channel.UNLIMITED)
     private val written = Channel<Int>(Channel.CONFLATED)
@@ -65,7 +68,7 @@ class GattLink(
         private set
 
     /** Where the opening sequence is: through the raw characteristic's extra steps, or the main subscription. */
-    private enum class Phase { RAW_SUBSCRIBE, RAW_WRITE, NOTIFY_SUBSCRIBE, PAIR_RESET, PAIR_USER, PAIR_WAIT }
+    private enum class Phase { RAW_SUBSCRIBE, RAW_WRITE, NOTIFY_SUBSCRIBE, METADATA_SUBSCRIBE, METADATA_WRITE, PAIR_RESET, PAIR_USER, PAIR_WAIT }
     private var commandService: android.bluetooth.BluetoothGattService? = null
     private val main = android.os.Handler(android.os.Looper.getMainLooper())
     private var phase = Phase.NOTIFY_SUBSCRIBE
@@ -101,6 +104,9 @@ class GattLink(
             }
             write = w
             raw = service.getCharacteristic(RAW)
+            metadata = startupQuery?.let {
+                gatt.getService(UUID.fromString(it.service))?.getCharacteristic(UUID.fromString(it.characteristic))
+            }
             // Modes 1 and 3 subscribe the raw characteristic first, as JBL's app does; without it, go straight to notify.
             if (rawNotify && raw != null) {
                 phase = Phase.RAW_SUBSCRIBE
@@ -112,12 +118,22 @@ class GattLink(
             }
         }
 
+        @Suppress("MissingPermission")
         override fun onDescriptorWrite(gatt: BluetoothGatt, descriptor: BluetoothGattDescriptor, status: Int) {
             when (phase) {
                 // The raw steps are best-effort: carry on even if they are refused, so the main channel still opens.
                 Phase.RAW_SUBSCRIBE -> if (rawPreamble != null && raw != null && writeRaw(gatt)) phase = Phase.RAW_WRITE else subscribeNotify(gatt)
-                Phase.NOTIFY_SUBSCRIBE -> if (status == BluetoothGatt.GATT_SUCCESS) ready.complete(Unit) else fail("subscribe refused (status $status)")
-                Phase.RAW_WRITE, Phase.PAIR_RESET, Phase.PAIR_USER, Phase.PAIR_WAIT -> Unit
+                Phase.NOTIFY_SUBSCRIBE -> if (status == BluetoothGatt.GATT_SUCCESS) subscribeMetadata(gatt) else fail("subscribe refused (status $status)")
+                Phase.METADATA_SUBSCRIBE -> {
+                    val c = metadata
+                    val frame = startupQuery?.request
+                    phase = Phase.METADATA_WRITE
+                    if (status != BluetoothGatt.GATT_SUCCESS || c == null || frame == null || !writeWithResponse(gatt, c, frame)) {
+                        log?.invoke("gatt: metadata query unavailable")
+                        ready.complete(Unit)
+                    }
+                }
+                Phase.RAW_WRITE, Phase.METADATA_WRITE, Phase.PAIR_RESET, Phase.PAIR_USER, Phase.PAIR_WAIT -> Unit
             }
         }
 
@@ -133,6 +149,7 @@ class GattLink(
                     phase = Phase.PAIR_WAIT
                     waitForBond(gatt, System.currentTimeMillis())
                 }
+                phase == Phase.METADATA_WRITE && characteristic.uuid == metadata?.uuid -> ready.complete(Unit)
                 else -> written.trySend(status)
             }
         }
@@ -152,15 +169,31 @@ class GattLink(
         }
 
         override fun onCharacteristicChanged(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic, value: ByteArray) {
-            if (characteristic.uuid == uuids.notify || characteristic.uuid == RAW) incoming.trySend(value.copyOf())
+            if (receives(characteristic.uuid)) incoming.trySend(value.copyOf())
         }
 
         // Android 13 and later call both forms; before 13 only this one.
         @Deprecated("Deprecated in Java")
         override fun onCharacteristicChanged(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU || (characteristic.uuid != uuids.notify && characteristic.uuid != RAW)) return
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU || !receives(characteristic.uuid)) return
             @Suppress("DEPRECATION")
             characteristic.value?.let { incoming.trySend(it.copyOf()) }
+        }
+    }
+
+    private fun receives(uuid: UUID): Boolean = uuid == uuids.notify || uuid == RAW || uuid == metadata?.uuid
+
+    @Suppress("MissingPermission")
+    private fun subscribeMetadata(gatt: BluetoothGatt) {
+        val c = metadata
+        if (c == null) {
+            ready.complete(Unit)
+            return
+        }
+        phase = Phase.METADATA_SUBSCRIBE
+        if (!subscribe(gatt, c)) {
+            log?.invoke("gatt: metadata characteristic could not subscribe")
+            ready.complete(Unit)
         }
     }
 
@@ -251,7 +284,16 @@ class GattLink(
         val g = gatt ?: throw IOException("not connected")
         val w = write ?: throw IOException("not connected")
         while (written.tryReceive().isSuccess) Unit
-        val started = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        if (!writeWithResponse(g, w, frame)) throw IOException("write refused")
+        val status = withTimeoutOrNull(WRITE_MS) { written.receive() } ?: throw IOException("write not acknowledged")
+        if (status != BluetoothGatt.GATT_SUCCESS) throw IOException("write failed (status $status)")
+        log?.invoke("send ${frame.joinToString("") { "%02x".format(it) }}")
+        Unit
+    }
+
+    @Suppress("MissingPermission")
+    private fun writeWithResponse(g: BluetoothGatt, w: BluetoothGattCharacteristic, frame: ByteArray): Boolean =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             g.writeCharacteristic(w, frame, BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT) == BluetoothStatusCodes.SUCCESS
         } else {
             @Suppress("DEPRECATION")
@@ -259,12 +301,6 @@ class GattLink(
             @Suppress("DEPRECATION")
             w.setValue(frame) && g.writeCharacteristic(w)
         }
-        if (!started) throw IOException("write refused")
-        val status = withTimeoutOrNull(WRITE_MS) { written.receive() } ?: throw IOException("write not acknowledged")
-        if (status != BluetoothGatt.GATT_SUCCESS) throw IOException("write failed (status $status)")
-        log?.invoke("send ${frame.joinToString("") { "%02x".format(it) }}")
-        Unit
-    }
 
     /** Each notification as it comes. Ends with an IOException when the link drops. */
     override fun reads(): Flow<ByteArray> = incoming.receiveAsFlow()

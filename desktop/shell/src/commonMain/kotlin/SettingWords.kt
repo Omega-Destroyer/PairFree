@@ -516,6 +516,7 @@ class SettingWords(private val strings: DesktopStrings) {
         "dynamic_eq" -> t("setting_dynamic_eq")
         "sleep_mode" -> t("setting_sleep_mode")
         "wind_detection" -> t("setting_wind_detection")
+        "fairbuds_environment" -> t("setting_fairbuds_environment")
         "led" -> t("setting_led")
         "transparency_mode" -> t("setting_transparency_mode")
         "connection_mode" -> t("setting_connection_mode")
@@ -1374,6 +1375,7 @@ class SettingWords(private val strings: DesktopStrings) {
         "sh_personalized_reset" -> "setting_sh_personalized_reset"
         "sh_find_left" -> "setting_sh_find_left"
         "sh_find_right" -> "setting_sh_find_right"
+        "fairbuds_find_both" -> "setting_fairbuds_find_both"
         "sh_fit_test" -> "setting_sh_fit_start"
         "sh_auracast_scan" -> "setting_sh_auracast_scan"
         "sk_voice_on" -> "setting_sk_voice_on"
@@ -1384,7 +1386,7 @@ class SettingWords(private val strings: DesktopStrings) {
     fun actionStop(key: String): String = when (key) {
         "find" -> "setting_find_stop"
         "nc_optimizer" -> "setting_nc_optimizer_stop"
-        "sh_find_left", "sh_find_right" -> "setting_find_stop"
+        "sh_find_left", "sh_find_right", "fairbuds_find_both" -> "setting_find_stop"
         "sh_fit_test" -> "setting_sh_fit_cancel"
         else -> "setting_action_stop"
     }

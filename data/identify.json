@@ -17,10 +17,16 @@
     "ONEPLUS": ["OnePlus", "OPPO"],
     "SENNHEISER": ["Sennheiser"],
     "JABRA": ["Jabra"],
-    "SKULLCANDY": ["Skullcandy"]
+    "SKULLCANDY": ["Skullcandy"],
+    "FAIRBUDS": []
   },
   "not_ours": ["Pixel Watch", "OnePlus Watch", "OnePlus Nord Watch", "OPPO Watch", "Redmi Buds", "Galaxy Watch", "SOUNDPEATS Watch", "Nothing Phone", "CMF Watch"],
   "names": [
+    {"name": "Fairbuds", "brand": "FAIRBUDS", "model": "Fairbuds"},
+    {"name": "Fairbuds 2", "uuids": ["00000000-0000-0000-0099-aabbccddeeff"], "brand": "FAIRBUDS", "model": "Fairbuds 2"},
+    {"name": "Fairbuds XL", "uuids": ["00001107-d102-11e1-9b23-00025b00a5a5"], "brand": "FAIRBUDS", "model": "Fairbuds XL"},
+    {"name": "Fairbuds case", "brand": null},
+    {"name": "Unknown audio", "uuids": ["5052494d-2dab-0341-6972-6f6861424c45"], "brand": null},
     {"name": "Melomania 1+", "brand": "CAMBRIDGE", "model": "Melomania 1+"},
     {"name": "Melomania Touch", "uuids": ["00001107-D102-11E1-9B23-00025B00A5A5"], "brand": "CAMBRIDGE", "model": "Melomania Touch"},
     {"name": "Melomania A100", "brand": "CAMBRIDGE", "model": "Melomania A100"},

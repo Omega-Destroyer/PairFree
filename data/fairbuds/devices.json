@@ -1,0 +1,10 @@
+{
+  "_source": "Fairbuds Android 5.3.0 (50300), DeviceModel, DeviceType and FirmwareBuild. Bluetooth names are shared between revisions.",
+  "products": [
+    {"id": "FAIRBUDS", "name": "Fairbuds", "variant": "Original", "protocol": "QXW BLE", "controls": "Left/right battery, firmware, presets, custom EQ"},
+    {"id": "FAIRBUDS_V1_1", "name": "Fairbuds", "variant": "Revision 1.1", "protocol": "QXW BLE", "controls": "Left/right battery, firmware, presets, custom EQ", "virtual_test": true},
+    {"id": "FAIRBUDS_V2", "name": "Fairbuds 2", "variant": "Second generation", "protocol": "Airoha RACE", "controls": "Left/right/case battery, firmware, presets, custom EQ where the transport supports it, noise modes and gain, wind/environment detection, Find"},
+    {"id": "FAIRBUDS_XL_V1", "name": "Fairbuds XL", "variant": "First generation", "protocol": "GAIA v2 serial", "controls": "Headphone battery, firmware, city presets, custom EQ"},
+    {"id": "FAIRBUDS_XL_V2", "name": "Fairbuds XL", "variant": "Second generation", "protocol": "GAIA v2 serial", "controls": "Headphone battery, firmware, presets, custom EQ"}
+  ]
+}

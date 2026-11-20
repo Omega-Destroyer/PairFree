@@ -153,7 +153,7 @@
     <string name="eq_soundcore_unchecked">PairFree does not know this model\'s equalizer yet. A recording of the Soundcore app setting it, sent from the button below, adds it for everyone.</string>
     <string name="report_only_title">PairFree cannot read these earbuds yet</string>
     <string name="report_only_note">The Soundcore app lists this model, but PairFree does not know yet where its battery and settings are. Copy the device report on the Device tab and send it: it holds what the earbuds answered, and adds them for everyone.</string>
-    <string name="eq_unconfirmed">Not yet tried on this model: PairFree sends the equalizer as OpenSCQ30\'s code gives it. If the sound does not change as shown, a recording of the official app setting it fixes it for everyone.</string>
+    <string name="eq_unconfirmed">Equalizer verification for this model is pending on physical hardware.</string>
     <string name="eq_unavailable">PairFree does not support the equalizer for these earbuds yet. If you want to change EQ settings, you can contribute to the project by tapping the button below. It takes a few minutes with the official PeatsAudio app.</string>
     <!-- The name an imported EQ profile gets when its file gives none. -->
     <string name="eq_imported_name">Imported</string>
@@ -1344,6 +1344,8 @@
     <string name="setting_sh_personalized_reset_body">The earbuds forget the sound profile made from your hearing test. You can make a new one in Sennheiser\'s app.</string>
     <string name="setting_sh_find_left">Play a sound in the left earbud</string>
     <string name="setting_sh_find_right">Play a sound in the right earbud</string>
+    <string name="setting_fairbuds_find_both">Play a sound in both earbuds</string>
+    <string name="setting_fairbuds_environment">Environment detection</string>
     <string name="setting_group_sh_fit">Fit test</string>
     <string name="setting_sh_fit_test">Fit test</string>
     <string name="setting_sh_fit_start">Start the fit test</string>
@@ -1514,6 +1516,20 @@
     <string name="vendor_dance">Dance</string>
     <!-- EarFun, Soundcore -->
     <string name="vendor_latin">Latin</string>
+    <!-- Fairbuds -->
+    <string name="vendor_main">Main</string>
+    <!-- Fairbuds 2 -->
+    <string name="vendor_treble_boost">Treble Boost</string>
+    <!-- Fairbuds XL -->
+    <string name="vendor_amsterdam">Amsterdam</string>
+    <string name="vendor_boston">Boston</string>
+    <string name="vendor_copenhagen">Copenhagen</string>
+    <string name="vendor_detail_clarity">Detail Clarity</string>
+    <string name="vendor_tokyo">Tokyo</string>
+    <!-- Fairbuds, Fairbuds 2, Fairbuds XL, Skullcandy -->
+    <string name="vendor_bass_boost">Bass Boost</string>
+    <!-- Fairbuds, Soundcore -->
+    <string name="vendor_flat">Flat</string>
     <!-- JBL -->
     <string name="vendor_bass_cut">Bass cut</string>
     <string name="vendor_club">Club</string>
@@ -1588,7 +1604,6 @@
     <!-- Sennheiser, Skullcandy -->
     <string name="vendor_movie">Movie</string>
     <!-- Skullcandy -->
-    <string name="vendor_bass_boost">Bass Boost</string>
     <string name="vendor_fps">FPS</string>
     <string name="vendor_indoor">Indoor</string>
     <string name="vendor_mmo">MMO</string>
@@ -1629,7 +1644,6 @@
     <string name="vendor_bass_off">Bass Off</string>
     <string name="vendor_bass_reducer">Bass Reducer</string>
     <string name="vendor_bass_up">Bass Up</string>
-    <string name="vendor_flat">Flat</string>
     <string name="vendor_hip_hop">Hip Hop</string>
     <string name="vendor_original">Original</string>
     <string name="vendor_powerful_bass">Powerful Bass</string>

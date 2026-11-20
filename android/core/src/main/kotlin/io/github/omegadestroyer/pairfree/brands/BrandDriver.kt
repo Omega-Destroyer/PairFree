@@ -332,6 +332,9 @@ abstract class BrandSpec(val brand: Brand) {
     /** True when this device may need the scan: by default the brand's [needsScan]; Sennheiser's only for the products Smart Control opens over LE. */
     open fun needsScan(device: Paired): Boolean = needsScan
 
+    /** Some devices omit the classic Audio/Video class, such as earbuds paired over LE. */
+    open val matchesWithoutAudioClass: Boolean get() = false
+
     /** What the Controls tab shows: by default the driver's rows. */
     open val controls: Controls get() = Controls.ROWS
 
@@ -427,7 +430,7 @@ object Brands {
     val ALL: List<BrandSpec> by lazy {
         listOf(
             SoundpeatsSpec, SoundcoreSpec, SamsungSpec, SonySpec, BoseSpec, JblSpec, AppleSpec, NothingSpec, PixelSpec,
-            QcySpec, OneMoreSpec, EarfunSpec, CambridgeSpec, OneplusSpec, SennheiserSpec, JabraSpec, SkullcandySpec,
+            QcySpec, OneMoreSpec, EarfunSpec, CambridgeSpec, OneplusSpec, SennheiserSpec, JabraSpec, SkullcandySpec, FairbudsSpec,
         )
     }
 

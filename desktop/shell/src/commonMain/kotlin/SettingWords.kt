@@ -1376,6 +1376,7 @@ class SettingWords(private val strings: DesktopStrings) {
         "sh_find_left" -> "setting_sh_find_left"
         "sh_find_right" -> "setting_sh_find_right"
         "fairbuds_find_both" -> "setting_fairbuds_find_both"
+        "fairbuds_read_gestures" -> "setting_fairbuds_read_gestures"
         "sh_fit_test" -> "setting_sh_fit_start"
         "sh_auracast_scan" -> "setting_sh_auracast_scan"
         "sk_voice_on" -> "setting_sk_voice_on"
@@ -1387,6 +1388,7 @@ class SettingWords(private val strings: DesktopStrings) {
         "find" -> "setting_find_stop"
         "nc_optimizer" -> "setting_nc_optimizer_stop"
         "sh_find_left", "sh_find_right", "fairbuds_find_both" -> "setting_find_stop"
+        "fairbuds_read_gestures" -> "setting_fairbuds_reading_gestures"
         "sh_fit_test" -> "setting_sh_fit_cancel"
         else -> "setting_action_stop"
     }

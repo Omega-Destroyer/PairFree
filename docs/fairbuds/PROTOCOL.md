@@ -60,7 +60,10 @@ PairFree enables the eight-band path on an exact 6.5 reply, remembers the user's
 and leaves the initial curve unknown. It sends the 30-byte custom packet as one value, requiring MTU 33 or
 higher. The firmware's `ff14` characteristic declaration at `140090` advertises both write modes (`0c`).
 Other firmware uses the 5.3.0 layout when it supplies the associated EQ readback. Earlier 6.x builds
-need their own verification before expanding the 6.5 gate. [Legacy command and preset evidence](https://github.com/jurf/fairbuds/tree/985dac10af87cddda509fe4bbf9bbcb2cf0d1429) [Fairphone Studio EQ band centers](https://www.fairphone.com/stories/tweak-your-fairbuds-eq-settings-like-a-pro)
+need their own verification before expanding the 6.5 gate. Fairphone dated the 6.5 update to July 2024 and bundled it
+in app 2.1. The public archives for Android 1.0, 1.1, 1.2, 2.0 and 2.1 listed those releases, but the download endpoint
+returned placeholder images during the archive check. The available 5.3.0 reference includes 6.5 and no earlier
+original Fairbuds image. [Fairphone 6.5 announcement](https://forum.fairphone.com/t/software-update-fairbuds-app-v2-1-android-v2-0-4-ios/110213) [Legacy command and preset evidence](https://github.com/jurf/fairbuds/tree/985dac10af87cddda509fe4bbf9bbcb2cf0d1429) [Fairphone Studio EQ band centers](https://www.fairphone.com/stories/tweak-your-fairbuds-eq-settings-like-a-pro)
 
 ## Fairbuds XL, both generations
 

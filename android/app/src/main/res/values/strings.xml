@@ -1345,6 +1345,8 @@
     <string name="setting_sh_find_left">Play a sound in the left earbud</string>
     <string name="setting_sh_find_right">Play a sound in the right earbud</string>
     <string name="setting_fairbuds_find_both">Play a sound in both earbuds</string>
+    <string name="setting_fairbuds_read_gestures">Read gesture map for device report</string>
+    <string name="setting_fairbuds_reading_gestures">Reading gesture map…</string>
     <string name="setting_fairbuds_environment">Environment detection</string>
     <string name="setting_group_sh_fit">Fit test</string>
     <string name="setting_sh_fit_test">Fit test</string>

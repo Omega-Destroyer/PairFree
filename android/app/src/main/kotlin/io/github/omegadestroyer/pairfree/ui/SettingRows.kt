@@ -1607,6 +1607,7 @@ private fun actionStart(key: String): Int = when (key) {
     "sh_find_left" -> R.string.setting_sh_find_left
     "sh_find_right" -> R.string.setting_sh_find_right
     "fairbuds_find_both" -> R.string.setting_fairbuds_find_both
+    "fairbuds_read_gestures" -> R.string.setting_fairbuds_read_gestures
     "sh_fit_test" -> R.string.setting_sh_fit_start
     "sh_auracast_scan" -> R.string.setting_sh_auracast_scan
     "sk_voice_on" -> R.string.setting_sk_voice_on
@@ -1618,6 +1619,7 @@ private fun actionStop(key: String): Int = when (key) {
     "find" -> R.string.setting_find_stop
     "nc_optimizer" -> R.string.setting_nc_optimizer_stop
     "sh_find_left", "sh_find_right", "fairbuds_find_both" -> R.string.setting_find_stop
+    "fairbuds_read_gestures" -> R.string.setting_fairbuds_reading_gestures
     "sh_fit_test" -> R.string.setting_sh_fit_cancel
     else -> R.string.setting_action_stop
 }

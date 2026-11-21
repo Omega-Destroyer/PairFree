@@ -44,10 +44,16 @@ double `0a`, triple `0b`, hold `06`, swipe down `16` and swipe up `17`. This con
 triple-tap events and two swipe directions at the input layer. Downstream call and role branches decide how to act.
 The 6.5 QXW command switch has no key-map read or write path.
 
-Fairphone's web guide for original Fairbuds lists left/right double taps for previous/next and long press on either
-side for ANC. It assigns different call gestures from the APK. The Fairbuds 2 guide gives the reverse volume directions
-from the APK, with left hold increasing and right hold decreasing volume. The XL guide lists a single press to end a
-call. Physical checks on each revision are needed to resolve those differences. [Original Fairbuds guide](https://support.fairphone.com/hc/en-us/articles/37563873441042-How-to-use-Fairbuds-touch-controls-for-audio-calls-and-Active-Noise-Canceling) [Fairbuds 2 guide](https://support.fairphone.com/hc/en-us/articles/39360815477010-How-to-use-Fairbuds-2-touch-controls-for-audio-calls-and-Active-Noise-Canceling) [Fairbuds XL guide](https://us.support.fairphone.com/hc/en-us/articles/37565172162322-How-to-use-Fairbuds-XL-joystick-and-button-controls-for-audio-calls-and-ANC)
+The original Fairbuds printed guide, page 4, agrees with the app on double-tap next, triple-tap previous,
+swipe direction, call gestures and right-hold ANC. Fairphone's ANC troubleshooting guide also specifies right hold.
+The general touch-controls article assigns track and call gestures differently. [Printed Fairbuds guide](https://support.fairphone.com/hc/en-us/article_attachments/20614016078226#page=4) [ANC troubleshooting](https://support.fairphone.com/hc/en-us/articles/33914529746450-How-to-troubleshoot-Active-Noise-Cancellation-on-Fairbuds-and-Fairbuds-XL) [Web touch guide](https://support.fairphone.com/hc/en-us/articles/37563873441042-How-to-use-Fairbuds-touch-controls-for-audio-calls-and-Active-Noise-Canceling)
+
+The Fairbuds 2 printed diagrams on PDF pages 4–5 agree with the app. On the long-press page, the icons,
+English and German labels all show left down and right up. The French labels and the web touch guide reverse
+those directions. Left down and right up is the best-supported documented default. [Printed Fairbuds 2 guide](https://us.support.fairphone.com/hc/en-us/article_attachments/39728595533074#page=5) [Web touch guide](https://support.fairphone.com/hc/en-us/articles/39360815477010-How-to-use-Fairbuds-2-touch-controls-for-audio-calls-and-Active-Noise-Canceling)
+
+The Fairbuds XL printed guide, page 4, and web guide both show one joystick press to end an active call.
+The APK tutorial says to hold. Verify both XL firmware generations in an actual call. [Printed XL guide](https://support.fairphone.com/hc/en-us/article_attachments/21114707170322#page=4) [Web joystick guide](https://us.support.fairphone.com/hc/en-us/articles/37565172162322-How-to-use-Fairbuds-XL-joystick-and-button-controls-for-audio-calls-and-ANC)
 
 ### Fairbuds 2 key-map read path
 
@@ -56,13 +62,17 @@ call. Physical checks on each revision are needed to resolve those differences. 
 8 play/pause and 10 ANC/transparency switch. These are API enums. The on-device event values depend on the key table
 and its state masks, including separate handling during a call.
 
-The later-chip SDK path `m8.l0` → `f8.c` reads `0a00` with payload `d6 f2 64 00` for the 100-byte
-key-map request. It can relay the same read through `0d01` to the partner, with the SDK selecting a relay destination.
-`d8.a` parses 8-byte rows: key type, physical key ID, LE16 event and LE32 state mask. The SDK also has a separate
-`f2ef` key-map variant. The AB1568 branch uses `f2e7` and `f2ea`. The app bundle supplies generic readers and writers
-but the product tips contain no values read from the two earbuds. A read from each side on physical hardware would
-identify the active schema and resolve the volume mapping. A subsequent editor must first account for the retained
-call, pairing and other state-specific entries. PairFree currently sends no gesture NV reads or writes for Fairbuds.
+The later-chip SDK path `m8.l0.K0` → `f8.c` reads `0a00` with payload `d6 f2 64 00` for the 100-byte
+key-map request. `a8.f` selects the partner destination from `0d00`, and `b6.a` wraps the read in `0d01`.
+`d8.a` parses each 8-byte row as key type, physical key ID, LE16 event and LE32 state mask. Its action lookup maps
+events 10/11 to volume up/down, 90/91 to next/previous, 145 to ANC, 144 to transparency and 146 to the ANC/transparency
+switch. The paired events 83 and 85 represent play/pause. The 1568-specific keys and the `f2ef` table are separate SDK paths.
+
+On a recognized Fairbuds 2 with an Airoha AB158x-family chip and known agent side, **Device → Read gesture map for
+device report** reads `f2d6` on both earbuds. Copy the device report after the button returns to its original label.
+The report lists the rows by physical side. `Empty` means the earbud returned a zero-length stored map. That can leave
+firmware defaults active. `unavailable` means no valid return for that side. These are read-only requests. The report
+preserves rows and state masks so call and pairing behavior can be accounted for before adding an editor.
 
 ## Verification
 
@@ -72,4 +82,4 @@ call, pairing and other state-specific entries. PairFree currently sends no gest
 - PairFree Dev connected over Android emulator RFCOMM to a synthetic Fairbuds 2. The app read firmware, both buds, the case and the active preset, switched to transparency, sent and stopped a Find tone for both buds, and selected Balanced with readback.
 - The Fairbuds 2 Bluetooth LE test completed a custom save with replies from the simulated agent and partner. It reassembled the long writes and read back the five gains after increasing 200 Hz by 1 dB.
 - The supplied vendor APK is ARMv7-only. Installing the unmodified splits on the available x86_64/arm64 emulator returned `INSTALL_FAILED_NO_MATCHING_ABIS`.
-- Physical confirmation is pending. The 6.5 custom path needs an acoustic or listening check and a reconnect check because its general-status reply has no EQ readback. The 6.6 EQ readback, each XL generation's preset and EQ round trip, and the Fairbuds 2 key-map and PEQ paths also need hardware checks.
+- [Physical-device checks](HARDWARE_CHECKS.md) cover 6.5 listening and reconnect, 6.6 and both XL generations' EQ readback, and Fairbuds 2 PEQ and touch.

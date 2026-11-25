@@ -15,7 +15,8 @@ unchanged, since it falls outside `DeviceManager.Q0`. The app opens standard SPP
 Requests are `BA id optionalPayload`. Replies and unsolicited updates are `AA id payload`.
 The raw dialect has no length field or checksum. PairFree uses the captured and app-derived reply sizes for this model
 to handle split and coalesced reads. An `AA` byte inside a known payload is ordinary data.
-Other Baseus models can have different lengths or envelopes. See the [APK catalogue](MODELS.md).
+Other Baseus models can have different lengths or envelopes. See the [APK catalogue](MODELS.md)
+and the [transport family notes](TRANSPORT.md).
 
 | Read | Write | Value or effect |
 |---|---|---|

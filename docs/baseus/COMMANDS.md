@@ -58,7 +58,7 @@ the model profile and replies support it. Ordinary flags are `00` off and `01` o
 | LDAC | `74` | `75 flag` | Switching can reconnect Bluetooth. |
 | LHDC | | `77 flag` | Separate from LDAC. The app can gate EQ by the active codec. |
 | Sleep helper | `78` | `79 flag 00` | `aa 78` state. The timer itself is scheduled by the phone. |
-| Dynamic sound strength in sound settings | `7a` | `7b value` | Current value from `aa 7a`, setting result from `aa 7b`. |
+| Left/right balance | `7a` | `7b value` | `aa 7a` uses value minus 100. The APK slider spans -10 to +10. `aa 7b` gives the result. |
 | Dynamic sound panel | `91` | `92 mode [strength]` | `aa 91 mode [strength]` and `aa 92 result`. |
 | Hearing protection | `93` | `94 flag limit` | `limit` is a dB value. `ff` selects 85 dB when enabled and is also used for the disabled write. |
 | Smart multipoint switch | `96` | `97 flag` | Separate from `57/58`. See [peer controls](#smart-connection-peers). |
@@ -74,7 +74,7 @@ Scene assignments differ even when the opcode pair is identical.
 
 | Model | ANC scene codes exposed by PairFree |
 |---|---|
-| Bowie MC2 NC | `68` adaptive, `6c` traveling, `01` to `05` custom strength |
+| Bowie MC2 NC | `68` adaptive, `6c` traveling, `01` to `03` custom strength |
 | Inspire XP1 | `68` adaptive, `65` commute, `66` indoor, `67` outdoor, `01` to `05` custom strength |
 | Bowie H2 | `69` mild, `6a` deep |
 | Storm 1 | `68` adaptive, `69` mild, `6a` deep |
@@ -82,9 +82,13 @@ Scene assignments differ even when the opcode pair is identical.
 | Bowie 30 Max, Bowie 35 Max, Bowie H1s Pro | `65` commute, `66` indoor, `67` outdoor |
 | Bowie MH1 | See the [dedicated protocol](PROTOCOL.md). |
 
-The new scene tables come from `NoiseReduceDataModel.f` and the associated
-popup's strength mapping. PairFree leaves transparency at the standard code for
-these models until the additional model-specific options are established.
+The full model-to-scene table lives in `BaseusAnc.kt`, based on
+`NoiseReduceDataModel.f` and `DeviceManager.l`. The APK allows strengths 1 to 3
+on Bowie MC2 NC, Bass BS2 NC, BH1 NC Lite and EH10 NC Lite. Other mapped editors
+use 1 to 5 or 1 to 10. Extended `AA 33` replies carry format
+`mode ancScene [transparencyType [customStrength]]`. The app passes a positive
+`transparencyType` into the `BA 34 02` write. PairFree can preserve that reported
+value when reselecting Transparency.
 
 ## Lighting and dynamic sound
 
@@ -109,7 +113,7 @@ forces pattern `01` for color 7. The 30 Air and VO20 use `00` for color 7.
 reports a strength byte. This applies to Bass BP1 Pro, Bass EP10 Pro and Bowie
 M3s. PairFree uses the matching `ba 91` query and waits for the state reply
 before offering `ba 92` writes. The query and optional reply byte need a
-hardware capture. The `7a/7b` sound settings flow uses a separate value.
+hardware capture. The `7a/7b` flow sets left/right balance independently.
 
 ## Gestures
 
@@ -204,13 +208,16 @@ there.
 | `ba 3e` | Each nonempty `aa 3e` record has two header bytes, slot, state, one reserved byte, peer address, name byte length and UTF-8 name. The second header byte gives the total record count and slots are numbered from one. Zero count means an empty list. A state of `01` marks a connected peer. |
 | `ba 96`, `ba 97 flag` | Read and write the smart connection toggle. |
 
-The peer identifiers and names are private runtime data. For fixtures, use synthetic
-values. The app routes the older dual-connection switch independently.
+`SmartConnectActivity.M1` starts pairing when there is room for another device.
+On an `AA 3C 01` result the vendor app directs the user to the other device's
+Bluetooth settings. PairFree offers a Stop pairing action after a successful
+start and refreshes the peer list after either acknowledged write.
+The app routes the older dual-connection switch independently.
 
 ## SoundFit
 
 The hearing-test workflow uses `MimiLogicViewModel` and has its own state machine.
-`ba 5b` reads its binding state. `ba 4f 00/01` toggles it and `aa 4f` reports the result.
+`ba 5b` checks support. `ba 4f 00/01` toggles SoundFit and `aa 4f` reports the result.
 The `AA 4E` handler takes the last byte as the current switch state and updates
 the app's saved per-device setting. The triggering query has not been identified
 in the app's literal writers. `AA 6A` is handled by the cap-cleaning reminder and
@@ -218,9 +225,12 @@ provides no SoundFit capability evidence.
 The profile transfer path builds `ba 4d index total_length_be16 chunk`. It counts chunks
 from one and sends the total payload byte length in each message. `aa 4d` carries the
 chunk index and result. The app obtains the profile through its hearing-test and account
-flows, so the framing on its own does not produce a usable profile. PairFree can expose
-the local toggle once the relevant model and firmware capability have been verified.
-The profile content and licensing requirement remain separate from EQ coefficients.
+flows. `MimiAuthManager` authenticates SDK users, including the anonymous flow,
+and `HTENativeWrapper` reaches the test engine in the ARM64 split. The control
+profile and its Baseus binding are separate from EQ coefficients. PairFree
+offers the local switch only on sessions that reported both support and an
+enabled profile through `AA 4E 01`. It records an acknowledged change locally
+for that connection.
 
 ## Capabilities still tied to firmware
 

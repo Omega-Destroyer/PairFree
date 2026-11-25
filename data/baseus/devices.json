@@ -697,7 +697,7 @@
       "id": "Baseus Sleep SK1",
       "name": "Baseus Sleep SK1",
       "transport": "55 AA over RFCOMM",
-      "controls": "Battery, alarm schedules, sleep volume mode, auto power-off, active EQ ID",
+      "controls": "Battery, alarm schedules and ringtone preview, sleep volume mode, auto power-off, EQ presets, Android sleep audio timer",
       "virtual_test": true,
       "hardware_test": false,
       "verification": "virtual"

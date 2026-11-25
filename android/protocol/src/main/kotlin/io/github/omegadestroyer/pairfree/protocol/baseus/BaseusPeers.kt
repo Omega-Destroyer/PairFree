@@ -8,6 +8,8 @@ import io.github.omegadestroyer.pairfree.protocol.SettingTab
 /** Smart connection peer records, as parsed by SmartConnectionViewModel. */
 internal class BaseusPeers {
     private var supported = false
+    private var pairing = false
+    private var pairingRequest: Boolean? = null
     private var peers: List<Peer>? = null
     private val collecting = mutableListOf<Peer>()
     private var count = 0
@@ -18,8 +20,16 @@ internal class BaseusPeers {
             0x3b -> if (payload.size == 2 && payload[0].u8() in 0..1) {
                 val enabled = payload[0].u8() == 1
                 if (enabled && !supported && multipoint) outbox.add(ba(0x3e))
-                if (!enabled) clear()
+                if (!enabled) multipointChanged(false, outbox)
                 supported = enabled
+            }
+            0x3c -> if (payload.size == 1) {
+                val requested = pairingRequest
+                pairingRequest = null
+                if (requested != null && payload[0].u8() == 1) {
+                    pairing = requested && supported && multipoint
+                    outbox.add(ba(0x3e))
+                }
             }
             0x3e -> if (supported && multipoint) readPeer(payload)
         }
@@ -27,7 +37,11 @@ internal class BaseusPeers {
 
     fun multipointChanged(enabled: Boolean, outbox: MutableList<ByteArray>) {
         if (enabled && supported) outbox.add(ba(0x3e))
-        if (!enabled) clear()
+        if (!enabled) {
+            pairing = false
+            pairingRequest = null
+            clear()
+        }
     }
 
     private fun clear() {
@@ -72,6 +86,7 @@ internal class BaseusPeers {
         if (!multipoint || !supported) return null
         val connected = list.count { it.connected }
         val rows = buildList {
+            if (pairingRequest == null && (pairing || connected < 2)) add(Setting.Action(PAIRING, pairing))
             if (list.isEmpty()) add(Setting.Information("baseus_peer_count", "0"))
             for (peer in list) {
                 add(Setting.Information(if (peer.connected) "baseus_peer_connected" else "baseus_peer_saved", peer.name.ifEmpty { "\u2014" }))
@@ -85,6 +100,10 @@ internal class BaseusPeers {
     fun change(change: SettingChange, multipoint: Boolean): List<ByteArray>? {
         if (!multipoint || !supported) return null
         val list = peers ?: return null
+        if (change is SettingChange.Press && change.key == PAIRING) {
+            if (pairingRequest != null || !pairing && list.count { it.connected } >= 2) return null
+            return listOf(ba(0x3c, if (pairing) 0 else 1))
+        }
         val id = change.key.substringAfterLast('_').toIntOrNull() ?: return null
         val peer = list.firstOrNull { it.id == id } ?: return null
         val operation = when {
@@ -99,6 +118,7 @@ internal class BaseusPeers {
     fun allowed(message: ByteArray, multipoint: Boolean): Boolean {
         return when (message[1].u8()) {
             0x3b -> message.size == 2
+            0x3c -> change(SettingChange.Press(PAIRING), multipoint)?.single()?.contentEquals(message) == true
             0x3e -> message.size == 2 && supported && multipoint
             0x3d -> {
                 if (message.size != 9 || !multipoint || !supported) return false
@@ -111,14 +131,27 @@ internal class BaseusPeers {
         }
     }
 
+    fun sent(message: ByteArray) {
+        if (message[1].u8() == 0x3c) pairingRequest = message[2].u8() == 1
+    }
+
+    fun unanswered(message: ByteArray): Boolean {
+        if (message[1].u8() != 0x3c || pairingRequest == null) return false
+        pairingRequest = null
+        return true
+    }
+
     private data class Peer(val id: Int, val address: List<Byte>, val name: String, val connected: Boolean)
 
     companion object {
+        private const val PAIRING = "baseus_pair_device"
+
         fun answer(payload: ByteArray): List<Byte>? =
             if (payload.size == 9 && (payload[7].u8() != 1 || payload[8].u8() != 1)) payload.take(7) else null
 
         fun replySize(bytes: ByteArray, offset: Int, opcode: Int): Int? = when (opcode) {
             0x3b -> 2
+            0x3c -> 1
             0x3d -> 9
             0x3e -> when {
                 bytes.size - offset < 2 -> 2

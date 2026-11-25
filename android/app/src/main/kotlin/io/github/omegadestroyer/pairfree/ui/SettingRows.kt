@@ -298,6 +298,7 @@ private fun groupTitle(key: String): String = if (key.startsWith("baseus_gesture
 
 @Composable
 private fun groupNote(key: String): String? = when (key) {
+    "baseus_peers" -> stringResource(R.string.setting_baseus_pair_note)
     "ef_cycle" -> stringResource(R.string.setting_group_ef_cycle_note)
     "find" -> stringResource(R.string.setting_find_note)
     "sh_fit" -> stringResource(R.string.setting_sh_fit_note)
@@ -756,7 +757,7 @@ else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key
     "baseus_peer_count" -> stringResource(R.string.setting_baseus_peer_count)
     "baseus_alarm_count" -> stringResource(R.string.setting_baseus_alarm_count)
     "baseus_auto_power_off_minutes" -> stringResource(R.string.setting_baseus_auto_power_off_minutes)
-    "baseus_eq_preset" -> stringResource(R.string.setting_eq_preset)
+    "baseus_sound_fit" -> stringResource(R.string.setting_baseus_sound_fit)
     "baseus_sleep_volume" -> stringResource(R.string.setting_baseus_sleep_volume)
     "baseus_volume_limit" -> stringResource(R.string.setting_hearing_protection)
     "baseus_spatial_mode" -> stringResource(R.string.setting_spatial_audio)
@@ -1238,6 +1239,7 @@ internal fun Context.optionLabel(key: String, option: String): String = when {
     key == "baseus_lamp_color" -> getString(R.string.setting_baseus_lamp_color_id, option.toInt() + 1)
     key.startsWith("baseus_shutter_") -> getString(if (option == "0") R.string.setting_baseus_shutter_immediate else R.string.setting_baseus_shutter_delayed)
     key == "baseus_alarm_snooze" -> if (option == "0") getString(R.string.action_off) else getString(R.string.jb_fixed_min, option.toInt())
+    key == "baseus_sound_fit" -> getString(if (option == "on") R.string.on else R.string.action_off)
     key == "baseus_alarm_sound" -> if (option == "0") getString(R.string.setting_baseus_alarm_sound_default) else getString(R.string.setting_baseus_alarm_sound_id, option.toInt())
     key.startsWith("baseus_gesture_") -> getString(when (option) {
         "none" -> R.string.action_none
@@ -1899,6 +1901,8 @@ private fun eqBandTitle(key: String): String? {
 }
 
 private fun actionStart(key: String): Int = when (key) {
+    "baseus_pair_device" -> R.string.setting_baseus_pair_device
+    "baseus_alarm_preview" -> R.string.setting_baseus_alarm_preview
     "baseus_alarm_new" -> R.string.setting_baseus_alarm_new
     "baseus_alarm_save" -> R.string.setting_baseus_alarm_save
     "baseus_alarm_delete" -> R.string.setting_baseus_alarm_delete
@@ -1928,6 +1932,8 @@ private fun actionStart(key: String): Int = when (key) {
 }
 
 private fun actionStop(key: String): Int = when (key) {
+    "baseus_pair_device" -> R.string.setting_baseus_pair_stop
+    "baseus_alarm_preview" -> R.string.setting_baseus_alarm_preview_stop
     "find" -> R.string.setting_find_stop
     "nc_optimizer" -> R.string.setting_nc_optimizer_stop
     "sh_find_left", "sh_find_right" -> R.string.setting_find_stop

@@ -24,8 +24,10 @@ discovery capture. See the [priority model notes](PRIORITY_MODELS.md).
   LDAC, volume limit, bass modes, smart multipoint or legacy dual connection. Settings
   appear after the matching state reply. Direct serial uses the known response sizes.
   A firmware variant with a different length may require a model-specific parser.
-  Bowie H2, Storm 1, Storm 3, Bowie MC2 NC and Inspire XP1 also have the scene
-  options established by the APK. MC2 NC and XP1 can adjust custom ANC strength.
+  The model-specific ANC profiles follow the APK's scene lists and slider ranges.
+  The Bowie H1 Pro profile requires firmware 3.x. The Bass BH1 NC and EH10 NC
+  gain Adaptive on firmware 1.1.16. MC2 NC custom strength uses levels 1 to 3.
+  When an extended report contains a transparency value, PairFree reuses it.
 - EQ uses the coefficient rows in the [derived preset table](../../data/baseus/eq-presets.json).
   The session checks the current EQ ID, catalogue channel, spatial state and
   negotiated write limit before presenting the curves. It follows the APK's
@@ -41,7 +43,10 @@ discovery capture. See the [priority model notes](PRIORITY_MODELS.md).
   The ANC cycle requires at least two modes. Shutter timing is stored on the device.
 - Sleep SK1 uses the separate `55 AA` protocol. The alarm editor lists complete
   alarm records and can add, enable, edit and delete schedules. It exposes the
-  repeat days, alarm volume, snooze and any ringtone IDs already seen on the device.
+  repeat days, alarm volume, snooze and all three ringtones in the public SK1
+  catalogue. A preview can stop from the editor and times out during a live session.
+  The Sound tab offers the three speaker EQ presets from the public channel-100
+  catalogue.
   PairFree syncs the local clock when saving and reads the alarm list back after a
   write. It also edits the 0 to 120 minute auto power-off timer and offers Standard
   and Enhanced sleep volume after firmware reports those settings.
@@ -52,7 +57,14 @@ discovery capture. See the [priority model notes](PRIORITY_MODELS.md).
 - The Smart connection panel, including on Bowie MH1, reads and assembles saved
   peers when multipoint and the firmware capability are both enabled. It can
   connect a saved device if a slot is free, disconnect a connected device and
-  forget a disconnected device after confirmation.
+  forget a disconnected device after confirmation. It can also enter and exit
+  pairing mode when the peer list shows a free slot.
+- Reply-gated channel balance uses `7A/7B`. SoundFit switching requires both a
+  capability reply and evidence of an active SoundFit profile in that session.
+- On Android, SK1 and models that report the Sleep mode setting offer a phone-side
+  sleep player. It loops a user-selected file through the current audio route and
+  stops at the selected duration or when the audio route disconnects. It uses
+  a media playback foreground service with a Stop action.
 
 ## Verification and remaining work
 
@@ -70,23 +82,39 @@ sent `BA 8D 00 03 00` and read that assignment back with `BA 8C 00 03`. A later
 run selected Traveling and saw `BA 34 01 6C` followed by `AA 33 01 6C`. Assigning
 Noise control to left double press and adding Cancelling to its cycle produced
 `BA 8F 00 00 06 02 01 00` with matching `AA 8E` readback and updated toggles.
+With synthetic capability replies, the same model sent pairing start and stop
+`BA 3C 01/00`, wrote a balance step with `BA 7B` and read it back through
+`AA 7A`. SoundFit Off sent `BA 4F 00` and updated the row after `AA 4F 01`.
 
 The synthetic Sleep SK1 connected over RFCOMM. PairFree displayed the saved 07:01
 alarm and a 30-minute auto power-off setting. Enabling Monday in the editor sent
 clock sync `10 02`, save `02 02` with weekday mask `01`, and list readback `01 01`.
-The fixture returned the updated alarm record and the editor closed.
+The fixture returned the updated alarm record and the editor closed. On the same
+emulator, choosing Human Voice Enhancement sent opcode `12`, behavior `02`,
+payload `0C`, and a matching readback. Ringtone 2 preview sent `05 02 02 01 40`
+and automatically stopped with `05 02 02 00 40` about 12 seconds later. Selecting
+a WAV from Downloads preserved the file across the Bluetooth reconnect. Playback
+continued while PairFree was backgrounded and stopped from the Device panel.
 
 The synthetic Bowie H1 paired for Classic audio. GATT opening timed out before
 a command reached the fixture, including after the discovery fallback was added.
 For GATT, the current test evidence covers packet handling at notification
 boundaries and the configuration matched from the vendor source.
 
-The remaining controls include advanced ANC and transparency scenes, the
-separate `7A/7B` sound settings flow, SoundFit and assisted multipoint pairing.
-The SK1 alarm ringtone catalogue comes from `app_alarm_default_resource` and the
-full list and preview are still open, along with SK1 EQ profile choices and the
-phone-side sleep media player. The MH1 sleep helper's phone-side timer is also open.
-The [command reference](COMMANDS.md) gives the fields established so far.
-Public EQ coefficients outside the generic encoder's range stay in the research
-table with their issue noted. Physical captures can confirm the reply lengths and
-coefficients for those presets and verify the new controls end to end.
+## Remaining evidence
+
+- SoundFit profile creation follows Baseus and Mimi authentication before the
+  hearing test produces a device profile. The local switch is implemented.
+  The proprietary profile workflow and its authenticated services remain outside
+  PairFree's offline app.
+- The app parses a transparency value in extended noise replies. The sources
+  examined give a packet field and a setter, with no complete list of selectable
+  values by model. PairFree uses the value already reported by the firmware.
+- Public EQ entries with negative biased gain or negative Q can produce a
+  shortened row in the vendor's generic encoder. They need an actual settings
+  capture before PairFree can expose their filter-bank writes. The preset table
+  records the affected banks. Bowie MH1's captured firmware has seven confirmed
+  presets.
+- Physical testing of the added controls and the discovery-dependent GATT
+  layouts remains open. The [command reference](COMMANDS.md) records the
+  APK and public catalogue evidence.

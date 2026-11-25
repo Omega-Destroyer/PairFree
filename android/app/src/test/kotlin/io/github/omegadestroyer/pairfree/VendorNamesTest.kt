@@ -71,6 +71,7 @@ class VendorNamesTest {
             io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyEq.presets(p.enumName).map { it.first }
         })
         vendor.add("Baseus", io.github.omegadestroyer.pairfree.protocol.baseus.BaseusMh1Talk().eqPresetNames)
+        vendor.add("Baseus", io.github.omegadestroyer.pairfree.protocol.baseus.BaseusSleepTalk().eqPresetNames)
         vendor.keys.removeAll(own.keys)
     }
 

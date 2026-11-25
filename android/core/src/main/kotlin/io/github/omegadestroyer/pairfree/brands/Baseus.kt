@@ -100,6 +100,7 @@ private class BaseusDriver(host: DriverHost, private val product: BaseusProduct?
         val eq = when (currentTalk) {
             is BaseusMh1Talk -> currentTalk.takeIf { it.eqAvailable }
             is BaseusTalk -> currentTalk.takeIf { it.eqAvailable }
+            is BaseusSleepTalk -> currentTalk.takeIf { it.eqAvailable }
             else -> null
         } ?: return null
         val target = BandEqTarget(eq)

@@ -90,7 +90,7 @@ and [APK model catalogue](../baseus/MODELS.md).
 | Baseus P1 | BA/AA over GATT | Battery and firmware, custom EQ, presets | App-derived |
 | Baseus P1 Lite | BA/AA over GATT | Battery and firmware, custom EQ, presets | App-derived |
 | Baseus P1x | BA/AA over GATT | Battery and firmware, custom EQ, presets | App-derived |
-| Baseus Sleep SK1 | 55 AA over RFCOMM | Battery, alarm schedules, sleep volume mode, auto power-off, active EQ ID | Tested virtually |
+| Baseus Sleep SK1 | 55 AA over RFCOMM | Battery, alarm schedules and ringtone preview, sleep volume mode, auto power-off, EQ presets, Android sleep audio timer | Tested virtually |
 | Baseus Storm 1 | BA/AA over GATT | Battery and firmware, noise modes and ANC scenes, wear detection, presets, button assignments | App-derived |
 | Baseus Storm 3 | BA/AA over GATT | Battery and firmware, noise modes and ANC scenes, wear detection, custom EQ, presets, button assignments | App-derived |
 | Baseus W04 Pro | BA/AA over GATT | Battery and firmware, button assignments | App-derived |

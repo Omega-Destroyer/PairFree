@@ -20,14 +20,18 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
     private val childChoices = mutableMapOf<Triple<Int, Int, Int>, List<Int>>()
     private val assignments = mutableMapOf<Triple<Int, Int, Int>, Int>()
     private val switches = SWITCHES.filter { it.control in product.controls }.distinctBy { it.key }
+    private val soundFit = if (product.modernEarbudPanel) BaseusSoundFit() else null
+    private val supportsBalance = product.modernEarbudPanel || product.name == "Baseus Inspire XH1"
+    private var balance: Int? = null
     private val peers = if ("Smart connection" in product.controls) BaseusPeers() else null
     private val lamp = BaseusLamp.forModel(product.name)
     private val frames = BaseusFrameReader(0x78, 0x9c)
     private val raw = BaseusRawReader(::replySize)
     private var anc: Int? = null
     private var scene: Int? = null
-    private val scenes = SCENES[product.name].orEmpty()
-    private val ancStrengths = if (product.name in CUSTOM_ANC) 1..5 else IntRange.EMPTY
+    private var transparencyType: Int? = null
+    private val ancProfile: BaseusAnc? get() = BaseusAnc.forModel(product.name, state.firmware?.text)
+    private val ancStrengths: IntRange get() = ancProfile?.strengths ?: IntRange.EMPTY
     private val hasDynamicSound = "Dynamic sound" in product.controls
     private var dynamicMode: Int? = null
     private var dynamicLevel: Int? = null
@@ -87,6 +91,8 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
         }
         if (lamp != null) add(ba(0x40))
         if (peers != null) add(ba(0x3b))
+        if (soundFit != null) add(ba(BaseusSoundFit.BOUND))
+        if (supportsBalance) add(ba(0x7a))
         if (hasDynamicSound) add(ba(0x91))
         switches.map { it.read }.forEach { add(ba(it)) }
         if ("Hearing protection" in product.controls) add(ba(0x93))
@@ -96,6 +102,8 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
     override fun poll(): List<ByteArray> = listOf(ba(0x02)) + if (product.model.form == Form.EARBUDS) listOf(ba(0x27)) else emptyList()
 
     override fun bytes(message: ByteArray): ByteArray {
+        peers?.sent(message)
+        soundFit?.sent(message)
         if (message[1].u8() == 0x31) pendingCurve = customGains(message)
         return if (product.transport == BaseusTransport.RFCOMM_789C) BaseusWire.wrapped(message) else message
     }
@@ -108,11 +116,12 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
 
     override fun unanswered(sent: ByteArray): Boolean {
         if (sent[1].u8() == 0x31) pendingCurve = null
-        return false
+        soundFit?.unanswered(sent)
+        return peers?.unanswered(sent) == true
     }
 
     override fun replyMs(message: ByteArray): Long = when (message[1].u8()) {
-        0x3d -> 6000
+        0x3c, 0x3d -> 6000
         in WRITE_IDS -> 800
         else -> 0
     }
@@ -166,13 +175,16 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
             0x33 -> if (product.hasNoise && value in 0..2 && payload.size >= 2) {
                 anc = value
                 scene = payload[1].u8()
+                payload.getOrNull(2)?.u8()?.let { transparencyType = it.takeIf { type -> type in 1..254 } }
                 val label = NOISE[value]
                 Command.ANC_MODE.labels.entries.firstOrNull { it.value == label }?.let {
                     publish(Command.ANC_MODE, Value.Number(it.key))
                 }
             }
-            0x3b, 0x3e -> peers?.read(opcode, payload, flags[0x96] == 1, outbox)
+            0x3b, 0x3c, 0x3e -> peers?.read(opcode, payload, flags[0x96] == 1, outbox)
             0x40 -> lamp?.read(payload)
+            in BaseusSoundFit.REPLIES -> soundFit?.receive(opcode, payload)
+            0x7a -> if (supportsBalance && payload.size == 1 && value - 100 in BALANCE_RANGE) balance = value - 100
             0x42 -> if ("Spatial audio" in product.controls && value in 0..3) spatial = value
             0x8b -> if (value in 0..1 && payload.size == 1) {
                 val wasV2 = v2
@@ -213,6 +225,8 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
 
     private fun replySize(bytes: ByteArray, offset: Int, code: Int): Int? {
         if (peers != null && code in PEER_REPLIES) return BaseusPeers.replySize(bytes, offset, code)
+        if (code in BaseusSoundFit.REPLIES && soundFit != null) return 1
+        if (code == 0x7a && supportsBalance) return 1
         if (code == 0x91 && hasDynamicSound) {
             if (offset + 1 >= bytes.size) return 2
             return if (bytes[offset + 1].u8() == 0xaa) 1 else 2
@@ -272,18 +286,23 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
 
     override val groups: List<SettingGroup> get() = buildList {
         val noise = switches.filter { it.tab == SettingTab.HOME }.mapNotNull(::toggle).toMutableList<Setting>()
-        if (anc == 1 && scenes.isNotEmpty()) {
+        val profile = ancProfile
+        if (anc == 1 && profile != null) {
+            val scenes = profile.scenes
+            val strengths = profile.strengths
             val current = scene
-            val custom = current != null && current in ancStrengths
+            val custom = current != null && current in strengths
             val selected = if (custom) "custom" else scenes.entries.firstOrNull { it.value == current }?.key
-            val choices = scenes.keys.toList() + if (ancStrengths.isEmpty()) emptyList() else listOf("custom")
-            noise.add(Setting.Choice("baseus_anc_scene", selected, choices))
-            if (custom) noise.add(Setting.Level("anc_level", requireNotNull(current), ancStrengths.first, ancStrengths.last))
+            val choices = scenes.keys.toList() + if (strengths.isEmpty()) emptyList() else listOf("custom")
+            if (choices.size > 1 || !custom) noise.add(Setting.Choice("baseus_anc_scene", selected, choices))
+            if (custom) noise.add(Setting.Level("anc_level", requireNotNull(current), strengths.first, strengths.last))
         }
         if (noise.isNotEmpty()) add(SettingGroup("noise", SettingTab.HOME, noise))
         val sound = switches.filter { it.tab == SettingTab.SOUND }.mapNotNull(::toggle).toMutableList<Setting>()
         spatial?.let { sound.add(Setting.Choice("baseus_spatial_mode", SPATIAL[it], SPATIAL.keys.filter { it != 3 || it == spatial }.map(SPATIAL::getValue))) }
         hearingLimit?.let { sound.add(Setting.Choice("baseus_volume_limit", it.toString(), LIMITS.map(Int::toString))) }
+        balance?.let { sound.add(Setting.Level("balance", it, BALANCE_RANGE.first, BALANCE_RANGE.last)) }
+        soundFit?.row?.let(sound::add)
         dynamicMode?.let { mode ->
             sound.add(Setting.Choice("baseus_dynamic_sound", DYNAMIC_MODES[mode], DYNAMIC_MODES))
             if (mode == 1) dynamicLevel?.let { sound.add(Setting.Choice("baseus_dynamic_bass", it.takeIf { value -> value > 0 }?.toString(), listOf("1", "2", "3"))) }
@@ -329,9 +348,11 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
         if (command != Command.ANC_MODE || anc == null) return null
         val mode = NOISE.indexOf(command.labels[value])
         if (mode < 0) return null
-        val selected = if (mode == 1) {
-            if (anc == 1) scene ?: 0xff else if (product.name in LEGACY_SCENES) 0x65 else 0xff
-        } else 0xff
+        val selected = when (mode) {
+            1 -> if (anc == 1) scene ?: 0xff else ancProfile?.defaultScene ?: 0xff
+            2 -> transparencyType ?: 0xff
+            else -> 0xff
+        }
         return listOf(ba(0x34, mode, selected), ba(0x33))
     }
 
@@ -339,6 +360,10 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
         childChange(change)?.let { return it }
         lamp?.change(change)?.let { return it }
         peers?.change(change, flags[0x96] == 1)?.let { return it }
+        soundFit?.change(change)?.let { return it }
+        if (change is SettingChange.Level && change.key == "balance" && balance != null && change.value in BALANCE_RANGE) {
+            return listOf(ba(0x7b, change.value + 100), ba(0x7a))
+        }
         dynamicChange(change)?.let { return it }
         if (change is SettingChange.Level && change.key == "anc_level" && anc == 1 &&
             scene in ancStrengths && change.value in ancStrengths) return listOf(ba(0x34, 1, change.value), ba(0x33))
@@ -397,7 +422,11 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
         val setting = groups.flatMap { it.settings }.filterIsInstance<Setting.Choice>().firstOrNull { it.key == key } ?: return null
         if (value !in setting.options) return null
         return when (key) {
-            "baseus_anc_scene" -> listOf(ba(0x34, 1, if (value == "custom") ancStrengths.last else scenes.getValue(value)), ba(0x33))
+            "baseus_anc_scene" -> {
+                val profile = ancProfile ?: return null
+                val selected = if (value == "custom") profile.defaultStrength else profile.scenes[value] ?: return null
+                listOf(ba(0x34, 1, selected), ba(0x33))
+            }
             "baseus_spatial_mode" -> listOf(ba(0x43, SPATIAL.entries.first { it.value == value }.key), ba(0x42))
             "baseus_volume_limit" -> {
                 val limit = value.toInt()
@@ -422,6 +451,8 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
         if ((start() + poll()).any { it.contentEquals(message) }) return true
         if (message.size == 4 && anc == 1 && scene in ancStrengths &&
             message[1].u8() == 0x34 && message[2].u8() == 1 && message[3].u8() in ancStrengths) return true
+        if (message.size == 3 && message[1].u8() == 0x7b && balance != null && message[2].u8() - 100 in BALANCE_RANGE) return true
+        if (soundFit?.allowed(message) == true) return true
         if (lamp?.allowed(message) == true || peers?.allowed(message, flags[0x96] == 1) == true) return true
         if (message[1].u8() == 0x8c && message.size == 4 && v2 &&
             product.gestures.any { it.button == message[2].u8() && (message[3].u8() == 0xff || it.slot == message[3].u8()) }) return true
@@ -451,15 +482,6 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
         val SPATIAL = mapOf(0 to "normal", 1 to "music", 2 to "cinema", 3 to "gaming")
         val DYNAMIC_MODES = listOf("off", "bass", "dynamic")
         val LIMITS = listOf(0, 75, 80, 85, 90, 95, 100)
-        val LEGACY_SCENES = setOf("Bowie 35 Max", "Bowie 30 Max", "Bowie H1s Pro")
-        val SCENES = LEGACY_SCENES.associateWith { mapOf("commute" to 0x65, "indoor" to 0x66, "outdoor" to 0x67) } + mapOf(
-            "Baseus Bowie MC2 NC" to mapOf("adaptive" to 0x68, "travel" to 0x6c),
-            "Baseus Inspire XP1" to mapOf("adaptive" to 0x68, "indoor" to 0x66, "outdoor" to 0x67, "commute" to 0x65),
-            "Bowie H2" to mapOf("mild" to 0x69, "deep" to 0x6a),
-            "Baseus Storm 1" to mapOf("adaptive" to 0x68, "mild" to 0x69, "deep" to 0x6a),
-            "Baseus Storm 3" to mapOf("adaptive" to 0x68, "normal" to 0x6b),
-        )
-        val CUSTOM_ANC = setOf("Baseus Bowie MC2 NC", "Baseus Inspire XP1")
         val ACTIONS = mapOf(0 to "none", 1 to "play_pause", 2 to "previous_track", 3 to "next_track", 4 to "assistant",
             5 to "low_latency", 6 to "noise_control", 7 to "spatial_audio", 8 to "gaming", 9 to "rapid_mode",
             10 to "lighting", 11 to "volume_up", 12 to "volume_down", 13 to "bass_boost", 14 to "sleep_mode", 18 to "take_picture")
@@ -476,8 +498,9 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
             Switch("LDAC", 0x74, 0x75, "ef_ldac", SettingTab.DEVICE),
             Switch("Sleep helper", 0x78, 0x79, "baseus_sleep_mode", SettingTab.DEVICE),
         )
-        val PEER_REPLIES = setOf(0x3b, 0x3d, 0x3e)
-        val WRITE_IDS = setOf(0x22, 0x24, 0x26, 0x31, 0x34, 0x39, 0x41, 0x43, 0x52, 0x54, 0x56, 0x58, 0x6d, 0x75, 0x79, 0x8d, 0x8f, 0x92, 0x94, 0x97)
+        val BALANCE_RANGE = -10..10
+        val PEER_REPLIES = setOf(0x3b, 0x3c, 0x3d, 0x3e)
+        val WRITE_IDS = setOf(0x3c, 0x22, 0x24, 0x26, 0x31, 0x34, 0x39, 0x41, 0x43, BaseusSoundFit.WRITE, 0x52, 0x54, 0x56, 0x58, 0x6d, 0x75, 0x79, 0x7b, 0x8d, 0x8f, 0x92, 0x94, 0x97)
         val REPLY_SIZES = mapOf(0x02 to 4, 0x19 to 5, 0x21 to 3, 0x27 to 1, 0x30 to 1, 0x33 to 2,
             0x42 to 1, 0x8c to 3, 0x78 to 2, 0x8b to 1, 0x90 to 1, 0x93 to 2) +
             SWITCHES.associate { it.read to if (it.read == 0x78) 2 else 1 } +

@@ -2,7 +2,8 @@
 
 These paths come from Baseus Android 2.18.0. The [model catalogue](MODELS.md) identifies the
 route and panel for each model. The [MH1 protocol](PROTOCOL.md) includes the available
-hardware captures. The family examples below are computed from app code.
+hardware captures. The [command reference](COMMANDS.md) maps settings to the inner commands.
+The family examples below are computed from app code.
 
 ## Direct RFCOMM
 
@@ -108,12 +109,12 @@ query is `55 aa 00 08 01 01 94 55`.
 | `03` | Write | Enable or disable an alarm with u32 BE ID and a flag. |
 | `04` | Write | Delete an alarm by u32 BE ID. |
 | `05` | Write | Ringtone preview with ringtone ID, play flag and volume. |
-| `06` | Query | Device status on the alarm screen. |
+| `06` | Query | Battery percentage, first payload byte on behavior `01`. |
 | `07` | Query / write | Auto power-off by one-byte minutes value. |
 | `10` | Write | Sync u32 BE local timestamp. App computes Unix seconds plus timezone offset. |
 | `11` | Write | App sends `01` on its wake-up path. |
 | `12` | Query / write | EQ profile ID, one byte. |
-| `13` | Query / write | Sleep-mode value, one byte. |
+| `13` | Query / write | Sleep audio volume mode, one byte. The app displays the selector after a nonempty behavior `01` reply. |
 
 The SK1 music screen streams a URL with Android Media3 via `SleepMusicPlaybackManager`.
 The alarm preview writes a ringtone ID into the device protocol. The sleep music and alarm

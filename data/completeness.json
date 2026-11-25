@@ -6,7 +6,7 @@
       "brand": "baseus",
       "models": ["Baseus models beyond Bowie MH1"],
       "status": "open",
-      "what": "The APK catalogue maps 141 local audio entries to their transports, panel rows and bundled gesture data. Trace firmware-dependent controls and model-specific reply formats, resolve the five GATT models still missing exact UUID records, then implement and validate support beyond Bowie MH1.",
+      "what": "The catalogue maps 141 APK audio entries and now has shared settings commands, legacy startup behavior and public EQ profiles. Verify per-model replies, firmware-specific controls and five GATT UUID sets, then implement and validate support beyond Bowie MH1.",
       "reported": "Baseus Android 2.18.0 model audit"
     },
     {

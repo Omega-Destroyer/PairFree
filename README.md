@@ -115,8 +115,8 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Sennheiser](docs/devices/sennheiser.md) | 28 | Momentum 5 Wireless |
 | [Jabra](docs/devices/jabra.md) | 34 | Jabra Elite Active 75t |
 | [Skullcandy](docs/devices/skullcandy.md) | 56 | — |
-| [Baseus](docs/devices/baseus.md) | 1 | — |
-| **Total: 18 brands** | **847** | **22 tried** |
+| [Baseus](docs/devices/baseus.md) | 140 | — |
+| **Total: 18 brands** | **986** | **22 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model
@@ -171,7 +171,7 @@ Each brand also has a page on the [web site](https://omega-destroyer.github.io/P
 - [Open-source Sennheiser Smart Control alternative](https://omega-destroyer.github.io/PairFree/open-source-sennheiser-app/)
 - [Open-source Jabra Sound+ alternative](https://omega-destroyer.github.io/PairFree/open-source-jabra-app/)
 - [Open-source Skullcandy app alternative](https://omega-destroyer.github.io/PairFree/open-source-skullcandy-app/)
-- [Open-source Baseus Bowie MH1 app alternative](https://omega-destroyer.github.io/PairFree/open-source-baseus-app/)
+- [Open-source Baseus app alternative](https://omega-destroyer.github.io/PairFree/open-source-baseus-app/)
 - [Open-source HeyMelody alternative for OnePlus and OPPO earbuds](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
 <!-- site-links:end -->
 

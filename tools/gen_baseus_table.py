@@ -20,7 +20,14 @@ def summary():
 def table():
     rows = []
     for product in products():
-        status = "Tried on hardware" if product["hardware_test"] else "Tested virtually" if product.get("virtual_test") else "Protocol tests"
+        if product["hardware_test"]:
+            status = "Tried on hardware"
+        elif product.get("virtual_test"):
+            status = "Tested virtually"
+        elif product.get("verification") == "service_discovery":
+            status = "Service discovery required"
+        else:
+            status = "App-derived"
         rows.append(f"| {product['name']} | {product['transport']} | {product['controls']} | {status} |")
     return "\n".join([START, "| Model | Transport | Controls | Verification |", "|---|---|---|---|", *rows, END])
 

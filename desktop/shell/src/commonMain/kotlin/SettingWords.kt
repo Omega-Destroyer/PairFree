@@ -109,7 +109,7 @@ class SettingWords(private val strings: DesktopStrings) {
         return t("setting_ef_cycle_row", t(side), t(mode))
     }
 
-    fun settingTitle(key: String): String = if (key.startsWith("jb_")) t(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: "unknown") else if (key.startsWith("jbl_av_band_")) t("setting_jbl_av_band", key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
+    fun settingTitle(key: String): String = if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key.startsWith("jb_")) t(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: "unknown") else if (key.startsWith("jbl_av_band_")) t("setting_jbl_av_band", key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
         "sk_transparency_level" -> t("setting_sk_transparency_level")
         "sk_anc_level" -> t("setting_sk_anc_level")
         "sk_gaming_mode" -> t("setting_sk_gaming_mode")
@@ -490,6 +490,15 @@ class SettingWords(private val strings: DesktopStrings) {
         "baseus_triple_press" -> t("setting_baseus_triple_press")
         "baseus_hold" -> t("setting_baseus_hold")
         "baseus_sleep_mode" -> t("setting_sleep_mode")
+        "baseus_desktop_mode" -> t("setting_baseus_desktop_mode")
+        "baseus_low_frequency" -> t("setting_baseus_low_frequency")
+        "baseus_enhanced_battery" -> t("setting_baseus_enhanced_battery")
+        "baseus_alarm_count" -> t("setting_baseus_alarm_count")
+        "baseus_auto_power_off_minutes" -> t("setting_baseus_auto_power_off_minutes")
+        "baseus_eq_preset" -> t("setting_eq_preset")
+        "baseus_sleep_volume" -> t("setting_baseus_sleep_volume")
+        "baseus_volume_limit" -> t("setting_hearing_protection")
+        "baseus_spatial_mode" -> t("setting_spatial_audio")
         "sp_volume_balance" -> t("setting_balance")
         "sp_hearing_protection" -> t("setting_hearing_protection")
         "sp_anc_env_adaptive" -> t("setting_anc_env_adaptive")
@@ -917,8 +926,53 @@ class SettingWords(private val strings: DesktopStrings) {
         return gesture in if (side == "case" || side == "dial") DIAL_GESTURES else TOUCH_GESTURES
     }
 
+    private fun baseusGestureTitle(key: String): String {
+        val suffix = key.removePrefix("baseus_gesture_")
+        val press = t(when (suffix.substringAfter('_')) {
+            "0" -> "setting_baseus_double_press"
+            "1" -> "setting_baseus_triple_press"
+            "2" -> "setting_baseus_hold"
+            else -> "gesture_tap"
+        })
+        val button = when (suffix.substringBefore('_')) {
+            "0" -> "left"
+            "1" -> "right"
+            "3" -> "setting_baseus_power_button"
+            "4" -> "setting_baseus_volume_button"
+            "5" -> "setting_ef_button_nc"
+            else -> null
+        }
+        return if (button == null) press else t("setting_ef_button", t(button), press)
+    }
+
     /** The screens' words for a brand row's [option]. */
     fun optionLabel(key: String, option: String): String = when {
+        key.startsWith("baseus_gesture_") -> t(when (option) {
+            "none" -> "action_none"
+            "play_pause" -> "action_play_pause"
+            "previous_track" -> "action_previous"
+            "next_track" -> "action_next"
+            "assistant" -> "action_voice_assistant"
+            "low_latency" -> "setting_sh_low_latency"
+            "noise_control" -> "action_anc_cycle"
+            "spatial_audio" -> "action_spatial_audio"
+            "gaming" -> "action_game_mode"
+            "rapid_mode" -> "setting_baseus_rapid_mode"
+            "lighting" -> "setting_baseus_lighting"
+            "volume_up" -> "action_volume_up"
+            "volume_down" -> "action_volume_down"
+            "bass_boost" -> "action_bass_boost"
+            "sleep_mode" -> "setting_sleep_mode"
+            else -> "unknown"
+        })
+        key == "baseus_volume_limit" -> if (option == "0") t("action_off") else t("jb_fixed_db", option.toInt())
+        key == "baseus_spatial_mode" -> t(when (option) {
+            "music" -> "setting_sound_mode_music"
+            "cinema" -> "setting_upmix_option_cinema"
+            "gaming" -> "action_game_mode"
+            else -> "action_off"
+        })
+        key == "baseus_sleep_volume" -> t(if (option == "enhanced") "setting_baseus_volume_enhanced" else "op_level_standard")
         key == "baseus_anc_scene" -> t(when (option) {
             "adaptive" -> "scene_adaptive"
             "indoor" -> "setting_baseus_scene_indoor"

@@ -6,7 +6,7 @@
       "brand": "baseus",
       "models": ["Baseus models beyond Bowie MH1"],
       "status": "open",
-      "what": "The catalogue maps 141 APK audio entries and now has shared settings commands, legacy startup behavior and public EQ profiles. Verify per-model replies, firmware-specific controls and five GATT UUID sets, then implement and validate support beyond Bowie MH1.",
+      "what": "The shared driver routes 140 production model names. Validate the models on hardware, confirm the six discovery-dependent GATT layouts and add the remaining firmware-specific controls listed in docs/baseus/IMPLEMENTATION.md.",
       "reported": "Baseus Android 2.18.0 model audit"
     },
     {

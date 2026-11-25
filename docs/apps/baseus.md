@@ -1,11 +1,11 @@
 ---
 layout: page
-title: "Open-source Baseus Bowie MH1 app alternative"
-description: "PairFree is a free, open-source app for adjusting the Baseus Bowie MH1 over Bluetooth on Android and Windows, without an account."
+title: "Open-source Baseus app alternative"
+description: "PairFree is a free, open-source app for adjusting supported Baseus audio devices over Bluetooth on Android and Windows, without an account."
 permalink: /open-source-baseus-app/
 ---
 
-PairFree is a free, open-source app for adjusting the Baseus Bowie MH1 over Bluetooth on Android and Windows, without an account.
+PairFree is a free, open-source app for adjusting supported Baseus audio devices over Bluetooth on Android and Windows, without an account.
 
 PairFree does not need the Baseus app to run, but only one app can hold the control connection to the earbuds at a time, so close the Baseus app first.
 
@@ -25,9 +25,9 @@ Almost none of these brands makes a Windows app, so on a PC their earbuds are pl
 
 ## Baseus models
 
-PairFree knows 1 Baseus models. No model of this brand has been tried on real earbuds with PairFree yet; support comes from the brand's own app and reports.
+PairFree knows 140 Baseus models. No model of this brand has been tried on real earbuds with PairFree yet; support comes from the brand's own app and reports.
 
-The initial Bowie MH1 integration is based on the Baseus 2.18.0 app and vendor-app Bluetooth captures. Physical PairFree tests are pending.
+Baseus coverage comes from the Android 2.18.0 app and public configuration. Bowie MH1 and Bowie MC2 NC have virtual test results. The supported-device table records which models still need service discovery or physical tests.
 
 If your model is not marked as tried, a device report from you adds it: see [how to help](https://github.com/Omega-Destroyer/PairFree#help-add-your-model).
 
@@ -36,7 +36,146 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <div style="overflow-x:auto">
 | Model | Transport | Controls | Verification |
 |---|---|---|---|
+| AeQur 30 Air | BA/AA over GATT | Battery and firmware, custom EQ, presets | App-derived |
+| AeQur DS10 | BA/AA over GATT | Battery and firmware, custom EQ, presets | App-derived |
+| AeQur G10 | BA/AA over GATT | Battery and firmware, spatial modes, custom EQ, presets, button assignments | App-derived |
+| AeQur GH02 | BA/AA over GATT | Battery and firmware, spatial modes, custom EQ, presets | App-derived |
+| AeQur N10 | BA/AA over GATT | Battery and firmware, desktop mode, spatial modes, custom EQ, presets | App-derived |
+| AeQur VO20 | BA/AA over GATT | Battery and firmware, custom EQ, presets | App-derived |
+| AirGo 1 Ring | BA/AA over GATT | Battery and firmware, spatial modes, custom EQ, presets, button assignments | App-derived |
+| AirGo AG20 | BA/AA over GATT | Battery and firmware, custom EQ, presets, button assignments | App-derived |
+| AirGo AS01 | BA/AA over GATT | Battery and firmware, custom EQ, presets, button assignments | App-derived |
+| AirNora 2 | BA/AA over GATT | Battery and firmware, noise modes, wear detection, spatial modes, custom EQ, presets, button assignments | App-derived |
+| AirNora 3 | BA/AA over GATT | Battery and firmware, spatial modes, custom EQ, presets, button assignments | App-derived |
+| Baseus AirNora | BA/AA over GATT | Battery and firmware | App-derived |
+| Baseus AS01 | BA/AA over RFCOMM | Battery and firmware, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus AS01 Air | 78 9C over RFCOMM | Battery and firmware, spatial modes, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus Bass 1+ | BA/AA over RFCOMM | Battery and firmware, custom EQ, presets, button assignments | App-derived |
+| Baseus Bass BC1 | BA/AA over RFCOMM | Battery and firmware, multipoint switch, custom EQ, presets, button assignments | App-derived |
+| Baseus Bass BC1 Lite | 78 9C over RFCOMM | Battery and firmware, spatial modes, multipoint switch, custom EQ, presets, button assignments | App-derived |
+| Baseus Bass BC1 星光版 | 78 9C over RFCOMM | Battery and firmware, spatial modes, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus Bass BC2 | 78 9C over RFCOMM | Battery and firmware, spatial modes, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus Bass BC2s | 78 9C over RFCOMM | Battery and firmware, spatial modes, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus Bass BD1 | BA/AA over RFCOMM | Battery and firmware, custom EQ, presets, button assignments | App-derived |
+| Baseus Bass BF1 | BA/AA over RFCOMM | Battery and firmware, spatial modes, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus Bass BF1 Lite | 78 9C over RFCOMM | Battery and firmware, spatial modes, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus Bass BH1 | BA/AA over RFCOMM | Battery and firmware, spatial modes, sleep switch, volume limit, multipoint switch, custom EQ, presets, button assignments | App-derived |
+| Baseus Bass BH1 Air | BA/AA over RFCOMM | Battery and firmware, spatial modes, noise modes, low latency, multipoint switch, custom EQ, presets, button assignments | App-derived |
+| Baseus Bass BH1 Lite | BA/AA over RFCOMM | Battery and firmware, spatial modes, sleep switch, volume limit, multipoint switch, custom EQ, presets, button assignments | App-derived |
+| Baseus Bass BH1 NC | BA/AA over RFCOMM | Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint switch, custom EQ, presets, button assignments | App-derived |
+| Baseus Bass BP1 NC | 78 9C over RFCOMM | Battery and firmware, spatial modes, noise modes, low latency, sleep switch, custom EQ, button assignments | App-derived |
+| Baseus Bass BP1 Pro | BA/AA over RFCOMM | Battery and firmware, spatial modes, noise modes, low latency, multipoint switch, custom EQ, presets, button assignments | App-derived |
+| Baseus Bass BP1 Ultra | 78 9C over RFCOMM | Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus Bass BS1 | BA/AA over RFCOMM | Battery and firmware, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus Bass BS1 Lite | BA/AA over RFCOMM | Battery and firmware, custom EQ, button assignments | App-derived |
+| Baseus Bass BS1 NC | BA/AA over RFCOMM | Battery and firmware, spatial modes, noise modes, low latency, multipoint switch, custom EQ, presets, button assignments | App-derived |
+| Baseus Bass BS2 Lite | BA/AA over RFCOMM | Battery and firmware, multipoint switch, custom EQ, presets, button assignments | App-derived |
+| Baseus Bass BS2 NC | 78 9C over RFCOMM | Battery and firmware, spatial modes, noise modes, low latency, sleep switch, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus Bass E19s | BA/AA over RFCOMM | Battery and firmware, multipoint switch, custom EQ, presets, button assignments | App-derived |
+| Baseus Bass EH10 NC | BA/AA over RFCOMM | Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint switch, custom EQ, presets, button assignments | App-derived |
+| Baseus Bass EP10 NC | 78 9C over RFCOMM | Battery and firmware, spatial modes, noise modes, low latency, sleep switch, custom EQ, button assignments | App-derived |
+| Baseus Bass EP10 Pro | BA/AA over RFCOMM | Battery and firmware, spatial modes, noise modes, low latency, multipoint switch, custom EQ, presets, button assignments | App-derived |
+| Baseus Bass EP10 Ultra | 78 9C over RFCOMM | Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus Bass GH03 | 78 9C over RFCOMM | Battery and firmware, spatial modes, low latency, bass boost, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus Bass TWS 1 | BA/AA over RFCOMM | Battery and firmware, multipoint switch, custom EQ, presets, button assignments | App-derived |
+| Baseus Bass W04 | 78 9C over RFCOMM | Battery and firmware, spatial modes, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus Bass WM01s | 78 9C over RFCOMM | Battery and firmware, spatial modes, low latency, sleep switch, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus Bass WM02s | 78 9C over RFCOMM | Battery and firmware, spatial modes, low latency, sleep switch, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus BH1 NC Lite | 78 9C over RFCOMM | Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus Bowie E3 2025 | BA/AA over RFCOMM | Battery and firmware, custom EQ, presets, button assignments | App-derived |
+| Baseus Bowie M3s | BA/AA over RFCOMM | Battery and firmware, spatial modes, noise modes, low latency, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus Bowie M4s | 78 9C over RFCOMM | Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus Bowie MA10s | BA/AA over RFCOMM | Battery and firmware, noise modes, low latency, spatial modes, custom EQ, presets, button assignments | App-derived |
+| Baseus Bowie MC1 | BA/AA over RFCOMM | Battery and firmware, custom EQ, presets, button assignments | App-derived |
+| Baseus Bowie MC1 Pro | BA/AA over RFCOMM | Battery and firmware, multipoint switch, custom EQ, presets, button assignments | App-derived |
+| Baseus Bowie MC2 | 78 9C over RFCOMM | Battery and firmware, spatial modes, low latency, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus Bowie MC2 Air | BA/AA over RFCOMM | Battery and firmware, spatial modes, low latency, multipoint switch, custom EQ, presets, button assignments | App-derived |
+| Baseus Bowie MC2 NC | 78 9C over RFCOMM | Battery and firmware, spatial modes, noise modes, low latency, multipoint switch, custom EQ, button assignments | Tested virtually |
+| Baseus Bowie MC2 S | BA/AA over RFCOMM | Battery and firmware, spatial modes, low latency, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus Bowie MC2 S 先锋版 | BA/AA over RFCOMM | Battery and firmware, spatial modes, low latency, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus Bowie MF1 | BA/AA over RFCOMM | Battery and firmware, spatial modes, custom EQ, presets, button assignments | App-derived |
 | Baseus Bowie MH1 | BA/AA over RFCOMM | Battery, firmware, noise control and scenes, wind reduction, seven presets, eight-band EQ, spatial audio, bass boost, button assignments, low latency, LDAC, multipoint, volume limit, sleep mode | Tested virtually |
+| Baseus Bowie MP1 | 78 9C over RFCOMM | Battery and firmware, spatial modes, noise modes, low latency, multipoint switch, custom EQ, presets, button assignments | App-derived |
+| Baseus Bowie MS1 | 78 9C over RFCOMM | Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus BowieE2 | BA/AA over GATT | Battery and firmware, button assignments | App-derived |
+| Baseus BowieE3 | BA/AA over GATT | Battery and firmware, button assignments | App-derived |
+| Baseus BowieE8 | BA/AA over GATT | Battery and firmware, wear detection, button assignments | App-derived |
+| Baseus E9 | BA/AA over GATT | Battery and firmware, wear detection, custom EQ, presets, button assignments | App-derived |
+| Baseus EH10 NC Lite | 78 9C over RFCOMM | Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus Eli 15i Fit | BA/AA over RFCOMM | Battery and firmware, spatial modes, custom EQ, presets, button assignments | App-derived |
+| Baseus Eli Sport 1 | BA/AA over GATT | Battery and firmware, custom EQ, button assignments | Service discovery required |
+| Baseus Eli Sport2 | BA/AA over RFCOMM | Battery and firmware, spatial modes, multipoint switch, custom EQ, presets, button assignments | App-derived |
+| Baseus EX | BA/AA over GATT | Battery and firmware, wear detection, custom EQ, presets, button assignments | Service discovery required |
+| Baseus Inspire XC1 | 78 9C over RFCOMM | Battery and firmware, spatial modes, low latency, LDAC, enhanced battery life, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus Inspire XH1 | 78 9C over RFCOMM | Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus Inspire XP1 | 78 9C over RFCOMM | Battery and firmware, spatial modes, noise modes, low latency, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus NoraClip Air | BA/AA over RFCOMM | Battery and firmware, spatial modes, low latency, multipoint switch, custom EQ, button assignments | App-derived |
+| Baseus P1 | BA/AA over GATT | Battery and firmware, custom EQ, presets | App-derived |
+| Baseus P1 Lite | BA/AA over GATT | Battery and firmware, custom EQ, presets | App-derived |
+| Baseus P1x | BA/AA over GATT | Battery and firmware, custom EQ, presets | App-derived |
+| Baseus Sleep SK1 | 55 AA over RFCOMM | Battery, alarm count, sleep volume mode, auto power-off readout, active EQ ID | App-derived |
+| Baseus Storm 1 | BA/AA over GATT | Battery and firmware, noise modes, wear detection, presets, button assignments | App-derived |
+| Baseus Storm 3 | BA/AA over GATT | Battery and firmware, noise modes, wear detection, custom EQ, presets, button assignments | App-derived |
+| Baseus W04 Pro | BA/AA over GATT | Battery and firmware, button assignments | App-derived |
+| Baseus W04+Pro | BA/AA over GATT | Battery and firmware, wear detection, button assignments | App-derived |
+| Baseus W05Lite | BA/AA over GATT | Battery and firmware, button assignments | App-derived |
+| Baseus WM02 | BA/AA over GATT | Battery and firmware, button assignments | App-derived |
+| Baseus WM02+ | BA/AA over GATT | Battery and firmware, button assignments | App-derived |
+| BaseusEncokW04 | BA/AA over GATT | Battery and firmware, button assignments | App-derived |
+| BaseusEncokW11 | BA/AA over GATT | Battery and firmware, button assignments | App-derived |
+| BaseusEncokW12 | BA/AA over GATT | Battery and firmware, button assignments | App-derived |
+| Bass E12x | BA/AA over GATT | Battery and firmware, custom EQ, button assignments | App-derived |
+| Bowie  H1S | BA/AA over GATT | Battery and firmware, noise modes, low latency, spatial modes, custom EQ, presets, button assignments | App-derived |
+| Bowie 10 Max | BA/AA over GATT | Battery and firmware, noise modes, low latency, spatial modes, custom EQ, presets, button assignments | App-derived |
+| Bowie 30 | BA/AA over GATT | Battery and firmware, noise modes, custom EQ, presets, button assignments | App-derived |
+| Bowie 30 Max | BA/AA over GATT | Battery and firmware, noise modes, spatial modes, presets | App-derived |
+| Bowie 35 | BA/AA over GATT | Battery and firmware, noise modes, custom EQ, presets, button assignments | App-derived |
+| Bowie 35 Max | BA/AA over GATT | Battery and firmware, noise modes, spatial modes, custom EQ | Service discovery required |
+| Bowie D05 | BA/AA over GATT | Battery and firmware, spatial modes, custom EQ, presets, button assignments | App-derived |
+| Bowie E10 | BA/AA over GATT | Battery and firmware, custom EQ, presets, button assignments | App-derived |
+| Bowie E12 | BA/AA over GATT | Battery and firmware, custom EQ, presets, button assignments | App-derived |
+| Bowie E13 | BA/AA over GATT | Battery and firmware, custom EQ, presets, button assignments | App-derived |
+| Bowie E5 | BA/AA over GATT | Battery and firmware, custom EQ, presets, button assignments | App-derived |
+| Bowie E5x | BA/AA over GATT | Battery and firmware, custom EQ, presets, button assignments | App-derived |
+| Bowie EZ10 | BA/AA over GATT | Battery and firmware, custom EQ, presets, button assignments | App-derived |
+| Bowie H1 | BA/AA over GATT | Battery and firmware, noise modes, custom EQ, presets, button assignments | App-derived |
+| Bowie H1 Pro | BA/AA over GATT | Battery and firmware, noise modes, spatial modes, custom EQ, presets | App-derived |
+| Bowie H1i | BA/AA over GATT | Battery and firmware, spatial modes, custom EQ, presets, button assignments | App-derived |
+| Bowie H1s | BA/AA over GATT | Battery and firmware, spatial modes, noise modes, low latency, custom EQ, presets, button assignments | App-derived |
+| Bowie H1s Pro | BA/AA over GATT | Battery and firmware, noise modes, spatial modes | App-derived |
+| Bowie H2 | BA/AA over GATT | Battery and firmware, noise modes, wear detection, button assignments | App-derived |
+| Bowie M1 | BA/AA over GATT | Battery and firmware, noise modes, wear detection, custom EQ, presets, button assignments | App-derived |
+| Bowie M2 | BA/AA over GATT | Battery and firmware, noise modes, wear detection, custom EQ, presets, button assignments | App-derived |
+| Bowie M2+ | BA/AA over GATT | Battery and firmware, noise modes, wear detection, custom EQ, presets, button assignments | App-derived |
+| Bowie M2s | BA/AA over GATT | Battery and firmware, noise modes, wear detection, spatial modes, custom EQ, presets, button assignments | App-derived |
+| Bowie M2s Pro | BA/AA over GATT | Battery and firmware, spatial modes, noise modes, wear detection, custom EQ, presets, button assignments | App-derived |
+| Bowie M3 | BA/AA over GATT | Battery and firmware, noise modes, wear detection, spatial modes, custom EQ, presets, button assignments | App-derived |
+| Bowie MA10 | BA/AA over GATT | Battery and firmware, noise modes, custom EQ, presets, button assignments | App-derived |
+| Bowie MA10 Pro | BA/AA over GATT | Battery and firmware, noise modes, low latency, spatial modes, custom EQ, presets, button assignments | App-derived |
+| Bowie MA20 | BA/AA over GATT | Battery and firmware, noise modes, custom EQ, presets, button assignments | App-derived |
+| Bowie MA20 Pro | BA/AA over GATT | Battery and firmware, noise modes, low latency, spatial modes, custom EQ, presets, button assignments | App-derived |
+| Bowie MZ10 | BA/AA over GATT | Battery and firmware, noise modes, wear detection, custom EQ, presets, button assignments | App-derived |
+| Bowie P1 | BA/AA over GATT | Battery and firmware, button assignments | Service discovery required |
+| Bowie U2 | BA/AA over GATT | Battery and firmware, custom EQ, presets, button assignments | App-derived |
+| Bowie U2 Pro | BA/AA over GATT | Battery and firmware, noise modes, custom EQ, presets, button assignments | App-derived |
+| Bowie W04 | BA/AA over GATT | Battery and firmware, spatial modes, custom EQ, presets, button assignments | App-derived |
+| Bowie W04 Plus | BA/AA over GATT | Battery and firmware, noise modes, wear detection, spatial modes, custom EQ, presets, button assignments | App-derived |
+| Bowie W04 Pro | BA/AA over GATT | Battery and firmware, spatial modes, custom EQ, presets, button assignments | App-derived |
+| Bowie W04+ | BA/AA over GATT | Battery and firmware, wear detection, button assignments | App-derived |
+| Bowie WM01 | BA/AA over GATT | Battery and firmware, custom EQ, presets, button assignments | App-derived |
+| Bowie WM01Plus | BA/AA over GATT | Battery and firmware, custom EQ, presets, button assignments | App-derived |
+| Bowie WM03 | BA/AA over GATT | Battery and firmware, spatial modes, custom EQ, presets, button assignments | App-derived |
+| Bowie WM05 | BA/AA over GATT | Battery and firmware, noise modes, wear detection, custom EQ, presets, button assignments | App-derived |
+| Bowie WX5 | BA/AA over GATT | Battery and firmware, spatial modes, custom EQ, presets, button assignments | App-derived |
+| Bowie WX5 Pro | BA/AA over GATT | Battery and firmware, spatial modes, custom EQ, button assignments | Service discovery required |
+| C-Mic CM10 | BA/AA over GATT | Battery and firmware, wear detection, button assignments | App-derived |
+| Eli 10i Fit | BA/AA over GATT | Battery and firmware, custom EQ, button assignments | App-derived |
+| Eli 1i Fit | BA/AA over GATT | Battery and firmware, custom EQ, button assignments | App-derived |
+| Eli Fit | BA/AA over GATT | Battery and firmware, custom EQ, presets, button assignments | App-derived |
+| Eli Sport 1 | BA/AA over GATT | Battery and firmware, custom EQ, presets, button assignments | App-derived |
+| Encok WM01 | BA/AA over GATT | Battery and firmware | App-derived |
+| M2s Ultra | BA/AA over GATT | Battery and firmware, noise modes, wear detection, spatial modes, custom EQ, presets, button assignments | App-derived |
+| Storm 5 | BA/AA over GATT | Battery and firmware, spatial modes, custom EQ, button assignments | Service discovery required |
 </div>
 
 The same list is on [GitHub](https://github.com/Omega-Destroyer/PairFree/blob/main/docs/devices/baseus.md).

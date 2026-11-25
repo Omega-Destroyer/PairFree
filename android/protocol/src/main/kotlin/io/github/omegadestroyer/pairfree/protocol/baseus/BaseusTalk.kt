@@ -1,0 +1,338 @@
+package io.github.omegadestroyer.pairfree.protocol.baseus
+
+import io.github.omegadestroyer.pairfree.protocol.BandEq
+import io.github.omegadestroyer.pairfree.protocol.BandEqReport
+import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.EarbudState
+import io.github.omegadestroyer.pairfree.protocol.Fed
+import io.github.omegadestroyer.pairfree.protocol.Form
+import io.github.omegadestroyer.pairfree.protocol.Pacing
+import io.github.omegadestroyer.pairfree.protocol.SessionTalk
+import io.github.omegadestroyer.pairfree.protocol.Setting
+import io.github.omegadestroyer.pairfree.protocol.SettingChange
+import io.github.omegadestroyer.pairfree.protocol.SettingGroup
+import io.github.omegadestroyer.pairfree.protocol.SettingTab
+import io.github.omegadestroyer.pairfree.protocol.Value
+
+/** Baseus inner BA/AA commands, with the envelope selected from the APK model table. */
+public class BaseusTalk(private val product: BaseusProduct, private val maxWrite: Int = Int.MAX_VALUE) : SessionTalk<ByteArray>(), BandEq {
+    private val flags = mutableMapOf<Int, Int>()
+    private val assignments = mutableMapOf<Triple<Int, Int, Int>, Int>()
+    private val switches = SWITCHES.filter { it.control in product.controls }.distinctBy { it.key }
+    private val frames = BaseusFrameReader(0x78, 0x9c)
+    private val raw = BaseusRawReader(REPLY_SIZES::get)
+    private var anc: Int? = null
+    private var scene: Int? = null
+    private var spatial: Int? = null
+    private var eqId: Int? = null
+    private var eqChannel = 0
+    private var pendingCurve: List<Int>? = null
+    private var acknowledgedCurve: List<Int>? = null
+    private var hearingLimit: Int? = null
+    private var v2 = false
+
+    override var state: EarbudState = EarbudState()
+        private set
+
+    override val pacing: Pacing = Pacing(gapMs = 120)
+    public val eqAvailable: Boolean get() = eqReady && (eqBandsHz.isNotEmpty() || eqPresetNames.isNotEmpty())
+    private val eqReady: Boolean get() =
+        eqId != null && eqChannel == 0 && ("Spatial audio" !in product.controls || spatial == 0)
+
+    override val eq: Any? get() = if (eqAvailable) eqReport ?: true else null
+    override val eqBandsHz: List<Int> get() = if (product.eqMode != BaseusEqMode.FILTER_ROWS || maxWrite < 67) emptyList()
+        else if (product.alternateGrid) ALTERNATE_HZ else STANDARD_HZ
+    override val eqRangeDb: Int get() = 6
+    override val eqRestoresOnConnect: Boolean get() = false
+    override val eqReportsCustom: Boolean get() = false
+    override val eqConfirmed: Boolean get() = false
+    override val eqPresetNames: List<String> get() = presets().map { it.name }.distinct()
+    override val eqReport: BandEqReport? get() = when (val id = eqId) {
+        null -> null
+        101 -> BandEqReport(null, acknowledgedCurve)
+        else -> presets().firstOrNull { it.id == id }?.let { BandEqReport(it.name, null) }
+    }
+
+    override fun eqPresetFrames(name: String): List<ByteArray>? =
+        presets().singleOrNull { it.name == name }?.let { presetFrames(it) + listOf(ba(0x30)) }
+
+    override fun eqCustomFrames(gains: List<Int>): List<ByteArray>? {
+        if (!eqReady || gains.isEmpty() || gains.size != eqBandsHz.size || gains.any { it !in -6..6 }) return null
+        val qs = if (product.alternateGrid) ALTERNATE_Q else List(8) { 10 }
+        val message = ba(0x31, 101) + eqBandsHz.indices.flatMap { i ->
+            val hz = eqBandsHz[i]
+            listOf(hz, hz shr 8, 120 + gains[i] * 10, 0, qs[i], 0, 1, 0).map(Int::toByte)
+        }.toByteArray()
+        return listOf(message, ba(0x30))
+    }
+
+    override fun start(): List<ByteArray> = buildList {
+        if (product.gestures.any { it.button != null }) add(ba(0x01))
+        add(ba(0x02))
+        add(ba(0x19))
+        if (product.model.form == Form.EARBUDS) add(ba(0x27))
+        if (product.hasNoise) add(ba(0x33))
+        if ("Spatial audio" in product.controls) add(ba(0x42))
+        if (product.hasEq) {
+            add(ba(0x90))
+            add(ba(0x30))
+        }
+        switches.map { it.read }.forEach { add(ba(it)) }
+        if ("Hearing protection" in product.controls) add(ba(0x93))
+        product.gestures.filter { it.button == null && !v2 }.forEach { add(ba(0x21, it.slot)) }
+    }
+
+    override fun poll(): List<ByteArray> = listOf(ba(0x02)) + if (product.model.form == Form.EARBUDS) listOf(ba(0x27)) else emptyList()
+
+    override fun bytes(message: ByteArray): ByteArray {
+        if (message[1].u8() == 0x31) pendingCurve = customGains(message)
+        return if (product.transport == BaseusTransport.RFCOMM_789C) BaseusWire.wrapped(message) else message
+    }
+
+    private fun customGains(message: ByteArray): List<Int>? {
+        if (message.size != 67 || message[2].u8() != 101) return null
+        val gains = List(8) { i -> (message[5 + 8 * i].u8() - 120) / 10 }
+        return gains.takeIf { eqCustomFrames(it)?.first()?.contentEquals(message) == true }
+    }
+
+    override fun unanswered(sent: ByteArray): Boolean {
+        if (sent[1].u8() == 0x31) pendingCurve = null
+        return false
+    }
+
+    override fun replyMs(message: ByteArray): Long = if (message[1].u8() in WRITE_IDS) 800 else 0
+
+    override fun answers(sent: ByteArray, got: Any): Boolean = sent[1].u8() == got
+
+    override fun feed(bytes: ByteArray): Fed {
+        val before = state
+        val oldGroups = groups
+        val oldEq = eq
+        val messages = when (product.transport) {
+            BaseusTransport.GATT -> listOf(bytes)
+            BaseusTransport.RFCOMM_789C -> frames.feed(bytes).flatMap(BaseusWire::records)
+            BaseusTransport.RFCOMM_DIRECT -> raw.feed(bytes)
+        }
+        val answers = mutableListOf<Int>()
+        for (message in messages) {
+            if (message.size < 3 || message[0].u8() != 0xaa) continue
+            val opcode = message[1].u8()
+            if (opcode in WRITE_IDS) answers.add(opcode)
+            read(opcode, message.copyOfRange(2, message.size))
+        }
+        return Fed(state != before || groups != oldGroups || eqId != oldEq, answers)
+    }
+
+    private fun read(opcode: Int, payload: ByteArray) {
+        val value = payload[0].u8()
+        when (opcode) {
+            0x02 -> battery(payload)
+            0x19 -> if (payload.size >= 5) {
+                val version = if (value <= 1 || payload.be16(1) != 0) payload.be16(1) else payload.be16(3)
+                if (version != 0) publish(Command.FIRMWARE_VERSION, Value.Text("${version shr 12}.${(version shr 8) and 15}.${version and 255}"))
+            }
+            0x21 -> if (!v2 && payload.size == 3) {
+                val button = product.gestures.firstOrNull { it.button == null && it.slot == value } ?: return
+                assignments[Triple(-1, value, 0)] = payload[1].u8()
+                if (!button.shared) assignments[Triple(-1, value, 1)] = payload[2].u8()
+            }
+            0x27 -> if (product.model.form == Form.EARBUDS && value <= 100) publish(Command.BATTERY_CASE, Value.Number(value))
+            0x30 -> if (product.hasEq && payload.size == 1) {
+                if (value != 101) acknowledgedCurve = null
+                eqId = value
+            }
+            0x31 -> {
+                if (value == 1) acknowledgedCurve = pendingCurve
+                pendingCurve = null
+            }
+            0x33 -> if (product.hasNoise && value in 0..2 && payload.size >= 2) {
+                anc = value
+                scene = payload[1].u8()
+                val label = NOISE[value]
+                Command.ANC_MODE.labels.entries.firstOrNull { it.value == label }?.let {
+                    publish(Command.ANC_MODE, Value.Number(it.key))
+                }
+            }
+            0x42 -> if ("Spatial audio" in product.controls && value in 0..3) spatial = value
+            0x8b -> if (value in 0..1 && payload.size == 1) {
+                val wasV2 = v2
+                v2 = value == 1
+                if (v2 && !wasV2) product.gestures.forEach { gesture ->
+                    gesture.button?.let { outbox.add(ba(0x8c, it, gesture.slot)) }
+                }
+            }
+            0x8c -> if (v2 && payload.size >= 3 && payload.size % 2 == 1) {
+                for (i in 1 until payload.size step 2) {
+                    if (product.gestures.any { it.button == value && it.slot == payload[i].u8() }) {
+                        assignments[Triple(value, payload[i].u8(), 0)] = payload[i + 1].u8()
+                    }
+                }
+            }
+            0x90 -> eqChannel = payload.last().u8()
+            0x93 -> if ("Hearing protection" in product.controls && payload.size >= 2 && value in 0..1) {
+                hearingLimit = if (value == 0) 0 else payload[1].u8().let { if (it == 255) 85 else it }
+            }
+            else -> if (value in 0..1 && switches.any { it.read == opcode }) flags[opcode] = value
+        }
+    }
+
+    private val outbox = mutableListOf<ByteArray>()
+    override fun takeOutbox(): List<ByteArray> = outbox.toList().also { outbox.clear() }
+
+    private fun battery(p: ByteArray) {
+        if (p.size == 4 && p[1].u8() == 0 && p[3].u8() == 1) {
+            if (p[0].u8() <= 100) publish(Command.BATTERY_LEFT, Value.Number(p[0].u8()))
+            if (product.model.form == Form.EARBUDS && p[2].u8() <= 100) publish(Command.BATTERY_RIGHT, Value.Number(p[2].u8()))
+        } else if (p.size == 1 && product.model.form != Form.EARBUDS && p[0].u8() <= 100) {
+            publish(Command.BATTERY_LEFT, Value.Number(p[0].u8()))
+        }
+    }
+
+    private fun publish(command: Command, value: Value) {
+        state = state.copy(values = state.values + (command to value))
+    }
+
+    private fun presets(): List<BaseusPreset> {
+        if (!eqReady) return emptyList()
+        return product.presets.filter { preset ->
+            presetFrames(preset).let { it.isNotEmpty() && it.all { frame -> frame.size <= maxWrite && frame.size <= 256 } }
+        }
+    }
+
+    private fun presetFrames(preset: BaseusPreset): List<ByteArray> {
+        val header = ba(0x31, preset.id)
+        return when (product.eqMode) {
+            BaseusEqMode.ID_ONLY -> listOf(header)
+            BaseusEqMode.FILTER_ROWS -> preset.banks.firstOrNull()?.let { listOf(header + it.hexBytes()) }.orEmpty()
+            BaseusEqMode.TWO_BANKS -> if (preset.banks.size == 2 && preset.banks.all { it != null }) {
+                preset.banks.mapIndexed { i, bank -> header + pa(i) + bank!!.hexBytes() }
+            } else emptyList()
+            BaseusEqMode.NONE -> emptyList()
+        }
+    }
+
+    override val groups: List<SettingGroup> get() = buildList {
+        val noise = switches.filter { it.tab == SettingTab.HOME }.mapNotNull(::toggle).toMutableList<Setting>()
+        if (anc == 1 && product.name in LEGACY_SCENES) {
+            noise.add(Setting.Choice("baseus_anc_scene", SCENES.entries.firstOrNull { it.value == scene }?.key, SCENES.keys.toList()))
+        }
+        if (noise.isNotEmpty()) add(SettingGroup("noise", SettingTab.HOME, noise))
+        val sound = switches.filter { it.tab == SettingTab.SOUND }.mapNotNull(::toggle).toMutableList<Setting>()
+        spatial?.let { sound.add(Setting.Choice("baseus_spatial_mode", SPATIAL[it], SPATIAL.keys.filter { it != 3 || it == spatial }.map(SPATIAL::getValue))) }
+        hearingLimit?.let { sound.add(Setting.Choice("baseus_volume_limit", it.toString(), LIMITS.map(Int::toString))) }
+        if (sound.isNotEmpty()) add(SettingGroup("sound_effects", SettingTab.SOUND, sound))
+        val device = switches.filter { it.tab == SettingTab.DEVICE }.mapNotNull(::toggle)
+        if (device.isNotEmpty()) add(SettingGroup("connection", SettingTab.DEVICE, device))
+        val buttons = gestureRows()
+        if (buttons.isNotEmpty()) add(SettingGroup("touch", SettingTab.CONTROLS, buttons))
+    }
+
+    private fun toggle(item: Switch): Setting.Toggle? = flags[item.read]?.let { Setting.Toggle(item.key, it == 1) }
+
+    private fun gestureRows(): List<Setting.Choice> = product.gestures.filter { (it.button != null) == v2 }.flatMap { item ->
+        val ids = if (item.button != null || item.shared) listOf(0) else listOf(0, 1)
+        ids.mapNotNull { side ->
+            val current = assignments[Triple(item.button ?: -1, item.slot, side)] ?: return@mapNotNull null
+            val options = item.actions.mapNotNull(ACTIONS::get)
+            if (options.isEmpty()) null else Setting.Choice(item.key(side), ACTIONS[current], options)
+        }
+    }
+
+    private fun BaseusGesture.key(side: Int): String = "baseus_gesture_${button ?: if (shared) 2 else side}_$slot"
+
+    override fun set(command: Command, value: Int): List<ByteArray>? {
+        if (command != Command.ANC_MODE || anc == null) return null
+        val mode = NOISE.indexOf(command.labels[value])
+        if (mode < 0) return null
+        val selected = if (mode == 1) {
+            if (anc == 1) scene ?: 0xff else if (product.name in LEGACY_SCENES) 0x65 else 0xff
+        } else 0xff
+        return listOf(ba(0x34, mode, selected), ba(0x33))
+    }
+
+    override fun change(change: SettingChange): List<ByteArray>? = when (change) {
+        is SettingChange.Toggle -> switches.firstOrNull { it.key == change.key && it.read in flags }?.let {
+            val value = if (change.on) 1 else 0
+            val write = if (it.write == 0x79) ba(it.write, value, 0) else ba(it.write, value)
+            listOf(write, ba(it.read))
+        }
+        is SettingChange.Choice -> choice(change.key, change.option)
+        else -> null
+    }
+
+    private fun choice(key: String, value: String): List<ByteArray>? {
+        val setting = groups.flatMap { it.settings }.filterIsInstance<Setting.Choice>().firstOrNull { it.key == key } ?: return null
+        if (value !in setting.options) return null
+        return when (key) {
+            "baseus_anc_scene" -> listOf(ba(0x34, 1, SCENES.getValue(value)), ba(0x33))
+            "baseus_spatial_mode" -> listOf(ba(0x43, SPATIAL.entries.first { it.value == value }.key), ba(0x42))
+            "baseus_volume_limit" -> {
+                val limit = value.toInt()
+                listOf(ba(0x94, if (limit == 0) 0 else 1, if (limit == 0 || limit == 85) 255 else limit), ba(0x93))
+            }
+            else -> {
+                val item = product.gestures.firstOrNull { (it.button != null) == v2 && (it.key(0) == key || it.key(1) == key) } ?: return null
+                val action = ACTIONS.entries.first { it.value == value }.key
+                val button = item.button
+                if (button != null) listOf(ba(0x8d, button, item.slot, action), ba(0x8c, button, item.slot))
+                else {
+                    val left = if (item.shared || item.key(0) == key) action else 0xff
+                    val right = if (item.shared || item.key(1) == key) action else 0xff
+                    listOf(ba(0x22, item.slot, left, right), ba(0x21, item.slot))
+                }
+            }
+        }
+    }
+
+    override fun allowed(message: ByteArray): Boolean {
+        if (message.size < 2 || message.size > maxWrite || message[0].u8() != 0xba) return false
+        if ((start() + poll()).any { it.contentEquals(message) }) return true
+        if (message[1].u8() == 0x8c && message.size == 4 && v2 &&
+            product.gestures.any { it.button == message[2].u8() && (message[3].u8() == 0xff || it.slot == message[3].u8()) }) return true
+        if (message[1].u8() == 0x31) return customGains(message) != null ||
+            presets().any { preset -> presetFrames(preset).any(message::contentEquals) }
+        if (anc != null && Command.ANC_MODE.labels.keys.any { set(Command.ANC_MODE, it)?.any(message::contentEquals) == true }) return true
+        return groups.asSequence().flatMap { it.settings.asSequence() }.any { setting ->
+            val options = when (setting) {
+                is Setting.Toggle -> listOf(true, false).map { SettingChange.Toggle(setting.key, it) }
+                is Setting.Choice -> setting.options.map { SettingChange.Choice(setting.key, it) }
+                else -> emptyList()
+            }
+            options.any { change(it)?.any(message::contentEquals) == true }
+        }
+    }
+
+    private data class Switch(val control: String, val read: Int, val write: Int, val key: String, val tab: SettingTab)
+
+    private companion object {
+        val STANDARD_HZ = listOf(100, 200, 400, 800, 1000, 3000, 6000, 10000)
+        val ALTERNATE_HZ = listOf(65, 125, 250, 500, 1000, 2000, 5000, 12000)
+        val ALTERNATE_Q = listOf(12, 12, 12, 14, 14, 12, 8, 8)
+        val NOISE = listOf("off", "anc", "transparency")
+        val SPATIAL = mapOf(0 to "normal", 1 to "music", 2 to "cinema", 3 to "gaming")
+        val LIMITS = listOf(0, 75, 80, 85, 90, 95, 100)
+        val LEGACY_SCENES = setOf("Bowie 35 Max", "Bowie 30 Max", "Bowie H1s Pro")
+        val SCENES = mapOf("commute" to 0x65, "indoor" to 0x66, "outdoor" to 0x67)
+        val ACTIONS = mapOf(0 to "none", 1 to "play_pause", 2 to "previous_track", 3 to "next_track", 4 to "assistant",
+            5 to "low_latency", 6 to "noise_control", 7 to "spatial_audio", 8 to "gaming", 9 to "rapid_mode",
+            10 to "lighting", 11 to "volume_up", 12 to "volume_down", 13 to "bass_boost", 14 to "sleep_mode")
+        val SWITCHES = listOf(
+            Switch("Low latency", 0x23, 0x24, "sh_low_latency", SettingTab.DEVICE),
+            Switch("Wear detection", 0x25, 0x26, "ear_detection", SettingTab.DEVICE),
+            Switch("Desktop mode", 0x38, 0x39, "baseus_desktop_mode", SettingTab.SOUND),
+            Switch("Wind noise reduction", 0x51, 0x52, "wind_detection", SettingTab.HOME),
+            Switch("Bass boost", 0x53, 0x54, "bass_boost", SettingTab.SOUND),
+            Switch("Low-frequency enhancement", 0x55, 0x56, "baseus_low_frequency", SettingTab.SOUND),
+            Switch("Smart connection", 0x96, 0x97, "multipoint", SettingTab.DEVICE),
+            Switch("Dual connection", 0x57, 0x58, "multipoint", SettingTab.DEVICE),
+            Switch("Enhanced battery life", 0x6c, 0x6d, "baseus_enhanced_battery", SettingTab.DEVICE),
+            Switch("LDAC", 0x74, 0x75, "ef_ldac", SettingTab.DEVICE),
+            Switch("Sleep helper", 0x78, 0x79, "baseus_sleep_mode", SettingTab.DEVICE),
+        )
+        val WRITE_IDS = setOf(0x22, 0x24, 0x26, 0x31, 0x34, 0x39, 0x43, 0x52, 0x54, 0x56, 0x58, 0x6d, 0x75, 0x79, 0x8d, 0x94, 0x97)
+        val REPLY_SIZES = mapOf(0x02 to 4, 0x19 to 5, 0x21 to 3, 0x27 to 1, 0x30 to 1, 0x33 to 2,
+            0x42 to 1, 0x8c to 3, 0x78 to 2, 0x8b to 1, 0x90 to 1, 0x93 to 2) +
+            SWITCHES.associate { it.read to if (it.read == 0x78) 2 else 1 } +
+            WRITE_IDS.associateWith { 1 }
+    }
+}

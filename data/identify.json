@@ -24,6 +24,10 @@
   "names": [
     {"name": "Baseus Bowie MH1", "brand": "BASEUS", "model": "Baseus Bowie MH1"},
     {"name": "Bowie MH1", "brand": "BASEUS", "model": "Baseus Bowie MH1"},
+    {"name": "Bowie MC2 NC", "brand": "BASEUS", "model": "Baseus Bowie MC2 NC"},
+    {"name": "Bowie H1", "brand": "BASEUS", "model": "Bowie H1"},
+    {"name": "Bowie P1", "brand": "BASEUS", "model": "Bowie P1"},
+    {"name": "Sleep SK1", "brand": "BASEUS", "model": "Baseus Sleep SK1"},
     {"name": "Melomania 1+", "brand": "CAMBRIDGE", "model": "Melomania 1+"},
     {"name": "Melomania Touch", "uuids": ["00001107-D102-11E1-9B23-00025B00A5A5"], "brand": "CAMBRIDGE", "model": "Melomania Touch"},
     {"name": "Melomania A100", "brand": "CAMBRIDGE", "model": "Melomania A100"},

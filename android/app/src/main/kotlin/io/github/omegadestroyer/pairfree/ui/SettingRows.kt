@@ -332,7 +332,7 @@ private fun efCycleTitle(key: String): String {
 }
 
 @Composable
-private fun settingTitle(key: String): String = if (key.startsWith("jb_")) stringResource(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: R.string.unknown) else if (key.startsWith("jbl_av_band_")) stringResource(R.string.setting_jbl_av_band, key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
+private fun settingTitle(key: String): String = if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key.startsWith("jb_")) stringResource(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: R.string.unknown) else if (key.startsWith("jbl_av_band_")) stringResource(R.string.setting_jbl_av_band, key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
     "sk_transparency_level" -> stringResource(R.string.setting_sk_transparency_level)
     "sk_anc_level" -> stringResource(R.string.setting_sk_anc_level)
     "sk_gaming_mode" -> stringResource(R.string.setting_sk_gaming_mode)
@@ -713,6 +713,15 @@ private fun settingTitle(key: String): String = if (key.startsWith("jb_")) strin
     "baseus_triple_press" -> stringResource(R.string.setting_baseus_triple_press)
     "baseus_hold" -> stringResource(R.string.setting_baseus_hold)
     "baseus_sleep_mode" -> stringResource(R.string.setting_sleep_mode)
+    "baseus_desktop_mode" -> stringResource(R.string.setting_baseus_desktop_mode)
+    "baseus_low_frequency" -> stringResource(R.string.setting_baseus_low_frequency)
+    "baseus_enhanced_battery" -> stringResource(R.string.setting_baseus_enhanced_battery)
+    "baseus_alarm_count" -> stringResource(R.string.setting_baseus_alarm_count)
+    "baseus_auto_power_off_minutes" -> stringResource(R.string.setting_baseus_auto_power_off_minutes)
+    "baseus_eq_preset" -> stringResource(R.string.setting_eq_preset)
+    "baseus_sleep_volume" -> stringResource(R.string.setting_baseus_sleep_volume)
+    "baseus_volume_limit" -> stringResource(R.string.setting_hearing_protection)
+    "baseus_spatial_mode" -> stringResource(R.string.setting_spatial_audio)
     "sp_volume_balance" -> stringResource(R.string.setting_balance)
     "sp_hearing_protection" -> stringResource(R.string.setting_hearing_protection)
     "sp_anc_env_adaptive" -> stringResource(R.string.setting_anc_env_adaptive)
@@ -1147,8 +1156,54 @@ private fun isTouchRow(key: String): Boolean {
     return gesture in if (side == "case" || side == "dial") DIAL_GESTURES else TOUCH_GESTURES
 }
 
+@Composable
+private fun baseusGestureTitle(key: String): String {
+    val suffix = key.removePrefix("baseus_gesture_")
+    val press = stringResource(when (suffix.substringAfter('_')) {
+        "0" -> R.string.setting_baseus_double_press
+        "1" -> R.string.setting_baseus_triple_press
+        "2" -> R.string.setting_baseus_hold
+        else -> R.string.gesture_tap
+    })
+    val button = when (suffix.substringBefore('_')) {
+        "0" -> R.string.left
+        "1" -> R.string.right
+        "3" -> R.string.setting_baseus_power_button
+        "4" -> R.string.setting_baseus_volume_button
+        "5" -> R.string.setting_ef_button_nc
+        else -> null
+    }
+    return if (button == null) press else stringResource(R.string.setting_ef_button, stringResource(button), press)
+}
+
 /** The screens' words for a brand row's [option], as a [Context] function so the home screen widget says the same. */
 internal fun Context.optionLabel(key: String, option: String): String = when {
+    key.startsWith("baseus_gesture_") -> getString(when (option) {
+        "none" -> R.string.action_none
+        "play_pause" -> R.string.action_play_pause
+        "previous_track" -> R.string.action_previous
+        "next_track" -> R.string.action_next
+        "assistant" -> R.string.action_voice_assistant
+        "low_latency" -> R.string.setting_sh_low_latency
+        "noise_control" -> R.string.action_anc_cycle
+        "spatial_audio" -> R.string.action_spatial_audio
+        "gaming" -> R.string.action_game_mode
+        "rapid_mode" -> R.string.setting_baseus_rapid_mode
+        "lighting" -> R.string.setting_baseus_lighting
+        "volume_up" -> R.string.action_volume_up
+        "volume_down" -> R.string.action_volume_down
+        "bass_boost" -> R.string.action_bass_boost
+        "sleep_mode" -> R.string.setting_sleep_mode
+        else -> R.string.unknown
+    })
+    key == "baseus_volume_limit" -> if (option == "0") getString(R.string.action_off) else getString(R.string.jb_fixed_db, option.toInt())
+    key == "baseus_spatial_mode" -> getString(when (option) {
+        "music" -> R.string.setting_sound_mode_music
+        "cinema" -> R.string.setting_upmix_option_cinema
+        "gaming" -> R.string.action_game_mode
+        else -> R.string.action_off
+    })
+    key == "baseus_sleep_volume" -> getString(if (option == "enhanced") R.string.setting_baseus_volume_enhanced else R.string.op_level_standard)
     key == "baseus_anc_scene" -> getString(when (option) {
         "adaptive" -> R.string.scene_adaptive
         "indoor" -> R.string.setting_baseus_scene_indoor

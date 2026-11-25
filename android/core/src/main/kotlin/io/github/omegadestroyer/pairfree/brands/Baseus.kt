@@ -5,42 +5,99 @@ import io.github.omegadestroyer.pairfree.bluetooth.ControlLink
 import io.github.omegadestroyer.pairfree.bluetooth.Paired
 import io.github.omegadestroyer.pairfree.eq.BandEqTarget
 import io.github.omegadestroyer.pairfree.eq.EqSource
+import io.github.omegadestroyer.pairfree.protocol.BandEq
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Model
+import io.github.omegadestroyer.pairfree.protocol.Talk
 import io.github.omegadestroyer.pairfree.protocol.Wire
 import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusMh1Talk
+import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusModels
+import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusProduct
+import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusSleepTalk
+import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusTalk
+import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusTransport
 import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
+import kotlinx.io.IOException
 
 object BaseusSpec : BrandSpec(Brand.BASEUS) {
     override val officialApp = "Baseus"
     override val offersRecording = false
     override val mayHaveNoise = true
-    override fun eqNote(device: Paired): EqNote = EqNote.BASEUS
+
+    private fun product(device: Paired): BaseusProduct? = BaseusModels.fromName(device.model ?: device.name)
+
+    override fun eqNote(device: Paired): EqNote = if (BaseusMh1Talk.matches(device.name)) EqNote.BASEUS else EqNote.UNAVAILABLE
 
     override fun paired(address: String, name: String, uuids: List<String>): Paired? =
-        if (BaseusMh1Talk.matches(name)) Paired(address, name, brand, service = Wire.SPP_UUID, model = BaseusMh1Talk.MODEL.names.first()) else null
+        BaseusModels.fromName(name)?.takeIf { it.supported }?.let { product ->
+            val service = if (product.transport == BaseusTransport.GATT) product.gatt?.service else Wire.SPP_UUID
+            Paired(address, name, brand, service = service, model = product.name)
+        }
 
-    override fun model(device: Paired, state: EarbudState): Model = BaseusMh1Talk.MODEL
-    override fun driver(device: Paired, host: DriverHost): BrandDriver = BaseusDriver(host)
-    override fun mayHaveEq(device: Paired): Boolean = true
-    override fun noiseOffline(device: Paired): List<NoiseChoice> = three()
+    override fun model(device: Paired, state: EarbudState): Model? =
+        if (BaseusMh1Talk.matches(device.name)) BaseusMh1Talk.MODEL else product(device)?.model
+
+    override fun driver(device: Paired, host: DriverHost): BrandDriver = BaseusDriver(host, product(device))
+    override fun mayHaveEq(device: Paired): Boolean = product(device)?.hasEq == true
+    override fun noiseOffline(device: Paired): List<NoiseChoice>? =
+        if (BaseusMh1Talk.matches(device.name)) three() else if (product(device)?.hasNoise == true) null else emptyList()
+
+    override suspend fun open(env: OpenEnv, device: Paired, driver: BrandDriver): ControlLink {
+        val product = product(device) ?: throw IOException("unknown Baseus model")
+        if (product.transport != BaseusTransport.GATT) return super.open(env, device, driver)
+        val transport = env.transport
+        val registered = product.gatt
+        val candidates = if (registered != null && !registered.discover) listOf(registered) else
+            BaseusModels.all.mapNotNull { it.gatt?.takeUnless { uuids -> uuids.discover } }.distinct()
+        var failure: IOException? = null
+        suspend fun openGatt(target: LeTarget): ControlLink? {
+            for (uuids in candidates) {
+                val spec = GattSpec(GattUuids(uuids.service, uuids.notify, uuids.write, 251))
+                try {
+                    env.note("Baseus GATT service ${uuids.service}")
+                    return env.hold(transport.gatt(target, spec, env.linkLog)).apply { connect() }
+                } catch (e: IOException) {
+                    env.note("Baseus GATT service unavailable: ${e.message}")
+                    failure = e
+                }
+            }
+            return null
+        }
+        openGatt(transport.at(device.address))?.let { return it }
+        if (transport.mayScan) {
+            val found = transport.findNamedLe(product.model.names, device.address, env.linkLog)
+            if (found != null) openGatt(found)?.let { return it }
+        }
+        throw failure ?: IOException("No Baseus control service was found for ${product.name}")
+    }
 }
 
-private class BaseusDriver(host: DriverHost) : TalkDriver<ByteArray, BaseusMh1Talk>(host) {
+private class BaseusDriver(host: DriverHost, private val product: BaseusProduct?) : TalkDriver<ByteArray, Talk<ByteArray>>(host) {
     override val followsEqReports = true
 
-    override fun talk(opened: ControlLink): BaseusMh1Talk = BaseusMh1Talk()
+    override fun talk(opened: ControlLink): Talk<ByteArray>? = product?.let {
+        when {
+            BaseusMh1Talk.matches(it.name) -> BaseusMh1Talk()
+            it.sleepSpeaker -> BaseusSleepTalk()
+            else -> BaseusTalk(it, if (opened is GattChannel) opened.mtu - 3 else Int.MAX_VALUE)
+        }
+    }
 
     override fun sendEq(frames: List<ByteArray>) {
-        val active = talk ?: return
+        val active = talk?.takeIf { it is BandEq } ?: return
         if (send(active, frames)) publish(active)
     }
 
     override fun eqSource(device: Paired, model: Model?): EqSource? {
-        val active = talk?.takeIf { it.eqAvailable } ?: return null
-        val target = BandEqTarget(active)
-        return EqSource(active, target.layout, target) { current ->
-            active.eqReport?.let { target.reportedAs(it, current) }
+        val currentTalk = talk
+        val eq = when (currentTalk) {
+            is BaseusMh1Talk -> currentTalk.takeIf { it.eqAvailable }
+            is BaseusTalk -> currentTalk.takeIf { it.eqAvailable }
+            else -> null
+        } ?: return null
+        val target = BandEqTarget(eq)
+        return EqSource(eq to eq.eqPresetNames, target.layout, target) { current ->
+            eq.eqReport?.let { target.reportedAs(it, current) }
         }
     }
 
@@ -49,10 +106,11 @@ private class BaseusDriver(host: DriverHost) : TalkDriver<ByteArray, BaseusMh1Ta
         return buildString {
             reportHead(info)
             appendLine("Brand:           Baseus")
-            appendLine("Model:           Bowie MH1")
+            appendLine("Model:           ${product?.name ?: "unknown"}")
+            appendLine("Transport:       ${product?.transport ?: "unknown"}")
             appendLine("Firmware:        ${active.state.firmware?.text ?: "unknown"}")
             appendLine("Battery:         ${active.state.batteryLeft ?: "unknown"}")
-            appendLine("EQ:              ${active.eqReport ?: "unknown"}")
+            appendLine("EQ:              ${active.eq ?: "unknown"}")
             for (group in active.groups) for (setting in group.settings) appendLine(setting.toString())
             reportApp(info)
         }

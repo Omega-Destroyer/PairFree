@@ -58,7 +58,8 @@ the model profile and replies support it. Ordinary flags are `00` off and `01` o
 | LDAC | `74` | `75 flag` | Switching can reconnect Bluetooth. |
 | LHDC | | `77 flag` | Separate from LDAC. The app can gate EQ by the active codec. |
 | Sleep helper | `78` | `79 flag 00` | `aa 78` state. The timer itself is scheduled by the phone. |
-| Dynamic sound | `7a` | `7b value` | Current value from `aa 7a`, setting result from `aa 7b`. |
+| Dynamic sound strength in sound settings | `7a` | `7b value` | Current value from `aa 7a`, setting result from `aa 7b`. |
+| Dynamic sound panel | `91` | `92 mode [strength]` | `aa 91 mode [strength]` and `aa 92 result`. |
 | Hearing protection | `93` | `94 flag limit` | `limit` is a dB value. `ff` selects 85 dB when enabled and is also used for the disabled write. |
 | Smart multipoint switch | `96` | `97 flag` | Separate from `57/58`. See [peer controls](#smart-connection-peers). |
 | Find sound | | `10 target flag` | Target bytes `00`, `01`, `02` are sent by the corresponding left, right and both paths. `01` flag starts sound and `00` stops. The map can come from phone-side location. |
@@ -70,6 +71,45 @@ Transparency uses a positive transparency scene where the panel supplies one, ot
 `ff`. Normal normally uses `ff`. Legacy `NoiseReducePopWindow` passes the selected
 mode and scene directly to `BleCommandUtil.k`. Preserve the model's panel choice here.
 Scene assignments differ even when the opcode pair is identical.
+
+| Model | ANC scene codes exposed by PairFree |
+|---|---|
+| Bowie MC2 NC | `68` adaptive, `6c` traveling, `01` to `05` custom strength |
+| Inspire XP1 | `68` adaptive, `65` commute, `66` indoor, `67` outdoor, `01` to `05` custom strength |
+| Bowie H2 | `69` mild, `6a` deep |
+| Storm 1 | `68` adaptive, `69` mild, `6a` deep |
+| Storm 3 | `68` adaptive, `6b` normal |
+| Bowie 30 Max, Bowie 35 Max, Bowie H1s Pro | `65` commute, `66` indoor, `67` outdoor |
+| Bowie MH1 | See the [dedicated protocol](PROTOCOL.md). |
+
+The new scene tables come from `NoiseReduceDataModel.f` and the associated
+popup's strength mapping. PairFree leaves transparency at the standard code for
+these models until the additional model-specific options are established.
+
+## Lighting and dynamic sound
+
+`LampEffectsManager` and `LampEffectsDataMode` use `ba 40` to request the state
+and accept `aa 41 01` after a write. The active lighting mode comes first in `aa 40`
+and `ba 41`. The other fields in these two packets follow the same layout.
+
+| Model | Mode IDs | Fields after mode |
+|---|---|---|
+| AeQur G10 | `00` off, `01` on | Preset `00` to `03` |
+| AeQur GH02 | `00` off, `01` custom | Color index `00` to `04`, pattern `00` solid or `01` breathing |
+| AeQur N10 | `00` default, `01` custom | Color index `00` to `07`, pattern `00` solid or `01` breathing |
+| AeQur DS10 | `00` default, `01` custom | Color index `00` to `07`, brightness `00` to `14` |
+| AeQur 30 Air and VO20 | `00` default, `01` custom, `02` off, `03` smart | Color index `00` to `07`, pattern, brightness `00` to `14` |
+
+For a non-custom or off write, the fields after mode take `ff`. G10's four presets
+are ice blue breathing, ice blue solid, orange breathing and orange solid. N10
+forces pattern `01` for color 7. The 30 Air and VO20 use `00` for color 7.
+
+`DynamicSoundLayout` maps `00` to Off, `01` to Bass and `02` to Dynamic.
+`SoundEffectsManger` exposes bass strengths 1 through 3 when `aa 91` also
+reports a strength byte. This applies to Bass BP1 Pro, Bass EP10 Pro and Bowie
+M3s. PairFree uses the matching `ba 91` query and waits for the state reply
+before offering `ba 92` writes. The query and optional reply byte need a
+hardware capture. The `7a/7b` sound settings flow uses a separate value.
 
 ## Gestures
 
@@ -96,7 +136,11 @@ assistant, `05` low latency, `06` noise mode, `07` spatial sound, `09` rapid mod
 `0a` lighting, `0b` volume up, `0c` volume down, `0d` bass boost and `0e`
 sleep helper. The model's action list is the authority for whether an ID is assignable.
 The v2 wire commands are `8c/8d` for button, layout and action and `8e/8f` for child
-choices. The v2 query can use `ff` for the layout. See [transport gesture details](TRANSPORT.md#gesture-commands).
+choices. `ba 8e button slot action` reads the active child list. `aa 8e` adds a
+count byte and that number of values. `ba 8f` writes the same count and values.
+ANC cycle action `06` uses `00` Off, `01` ANC and `02` Transparency, with a minimum
+of two modes. Shutter action `12` uses `00` for immediate and `01` for delayed.
+The v2 assignment query can use `ff` for the layout. See [transport gesture details](TRANSPORT.md#gesture-commands).
 
 ## EQ formats
 
@@ -156,8 +200,8 @@ there.
 |---|---|
 | `ba 3b` | `aa 3b capability revision`. First byte `01` enables the peer-management path. |
 | `ba 3c flag` | `aa 3c result`. Controls the pairing mode. |
-| `ba 3d operation peer[6]` | `aa 3d operation peer[6] status result`. Use this only through the app's model-specific peer action state machine. |
-| `ba 3e` | Each nonempty `aa 3e` record has two header bytes, slot, state, one reserved byte, peer address, name byte length and UTF-8 name. The second header byte is checked for zero before reading the record. |
+| `ba 3d operation peer[6]` | `aa 3d operation peer[6] status result`. `01` connects a saved peer, `02` disconnects, `03` forgets. A result of `01` with status `01` is still in progress. |
+| `ba 3e` | Each nonempty `aa 3e` record has two header bytes, slot, state, one reserved byte, peer address, name byte length and UTF-8 name. The second header byte gives the total record count and slots are numbered from one. Zero count means an empty list. A state of `01` marks a connected peer. |
 | `ba 96`, `ba 97 flag` | Read and write the smart connection toggle. |
 
 The peer identifiers and names are private runtime data. For fixtures, use synthetic
@@ -167,6 +211,10 @@ values. The app routes the older dual-connection switch independently.
 
 The hearing-test workflow uses `MimiLogicViewModel` and has its own state machine.
 `ba 5b` reads its binding state. `ba 4f 00/01` toggles it and `aa 4f` reports the result.
+The `AA 4E` handler takes the last byte as the current switch state and updates
+the app's saved per-device setting. The triggering query has not been identified
+in the app's literal writers. `AA 6A` is handled by the cap-cleaning reminder and
+provides no SoundFit capability evidence.
 The profile transfer path builds `ba 4d index total_length_be16 chunk`. It counts chunks
 from one and sends the total payload byte length in each message. `aa 4d` carries the
 chunk index and result. The app obtains the profile through its hearing-test and account

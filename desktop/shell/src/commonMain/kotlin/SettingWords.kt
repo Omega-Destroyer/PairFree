@@ -13,7 +13,7 @@ class SettingWords(private val strings: DesktopStrings) {
 
     private val TOUCH_SIDES = setOf("left", "right", "whole", "case", "dial")
 
-    fun groupTitle(key: String): String = t(
+    fun groupTitle(key: String): String = if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else t(
         if (key.startsWith("jb_")) JabraLabels.GROUP[key.removePrefix("jb_")] ?: "setting_group_other" else when (key) {
             "noise" -> "setting_group_noise"
             "ef_cycle" -> "setting_group_ef_cycle"
@@ -21,6 +21,10 @@ class SettingWords(private val strings: DesktopStrings) {
             "touch" -> "setting_group_touch"
             "ambient_customize" -> "setting_group_ambient_customize"
             "calls" -> "setting_group_calls"
+            "baseus_lamp" -> "setting_baseus_lighting"
+            "baseus_peers" -> "setting_baseus_peers"
+            "baseus_alarms" -> "setting_baseus_alarms"
+            "baseus_alarm_editor" -> "setting_baseus_alarm_editor"
             "connection" -> "connection"
             "other" -> "setting_group_other"
             "sound_effects" -> "setting_group_sound_effects"
@@ -109,7 +113,16 @@ class SettingWords(private val strings: DesktopStrings) {
         return t("setting_ef_cycle_row", t(side), t(mode))
     }
 
-    fun settingTitle(key: String): String = if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key.startsWith("jb_")) t(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: "unknown") else if (key.startsWith("jbl_av_band_")) t("setting_jbl_av_band", key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
+    fun settingTitle(key: String): String = if (key.startsWith("baseus_alarm_switch_")) key.substringAfterLast('_')
+    else if (key.startsWith("baseus_alarm_edit_")) t("setting_baseus_alarm_edit", key.substringAfterLast('_'))
+    else if (key.startsWith("baseus_peer_link_")) t("setting_baseus_peer_connection")
+    else if (key.startsWith("baseus_shutter_")) t("setting_baseus_shutter")
+    else if (key.startsWith("baseus_anc_cycle_")) t(when (key.substringAfterLast('_')) {
+        "0" -> "action_off"
+        "1" -> "anc_cancelling"
+        else -> "anc_transparency"
+    })
+    else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key.startsWith("jb_")) t(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: "unknown") else if (key.startsWith("jbl_av_band_")) t("setting_jbl_av_band", key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
         "sk_transparency_level" -> t("setting_sk_transparency_level")
         "sk_anc_level" -> t("setting_sk_anc_level")
         "sk_gaming_mode" -> t("setting_sk_gaming_mode")
@@ -493,6 +506,28 @@ class SettingWords(private val strings: DesktopStrings) {
         "baseus_desktop_mode" -> t("setting_baseus_desktop_mode")
         "baseus_low_frequency" -> t("setting_baseus_low_frequency")
         "baseus_enhanced_battery" -> t("setting_baseus_enhanced_battery")
+        "baseus_alarm_time" -> t("setting_baseus_alarm_time")
+        "baseus_alarm_enabled" -> t("setting_baseus_alarm_enabled")
+        "baseus_alarm_volume" -> t("setting_baseus_alarm_volume")
+        "baseus_alarm_snooze" -> t("setting_baseus_alarm_snooze")
+        "baseus_alarm_sound" -> t("setting_baseus_alarm_sound")
+        "baseus_alarm_monday" -> t("setting_baseus_alarm_monday")
+        "baseus_alarm_tuesday" -> t("setting_baseus_alarm_tuesday")
+        "baseus_alarm_wednesday" -> t("setting_baseus_alarm_wednesday")
+        "baseus_alarm_thursday" -> t("setting_baseus_alarm_thursday")
+        "baseus_alarm_friday" -> t("setting_baseus_alarm_friday")
+        "baseus_alarm_saturday" -> t("setting_baseus_alarm_saturday")
+        "baseus_alarm_sunday" -> t("setting_baseus_alarm_sunday")
+        "baseus_dynamic_sound" -> t("setting_baseus_dynamic_sound")
+        "baseus_dynamic_bass" -> t("setting_baseus_dynamic_bass")
+        "baseus_lamp_mode" -> t("setting_light_mode")
+        "baseus_lamp_flash" -> t("setting_baseus_lamp_flash")
+        "baseus_lamp_preset" -> t("setting_baseus_lamp_preset")
+        "baseus_lamp_color" -> t("setting_baseus_lamp_color")
+        "baseus_lamp_brightness" -> t("setting_baseus_lamp_brightness")
+        "baseus_peer_connected" -> t("setting_baseus_peer_connected")
+        "baseus_peer_saved" -> t("setting_baseus_peer_saved")
+        "baseus_peer_count" -> t("setting_baseus_peer_count")
         "baseus_alarm_count" -> t("setting_baseus_alarm_count")
         "baseus_auto_power_off_minutes" -> t("setting_baseus_auto_power_off_minutes")
         "baseus_eq_preset" -> t("setting_eq_preset")
@@ -947,6 +982,29 @@ class SettingWords(private val strings: DesktopStrings) {
 
     /** The screens' words for a brand row's [option]. */
     fun optionLabel(key: String, option: String): String = when {
+        key == "baseus_dynamic_sound" -> t(when (option) {
+            "bass" -> "setting_baseus_dynamic_bass"
+            "dynamic" -> "setting_baseus_dynamic_mode"
+            else -> "action_off"
+        })
+        key == "baseus_lamp_mode" -> t(when (option) {
+            "off" -> "action_off"
+            "on" -> "on"
+            "default" -> "setting_option_default"
+            "custom" -> "setting_effect_custom"
+            else -> "setting_baseus_lamp_smart"
+        })
+        key == "baseus_lamp_flash" -> t(if (option == "1") "setting_sk_led_breathing" else "setting_sk_led_solid")
+        key == "baseus_lamp_preset" -> t(when (option) {
+            "0" -> "setting_baseus_lamp_blue_breathing"
+            "1" -> "setting_baseus_lamp_blue_solid"
+            "2" -> "setting_baseus_lamp_orange_breathing"
+            else -> "setting_baseus_lamp_orange_solid"
+        })
+        key == "baseus_lamp_color" -> t("setting_baseus_lamp_color_id", option.toInt() + 1)
+        key.startsWith("baseus_shutter_") -> t(if (option == "0") "setting_baseus_shutter_immediate" else "setting_baseus_shutter_delayed")
+        key == "baseus_alarm_snooze" -> if (option == "0") t("action_off") else t("jb_fixed_min", option.toInt())
+        key == "baseus_alarm_sound" -> if (option == "0") t("setting_baseus_alarm_sound_default") else t("setting_baseus_alarm_sound_id", option.toInt())
         key.startsWith("baseus_gesture_") -> t(when (option) {
             "none" -> "action_none"
             "play_pause" -> "action_play_pause"
@@ -975,6 +1033,9 @@ class SettingWords(private val strings: DesktopStrings) {
         key == "baseus_sleep_volume" -> t(if (option == "enhanced") "setting_baseus_volume_enhanced" else "op_level_standard")
         key == "baseus_anc_scene" -> t(when (option) {
             "adaptive" -> "scene_adaptive"
+            "mild" -> "setting_baseus_scene_mild"
+            "deep" -> "setting_baseus_scene_deep"
+            "normal" -> "setting_baseus_scene_normal"
             "indoor" -> "setting_baseus_scene_indoor"
             "outdoor" -> "setting_baseus_scene_outdoor"
             "commute" -> "setting_baseus_scene_commute"
@@ -1603,6 +1664,10 @@ class SettingWords(private val strings: DesktopStrings) {
     }
 
     fun actionStart(key: String): String = when (key) {
+        "baseus_alarm_new" -> "setting_baseus_alarm_new"
+        "baseus_alarm_save" -> "setting_baseus_alarm_save"
+        "baseus_alarm_delete" -> "setting_baseus_alarm_delete"
+        "baseus_alarm_cancel" -> "cancel"
         "op_eq_new" -> "setting_op_eq_new"
         "find" -> "setting_find_start"
         "find_hub" -> "setting_find_hub_open"
@@ -1624,7 +1689,7 @@ class SettingWords(private val strings: DesktopStrings) {
         "sh_auracast_scan" -> "setting_sh_auracast_scan"
         "sk_voice_on" -> "setting_sk_voice_on"
         "sk_voice_off" -> "setting_sk_voice_off"
-        else -> "setting_action_start"
+        else -> if (key.startsWith("baseus_peer_forget_")) "setting_baseus_peer_forget" else "setting_action_start"
     }
 
     fun actionStop(key: String): String = when (key) {

@@ -18,6 +18,7 @@ import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusTalk
 import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusTransport
 import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
 import kotlinx.io.IOException
+import kotlin.time.Instant
 
 object BaseusSpec : BrandSpec(Brand.BASEUS) {
     override val officialApp = "Baseus"
@@ -78,7 +79,13 @@ private class BaseusDriver(host: DriverHost, private val product: BaseusProduct?
     override fun talk(opened: ControlLink): Talk<ByteArray>? = product?.let {
         when {
             BaseusMh1Talk.matches(it.name) -> BaseusMh1Talk()
-            it.sleepSpeaker -> BaseusSleepTalk()
+            it.sleepSpeaker -> BaseusSleepTalk(localClock = {
+                host.localTime()?.let { local ->
+                    val date = listOf(local.year, local.month, local.day).joinToString("-") { it.toString().padStart(2, '0') }
+                    val time = listOf(local.hour, local.minute, local.second).joinToString(":") { it.toString().padStart(2, '0') }
+                    Instant.parse("${date}T${time}Z").epochSeconds
+                }
+            })
             else -> BaseusTalk(it, if (opened is GattChannel) opened.mtu - 3 else Int.MAX_VALUE)
         }
     }
@@ -111,7 +118,7 @@ private class BaseusDriver(host: DriverHost, private val product: BaseusProduct?
             appendLine("Firmware:        ${active.state.firmware?.text ?: "unknown"}")
             appendLine("Battery:         ${active.state.batteryLeft ?: "unknown"}")
             appendLine("EQ:              ${active.eq ?: "unknown"}")
-            for (group in active.groups) for (setting in group.settings) appendLine(setting.toString())
+            for (group in active.groups.filterNot { it.key in setOf("baseus_alarms", "baseus_alarm_editor", "baseus_peers") }) for (setting in group.settings) appendLine(setting.toString())
             reportApp(info)
         }
     }

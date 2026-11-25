@@ -110,11 +110,18 @@ query is `55 aa 00 08 01 01 94 55`.
 | `04` | Write | Delete an alarm by u32 BE ID. |
 | `05` | Write | Ringtone preview with ringtone ID, play flag and volume. |
 | `06` | Query | Battery percentage, first payload byte on behavior `01`. |
-| `07` | Query / write | Auto power-off by one-byte minutes value. |
+| `07` | Query / write | Auto power-off by one-byte minutes value. The editor accepts 0 to 120 minutes. |
 | `10` | Write | Sync u32 BE local timestamp. App computes Unix seconds plus timezone offset. |
 | `11` | Write | App sends `01` on its wake-up path. |
 | `12` | Query / write | EQ profile ID, one byte. |
 | `13` | Query / write | Sleep audio volume mode, one byte. The app displays the selector after a nonempty behavior `01` reply. |
+
+Save, delete and enable operations read the list back after their result. The
+firmware returns `01` in the first result byte for a successful save or delete.
+The vendor's snooze picker uses off or 1, 3, 5, 10, 15 and 20 minutes. The
+ringtone catalogue is populated from the vendor's `app_alarm_default_resource`
+data. PairFree can retain the saved ID and select IDs already reported in the
+alarm list.
 
 The SK1 music screen streams a URL with Android Media3 via `SleepMusicPlaybackManager`.
 The alarm preview writes a ringtone ID into the device protocol. The sleep music and alarm

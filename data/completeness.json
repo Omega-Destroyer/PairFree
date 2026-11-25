@@ -6,7 +6,7 @@
       "brand": "baseus",
       "models": ["Baseus models beyond Bowie MH1"],
       "status": "open",
-      "what": "The shared driver routes 140 production model names. Validate the models on hardware, confirm the six discovery-dependent GATT layouts and add the remaining firmware-specific controls listed in docs/baseus/IMPLEMENTATION.md.",
+      "what": "The shared driver routes 140 production model names. Check advanced ANC and transparency, separate sound settings, SoundFit, assisted multipoint pairing, and remaining SK1 controls. Validate the shared driver and six discovery-dependent GATT layouts on hardware. See docs/baseus/IMPLEMENTATION.md.",
       "reported": "Baseus Android 2.18.0 model audit"
     },
     {
@@ -14,7 +14,7 @@
       "brand": "baseus",
       "models": ["Baseus Bowie MH1"],
       "status": "open",
-      "what": "Trace the newer firmware's SoundFit path, smart connection peer list and complete preset catalogue. Mirror the sleep helper's app-side timer separately from the device toggle.",
+      "what": "Trace the newer firmware's SoundFit path and remaining presets. Mirror the sleep helper's app-side timer separately from the device toggle. Verify the new peer-list controls on hardware.",
       "reported": "Baseus Android 2.18.0 and collaborator's MH1 captures"
     },
     {

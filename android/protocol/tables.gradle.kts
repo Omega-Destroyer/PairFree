@@ -2816,10 +2816,13 @@ abstract class GenerateBaseusTables : DefaultTask() {
                         val press = slots.firstOrNull { (id, _) -> id == slot }?.second ?: return@mapNotNull null
                         val cfg = ((v2?.get("$button/$press") as? List<*>)?.singleOrNull() as? Map<*, *>)
                             ?: return@mapNotNull null
-                        val subchoices = cfg["subchoices"] as? Map<*, *>
-                        val actions = (cfg["actions"] as List<*>).filter { action -> subchoices?.containsKey(action.toString()) != true }
+                        val subchoices = (cfg["subchoices"] as? Map<*, *>).orEmpty()
+                        val actions = cfg["actions"] as List<*>
                         if (actions.isEmpty()) return@mapNotNull null
-                        "BaseusGesture($slot, true, setOf(${actions.joinToString(", ")}), $button)"
+                        val children = subchoices.entries.joinToString(", ") { (action, values) ->
+                            "$action to listOf(${(values as List<*>).joinToString(", ")})"
+                        }
+                        "BaseusGesture($slot, true, setOf(${actions.joinToString(", ")}), $button, mapOf($children))"
                     }
                 }
             val buttons = v1Buttons + v2Buttons

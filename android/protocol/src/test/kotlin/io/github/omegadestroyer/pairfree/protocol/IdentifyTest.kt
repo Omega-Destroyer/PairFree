@@ -41,6 +41,9 @@ class IdentifyTest {
                     Maker.CAMBRIDGE -> assertEquals(model, CambridgeModels.fromName(name)?.name, name)
                     Maker.JABRA -> assertEquals(model, JabraModels.fromName(name)?.name, name)
                     Maker.SKULLCANDY -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyModels.fromName(name)?.name, name)
+                    Maker.BASEUS -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.baseus.BaseusMh1Talk.MODEL.names.firstOrNull {
+                        io.github.omegadestroyer.pairfree.protocol.baseus.BaseusMh1Talk.matches(name)
+                    }, name)
                     Maker.SENNHEISER -> assertEquals(model, SennheiserModels.fromName(name)?.name ?: io.github.omegadestroyer.pairfree.protocol.sennheiser.Gaia2Models.fromName(name)?.name ?: io.github.omegadestroyer.pairfree.protocol.sennheiser.NautilusModels.fromName(name)?.name, name)
                     else -> error("no model check for $want")
                 }

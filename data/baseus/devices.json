@@ -1,0 +1,13 @@
+{
+  "_source": "Baseus Android 2.18.0 DeviceManager and the collaborator's Bowie MH1 vendor-app capture.",
+  "products": [
+    {
+      "id": "MH1",
+      "name": "Baseus Bowie MH1",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery, firmware, noise control and scenes, wind reduction, seven presets, eight-band EQ, spatial audio, bass boost, button assignments, low latency, LDAC, multipoint, volume limit, sleep mode",
+      "virtual_test": true,
+      "hardware_test": false
+    }
+  ]
+}

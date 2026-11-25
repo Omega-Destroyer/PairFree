@@ -86,3 +86,16 @@ explicitly untested on hardware; this finding is also static vendor-app evidence
 | What | PairFree's evidence | Reported |
 |---|---|---|
 | BOS-RPC STATUS success: Earshot's BragiConnection accepts an absent or empty status body as success, and VirtualCrusher emits an empty STATUS. Skullcandy's SDK only recognizes a STATUS success when body byte 0 exists and equals zero; a missing byte follows its error path. Use the explicit success byte when building future PairFree support, pending contrary hardware evidence. | Skullcandy 5.0.6, `com/bragi/sdk/android/transport/rpc/l.invoke` (STATUS handling and getOrNull at payload offset 4); reference `app/src/main/kotlin/dev/earshot/bt/BragiConnection.kt` around 231-235 and `virtual/VirtualCrusher.kt` around 186-188; `docs/skullcandy/PROTOCOL.md` section 4 | No |
+
+## Baseus MH1 headphones control utility
+
+The collaborator supplied `Baseus_MH1_headphones_ctl-main.zip` with a Python utility and its vendor-app captures.
+The archive has no license file. PairFree uses the capture facts and independently implements the protocol.
+
+- Captured SDP and control packets confirm the Bowie MH1 raw serial route. The utility names `BA01` as both status and reset.
+  `HeadPhoneMainActivity` sends it as a status query, and the capture shows the status fields it returns.
+- The capture notes include eight-band custom EQ examples. Baseus 2.18.0's `EarEqDefaultRegulationPresenter`
+  establishes the encoding, and the custom EQ UI checks `AA31` for status 1.
+- The utility leaves sleep mode and some gesture assignments outside its scope. The APK supplies the sleep switch at
+  `SleepHelperViewModel.N`, the local timer in `SleepHelperActivity`, and the MH1 gesture lists under `assets/gesture/`.
+  See [Baseus protocol](baseus/PROTOCOL.md).

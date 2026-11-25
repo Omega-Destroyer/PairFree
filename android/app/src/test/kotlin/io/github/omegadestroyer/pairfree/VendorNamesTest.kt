@@ -70,6 +70,7 @@ class VendorNamesTest {
         vendor.add("Skullcandy", io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyProducts.ALL.flatMap { p ->
             io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyEq.presets(p.enumName).map { it.first }
         })
+        vendor.add("Baseus", io.github.omegadestroyer.pairfree.protocol.baseus.BaseusMh1Talk().eqPresetNames)
         vendor.keys.removeAll(own.keys)
     }
 

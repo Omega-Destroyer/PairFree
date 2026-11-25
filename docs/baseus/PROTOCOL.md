@@ -93,8 +93,11 @@ the settings write allowlist.
 
 - The MH1 newer firmware adds SoundFit. The package has its hearing-test UI and separate AI tuning path. Match the
   test result, app-version and panel conditions to the MH1, and then trace any setting payloads.
-- The additional app presets and smart connection peer-list flows need a separate model and firmware audit.
-  `HeadPhoneMainActivity` branches on capability replies before opening that panel.
-- The phone-side sleep timer needs its own UI flow. The local headphone switch is implemented.
+- The additional app presets need a separate firmware audit. The smart connection list and saved-peer
+  commands now use the [capability and record layout](COMMANDS.md#smart-connection-peers). Captures
+  are still needed to verify them on MH1 hardware.
+- The phone-side timer in `SleepHelperActivity.I1` schedules a stop of the vendor app's own player
+  for the currently selected nonempty sleep audio source. The device receives the separate
+  `BA 79 flag 00` mode switch. PairFree would need a sleep audio player to reproduce that timer.
 - The hardware source is a capture of the vendor app. Physical verification of PairFree can check settings writes,
   LDAC reconnect, presets, a custom curve and the three button slots on the same headset.

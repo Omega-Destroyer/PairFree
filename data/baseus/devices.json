@@ -5,7 +5,7 @@
       "id": "AeQur 30 Air",
       "name": "AeQur 30 Air",
       "transport": "BA/AA over GATT",
-      "controls": "Battery and firmware, custom EQ, presets",
+      "controls": "Battery and firmware, custom EQ, presets, lighting effects",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -14,7 +14,7 @@
       "id": "AeQur DS10",
       "name": "AeQur DS10",
       "transport": "BA/AA over GATT",
-      "controls": "Battery and firmware, custom EQ, presets",
+      "controls": "Battery and firmware, custom EQ, presets, lighting effects",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -23,7 +23,7 @@
       "id": "AeQur G10",
       "name": "AeQur G10",
       "transport": "BA/AA over GATT",
-      "controls": "Battery and firmware, spatial modes, custom EQ, presets, button assignments",
+      "controls": "Battery and firmware, spatial modes, custom EQ, presets, button assignments, lighting effects",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -32,7 +32,7 @@
       "id": "AeQur GH02",
       "name": "AeQur GH02",
       "transport": "BA/AA over GATT",
-      "controls": "Battery and firmware, spatial modes, custom EQ, presets",
+      "controls": "Battery and firmware, spatial modes, custom EQ, presets, lighting effects",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -41,7 +41,7 @@
       "id": "AeQur N10",
       "name": "AeQur N10",
       "transport": "BA/AA over GATT",
-      "controls": "Battery and firmware, desktop mode, spatial modes, custom EQ, presets",
+      "controls": "Battery and firmware, desktop mode, spatial modes, custom EQ, presets, lighting effects",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -50,7 +50,7 @@
       "id": "AeQur VO20",
       "name": "AeQur VO20",
       "transport": "BA/AA over GATT",
-      "controls": "Battery and firmware, custom EQ, presets",
+      "controls": "Battery and firmware, custom EQ, presets, lighting effects",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -113,7 +113,7 @@
       "id": "Baseus AS01",
       "name": "Baseus AS01",
       "transport": "BA/AA over RFCOMM",
-      "controls": "Battery and firmware, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -122,7 +122,7 @@
       "id": "Baseus AS01 Air",
       "name": "Baseus AS01 Air",
       "transport": "78 9C over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -140,7 +140,7 @@
       "id": "Baseus Bass BC1",
       "name": "Baseus Bass BC1",
       "transport": "BA/AA over RFCOMM",
-      "controls": "Battery and firmware, multipoint switch, custom EQ, presets, button assignments",
+      "controls": "Battery and firmware, multipoint and saved devices, custom EQ, presets, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -149,7 +149,7 @@
       "id": "Baseus Bass BC1 Lite",
       "name": "Baseus Bass BC1 Lite",
       "transport": "78 9C over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, multipoint switch, custom EQ, presets, button assignments",
+      "controls": "Battery and firmware, spatial modes, multipoint and saved devices, custom EQ, presets, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -158,7 +158,7 @@
       "id": "Baseus Bass BC1 星光版",
       "name": "Baseus Bass BC1 星光版",
       "transport": "78 9C over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -167,7 +167,7 @@
       "id": "Baseus Bass BC2",
       "name": "Baseus Bass BC2",
       "transport": "78 9C over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -176,7 +176,7 @@
       "id": "Baseus Bass BC2s",
       "name": "Baseus Bass BC2s",
       "transport": "78 9C over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -194,7 +194,7 @@
       "id": "Baseus Bass BF1",
       "name": "Baseus Bass BF1",
       "transport": "BA/AA over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -203,7 +203,7 @@
       "id": "Baseus Bass BF1 Lite",
       "name": "Baseus Bass BF1 Lite",
       "transport": "78 9C over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -212,7 +212,7 @@
       "id": "Baseus Bass BH1",
       "name": "Baseus Bass BH1",
       "transport": "BA/AA over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, sleep switch, volume limit, multipoint switch, custom EQ, presets, button assignments",
+      "controls": "Battery and firmware, spatial modes, sleep switch, volume limit, multipoint and saved devices, custom EQ, presets, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -221,7 +221,7 @@
       "id": "Baseus Bass BH1 Air",
       "name": "Baseus Bass BH1 Air",
       "transport": "BA/AA over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, noise modes, low latency, multipoint switch, custom EQ, presets, button assignments",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, multipoint and saved devices, custom EQ, presets, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -230,7 +230,7 @@
       "id": "Baseus Bass BH1 Lite",
       "name": "Baseus Bass BH1 Lite",
       "transport": "BA/AA over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, sleep switch, volume limit, multipoint switch, custom EQ, presets, button assignments",
+      "controls": "Battery and firmware, spatial modes, sleep switch, volume limit, multipoint and saved devices, custom EQ, presets, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -239,7 +239,7 @@
       "id": "Baseus Bass BH1 NC",
       "name": "Baseus Bass BH1 NC",
       "transport": "BA/AA over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint switch, custom EQ, presets, button assignments",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint and saved devices, custom EQ, presets, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -257,7 +257,7 @@
       "id": "Baseus Bass BP1 Pro",
       "name": "Baseus Bass BP1 Pro",
       "transport": "BA/AA over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, noise modes, low latency, multipoint switch, custom EQ, presets, button assignments",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, multipoint and saved devices, custom EQ, presets, button assignments, dynamic sound",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -266,7 +266,7 @@
       "id": "Baseus Bass BP1 Ultra",
       "name": "Baseus Bass BP1 Ultra",
       "transport": "78 9C over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -275,7 +275,7 @@
       "id": "Baseus Bass BS1",
       "name": "Baseus Bass BS1",
       "transport": "BA/AA over RFCOMM",
-      "controls": "Battery and firmware, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -293,7 +293,7 @@
       "id": "Baseus Bass BS1 NC",
       "name": "Baseus Bass BS1 NC",
       "transport": "BA/AA over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, noise modes, low latency, multipoint switch, custom EQ, presets, button assignments",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, multipoint and saved devices, custom EQ, presets, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -302,7 +302,7 @@
       "id": "Baseus Bass BS2 Lite",
       "name": "Baseus Bass BS2 Lite",
       "transport": "BA/AA over RFCOMM",
-      "controls": "Battery and firmware, multipoint switch, custom EQ, presets, button assignments",
+      "controls": "Battery and firmware, multipoint and saved devices, custom EQ, presets, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -311,7 +311,7 @@
       "id": "Baseus Bass BS2 NC",
       "name": "Baseus Bass BS2 NC",
       "transport": "78 9C over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -320,7 +320,7 @@
       "id": "Baseus Bass E19s",
       "name": "Baseus Bass E19s",
       "transport": "BA/AA over RFCOMM",
-      "controls": "Battery and firmware, multipoint switch, custom EQ, presets, button assignments",
+      "controls": "Battery and firmware, multipoint and saved devices, custom EQ, presets, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -329,7 +329,7 @@
       "id": "Baseus Bass EH10 NC",
       "name": "Baseus Bass EH10 NC",
       "transport": "BA/AA over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint switch, custom EQ, presets, button assignments",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint and saved devices, custom EQ, presets, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -347,7 +347,7 @@
       "id": "Baseus Bass EP10 Pro",
       "name": "Baseus Bass EP10 Pro",
       "transport": "BA/AA over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, noise modes, low latency, multipoint switch, custom EQ, presets, button assignments",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, multipoint and saved devices, custom EQ, presets, button assignments, dynamic sound",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -356,7 +356,7 @@
       "id": "Baseus Bass EP10 Ultra",
       "name": "Baseus Bass EP10 Ultra",
       "transport": "78 9C over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -365,7 +365,7 @@
       "id": "Baseus Bass GH03",
       "name": "Baseus Bass GH03",
       "transport": "78 9C over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, low latency, bass boost, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, low latency, bass boost, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -374,7 +374,7 @@
       "id": "Baseus Bass TWS 1",
       "name": "Baseus Bass TWS 1",
       "transport": "BA/AA over RFCOMM",
-      "controls": "Battery and firmware, multipoint switch, custom EQ, presets, button assignments",
+      "controls": "Battery and firmware, multipoint and saved devices, custom EQ, presets, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -383,7 +383,7 @@
       "id": "Baseus Bass W04",
       "name": "Baseus Bass W04",
       "transport": "78 9C over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -392,7 +392,7 @@
       "id": "Baseus Bass WM01s",
       "name": "Baseus Bass WM01s",
       "transport": "78 9C over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, low latency, sleep switch, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, low latency, sleep switch, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -401,7 +401,7 @@
       "id": "Baseus Bass WM02s",
       "name": "Baseus Bass WM02s",
       "transport": "78 9C over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, low latency, sleep switch, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, low latency, sleep switch, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -410,7 +410,7 @@
       "id": "Baseus BH1 NC Lite",
       "name": "Baseus BH1 NC Lite",
       "transport": "78 9C over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -428,7 +428,7 @@
       "id": "Baseus Bowie M3s",
       "name": "Baseus Bowie M3s",
       "transport": "BA/AA over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, noise modes, low latency, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, multipoint and saved devices, custom EQ, button assignments, dynamic sound",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -437,7 +437,7 @@
       "id": "Baseus Bowie M4s",
       "name": "Baseus Bowie M4s",
       "transport": "78 9C over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -464,7 +464,7 @@
       "id": "Baseus Bowie MC1 Pro",
       "name": "Baseus Bowie MC1 Pro",
       "transport": "BA/AA over RFCOMM",
-      "controls": "Battery and firmware, multipoint switch, custom EQ, presets, button assignments",
+      "controls": "Battery and firmware, multipoint and saved devices, custom EQ, presets, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -473,7 +473,7 @@
       "id": "Baseus Bowie MC2",
       "name": "Baseus Bowie MC2",
       "transport": "78 9C over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, low latency, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, low latency, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -482,7 +482,7 @@
       "id": "Baseus Bowie MC2 Air",
       "name": "Baseus Bowie MC2 Air",
       "transport": "BA/AA over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, low latency, multipoint switch, custom EQ, presets, button assignments",
+      "controls": "Battery and firmware, spatial modes, low latency, multipoint and saved devices, custom EQ, presets, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -491,7 +491,7 @@
       "id": "Baseus Bowie MC2 NC",
       "name": "Baseus Bowie MC2 NC",
       "transport": "78 9C over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, noise modes, low latency, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, noise modes and ANC scenes, low latency, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": true,
       "hardware_test": false,
       "verification": "apk"
@@ -500,7 +500,7 @@
       "id": "Baseus Bowie MC2 S",
       "name": "Baseus Bowie MC2 S",
       "transport": "BA/AA over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, low latency, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, low latency, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -509,7 +509,7 @@
       "id": "Baseus Bowie MC2 S 先锋版",
       "name": "Baseus Bowie MC2 S 先锋版",
       "transport": "BA/AA over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, low latency, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, low latency, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -535,7 +535,7 @@
       "id": "Baseus Bowie MP1",
       "name": "Baseus Bowie MP1",
       "transport": "78 9C over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, noise modes, low latency, multipoint switch, custom EQ, presets, button assignments",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, multipoint and saved devices, custom EQ, presets, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -544,7 +544,7 @@
       "id": "Baseus Bowie MS1",
       "name": "Baseus Bowie MS1",
       "transport": "78 9C over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -589,7 +589,7 @@
       "id": "Baseus EH10 NC Lite",
       "name": "Baseus EH10 NC Lite",
       "transport": "78 9C over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -616,7 +616,7 @@
       "id": "Baseus Eli Sport2",
       "name": "Baseus Eli Sport2",
       "transport": "BA/AA over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, multipoint switch, custom EQ, presets, button assignments",
+      "controls": "Battery and firmware, spatial modes, multipoint and saved devices, custom EQ, presets, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -634,7 +634,7 @@
       "id": "Baseus Inspire XC1",
       "name": "Baseus Inspire XC1",
       "transport": "78 9C over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, low latency, LDAC, enhanced battery life, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, low latency, LDAC, enhanced battery life, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -643,7 +643,7 @@
       "id": "Baseus Inspire XH1",
       "name": "Baseus Inspire XH1",
       "transport": "78 9C over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -652,7 +652,7 @@
       "id": "Baseus Inspire XP1",
       "name": "Baseus Inspire XP1",
       "transport": "78 9C over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, noise modes, low latency, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, noise modes and ANC scenes, low latency, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -661,7 +661,7 @@
       "id": "Baseus NoraClip Air",
       "name": "Baseus NoraClip Air",
       "transport": "BA/AA over RFCOMM",
-      "controls": "Battery and firmware, spatial modes, low latency, multipoint switch, custom EQ, button assignments",
+      "controls": "Battery and firmware, spatial modes, low latency, multipoint and saved devices, custom EQ, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -697,16 +697,16 @@
       "id": "Baseus Sleep SK1",
       "name": "Baseus Sleep SK1",
       "transport": "55 AA over RFCOMM",
-      "controls": "Battery, alarm count, sleep volume mode, auto power-off readout, active EQ ID",
-      "virtual_test": false,
+      "controls": "Battery, alarm schedules, sleep volume mode, auto power-off, active EQ ID",
+      "virtual_test": true,
       "hardware_test": false,
-      "verification": "apk"
+      "verification": "virtual"
     },
     {
       "id": "Baseus Storm 1",
       "name": "Baseus Storm 1",
       "transport": "BA/AA over GATT",
-      "controls": "Battery and firmware, noise modes, wear detection, presets, button assignments",
+      "controls": "Battery and firmware, noise modes and ANC scenes, wear detection, presets, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -715,7 +715,7 @@
       "id": "Baseus Storm 3",
       "name": "Baseus Storm 3",
       "transport": "BA/AA over GATT",
-      "controls": "Battery and firmware, noise modes, wear detection, custom EQ, presets, button assignments",
+      "controls": "Battery and firmware, noise modes and ANC scenes, wear detection, custom EQ, presets, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"
@@ -967,7 +967,7 @@
       "id": "Bowie H2",
       "name": "Bowie H2",
       "transport": "BA/AA over GATT",
-      "controls": "Battery and firmware, noise modes, wear detection, button assignments",
+      "controls": "Battery and firmware, noise modes and ANC scenes, wear detection, button assignments",
       "virtual_test": false,
       "hardware_test": false,
       "verification": "apk"

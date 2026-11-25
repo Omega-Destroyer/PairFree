@@ -100,6 +100,179 @@ class BaseusCatalogueTalkTest {
         assertEquals(2, toggle.count(talk::allowed))
     }
 
+    @Test
+    fun editsAlarmAfterCompleteListReadAndRefreshesAfterWrite() {
+        val talk = BaseusSleepTalk(localClock = { 0x01020304 }, utcClock = { 2 })
+        assertNull(talk.change(SettingChange.Press("baseus_alarm_new")))
+        talk.feed(BaseusWire.alarm(1, 1, hex("02000b000000010101a500004003")))
+        assertTrue(talk.groups.isEmpty())
+        talk.feed(BaseusWire.alarm(1, 1, hex("02000b0000000200023801025005")))
+        val rows = talk.groups.single().settings
+        assertEquals(listOf("baseus_alarm_switch_1_07:01", "baseus_alarm_switch_2_09:28"),
+            rows.filterIsInstance<Setting.Toggle>().map { it.key })
+        val enable = talk.change(SettingChange.Toggle("baseus_alarm_switch_2_09:28", true))!!
+        assertArrayEquals(BaseusWire.alarm(3, 2, hex("0000000201")), enable.first())
+        assertTrue(enable.all(talk::allowed))
+        talk.feed(BaseusWire.alarm(3, 2, hex("01")))
+        assertTrue(talk.change(SettingChange.Press("baseus_alarm_edit_1_07:01"))!!.isEmpty())
+        assertNull(talk.change(SettingChange.Choice("baseus_alarm_time", "25:01")))
+        talk.change(SettingChange.Choice("baseus_alarm_time", "06:45"))
+        talk.change(SettingChange.Toggle("baseus_alarm_monday", true))
+        talk.change(SettingChange.Level("baseus_alarm_volume", 70))
+        talk.change(SettingChange.Choice("baseus_alarm_snooze", "10"))
+        val save = talk.change(SettingChange.Press("baseus_alarm_save"))!!
+        assertArrayEquals(BaseusWire.alarm(0x10, 2, hex("01020304")), save[0])
+        assertArrayEquals(BaseusWire.alarm(2, 2, hex("000000010101950100460a")), save[1])
+        assertArrayEquals(BaseusWire.alarm(1, 1), save[2])
+        assertTrue(save.all(talk::allowed))
+        talk.feed(BaseusWire.alarm(2, 2, hex("00")))
+        assertEquals("baseus_alarm_editor", talk.groups.single().key)
+        talk.feed(BaseusWire.alarm(2, 2, hex("01")))
+        assertEquals("baseus_alarm_editor", talk.groups.single().key)
+        val retry = talk.change(SettingChange.Press("baseus_alarm_save"))!!
+        assertArrayEquals(save[1], retry[1])
+        talk.feed(BaseusWire.alarm(2, 2, hex("01")))
+        assertEquals("baseus_alarms", talk.groups.single().key)
+
+        talk.change(SettingChange.Press("baseus_alarm_new"))
+        val create = talk.change(SettingChange.Press("baseus_alarm_save"))!!
+        assertArrayEquals(hex("00000003"), create[1].copyOfRange(6, 10))
+        assertTrue(talk.unanswered(create[1]))
+        assertArrayEquals(create[1], talk.change(SettingChange.Press("baseus_alarm_save"))!![1])
+        talk.feed(BaseusWire.alarm(2, 2, hex("01")))
+        talk.change(SettingChange.Press("baseus_alarm_edit_1_07:01"))
+        val delete = talk.change(SettingChange.Press("baseus_alarm_delete"))!!
+        assertArrayEquals(BaseusWire.alarm(4, 2, hex("00000001")), delete.first())
+        assertTrue(delete.all(talk::allowed))
+        talk.feed(BaseusWire.alarm(4, 2, hex("01")))
+        talk.feed(BaseusWire.alarm(7, 1, hex("1e")))
+        val timer = talk.change(SettingChange.Level("baseus_auto_power_off_minutes", 90))!!
+        assertArrayEquals(BaseusWire.alarm(7, 2, hex("5a")), timer.first())
+        assertTrue(timer.all(talk::allowed))
+    }
+
+    @Test
+    fun editsV2AncCycleUsingModelChildrenAndReportedAssignment() {
+        val model = BaseusModels.all.first { model ->
+            model.supported && model.transport == BaseusTransport.RFCOMM_DIRECT &&
+                model.gestures.any { it.button != null && it.children[6]?.toSet() == setOf(0, 1, 2) && 6 in it.actions }
+        }
+        val slot = model.gestures.first { it.button != null && it.children[6]?.toSet() == setOf(0, 1, 2) && 6 in it.actions }
+        val button = requireNotNull(slot.button)
+        val talk = BaseusTalk(model)
+        talk.feed(pa(0xaa, 0x8b, 1))
+        talk.takeOutbox()
+        talk.feed(pa(0xaa, 0x8c, button, slot.slot, 6))
+        val query = pa(0xba, 0x8e, button, slot.slot, 6)
+        assertArrayEquals(query, talk.takeOutbox().single())
+        assertTrue(talk.allowed(query))
+        talk.feed(pa(0xaa, 0x8e, button, slot.slot, 6, 2, 1, 2))
+        val key = "baseus_anc_cycle_${button}_${slot.slot}_0"
+        assertNull(talk.change(SettingChange.Toggle("baseus_anc_cycle_${button}_${slot.slot}_1", false)))
+        val change = talk.change(SettingChange.Toggle(key, true))!!
+        assertArrayEquals(pa(0xba, 0x8f, button, slot.slot, 6, 3, 1, 2, 0), change.first())
+        assertTrue(change.all(talk::allowed))
+        assertFalse(talk.allowed(pa(0xba, 0x8f, button, slot.slot, 6, 1, 0)))
+    }
+
+    @Test
+    fun writesModelSpecificLightingFieldsOnlyAfterValidStatus() {
+        val talk = BaseusTalk(product("AeQur 30 Air"))
+        assertTrue(talk.start().any { it.contentEquals(hex("ba40")) })
+        assertNull(talk.change(SettingChange.Level("baseus_lamp_brightness", 14)))
+        talk.feed(hex("aa400201"))
+        assertFalse(talk.groups.any { it.key == "baseus_lamp" })
+        talk.feed(hex("aa400103010a"))
+        val brightness = talk.change(SettingChange.Level("baseus_lamp_brightness", 14))!!
+        assertArrayEquals(hex("ba410103010e"), brightness.first())
+        assertTrue(brightness.all(talk::allowed))
+        assertFalse(talk.allowed(hex("ba4101030115")))
+        val animated = talk.change(SettingChange.Choice("baseus_lamp_color", "7"))!!
+        assertArrayEquals(hex("ba410107000a"), animated.first())
+        assertArrayEquals(hex("ba4102ffffff"), talk.change(SettingChange.Choice("baseus_lamp_mode", "off"))!!.first())
+
+        val g10 = BaseusTalk(product("AeQur G10"))
+        g10.feed(hex("aa400101"))
+        assertArrayEquals(hex("ba410103"), g10.change(SettingChange.Choice("baseus_lamp_preset", "3"))!!.first())
+        assertArrayEquals(hex("ba4100ff"), g10.change(SettingChange.Choice("baseus_lamp_mode", "off"))!!.first())
+    }
+
+    @Test
+    fun publishesCompleteSmartConnectionListAndValidatesSelectedPeer() {
+        val talk = BaseusMh1Talk()
+        talk.feed(hex("aa3b0102"))
+        assertTrue(talk.takeOutbox().isEmpty())
+        talk.feed(hex("aa9601"))
+        assertArrayEquals(hex("ba3e"), talk.takeOutbox().single())
+        assertTrue(talk.allowed(hex("ba3e")))
+        talk.feed(hex("aa3e00020101000102030405060550686f6e65"))
+        assertFalse(talk.groups.any { it.key == "baseus_peers" })
+        assertFalse(talk.feed(hex("aa3e0002020000102030")).changed)
+        assertTrue(talk.feed(hex("405060024c54")).changed)
+        val rows = talk.groups.single { it.key == "baseus_peers" }.settings
+        assertEquals(listOf("Phone", "LT"), rows.filterIsInstance<Setting.Information>().map { it.value })
+        val connect = talk.change(SettingChange.Toggle("baseus_peer_link_2", true))!!
+        assertArrayEquals(hex("ba3d01102030405060"), connect.first())
+        assertTrue(connect.all(talk::allowed))
+        assertFalse(talk.allowed(hex("ba3d01102030405061")))
+        assertTrue(talk.feed(hex("aa3d011020304050600101")).answers.isEmpty())
+        assertTrue(talk.answers(connect.first(), talk.feed(hex("aa3d011020304050600201")).answers.single()))
+        assertArrayEquals(hex("ba3d03102030405060"), talk.change(SettingChange.Press("baseus_peer_forget_2"))!!.first())
+        assertNull(talk.change(SettingChange.Press("baseus_peer_forget_1")))
+        talk.feed(hex("aa9600"))
+        assertFalse(talk.groups.any { it.key == "baseus_peers" })
+        assertFalse(talk.allowed(connect.first()))
+    }
+
+    @Test
+    fun enablesDynamicSoundAfterModeReplyAndUsesFirmwareStrengthRange() {
+        val talk = BaseusTalk(product("Baseus Bowie M3s"))
+        assertTrue(talk.start().any { it.contentEquals(hex("ba91")) })
+        val strength = SettingChange.Choice("baseus_dynamic_bass", "3")
+        assertNull(talk.change(strength))
+        talk.feed(hex("aa910102"))
+        assertTrue(talk.groups.flatMap { it.settings }.any { it.key == strength.key })
+        val write = talk.change(strength)!!
+        assertArrayEquals(hex("ba920103"), write.first())
+        assertTrue(write.all(talk::allowed))
+        assertFalse(talk.allowed(hex("ba920104")))
+        talk.feed(hex("aa9102aa024b004601"))
+        assertEquals(75, talk.state.batteryLeft)
+        assertNull(talk.change(strength))
+    }
+
+    @Test
+    fun writesOnlyTheModelsDocumentedAncScenesAndCustomStrengths() {
+        val talk = BaseusTalk(product("Baseus Bowie MC2 NC"))
+        talk.feed(wrappedReply("020103330168"))
+        assertNull(talk.change(SettingChange.Choice("baseus_anc_scene", "commute")))
+        val travel = talk.change(SettingChange.Choice("baseus_anc_scene", "travel"))!!
+        assertArrayEquals(hex("ba34016c"), travel.first())
+        assertTrue(travel.all(talk::allowed))
+        assertArrayEquals(hex("ba340105"), talk.change(SettingChange.Choice("baseus_anc_scene", "custom"))!!.first())
+        talk.feed(wrappedReply("020103330105"))
+        val strength = talk.change(SettingChange.Level("anc_level", 3))!!
+        assertArrayEquals(hex("ba340103"), strength.first())
+        assertTrue(strength.all(talk::allowed))
+        assertFalse(talk.allowed(hex("ba340106")))
+    }
+
+    @Test
+    fun changesShutterTimingOnlyForAnAssignedCameraGesture() {
+        val talk = BaseusTalk(product("Baseus Bass BS2 NC"))
+        val delayed = SettingChange.Choice("baseus_shutter_0_3", "1")
+        talk.feed(wrappedReply("0201028b01"))
+        talk.takeOutbox()
+        talk.feed(wrappedReply("0201048c000312"))
+        assertArrayEquals(hex("ba8e000312"), talk.takeOutbox().single())
+        assertNull(talk.change(delayed))
+        talk.feed(wrappedReply("0201068e0003120100"))
+        val write = talk.change(delayed)!!
+        assertArrayEquals(hex("ba8f0003120101"), write.first())
+        assertTrue(write.all(talk::allowed))
+        assertFalse(talk.allowed(hex("ba8f000312020001")))
+    }
+
     private fun product(name: String): BaseusProduct = requireNotNull(BaseusModels.fromName(name))
     private fun hex(text: String): ByteArray = text.hexBytes()
     private fun wrappedReply(content: String): ByteArray {

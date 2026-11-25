@@ -7,7 +7,13 @@ public enum class BaseusTransport { GATT, RFCOMM_DIRECT, RFCOMM_789C }
 public data class BaseusGatt(val service: String, val notify: String, val write: String, val discover: Boolean)
 internal enum class BaseusEqMode { NONE, FILTER_ROWS, ID_ONLY, TWO_BANKS }
 internal data class BaseusPreset(val id: Int, val name: String, val banks: List<String?>)
-internal data class BaseusGesture(val slot: Int, val shared: Boolean, val actions: Set<Int>, val button: Int? = null)
+internal data class BaseusGesture(
+    val slot: Int,
+    val shared: Boolean,
+    val actions: Set<Int>,
+    val button: Int? = null,
+    val children: Map<Int, List<Int>> = emptyMap(),
+)
 
 public class BaseusProduct internal constructor(
     public val name: String,

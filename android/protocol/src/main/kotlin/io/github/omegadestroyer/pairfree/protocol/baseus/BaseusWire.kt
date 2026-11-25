@@ -88,7 +88,7 @@ internal class BaseusFrameReader(private val first: Int, private val second: Int
     }
 }
 
-internal class BaseusRawReader(private val size: (Int) -> Int?) {
+internal class BaseusRawReader(private val size: (ByteArray, Int, Int) -> Int?) {
     private var pending = ByteArray(0)
 
     fun feed(input: ByteArray): List<ByteArray> {
@@ -96,7 +96,7 @@ internal class BaseusRawReader(private val size: (Int) -> Int?) {
         val packets = mutableListOf<ByteArray>()
         var start = 0
         while (start + 1 < pending.size) {
-            val length = if (pending[start].u8() == 0xaa) size(pending[start + 1].u8()) else null
+            val length = if (pending[start].u8() == 0xaa) size(pending, start + 2, pending[start + 1].u8()) else null
             if (length == null) {
                 start++
                 continue

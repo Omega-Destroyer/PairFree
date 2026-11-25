@@ -17,12 +17,20 @@ import io.github.omegadestroyer.pairfree.protocol.Value
 /** Baseus inner BA/AA commands, with the envelope selected from the APK model table. */
 public class BaseusTalk(private val product: BaseusProduct, private val maxWrite: Int = Int.MAX_VALUE) : SessionTalk<ByteArray>(), BandEq {
     private val flags = mutableMapOf<Int, Int>()
+    private val childChoices = mutableMapOf<Triple<Int, Int, Int>, List<Int>>()
     private val assignments = mutableMapOf<Triple<Int, Int, Int>, Int>()
     private val switches = SWITCHES.filter { it.control in product.controls }.distinctBy { it.key }
+    private val peers = if ("Smart connection" in product.controls) BaseusPeers() else null
+    private val lamp = BaseusLamp.forModel(product.name)
     private val frames = BaseusFrameReader(0x78, 0x9c)
-    private val raw = BaseusRawReader(REPLY_SIZES::get)
+    private val raw = BaseusRawReader(::replySize)
     private var anc: Int? = null
     private var scene: Int? = null
+    private val scenes = SCENES[product.name].orEmpty()
+    private val ancStrengths = if (product.name in CUSTOM_ANC) 1..5 else IntRange.EMPTY
+    private val hasDynamicSound = "Dynamic sound" in product.controls
+    private var dynamicMode: Int? = null
+    private var dynamicLevel: Int? = null
     private var spatial: Int? = null
     private var eqId: Int? = null
     private var eqChannel = 0
@@ -77,6 +85,9 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
             add(ba(0x90))
             add(ba(0x30))
         }
+        if (lamp != null) add(ba(0x40))
+        if (peers != null) add(ba(0x3b))
+        if (hasDynamicSound) add(ba(0x91))
         switches.map { it.read }.forEach { add(ba(it)) }
         if ("Hearing protection" in product.controls) add(ba(0x93))
         product.gestures.filter { it.button == null && !v2 }.forEach { add(ba(0x21, it.slot)) }
@@ -100,9 +111,14 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
         return false
     }
 
-    override fun replyMs(message: ByteArray): Long = if (message[1].u8() in WRITE_IDS) 800 else 0
+    override fun replyMs(message: ByteArray): Long = when (message[1].u8()) {
+        0x3d -> 6000
+        in WRITE_IDS -> 800
+        else -> 0
+    }
 
-    override fun answers(sent: ByteArray, got: Any): Boolean = sent[1].u8() == got
+    override fun answers(sent: ByteArray, got: Any): Boolean =
+        if (sent[1].u8() == 0x3d) sent.drop(2) == got else sent[1].u8() == got
 
     override fun feed(bytes: ByteArray): Fed {
         val before = state
@@ -113,12 +129,14 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
             BaseusTransport.RFCOMM_789C -> frames.feed(bytes).flatMap(BaseusWire::records)
             BaseusTransport.RFCOMM_DIRECT -> raw.feed(bytes)
         }
-        val answers = mutableListOf<Int>()
+        val answers = mutableListOf<Any>()
         for (message in messages) {
             if (message.size < 3 || message[0].u8() != 0xaa) continue
             val opcode = message[1].u8()
-            if (opcode in WRITE_IDS) answers.add(opcode)
-            read(opcode, message.copyOfRange(2, message.size))
+            val payload = message.copyOfRange(2, message.size)
+            if (opcode == 0x3d) BaseusPeers.answer(payload)?.let(answers::add)
+            else if (opcode in WRITE_IDS) answers.add(opcode)
+            read(opcode, payload)
         }
         return Fed(state != before || groups != oldGroups || eqId != oldEq, answers)
     }
@@ -153,6 +171,8 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
                     publish(Command.ANC_MODE, Value.Number(it.key))
                 }
             }
+            0x3b, 0x3e -> peers?.read(opcode, payload, flags[0x96] == 1, outbox)
+            0x40 -> lamp?.read(payload)
             0x42 -> if ("Spatial audio" in product.controls && value in 0..3) spatial = value
             0x8b -> if (value in 0..1 && payload.size == 1) {
                 val wasV2 = v2
@@ -164,16 +184,55 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
             0x8c -> if (v2 && payload.size >= 3 && payload.size % 2 == 1) {
                 for (i in 1 until payload.size step 2) {
                     if (product.gestures.any { it.button == value && it.slot == payload[i].u8() }) {
-                        assignments[Triple(value, payload[i].u8(), 0)] = payload[i + 1].u8()
+                        val slot = payload[i].u8()
+                        val action = payload[i + 1].u8()
+                        val previous = assignments.put(Triple(value, slot, 0), action)
+                        val child = product.gestures.first { it.button == value && it.slot == slot }.children
+                        if (action != previous && action in child) {
+                            childChoices.remove(Triple(value, slot, action))
+                            outbox.add(ba(0x8e, value, slot, action))
+                        }
                     }
                 }
+            }
+            0x8e -> readChildren(payload)
+            0x91 -> if (hasDynamicSound && payload.size in 1..2 && value in DYNAMIC_MODES.indices) {
+                dynamicMode = value
+                dynamicLevel = payload.getOrNull(1)?.u8()?.takeIf { it in 0..3 }
             }
             0x90 -> eqChannel = payload.last().u8()
             0x93 -> if ("Hearing protection" in product.controls && payload.size >= 2 && value in 0..1) {
                 hearingLimit = if (value == 0) 0 else payload[1].u8().let { if (it == 255) 85 else it }
             }
-            else -> if (value in 0..1 && switches.any { it.read == opcode }) flags[opcode] = value
+            else -> if (value in 0..1 && switches.any { it.read == opcode }) {
+                val previous = flags.put(opcode, value)
+                if (opcode == 0x96 && value != previous) peers?.multipointChanged(value == 1, outbox)
+            }
         }
+    }
+
+    private fun replySize(bytes: ByteArray, offset: Int, code: Int): Int? {
+        if (peers != null && code in PEER_REPLIES) return BaseusPeers.replySize(bytes, offset, code)
+        if (code == 0x91 && hasDynamicSound) {
+            if (offset + 1 >= bytes.size) return 2
+            return if (bytes[offset + 1].u8() == 0xaa) 1 else 2
+        }
+        if (code != 0x8e) return REPLY_SIZES[code]
+        if (bytes.size - offset < 4) return 4
+        val count = bytes[offset + 3].u8()
+        return if (count <= 3) 4 + count else null
+    }
+
+    private fun readChildren(payload: ByteArray) {
+        if (!v2 || payload.size < 4) return
+        val button = payload[0].u8()
+        val slot = payload[1].u8()
+        val action = payload[2].u8()
+        val count = payload[3].u8()
+        if (payload.size != 4 + count || assignments[Triple(button, slot, 0)] != action) return
+        val choices = product.gestures.firstOrNull { it.button == button && it.slot == slot }?.children?.get(action) ?: return
+        val values = payload.drop(4).map { it.u8() }
+        if (values.distinct().size == count && values.all { it in choices }) childChoices[Triple(button, slot, action)] = values
     }
 
     private val outbox = mutableListOf<ByteArray>()
@@ -213,18 +272,44 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
 
     override val groups: List<SettingGroup> get() = buildList {
         val noise = switches.filter { it.tab == SettingTab.HOME }.mapNotNull(::toggle).toMutableList<Setting>()
-        if (anc == 1 && product.name in LEGACY_SCENES) {
-            noise.add(Setting.Choice("baseus_anc_scene", SCENES.entries.firstOrNull { it.value == scene }?.key, SCENES.keys.toList()))
+        if (anc == 1 && scenes.isNotEmpty()) {
+            val current = scene
+            val custom = current != null && current in ancStrengths
+            val selected = if (custom) "custom" else scenes.entries.firstOrNull { it.value == current }?.key
+            val choices = scenes.keys.toList() + if (ancStrengths.isEmpty()) emptyList() else listOf("custom")
+            noise.add(Setting.Choice("baseus_anc_scene", selected, choices))
+            if (custom) noise.add(Setting.Level("anc_level", requireNotNull(current), ancStrengths.first, ancStrengths.last))
         }
         if (noise.isNotEmpty()) add(SettingGroup("noise", SettingTab.HOME, noise))
         val sound = switches.filter { it.tab == SettingTab.SOUND }.mapNotNull(::toggle).toMutableList<Setting>()
         spatial?.let { sound.add(Setting.Choice("baseus_spatial_mode", SPATIAL[it], SPATIAL.keys.filter { it != 3 || it == spatial }.map(SPATIAL::getValue))) }
         hearingLimit?.let { sound.add(Setting.Choice("baseus_volume_limit", it.toString(), LIMITS.map(Int::toString))) }
+        dynamicMode?.let { mode ->
+            sound.add(Setting.Choice("baseus_dynamic_sound", DYNAMIC_MODES[mode], DYNAMIC_MODES))
+            if (mode == 1) dynamicLevel?.let { sound.add(Setting.Choice("baseus_dynamic_bass", it.takeIf { value -> value > 0 }?.toString(), listOf("1", "2", "3"))) }
+        }
         if (sound.isNotEmpty()) add(SettingGroup("sound_effects", SettingTab.SOUND, sound))
         val device = switches.filter { it.tab == SettingTab.DEVICE }.mapNotNull(::toggle)
         if (device.isNotEmpty()) add(SettingGroup("connection", SettingTab.DEVICE, device))
+        peers?.group(flags[0x96] == 1)?.let(::add)
+        lamp?.group?.let(::add)
         val buttons = gestureRows()
         if (buttons.isNotEmpty()) add(SettingGroup("touch", SettingTab.CONTROLS, buttons))
+        for (item in product.gestures.filter { v2 && it.button != null }) {
+            val key = item.key(0).removePrefix("baseus_gesture_")
+            val action = assignments[Triple(item.button!!, item.slot, 0)] ?: continue
+            val available = item.children[action] ?: continue
+            val current = childChoices[Triple(item.button, item.slot, action)] ?: continue
+            val rows = when (action) {
+                6 -> available.map { value ->
+                    val on = value in current
+                    Setting.Toggle("baseus_anc_cycle_${key}_$value", on, enabled = !on || current.size > 2)
+                }
+                18 -> listOf(Setting.Choice("baseus_shutter_${key}", current.singleOrNull()?.toString(), available.map(Int::toString)))
+                else -> emptyList()
+            }
+            if (rows.isNotEmpty()) add(SettingGroup(item.key(0), SettingTab.CONTROLS, rows))
+        }
     }
 
     private fun toggle(item: Switch): Setting.Toggle? = flags[item.read]?.let { Setting.Toggle(item.key, it == 1) }
@@ -250,7 +335,14 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
         return listOf(ba(0x34, mode, selected), ba(0x33))
     }
 
-    override fun change(change: SettingChange): List<ByteArray>? = when (change) {
+    override fun change(change: SettingChange): List<ByteArray>? {
+        childChange(change)?.let { return it }
+        lamp?.change(change)?.let { return it }
+        peers?.change(change, flags[0x96] == 1)?.let { return it }
+        dynamicChange(change)?.let { return it }
+        if (change is SettingChange.Level && change.key == "anc_level" && anc == 1 &&
+            scene in ancStrengths && change.value in ancStrengths) return listOf(ba(0x34, 1, change.value), ba(0x33))
+        return when (change) {
         is SettingChange.Toggle -> switches.firstOrNull { it.key == change.key && it.read in flags }?.let {
             val value = if (change.on) 1 else 0
             val write = if (it.write == 0x79) ba(it.write, value, 0) else ba(it.write, value)
@@ -258,13 +350,54 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
         }
         is SettingChange.Choice -> choice(change.key, change.option)
         else -> null
+        }
+    }
+
+    private fun dynamicChange(change: SettingChange): List<ByteArray>? {
+        val current = dynamicMode ?: return null
+        val message = when {
+            change is SettingChange.Choice && change.key == "baseus_dynamic_sound" -> {
+                val mode = DYNAMIC_MODES.indexOf(change.option)
+                if (mode < 0) return null
+                val strength = dynamicLevel ?: if (mode == 1) 1 else null
+                if (strength == null) ba(0x92, mode) else ba(0x92, mode, strength)
+            }
+            change is SettingChange.Choice && change.key == "baseus_dynamic_bass" &&
+                current == 1 && dynamicLevel != null && change.option in listOf("1", "2", "3") -> ba(0x92, current, change.option.toInt())
+            else -> return null
+        }
+        return listOf(message, ba(0x91))
+    }
+
+    private fun childChange(change: SettingChange): List<ByteArray>? {
+        if (!v2) return null
+        val action = when {
+            change is SettingChange.Toggle && change.key.startsWith("baseus_anc_cycle_") -> 6
+            change is SettingChange.Choice && change.key.startsWith("baseus_shutter_") -> 18
+            else -> return null
+        }
+        val suffix = change.key.removePrefix(if (action == 6) "baseus_anc_cycle_" else "baseus_shutter_").split('_')
+        val button = suffix.getOrNull(0)?.toIntOrNull() ?: return null
+        val slot = suffix.getOrNull(1)?.toIntOrNull() ?: return null
+        val available = product.gestures.firstOrNull { it.button == button && it.slot == slot }?.children?.get(action) ?: return null
+        if (assignments[Triple(button, slot, 0)] != action) return null
+        val previous = childChoices[Triple(button, slot, action)] ?: return null
+        val next = when (change) {
+            is SettingChange.Choice -> listOf(change.option.toIntOrNull()?.takeIf { it in available } ?: return null)
+            is SettingChange.Toggle -> {
+                val value = suffix.getOrNull(2)?.toIntOrNull()?.takeIf { it in available } ?: return null
+                available.filter { if (it == value) change.on else it in previous }.takeIf { it.size >= 2 } ?: return null
+            }
+            else -> return null
+        }
+        return listOf(ba(0x8f, button, slot, action, next.size, *next.toIntArray()), ba(0x8e, button, slot, action))
     }
 
     private fun choice(key: String, value: String): List<ByteArray>? {
         val setting = groups.flatMap { it.settings }.filterIsInstance<Setting.Choice>().firstOrNull { it.key == key } ?: return null
         if (value !in setting.options) return null
         return when (key) {
-            "baseus_anc_scene" -> listOf(ba(0x34, 1, SCENES.getValue(value)), ba(0x33))
+            "baseus_anc_scene" -> listOf(ba(0x34, 1, if (value == "custom") ancStrengths.last else scenes.getValue(value)), ba(0x33))
             "baseus_spatial_mode" -> listOf(ba(0x43, SPATIAL.entries.first { it.value == value }.key), ba(0x42))
             "baseus_volume_limit" -> {
                 val limit = value.toInt()
@@ -287,8 +420,14 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
     override fun allowed(message: ByteArray): Boolean {
         if (message.size < 2 || message.size > maxWrite || message[0].u8() != 0xba) return false
         if ((start() + poll()).any { it.contentEquals(message) }) return true
+        if (message.size == 4 && anc == 1 && scene in ancStrengths &&
+            message[1].u8() == 0x34 && message[2].u8() == 1 && message[3].u8() in ancStrengths) return true
+        if (lamp?.allowed(message) == true || peers?.allowed(message, flags[0x96] == 1) == true) return true
         if (message[1].u8() == 0x8c && message.size == 4 && v2 &&
             product.gestures.any { it.button == message[2].u8() && (message[3].u8() == 0xff || it.slot == message[3].u8()) }) return true
+        if (message[1].u8() == 0x8e && message.size == 5 && v2 &&
+            product.gestures.any { it.button == message[2].u8() && it.slot == message[3].u8() &&
+                message[4].u8() in it.children && assignments[Triple(message[2].u8(), message[3].u8(), 0)] == message[4].u8() }) return true
         if (message[1].u8() == 0x31) return customGains(message) != null ||
             presets().any { preset -> presetFrames(preset).any(message::contentEquals) }
         if (anc != null && Command.ANC_MODE.labels.keys.any { set(Command.ANC_MODE, it)?.any(message::contentEquals) == true }) return true
@@ -310,12 +449,20 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
         val ALTERNATE_Q = listOf(12, 12, 12, 14, 14, 12, 8, 8)
         val NOISE = listOf("off", "anc", "transparency")
         val SPATIAL = mapOf(0 to "normal", 1 to "music", 2 to "cinema", 3 to "gaming")
+        val DYNAMIC_MODES = listOf("off", "bass", "dynamic")
         val LIMITS = listOf(0, 75, 80, 85, 90, 95, 100)
         val LEGACY_SCENES = setOf("Bowie 35 Max", "Bowie 30 Max", "Bowie H1s Pro")
-        val SCENES = mapOf("commute" to 0x65, "indoor" to 0x66, "outdoor" to 0x67)
+        val SCENES = LEGACY_SCENES.associateWith { mapOf("commute" to 0x65, "indoor" to 0x66, "outdoor" to 0x67) } + mapOf(
+            "Baseus Bowie MC2 NC" to mapOf("adaptive" to 0x68, "travel" to 0x6c),
+            "Baseus Inspire XP1" to mapOf("adaptive" to 0x68, "indoor" to 0x66, "outdoor" to 0x67, "commute" to 0x65),
+            "Bowie H2" to mapOf("mild" to 0x69, "deep" to 0x6a),
+            "Baseus Storm 1" to mapOf("adaptive" to 0x68, "mild" to 0x69, "deep" to 0x6a),
+            "Baseus Storm 3" to mapOf("adaptive" to 0x68, "normal" to 0x6b),
+        )
+        val CUSTOM_ANC = setOf("Baseus Bowie MC2 NC", "Baseus Inspire XP1")
         val ACTIONS = mapOf(0 to "none", 1 to "play_pause", 2 to "previous_track", 3 to "next_track", 4 to "assistant",
             5 to "low_latency", 6 to "noise_control", 7 to "spatial_audio", 8 to "gaming", 9 to "rapid_mode",
-            10 to "lighting", 11 to "volume_up", 12 to "volume_down", 13 to "bass_boost", 14 to "sleep_mode")
+            10 to "lighting", 11 to "volume_up", 12 to "volume_down", 13 to "bass_boost", 14 to "sleep_mode", 18 to "take_picture")
         val SWITCHES = listOf(
             Switch("Low latency", 0x23, 0x24, "sh_low_latency", SettingTab.DEVICE),
             Switch("Wear detection", 0x25, 0x26, "ear_detection", SettingTab.DEVICE),
@@ -329,7 +476,8 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
             Switch("LDAC", 0x74, 0x75, "ef_ldac", SettingTab.DEVICE),
             Switch("Sleep helper", 0x78, 0x79, "baseus_sleep_mode", SettingTab.DEVICE),
         )
-        val WRITE_IDS = setOf(0x22, 0x24, 0x26, 0x31, 0x34, 0x39, 0x43, 0x52, 0x54, 0x56, 0x58, 0x6d, 0x75, 0x79, 0x8d, 0x94, 0x97)
+        val PEER_REPLIES = setOf(0x3b, 0x3d, 0x3e)
+        val WRITE_IDS = setOf(0x22, 0x24, 0x26, 0x31, 0x34, 0x39, 0x41, 0x43, 0x52, 0x54, 0x56, 0x58, 0x6d, 0x75, 0x79, 0x8d, 0x8f, 0x92, 0x94, 0x97)
         val REPLY_SIZES = mapOf(0x02 to 4, 0x19 to 5, 0x21 to 3, 0x27 to 1, 0x30 to 1, 0x33 to 2,
             0x42 to 1, 0x8c to 3, 0x78 to 2, 0x8b to 1, 0x90 to 1, 0x93 to 2) +
             SWITCHES.associate { it.read to if (it.read == 0x78) 2 else 1 } +

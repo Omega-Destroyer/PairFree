@@ -1,0 +1,185 @@
+# Baseus audio command reference
+
+Baseus Android 2.18.0 uses the same inner audio commands across GATT, direct RFCOMM and
+wrapped RFCOMM. Start from the [per-model catalogue](MODELS.md) and choose the wire
+format from the [transport notes](TRANSPORT.md). Sleep SK1 uses its own alarm protocol.
+Bowie MH1 has a separate [hardware-backed reference](PROTOCOL.md).
+
+The tables give command IDs in hexadecimal. Prepend `ba` to the request IDs. The
+corresponding `aa` events contain state, capability data or write results. The number of
+bytes consumed by an app handler gives a minimum for that handler. Use the actual GATT
+notification boundary or the wrapped record length. Direct RFCOMM needs known lengths
+and buffering for the selected model. An `aa` byte can occur inside a payload.
+
+## Connection and identity
+
+| Query | Event | Fields used by the app |
+|---|---|---|
+| `01` | Several `aa` events | Startup status. `EarphoneFunctionShowFragmentNewUI` chooses this burst with `DeviceManager.S0`. Other legacy models use individual queries. Modern panels also issue the burst. |
+| `02` | `02` | `BleUtils.d` recognizes `aa 02 level0 00 level1 01`. The panel and product determine which position represents an ear or the main battery. MH1 has the captured two-pair format. |
+| `19` | `19` | `status version0_be16 version1_be16`. `EarHeadSetViewModel.u` uses the first version if status is 0 or 1 or the first version is nonzero. Otherwise it uses the second. Its display takes major and minor from the high and low nibbles of byte 0 and displays byte 1 as a decimal patch, padded to two digits. |
+| `27` | `27` | Battery byte for the case or main unit where that panel consumes it. |
+| `90` | `90` | The last payload byte is the EQ catalogue channel. The app passes it as two hex characters. Default channel is `00` until a model-specific channel is learned. |
+| | `8b` | The first payload byte `01` selects the v2 gesture editor on modern panels. The v1 and v2 asset matches are recorded separately. |
+
+On GATT, the app enables notifications on the model's configured characteristic and
+queues writes to the configured write characteristic. `HomeFragmentPresenter.o2`
+requests an MTU of 251 on its default audio path. Other model branches request
+different MTUs. The legacy EQ writer waits for a successful MTU callback before
+sending coefficients, and its alternate path requests expansion if the first callback
+is missing. PairFree should size a write to the negotiated limit and verify any
+segmentation from a capture for that model. The SDK's `onCharacteristicChanged`
+hands each notification to the parser and uses a matching response prefix to advance
+its request queue.
+
+## Audio and switches
+
+These inner commands come from `EarphoneFunctionShowFragmentNewUI.Query/Setting/ResultHandle`,
+`EarHeadSetViewModel`, `PanoramicSoundViewModel`, `NoiseReduceDataModel`,
+`EarSoundSettingViewModel`, and the modern panel handlers. Query or expose a row when
+the model profile and replies support it. Ordinary flags are `00` off and `01` on.
+
+| Feature | Query | Write payload after opcode | Event fields or conditions |
+|---|---|---|---|
+| Active EQ and preset | `30` | `31 preset [channel] [coefficients]` | `aa 30` supplies active ID. `aa 31 01` confirms the write. See [EQ formats](#eq-formats). |
+| Low latency | `23` | `24 flag` | `aa 23` state. Check `aa 24` then query again. |
+| Wear sensing | `25` | `26 flag` | `GestureBleManager.a/b`. |
+| ANC and transparency | `33`, `35` on the legacy ANC screen | `34 mode scene` | `aa 33 mode scene`. `aa 34 01` confirms and triggers `33` readback. `aa 35 01/00` reports worn/not worn to the legacy ANC popup. |
+| Desktop mode | `38` | `39 flag` | `aa 38` state, `aa 39` result. |
+| Ambient lighting | `40` | `41 config...` | `aa 40` state, `aa 41` result. Use the model's lamp controls. |
+| Spatial sound | `42` | `43 mode` | `aa 42` mode. `aa 43 01` acknowledges. App checks the model before offering game or scene-specific variants. |
+| Quick call enhancement | | `4c flag` | `aa 4b` reports state. Separate from the hardware microphone and ANC settings. |
+| Rapid mode | | `50 flag` | The panels handle `aa 50` for the switch. The `4f` write in the hearing-test path has a separate purpose. |
+| Wind noise reduction | `51` | `52 flag` | `aa 51` state, `aa 52` result. |
+| Bass boost | `53` | `54 flag` or model-specific payload | Older mode is a flag. The newer Bass 1+ panel has a separate enhancement variant. |
+| Low-frequency enhancement | `55` | `56 value` | Legacy switch uses `00/01`. Keep separate from `53/54`. |
+| Legacy dual connection | `57` | `58 flag` | `aa 57` state, `aa 58` result. |
+| Enhanced battery life | `6c` | `6d flag` | Inspire XP1's EQ path waits for the `aa 6d` response as part of switching modes. |
+| LDAC | `74` | `75 flag` | Switching can reconnect Bluetooth. |
+| LHDC | | `77 flag` | Separate from LDAC. The app can gate EQ by the active codec. |
+| Sleep helper | `78` | `79 flag 00` | `aa 78` state. The timer itself is scheduled by the phone. |
+| Dynamic sound | `7a` | `7b value` | Current value from `aa 7a`, setting result from `aa 7b`. |
+| Hearing protection | `93` | `94 flag limit` | `limit` is a dB value. `ff` selects 85 dB when enabled and is also used for the disabled write. |
+| Smart multipoint switch | `96` | `97 flag` | Separate from `57/58`. See [peer controls](#smart-connection-peers). |
+| Find sound | | `10 target flag` | Target bytes `00`, `01`, `02` are sent by the corresponding left, right and both paths. `01` flag starts sound and `00` stops. The map can come from phone-side location. |
+
+For ANC, `NoiseReduceDataModel.n` encodes normal `00`, cancellation `01`, and
+transparency `02`. A mode of 11 in its newer UI is converted to cancellation before
+encoding. Cancellation gets a scene or strength byte and uses `ff` if unspecified.
+Transparency uses a positive transparency scene where the panel supplies one, otherwise
+`ff`. Normal normally uses `ff`. Legacy `NoiseReducePopWindow` passes the selected
+mode and scene directly to `BleCommandUtil.k`. Preserve the model's panel choice here.
+Scene assignments differ even when the opcode pair is identical.
+
+## Gestures
+
+The [model data](../../data/baseus/catalogue.json) preserves editor layout choices,
+action IDs, defaults and mutual-exclusion rules. Match the current assignments from
+firmware before rendering or editing them.
+
+| v1 slot | Gesture | Typical write |
+|---|---|---|
+| `00` | Double press | `ba 22 00 left right` |
+| `01` | Triple press | `ba 22 01 left right` or a duplicated shared action |
+| `02` | Long press | `ba 22 02 left right` |
+| `03` | Single press | `ba 22 03 left right` |
+| `04` | Additional long-press action | `ba 22 04 left right` where used by `GestureBleManager.f` |
+
+`ba 21 slot` requests a v1 assignment. `GestureShowViewModel.E` requires at least
+`aa 21 slot action0 action1`. It uses action0 for shared layouts and reads both for
+split layouts. A one-side write places `ff` in the untouched action field. The shared
+writer puts the same value in both. The legacy editor uses `DeviceManager.i1` to
+allow split triple press on selected models, including Baseus Eli Sport 1.
+
+The usual v1 IDs are `00` none, `01` play/pause, `02` previous, `03` next, `04`
+assistant, `05` low latency, `06` noise mode, `07` spatial sound, `09` rapid mode,
+`0a` lighting, `0b` volume up, `0c` volume down, `0d` bass boost and `0e`
+sleep helper. The model's action list is the authority for whether an ID is assignable.
+The v2 wire commands are `8c/8d` for button, layout and action and `8e/8f` for child
+choices. The v2 query can use `ff` for the layout. See [transport gesture details](TRANSPORT.md#gesture-commands).
+
+## EQ formats
+
+The default app query is `ba 30`. The editor treats the remainder of `aa 30` as a hex
+preset identifier. The generic curve writer in `EarEqDefaultRegulationPresenter.o/w`
+uses `ba 31 id` followed by eight bytes per row:
+
+| Field | Encoding |
+|---|---|
+| Centre | u16 LE, Hz |
+| Gain | u16 LE, truncate `120 + 10 × gainDb` |
+| Q | u16 LE, truncate `10 × Q` |
+| Filter | One byte type, then `00` |
+
+The draft command for `+1 dB` at 100 Hz, Q 1 and type 1 begins
+`ba 31 65 64 00 82 00 0a 00 01 00` followed by the other rows on MH1. The custom ID is
+101 decimal in the shared editor. Model-specific grids and firmware support still apply.
+
+`DeviceManager.n0` makes the editor send preset ID alone on **Bowie 30 Max and Bowie
+H1s Pro**. **Baseus Storm 1** sends separate curves with `00` and `01` immediately after
+the preset ID from the legacy editor. Its second bank comes from a separate data
+segment. These writer branches take precedence over generic curve encoding.
+
+`EarEqDefaultRegulationPresenter.c` loads a per-device EQ cache or a built-in fallback
+catalogue. When the app requests `/app/category/getModelParams`, the returned
+`dictSort` is the preset ID. It splits `description` into UI metadata and curve banks
+using `#`. Each bank uses `|` between filters and `Hz/Q/gain/type` inside a filter.
+The Android editor uses firmware version and channel where its entry point supplies
+them. Keep fallback curves distinct from returned model-specific curves.
+
+The [derived preset table](../../data/baseus/eq-presets.json) covers 123 APK models with
+a static EQ row at the public US default selector, channel `00` and an empty version.
+Eighty-nine returned presets. The response was empty for the other 34. The table stores
+eight-byte coefficient rows and separately identifies the 12 APK fallback presets. Each
+model entry points to a profile by zero-based index. A null profile means the default
+request returned no presets.
+
+Eighty-three models yielded at least one first bank that fits the generic encoder.
+Some curves use gains below -12 dB, negative values in the Q field, or a nonnumeric row.
+Those banks are null in the table, with the source field values recorded for follow-up.
+The legacy string encoder skips a word when the integer exceeds its four-digit hex
+branches. A signed encoding or clamping could change the meaning of those presets.
+They need a model-specific writer or packet capture before use.
+
+The same public request with MH1 firmware 1.0.18 returned the same seven presets as the
+default request. Encoded filter rows reproduce all seven packet examples from the
+collaborator archive. The no-version legacy request also returned no EQ presets for
+Baseus Eli Sport 1, Bowie 35 Max, Bowie WX5 Pro and Storm 5 on the US and China hosts.
+A hardware channel reply or a vendor-app EQ write is needed to confirm per-model curves
+there.
+
+## Smart connection peers
+
+`SmartConnectionViewModel` uses these commands on the capable models.
+
+| Query or write | Event payload used by the app |
+|---|---|
+| `ba 3b` | `aa 3b capability revision`. First byte `01` enables the peer-management path. |
+| `ba 3c flag` | `aa 3c result`. Controls the pairing mode. |
+| `ba 3d operation peer[6]` | `aa 3d operation peer[6] status result`. Use this only through the app's model-specific peer action state machine. |
+| `ba 3e` | Each nonempty `aa 3e` record has two header bytes, slot, state, one reserved byte, peer address, name byte length and UTF-8 name. The second header byte is checked for zero before reading the record. |
+| `ba 96`, `ba 97 flag` | Read and write the smart connection toggle. |
+
+The peer identifiers and names are private runtime data. For fixtures, use synthetic
+values. The app routes the older dual-connection switch independently.
+
+## SoundFit
+
+The hearing-test workflow uses `MimiLogicViewModel` and has its own state machine.
+`ba 5b` reads its binding state. `ba 4f 00/01` toggles it and `aa 4f` reports the result.
+The profile transfer path builds `ba 4d index total_length_be16 chunk`. It counts chunks
+from one and sends the total payload byte length in each message. `aa 4d` carries the
+chunk index and result. The app obtains the profile through its hearing-test and account
+flows, so the framing on its own does not produce a usable profile. PairFree can expose
+the local toggle once the relevant model and firmware capability have been verified.
+The profile content and licensing requirement remain separate from EQ coefficients.
+
+## Capabilities still tied to firmware
+
+The modern panels enable some rows only after replies, including SoundFit, hearing
+protection, extended gestures, and some spatial modes. The common table gives the
+commands that the app actually calls on those paths. A row in an app layout can
+disappear or gain settings after capability replies. Build with the model-specific
+gates and a narrow allowlist. Keep pairing, sleep, find sounds, and resets distinct
+from read-only discovery. The [priority model notes](PRIORITY_MODELS.md) document the
+five GATT names still requiring service discovery.

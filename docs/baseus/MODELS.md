@@ -41,7 +41,9 @@ headphone panel, and the remaining models go to the legacy panel. `DeviceManager
 The three GATT models using the headphone panel are Bowie H1s, Bowie M2s Pro and Eli Sport 1.
 Baseus Bass 1+, Baseus Bowie MA10s and Baseus Bowie Test use direct RFCOMM with the legacy panel.
 See the [family protocol notes](TRANSPORT.md) for the two RFCOMM envelopes, GATT discovery,
-shared gesture commands and the separate Sleep SK1 framing.
+shared gesture commands and the separate Sleep SK1 framing. The [command reference](COMMANDS.md)
+adds the settings payloads and the [priority GATT notes](PRIORITY_MODELS.md) cover the five
+models missing exact UUID records.
 
 ## How to read the per-model data
 
@@ -61,6 +63,9 @@ shared gesture commands and the separate Sleep SK1 framing.
   `HeadPhoneMainActivity` and are omitted from the tables for readability. A dash means no
   rows were assigned by the extracted layout. Baseus AirNora and Encok WM01 have no layout
   case in the legacy selector. Sleep SK1 bypasses that selector.
+- `protocol` records the legacy startup family, split triple-press behavior and the
+  EQ editor preset writer where established by the APK. The [EQ table](../../data/baseus/eq-presets.json)
+  indexes public preset packets and APK fallback coefficients by model.
 - `gesture` records bundled layout types, assignable action IDs, defaults, button IDs and
   child choices where present. `mutex` records bundled rules the editor uses when limiting
   combinations. The outer arrays preserve distinct matching configurations in asset order.

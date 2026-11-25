@@ -18,9 +18,10 @@ import io.github.omegadestroyer.pairfree.protocol.Value
 /** Bowie MH1, the raw BA/AA dialect of the Baseus serial service. */
 public class BaseusMh1Talk : SessionTalk<ByteArray>(), BandEq {
     private val peers = BaseusPeers()
+    private val soundFit = BaseusSoundFit()
     private val outbox = mutableListOf<ByteArray>()
     private val reader = BaseusRawReader { bytes, offset, opcode ->
-        BaseusPeers.replySize(bytes, offset, opcode) ?: RESPONSE_SIZES[opcode]
+        if (opcode in BaseusSoundFit.REPLIES) 1 else BaseusPeers.replySize(bytes, offset, opcode) ?: RESPONSE_SIZES[opcode]
     }
     private val values = mutableMapOf<Int, Int>()
     private val gestures = mutableMapOf<Int, Int>()
@@ -60,6 +61,7 @@ public class BaseusMh1Talk : SessionTalk<ByteArray>(), BandEq {
         val sound = buildList {
             values[SPATIAL]?.let { add(Setting.Choice(SPATIAL_KEY, SPATIAL_MODES.keys.elementAtOrNull(it), SPATIAL_MODES.keys.toList())) }
             toggle("bass_boost", BASS)?.let(::add)
+            soundFit.row?.let(::add)
             limit?.let { add(Setting.Choice(LIMIT_KEY, LIMITS.entries.firstOrNull { entry -> entry.value == it }?.key, LIMITS.keys.toList())) }
         }
         if (sound.isNotEmpty()) add(SettingGroup("sound_effects", SettingTab.SOUND, sound))
@@ -82,6 +84,8 @@ public class BaseusMh1Talk : SessionTalk<ByteArray>(), BandEq {
     override fun poll(): List<ByteArray> = listOf(request(BATTERY), request(ANC), request(EQ), request(SPATIAL))
 
     override fun bytes(message: ByteArray): ByteArray {
+        peers.sent(message)
+        soundFit.sent(message)
         if (message[1].u8() == EQ_WRITE) {
             submittedCurve = if (message[2].u8() == CUSTOM) BANDS.indices.map { (message[5 + 8 * it].u8() - 120) / 10 } else null
         }
@@ -89,12 +93,13 @@ public class BaseusMh1Talk : SessionTalk<ByteArray>(), BandEq {
     }
 
     override fun replyMs(message: ByteArray): Long = when (message[1].u8()) {
-        0x3d -> 6000
-        EQ_WRITE -> 1000
+        0x3c, 0x3d -> 6000
+        EQ_WRITE, BaseusSoundFit.WRITE -> 1000
         else -> 0
     }
 
     override fun answers(sent: ByteArray, got: Any): Boolean = when (sent[1].u8()) {
+        0x3c, BaseusSoundFit.WRITE -> got == sent[1].u8()
         0x3d -> sent.drop(2) == got
         EQ_WRITE -> got == EQ_WRITE
         else -> false
@@ -102,12 +107,13 @@ public class BaseusMh1Talk : SessionTalk<ByteArray>(), BandEq {
 
     override fun unanswered(sent: ByteArray): Boolean {
         if (sent[1].u8() == EQ_WRITE) submittedCurve = null
-        return false
+        soundFit.unanswered(sent)
+        return peers.unanswered(sent)
     }
 
     override fun allowed(message: ByteArray): Boolean {
         if (message.size < 2 || message[0].u8() != 0xBA) return false
-        if (peers.allowed(message, values[DUAL] == 1)) return true
+        if (peers.allowed(message, values[DUAL] == 1) || soundFit.allowed(message)) return true
         val id = message[1].u8()
         val p = message.drop(2).map { it.u8() }
         return when (id) {
@@ -146,7 +152,7 @@ public class BaseusMh1Talk : SessionTalk<ByteArray>(), BandEq {
             val payload = packet.copyOfRange(2, packet.size)
             read(id, payload)
             if (id == 0x3d) BaseusPeers.answer(payload)?.let(answers::add)
-            if (id == EQ_WRITE) answers.add(id)
+            if (id == EQ_WRITE || id == 0x3c || id == BaseusSoundFit.WRITE) answers.add(id)
         }
         return Fed(before != state || oldGroups != groups || oldEq != eqReport || wasAvailable != eqAvailable, answers)
     }
@@ -178,7 +184,8 @@ public class BaseusMh1Talk : SessionTalk<ByteArray>(), BandEq {
             }
             SPATIAL -> if (a in SPATIAL_MODES.values) values[id] = a
             LIMIT -> if (a in 0..1) limit = if (a == 0) 0 else p[1].u8()
-            0x3b, 0x3e -> peers.read(id, p, values[DUAL] == 1, outbox)
+            in BaseusSoundFit.REPLIES -> soundFit.receive(id, p)
+            0x3b, 0x3c, 0x3e -> peers.read(id, p, values[DUAL] == 1, outbox)
             DUAL -> if (a in 0..1 && values.put(id, a) != a) peers.multipointChanged(a == 1, outbox)
             LATENCY, WIND, BASS, LDAC, SLEEP -> if (a in 0..1) values[id] = a
         }
@@ -199,7 +206,7 @@ public class BaseusMh1Talk : SessionTalk<ByteArray>(), BandEq {
         }
     }
 
-    override fun change(change: SettingChange): List<ByteArray>? = peers.change(change, values[DUAL] == 1) ?: when (change) {
+    override fun change(change: SettingChange): List<ByteArray>? = peers.change(change, values[DUAL] == 1) ?: soundFit.change(change) ?: when (change) {
         is SettingChange.Toggle -> {
             val read = when (change.key) {
                 "wind_detection" -> WIND
@@ -272,7 +279,7 @@ public class BaseusMh1Talk : SessionTalk<ByteArray>(), BandEq {
         private const val LIMIT_KEY = "ef_hearing_protection"
         private const val SLEEP_KEY = "baseus_sleep_mode"
         private val BANDS = listOf(100, 200, 400, 800, 1000, 3000, 6000, 10000)
-        private val READS = setOf(BATTERY, VERSION, ANC, EQ, SPATIAL, LATENCY, WIND, BASS, LDAC, SLEEP, LIMIT, DUAL, 0x3b)
+        private val READS = setOf(BATTERY, VERSION, ANC, EQ, SPATIAL, LATENCY, WIND, BASS, LDAC, SLEEP, LIMIT, DUAL, 0x3b, BaseusSoundFit.BOUND)
         private val TOGGLES = setOf(LATENCY + 1, WIND + 1, BASS + 1, LDAC + 1, DUAL + 1)
         private val RESPONSE_SIZES = mapOf(
             BATTERY to 4, VERSION to 5, GESTURE to 3, GESTURE + 1 to 1,

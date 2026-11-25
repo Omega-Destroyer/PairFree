@@ -249,12 +249,12 @@ class BaseusCatalogueTalkTest {
         val travel = talk.change(SettingChange.Choice("baseus_anc_scene", "travel"))!!
         assertArrayEquals(hex("ba34016c"), travel.first())
         assertTrue(travel.all(talk::allowed))
-        assertArrayEquals(hex("ba340105"), talk.change(SettingChange.Choice("baseus_anc_scene", "custom"))!!.first())
-        talk.feed(wrappedReply("020103330105"))
+        assertArrayEquals(hex("ba340103"), talk.change(SettingChange.Choice("baseus_anc_scene", "custom"))!!.first())
+        talk.feed(wrappedReply("020103330103"))
         val strength = talk.change(SettingChange.Level("anc_level", 3))!!
         assertArrayEquals(hex("ba340103"), strength.first())
         assertTrue(strength.all(talk::allowed))
-        assertFalse(talk.allowed(hex("ba340106")))
+        assertFalse(talk.allowed(hex("ba340104")))
     }
 
     @Test
@@ -271,6 +271,106 @@ class BaseusCatalogueTalkTest {
         assertArrayEquals(hex("ba8f0003120101"), write.first())
         assertTrue(write.all(talk::allowed))
         assertFalse(talk.allowed(hex("ba8f000312020001")))
+    }
+
+    @Test
+    fun startsAndStopsMultipointPairingOnlyAfterCapabilityAndPeerList() {
+        val talk = BaseusMh1Talk()
+        val pair = SettingChange.Press("baseus_pair_device")
+        talk.feed(hex("aa3b0102aa9601"))
+        assertNull(talk.change(pair))
+        talk.feed(hex("aa3e0000"))
+        val start = talk.change(pair)!!.single()
+        assertArrayEquals(hex("ba3c01"), start)
+        assertTrue(talk.allowed(start))
+        talk.bytes(start)
+        assertNull(talk.change(pair))
+        talk.feed(hex("aa3c01"))
+        assertTrue(talk.takeOutbox().any { it.contentEquals(hex("ba3e")) })
+        val stop = talk.change(pair)!!.single()
+        assertArrayEquals(hex("ba3c00"), stop)
+        talk.bytes(stop)
+        assertTrue(talk.unanswered(stop))
+        assertArrayEquals(stop, talk.change(pair)!!.single())
+        talk.bytes(stop)
+        talk.feed(hex("aa3c01"))
+        assertArrayEquals(start, talk.change(pair)!!.single())
+    }
+
+    @Test
+    fun balancesChannelsAndControlsOnlyAnAlreadyBoundSoundFitProfile() {
+        val talk = BaseusTalk(product("Baseus Bowie MC2 NC"))
+        val center = SettingChange.Level("balance", 0)
+        assertNull(talk.change(center))
+        val soundFit = SettingChange.Choice("baseus_sound_fit", "on")
+        assertNull(talk.change(soundFit))
+        talk.feed(wrappedReply("0201027a6e"))
+        val frame = talk.change(center)!!.first()
+        assertArrayEquals(hex("ba7b64"), frame)
+        assertTrue(talk.allowed(frame))
+        assertFalse(talk.allowed(hex("ba7b6f")))
+        talk.feed(wrappedReply("0201025b01"))
+        assertNull(talk.change(soundFit))
+        talk.feed(wrappedReply("0201024e01"))
+        val set = talk.change(soundFit)!!.single()
+        assertArrayEquals(hex("ba4f01"), set)
+        assertTrue(talk.allowed(set))
+        talk.bytes(set)
+        talk.feed(wrappedReply("0201024f01"))
+        assertEquals("on", talk.groups.flatMap { it.settings }.filterIsInstance<Setting.Choice>()
+            .single { it.key == soundFit.key }.value)
+        talk.feed(wrappedReply("0201025b00"))
+        assertNull(talk.change(soundFit))
+    }
+
+    @Test
+    fun previewsKnownRingtonesAndWritesOnlyCatalogueEqIds() {
+        var elapsed = 0L
+        val talk = BaseusSleepTalk(elapsedMs = { elapsed })
+        val preset = "Voice of Nature"
+        assertNull(talk.eqPresetFrames(preset))
+        talk.feed(BaseusWire.alarm(0x12, 1, pa(0)))
+        val eqFrames = talk.eqPresetFrames(preset)!!
+        assertArrayEquals(BaseusWire.alarm(0x12, 2, pa(31)), eqFrames.first())
+        assertTrue(eqFrames.all(talk::allowed))
+        talk.bytes(eqFrames.first())
+        talk.feed(BaseusWire.alarm(0x12, 2, pa(1)))
+        talk.feed(BaseusWire.alarm(0x12, 1, pa(31)))
+        assertEquals(preset, talk.eqReport?.preset)
+        assertNull(talk.eqPresetFrames("32"))
+        talk.feed(BaseusWire.alarm(1, 1, pa(0)))
+        talk.change(SettingChange.Press("baseus_alarm_new"))
+        talk.change(SettingChange.Choice("baseus_alarm_sound", "3"))
+        val listen = talk.change(SettingChange.Press("baseus_alarm_preview"))!!.single()
+        assertArrayEquals(BaseusWire.alarm(5, 2, pa(3, 1, 60)), listen)
+        assertTrue(talk.allowed(listen))
+        talk.feed(BaseusWire.alarm(5, 2, pa(1)))
+        assertTrue(talk.poll().isEmpty())
+        elapsed = 12_001
+        val stop = talk.poll().single()
+        assertArrayEquals(BaseusWire.alarm(5, 2, pa(3, 0, 60)), stop)
+        assertTrue(talk.allowed(stop))
+        talk.feed(BaseusWire.alarm(5, 2, pa(1)))
+        assertTrue(talk.poll().isEmpty())
+        assertTrue(talk.groups.flatMap { it.settings }.filterIsInstance<Setting.Action>()
+            .any { it.key == "baseus_alarm_save" })
+    }
+
+    @Test
+    fun usesVersionedScenesAndRetainsReportedTransparencyVariant() {
+        val base = BaseusTalk(product("Baseus Bass BH1 NC"))
+        val adaptive = SettingChange.Choice("baseus_anc_scene", "adaptive")
+        base.feed(hex("aa330165aa1900110f0000"))
+        assertNull(base.change(adaptive))
+        base.feed(hex("aa190011100000"))
+        assertArrayEquals(hex("ba340168"), base.change(adaptive)!!.first())
+        val wrapped = BaseusTalk(product("Baseus Bowie MC2 NC"))
+        wrapped.feed(wrappedReply("0201053301650402"))
+        val mode = Command.ANC_MODE.labels.entries.first { it.value == "transparency" }.key
+        val transparency = wrapped.set(Command.ANC_MODE, mode)!!.first()
+        assertArrayEquals(hex("ba340204"), transparency)
+        assertTrue(wrapped.allowed(transparency))
+        assertFalse(wrapped.allowed(hex("ba340205")))
     }
 
     private fun product(name: String): BaseusProduct = requireNotNull(BaseusModels.fromName(name))

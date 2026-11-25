@@ -1,5 +1,7 @@
 ﻿package io.github.omegadestroyer.pairfree.protocol.baseus
 
+import io.github.omegadestroyer.pairfree.protocol.BandEq
+import io.github.omegadestroyer.pairfree.protocol.BandEqReport
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Fed
@@ -11,12 +13,14 @@ import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
 import io.github.omegadestroyer.pairfree.protocol.Value
 import kotlin.time.Clock
+import kotlin.time.TimeSource
 
 /** Sleep SK1 uses CRC-protected 55 AA records over the serial channel. */
 public class BaseusSleepTalk(
     private val localClock: () -> Long? = { null },
     private val utcClock: () -> Long = { Clock.System.now().epochSeconds },
-) : SessionTalk<ByteArray>() {
+    private val elapsedMs: () -> Long = { START.elapsedNow().inWholeMilliseconds },
+) : SessionTalk<ByteArray>(), BandEq {
     private val reader = BaseusFrameReader(0x55, 0xaa)
     private var timer: Int? = null
     private var volumeMode: Int? = null
@@ -28,15 +32,43 @@ public class BaseusSleepTalk(
     private var newAlarmId: Long? = null
     private var pending: ByteArray? = null
     private var clockWrite: ByteArray? = null
+    private var preview: Preview? = null
+    private var lastBatteryPoll: Long = elapsedMs()
 
     override var state: EarbudState = EarbudState()
         private set
-    override val pacing: Pacing = Pacing(gapMs = 120)
+    override val pacing: Pacing = Pacing(gapMs = 120, pollMs = 1_000)
+
+    public val eqAvailable: Boolean get() = activeEq != null
+    override val eq: Any? get() = if (eqAvailable) eqReport ?: true else null
+    override val eqBandsHz: List<Int> get() = emptyList()
+    override val eqRangeDb: Int get() = 0
+    override val eqConfirmed: Boolean get() = false
+    override val eqReportsCustom: Boolean get() = false
+    override val eqRestoresOnConnect: Boolean get() = false
+    override val eqPresetNames: List<String> get() = EQ_PRESETS.values.toList()
+    override val eqReport: BandEqReport? get() = EQ_PRESETS[activeEq]?.let { BandEqReport(it, null) }
+
+    override fun eqCustomFrames(gains: List<Int>): List<ByteArray>? = null
+
+    override fun eqPresetFrames(name: String): List<ByteArray>? {
+        if (!eqAvailable || pending != null || preview != null) return null
+        val id = EQ_PRESETS.entries.firstOrNull { it.value == name }?.key ?: return null
+        return listOf(BaseusWire.alarm(0x12, 2, pa(id)), BaseusWire.alarm(0x12, 1))
+    }
 
     override fun start(): List<ByteArray> = READS.map { BaseusWire.alarm(it, 1) }
-    override fun poll(): List<ByteArray> = listOf(BaseusWire.alarm(6, 1))
+    override fun poll(): List<ByteArray> {
+        val now = elapsedMs()
+        val sound = preview
+        if (sound != null && pending == null && now >= sound.endsAt) return stopPreview(sound)
+        if (now - lastBatteryPoll < 30_000) return emptyList()
+        lastBatteryPoll = now
+        return listOf(BaseusWire.alarm(6, 1))
+    }
 
     override fun bytes(message: ByteArray): ByteArray {
+        if (message[4].u8() == 0x12 && message[5].u8() == 2) pending = message
         if (message[4].u8() == 1) {
             expectedCount = null
             received.clear()
@@ -47,6 +79,7 @@ public class BaseusSleepTalk(
     override fun feed(bytes: ByteArray): Fed {
         val before = state
         val previous = groups
+        val previousEq = eq
         val answers = mutableListOf<Int>()
         for (packet in reader.feed(bytes)) {
             val opcode = packet[4].u8()
@@ -55,16 +88,21 @@ public class BaseusSleepTalk(
             if (behavior == 2 && payload.isNotEmpty()) {
                 answers.add(opcode)
                 if (pending?.get(4)?.u8() == opcode) {
+                    val success = payload[0].u8() == 1
+                    if (opcode == 5) {
+                        val stopping = pending?.get(7)?.u8() == 0
+                        if (stopping && success || !stopping && !success) preview = null
+                    }
                     pending = null
                     clockWrite = null
-                    if (payload[0].u8() == 1 && opcode in setOf(2, 4)) closeEditor()
+                    if (success && opcode in setOf(2, 4)) closeEditor()
                 }
             } else if (behavior == 1) {
                 if (opcode == 1) acceptAlarms(payload)
                 if (payload.size == 1) readScalar(opcode, payload[0].u8())
             }
         }
-        return Fed(before != state || previous != groups, answers)
+        return Fed(before != state || previous != groups || previousEq != eq, answers)
     }
 
     private fun readScalar(opcode: Int, value: Int) {
@@ -107,7 +145,6 @@ public class BaseusSleepTalk(
             volumeMode?.let { add(Setting.Choice(VOLUME_MODE, MODES[it - 1], MODES)) }
         }
         if (device.isNotEmpty()) add(SettingGroup("connection", SettingTab.DEVICE, device))
-        activeEq?.let { add(SettingGroup("sound_effects", SettingTab.SOUND, listOf(Setting.Information("baseus_eq_preset", it.toString())))) }
         val editing = draft
         if (editing == null) {
             alarms?.let { list ->
@@ -135,19 +172,23 @@ public class BaseusSleepTalk(
         add(Setting.Choice("baseus_alarm_snooze", item.snooze.toString(), snooze))
         val soundIds = ringtoneIds()
         if (soundIds.size > 1) add(Setting.Choice("baseus_alarm_sound", item.ringtone.toString(), soundIds.map(Int::toString)))
-        if (pending == null) {
+        if (pending == null && item.ringtone != 0) add(Setting.Action(PREVIEW, preview != null))
+        if (pending == null && preview == null) {
             add(Setting.Action("baseus_alarm_save"))
             if (item.id != 0L) add(Setting.Action("baseus_alarm_delete"))
             add(Setting.Action("baseus_alarm_cancel"))
         }
     }
 
-    private fun ringtoneIds(): List<Int> = (listOf(0) + alarms.orEmpty().map { it.ringtone }).distinct().sorted()
+    private fun ringtoneIds(): List<Int> = (RINGTONE_IDS + alarms.orEmpty().map { it.ringtone }).distinct().sorted()
 
     override fun change(change: SettingChange): List<ByteArray>? {
         if (pending != null) return null
         val key = change.key
         val item = draft
+        preview?.let { sound ->
+            return if (change is SettingChange.Press && key == PREVIEW) stopPreview(sound) else null
+        }
         return when {
             change is SettingChange.Level && key == TIMER && timer in 0..TIMER_MAX && change.value in 0..TIMER_MAX ->
                 write(7, pa(change.value), 7)
@@ -186,6 +227,12 @@ public class BaseusSleepTalk(
     private fun edit(item: SleepAlarm, change: SettingChange): List<ByteArray>? {
         when (change) {
             is SettingChange.Press -> when (change.key) {
+                PREVIEW -> {
+                    if (item.ringtone == 0) return null
+                    val sound = Preview(item.ringtone, item.volume, elapsedMs() + PREVIEW_MS)
+                    preview = sound
+                    return previewPacket(sound, true)
+                }
                 "baseus_alarm_cancel" -> closeEditor()
                 "baseus_alarm_save" -> {
                     val id = if (item.id != 0L) item.id else newAlarmId ?: run {
@@ -224,6 +271,19 @@ public class BaseusSleepTalk(
         return emptyList()
     }
 
+    private fun stopPreview(sound: Preview): List<ByteArray> {
+        preview = sound.copy(endsAt = elapsedMs() + PREVIEW_MS)
+        return previewPacket(sound, false)
+    }
+
+    private fun previewPacket(sound: Preview, play: Boolean): List<ByteArray> {
+        val message = BaseusWire.alarm(5, 2, pa(sound.ringtone, if (play) 1 else 0, sound.volume))
+        pending = message
+        return listOf(message)
+    }
+
+    private data class Preview(val ringtone: Int, val volume: Int, val endsAt: Long)
+
     private fun write(id: Int, payload: ByteArray, readback: Int): List<ByteArray> {
         val message = BaseusWire.alarm(id, 2, payload)
         pending = message
@@ -243,9 +303,15 @@ public class BaseusSleepTalk(
     }
 
     override fun allowed(message: ByteArray): Boolean =
-        start().any(message::contentEquals) || pending?.contentEquals(message) == true || clockWrite?.contentEquals(message) == true
+        start().any(message::contentEquals) || pending?.contentEquals(message) == true || clockWrite?.contentEquals(message) == true ||
+            eqPresetNames.any { eqPresetFrames(it)?.first()?.contentEquals(message) == true }
 
     private companion object {
+        private val START = TimeSource.Monotonic.markNow()
+        const val PREVIEW = "baseus_alarm_preview"
+        const val PREVIEW_MS = 12_000L
+        val EQ_PRESETS = mapOf(0 to "Baseus Classic", 12 to "Human Voice Enhancement", 31 to "Voice of Nature")
+        val RINGTONE_IDS = listOf(0, 1, 2, 3)
         const val TIMER = "baseus_auto_power_off_minutes"
         const val TIMER_MAX = 120
         const val VOLUME_MODE = "baseus_sleep_volume"

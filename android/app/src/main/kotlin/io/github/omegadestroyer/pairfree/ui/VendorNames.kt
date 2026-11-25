@@ -118,6 +118,7 @@ internal object VendorNames {
         "Hip-Hop 2" to R.string.preset_name_hip_hop_2,
         "Hip-hop" to R.string.preset_name_hip_hop,
         "Hits" to R.string.vendor_hits,
+        "Human Voice Enhancement" to R.string.vendor_human_voice_enhancement,
         "Indoor" to R.string.vendor_indoor,
         "Jazz" to R.string.vendor_jazz,
         "Last saved" to R.string.preset_name_last_saved,
@@ -194,6 +195,7 @@ internal object VendorNames {
         "Vocal booster" to R.string.preset_name_vocal_booster,
         "Voice" to R.string.preset_name_voice,
         "Voice enhancement" to R.string.preset_name_voice_enhancement,
+        "Voice of Nature" to R.string.vendor_voice_of_nature,
         "Volume Booster" to R.string.vendor_volume_booster,
     )
 }

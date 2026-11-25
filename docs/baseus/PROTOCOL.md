@@ -91,13 +91,17 @@ the settings write allowlist.
 
 ## Remaining work
 
-- The MH1 newer firmware adds SoundFit. The package has its hearing-test UI and separate AI tuning path. Match the
-  test result, app-version and panel conditions to the MH1, and then trace any setting payloads.
-- The additional app presets need a separate firmware audit. The smart connection list and saved-peer
-  commands now use the [capability and record layout](COMMANDS.md#smart-connection-peers). Captures
-  are still needed to verify them on MH1 hardware.
-- The phone-side timer in `SleepHelperActivity.I1` schedules a stop of the vendor app's own player
-  for the currently selected nonempty sleep audio source. The device receives the separate
-  `BA 79 flag 00` mode switch. PairFree would need a sleep audio player to reproduce that timer.
+- PairFree has the local switch for an already active SoundFit profile. The device must send support
+  and enabled-state replies before the row appears. The older MH1 capture contains the `BA 5B`
+  request and no matching reply. The vendor hearing test and profile binding go through Mimi and
+  Baseus authentication.
+- The public US, EU and China catalogues return the same seven preset IDs and filter descriptions at
+  firmware 1.0.18 and without a specified version. The collaborator's seven captured presets match
+  that list. A different firmware catalogue would need its version and an EQ capture.
+- The smart connection list, saved-peer commands and pairing action use the [capability and record
+  layout](COMMANDS.md#smart-connection-peers). Captures can verify them on MH1 hardware.
+- Android's Sleep audio panel loops a selected local file and applies the phone-side timer. The
+  clock and playback run on the phone. The `BA 79 flag 00` switch remains the device's Sleep
+  mode setting.
 - The hardware source is a capture of the vendor app. Physical verification of PairFree can check settings writes,
   LDAC reconnect, presets, a custom curve and the three button slots on the same headset.

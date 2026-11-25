@@ -2827,7 +2827,7 @@ abstract class GenerateBaseusTables : DefaultTask() {
                 }
             val buttons = v1Buttons + v2Buttons
             val ref = (modelProfiles[name] as? Number)?.toInt()?.let { "presets$it()" } ?: "emptyList()"
-            out.appendLine("private fun model$index() = BaseusProduct(${q(name)}, listOf($aliases), BaseusTransport.${row["transport"].toString().uppercase()}, $gatt, io.github.omegadestroyer.pairfree.protocol.Form.$form, setOf($groups), BaseusEqMode.$eqMode, ${protocol?.get("eq_alternate_grid") == true}, $ref, listOf(${buttons.joinToString(", ")}))")
+            out.appendLine("private fun model$index() = BaseusProduct(${q(name)}, listOf($aliases), BaseusTransport.${row["transport"].toString().uppercase()}, $gatt, io.github.omegadestroyer.pairfree.protocol.Form.$form, setOf($groups), BaseusEqMode.$eqMode, ${protocol?.get("eq_alternate_grid") == true}, $ref, listOf(${buttons.joinToString(", ")}), ${row["panel"] == "EarPodNewActivity"})")
         }
         for ((index, row) in presetProfiles.withIndex()) {
             val entries = (row as List<*>).joinToString(", ") { entry ->

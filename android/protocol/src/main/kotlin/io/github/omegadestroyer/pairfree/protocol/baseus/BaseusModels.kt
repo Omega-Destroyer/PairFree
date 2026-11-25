@@ -26,6 +26,7 @@ public class BaseusProduct internal constructor(
     internal val alternateGrid: Boolean,
     internal val presets: List<BaseusPreset>,
     internal val gestures: List<BaseusGesture>,
+    internal val modernEarbudPanel: Boolean,
 ) {
     public val model: Model = Model(name, listOf(name) + aliases, "Baseus BA", form = form)
     public val hasNoise: Boolean get() = "Noise control" in controls

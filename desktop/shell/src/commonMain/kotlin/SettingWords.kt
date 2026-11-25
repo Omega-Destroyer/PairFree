@@ -75,6 +75,7 @@ class SettingWords(private val strings: DesktopStrings) {
     )
 
     fun groupNote(key: String): String? = when (key) {
+        "baseus_peers" -> t("setting_baseus_pair_note")
         "ef_cycle" -> t("setting_group_ef_cycle_note")
         "find" -> t("setting_find_note")
         "sh_fit" -> t("setting_sh_fit_note")
@@ -530,7 +531,7 @@ class SettingWords(private val strings: DesktopStrings) {
         "baseus_peer_count" -> t("setting_baseus_peer_count")
         "baseus_alarm_count" -> t("setting_baseus_alarm_count")
         "baseus_auto_power_off_minutes" -> t("setting_baseus_auto_power_off_minutes")
-        "baseus_eq_preset" -> t("setting_eq_preset")
+        "baseus_sound_fit" -> t("setting_baseus_sound_fit")
         "baseus_sleep_volume" -> t("setting_baseus_sleep_volume")
         "baseus_volume_limit" -> t("setting_hearing_protection")
         "baseus_spatial_mode" -> t("setting_spatial_audio")
@@ -1004,6 +1005,7 @@ class SettingWords(private val strings: DesktopStrings) {
         key == "baseus_lamp_color" -> t("setting_baseus_lamp_color_id", option.toInt() + 1)
         key.startsWith("baseus_shutter_") -> t(if (option == "0") "setting_baseus_shutter_immediate" else "setting_baseus_shutter_delayed")
         key == "baseus_alarm_snooze" -> if (option == "0") t("action_off") else t("jb_fixed_min", option.toInt())
+        key == "baseus_sound_fit" -> t(if (option == "on") "on" else "action_off")
         key == "baseus_alarm_sound" -> if (option == "0") t("setting_baseus_alarm_sound_default") else t("setting_baseus_alarm_sound_id", option.toInt())
         key.startsWith("baseus_gesture_") -> t(when (option) {
             "none" -> "action_none"
@@ -1664,6 +1666,8 @@ class SettingWords(private val strings: DesktopStrings) {
     }
 
     fun actionStart(key: String): String = when (key) {
+        "baseus_pair_device" -> "setting_baseus_pair_device"
+        "baseus_alarm_preview" -> "setting_baseus_alarm_preview"
         "baseus_alarm_new" -> "setting_baseus_alarm_new"
         "baseus_alarm_save" -> "setting_baseus_alarm_save"
         "baseus_alarm_delete" -> "setting_baseus_alarm_delete"
@@ -1693,6 +1697,8 @@ class SettingWords(private val strings: DesktopStrings) {
     }
 
     fun actionStop(key: String): String = when (key) {
+        "baseus_pair_device" -> "setting_baseus_pair_stop"
+        "baseus_alarm_preview" -> "setting_baseus_alarm_preview_stop"
         "find" -> "setting_find_stop"
         "nc_optimizer" -> "setting_nc_optimizer_stop"
         "sh_find_left", "sh_find_right" -> "setting_find_stop"

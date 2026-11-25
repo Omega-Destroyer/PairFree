@@ -120,8 +120,17 @@ Save, delete and enable operations read the list back after their result. The
 firmware returns `01` in the first result byte for a successful save or delete.
 The vendor's snooze picker uses off or 1, 3, 5, 10, 15 and 20 minutes. The
 ringtone catalogue is populated from the vendor's `app_alarm_default_resource`
-data. PairFree can retain the saved ID and select IDs already reported in the
-alarm list.
+data. The unauthenticated US response returned Ringtone 1, 2 and 3 with IDs 1,
+2 and 3. PairFree also retains ringtone IDs already reported in the alarm list.
+Preview writes the ringtone ID, the start flag and alarm volume. PairFree sends
+the matching stop write on request and after 12 seconds on an open session.
+
+The generic audio response with channel 00 has an empty SK1 EQ list.
+`SleepAlarmEqSettingActivity.j1` uses channel 100 and reads the preset ID from
+`dictSort`. That response lists Baseus Classic (0), Human Voice Enhancement (12)
+and Voice of Nature (31). `SleepAlarmSettingViewModel.Z0` writes only the ID in
+opcode `12`, behavior `02`. The accompanying server curve data is used by the
+vendor's display and is not part of the device write.
 
 The SK1 music screen streams a URL with Android Media3 via `SleepMusicPlaybackManager`.
 The alarm preview writes a ringtone ID into the device protocol. The sleep music and alarm

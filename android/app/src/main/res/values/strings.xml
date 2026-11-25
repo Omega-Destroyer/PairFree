@@ -1049,7 +1049,7 @@
     <string name="setting_baseus_alarm_delete_body">Remove this alarm from the earbuds?</string>
     <string name="setting_baseus_alarm_time_hint">HH:MM (24-hour time)</string>
     <string name="setting_baseus_alarm_sound_default">Default</string>
-    <string name="setting_baseus_alarm_sound_id">Sound %1$d</string>
+    <string name="setting_baseus_alarm_sound_id">Ringtone %1$d</string>
     <string name="setting_baseus_shutter">Shutter timing</string>
     <string name="setting_baseus_shutter_immediate">Immediate</string>
     <string name="setting_baseus_shutter_delayed">Delayed</string>
@@ -1067,6 +1067,20 @@
     <string name="setting_baseus_peer_connected">Connected device</string>
     <string name="setting_baseus_peer_saved">Saved device</string>
     <string name="setting_baseus_peer_count">Saved devices</string>
+    <string name="baseus_sleep_player_title">Sleep audio</string>
+    <string name="baseus_sleep_player_about">Loop a file through the current audio output. The sleep timer stops playback.</string>
+    <string name="baseus_sleep_player_timer">Stop playback after</string>
+    <string name="baseus_sleep_player_play">Play sleep audio</string>
+    <string name="baseus_sleep_player_stop">Stop sleep audio</string>
+    <string name="baseus_sleep_player_loading">Opening audio</string>
+    <string name="baseus_sleep_player_playing">Sleep audio is playing</string>
+    <string name="baseus_sleep_player_error">Unable to play this file. Choose an audio file stored on your phone.</string>
+    <string name="setting_baseus_pair_device">Pair a new device</string>
+    <string name="setting_baseus_pair_stop">Stop pairing</string>
+    <string name="setting_baseus_pair_note">When pairing is active, open Bluetooth settings on the other device and select your headset.</string>
+    <string name="setting_baseus_alarm_preview">Preview alarm sound</string>
+    <string name="setting_baseus_alarm_preview_stop">Stop preview</string>
+    <string name="setting_baseus_sound_fit">SoundFit</string>
     <string name="setting_baseus_peers">Multipoint devices</string>
     <string name="setting_baseus_peer_connection">Connection</string>
     <string name="setting_baseus_peer_forget">Forget device</string>
@@ -1751,6 +1765,8 @@
     <string name="vendor_baseus_classic">Baseus Classic</string>
     <string name="vendor_clear_treble">Clear Treble</string>
     <string name="vendor_hi_fi_live">Hi-Fi Live</string>
+    <string name="vendor_human_voice_enhancement">Human Voice Enhancement</string>
+    <string name="vendor_voice_of_nature">Voice of Nature</string>
     <!-- Baseus, EarFun, JBL, Sennheiser, Sony, Soundcore -->
     <string name="vendor_jazz">Jazz</string>
     <!-- Baseus, Soundcore -->

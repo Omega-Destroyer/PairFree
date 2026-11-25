@@ -207,6 +207,17 @@ BRANDS = [
         notes="Skullcandy support is read from the Skullcandy app 5.0.6 and its SDK. It has not been tried with PairFree on any product yet.",
     ),
     dict(
+        slug="baseus", page="baseus", name="Baseus", app="the Baseus app",
+        title="Open-source Baseus Bowie MH1 app alternative",
+        lead="PairFree is a free, open-source app for adjusting the Baseus Bowie MH1 over Bluetooth on Android and Windows, without an account.",
+        does=[
+            "Battery, noise modes and cancellation strength.",
+            "Eight-band custom EQ, presets, spatial audio and bass boost.",
+            "Button assignments, sleep mode, volume limit and connection settings.",
+        ],
+        notes="The initial Bowie MH1 integration is based on the Baseus 2.18.0 app and vendor-app Bluetooth captures. Physical PairFree tests are pending.",
+    ),
+    dict(
         slug="oneplus", page="oneplus", name="OnePlus and OPPO", app="HeyMelody",
         title="Open-source HeyMelody alternative for OnePlus and OPPO earbuds",
         lead="PairFree is a free, open-source Android and Windows app that controls OnePlus and OPPO earbuds without HeyMelody: no account, no internet access.",

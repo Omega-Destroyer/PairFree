@@ -2,6 +2,22 @@
   "_about": "The registry the release gate (tools/release_gate.py) reads. What gates is what CAN be solved: `open` (reading the vendor's app, another source or PairFree's own code, or building, can settle it) refuses a release that touches the brand, unless the owner waived it in data/release_waivers.json. What cannot be solved by reading is noted and does not gate, but must carry its proof (owner, 2026-11-21): `needs-report` (only a user's report or other outside information settles it: `needs` says what to ask for), `blocked` (a hard rule: `rule`), `not-applicable` (the vendor's app has no such control); each lists `read` (paths read, with what they showed) and `evidence` (searches over the app's files that the gate runs again; a needs-report item needs one with `expect: some` that finds the code in question). `built` is done. Add an item as soon as a post, a report or an audit shows a gap, set it to built in the change that builds it, and never settle an item as impossible without having read the code.",
   "items": [
     {
+      "id": "baseus-catalogue-control-panels",
+      "brand": "baseus",
+      "models": ["Baseus models beyond Bowie MH1"],
+      "status": "open",
+      "what": "Map individual control panels and their reply lengths for the other raw serial models, the 78 9c envelope models and older GATT models.",
+      "reported": "Baseus Android 2.18.0 model audit"
+    },
+    {
+      "id": "baseus-mh1-newer-firmware-settings",
+      "brand": "baseus",
+      "models": ["Baseus Bowie MH1"],
+      "status": "open",
+      "what": "Trace the newer firmware's SoundFit path, smart connection peer list and complete preset catalogue. Mirror the sleep helper's app-side timer separately from the device toggle.",
+      "reported": "Baseus Android 2.18.0 and collaborator's MH1 captures"
+    },
+    {
       "id": "sennheiser-momentum5-equalizer",
       "brand": "sennheiser",
       "models": [

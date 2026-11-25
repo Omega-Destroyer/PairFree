@@ -1014,6 +1014,17 @@
     <string name="setting_sp_spatial_audio">Spatial audio</string>
     <string name="setting_dolby">Dolby Audio</string>
     <string name="setting_panoramic_sound">Panoramic sound</string>
+    <string name="setting_baseus_anc_scene">Noise cancellation scene</string>
+    <string name="setting_baseus_double_press">Double press</string>
+    <string name="setting_baseus_triple_press">Triple press</string>
+    <string name="setting_baseus_hold">Press and hold</string>
+    <string name="setting_baseus_scene_indoor">Indoor</string>
+    <string name="setting_baseus_scene_outdoor">Outdoor</string>
+    <string name="setting_baseus_scene_commute">Commuting</string>
+    <string name="setting_baseus_scene_travel">Traveling</string>
+    <string name="eq_baseus">Select Normal under Panoramic sound to use the equalizer.</string>
+    <string name="eq_verification_pending">Equalizer verification on physical hardware is pending.</string>
+    <string name="eq_note_preset_readback">The headphones report the selected EQ mode. Custom gains appear after PairFree sets them during this connection.</string>
     <string name="setting_panoramic_normal">Normal</string>
     <string name="setting_panoramic_music">Music</string>
     <string name="setting_panoramic_movie">Movie</string>
@@ -1677,6 +1688,14 @@
 
     <!-- VENDOR WORDING: EQ preset names as the vendor's own app or table words them, by vendor. Translate them or
          leave them out: an entry a translation leaves out shows this English wording. -->
+    <!-- Baseus -->
+    <string name="vendor_baseus_classic">Baseus Classic</string>
+    <string name="vendor_clear_treble">Clear Treble</string>
+    <string name="vendor_hi_fi_live">Hi-Fi Live</string>
+    <!-- Baseus, EarFun, JBL, Sennheiser, Sony, Soundcore -->
+    <string name="vendor_jazz">Jazz</string>
+    <!-- Baseus, Soundcore -->
+    <string name="vendor_powerful_bass">Powerful Bass</string>
     <!-- EarFun -->
     <string name="vendor_bass_boost_1">Bass Boost 1</string>
     <string name="vendor_bass_boost_2">Bass Boost 2</string>
@@ -1701,8 +1720,6 @@
     <string name="vendor_vocal_enhancement">Vocal Enhancement</string>
     <!-- EarFun, JBL, SOUNDPEATS, Sennheiser, Sony, Soundcore -->
     <string name="vendor_rock">Rock</string>
-    <!-- EarFun, JBL, Sennheiser, Sony, Soundcore -->
-    <string name="vendor_jazz">Jazz</string>
     <!-- EarFun, Sennheiser -->
     <string name="vendor_natural">Natural</string>
     <!-- EarFun, Sennheiser, Sony, Soundcore -->
@@ -1827,7 +1844,6 @@
     <string name="vendor_flat">Flat</string>
     <string name="vendor_hip_hop">Hip Hop</string>
     <string name="vendor_original">Original</string>
-    <string name="vendor_powerful_bass">Powerful Bass</string>
     <string name="vendor_rnb">RnB</string>
     <string name="vendor_small_speakers">Small Speakers</string>
     <string name="vendor_soothing_calm">Soothing Calm</string>

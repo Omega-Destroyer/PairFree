@@ -485,6 +485,11 @@ class SettingWords(private val strings: DesktopStrings) {
         "sp_dolby" -> t("setting_dolby")
         "sp_personal_volume" -> t("setting_personalized_volume")
         "sp_panoramic_sound" -> t("setting_panoramic_sound")
+        "baseus_anc_scene" -> t("setting_baseus_anc_scene")
+        "baseus_double_press" -> t("setting_baseus_double_press")
+        "baseus_triple_press" -> t("setting_baseus_triple_press")
+        "baseus_hold" -> t("setting_baseus_hold")
+        "baseus_sleep_mode" -> t("setting_sleep_mode")
         "sp_volume_balance" -> t("setting_balance")
         "sp_hearing_protection" -> t("setting_hearing_protection")
         "sp_anc_env_adaptive" -> t("setting_anc_env_adaptive")
@@ -914,6 +919,21 @@ class SettingWords(private val strings: DesktopStrings) {
 
     /** The screens' words for a brand row's [option]. */
     fun optionLabel(key: String, option: String): String = when {
+        key == "baseus_anc_scene" -> t(when (option) {
+            "adaptive" -> "scene_adaptive"
+            "indoor" -> "setting_baseus_scene_indoor"
+            "outdoor" -> "setting_baseus_scene_outdoor"
+            "commute" -> "setting_baseus_scene_commute"
+            "travel" -> "setting_baseus_scene_travel"
+            else -> "setting_effect_custom"
+        })
+        key in setOf("baseus_double_press", "baseus_triple_press", "baseus_hold") -> t(when (option) {
+            "voice_assistant" -> "action_voice_assistant"
+            "low_latency" -> "setting_sh_low_latency"
+            "bass_boost" -> "action_bass_boost"
+            "spatial_audio" -> "action_spatial_audio"
+            else -> "unknown"
+        })
         key.startsWith("jb_") -> when {
             option == "off" -> t("action_off")
             option.startsWith("min_") -> t("setting_power_off_timer_minutes", option.removePrefix("min_").toInt())

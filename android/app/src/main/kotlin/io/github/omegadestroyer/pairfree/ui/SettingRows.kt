@@ -708,6 +708,11 @@ private fun settingTitle(key: String): String = if (key.startsWith("jb_")) strin
     "sp_dolby" -> stringResource(R.string.setting_dolby)
     "sp_personal_volume" -> stringResource(R.string.setting_personalized_volume)
     "sp_panoramic_sound" -> stringResource(R.string.setting_panoramic_sound)
+    "baseus_anc_scene" -> stringResource(R.string.setting_baseus_anc_scene)
+    "baseus_double_press" -> stringResource(R.string.setting_baseus_double_press)
+    "baseus_triple_press" -> stringResource(R.string.setting_baseus_triple_press)
+    "baseus_hold" -> stringResource(R.string.setting_baseus_hold)
+    "baseus_sleep_mode" -> stringResource(R.string.setting_sleep_mode)
     "sp_volume_balance" -> stringResource(R.string.setting_balance)
     "sp_hearing_protection" -> stringResource(R.string.setting_hearing_protection)
     "sp_anc_env_adaptive" -> stringResource(R.string.setting_anc_env_adaptive)
@@ -1144,6 +1149,21 @@ private fun isTouchRow(key: String): Boolean {
 
 /** The screens' words for a brand row's [option], as a [Context] function so the home screen widget says the same. */
 internal fun Context.optionLabel(key: String, option: String): String = when {
+    key == "baseus_anc_scene" -> getString(when (option) {
+        "adaptive" -> R.string.scene_adaptive
+        "indoor" -> R.string.setting_baseus_scene_indoor
+        "outdoor" -> R.string.setting_baseus_scene_outdoor
+        "commute" -> R.string.setting_baseus_scene_commute
+        "travel" -> R.string.setting_baseus_scene_travel
+        else -> R.string.setting_effect_custom
+    })
+    key in setOf("baseus_double_press", "baseus_triple_press", "baseus_hold") -> getString(when (option) {
+        "voice_assistant" -> R.string.action_voice_assistant
+        "low_latency" -> R.string.setting_sh_low_latency
+        "bass_boost" -> R.string.action_bass_boost
+        "spatial_audio" -> R.string.action_spatial_audio
+        else -> R.string.unknown
+    })
     key.startsWith("jb_") -> when {
         option == "off" -> getString(R.string.action_off)
         option.startsWith("min_") -> getString(R.string.setting_power_off_timer_minutes, option.removePrefix("min_").toInt())

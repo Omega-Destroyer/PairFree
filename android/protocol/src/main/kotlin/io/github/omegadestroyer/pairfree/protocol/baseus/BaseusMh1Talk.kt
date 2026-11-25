@@ -304,5 +304,3 @@ public class BaseusMh1Talk : SessionTalk<ByteArray>(), BandEq {
             byteArrayOf(0xBA.toByte(), id.toByte()) + ByteArray(payload.size) { payload[it].toByte() }
     }
 }
-
-private fun Byte.u8(): Int = toInt() and 255

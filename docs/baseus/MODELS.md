@@ -7,8 +7,8 @@ A third appears only in the gesture tables. The [structured catalogue](../../dat
 contains all 144 names, their exact spellings, and the per-model evidence.
 
 The app also manages products such as chargers and dashcams. This audit covers the audio
-category. PairFree currently implements [Bowie MH1](PROTOCOL.md). The collaborator's
-project provides hardware evidence for that model.
+category. The [PairFree implementation notes](IMPLEMENTATION.md) track coverage and testing. The
+collaborator's project provides hardware evidence for [Bowie MH1](PROTOCOL.md).
 
 ## Public support listings
 

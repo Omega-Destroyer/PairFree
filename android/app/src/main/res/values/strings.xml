@@ -1022,6 +1022,17 @@
     <string name="setting_baseus_scene_outdoor">Outdoor</string>
     <string name="setting_baseus_scene_commute">Commuting</string>
     <string name="setting_baseus_scene_travel">Traveling</string>
+    <string name="setting_baseus_desktop_mode">Desktop mode</string>
+    <string name="setting_baseus_low_frequency">Low-frequency enhancement</string>
+    <string name="setting_baseus_enhanced_battery">Enhanced battery life</string>
+    <string name="setting_baseus_alarm_count">Saved alarms</string>
+    <string name="setting_baseus_auto_power_off_minutes">Auto power-off (minutes)</string>
+    <string name="setting_baseus_sleep_volume">Sleep volume mode</string>
+    <string name="setting_baseus_volume_enhanced">Enhanced</string>
+    <string name="setting_baseus_power_button">Power button</string>
+    <string name="setting_baseus_volume_button">Volume button</string>
+    <string name="setting_baseus_rapid_mode">Rapid mode</string>
+    <string name="setting_baseus_lighting">Lighting effects</string>
     <string name="eq_baseus">Select Normal under Panoramic sound to use the equalizer.</string>
     <string name="eq_verification_pending">Equalizer verification on physical hardware is pending.</string>
     <string name="eq_note_preset_readback">The headphones report the selected EQ mode. Custom gains appear after PairFree sets them during this connection.</string>

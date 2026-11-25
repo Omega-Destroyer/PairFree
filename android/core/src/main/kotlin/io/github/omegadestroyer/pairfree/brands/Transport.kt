@@ -120,6 +120,6 @@ interface Transport {
     /** Scans for a Sennheiser product paired at [address] that advertises one of [names] (docs/sennheiser/PROTOCOL.md section 6). */
     suspend fun findSennheiser(names: List<String>, address: String, log: (String) -> Unit): LeTarget?
 
-    /** Scans for the LE side of a Skullcandy product paired at [address]: the device with that address itself, else the one device that advertises one of [names] (docs/skullcandy/PROTOCOL.md section 17). */
-    suspend fun findSkullcandy(names: List<String>, address: String, log: (String) -> Unit): LeTarget?
+    /** Finds the paired address on LE or the single nearby device with an exact name match. */
+    suspend fun findNamedLe(names: List<String>, address: String, log: (String) -> Unit): LeTarget?
 }

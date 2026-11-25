@@ -26,7 +26,7 @@
       "gesture": {},
       "public_listings": {},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu"]},
-      "protocol": {"legacy_startup": "individual_queries", "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "AeQur DS10",
@@ -42,7 +42,7 @@
       "gesture": {},
       "public_listings": {"us": {"name": "AeQur DS10", "category": "Speaker series"}, "eu": {"name": "AeQur DS10", "category": "Speaker series"}, "cn": {"name": "AeQur DS10", "category": "Speaker series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "AeQur G10",
@@ -58,7 +58,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 8, "longPressRight": 8, "tripleClickLeft": 9, "tripleClickRight": 10}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 7, 9, 10, 0]}], "longPress": [{"actions": [7, 3, 2, 4, 10, 0]}], "tripleClick": [{"actions": [10, 4, 9, 0]}]}},
       "public_listings": {"us": {"name": "AeQur G10", "category": "In ear series"}, "eu": {"name": "AeQur G10", "category": "In ear series"}, "cn": {"name": "AeQur G10", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": true, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": true, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "AeQur GH02",
@@ -74,7 +74,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 8, "longPressRight": 8, "tripleClickLeft": 9, "tripleClickRight": 10}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 7, 9, 10, 0]}], "longPress": [{"actions": [7, 3, 2, 4, 10, 0]}], "tripleClick": [{"actions": [10, 4, 9, 0]}]}},
       "public_listings": {"us": {"name": "AeQur GH02", "category": "Headwear series"}, "eu": {"name": "AeQur GH02", "category": "Headwear series"}, "cn": {"name": "AeQur GH02", "category": "Headwear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "AeQur N10",
@@ -90,7 +90,7 @@
       "gesture": {},
       "public_listings": {"us": {"name": "AeQur N10", "category": "Speaker series"}, "eu": {"name": "AeQur N10", "category": "Speaker series"}, "cn": {"name": "AeQur N10", "category": "Speaker series"}},
       "gatt": {"service": "edfec62e-9910-0bac-5241-d8bda6932a2f", "write": "2d86686a-53dc-25b3-0c4a-f0e10c8aec21", "notify": "15005991-b131-3396-014c-664c9867b917", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "AeQur VO20",
@@ -106,7 +106,7 @@
       "gesture": {},
       "public_listings": {"us": {"name": "AeQur VO20", "category": "Speaker series"}, "eu": {"name": "AeQur VO20", "category": "Speaker series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu"]},
-      "protocol": {"legacy_startup": "individual_queries", "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "AirGo 1 Ring",
@@ -122,7 +122,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 6, "longPressRight": 6, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 0]}], "longPress": [{"actions": [3, 2, 4, 7, 0]}], "tripleClick": [{"actions": [4, 5, 7]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}, {"action": [8, 101], "function": 7, "notMutexAction1": [4, 5]}]]}},
       "public_listings": {"us": {"name": "AirGo 1 Ring", "category": "Ear clip type"}, "eu": {"name": "AirGo 1 Ring", "category": "Ear clip type"}, "cn": {"name": "AirGo 1 Ring", "category": "Ear clip type"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "AirGo AG20",
@@ -138,7 +138,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 2, "longPressRight": 3, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 0]}], "longPress": [{"actions": [3, 2, 4, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "AirGo AG20", "category": "Open ended"}, "eu": {"name": "AirGo AG20", "category": "Open ended"}, "cn": {"name": "AirGo AG20", "category": "Open ended"}},
       "gatt": {"service": "edfec62e-9910-0bac-5241-d8bda6932a2f", "write": "2d86686a-53dc-25b3-0c4a-f0e10c8aec21", "notify": "15005991-b131-3396-014c-664c9867b917", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "AirGo AS01",
@@ -154,7 +154,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 2, "longPressRight": 3, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 13, 4, 0]}], "longPress": [{"actions": [3, 2, 13, 4, 0]}], "tripleClick": [{"actions": [13, 4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": [2, 3, 4, 5], "function": 4}, {"action": [2, 3, 4, 5, 101], "function": 13}]]}},
       "public_listings": {"us": {"name": "AirGo AS01", "category": "Ear clip type"}, "eu": {"name": "AirGo AS01", "category": "Ear clip type"}, "cn": {"name": "AirGo AS01", "category": "Ear clip type"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "AirGo AS10",
@@ -184,7 +184,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 7, "doubleClickRight": 7, "longPressLeft": 6, "longPressRight": 6, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 5, 6, 7, 0]}], "longPress": [{"actions": [3, 2, 4, 6, 7, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "AirNora 2", "category": "In ear series"}, "eu": {"name": "AirNora 2", "category": "In ear series"}, "cn": {"name": "AirNora 2", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "AirNora 3",
@@ -200,7 +200,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 7, "doubleClickRight": 7, "longPressLeft": 6, "longPressRight": 6, "tripleClickLeft": 4, "tripleClickRight": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 2, 3, 4, 6, 5, 7, 14, 0]}], "longPress": [{"actions": [2, 3, 6, 4, 7, 14, 0]}], "tripleClick": [{"actions": [4, 5, 14]}]}},
       "public_listings": {},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": true, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": true, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus AirNora",
@@ -231,7 +231,7 @@
       "static_controls": ["EQ", "Gesture editor", "Smart connection", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 1, "singleClickRight": 1, "doubleClickLeft": 3, "doubleClickRight": 3, "longPressLeft": 12, "longPressRight": 11, "tripleClickLeft": 2, "tripleClickRight": 2}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "longPress": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}]}},
       "public_listings": {"cn": {"name": "AS01", "category": "Ear clip type"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus AS01 Air",
@@ -246,7 +246,7 @@
       "static_controls": ["Spatial audio", "EQ", "Gesture editor", "Smart connection", "Find device", "Settings"],
       "gesture": {"v2": {"layouts": [[{"button_id": 0, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 1, "doubleClick": 3, "longClick": 12, "tripleClick": 2}, "fixed": {}}, {"button_id": 1, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 1, "doubleClick": 3, "longClick": 12, "tripleClick": 2}, "fixed": {}}]], "0/singleClick": [{"actions": [1, 0]}], "0/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "0/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "0/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/singleClick": [{"actions": [1, 0]}], "1/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}]}},
       "public_listings": {"cn": {"name": "AS01 Air", "category": "Ear clip type"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": true}
     },
     {
       "model": "Baseus Bass 1+",
@@ -261,7 +261,7 @@
       "static_controls": ["EQ", "Gesture editor"],
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 2, "longPressRight": 3, "tripleClickLeft": 4, "tripleClickRight": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "longPress": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "tripleClick": [{"actions": [4, 5, 13, 7]}]}},
       "public_listings": {},
-      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": true, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": true, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bass BC1",
@@ -276,7 +276,7 @@
       "static_controls": ["EQ", "Gesture editor", "Smart connection", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 1, "singleClickRight": 1, "doubleClickLeft": 3, "doubleClickRight": 3, "longPressLeft": 12, "longPressRight": 11, "tripleClickLeft": 2, "tripleClickRight": 2}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "longPress": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}]}},
       "public_listings": {"us": {"name": "Bass BC1", "category": "Ear clip type"}, "eu": {"name": "Bass BC1", "category": "Ear clip type"}, "cn": {"name": "Bass BC1", "category": "Ear clip type"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bass BC1 Lite",
@@ -291,7 +291,7 @@
       "static_controls": ["Spatial audio", "EQ", "Gesture editor", "Smart connection", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 1, "singleClickRight": 1, "doubleClickLeft": 3, "doubleClickRight": 3, "longPressLeft": 12, "longPressRight": 11, "tripleClickLeft": 2, "tripleClickRight": 2}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "longPress": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}]}, "v2": {"layouts": [[{"button_id": 0, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 1, "doubleClick": 3, "longClick": 12, "tripleClick": 2}, "fixed": {}}, {"button_id": 1, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 1, "doubleClick": 3, "longClick": 12, "tripleClick": 2}, "fixed": {}}]], "0/singleClick": [{"actions": [1, 0]}], "0/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "0/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "0/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/singleClick": [{"actions": [1, 0]}], "1/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}]}},
       "public_listings": {"us": {"name": "Bass BC1 Lite", "category": "Ear clip type"}, "eu": {"name": "Bass BC1 Lite", "category": "Ear clip type"}, "cn": {"name": "Bass BC1 Lite", "category": "Ear clip type"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": true}
     },
     {
       "model": "Baseus Bass BC1 星光版",
@@ -306,7 +306,7 @@
       "static_controls": ["Spatial audio", "EQ", "Gesture editor", "Smart connection", "Find device", "Settings"],
       "gesture": {"v2": {"layouts": [[{"button_id": 0, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 1, "doubleClick": 3, "longClick": 12, "tripleClick": 2}, "fixed": {}}, {"button_id": 1, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 1, "doubleClick": 3, "longClick": 12, "tripleClick": 2}, "fixed": {}}]], "0/singleClick": [{"actions": [1, 0]}], "0/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "0/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "0/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/singleClick": [{"actions": [1, 0]}], "1/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}]}},
       "public_listings": {"cn": {"name": "BC1 星光版", "category": "Ear clip type"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": true}
     },
     {
       "model": "Baseus Bass BC2",
@@ -321,7 +321,7 @@
       "static_controls": ["Spatial audio", "EQ", "Gesture editor", "Smart connection"],
       "gesture": {"v2": {"layouts": [[{"button_id": 0, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 1, "doubleClick": 3, "longClick": 12, "tripleClick": 2}, "fixed": {"singleClick": [3], "longClick": [4]}}, {"button_id": 1, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 1, "doubleClick": 3, "longClick": 11, "tripleClick": 2}, "fixed": {"singleClick": [3], "longClick": [4]}}]], "0/singleClick": [{"actions": [1, 0]}], "0/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "0/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "0/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/singleClick": [{"actions": [1, 0]}], "1/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}]}},
       "public_listings": {"us": {"name": "Bass BC2", "category": "Ear clip type"}, "eu": {"name": "Bass BC2", "category": "Ear clip type"}, "cn": {"name": "Bass BC2", "category": "Ear clip type"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": true}
     },
     {
       "model": "Baseus Bass BC2s",
@@ -336,7 +336,7 @@
       "static_controls": ["Spatial audio", "EQ", "Gesture editor", "Smart connection"],
       "gesture": {"v2": {"layouts": [[{"button_id": 0, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 1, "doubleClick": 3, "longClick": 12, "tripleClick": 2}, "fixed": {"singleClick": [3], "longClick": [4]}}, {"button_id": 1, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 1, "doubleClick": 3, "longClick": 11, "tripleClick": 2}, "fixed": {"singleClick": [3], "longClick": [4]}}]], "0/singleClick": [{"actions": [1, 0]}], "0/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "0/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "0/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/singleClick": [{"actions": [1, 0]}], "1/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}]}},
       "public_listings": {"us": {"name": "Bass BC2s", "category": "Ear clip type"}, "eu": {"name": "Bass BC2s", "category": "Ear clip type"}, "cn": {"name": "Bass BC2s", "category": "Ear clip type"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": true}
     },
     {
       "model": "Baseus Bass BD1",
@@ -351,7 +351,7 @@
       "static_controls": ["EQ", "Gesture editor", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 0, "singleClickRight": 0, "doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 2, "longPressRight": 3, "tripleClickLeft": 4, "tripleClickRight": 4}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 5, 13, 0]}], "longPress": [{"actions": [11, 12, 1, 2, 3, 4, 5, 13, 0]}], "tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 5, 13, 0]}]}},
       "public_listings": {"us": {"name": "Baseus Bass BD1", "category": "In ear series"}, "eu": {"name": "Baseus Bass BD1", "category": "In ear series"}, "cn": {"name": "Baseus Bass BD1", "category": "In ear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bass BF1",
@@ -366,7 +366,7 @@
       "static_controls": ["Spatial audio", "EQ", "Gesture editor", "Smart connection", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 1, 2], "defaults": {"singleClickLeft": 1, "singleClickRight": 1, "doubleClickLeft": 3, "doubleClickRight": 3, "longPressLeft": 12, "longPressRight": 11, "tripleClickLeft": 2, "tripleClickRight": 2}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "longPress": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}]}},
       "public_listings": {"cn": {"name": "Baseus Bass BF1", "category": "Open ended"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bass BF1 Lite",
@@ -381,7 +381,7 @@
       "static_controls": ["Spatial audio", "EQ", "Gesture editor", "Smart connection"],
       "gesture": {"v2": {"layouts": [[{"button_id": 0, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 12, "tripleClick": 2}, "fixed": {"doubleClick": [3], "longClick": [4]}}, {"button_id": 1, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 11, "tripleClick": 2}, "fixed": {"doubleClick": [3], "longClick": [4]}}]], "0/singleClick": [{"actions": [1, 0]}], "0/doubleClick": [{"actions": [11, 12, 1, 2, 3, 19, 4, 0]}], "0/longClick": [{"actions": [11, 12, 1, 2, 3, 19, 4, 0]}], "0/tripleClick": [{"actions": [11, 12, 1, 2, 3, 19, 4, 0]}], "1/singleClick": [{"actions": [1, 0]}], "1/doubleClick": [{"actions": [11, 12, 1, 2, 3, 19, 4, 0]}], "1/longClick": [{"actions": [11, 12, 1, 2, 3, 19, 4, 0]}], "1/tripleClick": [{"actions": [11, 12, 1, 2, 3, 19, 4, 0]}]}},
       "public_listings": {"us": {"name": "Bass BF1 Lite", "category": "Ear clip type"}, "eu": {"name": "Bass BF1 Lite", "category": "Ear clip type"}, "cn": {"name": "Bass BF1 Lite", "category": "Open ended"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": true}
     },
     {
       "model": "Baseus Bass BH1",
@@ -396,7 +396,7 @@
       "static_controls": ["Spatial audio", "EQ", "Gesture editor", "Sleep helper", "Hearing protection", "Smart connection", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [0, 1], "defaults": {"dualDoubleClick": 7, "dualTripleClick": 4}, "multi_function_type": true}], "doubleClick": [{"actions": [7, 13, 5, 4]}], "tripleClick": [{"actions": [7, 13, 5, 4]}]}},
       "public_listings": {"us": {"name": "Bass BH1", "category": "Headwear series"}, "eu": {"name": "Bass BH1", "category": "Headwear series"}, "cn": {"name": "Bass BH1", "category": "Headwear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bass BH1 Air",
@@ -411,7 +411,7 @@
       "static_controls": ["Spatial audio", "Noise control", "EQ", "Low latency", "Gesture editor", "Smart connection", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [0, 1], "defaults": {"dualDoubleClick": 6, "dualTripleClick": 4}, "multi_function_type": true}], "doubleClick": [{"actions": [6, 7, 13, 5, 4]}], "tripleClick": [{"actions": [6, 7, 13, 5, 4]}]}},
       "public_listings": {"us": {"name": "Bass BH1 Air", "category": "Headwear series"}, "eu": {"name": "Bass BH1 Air", "category": "Headwear series"}, "cn": {"name": "Bass BH1 Air", "category": "Headwear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bass BH1 Lite",
@@ -426,7 +426,7 @@
       "static_controls": ["Spatial audio", "EQ", "Gesture editor", "Sleep helper", "Hearing protection", "Smart connection", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"dualDoubleClick": 7, "dualTripleClick": 5, "dualLongPress": 4}, "multi_function_type": true}], "doubleClick": [{"actions": [7, 13, 5, 4]}], "longPress": [{"actions": [7, 13, 5, 4]}], "tripleClick": [{"actions": [7, 13, 5, 4]}]}},
       "public_listings": {"us": {"name": "Bass BH1 Lite", "category": "Headwear series"}, "eu": {"name": "Bass BH1 Lite", "category": "Headwear series"}, "cn": {"name": "Bass BH1 Lite", "category": "Headwear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bass BH1 NC",
@@ -441,7 +441,7 @@
       "static_controls": ["Spatial audio", "Noise control", "EQ", "Low latency", "Gesture editor", "Sleep helper", "Hearing protection", "Smart connection", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [0, 1], "defaults": {"dualDoubleClick": 7, "dualTripleClick": 4}, "multi_function_type": true}], "doubleClick": [{"actions": [7, 13, 5, 4]}], "tripleClick": [{"actions": [7, 13, 5, 4]}]}},
       "public_listings": {"us": {"name": "Bass BH1 NC", "category": "Headwear series"}, "eu": {"name": "Bass BH1 NC", "category": "Headwear series"}, "cn": {"name": "Bass BH1 NC", "category": "Headwear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bass BP1 NC",
@@ -456,7 +456,7 @@
       "static_controls": ["Spatial audio", "Noise control", "EQ", "Low latency", "Gesture editor", "Sleep helper", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 1, 2], "defaults": {"singleClickLeft": 0, "singleClickRight": 0, "doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 6, "longPressRight": 6, "tripleClickLeft": 2, "tripleClickRight": 3}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 5, 0]}], "longPress": [{"actions": [1, 6, 2, 3, 4, 11, 12, 5, 0]}], "tripleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 5, 0]}]}},
       "public_listings": {"us": {"name": "Bass BP1 NC", "category": "In ear series"}, "eu": {"name": "Bass BP1 NC", "category": "In ear series"}, "cn": {"name": "Bass BP1 NC", "category": "In ear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": true}
     },
     {
       "model": "Baseus Bass BP1 Pro",
@@ -471,7 +471,7 @@
       "static_controls": ["Dynamic sound", "Spatial audio", "Noise control", "EQ", "Low latency", "Gesture editor", "Smart connection", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 0, "singleClickRight": 0, "doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 6, "longPressRight": 6, "tripleClickLeft": 4, "tripleClickRight": 4}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0]}], "longPress": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0]}], "tripleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0]}]}, "v2": {"layouts": [[{"button_id": 0, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 6, "tripleClick": 2}, "fixed": {"doubleClick": [3], "longClick": [4]}}, {"button_id": 1, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 6, "tripleClick": 3}, "fixed": {"doubleClick": [3], "longClick": [4]}}]], "0/singleClick": [{"actions": [1, 0]}], "0/doubleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0], "subchoices": {"6": [1, 2, 0]}}], "0/longClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0], "subchoices": {"6": [1, 2, 0]}}], "0/tripleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0], "subchoices": {"6": [1, 2, 0]}}], "1/singleClick": [{"actions": [1, 0]}], "1/doubleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0], "subchoices": {"6": [1, 2, 0]}}], "1/longClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0], "subchoices": {"6": [1, 2, 0]}}], "1/tripleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0], "subchoices": {"6": [1, 2, 0]}}]}},
       "public_listings": {"us": {"name": "Bass BP1 Pro", "category": "In ear series"}, "eu": {"name": "Bass BP1 Pro", "category": "In ear series"}, "cn": {"name": "Bass BP1 Pro", "category": "In ear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bass BP1 Ultra",
@@ -486,7 +486,7 @@
       "static_controls": ["Spatial audio", "Noise control", "EQ", "Low latency", "Gesture editor", "Sleep helper", "Hearing protection", "Smart connection", "Remote shutter (capability gated)"],
       "gesture": {"v2": {"layouts": [[{"button_id": 0, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 6, "tripleClick": 2}, "fixed": {"singleClick": [3], "pentaClick": [11], "longClick": [4]}}, {"button_id": 1, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 6, "tripleClick": 3}, "fixed": {"singleClick": [3], "pentaClick": [11], "longClick": [4]}}]], "0/singleClick": [{"actions": [1, 0, 18], "subchoices": {"18": [0, 1]}}], "0/doubleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "0/longClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0, 18], "subchoices": {"18": [0, 1], "6": [1, 2, 0]}}], "0/tripleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "1/singleClick": [{"actions": [1, 0, 18], "subchoices": {"18": [0, 1]}}], "1/doubleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "1/longClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0, 18], "subchoices": {"18": [0, 1], "6": [1, 2, 0]}}], "1/tripleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}]}},
       "public_listings": {"us": {"name": "BP1 Ultra", "category": "In ear series"}, "eu": {"name": "BP1 Ultra", "category": "In ear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": true}
     },
     {
       "model": "Baseus Bass BS1",
@@ -501,7 +501,7 @@
       "static_controls": ["EQ", "Gesture editor", "Smart connection", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 0, "singleClickRight": 0, "doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 2, "longPressRight": 3, "tripleClickLeft": 4, "tripleClickRight": 4}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [1, 2, 3, 4, 11, 12, 0]}], "longPress": [{"actions": [1, 2, 3, 4, 11, 12, 0]}], "tripleClick": [{"actions": [1, 2, 3, 4, 11, 12, 0]}]}},
       "public_listings": {"us": {"name": "Bass BS1", "category": "In ear series"}, "eu": {"name": "Bass BS1", "category": "In ear series"}, "cn": {"name": "Bass BS1", "category": "In ear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bass BS1 Lite",
@@ -516,7 +516,7 @@
       "static_controls": ["EQ", "Gesture editor", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 0, "singleClickRight": 0, "doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 2, "longPressRight": 3, "tripleClickLeft": 4, "tripleClickRight": 4}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [1, 2, 3, 4, 5, 13, 0]}], "longPress": [{"actions": [1, 2, 3, 4, 5, 13, 0]}], "tripleClick": [{"actions": [1, 2, 3, 4, 5, 13, 0]}]}},
       "public_listings": {},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bass BS1 NC",
@@ -531,7 +531,7 @@
       "static_controls": ["Spatial audio", "Noise control", "EQ", "Low latency", "Gesture editor", "Smart connection", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 0, "singleClickRight": 0, "doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 6, "longPressRight": 6, "tripleClickLeft": 4, "tripleClickRight": 4}, "multi_function_type": false}, {"types": [3, 0, 1, 2], "defaults": {"singleClickLeft": 0, "singleClickRight": 0, "doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 6, "longPressRight": 6, "tripleClickLeft": 4, "tripleClickRight": 4}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [1, 2, 3, 11, 12, 4, 6, 5, 13, 0]}], "longPress": [{"actions": [1, 2, 3, 11, 12, 4, 6, 5, 13, 0]}], "tripleClick": [{"actions": [1, 2, 3, 11, 12, 4, 6, 5, 13, 0]}]}},
       "public_listings": {"us": {"name": "Bass BS1 NC", "category": "In ear series"}, "eu": {"name": "Bass BS1 NC", "category": "In ear series"}, "cn": {"name": "Bass BS1 NC", "category": "In ear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bass BS2 Lite",
@@ -546,7 +546,7 @@
       "static_controls": ["EQ", "Gesture editor", "Smart connection", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 0, "singleClickRight": 0, "doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 2, "longPressRight": 3, "tripleClickLeft": 4, "tripleClickRight": 4}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 15, 0]}], "longPress": [{"actions": [11, 12, 1, 2, 3, 4, 15, 0]}], "tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 15, 0]}]}},
       "public_listings": {"us": {"name": "Bass BS2 Lite", "category": "In ear series"}, "eu": {"name": "Bass BS2 Lite", "category": "In ear series"}, "cn": {"name": "Bass BS2 Lite", "category": "In ear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bass BS2 NC",
@@ -561,7 +561,7 @@
       "static_controls": ["Spatial audio", "Noise control", "EQ", "Low latency", "Gesture editor", "Sleep helper", "Smart connection", "Remote shutter (capability gated)"],
       "gesture": {"v2": {"layouts": [[{"button_id": 0, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 12, "tripleClick": 2}, "fixed": {"doubleClick": [3], "longClick": [4]}}, {"button_id": 1, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 11, "tripleClick": 3}, "fixed": {"doubleClick": [3], "longClick": [4]}}]], "0/singleClick": [{"actions": [1, 0, 18], "subchoices": {"18": [0, 1]}}], "0/doubleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "0/longClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0, 18], "subchoices": {"18": [0, 1], "6": [1, 2, 0]}}], "0/tripleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "1/singleClick": [{"actions": [1, 0, 18], "subchoices": {"18": [0, 1]}}], "1/doubleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "1/longClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0, 18], "subchoices": {"18": [0, 1], "6": [1, 2, 0]}}], "1/tripleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}]}},
       "public_listings": {"us": {"name": "Bass BS2 NC", "category": "In ear series"}, "eu": {"name": "Bass BS2 NC", "category": "In ear series"}, "cn": {"name": "Bass BS2 NC", "category": "In ear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": true}
     },
     {
       "model": "Baseus Bass E19s",
@@ -576,7 +576,7 @@
       "static_controls": ["EQ", "Gesture editor", "Smart connection", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 0, "singleClickRight": 0, "doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 2, "longPressRight": 3, "tripleClickLeft": 4, "tripleClickRight": 4}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "longPress": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}]}},
       "public_listings": {"us": {"name": "Bass E19s", "category": "In ear series"}, "eu": {"name": "Bass E19s", "category": "In ear series"}, "cn": {"name": "Bass E19s", "category": "In ear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bass EH10 NC",
@@ -591,7 +591,7 @@
       "static_controls": ["Spatial audio", "Noise control", "EQ", "Low latency", "Gesture editor", "Sleep helper", "Hearing protection", "Smart connection", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [0, 1], "defaults": {"dualDoubleClick": 7, "dualTripleClick": 4}, "multi_function_type": true}], "doubleClick": [{"actions": [7, 13, 5, 4]}], "tripleClick": [{"actions": [7, 13, 5, 4]}]}},
       "public_listings": {"us": {"name": "Bass EH10 NC", "category": "Headwear series"}, "eu": {"name": "Bass EH10 NC", "category": "Headwear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bass EP10 NC",
@@ -606,7 +606,7 @@
       "static_controls": ["Spatial audio", "Noise control", "EQ", "Low latency", "Gesture editor", "Sleep helper", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 1, 2], "defaults": {"singleClickLeft": 0, "singleClickRight": 0, "doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 6, "longPressRight": 6, "tripleClickLeft": 2, "tripleClickRight": 3}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 5, 0]}], "longPress": [{"actions": [1, 6, 2, 3, 4, 11, 12, 5, 0]}], "tripleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 5, 0]}]}},
       "public_listings": {"us": {"name": "Bass EP10 NC", "category": "In ear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": true}
     },
     {
       "model": "Baseus Bass EP10 Pro",
@@ -621,7 +621,7 @@
       "static_controls": ["Dynamic sound", "Spatial audio", "Noise control", "EQ", "Low latency", "Gesture editor", "Smart connection", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 0, "singleClickRight": 0, "doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 6, "longPressRight": 6, "tripleClickLeft": 4, "tripleClickRight": 4}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0]}], "longPress": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0]}], "tripleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0]}]}, "v2": {"layouts": [[{"button_id": 0, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 6, "tripleClick": 2}, "fixed": {"doubleClick": [3], "longClick": [4]}}, {"button_id": 1, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 6, "tripleClick": 3}, "fixed": {"doubleClick": [3], "longClick": [4]}}]], "0/singleClick": [{"actions": [1, 0]}], "0/doubleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0], "subchoices": {"6": [1, 2, 0]}}], "0/longClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0], "subchoices": {"6": [1, 2, 0]}}], "0/tripleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0], "subchoices": {"6": [1, 2, 0]}}], "1/singleClick": [{"actions": [1, 0]}], "1/doubleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0], "subchoices": {"6": [1, 2, 0]}}], "1/longClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0], "subchoices": {"6": [1, 2, 0]}}], "1/tripleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0], "subchoices": {"6": [1, 2, 0]}}]}},
       "public_listings": {"us": {"name": "Bass EP10 Pro", "category": "In ear series"}, "eu": {"name": "Bass EP10 Pro", "category": "In ear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bass EP10 Ultra",
@@ -636,7 +636,7 @@
       "static_controls": ["Spatial audio", "Noise control", "EQ", "Low latency", "Gesture editor", "Sleep helper", "Hearing protection", "Smart connection", "Remote shutter (capability gated)"],
       "gesture": {"v2": {"layouts": [[{"button_id": 0, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 6, "tripleClick": 2}, "fixed": {"singleClick": [3], "pentaClick": [11], "longClick": [4]}}, {"button_id": 1, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 6, "tripleClick": 3}, "fixed": {"singleClick": [3], "pentaClick": [11], "longClick": [4]}}]], "0/singleClick": [{"actions": [1, 0, 18], "subchoices": {"18": [0, 1]}}], "0/doubleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "0/longClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0, 18], "subchoices": {"18": [0, 1], "6": [1, 2, 0]}}], "0/tripleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "1/singleClick": [{"actions": [1, 0, 18], "subchoices": {"18": [0, 1]}}], "1/doubleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "1/longClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0, 18], "subchoices": {"18": [0, 1], "6": [1, 2, 0]}}], "1/tripleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}]}},
       "public_listings": {"us": {"name": "EP10 Ultra", "category": "In ear series"}, "eu": {"name": "EP10 Ultra", "category": "In ear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": true}
     },
     {
       "model": "Baseus Bass GH03",
@@ -651,7 +651,7 @@
       "static_controls": ["Spatial audio", "EQ", "Low latency", "Bass boost", "Gesture editor", "Smart connection"],
       "gesture": {"v2": {"layouts": [[{"button_id": 3, "layout_types": [], "defaults": {}, "fixed": {"long2sClick": [0], "long5sClick": [12]}}, {"button_id": 2, "layout_types": [3, 0, 1, 7, 2], "defaults": {"singleClick": 1, "doubleClick": 27, "tripleClick": 10, "pentaClick": 7, "longClick": 28}, "fixed": {}}, {"button_id": 4, "layout_types": [], "defaults": {}, "fixed": {"volumeUpSingleClick": [6], "volumeDownSingleClick": [7], "volumeUpLongClick": [8], "volumeDownLongClick": [9], "volumeUpDownLongClick": [13]}}]], "2/singleClick": [{"actions": [1, 0, 7, 5, 27, 10, 28]}], "2/doubleClick": [{"actions": [1, 0, 7, 5, 27, 10, 28]}], "2/longClick": [{"actions": [1, 0, 7, 5, 27, 10, 28]}], "2/tripleClick": [{"actions": [1, 0, 7, 5, 27, 10, 28]}], "2/pentaClick": [{"actions": [1, 0, 7, 5, 27, 10, 28]}]}},
       "public_listings": {"us": {"name": "Bass GH03", "category": "Headwear series"}, "eu": {"name": "Bass GH03", "category": "Headwear series"}, "cn": {"name": "Bass GH03", "category": "Headwear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": true}
     },
     {
       "model": "Baseus Bass TWS 1",
@@ -666,7 +666,7 @@
       "static_controls": ["EQ", "Gesture editor", "Smart connection", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 0, "singleClickRight": 0, "doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 2, "longPressRight": 3, "tripleClickLeft": 4, "tripleClickRight": 4}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "longPress": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}]}},
       "public_listings": {},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bass W04",
@@ -681,7 +681,7 @@
       "static_controls": ["Spatial audio", "EQ", "Gesture editor", "Smart connection", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 0, "singleClickRight": 0, "doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 12, "longPressRight": 11, "tripleClickLeft": 2, "tripleClickRight": 3}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [1, 2, 3, 4, 15, 11, 12, 0]}], "longPress": [{"actions": [1, 2, 3, 4, 15, 11, 12, 0]}], "tripleClick": [{"actions": [1, 2, 3, 4, 15, 11, 12, 0]}]}},
       "public_listings": {"cn": {"name": "Bass W04", "category": "In ear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bass WM01s",
@@ -696,7 +696,7 @@
       "static_controls": ["Spatial audio", "EQ", "Low latency", "Gesture editor", "Sleep helper", "Smart connection"],
       "gesture": {"v2": {"layouts": [[{"button_id": 0, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 0, "tripleClick": 12}, "fixed": {"singleClick": [3], "pentaClick": [11], "longClick": [4]}}, {"button_id": 1, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 0, "tripleClick": 11}, "fixed": {"singleClick": [3], "pentaClick": [11], "longClick": [4]}}]], "0/singleClick": [{"actions": [1, 19, 0]}], "0/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 19, 0]}], "0/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 19, 0]}], "0/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 19, 0]}], "1/singleClick": [{"actions": [1, 19, 0]}], "1/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 19, 0]}], "1/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 19, 0]}], "1/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 19, 0]}]}},
       "public_listings": {"cn": {"name": "Bass WM01s", "category": "In ear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": true}
     },
     {
       "model": "Baseus Bass WM02s",
@@ -711,7 +711,7 @@
       "static_controls": ["Spatial audio", "EQ", "Low latency", "Gesture editor", "Sleep helper", "Smart connection"],
       "gesture": {"v2": {"layouts": [[{"button_id": 0, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 0, "tripleClick": 12}, "fixed": {"singleClick": [3], "pentaClick": [11], "longClick": [4]}}, {"button_id": 1, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 0, "tripleClick": 11}, "fixed": {"singleClick": [3], "pentaClick": [11], "longClick": [4]}}]], "0/singleClick": [{"actions": [1, 19, 0]}], "0/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 19, 0]}], "0/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 19, 0]}], "0/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 19, 0]}], "1/singleClick": [{"actions": [1, 19, 0]}], "1/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 19, 0]}], "1/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 19, 0]}], "1/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 19, 0]}]}},
       "public_listings": {"us": {"name": "Bass WM02s", "category": "In ear series"}, "eu": {"name": "Bass WM02s", "category": "In ear series"}, "cn": {"name": "Bass WM02s", "category": "In ear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": true}
     },
     {
       "model": "Baseus BH1 NC Lite",
@@ -726,7 +726,7 @@
       "static_controls": ["Spatial audio", "Noise control", "EQ", "Low latency", "Gesture editor", "Sleep helper", "Hearing protection", "Smart connection", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [0, 1], "defaults": {"dualDoubleClick": 7, "dualTripleClick": 6}, "multi_function_type": true}], "doubleClick": [{"actions": [4, 5, 13, 7]}], "tripleClick": [{"actions": [4, 5, 13, 7]}]}},
       "public_listings": {"us": {"name": "BH1 NC Lite", "category": "Headwear series"}, "eu": {"name": "BH1 NC Lite", "category": "Headwear series"}, "cn": {"name": "BH1 NC Lite", "category": "Headwear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bowie E3 2025",
@@ -741,7 +741,7 @@
       "static_controls": ["EQ", "Gesture editor", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 0, "singleClickRight": 0, "doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 2, "longPressRight": 3, "tripleClickLeft": 4, "tripleClickRight": 4}, "multi_function_type": false}, {"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 0, "singleClickRight": 0, "doubleClickLeft": 0, "doubleClickRight": 0, "longPressLeft": 3, "longPressRight": 4, "tripleClickLeft": 5, "tripleClickRight": 5}, "multi_function_type": false}], "singleClick": [{"actions": [0, 1]}], "doubleClick": [{"actions": [1, 11, 12, 2, 3, 4, 5, 13]}], "longPress": [{"actions": [1, 11, 12, 2, 3, 4, 5, 13]}], "tripleClick": [{"actions": [1, 11, 12, 2, 3, 4, 5, 13]}]}},
       "public_listings": {"cn": {"name": "Bowie E3 2025", "category": "In ear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bowie M3s",
@@ -756,7 +756,7 @@
       "static_controls": ["Dynamic sound", "Spatial audio", "Noise control", "EQ", "Low latency", "Gesture editor", "Smart connection", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 0, "singleClickRight": 0, "doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 6, "longPressRight": 6, "tripleClickLeft": 4, "tripleClickRight": 4}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0]}], "longPress": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0]}], "tripleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0]}]}, "v2": {"layouts": [[{"button_id": 0, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 6, "tripleClick": 2}, "fixed": {"doubleClick": [3], "longClick": [4]}}, {"button_id": 1, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 6, "tripleClick": 3}, "fixed": {"doubleClick": [3], "longClick": [4]}}]], "0/singleClick": [{"actions": [1, 0]}], "0/doubleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0], "subchoices": {"6": [1, 2, 0]}}], "0/longClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0], "subchoices": {"6": [1, 2, 0]}}], "0/tripleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0], "subchoices": {"6": [1, 2, 0]}}], "1/singleClick": [{"actions": [1, 0]}], "1/doubleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0], "subchoices": {"6": [1, 2, 0]}}], "1/longClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0], "subchoices": {"6": [1, 2, 0]}}], "1/tripleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0], "subchoices": {"6": [1, 2, 0]}}]}},
       "public_listings": {"cn": {"name": "Bowie M3s", "category": "In ear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bowie M4s",
@@ -771,7 +771,7 @@
       "static_controls": ["Spatial audio", "Noise control", "EQ", "Low latency", "Gesture editor", "Sleep helper", "Hearing protection", "Smart connection", "Remote shutter (capability gated)"],
       "gesture": {"v2": {"layouts": [[{"button_id": 0, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 6, "tripleClick": 2}, "fixed": {"singleClick": [3], "pentaClick": [11], "longClick": [4]}}, {"button_id": 1, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 6, "tripleClick": 3}, "fixed": {"singleClick": [3], "pentaClick": [11], "longClick": [4]}}]], "0/singleClick": [{"actions": [1, 0, 18], "subchoices": {"18": [0, 1]}}], "0/doubleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "0/longClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0, 18], "subchoices": {"18": [0, 1], "6": [1, 2, 0]}}], "0/tripleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "1/singleClick": [{"actions": [1, 0, 18], "subchoices": {"18": [0, 1]}}], "1/doubleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "1/longClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0, 18], "subchoices": {"18": [0, 1], "6": [1, 2, 0]}}], "1/tripleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}]}},
       "public_listings": {"cn": {"name": "Bowie M4s", "category": "In ear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": true}
     },
     {
       "model": "Baseus Bowie MA10s",
@@ -786,7 +786,7 @@
       "static_controls": ["Noise control", "EQ", "Gesture editor", "Low latency", "Spatial audio"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 12, "singleClickRight": 11, "doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 6, "longPressRight": 6, "tripleClickLeft": 4, "tripleClickRight": 4}, "multi_function_type": false}], "singleClick": [{"actions": [1, 3, 2, 4, 11, 12, 6, 0]}], "doubleClick": [{"actions": [1, 3, 2, 4, 11, 12, 6, 0]}], "longPress": [{"actions": [1, 3, 2, 4, 11, 12, 6, 0]}], "tripleClick": [{"actions": [4, 5]}]}},
       "public_listings": {"us": {"name": "Baseus Bowie MA10s", "category": "In ear series"}, "eu": {"name": "Baseus Bowie MA10s", "category": "In ear series"}},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": true, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": true, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bowie MC1",
@@ -801,7 +801,7 @@
       "static_controls": ["EQ", "Gesture editor", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 1, "singleClickRight": 1, "doubleClickLeft": 3, "doubleClickRight": 3, "longPressLeft": 12, "longPressRight": 11, "tripleClickLeft": 2, "tripleClickRight": 2}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "longPress": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}]}},
       "public_listings": {"us": {"name": "Baseus Bowie MC1", "category": "Ear clip type"}, "eu": {"name": "Baseus Bowie MC1", "category": "Ear clip type"}, "cn": {"name": "Baseus Bowie MC1", "category": "Ear clip type"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bowie MC1 Pro",
@@ -816,7 +816,7 @@
       "static_controls": ["EQ", "Gesture editor", "Smart connection", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 1, "singleClickRight": 1, "doubleClickLeft": 3, "doubleClickRight": 3, "longPressLeft": 12, "longPressRight": 11, "tripleClickLeft": 2, "tripleClickRight": 2}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [11, 12, 1, 2, 3, 17, 4, 0]}], "longPress": [{"actions": [11, 12, 1, 2, 3, 17, 4, 0]}], "tripleClick": [{"actions": [11, 12, 1, 2, 3, 17, 4, 0]}]}},
       "public_listings": {"us": {"name": "Bowie MC1 Pro", "category": "Ear clip type"}, "eu": {"name": "Bowie MC1 Pro", "category": "Ear clip type"}, "cn": {"name": "Bowie MC1 Pro", "category": "Ear clip type"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bowie MC2",
@@ -831,7 +831,7 @@
       "static_controls": ["Spatial audio", "EQ", "Low latency", "Gesture editor", "Smart connection"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 1, "singleClickRight": 1, "doubleClickLeft": 3, "doubleClickRight": 3, "longPressLeft": 12, "longPressRight": 11, "tripleClickLeft": 2, "tripleClickRight": 2}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "longPress": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}]}, "v2": {"layouts": [[{"button_id": 0, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 1, "doubleClick": 3, "longClick": 12, "tripleClick": 2}, "fixed": {"singleClick": [3], "longClick": [4]}}, {"button_id": 1, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 1, "doubleClick": 3, "longClick": 12, "tripleClick": 2}, "fixed": {"singleClick": [3], "longClick": [4]}}]], "0/singleClick": [{"actions": [1, 0, 18], "subchoices": {"18": [0, 1]}}], "0/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "0/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 18, 0], "subchoices": {"18": [0, 1]}}], "0/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/singleClick": [{"actions": [1, 0, 18], "subchoices": {"18": [0, 1]}}], "1/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 18, 0], "subchoices": {"18": [0, 1]}}], "1/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}]}},
       "public_listings": {"us": {"name": "Bowie MC2", "category": "Ear clip type"}, "eu": {"name": "Bowie MC2", "category": "Ear clip type"}, "cn": {"name": "Bowie MC2", "category": "Ear clip type"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": true}
     },
     {
       "model": "Baseus Bowie MC2 Air",
@@ -846,7 +846,7 @@
       "static_controls": ["Spatial audio", "EQ", "Low latency", "Gesture editor", "Smart connection"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 1, "singleClickRight": 1, "doubleClickLeft": 3, "doubleClickRight": 3, "longPressLeft": 4, "longPressRight": 4, "tripleClickLeft": 2, "tripleClickRight": 2}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "longPress": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}]}, "v2": {"layouts": [[{"button_id": 0, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 1, "doubleClick": 3, "longClick": 12, "tripleClick": 2}, "fixed": {"singleClick": [3], "longClick": [4]}}, {"button_id": 1, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 1, "doubleClick": 3, "longClick": 11, "tripleClick": 2}, "fixed": {"singleClick": [3], "longClick": [4]}}]], "0/singleClick": [{"actions": [1, 0, 18], "subchoices": {"18": [0, 1]}}], "0/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "0/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 18, 0], "subchoices": {"18": [0, 1]}}], "0/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/singleClick": [{"actions": [1, 0, 18], "subchoices": {"18": [0, 1]}}], "1/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 18, 0], "subchoices": {"18": [0, 1]}}], "1/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}]}},
       "public_listings": {"us": {"name": "Bowie MC2 Air", "category": "Ear clip type"}, "eu": {"name": "Bowie MC2 Air", "category": "Ear clip type"}, "cn": {"name": "Bowie MC2 Air", "category": "Ear clip type"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": true}
     },
     {
       "model": "Baseus Bowie MC2 NC",
@@ -861,7 +861,7 @@
       "static_controls": ["Spatial audio", "Noise control", "EQ", "Low latency", "Gesture editor", "Smart connection"],
       "gesture": {"v2": {"layouts": [[{"button_id": 0, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 1, "doubleClick": 2, "longClick": 6, "tripleClick": 3}, "fixed": {"singleClick": [3], "longClick": [4], "singleLongClick": [7]}}, {"button_id": 1, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 1, "doubleClick": 2, "longClick": 6, "tripleClick": 3}, "fixed": {"singleClick": [3], "longClick": [4], "singleLongClick": [6]}}]], "0/singleClick": [{"actions": [1, 0]}], "0/doubleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "0/longClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "0/tripleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "1/singleClick": [{"actions": [1, 0]}], "1/doubleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "1/longClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "1/tripleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}]}},
       "public_listings": {"us": {"name": "Bowie MC2 NC", "category": "Ear clip type"}, "eu": {"name": "Bowie MC2 NC", "category": "Ear clip type"}, "cn": {"name": "Bowie MC2 NC", "category": "Ear clip type"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": true}
     },
     {
       "model": "Baseus Bowie MC2 S",
@@ -876,7 +876,7 @@
       "static_controls": ["Spatial audio", "EQ", "Low latency", "Gesture editor", "Smart connection"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 1, "singleClickRight": 1, "doubleClickLeft": 3, "doubleClickRight": 3, "longPressLeft": 4, "longPressRight": 4, "tripleClickLeft": 2, "tripleClickRight": 2}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "longPress": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}]}, "v2": {"layouts": [[{"button_id": 0, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 1, "doubleClick": 3, "longClick": 12, "tripleClick": 2}, "fixed": {"singleClick": [3], "longClick": [4]}}, {"button_id": 1, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 1, "doubleClick": 3, "longClick": 11, "tripleClick": 2}, "fixed": {"singleClick": [3], "longClick": [4]}}]], "0/singleClick": [{"actions": [1, 0, 18], "subchoices": {"18": [0, 1]}}], "0/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "0/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 18, 0], "subchoices": {"18": [0, 1]}}], "0/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/singleClick": [{"actions": [1, 0, 18], "subchoices": {"18": [0, 1]}}], "1/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 18, 0], "subchoices": {"18": [0, 1]}}], "1/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}]}},
       "public_listings": {"us": {"name": "Bowie MC2 S", "category": "Ear clip type"}, "eu": {"name": "Bowie MC2 S", "category": "Ear clip type"}, "cn": {"name": "Bowie MC2 S", "category": "Ear clip type"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": true}
     },
     {
       "model": "Baseus Bowie MC2 S 先锋版",
@@ -891,7 +891,7 @@
       "static_controls": ["Spatial audio", "EQ", "Low latency", "Gesture editor", "Smart connection"],
       "gesture": {"v2": {"layouts": [[{"button_id": 0, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 1, "doubleClick": 3, "longClick": 12, "tripleClick": 2}, "fixed": {"singleClick": [3], "longClick": [4]}}, {"button_id": 1, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 1, "doubleClick": 3, "longClick": 11, "tripleClick": 2}, "fixed": {"singleClick": [3], "longClick": [4]}}]], "0/singleClick": [{"actions": [1, 0, 18], "subchoices": {"18": [0, 1]}}], "0/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "0/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 18, 0], "subchoices": {"18": [0, 1]}}], "0/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/singleClick": [{"actions": [1, 0, 18], "subchoices": {"18": [0, 1]}}], "1/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 18, 0], "subchoices": {"18": [0, 1]}}], "1/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}]}},
       "public_listings": {"cn": {"name": "Bowie MC2 S 先锋版", "category": "Ear clip type"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": true}
     },
     {
       "model": "Baseus Bowie MF1",
@@ -906,7 +906,7 @@
       "static_controls": ["Spatial audio", "EQ", "Gesture editor", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 2, "longPressRight": 3, "tripleClickLeft": 4, "tripleClickRight": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "longPress": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "tripleClick": [{"actions": [4, 5]}]}},
       "public_listings": {"us": {"name": "Baseus Bowie MF1", "category": "Open ended"}, "eu": {"name": "Baseus Bowie MF1", "category": "Open ended"}, "cn": {"name": "Baseus Bowie MF1", "category": "Open ended"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bowie MH1",
@@ -921,7 +921,7 @@
       "static_controls": ["Spatial audio", "Noise control", "EQ", "Low latency", "Gesture editor", "Sleep helper", "Hearing protection", "Smart connection", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [0, 1, 2], "defaults": {"dualDoubleClick": 7, "dualTripleClick": 5, "dualLongPress": 4}, "multi_function_type": true}], "doubleClick": [{"actions": [7, 13, 5, 4]}], "longPress": [{"actions": [7, 13, 5, 4]}], "tripleClick": [{"actions": [7, 13, 5, 4]}]}, "v2": {"layouts": [[{"button_id": 3, "layout_types": [], "defaults": {}, "fixed": {"longClick": [0]}}, {"button_id": 2, "layout_types": [0, 1, 2], "defaults": {"doubleClick": 7, "tripleClick": 5, "longClick": 4}, "fixed": {"singleClick": [2, 3], "longClick": [4]}}, {"button_id": 5, "layout_types": [], "defaults": {}, "fixed": {"singleClick": [10], "longClick": [5]}}, {"button_id": 4, "layout_types": [], "defaults": {}, "fixed": {"volumeUpSingleClick": [6], "volumeUpLongClick": [8], "volumeDownSingleClick": [7], "volumeDownLongClick": [9]}}]], "2/doubleClick": [{"actions": [4, 5, 13, 7]}], "2/longClick": [{"actions": [4, 5, 13, 7]}], "2/tripleClick": [{"actions": [4, 5, 13, 7]}]}},
       "public_listings": {"us": {"name": "Bowie MH1", "category": "Headwear series"}, "eu": {"name": "Bowie MH1", "category": "Headwear series"}, "cn": {"name": "Bowie MH1", "category": "Headwear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bowie MP1",
@@ -936,7 +936,7 @@
       "static_controls": ["Spatial audio", "Noise control", "EQ", "Low latency", "Gesture editor", "Smart connection", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 0, "singleClickRight": 0, "doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 6, "longPressRight": 6, "tripleClickLeft": 2, "tripleClickRight": 3}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0]}], "longPress": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0]}], "tripleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0]}]}, "v2": {"layouts": [[{"button_id": 0, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 6, "tripleClick": 2}, "fixed": {"doubleClick": [3], "longClick": [4]}}, {"button_id": 1, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 6, "tripleClick": 3}, "fixed": {"doubleClick": [3], "longClick": [4]}}]], "0/singleClick": [{"actions": [1, 0]}], "0/doubleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "0/longClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "0/tripleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "1/singleClick": [{"actions": [1, 0]}], "1/doubleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "1/longClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "1/tripleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}]}},
       "public_listings": {"us": {"name": "Bowie MP1", "category": "In ear series"}, "eu": {"name": "Bowie MP1", "category": "In ear series"}, "cn": {"name": "Bowie MP1", "category": "In ear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Bowie MS1",
@@ -951,7 +951,7 @@
       "static_controls": ["Spatial audio", "Noise control", "EQ", "Low latency", "Gesture editor", "Sleep helper", "Hearing protection", "Smart connection"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 0, "singleClickRight": 0, "doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 6, "longPressRight": 6, "tripleClickLeft": 2, "tripleClickRight": 3}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [11, 12, 1, 6, 2, 3, 0]}], "longPress": [{"actions": [11, 12, 1, 6, 2, 3, 0]}], "tripleClick": [{"actions": [11, 12, 1, 6, 2, 3, 0]}]}, "v2": {"layouts": [[{"button_id": 0, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 6, "tripleClick": 2}, "fixed": {"doubleClick": [3], "longClick": [4]}}, {"button_id": 1, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 6, "tripleClick": 3}, "fixed": {"doubleClick": [3], "longClick": [4]}}]], "0/singleClick": [{"actions": [1, 0]}], "0/doubleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "0/longClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "0/tripleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "1/singleClick": [{"actions": [1, 0]}], "1/doubleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "1/longClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}], "1/tripleClick": [{"actions": [11, 12, 1, 6, 2, 3, 4, 0], "subchoices": {"6": [1, 2, 0]}}]}},
       "public_listings": {"us": {"name": "Bowie MS1", "category": "In ear series"}, "eu": {"name": "Bowie MS1", "category": "In ear series"}, "cn": {"name": "Bowie MS1", "category": "In ear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": true}
     },
     {
       "model": "Baseus Bowie Test",
@@ -966,7 +966,7 @@
       "static_controls": ["Noise control", "EQ", "Gesture editor", "Wear detection", "Spatial audio"],
       "gesture": {},
       "public_listings": {},
-      "protocol": {"legacy_startup": "individual_queries", "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus BowieE2",
@@ -1030,7 +1030,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 5, "doubleClickRight": 5, "longPressLeft": 2, "longPressRight": 3, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 5, 0]}], "longPress": [{"actions": [3, 2, 4, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Baseus E9", "category": "In ear series"}, "eu": {"name": "Baseus E9", "category": "In ear series"}, "cn": {"name": "Bowie E9", "category": "In ear series"}},
       "gatt": {"service": "edfec62e-9910-0bac-5241-d8bda6932a2f", "write": "2d86686a-53dc-25b3-0c4a-f0e10c8aec21", "notify": "15005991-b131-3396-014c-664c9867b917", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus EH10 NC Lite",
@@ -1045,7 +1045,7 @@
       "static_controls": ["Spatial audio", "Noise control", "EQ", "Low latency", "Gesture editor", "Sleep helper", "Hearing protection", "Smart connection", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [0, 1], "defaults": {"dualDoubleClick": 7, "dualTripleClick": 6}, "multi_function_type": true}], "doubleClick": [{"actions": [4, 5, 13, 7]}], "tripleClick": [{"actions": [4, 5, 13, 7]}]}},
       "public_listings": {"us": {"name": "EH10 NC Lite", "category": "Headwear series"}, "eu": {"name": "EH10 NC Lite", "category": "Headwear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Eli 15i Fit",
@@ -1060,7 +1060,7 @@
       "static_controls": ["Spatial audio", "EQ", "Gesture editor", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 2, "longPressRight": 3, "tripleClickLeft": 4, "tripleClickRight": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "longPress": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "tripleClick": [{"actions": [4, 5]}]}},
       "public_listings": {"us": {"name": "Baseus Eli 15i Fit", "category": "Open ended"}, "eu": {"name": "Baseus Eli 15i Fit", "category": "Open ended"}, "cn": {"name": "Baseus Eli 15i Fit", "category": "Open ended"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Eli Sport 1",
@@ -1076,7 +1076,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 12, "longPressRight": 11, "tripleClickLeft": 2, "tripleClickRight": 3}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 0]}], "longPress": [{"actions": [11, 12, 0]}], "tripleClick": [{"actions": [3, 2, 4, 5, 0]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 4}]]}},
       "public_listings": {},
       "gatt": null,
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": true, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": true, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Eli Sport2",
@@ -1091,7 +1091,7 @@
       "static_controls": ["Spatial audio", "EQ", "Gesture editor", "Smart connection", "Find device", "Settings"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 1, 2], "defaults": {"singleClickLeft": 1, "singleClickRight": 1, "doubleClickLeft": 3, "doubleClickRight": 3, "longPressLeft": 12, "longPressRight": 11, "tripleClickLeft": 2, "tripleClickRight": 2}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "longPress": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}]}},
       "public_listings": {"us": {"name": "Eli Sport2", "category": "Open ended"}, "eu": {"name": "Eli Sport2", "category": "Open ended"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus EX",
@@ -1107,7 +1107,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 5, "doubleClickRight": 5, "longPressLeft": 2, "longPressRight": 3, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 5, 7, 0]}], "longPress": [{"actions": [3, 2, 4, 7, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie EX", "category": "In ear series"}, "eu": {"name": "Bowie EX", "category": "In ear series"}, "cn": {"name": "Bowie EX", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": true, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus FloClip",
@@ -1150,7 +1150,7 @@
       "static_controls": ["Spatial audio", "EQ", "Low latency", "LDAC", "Enhanced battery life", "Gesture editor", "Smart connection"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 1, "singleClickRight": 1, "doubleClickLeft": 3, "doubleClickRight": 3, "longPressLeft": 12, "longPressRight": 11, "tripleClickLeft": 2, "tripleClickRight": 2}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "longPress": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}]}, "v2": {"layouts": [[{"button_id": 0, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 1, "doubleClick": 3, "longClick": 12, "tripleClick": 2}, "fixed": {"singleClick": [3], "longClick": [4]}}, {"button_id": 1, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 1, "doubleClick": 3, "longClick": 12, "tripleClick": 2}, "fixed": {"singleClick": [3], "longClick": [4]}}]], "0/singleClick": [{"actions": [1, 0]}], "0/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "0/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "0/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/singleClick": [{"actions": [1, 0]}], "1/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}]}},
       "public_listings": {"us": {"name": "Inspire XC1", "category": "Ear clip type"}, "eu": {"name": "Inspire XC1", "category": "Ear clip type"}, "cn": {"name": "Inspire XC1", "category": "Ear clip type"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Inspire XH1",
@@ -1165,7 +1165,7 @@
       "static_controls": ["Spatial audio", "Noise control", "EQ", "Low latency", "Gesture editor", "Sleep helper", "Hearing protection", "Smart connection"],
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"dualDoubleClick": 7, "dualTripleClick": 5, "dualLongPress": 4}, "multi_function_type": true}], "doubleClick": [{"actions": [4, 5, 13, 7]}], "longPress": [{"actions": [4, 5, 13, 7]}], "tripleClick": [{"actions": [4, 5, 13, 7]}]}, "v2": {"layouts": [[{"button_id": 3, "layout_types": [], "defaults": {}, "fixed": {"longClick": [0], "singleClick": [1]}}, {"button_id": 2, "layout_types": [0, 1, 2], "defaults": {"doubleClick": 7, "tripleClick": 5, "longClick": 4}, "fixed": {"singleClick": [2, 3], "longClick": [4]}}, {"button_id": 5, "layout_types": [3], "defaults": {"singleClick": 6}, "fixed": {"longClick": [5]}}, {"button_id": 4, "layout_types": [], "defaults": {}, "fixed": {"volumeUpSingleClick": [6], "volumeUpLongClick": [8], "volumeDownSingleClick": [7], "volumeDownLongClick": [9]}}]], "2/doubleClick": [{"actions": [4, 5, 13, 7]}], "2/longClick": [{"actions": [4, 5, 13, 7]}], "2/tripleClick": [{"actions": [4, 5, 13, 7]}], "5/singleClick": [{"actions": [6], "subchoices": {"6": [1, 2, 0]}}]}},
       "public_listings": {"us": {"name": "Inspire XH1", "category": "Headwear series"}, "eu": {"name": "Inspire XH1", "category": "Headwear series"}, "cn": {"name": "Inspire XH1", "category": "Headwear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Inspire XP1",
@@ -1180,7 +1180,7 @@
       "static_controls": ["Spatial audio", "Noise control", "EQ", "Low latency", "Gesture editor", "Smart connection"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 0, "singleClickRight": 0, "doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 6, "longPressRight": 6, "tripleClickLeft": 4, "tripleClickRight": 4}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0]}], "longPress": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0]}], "tripleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0]}]}, "v2": {"layouts": [[{"button_id": 0, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 6, "tripleClick": 4}, "fixed": {}}, {"button_id": 1, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 0, "doubleClick": 1, "longClick": 6, "tripleClick": 4}, "fixed": {}}]], "0/singleClick": [{"actions": [1, 0]}], "0/doubleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0]}], "0/longClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0]}], "0/tripleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0]}], "1/singleClick": [{"actions": [1, 0]}], "1/doubleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0]}], "1/longClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0]}], "1/tripleClick": [{"actions": [1, 6, 2, 3, 4, 11, 12, 0]}]}},
       "public_listings": {"us": {"name": "Inspire XP1", "category": "In ear series"}, "eu": {"name": "Inspire XP1", "category": "In ear series"}, "cn": {"name": "Inspire XP1", "category": "In ear series"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus NoraClip Air",
@@ -1195,7 +1195,7 @@
       "static_controls": ["Spatial audio", "EQ", "Low latency", "Gesture editor", "Smart connection"],
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 1, "singleClickRight": 1, "doubleClickLeft": 3, "doubleClickRight": 3, "longPressLeft": 4, "longPressRight": 4, "tripleClickLeft": 2, "tripleClickRight": 2}, "multi_function_type": false}], "singleClick": [{"actions": [1, 0]}], "doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "longPress": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}]}, "v2": {"layouts": [[{"button_id": 0, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 1, "doubleClick": 3, "longClick": 12, "tripleClick": 2}, "fixed": {"singleClick": [3], "longClick": [4]}}, {"button_id": 1, "layout_types": [3, 0, 1, 2], "defaults": {"singleClick": 1, "doubleClick": 3, "longClick": 11, "tripleClick": 2}, "fixed": {"singleClick": [3], "longClick": [4]}}]], "0/singleClick": [{"actions": [1, 0, 18], "subchoices": {"18": [0, 1]}}], "0/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "0/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 18, 0], "subchoices": {"18": [0, 1]}}], "0/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/singleClick": [{"actions": [1, 0, 18], "subchoices": {"18": [0, 1]}}], "1/doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "1/longClick": [{"actions": [11, 12, 1, 2, 3, 4, 18, 0], "subchoices": {"18": [0, 1]}}], "1/tripleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}]}},
       "public_listings": {"cn": {"name": "NoraClip Air", "category": "Ear clip type"}},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": true}
     },
     {
       "model": "Baseus P1",
@@ -1211,7 +1211,7 @@
       "gesture": {},
       "public_listings": {"us": {"name": "Baseus P1", "category": "Neckband Series"}, "eu": {"name": "Baseus P1", "category": "Neckband Series"}, "cn": {"name": "Baseus P1", "category": "Neck Hanging Series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus P1 Lite",
@@ -1227,7 +1227,7 @@
       "gesture": {},
       "public_listings": {"us": {"name": "Baseus P1 Lite", "category": "Neckband Series"}, "eu": {"name": "Baseus P1 Lite", "category": "Neckband Series"}, "cn": {"name": "Baseus P1 Lite", "category": "Neck Hanging Series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus P1x",
@@ -1243,7 +1243,7 @@
       "gesture": {},
       "public_listings": {"us": {"name": "Baseus P1x", "category": "Neckband Series"}, "eu": {"name": "Baseus P1x", "category": "Neckband Series"}, "cn": {"name": "Baseus P1x", "category": "Neck Hanging Series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus Sleep SK1",
@@ -1289,7 +1289,7 @@
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2], "defaults": {"singleClickLeft": 2, "singleClickRight": 3, "doubleClickLeft": 4, "doubleClickRight": 4, "longPressLeft": 6, "longPressRight": 6}, "multi_function_type": false}], "singleClick": [{"actions": [1, 3, 2]}], "doubleClick": [{"actions": [1, 3, 2, 4, 5, 6, 0]}], "longPress": [{"actions": [3, 2, 4, 6, 0]}]}, "mutex": {"rules": [[{"action": [6, 7], "function": 1, "notMutexAction1": [0, 1], "notMutexAction2": [2, 3]}, {"action": null, "function": 3}, {"action": null, "function": 2}, {"action": [7, 8], "function": 4, "notMutexAction2": [2, 3], "notMutexAction3": [4, 5]}, {"action": [7, 8], "function": 6, "notMutexAction2": [2, 3], "notMutexAction3": [4, 5]}]]}},
       "public_listings": {"us": {"name": "Storm 3", "category": "In ear series"}, "eu": {"name": "Storm 3", "category": "In ear series"}, "cn": {"name": "Storm 3", "category": "In ear series"}},
       "gatt": {"service": "edfec62e-9910-0bac-5241-d8bda6932a2f", "write": "2d86686a-53dc-25b3-0c4a-f0e10c8aec21", "notify": "15005991-b131-3396-014c-664c9867b917", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Baseus W04 Pro",
@@ -1433,7 +1433,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 2, "longPressRight": 3, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 0]}], "longPress": [{"actions": [3, 2, 4, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["cn"]},
-      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie  H1S",
@@ -1449,7 +1449,7 @@
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 1], "defaults": {"dualSingleClick": 1, "dualDoubleClick": 7, "dualTripleClick": 5}, "multi_function_type": true}], "singleClick": [{"actions": [1, 4, 5, 7]}], "doubleClick": [{"actions": [1, 4, 5, 7]}], "tripleClick": [{"actions": [1, 4, 5, 7]}]}},
       "public_listings": {"us": {"name": "Bowie  H1S", "category": "Headwear series"}, "eu": {"name": "Bowie  H1S", "category": "Headwear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu"]},
-      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie 10 Max",
@@ -1465,7 +1465,7 @@
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 1], "defaults": {"dualSingleClick": 1, "dualDoubleClick": 7, "dualTripleClick": 5}, "multi_function_type": true}], "singleClick": [{"actions": [1, 4, 5, 7]}], "doubleClick": [{"actions": [1, 4, 5, 7]}], "tripleClick": [{"actions": [1, 4, 5, 7]}]}},
       "public_listings": {},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu"]},
-      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie 30",
@@ -1481,7 +1481,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 6, "longPressRight": 6, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 6, 0]}], "longPress": [{"actions": [1, 3, 2, 4, 6, 0]}], "tripleClick": [{"actions": [4, 5]}]}},
       "public_listings": {"us": {"name": "Bowie 30", "category": "In ear series"}, "eu": {"name": "Bowie 30", "category": "In ear series"}, "cn": {"name": "Bowie 30", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie 30 Max",
@@ -1513,7 +1513,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 6, "longPressRight": 6, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 6, 0]}], "longPress": [{"actions": [1, 3, 2, 4, 6, 0]}], "tripleClick": [{"actions": [4, 5]}]}},
       "public_listings": {},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie 35 Max",
@@ -1529,7 +1529,7 @@
       "gesture": {},
       "public_listings": {},
       "gatt": null,
-      "protocol": {"legacy_startup": "status_burst", "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "status_burst", "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie D05",
@@ -1545,7 +1545,7 @@
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 1], "defaults": {"dualSingleClick": 1, "dualDoubleClick": 7, "dualTripleClick": 5}, "multi_function_type": true}], "singleClick": [{"actions": [1, 4, 5, 7]}], "doubleClick": [{"actions": [1, 4, 5, 7]}], "tripleClick": [{"actions": [1, 4, 5, 7]}]}},
       "public_listings": {"us": {"name": "Bowie D05", "category": "Headwear series"}, "eu": {"name": "Bowie D05", "category": "Headwear series"}, "cn": {"name": "Bowie D05", "category": "Headwear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie E10",
@@ -1561,7 +1561,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 2, "longPressRight": 3, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 0]}], "longPress": [{"actions": [3, 2, 4, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie E10", "category": "In ear series"}, "eu": {"name": "Bowie E10", "category": "In ear series"}, "cn": {"name": "Bowie E10", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie E12",
@@ -1577,7 +1577,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 2, "longPressRight": 3, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 0]}], "longPress": [{"actions": [3, 2, 4, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie E12", "category": "In ear series"}, "eu": {"name": "Bowie E12", "category": "In ear series"}, "cn": {"name": "Bowie E12", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie E13",
@@ -1593,7 +1593,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 2, "longPressRight": 3, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 0]}], "longPress": [{"actions": [3, 2, 4, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie E13", "category": "In ear series"}, "eu": {"name": "Bowie E13", "category": "In ear series"}, "cn": {"name": "Bowie E13", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie E5",
@@ -1609,7 +1609,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 2, "longPressRight": 3, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 7, 4, 0]}], "longPress": [{"actions": [3, 2, 7, 4, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": [7, 8], "function": 7, "notMutexAction1": [2, 3], "notMutexAction2": [4, 5]}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie E5", "category": "In ear series"}, "eu": {"name": "Bowie E5", "category": "In ear series"}, "cn": {"name": "Bowie E5", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie E5x",
@@ -1625,7 +1625,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 2, "longPressRight": 3, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 7, 4, 0]}], "longPress": [{"actions": [3, 2, 7, 4, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": [7, 8], "function": 7, "notMutexAction1": [2, 3], "notMutexAction2": [4, 5]}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie E5x", "category": "In ear series"}, "eu": {"name": "Bowie E5x", "category": "In ear series"}, "cn": {"name": "Bowie E5x", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie EZ10",
@@ -1641,7 +1641,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 2, "longPressRight": 3, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 0]}], "longPress": [{"actions": [3, 2, 4, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie EZ10", "category": "In ear series"}, "eu": {"name": "Bowie EZ10", "category": "In ear series"}, "cn": {"name": "Bowie EZ10", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie H1",
@@ -1657,7 +1657,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 1], "defaults": {"dualDoubleClick": 0, "dualLongPress": 4}, "multi_function_type": true}], "doubleClick": [{"actions": [0, 4, 6]}], "tripleClick": [{"actions": [4, 6]}]}},
       "public_listings": {"us": {"name": "Bowie H1", "category": "Headwear series"}, "eu": {"name": "Bowie H1", "category": "Headwear series"}, "cn": {"name": "Bowie H1", "category": "Headwear series"}},
       "gatt": {"service": "edfec62e-9910-0bac-5241-d8bda6932a2f", "write": "2d86686a-53dc-25b3-0c4a-f0e10c8aec21", "notify": "15005991-b131-3396-014c-664c9867b917", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie H1 Pro",
@@ -1673,7 +1673,7 @@
       "gesture": {},
       "public_listings": {"us": {"name": "Bowie H1 Pro", "category": "Headwear series"}, "eu": {"name": "Bowie H1 Pro", "category": "Headwear series"}, "cn": {"name": "Bowie H1 Pro", "category": "Headwear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie H1i",
@@ -1689,7 +1689,7 @@
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 1], "defaults": {"dualSingleClick": 1, "dualDoubleClick": 7, "dualTripleClick": 5}, "multi_function_type": true}], "singleClick": [{"actions": [1, 4, 5, 7]}], "doubleClick": [{"actions": [1, 4, 5, 7]}], "tripleClick": [{"actions": [4, 5]}]}},
       "public_listings": {"us": {"name": "Bowie H1i", "category": "Headwear series"}, "eu": {"name": "Bowie H1i", "category": "Headwear series"}, "cn": {"name": "Bowie H1i", "category": "Headwear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie H1s",
@@ -1705,7 +1705,7 @@
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 1], "defaults": {"dualSingleClick": 1, "dualDoubleClick": 7, "dualTripleClick": 5}, "multi_function_type": true}], "singleClick": [{"actions": [1, 4, 5, 7]}], "doubleClick": [{"actions": [1, 4, 5, 7]}], "tripleClick": [{"actions": [1, 4, 5, 7]}]}},
       "public_listings": {},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie H1s Pro",
@@ -1753,7 +1753,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 6, "doubleClickRight": 6, "longPressLeft": 2, "longPressRight": 3, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 5, 6, 0]}], "longPress": [{"actions": [3, 2, 4, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie M1", "category": "In ear series"}, "eu": {"name": "Bowie M1", "category": "In ear series"}, "cn": {"name": "Bowie M1", "category": "In ear series"}},
       "gatt": {"service": "edfec62e-9910-0bac-5241-d8bda6932a2f", "write": "2d86686a-53dc-25b3-0c4a-f0e10c8aec21", "notify": "15005991-b131-3396-014c-664c9867b917", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie M2",
@@ -1769,7 +1769,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 6, "doubleClickRight": 6, "longPressLeft": 2, "longPressRight": 3, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 5, 6, 0]}], "longPress": [{"actions": [3, 2, 4, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie M2", "category": "In ear series"}, "eu": {"name": "Bowie M2", "category": "In ear series"}, "cn": {"name": "Bowie M2", "category": "In ear series"}},
       "gatt": {"service": "edfec62e-9910-0bac-5241-d8bda6932a2f", "write": "2d86686a-53dc-25b3-0c4a-f0e10c8aec21", "notify": "15005991-b131-3396-014c-664c9867b917", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie M2+",
@@ -1785,7 +1785,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 6, "doubleClickRight": 6, "longPressLeft": 2, "longPressRight": 3, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 5, 6, 0]}], "longPress": [{"actions": [3, 2, 4, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie M2+", "category": "In ear series"}, "eu": {"name": "Bowie M2+", "category": "In ear series"}, "cn": {"name": "Bowie M2+", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie M2s",
@@ -1801,7 +1801,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 7, "doubleClickRight": 7, "longPressLeft": 6, "longPressRight": 6, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 5, 6, 7, 0]}], "longPress": [{"actions": [3, 2, 4, 6, 7, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie M2s", "category": "In ear series"}, "eu": {"name": "Bowie M2s", "category": "In ear series"}, "cn": {"name": "Bowie M2s", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie M2s Pro",
@@ -1817,7 +1817,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 7, "doubleClickRight": 7, "longPressLeft": 6, "longPressRight": 6, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 5, 6, 7, 0]}], "longPress": [{"actions": [3, 2, 4, 6, 7, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie M2s Pro", "category": "In ear series"}, "eu": {"name": "Bowie M2s Pro", "category": "In ear series"}, "cn": {"name": "Bowie M2s Pro", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie M3",
@@ -1833,7 +1833,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 7, "doubleClickRight": 7, "longPressLeft": 6, "longPressRight": 6, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 5, 6, 7, 0]}], "longPress": [{"actions": [3, 2, 4, 6, 7, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie M3", "category": "In ear series"}, "eu": {"name": "Bowie M3", "category": "In ear series"}, "cn": {"name": "Bowie M3", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie MA10",
@@ -1849,7 +1849,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 6, "longPressRight": 6, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 5, 6, 11, 12, 0]}], "longPress": [{"actions": [3, 2, 4, 6, 11, 12, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie MA10", "category": "In ear series"}, "eu": {"name": "Bowie MA10", "category": "In ear series"}, "cn": {"name": "Bowie MA10", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie MA10 Pro",
@@ -1865,7 +1865,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 6, "longPressRight": 6, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 5, 6, 11, 12, 0]}], "longPress": [{"actions": [3, 2, 4, 6, 11, 12, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie MA10 Pro", "category": "In ear series"}, "eu": {"name": "Bowie MA10 Pro", "category": "In ear series"}, "cn": {"name": "Bowie MA10 Pro", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie MA20",
@@ -1881,7 +1881,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 6, "doubleClickRight": 6, "longPressLeft": 2, "longPressRight": 3, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 5, 6, 0]}], "longPress": [{"actions": [3, 2, 4, 6, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie MA20", "category": "In ear series"}, "eu": {"name": "Bowie MA20", "category": "In ear series"}, "cn": {"name": "Bowie MA20", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie MA20 Pro",
@@ -1897,7 +1897,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 6, "longPressRight": 6, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 5, 6, 11, 12, 0]}], "longPress": [{"actions": [3, 2, 4, 6, 11, 12, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie MA20 Pro", "category": "In ear series"}, "eu": {"name": "Bowie MA20 Pro", "category": "In ear series"}, "cn": {"name": "Bowie MA20 Pro", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie MZ10",
@@ -1913,7 +1913,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 6, "doubleClickRight": 6, "longPressLeft": 2, "longPressRight": 3, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 5, 6, 0]}], "longPress": [{"actions": [3, 2, 4, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie MZ10", "category": "In ear series"}, "eu": {"name": "Bowie MZ10", "category": "In ear series"}, "cn": {"name": "Bowie MZ10", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie P1",
@@ -1945,7 +1945,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 3, "longPressRight": 2, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 5, 0]}], "longPress": [{"actions": [1, 3, 2, 4, 5, 0]}], "tripleClick": [{"actions": [1, 3, 2, 4, 5, 0]}]}},
       "public_listings": {"us": {"name": "Bowie U2", "category": "Neckband Series"}, "eu": {"name": "Bowie U2", "category": "Neckband Series"}, "cn": {"name": "Bowie U2", "category": "Neck Hanging Series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie U2 Pro",
@@ -1961,7 +1961,7 @@
       "gesture": {"v1": {"layouts": [{"types": [3, 0, 2, 1], "defaults": {"singleClickLeft": 1, "singleClickRight": 1, "doubleClickLeft": 6, "doubleClickRight": 6, "longPressLeft": 3, "longPressRight": 2, "dualTripleClick": 4}, "multi_function_type": false}], "singleClick": [{"actions": [1, 3, 2, 4, 6, 5, 0]}], "doubleClick": [{"actions": [1, 3, 2, 4, 6, 5, 0]}], "longPress": [{"actions": [1, 3, 2, 4, 6, 5, 0]}], "tripleClick": [{"actions": [1, 3, 2, 4, 6, 5, 0]}]}},
       "public_listings": {"us": {"name": "Bowie U2 Pro", "category": "Neckband Series"}, "eu": {"name": "Bowie U2 Pro", "category": "Neckband Series"}, "cn": {"name": "Bowie U2 Pro", "category": "Neck Hanging Series"}},
       "gatt": {"service": "edfec62e-9910-0bac-5241-d8bda6932a2f", "write": "2d86686a-53dc-25b3-0c4a-f0e10c8aec21", "notify": "15005991-b131-3396-014c-664c9867b917", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie W04",
@@ -1977,7 +1977,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 7, "longPressRight": 7, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 5, 7, 0]}], "longPress": [{"actions": [3, 2, 4, 7, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie W04", "category": "In ear series"}, "eu": {"name": "Bowie W04", "category": "In ear series"}, "cn": {"name": "Bowie W04", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie W04 Plus",
@@ -1993,7 +1993,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 7, "doubleClickRight": 7, "longPressLeft": 6, "longPressRight": 6, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 5, 6, 7, 0]}], "longPress": [{"actions": [3, 2, 4, 6, 7, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie W04 Plus", "category": "In ear series"}, "eu": {"name": "Bowie W04 Plus", "category": "In ear series"}, "cn": {"name": "Bowie W04 Plus", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie W04 Pro",
@@ -2009,7 +2009,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 7, "longPressRight": 7, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 5, 7, 0]}], "longPress": [{"actions": [3, 2, 4, 7, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie W04 Pro", "category": "In ear series"}, "eu": {"name": "Bowie W04 Pro", "category": "In ear series"}, "cn": {"name": "Bowie W04 Pro", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie W04+",
@@ -2041,7 +2041,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 2, "longPressRight": 3, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 0]}], "longPress": [{"actions": [3, 2, 4, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie WM01", "category": "In ear series"}, "eu": {"name": "Bowie WM01", "category": "In ear series"}, "cn": {"name": "Bowie WM01", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie WM01Plus",
@@ -2057,7 +2057,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 2, "longPressRight": 3, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 0]}], "longPress": [{"actions": [3, 2, 4, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie WM01Plus", "category": "In ear series"}, "eu": {"name": "Bowie WM01Plus", "category": "In ear series"}, "cn": {"name": "Bowie WM01Plus", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie WM03",
@@ -2073,7 +2073,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 5, "doubleClickRight": 5, "longPressLeft": 2, "longPressRight": 3, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 5, 7, 0]}], "longPress": [{"actions": [3, 2, 4, 7, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie WM03", "category": "In ear series"}, "eu": {"name": "Bowie WM03", "category": "In ear series"}, "cn": {"name": "Bowie WM03", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie WM05",
@@ -2089,7 +2089,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 6, "doubleClickRight": 6, "longPressLeft": 2, "longPressRight": 3, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 5, 6, 0]}], "longPress": [{"actions": [3, 2, 4, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie WM05", "category": "In ear series"}, "eu": {"name": "Bowie WM05", "category": "In ear series"}, "cn": {"name": "Bowie WM05", "category": "In ear series"}},
       "gatt": {"service": "edfec62e-9910-0bac-5241-d8bda6932a2f", "write": "2d86686a-53dc-25b3-0c4a-f0e10c8aec21", "notify": "15005991-b131-3396-014c-664c9867b917", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie WX5",
@@ -2105,7 +2105,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 7, "longPressRight": 7, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 5, 7, 0]}], "longPress": [{"actions": [3, 2, 4, 7, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "Bowie WX5", "category": "In ear series"}, "eu": {"name": "Bowie WX5", "category": "In ear series"}, "cn": {"name": "Bowie WX5", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Bowie WX5 Pro",
@@ -2121,7 +2121,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 7, "longPressRight": 7, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 5, 7, 0]}], "longPress": [{"actions": [3, 2, 4, 7, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {},
       "gatt": null,
-      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "individual_queries", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "C-Mic CM10",
@@ -2153,7 +2153,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 2, "longPressRight": 3, "tripleClickLeft": 4, "tripleClickRight": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "longPress": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": [7, 8], "function": 1, "notMutexAction1": [2, 3], "notMutexAction2": [4, 5]}, {"action": [7, 8], "function": 2, "notMutexAction1": [2, 3], "notMutexAction2": [4, 5]}, {"action": [7, 8], "function": 3, "notMutexAction1": [2, 3], "notMutexAction2": [4, 5]}, {"action": [7, 8, 102, 103], "function": 4, "notMutexAction1": [2, 3], "notMutexAction2": [4, 5], "notMutexAction3": [102, 103]}, {"action": [7, 8], "function": 11, "notMutexAction1": [2, 3], "notMutexAction2": [4, 5]}, {"action": [7, 8], "function": 12, "notMutexAction1": [2, 3], "notMutexAction2": [4, 5]}]]}},
       "public_listings": {"eu": {"name": "Eli 10i Fit", "category": "Open ended"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu"]},
-      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": true, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": true, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Eli 1i Fit",
@@ -2169,7 +2169,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 2, "longPressRight": 3, "tripleClickLeft": 4, "tripleClickRight": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "longPress": [{"actions": [11, 12, 1, 2, 3, 4, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": [7, 8], "function": 1, "notMutexAction1": [2, 3], "notMutexAction2": [4, 5]}, {"action": [7, 8], "function": 2, "notMutexAction1": [2, 3], "notMutexAction2": [4, 5]}, {"action": [7, 8], "function": 3, "notMutexAction1": [2, 3], "notMutexAction2": [4, 5]}, {"action": [7, 8, 102, 103], "function": 4, "notMutexAction1": [2, 3], "notMutexAction2": [4, 5], "notMutexAction3": [102, 103]}, {"action": [7, 8], "function": 11, "notMutexAction1": [2, 3], "notMutexAction2": [4, 5]}, {"action": [7, 8], "function": 12, "notMutexAction1": [2, 3], "notMutexAction2": [4, 5]}]]}},
       "public_listings": {"cn": {"name": "Eli 1i Fit", "category": "Open ended"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["cn"]},
-      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": true, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": true, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Eli Fit",
@@ -2185,7 +2185,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 12, "longPressRight": 11, "tripleClickLeft": 2, "tripleClickRight": 3}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 0]}], "longPress": [{"actions": [11, 12, 0]}], "tripleClick": [{"actions": [3, 2, 4, 5, 0]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 4}]]}},
       "public_listings": {"us": {"name": "Eli Fit", "category": "Open ended"}, "eu": {"name": "Eli Fit", "category": "Open ended"}, "cn": {"name": "Eli Fit", "category": "Open ended"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": true, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": true, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Eli Sport 1",
@@ -2201,7 +2201,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 1, "doubleClickRight": 1, "longPressLeft": 12, "longPressRight": 11, "tripleClickLeft": 2, "tripleClickRight": 3}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 0]}], "longPress": [{"actions": [11, 12, 0]}], "tripleClick": [{"actions": [3, 2, 4, 5, 0]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 4}]]}},
       "public_listings": {"us": {"name": "Eli Sport 1", "category": "Open ended"}, "eu": {"name": "Eli Sport 1", "category": "Open ended"}, "cn": {"name": "Eli Sport 1", "category": "Open ended"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"eq_editor_preset_write": "filter_rows"}
+      "protocol": {"eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Encok WM01",
@@ -2233,7 +2233,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 7, "doubleClickRight": 7, "longPressLeft": 6, "longPressRight": 6, "dualTripleClick": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 3, 2, 4, 5, 6, 7, 0]}], "longPress": [{"actions": [3, 2, 4, 6, 7, 0]}], "tripleClick": [{"actions": [4, 5]}]}, "mutex": {"rules": [[{"action": null, "function": 3}, {"action": null, "function": 2}, {"action": null, "function": 11}, {"action": null, "function": 12}, {"action": [2, 3, 4, 5], "function": 4}]]}},
       "public_listings": {"us": {"name": "M2s Ultra", "category": "In ear series"}, "eu": {"name": "M2s Ultra", "category": "In ear series"}, "cn": {"name": "M2s Ultra", "category": "In ear series"}},
       "gatt": {"service": "53527aa4-29f7-ae11-4e74-997334782568", "write": "ee684b1a-1e9b-ed3e-ee55-f894667e92ac", "notify": "654b749c-e37f-ae1f-ebab-40ca133e3690", "use_discovered_uuids": false, "regions": ["us", "eu", "cn"]},
-      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     },
     {
       "model": "Storm 5",
@@ -2249,7 +2249,7 @@
       "gesture": {"v1": {"layouts": [{"types": [0, 2, 1], "defaults": {"doubleClickLeft": 7, "doubleClickRight": 7, "longPressLeft": 7, "longPressRight": 7, "tripleClickLeft": 4, "tripleClickRight": 4}, "multi_function_type": false}], "doubleClick": [{"actions": [1, 2, 3, 4, 6, 5, 7, 14, 0]}], "longPress": [{"actions": [2, 3, 6, 4, 7, 14, 0]}], "tripleClick": [{"actions": [4, 5]}]}},
       "public_listings": {},
       "gatt": null,
-      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows"}
+      "protocol": {"legacy_startup": "status_burst", "legacy_v1_split_triple_press": false, "eq_editor_preset_write": "filter_rows", "eq_alternate_grid": false}
     }
   ]
 }

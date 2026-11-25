@@ -1,6 +1,6 @@
 package io.github.omegadestroyer.pairfree.protocol
 
-import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusMh1Talk
+import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusModels
 import io.github.omegadestroyer.pairfree.protocol.cambridge.CambridgeModels
 import io.github.omegadestroyer.pairfree.protocol.oneplus.OneplusModels
 import io.github.omegadestroyer.pairfree.protocol.oneplus.OneplusWire
@@ -108,7 +108,7 @@ public object Identify {
         Maker.ONEPLUS -> OneplusModels.fromName(name) != null
         Maker.JABRA -> JabraModels.fromName(name) != null
         Maker.SKULLCANDY -> SkullcandyModels.fromName(name) != null
-        Maker.BASEUS -> BaseusMh1Talk.matches(name)
+        Maker.BASEUS -> BaseusModels.fromName(name)?.supported == true
         Maker.SENNHEISER -> SennheiserModels.fromName(name) != null || Gaia2Models.fromName(name) != null || NautilusModels.fromName(name) != null
         // Galaxy Buds names hold "Galaxy"; Bose's "Bose"; the Beats that speak B2P are known by name.
         Maker.APPLE -> AppleModels.b2p(name) != null || AppleModels.bcd(name) != null

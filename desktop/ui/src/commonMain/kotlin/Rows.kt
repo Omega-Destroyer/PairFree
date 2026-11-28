@@ -128,7 +128,7 @@ internal class SettingRows(
     }
 
     private fun information(setting: Setting.Information): String = when {
-        setting.key.startsWith("sh_wear") || setting.key.startsWith("sh_fit_") -> words.optionLabel(setting.key, setting.value)
+        setting.key.startsWith("sh_wear") || setting.key.startsWith("sh_fit_") || setting.key == "codec_in_use" -> words.optionLabel(setting.key, setting.value)
         setting.key == "sh_auracast_source" -> words.optionLabel(setting.key, setting.value.substringBefore(':')) + ": " + setting.value.substringAfter(':')
         else -> setting.value
     }

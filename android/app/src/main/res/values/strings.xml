@@ -145,7 +145,7 @@
     <string name="needs_ldac_off">Turn LDAC off to use this</string>
     <string name="ldac_phone_note">Your phone picks the codec. On Samsung phones, also check that LDAC is on for these earbuds in the phone\'s Bluetooth settings.</string>
     <string name="ldac_on_title">Turn on LDAC on the phone too</string>
-    <string name="ldac_on_body">The earbuds now offer LDAC, but your phone picks the codec it plays. On Samsung phones, open Bluetooth settings, tap the gear next to these earbuds and check that LDAC is on there. Other phones may have a similar switch, such as HD audio. Android does not let PairFree see which codec the phone uses.</string>
+    <string name="ldac_on_body">The earbuds now offer LDAC, but your phone picks the codec it plays. On Samsung phones, open Bluetooth settings, tap the gear next to these earbuds and check that LDAC is on there. Other phones may have a similar switch, such as HD audio. Android does not tell PairFree which codec the phone uses. Where the earbuds report it, it shows as Codec in use.</string>
     <string name="close">Close</string>
     <string name="ldac_or_multipoint">On these earbuds LDAC and two devices take turns: turning one off turns the other on. The earbuds reconnect each time, which takes a few seconds.</string>
 
@@ -1263,6 +1263,8 @@
     <string name="setting_voice_enhancement">Voice enhancement</string>
     <string name="setting_ef_extra_voice_tip">Voice prompts</string>
     <string name="setting_ef_codec_in_use">Codec in use</string>
+    <string name="setting_group_codec">Bluetooth audio</string>
+    <string name="option_codec_other">Other</string>
     <string name="setting_auto_volume_optimizer">Auto volume optimizer</string>
     <string name="setting_auto_volume_limited">Adaptive volume with limit</string>
     <string name="setting_max_volume_limit">Maximum volume</string>

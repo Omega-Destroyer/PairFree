@@ -37,6 +37,16 @@ class SoundpeatsSettingsTest {
     }
 
     @Test
+    fun theCodecInUseShowsOnceReported() {
+        fun shown(v: Int) = SoundpeatsSettings.groups(EarbudState(mapOf(Command.PHONE_CODEC to Value.Number(v))), null)
+            .single { it.key == CodecInUse.KEY }
+        assertEquals(SettingTab.DEVICE, shown(4).tab)
+        assertEquals(listOf(Setting.Information(CodecInUse.KEY, "LDAC")), shown(4).settings)
+        assertEquals(listOf(Setting.Information(CodecInUse.KEY, "Opus")), shown(9).settings)
+        assertEquals(listOf(Setting.Information(CodecInUse.KEY, CodecInUse.OTHER)), shown(0).settings)
+    }
+
+    @Test
     fun changesAreTheOfficialAppsCommands() {
         assertEquals(Command.DYNAMIC_BASS to 0, SoundpeatsSettings.change(SettingChange.Toggle("sp_dynamic_bass", false)))
         assertEquals(Command.PANORAMIC_SOUND to 1, SoundpeatsSettings.change(SettingChange.Choice("sp_panoramic_sound", "music")))

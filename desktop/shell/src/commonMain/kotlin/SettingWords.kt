@@ -16,6 +16,7 @@ class SettingWords(private val strings: DesktopStrings) {
     fun groupTitle(key: String): String = t(
         if (key.startsWith("jb_")) JabraLabels.GROUP[key.removePrefix("jb_")] ?: "setting_group_other" else when (key) {
             "noise" -> "setting_group_noise"
+            "codec_in_use" -> "setting_group_codec"
             "ef_cycle" -> "setting_group_ef_cycle"
             "sound" -> "setting_group_sound"
             "hw_pinch" -> "setting_hw_pinch"
@@ -823,6 +824,7 @@ class SettingWords(private val strings: DesktopStrings) {
         "ef_extra_call_env" -> t("setting_ef_extra_call_env")
         "ef_extra_voice_tip" -> t("setting_ef_extra_voice_tip")
         "ef_codec_in_use" -> t("setting_ef_codec_in_use")
+        "codec_in_use" -> t("setting_ef_codec_in_use")
         "sound_mode" -> t("setting_sound_mode")
         "voice_enhancement" -> t("setting_voice_enhancement")
         "sound_leakage_reduction" -> t("setting_sound_leakage_reduction")
@@ -966,6 +968,7 @@ class SettingWords(private val strings: DesktopStrings) {
         "ef_extra_call_env" -> t("setting_ef_extra_call_env_note")
         "ef_extra_voice_tip" -> t("setting_ef_extra_voice_tip_note")
         "ef_codec_in_use" -> t("setting_ef_codec_in_use_note")
+        "codec_in_use" -> t("setting_ef_codec_in_use_note")
         "sound_mode" -> t("setting_sound_mode_note")
         "voice_enhancement" -> t("setting_voice_enhancement_note")
         "qcy_music_mode" -> t("setting_qcy_music_mode_note")
@@ -1087,6 +1090,7 @@ class SettingWords(private val strings: DesktopStrings) {
 
     /** The screens' words for a brand row's [option]. */
     fun optionLabel(key: String, option: String): String = when {
+        key == "codec_in_use" -> if (option == "other") t("option_codec_other") else option
         option == "hw_gesture_off" -> t("setting_hw_gesture_off")
         option == "hw_play_pause" -> t("setting_hw_play_pause")
         option == "hw_next_track" -> t("setting_hw_next_track")

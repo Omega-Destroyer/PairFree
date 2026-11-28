@@ -4,8 +4,30 @@ plugins {
     alias(libs.plugins.kotlin.multiplatform)
 }
 
+val isLinuxHost = System.getProperty("os.name").startsWith("Linux", ignoreCase = true)
+val buildsLinuxModule = gradle.startParameter.taskNames.any { task ->
+    task.contains(":linux:") || task in setOf("build", "check", "assemble", "test")
+}
+val gioIncludeFlags = if (isLinuxHost && buildsLinuxModule) {
+    providers.exec {
+        commandLine("pkg-config", "--cflags-only-I", "gio-2.0")
+        isIgnoreExitValue = true
+    }.standardOutput.asText.get().trim().split(Regex("\\s+")).filter { it.startsWith("-I") }
+} else {
+    emptyList()
+}
+
 kotlin {
-    linuxX64()
+    linuxX64 {
+        if (isLinuxHost) {
+            compilations.getByName("main").cinterops {
+                create("gio") {
+                    defFile(project.file("src/nativeInterop/cinterop/gio.def"))
+                    compilerOpts(*gioIncludeFlags.toTypedArray())
+                }
+            }
+        }
+    }
 
     sourceSets {
         commonMain {

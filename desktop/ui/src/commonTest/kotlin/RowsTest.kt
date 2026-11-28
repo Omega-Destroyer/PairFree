@@ -85,15 +85,21 @@ class RowsTest {
     @Test
     fun anOpenChoiceShowsItsOptionsAndPickingOneSendsIt() {
         val state = RowState()
-        val groups = listOf(SettingGroup("noise", SettingTab.DEVICE, listOf(Setting.Choice("sound_mode", "sleep_mode", listOf("sleep_mode", "normal_mode")))))
+        val groups = listOf(
+            SettingGroup(
+                "noise",
+                SettingTab.DEVICE,
+                listOf(Setting.Choice("sound_mode", "sleep_mode", listOf("sleep_mode", "normal_mode", "noise_mode", "transparency", "cinema_mode"))),
+            ),
+        )
         state.expanded = "sound_mode"
         val (panels, _) = layout(groups, state)
         val all = mutableListOf<Widget>()
         panels.forEach { it.collect(all) }
         val options = all.filterIsInstance<Clickable>().filter { it.key.startsWith("opt_sound_mode_") }
-        assertEquals(2, options.size)
+        assertEquals(5, options.size)
         options.last().onClick()
-        assertEquals(listOf<SettingChange>(SettingChange.Choice("sound_mode", "normal_mode")), changes)
+        assertEquals(listOf<SettingChange>(SettingChange.Choice("sound_mode", "cinema_mode")), changes)
     }
 
     @Test

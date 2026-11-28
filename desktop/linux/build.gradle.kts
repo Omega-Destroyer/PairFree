@@ -24,19 +24,47 @@ val gioLibraryDir = if (isLinuxHost && buildsLinuxModule) {
 } else {
     ""
 }
+val bluezIncludeFlags = if (isLinuxHost && buildsLinuxModule) {
+    providers.exec {
+        commandLine("pkg-config", "--cflags-only-I", "bluez")
+        isIgnoreExitValue = true
+    }.standardOutput.asText.get().trim().split(Regex("\\s+")).filter { it.startsWith("-I") }
+} else {
+    emptyList()
+}
+val bluezIncludeDir = if (isLinuxHost && buildsLinuxModule) {
+    providers.exec {
+        commandLine("pkg-config", "--variable=includedir", "bluez")
+        isIgnoreExitValue = true
+    }.standardOutput.asText.get().trim()
+} else {
+    ""
+}
+val bluezLibraryDir = if (isLinuxHost && buildsLinuxModule) {
+    providers.exec {
+        commandLine("pkg-config", "--variable=libdir", "bluez")
+        isIgnoreExitValue = true
+    }.standardOutput.asText.get().trim()
+} else {
+    ""
+}
+val bluezCompilerOpts = listOfNotNull(bluezIncludeDir.takeIf(String::isNotEmpty)?.let { "-I$it" }) + bluezIncludeFlags
 
 kotlin {
     linuxX64 {
         if (isLinuxHost) {
-            if (gioLibraryDir.isNotEmpty()) {
-                binaries.all {
-                    linkerOpts("-L$gioLibraryDir")
-                }
+            binaries.all {
+                if (gioLibraryDir.isNotEmpty()) linkerOpts("-L$gioLibraryDir")
+                if (bluezLibraryDir.isNotEmpty()) linkerOpts("-L$bluezLibraryDir")
             }
             compilations.getByName("main").cinterops {
                 create("gio") {
                     defFile(project.file("src/nativeInterop/cinterop/gio.def"))
                     compilerOpts(*gioIncludeFlags.toTypedArray())
+                }
+                create("bluez") {
+                    defFile(project.file("src/nativeInterop/cinterop/bluez.def"))
+                    compilerOpts(*bluezCompilerOpts.toTypedArray())
                 }
             }
         }

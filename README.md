@@ -29,7 +29,7 @@ AirPods need Android 17, or one of the few phones on Android 16 that already ope
 - **Nothing leaves your phone or PC** unless you share it yourself, such as a device report or an equalizer profile. No ads, no analytics, no crash
   reports. (The Windows program asks once whether it may look for updates on GitHub, and does nothing else online.)
 - **One app instead of a drawer full of them.** Every brand gets the same screens.
-- **Light and quick.** About 6 MB on Android and 16 MB on Windows, with no login and no server to wait for.
+- **Light and quick.** About 7 MB on Android and 22 MB on Windows, with no login and no server to wait for.
 - **Open source** (GPL-3.0), with every protocol documented and tested, and reproducible builds.
 - **Your look.** Four are built in, and they follow through the screens, the device drawings and the widget (below).
 - **Your equalizer, as files.** Save your own curves, and export and share them.

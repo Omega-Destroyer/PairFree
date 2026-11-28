@@ -1631,6 +1631,16 @@
       "status": "open",
       "what": "Bug: a notification button set to the surround switch sometimes disappears until the switch is changed in the app (0.18.0). Likely in the app's status notification, which every brand shares.",
       "reported": "issue #43, 2026-11-28"
+    },
+    {
+      "id": "sony-codec-indicator",
+      "brand": "sony",
+      "models": [
+        "WF-1000XM6"
+      ],
+      "status": "open",
+      "what": "Show the codec in use, as Sony's app does: the headphones report it (COMMON_GET_AUDIO_CODEC, notification 27; function CODEC_INDICATOR) and PairFree does not read it.",
+      "reported": "issue #84, 2026-11-28"
     }
   ]
 }

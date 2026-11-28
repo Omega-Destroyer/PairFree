@@ -6,7 +6,7 @@ Why PairFree:
 • Nothing leaves your phone unless you share it, such as a device report or an equalizer profile. No ads, analytics or crash reports
 • One app for every brand: the same screens, instead of one vendor app each
 • Few permissions: Bluetooth for paired earbuds, and notifications for the optional status notification. For some LE-only models (JBL, QCY, Sennheiser, Skullcandy), finding nearby devices, asked for only when you open one, never used for location. No contacts
-• Small and quick: about 6 MB
+• Small and quick: about 7 MB
 • Needs Android 12 or later (the PC version: Windows 10 or 11, 64-bit)
 • Open source (GPL-3.0), every protocol documented and tested
 • Equalizer curves saved as files you can share

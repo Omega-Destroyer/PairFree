@@ -60,6 +60,18 @@
       "brand": "samsung",
       "what": "When a Samsung earbuds manager package (com.samsung.accessory.atticmgr and its siblings) is installed it holds the channel and PairFree's closes every few seconds; say so on the connect screen.",
       "reported": "issue #73"
+    },
+    {
+      "id": "linux-app",
+      "brand": "all",
+      "what": "A Linux version; a contributor offered a draft pull request.",
+      "reported": "issue #59"
+    },
+    {
+      "id": "arabic-script-font",
+      "brand": "all",
+      "what": "IBM Plex Sans Arabic beside the app's IBM Plex font, for a consistent look in Persian and Arabic.",
+      "reported": "issue #89"
     }
   ]
 }

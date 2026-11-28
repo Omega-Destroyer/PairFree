@@ -21,7 +21,7 @@ What it shows, where the model has it:
   off, pause when taken off, voice guidance and its volume, two devices at once (multipoint), the
   settings the earbuds describe themselves (the touch panel, wide area tap, sidetone, noise cancelling
   with one earbud and others), power saving, announcing the battery level, the power on and off
-  sound, and turning them off.
+  sound, and turning them off. Headphones that report it show the **codec in use** (read only).
 - Also, where the model has them: the noise cancelling optimizer on Home, and on the Sound tab sound
   leakage reduction, voice content mode, cinema upmix, adaptive volume and the background music
   effect.

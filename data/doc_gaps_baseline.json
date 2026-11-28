@@ -248,10 +248,6 @@
   {
    "file": "docs/soundpeats/PROTOCOL.md",
    "line": "Not offered: the prompt language (`19`). None of this has been tried on the earbuds."
-  },
-  {
-   "file": "docs/soundpeats/PROTOCOL.md",
-   "line": "4 LDAC, 9 Opus, 0 other (the app accepts 0 to 9 and names only these). Not yet tried on the"
   }
  ]
 }

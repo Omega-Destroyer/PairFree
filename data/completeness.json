@@ -1636,11 +1636,31 @@
       "id": "sony-codec-indicator",
       "brand": "sony",
       "models": [
-        "WF-1000XM6"
+        "models listing CODEC_INDICATOR"
+      ],
+      "status": "built",
+      "what": "Built 2026-11-28: the codec in use on the Device tab, both table sets (docs/sony/PROTOCOL.md 7.3). Not tried on real headphones.",
+      "reported": "issue #84, 2026-11-28"
+    },
+    {
+      "id": "soundpeats-codec-in-use",
+      "brand": "soundpeats",
+      "models": [
+        "all that answer 03 77"
+      ],
+      "status": "built",
+      "what": "Built 2026-11-28: the codec in use from 03 77 on the Device tab (docs/soundpeats/PROTOCOL.md section 12). No report has an answer yet.",
+      "reported": "owner's question about the codec in use, 2026-11-28"
+    },
+    {
+      "id": "oneplus-codec-choice",
+      "brand": "oneplus",
+      "models": [
+        "models with HeyMelody's high-quality audio screen"
       ],
       "status": "open",
-      "what": "Show the codec in use, as Sony's app does: the headphones report it (COMMON_GET_AUDIO_CODEC, notification 27; function CODEC_INDICATOR) and PairFree does not read it.",
-      "reported": "issue #84, 2026-11-28"
+      "what": "HeyMelody's high-quality audio codec choice (read 0114, list 0123, set 041A; the earbuds restart). This is the chosen codec, not the one in use; PairFree offers neither.",
+      "reported": "found 2026-11-28 while looking for codec reads; listed as \"Not yet\" on the OnePlus page"
     }
   ]
 }

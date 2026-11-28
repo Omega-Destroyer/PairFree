@@ -1,5 +1,5 @@
-// The desktop apps' shared shell code: what Windows and macOS both need and Android does not (the settings file, the strings
-// table, the looks), written once in common Kotlin (docs/DESKTOP.md). Only the OS calls live in desktop/windows and desktop/macos.
+// The desktop apps' shared shell code: settings, strings, looks and generated tables, written once in common Kotlin.
+// OS calls live in platform-specific modules.
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -11,6 +11,7 @@ apply(from = "art.gradle.kts")
 
 kotlin {
     mingwX64()
+    linuxX64()
 
     sourceSets {
         commonMain {

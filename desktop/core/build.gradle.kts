@@ -1,5 +1,5 @@
 // The app's shared logic for the desktop apps: the very sources Android compiles in android/core (the brands, the connection, the
-// equalizer's logic), built as Kotlin Multiplatform for Windows. Nothing is copied. `compileKotlinMingwX64` is also the check that
+// equalizer's logic), built as Kotlin Multiplatform for Windows and Linux. Nothing is copied. Native compilation is also the check that
 // those sources stay free of Android and JVM-only calls.
 
 plugins {
@@ -8,6 +8,7 @@ plugins {
 
 kotlin {
     mingwX64()
+    linuxX64()
 
     sourceSets {
         commonMain {

@@ -65,7 +65,7 @@ class LocalTime(val year: Int, val month: Int, val day: Int, val weekday: Int, v
 
 /**
  * The Bluetooth of the system PairFree runs on, as the brands open their channels through it ([BrandSpec.open]): Android's
- * in the app, Windows' and macOS' in the desktop apps (docs/DESKTOP.md). A brand's file decides which channel its earbuds
+ * in the app, and the desktop systems' in their platform modules. A brand's file decides which channel its earbuds
  * need and in what order to try; this makes the channel. A channel is returned unopened: the caller holds it
  * ([OpenEnv.hold]) and then connects, so a disconnect can abort it. Opening fails with an IOException.
  */

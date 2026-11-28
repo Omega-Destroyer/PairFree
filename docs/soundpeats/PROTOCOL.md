@@ -945,7 +945,8 @@ the `ldac` switch (`03 38`/`03 39`) and the LE Audio switch (`03 35`/`03 34`). T
 `ldac` changes which codecs the earbuds advertise over A2DP.
 
 SOUNDPEATS 2.5.3 also reads `03 77`, in which the earbuds report the codec they are playing:
-4 LDAC, 9 Opus, 0 other (the app accepts 0 to 9 and names only these). PairFree reads it on connect and with the battery once
+4 LDAC, 9 Opus, 0 other. These three are the constants of the app's `PhoneCodecParser`; it accepts 0 to 9, shows no codec name and uses
+only whether the value is 4, and nothing read says what 1 to 3 or 5 to 8 mean. PairFree reads it on connect and with the battery once
 answered, and shows it on the Device tab as Codec in use, "Other" for any value but 4 and 9. Every saved report entry for it so far (11) reads
 "no reply"; whether the H3 or the Air5 Pro+ answer is still open, and on the Air5 Pro+ an answer would show whether the earbuds ever
 see LDAC.

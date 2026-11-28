@@ -53,7 +53,7 @@ public object SoundpeatsSettings {
         if (state.firmware != null) add(SettingGroup(PowerActions.GROUP, SettingTab.DEVICE, listOf(Setting.Action(PowerActions.RESTART))))
     }
 
-    /** SOUNDPEATS 2.5.3 names LDAC (4) and Opus (9) and calls every other value "other". */
+    /** The values SOUNDPEATS 2.5.3 has constants for are LDAC (4), Opus (9) and "other" (0); the rest of 0 to 9 it does not name. */
     private fun codecName(value: Int): String = when (Command.PHONE_CODEC.labels[value]) {
         "ldac" -> "LDAC"
         "opus" -> "Opus"

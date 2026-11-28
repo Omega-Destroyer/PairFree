@@ -1,0 +1,3 @@
+headers = bluetooth/bluetooth.h bluetooth/rfcomm.h bluetooth/sdp.h bluetooth/sdp_lib.h
+package = io.github.omegadestroyer.pairfree.linux.bluez
+linkerOpts = -lbluetooth

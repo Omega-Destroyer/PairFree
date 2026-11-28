@@ -16,10 +16,23 @@ val gioIncludeFlags = if (isLinuxHost && buildsLinuxModule) {
 } else {
     emptyList()
 }
+val gioLibraryDir = if (isLinuxHost && buildsLinuxModule) {
+    providers.exec {
+        commandLine("pkg-config", "--variable=libdir", "gio-2.0")
+        isIgnoreExitValue = true
+    }.standardOutput.asText.get().trim()
+} else {
+    ""
+}
 
 kotlin {
     linuxX64 {
         if (isLinuxHost) {
+            if (gioLibraryDir.isNotEmpty()) {
+                binaries.all {
+                    linkerOpts("-L$gioLibraryDir")
+                }
+            }
             compilations.getByName("main").cinterops {
                 create("gio") {
                     defFile(project.file("src/nativeInterop/cinterop/gio.def"))

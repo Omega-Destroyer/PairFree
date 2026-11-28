@@ -66,6 +66,17 @@ class CambridgeConnectTest {
         assertEquals("never", (rows["ca_auto_off"] as Setting.Choice).value)
     }
 
+    @Test fun theCodecInUseIsReadAndPolled() {
+        val s = CambridgeConnectSession(model)
+        val read = ConnectPacket(CambridgeConnectWire.FEATURE_CODEC, 0, CambridgeConnectCodecCmd.GET_CURRENT_CODEC).bytes()
+        assertTrue(s.start().any { it.contentEquals(read) })
+        assertTrue(s.allowed(read))
+        assertEquals(1, s.batteryRequests().size, "not polled until it has answered")
+        s.feed(response(CambridgeConnectWire.FEATURE_CODEC, CambridgeConnectCodecCmd.GET_CURRENT_CODEC, "09"))
+        assertEquals(Setting.Information("codec_in_use", "LDAC"), s.groups.flatMap { it.settings }.single { it.key == "codec_in_use" })
+        assertEquals(2, s.batteryRequests().size)
+    }
+
     @Test fun writesAreExactAndOnlyOfferedRowsGo() {
         val s = CambridgeConnectSession(model)
         s.start()
@@ -177,7 +188,7 @@ class CambridgeConnectTest {
         assertFalse(s.allowed(ConnectPacket(0, 0, CambridgeConnectMisc.SET_LEFT_RIGHT_BALANCE, byteArrayOf(0, 101)).bytes()))
         // The A100 has mono, sleep and touch controls; the P100 (headphones) none of them, but side tone; the X100 has only the EQ's presets.
         val p100 = CambridgeConnectSession(CambridgeModels.fromName("Melomania P100")!!)
-        assertEquals(12, p100.start().size) // no mono, sleep, codec or touch reads; the EQ's two
+        assertEquals(13, p100.start().size) // no mono, sleep, codec choice or touch reads; the codec in use and the EQ's two
         assertEquals(false, CambridgeModels.fromName("Melomania X100")!!.config!!.eqCustom)
         assertEquals(true, CambridgeModels.fromName("Melomania A100 SE")!!.config!!.spatial)
     }

@@ -77,6 +77,15 @@ class CambridgeTest {
         assertFalse(rows(s).any { it.key == "ca_language" })
     }
 
+    @Test fun theCodecInUseIsByte31() {
+        fun codec(v: Int): String? {
+            val s = session()
+            s.feed(ack(0x0780, composite().apply { this[31] = v.toByte() }))
+            return rows(s).filterIsInstance<Setting.Information>().singleOrNull { it.key == "codec_in_use" }?.value
+        }
+        assertEquals(listOf("SBC", "AAC", "aptX", "aptX", null), listOf(0, 1, 2, 3, 255).map(::codec))
+    }
+
     @Test fun writesPreserveControlBitsAndRespectModelsAndReadBacks() {
         val s = session()
         s.feed(ack(0x0783, "00a5f0".hexBytes()))

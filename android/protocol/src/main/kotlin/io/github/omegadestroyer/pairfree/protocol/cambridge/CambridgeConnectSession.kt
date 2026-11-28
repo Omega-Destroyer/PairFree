@@ -1,5 +1,6 @@
 package io.github.omegadestroyer.pairfree.protocol.cambridge
 
+import io.github.omegadestroyer.pairfree.protocol.CodecInUse
 import io.github.omegadestroyer.pairfree.protocol.PMath
 
 import io.github.omegadestroyer.pairfree.protocol.Command
@@ -38,6 +39,7 @@ public class CambridgeConnectSession(public val model: CambridgeModel) {
     private var gestures: Int? = null
     private var enabledCodecs: List<Int>? = null
     private var availableCodecs: List<Int>? = null
+    private var currentCodec: Int? = null
 
     private val config: ConnectConfig = model.config ?: ConnectConfig(false, false, false, false, false, false, false, false, false, false, -9.0, 3.0, false, emptyList())
     private var bandCount = 0
@@ -70,6 +72,7 @@ public class CambridgeConnectSession(public val model: CambridgeModel) {
         add(read(CambridgeConnectWire.FEATURE_MISC, CambridgeConnectMisc.GET_LEFT_RIGHT_BALANCE))
         add(read(CambridgeConnectWire.FEATURE_MODES, CambridgeConnectModes.GET_GAMING_MODE))
         add(read(CambridgeConnectWire.FEATURE_MODES, CambridgeConnectModes.GET_PROXIMITY_MODE))
+        add(read(CambridgeConnectWire.FEATURE_CODEC, CambridgeConnectCodecCmd.GET_CURRENT_CODEC))
         if (config.mono) add(read(CambridgeConnectWire.FEATURE_MODES, CambridgeConnectModes.GET_MONO_MODE))
         if (config.sleep) add(read(CambridgeConnectWire.FEATURE_MODES, CambridgeConnectModes.GET_SLEEP_MODE))
         if (config.codec) {
@@ -90,7 +93,11 @@ public class CambridgeConnectSession(public val model: CambridgeModel) {
         }
     }
 
-    public fun batteryRequests(): List<ByteArray> = listOf(read(CambridgeConnectWire.FEATURE_MISC, CambridgeConnectMisc.GET_BATTERY_STATE))
+    /** The battery, and the codec in use once the earbuds have answered it: the phone can change it at any time. */
+    public fun batteryRequests(): List<ByteArray> = listOfNotNull(
+        read(CambridgeConnectWire.FEATURE_MISC, CambridgeConnectMisc.GET_BATTERY_STATE),
+        currentCodec?.let { read(CambridgeConnectWire.FEATURE_CODEC, CambridgeConnectCodecCmd.GET_CURRENT_CODEC) },
+    )
 
     /** The reads that confirm the last change, and the ones the API level just allowed. */
     public fun takeReadBacks(): List<ByteArray> = readBacks.also { readBacks = emptyList() }
@@ -159,6 +166,7 @@ public class CambridgeConnectSession(public val model: CambridgeModel) {
                 CambridgeConnectWire.FEATURE_CODEC -> when (packet.command) {
                     CambridgeConnectCodecCmd.GET_ENABLED_CODECS, CambridgeConnectCodecCmd.SET_ENABLED_CODECS -> enabledCodecs = p
                     CambridgeConnectCodecCmd.GET_AVAILABLE_CODECS -> availableCodecs = p
+                    CambridgeConnectCodecCmd.GET_CURRENT_CODEC -> currentCodec = p.getOrNull(0)
                 }
                 CambridgeConnectWire.FEATURE_GESTURES -> if (p.size >= 2) {
                     val mask = p[0] or (p[1] shl 8)
@@ -337,6 +345,7 @@ public class CambridgeConnectSession(public val model: CambridgeModel) {
             if (enabled != null) availableCodecs.orEmpty().filter { it in CODEC_NAMES }.forEach { add(Setting.Toggle("ca_codec_${CODEC_NAMES.getValue(it)}", it in enabled)) }
         }
         if (device.isNotEmpty()) add(SettingGroup("ca_connection", SettingTab.DEVICE, device))
+        currentCodec?.let { CURRENT_CODECS[it] }?.let { add(CodecInUse.group(it)) }
     }
 
     /** The names (made unique) of the paired devices that are not connected, or that are, with their ids. */
@@ -470,7 +479,8 @@ public class CambridgeConnectSession(public val model: CambridgeModel) {
                 else -> false
             }
             CambridgeConnectWire.FEATURE_CODEC -> when (c) {
-                CambridgeConnectCodecCmd.GET_ENABLED_CODECS, CambridgeConnectCodecCmd.GET_AVAILABLE_CODECS -> n.isEmpty()
+                CambridgeConnectCodecCmd.GET_ENABLED_CODECS, CambridgeConnectCodecCmd.GET_AVAILABLE_CODECS,
+                CambridgeConnectCodecCmd.GET_CURRENT_CODEC -> n.isEmpty()
                 CambridgeConnectCodecCmd.SET_ENABLED_CODECS -> n.isNotEmpty() && n.all { it in CODEC_NAMES } && availableCodecs?.containsAll(n) == true
                 else -> false
             }
@@ -536,6 +546,13 @@ public class CambridgeConnectSession(public val model: CambridgeModel) {
             CambridgeConnectCodec.APTX_ADAPTIVE to "aptx_adaptive", CambridgeConnectCodec.APTX_ADAPTIVE_LOSSLESS to "aptx_lossless",
             CambridgeConnectCodec.APTX_HD to "aptx_hd", CambridgeConnectCodec.APTX_LL to "aptx_ll", CambridgeConnectCodec.LDAC to "ldac",
             CambridgeConnectCodec.LHDC to "lhdc", CambridgeConnectCodec.LC3 to "lc3",
+        )
+
+        val CURRENT_CODECS = mapOf(
+            CambridgeConnectCodec.SBC to "SBC", CambridgeConnectCodec.AAC_LC to "AAC", CambridgeConnectCodec.APTX to "aptX",
+            CambridgeConnectCodec.APTX_ADAPTIVE to "aptX Adaptive", CambridgeConnectCodec.APTX_ADAPTIVE_LOSSLESS to "aptX Lossless",
+            CambridgeConnectCodec.APTX_HD to "aptX HD", CambridgeConnectCodec.APTX_LL to "aptX LL", CambridgeConnectCodec.LDAC to "LDAC",
+            CambridgeConnectCodec.LHDC to "LHDC", CambridgeConnectCodec.LC3 to "LC3",
         )
 
         /** The gestures in the mask's bits 0 to 15, switched on or off when the earbuds list them. */

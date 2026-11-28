@@ -828,3 +828,37 @@ class SonySessionTest {
         }
     }
 }
+
+/** The codec indicator: Sound Connect's COMMON audio codec messages in set 1, and its common status of type AUDIO_CODEC in set 2. */
+class SonyCodecTest {
+    private fun codec(s: SonySession) = s.groups.flatMap { it.settings }.filterIsInstance<Setting.Information>().singleOrNull { it.key == "codec_in_use" }?.value
+
+    @Test
+    fun set1AsksOnlyWhereListedAndShowsTheReply() {
+        val s = SonySession(1)
+        s.receive(message(0x01, 0x00, 0x40, 0x10))
+        s.takeOutbox()
+        s.receive(message(0x07, 0x00, 0x01, SonyFunction.Set1.CODEC_INDICATOR))
+        assertTrue(s.takeOutbox().any { it.table == 1 && it.payload.contentEquals(hex("18 00")) })
+        assertNull(codec(s))
+        s.receive(message(0x19, 0x00, 0x10))
+        assertEquals("LDAC", codec(s))
+        s.receive(message(0x1B, 0x00, 0x02))
+        assertEquals("AAC", codec(s))
+        s.receive(message(0x1B, 0x00, 0x00))
+        assertNull(codec(s), "not settled")
+    }
+
+    @Test
+    fun set2ReadsTheCommonStatus() {
+        val s = SonySession(2)
+        s.receive(message(0x01, 0x00, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00))
+        s.takeOutbox()
+        s.receive(message(0x07, 0x00, 0x01, SonyFunction.Set2.CODEC_INDICATOR, 0x01))
+        assertTrue(s.takeOutbox().any { it.table == 1 && it.payload.contentEquals(hex("12 02")) })
+        s.receive(message(0x13, 0x02, 0x30))
+        assertEquals("LC3", codec(s))
+        s.receive(message(0x15, 0x02, 0xFF))
+        assertEquals("other", codec(s))
+    }
+}

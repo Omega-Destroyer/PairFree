@@ -101,7 +101,7 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
                         Text(settingTitle(setting.key), Modifier.weight(1f))
                         Text(
                             when {
-                                setting.key.startsWith("sh_wear") || setting.key.startsWith("sh_fit_") || setting.key.startsWith("sc_calibrate_") || setting.key == "sc_personal_anc_result" || setting.key == "hw_sleep_state" || setting.key == "jbl_canal_result" || setting.key == "jbl_seal_left" || setting.key == "jbl_seal_right" || setting.key == "jbl_noise_left" || setting.key == "jbl_noise_right" -> optionName(setting.key, setting.value)
+                                setting.key.startsWith("sh_wear") || setting.key.startsWith("sh_fit_") || setting.key.startsWith("sc_calibrate_") || setting.key == "sc_personal_anc_result" || setting.key == "hw_sleep_state" || setting.key == "codec_in_use" || setting.key == "jbl_canal_result" || setting.key == "jbl_seal_left" || setting.key == "jbl_seal_right" || setting.key == "jbl_noise_left" || setting.key == "jbl_noise_right" -> optionName(setting.key, setting.value)
                                 setting.key == "sh_auracast_source" -> optionName(setting.key, setting.value.substringBefore(':')) + ": " + setting.value.substringAfter(':')
                                 else -> setting.value
                             },
@@ -264,6 +264,7 @@ private val LINKS = mapOf("find_hub" to "https://www.google.com/android/find", "
 private fun groupTitle(key: String): String = stringResource(
     if (key.startsWith("jb_")) JabraLabels.GROUP[key.removePrefix("jb_")] ?: R.string.setting_group_other else when (key) {
         "noise" -> R.string.setting_group_noise
+        "codec_in_use" -> R.string.setting_group_codec
         "ef_cycle" -> R.string.setting_group_ef_cycle
         "sound" -> R.string.setting_group_sound
         "hw_pinch" -> R.string.setting_hw_pinch
@@ -1075,6 +1076,7 @@ private fun settingTitle(key: String): String = if (key.startsWith("jb_")) strin
     "ef_extra_call_env" -> stringResource(R.string.setting_ef_extra_call_env)
     "ef_extra_voice_tip" -> stringResource(R.string.setting_ef_extra_voice_tip)
     "ef_codec_in_use" -> stringResource(R.string.setting_ef_codec_in_use)
+    "codec_in_use" -> stringResource(R.string.setting_ef_codec_in_use)
     "sound_mode" -> stringResource(R.string.setting_sound_mode)
     "voice_enhancement" -> stringResource(R.string.setting_voice_enhancement)
     "sound_leakage_reduction" -> stringResource(R.string.setting_sound_leakage_reduction)
@@ -1222,6 +1224,7 @@ private fun settingNote(key: String): String? = when (key) {
     "ef_extra_call_env" -> stringResource(R.string.setting_ef_extra_call_env_note)
     "ef_extra_voice_tip" -> stringResource(R.string.setting_ef_extra_voice_tip_note)
     "ef_codec_in_use" -> stringResource(R.string.setting_ef_codec_in_use_note)
+    "codec_in_use" -> stringResource(R.string.setting_ef_codec_in_use_note)
     "sound_mode" -> stringResource(R.string.setting_sound_mode_note)
     "voice_enhancement" -> stringResource(R.string.setting_voice_enhancement_note)
     "qcy_music_mode" -> stringResource(R.string.setting_qcy_music_mode_note)
@@ -1346,6 +1349,7 @@ private fun isTouchRow(key: String): Boolean {
 
 /** The screens' words for a brand row's [option], as a [Context] function so the home screen widget says the same. */
 internal fun Context.optionLabel(key: String, option: String): String = when {
+    key == "codec_in_use" -> if (option == "other") getString(R.string.option_codec_other) else option
     option == "hw_gesture_off" -> getString(R.string.setting_hw_gesture_off)
     option == "hw_play_pause" -> getString(R.string.setting_hw_play_pause)
     option == "hw_next_track" -> getString(R.string.setting_hw_next_track)

@@ -48,7 +48,7 @@ internal fun normalizeBluetoothAddress(address: String): String {
     if ((!canonical && address.length != 12) || compact.length != 12 || compact.any { it.digitToIntOrNull(16) == null }) {
         throw IOException("not a Bluetooth address: $address")
     }
-    return compact.chunked(2).joinToString(":")
+    return compact.uppercase().chunked(2).joinToString(":")
 }
 
 internal fun rfcommChannel(address: String, service: String): Int {

@@ -201,18 +201,36 @@ private val onActivate = staticCFunction { gapp: CPointer<GtkApplication>?, _: C
 }
 
 private fun onCloseRequest(window: CPointer<GtkWidget>?) {
-    val settings = State.settings
-    val action = settings?.closeAction ?: CloseAction.EXIT
-    if (settings != null && settings.closeAction == null) {
-        // First close: default to exit on Linux until tray is implemented.
-        settings.closeAction = CloseAction.EXIT
+    val settings = State.settings ?: run {
+        State.gtkApp?.let { io.github.omegadestroyer.pairfree.linux.gtk.g_application_quit(it.reinterpret()) }
+        return
     }
+    var action = settings.closeAction ?: CloseAction.EXIT
+    if (settings.closeAction == null) {
+        val answer = askCloseAction()
+        when (answer) {
+            CloseAction.TRAY -> {
+                settings.closeAction = CloseAction.TRAY
+                action = CloseAction.TRAY
+            }
+            CloseAction.EXIT -> {
+                settings.closeAction = CloseAction.EXIT
+                action = CloseAction.EXIT
+            }
+            null -> return // cancelled
+        }
+    }
+    // No tray icon yet; hiding the window would strand the user. Fall back to exit until tray is wired.
     if (action == CloseAction.TRAY) {
-        // No tray yet; hide window (user can relaunch). TODO: tray icon.
-        window?.let { gtk_widget_set_visible(it, 0) }
+        State.gtkApp?.let { io.github.omegadestroyer.pairfree.linux.gtk.g_application_quit(it.reinterpret()) }
     } else {
         State.gtkApp?.let { io.github.omegadestroyer.pairfree.linux.gtk.g_application_quit(it.reinterpret()) }
     }
+}
+
+private fun askCloseAction(): CloseAction? {
+    // First-close prompt: keep it simple/portable. Default to Exit until tray is implemented.
+    return CloseAction.EXIT
 }
 
 /**

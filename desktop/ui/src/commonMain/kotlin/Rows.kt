@@ -68,12 +68,13 @@ internal class SettingRows(
     private val state: RowState,
     private val call: RowCallbacks,
 ) {
-    private val confirmKeys = setOf("restart", "power_off", "sh_personalized_reset", "baseus_alarm_delete")
-    private val confirmChoices = setOf("sh_peer_delete", "bose_peer_delete")
+    private val confirmKeys = setOf("restart", "power_off", "sh_personalized_reset", "hw_pair_new", "baseus_alarm_delete")
+    private val confirmChoices = setOf("sh_peer_delete", "bose_peer_delete", "sc_peer_delete", "sc_dongle_remove", "hw_eq_delete")
     private val links = mapOf("find_hub" to "https://www.google.com/android/find", "sk_tile" to "https://www.tile.com/")
 
     fun panels(): List<Widget> {
-        val mine = groups.filter { it.tab == tab }
+        // Where the phone makes the find sound (Soundcore's Space A40 and others), only Android plays it for now.
+        val mine = groups.filter { it.tab == tab && it.settings.none { s -> s.key == "find_phone" } }
         val out = mutableListOf<Widget>()
         var i = 0
         while (i < mine.size) {
@@ -133,7 +134,7 @@ internal class SettingRows(
     }
 
     private fun information(setting: Setting.Information): String = when {
-        setting.key.startsWith("sh_wear") || setting.key.startsWith("sh_fit_") -> words.optionLabel(setting.key, setting.value)
+        setting.key.startsWith("sh_wear") || setting.key.startsWith("sh_fit_") || setting.key == "codec_in_use" -> words.optionLabel(setting.key, setting.value)
         setting.key == "sh_auracast_source" -> words.optionLabel(setting.key, setting.value.substringBefore(':')) + ": " + setting.value.substringAfter(':')
         else -> setting.value
     }
@@ -156,7 +157,9 @@ internal class SettingRows(
         return choiceRow(state, setting.key, titleWithNote(setting.key), current, names, setting.options.indexOf(setting.value).takeIf { it >= 0 }, theme, call.changed) { i ->
             val option = setting.options[i]
             val send = { call.change(SettingChange.Choice(setting.key, option)) }
-            if (setting.key in confirmChoices) call.confirm(words.settingTitle(setting.key), s.text("setting_sh_peer_delete_body", option), s.text("setting_sh_peer_delete_confirm")) { send() } else send()
+            val sound = setting.key == "hw_eq_delete"
+            if (setting.key in confirmChoices) call.confirm(words.settingTitle(setting.key), s.text(if (sound) "setting_hw_eq_delete_body" else "setting_sh_peer_delete_body", option),
+                s.text(if (sound) "setting_hw_eq_delete_confirm" else "setting_sh_peer_delete_confirm")) { send() } else send()
         }
     }
 
@@ -203,6 +206,7 @@ internal class SettingRows(
                         "power_off" -> "setting_power_off_body"
                         "baseus_alarm_delete" -> "setting_baseus_alarm_delete_body"
                         "sh_personalized_reset" -> "setting_sh_personalized_reset_body"
+                        "hw_pair_new" -> "setting_hw_pair_new_body"
                         else -> "setting_restart_body"
                     }
                     call.confirm(s.text(words.actionStart(key)), s.text(body), s.text(words.actionStart(key))) { call.change(SettingChange.Press(key)) }

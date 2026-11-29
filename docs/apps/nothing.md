@@ -26,7 +26,7 @@ Almost none of these brands makes a Windows app, so on a PC their earbuds are pl
 
 ## Nothing and CMF models
 
-PairFree knows 19 Nothing and CMF models. Models that have been tried on real earbuds: Nothing Ear.
+PairFree knows 19 Nothing and CMF models. Models that have been tried on real earbuds: Nothing Ear, Nothing Ear (open).
 
 Nothing support is read from Nothing X and checked against two open-source projects tried on four Nothing and CMF models. It has not been tried with PairFree yet.
 
@@ -37,7 +37,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <div style="overflow-x:auto">
 19 models, by the product ids they report. Noise control and the rest come from the feature table Nothing X bundles, for the newest firmware it lists; a model that reports a product id missing here gets whatever it answers for.
 
-<b>Tested</b> (1): tried with PairFree. <b>nada</b>, <b>nadamas</b> (4): <a href="https://github.com/chukfinley/nada">nada</a> and <a href="https://github.com/ezvk/nadamas">nadamas</a> were used with one, sending the messages PairFree sends. <b>Not tested</b>: from Nothing X alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
+<b>Tested</b> (2): tried with PairFree. <b>nada</b>, <b>nadamas</b> (4): <a href="https://github.com/chukfinley/nada">nada</a> and <a href="https://github.com/ezvk/nadamas">nadamas</a> were used with one, sending the messages PairFree sends. <b>Not tested</b>: from Nothing X alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
 
 <table>
 <tr><th>Model</th><th>Product</th><th>Type</th><th>Noise control</th><th>Also</th><th>Status</th></tr>
@@ -46,7 +46,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>Nothing Ear (a)</td><td><code>B162</code></td><td>Earbuds</td><td>ANC (adaptive, high, mid, low), transparency</td><td>EQ presets, custom EQ, bass boost, LDAC, in-ear detection, low lag, touch controls</td><td>Not tested</td></tr>
 <tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/nothing/reports/B171_1.0.1.56.txt">Nothing Ear</a></td><td><code>B171</code></td><td>Earbuds</td><td>ANC (adaptive, high, mid, low), transparency</td><td>EQ presets, custom EQ, bass boost, LHDC and LDAC, in-ear detection, low lag, touch controls</td><td>Tested</td></tr>
 <tr><td>Nothing Ear (3)</td><td><code>B173</code></td><td>Earbuds</td><td>ANC (adaptive, high, mid, low), transparency</td><td>EQ presets, custom EQ, bass boost, spatial audio, LDAC, in-ear detection, low lag, touch controls</td><td>Not tested</td></tr>
-<tr><td>Nothing Ear (open)</td><td><code>B174</code></td><td>Earbuds</td><td>—</td><td>EQ presets, custom EQ, low lag, touch controls</td><td>Not tested</td></tr>
+<tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/nothing/reports/B174_1.0.1.28.txt">Nothing Ear (open)</a></td><td><code>B174</code></td><td>Earbuds</td><td>—</td><td>EQ presets, custom EQ, low lag, touch controls</td><td>Tested</td></tr>
 <tr><td>Nothing Ear (1)</td><td><code>B181</code></td><td>Earbuds</td><td>ANC (high, low), transparency</td><td>EQ presets, in-ear detection, low lag, touch controls</td><td>Not tested</td></tr>
 <tr><td>Nothing (project 24272)</td><td><code>B183</code></td><td>Earbuds</td><td>ANC (adaptive, high, mid, low), transparency</td><td>EQ presets, custom EQ, bass boost, LDAC, in-ear detection, low lag, touch controls</td><td>Not tested</td></tr>
 <tr><td>Nothing Ear (3a)</td><td><code>B190</code></td><td>Earbuds</td><td>ANC (adaptive, high, mid, low), transparency</td><td>EQ presets, bass boost, spatial audio, LDAC, in-ear detection, low lag</td><td>nadamas</td></tr>
@@ -70,7 +70,7 @@ The same list is on [GitHub](https://github.com/Omega-Destroyer/PairFree/blob/ma
 - **No account and no internet.** The app has no internet permission, so it cannot go online.
 - **One app for several brands.** The same screens for every brand, instead of one app per pair of earbuds.
 - **Open source.** GPL-3.0; the protocol is documented in the repository with tests, so anyone can check what the app sends to the earbuds.
-- **Small and quick:** about 6 MB on Android and 16 MB on Windows, and reproducible: the published APK can be rebuilt from the source.
+- **Small and quick:** about 7 MB on Android and 22 MB on Windows, and reproducible: the published APK can be rebuilt from the source.
 - **On Windows as well as Android,** where most of these brands have no app at all.
 
 ## Get PairFree
@@ -97,8 +97,9 @@ PairFree controls earbuds of other brands too:
 - [Jabra](https://omega-destroyer.github.io/PairFree/open-source-jabra-app/)
 - [Skullcandy](https://omega-destroyer.github.io/PairFree/open-source-skullcandy-app/)
 - [Baseus](https://omega-destroyer.github.io/PairFree/open-source-baseus-app/)
+- [Huawei and Honor](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
 - [OnePlus and OPPO](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
 
 ---
 
-PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing, Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, OnePlus or OPPO; the names are used to say which earbuds it works with.
+PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing, Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus or OPPO; the names are used to say which earbuds it works with.

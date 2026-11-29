@@ -23,7 +23,7 @@ Almost none of these brands makes a Windows app, so on a PC their earbuds are pl
 
 ## AirPods and Beats models
 
-PairFree knows 30 AirPods and Beats models. Models that have been tried on real earbuds: AirPods Pro 3.
+PairFree knows 30 AirPods and Beats models. Models that have been tried on real earbuds: AirPods Max 2, AirPods Pro 2 (USB-C), AirPods Pro 3.
 
 AirPods keep their settings on a Bluetooth channel that Android refused on most phones until Android 17. PairFree does not try it on a phone that is not known to open it, and it has not worked on a real pair yet: see the AirPods page for which phones.
 
@@ -34,7 +34,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <div style="overflow-x:auto">
 30 models: the AirPods LibrePods knows, with the model numbers they report, and the Beats and AirPods Max MagicPodsCore lists. Each one reports its settings when PairFree connects, and PairFree shows only those.
 
-<b>Tested</b> (1): tried with PairFree. <b>Not tested</b>: from LibrePods and MagicPodsCore. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
+<b>Tested</b> (3): tried with PairFree. <b>Not tested</b>: from LibrePods and MagicPodsCore. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
 
 <table>
 <tr><th>Model</th><th>Model numbers</th><th>Type</th><th>Adaptive Audio</th><th>Status</th></tr>
@@ -47,11 +47,11 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>AirPods 5 with Wireless Charging Case</td><td><code>A3439</code> <code>A3440</code> <code>A3441</code></td><td>Earbuds</td><td>Yes</td><td>Not tested</td></tr>
 <tr><td>AirPods Pro</td><td><code>A2084</code> <code>A2083</code></td><td>Earbuds</td><td>—</td><td>Not tested</td></tr>
 <tr><td>AirPods Pro 2 (Lightning)</td><td><code>A2931</code> <code>A2699</code> <code>A2698</code></td><td>Earbuds</td><td>Yes</td><td>Not tested</td></tr>
-<tr><td>AirPods Pro 2 (USB-C)</td><td><code>A3047</code> <code>A3048</code> <code>A3049</code></td><td>Earbuds</td><td>Yes</td><td>Not tested</td></tr>
+<tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/apple/reports/AirPodsPro2_A3048_71.2256.txt">AirPods Pro 2 (USB-C)</a></td><td><code>A3047</code> <code>A3048</code> <code>A3049</code></td><td>Earbuds</td><td>Yes</td><td>Tested</td></tr>
 <tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/apple/reports/AirPodsPro3_A3064_90.3431.txt">AirPods Pro 3</a></td><td><code>A3063</code> <code>A3064</code> <code>A3065</code></td><td>Earbuds</td><td>Yes</td><td>Tested</td></tr>
 <tr><td>AirPods Max</td><td>—</td><td>Headphones</td><td>—</td><td>Not tested</td></tr>
 <tr><td>AirPods Max (USB-C)</td><td>—</td><td>Headphones</td><td>—</td><td>Not tested</td></tr>
-<tr><td>AirPods Max 2</td><td>—</td><td>Headphones</td><td>Yes</td><td>Not tested</td></tr>
+<tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/apple/reports/AirPodsMax2_A3454_91.3431.txt">AirPods Max 2</a></td><td><code>A3454</code></td><td>Headphones</td><td>Yes</td><td>Tested</td></tr>
 <tr><td>Powerbeats3</td><td>—</td><td>Earbuds</td><td>—</td><td>Not tested</td></tr>
 <tr><td>Powerbeats4</td><td>—</td><td>Earbuds</td><td>—</td><td>Not tested</td></tr>
 <tr><td>Powerbeats Pro</td><td>—</td><td>Earbuds</td><td>—</td><td>Not tested</td></tr>
@@ -80,7 +80,7 @@ The same list is on [GitHub](https://github.com/Omega-Destroyer/PairFree/blob/ma
 - **No account and no internet.** The app has no internet permission, so it cannot go online.
 - **One app for several brands.** The same screens for every brand, instead of one app per pair of earbuds.
 - **Open source.** GPL-3.0; the protocol is documented in the repository with tests, so anyone can check what the app sends to the earbuds.
-- **Small and quick:** about 6 MB on Android and 16 MB on Windows, and reproducible: the published APK can be rebuilt from the source.
+- **Small and quick:** about 7 MB on Android and 22 MB on Windows, and reproducible: the published APK can be rebuilt from the source.
 - **On Windows as well as Android,** where most of these brands have no app at all.
 
 ## Get PairFree
@@ -107,8 +107,9 @@ PairFree controls earbuds of other brands too:
 - [Jabra](https://omega-destroyer.github.io/PairFree/open-source-jabra-app/)
 - [Skullcandy](https://omega-destroyer.github.io/PairFree/open-source-skullcandy-app/)
 - [Baseus](https://omega-destroyer.github.io/PairFree/open-source-baseus-app/)
+- [Huawei and Honor](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
 - [OnePlus and OPPO](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
 
 ---
 
-PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing, Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, OnePlus or OPPO; the names are used to say which earbuds it works with.
+PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing, Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus or OPPO; the names are used to say which earbuds it works with.

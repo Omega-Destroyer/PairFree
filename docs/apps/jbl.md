@@ -26,7 +26,7 @@ Almost none of these brands makes a Windows app, so on a PC their earbuds are pl
 
 ## JBL models
 
-PairFree knows 112 JBL models. Models that have been tried on real earbuds: Live Buds 3.
+PairFree knows 112 JBL models. Models that have been tried on real earbuds: Endurance Peak 4, Live Buds 3, Tour Pro 3.
 
 JBL support is read from JBL's own app. A user's Live Buds 3 has been tried with PairFree.
 
@@ -37,7 +37,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <div style="overflow-x:auto">
 112 models, by the names and product ids JBL's own app gives them, with the settings it shows for each. <b>Bluetooth LE</b> models may need PairFree to look for them nearby (see above).
 
-<b>Tested</b> (1): tried with PairFree. <b>JblTray</b> or <b>FajkPes</b> (2): an open-source project used the same commands on it. <b>Not tested</b>: from JBL's app alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
+<b>Tested</b> (3): tried with PairFree. <b>JblTray</b> or <b>FajkPes</b> (2): an open-source project used the same commands on it. <b>Not tested</b>: from JBL's app alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
 
 <table>
 <tr><th>Model</th><th>Product</th><th>Type</th><th>Connection</th><th>Settings</th><th>Status</th></tr>
@@ -121,7 +121,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>Sense Lite</td><td><code>2133</code></td><td>Earbuds</td><td>Bluetooth LE</td><td>auto power-off, Smart Audio &amp; Video, voice prompts, balance, SafeSound, sound effect, audio limiter, Find My Buds, equalizer</td><td>Not tested</td></tr>
 <tr><td>Endurance Zone</td><td><code>2134</code></td><td>Earbuds</td><td>Bluetooth LE</td><td>auto power-off, Smart Audio &amp; Video, voice prompts, balance, SafeSound, sound effect, audio limiter, Find My Buds, equalizer</td><td>Not tested</td></tr>
 <tr><td>Soundgear Clips</td><td><code>2152</code></td><td>Earbuds</td><td>Bluetooth LE</td><td>auto power-off, Smart Audio &amp; Video, voice prompts, balance, SafeSound, sound effect, audio limiter, Find My Buds, equalizer</td><td>Not tested</td></tr>
-<tr><td>Endurance Peak 4</td><td><code>2151</code></td><td>Earbuds</td><td>Bluetooth LE</td><td>noise cancelling, Ambient Aware, TalkThru, auto power-off, Smart Audio &amp; Video, voice prompts, balance, VoiceAware, SafeSound, 3D spatial sound, sound effect, audio limiter, Find My Buds, PersoniFi (the hearing test and its switch), LE Audio switch, noise cancelling level, Ambient Aware level, equalizer</td><td>Not tested</td></tr>
+<tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/jbl/reports/2151_26.13.10.txt">Endurance Peak 4</a></td><td><code>2151</code></td><td>Earbuds</td><td>Bluetooth LE</td><td>noise cancelling, Ambient Aware, TalkThru, auto power-off, Smart Audio &amp; Video, voice prompts, balance, VoiceAware, SafeSound, 3D spatial sound, sound effect, audio limiter, Find My Buds, PersoniFi (the hearing test and its switch), LE Audio switch, noise cancelling level, Ambient Aware level, equalizer</td><td>Tested</td></tr>
 <tr><td>Sense Pro</td><td><code>2153</code></td><td>Earbuds</td><td>Bluetooth LE</td><td>auto power-off, Smart Audio &amp; Video, voice prompts, balance, SafeSound, 3D spatial sound, sound effect, audio limiter, Hi-Res audio, Find My Buds, PersoniFi (the hearing test and its switch), LE Audio switch, equalizer</td><td>Not tested</td></tr>
 <tr><td>Tune 255NC</td><td><code>2164</code></td><td>Earbuds</td><td>Bluetooth LE</td><td>noise cancelling, Ambient Aware, TalkThru, auto power-off, Smart Audio &amp; Video, voice prompts, balance, VoiceAware, SafeSound, 3D spatial sound, sound effect, audio limiter, Find My Buds, adaptive noise cancelling, auto compensation, Auracast listening, PersoniFi (the hearing test and its switch), noise cancelling level, Ambient Aware level, leakage compensation, ear canal compensation, equalizer</td><td>Not tested</td></tr>
 <tr><td>Smart Tx</td><td><code>214B</code></td><td>Earbuds</td><td>Bluetooth LE</td><td>the smart case&#x27;s brightness, the smart case&#x27;s screen saver (time and picture), the smart case&#x27;s language, the smart case&#x27;s quick wake-up, the smart case&#x27;s clock, find my case, equalizer</td><td>Not tested</td></tr>
@@ -145,7 +145,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>Quantum TWS</td><td><code>207D</code> <code>207E</code></td><td>Earbuds</td><td>Serial</td><td>noise cancelling, Ambient Aware, TalkThru, auto power-off, pause when taken off, voice prompts, balance, VoiceAware, Find My Buds, noise check and ear canal test, Ambient Aware level, touch controls, equalizer</td><td>Not tested</td></tr>
 <tr><td>Quantum TWS Air</td><td><code>20BD</code></td><td>Earbuds</td><td>Serial</td><td>Ambient Aware, TalkThru, auto power-off, voice prompts, balance, VoiceAware, SafeSound, Find My Buds, touch controls, equalizer</td><td>Not tested</td></tr>
 <tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/jbl/reports/20F1_v8.1.5.txt">Live Buds 3</a></td><td><code>20F1</code></td><td>Earbuds</td><td>Serial</td><td>noise cancelling, Ambient Aware, TalkThru, auto power-off, pause when taken off, Smart Audio &amp; Video, voice prompts, balance, VoiceAware, SafeSound, 3D spatial sound, sound effect, audio limiter, Hi-Res audio, Find My Buds, personal sound amplification, the smart case&#x27;s pages, the smart case&#x27;s brightness, the smart case&#x27;s message notifications, the smart case&#x27;s screen saver (time and picture), the smart case&#x27;s language, the smart case&#x27;s quick wake-up, the smart case&#x27;s version, the smart case&#x27;s clock, noise check and ear canal test, PersoniFi (the hearing test and its switch), find my case, noise cancelling level, Ambient Aware level, adaptive noise cancelling, auto compensation, touch controls, equalizer</td><td>Tested</td></tr>
-<tr><td>Tour Pro 3</td><td><code>20F2</code></td><td>Earbuds</td><td>Serial</td><td>noise cancelling, Ambient Aware, TalkThru, auto power-off, pause when taken off, Smart Audio &amp; Video, voice prompts, balance, VoiceAware, SafeSound, sound effect, audio limiter, Hi-Res audio, personal sound amplification, the smart case&#x27;s pages, the smart case&#x27;s brightness, the smart case&#x27;s message notifications, the smart case&#x27;s screen saver (time and picture), the smart case&#x27;s language, the smart case&#x27;s quick wake-up, the smart case&#x27;s version, the smart case&#x27;s clock, noise check and ear canal test, PersoniFi (the hearing test and its switch), LE Audio switch, find my case, noise cancelling level, Ambient Aware level, adaptive noise cancelling, auto compensation, equalizer</td><td>Not tested</td></tr>
+<tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/jbl/reports/20F2_v6.0.1.txt">Tour Pro 3</a></td><td><code>20F2</code></td><td>Earbuds</td><td>Serial</td><td>noise cancelling, Ambient Aware, TalkThru, auto power-off, pause when taken off, Smart Audio &amp; Video, voice prompts, balance, VoiceAware, SafeSound, sound effect, audio limiter, Hi-Res audio, personal sound amplification, the smart case&#x27;s pages, the smart case&#x27;s brightness, the smart case&#x27;s message notifications, the smart case&#x27;s screen saver (time and picture), the smart case&#x27;s language, the smart case&#x27;s quick wake-up, the smart case&#x27;s version, the smart case&#x27;s clock, noise check and ear canal test, PersoniFi (the hearing test and its switch), LE Audio switch, find my case, noise cancelling level, Ambient Aware level, adaptive noise cancelling, auto compensation, equalizer</td><td>Tested</td></tr>
 <tr><td>Endurance Race 2</td><td><code>2110</code></td><td>Earbuds</td><td>Bluetooth LE</td><td>noise cancelling, Ambient Aware, TalkThru, auto power-off, Smart Audio &amp; Video, voice prompts, balance, VoiceAware, SafeSound, Find My Buds, equalizer</td><td>Not tested</td></tr>
 <tr><td>Wave Beam 2</td><td><code>20FE</code></td><td>Earbuds</td><td>Bluetooth LE</td><td>noise cancelling, Ambient Aware, TalkThru, auto power-off, Smart Audio &amp; Video, voice prompts, balance, VoiceAware, SafeSound, Find My Buds, equalizer</td><td>Not tested</td></tr>
 <tr><td>Vibe Beam 2</td><td><code>2102</code></td><td>Earbuds</td><td>Bluetooth LE</td><td>noise cancelling, Ambient Aware, TalkThru, auto power-off, Smart Audio &amp; Video, voice prompts, balance, VoiceAware, SafeSound, Find My Buds, equalizer</td><td>Not tested</td></tr>
@@ -171,7 +171,7 @@ The same list is on [GitHub](https://github.com/Omega-Destroyer/PairFree/blob/ma
 - **No account and no internet.** The app has no internet permission, so it cannot go online.
 - **One app for several brands.** The same screens for every brand, instead of one app per pair of earbuds.
 - **Open source.** GPL-3.0; the protocol is documented in the repository with tests, so anyone can check what the app sends to the earbuds.
-- **Small and quick:** about 6 MB on Android and 16 MB on Windows, and reproducible: the published APK can be rebuilt from the source.
+- **Small and quick:** about 7 MB on Android and 22 MB on Windows, and reproducible: the published APK can be rebuilt from the source.
 - **On Windows as well as Android,** where most of these brands have no app at all.
 
 ## Get PairFree
@@ -198,8 +198,9 @@ PairFree controls earbuds of other brands too:
 - [Jabra](https://omega-destroyer.github.io/PairFree/open-source-jabra-app/)
 - [Skullcandy](https://omega-destroyer.github.io/PairFree/open-source-skullcandy-app/)
 - [Baseus](https://omega-destroyer.github.io/PairFree/open-source-baseus-app/)
+- [Huawei and Honor](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
 - [OnePlus and OPPO](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
 
 ---
 
-PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing, Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, OnePlus or OPPO; the names are used to say which earbuds it works with.
+PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing, Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus or OPPO; the names are used to say which earbuds it works with.

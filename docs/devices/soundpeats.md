@@ -211,8 +211,8 @@ Without it the phone plays AAC, and forcing LDAC in Developer options is refused
 an Air5 Pro+ on a Galaxy S24 FE until the switch was turned on. The same phone had the switch on
 for the H3 already. Other phones may have a similar switch (on Pixel phones
 it is called HD audio). Android does not let apps read which codec the
-phone uses, so PairFree cannot tell whether the phone followed; it reminds you of the switch when
-you turn LDAC on. On the Air5 Pro+, turning LDAC on also stops the earbuds offering aptX, so if
+phone uses; some earbuds report it themselves, and PairFree then shows it on the Device tab as
+**Codec in use**. It also reminds you of the switch when you turn LDAC on. On the Air5 Pro+, turning LDAC on also stops the earbuds offering aptX, so if
 the phone's switch stays off the sound falls back to AAC.
 
 Whether every pair of LDAC earbuds needs this switch, or only some, is not known yet. If you can

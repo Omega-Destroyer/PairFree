@@ -1,0 +1,211 @@
+Model:     Nothing Ear (open) (B174)
+App:       PairFree 0.19.0
+Phone:     Android 17 (API 37), Google Pixel 8 Pro, GrapheneOS
+
+---- What the official app and Nothing Ear (open) (B174) sent each other (from the Bluetooth log) ----
+Seconds from the first message; app: sent by the official app, buds: sent by the earbuds.
+    0.000 app  C063 get_sky_walk_support
+    0.036 app  C042 get_host_version_device
+    0.043 buds 4042 get_host_version_device reply 31 2e 30 2e 31 2e 32 38
+    0.091 app  C007 get_remote_battery_level
+    0.127 buds 4007 get_remote_battery_level reply 03 02 5f 03 5f 04 64
+    0.243 app  C04D get_advance_custom_eq_value 00
+    0.250 app  C04C get_advance_custom_eq_mode
+    0.291 buds 404D get_advance_custom_eq_value reply 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+    0.298 app  C018 get_key_configuration
+    0.298 app  C027 get_dual_enable
+    0.298 app  C041 get_host_lag_mode
+    0.298 buds 404C get_advance_custom_eq_mode reply 00
+    0.312 buds 4018 get_key_configuration reply 08 02 01 02 09 03 01 02 09 02 01 03 08 03 01 03 08 02 01 07 13 03 01 07 12 02 01 09 01 03 01 09 01
+    0.313 buds 4027 get_dual_enable reply      00
+    0.314 buds 4041 get_host_lag_mode reply    02
+    0.316 app  C01F get_eq_mode
+    0.323 buds 401F get_eq_mode reply          00
+    0.585 app  F00A set_utc_time               e6 39 0b 6b
+    0.588 app  F070 ?                          (5 bytes left out)
+    0.654 buds 700A set_utc_time reply
+    0.694 app  C00D get_supported_feature
+    0.771 buds 400D get_supported_feature reply 43 eb 02 00
+   11.929 app  C007 get_remote_battery_level
+   11.971 buds 4007 get_remote_battery_level reply 03 02 5f 03 5f 04 64
+   12.008 app  FC21 buried_log_info
+   12.079 app  C04D get_advance_custom_eq_value 00
+   12.089 buds 7C21 buried_log_info reply      (14 bytes left out)
+   12.129 app  C04C get_advance_custom_eq_mode
+   12.129 app  C018 get_key_configuration
+   12.129 app  C027 get_dual_enable
+   12.129 app  C041 get_host_lag_mode
+   12.164 buds 404D get_advance_custom_eq_value reply 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+   12.248 buds 404C get_advance_custom_eq_mode reply 00
+   12.260 app  C01F get_eq_mode
+   12.272 buds 4018 get_key_configuration reply 08 02 01 02 09 03 01 02 09 02 01 03 08 03 01 03 08 02 01 07 13 03 01 07 12 02 01 09 01 03 01 09 01
+   12.273 buds 4027 get_dual_enable reply      00
+   12.274 buds 4041 get_host_lag_mode reply    02
+   12.296 buds 401F get_eq_mode reply          00
+   19.155 app  C042 get_host_version_device
+   19.176 app  C063 get_sky_walk_support
+   19.257 buds 4042 get_host_version_device reply 31 2e 30 2e 31 2e 32 38
+   19.310 app  C007 get_remote_battery_level
+   19.404 buds 4007 get_remote_battery_level reply 03 02 5f 03 5f 04 64
+   19.438 app  C04D get_advance_custom_eq_value 00
+   19.489 app  C04C get_advance_custom_eq_mode
+   19.489 app  C018 get_key_configuration
+   19.489 app  C027 get_dual_enable
+   19.489 app  C041 get_host_lag_mode
+   19.574 buds 404D get_advance_custom_eq_value reply 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+   19.607 buds 404C get_advance_custom_eq_mode reply 00
+   19.607 buds 4018 get_key_configuration reply 08 02 01 02 09 03 01 02 09 02 01 03 08 03 01 03 08 02 01 07 13 03 01 07 12 02 01 09 01 03 01 09 01
+   19.610 buds 4027 get_dual_enable reply      00
+   19.619 app  C01F get_eq_mode
+   19.635 buds 4041 get_host_lag_mode reply    02
+   19.650 buds 401F get_eq_mode reply          00
+   19.757 app  F00A set_utc_time               f9 39 0b 6b
+   19.758 app  F070 ?                          (5 bytes left out)
+   19.820 buds 700A set_utc_time reply
+   19.858 app  C00D get_supported_feature
+   19.932 buds 400D get_supported_feature reply 43 eb 02 00
+   22.846 app  C04C get_advance_custom_eq_mode
+   22.908 app  C01F get_eq_mode
+   23.000 buds 404C get_advance_custom_eq_mode reply 00
+   23.050 app  C044 get_custom_eq_value
+   23.050 app  C01F get_eq_mode
+   23.096 buds 401F get_eq_mode reply          00
+   23.157 buds 4044 get_custom_eq_value reply  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+   23.198 buds 401F get_eq_mode reply          00
+   25.542 app  F04F set_advance_custom_eq_mode 01 00
+   25.633 buds 704F set_advance_custom_eq_mode reply
+   25.851 app  F050 set_advance_custom_eq_value 00 08 00 00 00 00 01 00 00 00 00 00 00 5c 42 00 00 80 3f 01 00 00 00 00 00 00 dc 42 00 00 80 3f 01 00 00 00 00 00 00 5c 43 00 00 80 3f 01 00 00 00 00 00 00 dc 43 00 00 80 3f 01 00 00 00 00 00 00 a5 44 00 00 80 3f 01 00 00 00 00 00 40 4e 45 00 00 80 3f 01 00 00 00 00 00 40 ce 45 00 00 80 3f 01 00 00 00 00 00 40 4e 46 00 00 80 3f
+   25.864 app  C04D get_advance_custom_eq_value ff 00
+   25.936 buds 7050 set_advance_custom_eq_value reply
+   25.974 app  C04D get_advance_custom_eq_value ff 00
+   26.009 buds 404D get_advance_custom_eq_value reply 00 08 00 00 00 00 01 00 00 00 00 00 00 5c 42 00 00 80 3f 01 00 00 00 00 00 00 dc 42 00 00 80 3f 01 00 00 00 00 00 00 5c 43 00 00 80 3f 01 00 00 00 00 00 00 dc 43 00 00 80 3f 01 00 00 00 00 00 00 a5 44 00 00 80 3f 01 00 00 00 00 00 40 4e 45 00 00 80 3f 01 00 00 00 00 00 40 ce 45 00 00 80 3f 01 00 00 00 00 00 40 4e 46 00 00 80 3f (x2)
+   26.071 app  C04D get_advance_custom_eq_value ff 00 (x2)
+   26.122 buds 404D get_advance_custom_eq_value reply 00 08 00 00 00 00 01 00 00 00 00 00 00 5c 42 00 00 80 3f 01 00 00 00 00 00 00 dc 42 00 00 80 3f 01 00 00 00 00 00 00 5c 43 00 00 80 3f 01 00 00 00 00 00 00 dc 43 00 00 80 3f 01 00 00 00 00 00 00 a5 44 00 00 80 3f 01 00 00 00 00 00 40 4e 45 00 00 80 3f 01 00 00 00 00 00 40 ce 45 00 00 80 3f 01 00 00 00 00 00 40 4e 46 00 00 80 3f (x2)
+   29.933 app  C007 get_remote_battery_level
+   29.987 buds 4007 get_remote_battery_level reply 03 02 5f 03 5f 04 64
+   30.088 app  C04D get_advance_custom_eq_value 00
+   30.089 app  C041 get_host_lag_mode
+   30.195 buds 404D get_advance_custom_eq_value reply 00 08 00 00 00 00 01 00 00 00 00 00 00 5c 42 00 00 80 3f 01 00 00 00 00 00 00 dc 42 00 00 80 3f 01 00 00 00 00 00 00 5c 43 00 00 80 3f 01 00 00 00 00 00 00 dc 43 00 00 80 3f 01 00 00 00 00 00 00 a5 44 00 00 80 3f 01 00 00 00 00 00 40 4e 45 00 00 80 3f 01 00 00 00 00 00 40 ce 45 00 00 80 3f 01 00 00 00 00 00 40 4e 46 00 00 80 3f
+   30.224 app  C018 get_key_configuration
+   30.224 app  C027 get_dual_enable
+   30.224 app  C04C get_advance_custom_eq_mode
+   30.260 buds 4041 get_host_lag_mode reply    02
+   30.344 buds 4018 get_key_configuration reply 08 02 01 02 09 03 01 02 09 02 01 03 08 03 01 03 08 02 01 07 13 03 01 07 12 02 01 09 01 03 01 09 01
+   30.384 buds 4027 get_dual_enable reply      00
+   30.403 app  C04D get_advance_custom_eq_value 00 00
+   30.420 buds 404C get_advance_custom_eq_mode reply 01
+   30.443 buds 404D get_advance_custom_eq_value reply 00 08 00 00 00 00 01 00 00 00 00 00 00 5c 42 00 00 80 3f 01 00 00 00 00 00 00 dc 42 00 00 80 3f 01 00 00 00 00 00 00 5c 43 00 00 80 3f 01 00 00 00 00 00 00 dc 43 00 00 80 3f 01 00 00 00 00 00 00 a5 44 00 00 80 3f 01 00 00 00 00 00 40 4e 45 00 00 80 3f 01 00 00 00 00 00 40 ce 45 00 00 80 3f 01 00 00 00 00 00 40 4e 46 00 00 80 3f
+   31.003 app  C018 get_key_configuration
+   31.132 buds 4018 get_key_configuration reply 08 02 01 02 09 03 01 02 09 02 01 03 08 03 01 03 08 02 01 07 13 03 01 07 12 02 01 09 01 03 01 09 01
+   31.160 app  FC21 buried_log_info
+   31.242 buds 7C21 buried_log_info reply      (14 bytes left out)
+   31.339 app  C00A get_earphone_status
+   31.478 buds 400A get_earphone_status reply  03 02 81 03 81 04 01
+   35.407 app  C018 get_key_configuration
+   35.607 buds 4018 get_key_configuration reply 08 02 01 02 09 03 01 02 09 02 01 03 08 03 01 03 08 02 01 07 13 03 01 07 12 02 01 09 01 03 01 09 01
+   37.163 app  C018 get_key_configuration
+   37.240 buds 4018 get_key_configuration reply 08 02 01 02 09 03 01 02 09 02 01 03 08 03 01 03 08 02 01 07 13 03 01 07 12 02 01 09 01 03 01 09 01
+   38.679 app  C018 get_key_configuration
+   38.740 buds 4018 get_key_configuration reply 08 02 01 02 09 03 01 02 09 02 01 03 08 03 01 03 08 02 01 07 13 03 01 07 12 02 01 09 01 03 01 09 01
+   40.935 app  C018 get_key_configuration
+   41.030 buds 4018 get_key_configuration reply 08 02 01 02 09 03 01 02 09 02 01 03 08 03 01 03 08 02 01 07 13 03 01 07 12 02 01 09 01 03 01 09 01
+   48.741 app  F003 set_key_configuration      01 02 01 07 12
+   49.070 buds 7003 set_key_configuration reply
+   49.083 app  C018 get_key_configuration
+   49.162 buds 4018 get_key_configuration reply 08 02 01 02 09 03 01 02 09 02 01 03 08 03 01 03 08 02 01 07 12 03 01 07 12 02 01 09 01 03 01 09 01
+   50.037 app  C018 get_key_configuration
+   50.087 buds 4018 get_key_configuration reply 08 02 01 02 09 03 01 02 09 02 01 03 08 03 01 03 08 02 01 07 12 03 01 07 12 02 01 09 01 03 01 09 01
+   51.719 app  F003 set_key_configuration      01 02 01 07 13
+   51.805 buds 7003 set_key_configuration reply
+   51.826 app  C018 get_key_configuration
+   51.911 buds 4018 get_key_configuration reply 08 02 01 02 09 03 01 02 09 02 01 03 08 03 01 03 08 02 01 07 13 03 01 07 12 02 01 09 01 03 01 09 01
+   52.563 app  C018 get_key_configuration
+   52.645 buds 4018 get_key_configuration reply 08 02 01 02 09 03 01 02 09 02 01 03 08 03 01 03 08 02 01 07 13 03 01 07 12 02 01 09 01 03 01 09 01
+   59.817 app  F003 set_key_configuration      01 02 01 09 0b
+   60.014 buds 7003 set_key_configuration reply
+   60.032 app  C018 get_key_configuration
+   60.064 buds 4018 get_key_configuration reply 08 02 01 02 09 03 01 02 09 02 01 03 08 03 01 03 08 02 01 07 13 03 01 07 12 02 01 09 0b 03 01 09 01
+   60.964 app  C018 get_key_configuration
+   60.988 buds 4018 get_key_configuration reply 08 02 01 02 09 03 01 02 09 02 01 03 08 03 01 03 08 02 01 07 13 03 01 07 12 02 01 09 0b 03 01 09 01
+   62.308 app  F003 set_key_configuration      01 02 01 09 01
+   62.367 buds 7003 set_key_configuration reply
+   62.377 app  C018 get_key_configuration
+   62.425 buds 4018 get_key_configuration reply 08 02 01 02 09 03 01 02 09 02 01 03 08 03 01 03 08 02 01 07 13 03 01 07 12 02 01 09 01 03 01 09 01
+   63.037 app  C018 get_key_configuration
+   63.088 buds 4018 get_key_configuration reply 08 02 01 02 09 03 01 02 09 02 01 03 08 03 01 03 08 02 01 07 13 03 01 07 12 02 01 09 01 03 01 09 01
+   66.348 app  C007 get_remote_battery_level
+   66.433 buds 4007 get_remote_battery_level reply 03 02 5f 03 5f 04 64
+   66.503 app  C04C get_advance_custom_eq_mode
+   66.556 buds 404C get_advance_custom_eq_mode reply 01
+   68.727 app  F040 set_lag_mode               01
+   68.808 buds 7040 set_lag_mode reply
+   69.491 app  F040 set_lag_mode               02
+   69.543 buds 7040 set_lag_mode reply
+   75.074 app  C00E get_extra_feature_status
+   75.074 app  C029 get_lhdc_commands
+   75.479 buds 400E get_extra_feature_status reply 09 01 01 02 01 07 01 09 01 0a 01 0b 00 0e 01 12 01 15 01
+   75.490 buds 4029 get_lhdc_commands reply    00
+   78.572 app  C007 get_remote_battery_level
+   78.628 buds 4007 get_remote_battery_level reply 03 02 5f 03 5f 04 64
+   78.734 app  C04C get_advance_custom_eq_mode
+   78.844 buds 404C get_advance_custom_eq_mode reply 01
+   81.614 app  C007 get_remote_battery_level
+   81.695 buds 4007 get_remote_battery_level reply 03 02 5f 03 5f 04 64
+   81.778 app  C04D get_advance_custom_eq_value 00
+   81.779 app  C04C get_advance_custom_eq_mode
+   81.842 buds 404D get_advance_custom_eq_value reply 00 08 00 00 00 00 01 00 00 00 00 00 00 5c 42 00 00 80 3f 01 00 00 00 00 00 00 dc 42 00 00 80 3f 01 00 00 00 00 00 00 5c 43 00 00 80 3f 01 00 00 00 00 00 00 dc 43 00 00 80 3f 01 00 00 00 00 00 00 a5 44 00 00 80 3f 01 00 00 00 00 00 40 4e 45 00 00 80 3f 01 00 00 00 00 00 40 ce 45 00 00 80 3f 01 00 00 00 00 00 40 4e 46 00 00 80 3f
+   81.880 buds 404C get_advance_custom_eq_mode reply 01
+   81.880 app  C018 get_key_configuration
+   81.880 app  C027 get_dual_enable
+   81.880 app  C041 get_host_lag_mode
+   81.907 buds 4018 get_key_configuration reply 08 02 01 02 09 03 01 02 09 02 01 03 08 03 01 03 08 02 01 07 13 03 01 07 12 02 01 09 01 03 01 09 01
+   81.909 buds 4027 get_dual_enable reply      00
+   81.914 buds 4041 get_host_lag_mode reply    02
+   82.100 app  F00A set_utc_time               37 3a 0b 6b
+   82.110 app  F070 ?                          (5 bytes left out)
+   82.153 buds 700A set_utc_time reply
+   82.155 app  C00D get_supported_feature
+   82.168 buds 400D get_supported_feature reply 43 eb 02 00
+
+---- PairFree's own device report for Nothing Ear (open) (B174) ----
+Bluetooth name:  Nothing Ear (open)
+Brand:           Nothing
+Model:           Nothing Ear (open) (product B174)
+Firmware:        1.0.1.28
+App:             PairFree 0.19.0
+OS:              Android 17 (API 37)
+Captured:        2026-11-28 20:37 UTC
+
+The last answer to each read PairFree sent, and the battery and noise events
+(command: payload as hex; empty means the earbuds answered without a value):
+  C001: 31 2e 30 2e 30 0a
+  C01C: 74 b1
+  C042: 31 2e 30 2e 31 2e 32 38
+  C007: 03 02 5f 03 5f 04 64
+  C01F: 00
+  C044: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  C00E: 09 01 01 02 01 07 01 09 01 0a 01 0b 00 0e 01 12 01 15 01
+  C041: 02
+  C04E: 01 0a
+  C029: 00
+  C027: 00
+  C04C: 01
+  C018: 08 02 01 02 09 03 01 02 09 02 01 03 08 03 01 03 08 02 01 07 13 03 01 07 12 02 01 09 01 03 01 09 01
+
+---- What I changed in the official app, in order ----
+1. Opened the app
+2. Closed the app
+3. Reopened the app
+4. Clicked on Equalizer
+5. Clicked on Advanced
+6. Backed out to main menu
+7. Clicked Controls
+8. Set Pinch and hold to Volume Up
+9. Set Pinch and hold back to Volume Down
+10. Set Double pinch and hold to Voice Assistant
+11. Set Double pinch and hold back to No action
+12. Backed out to main menu
+13. Turned on Low Lag Mode
+14. Disabled Low Lag Mode
+15. Clicked Device Settings
+16. Backed out to main menu

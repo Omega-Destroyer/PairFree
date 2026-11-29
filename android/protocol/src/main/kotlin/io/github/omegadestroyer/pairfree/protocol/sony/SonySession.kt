@@ -1,5 +1,6 @@
 package io.github.omegadestroyer.pairfree.protocol.sony
 
+import io.github.omegadestroyer.pairfree.protocol.CodecInUse
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Fed
@@ -110,6 +111,7 @@ public class SonySession(tableSet: Int, public val model: SonyModel? = null) : S
     private var guidanceVolumeType: Int? = null
     private var lrBalance: Int? = null          // the left-right balance correction: 0 on, 1 off, 2 off and not set up yet (EQEBBOnOff)
     private var upmix: Int? = null              // the listening option: none, cinema, game or music upmix (UpmixItemId)
+    private var codec: String? = null
     private var leAudio: Boolean? = null        // LE Audio on or off (LEA type 12, "classic only / LE and classic")
     private var leMode: Int? = null             // the LE Audio connection mode: 0 high reliability, 1 low latency, 2 low latency with the EQ restricted
     private var alertsExpected = false          // a change of ours makes the earbuds ask to confirm a reconnection: PairFree confirms it
@@ -138,7 +140,9 @@ public class SonySession(tableSet: Int, public val model: SonyModel? = null) : S
         val p = message.payload
         if (p.isEmpty() || message.dataType == SonyWire.ACK) return false
         val table = if (message.dataType == SonyWire.TABLE2) 2 else 1
-        _replies["$table ${p.u8(0).hex2()}${if (p.size > 1) " " + p.u8(1).hex2() else ""}"] = p.copyOf()
+        // Table 2's paired devices (30 to 3D) hold other devices' names and addresses: the report keeps four bytes of them.
+        val kept = if (table == 2 && p.u8(0) in PERIPHERAL) p.copyOf(minOf(p.size, 4)) else p.copyOf()
+        _replies["$table ${p.u8(0).hex2()}${if (p.size > 1) " " + p.u8(1).hex2() else ""}"] = kept
         val before = Snapshot(state, groups)
         if (table == 2) {
             if (tableSet == 1 && (p.u8(0) == S1T2.VOICE_GUIDANCE_RET_PARAM || p.u8(0) == S1T2.VOICE_GUIDANCE_NTFY_PARAM) &&
@@ -189,6 +193,9 @@ public class SonySession(tableSet: Int, public val model: SonyModel? = null) : S
         if (p.size < 3 + count * width) return
         functions = (0 until count).map { p.u8(3 + it * width) }.toSet()
         val f = functions
+        // The codec the headphones are decoding; they notify on their own when it changes.
+        if (tableSet == 1 && SonyFunction.Set1.CODEC_INDICATOR in f) outbox += SonyOut.table1(SonyCommand.Set1.COMMON_GET_AUDIO_CODEC, CODEC_TYPE_SET1)
+        if (tableSet == 2 && SonyFunction.Set2.CODEC_INDICATOR in f) outbox += SonyOut.table1(SonyCommand.Set2.COMMON_GET_STATUS, CODEC_TYPE_SET2)
         if (tableSet == 1) {
             batteryTypes = listOfNotNull(
                 0.takeIf { SonyFunction.Set1.BATTERY_LEVEL in f },
@@ -396,6 +403,7 @@ public class SonySession(tableSet: Int, public val model: SonyModel? = null) : S
             GS_RET_PARAM, GS_NTFY_PARAM -> readGeneralParam(p)
             OPT_RET_STATUS, OPT_NTFY_STATUS -> readOptimizer(p)
             S1.COMMON_RET_BATTERY_LEVEL, S1.COMMON_NTFY_BATTERY_LEVEL -> battery(p)
+            S1.COMMON_RET_AUDIO_CODEC, S1.COMMON_NTFY_AUDIO_CODEC -> readCodec(p, CODEC_TYPE_SET1)
             NCASM_RET_PARAM, NCASM_NTFY_PARAM -> SonyNoise.of(1, p)?.let { noise = it }
             AUDIO_RET_PARAM, AUDIO_NTFY_PARAM -> when {
                 // Upscaling: its setting type, then off (0) or auto (1).
@@ -422,6 +430,7 @@ public class SonySession(tableSet: Int, public val model: SonyModel? = null) : S
             GS_RET_PARAM, GS_NTFY_PARAM -> readGeneralParam(p)
             OPT_RET_STATUS, OPT_NTFY_STATUS -> readOptimizer(p)
             S2.POWER_RET_STATUS, S2.POWER_NTFY_STATUS -> battery(p)
+            S2.COMMON_RET_STATUS, S2.COMMON_NTFY_STATUS -> readCodec(p, CODEC_TYPE_SET2)
             S2.POWER_RET_CAPABILITY -> readControls(p)
             S2.POWER_RET_PARAM, S2.POWER_NTFY_PARAM -> if (!readControls(p)) readSwitch(1, p)
             S2.SAR_AUTO_PLAY_RET_PARAM, S2.SAR_AUTO_PLAY_NTFY_PARAM -> readSwitch(1, p)
@@ -497,9 +506,25 @@ public class SonySession(tableSet: Int, public val model: SonyModel? = null) : S
         state = state.copy(values = state.values + values)
     }
 
+    /** `[command, type, codec]`, the codec as the app's AudioCodec numbers it; 0 (not settled) and out of range show nothing. */
+    private fun readCodec(p: ByteArray, type: Int) {
+        if (p.size != 3 || p.u8(1) != type) return
+        codec = when (p.u8(2)) {
+            0x01 -> "SBC"
+            0x02 -> "AAC"
+            0x10 -> "LDAC"
+            0x20 -> "aptX"
+            0x21 -> "aptX HD"
+            0x30 -> "LC3".takeIf { tableSet == 2 }
+            0xFF -> CodecInUse.OTHER
+            else -> null
+        }
+    }
+
     /** Every setting the earbuds have beyond the shared screens. */
     override val groups: List<SettingGroup>
         get() = listOfNotNull(
+            codec?.let(CodecInUse::group),
             group("noise", SettingTab.HOME, noiseRows()),
             group(
                 "sound", SettingTab.SOUND,
@@ -813,6 +838,7 @@ public class SonySession(tableSet: Int, public val model: SonyModel? = null) : S
     private fun Int.hex2(): String = toString(16).padStart(2, '0')
 
     public companion object {
+        private val PERIPHERAL = 0x30..0x3D
         private val S1 = SonyCommand.Set1
         private val S1T2 = SonyCommand.Set1Table2
         private val S2 = SonyCommand.Set2
@@ -904,6 +930,9 @@ public class SonySession(tableSet: Int, public val model: SonyModel? = null) : S
         private const val BGM_KEY = "bgm_effect"
         private const val UPMIX_KEY = "upmix_series"
         private const val LE_MODE_KEY = "le_audio_mode"
+        /** The inquired type of the codec reads: a fixed value in set 1, AUDIO_CODEC in set 2. */
+        private const val CODEC_TYPE_SET1 = 0
+        private const val CODEC_TYPE_SET2 = 2
         private const val LEA_CLASSIC_ONLY_TYPE = 12
         private const val LEA_MODE_TYPE = 2
         private val LE_MODES = linkedMapOf(0 to "le_high_reliability", 1 to "le_low_latency", 2 to "le_low_latency_eq")

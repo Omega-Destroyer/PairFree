@@ -39,6 +39,12 @@ class Checker(unittest.TestCase):
         self.assertTrue(translations.problems(english, {"gone": entry("x")}))
         self.assertTrue(translations.problems(english, {"name": entry("페어프리")}))
 
+    def test_a_bare_apostrophe_is_found(self):
+        english = {"a": entry("If it is on")}
+        self.assertTrue(translations.problems(english, {"a": entry("S'il est actif")}))
+        self.assertEqual([], translations.problems(english, {"a": entry("S\\'il est actif")}))
+        self.assertEqual([], translations.problems(english, {"a": entry("\"S'il est actif\"")}))
+
     def test_a_plural_needs_other(self):
         english = {"b": entry({"one": "%1$d bar", "other": "%1$d bars"}, "plurals")}
         self.assertTrue(translations.problems(english, {"b": entry({"one": "%1$d"}, "plurals")}))

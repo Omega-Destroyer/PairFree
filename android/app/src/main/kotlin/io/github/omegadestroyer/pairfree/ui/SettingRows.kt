@@ -264,6 +264,7 @@ private val LINKS = mapOf("find_hub" to "https://www.google.com/android/find", "
 private fun groupTitle(key: String): String = stringResource(
     if (key.startsWith("jb_")) JabraLabels.GROUP[key.removePrefix("jb_")] ?: R.string.setting_group_other else when (key) {
         "noise" -> R.string.setting_group_noise
+        "nt_advanced_eq" -> R.string.setting_advanced_eq
         "codec_in_use" -> R.string.setting_group_codec
         "ef_cycle" -> R.string.setting_group_ef_cycle
         "sound" -> R.string.setting_group_sound
@@ -1045,6 +1046,17 @@ private fun settingTitle(key: String): String = if (key.startsWith("jb_")) strin
     in EF_CYCLE_KEYS -> efCycleTitle(key)
     "call_transparency" -> stringResource(R.string.setting_call_transparency)
     "advanced_eq" -> stringResource(R.string.setting_advanced_eq)
+    "nt_eq_gain_1" -> stringResource(R.string.setting_nt_eq_gain, 1)
+    "nt_eq_gain_2" -> stringResource(R.string.setting_nt_eq_gain, 2)
+    "nt_eq_gain_3" -> stringResource(R.string.setting_nt_eq_gain, 3)
+    "nt_eq_gain_4" -> stringResource(R.string.setting_nt_eq_gain, 4)
+    "nt_eq_gain_5" -> stringResource(R.string.setting_nt_eq_gain, 5)
+    "nt_eq_gain_6" -> stringResource(R.string.setting_nt_eq_gain, 6)
+    "nt_eq_gain_7" -> stringResource(R.string.setting_nt_eq_gain, 7)
+    "nt_eq_gain_8" -> stringResource(R.string.setting_nt_eq_gain, 8)
+    "nt_eq_band" -> stringResource(R.string.setting_nt_eq_band)
+    "nt_eq_hz" -> stringResource(R.string.setting_nt_eq_hz)
+    "nt_eq_q" -> stringResource(R.string.setting_nt_eq_q)
     "power_off_time" -> stringResource(R.string.setting_power_off_time)
     "dirac_eq" -> stringResource(R.string.setting_dirac_eq)
     "le_audio" -> stringResource(R.string.setting_le_audio)
@@ -1197,6 +1209,7 @@ private fun settingNote(key: String): String? = when (key) {
     "bose_teams_button" -> stringResource(R.string.setting_bose_teams_button_note)
     "call_transparency" -> stringResource(R.string.setting_call_transparency_note)
     "advanced_eq" -> stringResource(R.string.setting_advanced_eq_note)
+    "nt_eq_band" -> stringResource(R.string.setting_nt_eq_band_note)
     "power_off_time" -> stringResource(R.string.setting_power_off_time_note)
     "dirac_eq" -> stringResource(R.string.setting_dirac_eq_note)
     "le_audio" -> stringResource(R.string.setting_le_audio_note)
@@ -1350,6 +1363,7 @@ private fun isTouchRow(key: String): Boolean {
 /** The screens' words for a brand row's [option], as a [Context] function so the home screen widget says the same. */
 internal fun Context.optionLabel(key: String, option: String): String = when {
     key == "codec_in_use" -> if (option == "other") getString(R.string.option_codec_other) else option
+    key == "nt_eq_band" -> getString(R.string.setting_nt_eq_band_number, option.removePrefix("band").toInt())
     option == "hw_gesture_off" -> getString(R.string.setting_hw_gesture_off)
     option == "hw_play_pause" -> getString(R.string.setting_hw_play_pause)
     option == "hw_next_track" -> getString(R.string.setting_hw_next_track)
@@ -2029,6 +2043,14 @@ private fun levelName(key: String, value: Int, max: Int): String = when (key) {
             else -> stringResource(R.string.setting_balance_middle)
         }
     }
+    "nt_eq_gain_1", "nt_eq_gain_2", "nt_eq_gain_3", "nt_eq_gain_4", "nt_eq_gain_5", "nt_eq_gain_6", "nt_eq_gain_7", "nt_eq_gain_8" -> {
+        // Half dB steps, with the sign.
+        val half = if (value % 2 == 0) "" else ".5"
+        val size = "${kotlin.math.abs(value) / 2}$half"
+        stringResource(R.string.db, if (value > 0) signed("+$size") else if (value < 0) signed("-$size") else size)
+    }
+    "nt_eq_hz" -> stringResource(R.string.hz, value.toString())
+    "nt_eq_q" -> "${value / 10}.${value % 10}"
     "clear_bass", "eq_bass", "eq_low_mid", "eq_mid", "eq_high_mid", "eq_treble" -> if (value > 0) signed("+$value") else if (value < 0) signed(value.toString()) else value.toString()
     "ambient_custom_tone" -> when (value - max / 2) {
         -2 -> stringResource(R.string.setting_tone_softer)
@@ -2052,6 +2074,7 @@ private fun actionStart(key: String): Int = when (key) {
     "hw_pair_new" -> R.string.setting_hw_pair_new_start
     "op_eq_new" -> R.string.setting_op_eq_new
     "find", "find_phone" -> R.string.setting_find_start
+    "nt_eq_reset" -> R.string.setting_nt_eq_reset
     "find_hub" -> R.string.setting_find_hub_open
     "sk_tile" -> R.string.setting_sk_tile_open
     "nc_optimizer" -> R.string.setting_nc_optimizer_start

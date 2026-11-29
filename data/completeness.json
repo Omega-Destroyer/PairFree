@@ -1649,7 +1649,7 @@
         "all that answer 03 77"
       ],
       "status": "built",
-      "what": "Built 2026-11-28: the codec in use from 03 77 on the Device tab (docs/soundpeats/PROTOCOL.md section 12). No report has an answer yet.",
+      "what": "Built 2026-11-28: the codec in use from 03 77 on the Device tab (docs/soundpeats/PROTOCOL.md section 12). No report has an answer yet; the owner's Air5 Pro+ and H3 do not answer (2026-11-29).",
       "reported": "owner's question about the codec in use, 2026-11-28"
     },
     {

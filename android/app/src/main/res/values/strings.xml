@@ -2496,4 +2496,7 @@
     <string name="setting_baseus_quiet_end">Quiet until (HH:MM)</string>
     <string name="setting_baseus_quick_call">Quick call</string>
     <string name="setting_baseus_quick_call_number">Number to call (digits)</string>
+    <string name="setting_baseus_transparency_mode">Transparency kind</string>
+    <string name="setting_baseus_transparency_full">Full transparency</string>
+    <string name="setting_baseus_transparency_voice">Voices</string>
 </resources>

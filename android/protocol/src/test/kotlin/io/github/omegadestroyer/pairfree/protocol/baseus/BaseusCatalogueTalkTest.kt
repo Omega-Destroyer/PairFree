@@ -51,6 +51,27 @@ class BaseusCatalogueTalkTest {
     }
 
     @Test
+    fun theTwoKindsOfTransparencyShowOnceReported() {
+        val model = BaseusModels.all.first { it.modernEarbudPanel && it.hasNoise && it.transport == BaseusTransport.RFCOMM_789C }
+        val talk = BaseusTalk(model)
+        // A reply in the wrapped framing: the length, two bytes, then each record as its size and bytes, and the CRC.
+        fun wrapped(record: String): ByteArray {
+            val r = hex(record)
+            val body = hex("789c") + byteArrayOf(0, (r.size + 9).toByte(), 2, 1, r.size.toByte()) + r
+            val crc = BaseusWire.crc(body, body.size)
+            return body + byteArrayOf((crc shr 8).toByte(), crc.toByte())
+        }
+        fun row() = talk.groups.flatMap { it.settings }.filterIsInstance<Setting.Choice>().singleOrNull { it.key == "baseus_transparency_mode" }
+        talk.feed(wrapped("3302ff"))
+        assertNull(row(), "no third byte, no kind")
+        talk.feed(wrapped("3302ff02"))
+        assertEquals("voice", row()!!.value)
+        val full = talk.change(SettingChange.Choice("baseus_transparency_mode", "full"))!!.first()
+        assertArrayEquals(hex("ba340201"), full)
+        assertTrue(talk.allowed(full))
+    }
+
+    @Test
     fun theClockGoesOnlyToTheHeadphonesWithAScreen() {
         val talk = BaseusTalk(product("Bowie 35 Max"), epochSeconds = { 0x65000102L })
         val write = talk.start().single { it[1] == 0x63.toByte() }

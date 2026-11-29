@@ -997,6 +997,7 @@ else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key
     "sh_tap_sensitivity" -> stringResource(R.string.setting_sh_tap_sensitivity)
     "baseus_rapid_mode" -> stringResource(R.string.setting_baseus_rapid_mode)
     "baseus_auto_sides" -> stringResource(R.string.setting_baseus_auto_sides)
+    "baseus_transparency_mode" -> stringResource(R.string.setting_baseus_transparency_mode)
     "baseus_personal_anc" -> stringResource(R.string.setting_baseus_personal_anc)
     "baseus_break_reminder" -> stringResource(R.string.setting_baseus_break_reminder)
     "baseus_quiet_hours" -> stringResource(R.string.setting_baseus_quiet_hours)
@@ -1495,6 +1496,7 @@ internal fun Context.optionLabel(key: String, option: String): String = when {
         "gaming" -> R.string.action_game_mode
         else -> R.string.action_off
     })
+    key == "baseus_transparency_mode" -> getString(if (option == "voice") R.string.setting_baseus_transparency_voice else R.string.setting_baseus_transparency_full)
     key == "baseus_sleep_volume" -> getString(if (option == "enhanced") R.string.setting_baseus_volume_enhanced else R.string.op_level_standard)
     key == "baseus_anc_scene" -> getString(when (option) {
         "adaptive" -> R.string.scene_adaptive

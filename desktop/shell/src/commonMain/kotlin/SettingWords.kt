@@ -742,6 +742,7 @@ class SettingWords(private val strings: DesktopStrings) {
         "sh_tap_sensitivity" -> t("setting_sh_tap_sensitivity")
         "baseus_rapid_mode" -> t("setting_baseus_rapid_mode")
         "baseus_auto_sides" -> t("setting_baseus_auto_sides")
+        "baseus_transparency_mode" -> t("setting_baseus_transparency_mode")
         "baseus_personal_anc" -> t("setting_baseus_personal_anc")
         "baseus_break_reminder" -> t("setting_baseus_break_reminder")
         "baseus_quiet_hours" -> t("setting_baseus_quiet_hours")
@@ -1232,6 +1233,7 @@ class SettingWords(private val strings: DesktopStrings) {
             "gaming" -> "action_game_mode"
             else -> "action_off"
         })
+        key == "baseus_transparency_mode" -> t(if (option == "voice") "setting_baseus_transparency_voice" else "setting_baseus_transparency_full")
         key == "baseus_sleep_volume" -> t(if (option == "enhanced") "setting_baseus_volume_enhanced" else "op_level_standard")
         key == "baseus_anc_scene" -> t(when (option) {
             "adaptive" -> "scene_adaptive"

@@ -145,16 +145,20 @@ internal class LinuxCanvas(private val cr: CPointer<cairo_t>) : Canvas {
     }
 
     /** The line box Pango would draw [text] in [font] into, in logical pixels. */
-    private fun measure(text: String, font: Font): PangoRectangle = memScoped {
+    private fun measure(text: String, font: Font): Extents = memScoped {
         val layout = layout(text, font)
         try {
             val logical = alloc<PangoRectangle>()
             pango_layout_get_extents(layout, null, logical.ptr)
-            logical
+            // Read the fields here: PangoRectangle lives in this scope's arena, and a struct returned past it dangles.
+            Extents(logical.x, logical.y, logical.width, logical.height)
         } finally {
             g_object_unref(layout)
         }
     }
+
+    /** Pango's line box for one run of text, copied out of native memory. */
+    private data class Extents(val x: Int, val y: Int, val width: Int, val height: Int)
 
     override fun text(text: String, x: Float, y: Float, font: Font, color: Int) {
         if (text.isEmpty()) return

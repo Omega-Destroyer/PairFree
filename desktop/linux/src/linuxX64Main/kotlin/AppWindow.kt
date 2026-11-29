@@ -51,6 +51,7 @@ import io.github.omegadestroyer.pairfree.linux.gtk.gtk_widget_get_display
 import io.github.omegadestroyer.pairfree.linux.gtk.gtk_widget_set_visible
 import io.github.omegadestroyer.pairfree.linux.gtk.gdk_display_get_clipboard
 import io.github.omegadestroyer.pairfree.linux.gtk.gdk_clipboard_set_text
+import io.github.omegadestroyer.pairfree.linux.gtk.g_application_hold
 import io.github.omegadestroyer.pairfree.shell.CloseAction
 import io.github.omegadestroyer.pairfree.shell.DesktopSettings
 import io.github.omegadestroyer.pairfree.ui.DesktopApp
@@ -257,6 +258,8 @@ fun runAppWindow(settings: DesktopSettings, settingsPath: String, create: (Host,
     State.settingsPath = settingsPath
     val gtkApp = gtk_application_new("io.github.omegadestroyer.PairFree", G_APPLICATION_FLAGS_NONE) ?: return
     State.gtkApp = gtkApp
+    // Keep the application alive when the window is hidden to tray.
+    g_application_hold(gtkApp.reinterpret())
     pendingCreate = create
     connect(gtkApp, "activate", onActivate)
     g_application_run(gtkApp.reinterpret(), 0, null)

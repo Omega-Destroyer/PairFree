@@ -50,6 +50,9 @@ All models table below, and their equalizers are under Equalizer bands. The repo
 5. SOUNDPEATS' hearing test, on the Sound tab of every model whose equalizer PairFree knows:
    quiet tones at eight pitches, and an equalizer from the quietest you heard at each.
 
+On every model with an equalizer you can also move each band's frequency and change its Q (how wide it is). SOUNDPEATS' app does not offer
+this, and it has not yet been tried on earbuds.
+
 Neither model answers these, so PairFree does not show them: in-ear detection, auto
 power-off, dynamic EQ, dynamic bass, movie mode, spatial audio, panoramic sound, Dolby,
 adaptive volume, personalized volume, light effect, privacy mode and fall detection.

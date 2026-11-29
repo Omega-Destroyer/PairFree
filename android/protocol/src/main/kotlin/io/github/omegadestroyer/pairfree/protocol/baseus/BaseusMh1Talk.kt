@@ -2,6 +2,10 @@ package io.github.omegadestroyer.pairfree.protocol.baseus
 
 import io.github.omegadestroyer.pairfree.protocol.BandEq
 import io.github.omegadestroyer.pairfree.protocol.BandEqReport
+import io.github.omegadestroyer.pairfree.protocol.EqBand
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
+import io.github.omegadestroyer.pairfree.protocol.EqTuning
+import kotlin.math.roundToInt
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Fed
@@ -253,9 +257,22 @@ public class BaseusMh1Talk : SessionTalk<ByteArray>(), BandEq {
     override fun eqPresetFrames(name: String): List<ByteArray>? =
         if (eqAvailable) PRESETS[name]?.let { (id, bands) -> listOf(eqPacket(id, bands), request(EQ)) } else null
 
-    override fun eqCustomFrames(gains: List<Int>): List<ByteArray>? {
+    override fun eqCustomFrames(gains: List<Int>): List<ByteArray>? = custom(gains, null)
+
+    override val eqBaseBands: List<EqBand> get() = BANDS.map { EqBand(it, 1.0, 0.0) }
+
+    /** Each band's row carries its frequency and its Q in tenths. */
+    override val eqTuning: EqTuning get() = EqTuning()
+
+    override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? =
+        if (tune.size != BANDS.size) null else custom(gains.map { it.roundToInt() }, tune)
+
+    private fun custom(gains: List<Int>, tune: List<EqBandTune>?): List<ByteArray>? {
         if (!eqAvailable || gains.size != BANDS.size) return null
-        val bands = BANDS.zip(gains).map { (hz, db) -> Filter(hz, 120 + 10 * db.coerceIn(-6, 6)) }
+        val bands = BANDS.indices.map { i ->
+            val band = tune?.get(i)
+            Filter(band?.hz ?: BANDS[i], 120 + 10 * gains[i].coerceIn(-6, 6), band?.let { (it.q * 10 + 0.5).toInt() } ?: 10)
+        }
         return listOf(eqPacket(CUSTOM, bands), request(EQ))
     }
 

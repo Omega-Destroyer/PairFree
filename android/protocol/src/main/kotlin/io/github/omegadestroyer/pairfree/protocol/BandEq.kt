@@ -6,7 +6,13 @@ import kotlin.math.roundToInt
  * What a brand's earbuds hold of their equalizer: the preset they apply, or the gains of the custom curve, one per band: [gains] in whole dB and
  * [gainsDb] as the earbuds hold them where their step is finer (the screen uses [gainsDb], rounded to the brand's [BandEq.eqGainStepDb]).
  */
-public data class BandEqReport(val preset: String?, val gains: List<Int>?, val gainsDb: List<Double>? = gains?.map(Int::toDouble))
+public data class BandEqReport(
+    val preset: String?,
+    val gains: List<Int>?,
+    val gainsDb: List<Double>? = gains?.map(Int::toDouble),
+    /** The custom curve's frequencies and Qs, where the earbuds report them and the user may change them ([BandEq.eqTuning]). */
+    val tune: List<EqBandTune>? = null,
+)
 
 /**
  * A brand-neutral graphic equalizer, for any earbuds that offer presets they apply themselves and/or a custom curve on named bands.
@@ -25,6 +31,12 @@ public interface BandEq {
 
     /** The frames of a custom curve of [gains] in dB (multiples of [eqGainStepDb]); earbuds of whole dB round them. */
     public fun eqCustomFramesDb(gains: List<Double>, preampDb: Int): List<ByteArray>? = eqCustomFrames(gains.map { it.roundToInt() }, preampDb)
+
+    /** What the user may change of each band's frequency and Q; null where the earbuds' bands are fixed. */
+    public val eqTuning: EqTuning? get() = null
+
+    /** The frames of a custom curve of [gains] with the user's own frequency and Q per band; only where [eqTuning] is not null. */
+    public fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? = null
 
     /** The presets the earbuds apply themselves, by the names the screen shows. */
     public val eqPresetNames: List<String>

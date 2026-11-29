@@ -90,6 +90,18 @@
       "brand": "all",
       "what": "Show the name the user gave a device in Android's settings, so two of one model can be told apart (reports keep the real name).",
       "reported": "issue #95"
+    },
+    {
+      "id": "eq-tuning-airoha",
+      "brand": "all",
+      "what": "Frequency and Q on JBL's and Skullcandy's Airoha models: their curve goes into NV keys, which may only be written as the vendor app writes them. Needs the owner's decision.",
+      "reported": "equalizer tuning, 2026-11-29"
+    },
+    {
+      "id": "eq-tuning-device-bands",
+      "brand": "all",
+      "what": "Frequency and Q where the earbuds report their own bands (QCY's parametric EQ, Jabra, Skullcandy's Bragi models): needs the factory bands kept on the phone before the first change, so they can be restored.",
+      "reported": "equalizer tuning, 2026-11-29"
     }
   ]
 }

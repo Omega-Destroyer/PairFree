@@ -2,11 +2,15 @@ package io.github.omegadestroyer.pairfree.eq
 
 import io.github.omegadestroyer.pairfree.protocol.BandEq
 import io.github.omegadestroyer.pairfree.protocol.BandEqReport
+import io.github.omegadestroyer.pairfree.protocol.EqTuning
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
+import io.github.omegadestroyer.pairfree.protocol.EqBand
 import io.github.omegadestroyer.pairfree.protocol.earfun.EarfunEqSpec
 import io.github.omegadestroyer.pairfree.protocol.earfun.EarfunSession
 import io.github.omegadestroyer.pairfree.protocol.earfun.EarfunValues
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblEq
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblEqCurve
+import io.github.omegadestroyer.pairfree.protocol.jbl.JblEqSpec
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblEqWire
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblFrame
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblSession
@@ -86,6 +90,21 @@ class JblBandEq(private val session: JblSession) : BandEq {
     override val eqReportsState: Boolean = spec.reports
     override val eqReport: BandEqReport? = null
 
+    override val eqBaseBands: List<EqBand> = JblEq.BANDS_HZ.map { EqBand(it, 1.0, 0.0) }
+
+    /**
+     * The writes that carry each band's frequency and Q freely: A2 (whose plain form holds the Q in whole numbers), protocol 4 and Realtek's segments. Not
+     * the older 41 transfers, where the curve goes as a graphic equalizer, nor Airoha's, which keeps it in the earbuds' stored settings.
+     */
+    override val eqTuning: EqTuning? = when (spec.path) {
+        JblEqSpec.Path.A2 -> EqTuning(minQ = 1.0, qStep = 1.0)
+        JblEqSpec.Path.A2_Q10, JblEqSpec.Path.P4, JblEqSpec.Path.SEGMENT -> EqTuning()
+        else -> null
+    }
+
+    override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? =
+        if (eqTuning == null) null else session.eqWrite(null, gains.map { it.roundToInt().toFloat() }, tune)?.map(JblFrame::bytes)
+
     override fun eqPresetFrames(name: String): List<ByteArray>? {
         val preset = spec.presets.getOrNull(names.indexOf(name)) ?: return null
         return session.eqWrite(preset, List(JblEq.BANDS_HZ.size) { 0f })?.map(JblFrame::bytes)
@@ -97,7 +116,8 @@ class JblBandEq(private val session: JblSession) : BandEq {
     fun report(eq: JblEqCurve): BandEqReport? {
         if (eq.category == JblEqWire.CUSTOM) {
             if (eq.bands.size != JblEq.BANDS_HZ.size) return null
-            return BandEqReport(null, eq.bands.map { it.gainDb.roundToInt() })
+            val tune = if (eqTuning == null) null else eq.bands.map { EqBandTune(it.hz.roundToInt(), it.q.toDouble()) }
+            return BandEqReport(null, eq.bands.map { it.gainDb.roundToInt() }, tune = tune)
         }
         val i = spec.presets.indexOfFirst { it.category == eq.category }.takeIf { it >= 0 } ?: return null
         return BandEqReport(names[i], null)
@@ -116,6 +136,13 @@ class EarfunBandEq(private val session: EarfunSession, spec: EarfunEqSpec) : Ban
     private val presetPositions: Map<String, List<Int>> = EarfunValues.PRESETS[spec.presets].orEmpty().toMap()
 
     override val eqBandsHz: List<Int> = spec.hz.map { it.roundToInt() }
+    override val eqBaseBands: List<EqBand> = spec.hz.indices.map { EqBand(spec.hz[it].roundToInt(), spec.q[it], 0.0) }
+
+    /** Each band's write carries its frequency and Q. */
+    override val eqTuning: EqTuning = EqTuning()
+
+    override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? =
+        session.positions(gains.map { it.roundToInt().toDouble() })?.let { session.eqFrames(it, tune) }
     override val eqRangeDb: Int = if (spec.positionGain) EarfunSession.POSITIONS else WHOLE_DB_RANGE
     override val eqPresetNames: List<String> = presetPositions.keys.toList()
     override val eqPresetGains: Map<String, List<Double>> = presetPositions.mapValues { (_, positions) -> positions.map(session::gainDb) }
@@ -180,6 +207,13 @@ class SoundcoreNormalizedBandEq(private val spec: SoundcoreNormalizedSpec, priva
     private fun presets() = spec.presets(state()?.firmware)
 
     override val eqBandsHz: List<Int> = SoundcoreNormalizedEqualizer.CUSTOM_HZ
+    override val eqBaseBands: List<EqBand> = SoundcoreNormalizedEqualizer.CUSTOM_HZ.map { EqBand(it, SoundcoreNormalizedEqualizer.CUSTOM_Q, 0.0) }
+
+    /** Every filter of the write has its own frequency and Q, as the app's presets use. */
+    override val eqTuning: EqTuning = EqTuning()
+
+    override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? =
+        wrap(SoundcoreNormalizedEqualizer.custom(gains, state(), tune))
     override val eqRangeDb: Int = SoundcoreNormalizedEqualizer.RANGE_DB
     override val eqGainStepDb: Double = 0.5
     override val eqPresetNames: List<String> = presets().map { it.name }

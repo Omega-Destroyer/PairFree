@@ -28,6 +28,9 @@ import io.github.omegadestroyer.pairfree.linux.gio.g_variant_builder_close
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_builder_end
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_builder_init
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_builder_open
+import io.github.omegadestroyer.pairfree.linux.gio.g_variant_get_child_value
+import io.github.omegadestroyer.pairfree.linux.gio.g_variant_get_int32
+import io.github.omegadestroyer.pairfree.linux.gio.g_variant_get_string
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_boolean
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_int32
@@ -35,6 +38,9 @@ import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_string
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_variant
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_unref
 import io.github.omegadestroyer.pairfree.linux.gio.GVariantBuilder
+import io.github.omegadestroyer.pairfree.linux.gio.G_VARIANT_TYPE_VARDICT
+import io.github.omegadestroyer.pairfree.linux.gio.G_VARIANT_TYPE_ARRAY
+import io.github.omegadestroyer.pairfree.linux.gio.G_VARIANT_TYPE_VARIANT
 import io.github.omegadestroyer.pairfree.ui.TrayItem
 import kotlinx.cinterop.ByteVar
 import kotlinx.cinterop.COpaquePointer
@@ -226,18 +232,80 @@ internal class LinuxTray(
         val items = itemsProvider()
         val actionMap = mutableMapOf<Int, () -> Unit>()
         var nextId = 1
-        // Root item
-        // (ia{sv}av) - id, props, children
-        // Simplified: return root with children variant array
-        // Building DBusMenu layout via g_variant_new is verbose; use builder approach in follow-up refinement.
-        // For now return empty layout; menu won't show but SNI icon works.
+
+        fun buildItem(item: TrayItem): CPointer<GVariant>? {
+            val id = nextId++
+            return when (item) {
+                is TrayItem.Action -> {
+                    actionMap[id] = item.run
+                    menuItem(id, item.text, enabled = item.enabled, checked = item.checked, toggle = item.checked, children = null)
+                }
+                is TrayItem.Submenu -> {
+                    val childVariants = item.items.mapNotNull { sub ->
+                        when (sub) {
+                            is TrayItem.Action -> {
+                                val sid = nextId++
+                                actionMap[sid] = sub.run
+                                menuItem(sid, sub.text, enabled = sub.enabled, checked = sub.checked, toggle = sub.checked, children = null)
+                            }
+                            else -> null
+                        }
+                    }
+                    menuItem(id, item.text, enabled = true, checked = false, toggle = false, children = childVariants)
+                }
+                is TrayItem.Info -> menuItem(id, item.text, enabled = false, checked = false, toggle = false, children = null)
+                TrayItem.Separator -> menuItem(id, "", enabled = true, checked = false, toggle = false, separator = true, children = null)
+            }
+        }
+
+        val children = items.mapNotNull { buildItem(it) }
         actions.value = actionMap
-        return g_variant_new("(ia{sv}av)", 0, null, null)
+        return menuItem(0, "", enabled = true, checked = false, toggle = false, children = children)
+    }
+
+    private fun menuItem(id: Int, label: String, enabled: Boolean, checked: Boolean, toggle: Boolean, separator: Boolean = false, children: List<CPointer<GVariant>?>?): CPointer<GVariant>? {
+        // properties: a{sv}
+        val props = memScoped {
+            val b = alloc<GVariantBuilder>()
+            g_variant_builder_init(b.ptr, G_VARIANT_TYPE_VARDICT)
+            fun add(name: String, v: CPointer<GVariant>?) {
+                if (v != null) g_variant_builder_add(b.ptr, "{sv}", name, v)
+            }
+            if (label.isNotEmpty()) add("label", g_variant_new_string(label.replace("_", "__")))
+            add("enabled", g_variant_new_boolean(if (enabled) 1 else 0))
+            add("visible", g_variant_new_boolean(1))
+            if (separator) add("type", g_variant_new_string("separator"))
+            if (toggle) {
+                add("toggle-type", g_variant_new_string("checkmark"))
+                add("toggle-state", g_variant_new_int32(if (checked) 1 else 0))
+            }
+            g_variant_builder_end(b.ptr)
+        }
+        // children: av
+        val childArray = memScoped {
+            val b = alloc<GVariantBuilder>()
+            g_variant_builder_init(b.ptr, G_VARIANT_TYPE_ARRAY)
+            children?.forEach { child ->
+                if (child != null) g_variant_builder_add(b.ptr, "v", g_variant_new_variant(child))
+            }
+            g_variant_builder_end(b.ptr)
+        }
+        return g_variant_new("(ia{sv}av)", id, props, childArray)
     }
 
     private fun handleEvent(params: CPointer<GVariant>) {
         // (isvu) id, eventId, data, timestamp
-        // Extract id and eventId; if "clicked", run action.
+        memScoped {
+            val idV = g_variant_get_child_value(params, 0u) ?: return
+            val eventV = g_variant_get_child_value(params, 1u) ?: run { g_variant_unref(idV); return }
+            val id = io.github.omegadestroyer.pairfree.linux.gio.g_variant_get_int32(idV)
+            val event = g_variant_get_string(eventV, null)?.toKString() ?: ""
+            g_variant_unref(idV)
+            g_variant_unref(eventV)
+            if (event == "clicked") {
+                actions.value[id]?.invoke()
+            }
+        }
     }
 
     private companion object {

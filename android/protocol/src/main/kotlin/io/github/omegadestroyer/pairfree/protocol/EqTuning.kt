@@ -8,7 +8,7 @@ import kotlin.math.sqrt
 /**
  * What a user may change of each band besides its gain, for earbuds whose equalizer write carries every band's frequency and Q (docs/DESIGN.md, Sound).
  * No vendor publishes what the earbuds' filters can take, so the limits are those of hearing for the frequency, and for Q those the brand's write can hold
- * and its own tables or Nothing X (the one vendor app that offers Q) use.
+ * and its own tables or Nothing X, which offers Q, use.
  */
 public data class EqTuning(
     val minHz: Int = 20,

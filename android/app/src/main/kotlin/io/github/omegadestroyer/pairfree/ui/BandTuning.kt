@@ -67,7 +67,10 @@ internal fun BandTuningPanel(eq: EqState, tuning: EqTuning, selected: Int, actio
             InfoButton(about) { about = !about }
             Text(qText(band.q), Modifier.weight(1f), style = Look.type.number, color = c.accent, textAlign = TextAlign.End)
         }
-        if (about) Text(stringResource(R.string.eq_q_about), style = Look.type.small, color = c.secondaryText)
+        if (about) {
+            Text(stringResource(R.string.eq_q_about), style = Look.type.small, color = c.secondaryText)
+            if (eq.target.deviceBands != null) Text(stringResource(R.string.eq_reset_first_read), style = Look.type.small, color = c.secondaryText)
+        }
         Physical {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 StepButton(plus = false, { actions.setBand(selected, band.hz, band.q - tuning.qStep) }, enabled = band.q > tuning.minQ)

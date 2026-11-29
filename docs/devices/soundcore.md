@@ -10,7 +10,7 @@ the AeroClip and the Sleep A20 by users, the Sleep A20 with a recording of the S
 other settings come next.
 
 On the models with Soundcore's newer parametric equalizer (the Liberty 5 Pro, AeroClip 2 and the like) each band's frequency and Q (width) can
-also be changed, which Soundcore's app does not offer. Not yet tried on earbuds.
+also be changed. Not yet tried on earbuds.
 
 On the Space A40, Liberty Air 2 Pro, Liberty 2 Pro+, Liberty 2 Pro, Liberty 2, Liberty Air 2, Liberty 3 Pro, Liberty 4, Liberty 4 NC, Space One, Space Q45,
 Space One Pro, Space 2, P40i and Sport X20 the Sound tab also runs Soundcore's HearID hearing test and puts the result on the

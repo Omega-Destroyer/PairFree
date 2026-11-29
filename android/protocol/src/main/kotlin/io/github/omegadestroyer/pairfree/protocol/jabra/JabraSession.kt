@@ -1,6 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol.jabra
 
 import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Fed
 import io.github.omegadestroyer.pairfree.protocol.Pacing
@@ -278,6 +279,8 @@ public class JabraSession(public val model: JabraModel) : SessionTalk<JabraPacke
     /** A band as the earbuds describe it: its centre in Hz, the most gain they take either way in dB, the gain now, and Q as the wire holds it (times 4096). */
     private class EqBand(val hz: Int, val maxDb: Double, val gainDb: Double, val q: Int, val freqRaw: Int)
 
+    private val Q_SCALE = 4096.0
+
     private var bands: List<EqBand>? = null
     private var masterRaw = 0
     private var eqOn: Boolean? = null
@@ -317,9 +320,22 @@ public class JabraSession(public val model: JabraModel) : SessionTalk<JabraPacke
      * handler, which names the check but whose body did not decompile), then `13/7D` with the count, parameter 0 for all bands, the master gain kept, and each
      * band's frequency, gain (float times 60, truncated toward zero, as the native setter does) and Q kept. A gain beyond a band's maximum sends nothing.
      */
-    override fun eqCurve(gains: List<Double>): List<ByteArray>? {
-        val b = bands ?: return null
-        if (gains.size != b.size || gains.indices.any { kotlin.math.abs(gains[it]) > b[it].maxDb + 1e-9 }) return null
+    override val eqBandList: List<EqBandTune>? get() = bands?.map { EqBandTune(it.hz, it.q / Q_SCALE) }
+
+    override fun eqCurve(gains: List<Double>): List<ByteArray>? = writeCurve(gains, null)
+
+    override fun eqCurve(gains: List<Double>, tune: List<EqBandTune>): List<ByteArray>? = writeCurve(gains, tune)
+
+    private fun writeCurve(gains: List<Double>, tune: List<EqBandTune>?): List<ByteArray>? {
+        val held = bands ?: return null
+        if (gains.size != held.size || tune != null && tune.size != held.size || gains.indices.any { kotlin.math.abs(gains[it]) > held[it].maxDb + 1e-9 }) return null
+        // A band not moved keeps the wire's own frequency and Q, which are finer than the screen's.
+        val b = held.mapIndexed { i, band ->
+            val t = tune?.get(i) ?: return@mapIndexed band
+            val freq = if (t.hz == band.hz) band.freqRaw else t.hz * 3
+            val q = if (kotlin.math.abs(t.q - band.q / Q_SCALE) < 0.006) band.q else (t.q * Q_SCALE + 0.5).toInt()
+            EqBand(t.hz, band.maxDb, band.gainDb, q, freq)
+        }
         val body = ByteArray(4 + 6 * b.size)
         body[0] = b.size.toByte()
         body[1] = 0

@@ -2495,7 +2495,8 @@
     <string name="eq_hz_unit">Hz</string>
     <string name="eq_frequency_range">De %1$d à %2$d Hz, entre les bandes voisines.</string>
     <string name="eq_q">Q</string>
-    <string name="eq_q_about">Q règle la largeur d’une bande. Un Q faible modifie doucement une large plage de hauteurs. Un Q élevé modifie une plage étroite autour de la fréquence de la bande, pour isoler un défaut comme un son agressif. La partie ombrée du graphique montre à peu près où la bande agit. Quand le son d’origine du modèle repose sur ces bandes, déplacer une bande ou changer son Q déplace aussi cette partie du son d’origine. Peu d’applications de fabricants le proposent : vérifiez à l’oreille que le changement fait ce que vous attendez.</string>
+    <string name="eq_q_about">Q règle la largeur d’une bande. Un Q faible modifie doucement une large plage de hauteurs. Un Q élevé modifie une plage étroite autour de la fréquence de la bande, pour isoler un défaut comme un son agressif. La partie ombrée du graphique montre à peu près où la bande agit. Quand le son d’origine du modèle repose sur ces bandes, déplacer une bande ou changer son Q déplace aussi cette partie du son d’origine. Vérifiez à l’oreille que le changement fait ce que vous attendez.</string>
     <string name="eq_band_covers">Agit surtout de %1$s à %2$s.</string>
     <string name="eq_reset_bands">Réinitialiser les fréquences et Q</string>
+    <string name="eq_reset_first_read">Ces écouteurs définissent leurs propres bandes. La réinitialisation remet les fréquences et les Q qu’ils avaient à la première lecture par PairFree.</string>
 </resources>

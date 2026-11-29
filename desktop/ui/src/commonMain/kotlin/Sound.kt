@@ -112,7 +112,10 @@ internal class SoundScreen(
                 listOf(0.3f, 0.25f, 1.45f),
             ),
         )
-        if (aboutQ) rows += note(s.text("eq_q_about"))
+        if (aboutQ) {
+            rows += note(s.text("eq_q_about"))
+            if (eq.target.deviceBands != null) rows += note(s.text("eq_reset_first_read"))
+        }
         rows += Row(
             listOf(
                 StepButton("−", "q_minus", band.q > tuning.minQ) { actions.setBand(selected, band.hz, band.q - tuning.qStep) },

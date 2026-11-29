@@ -93,12 +93,13 @@ class JblBandEq(private val session: JblSession) : BandEq {
     override val eqBaseBands: List<EqBand> = JblEq.BANDS_HZ.map { EqBand(it, 1.0, 0.0) }
 
     /**
-     * The writes that carry each band's frequency and Q freely: A2 (whose plain form holds the Q in whole numbers), protocol 4 and Realtek's segments. Not
-     * the older 41 transfers, where the curve goes as a graphic equalizer, nor Airoha's, which keeps it in the earbuds' stored settings.
+     * The writes that carry each band's frequency and Q freely: A2 (whose plain form holds the Q in whole numbers), protocol 4, Realtek's segments and
+     * Airoha's PEQ, which keeps the curve in the earbuds' stored settings as JBL's app does (the owner allowed the user's values there, 2026-11-29). Not
+     * the older 41 transfers, where the curve goes as a graphic equalizer.
      */
     override val eqTuning: EqTuning? = when (spec.path) {
         JblEqSpec.Path.A2 -> EqTuning(minQ = 1.0, qStep = 1.0)
-        JblEqSpec.Path.A2_Q10, JblEqSpec.Path.P4, JblEqSpec.Path.SEGMENT -> EqTuning()
+        JblEqSpec.Path.A2_Q10, JblEqSpec.Path.P4, JblEqSpec.Path.SEGMENT, JblEqSpec.Path.AIROHA -> EqTuning()
         else -> null
     }
 

@@ -80,7 +80,7 @@ class JabraGaiaDriver(host: DriverHost, private val device: Paired) : TalkDriver
         val session = talk?.takeIf { it.eqKnown } ?: return null
         val band = JabraBandEq(session)
         val target = BandEqTarget(band)
-        return EqSource(session to band.eqBandsHz, target.layout, target) { current -> band.report()?.let { target.reportedAs(it, current) } }
+        return EqSource(session to band.eqBandsHz.size, target.layout, target) { current -> band.report()?.let { target.reportedAs(it, current) } }
     }
 
     override fun report(info: ReportInfo): String? {
@@ -118,7 +118,7 @@ class JabraDriver(host: DriverHost, private val device: Paired) : TalkDriver<Jab
         val session = talk?.takeIf { it.eqKnown } ?: return null
         val band = JabraBandEq(session)
         val target = BandEqTarget(band)
-        return EqSource(session to band.eqBandsHz, target.layout, target) { current -> band.report()?.let { target.reportedAs(it, current) } }
+        return EqSource(session to band.eqBandsHz.size, target.layout, target) { current -> band.report()?.let { target.reportedAs(it, current) } }
     }
 
     override fun report(info: ReportInfo): String? {

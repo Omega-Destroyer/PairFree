@@ -1684,6 +1684,10 @@
       "needs": "From the user: the output of `powercfg /requests` (as administrator) with PairFree running, whether quitting PairFree from the tray lets it sleep, and whether it is the idle timer or choosing Sleep that fails.",
       "read": [
         {
+          "path": "x:/Coding/PairFree/PairFree/desktop/windows/src/mingwX64Main/kotlin/WinsockLink.kt",
+          "what": "the earbuds' RFCOMM socket stays open while connected, with a blocking read and the session's battery poll; whether Windows counts that against idle sleep is not documented in what was searched, and powercfg /requests needs the reporter's administrator prompt"
+        },
+        {
           "path": "x:/Coding/PairFree/PairFree/desktop/windows/src/mingwX64Main/kotlin/AppWindow.kt",
           "what": "no power request and no power message handling; a 50 ms window timer; closing to the tray only hides the window, so the Bluetooth channel stays open"
         },

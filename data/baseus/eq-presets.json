@@ -5,11 +5,36 @@
   "filter_row": "8-byte little-endian record, hex encoded. u16 centre Hz, u16 biased gain, u16 scaled Q, u8 filter type, u8 zero.",
   "invalid_banks": [
     {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 1,
+      "bank": 0,
+      "reason": "nonnumeric filter",
+      "problem_row": [
+        "3100",
+        "2.7",
+        "1..2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 1,
+      "bank": 0,
+      "reason": "nonnumeric filter",
+      "problem_row": [
+        "3100",
+        "2.7",
+        "1..2",
+        "1"
+      ]
+    }
+  ],
+  "short_rows": [
+    {
       "model": "Baseus Bass BC1 Lite",
       "preset_id": 0,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "3800",
         "0.9",
         "-13",
@@ -20,8 +45,7 @@
       "model": "Baseus Bass BC1 Lite",
       "preset_id": 1,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "3800",
         "0.9",
         "-13",
@@ -32,8 +56,7 @@
       "model": "Baseus Bass BC1 Lite",
       "preset_id": 7,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "3800",
         "0.9",
         "-13",
@@ -44,8 +67,7 @@
       "model": "Baseus Bass BC1 Lite",
       "preset_id": 10,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "3800",
         "0.9",
         "-13",
@@ -56,8 +78,7 @@
       "model": "Baseus Bass BH1 Air",
       "preset_id": 0,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "220",
         "0.7",
         "-19",
@@ -68,8 +89,7 @@
       "model": "Baseus Bass BH1 Air",
       "preset_id": 1,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "220",
         "0.7",
         "-20",
@@ -80,8 +100,7 @@
       "model": "Baseus Bass BH1 Air",
       "preset_id": 3,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "220",
         "0.7",
         "-19",
@@ -92,8 +111,7 @@
       "model": "Baseus Bass BH1 Air",
       "preset_id": 6,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "220",
         "0.7",
         "-13",
@@ -104,8 +122,7 @@
       "model": "Baseus Bass BH1 Air",
       "preset_id": 7,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "250",
         "0.7",
         "-15",
@@ -116,8 +133,7 @@
       "model": "Baseus Bass BH1 Air",
       "preset_id": 9,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "220",
         "0.7",
         "-19",
@@ -128,8 +144,7 @@
       "model": "Baseus Bass BP1 NC",
       "preset_id": 0,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "4200",
         "-2",
         "2.2",
@@ -140,8 +155,7 @@
       "model": "Baseus Bass BP1 NC",
       "preset_id": 1,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "4200",
         "-2",
         "2.2",
@@ -152,8 +166,7 @@
       "model": "Baseus Bass BP1 NC",
       "preset_id": 3,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "1150",
         "-2",
         "1.6",
@@ -162,10 +175,31 @@
     },
     {
       "model": "Baseus Bass BP1 NC",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "96",
+        "-6",
+        "1.2",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
       "preset_id": 7,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "92",
         "-6",
         "1.2",
@@ -174,10 +208,20 @@
     },
     {
       "model": "Baseus Bass BP1 NC",
+      "preset_id": 7,
+      "bank": 0,
+      "row": [
+        "720",
+        "-5",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
       "preset_id": 6,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "980",
         "-3",
         "1",
@@ -186,10 +230,20 @@
     },
     {
       "model": "Baseus Bass BP1 NC",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "62",
+        "-2",
+        "0.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
       "preset_id": 9,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "4200",
         "-2",
         "2.2",
@@ -200,8 +254,7 @@
       "model": "Baseus Bass BP1 NC",
       "preset_id": 10,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "20",
         "-6",
         "0.6",
@@ -210,10 +263,53 @@
     },
     {
       "model": "Baseus Bass BP1 NC",
+      "preset_id": 10,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 10,
+      "bank": 0,
+      "row": [
+        "60",
+        "-5",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
       "preset_id": 14,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 14,
+      "bank": 0,
+      "row": [
+        "96",
+        "-6",
+        "1.2",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 15,
+      "bank": 0,
+      "row": [
         "4200",
         "-2",
         "2.2",
@@ -224,8 +320,18 @@
       "model": "Baseus Bass BP1 NC",
       "preset_id": 15,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
+        "1260",
+        "-3",
+        "1.2",
+        "2"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 8,
+      "bank": 0,
+      "row": [
         "4200",
         "-2",
         "2.2",
@@ -236,11 +342,32 @@
       "model": "Baseus Bass BP1 NC",
       "preset_id": 8,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "4200",
-        "-2",
-        "2.2",
+      "row": [
+        "720",
+        "-3",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 8,
+      "bank": 0,
+      "row": [
+        "2200",
+        "-3",
+        "0.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 8,
+      "bank": 0,
+      "row": [
+        "20",
+        "-6",
+        "0.6",
         "1"
       ]
     },
@@ -248,8 +375,7 @@
       "model": "Baseus Bass BP1 NC",
       "preset_id": 16,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "4200",
         "-2",
         "2.2",
@@ -260,8 +386,7 @@
       "model": "Baseus Bass BP1 NC",
       "preset_id": 17,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "4200",
         "-2",
         "2.2",
@@ -270,10 +395,31 @@
     },
     {
       "model": "Baseus Bass BP1 NC",
+      "preset_id": 17,
+      "bank": 0,
+      "row": [
+        "1360",
+        "-3",
+        "2",
+        "2"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 17,
+      "bank": 0,
+      "row": [
+        "92",
+        "-4",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
       "preset_id": 18,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "130",
         "-5",
         "1",
@@ -282,10 +428,20 @@
     },
     {
       "model": "Baseus Bass BP1 NC",
+      "preset_id": 18,
+      "bank": 0,
+      "row": [
+        "1200",
+        "-3",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
       "preset_id": 19,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "92",
         "-5",
         "1.5",
@@ -296,8 +452,7 @@
       "model": "Baseus Bass BP1 NC",
       "preset_id": 20,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "130",
         "-8",
         "1",
@@ -306,10 +461,31 @@
     },
     {
       "model": "Baseus Bass BP1 NC",
+      "preset_id": 20,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 20,
+      "bank": 0,
+      "row": [
+        "7200",
+        "-5",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
       "preset_id": 21,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "92",
         "-6",
         "1.2",
@@ -318,10 +494,20 @@
     },
     {
       "model": "Baseus Bass BP1 NC",
+      "preset_id": 21,
+      "bank": 0,
+      "row": [
+        "1800",
+        "-3",
+        "1.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
       "preset_id": 22,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "160",
         "-2",
         "1",
@@ -330,10 +516,20 @@
     },
     {
       "model": "Baseus Bass BP1 NC",
+      "preset_id": 22,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
       "preset_id": 23,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "720",
         "-3",
         "1",
@@ -342,10 +538,20 @@
     },
     {
       "model": "Baseus Bass BP1 NC",
+      "preset_id": 23,
+      "bank": 0,
+      "row": [
+        "2200",
+        "-3",
+        "1.8",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
       "preset_id": 24,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "120",
         "-5",
         "0.8",
@@ -354,10 +560,20 @@
     },
     {
       "model": "Baseus Bass BP1 NC",
+      "preset_id": 24,
+      "bank": 0,
+      "row": [
+        "5800",
+        "-3",
+        "1.8",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
       "preset_id": 25,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "2350",
         "-3",
         "2.5",
@@ -368,8 +584,7 @@
       "model": "Baseus Bass BP1 NC",
       "preset_id": 26,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "92",
         "-4",
         "1.2",
@@ -378,10 +593,20 @@
     },
     {
       "model": "Baseus Bass BP1 NC",
+      "preset_id": 26,
+      "bank": 0,
+      "row": [
+        "1800",
+        "-3",
+        "1.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
       "preset_id": 27,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "62",
         "-3",
         "0.8",
@@ -390,10 +615,31 @@
     },
     {
       "model": "Baseus Bass BP1 NC",
+      "preset_id": 27,
+      "bank": 0,
+      "row": [
+        "3800",
+        "-3",
+        "1.5",
+        "2"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 27,
+      "bank": 0,
+      "row": [
+        "125",
+        "-2",
+        "1.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
       "preset_id": 28,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "92",
         "-3",
         "1.2",
@@ -402,10 +648,31 @@
     },
     {
       "model": "Baseus Bass BP1 NC",
+      "preset_id": 28,
+      "bank": 0,
+      "row": [
+        "820",
+        "-3",
+        "1.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 28,
+      "bank": 0,
+      "row": [
+        "1400",
+        "-1",
+        "1.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
       "preset_id": 29,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "92",
         "-5",
         "1.2",
@@ -413,11 +680,21 @@
       ]
     },
     {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 29,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2",
+        "1"
+      ]
+    },
+    {
       "model": "Baseus Bass BS1",
       "preset_id": 0,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "5000",
         "2",
         "-16",
@@ -428,8 +705,7 @@
       "model": "Baseus Bass BS1",
       "preset_id": 1,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "5000",
         "2",
         "-16",
@@ -440,8 +716,7 @@
       "model": "Baseus Bass BS1",
       "preset_id": 2,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "5000",
         "2",
         "-16",
@@ -452,8 +727,7 @@
       "model": "Baseus Bass BS1",
       "preset_id": 3,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "5000",
         "2",
         "-16",
@@ -464,8 +738,7 @@
       "model": "Baseus Bass BS1",
       "preset_id": 4,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "5000",
         "2",
         "-16",
@@ -476,8 +749,7 @@
       "model": "Baseus Bass BS1",
       "preset_id": 5,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "5000",
         "2",
         "-16",
@@ -488,8 +760,7 @@
       "model": "Baseus Bass BS1",
       "preset_id": 6,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "5000",
         "2",
         "-16",
@@ -500,8 +771,7 @@
       "model": "Baseus Bass EP10 NC",
       "preset_id": 0,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "4200",
         "-2",
         "2.2",
@@ -512,8 +782,7 @@
       "model": "Baseus Bass EP10 NC",
       "preset_id": 1,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "4200",
         "-2",
         "2.2",
@@ -524,8 +793,7 @@
       "model": "Baseus Bass EP10 NC",
       "preset_id": 3,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "1150",
         "-2",
         "1.6",
@@ -534,10 +802,31 @@
     },
     {
       "model": "Baseus Bass EP10 NC",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "96",
+        "-6",
+        "1.2",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
       "preset_id": 7,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "92",
         "-6",
         "1.2",
@@ -546,10 +835,20 @@
     },
     {
       "model": "Baseus Bass EP10 NC",
+      "preset_id": 7,
+      "bank": 0,
+      "row": [
+        "720",
+        "-5",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
       "preset_id": 6,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "980",
         "-3",
         "1",
@@ -558,10 +857,20 @@
     },
     {
       "model": "Baseus Bass EP10 NC",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "62",
+        "-2",
+        "0.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
       "preset_id": 9,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "4200",
         "-2",
         "2.2",
@@ -572,8 +881,7 @@
       "model": "Baseus Bass EP10 NC",
       "preset_id": 10,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "20",
         "-6",
         "0.6",
@@ -582,10 +890,53 @@
     },
     {
       "model": "Baseus Bass EP10 NC",
+      "preset_id": 10,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 10,
+      "bank": 0,
+      "row": [
+        "60",
+        "-5",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
       "preset_id": 14,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 14,
+      "bank": 0,
+      "row": [
+        "96",
+        "-6",
+        "1.2",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 15,
+      "bank": 0,
+      "row": [
         "4200",
         "-2",
         "2.2",
@@ -596,8 +947,18 @@
       "model": "Baseus Bass EP10 NC",
       "preset_id": 15,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
+        "1260",
+        "-3",
+        "1.2",
+        "2"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 8,
+      "bank": 0,
+      "row": [
         "4200",
         "-2",
         "2.2",
@@ -608,11 +969,32 @@
       "model": "Baseus Bass EP10 NC",
       "preset_id": 8,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "4200",
-        "-2",
-        "2.2",
+      "row": [
+        "720",
+        "-3",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 8,
+      "bank": 0,
+      "row": [
+        "2200",
+        "-3",
+        "0.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 8,
+      "bank": 0,
+      "row": [
+        "20",
+        "-6",
+        "0.6",
         "1"
       ]
     },
@@ -620,8 +1002,7 @@
       "model": "Baseus Bass EP10 NC",
       "preset_id": 16,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "4200",
         "-2",
         "2.2",
@@ -632,8 +1013,7 @@
       "model": "Baseus Bass EP10 NC",
       "preset_id": 17,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "4200",
         "-2",
         "2.2",
@@ -642,10 +1022,31 @@
     },
     {
       "model": "Baseus Bass EP10 NC",
+      "preset_id": 17,
+      "bank": 0,
+      "row": [
+        "1360",
+        "-3",
+        "2",
+        "2"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 17,
+      "bank": 0,
+      "row": [
+        "92",
+        "-4",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
       "preset_id": 18,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "130",
         "-5",
         "1",
@@ -654,10 +1055,20 @@
     },
     {
       "model": "Baseus Bass EP10 NC",
+      "preset_id": 18,
+      "bank": 0,
+      "row": [
+        "1200",
+        "-3",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
       "preset_id": 19,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "92",
         "-5",
         "1.5",
@@ -668,8 +1079,7 @@
       "model": "Baseus Bass EP10 NC",
       "preset_id": 20,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "130",
         "-8",
         "1",
@@ -678,10 +1088,31 @@
     },
     {
       "model": "Baseus Bass EP10 NC",
+      "preset_id": 20,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 20,
+      "bank": 0,
+      "row": [
+        "7200",
+        "-5",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
       "preset_id": 21,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "92",
         "-6",
         "1.2",
@@ -690,10 +1121,20 @@
     },
     {
       "model": "Baseus Bass EP10 NC",
+      "preset_id": 21,
+      "bank": 0,
+      "row": [
+        "1800",
+        "-3",
+        "1.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
       "preset_id": 22,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "160",
         "-2",
         "1",
@@ -702,10 +1143,20 @@
     },
     {
       "model": "Baseus Bass EP10 NC",
+      "preset_id": 22,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
       "preset_id": 23,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "720",
         "-3",
         "1",
@@ -714,10 +1165,20 @@
     },
     {
       "model": "Baseus Bass EP10 NC",
+      "preset_id": 23,
+      "bank": 0,
+      "row": [
+        "2200",
+        "-3",
+        "1.8",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
       "preset_id": 24,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "120",
         "-5",
         "0.8",
@@ -726,10 +1187,20 @@
     },
     {
       "model": "Baseus Bass EP10 NC",
+      "preset_id": 24,
+      "bank": 0,
+      "row": [
+        "5800",
+        "-3",
+        "1.8",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
       "preset_id": 25,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "2350",
         "-3",
         "2.5",
@@ -740,8 +1211,7 @@
       "model": "Baseus Bass EP10 NC",
       "preset_id": 26,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "92",
         "-4",
         "1.2",
@@ -750,10 +1220,20 @@
     },
     {
       "model": "Baseus Bass EP10 NC",
+      "preset_id": 26,
+      "bank": 0,
+      "row": [
+        "1800",
+        "-3",
+        "1.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
       "preset_id": 27,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "62",
         "-3",
         "0.8",
@@ -762,10 +1242,31 @@
     },
     {
       "model": "Baseus Bass EP10 NC",
+      "preset_id": 27,
+      "bank": 0,
+      "row": [
+        "3800",
+        "-3",
+        "1.5",
+        "2"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 27,
+      "bank": 0,
+      "row": [
+        "125",
+        "-2",
+        "1.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
       "preset_id": 28,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "92",
         "-3",
         "1.2",
@@ -774,10 +1275,31 @@
     },
     {
       "model": "Baseus Bass EP10 NC",
+      "preset_id": 28,
+      "bank": 0,
+      "row": [
+        "820",
+        "-3",
+        "1.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 28,
+      "bank": 0,
+      "row": [
+        "1400",
+        "-1",
+        "1.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
       "preset_id": 29,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "92",
         "-5",
         "1.2",
@@ -785,11 +1307,21 @@
       ]
     },
     {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 29,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2",
+        "1"
+      ]
+    },
+    {
       "model": "Baseus BH1 NC Lite",
       "preset_id": 0,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "30",
         "-2",
         "0.5",
@@ -798,10 +1330,53 @@
     },
     {
       "model": "Baseus BH1 NC Lite",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "245",
+        "-4.2",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "1700",
+        "-3",
+        "1.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "8500",
+        "-2",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "505",
+        "-4",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
       "preset_id": 1,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "8000",
         "-2",
         "1.7",
@@ -810,10 +1385,20 @@
     },
     {
       "model": "Baseus BH1 NC Lite",
+      "preset_id": 1,
+      "bank": 0,
+      "row": [
+        "1700",
+        "-4.6",
+        "1.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
       "preset_id": 3,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "30",
         "-2",
         "0.5",
@@ -822,10 +1407,97 @@
     },
     {
       "model": "Baseus BH1 NC Lite",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "80",
+        "-4.5",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "245",
+        "-4.9",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "1700",
+        "-1",
+        "1.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "505",
+        "-4.8",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
       "preset_id": 6,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
+        "1700",
+        "-4.6",
+        "1.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "8000",
+        "-3",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "505",
+        "-2.8",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "125000",
+        "3",
+        "1.8",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 7,
+      "bank": 0,
+      "row": [
         "1700",
         "-4.6",
         "1.7",
@@ -836,8 +1508,29 @@
       "model": "Baseus BH1 NC Lite",
       "preset_id": 7,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
+        "8000",
+        "-3",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 7,
+      "bank": 0,
+      "row": [
+        "505",
+        "-2.8",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 9,
+      "bank": 0,
+      "row": [
         "1700",
         "-4.6",
         "1.7",
@@ -848,8 +1541,40 @@
       "model": "Baseus BH1 NC Lite",
       "preset_id": 9,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
+        "245",
+        "-2",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 9,
+      "bank": 0,
+      "row": [
+        "505",
+        "-3.5",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 10,
+      "bank": 0,
+      "row": [
+        "100",
+        "-3",
+        "0.7",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 10,
+      "bank": 0,
+      "row": [
         "1700",
         "-4.6",
         "1.7",
@@ -860,20 +1585,29 @@
       "model": "Baseus BH1 NC Lite",
       "preset_id": 10,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "100",
+      "row": [
+        "8000",
         "-3",
-        "0.7",
-        "0"
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 10,
+      "bank": 0,
+      "row": [
+        "505",
+        "-2.8",
+        "0.9",
+        "1"
       ]
     },
     {
       "model": "Baseus EH10 NC Lite",
       "preset_id": 0,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "30",
         "-2",
         "0.5",
@@ -882,10 +1616,53 @@
     },
     {
       "model": "Baseus EH10 NC Lite",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "245",
+        "-4.2",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "1700",
+        "-3",
+        "1.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "8500",
+        "-2",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "505",
+        "-4",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
       "preset_id": 1,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "8000",
         "-2",
         "1.7",
@@ -894,10 +1671,20 @@
     },
     {
       "model": "Baseus EH10 NC Lite",
+      "preset_id": 1,
+      "bank": 0,
+      "row": [
+        "1700",
+        "-4.6",
+        "1.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
       "preset_id": 3,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "30",
         "-2",
         "0.5",
@@ -906,10 +1693,97 @@
     },
     {
       "model": "Baseus EH10 NC Lite",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "80",
+        "-4.5",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "245",
+        "-4.9",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "1700",
+        "-1",
+        "1.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "505",
+        "-4.8",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
       "preset_id": 6,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
+        "1700",
+        "-4.6",
+        "1.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "8000",
+        "-3",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "505",
+        "-2.8",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "125000",
+        "3",
+        "1.8",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 7,
+      "bank": 0,
+      "row": [
         "1700",
         "-4.6",
         "1.7",
@@ -920,8 +1794,29 @@
       "model": "Baseus EH10 NC Lite",
       "preset_id": 7,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
+        "8000",
+        "-3",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 7,
+      "bank": 0,
+      "row": [
+        "505",
+        "-2.8",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 9,
+      "bank": 0,
+      "row": [
         "1700",
         "-4.6",
         "1.7",
@@ -932,8 +1827,40 @@
       "model": "Baseus EH10 NC Lite",
       "preset_id": 9,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
+        "245",
+        "-2",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 9,
+      "bank": 0,
+      "row": [
+        "505",
+        "-3.5",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 10,
+      "bank": 0,
+      "row": [
+        "100",
+        "-3",
+        "0.7",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 10,
+      "bank": 0,
+      "row": [
         "1700",
         "-4.6",
         "1.7",
@@ -944,344 +1871,348 @@
       "model": "Baseus EH10 NC Lite",
       "preset_id": 10,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "100",
+      "row": [
+        "8000",
         "-3",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 10,
+      "bank": 0,
+      "row": [
+        "505",
+        "-2.8",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Storm 3",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Storm 3",
+      "preset_id": 1,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Storm 3",
+      "preset_id": 2,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Storm 3",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Storm 3",
+      "preset_id": 4,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Storm 3",
+      "preset_id": 5,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Storm 3",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Storm 3",
+      "preset_id": 7,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Storm 3",
+      "preset_id": 8,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2",
+      "preset_id": 1,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2",
+      "preset_id": 2,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2",
+      "preset_id": 4,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "0"
+      ]
+    },
+    {
+      "model": "Bowie M2",
+      "preset_id": 5,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2",
+      "preset_id": 7,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2",
+      "preset_id": 8,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2+",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2+",
+      "preset_id": 1,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2+",
+      "preset_id": 2,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2+",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2+",
+      "preset_id": 4,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "0"
+      ]
+    },
+    {
+      "model": "Bowie M2+",
+      "preset_id": 5,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2+",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2+",
+      "preset_id": 7,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2+",
+      "preset_id": 8,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Eli 10i Fit",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "200",
+        "0.6",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Eli 10i Fit",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "3000",
         "0.7",
-        "0"
-      ]
-    },
-    {
-      "model": "Baseus Storm 3",
-      "preset_id": 0,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "1"
-      ]
-    },
-    {
-      "model": "Baseus Storm 3",
-      "preset_id": 1,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "1"
-      ]
-    },
-    {
-      "model": "Baseus Storm 3",
-      "preset_id": 2,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "1"
-      ]
-    },
-    {
-      "model": "Baseus Storm 3",
-      "preset_id": 3,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "1"
-      ]
-    },
-    {
-      "model": "Baseus Storm 3",
-      "preset_id": 4,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "0"
-      ]
-    },
-    {
-      "model": "Baseus Storm 3",
-      "preset_id": 5,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "1"
-      ]
-    },
-    {
-      "model": "Baseus Storm 3",
-      "preset_id": 6,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "1"
-      ]
-    },
-    {
-      "model": "Baseus Storm 3",
-      "preset_id": 7,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "1"
-      ]
-    },
-    {
-      "model": "Baseus Storm 3",
-      "preset_id": 8,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "1"
-      ]
-    },
-    {
-      "model": "Bowie M2",
-      "preset_id": 0,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "1"
-      ]
-    },
-    {
-      "model": "Bowie M2",
-      "preset_id": 1,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "1"
-      ]
-    },
-    {
-      "model": "Bowie M2",
-      "preset_id": 2,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "1"
-      ]
-    },
-    {
-      "model": "Bowie M2",
-      "preset_id": 3,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "1"
-      ]
-    },
-    {
-      "model": "Bowie M2",
-      "preset_id": 4,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "0"
-      ]
-    },
-    {
-      "model": "Bowie M2",
-      "preset_id": 5,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "1"
-      ]
-    },
-    {
-      "model": "Bowie M2",
-      "preset_id": 6,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "1"
-      ]
-    },
-    {
-      "model": "Bowie M2",
-      "preset_id": 7,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "1"
-      ]
-    },
-    {
-      "model": "Bowie M2",
-      "preset_id": 8,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "1"
-      ]
-    },
-    {
-      "model": "Bowie M2+",
-      "preset_id": 0,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "1"
-      ]
-    },
-    {
-      "model": "Bowie M2+",
-      "preset_id": 1,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "1"
-      ]
-    },
-    {
-      "model": "Bowie M2+",
-      "preset_id": 2,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "1"
-      ]
-    },
-    {
-      "model": "Bowie M2+",
-      "preset_id": 3,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "1"
-      ]
-    },
-    {
-      "model": "Bowie M2+",
-      "preset_id": 4,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "0"
-      ]
-    },
-    {
-      "model": "Bowie M2+",
-      "preset_id": 5,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "1"
-      ]
-    },
-    {
-      "model": "Bowie M2+",
-      "preset_id": 6,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "1"
-      ]
-    },
-    {
-      "model": "Bowie M2+",
-      "preset_id": 7,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
-        "1"
-      ]
-    },
-    {
-      "model": "Bowie M2+",
-      "preset_id": 8,
-      "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "5000",
-        "2",
-        "-15",
+        "-13",
         "1"
       ]
     },
     {
       "model": "Eli 10i Fit",
-      "preset_id": 0,
+      "preset_id": 1,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
         "200",
         "0.6",
         "-15",
@@ -1292,8 +2223,18 @@
       "model": "Eli 10i Fit",
       "preset_id": 1,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
+        "3000",
+        "0.7",
+        "-13",
+        "1"
+      ]
+    },
+    {
+      "model": "Eli 10i Fit",
+      "preset_id": 2,
+      "bank": 0,
+      "row": [
         "200",
         "0.6",
         "-15",
@@ -1304,8 +2245,18 @@
       "model": "Eli 10i Fit",
       "preset_id": 2,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
+      "row": [
+        "3000",
+        "0.7",
+        "-13",
+        "1"
+      ]
+    },
+    {
+      "model": "Eli 10i Fit",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
         "200",
         "0.6",
         "-15",
@@ -1316,11 +2267,21 @@
       "model": "Eli 10i Fit",
       "preset_id": 3,
       "bank": 0,
-      "reason": "filter outside wire range",
-      "problem_row": [
-        "200",
-        "0.6",
+      "row": [
+        "1000",
+        "0.7",
         "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Eli 10i Fit",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "3000",
+        "0.7",
+        "-13",
         "1"
       ]
     }
@@ -1609,13 +2570,13 @@
       {"id": 11, "name": "Rock Classic", "banks": [["c800af0012000000", "b80b6e000c000100", "e015500014000100", "e81c500019000100", "1027aa0026000200", "32001e000e000000", "5e0196000a000100"]]}
     ],
     [
-      {"id": 0, "name": "Baseus Classic", "banks": [null]},
-      {"id": 1, "name": "Powerful bass", "banks": [null]},
+      {"id": 0, "name": "Baseus Classic", "banks": [["3a0078000f000400", "4c00780006000400", "a0003c0008000200", "4501390005000100", "ec048a0008000100", "e02e0a0016000100", "d80e09000100", "280aa2000e000100", "0820b6000a000100", "c8196c0012000100", "440288000a000100"]]},
+      {"id": 1, "name": "Powerful bass", "banks": [["3a0078000f000400", "4c00780006000400", "b4001e0008000200", "4501390005000100", "ec048a0008000100", "e02e0a0016000100", "d80e09000100", "280aa2000e000100", "0820b6000a000100", "c8196c0012000100", "440288000a000100"]]},
       {"id": 3, "name": "Hi-Fi Live", "banks": [["3200780010000400", "4c00780005000400", "8e00320008000200", "4501520006000100", "ec048a0008000100", "e02e140016000100", "d80e0a0009000100", "280aa2000c000100", "0820b6000a000100", "c8196c0012000100", "440292000a000100"]]},
       {"id": 6, "name": "Pop", "banks": [["3a0078000f000400", "4c00780006000400", "dc00280008000200", "4001520006000100", "340369000c000100", "e02e0a0016000100", "d80e000009000100", "9808ce000e000100", "0820b6000a000100", "c819840012000100"]]},
-      {"id": 7, "name": "Jazz rock", "banks": [null]},
+      {"id": 7, "name": "Jazz rock", "banks": [["380078000f000400", "4c00780005000400", "b40032000a000200", "4001520006000100", "340369000c000100", "e02e0a0016000100", "d80e09000100", "9808a8000e000100", "0820b6000a000100", "c8196c0012000100"]]},
       {"id": 9, "name": "Clear treble", "banks": [["320078000c000400", "4100780005000400", "a0003c0008000200", "4501340006000100", "ec048a0008000100", "e02e140016000100", "d80e0a0009000100", "280ab2000e000100", "0820ca000a000100", "c8196c0012000100", "440288000a000100"]]},
-      {"id": 10, "name": "Acoustic", "banks": [null]}
+      {"id": 10, "name": "Acoustic", "banks": [["320078000f000400", "4100780005000400", "a000280008000200", "4501340005000100", "ec04840008000100", "e02e0a0016000100", "d80e09000100", "60099e000e000100", "0820b6000a000100", "c819580012000100", "440288000a000100"]]}
     ],
     [
       {"id": 0, "name": "Baseus Classic", "banks": [["5000780005000100", "c800460009000100", "d007640007000100", "7017640006000100"]]},
@@ -1636,12 +2597,12 @@
       {"id": 10, "name": "Acoustic", "banks": [["7800780007000000", "4c0478000a000100", "d80e78001e000100", "701778001e000100"]]}
     ],
     [
-      {"id": 0, "name": "Baseus Classic", "banks": [null]},
-      {"id": 1, "name": "Powerful bass", "banks": [null]},
-      {"id": 3, "name": "Hi-Fi Live", "banks": [null]},
-      {"id": 6, "name": "Pop", "banks": [null]},
-      {"id": 7, "name": "Jazz rock", "banks": [null]},
-      {"id": 9, "name": "Clear treble", "banks": [null]},
+      {"id": 0, "name": "Baseus Classic", "banks": [["1900140005000100", "5a0046000f000100", "8c00820014000100", "dc0007000100", "c201910019000100", "e80328000c000100", "600996000c000100", "8813640012000100", "c832aa0005000100"]]},
+      {"id": 1, "name": "Powerful bass", "banks": [["1900140005000100", "5a0046000f000100", "8c00820014000100", "dc0007000100", "c201910019000100", "e80328000c000100", "600996000c000100", "8813640012000100", "c832aa0005000100", "7800aa000a000000"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["1900140005000100", "5a0028000f000100", "8c00820014000100", "dc0007000100", "c201910019000100", "e80328000c000100", "600996000c000100", "8813640012000100", "c832aa0005000100", "7c15640007000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["1900140005000100", "5a0046000f000100", "8c00820014000100", "dc0007000100", "c201910019000100", "e80328000c000100", "600996000c000100", "8813640012000100", "c832aa0005000100", "b80b460004000100"]]},
+      {"id": 7, "name": "Jazz rock", "banks": [["1900140005000100", "5a0046000f000100", "8c00820014000100", "fa0007000100", "c201910019000100", "e80328000c000100", "600996000c000100", "8813640012000100", "c832a00005000100", "70178c000a000100"]]},
+      {"id": 9, "name": "Clear treble", "banks": [["1900140005000100", "5a0046000f000100", "8c0046000a000000", "dc0007000100", "c201910019000100", "e80328000c000100", "600996000c000100", "8813640012000100", "c832a00005000100", "7017a0000a000200"]]},
       {"id": 10, "name": "Acoustic", "banks": [["1900780005000100", "5a0078000f000100", "8c00780014000100", "dc00780007000100", "c201780019000100", "e80378000c000100", "600978000c000100", "8813780012000100", "c832780005000100"]]}
     ],
     [
@@ -1663,30 +2624,30 @@
       {"id": 10, "name": "Acoustic", "banks": [["c800780007000100", "ac0d78000a000100", "7017780014000100", "1405780007000100", "2823780007000200", "7800780007000000"]]}
     ],
     [
-      {"id": 0, "name": "Baseus Classic", "banks": [null]},
-      {"id": 1, "name": "Powerful bass", "banks": [null]},
-      {"id": 3, "name": "Hi-Fi Live", "banks": [null]},
-      {"id": 7, "name": "Jazz rock", "banks": [null]},
-      {"id": 6, "name": "Pop", "banks": [null]},
-      {"id": 9, "name": "Clear treble", "banks": [null]},
-      {"id": 10, "name": "Acoustic", "banks": [null]},
-      {"id": 14, "name": "Reduced Bass", "banks": [null]},
-      {"id": 15, "name": "Reduced Treble", "banks": [null]},
-      {"id": 8, "name": "Classical School", "banks": [null]},
-      {"id": 16, "name": "Podcast", "banks": [null]},
-      {"id": 17, "name": "Latin Groove", "banks": [null]},
-      {"id": 18, "name": "Hip-Hop", "banks": [null]},
-      {"id": 19, "name": "Energetic EDM", "banks": [null]},
-      {"id": 20, "name": "Flat", "banks": [null]},
-      {"id": 21, "name": "Blues", "banks": [null]},
-      {"id": 22, "name": "Psychedelic Electronic", "banks": [null]},
-      {"id": 23, "name": "Full Immersion", "banks": [null]},
-      {"id": 24, "name": "Traditional Chinese", "banks": [null]},
-      {"id": 25, "name": "Church Reverb", "banks": [null]},
-      {"id": 26, "name": "Folk", "banks": [null]},
-      {"id": 27, "name": "Classic Vinyl", "banks": [null]},
-      {"id": 28, "name": "Bright Piano", "banks": [null]},
-      {"id": 29, "name": "Vintage Gramophone", "banks": [null]}
+      {"id": 0, "name": "Baseus Classic", "banks": [["2400940023000100", "68108e000100"]]},
+      {"id": 1, "name": "Powerful bass", "banks": [["2400940023000100", "68108e000100", "6000840028000000"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["7e0488000100", "68108e000100", "340384001e000200", "cc017f0005000100", "600084000000"]]},
+      {"id": 7, "name": "Jazz rock", "banks": [["2400940023000100", "70178e0014000100", "5c0084000000", "d00282000100", "b405840014000100", "7d0080001e000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["2400800000000400", "d40382000100", "b0048c001e000200", "7c01800014000100", "b4007e0032000100", "3e007e000100"]]},
+      {"id": 9, "name": "Clear treble", "banks": [["2400940023000100", "68108e000100", "b004800023000200"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["14007e000100", "68108e000100", "3c0082000100", "a8027e0014000100"]]},
+      {"id": 14, "name": "Reduced Bass", "banks": [["2400940023000100", "68108e000100", "600084000000"]]},
+      {"id": 15, "name": "Reduced Treble", "banks": [["2400820000000400", "68108e000100", "ec0484000200", "460580001e000100"]]},
+      {"id": 8, "name": "Classical School", "banks": [["78007e001e000100", "68108e000100", "d00282000100", "98087f000100", "14007e000100"]]},
+      {"id": 16, "name": "Podcast", "banks": [["32007e0000000400", "68108e000100", "a0007e000a000100", "980886001e000100"]]},
+      {"id": 17, "name": "Latin Groove", "banks": [["a401800014000100", "68108e000100", "50058c000200", "70178c001e000100", "5c0082000000", "f00a8c0014000100"]]},
+      {"id": 18, "name": "Hip-Hop", "banks": [["820082000000", "b00482000200", "3403800014000100", "401f82001e000200", "3200960023000100"]]},
+      {"id": 19, "name": "Energetic EDM", "banks": [["5c0087000000", "440782000a000100", "ec04840014000200", "a0007f0014000100", "4c00960023000100"]]},
+      {"id": 20, "name": "Flat", "banks": [["820082000000", "68108e000100", "ec04820014000200", "201c8c000100", "3200940023000100"]]},
+      {"id": 21, "name": "Blues", "banks": [["3200940023000100", "68108e000a000100", "5c0084000000", "080788000100", "70178c001e000100", "0802800014000100", "a000820014000100"]]},
+      {"id": 22, "name": "Psychedelic Electronic", "banks": [["a00082000000", "68108e000100", "f40180001e000100", "2823880014000200", "98088c0014000100"]]},
+      {"id": 23, "name": "Full Immersion", "banks": [["7d00800014000100", "20007e0014000100", "d00282000100", "98088a000100", "aa058c000a000100", "401f8c001e000200"]]},
+      {"id": 24, "name": "Traditional Chinese", "banks": [["780080000000", "68108e0014000100", "400682001e000100", "a8168a000100", "401f870014000200"]]},
+      {"id": 25, "name": "Church Reverb", "banks": [["2400800000000400", "401f8e0028000200", "a00080001e000100", "a80282000a000100", "2e0991000200"]]},
+      {"id": 26, "name": "Folk", "banks": [["3200940023000100", "68108e0014000100", "5c0084000000", "080788000100", "70178c001e000100", "080280001e000100"]]},
+      {"id": 27, "name": "Classic Vinyl", "banks": [["3e0080000400", "340388000a000100", "d007800014000100", "d80e87000200", "7d0084000100"]]},
+      {"id": 28, "name": "Bright Piano", "banks": [["2400940023000100", "68108e0014000100", "5c0084000000", "340388000100", "780588000100", "9808820014000100"]]},
+      {"id": 29, "name": "Vintage Gramophone", "banks": [["5200940023000100", "e8038c001e000200", "5c0084000000", "400182000a000100", "68108c000100"]]}
     ],
     [
       {"id": 0, "name": "Baseus Classic", "banks": [["be003e0006000100", "ec131e0028000100", "f00a640014000100", "282346003c000100", "82005a0005000000", "2823aa0007000200", "4c1d8c0028000100"]]},
@@ -1698,13 +2659,13 @@
       {"id": 10, "name": "Acoustic", "banks": [["be003e0006000100", "ec13320028000100", "f00a8c000a000100", "282346003c000100", "82003c0005000000", "2823aa0007000200", "4c1da00028000100"]]}
     ],
     [
-      {"id": 0, "name": "Baseus Classic", "banks": [null]},
-      {"id": 1, "name": "Hi-Fi Live", "banks": [null]},
-      {"id": 2, "name": "Jazz rock", "banks": [null]},
-      {"id": 3, "name": "Pop", "banks": [null]},
-      {"id": 4, "name": "Acoustic", "banks": [null]},
-      {"id": 5, "name": "Clear treble", "banks": [null]},
-      {"id": 6, "name": "Powerful bass", "banks": [null]}
+      {"id": 0, "name": "Baseus Classic", "banks": [["c800aa0007000000", "4d03440008000100", "881314000100", "d007aa0014000100", "f4015d000d000100", "1c0c460028000100", "401faa0007000200", "c8006e0014000100"]]},
+      {"id": 1, "name": "Hi-Fi Live", "banks": [["c800aa0007000000", "4d03440008000100", "881314000100", "d007aa0014000100", "f4015d000d000100", "1c0c460028000100", "401faa0007000200", "c8006e0014000100", "6400460007000100", "7c155a0007000100"]]},
+      {"id": 2, "name": "Jazz rock", "banks": [["c800aa0007000000", "4d03440008000100", "881314000100", "d007aa0014000100", "f4015d000d000100", "1c0c460028000100", "401faa0007000200", "c8006e0014000100", "2c01a0000a000100", "b80bb40004000100"]]},
+      {"id": 3, "name": "Pop", "banks": [["c800aa0007000000", "4d03440008000100", "881314000100", "d007aa0014000100", "f4015d000d000100", "1c0c460028000100", "401faa0007000200", "c8006e0014000100", "9600aa0007000100", "b80baa0007000100"]]},
+      {"id": 4, "name": "Acoustic", "banks": [["c800aa0007000000", "4d03440008000100", "881314000100", "d007aa0014000100", "f4015d000d000100", "1c0c460028000100", "401faa0007000200", "c8006e0014000100", "64005a0007000000", "b80bb40007000100"]]},
+      {"id": 5, "name": "Clear treble", "banks": [["c800aa0007000000", "4d03440008000100", "881314000100", "d007aa0014000100", "f4015d000d000100", "1c0c460028000100", "401f780007000200", "c8006e0014000100", "b80bb40007000200"]]},
+      {"id": 6, "name": "Powerful bass", "banks": [["c800aa0007000000", "4d03440008000100", "881314000100", "d007aa0014000100", "f4015d000d000100", "1c0c460028000100", "401faa0007000200", "c8006e0014000100", "9001960008000100", "a00f96000a000100"]]}
     ],
     [
       {"id": 0, "name": "Baseus Classic", "banks": [["fa00b40005000000", "e803960005000100", "7017500014000100", "401fb40007000200"]]},
@@ -1725,13 +2686,13 @@
       {"id": 10, "name": "Acoustic", "banks": [["a500dc0007000000", "f4015a0004000100", "b80bfa000c000100", "e8035a000c000100", "881328000a000100", "9808a0000f000100", "f82adc000a000200", "581b50001e000100", "8c00820023000100", "64005a0007000000", "ac0db40007000100"]]}
     ],
     [
-      {"id": 0, "name": "Baseus Classic", "banks": [null]},
+      {"id": 0, "name": "Baseus Classic", "banks": [["1e007d000100", "5500800000000100", "be008c0007000000", "f50081000100", "a40689000100", "b80b870027000100", "6419820027000100", "34218c000100", "f90181000100", "d43082001e000100"]]},
       {"id": 1, "name": "Powerful bass", "banks": [null]},
-      {"id": 3, "name": "Hi-Fi Live", "banks": [null]},
-      {"id": 6, "name": "Pop", "banks": [null]},
-      {"id": 7, "name": "Jazz rock", "banks": [null]},
-      {"id": 9, "name": "Clear treble", "banks": [null]},
-      {"id": 10, "name": "Acoustic", "banks": [null]}
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["1e007d000100", "500081000100", "be008c0007000000", "f50081000100", "a40689000100", "b80b82002d000100", "641983002d000100", "2823820014000200", "f90181000100", "a4387d0028000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["1e007d0019000100", "50007e002d000100", "be008c0007000000", "f500810000000100", "a40689000100", "b80b80001e000100", "6419830023000100", "401f82000100", "f90181000100", "8a001e000100"]]},
+      {"id": 7, "name": "Jazz rock", "banks": [["1e007d0023000100", "50007e002d000100", "be008c0007000000", "f500810000000100", "a40689000100", "b80b7d0046000100", "641983002d000100", "401f82000100", "f90181000100", "d4308a001e000100"]]},
+      {"id": 9, "name": "Clear treble", "banks": [["1e007d000a000100", "50007f0014000100", "be008c0014000000", "2823870011000200", "a40689000100", "1c0c7e0046000100", "641982002d000100", "f50082000100", "f90181000100", "d43082001e000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["1e007d0022000100", "50007e002d000100", "be008c0007000000", "64007f000000", "a40689000100", "1c0c7e0050000100", "641982002d000100", "401f82000100", "f90181000100", "d4308a001e000100"]]}
     ],
     [
       {"id": 0, "name": "Baseus Classic", "banks": [["fa00b40005000400", "e803960005000200", "7017500014000200", "401fb40007000300"]]},
@@ -1881,15 +2842,15 @@
       {"id": 11, "name": "Rock Classic", "banks": [["1400500005000100", "b4000a0003000100", "c409d20009000100", "88133c0014000100", "dc056e000a000100", "1027be0007000200", "b400aa0007000100"], ["8c00dc0007000100", "7c01000007000100", "2c01aa001e000100", "b004500011000100", "c409d20009000100", "88133c0014000100", "1027be0007000200", "1400640014000100", "b400aa0007000100"]]}
     ],
     [
-      {"id": 0, "name": "Baseus Classic", "banks": [null]},
-      {"id": 1, "name": "Deep Bass", "banks": [null]},
-      {"id": 2, "name": "Cinematic Effect", "banks": [null]},
-      {"id": 3, "name": "Hi-Fi Live", "banks": [null]},
-      {"id": 4, "name": "Clear Vocals", "banks": [null]},
-      {"id": 5, "name": "DJ Effect", "banks": [null]},
-      {"id": 6, "name": "Pop", "banks": [null]},
-      {"id": 7, "name": "Jazz", "banks": [null]},
-      {"id": 8, "name": "Classical", "banks": [null]},
+      {"id": 0, "name": "Baseus Classic", "banks": [["aa00320005000100", "2c018c0014000100", "20038c0005000100", "d007820014000100", "881314000100", "7017aa001e000100", "1027b40007000500"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["aa00320005000100", "2c018c0014000100", "20038c0005000100", "d007820014000100", "881314000100", "7017aa001e000100", "1027b40007000500", "b400a00007000400"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["aa00500005000100", "2c018c0014000100", "20038c0005000100", "d007820014000100", "881314000100", "7017aa001e000100", "1027b40007000500", "b400960007000400"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["aa00320005000100", "2c018c0014000100", "20038c0005000100", "d007820014000100", "881314000100", "7017aa001e000100", "1027b40007000500", "b400640007000400"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["aa00320005000000", "2c018c0014000000", "20038c0005000000", "c409960014000000", "881314000000", "7017aa001e000000", "1027b40007000000", "b4006e0007000000"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["aa00500005000100", "2c018c0014000100", "20038c0005000100", "c409960014000100", "881314000100", "7017aa001e000100", "1027b40007000500", "b4006e0007000400"]]},
+      {"id": 6, "name": "Pop", "banks": [["aa00500005000100", "2c018c0014000100", "20038c0005000100", "d007820014000100", "881314000100", "7017aa001e000100", "1027b40007000500", "b4006e0007000400"]]},
+      {"id": 7, "name": "Jazz", "banks": [["aa00500005000100", "2c018c0014000100", "20038c0005000100", "d007820014000100", "881314000100", "7017aa001e000100", "1027b40007000500", "b400820007000400"]]},
+      {"id": 8, "name": "Classical", "banks": [["aa00320005000100", "2c018c0014000100", "20038c0005000100", "b80b6e0014000100", "881314000100", "7017aa001e000100", "1027b40007000500", "b4005a0007000400"]]},
       {"id": 9, "name": "Treble Boost", "banks": [["aa00320005000100", "2c018c0014000100", "20038c0005000100", "d007820014000100", "88130a0014000100", "7017aa001e000100", "1027b40007000500"]]},
       {"id": 10, "name": "Acoustic", "banks": [["aa00780005000100", "2c01780014000100", "2003780005000100", "d007780014000100", "8813780014000100", "701778001e000100", "1027780007000500"]]},
       {"id": 11, "name": "Rock Classic", "banks": [["aa00500005000100", "2c018c0014000100", "20038c0005000100", "d007820014000100", "88130a0014000100", "7017aa001e000100", "1027b40007000500", "b400a00007000400"]]}
@@ -2105,10 +3066,10 @@
       {"id": 11, "name": "Rock Classic", "banks": [["b400460004000100", "8a028c0007000100", "d0078c0014000100", "7017460028000100", "b80b64000a000100", "a00f8c0014000100", "1027aa0007000200", "b400aa0007000100"]]}
     ],
     [
-      {"id": 0, "name": "Baseus Classic", "banks": [null]},
-      {"id": 1, "name": "Hi-Fi Live", "banks": [null]},
-      {"id": 2, "name": "Rock Classic", "banks": [null]},
-      {"id": 3, "name": "Jazz", "banks": [null]}
+      {"id": 0, "name": "Baseus Classic", "banks": [["c80006000100", "e803320007000100", "b80b07000100", "f401500007000100", "3421960007000100", "2d00780007000400", "941100000a000100"]]},
+      {"id": 1, "name": "Hi-Fi Live", "banks": [["c80006000100", "e803320007000100", "b80b07000100", "580214000c000100", "3421960007000100", "2d00780007000400", "941100000a000100", "641900000a000100"]]},
+      {"id": 2, "name": "Rock Classic", "banks": [["c80006000100", "e803320007000100", "b80b07000100", "f401500007000100", "3421960007000100", "2d00780007000400", "941100000a000100", "2c0114000a000100"]]},
+      {"id": 3, "name": "Jazz", "banks": [["c80006000100", "e80307000100", "b80b07000100", "f401500007000100", "64193c0007000100", "2d00780007000400", "941100000a000100"]]}
     ],
     [
       {"id": 0, "name": "Baseus Classic", "banks": [["f40146000a000100", "dc05a00007000100", "a00f280014000100", "c80046000a000100", "d00700000a000100", "641914000f000100", "2d00790007000200", "9808500007000100", "2c015a000a000100", "840364000a000100", "3421aa0014000100", "7c15500014000100"]]},

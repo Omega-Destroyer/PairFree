@@ -86,8 +86,9 @@
       "models": [
         "HUAWEI Eyewear (2022)"
       ],
-      "status": "open",
-      "what": "Solvable without a name: Audio Connect reads the model-name string from the device info (01 07, tag 10), takes its last six characters as the modelId and looks the product up (the 2022 Eyewear is 000139). PairFree asks 01 07 for the version alone. To build: ask tag 10 and switch the product of a session whose name two products share.",
+      "status": "blocked",
+      "rule": "decision the owner has reserved",
+      "what": "Owner, 2026-11-29: the eyewear is not needed; not to be built. Solvable without a name: Audio Connect reads the model-name string from the device info (01 07, tag 10), takes its last six characters as the modelId and looks the product up (the 2022 Eyewear is 000139). PairFree asks 01 07 for the version alone. To build: ask tag 10 and switch the product of a session whose name two products share.",
       "reported": "Audio Connect read, 2026-11-28",
       "read": [
         {

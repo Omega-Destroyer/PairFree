@@ -1054,4 +1054,4 @@ earbud_color         0326  raw=00 00
 hearing_protection   034E  no reply
 volume_balance       0375  no reply
 phone_codec          0377  no reply
-gaia_features        0001  00 01 05 06 07 08 09 0c 0d
+The GAIA feature list was the same as recorded above (00 01 05 06 07 08 09 0c 0d).

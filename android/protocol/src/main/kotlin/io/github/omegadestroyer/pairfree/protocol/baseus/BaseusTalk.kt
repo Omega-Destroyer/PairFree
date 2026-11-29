@@ -338,6 +338,11 @@ public class BaseusTalk(
             if (choices.size > 1 || !custom) noise.add(Setting.Choice("baseus_anc_scene", selected, choices))
             if (custom) noise.add(Setting.Level("anc_level", requireNotNull(current), strengths.first, strengths.last))
         }
+        // The app's two kinds of transparency (`cl_clean_selector`), shown while the headphones report one of them.
+        val kind = transparencyType
+        if (product.modernEarbudPanel && anc == 2 && kind != null && kind in 1..TRANSPARENCY.size) {
+            noise.add(Setting.Choice("baseus_transparency_mode", TRANSPARENCY[kind - 1], TRANSPARENCY))
+        }
         if (noise.isNotEmpty()) add(SettingGroup("noise", SettingTab.HOME, noise))
         val sound = switches.filter { it.tab == SettingTab.SOUND }.mapNotNull(::toggle).toMutableList<Setting>()
         spatial?.let { sound.add(Setting.Choice("baseus_spatial_mode", SPATIAL[it], SPATIAL.keys.filter { it != 3 || it == spatial }.map(SPATIAL::getValue))) }
@@ -480,6 +485,7 @@ public class BaseusTalk(
         val setting = groups.flatMap { it.settings }.filterIsInstance<Setting.Choice>().firstOrNull { it.key == key } ?: return null
         if (value !in setting.options) return null
         return when (key) {
+            "baseus_transparency_mode" -> listOf(ba(0x34, 2, TRANSPARENCY.indexOf(value) + 1), ba(0x33))
             "baseus_anc_scene" -> {
                 val profile = ancProfile ?: return null
                 val selected = if (value == "custom") profile.defaultStrength else profile.scenes[value] ?: return null
@@ -544,6 +550,8 @@ public class BaseusTalk(
         val ALTERNATE_HZ = listOf(65, 125, 250, 500, 1000, 2000, 5000, 12000)
         val ALTERNATE_Q = listOf(12, 12, 12, 14, 14, 12, 8, 8)
         val NOISE = listOf("off", "anc", "transparency")
+        /** Byte 1 and byte 2 of the transparency write: "Full Transparency" and "Voice Mode" in the app. */
+        val TRANSPARENCY = listOf("full", "voice")
         val SPATIAL = mapOf(0 to "normal", 1 to "music", 2 to "cinema", 3 to "gaming")
         val DYNAMIC_MODES = listOf("off", "bass", "dynamic")
         val LIMITS = listOf(0, 75, 80, 85, 90, 95, 100)

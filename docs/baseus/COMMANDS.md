@@ -251,6 +251,7 @@ five GATT names still requiring service discovery.
 | Left and right adaptation | `3F` | `4A flag` | `EarPhoneSettingV2Activity`; the models in `DeviceManager.M0`. `01` is on. |
 | Ear tip use | `6A` | `6B 01` resets | Four bytes of seconds (`EarCapCleaningActivity`); the reset asks first. Models: Bowie M2s Pro (layout id 5) and Bowie MP1. |
 
+| Transparency kind | `33` third byte | `34 02 01` full, `34 02 02` voice | Shown while the headphones report 1 or 2 (`cl_clean_selector`). |
 | Quick call | `44`, `46` | `45 flag`, `47 digits` | One byte per digit, 0 to 9. The number stays out of the device report. Models with the settings page. |
 | Hearing break reminder | `A1` | `A2 flag` | `HearingHealthActivity`; models with hearing protection. |
 | Quiet hours for it | `A3` | `A4 flag h m h m` | Start then end; `FF FF FF FF` when switching off. |

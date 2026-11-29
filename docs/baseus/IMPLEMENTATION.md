@@ -112,14 +112,8 @@ boundaries and the configuration matched from the vendor source.
   hearing test produces a device profile. The local switch is implemented.
   The proprietary profile workflow and its authenticated services remain outside
   PairFree's offline app.
-- The app parses a transparency value in extended noise replies. The sources
-  examined give a packet field and a setter, with no complete list of selectable
-  values by model. PairFree uses the value already reported by the firmware.
-- Public EQ entries with negative biased gain or negative Q can produce a
-  shortened row in the vendor's generic encoder. They need an actual settings
-  capture before PairFree can expose their filter-bank writes. The preset table
-  records the affected banks. Bowie MH1's captured firmware has seven confirmed
-  presets.
+- 110 public EQ entries have a gain below -12 dB or a negative Q. Baseus' encoder drops that field from the row (its hex form is eight
+  characters, which no branch writes), so the app sends a 6-byte row. PairFree withholds those presets; see the registry.
 - Physical testing of the added controls and the discovery-dependent GATT
   layouts remains open. The [command reference](COMMANDS.md) records the
   APK and public catalogue evidence.

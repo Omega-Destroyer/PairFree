@@ -65,6 +65,10 @@
         {
           "path": "E:/Builds/research/huawei-app-2026-11-28/jadx/sources/com/huawei/audiodevicekit/datarouter/base/collector/mbb/Mbb.java",
           "what": "names the commands, no layouts"
+        },
+        {
+          "path": "X:/Coding/PairFree/PairFree Reference APKs/Huawei/com.huaweioverseas.smarthome_11.0.2.305-2001102305_minAPI21(arm64-v8a,armeabi)(nodpi)_apkmirror.com.apk",
+          "what": "searched 2026-11-29 with its bundled Smart Audio plugin: no hearing aid, hearing test or neck health code"
         }
       ],
       "evidence": [
@@ -82,14 +86,17 @@
       "models": [
         "HUAWEI Eyewear (2022)"
       ],
-      "status": "needs-report",
-      "what": "The 2022 HUAWEI Eyewear (ZCA0) has the same product name as the first one AI Life describes; PairFree's entry for it is not matched by name.",
+      "status": "open",
+      "what": "Solvable without a name: Audio Connect reads the model-name string from the device info (01 07, tag 10), takes its last six characters as the modelId and looks the product up (the 2022 Eyewear is 000139). PairFree asks 01 07 for the version alone. To build: ask tag 10 and switch the product of a session whose name two products share.",
       "reported": "Audio Connect read, 2026-11-28",
-      "needs": "The Bluetooth name of a 2022 HUAWEI Eyewear, or its device report.",
       "read": [
         {
           "path": "E:/Builds/research/huawei-app-2026-11-28/unz/assets/device_information.json",
           "what": "product names and ids; no Bluetooth name for ZCA0"
+        },
+        {
+          "path": "E:/Builds/research/huawei-app-2026-11-28/jadx/sources/com/huawei/audiodevicekit/datarouter/definition/device/converter/MbbToDeviceInfo.java",
+          "what": "tag 10 is parsed by parseModelName: modelId is its last six characters, productId follows from the table"
         }
       ],
       "evidence": [
@@ -141,6 +148,10 @@
         {
           "path": "E:/Builds/research/vendor-audit-2026-11-06/huawei/plugin-jadx/sources/com/huawei/roc",
           "what": "sound quality sets the phone's own Bluetooth codec preference (setCodecConfigPreference)"
+        },
+        {
+          "path": "E:/Builds/research/huawei-app-2026-11-28/unz/assets/00003C.json",
+          "what": "rechecked 2026-11-29: Audio Connect's file for the FreeBuds Pro has only Nearby, ControlCenter and LowBatteryWarn, no settings panel"
         }
       ],
       "evidence": [
@@ -176,6 +187,10 @@
         {
           "path": "E:/Builds/research/vendor-audit-2026-11-06/huawei/plugin-jadx/sources/com/huawei/accessory/ui/mine/basenoisecontrol/BaseNoiseControlActivity.java",
           "what": "the archived noise screen, reached from no product panel"
+        },
+        {
+          "path": "E:/Builds/research/huawei-app-2026-11-28/unz/assets/00003C.json",
+          "what": "rechecked 2026-11-29: Audio Connect's file for the FreeBuds Pro has only Nearby, ControlCenter and LowBatteryWarn, no settings panel"
         }
       ],
       "evidence": [
@@ -355,6 +370,14 @@
         {
           "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/onemore/OneMoreSession.kt",
           "what": "start() asks GET_CONNECTION_MODE for every model that has connection modes, and the answer sets the row; the session is made anew with each channel"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/1more-life-5.0.3/out/sources/com/onemore/life/c/a/c.java",
+          "what": "Life takes the mode from the reply's first byte, as PairFree does (case 27)"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/1more-life-5.0.3/res/resources/res/layout/bt_mode_setting.xml",
+          "what": "BtModeSetting shows 0 as stable connection, 1 low latency, 2 sound quality: the same names PairFree gives them"
         }
       ],
       "evidence": [
@@ -806,6 +829,10 @@
         {
           "path": "E:/Builds/research/decompiled/qcy/sources/com/jieli/jl_rcsp/util/CommandBuilder.java",
           "what": "buildGetEqValueCmd is the public system information read with mask 16 (attribute 4), as PairFree sends it"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/qcy/sources/com/jieli/jl_bt_rcsp/util/CommandBuilder.java",
+          "what": "rechecked 2026-11-29: function FF, mask 16, as PairFree sends; no newer report with a \"sys read status\" line has arrived"
         }
       ],
       "evidence": [
@@ -833,10 +860,9 @@
       "models": [
         "Soundcore Liberty Buds 2"
       ],
-      "status": "needs-report",
-      "what": "A user's Soundcore Liberty Buds 2 (D1206), which the docs list, are not found among the paired earbuds. PairFree matched the Bluetooth name only exactly; it now also accepts the name with or without Soundcore's or Anker's word and whatever the spacing, which may be the cause (issue #76).",
+      "status": "built",
+      "what": "Resolved: found since 0.18.0; the owner of a pair reports it working and its options showing (issue #76).",
       "reported": "issue #76",
-      "needs": "The Bluetooth name of the earbuds as Android's Bluetooth settings show it and, if the earbuds still do not appear, whether they appear under a different brand (a screenshot of the connect screen).",
       "read": [
         {
           "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore/SoundcoreModels.kt",
@@ -882,10 +908,9 @@
       "models": [
         "Galaxy Buds Pro (SM-R190)"
       ],
-      "status": "needs-report",
-      "what": "The serial channel of a user's Galaxy Buds Pro (SM-R190) opens and the earbuds close it within 0 to 4 s, again and again (connection report, Android 17). PairFree's connection report now says how many bytes each side sent and received before each close (issue #73).",
+      "status": "not-applicable",
+      "what": "Resolved 2026-11-27: the Galaxy Buds Pro's channel was held by Samsung's own Galaxy Buds Pro Manager app, still installed and running (the reporter found it, issue #73). Not PairFree's to change; a link to the phone's app settings is a wishlist item.",
       "reported": "issue #73",
-      "needs": "A new connection report from the next version (its 'closed after N s' lines now say how many bytes PairFree sent and the earbuds sent) and whether the Galaxy Wearable app or another app is installed on that phone; if the earbuds sent nothing, the Galaxy Buds Pro's own plugin APK (com.samsung.accessory.* for the SM-R190) to read what it sends first.",
       "read": [
         {
           "path": "E:/Builds/research/galaxybudsclient/GalaxyBudsClient/Message/SppMessage.cs",
@@ -898,9 +923,9 @@
       ],
       "evidence": [
         {
-          "root": "E:/Builds/research/galaxybudsclient/GalaxyBudsClient/Message",
-          "glob": "SppMessage\\.cs$",
-          "pattern": "SppLegacyMessageHeader",
+          "root": "x:/Coding/PairFree/PairFree/data",
+          "glob": "^wishlist\\.json$",
+          "pattern": "samsung-manager-holds-channel",
           "expect": "some"
         }
       ]
@@ -1041,9 +1066,9 @@
         "JBL Tour Pro 3 (20F2, serial channel, Airoha AB1585)"
       ],
       "status": "needs-report",
-      "what": "On a Tour Pro 3 the screens showed only the Speak to chat switch after some change, even after restarting the app (issue #1). The 255.255.255 firmware shown for a moment is fixed (FF FF FF is ignored).",
+      "what": "On a Tour Pro 3 the screens showed only the Speak to chat switch after some change (issue #1). Fixed since: the FF FF FF firmware placeholder; and (2026-11-29) the chip name, which every chip-dependent row waits for, was asked once per connection, now on every battery read until it answers. Whether that was the cause is not known: Speak to chat is the one row that does not wait for it.",
       "reported": "issue #1 (comments of 2026-11-26, device report from 0.18.0)",
-      "needs": "A device report copied while only Speak to chat shows (PairFree 0.18.1 or later), and which setting was changed just before.",
+      "needs": "If only Speak to chat still shows on PairFree 0.20.0: a device report copied then, and which setting was changed just before.",
       "read": [
         {
           "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/jbl/JblSession.kt",
@@ -1052,6 +1077,10 @@
         {
           "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/jbl/JblExtras.kt",
           "what": "each row shows only once its read answered, so rows missing after a restart mean the earbuds stopped answering those reads"
+        },
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/jbl/JblSession.kt",
+          "what": "raceStart sent the chip name read once and batteryRequests did not repeat it; it does now"
         }
       ],
       "evidence": [

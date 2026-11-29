@@ -336,6 +336,8 @@ public class JblSession(initial: JblModel) {
     /** The battery read, to send again now and then. */
     public fun batteryRequests(): List<JblFrame> = buildList {
         if (model.family == JblModel.Family.AIROHA) {
+            // Noise control and more wait for the chip's name: asked again until it answers (issue #1, rows gone but Speak to chat).
+            if (chip == null) add(RacePacket.nvRead(JblRace.NV_CHIP_NAME, RACE_NV_LENGTH))
             addAll(raceBatteries())
             return@buildList
         }

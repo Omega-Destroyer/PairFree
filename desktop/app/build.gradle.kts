@@ -1,10 +1,12 @@
-// PairFree for Windows: the one EXE (docs/DESKTOP.md). It holds the shared code of every brand, the toolkit and Windows' Bluetooth.
+// PairFree's desktop program: one executable per system, holding the shared code of every brand, the toolkit and that system's Bluetooth.
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
 }
 
-// The program's icon (PairFree.ico, made by tools/gen_app_icon.py) goes into the EXE as a resource, compiled with the windres of the
+val isLinuxHost = System.getProperty("os.name").startsWith("Linux", ignoreCase = true)
+
+// The program's icon (PairFree.ico, made by tools/gen_app_icon.py) goes into the Windows EXE as a resource, compiled with the windres of the
 // toolchain Kotlin/Native downloads, so Explorer and the taskbar show PairFree's icon instead of the default one.
 val iconObject = layout.buildDirectory.file("icon/PairFree_res.o")
 val compileIcon = tasks.register<Exec>("compileIcon") {
@@ -33,10 +35,27 @@ kotlin {
         }
     }
 
+    linuxX64 {
+        binaries {
+            executable {
+                entryPoint = "io.github.omegadestroyer.pairfree.app.main"
+                baseName = "PairFree"
+                // Same host-linker accommodations as :linux: the GTK/BlueZ/GIO shared libs pull in symbols
+                // newer than the Kotlin/Native toolchain's glibc stubs, and platform.posix drags in -lcrypt/-lresolv.
+                linkerOpts("-Wl,--allow-shlib-undefined", "-Wl,--as-needed", "-L/usr/lib64", "-L/usr/lib")
+            }
+        }
+    }
+
     sourceSets {
-        commonMain {
+        val mingwX64Main by getting {
             dependencies {
                 implementation(project(":windows"))
+            }
+        }
+        val linuxX64Main by getting {
+            dependencies {
+                implementation(project(":linux"))
             }
         }
     }

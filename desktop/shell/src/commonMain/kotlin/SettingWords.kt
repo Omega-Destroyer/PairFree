@@ -128,6 +128,8 @@ class SettingWords(private val strings: DesktopStrings) {
     }
 
     fun settingTitle(key: String): String = if (key.startsWith("jb_")) t(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: "unknown") else if (key.startsWith("jbl_av_band_")) t("setting_jbl_av_band", key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
+        "dell_conversation_focus" -> t("noise_control")
+        "dell_case_charging" -> t("setting_dell_case_charging")
         "dell_case_firmware" -> t("setting_dell_case_firmware")
         "dell_busy_light" -> t("setting_dell_busy_light")
         "dell_answer_call" -> t("setting_dell_answer_call")
@@ -143,6 +145,8 @@ class SettingWords(private val strings: DesktopStrings) {
         "dell_auto_off" -> t("setting_dell_auto_off")
         "dell_adaptive_anc" -> t("setting_dell_adaptive_anc")
         "dell_transparency_level" -> t("setting_dell_transparency_level")
+        "dell_eq_save_slot" -> t("setting_dell_eq_save_slot")
+        "dell_eq_save_status" -> t("setting_dell_eq_save_status")
         "dell_eq_custom" -> t("setting_dell_eq_custom")
         "dell_gesture_left_tap" -> t("setting_dell_touch_left_tap")
         "dell_gesture_left_double" -> t("setting_dell_touch_left_double")
@@ -1123,6 +1127,14 @@ class SettingWords(private val strings: DesktopStrings) {
 
     /** The screens' words for a brand row's [option]. */
     fun optionLabel(key: String, option: String): String = when {
+        key == "dell_conversation_focus" -> t("setting_dell_conversation_focus")
+        key == "dell_eq_custom" -> t("setting_dell_eq_preview_note")
+        key == "dell_eq_save_status" -> t(when (option) {
+            "saving" -> "setting_dell_eq_saving"
+            "saved" -> "setting_dell_eq_saved"
+            else -> "setting_dell_eq_save_failed"
+        })
+        key == "dell_case_charging" -> t(if (option == "charging") "setting_dell_charging" else "setting_dell_charge_idle")
         key == "dell_auto_off" -> if (option == "0") t("action_off")
             else option.toIntOrNull()?.let { t("setting_dell_auto_off_time", it) } ?: option
         key.startsWith("dell_gesture_") -> t(when (option) {
@@ -1833,6 +1845,8 @@ class SettingWords(private val strings: DesktopStrings) {
     }
 
     fun actionStart(key: String): String = when (key) {
+        "dell_save_eq" -> "setting_dell_save_eq"
+        "dell_find_sound" -> "setting_dell_find_sound_start"
         "hw_ring_left", "hw_ring_right" -> "setting_find_start"
         "hw_pair_new" -> "setting_hw_pair_new_start"
         "op_eq_new" -> "setting_op_eq_new"
@@ -1873,6 +1887,7 @@ class SettingWords(private val strings: DesktopStrings) {
     }
 
     fun actionStop(key: String): String = when (key) {
+        "dell_find_sound" -> "setting_dell_find_sound_stop"
         "hw_ring_left", "hw_ring_right" -> "setting_find_stop"
         "find", "find_phone" -> "setting_find_stop"
         "nc_optimizer" -> "setting_nc_optimizer_stop"

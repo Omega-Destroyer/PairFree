@@ -20,6 +20,11 @@ private const val WEAR_READ = 0x0021
 private const val WEAR_WRITE = 0x0020
 private const val TIMER_READ = 0x002b
 private const val TIMER_WRITE = 0x002a
+private const val NOTIFICATION = 0x0090
+private const val FIND_SOUND = 0x002e
+private val FIND_START = RacePacket.of(FIND_SOUND, 0, 1)
+private val FIND_STOP = RacePacket.of(FIND_SOUND, 0, 0)
+private const val FIND_KEY = "dell_find_sound"
 private val TIMER_MINUTES = listOf(0, 15, 30, 60, 120, 240, 360, 480)
 private val WEAR_BITS = linkedMapOf(
     "dell_wear_detection" to 0,
@@ -61,6 +66,10 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
     private var customTransparency: Int? = null
     private var agentSide: Int? = null
     private var caseFirmware: String? = null
+    private var caseCharging: Boolean? = null
+    private var finding = false
+    private var sentFind: RacePacket? = null
+    private val canFind: Boolean get() = product.hasFindSound && state.firmware != null
     private val roleLevels = mutableMapOf<Int, Int>()
 
     override var state: EarbudState = EarbudState()
@@ -79,13 +88,21 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
                     }
                     addAll(gestures.rows)
                 }
-                if (tab == SettingTab.DEVICE) caseFirmware?.let { add(Setting.Information("dell_case_firmware", it)) }
-                if (tab == SettingTab.DEVICE) timer?.let { raw ->
-                    val minutes = if (raw and 1 != 0) raw shr 2 else 0
-                    add(Setting.Choice("dell_auto_off", minutes.toString(), TIMER_MINUTES.map(Int::toString)))
+                if (tab == SettingTab.DEVICE) {
+                    caseFirmware?.let { add(Setting.Information("dell_case_firmware", it)) }
+                    caseCharging?.let { add(Setting.Information("dell_case_charging", if (it) "charging" else "idle")) }
+                    timer?.let { raw ->
+                        val minutes = if (raw and 1 != 0) raw shr 2 else 0
+                        add(Setting.Choice("dell_auto_off", minutes.toString(), TIMER_MINUTES.map(Int::toString)))
+                    }
+                    if (canFind) add(Setting.Action(FIND_KEY, finding))
                 }
                 if (tab == SettingTab.HOME && product.hasAdaptiveAnc) {
-                    customNoise?.takeIf { it.mode == 1 }?.let { add(Setting.Toggle("dell_adaptive_anc", it.adaptive)) }
+                    val custom = customNoise
+                    if (custom?.mode == 1) add(Setting.Toggle("dell_adaptive_anc", custom.adaptive))
+                    if (custom?.mode == DellNoise.CONVERSATION_FOCUS) {
+                        add(Setting.Information("dell_conversation_focus", "active"))
+                    }
                 }
                 if (tab == SettingTab.HOME && state.number(Command.ANC_MODE) == 2) {
                     val custom = customNoise
@@ -103,8 +120,13 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
                         add(Setting.Level("dell_sidetone_level", level, 0, 5, enabled && state.number(Command.ANC_MODE) != 2))
                     }
                     if (bandEq.eqBandsHz.isNotEmpty()) {
-                        add(Setting.Information("dell_eq_custom", "Custom EQ applies until the preset changes or the device restarts."))
+                        add(Setting.Information("dell_eq_custom", "preview"))
                     }
+                    equalizer.saveSlot?.let {
+                        add(Setting.Information("dell_eq_save_slot", it))
+                        add(Setting.Action("dell_save_eq"))
+                    }
+                    equalizer.saveStatus?.let { add(Setting.Information("dell_eq_save_status", it)) }
                 }
             }
             rows.takeIf { it.isNotEmpty() }?.let { SettingGroup("dell_settings", tab, it) }
@@ -155,6 +177,7 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
                 message.payload.size == 2 && changed and (if (isEarbud) 0xffb0 else 0xfff0) == 0
             } == true
             DellGestures.WRITE -> isEarbud && gestures.allowed(message)
+            FIND_SOUND -> canFind && (message == FIND_START || message == FIND_STOP)
             TIMER_WRITE -> timer != null && message.payload.size == 2 && timerMinutes(message.payload.u16(0)) != null
             DellNoise.WRITE -> customNoise?.let { noise ->
                 message == DellNoise.write(0, 0, noise.adaptive) ||
@@ -174,6 +197,7 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
     }
 
     override fun bytes(message: RacePacket): ByteArray {
+        if (message.id == FIND_SOUND) sentFind = message
         equalizer.sending(message)
         return message.bytes()
     }
@@ -186,15 +210,17 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
     override fun takeOutbox(): List<RacePacket> = listOfNotNull(equalizer.takeNext())
 
     override fun unanswered(sent: RacePacket): Boolean {
-        equalizer.timeout(sent)
-        return false
+        if (sent == sentFind) sentFind = null
+        return equalizer.timeout(sent)
     }
 
     override fun replyMs(message: RacePacket): Long =
-        if (message.id == JblRace.PEQ_REALTIME || message.id == JblRace.NV_READ) 2000 else pacing.replyMs
+        if (message.id in setOf(JblRace.PEQ_REALTIME, JblRace.NV_READ, JblRace.NV_WRITE, JblRace.PEQ_SAVE_STATUS, JblRace.RELAY, DellEqSave.NV_RESERVE))
+            3000 else pacing.replyMs
 
     override fun answers(sent: RacePacket, got: Any): Boolean {
         val reply = got as? RacePacket ?: return false
+        if (sent.id == JblRace.RELAY) return DellEqSave.matchesRelay(sent, reply)
         if (reply.id != sent.id || reply.type == JblRace.TYPE_INDICATION && sent.id !in setOf(JblRace.BATTERY, JblRace.FIRMWARE)) {
             return false
         }
@@ -227,15 +253,29 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
     private fun receive(packet: RacePacket): Boolean {
         val p = packet.payload
         if (packet.id == JblRace.MMI_GET) return receiveModule(packet)
+        if (packet.id == NOTIFICATION && packet.type == JblRace.TYPE_INDICATION) {
+            if (product == DellProduct.WL727 && customNoise != null) {
+                return DellNoise.wl727Notification(p, customTransparency)?.let(::publishNoise) ?: false
+            }
+            if (!isEarbud) return false
+            val charging = DellCase.charging(p) ?: return false
+            val changed = caseCharging != charging
+            caseCharging = charging
+            return changed
+        }
+        if (packet.id == FIND_SOUND) {
+            if (packet.type != JblRace.TYPE_RESPONSE) return false
+            val sent = sentFind ?: return false
+            sentFind = null
+            if (packet.status <= 0 || finding != (sent == FIND_START)) return false
+            finding = !finding
+            return true
+        }
         if (p.u8(0) != 0) return false
         when (packet.id) {
             DellNoise.READ -> {
                 if (!product.hasCustomAnc) return false
-                val reported = DellNoise.read(p, product) ?: return false
-                val changed = customNoise != reported
-                customNoise = reported
-                if (reported.mode == 2 && reported.level != null) customTransparency = reported.level
-                return put(Command.ANC_MODE, Value.Number(reported.mode)) || changed
+                return DellNoise.read(p, product)?.let(::publishNoise) ?: false
             }
             DellCase.BATTERY -> {
                 val level = DellCase.battery(p) ?: return false
@@ -363,6 +403,14 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
         return changed
     }
 
+    private fun publishNoise(report: DellNoise): Boolean {
+        val changed = customNoise != report
+        customNoise = report
+        if (report.mode == 2 && report.level != null) customTransparency = report.level
+        val mode = report.mode.takeUnless { it == DellNoise.CONVERSATION_FOCUS }
+        return put(Command.ANC_MODE, Value.Number(mode)) || changed
+    }
+
     private fun noiseWrite(mode: Int): RacePacket = when (mode) {
         0 -> RacePacket.of(JblRace.ANC, 0, 0x0b)
         1 -> RacePacket.of(JblRace.ANC, 0, 0x0a, 1, 0)
@@ -393,6 +441,11 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
     }
 
     override fun change(change: SettingChange): List<RacePacket>? {
+        if (change is SettingChange.Press && change.key == "dell_save_eq") return equalizer.save()?.let(::listOf)
+        if (change is SettingChange.Press && change.key == FIND_KEY && canFind) {
+            finding = !finding
+            return listOf(if (finding) FIND_START else FIND_STOP)
+        }
         if (change is SettingChange.Toggle) {
             if (change.key == "dell_adaptive_anc" && product.hasAdaptiveAnc && customNoise?.mode == 1) {
                 return confirming(DellNoise.write(1, 0, change.on), DellNoise.read)

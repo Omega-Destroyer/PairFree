@@ -125,6 +125,84 @@ class DellTest {
     }
 
     @Test
+    fun caseChargingComesFromAnEarbudNotificationAndPreservesTheBatteryValue() {
+        val talk = DellTalk(DellProduct.EB525)
+        val headset = DellTalk(DellProduct.WL527)
+        fun chargeRows(t: DellTalk) = t.groups.flatMap { it.settings }.filter { it.key == "dell_case_charging" }
+        talk.feed(reply(0x0cc7, 0, 0xc1, 0xc2, 0xce))
+        assertEquals(78, talk.state.batteryCase)
+        assertTrue(chargeRows(talk).isEmpty())
+        assertFalse(talk.feed(reply(0x0090, 0, 1, 0, type = JblRace.TYPE_INDICATION)).changed)
+        assertFalse(talk.feed(reply(0x0090, 0, 3, 0, 1, type = JblRace.TYPE_INDICATION)).changed)
+        assertFalse(talk.feed(reply(0x0090, 0, 1, 0, 1)).changed)
+        val charging = reply(0x0090, 0xa5, 1, 0x20, 5, type = JblRace.TYPE_INDICATION)
+        assertTrue(talk.feed(charging).changed)
+        assertFalse(headset.feed(charging).changed)
+        assertEquals(Setting.Information("dell_case_charging", "charging"), chargeRows(talk).single())
+        assertFalse(talk.feed(charging).changed)
+        assertTrue(talk.feed(reply(0x0090, 0xa5, 1, 0x20, 4, type = JblRace.TYPE_INDICATION)).changed)
+        assertEquals(Setting.Information("dell_case_charging", "idle"), chargeRows(talk).single())
+        assertEquals(78, talk.state.batteryCase)
+    }
+
+    @Test
+    fun findSoundIsSupportedOnThreeProductsAndFailedStopCanBeRetried() {
+        val supported = setOf(DellProduct.EB525, DellProduct.WL327, DellProduct.WL527)
+        val action = SettingChange.Press("dell_find_sound")
+        val start = RacePacket.of(0x002e, 0, 1)
+        val stop = RacePacket.of(0x002e, 0, 0)
+        for (product in DellProduct.entries) {
+            val talk = DellTalk(product)
+            assertNull(talk.change(action))
+            assertFalse(talk.allowed(start))
+            assertFalse(talk.start().contains(start))
+            talk.feed(reply(JblRace.FIRMWARE, 0, 0, 3, 0x31, 0x2e, 0x30))
+            assertEquals(product in supported, talk.allowed(start))
+            assertFalse(talk.allowed(RacePacket.of(0x002e, 1, 1)))
+            if (product !in supported) {
+                assertNull(talk.change(action))
+                continue
+            }
+            assertEquals(start, talk.change(action)?.single())
+            assertArrayEquals(byteArrayOf(5, 0x5a, 4, 0, 0x2e, 0, 0, 1), talk.bytes(start))
+            talk.unanswered(start)
+            assertTrue(talk.groups.flatMap { it.settings }.filterIsInstance<Setting.Action>().single().active)
+            assertEquals(stop, talk.change(action)?.single())
+            talk.bytes(stop)
+            assertTrue(talk.feed(reply(0x002e, 1)).changed)
+            assertTrue(talk.groups.flatMap { it.settings }.filterIsInstance<Setting.Action>().single().active)
+            assertEquals(stop, talk.change(action)?.single())
+            talk.bytes(stop)
+            assertFalse(talk.feed(reply(0x002e, 0)).changed)
+            assertFalse(talk.groups.flatMap { it.settings }.filterIsInstance<Setting.Action>().single().active)
+        }
+    }
+
+    @Test
+    fun wl727RecognizesTheCombinedNoiseModeFromReadsAndHardwareEvents() {
+        val talk = DellTalk(DellProduct.WL727)
+        val other = DellTalk(DellProduct.WL527)
+        val flags = reply(0x0090, 0xa5, 3, 0x70, 0, type = JblRace.TYPE_INDICATION)
+        val focus = Setting.Information("dell_conversation_focus", "active")
+        assertFalse(talk.feed(flags).changed)
+        assertTrue(talk.feed(reply(0x0046, 0, 3, 0)).changed)
+        assertTrue(focus in talk.groups.flatMap { it.settings })
+        assertNull(talk.state.number(Command.ANC_MODE))
+        assertFalse(talk.allowed(RacePacket.of(0x0045, 0, 3)))
+        assertEquals(RacePacket.of(0x0045, 0, 1), talk.set(Command.ANC_MODE, 1)?.single())
+        assertTrue(talk.feed(reply(0x0090, 0xa5, 3, 0x50, 0, type = JblRace.TYPE_INDICATION)).changed)
+        assertEquals(1, talk.state.number(Command.ANC_MODE))
+        assertTrue(Setting.Toggle("dell_adaptive_anc", true) in talk.groups.flatMap { it.settings })
+        assertTrue(talk.feed(flags).changed)
+        assertTrue(focus in talk.groups.flatMap { it.settings })
+        assertTrue(talk.feed(reply(0x0090, 0xa5, 3, 0x20, 0, type = JblRace.TYPE_INDICATION)).changed)
+        assertEquals(2, talk.state.number(Command.ANC_MODE))
+        other.feed(reply(0x0046, 0, 1, 0))
+        assertFalse(other.feed(flags).changed)
+        assertEquals(1, other.state.number(Command.ANC_MODE))
+    }
+
+    @Test
     fun settingsRequireAValidReadAndUseExactPayloads() {
         val talk = DellTalk(DellProduct.WL7024)
         val light = SettingChange.Toggle("dell_busy_light", true)
@@ -244,6 +322,175 @@ class DellTest {
         assertEquals(List(5) { 2 }, talk.bandEq.eqReport?.gains)
         assertTrue(talk.takeOutbox().isEmpty())
     }
+
+    @Test
+    fun saveActiveCustomSlotChecksEveryStageAndReadsBackPersistentRecords() {
+        verifySave(DellProduct.WL527)
+        verifySave(DellProduct.EB525)
+    }
+
+    private fun verifySave(product: DellProduct) {
+        val talk = liveEditOnStoredCustomSlot(product)
+        val paired = product == DellProduct.EB525
+        val destination = byteArrayOf(5, 7)
+        val startSave = SettingChange.Press("dell_save_eq")
+        val metadata = byteArrayOf(101, 0, 0, 0, 7, 0, 0, 0, 6, 0, 0, 0, 5, 0, 0, 0, 0, 0)
+        var step = talk.change(startSave)!!.single()
+        assertNull(talk.change(startSave))
+        assertNull(talk.bandEq.eqPresetFrames("Default"))
+        fun advance(expected: RacePacket, response: ByteArray) {
+            assertEquals(expected, step)
+            assertTrue(talk.allowed(step))
+            talk.bytes(step)
+            talk.feed(response)
+            step = talk.takeOutbox().single()
+        }
+
+        fun advancePeer(expected: RacePacket, response: ByteArray) {
+            val command = RacePacket(JblRace.RELAY, destination + expected.bytes())
+            assertEquals(command, step)
+            val ack = RacePacket(JblRace.RELAY, destination + response, JblRace.TYPE_INDICATION)
+            val wrong = RacePacket(JblRace.RELAY, byteArrayOf(5, 8) + response, JblRace.TYPE_INDICATION)
+            assertTrue(talk.answers(step, ack))
+            assertFalse(talk.answers(step, wrong))
+            assertFalse(talk.answers(step, RacePacket(JblRace.RELAY, byteArrayOf(0), JblRace.TYPE_RESPONSE)))
+            advance(command, ack.bytes())
+        }
+
+        val currentGroup = reply(JblRace.MMI_GET, 0, 0, 0, 2)
+        val readGroup = RacePacket.mmiGet(0)
+        advance(readGroup, currentGroup)
+        advance(RacePacket.nvRead(0xe401, 1000), nv(dellEqPath))
+        advance(RacePacket.nvRead(0xe402, 1000), nv(dellEqSubset))
+        advance(RacePacket.nvRead(0xef10, 1000), nv(metadata))
+        if (paired) {
+            advance(RacePacket.of(JblRace.RELAY_DST), reply(JblRace.RELAY_DST, 1, 0, 5, 7))
+            advancePeer(RacePacket.nvRead(0xe401, 1000), nv(dellEqPath))
+            advancePeer(RacePacket.nvRead(0xe402, 1000), nv(dellEqSubset))
+            advancePeer(RacePacket.nvRead(0xef10, 1000), nv(metadata))
+        }
+        fun saveRecord(key: Int): ByteArray {
+            val reserve = if (paired) RaceParser().feed(step.payload.copyOfRange(2, step.payload.size)).single() else step
+            assertEquals(0x0a03, reserve.id)
+            if (paired) advancePeer(reserve, reply(0x0a03, 1)) else advance(reserve, reply(0x0a03, 1))
+            val write = if (paired) RaceParser().feed(step.payload.copyOfRange(2, step.payload.size)).single() else step
+            assertEquals(JblRace.NV_WRITE, write.id)
+            assertEquals(key, write.payload.u16(0))
+            val record = write.payload.copyOfRange(2, write.payload.size)
+            assertEquals(record.size, reserve.payload.u16(0))
+            if (paired) {
+                advancePeer(write, reply(JblRace.NV_WRITE, 0))
+                advance(reserve, reply(0x0a03, 1))
+            }
+            advance(write, reply(JblRace.NV_WRITE, 0))
+            return record
+        }
+
+        val ui = saveRecord(0xef00)
+        assertArrayEquals(byteArrayOf(1, 0, 0, 0, 0, 1, 2), ui.copyOf(7))
+        assertEquals(12500, ui.u16(7))
+        assertEquals(300, ui.u16(11))
+        val coefficients = saveRecord(0xe42c)
+        assertEquals(2, coefficients.u16(0))
+        assertArrayEquals(dellEqSubset, saveRecord(0xe402))
+        val reservePath = RacePacket.of(0x0a03, dellEqPath.size, 0)
+        val status = RacePacket.of(0x09fd, 0, 0x2c, 0xe4)
+        if (paired) advancePeer(reservePath, reply(0x0a03, 1))
+        advance(reservePath, reply(0x0a03, 1))
+        if (paired) advancePeer(status, reply(0x09fd, 0))
+        advance(status, reply(0x09fd, 0))
+        advance(RacePacket.nvRead(0xe401, 1000), nv(dellEqPath))
+        advance(RacePacket.nvRead(0xe402, 1000), nv(dellEqSubset))
+        advance(RacePacket.nvRead(0xef00, 1000), nv(ui))
+        advance(RacePacket.nvRead(0xe42c, 1000), nv(coefficients))
+        if (paired) {
+            advancePeer(RacePacket.nvRead(0xe401, 1000), nv(dellEqPath))
+            advancePeer(RacePacket.nvRead(0xe402, 1000), nv(dellEqSubset))
+            advancePeer(RacePacket.nvRead(0xef00, 1000), nv(ui))
+            advancePeer(RacePacket.nvRead(0xe42c, 1000), nv(coefficients))
+        }
+        advance(RacePacket.of(JblRace.MMI_SET, 0, 0, 2), reply(JblRace.MMI_SET, 0, 0, 0))
+        assertEquals(readGroup, step)
+        talk.bytes(step)
+        assertTrue(talk.feed(currentGroup).changed)
+        assertTrue(talk.takeOutbox().isEmpty())
+        assertEquals("Custom 1", talk.bandEq.eqReport?.preset)
+        assertEquals(listOf(3, 0, 0, 0, 0), talk.bandEq.eqReport?.gains)
+        assertEquals(Setting.Information("dell_eq_save_status", "saved"),
+            talk.groups.flatMap { it.settings }.single { it.key == "dell_eq_save_status" })
+        assertNull(talk.change(startSave))
+    }
+
+    @Test
+    fun saveRefusesAnUnexpectedSlotAndStopsBeforeWritingOnAReserveFailure() {
+        val action = SettingChange.Press("dell_save_eq")
+        val buds = liveEditOnStoredCustomSlot(DellProduct.EB525)
+        var budStep = buds.change(action)!!.single()
+        for (response in listOf(
+            reply(JblRace.MMI_GET, 0, 0, 0, 2),
+            nv(dellEqPath),
+            nv(dellEqSubset),
+            nv(byteArrayOf(101, 0, 0, 0, 7, 0, 0, 0, 6, 0, 0, 0, 5, 0, 0, 0, 0, 0)),
+        )) {
+            buds.bytes(budStep)
+            buds.feed(response)
+            budStep = buds.takeOutbox().single()
+        }
+        assertEquals(RacePacket.of(JblRace.RELAY_DST), budStep)
+        buds.bytes(budStep)
+        assertTrue(buds.feed(reply(JblRace.RELAY_DST, 1, 0)).changed)
+        assertTrue(buds.takeOutbox().isEmpty())
+        assertFalse(buds.allowed(RacePacket.of(JblRace.NV_WRITE, 0, 0xef, 1)))
+
+        val talk = liveEditOnStoredCustomSlot(DellProduct.WL7024)
+        val request = talk.change(action)!!.single()
+        assertFalse(talk.unanswered(request))
+        talk.bytes(request)
+        talk.feed(reply(JblRace.MMI_GET, 0, 0, 0, 1))
+        assertTrue(talk.takeOutbox().isEmpty())
+        assertEquals("failed", (talk.groups.flatMap { it.settings }.single { it.key == "dell_eq_save_status" } as Setting.Information).value)
+
+        var next = talk.change(action)!!.single()
+        for (response in listOf(
+            reply(JblRace.MMI_GET, 0, 0, 0, 2),
+            nv(dellEqPath),
+            nv(dellEqSubset),
+            nv(byteArrayOf(101, 0, 0, 0, 7, 0, 0, 0, 6, 0, 0, 0, 5, 0, 0, 0, 0, 0)),
+        )) {
+            talk.bytes(next)
+            talk.feed(response)
+            next = talk.takeOutbox().single()
+        }
+        assertEquals(RacePacket.of(0x0a03, 185, 0), next)
+        talk.bytes(next)
+        assertTrue(talk.feed(reply(0x0a03, 0)).changed)
+        assertTrue(talk.takeOutbox().isEmpty())
+        assertFalse(talk.allowed(RacePacket.of(JblRace.NV_WRITE, 0, 0xef, 1)))
+        val retry = talk.change(action)!!.single()
+        talk.bytes(retry)
+        assertTrue(talk.unanswered(retry))
+        assertTrue(talk.takeOutbox().isEmpty())
+    }
+
+    private fun liveEditOnStoredCustomSlot(product: DellProduct): DellTalk {
+        val talk = DellTalk(product)
+        talk.feed(nv("AB158x".encodeToByteArray()))
+        talk.takeOutbox()
+        talk.feed(nv(dellEqPath))
+        talk.takeOutbox()
+        talk.feed(nv(dellEqSubset))
+        talk.takeOutbox()
+        talk.feed(reply(JblRace.MMI_GET, 0, 0, 0, 2))
+        talk.takeOutbox()
+        talk.feed(nv(ByteArray(185)))
+        val apply = RaceParser().feed(talk.bandEq.eqCustomFrames(listOf(3, 0, 0, 0, 0))!!.single()).single()
+        talk.bytes(apply)
+        talk.feed(reply(JblRace.PEQ_REALTIME, 0))
+        return talk
+    }
+
+    private val dellEqPath = byteArrayOf(1, 0, 0, 0, 2, 0xe4.toByte())
+    private val dellEqSubset = byteArrayOf(2, 0, 1, 0, 0, 0, 0x10, 0xe4.toByte(), 1, 0, 0, 0, 0x2c, 0xe4.toByte())
 
     private fun nv(data: ByteArray): ByteArray =
         RacePacket(JblRace.NV_READ, byteArrayOf(data.size.toByte(), (data.size shr 8).toByte()) + data, JblRace.TYPE_RESPONSE).bytes()

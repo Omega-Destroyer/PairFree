@@ -19,6 +19,17 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
     private var presets: Map<Int, Int> = emptyMap()
     private val stagedCurves = LinkedHashMap<RacePacket, List<Double>>()
     private var pendingCurve: Pair<RacePacket, List<Double>>? = null
+    private var appliedCurve: Pair<RacePacket, List<Double>>? = null
+    private var activeCustom: Pair<Int, JblAirohaEq.Path>? = null
+    private var saving: DellEqSave? = null
+    var saveStatus: String? = null
+        private set
+
+    val saveSlot: String?
+        get() = activeCustom?.first?.let(NAMES::get)?.takeIf {
+            supportsNoiseWrites && reader == null && saving == null &&
+                appliedCurve != null && pendingCurve == null
+        }
 
     val supportsNoiseWrites: Boolean get() = chip == RaceChip.AB1568 || chip == RaceChip.AB158X
 
@@ -36,17 +47,36 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
     override val eqConfirmed: Boolean get() = false
 
     fun receive(packet: RacePacket): Boolean {
+        val store = saving
+        if (store != null && store.receive(packet)) {
+            next = store.pending
+            when {
+                store.failed -> finishSave("failed")
+                store.complete -> {
+                    val category = activeCustom?.first
+                    eqReport = BandEqReport(NAMES[category], store.gains.map(Double::roundToInt), store.gains)
+                    finishSave("saved")
+                }
+                else -> return false
+            }
+            return true
+        }
         if (packet.type != JblRace.TYPE_RESPONSE) return false
         val custom = pendingCurve
         if (packet.id == JblRace.PEQ_REALTIME && custom != null) {
             pendingCurve = null
             if (packet.payload.u8(0) != 0) return false
+            appliedCurve = custom
+            saveStatus = null
             eqReport = BandEqReport(null, custom.second.map(Double::roundToInt), custom.second)
             return true
         }
         if (packet.id == JblRace.MMI_GET && packet.module == 0 && reader == null && packet.status == 0) {
             val selection = packet.data.u8(0)
             val category = presets.entries.firstOrNull { it.value == selection }?.key ?: return false
+            activeCustom = null
+            appliedCurve = null
+            saveStatus = null
             if (category in CUSTOM_SLOTS) {
                 val family = chip ?: return false
                 startRead(family)
@@ -74,12 +104,30 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
         }
         if (!query.done) return false
         val held = query.held ?: return false
+        activeCustom = query.activeCustomPath?.let { held.category to it }
         presets = (query.presetGroups + query.customGroups).filterKeys { it in NAMES }
         val gains = if (held.custom && held.bands.map { it.hz.roundToInt() } == BANDS) {
             held.bands.map { it.gainDb.toDouble() }.takeIf { it.all { gain -> gain.isFinite() && gain in -6.0..6.0 } }
         } else null
         eqReport = BandEqReport(NAMES[held.category], gains?.map(Double::roundToInt), gains)
         return presets.isNotEmpty()
+    }
+
+    fun save(): RacePacket? {
+        if (saveSlot == null) return null
+        val (category, path) = activeCustom ?: return null
+        val (packet, gains) = appliedCurve ?: return null
+        val store = DellEqSave(path, category - CUSTOM_SLOTS.first, isEarbud, BANDS, gains, packet.payload.copyOfRange(1, packet.payload.size))
+        saving = store
+        saveStatus = "saving"
+        stagedCurves.clear()
+        return store.pending
+    }
+
+    private fun finishSave(status: String) {
+        saving = null
+        saveStatus = status
+        if (status == "saved") appliedCurve = null
     }
 
     private fun startRead(family: RaceChip) {
@@ -91,19 +139,29 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
 
     fun takeNext(): RacePacket? = next.also { next = null }
 
-    fun timeout(packet: RacePacket) {
+    fun timeout(packet: RacePacket): Boolean {
+        if (saving?.timeout(packet) == true) {
+            next = null
+            finishSave("failed")
+            return true
+        }
         if (waiting == packet) {
             reader = null
             waiting = null
         }
         if (pendingCurve?.first == packet) pendingCurve = null
+        return false
     }
 
-    fun allowed(packet: RacePacket): Boolean =
-        packet == waiting || packet == pendingCurve?.first || packet in stagedCurves ||
+    fun allowed(packet: RacePacket): Boolean {
+        val store = saving
+        if (store != null) return packet == store.pending
+        return packet == waiting || packet == pendingCurve?.first || packet in stagedCurves ||
             (presets.isNotEmpty() && (packet == GROUP_READ || presets.values.any { choose(it) == packet }))
+    }
 
     override fun eqPresetFrames(name: String): List<ByteArray>? {
+        if (saving != null) return null
         val category = NAMES.entries.firstOrNull { it.value == name }?.key ?: return null
         val index = presets[category] ?: return null
         return listOf(choose(index).bytes())
@@ -112,7 +170,7 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
     override fun eqCustomFrames(gains: List<Int>): List<ByteArray>? = eqCustomFramesDb(gains.map(Int::toDouble), 0)
 
     override fun eqCustomFramesDb(gains: List<Double>, preampDb: Int): List<ByteArray>? {
-        if (presets.isEmpty() || preampDb != 0 || gains.size != BANDS.size ||
+        if (saving != null || presets.isEmpty() || preampDb != 0 || gains.size != BANDS.size ||
             gains.any { !it.isFinite() || it !in -6.0..6.0 }
         ) return null
         val bands = BANDS.zip(gains) { hz, gain -> AirohaPeqBand(hz.toDouble(), gain, hz.toDouble()) }
@@ -129,10 +187,19 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
     }
 
     fun sending(packet: RacePacket) {
-        stagedCurves.remove(packet)?.let { pendingCurve = packet to it }
+        saving?.let { it.sent(packet); return }
+        if (packet.id == JblRace.MMI_SET) {
+            appliedCurve = null
+            saveStatus = null
+        }
+        stagedCurves.remove(packet)?.let {
+            appliedCurve = null
+            pendingCurve = packet to it
+        }
     }
 
-    fun isWrite(packet: RacePacket): Boolean = packet.id in setOf(JblRace.MMI_SET, JblRace.PEQ_REALTIME) && allowed(packet)
+    fun isWrite(packet: RacePacket): Boolean =
+        saving == null && packet.id in setOf(JblRace.MMI_SET, JblRace.PEQ_REALTIME) && allowed(packet)
 
     private fun choose(index: Int): RacePacket = RacePacket.of(JblRace.MMI_SET, 0, 0, index)
 

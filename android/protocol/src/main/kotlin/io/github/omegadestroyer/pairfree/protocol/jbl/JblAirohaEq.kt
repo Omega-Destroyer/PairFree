@@ -35,8 +35,22 @@ internal class JblAirohaEq private constructor(
 
     // What the reads found: the audio path's PEQ subset key, the subset's content and the records it lists.
     private var subsetKey = 0
+    private var path = ByteArray(0)
+    private var pathNamesSubset = false
     private var subset = ByteArray(0)
     private var records: List<Record> = emptyList()
+
+    /** The exact link and group records a successful strict read found. */
+    data class Path(val key: Int, val bytes: ByteArray, val subsetKey: Int, val subset: ByteArray, val coefficientKey: Int, val group: Int)
+
+    val activeCustomPath: Path?
+        get() {
+            val record = records.getOrNull(runningIndex - 1) ?: return null
+            if (!done || !strictReadPaths || !record.custom || !pathNamesSubset || subset.size < 2 ||
+                u16(subset, 0) != records.size || records.count { it.coefKey == record.coefKey } != 1
+            ) return null
+            return Path(audioPathKey, path.copyOf(), subsetKey, subset.copyOf(), record.coefKey, runningIndex)
+        }
 
     /** Firmware group index by category, after an actual subset read. */
     val presetGroups: Map<Int, Int>
@@ -213,6 +227,8 @@ internal class JblAirohaEq private constructor(
     private fun readPath(coefKey: Int) {
         steps += Step(false, { nvRead(audioPathKey) }) { p ->
             val d = p.data
+            path = d
+            pathNamesSubset = false
             subsetKey = groupBase
             if (strictReadPaths && (d.size < 2 || d.all { it.toInt() == 0 })) return@Step false
             if (d.any { it.toInt() != 0 } && d.size >= 2) {
@@ -221,6 +237,7 @@ internal class JblAirohaEq private constructor(
                     val at = i * 4
                     if (at + 5 < d.size && u16(d, at + 2) == 0) {
                         subsetKey = u16(d, at + 4)
+                        pathNamesSubset = true
                         break
                     }
                 }

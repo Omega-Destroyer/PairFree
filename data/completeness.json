@@ -12,13 +12,23 @@
       "reported": "Dell Audio Android 1.2.0 build 89 audit, 2026-11-29"
     },
     {
+      "id": "dell-audible-find-case-charging-and-eq-save",
+      "brand": "dell",
+      "models": [
+        "all nine Dell Audio 1.2.0 profiles"
+      ],
+      "status": "built",
+      "what": "Find sound for EB525, WL327 and WL527, EB525 case charging events, WL727 combined mode readback and guarded save into an existing custom EQ slot on compatible devices.",
+      "reported": "Dell Audio Android 1.2.0 build 89 follow-up, 2026-11-29"
+    },
+    {
       "id": "dell-firmware-feature-variants",
       "brand": "dell",
       "models": [
         "all nine Dell Audio 1.2.0 profiles"
       ],
       "status": "open",
-      "what": "Finish the persistent custom EQ transaction. Resolve Adaptive Equalizer on WL527/WL727, Voice Clarity and the extra ANC mode on WL727, model support for audible find, and EB525 charging telemetry. The per-model audit records the evidence and source paths.",
+      "what": "Create new EQ slots when the firmware has none. Resolve Adaptive Equalizer on WL527/WL727, Voice Clarity and Conversation Focus activation on WL727, individual EB525 bud charging telemetry, and WL7024 Quick Pause. The per-model audit records the evidence and source paths.",
       "reported": "Dell Audio Android 1.2.0 build 89 audit, 2026-11-29"
     },
     {

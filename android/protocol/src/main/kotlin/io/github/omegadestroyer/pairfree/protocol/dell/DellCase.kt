@@ -11,6 +11,9 @@ internal object DellCase {
     fun battery(payload: ByteArray): Int? =
         payload.u8(3).takeIf { it in 0x80..0xe4 }?.and(0x7f)
 
+    fun charging(payload: ByteArray): Boolean? =
+        if (payload.size >= 4 && payload.u8(1) == 1) payload.u8(3) and 1 != 0 else null
+
     fun version(payload: ByteArray): String? {
         if (payload.size < 4 || payload.u8(2) != VERSION_FIELD) return null
         val text = payload.copyOfRange(3, minOf(20, payload.size)).decodeToString().trimEnd('\u0000')

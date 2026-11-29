@@ -44,8 +44,10 @@ import io.github.omegadestroyer.pairfree.linux.gtk.gtk_widget_set_vexpand
 import io.github.omegadestroyer.pairfree.linux.gtk.gtk_window_present
 import io.github.omegadestroyer.pairfree.linux.gtk.gtk_window_set_child
 import io.github.omegadestroyer.pairfree.linux.gtk.gtk_window_set_default_size
+import io.github.omegadestroyer.pairfree.linux.gtk.gtk_window_set_icon_name
 import io.github.omegadestroyer.pairfree.linux.gtk.gtk_window_set_title
 import io.github.omegadestroyer.pairfree.linux.gtk.gtk_widget_get_display
+import io.github.omegadestroyer.pairfree.linux.gtk.gtk_widget_set_visible
 import io.github.omegadestroyer.pairfree.linux.gtk.gdk_display_get_clipboard
 import io.github.omegadestroyer.pairfree.linux.gtk.gdk_clipboard_set_text
 import io.github.omegadestroyer.pairfree.shell.CloseAction
@@ -122,6 +124,7 @@ private val onActivate = staticCFunction { gapp: CPointer<GtkApplication>?, _: C
     val window = gtk_application_window_new(gapp) ?: return@staticCFunction
     State.window = window
     gtk_window_set_title(window.reinterpret(), "PairFree")
+    gtk_window_set_icon_name(window.reinterpret(), "audio-headphones")
     gtk_window_set_default_size(window.reinterpret(), 840, 720)
 
     val area = gtk_drawing_area_new() ?: return@staticCFunction
@@ -187,8 +190,29 @@ private val onActivate = staticCFunction { gapp: CPointer<GtkApplication>?, _: C
     })
     gtk_widget_add_controller(area, keys!!.reinterpret())
 
+    // Close behavior: honor close-to-tray setting if tray exists, else exit/hide per settings.
+    connect(window, "close-request", staticCFunction<CPointer<GtkWidget>?, COpaquePointer?, Int> { win, _ ->
+        onCloseRequest(win)
+        1 /* TRUE - we handle it */
+    })
+
     gtk_window_present(window.reinterpret())
     State.app?.started()
+}
+
+private fun onCloseRequest(window: CPointer<GtkWidget>?) {
+    val settings = State.settings
+    val action = settings?.closeAction ?: CloseAction.EXIT
+    if (settings != null && settings.closeAction == null) {
+        // First close: default to exit on Linux until tray is implemented.
+        settings.closeAction = CloseAction.EXIT
+    }
+    if (action == CloseAction.TRAY) {
+        // No tray yet; hide window (user can relaunch). TODO: tray icon.
+        window?.let { gtk_widget_set_visible(it, 0) }
+    } else {
+        State.gtkApp?.let { io.github.omegadestroyer.pairfree.linux.gtk.g_application_quit(it.reinterpret()) }
+    }
 }
 
 /**

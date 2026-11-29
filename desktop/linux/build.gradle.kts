@@ -53,6 +53,14 @@ val bluezCompilerOpts = listOfNotNull(bluezIncludeDir.takeIf(String::isNotEmpty)
 kotlin {
     linuxX64 {
         if (isLinuxHost) {
+            binaries {
+                // The command-line check of BlueZ, SDP and RFCOMM (Diag.kt), so the hardware path can be retried
+                // without the app or a window.
+                executable {
+                    entryPoint = "io.github.omegadestroyer.pairfree.linux.main"
+                    baseName = "pairfree-linux-diag"
+                }
+            }
             binaries.all {
                 if (gioLibraryDir.isNotEmpty()) linkerOpts("-L$gioLibraryDir")
                 if (bluezLibraryDir.isNotEmpty()) linkerOpts("-L$bluezLibraryDir")

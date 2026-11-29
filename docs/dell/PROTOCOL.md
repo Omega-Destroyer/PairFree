@@ -14,7 +14,7 @@ The app's native product enum and LE product ID switch independently enumerate [
 | --- | --- | --- |
 | Classic EDR | RFCOMM service `00000000-0000-0000-0099-AABBCCDDEEFF` from the SDK default in `U0.c` and `W0.d`. | Opens the Airoha service of the paired product. |
 | BLE and LE Audio control | SDK maps both transport variants to GATT service `5052494D-2DAB-0341-6972-6F6861424C45`, phone-write `43484152-2DAB-3241-6972-6F6861424C45`, device-notify `43484152-2DAB-3141-6972-6F6861424C45`. DEX `W0.b`, `Y0.h`, `p013c1.c`. | Opens the Airoha service on the paired LE address or as a fallback on the Classic device's address. |
-| LE discovery and dual identity | The app scans for Airoha and Dell advertisement UUIDs `00009EFC-0000-1000-8000-00805F9B34FB` and `454C4261-686F-7269-4103-AB2D4D495250`. It uses device names, cached Classic/LE pair information and product IDs, with Android Bluetooth profile checks. `H3.C0106c`, `H3.C0112i`, `H3.M` and `J3.a`. | Identifies the nine known names, their compact forms and paired `LEA-` aliases. A firmware using a separate unpaired LE identity still needs evidence for cross-address matching. |
+| LE discovery and dual identity | The app scans for Airoha and Dell advertisement UUIDs `00009EFC-0000-1000-8000-00805F9B34FB` and `454C4261-686F-7269-4103-AB2D4D495250`. It uses device names, cached Classic/LE pair information and product IDs, with Android Bluetooth profile checks. `H3.C0106c`, `H3.C0112i`, `H3.M` and `J3.a`. | Identifies the nine known names, their compact forms and paired `LEA-` aliases. `H3.M.e` recognizes WL127 as `A53B`; its secondary type check accepts unspecified type and omits WL127 from the known headset class. A paired WL127 trace is needed to establish the advertisement type it actually emits. A separate unpaired LE identity still needs evidence for cross-address matching. |
 | Box and partner | Airoha direct role queries and notifications. EB525 also has Dell-specific case/gesture traffic. The generic SDK relay is `0D00` destination query and `0D01` relay. | The agent channel read maps the two bud roles to left or right. Shared case battery notification and Dell-specific case battery polling handled. |
 | Firmware update | Airoha chip-specific FOTA, LE FOTA and relay. The SDK's extended LE FOTA can change the RACE start byte to `15`. The app has its own firmware download and staging. | Firmware version read only. Firmware updates and reset excluded by project rules. |
 
@@ -22,14 +22,15 @@ RACE on these control links is `05 type lenLE16 idLE16 payload`. Length includes
 
 ## Reads and controls in PairFree
 
-The product name identifies the route. Settings appear after a valid corresponding read. Chip-specific noise writes also require a recognized chip name. A generic Airoha UUID alone does not identify Dell.
+The product name identifies the route. Settings appear after a valid corresponding read. The legacy ANC route also requires a recognized chip name before writes. A generic Airoha UUID alone does not identify Dell.
 
 | Function | Read and result | Write |
 | --- | --- | --- |
-| Battery | `0CD6 [role]` returns status, role and percent. Agent 0, partner 1. `0CD4` returns the agent's physical side. MMI indications 101, 102 and 103 report agent, partner and case. On EB525, empty `0CC7` also reads case percent at payload offset 6 with the high bit set. | Read only. |
-| Firmware | `1C07 00` returns status, role 0, string length and firmware text. | Read only. |
+| Battery | `0CD6 [role]` returns status, role and percent. Agent 0, partner 1. `0CD4` returns the agent's physical side. MMI indications 101, 102 and 103 report agent, partner and case. On EB525, empty `0CC7` also reads the two bud values at payload offsets 1 and 2 and case percent at offset 3. The case byte has its high bit set. | Read only. |
+| Firmware | `1C07 00` returns status, role 0, string length and firmware text. EB525 also reads case version with `0CC8 00 05`. | Read only. |
 | ANC and transparency | `0901 05 00` reads filter. Filters 0 off, 1?4 ANC, 5?7 and 9?14 pass-through variants in the SDK. Module `07 00` reads the signed gain in 0.01 dB. | AB1568/AB158x-family runtime `0E06 00 0B` off, `00 0A 01 00` ANC, `00 0A 09 01` transparency. Gain `00 0F i16LE` with Dell UI step 0?20 mapped to ?20 to 0 dB. Dell's SDK also persists ANC to NV key `E1E0`. PairFree uses the runtime path. |
-| AI microphone noise cancellation | `0EFF`, status and a Boolean. | `0E0D [on]`. |
+| Dell custom ANC and transparency | Empty `0046` returns `[status, flags, transparencyByte]`. Used on EB525, WL527 and WL727. | `0045 [transparencyByte, flags]`. See below. |
+| AI microphone noise cancellation | `0EFF`, status and a Boolean. SL525's Flutter read at `0x476194` logs the speakerphone branch and then calls the same Pigeon getter as the headset path. SDK implementation `p104w1.B` implements this route. `C0369q` exposes stubs for the getter and setter. | `0E0D [on]`. |
 | Incoming call noise reduction | `0044`, status and a Boolean. | `0043 [on]`. |
 | Busy light | `0023`, status and a Boolean. | `0022 [on]`. |
 | Voice guidance | `0025`, status and a Boolean in the native SDK route. | `0024 [on]`. |
@@ -40,7 +41,21 @@ The product name identifies the route. Settings appear after a valid correspondi
 | EB525 press controls | `002D` reads the current records. Two prefix bytes followed by seven-byte records. | `002C [action 00 00 00 press type side]`. See below. |
 | Playback EQ | `0A00` reads chip and PEQ audio path/subset. `0901 00 00` reads running group. Custom record gain read via `EF00` plus slot. | `0900 00 00 [groupIndex]` selects an offered preset. `0E03` applies the five-band coefficients for the current session. |
 
-Native controls trace to `p114y3.C0384f` (Pigeon), `G3.c` (events), `p104w1.B` and `C0369q` (chip dispatch), `p013c1.c` and `p025f1` (role and MMI), `g1.d` and `p055l1` (Dell settings). Flutter's wear read at AOT `0x7a3030` extracts the documented bits before updating the named device fields. Auto-off read at `0x7a1d84` assembles the little-endian word and shifts by two.
+Native controls trace to `p114y3.C0384f` (Pigeon), `G3.c` (events), `p104w1.B` and `C0369q` (chip dispatch), `p013c1.c` and `p025f1` (role and MMI), `g1.d` and `p055l1` (Dell settings). Flutter's wear read at AOT `0x7a3030` extracts the documented bits before updating the named device fields. Auto-off read at `0x7a1d84` assembles the little-endian word and shifts by two. The Flutter fallback at `0x7a1a38` calls Pigeon's `fetchAutoPowerOffInterval`, which reaches `p104w1.B` case 48 and `p055l1.b` case 2. That path also sends empty `002B` and reads the same status and LE16 value. The write bridge reaches `B` case 89 and `p055l1.c` case 3 for `002A [wordLE]`. The generic SDK's `2C82/2C83` selector 1 is a separate API and uses an enable and duration pair.
+
+### Dell custom ANC
+
+The product test at `0x4722b8` selects WL527 and WL727 for the custom read in Flutter's connection flow at `0x79f4ec`. The EB525 arm requests it at `0x79f49c`. `saveCustomAnc` builds the write at `0x4b6dbc`, serializing transparency first and flags second. The reader at `0x79e5f8` consumes these in reverse order after the status byte.
+
+- Flag bits 0 and 1 select off (0), cancelling (1), or transparency (2). Bit 2 carries adaptive ANC on WL527 and WL727. PairFree exposes that bit as a switch in cancelling mode and carries it through other mode changes. Dell documents adaptive ANC on both headsets. [Dell headset guide](https://www.dell.com/en-us/learn/products/lp/audio-headset-buying-guide).
+- Transparency uses a high nibble of 1 through 5. Example write `0045 30 02` selects level 3. The corresponding read has `0046 00 02 30`. Off and cancelling write a zero transparency byte.
+- The read decoder also accepts flag value 3 as a distinct WL727 internal mode. Its write behavior still needs a trace. PairFree switches to the custom path after a valid read. Legacy reads remain available as a fallback.
+
+### EB525 case telemetry
+
+Flutter `0x47414c` reads the case battery with `0CC7`. In `0x79ea64`, tagged Dart array indices `02 04 06` mean byte offsets 1, 2 and 3. PairFree masks the case byte's high bit and accepts 0 to 100. The separate role and MMI reads continue to supply the bud percentages.
+
+`0CC8 00 05` reads firmware. The handler at `0x79ec2c` matches selector 5 in response byte 2, reads bytes 3 through 19, strips nulls and the `0x` prefix and displays the chars separated by dots. Selector 3 is the case identifier. The connection also builds `0CC9` at `0x473e44` with eight local clock bytes, including two decimal year bytes and trailing zero. The clock write and charging source still need hardware confirmation.
 
 ### EB525 gesture details
 
@@ -53,21 +68,33 @@ The write builder is at Flutter AOT `0x4beee8`. The reader at `0x472670` emits t
 | Context/type | `06` call hook, `86` extended call hook, `04` mic mute, `07` multimedia, `0A` ANC |
 | Action | `FF` none, `04` answer, `05` reject or end call, `00` mute/unmute, `10` play/pause, `13` next, `14` previous, `20` noise cycle |
 
-A row is available when its side/press/context record was reported. PairFree preserves the type and side and offers the actions from that type. The vendor guide describes stem swipes as volume controls. No swipe reassignment command was established. The APK also processes `0045/0046` custom messages. The operation represented by every field and the circumstances of using that path remain uncertain.
+A row is available when its side/press/context record was reported. PairFree preserves the type and side and offers the actions from that type. The vendor guide describes stem swipes as volume controls. No swipe reassignment command was established. The `0045/0046` frames control noise modes. The audible find command is independent of touch mapping.
 
 ### PEQ
 
-The app's `G3.m` maps categories 1?4 to Default, Bass Boost, Speech Boost and Treble Boost. Categories 101?104 are custom slots. `p078q1.d`, `p092t1` and `p104w1.L` are the PEQ pipeline. The audio-path and group/coefficient bases are `F233/F234/F260` and `E401/E402/E410` on the newer chip families. The table stores group records, so the application selects the actual group index rather than assuming that the index is the preset category. PairFree reuses the Airoha subset reader with path validation.
+The app's `G3.m` maps categories 1?4 to Default, Bass Boost, Speech Boost and Treble Boost. Categories 101?104 are custom slots. `p078q1.d`, `p092t1` and `p104w1.L` are the PEQ pipeline. The audio-path and group/coefficient bases are `F233/F234/F260` and `E401/E402/E410` on the newer chip families. The table stores group records, so the application selects the actual group index rather than assuming that the index is the preset category. PairFree reuses the Airoha subset reader with path validation. A custom group appears as Custom 1 through Custom 4 only when its coefficient key occurs in the reported subset. Selecting it loads the existing curve with `0A00 [EF00+slot LE16] E8 03` after group confirmation.
 
-The default custom grid is 125, 250, 1000, 4000 and 8000 Hz with Q=1 and peaking filter type 2. The bridge defaults to 44.1 and 48 kHz. The app can obtain another sample-rate list from the SDK, so the default grid and rates in PairFree are the provisional implementation. Live `0E03` takes path 0, block count `u16`, reserved `u16`, then each rate ID and coefficient count `u16`, then the signed `i16` coefficients. PairFree uses the shared native PEQ port and presents ?6 dB edits. It remembers the applied curve for this connection after acknowledgement. Durable presets and custom profiles are separate firmware paths. Dell's persistent custom path uses the `EF00` UI record, `EF10` extended record, coefficients in the slot's chip-dependent NV key, audio path/subset updates, potential partner relay, and group selection. It is documented here for follow-up. PairFree's custom curve does not persist on the headset.
+The default custom grid is 125, 250, 1000, 4000 and 8000 Hz with Q=1 and peaking filter type 2. The bridge defaults to 44.1 and 48 kHz. The app can obtain another sample-rate list from the SDK, so the default grid and rates in PairFree are the provisional implementation. Live `0E03` takes path 0, block count `u16`, reserved `u16`, then each rate ID and coefficient count `u16`, then the signed `i16` coefficients. PairFree uses the shared native PEQ port and presents ?6 dB edits. It remembers the applied curve for this connection after acknowledgement. Durable presets and custom profiles are separate firmware paths. PairFree keeps newly edited EQ for the current session.
+
+#### Save sequence in the vendor SDK
+
+`p114y3.C0384f` passes `save=true` to `p104w1.L` for a custom edit. `L` computes slot = category minus 101 and schedules the stages below in `p078q1.d`. Storage needs verification on a headset and on an EB525 pair before it can be offered in PairFree.
+
+| Stage | Vendor wire evidence |
+| --- | --- |
+| Apply | `0E03 00 [blocks]` where blocks begin with a little-endian 16-bit rate count and two reserved zero bytes. Each block carries rate ID, word count and signed LE16 coefficients. |
+| Save the UI shape | `0A01 [EF00+slot LE16][record]`. The record is five header bytes `01 00 00 00 00` with auto-rescale disabled, then ten 18-byte bands. The bands hold enabled, subtype, frequency, gain, bandwidth and Q. The four numeric fields are signed LE32 in hundredths. The app enables its five peaking bands and pads the other five. |
+| Save extended UI data | `0A01 [EF10+slot LE16][record]`. The record holds category, payload index, sample-rate bitmask, band count and gain. Field sizes are 4, 4, 4, 2 and 4 bytes in LE order. The bridge uses the profile-list position when editing a stored curve. Default newly created payloads use index -1. Rates 44.1 and 48 kHz set mask `06 00 00 00`. |
+| Save coefficients and group | Read path and linked subset with `0A00`. Write the coefficient record with `0A01` at `coefBase + 28 + slot`. The record is the same block sequence sent by `0E03` without its stream byte. The subset is written at its reported key. The vendor appends a one-entry group when the coefficient key is missing. Its existing-slot path writes back the current subset. |
+| Reserve writes and relay | `p092t1.h` issues `0A03 [recordLengthLE16]` before local NV writes and treats a nonzero first payload byte as completion. `p092t1.a` takes that byte from frame offset 6. The queue also reserves the audio-path length. On a pair it resolves the peer with `0D00` and routes selected stages through `0D01`. Confirm the reserve and peer acknowledgment behavior on device before enabling writes. |
+| Finish | `09FD [00 coefKeyLE16]` marks the save. The app rereads the path and subset, selects the actual group with `0900 00 00 [index]`, then reads `0901 00 00`. |
 
 ## Other controls and remaining packet work
 
 | Vendor surface | Source and status |
 | --- | --- |
-| Advanced noise modes | New headset strings and device fields document Adaptive ANC, Adaptive Equalizer and Voice Clarity. The Flutter custom dispatcher handles `0E40/0E41` and also `0E03`. The exact per-model control schemas and safe feature gates are open. |
-| EB525 case data | The Flutter builder at `0x47414c` sends empty `0CC7`. The response decodes reported values at offsets 2, 4 and 6. PairFree uses the marked case byte at offset 6. The vendor additionally tracks charging. `0CC8` goes through case information and `0CC9` has a separate empty builder. Case ID, case firmware, charging flags and the role of `0CC9` still need confirmation. |
-| Find and notify when left behind | App service uses a saved device location, a last-seen timestamp, phone notifications and system maps. Source includes `MyForegroundService`, `G3.x` and Flutter's find screens. A sound-from-earbuds write was not established for this APK. |
+| Advanced noise modes | New headset strings and device fields document Adaptive ANC, Adaptive Equalizer and Voice Clarity. Custom Adaptive ANC is implemented. Device fields name Adaptive Equalizer and Voice Clarity. The Flutter dispatcher recognizes `0E40/0E41` alongside `0E03` but discards their replies at `0x79ee50`. That branch establishes the IDs only. The setting builders and product gates for Adaptive Equalizer and Voice Clarity remain open. |
+| Find and notify when left behind | App service uses a saved device location, a last-seen timestamp, phone notifications and system maps. Source includes `MyForegroundService`, `G3.x` and Flutter's find screens. Flutter `playPauseBeep` at `0x5974b0` sends `002E 00 01` to start and `002E 00 00` to stop. Its callers at `0x7e2120` and `0x597ca4` manage the volume warning and stop action. The model gates and success/stop behavior need a hardware trace before exposing it. |
 | Connected hosts | Pigeon requests Classic and LE host names and merges the replies. `G3.c` reads a count and records with a seven-byte prefix, length and text. The app presents connected devices. PairFree does not display or export those records. Further audit is needed to determine whether an endpoint-switching action exists. |
 | Fast Pair, Device Information Service and product identity | Discovery/metadata paths feed the app's model classification and update workflow. PairFree uses the catalogue and the local paired name. Bluetooth addresses, host names and product serials do not belong in device reports. |
 | Firmware/update and reset | The app exposes download, start, status, cancel and apply, plus restore defaults. The brand driver accepts only its settings and validated PEQ transactions. |
@@ -75,4 +102,4 @@ The default custom grid is 125, 250, 1000, 4000 and 8000 Hz with Q=1 and peaking
 
 ## Validation
 
-All nine models have catalogue and recognition fixtures. Protocol tests use synthetic frames to exercise split packets, left/right role changes, malformed response rejection, bit preservation, sidetone selectors, gesture context and PEQ group selection. These fixtures are from the builders and decoders, with synthetic values. No Dell hardware has been used. See the [per-model coverage and gaps](MODELS.md).
+All nine models have catalogue and recognition fixtures. Protocol tests use synthetic frames to exercise split packets, left/right role changes, malformed response rejection, bit preservation, sidetone selectors, gesture context, custom ANC, case firmware and PEQ group selection. These fixtures are from the builders and decoders, with synthetic values. No Dell hardware has been used. See the [per-model coverage and gaps](MODELS.md).

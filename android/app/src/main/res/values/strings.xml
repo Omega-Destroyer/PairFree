@@ -2385,6 +2385,7 @@
     <string name="setting_hw_awareness_level">Awareness level</string>
     <string name="setting_hw_adaptive_awareness">Adaptive awareness</string>
     <string name="setting_hw_touch_enabled">Touch controls enabled</string>
+    <string name="setting_dell_case_firmware">Case firmware</string>
     <string name="setting_dell_settings">Dell settings</string>
     <string name="setting_dell_busy_light">Busy light on calls</string>
     <string name="setting_dell_answer_call">Answer calls when lowering the boom microphone</string>
@@ -2399,6 +2400,7 @@
     <string name="setting_dell_earbud_answer">Answer calls when inserting an earbud</string>
     <string name="setting_dell_auto_off">Power off after inactivity</string>
     <string name="setting_dell_auto_off_time">%1$d minutes</string>
+    <string name="setting_dell_adaptive_anc">Adaptive ANC</string>
     <string name="setting_dell_transparency_level">Transparency level</string>
     <string name="setting_dell_eq_custom">Custom EQ duration</string>
     <string name="setting_dell_touch_left_tap">Left single press</string>

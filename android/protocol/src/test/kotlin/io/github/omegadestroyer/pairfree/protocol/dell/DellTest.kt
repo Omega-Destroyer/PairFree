@@ -52,9 +52,76 @@ class DellTest {
         assertEquals(80, talk.state.batteryRight)
         assertEquals(74, talk.state.batteryCase)
         assertTrue(talk.poll().contains(RacePacket.of(0x0cc7)))
-        assertTrue(talk.feed(reply(0x0cc7, 0, 0, 0x82, 0, 0x83, 0, 0xc9)).changed)
+        assertTrue(talk.feed(reply(0x0cc7, 0, 0xd0, 0xc6, 0xc9, 0, 0, 0xaa)).changed)
         assertEquals(73, talk.state.batteryCase)
+        assertFalse(talk.feed(reply(0x0cc7, 0, 0xd0, 0xc6, 0x49)).changed)
+        assertFalse(talk.feed(reply(0x0cc7, 0, 0xd0, 0xc6, 0xff)).changed)
+        assertTrue(talk.feed(reply(0x0cc7, 0, 0xd0, 0xc6, 0x80)).changed)
+        assertEquals(0, talk.state.batteryCase)
         assertFalse(talk.feed(reply(JblRace.BATTERY, 0, 1, 255)).changed)
+    }
+
+    @Test
+    fun onlyEarbudsQueryCaseFirmwareAndOnlyAcceptTheVersionSelector() {
+        val earbuds = DellTalk(DellProduct.EB525)
+        val headset = DellTalk(DellProduct.WL727)
+        val request = RacePacket.of(0x0cc8, 0, 5)
+        assertTrue(earbuds.start().contains(request))
+        assertFalse(headset.allowed(request))
+        val text = "0x123".encodeToByteArray()
+        val idReply = RacePacket(0x0cc8, byteArrayOf(0, 0, 3) + text, JblRace.TYPE_RESPONSE)
+        val fwReply = RacePacket(0x0cc8, byteArrayOf(0, 0, 5) + text + ByteArray(12), JblRace.TYPE_RESPONSE)
+        assertFalse(earbuds.answers(request, idReply))
+        assertFalse(earbuds.feed(idReply.bytes()).changed)
+        assertTrue(earbuds.answers(request, fwReply))
+        assertTrue(earbuds.feed(fwReply.bytes()).changed)
+        assertFalse(headset.feed(fwReply.bytes()).changed)
+        assertEquals(
+            Setting.Information("dell_case_firmware", "1.2.3"),
+            earbuds.groups.flatMap { it.settings }.filterIsInstance<Setting.Information>().single(),
+        )
+    }
+
+    @Test
+    fun customAncUsesDifferentWriteAndReadFieldOrderAndOnlyOffersAdaptiveOnTwoModels() {
+        val capable = listOf(DellProduct.EB525, DellProduct.WL527, DellProduct.WL727)
+        val read = RacePacket.of(0x46)
+        val adaptive = RacePacket.of(0x45, 0, 5)
+        for (product in DellProduct.entries) {
+            val talk = DellTalk(product)
+            assertEquals(product in capable, talk.start().contains(read))
+            assertFalse(talk.allowed(adaptive))
+            assertNull(talk.set(Command.ANC_MODE, 1))
+            assertFalse(talk.feed(reply(0x46, 1, 5, 0)).changed)
+            assertEquals(product in capable, talk.feed(reply(0x46, 0, 5, 0)).changed)
+            if (product !in capable) continue
+            val supportsAdaptive = product != DellProduct.EB525
+            assertEquals(1, talk.state.number(Command.ANC_MODE))
+            val toggle = Setting.Toggle("dell_adaptive_anc", true)
+            val rows = talk.groups.flatMap { it.settings }
+            assertEquals(supportsAdaptive, toggle in rows)
+            assertEquals(adaptive.takeIf { supportsAdaptive }, talk.change(SettingChange.Toggle(toggle.key, true))?.single())
+            assertEquals(supportsAdaptive, talk.allowed(adaptive))
+            if (supportsAdaptive) {
+                val disable = talk.change(SettingChange.Toggle(toggle.key, false))!!.single()
+                assertEquals(RacePacket.of(0x45, 0, 1), disable)
+                assertTrue(talk.allowed(disable))
+            }
+            assertTrue(talk.feed(reply(0x46, 0, 2, 0x30)).changed)
+            assertEquals(
+                Setting.Level("dell_transparency_level", 3, 1, 5),
+                talk.groups.flatMap { it.settings }.filterIsInstance<Setting.Level>().single(),
+            )
+            assertNull(talk.change(SettingChange.Toggle(toggle.key, true)))
+            val change = talk.change(SettingChange.Level("dell_transparency_level", 5))!!.single()
+            assertArrayEquals(byteArrayOf(5, 0x5a, 4, 0, 0x45, 0, 0x50, 2), change.bytes())
+            assertTrue(talk.allowed(change))
+            assertFalse(talk.allowed(RacePacket.of(0x45, 2, 0x50)))
+            assertFalse(talk.allowed(RacePacket.of(JblRace.ANC, 0, 0x0b)))
+            assertNull(talk.change(SettingChange.Level("dell_transparency_level", 0)))
+            assertEquals(listOf(read), talk.takeReadBacks())
+            assertEquals(RacePacket.of(0x45, 0, 1), talk.set(Command.ANC_MODE, 1)?.single())
+        }
     }
 
     @Test
@@ -134,6 +201,48 @@ class DellTest {
         talk.bytes(curve)
         assertTrue(talk.feed(reply(JblRace.PEQ_REALTIME, 0)).changed)
         assertEquals(listOf(0, 1, 2, 1, 0), talk.bandEq.eqReport?.gains)
+    }
+
+    @Test
+    fun selectingAnExistingCustomSlotReadsItsStoredCurveWithoutWritingNv() {
+        val talk = DellTalk(DellProduct.WL727)
+        val path = byteArrayOf(1, 0, 0, 0, 2, 0xe4.toByte())
+        val subset = byteArrayOf(2, 0, 1, 0, 0, 0, 0x10, 0xe4.toByte(), 1, 0, 0, 0, 0x2d, 0xe4.toByte())
+        talk.feed(nv("AB158x".encodeToByteArray()))
+        repeat(2) { attempt ->
+            assertEquals(RacePacket.nvRead(0xe401, 1000), talk.takeOutbox().single())
+            talk.feed(nv(path))
+            assertEquals(RacePacket.nvRead(0xe402, 1000), talk.takeOutbox().single())
+            talk.feed(nv(subset))
+            assertEquals(RacePacket.mmiGet(0), talk.takeOutbox().single())
+            talk.feed(reply(JblRace.MMI_GET, 0, 0, 0, attempt + 1))
+            if (attempt == 0) {
+                assertEquals(listOf("Default", "Custom 2"), talk.bandEq.eqPresetNames)
+                assertEquals("Default", talk.bandEq.eqReport?.preset)
+                assertNull(talk.bandEq.eqPresetFrames("Custom 1"))
+                val select = RaceParser().feed(talk.bandEq.eqPresetFrames("Custom 2")!!.single()).single()
+                assertEquals(RacePacket.of(0x0900, 0, 0, 2), select)
+                assertTrue(talk.isEqWrite(select))
+                assertEquals(listOf(RacePacket.mmiGet(0)), talk.eqReadBack(listOf(select)))
+                talk.feed(reply(JblRace.MMI_GET, 0, 0, 0, 2))
+            }
+        }
+        assertEquals(RacePacket.nvRead(0xef01, 1000), talk.takeOutbox().single())
+        assertFalse(talk.allowed(RacePacket.of(JblRace.NV_WRITE, 1, 0xef, 1, 0, 0, 0, 0)))
+        val curve = ByteArray(185)
+        curve[0] = 1
+        for ((band, hz) in listOf(125, 250, 1000, 4000, 8000).withIndex()) {
+            val at = 5 + band * 18
+            curve[at] = 1
+            curve[at + 1] = 2
+            for ((field, number) in listOf(hz * 100, 200, hz * 100, 100).withIndex()) {
+                for (b in 0..3) curve[at + 2 + field * 4 + b] = (number shr (b * 8)).toByte()
+            }
+        }
+        assertTrue(talk.feed(nv(curve)).changed)
+        assertEquals("Custom 2", talk.bandEq.eqReport?.preset)
+        assertEquals(List(5) { 2 }, talk.bandEq.eqReport?.gains)
+        assertTrue(talk.takeOutbox().isEmpty())
     }
 
     private fun nv(data: ByteArray): ByteArray =

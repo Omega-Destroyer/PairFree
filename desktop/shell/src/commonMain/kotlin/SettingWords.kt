@@ -128,6 +128,7 @@ class SettingWords(private val strings: DesktopStrings) {
     }
 
     fun settingTitle(key: String): String = if (key.startsWith("jb_")) t(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: "unknown") else if (key.startsWith("jbl_av_band_")) t("setting_jbl_av_band", key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
+        "dell_case_firmware" -> t("setting_dell_case_firmware")
         "dell_busy_light" -> t("setting_dell_busy_light")
         "dell_answer_call" -> t("setting_dell_answer_call")
         "dell_mic_noise" -> t("setting_dell_mic_noise")
@@ -140,6 +141,7 @@ class SettingWords(private val strings: DesktopStrings) {
         "dell_wear_sensitivity" -> t("setting_dell_wear_sensitivity")
         "dell_earbud_answer" -> t("setting_dell_earbud_answer")
         "dell_auto_off" -> t("setting_dell_auto_off")
+        "dell_adaptive_anc" -> t("setting_dell_adaptive_anc")
         "dell_transparency_level" -> t("setting_dell_transparency_level")
         "dell_eq_custom" -> t("setting_dell_eq_custom")
         "dell_gesture_left_tap" -> t("setting_dell_touch_left_tap")

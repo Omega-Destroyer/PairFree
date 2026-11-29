@@ -1,0 +1,34 @@
+Bluetooth name:  JBL Endurance Peak 4
+Brand:           JBL
+Model:           JBL Endurance Peak 4 (product 2151, Bluetooth LE)
+Firmware:        26.4.10
+App:             PairFree 0.18.0
+OS:              Android 17 (API 37)
+Captured:        2026-11-29 21:53 UTC
+
+The last answer to each of PairFree's reads (command, with the status type or feature id:
+payload as hex; the device info's name and address are blanked):
+  p4.000c: 1a 04 0a
+  p4.0012: 08 87
+  p4.000d: 64
+  p4.000e: 64
+  p4.1f03: 64
+  p4.1f01: 19 20 0a
+  p4.0004: 51 21
+  p4.0018: 07
+  p4.0019: 07
+  p4.001a: 00
+  p4.1e00: 00
+  p4.1e01: 00
+  p4.1e02: 7f
+  p4.1e03: ff
+  p4.1e04: e8 03 00 00
+  p4.100f: 00 01 2e 00 18 01 90 01
+  p4.0c40: ff
+  p4.0015: 32
+  p4.0023: 02
+  p4.0025: 7f
+  p4.0022: 01
+  p4.0029: 00
+  p4.0027: ff
+  p4.0e02: c1 01 0a 00 00 00 00 30 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 42 00 00 80 bf 00 00 80 3f 01 00 00 80 42 00 00 80 bf 00 00 80 3f 01 00 00 fa 42 00 00 00 00 00 00 80 3f 01 00 00 7a 43 00 00 c0 c0 00 00 80 3f 01 00 00 fa 43 00 00 a0 c0 00 00 80 3f 01 00 00 7a 44 00 00 00 c0 00 00 80 3f 01 00 00 fa 44 00 00 00 00 00 00 80 3f 01 00 00 7a 45 00 00 80 3f 00 00 80 3f 01 00 00 fa 45 00 00 80 3f 00 00 80 3f 01 00 00 7a 46 00 00 80 3f 00 00 80 3f

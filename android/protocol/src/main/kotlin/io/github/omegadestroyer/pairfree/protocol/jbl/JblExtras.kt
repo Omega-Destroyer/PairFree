@@ -74,7 +74,7 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
         if (has(SPATIAL)) add(JblPacket.of(JblCommand.SPATIAL, READ))
         if (has(SPEAK_TO_CHAT)) add(JblPacket.of(JblCommand.SPEAK_TO_CHAT, READ))
         if (has(LOW_VOLUME_EQ) && model.family == JblModel.Family.DIRECT) add(JblPacket.of(JblCommand.LOW_VOLUME_EQ, READ))
-        if (has(GESTURES) || has(QUANTUM_DIALS)) add(gestureRead())
+        if (has(GESTURES) || has(QUANTUM_DIALS) || ui4.isNotEmpty() && !p4) add(gestureRead())
         if (has(FUNCTION_BUTTON)) add(JblPacket.of(JblCommand.FUNCTION_BUTTON, READ))
         if (has(TOUCH_PANEL)) add(JblPacket.of(JblCommand.TOUCH_PANEL, READ))
         if (has(ADAPTIVE_ANC) || has(AUTO_COMPENSATION) || has(ANC_LEVEL) || has(AA_LEVEL) || has(LEAKAGE_COMP) || has(EAR_CANAL_COMP)) add(JblPacket.of(JblCommand.NOISE_MODES, ADVANCED_READ))
@@ -88,7 +88,7 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
     }
 
     /** The protocol 4 features read with the model's own. */
-    fun p4Features(): List<Int> = if (!p4) emptyList() else kit.p4Features() + listOfNotNull(
+    fun p4Features(): List<Int> = if (!p4) emptyList() else kit.p4Features() + ui4Ids().map { P4_GESTURE.getValue(it) } + listOfNotNull(
         JblP4.FEATURE_SMART_SWITCH.takeIf { has(SMART_AV) },
         JblP4.FEATURE_VOICE_PROMPT.takeIf { has(VOICE_PROMPTS) },
         JblP4.FEATURE_BALANCE.takeIf { has(BALANCE) },
@@ -345,8 +345,66 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
         }
     }
 
+    // ---- the newer gesture page (GestureUi4Card) -------------------------------------------------------------------------------------------------
+
+    private val ui4 = model.ui4Sets
+
+    /** The gestures any of a side's sets writes, by JBL's numbers; all sides' without one. */
+    private fun ui4Ids(side: String? = null): List<Int> = ui4.filterKeys { side == null || it == side }.flatMap { (name, sets) ->
+        val ids = SIDE_GESTURES.getValue(name)
+        ids.indices.filter { i -> sets.values.any { it.getOrNull(i) != null } }.map { ids[it] }
+    }
+
+    /** A protocol 4 gesture feature's value: the action of the gesture the feature stands for. False for another feature. */
+    fun p4Gesture(feature: Int, value: ByteArray): Boolean {
+        val id = P4_GESTURE.entries.firstOrNull { it.value == feature }?.key ?: return false
+        if (id !in ui4Ids()) return false
+        if (value.isNotEmpty()) gestures[id] = value.u8(0)
+        return true
+    }
+
+    /** The set a side's actions make: the one whose gestures they all are, the noise cycle on the tap being any of them. Null for a mix of its own. */
+    private fun ui4Name(side: String): String? {
+        val ids = SIDE_GESTURES.getValue(side)
+        return ui4[side].orEmpty().entries.firstOrNull { (set, actions) ->
+            actions.withIndex().all { (i, action) ->
+                action == null || gestures[ids[i]] == action || set == AMBIENT && i == 0 && gestures[ids[i]] in NOISE_CYCLES
+            }
+        }?.key
+    }
+
+    private fun ui4Row(side: String, key: String): List<Setting> {
+        val sets = ui4[side] ?: return emptyList()
+        if (ui4Ids(side).none { it in gestures }) return emptyList()
+        return listOf(Setting.Choice(key, ui4Name(side), TOUCH_SETS.filter { it in sets }))
+    }
+
+    /** The headphones' action button and touch panel, each with its own sets. */
+    fun ui4HeadphoneRows(): List<Setting> = if (model.form != Form.HEADPHONES) emptyList() else ui4Row("left", UI4_BUTTON) + ui4Row("right", UI4_PANEL)
+
+    /**
+     * One side set to [option], as the page writes it (yp.l.c): only the gestures the set lists. The ambient set keeps the noise cycle the tap already
+     * has. Protocol 4 takes one feature a gesture (`General4Control.setGestureStatus`), the others the `77` write.
+     */
+    private fun ui4Touch(side: String, option: String): JblFrame? {
+        val actions = ui4[side]?.get(option) ?: return null
+        val ids = SIDE_GESTURES.getValue(side)
+        val pairs = actions.withIndex().mapNotNull { (i, action) ->
+            var value = action ?: return@mapNotNull null
+            if (option == AMBIENT && i == 0) gestures[ids[i]]?.takeIf { it in NOISE_CYCLES }?.let { value = it }
+            ids[i] to value
+        }
+        pairs.forEach { (id, value) -> gestures[id] = value }
+        return if (p4) {
+            JblP4Packet.set(*pairs.map { (id, value) -> P4_GESTURE.getValue(id) to byteArrayOf(value.toByte()) }.toTypedArray())
+        } else {
+            JblPacket.of(JblCommand.GESTURES, SET, *pairs.flatMap { (id, value) -> listOf(ID_WIRE.getValue(id), value) }.toIntArray())
+        }
+    }
+
     /** The touch set of one earbud ("left" or "right"), as JBL's gesture page offers them. */
     fun touchRows(side: String): List<Setting> {
+        if (ui4.isNotEmpty()) return if (model.form == Form.HEADPHONES) emptyList() else ui4Row(side, TOUCH_KEYS.getValue(side))
         if (!has(GESTURES)) return emptyList()
         val ids = SIDE_GESTURES.getValue(side)
         if (ids.none { it in gestures }) return emptyList()
@@ -437,8 +495,10 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
             else -> null
         }
         is SettingChange.Choice -> when (change.key) {
-            TOUCH_LEFT -> touch("left", change.option)?.let(::listOf)
-            TOUCH_RIGHT -> touch("right", change.option)?.let(::listOf)
+            TOUCH_LEFT -> (if (ui4.isNotEmpty()) ui4Touch("left", change.option) else touch("left", change.option))?.let(::listOf)
+            TOUCH_RIGHT -> (if (ui4.isNotEmpty()) ui4Touch("right", change.option) else touch("right", change.option))?.let(::listOf)
+            UI4_BUTTON -> ui4Touch("left", change.option)?.let(::listOf)
+            UI4_PANEL -> ui4Touch("right", change.option)?.let(::listOf)
             SMART_KEY -> smart(change.option)?.let(::listOf)
             SPATIAL_KEY -> listOf(spatial(change.option))
             VOICE_AWARE_KEY -> voiceAware(change.option)
@@ -507,7 +567,8 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
             SAFE_SOUND_KEY -> JblPacket.of(JblCommand.SAFE_SOUND, READ)
             SPATIAL_KEY -> JblPacket.of(JblCommand.SPATIAL, READ)
             TALK_KEY -> JblPacket.of(JblCommand.SPEAK_TO_CHAT, READ)
-            TOUCH_LEFT, TOUCH_RIGHT, DIAL_ONE_KEY, DIAL_TWO_KEY, BUTTON_KEY -> gestureRead()
+            TOUCH_LEFT, TOUCH_RIGHT, UI4_BUTTON, UI4_PANEL, DIAL_ONE_KEY, DIAL_TWO_KEY, BUTTON_KEY ->
+                if (p4) JblP4Packet.get(ui4Ids().map { P4_GESTURE.getValue(it) }) else gestureRead()
             FUNCTION_KEY -> JblPacket.of(JblCommand.FUNCTION_BUTTON, READ)
             PANEL_KEY -> JblPacket.of(JblCommand.TOUCH_PANEL, READ)
             ADAPTIVE_KEY, COMPENSATION_KEY, LEAKAGE_KEY, EAR_CANAL_KEY -> JblPacket.of(JblCommand.NOISE_MODES, ADVANCED_READ)
@@ -842,6 +903,12 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
         const val MUTE_LEFT = "find_mute_left"
         const val MUTE_RIGHT = "find_mute_right"
         const val OFF = "off"
+        const val UI4_BUTTON = "jbl_ui4_button"
+        const val UI4_PANEL = "jbl_ui4_panel"
+
+        /** The protocol 4 feature of each gesture (`getFeature4ByGestureId`). */
+        private val P4_GESTURE = mapOf(1 to 0x0F04, 3 to 0x0F05, 7 to 0x0F06, 49 to 0x0F0A, 2 to 0x0F07, 4 to 0x0F08, 8 to 0x0F09, 50 to 0x0F0C)
+
         const val TOUCH_LEFT = "jbl_touch_left"
         const val TOUCH_RIGHT = "jbl_touch_right"
         private val TOUCH_KEYS = mapOf("left" to TOUCH_LEFT, "right" to TOUCH_RIGHT)

@@ -654,6 +654,8 @@ class SettingWords(private val strings: DesktopStrings) {
         "jbl_speak_to_chat" -> t("setting_jbl_speak_to_chat")
         "jbl_hi_res" -> t("setting_jbl_hi_res")
         "jbl_touch_left", "jbl_touch_right" -> t("touch_controls")
+        "jbl_ui4_button" -> t("setting_jbl_place_button")
+        "jbl_ui4_panel" -> t("setting_jbl_place_touch_panel")
         "jbl_adaptive_anc" -> t("setting_jbl_adaptive_anc")
         "jbl_low_volume_eq" -> t("setting_jbl_low_volume_eq")
         "jbl_auto_compensation" -> t("setting_jbl_auto_compensation")
@@ -1086,7 +1088,7 @@ class SettingWords(private val strings: DesktopStrings) {
         "jbl_case_wake" -> t("setting_jbl_case_wake_note")
         "jbl_ear_tips" -> t("setting_jbl_ear_tips_note")
         "jbl_speak_to_chat" -> t("setting_jbl_speak_to_chat_note")
-        "jbl_touch_left", "jbl_touch_right" -> t("setting_jbl_touch_note")
+        "jbl_touch_left", "jbl_touch_right", "jbl_ui4_button", "jbl_ui4_panel" -> t("setting_jbl_touch_note")
         "jbl_adaptive_anc" -> t("setting_jbl_adaptive_anc_note")
         "jbl_low_volume_eq" -> t("setting_jbl_low_volume_eq_note")
         "jbl_auto_compensation" -> t("setting_jbl_auto_compensation_note")
@@ -1720,7 +1722,7 @@ class SettingWords(private val strings: DesktopStrings) {
                 else -> "setting_jbl_movie"
             },
         )
-        key == "jbl_touch_left" || key == "jbl_touch_right" -> t(
+        key == "jbl_touch_left" || key == "jbl_touch_right" || key == "jbl_ui4_button" || key == "jbl_ui4_panel" -> t(
             when (option) {
                 "playback" -> "setting_jbl_touch_playback"
                 "ambient" -> "setting_jbl_touch_ambient"

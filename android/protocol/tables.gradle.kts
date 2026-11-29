@@ -821,6 +821,16 @@ val generateBoseTables = tasks.register<GenerateBoseTables>("generateBoseTables"
 
 /** Writes JBL's Harman commands and models from data/jbl. */
 abstract class GenerateJblTables : DefaultTask() {
+    /** A model's newer gesture page sets as one string (JblModel.ui4Gestures), or null. */
+    private fun ui4(value: Any?): String {
+        val sides = value as Map<*, *>? ?: return "null"
+        return sides.entries.joinToString("|", "\"", "\"") { (side, sets) ->
+            "$side:" + (sets as Map<*, *>).entries.joinToString(";") { (set, actions) ->
+                "$set=" + (actions as List<*>).joinToString(",") { if (it == null) "" else (it as Number).toInt().toString() }
+            }
+        }
+    }
+
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     abstract val commandsJson: RegularFileProperty
@@ -1052,7 +1062,7 @@ abstract class GenerateJblTables : DefaultTask() {
                     "extras = $extras, smartAudioVideo = $sav, besSmartSwitch = ${d["smart_switch"] == "bes"}, effects = $effects, gestureNoise = ${(d["gesture_noise"] as Number?)?.toInt() ?: 11}, " +
                     "racePush = ${d["push_status"] != false}, names = ${(d["names"] as List<*>? ?: emptyList<Any>()).joinToString(", ", "listOf(", ")") { str(it) }}, eq = $eq, " +
                     "airohaGestures = ${d["airoha_gestures"]?.let { str(it) } ?: "null"}, gestureUll = ${d["gesture_ull"] == true}, " +
-                    "p5Gestures = ${d["p5_gestures"]?.let { str(it) } ?: "null"}),",
+                    "p5Gestures = ${d["p5_gestures"]?.let { str(it) } ?: "null"}, ui4Gestures = ${ui4(d["ui4_gestures"])}),",
             )
         }
         out.appendLine(")")

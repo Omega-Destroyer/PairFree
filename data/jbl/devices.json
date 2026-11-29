@@ -1003,6 +1003,7 @@
       "noise": "modes",
       "modes": ["anc", "ambient_aware", "talk_thru"],
       "config": "jbl_wave_buds_2.json",
+      "ui4_gestures": {"left": {"ambient": [11, 4, 0, 161], "volume": [1, 2, 0, 161], "playback": [10, 5, 6, 161], "none": [0, 0, 0, 0]}, "right": {"ambient": [11, 4, 0, 161], "volume": [1, 2, 0, 161], "playback": [10, 5, 6, 161], "none": [0, 0, 0, 0]}},
       "smart_audio_video": {
         "normal": [197, 46, 280],
         "audio": [256, 46, 280],
@@ -1031,6 +1032,7 @@
       "noise": "modes",
       "modes": ["ambient_aware", "talk_thru"],
       "config": "jbl_wave_flex_2.json",
+      "ui4_gestures": {"left": {"ambient": [13, 4, 0, 161], "volume": [1, 2, 0, 161], "playback": [8, 5, 6, 161], "none": [0, 0, 0, 0]}, "right": {"ambient": [13, 4, 0, 161], "volume": [1, 2, 0, 161], "playback": [8, 5, 6, 161], "none": [0, 0, 0, 0]}},
       "smart_audio_video": {
         "normal": [197, 46, 280],
         "audio": [256, 46, 280],
@@ -1224,6 +1226,7 @@
       "noise": "modes",
       "modes": ["ambient_aware", "talk_thru"],
       "config": "jbl_vibe_flex_2.json",
+      "ui4_gestures": {"left": {"ambient": [13, 4, 0, 161], "volume": [1, 2, 0, 161], "playback": [8, 5, 6, 161], "none": [0, 0, 0, 0]}, "right": {"ambient": [13, 4, 0, 161], "volume": [1, 2, 0, 161], "playback": [8, 5, 6, 161], "none": [0, 0, 0, 0]}},
       "smart_audio_video": {
         "normal": [197, 46, 280],
         "audio": [256, 46, 280],
@@ -1252,6 +1255,7 @@
       "noise": "modes",
       "modes": ["anc", "ambient_aware", "talk_thru"],
       "config": "jbl_vibe_buds_2.json",
+      "ui4_gestures": {"left": {"ambient": [11, 4, 0, 161], "volume": [1, 2, 0, 161], "playback": [10, 5, 6, 161], "none": [0, 0, 0, 0]}, "right": {"ambient": [11, 4, 0, 161], "volume": [1, 2, 0, 161], "playback": [10, 5, 6, 161], "none": [0, 0, 0, 0]}},
       "smart_audio_video": {
         "normal": [197, 46, 280],
         "audio": [256, 46, 280],
@@ -1284,6 +1288,7 @@
       "auto_off_minutes": [30, 60, 120],
       "auto_play_pause": true,
       "config": "jbl_tour_one_m3.json",
+      "ui4_gestures": {"left": {"ambient": [11, 4, null, null]}, "right": {"playback": [8, 5, 6, 161], "none": [0, 0, 0, 0]}},
       "smart_audio_video": {
         "normal": [197, 46, 130, 230],
         "audio": [256, 53, 130, 230],
@@ -1400,6 +1405,7 @@
       "auto_off": "p4",
       "auto_off_minutes": [30, 60, 120],
       "config": "jbl_sense_lite.json",
+      "ui4_gestures": {"left": {"volume": [1, 2, 0, 161], "playback": [8, 5, 6, 161], "none": [0, 0, 0, 0]}, "right": {"volume": [1, 2, 0, 161], "playback": [8, 5, 6, 161], "none": [0, 0, 0, 0]}},
       "smart_audio_video": {
         "normal": [197, 46, 200, 200],
         "audio": [256, 46, 200, 200],
@@ -1428,6 +1434,7 @@
       "auto_off": "p4",
       "auto_off_minutes": [30, 60, 120],
       "config": "jbl_endurance_zone.json",
+      "ui4_gestures": {"left": {"volume": [1, 2, 0, 161], "playback": [8, 5, 6, 161], "none": [0, 0, 0, 0]}, "right": {"volume": [1, 2, 0, 161], "playback": [8, 5, 6, 161], "none": [0, 0, 0, 0]}},
       "smart_audio_video": {
         "normal": [197, 46, 220, 600],
         "audio": [226, 46, 220, 600],
@@ -1513,6 +1520,7 @@
       "auto_off": "p4",
       "auto_off_minutes": [30, 60, 120],
       "config": "jbl_soundgear_clips.json",
+      "ui4_gestures": {"left": {"volume": [1, 2, 0, 161], "playback": [8, 5, 6, 161], "none": [0, 0, 0, 0]}, "right": {"volume": [1, 2, 0, 161], "playback": [8, 5, 6, 161], "none": [0, 0, 0, 0]}},
       "smart_audio_video": {
         "normal": [197, 46, 280],
         "audio": [256, 46, 280],
@@ -1611,7 +1619,7 @@
       }
     },
     {
-      "name": "JBL Endurance Peak 4", "reports": ["data/jbl/reports/2151_26.13.10.txt"],
+      "name": "JBL Endurance Peak 4", "reports": ["data/jbl/reports/2151_26.13.10.txt", "data/jbl/reports/2151_26.4.10.txt"],
       "pids": ["2151"],
       "kind": "earbuds",
       "connect": "BLE",
@@ -1622,6 +1630,7 @@
       "noise": "mode4",
       "modes": ["anc", "ambient_aware", "talk_thru"],
       "config": "jbl_endurance_peak_4.json",
+      "ui4_gestures": {"left": {"ambient": [11, 4, 0, 161], "volume": [1, 2, 0, 161], "playback": [8, 5, 6, 161], "none": [0, 0, 0, 0]}, "right": {"ambient": [11, 4, 0, 161], "volume": [1, 2, 0, 161], "playback": [8, 5, 6, 161], "none": [0, 0, 0, 0]}},
       "smart_audio_video": {
         "normal": [197, 46, 280, 400],
         "audio": [256, 46, 280, 400],
@@ -1652,6 +1661,7 @@
       "auto_off": "p4",
       "auto_off_minutes": [30, 60, 120],
       "config": "jbl_sense_pro.json",
+      "ui4_gestures": {"left": {"volume": [1, 2, 0, 161], "playback": [8, 5, 6, 161], "none": [0, 0, 0, 0]}, "right": {"volume": [1, 2, 0, 161], "playback": [8, 5, 6, 161], "none": [0, 0, 0, 0]}},
       "smart_audio_video": {
         "normal": [197, 46, 280, 200],
         "audio": [256, 46, 280, 200],
@@ -1679,6 +1689,7 @@
       "noise": "modes",
       "modes": ["anc", "ambient_aware", "talk_thru"],
       "config": "jbl_tune_255nc.json",
+      "ui4_gestures": {"left": {"ambient": [11, 4, 0, 161], "volume": [1, 2, 0, 161], "playback": [8, 5, 6, 161], "none": [0, 0, 0, 0]}, "right": {"ambient": [11, 4, 0, 161], "volume": [1, 2, 0, 161], "playback": [8, 5, 6, 161], "none": [0, 0, 0, 0]}},
       "smart_audio_video": {
         "normal": [197, 46, 280],
         "audio": [256, 46, 280],
@@ -2775,6 +2786,7 @@
       "family": "airoha",
       "noise": "race",
       "config": "jbl_tour_pro_3.json",
+      "airoha_gestures": "ui4",
       "modes": ["anc", "ambient_aware", "talk_thru"],
       "auto_off": "race",
       "auto_off_minutes": [30, 60, 120],
@@ -2805,6 +2817,7 @@
       "family": "airoha",
       "noise": "race",
       "config": "jbl_endurance_race_2.json",
+      "airoha_gestures": "ui4",
       "modes": ["anc", "ambient_aware", "talk_thru"],
       "auto_off": "race",
       "auto_off_minutes": [30, 60, 120],
@@ -2833,6 +2846,7 @@
       "family": "airoha",
       "noise": "race",
       "config": "jbl_wave_beam_2.json",
+      "airoha_gestures": "ui4",
       "modes": ["anc", "ambient_aware", "talk_thru"],
       "auto_off": "race",
       "auto_off_minutes": [30, 60, 120],
@@ -2861,6 +2875,7 @@
       "family": "airoha",
       "noise": "race",
       "config": "jbl_vibe_beam_2.json",
+      "airoha_gestures": "ui4",
       "modes": ["anc", "ambient_aware", "talk_thru"],
       "auto_off": "race",
       "auto_off_minutes": [30, 60, 120],

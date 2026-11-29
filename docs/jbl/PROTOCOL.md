@@ -263,14 +263,30 @@ The noise cycle is `0B` (noise cancelling and ambient sound) or the one the tap 
 default (`AppUtils.isDefaultMultiAi`); with Google Assistant or Alexa chosen in JBL's app, the
 playback set holds for that assistant instead. PairFree does not read that choice and always writes
 `A1`. The read names a side's set by its tap action, else its hold (`CustomGesture.generateName`).
-The other gesture pages: `GestureUi4Card` builds its sets from the product list's `customizedGesture`, which only
-the Endurance Race 2 among its models has (section 10.1; the others' page offers nothing); the customized button page
+The other gesture pages: `GestureUi4Card` (section 4.9.1); the customized button page
 of 23 protocol 4 models is section 6.1. `HeadLive670GestureCard` and `HeadLive770GestureCard` (Live 670NC, 770NC,
 675NC and 775NC) open this same page for the left channel alone, so those headphones get these sets, starting the
 noise set at `0D` as headphones do. Not covered yet: `HeadTourOneGestureCard` (the Tour One's class reads gestures but
 has no write; what it sets is tap and hold on the touch panel, `AA 79 03 00 01` and the function, from the customize
 controls page) and `HeadQuantumGestureCard` (the Quantum 360 and 910 headsets' touch panel page, `wp.k`). Touch sensitivity (protocol 4 features `4033` and `4034`) sits on the
 customized-button page, whose levels come from the same server resources, so it is left out too.
+
+### 4.9.1 The newer gesture page (`GestureUi4Card`)
+
+15 models. Corrected 2026-11-29 (issue #96): its sets are not in the product list alone, but in each model's dashboard file, `assets/config/dash4/<model>.json`,
+under `gestureConfig`: per side, named sets (`ambientSoundControl`, `volumeControl`, `playPauseControl`, `none`) of `singleTap`, `doubleTap`, `tripleTap`
+and `tapHold` actions. The page builds its writes from these (`yp.l.c`; names to numbers in `yp.j`: gestures 1, 3, 7, 49 on the left and 2, 4, 8, 50 on the
+right; actions as section 4.9, play or pause alone being 8), writing only the gestures a set lists. The ambient set's tap takes one of the noise cycles
+(`singleTapNumber`), so PairFree keeps the one the tap already has.
+
+- Protocol 3 models (Wave Buds 2, Wave Flex 2, Vibe Flex 2, Vibe Buds 2, Tune 255NC): the `77` write and read of section 4.9
+  (`HmProtocol3DeviceStatusControl.setGestureStatus`).
+- Protocol 4 models (Endurance Peak 4, Endurance Zone, Soundgear Clips, Sense Lite, Sense Pro, Tour One M3): one feature a gesture, `0F04` to `0F0C`
+  (`General4Control.setGestureStatus`, `getFeature4ByGestureId`), read the same way. The Tour One M3's left side is its action button (tap and double tap
+  only) and its right the touch panel.
+- Airoha models (Tour Pro 3, Endurance Race 2, Wave Beam 2, Vibe Beam 2): the same sets, written to the key maps (section 10.1).
+
+`devices.json` keeps the sets as `ui4_gestures`. Not tried on any of them.
 
 ### 4.10 Adaptive noise cancelling and auto compensation: `91`
 
@@ -790,14 +806,12 @@ writes nothing there, and the plain variant's read leaves out a gesture it canno
 Which sets each model gets follows JBL's pages: the dashboard's gesture card (`sp.a`; Live Buds 3, Live Free 2,
 Quantum TWS and TWS Air, Reflect Aero) has the sets of section 4.9 with the second long press at 0, and on the
 Quantum TWS the low latency switch (14) on the triple tap of the noise control and volume sets; the newer gesture card
-(`GestureUi4Card`, `yp.q`) on the Endurance Race 2 takes its sets from the product list's `customizedGesture`
-(playback 8, 5, hold 161, 6; noise control 11 or the cycle the tap has, 4, 161, 0; volume 1, 2, 161, 0; none), in that
-order of tap, double tap, hold and triple tap; the older settings
+(`GestureUi4Card`, section 4.9.1) on the Endurance Race 2, Tour Pro 3, Wave Beam 2 and Vibe Beam 2 has the dashboard file's sets (playback 8, 5, hold 161, 6;
+noise control 11 or the cycle the tap has, 4, 161, 0; volume 1, 2, 161, 0; none), in that order of tap, double tap, hold and triple tap; the older settings
 page (`em.o`, `AppUtils.setCommandAiRoHaGesture`; Reflect Mini NC, Live Free NC+) has playback (8, 5, 6, hold 161),
 noise control (9, 4, 0, 161), volume (1, 2, 0, 161), the phone's voice assistant on the hold (one earbud at a time;
 its tap, 160, writes nothing on these chips) and none. The Club Pro+ has no gesture page; the Tune 670NC, 770NC,
-775NC and 777NC have no gesture card; the Tour Pro 3, Wave Beam 2 and Vibe Beam 2 have the newer card but no sets in
-JBL's product list, so JBL's app offers nothing there either.
+775NC and 777NC have no gesture card.
 
 ## 11. Equalizer
 

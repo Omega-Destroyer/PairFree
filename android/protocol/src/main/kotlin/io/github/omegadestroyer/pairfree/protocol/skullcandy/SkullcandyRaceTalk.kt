@@ -1,6 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol.skullcandy
 
 import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Value
 import io.github.omegadestroyer.pairfree.protocol.Fed
@@ -140,6 +141,10 @@ public class SkullcandyRaceTalk(public val product: SkullcandyProduct) : Session
 
     /** The gains last written to the earbuds in this connection, by band; null before a write. */
     public var eqGains: List<Double>? = null
+        private set
+
+    /** The custom curve's frequencies and Qs, as last written or read. */
+    public var eqTune: List<EqBandTune>? = null
         private set
 
     /** True once a curve has gone out and every step has been answered. */
@@ -496,15 +501,19 @@ public class SkullcandyRaceTalk(public val product: SkullcandyProduct) : Session
      * The first frames of the write of the custom curve [gains] (one per band, in dB, within the model's range) with the master gain [masterDb]; the later steps follow as the earbuds
      * answer. Null when the chip is not known yet, the model has no custom curve, the gains do not fit the bands or the library refuses the curve.
      */
-    public fun eqCurve(gains: List<Double>, masterDb: Double = 0.0): List<ByteArray>? {
-        if (!hasCustomEq || gains.size != eqBandsHz.size) return null
+    public fun eqCurve(gains: List<Double>, masterDb: Double = 0.0, tune: List<EqBandTune>? = null): List<ByteArray>? {
+        if (!hasCustomEq || gains.size != eqBandsHz.size || tune != null && tune.size != eqBandsHz.size) return null
         val c = chip ?: return null
         val range = eqRangeDb.toDouble()
-        val bands = eqBandsHz.mapIndexed { i, hz -> JblEqBand(2, hz.toFloat(), gains[i].coerceIn(-range, range).toFloat(), SkullcandyEq.Q) }
+        val bands = eqBandsHz.mapIndexed { i, hz ->
+            val band = tune?.get(i)
+            JblEqBand(2, (band?.hz ?: hz).toFloat(), gains[i].coerceIn(-range, range).toFloat(), band?.q?.toFloat() ?: SkullcandyEq.Q)
+        }
         val earbuds = product.form != Form.HEADPHONES
         val w = JblAirohaEq.of(c, earbuds, null, SkullcandyEq.CATEGORY, bands, masterDb.toFloat(), AirohaPeq.Library.SERIALIZE) ?: return null
         write = w
         eqGains = gains
+        eqTune = tune ?: eqBandsHz.map { EqBandTune(it, SkullcandyEq.Q.toString().toDouble()) }
         eqPresetName = null
         plyrOrder = PLYR_ORDER[101]
         orderWrite()
@@ -558,7 +567,15 @@ public class SkullcandyRaceTalk(public val product: SkullcandyProduct) : Session
             return true
         }
         if (h.category != SkullcandyEq.CATEGORY) return false
-        eqGains = eqBandsHz.map { hz -> h.bands.firstOrNull { kotlin.math.abs(it.hz - hz) < 1f }?.gainDb?.toDouble() ?: 0.0 }
+        // The custom curve's bands come in the order written, one per band of the model: the user may have moved them.
+        val own = h.bands.take(eqBandsHz.size)
+        if (own.size == eqBandsHz.size) {
+            eqGains = own.map { it.gainDb.toDouble() }
+            eqTune = own.map { EqBandTune((it.hz + 0.5f).toInt(), it.q.toString().toDouble()) }
+        } else {
+            eqGains = eqBandsHz.map { hz -> h.bands.firstOrNull { kotlin.math.abs(it.hz - hz) < 1f }?.gainDb?.toDouble() ?: 0.0 }
+            eqTune = null
+        }
         eqPresetName = null
         return true
     }

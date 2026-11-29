@@ -3,6 +3,7 @@ package io.github.omegadestroyer.pairfree.protocol.earfun
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Form
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.Frame
 import io.github.omegadestroyer.pairfree.protocol.FrameParser
 import io.github.omegadestroyer.pairfree.protocol.PowerActions
@@ -812,11 +813,13 @@ public class EarfunSession(public val model: EarfunModel) {
      * the frequency x3, the gain x60 and the Q x4096, each two bytes; on the Qualcomm models inside GAIA vendor 001D's
      * 0E 01.
      */
-    public fun eqFrames(positions: List<Int>): List<ByteArray>? {
+    public fun eqFrames(positions: List<Int>, tune: List<EqBandTune>? = null): List<ByteArray>? {
         val e = model.eq ?: return null
-        if (positions.size != e.hz.size) return null
+        if (positions.size != e.hz.size || tune != null && tune.size != e.hz.size) return null
         val p = positions.map { it.coerceIn(-POSITIONS, POSITIONS) }
-        val bands = p.indices.map { i -> Triple(e.hz[i], e.q[i], (gainDb(p[i]) * GAIN_SCALE).toInt()) } +
+        // A band the user did not move keeps the model's own frequency, which need not be whole.
+        fun hz(i: Int) = tune?.get(i)?.hz?.takeIf { it != e.hz[i].roundToInt() }?.toDouble() ?: e.hz[i]
+        val bands = p.indices.map { i -> Triple(hz(i), tune?.get(i)?.q ?: e.q[i], (gainDb(p[i]) * GAIN_SCALE).toInt()) } +
             e.fixedAfter.map { Triple(it.hz, it.q, (it.db * GAIN_SCALE).toInt()) }
         val master = master(e, p)
         return bands.mapIndexed { i, (hz, q, gain) ->

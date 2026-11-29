@@ -18,6 +18,8 @@ Skullcandy's products speak five different protocols, which the app tells apart 
 - **Crusher ANC, Crusher Evo, Indy Fuel, Indy Evo, Push Ultra and Crusher 540 Active (Qualcomm, Bluetooth LE):** the batteries, the Indy models' ambient mode and three equalizer presets, over the app's own frames.
 - The equalizer on the Airoha models is read back, so the Sound tab shows what the earbuds hold; **Find with Tile** (22 products) opens Tile's app or page.
 
+Where a model takes a curve of your own, each band's frequency and Q (width) can also be changed. Not yet tried on any product.
+
 Close the Skullcandy app first: only one app can hold the connection. The models whose control channel is Bluetooth LE ask for the scan permission when you open one. Not covered: the four Session speakers, the three Terrain speakers
 and Smokin' Buds 3 (the app shows no settings for the last four groups; speakers are held back), Mimi's personal sound (it signs in to Mimi's cloud), the optional secure session of the RPC models, and the settings of the Skullcandy
 account (product registration, the Skull-iQ assistant). [`docs/skullcandy/PROTOCOL.md`](../skullcandy/PROTOCOL.md) says what was checked and what each reading rests on; several frames and replies are inferences from the app's code

@@ -1,5 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol.soundcore
 
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
+
 /** One filter of a parametric preset: the type byte the earbuds take, the gain in dB, the centre frequency in Hz and the Q. */
 public data class SoundcoreFilter(val type: Int, val gainDb: Float, val hz: Float, val q: Float)
 
@@ -45,7 +47,7 @@ public class SoundcoreNormalizedSpec(
 public object SoundcoreNormalizedEqualizer {
     public const val CUSTOM: Int = 0xFEFE
     public val CUSTOM_HZ: List<Int> = listOf(100, 200, 400, 800, 1600, 3200, 6400, 12800)
-    private const val CUSTOM_Q = 0.7f
+    public const val CUSTOM_Q: Double = 0.7
 
     /** The gain range of a custom curve, in dB each way (the app's own HearID curve limit, 7 dB less one). */
     public const val RANGE_DB: Int = 6
@@ -86,8 +88,11 @@ public object SoundcoreNormalizedEqualizer {
         SoundcorePacket(SoundcoreCommand.EQ_NORMALIZED, body(preset.command, hearIdState(state), hearIdTime(state), preset.filters))
 
     /** The packet that sets a custom curve of [gainsDb], one per [CUSTOM_HZ] band (missing bands are flat). */
-    public fun custom(gainsDb: List<Double>, state: SoundcoreState?): SoundcorePacket {
-        val filters = CUSTOM_HZ.mapIndexed { i, hz -> SoundcoreFilter(1, (gainsDb.getOrElse(i) { 0.0 }).toFloat(), hz.toFloat(), CUSTOM_Q) }
+    public fun custom(gainsDb: List<Double>, state: SoundcoreState?, tune: List<EqBandTune>? = null): SoundcorePacket {
+        val filters = CUSTOM_HZ.mapIndexed { i, hz ->
+            val band = tune?.getOrNull(i)
+            SoundcoreFilter(1, (gainsDb.getOrElse(i) { 0.0 }).toFloat(), (band?.hz ?: hz).toFloat(), (band?.q ?: CUSTOM_Q).toFloat())
+        }
         return SoundcorePacket(SoundcoreCommand.EQ_NORMALIZED, body(CUSTOM, hearIdState(state), hearIdTime(state), filters))
     }
 

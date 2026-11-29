@@ -283,12 +283,18 @@ class QcyTest {
         assertNull(s.eq, "nothing before the earbuds answer")
         // Three bands as Quicky's notes lay item 22 out: 31 Hz +3 dB, 1 kHz -1.5 dB, 16 kHz 0 dB (built by hand, not recorded).
         s.receive(settings("ff1a2218" + "080000" + "1f002c01640000" + "e8036aff8d0001" + "803e0000460002"))
-        assertEquals(QcyEq(listOf(31, 1000, 16000), listOf(3, -2, 0), custom = true, maxDb = 8), s.eq)
+        assertEquals(QcyEq(listOf(31, 1000, 16000), listOf(3, -2, 0), custom = true, maxDb = 8, qs = listOf(1.0, 1.41, 0.7)), s.eq)
         // A curve of the user's own: QCY's custom index, a master gain that keeps the highest band from clipping, the earbuds' bands and Qs.
         val w = s.eqCustom(listOf(4, -9, 8))!!.single()
         assertEquals("ff1a2218" + "ffe0fc" + "1f009001640000" + "e803e0fc8d0001" + "803e2003460002", hex(GattEnvelope.out(w)!!.value))
         assertTrue(s.allowed(w))
         assertEquals("ff03fe0122", hex(GattEnvelope.out(s.takeReadBacks().single())!!.value))
+        // The same curve with the earbuds' own bands given is the same write; a moved band changes its frequency and Q only.
+        val own = listOf(io.github.omegadestroyer.pairfree.protocol.EqBandTune(31, 1.0), io.github.omegadestroyer.pairfree.protocol.EqBandTune(1000, 1.41), io.github.omegadestroyer.pairfree.protocol.EqBandTune(16000, 0.7))
+        assertEquals(hex(GattEnvelope.out(w)!!.value), hex(GattEnvelope.out(s.eqCustom(listOf(4, -9, 8), own)!!.single())!!.value))
+        val moved = s.eqCustom(listOf(4, -9, 8), listOf(own[0], io.github.omegadestroyer.pairfree.protocol.EqBandTune(2000, 3.0), own[2]))!!.single()
+        assertEquals("ff1a2218" + "ffe0fc" + "1f009001640000" + "d007e0fc2c0101" + "803e2003460002", hex(GattEnvelope.out(moved)!!.value))
+        assertNull(s.eqCustom(listOf(4, -9, 8), own.take(2)))
     }
 
     @Test

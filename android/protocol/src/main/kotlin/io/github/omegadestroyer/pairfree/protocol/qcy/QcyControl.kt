@@ -1,6 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol.qcy
 
 import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.FitTest
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
@@ -51,6 +52,9 @@ public interface QcyControl : FitTest {
 
     /** The messages that put a curve of [gains] (whole dB, one per band of [eq]) on the earbuds, or null when PairFree cannot. */
     public fun eqCustom(gains: List<Int>): List<ByteArray>? = null
+
+    /** [eqCustom] with the bands where [tune] puts them: the parametric equalizer only. */
+    public fun eqCustom(gains: List<Int>, tune: List<EqBandTune>): List<ByteArray>? = null
 
     /** The messages that select one of the model's parametric presets (bands of their own), or null when this is not one or PairFree cannot yet. */
     public fun eqPreset(name: String): List<ByteArray>? = null

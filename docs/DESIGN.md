@@ -235,6 +235,45 @@ the wire); a whole dB for every other brand, whose wire holds whole units or who
 a drag on the graph move by that step; a saved profile or an imported file with halves on a whole-dB brand is rounded to the step. A hearing
 test or the A/B finder works in whole dB.
 
+**Frequency and Q (owner, 2026-11-29, from a user's request).** Where a brand's equalizer write carries each band's frequency and Q, the user may
+change both (`BandEq.eqTuning`, `eqTunedFrames`; `protocol/EqTuning.kt`):
+
+| Brand | Models | Q | Notes |
+|---|---|---|---|
+| SOUNDPEATS | every model with an equalizer, the Capsule3 Pro among them | 0.1 to 12 (its own tables reach 12) | a band carries its base gain with it |
+| EarFun | every model with an equalizer | 0.1 to 10 | |
+| 1MORE | models with a custom curve | 0.1 to 10 | the earbuds report where their bands are |
+| JBL | the A2, protocol 4, Realtek and Airoha writes | 0.1 to 10; whole numbers from 1 on the plain A2 write | the earbuds report their bands; JBL's calibration is worked out from the moved curve |
+| Soundcore | the parametric `03 8A` models | 0.1 to 10 | |
+| Baseus | the filter-row models and the Bowie MH1 | 0.1 to 10 | |
+| Skullcandy | the Airoha models | 0.1 to 10 | the curve is read back with its bands |
+| Skullcandy | the BES models | 0.1 to 5.4 (Q is one byte) | defaults are the app's five bands at Q 0.91 |
+| Skullcandy | Bragi's parametric equalizer, where it has five bands | 0.1 to 10 | the same defaults |
+| QCY | the models whose control panel gives a Q and that answer for their parametric equalizer | 0.1 to 10 | defaults are the panel's frequencies and Q |
+
+On Airoha's chips (JBL and Skullcandy) the curve is kept in the earbuds' stored settings. PairFree writes the same keys, in the same layout, as the
+vendor app, with the user's frequencies and Qs in them (owner, 2026-11-29); `AirohaPeqTuningTest` checks that the coefficient library takes every value
+the screen allows.
+
+**Defaults are the vendor app's flat curve, never what the earbuds report** (owner, 2026-11-29): what they report may be the user's own earlier
+change. Where the earbuds keep whatever bands they were last given (QCY, Skullcandy's BES and Bragi models; `BandEq.eqWritesBands`), every curve is
+written with all of them, preset curves included. Jabra's app has no flat curve of its own (it writes back whatever the earbuds report, and its device
+definitions give only ranges: 20 Hz to 20 kHz, Q 0.25 to 8), so Jabra's bands stay fixed.
+
+- A frequency stays between 20 Hz and 20 kHz and between the neighbouring bands, so the bands keep their order. It is typed into a box under the gain.
+- Q has a slider spaced by ratio, minus and plus buttons, an information button saying what Q does, and a line saying from where to where the band
+  mostly acts (its bandwidth, frequency / Q).
+- The band's default frequency and Q are shown under each, with a button that puts that one back.
+- Where bands can be moved, the graph's axis is pitch (octaves evenly spaced) and the picked band's bandwidth is shaded.
+- Saved profiles, the last setting and profile files (`tuned_hz`, `q`) keep the bands; `bands_hz` stays the model's own. Presets, the hearing test
+  and the A/B finder use the model's bands.
+
+Not offered, and why:
+
+- JBL's older `41` writes: the app sends the user's curve as a graphic equalizer.
+- Jabra (no defaults in the app, see above; its older GAIA models write gains only), Cambridge (gains only), Huawei, OnePlus (no Q), Sony, Samsung, Pixel, Sennheiser, Bose, QCY's models
+  without a parametric equalizer and Soundcore's other models (gains only).
+
 The gains on screen are the user's, on top of the model's base curve, the way the
 official app does it, so 0 dB on every band is the earbuds' own tuning (the Stock
 profile). A model's presets come from `data/soundpeats/devices.json` (`eq.presets`). They are

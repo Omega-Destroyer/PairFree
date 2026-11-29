@@ -33,14 +33,14 @@ import kotlin.math.roundToInt
 @Composable
 internal fun EqFinderScreen(eq: EqState, actions: EqActions, resultName: String, onClose: () -> Unit) {
     val finder = remember { EqFinder(eq.layout.bands.map { it.hz }, eq.layout.userRangeDb, eq.setting.gains.map { it.roundToInt() }) }
-    val original = remember { eq.selected to eq.setting.gains }
+    val original = remember { eq.selected to eq.setting }
     var started by remember { mutableStateOf(false) }
     var step by remember { mutableIntStateOf(0) }
     var listeningB by remember { mutableStateOf(false) }
     var kept by remember { mutableStateOf(false) }
     val restore = {
-        val (profile, gains) = original
-        if (profile != null) actions.select(profile) else actions.previewDb(gains)
+        val (profile, setting) = original
+        if (profile != null) actions.select(profile) else actions.previewDb(setting.gains, setting.tune)
     }
     val close = {
         if (!kept) restore()

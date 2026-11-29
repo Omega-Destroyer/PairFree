@@ -2491,4 +2491,13 @@
     <string name="vendor_voice_of_nature">Sons de la nature</string>
     <string name="setting_baseus_sound_fit">SoundFit</string>
     <string name="setting_hw_ultra">Ultra</string>
+    <string name="eq_frequency">Fréquence</string>
+    <string name="eq_hz_unit">Hz</string>
+    <string name="eq_frequency_range">De %1$d à %2$d Hz, entre les bandes voisines.</string>
+    <string name="eq_q">Q</string>
+    <string name="eq_q_about">Q règle la largeur d’une bande. Un Q faible modifie doucement une large plage de hauteurs. Un Q élevé modifie une plage étroite autour de la fréquence de la bande, pour isoler un défaut comme un son agressif. La partie ombrée du graphique montre à peu près où la bande agit. Quand le son d’origine du modèle repose sur ces bandes, déplacer une bande ou changer son Q déplace aussi cette partie du son d’origine. Vérifiez à l’oreille que le changement fait ce que vous attendez.</string>
+    <string name="eq_band_covers">Agit surtout de %1$s à %2$s.</string>
+    <string name="eq_reset_bands">Réinitialiser les fréquences et Q</string>
+    <string name="eq_default_value">Par défaut : %1$s</string>
+    <string name="eq_use_default">Remettre</string>
 </resources>

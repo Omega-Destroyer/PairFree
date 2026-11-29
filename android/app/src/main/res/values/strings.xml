@@ -2483,4 +2483,8 @@
     <string name="setting_hw_awareness_level">Awareness level</string>
     <string name="setting_hw_adaptive_awareness">Adaptive awareness</string>
     <string name="setting_hw_touch_enabled">Touch controls enabled</string>
+    <string name="setting_baseus_auto_sides">Adapt left and right to how you wear them</string>
+    <string name="setting_baseus_tip_time">Ear tip use</string>
+    <string name="setting_baseus_tip_reset">Reset ear tip use</string>
+    <string name="setting_baseus_tip_reset_body">The headphones start counting the ear tips\' use from zero, as after fitting new ones. This cannot be undone.</string>
 </resources>

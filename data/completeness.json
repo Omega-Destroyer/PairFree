@@ -1781,10 +1781,10 @@
       "id": "baseus-find-earbuds",
       "brand": "baseus",
       "models": [
-        "all 140 names"
+        "models whose layout lists Find device"
       ],
-      "status": "open",
-      "what": "Find earphones (`BA 10`, FindEarPhoneActivity: a side byte, a start or stop byte, a left or right byte) is not built.",
+      "status": "built",
+      "what": "Built 2026-11-29: `BA 10 side on`. Not tried on headphones.",
       "reported": "Assessment of 2026-11-29 against Baseus 2.18.0"
     },
     {
@@ -1793,8 +1793,8 @@
       "models": [
         "all 140 names"
       ],
-      "status": "open",
-      "what": "EarPodNewActivity's switch map holds features the driver has not been matched against: camera control, head gestures, rapid mode, hearing health, the sound settings page, `BA 50`, `BA 4C`.",
+      "status": "built",
+      "what": "Built 2026-11-29: rapid mode (`BA 49`/`50`). The others matched: hearing health is the volume limit, camera control and head gestures are the gesture editor, `BA 50` is rapid mode, `BA 4C` is call enhancement (recorded apart).",
       "reported": "Assessment of 2026-11-29 against Baseus 2.18.0"
     },
     {
@@ -1804,7 +1804,7 @@
         "all 140 names"
       ],
       "status": "open",
-      "what": "EarPhoneSettingV2Activity's `BA 36`, `BA 37`, `BA 44`, `BA 46`/`BA 47` (quick call: a phone number) and `BA 4A`, and EarHeadSetViewModel's `BA 3F` and `BA 49`, are not read.",
+      "what": "Built 2026-11-29: the left and right adaptation (`BA 3F`/`4A`) and the ear tip use counter (`BA 6A`/`6B`). Left: quick call (`BA 44`, `46`, `47`: a phone number kept on the headphones).",
       "reported": "Assessment of 2026-11-29 against Baseus 2.18.0"
     },
     {
@@ -1824,8 +1824,53 @@
         "all 140 names"
       ],
       "status": "open",
-      "what": "The device report prints only decoded rows, not the earbuds' replies, so an untried model's report cannot be checked or learned from.",
+      "what": "Built 2026-11-29 for the shared driver: the report prints each read's reply. Left: the Bowie MH1 and Sleep SK1 sessions.",
       "reported": "Assessment of 2026-11-29 against Baseus 2.18.0"
+    },
+    {
+      "id": "baseus-restore-defaults",
+      "brand": "baseus",
+      "models": [
+        "models with the older settings page"
+      ],
+      "status": "blocked",
+      "rule": "never send factory reset",
+      "what": "Restore default settings (`BA 37`): a reset of the headphones' settings, which PairFree does not send.",
+      "read": [
+        {
+          "path": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/control_center/intelligent/view/activity/headsetting/EarPhoneSettingActivity.java",
+          "what": "rl_restore_factory shows on the AA36 reply; confirming restore_default_operation_settings_tit sends BA37"
+        }
+      ]
+    },
+    {
+      "id": "baseus-call-enhancement",
+      "brand": "baseus",
+      "models": [
+        "all"
+      ],
+      "status": "not-applicable",
+      "what": "Call Enhancement (`BA 4B`/`4C`): the app has the strings and reply handlers but no screen shows the row.",
+      "evidence": [
+        {
+          "root": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/control_center/intelligent",
+          "glob": "\\.java$",
+          "pattern": "mAllOtherFunction\\.get\\(9\\)|\"BA4B",
+          "expect": "none"
+        },
+        {
+          "root": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/control_center/intelligent",
+          "glob": "\\.java$",
+          "pattern": "str_call_enhance\\b",
+          "expect": "some"
+        }
+      ],
+      "read": [
+        {
+          "path": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/control_center/intelligent/view/activity/headphones/manager/EarFunctionManager.java",
+          "what": "item 9 is put in mAllOtherFunction and never added to a list"
+        }
+      ]
     }
   ]
 }

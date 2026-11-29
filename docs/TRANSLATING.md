@@ -78,8 +78,8 @@ phone's language again. On Android 13 and later the choice also shows under the 
 | Language | File | PairFree's text | Vendor wording |
 |---|---|---|---|
 | English | `values/strings.xml` | 2254 entries | 143 entries |
-| `fa` | `values-fa/strings.xml` | 59% (1333) | 89% (128) |
-| `fr` | `values-fr/strings.xml` | 95% (2153) | 96% (138) |
+| `fa` | `values-fa/strings.xml` | 100% (2254) | 100% (143) |
+| `fr` | `values-fr/strings.xml` | 100% (2254) | 100% (143) |
 <!-- END LANGUAGES -->
 
 Translators are credited in [CONTRIBUTORS.md](../CONTRIBUTORS.md).

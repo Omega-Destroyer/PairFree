@@ -58,6 +58,7 @@ import io.github.omegadestroyer.pairfree.eq.EqProfile
 import io.github.omegadestroyer.pairfree.eq.EqState
 import io.github.omegadestroyer.pairfree.eq.Equalizer
 import io.github.omegadestroyer.pairfree.eq.BandEqTarget
+import io.github.omegadestroyer.pairfree.eq.SoundcoreBandEq
 import io.github.omegadestroyer.pairfree.eq.SonyBandEq
 import io.github.omegadestroyer.pairfree.protocol.EqBand
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
@@ -148,7 +149,8 @@ internal fun SoundScreen(
             Text(stringResource(hint), style = Look.type.small, color = Look.colors.secondaryText)
         }
         if (!eq.target.confirmed) {
-            Text(stringResource(R.string.eq_unconfirmed), style = Look.type.small, color = Look.colors.secondaryText)
+            val message = if ((eq.target as? BandEqTarget)?.source is SoundcoreBandEq) R.string.eq_unconfirmed else R.string.eq_verification_pending
+            Text(stringResource(message), style = Look.type.small, color = Look.colors.secondaryText)
             if (onRecord != null) AppButton(stringResource(R.string.capture_open), onRecord, Modifier.fillMaxWidth())
         }
 
@@ -234,6 +236,7 @@ internal fun SoundScreen(
         message?.let { Text(stringResource(it), style = Look.type.small, color = Look.colors.secondaryText) }
         val note = when {
             (eq.target as? BandEqTarget)?.source is SonyBandEq -> R.string.eq_note_sony
+            eq.target.reportsEq && !eq.target.reportsCustom && !eq.target.restoresOnConnect -> R.string.eq_note_preset_readback
             !eq.target.presetCurves && !eq.target.reportsCustom -> R.string.eq_note_samsung
             eq.target.reportsEq -> R.string.eq_note_reported
             else -> R.string.eq_note

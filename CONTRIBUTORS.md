@@ -60,6 +60,7 @@ The project's own readings come from its owner's SOUNDPEATS H3 and Air5 Pro+ and
 | [@pejotigrek](https://github.com/pejotigrek) | Jabra Elite 7 Active | A device report ([#92](https://github.com/Omega-Destroyer/PairFree/issues/92)) |
 | [@merlinschumacher](https://github.com/merlinschumacher) | Bose NC 700 | The request for the paired device list and the confirmation that it works ([#71](https://github.com/Omega-Destroyer/PairFree/issues/71)) |
 | [@Kamika242](https://github.com/Kamika242) | OPPO Enco Buds2 Pro | The connection report that showed which service these earbuds list, and the test of the fix ([#78](https://github.com/Omega-Destroyer/PairFree/issues/78)) |
+| A contributor who wishes to remain anonymous | Baseus Bowie MH1 | Captures of the Baseus app with the headphones and a utility that controls them, which settled the Bowie MH1's serial route, replies and equalizer |
 
 ## Translations
 

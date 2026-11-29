@@ -34,7 +34,7 @@ internal suspend fun openSkullcandyLe(env: OpenEnv, device: Paired, names: List<
     }
     currentCoroutineContext().ensureActive()
     if (!transport.mayScan) throw ScanNotAllowed()
-    val found = transport.findSkullcandy(names, device.address, env.linkLog) ?: throw NotFound()
+    val found = transport.findNamedLe(names, device.address, env.linkLog) ?: throw NotFound()
     env.note("LE (GATT) on the address the scan found")
     return gatt(found).also { it.connect() }
 }

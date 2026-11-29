@@ -17,6 +17,11 @@ interface LeTarget {
 /** A command service over GATT: its UUID, the characteristic the device notifies on, the one PairFree writes to, and the MTU asked for. */
 class GattUuids(val service: String, val notify: String, val write: String, val mtu: Int) {
     companion object {
+        /**
+         * The channel is the first service the device lists, its first characteristic notifying and its second written to: what
+         * Baseus' app does for the models on its discovery list (`BleToolManager.b0`). Android only; elsewhere nothing matches it.
+         */
+        const val FIRST_SERVICE = "00000000-0000-0000-0000-000000000000"
         /** Harman's command service ("excelpoint.com" in ASCII) and its characteristics, from JBL's app (Constants), with the MTU it asks for. */
         val HARMAN = GattUuids(
             "65786365-6c70-6f69-6e74-2e636f6d0000",
@@ -124,6 +129,6 @@ interface Transport {
     /** Scans for a Sennheiser product paired at [address] that advertises one of [names] (docs/sennheiser/PROTOCOL.md section 6). */
     suspend fun findSennheiser(names: List<String>, address: String, log: (String) -> Unit): LeTarget?
 
-    /** Scans for the LE side of a Skullcandy product paired at [address]: the device with that address itself, else the one device that advertises one of [names] (docs/skullcandy/PROTOCOL.md section 17). */
-    suspend fun findSkullcandy(names: List<String>, address: String, log: (String) -> Unit): LeTarget?
+    /** Finds the paired address on LE or the single nearby device with an exact name match. */
+    suspend fun findNamedLe(names: List<String>, address: String, log: (String) -> Unit): LeTarget?
 }

@@ -41,7 +41,7 @@ class GattLink(
     /** Mode 3 writes this frame (the host name's checksum) to the raw characteristic before the main subscription. */
     private val rawPreamble: ByteArray? = null,
     /** The service and its characteristics: Harman's, or [AIROHA]'s. */
-    private val uuids: Uuids = HARMAN,
+    private var uuids: Uuids = HARMAN,
     /** Sennheiser's Bluetooth LE bonding (docs/sennheiser/PROTOCOL.md section 6), for a device that is not bonded yet: null for every other brand. */
     private val pairing: Pairing? = null,
 ) : GattChannel {
@@ -90,6 +90,12 @@ class GattLink(
 
         @Suppress("MissingPermission")
         override fun onServicesDiscovered(gatt: BluetoothGatt, status: Int) {
+            // Baseus' app takes some models' channel as the first service's first two characteristics (GattUuids.FIRST_SERVICE).
+            if (uuids.service == FIRST) {
+                val first = gatt.services.firstOrNull()
+                val found = first?.characteristics
+                if (first != null && found != null && found.size >= 2) uuids = Uuids(first.uuid, found[0].uuid, found[1].uuid, uuids.mtu)
+            }
             // The product's service holds the command characteristics; Sennheiser's models list more than one service that may.
             val service = gatt.getService(uuids.service)?.takeIf { it.getCharacteristic(uuids.notify) != null } ?: gatt.services.firstOrNull { it.getCharacteristic(uuids.notify) != null && it.getCharacteristic(uuids.write) != null }
             commandService = service
@@ -295,6 +301,8 @@ class GattLink(
         val AIROHA = Uuids(UUID.fromString(JblRace.GATT_SERVICE), UUID.fromString(JblRace.GATT_NOTIFY), UUID.fromString(JblRace.GATT_WRITE), 517)
 
         /** The raw characteristic JBL's security modes 1 and 3 use for their extra handshake steps. */
+        /** The service id that stands for "whatever the device lists first". */
+        private val FIRST: UUID = UUID.fromString("00000000-0000-0000-0000-000000000000")
         val RAW: UUID = UUID.fromString("65786365-6c70-6f69-6e74-2e636f6d0003")
         private val CCCD: UUID = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb")
 

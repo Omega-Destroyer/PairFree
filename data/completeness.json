@@ -1747,13 +1747,13 @@
       ],
       "evidence": [
         {
-          "root": "E:/Builds/research/baseus-2026-11-24/worktree/server_dump/baseus/ble-config-2026-11-29",
+          "root": "x:/Coding/PairFree/PairFree/server_dump/baseus/ble-config-2026-11-29",
           "glob": "\\.json$",
           "pattern": "Baseus EX",
           "expect": "some"
         },
         {
-          "root": "E:/Builds/research/baseus-2026-11-24/worktree/server_dump/baseus/ble-config-2026-11-29",
+          "root": "x:/Coding/PairFree/PairFree/server_dump/baseus/ble-config-2026-11-29",
           "glob": "\\.json$",
           "pattern": "\\\\\"(Bowie 35 Max|Bowie P1|Bowie WX5 Pro|Storm 5|Baseus Eli Sport 1)\\\\\"",
           "expect": "none"
@@ -1782,19 +1782,19 @@
           "what": "maps the MH1 to its pictures, not to features"
         },
         {
-          "path": "E:/Builds/research/baseus-2026-11-24/worktree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/baseus/BaseusMh1Talk.kt",
+          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/baseus/BaseusMh1Talk.kt",
           "what": "asks for each capability and shows rows only on replies"
         }
       ],
       "evidence": [
         {
-          "root": "E:/Builds/research/baseus-2026-11-24/worktree/server_dump/baseus/eq-checks",
+          "root": "x:/Coding/PairFree/PairFree/server_dump/baseus/eq-checks",
           "glob": "\\.json$",
           "pattern": "eq_sound_mode",
           "expect": "some"
         },
         {
-          "root": "E:/Builds/research/baseus-2026-11-24/worktree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/baseus",
+          "root": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/baseus",
           "glob": "BaseusMh1Talk\\.kt$",
           "pattern": "BaseusSoundFit",
           "expect": "some"
@@ -1973,13 +1973,13 @@
       "what": "The headphones' screen wallpaper: Baseus' public list for the three models is empty.",
       "evidence": [
         {
-          "root": "E:/Builds/research/baseus-2026-11-24/worktree/server_dump/baseus/wallpapers",
+          "root": "x:/Coding/PairFree/PairFree/server_dump/baseus/wallpapers",
           "glob": "\\.json$",
           "pattern": "\"eq_sound_mode\":\\s*\\[\\]",
           "expect": "some"
         },
         {
-          "root": "E:/Builds/research/baseus-2026-11-24/worktree/server_dump/baseus/wallpapers",
+          "root": "x:/Coding/PairFree/PairFree/server_dump/baseus/wallpapers",
           "glob": "\\.json$",
           "pattern": "\"eq_sound_mode\":\\s*\\[\\s*\\{",
           "expect": "none"

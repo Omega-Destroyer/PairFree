@@ -112,8 +112,11 @@ boundaries and the configuration matched from the vendor source.
   hearing test produces a device profile. The local switch is implemented.
   The proprietary profile workflow and its authenticated services remain outside
   PairFree's offline app.
-- 110 public EQ entries have a gain below -12 dB or a negative Q. Baseus' encoder drops that field from the row (its hex form is eight
-  characters, which no branch writes), so the app sends a 6-byte row. PairFree withholds those presets; see the registry.
+- **A bug of Baseus' app, copied on purpose** (owner, 2026-11-29). Its encoder leaves a negative value out of a filter row (a gain below -12 dB, or
+  a negative Q), so 205 rows in 108 preset banks on 11 models go as 6 bytes instead of 8. PairFree sends the same bytes. How the headphones read
+  a short row is not known from the app: if such a preset sounds wrong, a user's report (the model, the preset, what it sounds like, and
+  whether it also sounds wrong from Baseus' app) would let it be fixed, for example by holding the gain at -12 dB. Two banks hold text where a
+  number belongs, which the app cannot send either.
 - Physical testing of the added controls and the discovery-dependent GATT
   layouts remains open. The [command reference](COMMANDS.md) records the
   APK and public catalogue evidence.

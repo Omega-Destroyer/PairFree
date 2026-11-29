@@ -183,11 +183,8 @@ model entry points to a profile by zero-based index. A null profile means the de
 request returned no presets.
 
 Eighty-three models yielded at least one first bank that fits the generic encoder.
-Some curves use gains below -12 dB, negative values in the Q field, or a nonnumeric row.
-Those banks are null in the table, with the source field values recorded for follow-up.
-The legacy string encoder skips a word when the integer exceeds its four-digit hex
-branches. A signed encoding or clamping could change the meaning of those presets.
-They need a model-specific writer or packet capture before use.
+Some curves use gains below -12 dB or negative values in the Q field. The app's encoder (`EarEqDefaultRegulationPresenter.o`) leaves such a
+field out of the row, which then has 6 bytes; PairFree sends the same (a known bug of the app, see IMPLEMENTATION.md). Two banks have a nonnumeric row.
 
 The same public request with MH1 firmware 1.0.18 returned the same seven presets as the
 default request. Encoded filter rows reproduce all seven packet examples from the

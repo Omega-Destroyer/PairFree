@@ -2009,8 +2009,8 @@
       "models": [
         "11 filter-row models"
       ],
-      "status": "open",
-      "what": "110 presets with a gain below -12 dB or a negative Q. The app's encoder (EarEqDefaultRegulationPresenter.o) drops that two-byte field, sending a 6-byte row: the exact bytes are known; whether PairFree sends them as the app does is the owner's choice.",
+      "status": "built",
+      "what": "Built 2026-11-29 as the app sends them (owner): a negative field is left out of the row. A bug of the app, noted in docs/baseus/IMPLEMENTATION.md; a user's report of how such a preset sounds would let it be fixed.",
       "reported": "read 2026-11-29"
     }
   ]

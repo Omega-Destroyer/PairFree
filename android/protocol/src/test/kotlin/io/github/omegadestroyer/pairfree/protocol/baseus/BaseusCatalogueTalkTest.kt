@@ -72,6 +72,16 @@ class BaseusCatalogueTalkTest {
     }
 
     @Test
+    fun presetsWithTheAppsShortRowsGoAsTheAppSendsThem() {
+        // The app's encoder drops a negative field: 5000 Hz, Q 2, -15 dB goes as frequency, Q and type alone (docs/baseus/COMMANDS.md).
+        val row = "881314000100"
+        val short = BaseusModels.all.flatMap { p -> p.presets.flatMap { preset -> preset.banks.filterNotNull().map { p to it } } }
+            .filter { (_, bank) -> bank.length % 16 != 0 }
+        assertTrue(short.isNotEmpty())
+        assertTrue(short.any { (_, bank) -> row in bank })
+    }
+
+    @Test
     fun theClockGoesOnlyToTheHeadphonesWithAScreen() {
         val talk = BaseusTalk(product("Bowie 35 Max"), epochSeconds = { 0x65000102L })
         val write = talk.start().single { it[1] == 0x63.toByte() }

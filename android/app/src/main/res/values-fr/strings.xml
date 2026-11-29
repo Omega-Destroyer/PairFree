@@ -1080,7 +1080,7 @@
     <string name="setting_volume_eq">Volume EQ</string>
     <string name="setting_volume_eq_note">Enhances bass and treble at lower volume levels.</string>
     <string name="setting_conversation_detection">Conversation detection</string>
-    <string name="setting_conversation_detection_note">Uniquement lorsque vous portez les deux écouteurs. Si cela s'active par erreur, appuyez une fois sur un écouteur pour revenir au bruit normal.</string>
+    <string name="setting_conversation_detection_note">Uniquement lorsque vous portez les deux écouteurs. Si cela s\'active par erreur, appuyez une fois sur un écouteur pour revenir au bruit normal.</string>
     <string name="setting_mono">Mono audio</string>
     <string name="setting_volume_notifications">Volume level notifications</string>
     <string name="setting_volume_notifications_note">You are told when the recommended exposure limit is exceeded.</string>

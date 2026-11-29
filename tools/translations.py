@@ -44,6 +44,14 @@ def placeholders(text):
     return sorted((int(pos) if pos else i + 1, kind) for i, (pos, kind) in enumerate(found))
 
 
+def bare_apostrophe(text):
+    """True where [text] has an apostrophe Android's resource compiler refuses: no backslash, and not inside quotes."""
+    text = text.strip()
+    if len(text) > 1 and text.startswith('"') and text.endswith('"'):
+        return False
+    return bool(re.search(r"(?<!\\)'", text))
+
+
 def problems(english, translation):
     """What is wrong with [translation] (entries by name), in words; empty when it is sound."""
     out = []
@@ -60,6 +68,10 @@ def problems(english, translation):
             continue
         if entry.kind == "plurals" and "other" not in entry.texts:
             out.append(f"{name}: a plural needs its \"other\" form")
+        for quantity, text in entry.texts.items():
+            if bare_apostrophe(text):
+                where = f" ({quantity})" if quantity else ""
+                out.append(f"{name}{where}: an apostrophe needs a backslash before it, or the app does not build")
         wanted = {tuple(placeholders(t)) for t in base.texts.values()}
         for quantity, text in entry.texts.items():
             got = tuple(placeholders(text))

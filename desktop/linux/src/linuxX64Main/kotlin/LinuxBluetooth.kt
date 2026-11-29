@@ -42,6 +42,9 @@ internal data class BluezDeviceRecord(
     val uuids: List<String>,
 )
 
+/** What one BlueZ ObjectManager reply says: the devices it knows, and whether an adapter is powered on. */
+internal data class BluezSnapshot(val devices: List<BluezDeviceRecord>, val powered: Boolean)
+
 internal fun BluezDeviceRecord.toPaired(): Paired? {
     if (!paired) return null
     val audio = icon?.startsWith("audio-") == true || uuids.any { it.lowercase() in audioServiceUuids }
@@ -51,7 +54,7 @@ internal fun BluezDeviceRecord.toPaired(): Paired? {
 }
 
 class LinuxBluetooth {
-    fun pairedEarbuds(): List<Paired> = readBluezDevices().mapNotNull(BluezDeviceRecord::toPaired).sortedBy { it.name }
+    fun pairedEarbuds(): List<Paired> = readBluez().devices.mapNotNull(BluezDeviceRecord::toPaired).sortedBy { it.name }
 }
 
 private val audioServiceUuids = setOf(
@@ -61,7 +64,7 @@ private val audioServiceUuids = setOf(
     "0000111e-0000-1000-8000-00805f9b34fb",
 )
 
-private fun readBluezDevices(): List<BluezDeviceRecord> = memScoped {
+private fun readBluez(): BluezSnapshot = memScoped {
     val error = alloc<CPointerVar<GError>>()
     error.value = null
 
@@ -94,17 +97,24 @@ private fun readBluezDevices(): List<BluezDeviceRecord> = memScoped {
                 ?: throw IOException("BlueZ returned an invalid object list")
             try {
                 val devices = mutableListOf<BluezDeviceRecord>()
+                var powered = false
                 while (true) {
                     val entry = g_variant_iter_next_value(iterator) ?: break
                     try {
                         val interfaces = g_variant_get_child_value(entry, 1uL)
                         try {
-                            val properties = g_variant_lookup_value(interfaces, "org.bluez.Device1".cstr, null)
-                            if (properties != null) {
+                            g_variant_lookup_value(interfaces, "org.bluez.Device1".cstr, null)?.let { properties ->
                                 try {
                                     deviceRecord(properties)?.let(devices::add)
                                 } finally {
                                     g_variant_unref(properties)
+                                }
+                            }
+                            g_variant_lookup_value(interfaces, "org.bluez.Adapter1".cstr, null)?.let { adapter ->
+                                try {
+                                    if (booleanProperty(adapter, "Powered")) powered = true
+                                } finally {
+                                    g_variant_unref(adapter)
                                 }
                             }
                         } finally {
@@ -114,7 +124,7 @@ private fun readBluezDevices(): List<BluezDeviceRecord> = memScoped {
                         g_variant_unref(entry)
                     }
                 }
-                devices
+                BluezSnapshot(devices, powered)
             } finally {
                 g_variant_iter_free(iterator)
             }
@@ -125,6 +135,13 @@ private fun readBluezDevices(): List<BluezDeviceRecord> = memScoped {
         g_variant_unref(objects)
         g_object_unref(connection)
     }
+}
+
+/** True when a Bluetooth adapter is present and switched on; no adapter or an unreachable BlueZ reads as off. */
+internal fun bluezPowered(): Boolean = try {
+    readBluez().powered
+} catch (_: IOException) {
+    false
 }
 
 private fun deviceRecord(properties: CPointer<GVariant>): BluezDeviceRecord? {

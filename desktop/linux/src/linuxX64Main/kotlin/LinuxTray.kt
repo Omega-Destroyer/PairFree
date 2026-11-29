@@ -23,24 +23,26 @@ import io.github.omegadestroyer.pairfree.linux.gio.g_dbus_node_info_lookup_inter
 import io.github.omegadestroyer.pairfree.linux.gio.g_dbus_node_info_new_for_xml
 import io.github.omegadestroyer.pairfree.linux.gio.g_dbus_node_info_unref
 import io.github.omegadestroyer.pairfree.linux.gio.g_error_free
-import io.github.omegadestroyer.pairfree.linux.gio.g_variant_builder_add
-import io.github.omegadestroyer.pairfree.linux.gio.g_variant_builder_close
+import io.github.omegadestroyer.pairfree.linux.gio.g_variant_builder_add_value
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_builder_end
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_builder_init
-import io.github.omegadestroyer.pairfree.linux.gio.g_variant_builder_open
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_get_child_value
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_get_int32
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_get_string
-import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new
+import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_array
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_boolean
+import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_dict_entry
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_int32
+import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_object_path
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_string
+import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_tuple
+import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_uint32
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_variant
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_unref
 import io.github.omegadestroyer.pairfree.linux.gio.GVariantBuilder
 import io.github.omegadestroyer.pairfree.linux.gio.G_VARIANT_TYPE_VARDICT
-import io.github.omegadestroyer.pairfree.linux.gio.G_VARIANT_TYPE_ARRAY
 import io.github.omegadestroyer.pairfree.linux.gio.G_VARIANT_TYPE_VARIANT
+import io.github.omegadestroyer.pairfree.linux.gio.g_variant_type_new_array
 import io.github.omegadestroyer.pairfree.ui.TrayItem
 import kotlinx.cinterop.ByteVar
 import kotlinx.cinterop.COpaquePointer
@@ -48,10 +50,15 @@ import kotlinx.cinterop.CPointer
 import kotlinx.cinterop.CPointerVar
 import kotlinx.cinterop.StableRef
 import kotlinx.cinterop.alloc
+import kotlinx.cinterop.allocArray
 import kotlinx.cinterop.asStableRef
+import kotlinx.cinterop.get
 import kotlinx.cinterop.memScoped
+import kotlinx.cinterop.nativeHeap
 import kotlinx.cinterop.ptr
+import kotlinx.cinterop.rawValue
 import kotlinx.cinterop.reinterpret
+import kotlinx.cinterop.set
 import kotlinx.cinterop.staticCFunction
 import kotlinx.cinterop.toKString
 import kotlinx.cinterop.value
@@ -99,9 +106,12 @@ internal class LinuxTray(
 
     fun update() {
         val conn = connection ?: return
-        // Emit LayoutUpdated to tell the host menu changed.
-        emitSignal(conn, "/StatusNotifierItem/Menu", "com.canonical.dbusmenu", "LayoutUpdated", g_variant_new("(ui)", revision, 0))
-        // SNI NewTitle/NewToolTip are optional; hosts poll. We just bump revision.
+        memScoped {
+            val params = allocArray<CPointerVar<GVariant>>(2)
+            params[0] = g_variant_new_uint32(revision)
+            params[1] = g_variant_new_int32(0)
+            emitSignal(conn, "/StatusNotifierItem/Menu", "com.canonical.dbusmenu", "LayoutUpdated", g_variant_new_tuple(params, 2u))
+        }
         revision += 1u
     }
 
@@ -114,13 +124,15 @@ internal class LinuxTray(
         val conn = connection ?: return
         memScoped {
             val err = alloc<CPointerVar<GError>>()
+            val arg = allocArray<CPointerVar<GVariant>>(1)
+            arg[0] = g_variant_new_string(busName)
             g_dbus_connection_call_sync(
                 conn,
                 "org.kde.StatusNotifierWatcher",
                 "/StatusNotifierWatcher",
                 "org.kde.StatusNotifierWatcher",
                 "RegisterStatusNotifierItem",
-                g_variant_new("(s)", busName),
+                g_variant_new_tuple(arg, 1u),
                 null,
                 G_DBUS_CALL_FLAGS_NONE,
                 -1,
@@ -176,10 +188,10 @@ internal class LinuxTray(
         when (method) {
             "Activate", "SecondaryActivate" -> {
                 onActivate()
-                g_dbus_method_invocation_return_value(invocation, g_variant_new("()"))
+                g_dbus_method_invocation_return_value(invocation, g_variant_new_tuple(null, 0u))
             }
-            "Scroll", "ContextMenu" -> g_dbus_method_invocation_return_value(invocation, g_variant_new("()"))
-            else -> g_dbus_method_invocation_return_value(invocation, g_variant_new("()"))
+            "Scroll", "ContextMenu" -> g_dbus_method_invocation_return_value(invocation, g_variant_new_tuple(null, 0u))
+            else -> g_dbus_method_invocation_return_value(invocation, g_variant_new_tuple(null, 0u))
         }
     }
 
@@ -190,41 +202,64 @@ internal class LinuxTray(
         "Status" -> g_variant_new_string("Active")
         "IconName" -> g_variant_new_string("audio-headphones")
         "ItemIsMenu" -> g_variant_new_boolean(0)
-        "Menu" -> g_variant_new("o", "/StatusNotifierItem/Menu")
+        "Menu" -> g_variant_new_object_path("/StatusNotifierItem/Menu")
         "ToolTip" -> buildTooltip()
         else -> null
     }
 
-    private fun buildTooltip(): CPointer<GVariant>? {
+    private fun buildTooltip(): CPointer<GVariant>? = memScoped {
         val tip = tipProvider()
         // (sa(iiay)ss) - icon name, icon pixmap array, title, description
-        return g_variant_new("(sa(iiay)ss)", "audio-headphones", null, "PairFree", tip)
+        val pixmaps = g_variant_new_array(null, null, 0u)
+        val items = allocArray<CPointerVar<GVariant>>(4)
+        items[0] = g_variant_new_string("audio-headphones")
+        items[1] = pixmaps!!
+        items[2] = g_variant_new_string("PairFree")
+        items[3] = g_variant_new_string(tip)
+        g_variant_new_tuple(items, 4u)
     }
 
     internal fun handleMenuMethod(method: String, params: CPointer<GVariant>, invocation: CPointer<GDBusMethodInvocation>) {
         when (method) {
-            "GetLayout" -> {
-                val layout = buildLayout()
-                g_dbus_method_invocation_return_value(invocation, g_variant_new("(u(ia{sv}av))", revision, layout))
+            "GetLayout" -> memScoped {
+                val layout = buildLayout() ?: return@memScoped
+                val out = allocArray<CPointerVar<GVariant>>(2)
+                out[0] = g_variant_new_uint32(revision)
+                out[1] = layout
+                g_dbus_method_invocation_return_value(invocation, g_variant_new_tuple(out, 2u))
             }
             "GetGroupProperties" -> {
-                g_dbus_method_invocation_return_value(invocation, g_variant_new("(a(ia{sv}))", null))
+                val empty = g_variant_new_array(null, null, 0u)
+                val out = nativeHeap.allocArray<CPointerVar<GVariant>>(1)
+                out[0] = empty!!
+                g_dbus_method_invocation_return_value(invocation, g_variant_new_tuple(out, 1u))
+                nativeHeap.free(out.rawValue)
             }
             "Event" -> {
                 handleEvent(params)
-                g_dbus_method_invocation_return_value(invocation, g_variant_new("()"))
+                g_dbus_method_invocation_return_value(invocation, g_variant_new_tuple(null, 0u))
             }
-            "EventGroup" -> g_dbus_method_invocation_return_value(invocation, g_variant_new("(ai)", null))
-            "AboutToShow" -> g_dbus_method_invocation_return_value(invocation, g_variant_new("(b)", 0))
-            else -> g_dbus_method_invocation_return_value(invocation, g_variant_new("()"))
+            "EventGroup" -> {
+                val empty = g_variant_new_array(null, null, 0u)
+                val out = nativeHeap.allocArray<CPointerVar<GVariant>>(1)
+                out[0] = empty!!
+                g_dbus_method_invocation_return_value(invocation, g_variant_new_tuple(out, 1u))
+                nativeHeap.free(out.rawValue)
+            }
+            "AboutToShow" -> memScoped {
+                val out = allocArray<CPointerVar<GVariant>>(1)
+                out[0] = g_variant_new_boolean(0)
+                g_dbus_method_invocation_return_value(invocation, g_variant_new_tuple(out, 1u))
+            }
+            else -> g_dbus_method_invocation_return_value(invocation, g_variant_new_tuple(null, 0u))
         }
     }
 
     internal fun handleMenuGetProperty(name: String): CPointer<GVariant>? = when (name) {
-        "Version" -> g_variant_new("u", 3u)
+        "Version" -> g_variant_new_uint32(3u)
         "TextDirection" -> g_variant_new_string("ltr")
         "Status" -> g_variant_new_string("normal")
-        "IconThemePath" -> g_variant_new("as", null)
+        "IconThemePath" -> g_variant_new_array(null, null, 0u)
         else -> null
     }
 
@@ -263,34 +298,36 @@ internal class LinuxTray(
         return menuItem(0, "", enabled = true, checked = false, toggle = false, children = children)
     }
 
-    private fun menuItem(id: Int, label: String, enabled: Boolean, checked: Boolean, toggle: Boolean, separator: Boolean = false, children: List<CPointer<GVariant>?>?): CPointer<GVariant>? {
+    private fun menuItem(id: Int, label: String, enabled: Boolean, checked: Boolean, toggle: Boolean, separator: Boolean = false, children: List<CPointer<GVariant>?>?): CPointer<GVariant>? = memScoped {
         // properties: a{sv}
-        val props = memScoped {
-            val b = alloc<GVariantBuilder>()
-            g_variant_builder_init(b.ptr, G_VARIANT_TYPE_VARDICT)
-            fun add(name: String, v: CPointer<GVariant>?) {
-                if (v != null) g_variant_builder_add(b.ptr, "{sv}", name, v)
-            }
-            if (label.isNotEmpty()) add("label", g_variant_new_string(label.replace("_", "__")))
-            add("enabled", g_variant_new_boolean(if (enabled) 1 else 0))
-            add("visible", g_variant_new_boolean(1))
-            if (separator) add("type", g_variant_new_string("separator"))
-            if (toggle) {
-                add("toggle-type", g_variant_new_string("checkmark"))
-                add("toggle-state", g_variant_new_int32(if (checked) 1 else 0))
-            }
-            g_variant_builder_end(b.ptr)
+        val bProps = alloc<GVariantBuilder>()
+        g_variant_builder_init(bProps.ptr, G_VARIANT_TYPE_VARDICT)
+        fun add(name: String, v: CPointer<GVariant>?) {
+            if (v != null) g_variant_builder_add_value(bProps.ptr, g_variant_new_dict_entry(g_variant_new_string(name), g_variant_new_variant(v)))
         }
+        if (label.isNotEmpty()) add("label", g_variant_new_string(label.replace("_", "__")))
+        add("enabled", g_variant_new_boolean(if (enabled) 1 else 0))
+        add("visible", g_variant_new_boolean(1))
+        if (separator) add("type", g_variant_new_string("separator"))
+        if (toggle) {
+            add("toggle-type", g_variant_new_string("checkmark"))
+            add("toggle-state", g_variant_new_int32(if (checked) 1 else 0))
+        }
+        val props = g_variant_builder_end(bProps.ptr)
+
         // children: av
-        val childArray = memScoped {
-            val b = alloc<GVariantBuilder>()
-            g_variant_builder_init(b.ptr, G_VARIANT_TYPE_ARRAY)
-            children?.forEach { child ->
-                if (child != null) g_variant_builder_add(b.ptr, "v", g_variant_new_variant(child))
-            }
-            g_variant_builder_end(b.ptr)
+        val bChildren = alloc<GVariantBuilder>()
+        g_variant_builder_init(bChildren.ptr, g_variant_type_new_array(G_VARIANT_TYPE_VARIANT))
+        children?.forEach { child ->
+            if (child != null) g_variant_builder_add_value(bChildren.ptr, g_variant_new_variant(child))
         }
-        return g_variant_new("(ia{sv}av)", id, props, childArray)
+        val childArray = g_variant_builder_end(bChildren.ptr)
+
+        val tupleItems = allocArray<CPointerVar<GVariant>>(3)
+        tupleItems[0] = g_variant_new_int32(id)
+        tupleItems[1] = props!!
+        tupleItems[2] = childArray!!
+        g_variant_new_tuple(tupleItems, 3u)
     }
 
     private fun handleEvent(params: CPointer<GVariant>) {

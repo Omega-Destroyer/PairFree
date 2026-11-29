@@ -87,33 +87,39 @@ private fun readBluezDevices(): List<BluezDeviceRecord> = memScoped {
     }
 
     try {
-        val iterator = g_variant_iter_new(objects)
-            ?: throw IOException("BlueZ returned an invalid object list")
+        val managedObjects = g_variant_get_child_value(objects, 0uL)
+            ?: throw IOException("BlueZ returned an invalid ObjectManager reply")
         try {
-            val devices = mutableListOf<BluezDeviceRecord>()
-            while (true) {
-                val entry = g_variant_iter_next_value(iterator) ?: break
-                try {
-                    val interfaces = g_variant_get_child_value(entry, 1uL)
+            val iterator = g_variant_iter_new(managedObjects)
+                ?: throw IOException("BlueZ returned an invalid object list")
+            try {
+                val devices = mutableListOf<BluezDeviceRecord>()
+                while (true) {
+                    val entry = g_variant_iter_next_value(iterator) ?: break
                     try {
-                        val properties = g_variant_lookup_value(interfaces, "org.bluez.Device1".cstr, null)
-                        if (properties != null) {
-                            try {
-                                deviceRecord(properties)?.let(devices::add)
-                            } finally {
-                                g_variant_unref(properties)
+                        val interfaces = g_variant_get_child_value(entry, 1uL)
+                        try {
+                            val properties = g_variant_lookup_value(interfaces, "org.bluez.Device1".cstr, null)
+                            if (properties != null) {
+                                try {
+                                    deviceRecord(properties)?.let(devices::add)
+                                } finally {
+                                    g_variant_unref(properties)
+                                }
                             }
+                        } finally {
+                            g_variant_unref(interfaces)
                         }
                     } finally {
-                        g_variant_unref(interfaces)
+                        g_variant_unref(entry)
                     }
-                } finally {
-                    g_variant_unref(entry)
                 }
+                devices
+            } finally {
+                g_variant_iter_free(iterator)
             }
-            devices
         } finally {
-            g_variant_iter_free(iterator)
+            g_variant_unref(managedObjects)
         }
     } finally {
         g_variant_unref(objects)

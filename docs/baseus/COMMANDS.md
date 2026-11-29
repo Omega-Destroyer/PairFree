@@ -241,3 +241,23 @@ disappear or gain settings after capability replies. Build with the model-specif
 gates and a narrow allowlist. Keep pairing, sleep, find sounds, and resets distinct
 from read-only discovery. The [priority model notes](PRIORITY_MODELS.md) document the
 five GATT names still requiring service discovery.
+
+## Added 2026-11-29 (Baseus 2.18.0)
+
+| Setting | Read | Write | Notes |
+|---|---|---|---|
+| Find earphones | | `10 side on` | Side 00 left, 01 right (`FindEarPhoneActivity`); offered on the models whose layout lists Find device. The app also sends side 02 for five models it rings as one, none of which lists Find device, so PairFree never sends it. |
+| Rapid mode | `49` | `50 flag` | The mode that uses an adapter for lower delay; reply and write read as other switches. |
+| Left and right adaptation | `3F` | `4A flag` | `EarPhoneSettingV2Activity`; the models in `DeviceManager.M0`. `01` is on. |
+| Ear tip use | `6A` | `6B 01` resets | Four bytes of seconds (`EarCapCleaningActivity`); the reset asks first. Models: Bowie M2s Pro (layout id 5) and Bowie MP1. |
+
+Not sent:
+
+- `37` restores the default controls: a reset, which PairFree never sends. `36` is only asked for to show that row.
+- `4B`/`4C`, "Call Enhancement": the app holds the row and its reply handlers, but no screen adds the row (`EarFunctionManager` puts item 9 in
+  its map and never takes it out) and nothing sends `4B`.
+- `44`, `46`, `47`, quick call: a phone number stored on the headphones; not built.
+- `9A`, `9B`, `A1` to `A4` and other numbers up from `5E` not named in this file: not yet matched to a screen.
+
+None of these has been tried on real headphones.
+

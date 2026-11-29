@@ -120,6 +120,11 @@ private class BaseusDriver(host: DriverHost, private val product: BaseusProduct?
             appendLine("Battery:         ${active.state.batteryLeft ?: "unknown"}")
             appendLine("EQ:              ${active.eq ?: "unknown"}")
             for (group in active.groups.filterNot { it.key in setOf("baseus_alarms", "baseus_alarm_editor", "baseus_peers") }) for (setting in group.settings) appendLine(setting.toString())
+            if (active is BaseusTalk) {
+                appendLine()
+                appendLine("The last answer to each read PairFree made (command: payload as hex); the paired devices' list is left out:")
+                reportReplies(active.replies)
+            }
             reportApp(info)
         }
     }

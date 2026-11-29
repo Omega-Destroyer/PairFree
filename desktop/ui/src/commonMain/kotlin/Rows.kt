@@ -68,7 +68,7 @@ internal class SettingRows(
     private val state: RowState,
     private val call: RowCallbacks,
 ) {
-    private val confirmKeys = setOf("restart", "power_off", "sh_personalized_reset", "hw_pair_new", "baseus_alarm_delete")
+    private val confirmKeys = setOf("restart", "power_off", "sh_personalized_reset", "hw_pair_new", "baseus_alarm_delete", "baseus_tip_reset")
     private val confirmChoices = setOf("sh_peer_delete", "bose_peer_delete", "sc_peer_delete", "sc_dongle_remove", "hw_eq_delete")
     private val links = mapOf("find_hub" to "https://www.google.com/android/find", "sk_tile" to "https://www.tile.com/")
 

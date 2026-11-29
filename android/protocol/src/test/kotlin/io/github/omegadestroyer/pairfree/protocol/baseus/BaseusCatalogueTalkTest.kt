@@ -26,6 +26,40 @@ class BaseusCatalogueTalkTest {
     }
 
     @Test
+    fun findEarphonesRingsEachSideAsTheAppDoes() {
+        val talk = BaseusTalk(product("Baseus Bowie E3 2025"))
+        assertNull(talk.set(Command.FIND_LEFT, 1))
+        talk.feed(hex("aa024b004601"))
+        val left = talk.set(Command.FIND_LEFT, 1)!!.single()
+        assertArrayEquals(hex("ba100001"), left)
+        assertTrue(talk.allowed(left))
+        assertArrayEquals(hex("ba100100"), talk.set(Command.FIND_RIGHT, 0)!!.single())
+        assertFalse(talk.allowed(hex("ba100201")))
+    }
+
+    @Test
+    fun rapidModeAdaptationAndTheTipCounterComeFromTheirReads() {
+        val rapid = BaseusTalk(product("AeQur G10"))
+        assertTrue(rapid.start().any { it.contentEquals(hex("ba49")) })
+        rapid.feed(hex("aa4900"))
+        assertArrayEquals(hex("ba5001"), rapid.change(SettingChange.Toggle("baseus_rapid_mode", true))!!.first())
+
+        val sides = BaseusTalk(product("Baseus Bass BH1 NC"))
+        assertTrue(sides.start().any { it.contentEquals(hex("ba3f")) })
+        assertFalse(BaseusTalk(product("Baseus Bowie MC2 NC")).start().any { it.contentEquals(hex("ba3f")) })
+
+        val tips = BaseusTalk(product("Bowie M2s Pro"))
+        assertNull(tips.change(SettingChange.Press("baseus_tip_reset")))
+        tips.feed(hex("aa6a00001c20"))
+        val row = tips.groups.flatMap { it.settings }.filterIsInstance<Setting.Information>().single { it.key == "baseus_tip_time" }
+        assertEquals("2 h 0 min", row.value)
+        val reset = tips.change(SettingChange.Press("baseus_tip_reset"))!!.first()
+        assertArrayEquals(hex("ba6b01"), reset)
+        assertTrue(tips.allowed(reset))
+        assertEquals("00001c20", tips.replies.getValue("BA 6A").joinToString("") { "%02x".format(it) })
+    }
+
+    @Test
     fun followsGattNotificationBoundariesAndGatesSplitGestureWrites() {
         val talk = BaseusTalk(product("Baseus Eli Sport 1"), maxWrite = 248)
         assertTrue(talk.start().all(talk::allowed))

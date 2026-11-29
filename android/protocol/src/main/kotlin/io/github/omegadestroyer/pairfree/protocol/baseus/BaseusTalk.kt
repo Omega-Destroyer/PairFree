@@ -19,7 +19,8 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
     private val flags = mutableMapOf<Int, Int>()
     private val childChoices = mutableMapOf<Triple<Int, Int, Int>, List<Int>>()
     private val assignments = mutableMapOf<Triple<Int, Int, Int>, Int>()
-    private val switches = SWITCHES.filter { it.control in product.controls }.distinctBy { it.key }
+    private val switches = SWITCHES.filter { it.control in product.controls || (it.control == AUTO_SIDES_CONTROL && product.name in AUTO_SIDES) }
+        .distinctBy { it.key }
     private val soundFit = if (product.modernEarbudPanel) BaseusSoundFit() else null
     private val supportsBalance = product.modernEarbudPanel || product.name == "Baseus Inspire XH1"
     private var balance: Int? = null
@@ -42,6 +43,17 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
     private var acknowledgedCurve: List<Int>? = null
     private var hearingLimit: Int? = null
     private var v2 = false
+
+    private val hasFind = "Find device" in product.controls
+    /** The models whose settings page has the left and right adaptation (`BA 3F` read, `BA 4A` write). */
+    private val hasAutoSides = product.name in AUTO_SIDES
+    /** The models with the ear tip usage counter (`BA 6A` read, `BA 6B 01` reset). */
+    private val hasTipCounter = product.name in TIP_COUNTER
+    private var tipSeconds: Long? = null
+
+    /** The last reply to each read, for the device report; the paired devices' list never goes in. */
+    public val replies: Map<String, ByteArray> get() = kept
+    private val kept = linkedMapOf<String, ByteArray>()
 
     override var state: EarbudState = EarbudState()
         private set
@@ -95,6 +107,7 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
         if (supportsBalance) add(ba(0x7a))
         if (hasDynamicSound) add(ba(0x91))
         switches.map { it.read }.forEach { add(ba(it)) }
+        if (hasTipCounter) add(ba(0x6a))
         if ("Hearing protection" in product.controls) add(ba(0x93))
         product.gestures.filter { it.button == null && !v2 }.forEach { add(ba(0x21, it.slot)) }
     }
@@ -143,11 +156,20 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
             if (message.size < 3 || message[0].u8() != 0xaa) continue
             val opcode = message[1].u8()
             val payload = message.copyOfRange(2, message.size)
+            keep(opcode, payload)
             if (opcode == 0x3d) BaseusPeers.answer(payload)?.let(answers::add)
             else if (opcode in WRITE_IDS) answers.add(opcode)
             read(opcode, payload)
         }
         return Fed(state != before || groups != oldGroups || eqId != oldEq, answers)
+    }
+
+    /** A reply to something PairFree reads or writes is kept whole, anything else its first four bytes. */
+    private fun keep(opcode: Int, payload: ByteArray) {
+        if (opcode in PEER_REPLIES) return
+        val asked = opcode in REPLY_SIZES || opcode == 0x6a
+        val key = "BA " + opcode.toString(16).padStart(2, '0').uppercase()
+        kept[key] = if (asked) payload.copyOf() else payload.copyOf(minOf(payload.size, 4))
     }
 
     private fun read(opcode: Int, payload: ByteArray) {
@@ -213,6 +235,7 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
                 dynamicLevel = payload.getOrNull(1)?.u8()?.takeIf { it in 0..3 }
             }
             0x90 -> eqChannel = payload.last().u8()
+            0x6a -> if (hasTipCounter && payload.size >= 4) tipSeconds = (0 until 4).fold(0L) { v, i -> (v shl 8) or payload[i].u8().toLong() }
             0x93 -> if ("Hearing protection" in product.controls && payload.size >= 2 && value in 0..1) {
                 hearingLimit = if (value == 0) 0 else payload[1].u8().let { if (it == 255) 85 else it }
             }
@@ -253,6 +276,11 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
     override fun takeOutbox(): List<ByteArray> = outbox.toList().also { outbox.clear() }
 
     private fun battery(p: ByteArray) {
+        // The earbuds answered, so ringing them can be offered.
+        if (hasFind && Command.FIND_LEFT !in state.values) {
+            publish(Command.FIND_LEFT, Value.Switch(false))
+            publish(Command.FIND_RIGHT, Value.Switch(false))
+        }
         if (p.size == 4 && p[1].u8() == 0 && p[3].u8() == 1) {
             if (p[0].u8() <= 100) publish(Command.BATTERY_LEFT, Value.Number(p[0].u8()))
             if (product.model.form == Form.EARBUDS && p[2].u8() <= 100) publish(Command.BATTERY_RIGHT, Value.Number(p[2].u8()))
@@ -309,6 +337,12 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
         }
         if (sound.isNotEmpty()) add(SettingGroup("sound_effects", SettingTab.SOUND, sound))
         val device = switches.filter { it.tab == SettingTab.DEVICE }.mapNotNull(::toggle)
+        tipSeconds?.let { seconds ->
+            add(SettingGroup("baseus_tips", SettingTab.DEVICE, listOf(
+                Setting.Information("baseus_tip_time", "${seconds / 3600} h ${seconds / 60 % 60} min"),
+                Setting.Action("baseus_tip_reset"),
+            )))
+        }
         if (device.isNotEmpty()) add(SettingGroup("connection", SettingTab.DEVICE, device))
         peers?.group(flags[0x96] == 1)?.let(::add)
         lamp?.group?.let(::add)
@@ -345,6 +379,12 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
     private fun BaseusGesture.key(side: Int): String = "baseus_gesture_${button ?: if (shared) 2 else side}_$slot"
 
     override fun set(command: Command, value: Int): List<ByteArray>? {
+        if (command == Command.FIND_LEFT || command == Command.FIND_RIGHT) {
+            if (command !in state.values) return null
+            publish(command, Value.Switch(value == 1))
+            // `BA 10 side on`, as the app's find screen sends it: side 0 left, 1 right.
+            return listOf(ba(0x10, if (command == Command.FIND_LEFT) 0 else 1, value))
+        }
         if (command != Command.ANC_MODE || anc == null) return null
         val mode = NOISE.indexOf(command.labels[value])
         if (mode < 0) return null
@@ -357,6 +397,9 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
     }
 
     override fun change(change: SettingChange): List<ByteArray>? {
+        if (change is SettingChange.Press && change.key == "baseus_tip_reset" && tipSeconds != null) {
+            return listOf(ba(0x6b, 1), ba(0x6a))
+        }
         childChange(change)?.let { return it }
         lamp?.change(change)?.let { return it }
         peers?.change(change, flags[0x96] == 1)?.let { return it }
@@ -449,6 +492,11 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
     override fun allowed(message: ByteArray): Boolean {
         if (message.size < 2 || message.size > maxWrite || message[0].u8() != 0xba) return false
         if ((start() + poll()).any { it.contentEquals(message) }) return true
+        // Ringing: either side, on or off, once the earbuds have answered.
+        if (hasFind && message.size == 4 && message[1].u8() == 0x10) {
+            return state.batteryLeft != null && message[2].u8() in 0..1 && message[3].u8() in 0..1
+        }
+        if (message.size == 3 && message[1].u8() == 0x6b) return tipSeconds != null && message[2].u8() == 1
         if (message.size == 4 && anc == 1 && scene in ancStrengths &&
             message[1].u8() == 0x34 && message[2].u8() == 1 && message[3].u8() in ancStrengths) return true
         if (message.size == 3 && message[1].u8() == 0x7b && balance != null && message[2].u8() - 100 in BALANCE_RANGE) return true
@@ -497,12 +545,23 @@ public class BaseusTalk(private val product: BaseusProduct, private val maxWrite
             Switch("Enhanced battery life", 0x6c, 0x6d, "baseus_enhanced_battery", SettingTab.DEVICE),
             Switch("LDAC", 0x74, 0x75, "ef_ldac", SettingTab.DEVICE),
             Switch("Sleep helper", 0x78, 0x79, "baseus_sleep_mode", SettingTab.DEVICE),
+            Switch("Rapid mode", 0x49, 0x50, "baseus_rapid_mode", SettingTab.DEVICE),
+            Switch(AUTO_SIDES_CONTROL, 0x3f, 0x4a, "baseus_auto_sides", SettingTab.DEVICE),
         )
         val BALANCE_RANGE = -10..10
+        const val AUTO_SIDES_CONTROL = "Left and right adaptation"
+        /** `DeviceManager.M0`: the models whose settings page asks for the left and right adaptation. */
+        val AUTO_SIDES = setOf(
+            "Baseus Bass EH10 NC", "Baseus Bass BH1 NC", "Baseus Bass BH1", "Baseus Bass BP1 Ultra", "Baseus Bass BH1 Lite",
+            "Baseus Bass EP10 Ultra", "Baseus EH10 NC Lite", "Baseus Bowie M4s", "Baseus Bowie MH1", "Baseus Bowie MS1",
+            "Baseus Inspire XH1", "Baseus BH1 NC Lite", "Baseus Flopods air",
+        )
+        /** The models whose layout has the cleaning row (id 5), and the one the app keeps a wear-out time for. */
+        val TIP_COUNTER = setOf("Bowie M2s Pro", "Baseus Bowie MP1")
         val PEER_REPLIES = setOf(0x3b, 0x3c, 0x3d, 0x3e)
-        val WRITE_IDS = setOf(0x3c, 0x22, 0x24, 0x26, 0x31, 0x34, 0x39, 0x41, 0x43, BaseusSoundFit.WRITE, 0x52, 0x54, 0x56, 0x58, 0x6d, 0x75, 0x79, 0x7b, 0x8d, 0x8f, 0x92, 0x94, 0x97)
+        val WRITE_IDS = setOf(0x3c, 0x22, 0x24, 0x26, 0x31, 0x34, 0x39, 0x41, 0x43, BaseusSoundFit.WRITE, 0x52, 0x54, 0x56, 0x58, 0x6d, 0x75, 0x79, 0x4a, 0x50, 0x6b, 0x7b, 0x8d, 0x8f, 0x92, 0x94, 0x97)
         val REPLY_SIZES = mapOf(0x02 to 4, 0x19 to 5, 0x21 to 3, 0x27 to 1, 0x30 to 1, 0x33 to 2,
-            0x42 to 1, 0x8c to 3, 0x78 to 2, 0x8b to 1, 0x90 to 1, 0x93 to 2) +
+            0x42 to 1, 0x8c to 3, 0x78 to 2, 0x8b to 1, 0x90 to 1, 0x93 to 2, 0x6a to 4) +
             SWITCHES.associate { it.read to if (it.read == 0x78) 2 else 1 } +
             WRITE_IDS.associateWith { 1 }
     }

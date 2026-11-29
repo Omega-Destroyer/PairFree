@@ -117,7 +117,7 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
     confirming?.let { key ->
         ConfirmDialog(
             title = stringResource(actionStart(key)),
-            body = stringResource(if (key.startsWith("baseus_peer_forget_")) R.string.setting_baseus_peer_forget_body else when (key) { "power_off" -> R.string.setting_power_off_body; "sh_personalized_reset" -> R.string.setting_sh_personalized_reset_body; "jbl_case_saver_remove" -> R.string.setting_jbl_case_saver_remove_body; "sc_neck_clear" -> R.string.setting_sc_neck_clear_body; "sc_hear_id_delete" -> R.string.setting_sc_hear_id_delete_body; "hw_pair_new" -> R.string.setting_hw_pair_new_body; else -> R.string.setting_restart_body }),
+            body = stringResource(if (key.startsWith("baseus_peer_forget_")) R.string.setting_baseus_peer_forget_body else when (key) { "power_off" -> R.string.setting_power_off_body; "baseus_tip_reset" -> R.string.setting_baseus_tip_reset_body; "sh_personalized_reset" -> R.string.setting_sh_personalized_reset_body; "jbl_case_saver_remove" -> R.string.setting_jbl_case_saver_remove_body; "sc_neck_clear" -> R.string.setting_sc_neck_clear_body; "sc_hear_id_delete" -> R.string.setting_sc_hear_id_delete_body; "hw_pair_new" -> R.string.setting_hw_pair_new_body; else -> R.string.setting_restart_body }),
             confirm = stringResource(actionStart(key)),
             onConfirm = { onChange(SettingChange.Press(key)) },
             onDismiss = { confirming = null },
@@ -258,7 +258,7 @@ private val CONFIRM_CHOICES = setOf("sh_peer_delete", "bose_peer_delete", "sc_pe
 
 private fun needsConfirmation(key: String) = key in CONFIRM_KEYS || key.startsWith("baseus_peer_forget_")
 
-private val CONFIRM_KEYS = setOf("restart", "power_off", "sh_personalized_reset", "jbl_case_saver_remove", "sc_neck_clear", "sc_hear_id_delete", "hw_pair_new", "baseus_alarm_delete")
+private val CONFIRM_KEYS = setOf("restart", "power_off", "sh_personalized_reset", "jbl_case_saver_remove", "sc_neck_clear", "sc_hear_id_delete", "hw_pair_new", "baseus_alarm_delete", "baseus_tip_reset")
 
 /** Actions that open another app or a page instead of sending anything: Google's Find Hub for Pixel Buds. */
 private val LINKS = mapOf("find_hub" to "https://www.google.com/android/find", "sk_tile" to "https://play.google.com/store/apps/details?id=com.thetileapp.tile")
@@ -995,6 +995,9 @@ else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key
     "sh_transparency_slider" -> stringResource(R.string.setting_sh_transparency_slider)
     "sh_transparency_level" -> stringResource(R.string.setting_sh_transparency_level)
     "sh_tap_sensitivity" -> stringResource(R.string.setting_sh_tap_sensitivity)
+    "baseus_rapid_mode" -> stringResource(R.string.setting_baseus_rapid_mode)
+    "baseus_auto_sides" -> stringResource(R.string.setting_baseus_auto_sides)
+    "baseus_tip_time" -> stringResource(R.string.setting_baseus_tip_time)
     "sh_open_eartip" -> stringResource(R.string.setting_sh_open_eartip)
     "sh_lossless" -> stringResource(R.string.setting_sh_lossless)
     "sh_sample_rate" -> stringResource(R.string.setting_sh_sample_rate)
@@ -2212,6 +2215,7 @@ private fun eqBandTitle(key: String): String? {
 
 private fun actionStart(key: String): Int = when (key) {
     "baseus_pair_device" -> R.string.setting_baseus_pair_device
+    "baseus_tip_reset" -> R.string.setting_baseus_tip_reset
     "baseus_alarm_preview" -> R.string.setting_baseus_alarm_preview
     "baseus_alarm_new" -> R.string.setting_baseus_alarm_new
     "baseus_alarm_save" -> R.string.setting_baseus_alarm_save

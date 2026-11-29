@@ -740,6 +740,9 @@ class SettingWords(private val strings: DesktopStrings) {
         "sh_transparency_slider" -> t("setting_sh_transparency_slider")
         "sh_transparency_level" -> t("setting_sh_transparency_level")
         "sh_tap_sensitivity" -> t("setting_sh_tap_sensitivity")
+        "baseus_rapid_mode" -> t("setting_baseus_rapid_mode")
+        "baseus_auto_sides" -> t("setting_baseus_auto_sides")
+        "baseus_tip_time" -> t("setting_baseus_tip_time")
         "sh_open_eartip" -> t("setting_sh_open_eartip")
         "sh_lossless" -> t("setting_sh_lossless")
         "sh_sample_rate" -> t("setting_sh_sample_rate")
@@ -1948,6 +1951,7 @@ class SettingWords(private val strings: DesktopStrings) {
 
     fun actionStart(key: String): String = when (key) {
         "baseus_pair_device" -> "setting_baseus_pair_device"
+        "baseus_tip_reset" -> "setting_baseus_tip_reset"
         "baseus_alarm_preview" -> "setting_baseus_alarm_preview"
         "baseus_alarm_new" -> "setting_baseus_alarm_new"
         "baseus_alarm_save" -> "setting_baseus_alarm_save"

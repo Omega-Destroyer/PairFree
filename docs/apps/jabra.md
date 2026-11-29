@@ -25,7 +25,7 @@ Almost none of these brands makes a Windows app, so on a PC their earbuds are pl
 
 ## Jabra models
 
-PairFree knows 34 Jabra models. Models that have been tried on real earbuds: Jabra Elite Active 75t.
+PairFree knows 34 Jabra models. Models that have been tried on real earbuds: Jabra Elite 7 Active, Jabra Elite Active 75t.
 
 Jabra support is read from Jabra Sound+ 5.22.0. It has not been tried with PairFree on any product yet.
 
@@ -49,7 +49,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>Jabra Elite 5</td><td>earbuds</td><td>9458</td><td>battery, noise control, modes on the button, equalizer, sidetone, on-head detection, answer, mute and pause when put on or taken off, button</td><td>Not tested</td></tr>
 <tr><td>Jabra Elite 65e</td><td>neckband</td><td>13655</td><td>battery, noise control, equalizer, sidetone, voice prompts, voice language, vibration</td><td>Not tested</td></tr>
 <tr><td>Jabra Elite 65t</td><td>earbuds</td><td>9342</td><td>battery, HearThrough, equalizer, sidetone, voice prompts, voice language, call sound, announce the caller</td><td>Not tested</td></tr>
-<tr><td>Jabra Elite 7 Active</td><td>earbuds</td><td>9447</td><td>battery, noise control, noise levels, modes on the button, equalizer, sidetone, button functions, automatic switch-off, pause music when taken off, on-head detection, voice prompts, voice language, call sound, mute reminder, mute when taken off, answer when put on</td><td>Not tested</td></tr>
+<tr><td>Jabra Elite 7 Active</td><td>earbuds</td><td>9447</td><td>battery, noise control, noise levels, modes on the button, equalizer, sidetone, button functions, automatic switch-off, pause music when taken off, on-head detection, voice prompts, voice language, call sound, mute reminder, mute when taken off, answer when put on</td><td>Tested</td></tr>
 <tr><td>Jabra Elite 7 Pro</td><td>earbuds</td><td>9439</td><td>battery, noise control, noise levels, modes on the button, equalizer, sidetone, button functions, automatic switch-off, pause music when taken off, on-head detection, voice prompts, voice language, call sound, mute reminder, mute when taken off, answer when put on</td><td>Not tested</td></tr>
 <tr><td>Jabra Elite 7 Sport</td><td>earbuds</td><td>9494</td><td>battery, noise control, noise levels, modes on the button, equalizer, sidetone, button functions, automatic switch-off, pause music when taken off, on-head detection, voice prompts, voice language, call sound, mute reminder, mute when taken off, answer when put on</td><td>Not tested</td></tr>
 <tr><td>Jabra Elite 75t</td><td>earbuds</td><td>9383</td><td>battery, noise control, noise levels, modes on the button, equalizer, sidetone, button functions, automatic switch-off, voice prompts, voice language, call sound, mute reminder</td><td>Not tested</td></tr>

@@ -1,7 +1,7 @@
 # Nothing and CMF protocol
 
-How Nothing and CMF earbuds and headphones are controlled, as PairFree does it. No Nothing or CMF
-model has been tried with PairFree yet.
+How Nothing and CMF earbuds and headphones are controlled, as PairFree does it. Users' device
+reports from a Nothing Ear (B171, issue #41) and Ear (open) (B174, issue #91) are the only trials with PairFree so far.
 
 ## 1. Sources
 

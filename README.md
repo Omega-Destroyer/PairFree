@@ -106,7 +106,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Bose](docs/devices/bose.md) | 22 | — |
 | [JBL](docs/devices/jbl.md) | 112 | Endurance Peak 4, Live Buds 3, Tour Pro 3 |
 | [AirPods and Beats](docs/devices/apple.md) | 30 | AirPods Max 2, AirPods Pro 2 (USB-C), AirPods Pro 3 |
-| [Nothing and CMF](docs/devices/nothing.md) | 19 | Nothing Ear |
+| [Nothing and CMF](docs/devices/nothing.md) | 19 | Nothing Ear, Nothing Ear (open) |
 | [Google Pixel Buds](docs/devices/pixel.md) | 5 | Pixel Buds Pro |
 | [QCY](docs/devices/qcy.md) | 194 | QCY H3 Pro, QCY MeloBuds Pro, QCY T13 ANC2 |
 | [1MORE](docs/devices/1more.md) | 48 | — |
@@ -114,10 +114,10 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Cambridge Audio](docs/devices/cambridge.md) | 8 | — |
 | [OnePlus and OPPO](docs/devices/oneplus.md) | 53 | OPPO Enco Buds2 Pro, OnePlus Buds 4 |
 | [Sennheiser](docs/devices/sennheiser.md) | 28 | Momentum 5 Wireless |
-| [Jabra](docs/devices/jabra.md) | 34 | Jabra Elite Active 75t |
+| [Jabra](docs/devices/jabra.md) | 34 | Jabra Elite 7 Active, Jabra Elite Active 75t |
 | [Skullcandy](docs/devices/skullcandy.md) | 56 | — |
 | [Huawei and Honor](docs/devices/huawei.md) | 52 | — |
-| **Total: 18 brands** | **898** | **27 tried** |
+| **Total: 18 brands** | **898** | **29 tried** |
 <!-- devices-summary:end -->
 
 ## Coming next

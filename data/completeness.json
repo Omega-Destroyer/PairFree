@@ -1725,27 +1725,43 @@
       "id": "baseus-catalogue-control-panels",
       "brand": "baseus",
       "models": [
-        "Baseus models beyond Bowie MH1"
+        "Baseus Eli Sport 1",
+        "Bowie 35 Max",
+        "Bowie P1",
+        "Bowie WX5 Pro",
+        "Storm 5"
       ],
       "status": "needs-report",
-      "what": "The shared driver and the six discovery-dependent GATT layouts on real hardware.",
+      "what": "The Bluetooth LE layout of five models. Baseus' own layout list has no entry for them in the US, EU or Chinese region (fetched again 2026-11-29), and the app leaves the service and characteristics empty without one. PairFree tries the layouts the list names for other models. Everything else is untried on hardware.",
       "reported": "Baseus Android 2.18.0 model audit",
-      "needs": "A device report from a Baseus model; for one of the six layouts, its service list.",
+      "needs": "From an owner of one of the five: a connection report (it says which layout was tried), or the headphones' service list.",
       "read": [
         {
-          "path": "E:/Builds/research/baseus-2026-11-24/worktree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/baseus/BaseusTalk.kt",
-          "what": "built from the app and the catalogue; no hardware has answered it"
+          "path": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/baseus/ble/manager/BleToolManager.java",
+          "what": "b0 returns early when the model has no entry; the first-service rule applies only to useSelfUuidDevices (Baseus EX, now followed on Android)"
         },
         {
-          "path": "E:/Builds/research/baseus-2026-11-24/worktree/docs/baseus/TRANSPORT.md",
-          "what": "the six layouts have no fixed UUIDs in the app: it takes what the device offers"
+          "path": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/control_center/intelligent/view/presenter/HomeFragmentPresenter.java",
+          "what": "the only source of the layouts is the app_device_ble_config dictionary"
         }
       ],
       "evidence": [
         {
-          "root": "E:/Builds/research/baseus-2026-11-24/worktree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/baseus/",
-          "glob": "\\.kt$",
-          "pattern": "BaseusTransport",
+          "root": "E:/Builds/research/baseus-2026-11-24/worktree/server_dump/baseus/ble-config-2026-11-29",
+          "glob": "\\.json$",
+          "pattern": "Baseus EX",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/baseus-2026-11-24/worktree/server_dump/baseus/ble-config-2026-11-29",
+          "glob": "\\.json$",
+          "pattern": "\\\\\"(Bowie 35 Max|Bowie P1|Bowie WX5 Pro|Storm 5|Baseus Eli Sport 1)\\\\\"",
+          "expect": "none"
+        },
+        {
+          "root": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/baseus/ble/manager",
+          "glob": "BleToolManager\\.java$",
+          "pattern": "getServices\\(\\)\\.get\\(0\\)",
           "expect": "some"
         }
       ]
@@ -1757,23 +1773,29 @@
         "Baseus Bowie MH1"
       ],
       "status": "needs-report",
-      "what": "Confirm newer firmware's reporting of SoundFit capability and enabled state. Verify multipoint pairing and preset writes on MH1 hardware.",
+      "what": "Only trying it on hardware: SoundFit, pairing and presets on a Bowie MH1 with firmware newer than 1.0.18. The app gates none of them by version, the rows follow the replies, and the public preset list for 1.0.19, 1.1.0 and 2.0.0 is the same as for 1.0.18 (fetched 2026-11-29).",
       "reported": "Baseus Android 2.18.0 and collaborator's MH1 captures",
-      "needs": "A device report from a Bowie MH1 on firmware newer than 1.0.18: the SoundFit capability and state replies, and whether pairing and presets work.",
+      "needs": "A device report from a Bowie MH1, saying whether an equalizer preset and pairing work.",
       "read": [
         {
-          "path": "E:/Builds/research/baseus-2026-11-24/worktree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/baseus/BaseusMh1Talk.kt",
-          "what": "already asks for the capability and shows rows only on its replies"
+          "path": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/base/module_common/constant/control/DeviceResVersion1.java",
+          "what": "maps the MH1 to its pictures, not to features"
         },
         {
-          "path": "E:/Builds/research/baseus-2026-11-24/collaborator/Baseus_MH1_headphones_ctl-main/protocol.txt",
-          "what": "captures of firmware 1.0.18 only, with no reply to the SoundFit request"
+          "path": "E:/Builds/research/baseus-2026-11-24/worktree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/baseus/BaseusMh1Talk.kt",
+          "what": "asks for each capability and shows rows only on replies"
         }
       ],
       "evidence": [
         {
-          "root": "E:/Builds/research/baseus-2026-11-24/worktree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/baseus/",
-          "glob": "\\.kt$",
+          "root": "E:/Builds/research/baseus-2026-11-24/worktree/server_dump/baseus/eq-checks",
+          "glob": "\\.json$",
+          "pattern": "eq_sound_mode",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/baseus-2026-11-24/worktree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/baseus",
+          "glob": "BaseusMh1Talk\\.kt$",
           "pattern": "BaseusSoundFit",
           "expect": "some"
         }
@@ -2012,6 +2034,15 @@
       "status": "built",
       "what": "Built 2026-11-29 as the app sends them (owner): a negative field is left out of the row. A bug of the app, noted in docs/baseus/IMPLEMENTATION.md; a user's report of how such a preset sounds would let it be fixed.",
       "reported": "read 2026-11-29"
+    },
+    {
+      "id": "baseus-ex-first-service",
+      "brand": "baseus",
+      "models": [
+        "Baseus EX"
+      ],
+      "status": "built",
+      "what": "The app's rule for its discovery list: the first service, its first characteristic notifying and its second written to. Built 2026-11-29 on Android; the Windows app still tries the named layouts."
     }
   ]
 }

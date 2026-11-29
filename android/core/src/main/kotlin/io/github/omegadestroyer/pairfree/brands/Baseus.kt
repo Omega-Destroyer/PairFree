@@ -12,6 +12,7 @@ import io.github.omegadestroyer.pairfree.protocol.Model
 import io.github.omegadestroyer.pairfree.protocol.Talk
 import io.github.omegadestroyer.pairfree.protocol.Wire
 import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusMh1Talk
+import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusGatt
 import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusModels
 import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusProduct
 import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusSleepTalk
@@ -49,8 +50,13 @@ object BaseusSpec : BrandSpec(Brand.BASEUS) {
         if (product.transport != BaseusTransport.GATT) return super.open(env, device, driver)
         val transport = env.transport
         val registered = product.gatt
-        val candidates = if (registered != null && !registered.discover) listOf(registered) else
-            BaseusModels.all.mapNotNull { it.gatt?.takeUnless { uuids -> uuids.discover } }.distinct()
+        val known = BaseusModels.all.mapNotNull { it.gatt?.takeUnless { uuids -> uuids.discover } }.distinct()
+        val candidates = when {
+            registered == null -> known
+            !registered.discover -> listOf(registered)
+            // The app's own rule for its discovery list first, then the layouts it names for other models.
+            else -> listOf(BaseusGatt(GattUuids.FIRST_SERVICE, GattUuids.FIRST_SERVICE, GattUuids.FIRST_SERVICE, false)) + known
+        }
         var failure: IOException? = null
         suspend fun openGatt(target: LeTarget): ControlLink? {
             for (uuids in candidates) {

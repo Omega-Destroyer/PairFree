@@ -16,6 +16,8 @@ What it shows, where the model has it:
 - **Home:** the battery (each earbud and the case, or one for headphones), noise control (off, noise
   cancelling, transparency), the noise cancelling scene (adaptive, indoor, commuting, noisy or wind)
   and its strength, and the transparency level.
+- **Equalizer bands:** on the models with QCY's parametric equalizer each band's frequency and Q (width) can be changed; not
+  yet tried on earbuds.
 - **Sound:** the equalizer, as a curve of your own over the bands the earbuds report and, on the models whose control panel lists
   them, QCY's presets (the ones on the model's own bands as curves, the ones with bands of their own as the parametric equalizer; the panels are QCY's server data, read once by a script outside the app), the balance between the earbuds,
   spatial audio, dynamic EQ and adaptive volume.

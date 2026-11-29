@@ -13,7 +13,7 @@ What it shows, where the model has it:
   cancelling, transparency), the kind of noise cancelling (adaptive, strong, mild or wind) and the kind
   of transparency (plain, pass-through or voice enhancement).
 - **Sound:** the equalizer: the model's preset sounds and, on the models with one, a curve of your own from -3
-  to 3 dB a band, with each band's frequency and Q (width) adjustable, which 1MORE's app does not offer (not yet
+  to 3 dB a band, with each band's frequency and Q (width) adjustable (not yet
   tried on earbuds); spatial audio.
 - **Controls:** what a double and a triple tap do, on each earbud or on both alike.
 - **Device:** two devices at once, the connection mode (standard, game mode or LDAC), what happens when

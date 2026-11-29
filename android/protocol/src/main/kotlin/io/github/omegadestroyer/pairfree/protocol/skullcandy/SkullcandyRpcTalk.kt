@@ -1,6 +1,9 @@
 package io.github.omegadestroyer.pairfree.protocol.skullcandy
 
 import io.github.omegadestroyer.pairfree.protocol.BandEq
+import io.github.omegadestroyer.pairfree.protocol.EqTuning
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
+import io.github.omegadestroyer.pairfree.protocol.EqBand
 import io.github.omegadestroyer.pairfree.protocol.BandEqReport
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
@@ -158,6 +161,9 @@ public class SkullcandyRpcTalk(public val product: SkullcandyProduct) : SessionT
 
     /** The editable curve's bands in Hz, empty until the earbuds have named it. */
     public val eqBandsHz: List<Int> get() = peqFilters.values.firstOrNull { it.editable }?.bands?.map { it.first }.orEmpty()
+
+    /** The editable curve's bands as the earbuds hold them. */
+    public val eqBands: List<EqBandTune> get() = peqFilters.values.firstOrNull { it.editable }?.bands?.map { EqBandTune(it.first, it.third.toString().toDouble()) }.orEmpty()
 
     /** The preset filters the earbuds hold, by name. */
     public val eqPresetNames: List<String> get() = peqFilters.values.filter { !it.editable && it.name.isNotBlank() }.map { it.name }
@@ -545,13 +551,15 @@ public class SkullcandyRpcTalk(public val product: SkullcandyProduct) : SessionT
     }
 
     /** The write of the editable curve with [gains] in whole dB around the middle of the range, keeping each band's frequency and Q, and making it the active filter. */
-    public fun eqCurve(gains: List<Int>): List<ByteArray>? {
+    public fun eqCurve(gains: List<Int>, tune: List<EqBandTune>? = null): List<ByteArray>? {
         val filter = peqFilters.values.firstOrNull { it.editable } ?: return null
-        if (gains.size != filter.bands.size) return null
+        if (gains.size != filter.bands.size || tune != null && tune.size != filter.bands.size) return null
         val lo = peqMinGain ?: 0f
         val hi = peqMaxGain ?: 20f
         var body = BragiProto.unsigned(1, filter.id.toULong()) + BragiProto.bool(2, true) + BragiProto.bool(3, true)
-        val updated = filter.bands.mapIndexed { i, (hz, _, q) ->
+        val updated = filter.bands.mapIndexed { i, (heldHz, _, heldQ) ->
+            val hz = tune?.get(i)?.hz ?: heldHz
+            val q = tune?.get(i)?.q?.toFloat() ?: heldQ
             val g = (gains[i] + eqCentre).coerceIn(lo, hi)
             body += BragiProto.bytes(4, BragiProto.unsigned(1, hz.toULong()) + BragiProto.float(2, g) + BragiProto.float(3, q))
             Triple(hz, g, q)
@@ -606,8 +614,17 @@ public class SkullcandyRpcBandEq(private val talk: SkullcandyRpcTalk) : BandEq {
 
     override fun eqCustomFrames(gains: List<Int>): List<ByteArray>? = talk.eqCurve(gains)
 
+    private val bands: List<EqBand>? = talk.eqBands.takeIf { all -> all.isNotEmpty() && all.all { it.q > 0 } }?.map { EqBand(it.hz, it.q, 0.0) }
+    override val eqBaseBands: List<EqBand> = bands.orEmpty()
+    override val eqDeviceBands: List<EqBand>? = bands
+
+    /** Each band of the write has its own frequency and Q. */
+    override val eqTuning: EqTuning? = bands?.let { EqTuning() }
+
+    override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? = talk.eqCurve(gains.map { it.roundToInt() }, tune)
+
     override val eqReport: BandEqReport?
-        get() = talk.eqPresetName?.let { BandEqReport(it, null) } ?: talk.eqGains?.let { BandEqReport(null, it) }
+        get() = talk.eqPresetName?.let { BandEqReport(it, null) } ?: talk.eqGains?.let { BandEqReport(null, it, tune = talk.eqBands) }
 }
 
 

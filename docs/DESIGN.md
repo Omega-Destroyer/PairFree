@@ -243,13 +243,26 @@ change both (`BandEq.eqTuning`, `eqTunedFrames`; `protocol/EqTuning.kt`):
 | SOUNDPEATS | every model with an equalizer, the Capsule3 Pro among them | 0.1 to 12 (its own tables reach 12) | a band carries its base gain with it |
 | EarFun | every model with an equalizer | 0.1 to 10 | |
 | 1MORE | models with a custom curve | 0.1 to 10 | the earbuds report where their bands are |
-| JBL | the A2, protocol 4 and Realtek writes | 0.1 to 10; whole numbers from 1 on the plain A2 write | the earbuds report their bands; JBL's calibration is worked out from the moved curve |
+| JBL | the A2, protocol 4, Realtek and Airoha writes | 0.1 to 10; whole numbers from 1 on the plain A2 write | the earbuds report their bands; JBL's calibration is worked out from the moved curve |
 | Soundcore | the parametric `03 8A` models | 0.1 to 10 | |
 | Baseus | the filter-row models and the Bowie MH1 | 0.1 to 10 | |
+| Skullcandy | the Airoha models | 0.1 to 10 | the curve is read back with its bands |
+| Skullcandy | the BES models | 0.1 to 5.4 (Q is one byte) | the earbuds' own bands |
+| Skullcandy | Bragi's parametric equalizer | 0.1 to 10 | the earbuds' own bands |
+| QCY | the models that answer for their parametric equalizer | 0.1 to 10 | the earbuds' own bands; frequencies from QCY's table where it has them |
+| Jabra | the newer (GNP) models | 0.1 to 10 | the earbuds' own bands |
 
-Nothing and CMF's advanced equalizer, which Nothing X offers itself, stays as rows under the graph. No other vendor app offers either setting, and no
-vendor says what its filters can take: the writes are the brand's own, with other values in the frequency and Q fields. **None of this has been tried on
-earbuds.** A band moved nowhere is written byte for byte as before (`EqTuningTest`).
+On Airoha's chips (JBL and Skullcandy) the curve is kept in the earbuds' stored settings. PairFree writes the same keys, in the same layout, as the
+vendor app, with the user's frequencies and Qs in them (owner, 2026-11-29); `AirohaPeqTuningTest` checks that the coefficient library takes every value
+the screen allows.
+
+**The earbuds' own bands** (`BandEq.eqDeviceBands`). Where no table gives the bands, the phone keeps the set it read the first time it opened the equalizer
+for that pair (`eq_bands_<address>`), draws on it, and **Reset** puts it back. Every curve is then written with all its frequencies and Qs, preset curves
+included. If another app moved the bands before PairFree first saw them, those moved bands are what Reset restores.
+
+Nothing and CMF's advanced equalizer, which Nothing X offers itself, stays as rows under the graph. The writes are the brand's own, with other values
+in the frequency and Q fields; whether each other vendor app lets the user set them has not been checked, and none says what its filters can take.
+**None of this has been tried on earbuds.** A band moved nowhere is written byte for byte as before (`EqTuningTest`).
 
 - A frequency stays between 20 Hz and 20 kHz and between the neighbouring bands, so the bands keep their order. It is typed into a box under the gain.
 - Q has a slider spaced by ratio, minus and plus buttons, an information button saying what Q does, and a line saying from where to where the band
@@ -260,11 +273,9 @@ earbuds.** A band moved nowhere is written byte for byte as before (`EqTuningTes
 
 Not offered, and why:
 
-- JBL's and Skullcandy's Airoha models: the curve is written into the earbuds' stored settings (NV keys), which the owner allowed only exactly as the
-  vendor app writes them.
 - JBL's older `41` writes: the app sends the user's curve as a graphic equalizer.
-- QCY, Jabra and Skullcandy's Bragi models: the bands are whatever the earbuds report, so the factory ones are lost once moved and could not be restored.
-- Cambridge (the app writes gains only), Huawei, OnePlus (no Q), Sony, Samsung, Pixel, Sennheiser, Bose and Soundcore's other models (gains only).
+- Cambridge and Jabra's older GAIA models (the writes carry gains only), Huawei, OnePlus (no Q), Sony, Samsung, Pixel, Sennheiser, Bose, QCY's models
+  without a parametric equalizer and Soundcore's other models (gains only).
 
 The gains on screen are the user's, on top of the model's base curve, the way the
 official app does it, so 0 dB on every band is the earbuds' own tuning (the Stock

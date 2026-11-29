@@ -39,7 +39,25 @@ class QcyBandEq(private val session: QcyControl, eq: QcyEq) : BandEq {
     /** QCY's presets that are curves on this model's own bands (from its control panel), by name. */
     private val curves: Map<String, List<Double>> = session.model?.eq?.presetGains.orEmpty().filterValues { it.size == eq.freqs.size }
 
-    override val eqBandsHz: List<Int> = eq.freqs
+    /**
+     * The earbuds' parametric bands, where they answered for them: the frequencies QCY's table gives the model (the earbuds may hold a preset's or moved ones),
+     * else the ones reported, with the Qs reported.
+     */
+    private val bands: List<EqBand>? = eq.qs?.let { qs ->
+        val table = session.model?.eq?.freqs?.takeIf { it.size == qs.size } ?: eq.freqs
+        table.indices.map { EqBand(table[it], qs[it], 0.0) }
+    }?.takeIf { all -> all.isNotEmpty() && all.all { it.q > 0 } }
+
+    override val eqBandsHz: List<Int> = bands?.map { it.hz } ?: eq.freqs
+    override val eqBaseBands: List<EqBand> = bands.orEmpty()
+    override val eqDeviceBands: List<EqBand>? = bands
+
+    /** The parametric write carries each band's frequency and Q; the plain equalizer characteristic carries gains only. */
+    override val eqTuning: EqTuning? = bands?.let { EqTuning() }
+
+    override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? =
+        session.eqCustom(gains.map { it.roundToInt() }, tune)
+
     override val eqRangeDb: Int = eq.maxDb
     /** ... and the ones with bands of their own (QCY's parametric presets), which go as the parametric EQ and are drawn on those bands. */
     private val own = session.model?.eq?.paramPresets.orEmpty().filter { it.name !in curves }
@@ -56,7 +74,14 @@ class QcyBandEq(private val session: QcyControl, eq: QcyEq) : BandEq {
     override fun eqCustomFrames(gains: List<Int>): List<ByteArray>? = session.eqCustom(gains)
 
     /** What [eq] says the earbuds hold; null while they hold one of QCY's presets, whose curve is unknown, or another band set. */
-    fun report(eq: QcyEq): BandEqReport? = eq.gains.takeIf { eq.custom && eq.freqs == eqBandsHz }?.let { BandEqReport(null, it) }
+    fun report(eq: QcyEq): BandEqReport? {
+        if (!eq.custom) return null
+        if (bands == null) return eq.gains.takeIf { eq.freqs == eqBandsHz }?.let { BandEqReport(null, it) }
+        val qs = eq.qs?.takeIf { it.size == bands.size } ?: return null
+        // A preset with bands of its own reads back as those bands: not a curve of the user's.
+        if (own.any { p -> p.bands.map { it.hz } == eq.freqs.take(p.bands.size) && p.bands.size == eq.freqs.size }) return null
+        return BandEqReport(null, eq.gains, tune = eq.freqs.indices.map { EqBandTune(eq.freqs[it], qs[it]) })
+    }
 }
 
 /**
@@ -321,13 +346,22 @@ class JabraBandEq(private val session: io.github.omegadestroyer.pairfree.protoco
     /** The wire holds sixtieths of a dB, so half steps go through. */
     override val eqGainStepDb: Double = 0.5
 
+    private val bands: List<EqBand>? = session.eqBandList?.takeIf { all -> all.isNotEmpty() && all.all { it.q > 0 } }?.map { EqBand(it.hz, it.q, 0.0) }
+    override val eqBaseBands: List<EqBand> = bands.orEmpty()
+    override val eqDeviceBands: List<EqBand>? = bands
+
+    /** The newer models' write carries each band's frequency and Q; the GAIA models' carries gains only. */
+    override val eqTuning: EqTuning? = bands?.let { EqTuning() }
+
+    override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? = session.eqCurve(gains, tune)
+
     override fun eqCustomFramesDb(gains: List<Double>, preampDb: Int): List<ByteArray>? = if (eqBandsHz.isEmpty()) null else session.eqCurve(gains)
 
     /** What the earbuds hold: the preset whose gains they have (to a twentieth of a dB), else the curve. */
     fun report(): BandEqReport? {
         val held = session.eqGains ?: return null
         val preset = presets.firstOrNull { (_, gains) -> gains.size == held.size && gains.indices.all { abs(gains[it] - held[it]) < 0.05 } }?.first
-        return BandEqReport(preset, held.map { it.roundToInt() }, held.map { (it * 2).roundToInt() / 2.0 })
+        return BandEqReport(preset, held.map { it.roundToInt() }, held.map { (it * 2).roundToInt() / 2.0 }, session.eqBandList)
     }
 
     private companion object {

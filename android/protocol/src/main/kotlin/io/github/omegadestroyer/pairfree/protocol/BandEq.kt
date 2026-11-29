@@ -35,6 +35,12 @@ public interface BandEq {
     /** What the user may change of each band's frequency and Q; null where the earbuds' bands are fixed. */
     public val eqTuning: EqTuning? get() = null
 
+    /**
+     * Where the bands are the earbuds' own, not a table's: the bands to start from. The phone keeps the first set it reads for a pair of earbuds, since a
+     * moved band cannot be told from an original one afterwards, and writes every band's frequency and Q with each curve ([eqTunedFrames]).
+     */
+    public val eqDeviceBands: List<EqBand>? get() = null
+
     /** The frames of a custom curve of [gains] with the user's own frequency and Q per band; only where [eqTuning] is not null. */
     public fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? = null
 

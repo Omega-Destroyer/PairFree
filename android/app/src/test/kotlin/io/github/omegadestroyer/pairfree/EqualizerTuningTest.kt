@@ -3,7 +3,10 @@ package io.github.omegadestroyer.pairfree
 import io.github.omegadestroyer.pairfree.eq.BandEqTarget
 import io.github.omegadestroyer.pairfree.eq.Equalizer
 import io.github.omegadestroyer.pairfree.eq.TextStore
+import io.github.omegadestroyer.pairfree.protocol.BandEq
+import io.github.omegadestroyer.pairfree.protocol.BandEqReport
 import io.github.omegadestroyer.pairfree.protocol.EqBand
+import io.github.omegadestroyer.pairfree.protocol.EqTuning
 import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.EqLayout
 import io.github.omegadestroyer.pairfree.protocol.Models
@@ -100,5 +103,49 @@ class EqualizerTuningTest {
         assertEquals(EqBandTune(9000, 0.5), other.now().setting.tune!![2])
         // Bands out of order are no profile.
         assertTrue(!other.importJson(text.replace("9000", "90")))
+    }
+
+    /** Earbuds whose bands are their own: what they report is not a table. */
+    private class OwnBands(var held: List<EqBand>) : BandEq {
+        var sent: List<EqBandTune>? = null
+        override val eqBandsHz: List<Int> = held.map { it.hz }
+        override val eqRangeDb: Int = 6
+        override val eqBaseBands: List<EqBand> = held
+        override val eqDeviceBands: List<EqBand> = held
+        override val eqTuning: EqTuning = EqTuning()
+        override val eqPresetNames: List<String> = listOf("Bass")
+        override val eqPresetGains: Map<String, List<Double>> = mapOf("Bass" to listOf(3.0, 0.0, 0.0))
+        override val eqReport: BandEqReport? = null
+        override fun eqPresetFrames(name: String): List<ByteArray> = error("a curve preset goes with the bands")
+        override fun eqCustomFrames(gains: List<Int>): List<ByteArray> = error("every curve names its bands")
+        override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray> {
+            sent = tune
+            return listOf(byteArrayOf(1))
+        }
+    }
+
+    @Test
+    fun theEarbudsFirstBandsAreKeptAndResetGoesBackToThem() {
+        val store = MapStore()
+        val first = listOf(EqBand(100, 0.9049, 0.0), EqBand(1000, 1.0, 0.0), EqBand(8000, 1.41, 0.0))
+        fun openWith(bands: List<EqBand>): Pair<Equalizer, OwnBands> {
+            val source = OwnBands(bands)
+            val target = BandEqTarget(source)
+            return Equalizer(store, CoroutineScope(Dispatchers.Unconfined), {}).also { it.open("bb", model, target.layout, target) } to source
+        }
+        openWith(first)
+        // A later connection finds a band moved: the screen is still drawn on the first ones, and the report says where it is now.
+        val (eq, source) = openWith(listOf(EqBand(100, 0.9, 0.0), EqBand(1500, 3.0, 0.0), EqBand(8000, 1.41, 0.0)))
+        assertEquals(listOf(100, 1000, 8000), eq.now().layout.bands.map { it.hz })
+        assertEquals(0.9, eq.now().layout.bands[0].q)
+        eq.reported(null, listOf(0.0, 0.0, 0.0), source.held.map { EqBandTune(it.hz, it.q) })
+        assertEquals(1500, eq.now().bands[1].hz)
+        eq.resetBands()
+        assertNull(eq.now().setting.tune)
+        // With the bands unmoved the write still names them, since the earbuds may hold others.
+        eq.now().target.frames(eq.now().layout, eq.now().setting, null)
+        assertEquals(listOf(100, 1000, 8000), source.sent!!.map { it.hz })
+        eq.now().target.frames(eq.now().layout, eq.now().setting, eq.now().layout.presets.single())
+        assertEquals(1000, source.sent!![1].hz)
     }
 }

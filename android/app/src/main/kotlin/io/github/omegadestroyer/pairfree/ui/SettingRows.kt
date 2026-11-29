@@ -909,6 +909,8 @@ else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key
     "jbl_speak_to_chat" -> stringResource(R.string.setting_jbl_speak_to_chat)
     "jbl_hi_res" -> stringResource(R.string.setting_jbl_hi_res)
     "jbl_touch_left", "jbl_touch_right" -> stringResource(R.string.touch_controls)
+    "jbl_ui4_button" -> stringResource(R.string.setting_jbl_place_button)
+    "jbl_ui4_panel" -> stringResource(R.string.setting_jbl_place_touch_panel)
     "jbl_adaptive_anc" -> stringResource(R.string.setting_jbl_adaptive_anc)
     "jbl_low_volume_eq" -> stringResource(R.string.setting_jbl_low_volume_eq)
     "jbl_auto_compensation" -> stringResource(R.string.setting_jbl_auto_compensation)
@@ -1345,7 +1347,7 @@ private fun settingNote(key: String): String? = when (key) {
     "jbl_case_wake" -> stringResource(R.string.setting_jbl_case_wake_note)
     "jbl_ear_tips" -> stringResource(R.string.setting_jbl_ear_tips_note)
     "jbl_speak_to_chat" -> stringResource(R.string.setting_jbl_speak_to_chat_note)
-    "jbl_touch_left", "jbl_touch_right" -> stringResource(R.string.setting_jbl_touch_note)
+    "jbl_touch_left", "jbl_touch_right", "jbl_ui4_button", "jbl_ui4_panel" -> stringResource(R.string.setting_jbl_touch_note)
     "jbl_adaptive_anc" -> stringResource(R.string.setting_jbl_adaptive_anc_note)
     "jbl_low_volume_eq" -> stringResource(R.string.setting_jbl_low_volume_eq_note)
     "jbl_auto_compensation" -> stringResource(R.string.setting_jbl_auto_compensation_note)
@@ -1983,7 +1985,7 @@ internal fun Context.optionLabel(key: String, option: String): String = when {
             else -> R.string.setting_jbl_movie
         },
     )
-    key == "jbl_touch_left" || key == "jbl_touch_right" -> getString(
+    key == "jbl_touch_left" || key == "jbl_touch_right" || key == "jbl_ui4_button" || key == "jbl_ui4_panel" -> getString(
         when (option) {
             "playback" -> R.string.setting_jbl_touch_playback
             "ambient" -> R.string.setting_jbl_touch_ambient

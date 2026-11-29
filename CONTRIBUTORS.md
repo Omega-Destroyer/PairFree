@@ -37,6 +37,7 @@ Want to be on this list? One report from your model helps: see [Help add your mo
 | [@thomas2403](https://github.com/thomas2403) | Sennheiser Momentum 5 | A recording ([#47](https://github.com/Omega-Destroyer/PairFree/issues/47)) of its GAIA feature list (firmware 6.21.5), which showed it is a GAIA v3 product, and a device report from 0.14.0 that showed what it answers and what was missing (the equalizer and the transparency slider) |
 | [@DryfterX](https://github.com/DryfterX) | AirPods Pro 2 | A device report ([#85](https://github.com/Omega-Destroyer/PairFree/issues/85)) from GrapheneOS on a Pixel with Android 17 |
 | [@YoannDev90](https://github.com/YoannDev90) | JBL Endurance Peak 4 | A device report ([#86](https://github.com/Omega-Destroyer/PairFree/issues/86)) |
+| [@Ao1Pointblank](https://github.com/Ao1Pointblank) | JBL Endurance Peak 4 | A device report and screenshots showing the touch controls PairFree missed ([#96](https://github.com/Omega-Destroyer/PairFree/issues/96)) |
 | [@usr40k](https://github.com/usr40k) | JBL Tour Pro 3 | Device and connection reports ([#1](https://github.com/Omega-Destroyer/PairFree/issues/1)): the firmware number that read as 255.255.255, and a message in the report that held other devices' names, which 0.18.1 cuts |
 | A user who wrote to the project directly | Bose SoundLink Flex (BC59, a speaker) | A device report, 2026-10-30, the first Bose reading PairFree has |
 | A user who wrote to the project directly | Soundcore AeroClip (A3388) | A device report, 2026-10-29 |

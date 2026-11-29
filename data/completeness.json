@@ -1658,8 +1658,8 @@
       "models": [
         "R50i NC (A3959)"
       ],
-      "status": "open",
-      "what": "Bug: a notification button set to the surround switch sometimes disappears until the switch is changed in the app (0.18.0). Likely in the app's status notification, which every brand shares.",
+      "status": "built",
+      "what": "Fixed 2026-11-29: after Android let the user swipe the notification away, PairFree put it back without the settings' rows, so a button that is one of a brand's switches was missing until something changed. The same for the first notification of a service started while connected.",
       "reported": "issue #43, 2026-11-28"
     },
     {
@@ -1924,12 +1924,20 @@
         "models with the older settings page"
       ],
       "status": "blocked",
-      "rule": "never send factory reset",
+      "rule": "factory reset",
       "what": "Restore default settings (`BA 37`): a reset of the headphones' settings, which PairFree does not send.",
       "read": [
         {
           "path": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/control_center/intelligent/view/activity/headsetting/EarPhoneSettingActivity.java",
           "what": "rl_restore_factory shows on the AA36 reply; confirming restore_default_operation_settings_tit sends BA37"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/control_center/intelligent/view/activity/headsetting",
+          "glob": "^EarPhoneSettingActivity[.]java$",
+          "pattern": "restore_default_operation_settings_tit",
+          "expect": "some"
         }
       ]
     },
@@ -2033,8 +2041,8 @@
         "models with the AI screens"
       ],
       "status": "blocked",
-      "what": "AI chat, translation and recording (`BA 2A` to `2E`, `5D`, `6E`, `6F`).",
-      "rule": "an Android permission the owner has not allowed (microphone)",
+      "what": "AI chat, translation and recording (`BA 2A` to `2E`, `5D`, `6E`, `6F`): they record from the microphone, a permission the owner has not allowed.",
+      "rule": "permission the owner has not allowed",
       "read": [
         {
           "path": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/control_center/intelligent/view/activity/headphones/AiConversationActivity.java",
@@ -2043,6 +2051,14 @@
         {
           "path": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/control_center/intelligent/view/activity/headphones/ai/record/AiRecordFileDetailH5Activity.java",
           "what": "requests android.permission.RECORD_AUDIO"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/control_center/intelligent/view/activity/headphones/ai/record",
+          "glob": "^AiRecordFileDetailH5Activity[.]java$",
+          "pattern": "android[.]permission[.]RECORD_AUDIO",
+          "expect": "some"
         }
       ]
     },
@@ -2094,8 +2110,8 @@
         "Wave Buds 2",
         "Wave Flex 2"
       ],
-      "status": "open",
-      "what": "The newer gesture page (GestureUi4Card) is not built, except the Endurance Race 2's sets. Each model's dashboard file holds its sets (`gestureConfig` in assets/config/dash4), which the earlier reading missed: it only looked in the product list.",
+      "status": "built",
+      "what": "Built 2026-11-29: each model's sets from its dashboard file (docs/jbl/PROTOCOL.md section 4.9.1). Not tried on any of them.",
       "reported": "issue #96, 2026-11-29"
     }
   ]

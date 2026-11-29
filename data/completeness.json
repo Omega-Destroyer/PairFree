@@ -1706,6 +1706,16 @@
           "expect": "none"
         }
       ]
+    },
+    {
+      "id": "jabra-ambience-replies",
+      "brand": "jabra",
+      "models": [
+        "models with the ambience command 13/BE"
+      ],
+      "status": "built",
+      "what": "Noise mode and levels never showed: the earbuds' replies do not repeat the selector PairFree expected. Fixed 2026-11-29 from two users' reports; not yet confirmed on earbuds.",
+      "reported": "found in the reports of issues #20 and #92"
     }
   ]
 }

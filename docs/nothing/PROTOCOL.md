@@ -243,6 +243,15 @@ Ear (open) (`data/nothing/reports/B174_1.0.1.28.txt`, issue #91), which PairFree
 - **Not seen:** filter types other than peak (the editor makes none), a curve with gains in a recording, and a real earbud taking PairFree's write.
   Nothing X's import, sharing and named profiles stay on the phone and are not part of the protocol.
 
+## 6.2 What a real Ear (open) confirmed (issue #91, 2026-11-28)
+
+Nothing X's own messages in that recording match PairFree's: the key table and `F003` writes (a count of 1, device, button, gesture,
+action; pinch and hold's 18 is volume up and 19 volume down, 11 the voice assistant, 1 no action), low lag as `F040` 01 on and 02 off,
+and the reads PairFree sends. `C00E` answers nine switches (wear detection, game mode, fast pair, new mobile, multi split, auto answer,
+noise reduction for cancelling and for calls, volume adjust); Nothing X 3.4.15 writes only wear detection (`extraFeatureStatus`), so
+PairFree offers no others. The app there also sent `C063`, `F00A` (the clock), `F070` (not in 3.4.15) and `FC21` (a log), none of which
+PairFree needs.
+
 ## 7. Not yet
 
 - **Dual connection** (`F01A` write, `C027` read): built 2026-11-13 from Nothing X's Kotlin (`TWSDeviceExtKt.dual`, `DualConnectViewModel`): one byte, 1 on and 0 off, any

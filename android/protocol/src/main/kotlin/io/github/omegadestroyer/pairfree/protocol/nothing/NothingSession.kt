@@ -776,7 +776,6 @@ public class NothingSession(private val hint: NothingModel? = null) : FitTest {
         /** The shared noise mode's number for [name] (data/soundpeats/commands.json). */
         private fun ancNumber(name: String): Int = Command.ANC_MODE.labels.entries.first { it.value == name }.key
 
-        /** Each write, and the read that shows its value again after the earbuds refused it. */
         /** `C04D`'s argument for the curve in use, and the gain rows' reach in half dB. */
         private const val CURRENT_PROFILE = 0xFF
         private const val GAIN_STEPS = 12
@@ -786,6 +785,7 @@ public class NothingSession(private val hint: NothingModel? = null) : FitTest {
 
         private val DIRAC_MODES = linkedMapOf(0 to "dirac_opteo", 1 to "dirac_rock", 2 to "dirac_electronic", 3 to "dirac_pop", 4 to "dirac_vocals", 5 to "dirac_classical")
 
+        /** Each write, and the read that shows its value again after the earbuds refused it. */
         private val WRITES: Map<Int, Pair<Int, IntArray>> = mapOf(
             NothingCommand.SET_AUTO_POWER_OFF_TIME to (NothingCommand.GET_AUTO_POWER_OFF_TIME to intArrayOf()),
             NothingCommand.SET_CALL_TRANSPARENCY to (NothingCommand.GET_CALL_TRANSPARENCY to intArrayOf()),

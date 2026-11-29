@@ -237,17 +237,16 @@ private fun onCloseRequest(window: CPointer<GtkWidget>?) {
             null -> return // cancelled
         }
     }
-    // No tray icon yet; hiding the window would strand the user. Fall back to exit until tray is wired.
     if (action == CloseAction.TRAY) {
-        State.gtkApp?.let { io.github.omegadestroyer.pairfree.linux.gtk.g_application_quit(it.reinterpret()) }
+        window?.let { gtk_widget_set_visible(it, 0) }
     } else {
         State.gtkApp?.let { io.github.omegadestroyer.pairfree.linux.gtk.g_application_quit(it.reinterpret()) }
     }
 }
 
 private fun askCloseAction(): CloseAction? {
-    // First-close prompt: keep it simple/portable. Default to Exit until tray is implemented.
-    return CloseAction.EXIT
+    // First-close prompt: keep it simple until we have a native GTK dialog. Default tray now that SNI tray exists.
+    return CloseAction.TRAY
 }
 
 /**

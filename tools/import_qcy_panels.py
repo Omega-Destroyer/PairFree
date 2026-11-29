@@ -245,6 +245,13 @@ def jieli_noise(l):
     return modes
 
 
+def custom_q(layout):
+    """The Q of each band of the panel's flat curve (`q` beside `freq`), which QCY's app writes with a curve of the user's own (QCYConnectManager, setEQData,
+    over SysEQSeted of the panel's custom EQ). None where the panel gives none or not one per band: the app then sends gains only."""
+    values = [float(x) for x in str(layout.get("q", "")).split(",") if x.strip()]
+    return values if len(values) == layout["count"] and all(v > 0 for v in values) else None
+
+
 def features(panel):
     out = {}
     layouts = (panel.get("data") or {}).get("controlPanel", {}).get("layouts", [])
@@ -255,6 +262,9 @@ def features(panel):
         elif t == 2 and l.get("freq"):
             out["eq"] = {"bands": l["count"], "max_db": l["maxdb"], "freqs": [freq(x) for x in l["freq"].split(",")],
                          "presets": [p["name"] for p in l.get("sys_eq", [])]}
+            q = custom_q(l)
+            if q:
+                out["eq"]["q"] = q
             gains = preset_gains(l, out["eq"])
             if gains:
                 out["eq"]["preset_gains"] = gains
@@ -420,7 +430,7 @@ def main():
         for v, d in have.items():
             if d.get("eq") and v in prods and panel(v):
                 made = entry(prods[v], panel(v)).get("eq") or {}
-                for key in ("preset_gains", "preset_params", "personal"):
+                for key in ("q", "preset_gains", "preset_params", "personal"):
                     if made.get(key) and d["eq"].get(key) != made[key]:
                         d["eq"][key] = made[key]
                         added += 1

@@ -606,7 +606,9 @@ public class SkullcandyRpcTalk(public val product: SkullcandyProduct) : SessionT
 
 /** The Sound tab's view of the Crusher 1080 ANC's own parametric equaliser ([SkullcandyRpcTalk]). */
 public class SkullcandyRpcBandEq(private val talk: SkullcandyRpcTalk) : BandEq {
-    override val eqBandsHz: List<Int> = talk.eqBandsHz
+    /** The app's own bands and Q, where the earbuds' curve has as many: it writes them with every curve (`n9`, `setCustomEQBands`). */
+    private val bands: List<EqBand>? = SkullcandyEq.APP_HZ.takeIf { it.size == talk.eqBandsHz.size }?.map { EqBand(it, SkullcandyEq.DEFAULT_Q, 0.0) }
+    override val eqBandsHz: List<Int> = bands?.map { it.hz } ?: talk.eqBandsHz
     override val eqRangeDb: Int = talk.eqRangeDb
     override val eqPresetNames: List<String> = talk.eqPresetNames
 
@@ -614,9 +616,8 @@ public class SkullcandyRpcBandEq(private val talk: SkullcandyRpcTalk) : BandEq {
 
     override fun eqCustomFrames(gains: List<Int>): List<ByteArray>? = talk.eqCurve(gains)
 
-    private val bands: List<EqBand>? = talk.eqBands.takeIf { all -> all.isNotEmpty() && all.all { it.q > 0 } }?.map { EqBand(it.hz, it.q, 0.0) }
     override val eqBaseBands: List<EqBand> = bands.orEmpty()
-    override val eqDeviceBands: List<EqBand>? = bands
+    override val eqWritesBands: Boolean = bands != null
 
     /** Each band of the write has its own frequency and Q. */
     override val eqTuning: EqTuning? = bands?.let { EqTuning() }

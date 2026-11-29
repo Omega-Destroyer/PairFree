@@ -188,12 +188,6 @@ class JabraSessionTest {
         assertEquals("7d05000000" + "00b400d8" + "1000" + "02eeff8a" + "1000" + "0bb8" + "0000" + "1000" + "2ee0" + "0000" + "1000" + "5910" + "0000" + "1000", JabraParser().feed(frames[1]).single().payload.hex())
         val second = s.eqCurve(listOf(-3.6, 0.0, 0.0, 1.02, -1.2))!!.single()
         assertEquals("7d05000000" + "00b4ff28" + "1000" + "02ee0000" + "1000" + "0bb80000" + "1000" + "2ee0003d" + "1000" + "5910ffb8" + "1000", JabraParser().feed(second).single().payload.hex())
-        // The earbuds' own bands given back are the same write; a moved band goes with its new frequency and Q (2 kHz, 3: times three and times 4096).
-        val own = s.eqBandList!!
-        val gains = listOf(-3.6, 0.0, 0.0, 1.02, -1.2)
-        assertEquals(JabraParser().feed(second).single().payload.hex(), JabraParser().feed(s.eqCurve(gains, own)!!.single()).single().payload.hex())
-        val moved = own.toMutableList().also { it[1] = io.github.omegadestroyer.pairfree.protocol.EqBandTune(500, 3.0) }
-        assertTrue("05dc00003000" in JabraParser().feed(s.eqCurve(gains, moved)!!.single()).single().payload.hex())
         // More than a band's maximum sends nothing.
         assertNull(s.eqCurve(listOf(7.0, 0.0, 0.0, 0.0, 0.0)))
         // A flat curve switches the equalizer off.

@@ -14,8 +14,6 @@ What it shows, where the model and firmware have it:
   on the three forms Jabra has used (the ambience command of the newer models, the older noise command, or only HearThrough's switch); the HearThrough and noise cancelling levels, the music mix, and the modes
   the button cycles through.
 - **Sound:** the equalizer on the bands the earbuds describe, with Sound+'s six presets (each a percentage of the band's own maximum).
-- **Equalizer bands:** on the newer models (not the Elite 2 to 5 and Connect 5t) each band's frequency and Q (width) can be changed;
-  not yet tried on earbuds.
 - **Controls:** each earbud's tap, double and triple tap for music, an incoming call and a call, with the actions Sound+ offers for that firmware.
 - **Device:** sidetone and its level, the voice prompts and their language (among those on the earbuds), the automatic switch-off, pausing when taken off, on-head detection, call audio, wind noise reduction,
   automatic volume, Spotify's one tap button and spatial sound's mode, as the model's firmware lists them.

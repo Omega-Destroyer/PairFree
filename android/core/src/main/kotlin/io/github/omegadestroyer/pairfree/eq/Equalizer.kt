@@ -93,9 +93,6 @@ interface EqTarget {
     /** What the user may change of each band's frequency and Q; null where the bands are fixed. */
     val tuning: EqTuning? get() = null
 
-    /** Where the bands are the earbuds' own: what they are now ([BandEq.eqDeviceBands]). */
-    val deviceBands: List<EqBand>? get() = null
-
     /** The frames that put [setting] on the earbuds; [preset] when the setting is one of the model's presets. */
     fun frames(layout: EqLayout, setting: EqSetting, preset: EqPreset?): List<ByteArray>
 }
@@ -256,8 +253,6 @@ class Equalizer(
      * or no [layout]: no EQ. [target] says how the EQ reaches the earbuds; SoundPEATS by default.
      */
     fun open(address: String, model: Model?, layout: EqLayout? = null, target: EqTarget? = null) {
-        @Suppress("NAME_SHADOWING")
-        val layout = layout?.let { l -> target?.deviceBands?.let { firstBands(address, l, it) } ?: l }
         if (model == null || layout == null || target == null) {
             keepRestore()
             this.address = null
@@ -279,32 +274,6 @@ class Equalizer(
             target = target,
         )
         restoreIfDue()
-    }
-
-    /**
-     * [layout] over the bands the earbuds at [address] had the first time this phone read them: for earbuds whose bands are their own, so what the user
-     * moved can still be put back. The first read is kept; it is taken again only when the number of bands changes.
-     */
-    private fun firstBands(address: String, layout: EqLayout, now: List<EqBand>): EqLayout {
-        if (now.size != layout.bands.size) return layout
-        val kept = try {
-            prefs.get(KEY_BANDS + address)?.let { text -> readTune(Stored.objectOf(text), now.size) }
-        } catch (_: IllegalArgumentException) {
-            null
-        }
-        val first = kept ?: now.map { EqBandTune(it.hz, hundredths(it.q)) }.also {
-            prefs.put(KEY_BANDS + address, buildJsonObject { putTune(it) }.toString())
-        }
-        val moved = layout.tuned(first)
-        // Presets drawn on the bands the earbuds hold now are drawn on the first ones instead.
-        val presets = layout.presets.map { p ->
-            if (p.bands.size == layout.bands.size && p.bands.indices.all { p.bands[it].hz == layout.bands[it].hz && p.bands[it].q == layout.bands[it].q }) {
-                p.copy(bands = p.bands.mapIndexed { i, b -> b.copy(hz = first[i].hz, q = first[i].q) })
-            } else {
-                p
-            }
-        }
-        return moved.copy(presets = presets)
     }
 
     /**
@@ -633,7 +602,6 @@ class Equalizer(
         private const val MAX_NAME = 24
         private const val KEY_PROFILES = "eq_profiles_"
         private const val KEY_SETTING = "eq_setting_"
-        private const val KEY_BANDS = "eq_bands_"
 
         /** Stock, the base curve alone (the earbuds' own tuning) where [target] has one, then the model's presets. */
         fun builtIns(layout: EqLayout, target: EqTarget): List<EqProfile> {

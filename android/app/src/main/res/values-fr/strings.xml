@@ -2500,5 +2500,4 @@
     <string name="eq_reset_bands">Réinitialiser les fréquences et Q</string>
     <string name="eq_default_value">Par défaut : %1$s</string>
     <string name="eq_use_default">Remettre</string>
-    <string name="eq_reset_first_read">Ces écouteurs définissent leurs propres bandes. La réinitialisation remet les fréquences et les Q qu’ils avaient à la première lecture par PairFree.</string>
 </resources>

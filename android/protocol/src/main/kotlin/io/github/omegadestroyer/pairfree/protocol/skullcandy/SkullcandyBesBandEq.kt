@@ -12,13 +12,14 @@ import kotlin.math.roundToInt
  * within the wire's range of minus 5 to plus 5. Unlike the Airoha models the earbuds say what they hold, so the screen opens on that.
  */
 public class SkullcandyBesBandEq(private val talk: SkullcandyBesTalk) : BandEq {
-    override val eqBandsHz: List<Int> = if (talk.hasEq && talk.curveKnown) talk.eqBandsHz else emptyList()
+    override val eqBandsHz: List<Int> = if (talk.hasEq && talk.curveKnown) SkullcandyEq.APP_HZ.takeIf { it.size == talk.eqBandsHz.size } ?: talk.eqBandsHz else emptyList()
     override val eqRangeDb: Int = talk.eqRangeDb
     override val eqPresetNames: List<String> = talk.eqPresets.map { it.first }
 
-    private val bands: List<EqBand>? = talk.eqBands?.takeIf { eqBandsHz.isNotEmpty() }?.map { EqBand(it.hz, it.q, 0.0) }
+    /** The app's own bands and Q, as the screen's defaults. */
+    private val bands: List<EqBand>? = SkullcandyEq.APP_HZ.takeIf { it.size == eqBandsHz.size }?.map { EqBand(it, SkullcandyEq.DEFAULT_Q, 0.0) }
     override val eqBaseBands: List<EqBand> = bands.orEmpty()
-    override val eqDeviceBands: List<EqBand>? = bands
+    override val eqWritesBands: Boolean = bands != null
 
     /** The write carries each band's frequency and its Q in one byte, which reaches 5.4. */
     override val eqTuning: EqTuning? = bands?.let { EqTuning(maxQ = 5.4) }

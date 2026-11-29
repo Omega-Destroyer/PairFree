@@ -247,27 +247,23 @@ change both (`BandEq.eqTuning`, `eqTunedFrames`; `protocol/EqTuning.kt`):
 | Soundcore | the parametric `03 8A` models | 0.1 to 10 | |
 | Baseus | the filter-row models and the Bowie MH1 | 0.1 to 10 | |
 | Skullcandy | the Airoha models | 0.1 to 10 | the curve is read back with its bands |
-| Skullcandy | the BES models | 0.1 to 5.4 (Q is one byte) | the earbuds' own bands |
-| Skullcandy | Bragi's parametric equalizer | 0.1 to 10 | the earbuds' own bands |
-| QCY | the models that answer for their parametric equalizer | 0.1 to 10 | the earbuds' own bands; frequencies from QCY's table where it has them |
-| Jabra | the newer (GNP) models | 0.1 to 10 | the earbuds' own bands |
+| Skullcandy | the BES models | 0.1 to 5.4 (Q is one byte) | defaults are the app's five bands at Q 0.91 |
+| Skullcandy | Bragi's parametric equalizer, where it has five bands | 0.1 to 10 | the same defaults |
+| QCY | the models whose control panel gives a Q and that answer for their parametric equalizer | 0.1 to 10 | defaults are the panel's frequencies and Q |
 
 On Airoha's chips (JBL and Skullcandy) the curve is kept in the earbuds' stored settings. PairFree writes the same keys, in the same layout, as the
 vendor app, with the user's frequencies and Qs in them (owner, 2026-11-29); `AirohaPeqTuningTest` checks that the coefficient library takes every value
 the screen allows.
 
-**The earbuds' own bands** (`BandEq.eqDeviceBands`). Where no table gives the bands, the phone keeps the set it read the first time it opened the equalizer
-for that pair (`eq_bands_<address>`), draws on it, and **Reset** puts it back. Every curve is then written with all its frequencies and Qs, preset curves
-included. If another app moved the bands before PairFree first saw them, those moved bands are what Reset restores.
-
-Nothing and CMF's advanced equalizer, which Nothing X offers itself, stays as rows under the graph. The writes are the brand's own, with other values
-in the frequency and Q fields; whether each other vendor app lets the user set them has not been checked, and none says what its filters can take.
-**None of this has been tried on earbuds.** A band moved nowhere is written byte for byte as before (`EqTuningTest`).
+**Defaults are the vendor app's flat curve, never what the earbuds report** (owner, 2026-11-29): what they report may be the user's own earlier
+change. Where the earbuds keep whatever bands they were last given (QCY, Skullcandy's BES and Bragi models; `BandEq.eqWritesBands`), every curve is
+written with all of them, preset curves included. Jabra's app has no flat curve of its own (it writes back whatever the earbuds report, and its device
+definitions give only ranges: 20 Hz to 20 kHz, Q 0.25 to 8), so Jabra's bands stay fixed.
 
 - A frequency stays between 20 Hz and 20 kHz and between the neighbouring bands, so the bands keep their order. It is typed into a box under the gain.
 - Q has a slider spaced by ratio, minus and plus buttons, an information button saying what Q does, and a line saying from where to where the band
   mostly acts (its bandwidth, frequency / Q).
-- The band's default frequency and Q (the model's, or the first read) are shown under each, with a button that puts that one back.
+- The band's default frequency and Q are shown under each, with a button that puts that one back.
 - Where bands can be moved, the graph's axis is pitch (octaves evenly spaced) and the picked band's bandwidth is shaded.
 - Saved profiles, the last setting and profile files (`tuned_hz`, `q`) keep the bands; `bands_hz` stays the model's own. Presets, the hearing test
   and the A/B finder use the model's bands.
@@ -275,7 +271,7 @@ in the frequency and Q fields; whether each other vendor app lets the user set t
 Not offered, and why:
 
 - JBL's older `41` writes: the app sends the user's curve as a graphic equalizer.
-- Cambridge and Jabra's older GAIA models (the writes carry gains only), Huawei, OnePlus (no Q), Sony, Samsung, Pixel, Sennheiser, Bose, QCY's models
+- Jabra (no defaults in the app, see above; its older GAIA models write gains only), Cambridge (gains only), Huawei, OnePlus (no Q), Sony, Samsung, Pixel, Sennheiser, Bose, QCY's models
   without a parametric equalizer and Soundcore's other models (gains only).
 
 The gains on screen are the user's, on top of the model's base curve, the way the

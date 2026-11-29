@@ -115,13 +115,13 @@ class EqualizerTuningTest {
         assertTrue(!other.importJson(text.replace("9000", "90")))
     }
 
-    /** Earbuds whose bands are their own: what they report is not a table. */
-    private class OwnBands(var held: List<EqBand>) : BandEq {
+    /** Earbuds that keep whatever bands they were last given: every curve names them. */
+    private class KeepsBands : BandEq {
         var sent: List<EqBandTune>? = null
-        override val eqBandsHz: List<Int> = held.map { it.hz }
+        override val eqBandsHz: List<Int> = listOf(100, 1000, 8000)
         override val eqRangeDb: Int = 6
-        override val eqBaseBands: List<EqBand> = held
-        override val eqDeviceBands: List<EqBand> = held
+        override val eqBaseBands: List<EqBand> = listOf(EqBand(100, 0.91, 0.0), EqBand(1000, 1.0, 0.0), EqBand(8000, 1.41, 0.0))
+        override val eqWritesBands: Boolean = true
         override val eqTuning: EqTuning = EqTuning()
         override val eqPresetNames: List<String> = listOf("Bass")
         override val eqPresetGains: Map<String, List<Double>> = mapOf("Bass" to listOf(3.0, 0.0, 0.0))
@@ -135,26 +135,19 @@ class EqualizerTuningTest {
     }
 
     @Test
-    fun theEarbudsFirstBandsAreKeptAndResetGoesBackToThem() {
-        val store = MapStore()
-        val first = listOf(EqBand(100, 0.9049, 0.0), EqBand(1000, 1.0, 0.0), EqBand(8000, 1.41, 0.0))
-        fun openWith(bands: List<EqBand>): Pair<Equalizer, OwnBands> {
-            val source = OwnBands(bands)
-            val target = BandEqTarget(source)
-            return Equalizer(store, CoroutineScope(Dispatchers.Unconfined), {}).also { it.open("bb", model, target.layout, target) } to source
-        }
-        openWith(first)
-        // A later connection finds a band moved: the screen is still drawn on the first ones, and the report says where it is now.
-        val (eq, source) = openWith(listOf(EqBand(100, 0.9, 0.0), EqBand(1500, 3.0, 0.0), EqBand(8000, 1.41, 0.0)))
-        assertEquals(listOf(100, 1000, 8000), eq.now().layout.bands.map { it.hz })
-        assertEquals(0.9, eq.now().layout.bands[0].q)
-        eq.reported(null, listOf(0.0, 0.0, 0.0), source.held.map { EqBandTune(it.hz, it.q) })
+    fun theDefaultsAreTheAppsWhateverTheEarbudsHold() {
+        val source = KeepsBands()
+        val target = BandEqTarget(source)
+        val eq = Equalizer(MapStore(), CoroutineScope(Dispatchers.Unconfined), {}).also { it.open("bb", model, target.layout, target) }
+        // The earbuds report moved bands: the screen shows them, and the defaults stay the app's.
+        eq.reported(null, listOf(0.0, 0.0, 0.0), listOf(EqBandTune(100, 0.91), EqBandTune(1500, 3.0), EqBandTune(8000, 1.41)))
         assertEquals(1500, eq.now().bands[1].hz)
+        assertEquals(1000, eq.now().layout.bands[1].hz)
         eq.resetBands()
         assertNull(eq.now().setting.tune)
-        // With the bands unmoved the write still names them, since the earbuds may hold others.
         eq.now().target.frames(eq.now().layout, eq.now().setting, null)
         assertEquals(listOf(100, 1000, 8000), source.sent!!.map { it.hz })
+        assertEquals(0.91, source.sent!![0].q)
         eq.now().target.frames(eq.now().layout, eq.now().setting, eq.now().layout.presets.single())
         assertEquals(1000, source.sent!![1].hz)
     }

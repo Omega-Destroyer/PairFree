@@ -2484,5 +2484,4 @@
     <string name="eq_reset_bands">بازنشانی فرکانس‌ها و Q</string>
     <string name="eq_default_value">پیش‌فرض: %1$s</string>
     <string name="eq_use_default">بازگشت به پیش‌فرض</string>
-    <string name="eq_reset_first_read">این ایربادها باندهای خود را مشخص می‌کنند. بازنشانی، فرکانس‌ها و Q را به همان چیزی برمی‌گرداند که PairFree نخستین بار خوانده است.</string>
 </resources>

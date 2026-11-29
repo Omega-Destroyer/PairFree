@@ -11,8 +11,9 @@ in the [APK catalogue](MODELS.md) are retained as research evidence.
 | 25 | Length- and CRC-checked 78 9C wrapped RFCOMM. |
 | 1 | Sleep SK1 alarm frames over RFCOMM. |
 
-For the five missing exact UUID rows and Baseus EX, PairFree attempts the two known
-Baseus audio GATT triplets. The platform must find the configured write and notify
+For `Baseus EX`, the one model on the app's discovery list, the Android app first does as Baseus' app does (the first service, its
+first characteristic notifying, its second written to). For it and the five models the layout list lacks in every region, PairFree
+attempts the known Baseus audio GATT triplets. The platform must find the configured write and notify
 characteristics before opening the command channel. For a device with a separate LE address, the app can retry a unique exact-name
 match when Bluetooth scanning is available. Other layouts still need a service
 discovery capture. See the [priority model notes](PRIORITY_MODELS.md).

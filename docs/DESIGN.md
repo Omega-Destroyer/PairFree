@@ -267,6 +267,7 @@ in the frequency and Q fields; whether each other vendor app lets the user set t
 - A frequency stays between 20 Hz and 20 kHz and between the neighbouring bands, so the bands keep their order. It is typed into a box under the gain.
 - Q has a slider spaced by ratio, minus and plus buttons, an information button saying what Q does, and a line saying from where to where the band
   mostly acts (its bandwidth, frequency / Q).
+- The band's default frequency and Q (the model's, or the first read) are shown under each, with a button that puts that one back.
 - Where bands can be moved, the graph's axis is pitch (octaves evenly spaced) and the picked band's bandwidth is shaded.
 - Saved profiles, the last setting and profile files (`tuned_hz`, `q`) keep the bands; `bands_hz` stays the model's own. Presets, the hearing test
   and the A/B finder use the model's bands.

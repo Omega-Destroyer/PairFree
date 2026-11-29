@@ -67,6 +67,16 @@ class EqualizerTuningTest {
     }
 
     @Test
+    fun theModelsOwnQComesBackExactlyEvenOffTheGrid() {
+        val odd = BandEqTarget(SoundpeatsBandEq(layout.copy(bands = listOf(EqBand(100, 0.66, 0.0), EqBand(1000, 0.91, 0.0), EqBand(8000, 2.0, 0.0)))))
+        val eq = Equalizer(MapStore(), CoroutineScope(Dispatchers.Unconfined), {}).also { it.open("cc", model, odd.layout, odd) }
+        eq.setBand(1, 1000, 3.0)
+        eq.setBand(1, 1000, 0.91)
+        assertEquals(0.91, eq.now().bands[1].q)
+        assertNull(eq.now().setting.tune)
+    }
+
+    @Test
     fun aSavedProfileKeepsItsBands() {
         val store = MapStore()
         val eq = open(store)

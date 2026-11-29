@@ -81,10 +81,12 @@ private object State {
     var area: CPointer<GtkWidget>? = null
     var settings: DesktopSettings? = null
     var settingsPath: String = ""
+    var tray: LinuxTray? = null
 }
 
 private fun invalidate() {
     State.area?.let { gtk_widget_queue_draw(it) }
+    State.tray?.update()
 }
 
 private fun runOnUi(block: () -> Unit) {
@@ -139,7 +141,15 @@ private val onActivate = staticCFunction { gapp: CPointer<GtkApplication>?, _: C
     val host = LinuxHost(State.settingsPath)
     val create = pendingCreate
     if (create != null) {
-        State.app = create(host) { runOnUi { invalidate() } }
+        val app = create(host) { runOnUi { invalidate() } }
+        State.app = app
+        val tray = LinuxTray(
+            onActivate = { runOnUi { State.window?.let { gtk_window_present(it.reinterpret()) } } },
+            itemsProvider = { app.trayItems() },
+            tipProvider = { app.trayTip() },
+        )
+        tray.show()
+        State.tray = tray
     }
 
     // Mouse motion

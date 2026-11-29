@@ -1668,8 +1668,8 @@
       "models": [
         "models with Nothing X's advanced equalizer"
       ],
-      "status": "open",
-      "what": "The advanced equalizer's curve (PairFree has only its switch). Issue #91's recording shows the F050 write and 404D reply: a profile byte (00), the band count (08), a float for the whole gain, then per band a type byte and floats for gain, frequency and Q, little-endian. Only a flat curve is recorded (type 1, gains 0): the other types and the gain's range are not shown yet.",
+      "status": "built",
+      "what": "Built 2026-11-29: the eight bands' gain, frequency and Q on the Sound tab, from Nothing X's EQEntity and EQAlgorithm and issue #91's recording (docs/nothing/PROTOCOL.md 6.1). Not tried on real earbuds.",
       "reported": "issue #91, 2026-11-29"
     },
     {

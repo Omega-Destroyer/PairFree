@@ -26,6 +26,40 @@ class BaseusCatalogueTalkTest {
     }
 
     @Test
+    fun quickCallBreakReminderAndTheCodecGuard() {
+        val talk = BaseusTalk(product("Baseus Bass BH1 NC"))
+        talk.feed(hex("aa4401"))
+        assertTrue(talk.takeOutbox().any { it.contentEquals(hex("ba46")) })
+        talk.feed(hex("aa4601020304"))
+        val number = talk.change(SettingChange.Choice("baseus_quick_call_number", "112"))!!.first()
+        assertArrayEquals(hex("ba47010102"), number)
+        assertTrue(talk.allowed(number))
+        assertNull(talk.change(SettingChange.Choice("baseus_quick_call_number", "1a")))
+        assertNull(talk.replies["BA 46"], "the number never reaches the report")
+        assertArrayEquals(hex("ba4500"), talk.change(SettingChange.Toggle("baseus_quick_call", false))!!.first())
+
+        val hearing = BaseusTalk(product("Baseus Bass BH1 NC"))
+        if (hearing.start().any { it.contentEquals(hex("baa1")) }) {
+            hearing.feed(hex("aaa101"))
+            hearing.feed(hex("aaa30116000700"))
+            val start = hearing.change(SettingChange.Choice("baseus_quiet_start", "23:30"))!!.first()
+            assertArrayEquals(hex("baa401171e0700"), start)
+            assertTrue(hearing.allowed(start))
+            assertArrayEquals(hex("baa400ffffffff"), hearing.change(SettingChange.Toggle("baseus_quiet_hours", false))!!.first())
+        }
+        assertTrue(talk.start().any { it.contentEquals(hex("ba48")) })
+    }
+
+    @Test
+    fun theClockGoesOnlyToTheHeadphonesWithAScreen() {
+        val talk = BaseusTalk(product("Bowie 35 Max"), epochSeconds = { 0x65000102L })
+        val write = talk.start().single { it[1] == 0x63.toByte() }
+        assertArrayEquals(hex("ba6302010065"), write)
+        assertTrue(talk.allowed(write))
+        assertTrue(BaseusTalk(product("Baseus Bass BH1 NC"), epochSeconds = { 1L }).start().none { it[1] == 0x63.toByte() })
+    }
+
+    @Test
     fun findEarphonesRingsEachSideAsTheAppDoes() {
         val talk = BaseusTalk(product("Baseus Bowie E3 2025"))
         assertNull(talk.set(Command.FIND_LEFT, 1))

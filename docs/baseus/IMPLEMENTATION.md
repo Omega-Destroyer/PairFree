@@ -61,7 +61,9 @@ discovery capture. See the [priority model notes](PRIORITY_MODELS.md).
   pairing mode when the peer list shows a free slot.
 - Find earphones rings the left or right side on the models whose layout lists it. Rapid mode, the left and right adaptation and the ear
   tip use counter (with a confirmed reset) show on their models once the headphones answer. The device report prints the last reply to each
-  read (not on the Bowie MH1 and Sleep SK1 sessions), without the paired devices' list.
+  read, without the paired devices' list, the quick call number or the speaker's alarm list.
+- Quick call, the hearing break reminder and its quiet hours, personalised noise cancelling with its measurement, and the clock of the
+  headphones with a screen follow the APK. The equalizer is withheld while `48` reports a high-resolution codec.
 - Reply-gated channel balance uses `7A/7B`. SoundFit switching requires both a
   capability reply and evidence of an active SoundFit profile in that session.
 - On Android, SK1 and models that report the Sleep mode setting offer a phone-side

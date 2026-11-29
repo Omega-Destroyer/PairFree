@@ -742,6 +742,14 @@ class SettingWords(private val strings: DesktopStrings) {
         "sh_tap_sensitivity" -> t("setting_sh_tap_sensitivity")
         "baseus_rapid_mode" -> t("setting_baseus_rapid_mode")
         "baseus_auto_sides" -> t("setting_baseus_auto_sides")
+        "baseus_personal_anc" -> t("setting_baseus_personal_anc")
+        "baseus_break_reminder" -> t("setting_baseus_break_reminder")
+        "baseus_quiet_hours" -> t("setting_baseus_quiet_hours")
+        "baseus_quiet_start" -> t("setting_baseus_quiet_start")
+        "baseus_quiet_end" -> t("setting_baseus_quiet_end")
+        "baseus_quick_call" -> t("setting_baseus_quick_call")
+        "baseus_quick_call_number" -> t("setting_baseus_quick_call_number")
+        "baseus_anc_test_state" -> t("setting_baseus_anc_test_state")
         "baseus_tip_time" -> t("setting_baseus_tip_time")
         "sh_open_eartip" -> t("setting_sh_open_eartip")
         "sh_lossless" -> t("setting_sh_lossless")
@@ -1952,6 +1960,7 @@ class SettingWords(private val strings: DesktopStrings) {
     fun actionStart(key: String): String = when (key) {
         "baseus_pair_device" -> "setting_baseus_pair_device"
         "baseus_tip_reset" -> "setting_baseus_tip_reset"
+        "baseus_anc_test" -> "setting_baseus_anc_test"
         "baseus_alarm_preview" -> "setting_baseus_alarm_preview"
         "baseus_alarm_new" -> "setting_baseus_alarm_new"
         "baseus_alarm_save" -> "setting_baseus_alarm_save"

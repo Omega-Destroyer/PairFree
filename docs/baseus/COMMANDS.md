@@ -251,13 +251,24 @@ five GATT names still requiring service discovery.
 | Left and right adaptation | `3F` | `4A flag` | `EarPhoneSettingV2Activity`; the models in `DeviceManager.M0`. `01` is on. |
 | Ear tip use | `6A` | `6B 01` resets | Four bytes of seconds (`EarCapCleaningActivity`); the reset asks first. Models: Bowie M2s Pro (layout id 5) and Bowie MP1. |
 
-Not sent:
+| Quick call | `44`, `46` | `45 flag`, `47 digits` | One byte per digit, 0 to 9. The number stays out of the device report. Models with the settings page. |
+| Hearing break reminder | `A1` | `A2 flag` | `HearingHealthActivity`; models with hearing protection. |
+| Quiet hours for it | `A3` | `A4 flag h m h m` | Start then end; `FF FF FF FF` when switching off. |
+| Personalised noise cancelling | `7C` (`02` never measured) | `7D flag`; `7F 01` measures | `7F 01` acknowledges, `7E 01` arrives on success and the app then sends `7D 01`. The newer earbud screen's noise models. |
+| High-resolution codec | `48` | | `0A` while it plays; the equalizer screens then refuse to write, and so does PairFree. The models in `DeviceManager.U`. |
+| Clock | | `63` + Unix seconds, four bytes, low first | The headphones with a screen (`DeviceManager.g1`), sent on connecting. |
 
-- `37` restores the default controls: a reset, which PairFree never sends. `36` is only asked for to show that row.
-- `4B`/`4C`, "Call Enhancement": the app holds the row and its reply handlers, but no screen adds the row (`EarFunctionManager` puts item 9 in
-  its map and never takes it out) and nothing sends `4B`.
-- `44`, `46`, `47`, quick call: a phone number stored on the headphones; not built.
-- `9A`, `9B`, `A1` to `A4` and other numbers up from `5E` not named in this file: not yet matched to a screen.
+Not sent, each in the registry (`data/completeness.json`) with what was read:
+
+- `37`: restores the default controls, a reset.
+- `4B`/`4C` ("Call Enhancement") and `77` (the older screen's LHDC switch): the app defines the rows and never shows them.
+- `59`, `60`: the screen's wallpaper; Baseus' public list for the three headphones with a screen is empty (fetched 2026-11-29).
+- `70` to `72`: a broadcast switch the app drives around its firmware update.
+- `1A` to `1C`: firmware update.
+- `4D`, `4F`, `5A`, `5C`, `5F`: the Mimi sound profile, which needs sign-in.
+- `2A` to `2E`, `5D`, `6E`, `6F`: AI chat, translation and recording, which use the phone's microphone.
+- `9A`, `9B`: the app ignores the reply.
+- `35`: the older noise pop-up's strength read; PairFree takes the strength from `33`.
+- `03` to `17` apart from `10`: other Baseus products (mice, styluses, a pet fountain, trackers), or pairing.
 
 None of these has been tried on real headphones.
-

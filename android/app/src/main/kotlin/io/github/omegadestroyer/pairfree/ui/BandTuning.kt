@@ -53,6 +53,8 @@ internal fun hzText(hz: Double): String =
 internal fun BandTuningPanel(eq: EqState, tuning: EqTuning, selected: Int, actions: EqActions) {
     val c = Look.colors
     val band = eq.bands[selected]
+    // The model's own, or for earbuds with their own bands the ones first read.
+    val own = eq.layout.bands[selected]
     val range = eq.hzRange(selected)
     var about by rememberSaveable { mutableStateOf(false) }
     Panel {
@@ -61,6 +63,8 @@ internal fun BandTuningPanel(eq: EqState, tuning: EqTuning, selected: Int, actio
             FrequencyBox(selected, band.hz, range) { actions.setBand(selected, it, band.q) }
         }
         Text(stringResource(R.string.eq_frequency_range, range.first, range.last), style = Look.type.small, color = c.secondaryText)
+        // Not offered where a moved neighbour is in the way; Reset below puts every band back.
+        DefaultRow(stringResource(R.string.hz, "${own.hz}"), enabled = band.hz != own.hz && own.hz in range) { actions.setBand(selected, own.hz, band.q) }
 
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(stringResource(R.string.eq_q))
@@ -84,6 +88,7 @@ internal fun BandTuningPanel(eq: EqState, tuning: EqTuning, selected: Int, actio
                 StepButton(plus = true, { actions.setBand(selected, band.hz, band.q + tuning.qStep) }, enabled = band.q < tuning.maxQ)
             }
         }
+        DefaultRow(qText(own.q), enabled = qText(band.q) != qText(own.q)) { actions.setBand(selected, band.hz, own.q) }
         val (low, high) = EqBandTune(band.hz, band.q).edges()
         Text(
             stringResource(R.string.eq_band_covers, hzText(low.coerceAtLeast(tuning.minHz.toDouble())), hzText(high.coerceAtMost(tuning.maxHz.toDouble()))),
@@ -91,6 +96,15 @@ internal fun BandTuningPanel(eq: EqState, tuning: EqTuning, selected: Int, actio
             color = c.secondaryText,
         )
         if (eq.setting.tune != null) AppButton(stringResource(R.string.eq_reset_bands), actions::resetBands)
+    }
+}
+
+/** What a value is before anyone changes it, and a button that puts it back. */
+@Composable
+private fun DefaultRow(value: String, enabled: Boolean, onUse: () -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(stringResource(R.string.eq_default_value, value), Modifier.weight(1f), style = Look.type.small, color = Look.colors.secondaryText)
+        AppButton(stringResource(R.string.eq_use_default), onUse, enabled = enabled)
     }
 }
 

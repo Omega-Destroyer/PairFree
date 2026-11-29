@@ -416,7 +416,11 @@ class Equalizer(
         val old = tune[band]
         tune[band] = EqBandTune(
             if (hz == old.hz) old.hz else hz.coerceIn(range.first, range.last),
-            if (q == old.q) old.q else tuning.snapQ(q),
+            when (q) {
+                old.q -> old.q
+                s.layout.bands[band].q -> q
+                else -> tuning.snapQ(q)
+            },
         )
         apply(s.setting.copy(tune = normalized(s.layout, tune)))
     }

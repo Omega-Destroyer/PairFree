@@ -99,13 +99,19 @@ internal class SoundScreen(
         return if (fraction.isEmpty()) "${hundredths / 100}" else "${hundredths / 100}.$fraction"
     }
 
+    /** What a value is before anyone changes it, and a button that puts it back. */
+    private fun defaultRow(value: String, key: String, enabled: Boolean, use: () -> Unit): Widget =
+        Row(listOf(note(s.text("eq_default_value", value)), Button(s.text("eq_use_default"), key, enabled = enabled) { use() }), 10f, listOf(1.6f, 1f))
+
     /** The picked band's frequency and Q, for earbuds whose equalizer write carries them. */
     private fun tuningPanel(eq: EqState, tuning: EqTuning, selected: Int): Widget {
         val band = eq.bands[selected]
+        val own = eq.layout.bands[selected]
         val range = eq.hzRange(selected)
         val rows = mutableListOf<Widget>(
             Row(listOf(Label(s.text("eq_frequency")), Button("${band.hz} ${s.text("eq_hz_unit")}", "eq_hz") { call.askHz(selected, band.hz, range) }), 10f, listOf(1.6f, 1f)),
             note(s.text("eq_frequency_range", range.first, range.last)),
+            defaultRow(s.text("hz", "${own.hz}"), "eq_hz_default", band.hz != own.hz && own.hz in range) { actions.setBand(selected, own.hz, band.q) },
             Row(
                 listOf(Label(s.text("eq_q")), Button("i", "eq_q_about") { call.aboutQ() }, Label(trimmed(band.q), theme.bigNumber, theme.accent, Align.END)),
                 10f,
@@ -125,6 +131,7 @@ internal class SoundScreen(
             10f,
             listOf(0.1f, 1f, 0.1f),
         )
+        rows += defaultRow(trimmed(own.q), "eq_q_default", trimmed(band.q) != trimmed(own.q)) { actions.setBand(selected, band.hz, own.q) }
         val (low, high) = EqBandTune(band.hz, band.q).edges()
         rows += note(s.text("eq_band_covers", hzText(low.coerceAtLeast(tuning.minHz.toDouble())), hzText(high.coerceAtMost(tuning.maxHz.toDouble()))))
         if (eq.setting.tune != null) rows += Button(s.text("eq_reset_bands"), "eq_reset_bands") { actions.resetBands() }

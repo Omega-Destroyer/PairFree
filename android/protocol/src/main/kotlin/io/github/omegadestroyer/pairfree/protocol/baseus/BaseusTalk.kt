@@ -2,6 +2,10 @@ package io.github.omegadestroyer.pairfree.protocol.baseus
 
 import io.github.omegadestroyer.pairfree.protocol.BandEq
 import io.github.omegadestroyer.pairfree.protocol.BandEqReport
+import io.github.omegadestroyer.pairfree.protocol.EqBand
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
+import io.github.omegadestroyer.pairfree.protocol.EqTuning
+import kotlin.math.roundToInt
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Fed
@@ -75,6 +79,11 @@ public class BaseusTalk(
     override val eqBandsHz: List<Int> get() = if (product.eqMode != BaseusEqMode.FILTER_ROWS || maxWrite < 67) emptyList()
         else if (product.alternateGrid) ALTERNATE_HZ else STANDARD_HZ
     override val eqRangeDb: Int get() = 6
+    private val defaultQs: List<Int> get() = if (product.alternateGrid) ALTERNATE_Q else List(8) { 10 }
+    override val eqBaseBands: List<EqBand> get() = eqBandsHz.mapIndexed { i, hz -> EqBand(hz, defaultQs[i] / 10.0, 0.0) }
+
+    /** Each band's row carries its frequency and its Q in tenths. */
+    override val eqTuning: EqTuning? get() = EqTuning().takeIf { eqBandsHz.isNotEmpty() }
     override val eqRestoresOnConnect: Boolean get() = false
     override val eqReportsCustom: Boolean get() = false
     override val eqConfirmed: Boolean get() = false
@@ -88,11 +97,16 @@ public class BaseusTalk(
     override fun eqPresetFrames(name: String): List<ByteArray>? =
         presets().singleOrNull { it.name == name }?.let { presetFrames(it) + listOf(ba(0x30)) }
 
-    override fun eqCustomFrames(gains: List<Int>): List<ByteArray>? {
+    override fun eqCustomFrames(gains: List<Int>): List<ByteArray>? = custom(gains, null)
+
+    override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? =
+        if (tune.size != eqBandsHz.size) null else custom(gains.map { it.roundToInt() }, tune)
+
+    private fun custom(gains: List<Int>, tune: List<EqBandTune>?): List<ByteArray>? {
         if (!eqReady || gains.isEmpty() || gains.size != eqBandsHz.size || gains.any { it !in -6..6 }) return null
-        val qs = if (product.alternateGrid) ALTERNATE_Q else List(8) { 10 }
+        val qs = tune?.map { (it.q * 10 + 0.5).toInt() } ?: defaultQs
         val message = ba(0x31, 101) + eqBandsHz.indices.flatMap { i ->
-            val hz = eqBandsHz[i]
+            val hz = tune?.get(i)?.hz ?: eqBandsHz[i]
             listOf(hz, hz shr 8, 120 + gains[i] * 10, 0, qs[i], 0, 1, 0).map(Int::toByte)
         }.toByteArray()
         return listOf(message, ba(0x30))

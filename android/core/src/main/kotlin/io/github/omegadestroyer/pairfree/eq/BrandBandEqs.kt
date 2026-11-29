@@ -3,6 +3,8 @@ package io.github.omegadestroyer.pairfree.eq
 import io.github.omegadestroyer.pairfree.protocol.BandEq
 import io.github.omegadestroyer.pairfree.protocol.BandEqReport
 import io.github.omegadestroyer.pairfree.protocol.EqBand
+import io.github.omegadestroyer.pairfree.protocol.EqTuning
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.cambridge.CambridgeConnectSession
 import io.github.omegadestroyer.pairfree.protocol.nothing.NothingEq
 import io.github.omegadestroyer.pairfree.protocol.nothing.NothingFrame
@@ -68,6 +70,13 @@ class OneMoreBandEq(private val session: OneMoreSession) : BandEq {
     override val eqPresetNames: List<String> = keys.map { NAMES[it] ?: it }
     override val eqPresetOnlyBandsHz: List<Int> = DEFAULT_HZ
     override val eqReport: BandEqReport? = null
+    override val eqBaseBands: List<EqBand> = session.model?.eqBands?.let { b -> b.hz.indices.map { EqBand(b.hz[it], b.q[it] / 100.0, 0.0) } }.orEmpty()
+
+    /** The write carries each band's frequency and Q. */
+    override val eqTuning: EqTuning? = EqTuning().takeIf { session.model?.eqBands != null }
+
+    override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? =
+        session.eqCustom(gains.map { it.roundToInt() }, tune)?.map(OneMoreFrame::bytes)
 
     override fun eqPresetFrames(name: String): List<ByteArray>? =
         keys.firstOrNull { (NAMES[it] ?: it) == name }?.let { session.eqPreset(it) }?.map(OneMoreFrame::bytes)
@@ -76,7 +85,7 @@ class OneMoreBandEq(private val session: OneMoreSession) : BandEq {
 
     /** What [eq] says the earbuds hold: their custom curve, or the preset they apply. */
     fun report(eq: OneMoreEq): BandEqReport? {
-        if (eq.custom) return BandEqReport(null, eq.gains ?: return null)
+        if (eq.custom) return BandEqReport(null, eq.gains ?: return null, tune = eq.tune)
         val name = eq.preset ?: return null
         return BandEqReport(NAMES[name] ?: name, null)
     }

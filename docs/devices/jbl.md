@@ -22,7 +22,8 @@ What it shows, where JBL's app shows it for the model:
   and low volume EQ; and on every model the equalizer, with JBL's presets for the model and a curve
   of your own on its ten bands: once the headphones or earbuds report theirs, or on the older models
   (Live 460NC to Tune Flex, which do not report it) and the models on Airoha's chips, as this phone
-  last set it.
+  last set it. On most models that are not on Airoha's chips, each band's frequency and Q (width) can be changed too,
+  which JBL's app does not offer; not yet tried on a device.
 - **Controls:** a set of touch controls for each earbud, on the models with JBL's gesture page.
 - **Device:** auto power-off (never, after 30, 60 or 120 minutes), pause when taken off,
   VoiceAware, the call sound effect and audio limiter, speak to chat, voice prompts and Find My

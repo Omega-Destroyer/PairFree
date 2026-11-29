@@ -405,7 +405,9 @@ class OneMoreTest {
         // The earbuds answer the read in the same records; the custom preset sound (0C) means they hold the curve.
         s.receive(reply(OneMoreCommand.GET_EQ_PARAMETERS, hex(w.payload)))
         s.receive(reply(OneMoreCommand.GET_PRESET_SOUND, "0c"))
-        assertEquals(OneMoreEq(null, true, listOf(3, 0, 0, 0, 0, 0, 0, 0, 0, -3)), s.eq)
+        assertEquals(OneMoreEq(null, true, listOf(3, 0, 0, 0, 0, 0, 0, 0, 0, -3)), s.eq?.copy(tune = null))
+        // The records say where the bands are, too.
+        assertEquals(listOf(69, 282), s.eq?.tune?.take(2)?.map { it.hz })
         // A preset sound goes as its byte.
         assertEquals("0a", hex(s.eqPreset("pop")!!.single().payload))
         s.receive(reply(OneMoreCommand.GET_PRESET_SOUND, "0a"))

@@ -2475,4 +2475,11 @@
     <string name="vendor_signature">Signature</string>
     <string name="vendor_supreme_sound">صدای برتر</string>
     <string name="vendor_vocal_booster">تقویت صدای خواننده</string>
+    <string name="eq_frequency">فرکانس</string>
+    <string name="eq_hz_unit">Hz</string>
+    <string name="eq_frequency_range">از %1$d تا %2$d هرتز، بین باندهای کناری.</string>
+    <string name="eq_q">Q</string>
+    <string name="eq_q_about">Q پهنای هر باند را تعیین می‌کند. Q کم محدوده پهنی از صداها را ملایم تغییر می‌دهد. Q زیاد محدوده باریکی دور فرکانس باند را تغییر می‌دهد، مثلاً برای گرفتن یک صدای تیز و آزاردهنده. بخش سایه‌دار نمودار تقریباً نشان می‌دهد باند کجا اثر می‌گذارد. در مدل‌هایی که صدای استاندارد روی همین باندها ساخته شده، جابه‌جا کردن باند یا تغییر Q آن بخش از صدای استاندارد را هم جابه‌جا می‌کند. کمتر برنامه سازنده‌ای این امکان را دارد، پس با گوش خود بررسی کنید که تغییر همان کاری را بکند که انتظار دارید.</string>
+    <string name="eq_band_covers">بیشتر از %1$s تا %2$s اثر می‌گذارد.</string>
+    <string name="eq_reset_bands">بازنشانی فرکانس‌ها و Q</string>
 </resources>

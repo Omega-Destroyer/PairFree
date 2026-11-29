@@ -2073,6 +2073,30 @@
       ],
       "status": "built",
       "what": "The app's rule for its discovery list: the first service, its first characteristic notifying and its second written to. Built 2026-11-29 on Android; the Windows app still tries the named layouts."
+    },
+    {
+      "id": "jbl-ui4-gesture-sets",
+      "brand": "jbl",
+      "models": [
+        "Endurance Peak 4",
+        "Endurance Zone",
+        "Endurance Race 2",
+        "Soundgear Clips",
+        "Sense Lite",
+        "Sense Pro",
+        "Tour One M3",
+        "Tour Pro 3",
+        "Tune 255NC",
+        "Vibe Beam 2",
+        "Vibe Buds 2",
+        "Vibe Flex 2",
+        "Wave Beam 2",
+        "Wave Buds 2",
+        "Wave Flex 2"
+      ],
+      "status": "open",
+      "what": "The newer gesture page (GestureUi4Card) is not built, except the Endurance Race 2's sets. Each model's dashboard file holds its sets (`gestureConfig` in assets/config/dash4), which the earlier reading missed: it only looked in the product list.",
+      "reported": "issue #96, 2026-11-29"
     }
   ]
 }

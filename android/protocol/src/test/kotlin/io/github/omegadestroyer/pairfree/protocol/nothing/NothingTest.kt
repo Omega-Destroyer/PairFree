@@ -65,10 +65,40 @@ class NothingTest {
         e3.receive(reply(NothingCommand.GET_ADVANCE_CUSTOM_EQ_MODE, "00"))
         assertEquals(Setting.Toggle("call_transparency", true), setting(e3, "call_transparency"))
         assertEquals("00", hex(e3.change(SettingChange.Toggle("call_transparency", false))!!.single().payload))
-        assertEquals("01", hex(e3.change(SettingChange.Toggle("advanced_eq", true))!!.single().payload))
+        assertEquals("0100", hex(e3.change(SettingChange.Toggle("advanced_eq", true))!!.single().payload))
         val one = session("B181")
         one.receive(reply(NothingCommand.GET_AUTO_POWER_OFF_TIME, "007800"))
         assertEquals(null, setting(one, "power_off_time"))
+    }
+
+    @Test
+    fun theAdvancedEqualizerCurveOfARecording() {
+        // data/nothing/reports/B174_1.0.1.28.txt (issue #91): the curve an Ear (open) answered C04D with, which is the one Nothing X had written.
+        val recorded = "000800000000010000000000005c420000803f01000000000000dc420000803f010000000000005c430000803f01000000000000dc430000803f01000000000000a5440000803f010000000000404e450000803f01000000000040ce450000803f010000000000404e460000803f"
+        val s = session("B174")
+        s.receive(reply(NothingCommand.GET_ADVANCE_CUSTOM_EQ_MODE, "01"))
+        s.receive(reply(NothingCommand.GET_ADVANCE_CUSTOM_EQ_VALUE, recorded))
+        assertEquals(Setting.Level("nt_eq_gain_1", 0, -12, 12), setting(s, "nt_eq_gain_1"))
+        assertEquals(Setting.Level("nt_eq_hz", 55, 20, 99), setting(s, "nt_eq_hz"))
+        assertEquals(Setting.Level("nt_eq_q", 10, 1, 100), setting(s, "nt_eq_q"))
+        val flat = s.change(SettingChange.Press("nt_eq_reset"))!!.single()
+        assertEquals(NothingCommand.SET_ADVANCE_CUSTOM_EQ_VALUE, flat.command)
+        assertEquals(recorded, hex(flat.payload))
+        // Picking another band sends nothing and shows that band's frequency.
+        assertEquals(0, s.change(SettingChange.Choice("nt_eq_band", "band5"))!!.size)
+        assertEquals(Setting.Level("nt_eq_hz", 1320, 1000, 2999), setting(s, "nt_eq_hz"))
+        // A boost of 6 dB goes with a total gain of -7 dB: minus one more than the peak's whole dB (EQAlgorithm).
+        val boosted = NothingAdvancedEq.flat().with(4, gainDb = 6f)
+        assertEquals(-7f, boosted.totalGainDb)
+        assertEquals(boosted, NothingAdvancedEq.parse(boosted.payload()))
+        val written = s.change(SettingChange.Level("nt_eq_gain_5", 12))!!.single()
+        assertEquals(hex(boosted.payload()), hex(written.payload))
+        // A cut alone still goes with -1 dB, and nothing leaves Nothing X's limits.
+        assertEquals(-1f, NothingAdvancedEq.flat().with(0, gainDb = -3f).totalGainDb)
+        assertEquals(NothingEqBand(1, 6f, 99f, 10f), NothingAdvancedEq.flat().with(0, gainDb = 20f, hz = 500f, q = 50f).bands[0])
+        // The rows show only while the advanced equalizer is on.
+        s.change(SettingChange.Toggle("advanced_eq", false))
+        assertEquals(null, setting(s, "nt_eq_gain_1"))
     }
 
     @Test

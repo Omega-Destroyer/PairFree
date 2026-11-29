@@ -24,6 +24,9 @@ What it shows, where the model has it:
 
 - **Ear tip fit test** on the models whose table has it (start and result from open-source clients; which value is a good fit is inferred).
 
+Added after 0.19.0: the **advanced equalizer**'s eight bands (gain, and the frequency and Q of each), where it was only a switch. Its bytes
+match a recording of Nothing X; it has not been tried from PairFree on real earbuds.
+
 Added in 0.12.0 from Nothing X (its Kotlin and its Flutter layer; none tried on real earbuds): two devices at once, personalised noise cancelling,
 the Dirac Opteo presets on the CMF models, the timed power off of the CMF Headphone Pro, call transparency on the Ear (3), and the switch of
 the advanced equalizer.

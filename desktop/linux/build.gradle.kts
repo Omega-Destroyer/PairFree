@@ -6,7 +6,8 @@ plugins {
 
 val isLinuxHost = System.getProperty("os.name").startsWith("Linux", ignoreCase = true)
 val buildsLinuxModule = gradle.startParameter.taskNames.any { task ->
-    task.contains(":linux:") || task in setOf("build", "check", "assemble", "test")
+    task.contains(":linux:") || task.contains(":app:") || task.contains("LinuxX64") ||
+        task in setOf("build", "check", "assemble", "test")
 }
 val gioIncludeFlags = if (isLinuxHost && buildsLinuxModule) {
     providers.exec {
@@ -49,6 +50,26 @@ val bluezLibraryDir = if (isLinuxHost && buildsLinuxModule) {
     ""
 }
 val bluezCompilerOpts = listOfNotNull(bluezIncludeDir.takeIf(String::isNotEmpty)?.let { "-I$it" }) + bluezIncludeFlags
+// GTK 4 is what the window draws and takes input with; its headers come from pkg-config (the libraries are in the .def file).
+// cairo's own include directory goes with them: pkg-config drops -I/usr/include from a module's flags as a default, and this
+// toolchain's default search path is its own sysroot, where the host's cairo/cairo.h does not live.
+val cairoIncludeDir = if (isLinuxHost && buildsLinuxModule) {
+    providers.exec {
+        commandLine("pkg-config", "--variable=includedir", "cairo")
+        isIgnoreExitValue = true
+    }.standardOutput.asText.get().trim()
+} else {
+    ""
+}
+val gtkIncludeFlags = listOfNotNull(cairoIncludeDir.takeIf(String::isNotEmpty)?.let { "-I$it" }) +
+    if (isLinuxHost && buildsLinuxModule) {
+        providers.exec {
+            commandLine("pkg-config", "--cflags-only-I", "gtk4")
+            isIgnoreExitValue = true
+        }.standardOutput.asText.get().trim().split(Regex("\\s+")).filter { it.startsWith("-I") }
+    } else {
+        emptyList()
+    }
 
 kotlin {
     linuxX64 {
@@ -87,6 +108,10 @@ kotlin {
                 create("bluez") {
                     defFile(project.file("src/nativeInterop/cinterop/bluez.def"))
                     compilerOpts(*bluezCompilerOpts.toTypedArray())
+                }
+                create("gtk4") {
+                    defFile(project.file("src/nativeInterop/cinterop/gtk4.def"))
+                    compilerOpts(*gtkIncludeFlags.toTypedArray())
                 }
             }
         }

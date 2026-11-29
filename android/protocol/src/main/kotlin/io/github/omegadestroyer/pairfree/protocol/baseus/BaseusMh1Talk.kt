@@ -141,6 +141,10 @@ public class BaseusMh1Talk : SessionTalk<ByteArray>(), BandEq {
         }
     }
 
+    /** The last reply of each kind, for the device report. */
+    public val replies: Map<String, ByteArray> get() = kept
+    private val kept = linkedMapOf<String, ByteArray>()
+
     override fun feed(bytes: ByteArray): Fed {
         val before = state
         val oldGroups = groups
@@ -150,6 +154,8 @@ public class BaseusMh1Talk : SessionTalk<ByteArray>(), BandEq {
         for (packet in reader.feed(bytes)) {
             val id = packet[1].u8()
             val payload = packet.copyOfRange(2, packet.size)
+            // The paired devices' list holds other devices' names and addresses.
+            if (id !in 0x3b..0x3e) kept["AA " + id.toString(16).padStart(2, '0').uppercase()] = payload
             read(id, payload)
             if (id == 0x3d) BaseusPeers.answer(payload)?.let(answers::add)
             if (id == EQ_WRITE || id == 0x3c || id == BaseusSoundFit.WRITE) answers.add(id)

@@ -76,6 +76,10 @@ public class BaseusSleepTalk(
         return message
     }
 
+    /** The last reply of each kind, for the device report. */
+    public val replies: Map<String, ByteArray> get() = kept
+    private val kept = linkedMapOf<String, ByteArray>()
+
     override fun feed(bytes: ByteArray): Fed {
         val before = state
         val previous = groups
@@ -85,6 +89,8 @@ public class BaseusSleepTalk(
             val opcode = packet[4].u8()
             val behavior = packet[5].u8()
             val payload = packet.copyOfRange(6, packet.size - 2)
+            // The alarm list (command 1) is the user's schedule: its first four bytes only.
+            kept["55 " + opcode.toString(16).padStart(2, '0').uppercase() + " " + behavior] = if (opcode == 1) payload.copyOf(minOf(payload.size, 4)) else payload
             if (behavior == 2 && payload.isNotEmpty()) {
                 answers.add(opcode)
                 if (pending?.get(4)?.u8() == opcode) {

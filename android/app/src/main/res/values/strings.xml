@@ -2487,4 +2487,13 @@
     <string name="setting_baseus_tip_time">Ear tip use</string>
     <string name="setting_baseus_tip_reset">Reset ear tip use</string>
     <string name="setting_baseus_tip_reset_body">The headphones start counting the ear tips\' use from zero, as after fitting new ones. This cannot be undone.</string>
+    <string name="setting_baseus_personal_anc">Personalised noise cancelling</string>
+    <string name="setting_baseus_anc_test">Measure for personalised cancelling</string>
+    <string name="setting_baseus_anc_test_state">Measurement</string>
+    <string name="setting_baseus_break_reminder">Hearing break reminder</string>
+    <string name="setting_baseus_quiet_hours">Quiet hours for the reminder</string>
+    <string name="setting_baseus_quiet_start">Quiet from (HH:MM)</string>
+    <string name="setting_baseus_quiet_end">Quiet until (HH:MM)</string>
+    <string name="setting_baseus_quick_call">Quick call</string>
+    <string name="setting_baseus_quick_call_number">Number to call (digits)</string>
 </resources>

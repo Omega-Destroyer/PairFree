@@ -997,6 +997,14 @@ else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key
     "sh_tap_sensitivity" -> stringResource(R.string.setting_sh_tap_sensitivity)
     "baseus_rapid_mode" -> stringResource(R.string.setting_baseus_rapid_mode)
     "baseus_auto_sides" -> stringResource(R.string.setting_baseus_auto_sides)
+    "baseus_personal_anc" -> stringResource(R.string.setting_baseus_personal_anc)
+    "baseus_break_reminder" -> stringResource(R.string.setting_baseus_break_reminder)
+    "baseus_quiet_hours" -> stringResource(R.string.setting_baseus_quiet_hours)
+    "baseus_quiet_start" -> stringResource(R.string.setting_baseus_quiet_start)
+    "baseus_quiet_end" -> stringResource(R.string.setting_baseus_quiet_end)
+    "baseus_quick_call" -> stringResource(R.string.setting_baseus_quick_call)
+    "baseus_quick_call_number" -> stringResource(R.string.setting_baseus_quick_call_number)
+    "baseus_anc_test_state" -> stringResource(R.string.setting_baseus_anc_test_state)
     "baseus_tip_time" -> stringResource(R.string.setting_baseus_tip_time)
     "sh_open_eartip" -> stringResource(R.string.setting_sh_open_eartip)
     "sh_lossless" -> stringResource(R.string.setting_sh_lossless)
@@ -2216,6 +2224,7 @@ private fun eqBandTitle(key: String): String? {
 private fun actionStart(key: String): Int = when (key) {
     "baseus_pair_device" -> R.string.setting_baseus_pair_device
     "baseus_tip_reset" -> R.string.setting_baseus_tip_reset
+    "baseus_anc_test" -> R.string.setting_baseus_anc_test
     "baseus_alarm_preview" -> R.string.setting_baseus_alarm_preview
     "baseus_alarm_new" -> R.string.setting_baseus_alarm_new
     "baseus_alarm_save" -> R.string.setting_baseus_alarm_save

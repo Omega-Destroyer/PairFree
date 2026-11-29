@@ -1,6 +1,7 @@
 package io.github.omegadestroyer.pairfree.brands
 
 import io.github.omegadestroyer.pairfree.bluetooth.Brand
+import kotlin.time.Clock
 import io.github.omegadestroyer.pairfree.bluetooth.ControlLink
 import io.github.omegadestroyer.pairfree.bluetooth.Paired
 import io.github.omegadestroyer.pairfree.eq.BandEqTarget
@@ -86,7 +87,7 @@ private class BaseusDriver(host: DriverHost, private val product: BaseusProduct?
                     Instant.parse("${date}T${time}Z").epochSeconds
                 }
             })
-            else -> BaseusTalk(it, if (opened is GattChannel) opened.mtu - 3 else Int.MAX_VALUE)
+            else -> BaseusTalk(it, if (opened is GattChannel) opened.mtu - 3 else Int.MAX_VALUE, { Clock.System.now().epochSeconds })
         }
     }
 
@@ -120,10 +121,16 @@ private class BaseusDriver(host: DriverHost, private val product: BaseusProduct?
             appendLine("Battery:         ${active.state.batteryLeft ?: "unknown"}")
             appendLine("EQ:              ${active.eq ?: "unknown"}")
             for (group in active.groups.filterNot { it.key in setOf("baseus_alarms", "baseus_alarm_editor", "baseus_peers") }) for (setting in group.settings) appendLine(setting.toString())
-            if (active is BaseusTalk) {
+            val replies = when (active) {
+                is BaseusTalk -> active.replies
+                is BaseusMh1Talk -> active.replies
+                is BaseusSleepTalk -> active.replies
+                else -> emptyMap()
+            }
+            if (replies.isNotEmpty()) {
                 appendLine()
                 appendLine("The last answer to each read PairFree made (command: payload as hex); the paired devices' list is left out:")
-                reportReplies(active.replies)
+                reportReplies(replies)
             }
             reportApp(info)
         }

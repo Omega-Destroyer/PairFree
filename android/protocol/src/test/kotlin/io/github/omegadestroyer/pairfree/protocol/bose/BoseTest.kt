@@ -1,5 +1,6 @@
 package io.github.omegadestroyer.pairfree.protocol.bose
 
+import io.github.omegadestroyer.pairfree.protocol.deadControls
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
 import io.github.omegadestroyer.pairfree.protocol.Form
 import io.github.omegadestroyer.pairfree.protocol.Setting
@@ -119,7 +120,7 @@ class BoseTest {
         assertNull(s.state.batteryRight)
         // Voice prompts 41: off, default, and not switchable (bit 7), as Bose's app reads it.
         assertNull(setting(s, "voice_prompts"))
-        assertEquals(Setting.Level("noise_level", 0, 0, 10), setting(s, "noise_level"))
+        assertEquals(Setting.Level("bose_anc_level", 10, 0, 10), setting(s, "bose_anc_level"))
         assertEquals(listOf(0, -2, -6), listOf("eq_bass", "eq_mid", "eq_treble").map { (setting(s, it) as Setting.Level).value })
         assertEquals(-10, (setting(s, "eq_bass") as Setting.Level).min)
         // Multipoint 07: on, supported, can be turned off (Bose's bits; bosectl reads bit 1).
@@ -129,6 +130,23 @@ class BoseTest {
         assertEquals(true, (setting(s, "pause_taken_off") as Setting.Toggle).on)
         assertEquals(true, (setting(s, "auto_answer") as Setting.Toggle).on)
         assertTrue(s.replies.keys.none { it.startsWith("31.6") })
+    }
+
+    @Test
+    fun ultra2LiveAudioChangesPreserveTheOtherSettings() {
+        val s = ultra2()
+        val function = BoseFunction.AUDIO_MODES_SETTINGS_CONFIG
+        s.receive(status(function, "0000020001"))
+        assertEquals(Setting.Toggle("bose_anc", true), setting(s, "bose_anc"))
+        assertEquals(Setting.Toggle("bose_wind_block", false), setting(s, "bose_wind_block"))
+        assertEquals(listOf(setGet(function, 0, 0, 2, 1, 1)), s.change(SettingChange.Toggle("bose_wind_block", true)))
+        assertEquals(listOf(setGet(function, 0, 0, 2, 1, 0)), s.change(SettingChange.Toggle("bose_anc", false)))
+        assertEquals(listOf(setGet(function, 0, 0, 1, 1, 0)), s.change(SettingChange.Choice("spatial_audio_mode", "room")))
+
+        val otherModel = BoseSession()
+        otherModel.receive(status(function, "0000020001"))
+        assertNull(setting(otherModel, "bose_anc"))
+        assertNull(setting(otherModel, "bose_wind_block"))
     }
 
     @Test
@@ -173,6 +191,34 @@ class BoseTest {
         s.receive(status(BoseFunction.SETTINGS_TEAMS_BUTTON_MODE, "01"))
         assertEquals("bose_teams_dedicated", (setting(s, "bose_teams_button") as Setting.Choice).value)
         assertEquals(listOf(setGet(BoseFunction.SETTINGS_TEAMS_BUTTON_MODE, 0)), s.change(SettingChange.Choice("bose_teams_button", "bose_teams_combination")))
+    }
+
+    @Test
+    fun ultra2TouchControlsShowTheEnabledStateIndependentlyOfShortcut() {
+        val function = BoseFunction.SETTINGS_DISABLE_CAPTOUCH
+        val s = ultra2()
+        assertNull(setting(s, "bose_touch_controls"))
+        val shortcut = setting(s, "bose_button_128") as Setting.Choice
+        assertEquals("disabled", shortcut.value)
+
+        s.receive(status(function, "00"))
+        val off = Setting.Toggle("bose_touch_controls", false)
+        assertEquals(listOf(off, shortcut), s.groups.single { it.tab == SettingTab.CONTROLS && it.key == "touch" }.settings)
+        assertTrue(s.groups.none { group -> group.tab == SettingTab.DEVICE && group.settings.any { it.key == off.key } })
+        assertNull(setting(s, "bose_disable_touch"))
+        assertEquals(listOf(setGet(function, 1)), s.change(SettingChange.Toggle("bose_touch_controls", true)))
+        s.receive(status(function, "01"))
+        assertEquals(Setting.Toggle("bose_touch_controls", true), setting(s, "bose_touch_controls"))
+        assertEquals(shortcut, setting(s, "bose_button_128"))
+        assertEquals(listOf(setGet(function, 0)), s.change(SettingChange.Toggle("bose_touch_controls", false)))
+
+        val other = BoseSession()
+        other.receive(status(BoseFunction.PRODUCT_INFO_PRODUCT_ID_VARIANTS, "406201"))
+        other.receive(status(function, "01"))
+        assertNull(setting(other, "bose_touch_controls"))
+        assertEquals(Setting.Toggle("bose_disable_touch", true), setting(other, "bose_disable_touch"))
+        assertEquals(SettingTab.DEVICE, other.groups.single { group -> group.settings.any { it.key == "bose_disable_touch" } }.tab)
+        assertEquals(listOf(setGet(function, 0)), other.change(SettingChange.Toggle("bose_disable_touch", false)))
     }
 
     @Test
@@ -245,10 +291,27 @@ class BoseTest {
         // Sidetone: kept (bit 0 of the reply), then the level; low is 3.
         assertEquals(listOf(setGet(BoseFunction.SETTINGS_SIDETONE, 1, 3)), s.change(SettingChange.Choice("sidetone_level", "low")))
         // Without AudioModes' settings, the level goes through Settings' CNC: the step and whether it is on.
-        assertEquals(listOf(setGet(BoseFunction.SETTINGS_CNC, 7, 1)), s.change(SettingChange.Level("noise_level", 7)))
+        assertEquals(listOf(setGet(BoseFunction.SETTINGS_CNC, 3, 1)), s.change(SettingChange.Level("bose_anc_level", 7)))
         // With them (31.10), there, the rest as the device reported.
         s.receive(status(BoseFunction.AUDIO_MODES_SETTINGS_CONFIG, "0000000001"))
-        assertEquals(listOf(setGet(BoseFunction.AUDIO_MODES_SETTINGS_CONFIG, 3, 0, 0, 0, 1)), s.change(SettingChange.Level("noise_level", 3)))
+        assertEquals(listOf(setGet(BoseFunction.AUDIO_MODES_SETTINGS_CONFIG, 7, 0, 0, 0, 1)), s.change(SettingChange.Level("bose_anc_level", 3)))
+    }
+
+    @Test
+    fun ultra2ShowsCancellationStrengthAndWritesTheOppositeWireStep() {
+        val s = ultra2()
+        val config = BoseFunction.AUDIO_MODES_SETTINGS_CONFIG
+        s.receive(status(config, "0a00020101"))
+        assertEquals(Setting.Level("bose_anc_level", 0, 0, 10), setting(s, "bose_anc_level"))
+        assertEquals(listOf(setGet(config, 0, 0, 2, 1, 1)), s.change(SettingChange.Level("bose_anc_level", 10)))
+        s.receive(status(config, "0000020101"))
+        assertEquals(Setting.Level("bose_anc_level", 10, 0, 10), setting(s, "bose_anc_level"))
+        assertEquals(listOf(setGet(config, 10, 0, 2, 1, 1)), s.change(SettingChange.Level("bose_anc_level", 0)))
+
+        val other = BoseSession()
+        other.receive(status(BoseFunction.SETTINGS_CNC, "0b0703"))
+        assertEquals(Setting.Level("noise_level", 7, 0, 10), setting(other, "noise_level"))
+        assertEquals(listOf(setGet(BoseFunction.SETTINGS_CNC, 3, 1)), other.change(SettingChange.Level("noise_level", 3)))
     }
 
     @Test
@@ -395,5 +458,11 @@ class BoseTest {
         )
         // the phone's own entry cannot be reached by a change
         assertNull(s.change(SettingChange.Choice(BoseSession.KEY_PEER_DELETE, "Phone")))
+    }
+
+    /** Every control shown from this brand's test states writes something (ShownControls.kt). */
+    @Test
+    fun everyShownControlWrites() {
+        assertEquals(emptyList<String>(), deadControls("QC Ultra 2", ::ultra2, { it.state }, { it.groups }, { _, _, _ -> null }, { s, c -> s.change(c) }))
     }
 }

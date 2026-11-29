@@ -336,7 +336,7 @@ abstract class GenerateSoundcoreTables : DefaultTask() {
                 (app["features"] as List<*>? ?: emptyList<Any>()) + (d["extra_features"] as List<*>? ?: emptyList<Any>())) -
                 (app["lacks"] as List<*>? ?: emptyList<Any>()).toSet()).distinct().joinToString(", ", "setOf(", ")") { str(it) }
             val vendorIds = (d["vendor_ids"] as List<*>? ?: emptyList<Any>()).joinToString(", ", "setOf(", ")") { str(it) }
-            // A model that answers in tag-length-value records: [tag, at, size] bytes, [tag, at, "bit", n], or [tag, at, "lo" | "hi" | "pack" | "level"].
+            // A model that answers in tag-length-value records: [tag, at, size] bytes, [tag, at, "bit", n], or [tag, at, "opt" | "lo" | "hi" | "pack" | "level"].
             @Suppress("UNCHECKED_CAST")
             val tlvItems = d["tlv"] as List<List<Any?>>?
             val tlv = if (tlvItems == null) "" else tlvItems.joinToString(", ", ", tlv = listOf(", ")") { item ->
@@ -346,6 +346,7 @@ abstract class GenerateSoundcoreTables : DefaultTask() {
                 when (kind) {
                     is Number -> "SoundcoreTlv($tag, $at, SoundcoreTlv.Op.BYTES, ${kind.toInt()})"
                     "bit" -> "SoundcoreTlv($tag, $at, SoundcoreTlv.Op.BIT, 1, ${(item[3] as Number).toInt()})"
+                    "opt" -> "SoundcoreTlv($tag, $at, SoundcoreTlv.Op.OPTIONAL)"
                     "lo" -> "SoundcoreTlv($tag, $at, SoundcoreTlv.Op.LOW)"
                     "hi" -> "SoundcoreTlv($tag, $at, SoundcoreTlv.Op.HIGH)"
                     "pack" -> "SoundcoreTlv($tag, $at, SoundcoreTlv.Op.PACK)"
@@ -418,7 +419,8 @@ abstract class GenerateSoundcoreTables : DefaultTask() {
         val sets = (JsonSlurper().parse(eqPresetsJson.get().asFile) as Map<String, Any?>).getValue("sets") as Map<String, Map<String, Any?>>
         out.appendLine()
         out.appendLine("/** The EQ preset sets in data/soundcore/eq_presets.json, read from OpenSCQ30. */")
-        out.appendLine("internal val SOUNDCORE_PRESET_SETS: Map<String, SoundcorePresetSet> = mapOf(")
+        // One function a set: the whole map in one initializer is too large a method for the JVM.
+        val functions = mutableListOf<Pair<String, String>>()
         for ((name, s) in sets) {
             @Suppress("UNCHECKED_CAST")
             val presets = (s.getValue("presets") as List<Map<String, Any?>>).joinToString(",\n        ", "listOf(\n        ", ",\n    )") { p ->
@@ -426,9 +428,13 @@ abstract class GenerateSoundcoreTables : DefaultTask() {
             }
             val custom = (s["custom_preset"] as Number?)?.toInt()?.toString() ?: "null"
             val range = s.getValue("custom_range") as List<*>
-            out.appendLine("    ${str(name)} to SoundcorePresetSet($custom, listOf(${ints(s["band_hz"])}), listOf(${ints(s["hidden_bands"])}), " +
-                "${(range[0] as Number).toInt()}, ${(range[1] as Number).toInt()}, $presets),")
+            val function = "soundcorePresets${functions.size}"
+            functions += name to function
+            out.appendLine("private fun $function(): SoundcorePresetSet = SoundcorePresetSet($custom, listOf(${ints(s["band_hz"])}), listOf(${ints(s["hidden_bands"])}), " +
+                "${(range[0] as Number).toInt()}, ${(range[1] as Number).toInt()}, $presets)")
         }
+        out.appendLine("internal val SOUNDCORE_PRESET_SETS: Map<String, SoundcorePresetSet> = mapOf(")
+        for ((name, function) in functions) out.appendLine("    ${str(name)} to $function(),")
         out.appendLine(")")
 
         out.appendLine()
@@ -1591,7 +1597,7 @@ abstract class GenerateQcyTables : DefaultTask() {
                 val scenes = (m["scenes"] as List<Map<String, Any?>>?).orEmpty().joinToString(", ", "listOf(", ")") { s ->
                     "QcyScene(${str(s["scene"])}, ${hex(s["from"])}, ${hex(s["to"])})"
                 }
-                "QcyNoiseMode(${str(m["mode"])}, ${hex(m["from"])}, ${hex(m["to"])}, ${hex(m["default"])}, $scenes)"
+                "QcyNoiseMode(${str(m["mode"])}, ${hex(m["from"])}, ${hex(m["to"])}, ${hex(m["default"])}, $scenes, strength = ${m["strength"] == true})"
             }
             @Suppress("UNCHECKED_CAST")
             val touch = (d["touch"] as Map<String, Any?>?)?.let { "QcyTouch(${strings(it["gestures"])}, ${strings(it["actions"])}${(it["extra_actions"] as Map<String, String>?)?.entries?.joinToString(", ", ", mapOf(", ")") { e -> "${e.key} to ${str(e.value)}" } ?: ""})" } ?: "null"
@@ -1607,9 +1613,15 @@ abstract class GenerateQcyTables : DefaultTask() {
                 val curves = str((e["preset_gains"] as List<Map<String, Any?>>?).orEmpty().joinToString(";") { p ->
                     "${p["name"]}=${(p["gains"] as List<*>).joinToString(",") { (it as Number).toDouble().toString() }}"
                 })
-                "QcyEqSpec(${int(e["bands"])}, ${int(e["max_db"])}, ${(e["freqs"] as List<*>).joinToString(", ", "listOf(", ")") { int(it).toString() }}, ${strings(e["presets"])}, $curves)"
+                // The parametric presets the same way: "name|id|master|hz/gain/q/type hz/..." joined by ";", the id and master empty where the panel has none.
+                val params = str((e["preset_params"] as List<Map<String, Any?>>?).orEmpty().joinToString(";") { p ->
+                    "${p["name"]}|${p["id"] ?: ""}|${p["master"] ?: ""}|${p["bands"]}"
+                })
+                // The personalised listening test as "bands|db|volume|base" (QcyPersonal.parse), empty where the panel has none.
+                val personal = str((e["personal"] as Map<String, Any?>?)?.let { p -> "${p["bands"]}|${p["db"]}|${p["volume"]}|${p["base"]}" } ?: "")
+                "QcyEqSpec(${int(e["bands"])}, ${int(e["max_db"])}, ${(e["freqs"] as List<*>).joinToString(", ", "listOf(", ")") { int(it).toString() }}, ${strings(e["presets"])}, $curves, $params, $personal)"
             } ?: "null"
-            out.appendLine("        touch = $touch, balance = ${d["balance"] == true}, settings = $settings, sleepTimer = ${d["sleep_timer"] == true}, jieliNoise = ${d["jieli_noise"] == true},")
+            out.appendLine("        touch = $touch, balance = ${d["balance"] == true}, settings = $settings, sleepTimer = ${d["sleep_timer"] == true}, fitTest = ${d["fit_test"] == true}, jieliNoise = ${d["jieli_noise"] == true},")
             out.appendLine("        eq = $eq,")
             out.appendLine("    ),")
         }
@@ -2757,6 +2769,64 @@ val generateSkullcandyModels = tasks.register<GenerateSkullcandyProducts>("gener
     modesJson = rootProject.layout.projectDirectory.file("../data/skullcandy/eq_modes.json")
     buttonsJson = rootProject.layout.projectDirectory.file("../data/skullcandy/buttons.json")
     outputDir = layout.buildDirectory.dir("generated/skullcandyProducts")
+}
+
+abstract class GenerateHuaweiTables : DefaultTask() {
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
+    abstract val sourceJson: RegularFileProperty
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
+    abstract val devicesJson: RegularFileProperty
+    @get:OutputDirectory abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        @Suppress("UNCHECKED_CAST")
+        val sections = JsonSlurper().parse(sourceJson.get().asFile) as Map<String, Any?>
+        val text = StringBuilder("// Generated from data/huawei/commands.json; do not edit.\npackage io.github.omegadestroyer.pairfree.protocol.huawei\n\n")
+        for ((section, raw) in sections.filterKeys { !it.startsWith("_") }) {
+            check(section.matches(Regex("[a-z]+")))
+            text.appendLine("public object Huawei${section.replaceFirstChar { it.uppercase() }} {")
+            @Suppress("UNCHECKED_CAST")
+            for ((key, value) in raw as Map<String, Any>) {
+                check(key.matches(Regex("[A-Z_0-9]+")) && (value is String || value is Number))
+                text.appendLine("    public const val $key: ${if (value is String) "String" else "Int"} = ${groovy.json.JsonOutput.toJson(value)}")
+            }
+            // What is never sent, as a set the session checks before anything else.
+            if (section.startsWith("never")) text.appendLine("    public val ALL: Set<Int> = setOf(${(raw as Map<String, Any>).values.joinToString(", ")})")
+            text.appendLine("}")
+        }
+        val products = (JsonSlurper().parse(devicesJson.get().asFile) as Map<*, *>)["products"] as List<*>
+        fun quote(value: Any?): String = groovy.json.JsonOutput.toJson(value)
+        fun strings(value: Any?): String = (value as? List<*>).orEmpty().joinToString(", ", transform = ::quote)
+        text.appendLine("internal val HUAWEI_PRODUCTS: List<HuaweiProduct> = listOf(")
+        for (raw in products) {
+            val product = raw as Map<*, *>
+            val presets = (product["presets"] as? Map<*, *>).orEmpty().entries.joinToString(", ") { (id, name) ->
+                "${id.toString().toInt()} to ${quote(name)}"
+            }
+            text.appendLine("    HuaweiProduct(${quote(product["id"])}, ${quote(product["name"])}, " +
+                "listOf(${strings(product["aliases"])}), io.github.omegadestroyer.pairfree.protocol.Form.${product["form"]}, " +
+                "setOf(${strings(product["features"])}), linkedMapOf($presets)" +
+                (product["curves"] as? Map<*, *>)?.entries?.joinToString(", ", ", linkedMapOf(", ")") { (name, gains) ->
+                    "${quote(name)} to listOf(${(gains as List<*>).joinToString(", ")})"
+                }.orEmpty() +
+                (product["curve_ids"] as? Map<*, *>)?.entries?.joinToString(", ", ", curveIds = mapOf(", ")") { (name, id) ->
+                    "${quote(name)} to $id"
+                }.orEmpty() +
+                (product["gestures"] as? Map<*, *>)?.entries?.joinToString(", ", ", gestures = mapOf(", ")") { (name, values) ->
+                    "${quote(name)} to listOf(${(values as List<*>).joinToString(", ")})"
+                }.orEmpty() + "),")
+        }
+        text.appendLine(")")
+        val target = outputDir.get().asFile.resolve("io/github/omegadestroyer/pairfree/protocol/huawei/HuaweiTables.kt")
+        target.parentFile.mkdirs()
+        target.writeText(text.toString())
+    }
+}
+val generateHuaweiTables = tasks.register<GenerateHuaweiTables>("generateHuaweiTables") {
+    sourceJson = rootProject.layout.projectDirectory.file("../data/huawei/commands.json")
+    devicesJson = rootProject.layout.projectDirectory.file("../data/huawei/devices.json")
+    outputDir = layout.buildDirectory.dir("generated/huawei")
 }
 
 /** Baseus model routes, settings and filters from the APK catalogue and public preset data. */

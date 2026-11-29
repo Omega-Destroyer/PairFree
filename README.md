@@ -2,7 +2,7 @@
 
 PairFree is a free, open-source app that controls wireless earbuds and headphones of many brands from one place, on **Android and on Windows**. It
 is an alternative to the Soundcore, Bose Music, JBL Headphones, Sony | Sound Connect, Galaxy Wearable, Nothing X, PeatsAudio (SOUNDPEATS), QCY,
-1MORE, EarFun, Melomania (Cambridge Audio), Sennheiser Smart Control, Jabra Sound+, Skullcandy and HeyMelody (OnePlus and OPPO) apps, and a way to change AirPods
+1MORE, EarFun, Melomania (Cambridge Audio), Sennheiser Smart Control, Jabra Sound+, Skullcandy, HUAWEI AI Life and HeyMelody (OnePlus and OPPO) apps, and a way to change AirPods
 and Pixel Buds settings on Android: noise cancelling, the equalizer, touch controls and more, with no account and no internet.
 
 ## Now on Windows
@@ -19,7 +19,7 @@ does what the Android app does for the same earbuds, in a window made for a mous
 | **Android** 12 or later | [F-Droid](https://f-droid.org/packages/io.github.omegadestroyer.pairfree/) or the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest) (the same signed APK) |
 | **Windows** 10 or 11, 64-bit | `PairFree.exe` from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). Put it anywhere and run it. |
 
-Latest release: v0.17.2. Your earbuds must be paired in the phone's or PC's Bluetooth settings first. A few brands need a newer Android:
+Latest release: v0.19.0. Your earbuds must be paired in the phone's or PC's Bluetooth settings first. A few brands need a newer Android:
 AirPods need Android 17, or one of the few phones on Android 16 that already open their settings channel
 ([AirPods and Beats](docs/devices/apple.md)); they are not on Windows.
 
@@ -29,7 +29,7 @@ AirPods need Android 17, or one of the few phones on Android 16 that already ope
 - **Nothing leaves your phone or PC** unless you share it yourself, such as a device report or an equalizer profile. No ads, no analytics, no crash
   reports. (The Windows program asks once whether it may look for updates on GitHub, and does nothing else online.)
 - **One app instead of a drawer full of them.** Every brand gets the same screens.
-- **Light and quick.** About 6 MB on Android and 16 MB on Windows, with no login and no server to wait for.
+- **Light and quick.** About 7 MB on Android and 22 MB on Windows, with no login and no server to wait for.
 - **Open source** (GPL-3.0), with every protocol documented and tested, and reproducible builds.
 - **Your look.** Four are built in, and they follow through the screens, the device drawings and the widget (below).
 - **Your equalizer, as files.** Save your own curves, and export and share them.
@@ -75,6 +75,7 @@ The same screens and the same earbuds' settings, laid out for a window: a sideba
 battery and a menu for noise control and equalizer profiles. Settings live in one readable file, `PairFree.toml`, beside the program. It needs Windows 10
 (version 1809) or 11 and the earbuds paired in Windows' Bluetooth settings; every brand is there except AirPods and the Beats on Apple's chips, which
 Windows gives programs no way to reach. See [PairFree for Windows](docs/WINDOWS.md).
+On Windows, the Bose QuietComfort Ultra Headphones (2nd Gen) can also be set over their USB-C cable, from the next release on.
 
 ## Looks
 
@@ -88,7 +89,7 @@ colours; on Windows, its accent colour) and **Sketchbook** (hand-drawn). A new l
 </p>
 
 PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing (and its
-CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, OnePlus or OPPO.
+CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus or OPPO.
 
 ## Supported brands
 
@@ -103,21 +104,33 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Samsung Galaxy Buds](docs/devices/samsung.md) | 16 | — |
 | [Sony](docs/devices/sony.md) | 24 | WF-1000XM5, WF-1000XM6 |
 | [Bose](docs/devices/bose.md) | 22 | — |
-| [JBL](docs/devices/jbl.md) | 112 | Live Buds 3 |
-| [AirPods and Beats](docs/devices/apple.md) | 30 | AirPods Pro 3 |
-| [Nothing and CMF](docs/devices/nothing.md) | 19 | Nothing Ear |
+| [JBL](docs/devices/jbl.md) | 112 | Endurance Peak 4, Live Buds 3, Tour Pro 3 |
+| [AirPods and Beats](docs/devices/apple.md) | 30 | AirPods Max 2, AirPods Pro 2 (USB-C), AirPods Pro 3 |
+| [Nothing and CMF](docs/devices/nothing.md) | 19 | Nothing Ear, Nothing Ear (open) |
 | [Google Pixel Buds](docs/devices/pixel.md) | 5 | Pixel Buds Pro |
 | [QCY](docs/devices/qcy.md) | 194 | QCY H3 Pro, QCY MeloBuds Pro, QCY T13 ANC2 |
 | [1MORE](docs/devices/1more.md) | 48 | — |
 | [EarFun](docs/devices/earfun.md) | 26 | — |
 | [Cambridge Audio](docs/devices/cambridge.md) | 8 | — |
-| [OnePlus and OPPO](docs/devices/oneplus.md) | 53 | OnePlus Buds 4 |
+| [OnePlus and OPPO](docs/devices/oneplus.md) | 53 | OPPO Enco Buds2 Pro, OnePlus Buds 4 |
 | [Sennheiser](docs/devices/sennheiser.md) | 28 | Momentum 5 Wireless |
-| [Jabra](docs/devices/jabra.md) | 34 | Jabra Elite Active 75t |
+| [Jabra](docs/devices/jabra.md) | 34 | Jabra Elite 7 Active, Jabra Elite Active 75t |
 | [Skullcandy](docs/devices/skullcandy.md) | 56 | — |
+| [Huawei and Honor](docs/devices/huawei.md) | 52 | — |
 | [Baseus](docs/devices/baseus.md) | 140 | — |
-| **Total: 18 brands** | **986** | **22 tried** |
+| **Total: 19 brands** | **1038** | **29 tried** |
 <!-- devices-summary:end -->
+
+## Coming next
+
+Brands PairFree does not support yet, in the order they are planned:
+
+1. Baseus
+2. Fairbuds
+3. Motorola (Moto Buds)
+4. Dell
+
+If you own a pair and want to help test one, [open an issue](https://github.com/Omega-Destroyer/PairFree/issues).
 
 ## Help add your model
 
@@ -172,11 +185,14 @@ Each brand also has a page on the [web site](https://omega-destroyer.github.io/P
 - [Open-source Jabra Sound+ alternative](https://omega-destroyer.github.io/PairFree/open-source-jabra-app/)
 - [Open-source Skullcandy app alternative](https://omega-destroyer.github.io/PairFree/open-source-skullcandy-app/)
 - [Open-source Baseus app alternative](https://omega-destroyer.github.io/PairFree/open-source-baseus-app/)
+- [Open-source HUAWEI AI Life alternative for FreeBuds](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
 - [Open-source HeyMelody alternative for OnePlus and OPPO earbuds](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
 <!-- site-links:end -->
 
 ## Credits
 
+- [LibreBuds](https://github.com/librebuds/librebuds), [HuaweiPods](https://github.com/Nshpiter/HuaweiPods) (both GPL-3.0-or-later) and
+  [OpenFreebuds](https://github.com/melianmiko/OpenFreebuds) by MelianMiko (GPL-3.0; facts only): the settings of the newer Huawei earbuds.
 - [OpenSCQ30](https://github.com/Oppzippy/OpenSCQ30) by Kyle Scheuing (GPL-3.0-or-later): the
   Soundcore protocol, model list and per-model features that PairFree's Soundcore support is
   ported from. Code ported from it says so where it is.

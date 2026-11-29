@@ -8,8 +8,8 @@ which was tried on the QC Ultra Headphones (2nd Gen), QC Ultra Earbuds (2nd Gen)
 Headphones, QC35, QC Earbuds, QC45 and Ultra Open Earbuds. Where the two differ, Bose's app
 wins. The standby timer's choices and its "never" come from
 [based-connect](https://github.com/Denton-L/based-connect) (Denton Liu, GPL-3.0: facts only),
-which controls the QC35. Nothing here has been tried with PairFree yet; a device report from any model helps
-([device page](../devices/bose.md)).
+which controls the QC35. PairFree's USB connection has been tested on the QC Ultra Headphones (2nd Gen) on Windows.
+Device reports help confirm support for other models and transports ([device page](../devices/bose.md)).
 
 The data is in `data/bose/`: `commands.json` (every function block and function, the operators
 and the error codes), `devices.json` (the models by product id) and `test_vectors.json`
@@ -25,6 +25,17 @@ The QuietComfort Earbuds (product `402F`, tried with bosectl) list no standard s
 Bose's app knows a device as Bose's by its services (`BluetoothService.isBoseDevice`): a 16-bit
 UUID `FEBE` or `FDD2`, or a UUID starting `F4C93A79-D04F-4565` ("Bragi"). PairFree uses the
 same test on the services the phone lists for a paired device, else "Bose" in its name.
+
+On Windows the QC Ultra Headphones (2nd Gen) also expose BMAP over USB HID (USB
+`05a7:4082`, interface 0, usage page `ff00`, usage `01`). The data is the same BMAP
+packet as below. Use output report `0c`, followed by the packet length as two big-endian
+bytes and the packet. Input report `0d` starts with the BMAP packet immediately after the
+report ID. Pad writes to the collection's maximum report size (1023 bytes on the tested
+device) and use the BMAP packet's own length to discard padding on reads (676 bytes max).
+For example, the battery GET `02 02 01 00` goes out as `0c 00 04 02 02 01 00` plus padding.
+This is the same framing [documented for the NC 700](https://github.com/iclemens/bose#bose-protocol),
+verified on QC Ultra Headphones (2nd Gen) firmware `10.12.14+gde0210e`. The wired connection
+uses Windows' built-in HID driver and does not require Bluetooth pairing.
 
 ## 2. Packets
 
@@ -97,6 +108,7 @@ new value.
 | 1.11 sidetone | kept (bit 0), level (0 off, 1 high, 2 medium, 3 low), the levels it has (a bit each) | kept, level | how much of your own voice you hear in calls |
 | 1.24 auto play/pause | 1 on, 0 off | the same | pause when taken off |
 | 1.27 auto answer | 1 on, 0 off | the same | |
+| 1.34 touch controls | 1 enabled, 0 disabled on QC Ultra Headphones (2nd Gen) | the same | Verified against the Bose Android app on firmware 10.12.14. The touch-and-hold shortcut is a separate setting (1.9). |
 
 Spatial audio is AudioManagement 5.15 (Bose's `SpatialAudioModeTypes`): GET answers one byte,
 0 off, 1 fixed to the room ("still" in Bose's app), 2 fixed to the head ("motion"); SETGET writes it.
@@ -104,6 +116,8 @@ Spatial audio is AudioManagement 5.15 (Bose's `SpatialAudioModeTypes`): GET answ
 The noise cancelling level: on models with AudioModes' settings (31.10, section 7) PairFree
 writes it there, as bosectl does, and the CNC step and that value count the same way in
 bosectl. Elsewhere it writes 1.5.
+On the QC Ultra Headphones (2nd Gen), the wire step runs from 0 (strongest cancellation)
+to 10 (most ambient sound). PairFree shows cancellation strength, with 10 as the strongest.
 
 ## 7. Listening modes (AudioModes, block 31)
 
@@ -115,7 +129,9 @@ bosectl. Elsewhere it writes 1.5.
   `00 02`, Bose's `AudioModesPrompt`), user slot, set up, favourite, the name (32 bytes, zero
   padded), then the mode's settings (44, 47 or 48 bytes in all, by model).
 - **31.10 settings:** the noise cancelling level, auto CNC, spatial audio (0 off, 1 room,
-  2 head), wind block and ANC, a byte each; SETGET writes all five.
+  2 head), wind block and ANC, a byte each; SETGET writes all five. On the QC Ultra
+  Headphones (2nd Gen), the Wind Block and ANC controls update their respective fields and
+  preserve the other bytes. The immersive audio control uses the same live configuration.
 
 PairFree offers the firmware's modes and the user slots that are set up, by their names, and
 switches with START 31.3. It does not change the modes themselves.
@@ -147,5 +163,5 @@ Firmware update, factory default, ship mode, reset, debug and the Authentication
 
 ## Built 2026-11-13: the other switches and the fit test
 
-Bose 13.3.4's Settings packets that are one byte whose bit 0 is on are rows now: conversation mode (1.13), auto aware (1.29), head gestures (1.39), flip to off (1.22), motion inactivity auto-off (1.20), disabling touch (1.34, `SettingsDisableCaptouchSetGetPacket`), auto volume (1.32) and keeping the noise cancellation level (1.14, `SettingsCncPersistence`); alerts (1.8) is one byte with bit 0 the ringtone and bit 1 the haptics. A model that lacks one answers its read with an error, and the row does not show. Control 15 is the ear tip fit test (`ControlFitQualityStartPacket`, START with no payload; the earbuds answer with a status for each earbud: which one (1 left, 2 right), the personalisation result (0 complete, 1 not worn, 2 in a call, 3 streaming, 4 disconnected, 5 timeout, 6 busy, 7 not supported), a debug byte and the level (0 free air, 1 not customisable, 2 customisable)); the app's result screen (`C14984lD2.a`) takes a complete personalisation at the customisable level as a good fit, any other complete one as a poor fit and the rest as errors. PairFree offers it on the QC Earbuds II and the QC Ultra Earbuds; whether the older models have control 15 is not known from the app's code (it lists no model for it), so they do not get it. Built on 2026-11-13: on-head detection (1.16: two bytes, the first with bit 0 on and bits 1 to 3 saying the automatic play, answer and transparency exist, the second with their state in bits 0 to 2; a write is the on byte then the actions' bits), LE Audio (1.37: one byte, bit 0 on; the headphones reconnect), the volume control way (1.28: off, buttons, touch, motion, with the supported bits as the app reads them), the Teams button mode (1.26: combination 0, dedicated 1), the headphones' own volume (5.5: the highest level then the current one), the audio delay (5.7: current, lowest and highest in two bytes each, high byte first), the start mode and the remembered mode (31.4 and 31.5) and the find chirp (7.2: START 1 begins it, 0 ends it; the status's bit 0 says it sounds). The paired devices (issue #71, 2026-11-24; multipoint on the NC 700 and every model with block 4): the list (4.4, GET: a byte with a bit for each connected entry, then six bytes per address), each device's information (4.5, GET with the address: the address, a flags byte with bit 0 connected, bit 1 this phone, bit 2 a Bose product and bit 3 a component, two bytes, then for a Bose product one more byte, then the name as text) as `BmapDeviceManagementResponseParser` and `DeviceManagementInfoProcessingStatusResultResponse` read them, and Gadgetbridge's BoseSupport (AGPL-3.0, facts only) agrees; connect (4.1, START: a zero byte and the address), disconnect (4.2, START: the address), forget (4.3, START: the address, asked to confirm) and pairing mode (4.8, START 1 or 0). The phone's own entry is never offered, since cutting it would cut PairFree's channel, and a finished connect, disconnect or forget reads the list again. The addresses never reach the device report. Left out on purpose: clearing the whole list (4.7, which resets every pairing), the app address, peer-to-peer and routing, which are Bose's own app's and cloud's. The rest is in `data/unused_ids.json`, each id used or blocked: Bose's app has no packet for the LED brightness or the barge-in, hearing assistance is a fitted hearing-aid block, grouping, cloud, Wi-Fi and analytics are private or never sent.
+Bose 13.3.4's Settings packets that are one byte whose bit 0 is on are rows now: conversation mode (1.13), auto aware (1.29), head gestures (1.39), flip to off (1.22), motion inactivity auto-off (1.20), disabling touch (1.34, `SettingsDisableCaptouchSetGetPacket`), auto volume (1.32) and keeping the noise cancellation level (1.14, `SettingsCncPersistence`); alerts (1.8) is one byte with bit 0 the ringtone and bit 1 the haptics. A model that lacks one answers its read with an error, and the row does not show. Control 15 is the ear tip fit test (`ControlFitQualityStartPacket`, START with no payload; the earbuds answer with a status for each earbud: which one (1 left, 2 right), the personalisation result (0 complete, 1 not worn, 2 in a call, 3 streaming, 4 disconnected, 5 timeout, 6 busy, 7 not supported), a debug byte and the level (0 free air, 1 not customisable, 2 customisable)); the app's result screen (`C14984lD2.a`) takes a complete personalisation at the customisable level as a good fit, any other complete one as a poor fit and the rest as errors. PairFree offers it on the QC Earbuds II and the QC Ultra Earbuds; whether the older models have control 15 is not known from the app's code (it lists no model for it), so they do not get it. Built on 2026-11-13: on-head detection (1.16: two bytes, the first with bit 0 on and bits 1 to 3 saying the automatic play, answer and transparency exist, the second with their state in bits 0 to 2; a write is the on byte then the actions' bits), LE Audio (1.37: one byte, bit 0 on; the headphones reconnect), the volume control way (1.28: off, buttons, touch, motion, with the supported bits as the app reads them), the Teams button mode (1.26: combination 0, dedicated 1), the headphones' own volume (5.5: the highest level then the current one), the audio delay (5.7: current, lowest and highest in two bytes each, high byte first), the start mode and the remembered mode (31.4 and 31.5) and the find chirp (7.2: START 1 begins it, 0 ends it; the status's bit 0 says it sounds). The paired devices (issue #71, 2026-11-24; multipoint on the NC 700 and every model with block 4): the list (4.4, GET: a byte with a bit for each connected entry, then six bytes per address), each device's information (4.5, GET with the address: the address, a flags byte with bit 0 connected, bit 1 this phone, bit 2 a Bose product and bit 3 a component, two bytes, then for a Bose product one more byte, then the name as text) as `BmapDeviceManagementResponseParser` and `DeviceManagementInfoProcessingStatusResultResponse` read them, and Gadgetbridge's BoseSupport (AGPL-3.0, facts only) agrees; connect (4.1, START: a zero byte and the address), disconnect (4.2, START: the address), forget (4.3, START: the address, asked to confirm) and pairing mode (4.8, START 1 or 0). The phone's own entry is never offered, since cutting it would cut PairFree's channel, and a finished connect, disconnect or forget reads the list again. A user reports it working on an NC 700 (issue #71, 2026-11-28). The addresses never reach the device report. Left out on purpose: clearing the whole list (4.7, which resets every pairing), the app address, peer-to-peer and routing, which are Bose's own app's and cloud's. The rest is in `data/unused_ids.json`, each id used or blocked: Bose's app has no packet for the LED brightness or the barge-in, hearing assistance is a fitted hearing-aid block, grouping, cloud, Wi-Fi and analytics are private or never sent.
 

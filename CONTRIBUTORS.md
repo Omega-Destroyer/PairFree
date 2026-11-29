@@ -18,6 +18,8 @@ Want to be on this list? One report from your model helps: see [Help add your mo
 | [@tkslim82](https://github.com/tkslim82) | JBL Live Buds 3 | Device reports over several versions ([#4](https://github.com/Omega-Destroyer/PairFree/issues/4)), the first JBL Airoha model tried with PairFree, and tests of its noise control and touch controls |
 | [@tkslim82](https://github.com/tkslim82) | Google Pixel Buds Pro | The first Pixel Buds tried with PairFree: a report in which every setting PairFree reads answered ([#4](https://github.com/Omega-Destroyer/PairFree/issues/4)) |
 | [@zokibada](https://github.com/zokibada) | Soundcore Sleep A20 (A6611) | A recording of the official app, which is what the model's layout is built from ([#8](https://github.com/Omega-Destroyer/PairFree/issues/8)) |
+| [@isbool](https://github.com/isbool) | Bose QC Ultra Headphones (2nd Gen) | Reads of the headset on firmware 10.12.14 behind the touch controls fix ([pull request #83](https://github.com/Omega-Destroyer/PairFree/pull/83): the switch shows the state the Bose app shows) and PairFree's USB-C control on Windows, with its noise cancelling strength, Wind Block and ANC switches ([pull request #82](https://github.com/Omega-Destroyer/PairFree/pull/82)) |
+| [@gsdgethjfjj](https://github.com/gsdgethjfjj) | AirPods Max 2 | A device report ([#81](https://github.com/Omega-Destroyer/PairFree/issues/81)): its model number, A3454, and the settings it answers |
 | [@djocqer](https://github.com/djocqer) | Soundcore Q20i (A3004) | A recording of the official app ([#11](https://github.com/Omega-Destroyer/PairFree/issues/11)) |
 | [@MaxTheDreaded](https://github.com/MaxTheDreaded) | Soundcore Q21i NC (A300B) | A device report ([#22](https://github.com/Omega-Destroyer/PairFree/issues/22)); its state reply fits the Q20i's layout for the first 39 bytes |
 | [@Guigui-Guru](https://github.com/Guigui-Guru) | QCY T13 Pro | A connection report ([#28](https://github.com/Omega-Destroyer/PairFree/issues/28)) that showed the newer T13 Pro (vendor id 32887) missing from the model table |
@@ -33,6 +35,9 @@ Want to be on this list? One report from your model helps: see [Help add your mo
 | [@XjFred](https://github.com/XjFred) | Sony WF-1000XM6 | A recording of Sony's app with the XM6 ([#33](https://github.com/Omega-Destroyer/PairFree/issues/33)), which showed its equalizer type, and the confirmation that the equalizer works in 0.11.2 |
 | [@ahsanmg](https://github.com/ahsanmg) | SOUNDPEATS T3 Pro | A device report from firmware v0.0.31 ([#31](https://github.com/Omega-Destroyer/PairFree/issues/31)) |
 | [@thomas2403](https://github.com/thomas2403) | Sennheiser Momentum 5 | A recording ([#47](https://github.com/Omega-Destroyer/PairFree/issues/47)) of its GAIA feature list (firmware 6.21.5), which showed it is a GAIA v3 product, and a device report from 0.14.0 that showed what it answers and what was missing (the equalizer and the transparency slider) |
+| [@DryfterX](https://github.com/DryfterX) | AirPods Pro 2 | A device report ([#85](https://github.com/Omega-Destroyer/PairFree/issues/85)) from GrapheneOS on a Pixel with Android 17 |
+| [@YoannDev90](https://github.com/YoannDev90) | JBL Endurance Peak 4 | A device report ([#86](https://github.com/Omega-Destroyer/PairFree/issues/86)) |
+| [@usr40k](https://github.com/usr40k) | JBL Tour Pro 3 | Device and connection reports ([#1](https://github.com/Omega-Destroyer/PairFree/issues/1)): the firmware number that read as 255.255.255, and a message in the report that held other devices' names, which 0.18.1 cuts |
 | A user who wrote to the project directly | Bose SoundLink Flex (BC59, a speaker) | A device report, 2026-10-30, the first Bose reading PairFree has |
 | A user who wrote to the project directly | Soundcore AeroClip (A3388) | A device report, 2026-10-29 |
 
@@ -45,10 +50,17 @@ The project's own readings come from its owner's SOUNDPEATS H3 and Air5 Pro+ and
 | [@Onlineraider](https://github.com/Onlineraider) | The Soundcore Liberty 4 Pro (A3954) settings: its sound modes, spatial audio, easy chat, case features and language, auto power off and volume limit rows ([pull request #42](https://github.com/Omega-Destroyer/PairFree/pull/42), merged with the author's commits and corrected against the Soundcore app); the noise slider's direction on a real pair, with a screen recording ([#50](https://github.com/Omega-Destroyer/PairFree/issues/50)) |
 | [@azmifaisal01](https://github.com/azmifaisal01) | Said the Soundcore Life Dot 3i works ([#7](https://github.com/Omega-Destroyer/PairFree/issues/7)); counted as tried once a device report arrives |
 | [@thomas2403](https://github.com/thomas2403) | The Sony WF-1000XM5 crash on connecting ([#2](https://github.com/Omega-Destroyer/PairFree/issues/2)), fixed in 0.4.0 and confirmed |
+| [@341-Bishop](https://github.com/341-Bishop) | The Soundcore Liberty Buds 2: tested it and reported the missing settings, the unnamed touch action and the LDAC switch that did nothing ([#76](https://github.com/Omega-Destroyer/PairFree/issues/76)) |
+| [@nadeem327](https://github.com/nadeem327) | Found why the Galaxy Buds Pro's channel kept closing: Samsung's own manager app holding it ([#73](https://github.com/Omega-Destroyer/PairFree/issues/73)) |
 | [@upt8543-eng](https://github.com/upt8543-eng) | The request for a 2x1 widget ([#12](https://github.com/Omega-Destroyer/PairFree/issues/12)), which became the home screen widget in 0.8.0 |
 | [@sreich](https://github.com/sreich) | The Galaxy Buds 3 controls typo ([#52](https://github.com/Omega-Destroyer/PairFree/issues/52)), fixed by their own pull request ([#53](https://github.com/Omega-Destroyer/PairFree/pull/53)), and the Soundcore Sleep A30 requests ([#23](https://github.com/Omega-Destroyer/PairFree/issues/23), [#24](https://github.com/Omega-Destroyer/PairFree/issues/24)) that led to its local sound upload and noise cancelling work |
 | [@THED4NIEL](https://github.com/THED4NIEL) | Nothing Ear | A device report ([#41](https://github.com/Omega-Destroyer/PairFree/issues/41)), and the retest that showed the earbuds listed after re-pairing ([#30](https://github.com/Omega-Destroyer/PairFree/issues/30)) |
 | [@vagasajid2](https://github.com/vagasajid2) | Soundcore P30i (A3959) and R50i NC | A recording of the official app ([#45](https://github.com/Omega-Destroyer/PairFree/issues/45)): the noise control, equalizer, touch, auto power off and fit test writes, and the requests that led to them ([#38](https://github.com/Omega-Destroyer/PairFree/issues/38), [#43](https://github.com/Omega-Destroyer/PairFree/issues/43)) |
+| [@YouCanTouCan](https://github.com/YouCanTouCan) | Nothing Ear (open) | A device report with a recording of Nothing X, which shows the advanced equalizer's layout ([#91](https://github.com/Omega-Destroyer/PairFree/issues/91)) |
+| [@pejotigrek](https://github.com/pejotigrek) | Jabra Elite 7 Active | A device report ([#92](https://github.com/Omega-Destroyer/PairFree/issues/92)) |
+| [@merlinschumacher](https://github.com/merlinschumacher) | Bose NC 700 | The request for the paired device list and the confirmation that it works ([#71](https://github.com/Omega-Destroyer/PairFree/issues/71)) |
+| [@Kamika242](https://github.com/Kamika242) | OPPO Enco Buds2 Pro | The connection report that showed which service these earbuds list, and the test of the fix ([#78](https://github.com/Omega-Destroyer/PairFree/issues/78)) |
+| A contributor who wishes to remain anonymous | Baseus Bowie MH1 | Captures of the Baseus app with the headphones and a utility that controls them, which settled the Bowie MH1's serial route, replies and equalizer |
 
 ## Translations
 
@@ -57,6 +69,7 @@ A language is one file ([docs/TRANSLATING.md](docs/TRANSLATING.md)). Translators
 | Who | Language |
 |-----|----------|
 | [@iJahangard](https://github.com/iJahangard) | Persian (`fa`) ([#44](https://github.com/Omega-Destroyer/PairFree/issues/44)); the 61 entries added after their file (the Sleep A30 sound upload and the newer Soundcore rows) were translated by AI and need a native speaker's check. Also the first right-to-left review with screenshots (the earbuds, sliders, arrows, signs and percentages fixed in 0.13.0) |
+| [@YoannDev90](https://github.com/YoannDev90) | French (`fr`) ([#90](https://github.com/Omega-Destroyer/PairFree/pull/90)); the entries left in English and the ones added since (about 830) were translated by AI and need a French speaker's check |
 | [@louim-lbs](https://github.com/louim-lbs) | Jabra Elite Active 75t | The first Jabra device report: PairFree read the settings its firmware lists ([#20](https://github.com/Omega-Destroyer/PairFree/issues/20)) |
 
 ## And the projects PairFree learns from

@@ -70,6 +70,8 @@ public class NothingSession(private val hint: NothingModel? = null) : FitTest {
     private var powerOff: Pair<Int, Int>? = null     // the power off mode (0 shut down, 1 standby) and its minutes
     private var callTransparency: Boolean? = null
     private var advancedEq: Boolean? = null
+    private var advancedCurve: NothingAdvancedEq? = null
+    private var advancedBand = 0    // the band whose frequency and Q the rows show; the phone's, not the earbuds'
     private var earDetection: Boolean? = null
     private var lowLag: Boolean? = null
     private var keys: Map<Triple<Int, Int, Int>, Int> = emptyMap()
@@ -107,6 +109,7 @@ public class NothingSession(private val hint: NothingModel? = null) : FitTest {
         add(frame(NothingCommand.GET_AUTO_POWER_OFF_TIME))
         add(frame(NothingCommand.GET_CALL_TRANSPARENCY))
         add(frame(NothingCommand.GET_ADVANCE_CUSTOM_EQ_MODE))
+        if (config?.advancedEq != false) add(frame(NothingCommand.GET_ADVANCE_CUSTOM_EQ_VALUE, CURRENT_PROFILE, 0))
         add(frame(NothingCommand.GET_KEY_CONFIGURATION))
     }
 
@@ -206,6 +209,7 @@ public class NothingSession(private val hint: NothingModel? = null) : FitTest {
             NothingCommand.GET_AUTO_POWER_OFF_TIME -> if (p.size >= 3 && p.u8(0) in 0..1) powerOff = p.u8(0) to (p.u8(1) or (p.u8(2) shl 8))
             NothingCommand.GET_CALL_TRANSPARENCY -> callTransparency = p.u8(0) == 1
             NothingCommand.GET_ADVANCE_CUSTOM_EQ_MODE -> advancedEq = p.u8(0) == 1
+            NothingCommand.GET_ADVANCE_CUSTOM_EQ_VALUE -> NothingAdvancedEq.parse(p)?.let { advancedCurve = it }
             NothingCommand.GET_KEY_CONFIGURATION -> {
                 keys = keyTable(p)
                 keysRead = true
@@ -391,9 +395,29 @@ public class NothingSession(private val hint: NothingModel? = null) : FitTest {
                         },
                     ),
                 ),
+                advancedCurve?.takeIf { advancedEq == true && c?.advancedEq != false }
+                    ?.let { SettingGroup("nt_advanced_eq", SettingTab.SOUND, advancedRows(it)) },
                 group("find", SettingTab.DEVICE, listOfNotNull(Setting.Action("find", PART_WHOLE in ringing).takeIf { productId != null && form != Form.EARBUDS })),
             ) + touchGroups(c)
         }
+
+    /** Each band's gain, in half dB as Nothing X's bars move, then the frequency and Q of the band chosen. */
+    private fun advancedRows(curve: NothingAdvancedEq): List<Setting> = buildList {
+        curve.bands.forEachIndexed { i, band -> add(Setting.Level("nt_eq_gain_${i + 1}", (band.gainDb * 2).roundToInt(), -GAIN_STEPS, GAIN_STEPS)) }
+        val band = curve.bands[advancedBand]
+        val range = NothingAdvancedEq.RANGES[advancedBand]
+        add(Setting.Choice("nt_eq_band", "band${advancedBand + 1}", curve.bands.indices.map { "band${it + 1}" }))
+        add(Setting.Level("nt_eq_hz", band.hz.roundToInt(), range.first, range.last))
+        add(Setting.Level("nt_eq_q", (band.q * 10).roundToInt(), 1, 100))
+        add(Setting.Action("nt_eq_reset"))
+    }
+
+    /** `F050` with the whole curve, as Nothing X writes it, then the read of what the earbuds now hold. */
+    private fun writeCurve(curve: NothingAdvancedEq): NothingFrame {
+        advancedCurve = curve
+        readBacks += frame(NothingCommand.GET_ADVANCE_CUSTOM_EQ_VALUE, CURRENT_PROFILE, 0)
+        return frame(NothingCommand.SET_ADVANCE_CUSTOM_EQ_VALUE, *curve.payload().map { it.toInt() and 0xFF }.toIntArray())
+    }
 
     private fun noiseRows(c: NothingConfig?): List<Setting> = buildList {
         val mode = noiseMode ?: return@buildList
@@ -511,7 +535,9 @@ public class NothingSession(private val hint: NothingModel? = null) : FitTest {
                     "advanced_eq" -> {
                         advancedEq = on
                         readBacks += frame(NothingCommand.GET_ADVANCE_CUSTOM_EQ_MODE)
-                        frame(NothingCommand.SET_ADVANCE_CUSTOM_EQ_MODE, if (on) 1 else 0)
+                        if (on) readBacks += frame(NothingCommand.GET_ADVANCE_CUSTOM_EQ_VALUE, CURRENT_PROFILE, 0)
+                        // The switch and a 0, as Nothing X wrote it in a user's recording.
+                        frame(NothingCommand.SET_ADVANCE_CUSTOM_EQ_MODE, if (on) 1 else 0, 0)
                     }
                     "personalised_anc" -> {
                         personalised = on
@@ -531,14 +557,32 @@ public class NothingSession(private val hint: NothingModel? = null) : FitTest {
                 }
             }
             is SettingChange.Level -> {
-                if (setting !is Setting.Level || change.key != "bass_level") return null
-                val level = change.value.coerceIn(BASS_MIN, BASS_MAX)
-                bass = true to level
-                readBacks += frame(NothingCommand.GET_BASS_BOOST)
-                frame(NothingCommand.SET_BASS_BOOST, 1, level)
+                if (setting !is Setting.Level) return null
+                val value = change.value.coerceIn(setting.min, setting.max)
+                val curve = advancedCurve
+                when {
+                    change.key == "bass_level" -> {
+                        bass = true to value
+                        readBacks += frame(NothingCommand.GET_BASS_BOOST)
+                        frame(NothingCommand.SET_BASS_BOOST, 1, value)
+                    }
+                    curve == null -> return null
+                    change.key.startsWith("nt_eq_gain_") -> {
+                        val band = change.key.removePrefix("nt_eq_gain_").toInt() - 1
+                        writeCurve(curve.with(band, gainDb = value / 2f))
+                    }
+                    change.key == "nt_eq_hz" -> writeCurve(curve.with(advancedBand, hz = value.toFloat()))
+                    change.key == "nt_eq_q" -> writeCurve(curve.with(advancedBand, q = value / 10f))
+                    else -> return null
+                }
             }
             is SettingChange.Choice -> {
                 if (setting !is Setting.Choice || change.option !in setting.options) return null
+                // Which band the frequency and Q rows show: nothing to send.
+                if (change.key == "nt_eq_band") {
+                    advancedBand = setting.options.indexOf(change.option)
+                    return emptyList()
+                }
                 when {
                     change.key == "noise_strength" -> {
                         val mode = LEVELS[change.option] ?: return null
@@ -578,6 +622,12 @@ public class NothingSession(private val hint: NothingModel? = null) : FitTest {
                 }
             }
             is SettingChange.Press -> {
+                if (change.key == "nt_eq_reset") {
+                    val curve = advancedCurve ?: return null
+                    val out = writeCurve(NothingAdvancedEq.flat(curve.profile))
+                    refresh()
+                    return listOf(out)
+                }
                 if (change.key != "find") return null
                 // The whole product rings without a side byte.
                 val on = PART_WHOLE !in ringing
@@ -726,16 +776,21 @@ public class NothingSession(private val hint: NothingModel? = null) : FitTest {
         /** The shared noise mode's number for [name] (data/soundpeats/commands.json). */
         private fun ancNumber(name: String): Int = Command.ANC_MODE.labels.entries.first { it.value == name }.key
 
-        /** Each write, and the read that shows its value again after the earbuds refused it. */
+        /** `C04D`'s argument for the curve in use, and the gain rows' reach in half dB. */
+        private const val CURRENT_PROFILE = 0xFF
+        private const val GAIN_STEPS = 12
+
         /** NtEarPowerTime's PowerTimeType: half an hour to four hours. */
         private val POWER_OFF_MINUTES = listOf(30, 60, 120, 180, 240)
 
         private val DIRAC_MODES = linkedMapOf(0 to "dirac_opteo", 1 to "dirac_rock", 2 to "dirac_electronic", 3 to "dirac_pop", 4 to "dirac_vocals", 5 to "dirac_classical")
 
+        /** Each write, and the read that shows its value again after the earbuds refused it. */
         private val WRITES: Map<Int, Pair<Int, IntArray>> = mapOf(
             NothingCommand.SET_AUTO_POWER_OFF_TIME to (NothingCommand.GET_AUTO_POWER_OFF_TIME to intArrayOf()),
             NothingCommand.SET_CALL_TRANSPARENCY to (NothingCommand.GET_CALL_TRANSPARENCY to intArrayOf()),
             NothingCommand.SET_ADVANCE_CUSTOM_EQ_MODE to (NothingCommand.GET_ADVANCE_CUSTOM_EQ_MODE to intArrayOf()),
+            NothingCommand.SET_ADVANCE_CUSTOM_EQ_VALUE to (NothingCommand.GET_ADVANCE_CUSTOM_EQ_VALUE to intArrayOf(CURRENT_PROFILE, 0)),
             NothingCommand.SET_DIRAC_OPTEO_EQ to (NothingCommand.GET_DIRAC_OPTEO_EQ to intArrayOf()),
             NothingCommand.SET_CURRENT_NOISE_REDUCTION to (NothingCommand.GET_CURRENT_NOISE_REDUCTION to intArrayOf(NOISE_GROUPS)),
             NothingCommand.SET_EQ_MODE to (NothingCommand.GET_EQ_MODE to intArrayOf()),

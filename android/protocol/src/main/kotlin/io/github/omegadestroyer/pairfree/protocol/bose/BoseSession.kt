@@ -339,6 +339,7 @@ public class BoseSession : FitTest {
     }
 
     private val hasFitTest: Boolean get() = model?.name in FIT_MODELS
+    private val isUltra2Headphones: Boolean get() = productId == 0x4082
 
     override fun startFitTest(): List<ByteArray>? {
         if (!hasFitTest) return null
@@ -364,11 +365,19 @@ public class BoseSession : FitTest {
                     listOfNotNull(
                         volume?.let { (max, now) -> Setting.Level("bose_volume", now, 0, max) },
                         latency?.takeIf { it.third > it.second }?.let { (now, low, high) -> Setting.Level("bose_latency", now.coerceIn(low, high), low, high) },
-                        spatial?.let { v -> SPATIAL.firstOrNull { it.first == v }?.let { Setting.Choice(SPATIAL_KEY, it.second, SPATIAL.map { s -> s.second }) } },
+                        (ultra2Config()?.u8(2) ?: spatial)?.let { v ->
+                            SPATIAL.firstOrNull { it.first == v }?.let { Setting.Choice(SPATIAL_KEY, it.second, SPATIAL.map { s -> s.second }) }
+                        },
                     ),
             ),
             group("find", SettingTab.DEVICE, listOfNotNull(chirping?.let { Setting.Action("find", it) })),
-            group("touch", SettingTab.CONTROLS, listOfNotNull(button?.let(::buttonRow))),
+            group(
+                "touch", SettingTab.CONTROLS,
+                listOfNotNull(
+                    flags[DISABLE_TOUCH_KEY]?.takeIf { isUltra2Headphones }?.let { Setting.Toggle(TOUCH_CONTROLS_KEY, it) },
+                    button?.let(::buttonRow),
+                ),
+            ),
             group(
                 "connection", SettingTab.DEVICE,
                 listOfNotNull(
@@ -383,7 +392,8 @@ public class BoseSession : FitTest {
                     },
                     autoPlayPause?.let { Setting.Toggle("pause_taken_off", it) },
                     autoAnswer?.let { Setting.Toggle("auto_answer", it) },
-                ) + FLAGS.keys.mapNotNull { key -> flags[key]?.let { Setting.Toggle(key, it) } } + onHeadRows() + listOfNotNull(
+                ) + FLAGS.keys.filterNot { it == DISABLE_TOUCH_KEY && isUltra2Headphones }
+                    .mapNotNull { key -> flags[key]?.let { Setting.Toggle(key, it) } } + onHeadRows() + listOfNotNull(
                     leAudio?.let { Setting.Toggle("bose_le_audio", it) },
                     modesPersist?.let { Setting.Toggle("bose_modes_persist", it) },
                     volumeControl?.takeIf { it.second != 0 }?.let { (value, bits) ->
@@ -418,9 +428,17 @@ public class BoseSession : FitTest {
             defaultMode?.let { d -> add(Setting.Choice("bose_default_mode", listed.firstOrNull { it.index == d }?.let(::optionOf), listed.map(::optionOf))) }
         }
         anr?.let { v -> add(Setting.Choice("anr", ANR.firstOrNull { it.first == v }?.second, ANR.map { it.second })) }
+        ultra2Config()?.let { config ->
+            if (config.u8(4) in 0..1) add(Setting.Toggle(ANC_KEY, config.u8(4) == 1))
+            if (config.u8(3) in 0..1) add(Setting.Toggle(WIND_BLOCK_KEY, config.u8(3) == 1))
+        }
         cnc?.let { c ->
             val max = c.u8(0) - 1
-            if (max > 0) add(Setting.Level("noise_level", c.u8(1).coerceIn(0, max), 0, max))
+            val step = ultra2Config()?.u8(0) ?: c.u8(1)
+            if (max > 0) {
+                val key = if (productId == QC_ULTRA_2_HEADPHONES) ANC_LEVEL_KEY else "noise_level"
+                add(Setting.Level(key, convertNoiseLevel(step.coerceIn(0, max), max), 0, max))
+            }
         }
     }
 
@@ -467,6 +485,8 @@ public class BoseSession : FitTest {
                     }
                     "pause_taken_off" -> BosePacket.setGet(BoseFunction.SETTINGS_AUTO_PLAY_PAUSE, b).also { autoPlayPause = on }
                     "auto_answer" -> BosePacket.setGet(BoseFunction.SETTINGS_AUTO_ANSWER, b).also { autoAnswer = on }
+                    ANC_KEY -> changeAudioConfig(4, b) ?: return null
+                    WIND_BLOCK_KEY -> changeAudioConfig(3, b) ?: return null
                     ALERT_RINGTONE, ALERT_HAPTICS -> {
                         // Bose's SettingsAlertsSetGetPacket: bit 0 the ringtone, bit 1 the haptics, in one byte.
                         val held = alerts ?: return null
@@ -475,7 +495,10 @@ public class BoseSession : FitTest {
                         alerts = next
                         BosePacket.setGet(BoseFunction.SETTINGS_ALERTS, next and 3)
                     }
-                    in FLAGS.keys -> BosePacket.setGet(FLAGS.getValue(change.key), b).also { flags[change.key] = on }
+                    in FLAGS.keys, TOUCH_CONTROLS_KEY -> {
+                        val flagKey = if (change.key == TOUCH_CONTROLS_KEY) DISABLE_TOUCH_KEY else change.key
+                        BosePacket.setGet(FLAGS.getValue(flagKey), b).also { flags[flagKey] = on }
+                    }
                     "bose_le_audio" -> BosePacket.setGet(BoseFunction.SETTINGS_LE_AUDIO_CONTROL, b).also { leAudio = on }
                     "bose_modes_persist" -> BosePacket.setGet(BoseFunction.AUDIO_MODES_PERSISTENCE, b).also { modesPersist = on }
                     ON_HEAD_KEY, ON_HEAD_PLAY_KEY, ON_HEAD_ANSWER_KEY, ON_HEAD_TRANSPARENCY_KEY -> {
@@ -504,7 +527,7 @@ public class BoseSession : FitTest {
                 if (setting !is Setting.Level) return null
                 val v = change.value.coerceIn(setting.min, setting.max)
                 when (change.key) {
-                    "noise_level" -> noiseLevel(v) ?: return null
+                    "noise_level", ANC_LEVEL_KEY -> noiseLevel(convertNoiseLevel(v, setting.max)) ?: return null
                     "bose_latency" -> {
                         latency = latency?.copy(first = v) ?: return null
                         BosePacket.setGet(BoseFunction.AUDIO_MANAGEMENT_LATENCY, v shr 8, v and 0xFF)
@@ -558,8 +581,8 @@ public class BoseSession : FitTest {
                     }
                     SPATIAL_KEY -> {
                         val v = SPATIAL.firstOrNull { it.second == change.option }?.first ?: return null
-                        spatial = v
-                        BosePacket.setGet(BoseFunction.AUDIO_MANAGEMENT_SPATIAL_AUDIO_MODE, v)
+                        if (ultra2Config() != null) changeAudioConfig(2, v) ?: return null
+                        else BosePacket.setGet(BoseFunction.AUDIO_MANAGEMENT_SPATIAL_AUDIO_MODE, v).also { spatial = v }
                     }
                     KEY_PEER_CONNECT, KEY_PEER_DISCONNECT, KEY_PEER_DELETE -> peerChange(change.key, change.option) ?: return null
                     "sidetone_level" -> {
@@ -607,12 +630,21 @@ public class BoseSession : FitTest {
     private fun noiseLevel(v: Int): BosePacket? {
         val c = cnc ?: return null
         cnc = c.copyOf().also { it[1] = v.toByte() }
-        val config = settingsConfig
-        if (config != null) {
-            settingsConfig = config.copyOf().also { it[0] = v.toByte() }
-            return BosePacket(BoseFunction.AUDIO_MODES_SETTINGS_CONFIG, BoseOperator.SETGET, settingsConfig!!.copyOf())
-        }
-        return BosePacket.setGet(BoseFunction.SETTINGS_CNC, v, c.u8(2) and CNC_ENABLED)
+        return changeAudioConfig(0, v) ?: BosePacket.setGet(BoseFunction.SETTINGS_CNC, v, c.u8(2) and CNC_ENABLED)
+    }
+
+    private fun ultra2Config(): ByteArray? = settingsConfig.takeIf { productId == QC_ULTRA_2_HEADPHONES }
+
+    /** Convert between the QC Ultra 2's ambient step and the displayed cancellation strength. */
+    private fun convertNoiseLevel(level: Int, max: Int): Int =
+        if (productId == QC_ULTRA_2_HEADPHONES) max - level else level
+
+    /** Change one field of the five-byte live configuration while preserving the others. */
+    private fun changeAudioConfig(offset: Int, value: Int): BosePacket? {
+        val next = settingsConfig?.copyOf() ?: return null
+        next[offset] = value.toByte()
+        settingsConfig = next
+        return BosePacket(BoseFunction.AUDIO_MODES_SETTINGS_CONFIG, BoseOperator.SETGET, next.copyOf())
     }
 
     /** False for what PairFree never sends: firmware update, factory default, ship mode, reset, authentication. Power off passes: it comes only from an action the user confirms. */
@@ -640,9 +672,11 @@ public class BoseSession : FitTest {
         private val FLAGS = linkedMapOf(
             "bose_conversation_mode" to BoseFunction.SETTINGS_CONVERSATION_MODE, "bose_auto_aware" to BoseFunction.SETTINGS_AUTO_AWARE_MODE,
             "bose_head_gesture" to BoseFunction.SETTINGS_HEAD_GESTURE, "bose_flip_to_off" to BoseFunction.SETTINGS_FLIP_TO_OFF,
-            "bose_motion_auto_off" to BoseFunction.SETTINGS_MOTION_INACTIVITY_AUTO_OFF, "bose_disable_touch" to BoseFunction.SETTINGS_DISABLE_CAPTOUCH,
+            "bose_motion_auto_off" to BoseFunction.SETTINGS_MOTION_INACTIVITY_AUTO_OFF, DISABLE_TOUCH_KEY to BoseFunction.SETTINGS_DISABLE_CAPTOUCH,
             "bose_auto_volume" to BoseFunction.SETTINGS_AUTO_VOLUME_LEVEL, "bose_cnc_persistence" to BoseFunction.SETTINGS_CNC_PERSISTENCE,
         )
+        private const val DISABLE_TOUCH_KEY = "bose_disable_touch"
+        private const val TOUCH_CONTROLS_KEY = "bose_touch_controls"
         private const val ON_HEAD_KEY = "bose_on_head"
         private const val ON_HEAD_PLAY_KEY = "bose_on_head_play"
         private const val ON_HEAD_ANSWER_KEY = "bose_on_head_answer"
@@ -687,6 +721,10 @@ public class BoseSession : FitTest {
         private const val MODE_NAME_START = 6
         private const val MODE_NAME_END = 38
         private const val SETTINGS_CONFIG_SIZE = 5
+        private const val QC_ULTRA_2_HEADPHONES = 0x4082
+        private const val ANC_KEY = "bose_anc"
+        private const val ANC_LEVEL_KEY = "bose_anc_level"
+        private const val WIND_BLOCK_KEY = "bose_wind_block"
 
         // Bose's SettingsMultipointResponse: bit 0 on, bit 1 supported, bit 2 can be turned off.
         private const val MULTIPOINT_ENABLED = 1

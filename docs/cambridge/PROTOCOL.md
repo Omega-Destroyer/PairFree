@@ -106,6 +106,12 @@ or repeatedly XOR a stale value. Follow the model screen for bit meaning, not a 
 Codec changes can interrupt the channel; the codec screen waits and reconnects. This preference does not
 force the phone's active audio codec.
 
+**Codec in use** (2026-11-28): byte 31 of the state reply is what Melomania's codec screen (`b3/e`) shows as "Currently Used": 0 SBC, 1 AAC,
+2 aptX, 3 aptX on a TWS+ phone (which also locks the choice); -1 shows "-". PairFree shows it on the Device tab. On the Melomania Connect models
+the same is `GET_CURRENT_CODEC` (codec feature, command 3), whose one byte is the app's `Codec` number (0 SBC, 1 AAC, 2 aptX, 3 aptX Adaptive,
+4 aptX Lossless, 5 aptX HD, 6 aptX LL, 9 LDAC, 10 LHDC, 11 LC3); the app shows it as "Listening on". PairFree asks every Connect model and shows
+it once answered, then asks again with the battery. Neither has been tried on real earbuds.
+
 ## 5. Legacy EQ
 
 There are five gain values, clamped to -6..+6 dB by SetHeadphoneEqBandsImpl. Slider writes are debounced

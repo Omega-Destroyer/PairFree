@@ -125,10 +125,9 @@ comes from the brands' own apps, other open-source projects and the reports of p
 
 Brands PairFree does not support yet, in the order they are planned:
 
-1. Baseus
-2. Fairbuds
-3. Motorola (Moto Buds)
-4. Dell
+1. Fairbuds
+2. Motorola (Moto Buds)
+3. Dell
 
 If you own a pair and want to help test one, [open an issue](https://github.com/Omega-Destroyer/PairFree/issues).
 

@@ -56,6 +56,20 @@ kotlin {
             binaries.all {
                 if (gioLibraryDir.isNotEmpty()) linkerOpts("-L$gioLibraryDir")
                 if (bluezLibraryDir.isNotEmpty()) linkerOpts("-L$bluezLibraryDir")
+                // Two host-linker accommodations, both needed to build and run anything on this system:
+                //
+                // - The Kotlin/Native toolchain resolves -lc against its bundled glibc 2.19 stubs, while the
+                //   system's libbluetooth.so (like other host libraries) may ask for a newer glibc symbol, e.g.
+                //   __isoc23_strtol@GLIBC_2.38 on glibc >= 2.38. ld.lld's --no-allow-shlib-undefined rejects that
+                //   although the libc which loads the library at runtime always provides its own requirements.
+                //   Let a shared library's dependencies be resolved by the runtime loader; the program's own
+                //   glibc baseline stays the toolchain's.
+                // - platform.posix asks every native binary for -lcrypt and -lresolv, which nothing here calls.
+                //   Without --as-needed they land in DT_NEEDED, and this host (glibc 2.44) ships libcrypt.so.2
+                //   only, so the binary would not start. Dropping the unused libraries is also what a released
+                //   Linux binary should do; a library that is genuinely used stays, and one dropped by mistake
+                //   fails the link loudly rather than at run time.
+                linkerOpts("-Wl,--allow-shlib-undefined", "-Wl,--as-needed")
             }
             compilations.getByName("main").cinterops {
                 create("gio") {

@@ -1,6 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol.qcy
 
 import io.github.omegadestroyer.pairfree.protocol.sortedByKey
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
@@ -206,7 +207,7 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
     override val eq: QcyEq?
         get() {
             val spec = model?.eq ?: return null
-            parametric?.let { p -> return QcyEq(p.bands.map { it.hz }, p.bands.map { b -> roundDb(b.gainHundredths) }, custom = true, maxDb = spec.maxDb) }
+            parametric?.let { p -> return QcyEq(p.bands.map { it.hz }, p.bands.map { b -> roundDb(b.gainHundredths) }, custom = true, maxDb = spec.maxDb, qs = p.bands.map { it.qHundredths / 100.0 }) }
             val (type, gains) = graphic ?: return null
             return QcyEq(spec.freqs, gains, custom = type == EQ_CUSTOM, maxDb = spec.maxDb)
         }
@@ -242,13 +243,20 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
      * that keeps the highest band from clipping; else the characteristic with QCY's custom type (0xFF) and a gain
      * per band.
      */
-    override fun eqCustom(gains: List<Int>): List<ByteArray>? {
+    override fun eqCustom(gains: List<Int>): List<ByteArray>? = custom(gains, null)
+
+    override fun eqCustom(gains: List<Int>, tune: List<EqBandTune>): List<ByteArray>? = if (parametric?.bands?.size == tune.size) custom(gains, tune) else null
+
+    private fun custom(gains: List<Int>, tune: List<EqBandTune>?): List<ByteArray>? {
         val spec = model?.eq ?: return null
         val clamped = gains.map { it.coerceIn(-spec.maxDb, spec.maxDb) }
         parametric?.let { p ->
             if (clamped.size != p.bands.size) return null
             val next = p.copy(index = EQ_CUSTOM, masterHundredths = -(clamped.maxOrNull() ?: 0).coerceAtLeast(0) * 100,
-                bands = p.bands.mapIndexed { i, b -> b.copy(gainHundredths = clamped[i] * 100) })
+                bands = p.bands.mapIndexed { i, b ->
+                    val t = tune?.get(i)
+                    b.copy(hz = t?.hz ?: b.hz, gainHundredths = clamped[i] * 100, qHundredths = t?.let { hundredths(it.q) } ?: b.qHundredths)
+                })
             parametric = next
             readBacks += request(p.item)
             return listOf(GattEnvelope.write(QcyWire.COMMAND_SHORT, QcyPacket.build(QcyEntry(p.item, next.bytes()))))
@@ -647,7 +655,14 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
 }
 
 /** QCY earbuds' EQ as they reported it: the bands' frequencies (Hz) and gains (whole dB), each from minus to plus [maxDb]. */
-public data class QcyEq(val freqs: List<Int>, val gains: List<Int>, val custom: Boolean, val maxDb: Int)
+public data class QcyEq(
+    val freqs: List<Int>,
+    val gains: List<Int>,
+    val custom: Boolean,
+    val maxDb: Int,
+    /** Each band's Q where the earbuds answered for their parametric equalizer. */
+    val qs: List<Double>? = null,
+)
 
 /**
  * The parametric EQ (items 20 and 22, as Quicky's notes and OpenQCY lay them out): the EQ index, the master gain,

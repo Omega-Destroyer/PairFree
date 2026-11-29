@@ -172,6 +172,15 @@
     <string name="khz">%1$s kHz</string>
     <string name="db">%1$s dB</string>
     <string name="preamp">Preamp</string>
+    <string name="eq_frequency">Frequency</string>
+    <string name="eq_hz_unit">Hz</string>
+    <string name="eq_frequency_range">%1$d to %2$d Hz, between the bands next to it.</string>
+    <string name="eq_q">Q</string>
+    <string name="eq_q_about">Q sets how wide a band is. A low Q changes a wide stretch of pitches gently. A high Q changes a narrow stretch around the band\'s frequency, for picking out one thing such as a harsh tone. The shaded part of the graph shows roughly where the band acts. Where a model\'s standard sound is built on these bands, moving a band or changing its Q moves that part of the standard sound with it. Check by ear that a change does what you expect.</string>
+    <string name="eq_band_covers">Acts mostly from %1$s to %2$s.</string>
+    <string name="eq_reset_bands">Reset frequencies and Q</string>
+    <string name="eq_default_value">Default: %1$s</string>
+    <string name="eq_use_default">Use default</string>
     <string name="eq_save">Save profile</string>
     <string name="eq_name_hint">Name</string>
     <string name="save">Save</string>

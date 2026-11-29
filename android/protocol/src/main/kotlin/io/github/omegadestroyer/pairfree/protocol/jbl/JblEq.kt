@@ -1,5 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol.jbl
 
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
+
 import io.github.omegadestroyer.pairfree.protocol.airoha.AirohaPeq
 import io.github.omegadestroyer.pairfree.protocol.airoha.AirohaPeqBand
 
@@ -258,8 +260,11 @@ public object JblEq {
     }
 
     /** A curve of the user's own: JBL's ten peak bands at Q 1 with [gains] in dB (band type 2 on Airoha's chips). */
-    public fun custom(gains: List<Float>, airoha: Boolean = false): List<JblEqBand> =
-        BANDS_HZ.mapIndexed { i, hz -> JblEqBand(if (airoha) AIROHA_PEAK else PEAK, hz.toFloat(), gains.getOrElse(i) { 0f }, 1f) }
+    public fun custom(gains: List<Float>, airoha: Boolean = false, tune: List<EqBandTune>? = null): List<JblEqBand> =
+        BANDS_HZ.mapIndexed { i, hz ->
+            val band = tune?.getOrNull(i)
+            JblEqBand(if (airoha) AIROHA_PEAK else PEAK, (band?.hz ?: hz).toFloat(), gains.getOrElse(i) { 0f }, band?.q?.toFloat() ?: 1f)
+        }
 
     /** Four bytes, low first. */
     private fun float(v: Float): List<Byte> {

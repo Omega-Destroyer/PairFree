@@ -1619,7 +1619,8 @@ abstract class GenerateQcyTables : DefaultTask() {
                 })
                 // The personalised listening test as "bands|db|volume|base" (QcyPersonal.parse), empty where the panel has none.
                 val personal = str((e["personal"] as Map<String, Any?>?)?.let { p -> "${p["bands"]}|${p["db"]}|${p["volume"]}|${p["base"]}" } ?: "")
-                "QcyEqSpec(${int(e["bands"])}, ${int(e["max_db"])}, ${(e["freqs"] as List<*>).joinToString(", ", "listOf(", ")") { int(it).toString() }}, ${strings(e["presets"])}, $curves, $params, $personal)"
+                val q = str((e["q"] as List<*>?).orEmpty().joinToString(",") { (it as Number).toDouble().toString() })
+                "QcyEqSpec(${int(e["bands"])}, ${int(e["max_db"])}, ${(e["freqs"] as List<*>).joinToString(", ", "listOf(", ")") { int(it).toString() }}, ${strings(e["presets"])}, $curves, $params, $personal, $q)"
             } ?: "null"
             out.appendLine("        touch = $touch, balance = ${d["balance"] == true}, settings = $settings, sleepTimer = ${d["sleep_timer"] == true}, fitTest = ${d["fit_test"] == true}, jieliNoise = ${d["jieli_noise"] == true},")
             out.appendLine("        eq = $eq,")

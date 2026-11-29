@@ -85,7 +85,7 @@ class SkullcandyRpcDriver(host: DriverHost, private val device: Paired) : TalkDr
             if (!t.hasEq) return null
             val band = SkullcandyRpcBandEq(t)
             val target = BandEqTarget(band)
-            return EqSource(t to band.eqBandsHz, target.layout, target) { current -> band.eqReport?.let { target.reportedAs(it, current) } }
+            return EqSource(t to band.eqBandsHz.size, target.layout, target) { current -> band.eqReport?.let { target.reportedAs(it, current) } }
         }
         val race = raceTalk?.takeIf { it.hasCustomEq && it.chipKnown } ?: return null
         val band = SkullcandyBandEq(race)

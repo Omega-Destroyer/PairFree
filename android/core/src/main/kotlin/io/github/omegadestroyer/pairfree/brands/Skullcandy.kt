@@ -239,7 +239,7 @@ class SkullcandyBesDriver(host: DriverHost, private val device: Paired) : TalkDr
         val talk = talk?.takeIf { it.hasEq && it.curveKnown } ?: return null
         val band = SkullcandyBesBandEq(talk)
         val target = BandEqTarget(band)
-        return EqSource(talk to band.eqBandsHz, target.layout, target) { current -> band.eqReport?.let { target.reportedAs(it, current) } }
+        return EqSource(talk to band.eqBandsHz.size, target.layout, target) { current -> band.eqReport?.let { target.reportedAs(it, current) } }
     }
 
     override fun report(info: ReportInfo): String? {

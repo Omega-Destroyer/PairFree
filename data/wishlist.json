@@ -90,6 +90,12 @@
       "brand": "all",
       "what": "Show the name the user gave a device in Android's settings, so two of one model can be told apart (reports keep the real name).",
       "reported": "issue #95"
+    },
+    {
+      "id": "eq-tuning-jabra",
+      "brand": "jabra",
+      "what": "Frequency and Q on Jabra: Sound+ has no flat curve of its own to go back to, so it is off. It could be turned on with the bands first read as the defaults, if the owner accepts that those may not be the factory ones.",
+      "reported": "equalizer tuning, 2026-11-29"
     }
   ]
 }

@@ -44,6 +44,12 @@ internal class JblAirohaEq private constructor(
             if (record.custom) null else record.category to (index + 1)
         }.toMap()
 
+    /** Firmware group index by custom category, after an actual subset read. */
+    val customGroups: Map<Int, Int>
+        get() = records.mapIndexedNotNull { index, record ->
+            if (record.custom) record.category to (index + 1) else null
+        }.toMap()
+
     /** One group the PEQ subset lists: its coefficient NV key, custom or not, its slot and the category it stands for. */
     private class Record(val coefKey: Int, val custom: Boolean, val offset: Int, val category: Int)
 

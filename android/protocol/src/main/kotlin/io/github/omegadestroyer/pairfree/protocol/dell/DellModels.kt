@@ -12,6 +12,9 @@ public enum class DellProduct {
     public val form: Form get() = entry.form
     public val hasNoise: Boolean get() = entry.noise
 
+    internal val hasAdaptiveAnc: Boolean get() = this == WL527 || this == WL727
+    internal val hasCustomAnc: Boolean get() = this == EB525 || hasAdaptiveAnc
+
     private val deviceType: String get() = when (form) {
         Form.EARBUDS -> "Earbuds"
         Form.SPEAKER -> "Speakerphone"

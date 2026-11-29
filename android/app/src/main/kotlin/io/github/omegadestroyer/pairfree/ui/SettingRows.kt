@@ -380,6 +380,7 @@ private fun efCycleTitle(key: String): String {
 
 @Composable
 private fun settingTitle(key: String): String = if (key.startsWith("jb_")) stringResource(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: R.string.unknown) else if (key.startsWith("jbl_av_band_")) stringResource(R.string.setting_jbl_av_band, key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
+    "dell_case_firmware" -> stringResource(R.string.setting_dell_case_firmware)
     "dell_busy_light" -> stringResource(R.string.setting_dell_busy_light)
     "dell_answer_call" -> stringResource(R.string.setting_dell_answer_call)
     "dell_mic_noise" -> stringResource(R.string.setting_dell_mic_noise)
@@ -392,6 +393,7 @@ private fun settingTitle(key: String): String = if (key.startsWith("jb_")) strin
     "dell_wear_sensitivity" -> stringResource(R.string.setting_dell_wear_sensitivity)
     "dell_earbud_answer" -> stringResource(R.string.setting_dell_earbud_answer)
     "dell_auto_off" -> stringResource(R.string.setting_dell_auto_off)
+    "dell_adaptive_anc" -> stringResource(R.string.setting_dell_adaptive_anc)
     "dell_transparency_level" -> stringResource(R.string.setting_dell_transparency_level)
     "dell_eq_custom" -> stringResource(R.string.setting_dell_eq_custom)
     "dell_gesture_left_tap" -> stringResource(R.string.setting_dell_touch_left_tap)

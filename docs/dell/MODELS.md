@@ -4,16 +4,16 @@ The supplied 1.2.0 build 89 contains seven headsets, one speakerphone and one pa
 
 | Model | LE product ID | Model-specific evidence and controls | Remaining per-model evidence |
 | --- | --- | --- | --- |
-| WL3024 | A522 | Headset. Baseline RACE telemetry, EQ and call settings when reported. The app names it in the earlier-generation auto-off flow. | Confirm the early auto-off branch and supported call controls on hardware. |
-| WL5024 | A520 | ANC headset. Baseline, noise modes and call settings when reported. The app names it in the earlier-generation auto-off flow. | Confirm the early auto-off branch, ANC persistence and supported wear controls. |
+| WL3024 | A522 | Headset. Baseline RACE telemetry, EQ and call settings when reported. The app names it in the earlier-generation auto-off flow. | Confirm the shared timer frames and reported call controls on hardware. |
+| WL5024 | A520 | ANC headset. Baseline, noise modes and call settings when reported. The app names it in the earlier-generation auto-off flow. | Confirm the shared timer frames, ANC persistence and supported wear controls on hardware. |
 | WL7024 | A526 | ANC headset. Dell documents wear detection and independent media pause/mic mute. Baseline, noise modes and wear bits when reported. | Confirm sensor settings, firmware storage and active EQ presets. |
-| EB525 | AB30 | Earbuds. Agent/partner and case read/indication, ANC, wear and insertion-answer bits, contextual left/right press profiles. | Confirm charging and separate case firmware from a case trace. Verify call/media choices and new `0045/0046` frames. |
-| SL525 | 8222 | Speakerphone. Baseline telemetry and firmware-reported PEQ and call-audio settings. | Trace and confirm the speakerphone-specific AI microphone branch and speakerphone-only hardware options. |
+| EB525 | AB30 | Earbuds. Agent/partner and case telemetry, separate case firmware, five transparency levels, wear and insertion-answer bits, contextual left/right press profiles. | Confirm case charging, clock sync, audible find, and the call/media choices and custom ANC frames on hardware. |
+| SL525 | 8222 | Speakerphone. Baseline telemetry, reported EQ and AI microphone settings. The app's speakerphone read calls the same native microphone API as the headset flow. | Confirm the firmware response for this SKU and any speakerphone-only controls. |
 | WL327 | A536 | ANC headset. Baseline, runtime noise controls and firmware-reported controls. | Confirm exact options the connected firmware advertises and any LE address differences. |
-| WL527 | A533 | Adaptive ANC headset. Baseline and common noise controls when reported. | Adaptive ANC and adaptive EQ paths need setting-specific packets and hardware. |
-| WL727 | A530 | Adaptive ANC headset. Baseline and common noise controls when reported. | Adaptive ANC, adaptive EQ and voice clarity need setting-specific packets and hardware. |
-| WL127 | A53B | Headset with a distinct product profile and UI art. Baseline RACE telemetry and firmware-reported settings. | Verify the distinct native connector type branch and actual firmware control list. |
+| WL527 | A533 | Adaptive ANC headset. Five-level transparency and adaptive ANC through the custom RACE route. | Adaptive EQ mapping and hardware validation. |
+| WL727 | A530 | Adaptive ANC headset. Five-level transparency and adaptive ANC through the custom RACE route. | Adaptive EQ, Voice Clarity, the extra mode value 3 and hardware validation. |
+| WL127 | A53B | Headset with a distinct product profile and UI art. Baseline RACE telemetry and firmware-reported settings. | Confirm advertisement type and the actual firmware control list on a paired unit. |
 
-Baseline means agent battery and firmware and the read-gated controls in the [protocol notes](PROTOCOL.md). EQ preset names come from the firmware group table. Custom EQ is applied live to the device. Dell's sequence to store the curve in a headset slot remains open.
+Baseline means agent battery and firmware and the read-gated controls in the [protocol notes](PROTOCOL.md). Preset names follow the firmware group table, including existing custom slots. PairFree loads stored slots and applies new edits live. The vendor's sequence for storing new edits is recorded in the protocol notes.
 
 APK references include the native `p114y3.Q` enum and `H3.M.e` product switch, the Flutter `lI` enum and nine product implementations mapped at object pool `0x4B40`. These sources establish catalogue inclusion. Public materials establish the product type and advertised ANC support. [Dell Audio](https://www.dell.com/support/kbdoc/en-us/000222464/what-is-dell-audio), [Dell Pro headset guide](https://www.dell.com/en-us/learn/products/lp/audio-headset-buying-guide), [Dell WL7024 wear detection](https://www.dell.com/support/kbdoc/en-ca/000223535/microphone-muted-or-media-playback-paused-on-the-dell-wl7024).

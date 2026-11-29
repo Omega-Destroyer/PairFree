@@ -8,23 +8,17 @@
         "all nine Dell Audio 1.2.0 profiles"
       ],
       "status": "built",
-      "what": "Catalogue, shared RACE driver, paired RFCOMM and GATT routes, battery and firmware, read-gated settings, EB525 press records, firmware EQ presets and live custom EQ.",
+      "what": "Catalogue, shared RACE driver, paired RFCOMM and GATT routes, battery and firmware, read-gated settings, EB525 press records and case battery/version, custom transparency on EB525/WL527/WL727, adaptive ANC on WL527/WL727, firmware presets including existing custom slots, and live custom EQ.",
       "reported": "Dell Audio Android 1.2.0 build 89 audit, 2026-11-29"
     },
     {
       "id": "dell-firmware-feature-variants",
       "brand": "dell",
       "models": [
-        "WL3024",
-        "WL5024",
-        "WL527",
-        "WL727",
-        "EB525",
-        "SL525",
-        "WL127"
+        "all nine Dell Audio 1.2.0 profiles"
       ],
       "status": "open",
-      "what": "Finish the early auto-off, adaptive noise and EQ, voice clarity and speakerphone variants, the EB525 alternative press and case paths, and the full persistent custom EQ transaction. The per-model audit records the distinct evidence paths.",
+      "what": "Finish the persistent custom EQ transaction. Resolve Adaptive Equalizer on WL527/WL727, Voice Clarity and the extra ANC mode on WL727, model support for audible find, and EB525 charging telemetry. The per-model audit records the evidence and source paths.",
       "reported": "Dell Audio Android 1.2.0 build 89 audit, 2026-11-29"
     },
     {

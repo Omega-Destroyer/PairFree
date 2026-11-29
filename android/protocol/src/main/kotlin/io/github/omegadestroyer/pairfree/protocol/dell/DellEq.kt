@@ -15,6 +15,7 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
     private var reader: JblAirohaEq? = null
     private var waiting: RacePacket? = null
     private var chip: RaceChip? = null
+    private var nvdmVersion = 1
     private var presets: Map<Int, Int> = emptyMap()
     private val stagedCurves = LinkedHashMap<RacePacket, List<Double>>()
     private var pendingCurve: Pair<RacePacket, List<Double>>? = null
@@ -46,6 +47,11 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
         if (packet.id == JblRace.MMI_GET && packet.module == 0 && reader == null && packet.status == 0) {
             val selection = packet.data.u8(0)
             val category = presets.entries.firstOrNull { it.value == selection }?.key ?: return false
+            if (category in CUSTOM_SLOTS) {
+                val family = chip ?: return false
+                startRead(family)
+                return false
+            }
             val report = BandEqReport(NAMES[category], null)
             if (eqReport == report) return false
             eqReport = report
@@ -56,11 +62,8 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
             if (!name.matches(CHIP_NAME)) return false
             val family = if (name.startsWith("AB159", ignoreCase = true)) RaceChip.AB158X else RaceChip.of(name)
             chip = family
-            val v3 = if ("V3" in name.uppercase()) 2 else 1
-            val query = JblAirohaEq.readBack(family, isEarbud, v3, strictReadPaths = true)
-            reader = query
-            next = query.start().singleOrNull()
-            waiting = next
+            nvdmVersion = if ("V3" in name.uppercase()) 2 else 1
+            startRead(family)
             return false
         }
         val query = reader ?: return false
@@ -71,12 +74,19 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
         }
         if (!query.done) return false
         val held = query.held ?: return false
-        presets = query.presetGroups.filterKeys { it in NAMES }
+        presets = (query.presetGroups + query.customGroups).filterKeys { it in NAMES }
         val gains = if (held.custom && held.bands.map { it.hz.roundToInt() } == BANDS) {
             held.bands.map { it.gainDb.toDouble() }.takeIf { it.all { gain -> gain.isFinite() && gain in -6.0..6.0 } }
         } else null
         eqReport = BandEqReport(NAMES[held.category], gains?.map(Double::roundToInt), gains)
         return presets.isNotEmpty()
+    }
+
+    private fun startRead(family: RaceChip) {
+        val query = JblAirohaEq.readBack(family, isEarbud, nvdmVersion, strictReadPaths = true)
+        reader = query
+        next = query.start().singleOrNull()
+        waiting = next
     }
 
     fun takeNext(): RacePacket? = next.also { next = null }
@@ -130,7 +140,9 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
         val CHIP_READ = RacePacket.nvRead(JblRace.NV_CHIP_NAME, 1000)
         val GROUP_READ = RacePacket.mmiGet(0)
         private val CHIP_NAME = Regex("(?i)AB15(?:5[0-9x]|6[02358x]|7[0-9x]|8[0-9x]|9[0-9x])[a-zA-Z0-9_]*")
-        private val NAMES = linkedMapOf(1 to "Default", 2 to "Bass Boost", 3 to "Speech Boost", 4 to "Treble Boost")
+        private val CUSTOM_SLOTS = 101..104
+        private val NAMES = linkedMapOf(1 to "Default", 2 to "Bass Boost", 3 to "Speech Boost", 4 to "Treble Boost") +
+            CUSTOM_SLOTS.associateWith { "Custom ${it - CUSTOM_SLOTS.first + 1}" }
         private val BANDS = listOf(125, 250, 1000, 4000, 8000)
         private val RATES = listOf(1 to 44100.0, 2 to 48000.0)
     }

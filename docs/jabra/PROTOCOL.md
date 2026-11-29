@@ -180,7 +180,7 @@ Next useful validation is a whole-app virtual peer for representative GNP and GA
 ## PairFree's GNP session (2026-11-16)
 
 `JabraSession` (`protocol/jabra`, one `Talk`, no adapter) is written from this document and checked against the native encoder's vectors (`data/jabra/research/test_vectors.json`) and replies built
-from the app's own layouts. No Jabra product has been tried. `tools/import_jabra_app.py` turns the research files into the three tables the build reads (`data/jabra/commands.json`, `settings.json`,
+from the app's own layouts. Users' device reports from an Elite Active 75t (issue #20) and Elite 7 Active (issue #92) are the only trials so far. `tools/import_jabra_app.py` turns the research files into the three tables the build reads (`data/jabra/commands.json`, `settings.json`,
 `devices.json`); `tools/gen_jabra_strings.py` writes the words of the rows.
 
 **Opening.** A read of the product id (`02/11`, low byte first), of the firmware (`02/03`, a length byte and ASCII) and of the battery (`12/02`). The id picks the model's variant, the version the firmware

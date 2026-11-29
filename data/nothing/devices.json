@@ -1145,6 +1145,7 @@
    "crc": true,
    "activate": true,
    "head_tracking": false,
+   "reports": ["data/nothing/reports/B174_1.0.1.28.txt"],
    "configs": [
     {
      "anc": [],

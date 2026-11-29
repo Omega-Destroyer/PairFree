@@ -1661,6 +1661,51 @@
       "status": "open",
       "what": "HeyMelody's high-quality audio codec choice (read 0114, list 0123, set 041A; the earbuds restart). This is the chosen codec, not the one in use; PairFree offers neither.",
       "reported": "found 2026-11-28 while looking for codec reads; listed as \"Not yet\" on the OnePlus page"
+    },
+    {
+      "id": "nothing-advanced-eq-curve",
+      "brand": "nothing",
+      "models": [
+        "models with Nothing X's advanced equalizer"
+      ],
+      "status": "open",
+      "what": "The advanced equalizer's curve (PairFree has only its switch). Issue #91's recording shows the F050 write and 404D reply: a profile byte (00), the band count (08), a float for the whole gain, then per band a type byte and floats for gain, frequency and Q, little-endian. Only a flat curve is recorded (type 1, gains 0): the other types and the gain's range are not shown yet.",
+      "reported": "issue #91, 2026-11-29"
+    },
+    {
+      "id": "desktop-windows-sleep",
+      "brand": "all",
+      "models": [
+        "Windows app"
+      ],
+      "status": "needs-report",
+      "what": "A user says their laptop does not go to sleep while PairFree for Windows is in use (SOUNDPEATS Air5 Pro+).",
+      "reported": "issue #93, 2026-11-29",
+      "needs": "From the user: the output of `powercfg /requests` (as administrator) with PairFree running, whether quitting PairFree from the tray lets it sleep, and whether it is the idle timer or choosing Sleep that fails.",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/desktop/windows/src/mingwX64Main/kotlin/AppWindow.kt",
+          "what": "no power request and no power message handling; a 50 ms window timer; closing to the tray only hides the window, so the Bluetooth channel stays open"
+        },
+        {
+          "path": "x:/Coding/PairFree/PairFree/desktop/windows/src/mingwX64Main/kotlin/WaveOutPlayer.kt",
+          "what": "the only audio output; opened by the fit and hearing tests and closed when they stop"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/desktop/windows/src",
+          "glob": "\\.kt$",
+          "pattern": "SetTimer",
+          "expect": "some"
+        },
+        {
+          "root": "x:/Coding/PairFree/PairFree/desktop/windows/src",
+          "glob": "\\.kt$",
+          "pattern": "SetThreadExecutionState|PowerSetRequest",
+          "expect": "none"
+        }
+      ]
     }
   ]
 }

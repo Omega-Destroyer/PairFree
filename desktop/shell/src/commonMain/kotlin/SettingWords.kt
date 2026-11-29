@@ -16,6 +16,7 @@ class SettingWords(private val strings: DesktopStrings) {
     fun groupTitle(key: String): String = t(
         if (key.startsWith("jb_")) JabraLabels.GROUP[key.removePrefix("jb_")] ?: "setting_group_other" else when (key) {
             "noise" -> "setting_group_noise"
+            "nt_advanced_eq" -> "setting_advanced_eq"
             "codec_in_use" -> "setting_group_codec"
             "ef_cycle" -> "setting_group_ef_cycle"
             "sound" -> "setting_group_sound"
@@ -793,6 +794,17 @@ class SettingWords(private val strings: DesktopStrings) {
         in EF_CYCLE_KEYS -> efCycleTitle(key)
         "call_transparency" -> t("setting_call_transparency")
         "advanced_eq" -> t("setting_advanced_eq")
+        "nt_eq_gain_1" -> t("setting_nt_eq_gain", 1)
+        "nt_eq_gain_2" -> t("setting_nt_eq_gain", 2)
+        "nt_eq_gain_3" -> t("setting_nt_eq_gain", 3)
+        "nt_eq_gain_4" -> t("setting_nt_eq_gain", 4)
+        "nt_eq_gain_5" -> t("setting_nt_eq_gain", 5)
+        "nt_eq_gain_6" -> t("setting_nt_eq_gain", 6)
+        "nt_eq_gain_7" -> t("setting_nt_eq_gain", 7)
+        "nt_eq_gain_8" -> t("setting_nt_eq_gain", 8)
+        "nt_eq_band" -> t("setting_nt_eq_band")
+        "nt_eq_hz" -> t("setting_nt_eq_hz")
+        "nt_eq_q" -> t("setting_nt_eq_q")
         "power_off_time" -> t("setting_power_off_time")
         "dirac_eq" -> t("setting_dirac_eq")
         "le_audio" -> t("setting_le_audio")
@@ -941,6 +953,7 @@ class SettingWords(private val strings: DesktopStrings) {
         "bose_teams_button" -> t("setting_bose_teams_button_note")
         "call_transparency" -> t("setting_call_transparency_note")
         "advanced_eq" -> t("setting_advanced_eq_note")
+        "nt_eq_band" -> t("setting_nt_eq_band_note")
         "power_off_time" -> t("setting_power_off_time_note")
         "dirac_eq" -> t("setting_dirac_eq_note")
         "le_audio" -> t("setting_le_audio_note")
@@ -1091,6 +1104,7 @@ class SettingWords(private val strings: DesktopStrings) {
     /** The screens' words for a brand row's [option]. */
     fun optionLabel(key: String, option: String): String = when {
         key == "codec_in_use" -> if (option == "other") t("option_codec_other") else option
+        key == "nt_eq_band" -> t("setting_nt_eq_band_number", option.removePrefix("band").toInt())
         option == "hw_gesture_off" -> t("setting_hw_gesture_off")
         option == "hw_play_pause" -> t("setting_hw_play_pause")
         option == "hw_next_track" -> t("setting_hw_next_track")
@@ -1769,6 +1783,14 @@ class SettingWords(private val strings: DesktopStrings) {
                 else -> t("setting_balance_middle")
             }
         }
+        "nt_eq_gain_1", "nt_eq_gain_2", "nt_eq_gain_3", "nt_eq_gain_4", "nt_eq_gain_5", "nt_eq_gain_6", "nt_eq_gain_7", "nt_eq_gain_8" -> {
+            // Half dB steps, with the sign.
+            val half = if (value % 2 == 0) "" else ".5"
+            val size = "${kotlin.math.abs(value) / 2}$half"
+            t("db", if (value > 0) signed("+$size") else if (value < 0) signed("-$size") else size)
+        }
+        "nt_eq_hz" -> t("hz", value.toString())
+        "nt_eq_q" -> "${value / 10}.${value % 10}"
         "clear_bass", "eq_bass", "eq_low_mid", "eq_mid", "eq_high_mid", "eq_treble" -> if (value > 0) signed("+$value") else if (value < 0) signed(value.toString()) else value.toString()
         "ambient_custom_tone" -> when (value - max / 2) {
             -2 -> t("setting_tone_softer")
@@ -1792,6 +1814,7 @@ class SettingWords(private val strings: DesktopStrings) {
         "hw_pair_new" -> "setting_hw_pair_new_start"
         "op_eq_new" -> "setting_op_eq_new"
         "find", "find_phone" -> "setting_find_start"
+        "nt_eq_reset" -> "setting_nt_eq_reset"
         "find_hub" -> "setting_find_hub_open"
         "sk_tile" -> "setting_sk_tile_open"
         "nc_optimizer" -> "setting_nc_optimizer_start"

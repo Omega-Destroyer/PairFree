@@ -119,10 +119,6 @@
   },
   {
    "file": "docs/nothing/PROTOCOL.md",
-   "line": "Not built: the super mic and walkie-talkie modes of the Ear (3) (`F05F`/`F061`: phone recording features), and the advanced equalizer's curve (the eight bands are edited by Nothing X's"
-  },
-  {
-   "file": "docs/nothing/PROTOCOL.md",
    "line": "- **Ear tip fit test:** started with `F014` (`SET_LEAK_DETECT`) and the byte 1; the result arrives as `E00D`, one byte per earbud (left, right). The start and the layout are from the open-source web client ear-web and desktop client attune (AGPL-3.0: facts only), which send them on the Ear (2), Ear (a), Ear, Ear (3) and the CMF Buds models; Nothing X's own start sits in its Dart code (`libapp.so`, not yet read, `isSupportEarTipFitTest` gates the screen). Which value means what (0 good, 1 poor, 2 not in the ear) is attune's reading, not Nothing X's: inferred, to be settled by a recording or the Dart code. PairFree offers the test on the models whose feature table says `fit_test` (`NothingTest.fitTestOnTheModelsThatHaveItAndNoOther`)."
   },
   {

@@ -751,6 +751,56 @@
       "status": "open",
       "what": "QCY's own presets for the models whose equalizer is parametric (each preset has its own frequencies, Qs and filter types in the panel); PairFree offers none yet.",
       "reported": "audit 2026-11-24 (docs/qcy/PROTOCOL.md section 7)"
+    },
+    {
+      "id": "baseus-find-earbuds",
+      "brand": "baseus",
+      "models": [
+        "all 140 names"
+      ],
+      "status": "open",
+      "what": "Find earphones (`BA 10`, FindEarPhoneActivity: a side byte, a start or stop byte, a left or right byte) is not built.",
+      "reported": "Assessment of 2026-11-29 against Baseus 2.18.0"
+    },
+    {
+      "id": "baseus-switch-panel",
+      "brand": "baseus",
+      "models": [
+        "all 140 names"
+      ],
+      "status": "open",
+      "what": "EarPodNewActivity's switch map holds features the driver has not been matched against: camera control, head gestures, rapid mode, hearing health, the sound settings page, `BA 50`, `BA 4C`.",
+      "reported": "Assessment of 2026-11-29 against Baseus 2.18.0"
+    },
+    {
+      "id": "baseus-settings-v2",
+      "brand": "baseus",
+      "models": [
+        "all 140 names"
+      ],
+      "status": "open",
+      "what": "EarPhoneSettingV2Activity's `BA 36`, `BA 37`, `BA 44`, `BA 46`/`BA 47` (quick call: a phone number) and `BA 4A`, and EarHeadSetViewModel's `BA 3F` and `BA 49`, are not read.",
+      "reported": "Assessment of 2026-11-29 against Baseus 2.18.0"
+    },
+    {
+      "id": "baseus-commands-unread",
+      "brand": "baseus",
+      "models": [
+        "all 140 names"
+      ],
+      "status": "open",
+      "what": "Command numbers from `BA 5E` to `BA A4` that the driver lacks have not been mapped to their screens.",
+      "reported": "Assessment of 2026-11-29 against Baseus 2.18.0"
+    },
+    {
+      "id": "baseus-report-raw",
+      "brand": "baseus",
+      "models": [
+        "all 140 names"
+      ],
+      "status": "open",
+      "what": "The device report prints only decoded rows, not the earbuds' replies, so an untried model's report cannot be checked or learned from.",
+      "reported": "Assessment of 2026-11-29 against Baseus 2.18.0"
     }
   ]
 }

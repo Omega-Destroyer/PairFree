@@ -12,6 +12,7 @@ import io.github.omegadestroyer.pairfree.linux.gtk.GDK_KEY_Left
 import io.github.omegadestroyer.pairfree.linux.gtk.GDK_KEY_Return
 import io.github.omegadestroyer.pairfree.linux.gtk.GDK_KEY_Right
 import io.github.omegadestroyer.pairfree.linux.gtk.GDK_KEY_Up
+import io.github.omegadestroyer.pairfree.linux.gtk.gdk_keyval_to_unicode
 import io.github.omegadestroyer.pairfree.linux.gtk.G_APPLICATION_FLAGS_NONE
 import io.github.omegadestroyer.pairfree.linux.gtk.GtkApplication
 import io.github.omegadestroyer.pairfree.linux.gtk.GtkDrawingArea
@@ -185,8 +186,14 @@ private val onActivate = staticCFunction { gapp: CPointer<GtkApplication>?, _: C
         }
         if (key != null) {
             State.app?.keyDown(key)
-            1
-        } else 0
+            return@staticCFunction 1
+        }
+        val codepoint = gdk_keyval_to_unicode(keyval)
+        if (codepoint > 0u) {
+            State.app?.keyChar(codepoint.toInt().toChar())
+            return@staticCFunction 1
+        }
+        0
     })
     gtk_widget_add_controller(area, keys!!.reinterpret())
 

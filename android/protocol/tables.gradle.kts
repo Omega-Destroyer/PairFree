@@ -2828,3 +2828,48 @@ val generateHuaweiTables = tasks.register<GenerateHuaweiTables>("generateHuaweiT
     devicesJson = rootProject.layout.projectDirectory.file("../data/huawei/devices.json")
     outputDir = layout.buildDirectory.dir("generated/huawei")
 }
+
+
+/** Writes the Dell Audio SKU catalogue from the same data that drives the device page. */
+abstract class GenerateDellModels : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val productsJson: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        val data = JsonSlurper().parse(productsJson.get().asFile) as Map<*, *>
+        val products = data["products"] as List<*>
+        val dir = outputDir.get().asFile
+        dir.mkdirs()
+        dir.resolve("DellCatalog.kt").writeText(buildString {
+            appendLine("// Generated from data/dell/devices.json. Do not edit.")
+            appendLine("package io.github.omegadestroyer.pairfree.protocol.dell")
+            appendLine()
+            appendLine("import io.github.omegadestroyer.pairfree.protocol.Form")
+            appendLine()
+            appendLine("internal data class DellEntry(val id: String, val form: Form, val noise: Boolean)")
+            appendLine("internal val DELL_CATALOG: Map<String, DellEntry> = mapOf(")
+            for (product in products) {
+                val row = product as Map<*, *>
+                val model = row["model"] as String
+                val id = row["product_id"] as String
+                val form = row["type"] as String
+                val noise = row["noise_control"] as Boolean
+                require(model.matches(Regex("[A-Z]{2}[0-9]{3,4}")))
+                require(id.matches(Regex("[0-9A-F]{4}")))
+                require(form in setOf("HEADPHONES", "EARBUDS", "SPEAKER"))
+                appendLine("    \"$model\" to DellEntry(\"$id\", Form.$form, $noise),")
+            }
+            appendLine(")")
+        })
+    }
+}
+
+tasks.register<GenerateDellModels>("generateDellModels") {
+    productsJson = rootProject.layout.projectDirectory.file("../data/dell/devices.json")
+    outputDir = layout.buildDirectory.dir("generated/dell")
+}

@@ -1,0 +1,77 @@
+{
+  "_source": "Dell Audio 1.2.0 Android catalogue, connector, and Flutter product objects. See docs/dell/PROTOCOL.md.",
+  "products": [
+    {
+      "model": "WL3024",
+      "product_id": "A522",
+      "type": "HEADPHONES",
+      "name": "Dell Pro Wireless Headset",
+      "noise_control": false,
+      "tested": false
+    },
+    {
+      "model": "WL5024",
+      "product_id": "A520",
+      "type": "HEADPHONES",
+      "name": "Dell Pro Plus Wireless ANC Headset",
+      "noise_control": true,
+      "tested": false
+    },
+    {
+      "model": "WL7024",
+      "product_id": "A526",
+      "type": "HEADPHONES",
+      "name": "Dell Pro Premium Wireless ANC Headset",
+      "noise_control": true,
+      "tested": false
+    },
+    {
+      "model": "EB525",
+      "product_id": "AB30",
+      "type": "EARBUDS",
+      "name": "Dell Pro 5 Earbuds",
+      "noise_control": true,
+      "tested": false
+    },
+    {
+      "model": "SL525",
+      "product_id": "8222",
+      "type": "SPEAKER",
+      "name": "Dell Pro 5 Wireless Speakerphone",
+      "noise_control": false,
+      "tested": false
+    },
+    {
+      "model": "WL327",
+      "product_id": "A536",
+      "type": "HEADPHONES",
+      "name": "Dell Pro 3 Wireless ANC Headset",
+      "noise_control": true,
+      "tested": false
+    },
+    {
+      "model": "WL527",
+      "product_id": "A533",
+      "type": "HEADPHONES",
+      "name": "Dell Pro 5 Wireless ANC Headset",
+      "noise_control": true,
+      "tested": false
+    },
+    {
+      "model": "WL727",
+      "product_id": "A530",
+      "type": "HEADPHONES",
+      "name": "Dell Pro 7 Wireless ANC Headset",
+      "noise_control": true,
+      "tested": false
+    },
+    {
+      "model": "WL127",
+      "product_id": "A53B",
+      "type": "HEADPHONES",
+      "name": "Dell Pro 3 Wireless Headset",
+      "noise_control": false,
+      "tested": false
+    }
+  ]
+}

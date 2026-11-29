@@ -1,0 +1,137 @@
+package io.github.omegadestroyer.pairfree.protocol.dell
+
+import io.github.omegadestroyer.pairfree.protocol.BandEq
+import io.github.omegadestroyer.pairfree.protocol.BandEqReport
+import io.github.omegadestroyer.pairfree.protocol.airoha.AirohaPeq
+import io.github.omegadestroyer.pairfree.protocol.airoha.AirohaPeqBand
+import io.github.omegadestroyer.pairfree.protocol.jbl.JblAirohaEq
+import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
+import io.github.omegadestroyer.pairfree.protocol.jbl.RaceChip
+import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
+import kotlin.math.roundToInt
+
+/** Dell's Airoha PEQ paths use the same subset and UI data records as the shared SDK reader. */
+internal class DellEq(private val isEarbud: Boolean) : BandEq {
+    private var reader: JblAirohaEq? = null
+    private var waiting: RacePacket? = null
+    private var chip: RaceChip? = null
+    private var presets: Map<Int, Int> = emptyMap()
+    private val stagedCurves = LinkedHashMap<RacePacket, List<Double>>()
+    private var pendingCurve: Pair<RacePacket, List<Double>>? = null
+
+    val supportsNoiseWrites: Boolean get() = chip == RaceChip.AB1568 || chip == RaceChip.AB158X
+
+    var next: RacePacket? = null
+        private set
+
+    override var eqReport: BandEqReport? = null
+        private set
+
+    override val eqPresetNames: List<String> get() = NAMES.filterKeys { it in presets }.values.toList()
+    override val eqBandsHz: List<Int> get() = if (presets.isEmpty()) emptyList() else BANDS
+    override val eqRangeDb: Int get() = 6
+    override val eqGainStepDb: Double get() = 1.0
+    override val eqRestoresOnConnect: Boolean get() = false
+    override val eqConfirmed: Boolean get() = false
+
+    fun receive(packet: RacePacket): Boolean {
+        if (packet.type != JblRace.TYPE_RESPONSE) return false
+        val custom = pendingCurve
+        if (packet.id == JblRace.PEQ_REALTIME && custom != null) {
+            pendingCurve = null
+            if (packet.payload.u8(0) != 0) return false
+            eqReport = BandEqReport(null, custom.second.map(Double::roundToInt), custom.second)
+            return true
+        }
+        if (packet.id == JblRace.MMI_GET && packet.module == 0 && reader == null && packet.status == 0) {
+            val selection = packet.data.u8(0)
+            val category = presets.entries.firstOrNull { it.value == selection }?.key ?: return false
+            val report = BandEqReport(NAMES[category], null)
+            if (eqReport == report) return false
+            eqReport = report
+            return true
+        }
+        if (packet.id == JblRace.NV_READ && waiting == null && chip == null && reader == null) {
+            val name = packet.data.decodeToString().trim { it <= ' ' }
+            if (!name.matches(CHIP_NAME)) return false
+            val family = if (name.startsWith("AB159", ignoreCase = true)) RaceChip.AB158X else RaceChip.of(name)
+            chip = family
+            val v3 = if ("V3" in name.uppercase()) 2 else 1
+            val query = JblAirohaEq.readBack(family, isEarbud, v3, strictReadPaths = true)
+            reader = query
+            next = query.start().singleOrNull()
+            waiting = next
+            return false
+        }
+        val query = reader ?: return false
+        if (!query.receive(packet) { next = it; waiting = it }) return false
+        if (query.failed || query.done) {
+            reader = null
+            waiting = null
+        }
+        if (!query.done) return false
+        val held = query.held ?: return false
+        presets = query.presetGroups.filterKeys { it in NAMES }
+        val gains = if (held.custom && held.bands.map { it.hz.roundToInt() } == BANDS) {
+            held.bands.map { it.gainDb.toDouble() }.takeIf { it.all { gain -> gain.isFinite() && gain in -6.0..6.0 } }
+        } else null
+        eqReport = BandEqReport(NAMES[held.category], gains?.map(Double::roundToInt), gains)
+        return presets.isNotEmpty()
+    }
+
+    fun takeNext(): RacePacket? = next.also { next = null }
+
+    fun timeout(packet: RacePacket) {
+        if (waiting == packet) {
+            reader = null
+            waiting = null
+        }
+        if (pendingCurve?.first == packet) pendingCurve = null
+    }
+
+    fun allowed(packet: RacePacket): Boolean =
+        packet == waiting || packet == pendingCurve?.first || packet in stagedCurves ||
+            (presets.isNotEmpty() && (packet == GROUP_READ || presets.values.any { choose(it) == packet }))
+
+    override fun eqPresetFrames(name: String): List<ByteArray>? {
+        val category = NAMES.entries.firstOrNull { it.value == name }?.key ?: return null
+        val index = presets[category] ?: return null
+        return listOf(choose(index).bytes())
+    }
+
+    override fun eqCustomFrames(gains: List<Int>): List<ByteArray>? = eqCustomFramesDb(gains.map(Int::toDouble), 0)
+
+    override fun eqCustomFramesDb(gains: List<Double>, preampDb: Int): List<ByteArray>? {
+        if (presets.isEmpty() || preampDb != 0 || gains.size != BANDS.size ||
+            gains.any { !it.isFinite() || it !in -6.0..6.0 }
+        ) return null
+        val bands = BANDS.zip(gains) { hz, gain -> AirohaPeqBand(hz.toDouble(), gain, hz.toDouble()) }
+        val blocks = RATES.map { (rateId, rate) ->
+            val values = AirohaPeq.coefficients(rate, bands, 0.0, AirohaPeq.Library.PEQ).shorts ?: return null
+            byteArrayOf(rateId.toByte(), 0, values.size.toByte(), (values.size shr 8).toByte()) +
+                values.flatMap { listOf(it.toByte(), (it.toInt() shr 8).toByte()) }.toByteArray()
+        }
+        val data = byteArrayOf(0, blocks.size.toByte(), 0, 0, 0) + blocks.reduce(ByteArray::plus)
+        val packet = RacePacket(JblRace.PEQ_REALTIME, data)
+        stagedCurves[packet] = gains.toList()
+        if (stagedCurves.size > 16) stagedCurves.remove(stagedCurves.keys.first())
+        return listOf(packet.bytes())
+    }
+
+    fun sending(packet: RacePacket) {
+        stagedCurves.remove(packet)?.let { pendingCurve = packet to it }
+    }
+
+    fun isWrite(packet: RacePacket): Boolean = packet.id in setOf(JblRace.MMI_SET, JblRace.PEQ_REALTIME) && allowed(packet)
+
+    private fun choose(index: Int): RacePacket = RacePacket.of(JblRace.MMI_SET, 0, 0, index)
+
+    companion object {
+        val CHIP_READ = RacePacket.nvRead(JblRace.NV_CHIP_NAME, 1000)
+        val GROUP_READ = RacePacket.mmiGet(0)
+        private val CHIP_NAME = Regex("(?i)AB15(?:5[0-9x]|6[02358x]|7[0-9x]|8[0-9x]|9[0-9x])[a-zA-Z0-9_]*")
+        private val NAMES = linkedMapOf(1 to "Default", 2 to "Bass Boost", 3 to "Speech Boost", 4 to "Treble Boost")
+        private val BANDS = listOf(125, 250, 1000, 4000, 8000)
+        private val RATES = listOf(1 to 44100.0, 2 to 48000.0)
+    }
+}

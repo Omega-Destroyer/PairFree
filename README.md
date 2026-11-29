@@ -89,7 +89,7 @@ colours; on Windows, its accent colour) and **Sketchbook** (hand-drawn). A new l
 </p>
 
 PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing (and its
-CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus or OPPO.
+CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO or Dell Audio.
 
 ## Supported brands
 
@@ -117,7 +117,8 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Jabra](docs/devices/jabra.md) | 34 | Jabra Elite Active 75t |
 | [Skullcandy](docs/devices/skullcandy.md) | 56 | — |
 | [Huawei and Honor](docs/devices/huawei.md) | 52 | — |
-| **Total: 18 brands** | **898** | **27 tried** |
+| [Dell Audio](docs/devices/dell.md) | 9 | — |
+| **Total: 19 brands** | **907** | **27 tried** |
 <!-- devices-summary:end -->
 
 ## Coming next

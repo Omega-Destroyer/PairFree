@@ -53,7 +53,7 @@ internal fun hzText(hz: Double): String =
 internal fun BandTuningPanel(eq: EqState, tuning: EqTuning, selected: Int, actions: EqActions) {
     val c = Look.colors
     val band = eq.bands[selected]
-    // The model's own, or for earbuds with their own bands the ones first read.
+    // The vendor app's flat curve.
     val own = eq.layout.bands[selected]
     val range = eq.hzRange(selected)
     var about by rememberSaveable { mutableStateOf(false) }
@@ -71,10 +71,7 @@ internal fun BandTuningPanel(eq: EqState, tuning: EqTuning, selected: Int, actio
             InfoButton(about) { about = !about }
             Text(qText(band.q), Modifier.weight(1f), style = Look.type.number, color = c.accent, textAlign = TextAlign.End)
         }
-        if (about) {
-            Text(stringResource(R.string.eq_q_about), style = Look.type.small, color = c.secondaryText)
-            if (eq.target.deviceBands != null) Text(stringResource(R.string.eq_reset_first_read), style = Look.type.small, color = c.secondaryText)
-        }
+        if (about) Text(stringResource(R.string.eq_q_about), style = Look.type.small, color = c.secondaryText)
         Physical {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 StepButton(plus = false, { actions.setBand(selected, band.hz, band.q - tuning.qStep) }, enabled = band.q > tuning.minQ)

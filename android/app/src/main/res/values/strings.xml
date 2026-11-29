@@ -181,7 +181,6 @@
     <string name="eq_reset_bands">Reset frequencies and Q</string>
     <string name="eq_default_value">Default: %1$s</string>
     <string name="eq_use_default">Use default</string>
-    <string name="eq_reset_first_read">These earbuds name their own bands. Reset puts back the frequencies and Q they had when PairFree first read them.</string>
     <string name="eq_save">Save profile</string>
     <string name="eq_name_hint">Name</string>
     <string name="save">Save</string>

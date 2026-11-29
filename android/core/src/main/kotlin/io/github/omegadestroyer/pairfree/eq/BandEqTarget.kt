@@ -2,7 +2,6 @@ package io.github.omegadestroyer.pairfree.eq
 
 import io.github.omegadestroyer.pairfree.protocol.BandEq
 import io.github.omegadestroyer.pairfree.protocol.EqBandTune
-import io.github.omegadestroyer.pairfree.protocol.EqBand
 import io.github.omegadestroyer.pairfree.protocol.BandEqReport
 import io.github.omegadestroyer.pairfree.protocol.EqLayout
 import io.github.omegadestroyer.pairfree.protocol.EqPreset
@@ -33,11 +32,9 @@ class BandEqTarget(val source: BandEq) : EqTarget {
 
     override val tuning: EqTuning? = source.eqTuning.takeIf { hasCustom }
 
-    override val deviceBands: List<EqBand>? = source.eqDeviceBands.takeIf { tuning != null }
-
     override fun frames(layout: EqLayout, setting: EqSetting, preset: EqPreset?): List<ByteArray> {
-        // The earbuds' own bands are written with every curve: they may hold others than the ones this one is drawn on ([layout]'s).
-        val own = if (deviceBands != null) layout.bands.map { EqBandTune(it.hz, it.q) } else null
+        // Earbuds that keep their bands are given them with every curve, the default ones ([layout]'s) where none was moved.
+        val own = if (source.eqWritesBands && tuning != null) layout.bands.map { EqBandTune(it.hz, it.q) } else null
         val tune = setting.tune?.takeIf { tuning != null } ?: own
         val presetGains = preset?.let { source.eqPresetGains[it.name] }
         return when {

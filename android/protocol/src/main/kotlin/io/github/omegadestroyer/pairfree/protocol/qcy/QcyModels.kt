@@ -55,7 +55,11 @@ public data class QcyEqSpec(
     private val presetData: String = "",
     private val paramData: String = "",
     private val personalData: String = "",
+    private val qData: String = "",
 ) {
+    /** The Q of each band of QCY's flat curve (`eq.q`), or empty where the panel gives none: QCY's app then sends gains only. */
+    val defaultQs: List<Double> by lazy { if (qData.isEmpty()) emptyList() else qData.split(',').map { it.toDouble() } }
+
     /** The personalised listening test of the models whose panel has one (`eq.personal`), else null. */
     val personal: QcyPersonal? by lazy { QcyPersonal.parse(personalData) }
 

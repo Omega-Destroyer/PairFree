@@ -2,6 +2,82 @@
   "_about": "The registry the release gate (tools/release_gate.py) reads. What gates is what CAN be solved: `open` (reading the vendor's app, another source or PairFree's own code, or building, can settle it) refuses a release that touches the brand, unless the owner waived it in data/release_waivers.json. What cannot be solved by reading is noted and does not gate, but must carry its proof (owner, 2026-11-21): `needs-report` (only a user's report or other outside information settles it: `needs` says what to ask for), `blocked` (a hard rule: `rule`), `not-applicable` (the vendor's app has no such control); each lists `read` (paths read, with what they showed) and `evidence` (searches over the app's files that the gate runs again; a needs-report item needs one with `expect: some` that finds the code in question). `built` is done. Add an item as soon as a post, a report or an audit shows a gap, set it to built in the change that builds it, and never settle an item as impossible without having read the code.",
   "items": [
     {
+      "id": "dell-catalogue-and-airoha",
+      "brand": "dell",
+      "models": [
+        "all nine Dell Audio 1.2.0 profiles"
+      ],
+      "status": "built",
+      "what": "Catalogue, shared RACE driver, paired RFCOMM and GATT routes, battery and firmware, read-gated settings, EB525 press records, firmware EQ presets and live custom EQ.",
+      "reported": "Dell Audio Android 1.2.0 build 89 audit, 2026-11-29"
+    },
+    {
+      "id": "dell-firmware-feature-variants",
+      "brand": "dell",
+      "models": [
+        "WL3024",
+        "WL5024",
+        "WL527",
+        "WL727",
+        "EB525",
+        "SL525",
+        "WL127"
+      ],
+      "status": "open",
+      "what": "Finish the early auto-off, adaptive noise and EQ, voice clarity and speakerphone variants, the EB525 alternative press and case paths, and the full persistent custom EQ transaction. The per-model audit records the distinct evidence paths.",
+      "reported": "Dell Audio Android 1.2.0 build 89 audit, 2026-11-29"
+    },
+    {
+      "id": "dell-physical-confirmation",
+      "brand": "dell",
+      "models": [
+        "all nine Dell Audio 1.2.0 profiles"
+      ],
+      "status": "needs-report",
+      "what": "Control traffic and physical effects require confirmation on each hardware profile.",
+      "reported": "Dell Audio Android 1.2.0 build 89 audit, 2026-11-29",
+      "needs": "A PairFree connection and device report with SKU and firmware, plus confirmation of which settings actually changed.",
+      "read": [
+        {
+          "path": "docs/dell/MODELS.md",
+          "what": "Catalogue and product matrix with no hardware-tested entries."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/dell",
+          "glob": "MODELS\\.md$",
+          "pattern": "No Dell hardware has been tested",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "dell-reset-and-update",
+      "brand": "dell",
+      "models": [
+        "all nine Dell Audio 1.2.0 profiles"
+      ],
+      "status": "blocked",
+      "what": "The vendor app's restore defaults and FOTA workflow.",
+      "reported": "Dell Audio Android 1.2.0 build 89 audit, 2026-11-29",
+      "rule": "firmware and factory reset",
+      "read": [
+        {
+          "path": "docs/dell/PROTOCOL.md",
+          "what": "Vendor reset and update paths identified and excluded from Dell's outgoing allowlist."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/dell",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "Firmware updates and reset excluded",
+          "expect": "some"
+        }
+      ]
+    },
+    {
       "id": "huawei-shared-driver",
       "brand": "huawei",
       "models": [

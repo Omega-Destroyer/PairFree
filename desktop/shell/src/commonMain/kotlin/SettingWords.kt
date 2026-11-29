@@ -15,6 +15,7 @@ class SettingWords(private val strings: DesktopStrings) {
 
     fun groupTitle(key: String): String = t(
         if (key.startsWith("jb_")) JabraLabels.GROUP[key.removePrefix("jb_")] ?: "setting_group_other" else when (key) {
+            "dell_settings" -> "setting_dell_settings"
             "noise" -> "setting_group_noise"
             "codec_in_use" -> "setting_group_codec"
             "ef_cycle" -> "setting_group_ef_cycle"
@@ -127,6 +128,36 @@ class SettingWords(private val strings: DesktopStrings) {
     }
 
     fun settingTitle(key: String): String = if (key.startsWith("jb_")) t(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: "unknown") else if (key.startsWith("jbl_av_band_")) t("setting_jbl_av_band", key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
+        "dell_busy_light" -> t("setting_dell_busy_light")
+        "dell_answer_call" -> t("setting_dell_answer_call")
+        "dell_mic_noise" -> t("setting_dell_mic_noise")
+        "dell_incoming_audio" -> t("setting_dell_incoming_audio")
+        "dell_wear_detection" -> t("setting_dell_wear_detection")
+        "dell_sidetone" -> t("setting_dell_sidetone")
+        "dell_sidetone_level" -> t("setting_dell_sidetone_level")
+        "dell_wear_pause" -> t("setting_dell_wear_pause")
+        "dell_wear_mute" -> t("setting_dell_wear_mute")
+        "dell_wear_sensitivity" -> t("setting_dell_wear_sensitivity")
+        "dell_earbud_answer" -> t("setting_dell_earbud_answer")
+        "dell_auto_off" -> t("setting_dell_auto_off")
+        "dell_transparency_level" -> t("setting_dell_transparency_level")
+        "dell_eq_custom" -> t("setting_dell_eq_custom")
+        "dell_gesture_left_tap" -> t("setting_dell_touch_left_tap")
+        "dell_gesture_left_double" -> t("setting_dell_touch_left_double")
+        "dell_gesture_left_triple" -> t("setting_dell_touch_left_triple")
+        "dell_gesture_left_hold" -> t("setting_dell_touch_left_hold")
+        "dell_gesture_right_tap" -> t("setting_dell_touch_right_tap")
+        "dell_gesture_right_double" -> t("setting_dell_touch_right_double")
+        "dell_gesture_right_triple" -> t("setting_dell_touch_right_triple")
+        "dell_gesture_right_hold" -> t("setting_dell_touch_right_hold")
+        "dell_gesture_left_tap_call" -> t("setting_dell_touch_left_tap_call")
+        "dell_gesture_left_double_call" -> t("setting_dell_touch_left_double_call")
+        "dell_gesture_left_triple_call" -> t("setting_dell_touch_left_triple_call")
+        "dell_gesture_left_hold_call" -> t("setting_dell_touch_left_hold_call")
+        "dell_gesture_right_tap_call" -> t("setting_dell_touch_right_tap_call")
+        "dell_gesture_right_double_call" -> t("setting_dell_touch_right_double_call")
+        "dell_gesture_right_triple_call" -> t("setting_dell_touch_right_triple_call")
+        "dell_gesture_right_hold_call" -> t("setting_dell_touch_right_hold_call")
         "sk_transparency_level" -> t("setting_sk_transparency_level")
         "sk_anc_level" -> t("setting_sk_anc_level")
         "sk_gaming_mode" -> t("setting_sk_gaming_mode")
@@ -1090,6 +1121,18 @@ class SettingWords(private val strings: DesktopStrings) {
 
     /** The screens' words for a brand row's [option]. */
     fun optionLabel(key: String, option: String): String = when {
+        key == "dell_auto_off" -> if (option == "0") t("action_off")
+            else option.toIntOrNull()?.let { t("setting_dell_auto_off_time", it) } ?: option
+        key.startsWith("dell_gesture_") -> t(when (option) {
+            "mic_toggle" -> "setting_dell_touch_mic_toggle"
+            "answer" -> "setting_dell_touch_answer"
+            "reject_end" -> "setting_dell_touch_reject_end"
+            "play_pause" -> "action_play_pause"
+            "next" -> "action_next"
+            "previous" -> "action_previous"
+            "cycle_noise" -> "setting_dell_touch_cycle"
+            else -> "action_none"
+        })
         key == "codec_in_use" -> if (option == "other") t("option_codec_other") else option
         option == "hw_gesture_off" -> t("setting_hw_gesture_off")
         option == "hw_play_pause" -> t("setting_hw_play_pause")

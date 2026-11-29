@@ -263,6 +263,7 @@ private val LINKS = mapOf("find_hub" to "https://www.google.com/android/find", "
 @Composable
 private fun groupTitle(key: String): String = stringResource(
     if (key.startsWith("jb_")) JabraLabels.GROUP[key.removePrefix("jb_")] ?: R.string.setting_group_other else when (key) {
+        "dell_settings" -> R.string.setting_dell_settings
         "noise" -> R.string.setting_group_noise
         "codec_in_use" -> R.string.setting_group_codec
         "ef_cycle" -> R.string.setting_group_ef_cycle
@@ -379,6 +380,36 @@ private fun efCycleTitle(key: String): String {
 
 @Composable
 private fun settingTitle(key: String): String = if (key.startsWith("jb_")) stringResource(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: R.string.unknown) else if (key.startsWith("jbl_av_band_")) stringResource(R.string.setting_jbl_av_band, key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
+    "dell_busy_light" -> stringResource(R.string.setting_dell_busy_light)
+    "dell_answer_call" -> stringResource(R.string.setting_dell_answer_call)
+    "dell_mic_noise" -> stringResource(R.string.setting_dell_mic_noise)
+    "dell_incoming_audio" -> stringResource(R.string.setting_dell_incoming_audio)
+    "dell_wear_detection" -> stringResource(R.string.setting_dell_wear_detection)
+    "dell_sidetone" -> stringResource(R.string.setting_dell_sidetone)
+    "dell_sidetone_level" -> stringResource(R.string.setting_dell_sidetone_level)
+    "dell_wear_pause" -> stringResource(R.string.setting_dell_wear_pause)
+    "dell_wear_mute" -> stringResource(R.string.setting_dell_wear_mute)
+    "dell_wear_sensitivity" -> stringResource(R.string.setting_dell_wear_sensitivity)
+    "dell_earbud_answer" -> stringResource(R.string.setting_dell_earbud_answer)
+    "dell_auto_off" -> stringResource(R.string.setting_dell_auto_off)
+    "dell_transparency_level" -> stringResource(R.string.setting_dell_transparency_level)
+    "dell_eq_custom" -> stringResource(R.string.setting_dell_eq_custom)
+    "dell_gesture_left_tap" -> stringResource(R.string.setting_dell_touch_left_tap)
+    "dell_gesture_left_double" -> stringResource(R.string.setting_dell_touch_left_double)
+    "dell_gesture_left_triple" -> stringResource(R.string.setting_dell_touch_left_triple)
+    "dell_gesture_left_hold" -> stringResource(R.string.setting_dell_touch_left_hold)
+    "dell_gesture_right_tap" -> stringResource(R.string.setting_dell_touch_right_tap)
+    "dell_gesture_right_double" -> stringResource(R.string.setting_dell_touch_right_double)
+    "dell_gesture_right_triple" -> stringResource(R.string.setting_dell_touch_right_triple)
+    "dell_gesture_right_hold" -> stringResource(R.string.setting_dell_touch_right_hold)
+    "dell_gesture_left_tap_call" -> stringResource(R.string.setting_dell_touch_left_tap_call)
+    "dell_gesture_left_double_call" -> stringResource(R.string.setting_dell_touch_left_double_call)
+    "dell_gesture_left_triple_call" -> stringResource(R.string.setting_dell_touch_left_triple_call)
+    "dell_gesture_left_hold_call" -> stringResource(R.string.setting_dell_touch_left_hold_call)
+    "dell_gesture_right_tap_call" -> stringResource(R.string.setting_dell_touch_right_tap_call)
+    "dell_gesture_right_double_call" -> stringResource(R.string.setting_dell_touch_right_double_call)
+    "dell_gesture_right_triple_call" -> stringResource(R.string.setting_dell_touch_right_triple_call)
+    "dell_gesture_right_hold_call" -> stringResource(R.string.setting_dell_touch_right_hold_call)
     "sk_transparency_level" -> stringResource(R.string.setting_sk_transparency_level)
     "sk_anc_level" -> stringResource(R.string.setting_sk_anc_level)
     "sk_gaming_mode" -> stringResource(R.string.setting_sk_gaming_mode)
@@ -1349,6 +1380,18 @@ private fun isTouchRow(key: String): Boolean {
 
 /** The screens' words for a brand row's [option], as a [Context] function so the home screen widget says the same. */
 internal fun Context.optionLabel(key: String, option: String): String = when {
+    key == "dell_auto_off" -> if (option == "0") getString(R.string.action_off)
+        else option.toIntOrNull()?.let { getString(R.string.setting_dell_auto_off_time, it) } ?: option
+    key.startsWith("dell_gesture_") -> getString(when (option) {
+        "mic_toggle" -> R.string.setting_dell_touch_mic_toggle
+        "answer" -> R.string.setting_dell_touch_answer
+        "reject_end" -> R.string.setting_dell_touch_reject_end
+        "play_pause" -> R.string.action_play_pause
+        "next" -> R.string.action_next
+        "previous" -> R.string.action_previous
+        "cycle_noise" -> R.string.setting_dell_touch_cycle
+        else -> R.string.action_none
+    })
     key == "codec_in_use" -> if (option == "other") getString(R.string.option_codec_other) else option
     option == "hw_gesture_off" -> getString(R.string.setting_hw_gesture_off)
     option == "hw_play_pause" -> getString(R.string.setting_hw_play_pause)

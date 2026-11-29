@@ -18,10 +18,17 @@
     "SENNHEISER": ["Sennheiser"],
     "JABRA": ["Jabra"],
     "SKULLCANDY": ["Skullcandy"],
-    "HUAWEI": ["FreeBuds", "FreeClip", "FreeLace", "FreeArc", "FlyPods"]
+    "HUAWEI": ["FreeBuds", "FreeClip", "FreeLace", "FreeArc", "FlyPods"],
+    "BASEUS": ["Baseus"]
   },
   "not_ours": ["Pixel Watch", "OnePlus Watch", "OnePlus Nord Watch", "OPPO Watch", "Redmi Buds", "Galaxy Watch", "SOUNDPEATS Watch", "Nothing Phone", "CMF Watch"],
   "names": [
+    {"name": "Baseus Bowie MH1", "brand": "BASEUS", "model": "Baseus Bowie MH1"},
+    {"name": "Bowie MH1", "brand": "BASEUS", "model": "Baseus Bowie MH1"},
+    {"name": "Bowie MC2 NC", "brand": "BASEUS", "model": "Baseus Bowie MC2 NC"},
+    {"name": "Bowie H1", "brand": "BASEUS", "model": "Bowie H1"},
+    {"name": "Bowie P1", "brand": "BASEUS", "model": "Bowie P1"},
+    {"name": "Sleep SK1", "brand": "BASEUS", "model": "Baseus Sleep SK1"},
     {"name": "HUAWEI FreeBuds Pro 3", "brand": "HUAWEI"},
     {"name": "HUAWEI FreeBuds 5i", "brand": "HUAWEI"},
     {"name": "HUAWEI FreeClip", "brand": "HUAWEI"},

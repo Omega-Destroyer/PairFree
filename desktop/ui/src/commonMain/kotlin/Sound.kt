@@ -1,6 +1,7 @@
 package io.github.omegadestroyer.pairfree.ui
 
 import io.github.omegadestroyer.pairfree.eq.BandEqTarget
+import io.github.omegadestroyer.pairfree.eq.SoundcoreBandEq
 import io.github.omegadestroyer.pairfree.eq.EqActions
 import io.github.omegadestroyer.pairfree.eq.EqProfile
 import io.github.omegadestroyer.pairfree.eq.EqState
@@ -95,7 +96,10 @@ internal class SoundScreen(
         parts += label(s.text("eq_on_earbuds", currentName(eq)))
         if (onHearingTest != null) parts += Button(s.text("hearing_test"), "hearing_open") { onHearingTest() }
         if (!eq.known) parts += note(s.text(if (eq.target.reportsEq) "eq_reading" else "eq_unknown_hint"))
-        if (!eq.target.confirmed) parts += note(s.text("eq_unconfirmed"))
+        if (!eq.target.confirmed) {
+            val message = if ((eq.target as? BandEqTarget)?.source is SoundcoreBandEq) "eq_unconfirmed" else "eq_verification_pending"
+            parts += note(s.text(message))
+        }
 
         val editable = eq.preset == null && eq.target.hasCustom
         if (editable || eq.target.presetCurves) {
@@ -172,6 +176,7 @@ internal class SoundScreen(
         message?.let { parts += note(it) }
         val noteKey = when {
             (eq.target as? BandEqTarget)?.source is SonyBandEq -> "eq_note_sony"
+            eq.target.reportsEq && !eq.target.reportsCustom && !eq.target.restoresOnConnect -> "eq_note_preset_readback"
             !eq.target.presetCurves && !eq.target.reportsCustom -> "eq_note_samsung"
             eq.target.reportsEq -> "eq_note_reported"
             else -> "eq_note"

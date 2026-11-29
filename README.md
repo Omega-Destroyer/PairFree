@@ -117,7 +117,8 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Jabra](docs/devices/jabra.md) | 34 | Jabra Elite 7 Active, Jabra Elite Active 75t |
 | [Skullcandy](docs/devices/skullcandy.md) | 56 | — |
 | [Huawei and Honor](docs/devices/huawei.md) | 52 | — |
-| **Total: 18 brands** | **898** | **29 tried** |
+| [Baseus](docs/devices/baseus.md) | 140 | — |
+| **Total: 19 brands** | **1038** | **29 tried** |
 <!-- devices-summary:end -->
 
 ## Coming next
@@ -183,6 +184,7 @@ Each brand also has a page on the [web site](https://omega-destroyer.github.io/P
 - [Open-source Sennheiser Smart Control alternative](https://omega-destroyer.github.io/PairFree/open-source-sennheiser-app/)
 - [Open-source Jabra Sound+ alternative](https://omega-destroyer.github.io/PairFree/open-source-jabra-app/)
 - [Open-source Skullcandy app alternative](https://omega-destroyer.github.io/PairFree/open-source-skullcandy-app/)
+- [Open-source Baseus app alternative](https://omega-destroyer.github.io/PairFree/open-source-baseus-app/)
 - [Open-source HUAWEI AI Life alternative for FreeBuds](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
 - [Open-source HeyMelody alternative for OnePlus and OPPO earbuds](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
 <!-- site-links:end -->

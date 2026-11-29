@@ -2828,3 +2828,96 @@ val generateHuaweiTables = tasks.register<GenerateHuaweiTables>("generateHuaweiT
     devicesJson = rootProject.layout.projectDirectory.file("../data/huawei/devices.json")
     outputDir = layout.buildDirectory.dir("generated/huawei")
 }
+
+/** Baseus model routes, settings and filters from the APK catalogue and public preset data. */
+abstract class GenerateBaseusTables : DefaultTask() {
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
+    abstract val catalogue: RegularFileProperty
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
+    abstract val presets: RegularFileProperty
+    @get:OutputDirectory abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        val source = JsonSlurper().parse(catalogue.get().asFile) as Map<*, *>
+        val eq = JsonSlurper().parse(presets.get().asFile) as Map<*, *>
+        val presetProfiles = eq["profiles"] as List<*>
+        val modelProfiles = eq["models"] as Map<*, *>
+        fun q(value: Any?): String = groovy.json.JsonOutput.toJson(value).replace("$", "\\$")
+        val out = StringBuilder("// Generated from data/baseus.\npackage io.github.omegadestroyer.pairfree.protocol.baseus\n\n")
+
+        // One function per row keeps the initialiser small enough for the JVM.
+        val models = (source["models"] as List<*>).map { it as Map<*, *> }.filter { it["passes_audio_gate"] == true }
+        for ((index, row) in models.withIndex()) {
+            val name = row["model"]
+            val aliases = (row["bluetooth_aliases"] as List<*>).joinToString(", ", transform = ::q)
+            val groups = (row["static_controls"] as List<*>).joinToString(", ", transform = ::q)
+            val protocol = row["protocol"] as? Map<*, *>
+            val eqMode = protocol?.get("eq_editor_preset_write")?.toString()?.uppercase() ?: "NONE"
+            val gatt = (row["gatt"] as? Map<*, *>)?.let {
+                "BaseusGatt(${q(it["service"])}, ${q(it["notify"])}, ${q(it["write"])}, ${it["use_discovered_uuids"] == true})"
+            } ?: "null"
+            val listings = row["public_listings"] as Map<*, *>
+            val category = (listings.values.firstOrNull() as? Map<*, *>)?.get("category")?.toString()
+            val form = when {
+                category == "Speaker series" || name.toString().startsWith("AeQur ") && name in setOf("AeQur DS10", "AeQur N10", "AeQur VO20") -> "SPEAKER"
+                category == "Headwear series" || name.toString().contains(Regex("(Bowie (H[12]|D05|35 Max|30 Max)|(?:BH|EH)[0-9]|Inspire XH1|AeQur GH)")) -> "HEADPHONES"
+                else -> "EARBUDS"
+            }
+            val gesture = row["gesture"] as Map<*, *>
+            val v1 = gesture["v1"] as? Map<*, *>
+            val v2 = gesture["v2"] as? Map<*, *>
+            val layouts = v1?.get("layouts") as? List<*>
+            val layout = layouts?.singleOrNull() as? Map<*, *>
+            val defaults = layout?.get("defaults") as? Map<*, *>
+            val slots = listOf(3 to "singleClick", 0 to "doubleClick", 1 to "tripleClick", 2 to "longPress")
+            val v1Buttons = if (defaults == null) emptyList() else slots.mapNotNull { (slot, press) ->
+                val actions = ((v1?.get(press) as? List<*>)?.singleOrNull() as? Map<*, *>)?.get("actions") as? List<*> ?: return@mapNotNull null
+                val title = press.replaceFirstChar(Char::uppercase)
+                val shared = defaults.containsKey("dual$title") ||
+                    slot == 1 && row["panel"] == "EarPhoneActivity" && protocol?.get("legacy_v1_split_triple_press") != true
+                if (!shared && !defaults.containsKey("${press}Left") && !defaults.containsKey("${press}Right")) return@mapNotNull null
+                "BaseusGesture($slot, $shared, setOf(${actions.joinToString(", ")}))"
+            }
+            val v2Buttons = ((v2?.get("layouts") as? List<*>)?.singleOrNull() as? List<*>).orEmpty()
+                .flatMap { it as Map<*, *>
+                    val button = it["button_id"] as Number
+                    (it["layout_types"] as List<*>).mapNotNull { slot ->
+                        val press = slots.firstOrNull { (id, _) -> id == slot }?.second ?: return@mapNotNull null
+                        val cfg = ((v2?.get("$button/$press") as? List<*>)?.singleOrNull() as? Map<*, *>)
+                            ?: return@mapNotNull null
+                        val subchoices = (cfg["subchoices"] as? Map<*, *>).orEmpty()
+                        val actions = cfg["actions"] as List<*>
+                        if (actions.isEmpty()) return@mapNotNull null
+                        val children = subchoices.entries.joinToString(", ") { (action, values) ->
+                            "$action to listOf(${(values as List<*>).joinToString(", ")})"
+                        }
+                        "BaseusGesture($slot, true, setOf(${actions.joinToString(", ")}), $button, mapOf($children))"
+                    }
+                }
+            val buttons = v1Buttons + v2Buttons
+            val ref = (modelProfiles[name] as? Number)?.toInt()?.let { "presets$it()" } ?: "emptyList()"
+            out.appendLine("private fun model$index() = BaseusProduct(${q(name)}, listOf($aliases), BaseusTransport.${row["transport"].toString().uppercase()}, $gatt, io.github.omegadestroyer.pairfree.protocol.Form.$form, setOf($groups), BaseusEqMode.$eqMode, ${protocol?.get("eq_alternate_grid") == true}, $ref, listOf(${buttons.joinToString(", ")}), ${row["panel"] == "EarPodNewActivity"})")
+        }
+        for ((index, row) in presetProfiles.withIndex()) {
+            val entries = (row as List<*>).joinToString(", ") { entry ->
+                val preset = entry as Map<*, *>
+                val banks = (preset["banks"] as List<*>).joinToString(", ") { bank ->
+                    q((bank as? List<*>)?.joinToString(""))
+                }
+                "BaseusPreset(${preset["id"]}, ${q(preset["name"])}, listOf($banks))"
+            }
+            out.appendLine("private fun presets$index(): List<BaseusPreset> = listOf($entries)")
+        }
+        out.appendLine("internal val BASEUS_PRODUCTS: List<BaseusProduct> = listOf(${models.indices.joinToString(", ") { "model$it()" }})")
+        val target = outputDir.get().asFile.resolve("io/github/omegadestroyer/pairfree/protocol/baseus/BaseusTables.kt")
+        target.parentFile.mkdirs()
+        target.writeText(out.toString())
+    }
+}
+
+val generateBaseusTables = tasks.register<GenerateBaseusTables>("generateBaseusTables") {
+    catalogue = rootProject.layout.projectDirectory.file("../data/baseus/catalogue.json")
+    presets = rootProject.layout.projectDirectory.file("../data/baseus/eq-presets.json")
+    outputDir = layout.buildDirectory.dir("generated/baseus")
+}

@@ -75,7 +75,8 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
                     if (setting.key == "sh_fit_test") FitTone(setting.active)
                     if (setting.key == "find_phone") FindTone(setting.active, group)
                     AppButton(
-                        stringResource(if (setting.active) actionStop(setting.key) else actionStart(setting.key)),
+                        if (setting.key.startsWith("baseus_alarm_edit_")) settingTitle(setting.key)
+                        else stringResource(if (setting.active) actionStop(setting.key) else actionStart(setting.key)),
                         {
                             val link = LINKS[setting.key]
                             when {
@@ -84,13 +85,13 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
                                 } catch (_: ActivityNotFoundException) {
                                     // no browser and no Find Hub: nothing to open
                                 }
-                                setting.key in CONFIRM_KEYS -> confirming = setting.key
+                                needsConfirmation(setting.key) -> confirming = setting.key
                                 else -> onChange(SettingChange.Press(setting.key))
                             }
                         },
                         Modifier.fillMaxWidth(),
                         primary = setting.active,
-                        destructive = setting.key in CONFIRM_KEYS,
+                        destructive = needsConfirmation(setting.key),
                     )
                     }
                     is Setting.Information -> Row(
@@ -116,7 +117,7 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
     confirming?.let { key ->
         ConfirmDialog(
             title = stringResource(actionStart(key)),
-            body = stringResource(when (key) { "power_off" -> R.string.setting_power_off_body; "sh_personalized_reset" -> R.string.setting_sh_personalized_reset_body; "jbl_case_saver_remove" -> R.string.setting_jbl_case_saver_remove_body; "sc_neck_clear" -> R.string.setting_sc_neck_clear_body; "sc_hear_id_delete" -> R.string.setting_sc_hear_id_delete_body; "hw_pair_new" -> R.string.setting_hw_pair_new_body; else -> R.string.setting_restart_body }),
+            body = stringResource(if (key.startsWith("baseus_peer_forget_")) R.string.setting_baseus_peer_forget_body else when (key) { "power_off" -> R.string.setting_power_off_body; "baseus_tip_reset" -> R.string.setting_baseus_tip_reset_body; "sh_personalized_reset" -> R.string.setting_sh_personalized_reset_body; "jbl_case_saver_remove" -> R.string.setting_jbl_case_saver_remove_body; "sc_neck_clear" -> R.string.setting_sc_neck_clear_body; "sc_hear_id_delete" -> R.string.setting_sc_hear_id_delete_body; "hw_pair_new" -> R.string.setting_hw_pair_new_body; else -> R.string.setting_restart_body }),
             confirm = stringResource(actionStart(key)),
             onConfirm = { onChange(SettingChange.Press(key)) },
             onDismiss = { confirming = null },
@@ -126,9 +127,9 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
     typing?.let { text ->
         TextEntryDialog(
             title = settingTitle(text.key),
-            initial = "",
-            hint = settingTitle(text.key),
-            confirm = stringResource(R.string.setting_sh_auracast_code_send),
+            initial = if (text.key == "baseus_alarm_time") text.value else "",
+            hint = if (text.key == "baseus_alarm_time") stringResource(R.string.setting_baseus_alarm_time_hint) else settingTitle(text.key),
+            confirm = stringResource(if (text.key == "baseus_alarm_time") R.string.setting_baseus_alarm_save else R.string.setting_sh_auracast_code_send),
             maxLength = text.maxLength,
             onDone = { onChange(SettingChange.Choice(text.key, it)) },
             onDismiss = { typing = null },
@@ -255,13 +256,15 @@ private val TOUCH_SIDES = setOf("left", "right", "whole", "case", "dial")
 /** Choices whose pick the user confirms first: deleting a paired device from the earbuds' list. */
 private val CONFIRM_CHOICES = setOf("sh_peer_delete", "bose_peer_delete", "sc_peer_delete", "sc_dongle_remove", "hw_eq_delete")
 
-private val CONFIRM_KEYS = setOf("restart", "power_off", "sh_personalized_reset", "jbl_case_saver_remove", "sc_neck_clear", "sc_hear_id_delete", "hw_pair_new")
+private fun needsConfirmation(key: String) = key in CONFIRM_KEYS || key.startsWith("baseus_peer_forget_")
+
+private val CONFIRM_KEYS = setOf("restart", "power_off", "sh_personalized_reset", "jbl_case_saver_remove", "sc_neck_clear", "sc_hear_id_delete", "hw_pair_new", "baseus_alarm_delete", "baseus_tip_reset")
 
 /** Actions that open another app or a page instead of sending anything: Google's Find Hub for Pixel Buds. */
 private val LINKS = mapOf("find_hub" to "https://www.google.com/android/find", "sk_tile" to "https://play.google.com/store/apps/details?id=com.thetileapp.tile")
 
 @Composable
-private fun groupTitle(key: String): String = stringResource(
+private fun groupTitle(key: String): String = if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else stringResource(
     if (key.startsWith("jb_")) JabraLabels.GROUP[key.removePrefix("jb_")] ?: R.string.setting_group_other else when (key) {
         "noise" -> R.string.setting_group_noise
         "nt_advanced_eq" -> R.string.setting_advanced_eq
@@ -276,6 +279,10 @@ private fun groupTitle(key: String): String = stringResource(
         "touch" -> R.string.setting_group_touch
         "ambient_customize" -> R.string.setting_group_ambient_customize
         "calls" -> R.string.setting_group_calls
+        "baseus_lamp" -> R.string.setting_baseus_lighting
+        "baseus_peers" -> R.string.setting_baseus_peers
+        "baseus_alarms" -> R.string.setting_baseus_alarms
+        "baseus_alarm_editor" -> R.string.setting_baseus_alarm_editor
         "connection" -> R.string.connection
         "other" -> R.string.setting_group_other
         "sound_effects" -> R.string.setting_group_sound_effects
@@ -337,6 +344,7 @@ private fun groupTitle(key: String): String = stringResource(
 
 @Composable
 private fun groupNote(key: String): String? = when (key) {
+    "baseus_peers" -> stringResource(R.string.setting_baseus_pair_note)
     "ef_cycle" -> stringResource(R.string.setting_group_ef_cycle_note)
     "find" -> stringResource(R.string.setting_find_note)
     "find_phone" -> stringResource(R.string.setting_find_phone_note)
@@ -379,7 +387,16 @@ private fun efCycleTitle(key: String): String {
 }
 
 @Composable
-private fun settingTitle(key: String): String = if (key.startsWith("jb_")) stringResource(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: R.string.unknown) else if (key.startsWith("jbl_av_band_")) stringResource(R.string.setting_jbl_av_band, key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
+private fun settingTitle(key: String): String = if (key.startsWith("baseus_alarm_switch_")) key.substringAfterLast('_')
+else if (key.startsWith("baseus_alarm_edit_")) stringResource(R.string.setting_baseus_alarm_edit, key.substringAfterLast('_'))
+else if (key.startsWith("baseus_peer_link_")) stringResource(R.string.setting_baseus_peer_connection)
+else if (key.startsWith("baseus_shutter_")) stringResource(R.string.setting_baseus_shutter)
+else if (key.startsWith("baseus_anc_cycle_")) stringResource(when (key.substringAfterLast('_')) {
+    "0" -> R.string.action_off
+    "1" -> R.string.anc_cancelling
+    else -> R.string.anc_transparency
+})
+else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key.startsWith("jb_")) stringResource(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: R.string.unknown) else if (key.startsWith("jbl_av_band_")) stringResource(R.string.setting_jbl_av_band, key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
     "sk_transparency_level" -> stringResource(R.string.setting_sk_transparency_level)
     "sk_anc_level" -> stringResource(R.string.setting_sk_anc_level)
     "sk_gaming_mode" -> stringResource(R.string.setting_sk_gaming_mode)
@@ -906,6 +923,42 @@ private fun settingTitle(key: String): String = if (key.startsWith("jb_")) strin
     "sp_dolby" -> stringResource(R.string.setting_dolby)
     "sp_personal_volume" -> stringResource(R.string.setting_personalized_volume)
     "sp_panoramic_sound" -> stringResource(R.string.setting_panoramic_sound)
+    "baseus_anc_scene" -> stringResource(R.string.setting_baseus_anc_scene)
+    "baseus_double_press" -> stringResource(R.string.setting_baseus_double_press)
+    "baseus_triple_press" -> stringResource(R.string.setting_baseus_triple_press)
+    "baseus_hold" -> stringResource(R.string.setting_baseus_hold)
+    "baseus_sleep_mode" -> stringResource(R.string.setting_sleep_mode)
+    "baseus_desktop_mode" -> stringResource(R.string.setting_baseus_desktop_mode)
+    "baseus_low_frequency" -> stringResource(R.string.setting_baseus_low_frequency)
+    "baseus_enhanced_battery" -> stringResource(R.string.setting_baseus_enhanced_battery)
+    "baseus_alarm_time" -> stringResource(R.string.setting_baseus_alarm_time)
+    "baseus_alarm_enabled" -> stringResource(R.string.setting_baseus_alarm_enabled)
+    "baseus_alarm_volume" -> stringResource(R.string.setting_baseus_alarm_volume)
+    "baseus_alarm_snooze" -> stringResource(R.string.setting_baseus_alarm_snooze)
+    "baseus_alarm_sound" -> stringResource(R.string.setting_baseus_alarm_sound)
+    "baseus_alarm_monday" -> stringResource(R.string.setting_baseus_alarm_monday)
+    "baseus_alarm_tuesday" -> stringResource(R.string.setting_baseus_alarm_tuesday)
+    "baseus_alarm_wednesday" -> stringResource(R.string.setting_baseus_alarm_wednesday)
+    "baseus_alarm_thursday" -> stringResource(R.string.setting_baseus_alarm_thursday)
+    "baseus_alarm_friday" -> stringResource(R.string.setting_baseus_alarm_friday)
+    "baseus_alarm_saturday" -> stringResource(R.string.setting_baseus_alarm_saturday)
+    "baseus_alarm_sunday" -> stringResource(R.string.setting_baseus_alarm_sunday)
+    "baseus_dynamic_sound" -> stringResource(R.string.setting_baseus_dynamic_sound)
+    "baseus_dynamic_bass" -> stringResource(R.string.setting_baseus_dynamic_bass)
+    "baseus_lamp_mode" -> stringResource(R.string.setting_light_mode)
+    "baseus_lamp_flash" -> stringResource(R.string.setting_baseus_lamp_flash)
+    "baseus_lamp_preset" -> stringResource(R.string.setting_baseus_lamp_preset)
+    "baseus_lamp_color" -> stringResource(R.string.setting_baseus_lamp_color)
+    "baseus_lamp_brightness" -> stringResource(R.string.setting_baseus_lamp_brightness)
+    "baseus_peer_connected" -> stringResource(R.string.setting_baseus_peer_connected)
+    "baseus_peer_saved" -> stringResource(R.string.setting_baseus_peer_saved)
+    "baseus_peer_count" -> stringResource(R.string.setting_baseus_peer_count)
+    "baseus_alarm_count" -> stringResource(R.string.setting_baseus_alarm_count)
+    "baseus_auto_power_off_minutes" -> stringResource(R.string.setting_baseus_auto_power_off_minutes)
+    "baseus_sound_fit" -> stringResource(R.string.setting_baseus_sound_fit)
+    "baseus_sleep_volume" -> stringResource(R.string.setting_baseus_sleep_volume)
+    "baseus_volume_limit" -> stringResource(R.string.setting_hearing_protection)
+    "baseus_spatial_mode" -> stringResource(R.string.setting_spatial_audio)
     "sp_volume_balance" -> stringResource(R.string.setting_balance)
     "sp_hearing_protection" -> stringResource(R.string.setting_hearing_protection)
     "sp_anc_env_adaptive" -> stringResource(R.string.setting_anc_env_adaptive)
@@ -942,6 +995,18 @@ private fun settingTitle(key: String): String = if (key.startsWith("jb_")) strin
     "sh_transparency_slider" -> stringResource(R.string.setting_sh_transparency_slider)
     "sh_transparency_level" -> stringResource(R.string.setting_sh_transparency_level)
     "sh_tap_sensitivity" -> stringResource(R.string.setting_sh_tap_sensitivity)
+    "baseus_rapid_mode" -> stringResource(R.string.setting_baseus_rapid_mode)
+    "baseus_auto_sides" -> stringResource(R.string.setting_baseus_auto_sides)
+    "baseus_transparency_mode" -> stringResource(R.string.setting_baseus_transparency_mode)
+    "baseus_personal_anc" -> stringResource(R.string.setting_baseus_personal_anc)
+    "baseus_break_reminder" -> stringResource(R.string.setting_baseus_break_reminder)
+    "baseus_quiet_hours" -> stringResource(R.string.setting_baseus_quiet_hours)
+    "baseus_quiet_start" -> stringResource(R.string.setting_baseus_quiet_start)
+    "baseus_quiet_end" -> stringResource(R.string.setting_baseus_quiet_end)
+    "baseus_quick_call" -> stringResource(R.string.setting_baseus_quick_call)
+    "baseus_quick_call_number" -> stringResource(R.string.setting_baseus_quick_call_number)
+    "baseus_anc_test_state" -> stringResource(R.string.setting_baseus_anc_test_state)
+    "baseus_tip_time" -> stringResource(R.string.setting_baseus_tip_time)
     "sh_open_eartip" -> stringResource(R.string.setting_sh_open_eartip)
     "sh_lossless" -> stringResource(R.string.setting_sh_lossless)
     "sh_sample_rate" -> stringResource(R.string.setting_sh_sample_rate)
@@ -1360,8 +1425,97 @@ private fun isTouchRow(key: String): Boolean {
     return gesture in if (side == "case" || side == "dial") DIAL_GESTURES else TOUCH_GESTURES
 }
 
+@Composable
+private fun baseusGestureTitle(key: String): String {
+    val suffix = key.removePrefix("baseus_gesture_")
+    val press = stringResource(when (suffix.substringAfter('_')) {
+        "0" -> R.string.setting_baseus_double_press
+        "1" -> R.string.setting_baseus_triple_press
+        "2" -> R.string.setting_baseus_hold
+        else -> R.string.gesture_tap
+    })
+    val button = when (suffix.substringBefore('_')) {
+        "0" -> R.string.left
+        "1" -> R.string.right
+        "3" -> R.string.setting_baseus_power_button
+        "4" -> R.string.setting_baseus_volume_button
+        "5" -> R.string.setting_ef_button_nc
+        else -> null
+    }
+    return if (button == null) press else stringResource(R.string.setting_ef_button, stringResource(button), press)
+}
+
 /** The screens' words for a brand row's [option], as a [Context] function so the home screen widget says the same. */
 internal fun Context.optionLabel(key: String, option: String): String = when {
+    key == "baseus_dynamic_sound" -> getString(when (option) {
+        "bass" -> R.string.setting_baseus_dynamic_bass
+        "dynamic" -> R.string.setting_baseus_dynamic_mode
+        else -> R.string.action_off
+    })
+    key == "baseus_lamp_mode" -> getString(when (option) {
+        "off" -> R.string.action_off
+        "on" -> R.string.on
+        "default" -> R.string.setting_option_default
+        "custom" -> R.string.setting_effect_custom
+        else -> R.string.setting_baseus_lamp_smart
+    })
+    key == "baseus_lamp_flash" -> getString(if (option == "1") R.string.setting_sk_led_breathing else R.string.setting_sk_led_solid)
+    key == "baseus_lamp_preset" -> getString(when (option) {
+        "0" -> R.string.setting_baseus_lamp_blue_breathing
+        "1" -> R.string.setting_baseus_lamp_blue_solid
+        "2" -> R.string.setting_baseus_lamp_orange_breathing
+        else -> R.string.setting_baseus_lamp_orange_solid
+    })
+    key == "baseus_lamp_color" -> getString(R.string.setting_baseus_lamp_color_id, option.toInt() + 1)
+    key.startsWith("baseus_shutter_") -> getString(if (option == "0") R.string.setting_baseus_shutter_immediate else R.string.setting_baseus_shutter_delayed)
+    key == "baseus_alarm_snooze" -> if (option == "0") getString(R.string.action_off) else getString(R.string.jb_fixed_min, option.toInt())
+    key == "baseus_sound_fit" -> getString(if (option == "on") R.string.on else R.string.action_off)
+    key == "baseus_alarm_sound" -> if (option == "0") getString(R.string.setting_baseus_alarm_sound_default) else getString(R.string.setting_baseus_alarm_sound_id, option.toInt())
+    key.startsWith("baseus_gesture_") -> getString(when (option) {
+        "none" -> R.string.action_none
+        "play_pause" -> R.string.action_play_pause
+        "previous_track" -> R.string.action_previous
+        "next_track" -> R.string.action_next
+        "assistant" -> R.string.action_voice_assistant
+        "low_latency" -> R.string.setting_sh_low_latency
+        "noise_control" -> R.string.action_anc_cycle
+        "spatial_audio" -> R.string.action_spatial_audio
+        "gaming" -> R.string.action_game_mode
+        "rapid_mode" -> R.string.setting_baseus_rapid_mode
+        "lighting" -> R.string.setting_baseus_lighting
+        "volume_up" -> R.string.action_volume_up
+        "volume_down" -> R.string.action_volume_down
+        "bass_boost" -> R.string.action_bass_boost
+        "sleep_mode" -> R.string.setting_sleep_mode
+        else -> R.string.unknown
+    })
+    key == "baseus_volume_limit" -> if (option == "0") getString(R.string.action_off) else getString(R.string.jb_fixed_db, option)
+    key == "baseus_spatial_mode" -> getString(when (option) {
+        "music" -> R.string.setting_sound_mode_music
+        "cinema" -> R.string.setting_upmix_option_cinema
+        "gaming" -> R.string.action_game_mode
+        else -> R.string.action_off
+    })
+    key == "baseus_transparency_mode" -> getString(if (option == "voice") R.string.setting_baseus_transparency_voice else R.string.setting_baseus_transparency_full)
+    key == "baseus_sleep_volume" -> getString(if (option == "enhanced") R.string.setting_baseus_volume_enhanced else R.string.op_level_standard)
+    key == "baseus_anc_scene" -> getString(when (option) {
+        "adaptive" -> R.string.scene_adaptive
+        "mild" -> R.string.setting_baseus_scene_mild
+        "deep" -> R.string.setting_baseus_scene_deep
+        "normal" -> R.string.setting_baseus_scene_normal
+        "indoor" -> R.string.setting_baseus_scene_indoor
+        "outdoor" -> R.string.setting_baseus_scene_outdoor
+        "commute" -> R.string.setting_baseus_scene_commute
+        "travel" -> R.string.setting_baseus_scene_travel
+        else -> R.string.setting_effect_custom
+    })
+    key in setOf("baseus_double_press", "baseus_triple_press", "baseus_hold") -> getString(when (option) {
+        "voice_assistant" -> R.string.action_voice_assistant
+        "low_latency" -> R.string.setting_sh_low_latency
+        "bass_boost" -> R.string.action_bass_boost
+        "spatial_audio" -> R.string.action_spatial_audio
+        else -> R.string.unknown
+    })
     key == "codec_in_use" -> if (option == "other") getString(R.string.option_codec_other) else option
     key == "nt_eq_band" -> getString(R.string.setting_nt_eq_band_number, option.removePrefix("band").toInt())
     option == "hw_gesture_off" -> getString(R.string.setting_hw_gesture_off)
@@ -2070,6 +2224,14 @@ private fun eqBandTitle(key: String): String? {
 }
 
 private fun actionStart(key: String): Int = when (key) {
+    "baseus_pair_device" -> R.string.setting_baseus_pair_device
+    "baseus_tip_reset" -> R.string.setting_baseus_tip_reset
+    "baseus_anc_test" -> R.string.setting_baseus_anc_test
+    "baseus_alarm_preview" -> R.string.setting_baseus_alarm_preview
+    "baseus_alarm_new" -> R.string.setting_baseus_alarm_new
+    "baseus_alarm_save" -> R.string.setting_baseus_alarm_save
+    "baseus_alarm_delete" -> R.string.setting_baseus_alarm_delete
+    "baseus_alarm_cancel" -> R.string.cancel
     "hw_ring_left", "hw_ring_right" -> R.string.setting_find_start
     "hw_pair_new" -> R.string.setting_hw_pair_new_start
     "op_eq_new" -> R.string.setting_op_eq_new
@@ -2107,10 +2269,12 @@ private fun actionStart(key: String): Int = when (key) {
     "sh_auracast_scan" -> R.string.setting_sh_auracast_scan
     "sk_voice_on" -> R.string.setting_sk_voice_on
     "sk_voice_off" -> R.string.setting_sk_voice_off
-    else -> R.string.setting_action_start
+    else -> if (key.startsWith("baseus_peer_forget_")) R.string.setting_baseus_peer_forget else R.string.setting_action_start
 }
 
 private fun actionStop(key: String): Int = when (key) {
+    "baseus_pair_device" -> R.string.setting_baseus_pair_stop
+    "baseus_alarm_preview" -> R.string.setting_baseus_alarm_preview_stop
     "hw_ring_left", "hw_ring_right" -> R.string.setting_find_stop
     "find", "find_phone" -> R.string.setting_find_stop
     "nc_optimizer" -> R.string.setting_nc_optimizer_stop

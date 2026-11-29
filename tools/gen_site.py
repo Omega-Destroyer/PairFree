@@ -207,6 +207,17 @@ BRANDS = [
         notes="Skullcandy support is read from the Skullcandy app 5.0.6 and its SDK. It has not been tried with PairFree on any product yet.",
     ),
     dict(
+        slug="baseus", page="baseus", name="Baseus", app="the Baseus app",
+        title="Open-source Baseus app alternative",
+        lead="PairFree is a free, open-source app for adjusting supported Baseus audio devices over Bluetooth on Android and Windows, without an account.",
+        does=[
+            "Battery, noise modes and cancellation strength.",
+            "Eight-band custom EQ, presets, spatial audio and bass boost.",
+            "Button assignments, sleep mode, volume limit and connection settings.",
+        ],
+        notes="Baseus coverage comes from the Android 2.18.0 app and public configuration. Bowie MH1 and Bowie MC2 NC have virtual test results. The supported-device table records which models still need service discovery or physical tests.",
+    ),
+    dict(
         slug="huawei", page="huawei", name="Huawei and Honor", app="HUAWEI Audio Connect (formerly AI Life)",
         title="Open-source HUAWEI AI Life alternative for FreeBuds",
         lead="PairFree is a free, open-source Android and Windows app that controls Huawei FreeBuds, FreeClip, FreeLace, Eyewear and Honor earbuds without HUAWEI AI Life: no account, no internet access.",

@@ -128,7 +128,6 @@ Brands PairFree does not support yet, in the order they are planned:
 
 1. Fairbuds
 2. Motorola (Moto Buds)
-3. Dell
 
 If you own a pair and want to help test one, [open an issue](https://github.com/Omega-Destroyer/PairFree/issues).
 

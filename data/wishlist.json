@@ -62,12 +62,6 @@
       "reported": "issue #59"
     },
     {
-      "id": "arabic-script-font",
-      "brand": "all",
-      "what": "IBM Plex Sans Arabic beside the app's IBM Plex font, for a consistent look in Persian and Arabic.",
-      "reported": "issue #89"
-    },
-    {
       "id": "epos-headsets",
       "brand": "all",
       "what": "EPOS headsets (EPOS C20).",

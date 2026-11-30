@@ -1,11 +1,11 @@
-PairFree aims to be one app for the settings of nearly any earbuds and headphones. It replaces heavy, brand-specific apps with a light, fast one that talks to your earbuds directly over Bluetooth.
+PairFree aims to be one app for the settings of nearly any earbuds and headphones: a light replacement for the brands' own apps that talks to your earbuds directly over Bluetooth.
 
 Why PairFree:
 
-• No account and no internet: the app has no internet permission, so it cannot go online
-• Nothing leaves your phone unless you share it, such as a device report or an equalizer profile. No ads, analytics or crash reports
-• One app for every brand: the same screens, instead of one vendor app each
-• Few permissions: Bluetooth for paired earbuds, and notifications for the optional status notification. For some LE-only models (JBL, QCY, Sennheiser, Skullcandy), finding nearby devices, asked for only when you open one, never used for location. No contacts
+• No account, and no internet permission: the app cannot go online
+• Nothing leaves your phone unless you share it. No ads, analytics or crash reports
+• The same screens for every brand
+• Few permissions: Bluetooth for paired earbuds, and notifications for the optional status notification. For some LE-only models, finding nearby devices, asked only when you open one, never used for location
 • Small and quick: about 7 MB
 • Needs Android 12 or later (the PC version: Windows 10 or 11, 64-bit)
 • Open source (GPL-3.0), every protocol documented and tested
@@ -35,7 +35,7 @@ Supported brands (models; tried on):
 • Dell: 9 headsets, earbuds and a speakerphone, none tried yet
 • Fairphone: Fairbuds, Fairbuds 2 and XL, none tried yet
 
-Each is built from the brand's own app, checked against open-source projects and users' device reports.
+Each is built from the brand's own app, checked against open-source projects and device reports.
 
 What it controls, on the models that have each:
 
@@ -50,7 +50,7 @@ What it controls, on the models that have each:
 • A status notification with the battery and buttons for noise control and game mode
 • A home screen widget with buttons for noise control choices and EQ profiles
 
-PairFree shows only what your earbuds support. Models not marked as tried rely on the brand's own app and on your reports: the Device tab copies a device report you can send. Record from the official app saves, on your phone, what the brand's app sends your earbuds, so PairFree can learn it; it keeps only those messages, with the address and serial number masked.
+PairFree shows only what your earbuds support. For models not marked as tried, please send a device report (Device tab). Record from the official app saves, on your phone, what the brand's app sends your earbuds, with the address and serial number masked.
 
 Close the brand's own app before using PairFree: only one app can control the earbuds at a time.
 

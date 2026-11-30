@@ -69,7 +69,7 @@ internal class SettingRows(
     private val call: RowCallbacks,
 ) {
     private val dellLocalizedInformation = setOf("dell_case_charging", "dell_conversation_focus", "dell_eq_custom", "dell_eq_save_status")
-    private val confirmKeys = setOf("restart", "power_off", "sh_personalized_reset", "hw_pair_new", "dell_save_eq", "dell_create_eq")
+    private val confirmKeys = setOf("restart", "power_off", "sh_personalized_reset", "hw_pair_new", "baseus_alarm_delete", "baseus_tip_reset", "dell_save_eq", "dell_create_eq")
     private val confirmChoices = setOf("sh_peer_delete", "bose_peer_delete", "sc_peer_delete", "sc_dongle_remove", "hw_eq_delete")
     private val links = mapOf("find_hub" to "https://www.google.com/android/find", "sk_tile" to "https://www.tile.com/")
 
@@ -118,7 +118,13 @@ internal class SettingRows(
         is Setting.Text -> Tappable(
             Split(titleWithNote(setting.key), Label(setting.value.ifEmpty { s.text("unknown") }, theme.body, theme.accent, Align.END), 140f),
             "row_${setting.key}",
-        ) { call.askText(words.settingTitle(setting.key), words.settingTitle(setting.key), setting.maxLength, s.text("setting_sh_auracast_code_send")) { call.change(SettingChange.Choice(setting.key, it)) } }
+        ) {
+            val alarmTime = setting.key == "baseus_alarm_time"
+            val title = words.settingTitle(setting.key)
+            val hint = if (alarmTime) s.text("setting_baseus_alarm_time_hint") else title
+            val confirm = s.text(if (alarmTime) "setting_baseus_alarm_save" else "setting_sh_auracast_code_send")
+            call.askText(title, hint, setting.maxLength, confirm) { call.change(SettingChange.Choice(setting.key, it)) }
+        }
         is Setting.Level -> level(setting)
         is Setting.Action -> action(setting)
         is Setting.Information -> Split(
@@ -190,14 +196,16 @@ internal class SettingRows(
 
     private fun action(setting: Setting.Action): Widget {
         val key = setting.key
-        val text = s.text(if (setting.active) words.actionStop(key) else words.actionStart(key))
+        val text = if (key.startsWith("baseus_alarm_edit_")) words.settingTitle(key)
+        else s.text(if (setting.active) words.actionStop(key) else words.actionStart(key))
         return Button(text, "act_$key", primary = setting.active) {
             val link = links[key]
             when {
                 link != null -> call.openUrl(link)
-                key in confirmKeys || key == "dell_find_sound" && !setting.active -> {
-                    val body = when (key) {
+                key in confirmKeys || key.startsWith("baseus_peer_forget_") || key == "dell_find_sound" && !setting.active -> {
+                    val body = if (key.startsWith("baseus_peer_forget_")) "setting_baseus_peer_forget_body" else when (key) {
                         "power_off" -> "setting_power_off_body"
+                        "baseus_alarm_delete" -> "setting_baseus_alarm_delete_body"
                         "sh_personalized_reset" -> "setting_sh_personalized_reset_body"
                         "hw_pair_new" -> "setting_hw_pair_new_body"
                         "dell_find_sound" -> "setting_dell_find_sound_warning"

@@ -58,7 +58,21 @@ public data class JblModel(
     val gestureUll: Boolean = false,
     /** Protocol 4 models with the customized button page: its gestures' entry, "common" or a product id (data/jbl/gesture_config.json). */
     val p5Gestures: String? = null,
+    /**
+     * The newer gesture page (GestureUi4Card) on the models that are not on Airoha's chips: each side's sets from the model's dashboard file, as
+     * "left:set=tap,double,triple,hold;set=...|right:...", an empty action for a gesture the set does not write (devices.json ui4_gestures; section 4.9.1).
+     */
+    val ui4Gestures: String? = null,
 ) {
+    /** [ui4Gestures] by side and set: the actions of tap, double tap, triple tap and hold, null where the set leaves the gesture alone. */
+    public val ui4Sets: Map<String, Map<String, List<Int?>>> get() = ui4Gestures?.split('|')?.associate { side ->
+        val (name, sets) = side.split(':', limit = 2)
+        name to sets.split(';').filter { it.isNotEmpty() }.associate { set ->
+            val (id, actions) = set.split('=', limit = 2)
+            id to actions.split(',').map { it.toIntOrNull() }
+        }
+    }.orEmpty()
+
     /** The gestures of the customized button page, each a protocol 4 feature (docs/jbl/PROTOCOL.md section 6.1). */
     public val p5GestureList: List<JblP5Gesture> get() = p5Gestures?.let { JBL_P5_GESTURES[it] }.orEmpty()
 

@@ -1,7 +1,7 @@
 # Nothing and CMF protocol
 
-How Nothing and CMF earbuds and headphones are controlled, as PairFree does it. No Nothing or CMF
-model has been tried with PairFree yet.
+How Nothing and CMF earbuds and headphones are controlled, as PairFree does it. Users' device
+reports from a Nothing Ear (B171, issue #41) and Ear (open) (B174, issue #91) are the only trials with PairFree so far.
 
 ## 1. Sources
 
@@ -221,17 +221,39 @@ The Ear (3a) (B190) is newer than 3.4.15. Its row comes from nadamas, which read
 and tried its features. A product id PairFree does not know gets every setting its earbuds answer
 for.
 
+## 6.1 Advanced equalizer (2026-11-29)
+
+Eight parametric bands, from Nothing X's `EQEntity`, `AdvanceEQViewModel` and `EQAlgorithm`, and a user's recording of Nothing X with an
+Ear (open) (`data/nothing/reports/B174_1.0.1.28.txt`, issue #91), which PairFree's bytes match.
+
+- **Switch:** `F04F` the mode and a 0 (`01 00` on), as the recording shows (3.4.15's Kotlin sends the mode alone; off is taken to have the same
+  second byte); `C04C` reads it. Nothing X turns it on with its advanced tab and off with its simple one.
+- **Curve:** `C04D` with `FF 00` (the curve in use) or `00 00` (profile 0) answers, and `F050` writes: the profile index, the band count (8), the
+  total gain (a little-endian float), then per band the filter type (1 peak) and floats for gain, frequency and Q. A count of 0 is a curve never set.
+- **Profile index:** Nothing X writes every curve it makes with profile 0 and keeps its named profiles on the phone, so PairFree writes the
+  index it read, 0 on a curve never set.
+- **Limits:** gain -6 to 6 dB in half steps (`EQGainDragBar`), Q 0.1 to 10, and each band's frequency within its own range (20-99, 100-199,
+  200-399, 400-999, 1000-2999, 3000-5999, 6000-11999, 12000-20000 Hz; they start at 55, 110, 220, 440, 1320, 3300, 6600 and 13200 Hz).
+- **Total gain:** 0 for a flat curve (the recording's), else minus one more than the whole dB of the curve's highest point, worked out as
+  `EQAlgorithm` does: peaking filters at 441000 Hz with the gain and frequency cut to whole numbers, each point held as a float. A cut alone
+  therefore goes with -1 dB.
+- **PairFree:** the Sound tab's switch, then while it is on a gain row for each band, the frequency and Q of a chosen band, and a reset to
+  flat. It does not switch the mode off when a preset or the three-band curve is chosen (the screen says to turn it off first), since PairFree
+  sends that equalizer again on every connection.
+- **Not seen:** filter types other than peak (the editor makes none), a curve with gains in a recording, and a real earbud taking PairFree's write.
+  Nothing X's import, sharing and named profiles stay on the phone and are not part of the protocol.
+
+## 6.2 What a real Ear (open) confirmed (issue #91, 2026-11-28)
+
+Nothing X's own messages in that recording match PairFree's: the key table and `F003` writes (a count of 1, device, button, gesture,
+action; pinch and hold's 18 is volume up and 19 volume down, 11 the voice assistant, 1 no action), low lag as `F040` 01 on and 02 off,
+and the reads PairFree sends. `C00E` answers nine switches (wear detection, game mode, fast pair, new mobile, multi split, auto answer,
+noise reduction for cancelling and for calls, volume adjust); Nothing X 3.4.15 writes only wear detection (`extraFeatureStatus`), so
+PairFree offers no others. The app there also sent `C063`, `F00A` (the clock), `F070` (not in 3.4.15) and `FC21` (a log), none of which
+PairFree needs.
+
 ## 7. Not yet
 
-- **Advanced EQ:** `F04F`/`C04C` the mode (0 off, 1 on: Nothing X's advanced tab). `F050`/`C04D`
-  the curve (`EQEntity`): the profile index, a count, the total gain (a little-endian float), then
-  for each band its filter type and its gain, frequency and Q as floats; `C04D` asks with a profile
-  index, 255 for the current one. Nothing X's default is eight bands at 55, 110, 220, 440, 1320,
-  3300, 6600 and 13200 Hz, Q 1, type 1. When it sends a profile the total gain is minus the peak of
-  the whole curve's response (`EQAlgorithm`, rounded up to the next whole dB), not of the highest
-  band. Left out until a report shows what the profile index means on the earbuds (Nothing X keeps
-  its profiles on the phone, and writing one index may replace what it stored there) and how the
-  mode and the presets interact. nada uses `C06C`/`C06D`, which are not in 3.4.15.
 - **Dual connection** (`F01A` write, `C027` read): built 2026-11-13 from Nothing X's Kotlin (`TWSDeviceExtKt.dual`, `DualConnectViewModel`): one byte, 1 on and 0 off, any
   other value on a read counts as on; shown on the models whose table row has `dual_connection`. The paired devices' list (`C02E`/`E00E` and the connect and disconnect
   writes) holds other devices' addresses and stays unsent. Some models restart after a change (`dualConnectionReboot`, in Dart).
@@ -243,7 +265,6 @@ for.
   half an hour to four hours; only the CMF Headphone Pro's row has `powerOffTime`), **call transparency** (`F060`/`C05F`, one byte; the Ear (3)) and the **advanced equalizer's switch**
   (`F04F`/`C04C`, one byte; the models with `advancedEq`). The Dart `EarHelper` has no method for the 3D sound, smart ANC and smart free, adaptive EQ, bass enhancer mode, FIR ANC,
   high volume gain, system audio, box LED or LE switch commands, nor does the Kotlin layer call them, so their payloads are in no source (`data/unused_ids.json` says so for each).
-  Not built: the super mic and walkie-talkie modes of the Ear (3) (`F05F`/`F061`: phone recording features), and the advanced equalizer's curve (the eight bands are edited by Nothing X's
-  own EQ pages as phone-held profiles).
+  blocked: the super mic and walkie-talkie modes of the Ear (3) (`F05F`/`F061`) are phone-side audio features, and PairFree does not use the phone's microphone; checked: `supermic/NtSupperMicApi` (watches Android's audio devices, sends no command) and `walktalk/WalkieTalkieService` (a foreground service with a turn-off button, sends no command); what the Dart layer sends for the two commands was not read.
 - **Ear tip fit test:** started with `F014` (`SET_LEAK_DETECT`) and the byte 1; the result arrives as `E00D`, one byte per earbud (left, right). The start and the layout are from the open-source web client ear-web and desktop client attune (AGPL-3.0: facts only), which send them on the Ear (2), Ear (a), Ear, Ear (3) and the CMF Buds models; Nothing X's own start sits in its Dart code (`libapp.so`, not yet read, `isSupportEarTipFitTest` gates the screen). Which value means what (0 good, 1 poor, 2 not in the ear) is attune's reading, not Nothing X's: inferred, to be settled by a recording or the Dart code. PairFree offers the test on the models whose feature table says `fit_test` (`NothingTest.fitTestOnTheModelsThatHaveItAndNoOther`).
 - **Other features:** personalised noise cancelling and sound (Mimi).

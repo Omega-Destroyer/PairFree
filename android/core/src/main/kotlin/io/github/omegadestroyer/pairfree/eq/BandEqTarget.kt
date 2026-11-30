@@ -1,9 +1,11 @@
 package io.github.omegadestroyer.pairfree.eq
 
 import io.github.omegadestroyer.pairfree.protocol.BandEq
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.BandEqReport
 import io.github.omegadestroyer.pairfree.protocol.EqLayout
 import io.github.omegadestroyer.pairfree.protocol.EqPreset
+import io.github.omegadestroyer.pairfree.protocol.EqTuning
 import io.github.omegadestroyer.pairfree.protocol.toLayout
 
 /**
@@ -28,11 +30,23 @@ class BandEqTarget(val source: BandEq) : EqTarget {
 
     val layout: EqLayout = source.toLayout()
 
-    override fun frames(layout: EqLayout, setting: EqSetting, preset: EqPreset?): List<ByteArray> =
-        (if (preset != null) source.eqPresetFrames(preset.name, setting.preampDb) else source.eqCustomFramesDb(setting.gains, setting.preampDb)).orEmpty()
+    override val tuning: EqTuning? = source.eqTuning.takeIf { hasCustom }
+
+    override fun frames(layout: EqLayout, setting: EqSetting, preset: EqPreset?): List<ByteArray> {
+        // Earbuds that keep their bands are given them with every curve, the default ones ([layout]'s) where none was moved.
+        val own = if (source.eqWritesBands && tuning != null) layout.bands.map { EqBandTune(it.hz, it.q) } else null
+        val tune = setting.tune?.takeIf { tuning != null } ?: own
+        val presetGains = preset?.let { source.eqPresetGains[it.name] }
+        return when {
+            own != null && presetGains != null -> source.eqTunedFrames(presetGains, own, setting.preampDb)
+            preset != null -> source.eqPresetFrames(preset.name, setting.preampDb)
+            tune != null -> source.eqTunedFrames(setting.gains, tune, setting.preampDb)
+            else -> source.eqCustomFramesDb(setting.gains, setting.preampDb)
+        }.orEmpty()
+    }
 
     /** [reported] as what the opener hands the screen. */
-    fun reportedAs(report: BandEqReport, current: List<Double> = emptyList()): EqReported? = reported(report, current)?.let { EqReported(it.first, it.second) }
+    fun reportedAs(report: BandEqReport, current: List<Double> = emptyList()): EqReported? = reported(report, current)?.let { EqReported(it.first, it.second, tune = report.tune) }
 
     /** What the earbuds hold, as the screen's profile (null for the custom curve) and gains; null while they have not said. */
     fun reported(report: BandEqReport, current: List<Double>): Pair<String?, List<Double>>? =

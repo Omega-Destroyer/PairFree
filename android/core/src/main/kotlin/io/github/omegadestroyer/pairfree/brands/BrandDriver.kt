@@ -80,7 +80,7 @@ class PlatformInfo(val os: String, val osAndDevice: String, val madeBySamsung: B
 /** What the Sound tab says while a brand's earbuds have no equalizer to show; each has a text of its own in the language file (`eq_<name>`). */
 enum class EqNote {
     UNAVAILABLE, APPLE, BEATS, BOSE, CAMBRIDGE, CAMBRIDGE_CONNECT, EARFUN, JBL, NOTHING, ONEMORE, ONEPLUS, PIXEL, QCY, SENNHEISER, SONY_NONE,
-    SOUNDCORE_UNCHECKED,
+    SOUNDCORE_UNCHECKED, BASEUS,
 }
 
 /** What changed about the earbuds' EQ, for [io.github.omegadestroyer.pairfree.eq.EqOpener]. */
@@ -483,7 +483,7 @@ object Brands {
     val ALL: List<BrandSpec> by lazy {
         listOf(
             SoundpeatsSpec, SoundcoreSpec, SamsungSpec, SonySpec, BoseSpec, JblSpec, AppleSpec, NothingSpec, PixelSpec,
-            QcySpec, OneMoreSpec, EarfunSpec, CambridgeSpec, OneplusSpec, SennheiserSpec, JabraSpec, SkullcandySpec, HuaweiSpec, DellSpec,
+            QcySpec, OneMoreSpec, EarfunSpec, CambridgeSpec, OneplusSpec, SennheiserSpec, JabraSpec, SkullcandySpec, HuaweiSpec, BaseusSpec, DellSpec,
         )
     }
 

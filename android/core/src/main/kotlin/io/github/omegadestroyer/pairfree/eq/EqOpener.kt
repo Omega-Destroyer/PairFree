@@ -1,6 +1,7 @@
 package io.github.omegadestroyer.pairfree.eq
 
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.brands.Brands
 import io.github.omegadestroyer.pairfree.brands.EqEvent
 import io.github.omegadestroyer.pairfree.bluetooth.EarbudsConnection
@@ -14,7 +15,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 /** What earbuds that report their EQ hold now: the preset's profile id (null for a curve of the user's own) and the gains in whole dB. */
-class EqReported(val profileId: String?, val gains: List<Double>, val resendCustom: Boolean = false)
+class EqReported(val profileId: String?, val gains: List<Double>, val resendCustom: Boolean = false, val tune: List<EqBandTune>? = null)
 
 /**
  * One brand's equalizer, ready for the Sound tab: its [layout] and [target], a [key] that says when the screen must be opened again
@@ -84,7 +85,7 @@ class EqOpener(
         val state = equalizer.state.value ?: return
         val reported = source.reported(state.setting.gains) ?: return
         unreported = false
-        equalizer.reported(reported.profileId, reported.gains)
+        equalizer.reported(reported.profileId, reported.gains, reported.tune)
         if (reported.resendCustom && samsungCurveResent != address) {
             // The earbuds hold a custom curve but forget its values when they power off: it goes out again, once per connection.
             samsungCurveResent = address

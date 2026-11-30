@@ -26,6 +26,7 @@ import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
 import io.github.omegadestroyer.pairfree.protocol.Model
+import io.github.omegadestroyer.pairfree.protocol.Form
 import io.github.omegadestroyer.pairfree.protocol.blockedByLdac
 import io.github.omegadestroyer.pairfree.protocol.offers
 import io.github.omegadestroyer.pairfree.status.StatusUi
@@ -49,6 +50,7 @@ internal fun DeviceScreen(
     onFitTest: () -> Unit = {},
     onSealCheck: () -> Unit = {},
     onSleepSounds: (() -> Unit)? = null,
+    localSleep: LocalSleepSelection? = null,
 ) {
     var picker by remember { mutableStateOf<Picker?>(null) }
     var confirmReset by remember { mutableStateOf(false) }
@@ -108,7 +110,11 @@ internal fun DeviceScreen(
             }
         }
 
-        if (!state.hasFitTest) {
+        val supportsSleepAudio = model?.code == "Baseus Sleep SK1" ||
+            settings.any { group -> group.settings.any { it.key == "baseus_sleep_mode" } }
+        if (localSleep != null && supportsSleepAudio) LocalSleepSound(localSleep)
+
+        if (!state.hasFitTest && model?.form != Form.SPEAKER) {
             // Earbuds without a fit test of their own can still use JBL's tone check (PairFree's version, for every brand).
             Panel {
                 Label(stringResource(R.string.ear_tips))

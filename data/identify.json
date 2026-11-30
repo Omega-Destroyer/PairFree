@@ -19,10 +19,17 @@
     "JABRA": ["Jabra"],
     "SKULLCANDY": ["Skullcandy"],
     "HUAWEI": ["FreeBuds", "FreeClip", "FreeLace", "FreeArc", "FlyPods"],
+    "BASEUS": ["Baseus"],
     "DELL": []
   },
   "not_ours": ["Pixel Watch", "OnePlus Watch", "OnePlus Nord Watch", "OPPO Watch", "Redmi Buds", "Galaxy Watch", "SOUNDPEATS Watch", "Nothing Phone", "CMF Watch"],
   "names": [
+    {"name": "Baseus Bowie MH1", "brand": "BASEUS", "model": "Baseus Bowie MH1"},
+    {"name": "Bowie MH1", "brand": "BASEUS", "model": "Baseus Bowie MH1"},
+    {"name": "Bowie MC2 NC", "brand": "BASEUS", "model": "Baseus Bowie MC2 NC"},
+    {"name": "Bowie H1", "brand": "BASEUS", "model": "Bowie H1"},
+    {"name": "Bowie P1", "brand": "BASEUS", "model": "Bowie P1"},
+    {"name": "Sleep SK1", "brand": "BASEUS", "model": "Baseus Sleep SK1"},
     {"name": "Dell WL3024", "brand": "DELL"},
     {"name": "Dell WL5024", "brand": "DELL"},
     {"name": "Dell WL7024", "brand": "DELL"},

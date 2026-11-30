@@ -132,7 +132,7 @@ class QcyDriver(host: DriverHost, private val device: Paired) : TalkDriver<ByteA
         val eq = session.eq ?: return null
         val band = QcyBandEq(session, eq)
         val target = BandEqTarget(band)
-        return EqSource(session to eq.freqs, target.layout, target) { current -> this.session?.eq?.let { band.report(it) }?.let { target.reportedAs(it, current) } }
+        return EqSource(session to eq.freqs.size, target.layout, target) { current -> this.session?.eq?.let { band.report(it) }?.let { target.reportedAs(it, current) } }
     }
 
     override fun report(info: ReportInfo): String? {

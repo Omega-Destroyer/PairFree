@@ -115,7 +115,7 @@ class StatusService : Service() {
         // Android wants the notification at once, on every start: the earbuds as they stand when
         // the channel is open already, else connecting. A placeholder here would stay until the
         // earbuds next change something.
-        val first = if (onIt) StatusNotification.build(this, target, hub.connection.state.value, status) else StatusNotification.build(this, target, EarbudState(), LinkStatus.Idle)
+        val first = if (onIt) StatusNotification.build(this, target, hub.connection.state.value, status, hub.connection.settings.value) else StatusNotification.build(this, target, EarbudState(), LinkStatus.Idle, emptyList())
         ServiceCompat.startForeground(this, NOTIFICATION_ID, first, ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE)
         shown = key(first)
         if (target == null) return stop()
@@ -210,7 +210,7 @@ class StatusService : Service() {
             delay(PUT_BACK_MS)
             if (device != earbuds || !canNotify(this@StatusService)) return@launch
             val hub = hub
-            val notification = StatusNotification.build(this@StatusService, earbuds, hub.connection.state.value, hub.connection.status.value)
+            val notification = StatusNotification.build(this@StatusService, earbuds, hub.connection.state.value, hub.connection.status.value, hub.connection.settings.value)
             shown = key(notification)
             NotificationManagerCompat.from(this@StatusService).notify(NOTIFICATION_ID, notification)
         }
@@ -374,7 +374,7 @@ internal object StatusNotification {
      * tapping it steps to the next mode. Expanded, game mode has a button too. Tapping
      * elsewhere opens PairFree.
      */
-    fun build(context: Context, device: Paired?, state: EarbudState, status: LinkStatus, groups: List<io.github.omegadestroyer.pairfree.protocol.SettingGroup> = emptyList()): Notification = with(context) {
+    fun build(context: Context, device: Paired?, state: EarbudState, status: LinkStatus, groups: List<io.github.omegadestroyer.pairfree.protocol.SettingGroup>): Notification = with(context) {
         val title = device?.name ?: getString(R.string.app_name)
         val connected = status is LinkStatus.Connected
         val line = when (status) {

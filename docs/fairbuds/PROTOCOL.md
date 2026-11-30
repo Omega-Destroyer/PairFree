@@ -141,3 +141,33 @@ PairFree follows this framing, limiting each write to the smaller of 512 and the
 waits for the RACE reply after all chunks have been sent. It closes the GATT stream if a write fails during
 this sequence so that a later command cannot follow an incomplete RACE frame. This path also handles long
 peer relay packets. Incoming RACE bytes are reassembled from the encoded length across notifications.
+
+## What the firmware handles beyond the app
+
+Read from the firmware images the app bundles (owner, 2026-11-30), outside the repository. The app has no control for any of these.
+
+### Original Fairbuds, firmware 6.5
+
+The QXW dispatcher's table (`tbb` at file offset `09a052`) has eight commands: `10` preset, `20` curve, `27` status, and:
+
+| Command | Handler | PairFree |
+| --- | --- | --- |
+| `2C`, type `02`, length `01`, mode | Logs "app set anc mode %d" and calls `app_anc_loop_switch_user`. The in-ear routine `app_in_ear_ctrl_anc_func` (`100068`) gives the numbers by its messages: 0 off, 1 transparency, 2 noise cancelling. | Noise control on the Home tab. |
+| `26`, type `01`, length `01`, on | `set_JSA1228_disable` (the JSA1228 is the proximity sensor): `00` disables it, anything else enables it. Stored with the EQ mode ("eqmode, Wear_det_disable"). | Wear detection on the Controls tab. |
+| `2A`, type `01`, length `01`, on | Starts a repeating timer, `app_search_bt_warning_timer_handler`, playing the warning tone; `00` stops it. | Find my earbuds, confirmed first. |
+| `24` | `app_bt_factory_reset_from_ble_cmd`. | Never sent. |
+| `2D` | Renames the earbuds. | Never sent (PairFree renames no earbuds). |
+
+None of them is reported back: the `27` reply holds battery, four fixed bytes and the name. A row shows only what was set in the connection. Revision 1.1 (firmware 6.6) has no image in the app, so these are offered on 6.5 alone.
+
+The `20` handler copies `0x18` bytes (`09a196`), eight rows, which confirms that the app's own five-row write does not fit this firmware.
+
+### Fairbuds XL, both generations
+
+The images are Qualcomm QCC512x upgrade files with their debug text. The GAIA handler names `SET_LED_CONTROL` and `SET_VOICE_PROMPT_CONTROL` besides the EQ commands. With the numbers of Qualcomm's library, which the app bundles (`qa.r2`): LED get `0287`, set `0207`; voice prompts get `028A`, set `020A`; one byte, 0 or 1. PairFree shows each once the headphones answer its read.
+
+The images also store a standby timer, a transparency level, an ANC type and the ANC button's choices. The code that handles them is XAP, which the tools here cannot disassemble, and no message number for them is known (checked: the images' strings, the app's command list).
+
+### Fairbuds 2
+
+The image is encrypted or compressed throughout (entropy 8.0 bits per byte, no LZMA stream found), so nothing is taken from it.

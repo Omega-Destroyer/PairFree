@@ -124,4 +124,4 @@ The archive has no license file. PairFree uses the capture facts and independent
 
 [jurf/fairbuds](https://github.com/jurf/fairbuds), MIT, revision `985dac10af87cddda509fe4bbf9bbcb2cf0d1429`.
 It confirms the QXW GATT path and gain encoding on original Fairbuds. Its eight-band writer and
-presets differ from Fairbuds Android 5.3.0. See [Fairbuds protocol](fairbuds/PROTOCOL.md) for the evidence.
+presets differ from Fairbuds Android 5.3.0, whose five-row write does not fit firmware 6.5 (its handler copies eight rows). PairFree follows the tool and the firmware there. See [Fairbuds protocol](fairbuds/PROTOCOL.md) for the evidence.

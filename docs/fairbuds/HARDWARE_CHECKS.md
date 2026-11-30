@@ -2,7 +2,7 @@
 
 These checks use PairFree's Device and Sound tabs. Record the model, firmware, and result of each action.
 The Device tab's **Copy device report** includes firmware, battery and the EQ state PairFree can read.
-For Fairbuds 2 it includes gesture rows after the optional read. Send only the report and the observations for
+Send only the report and the observations for
 the earbuds under test.
 
 ## Original Fairbuds, revision 1.1 and both XL generations
@@ -26,10 +26,14 @@ If the vendor app on that setup can apply EQ, record its app version, preset lab
 and the result of changing one band. A signed app archive from the corresponding release or a device-specific
 recording of that EQ exchange can establish which write format the version uses.
 
+## Switches read from the firmware
+
+- Original Fairbuds 6.5: set each noise mode and listen; turn wear detection off, take a bud out and see that music goes on; start and stop find my earbuds. Report which did what.
+- XL: whether the indicator light and voice prompt switches appear, and whether each does what it says.
+
 ## Fairbuds 2
 
-1. Take both earbuds out of the case and connect in PairFree. Go to **Device → Touch → Read gesture map
-   for device report**. When the button returns to its original label, select **Copy device report** and save that text.
+1. Take both earbuds out of the case and connect in PairFree, then copy the device report.
 2. In media playback, set the starting volume near the middle of its range. Hold the left and right buds
    separately and note which direction each moves the phone's media-volume slider. Check double and triple taps
    on both sides. With a test call, check answer, decline and end separately.

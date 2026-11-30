@@ -2372,6 +2372,200 @@
       "status": "built",
       "what": "The curve covers 44.1, 48, 88.2 and 96 kHz, the list the app's Flutter code passes for the WL727 (0x4b9c20).",
       "reported": "Completeness review of brand/dell, 2026-11-30"
+    },
+    {
+      "id": "fairbuds-controls",
+      "brand": "fairbuds",
+      "models": [
+        "all"
+      ],
+      "status": "built",
+      "what": "Battery, firmware, presets and custom EQ on all five entries; noise control, gains and find on the Fairbuds 2.",
+      "reported": "Completeness review of brand/fairbuds, 2026-11-30"
+    },
+    {
+      "id": "fairbuds-eq-frequency-and-q",
+      "brand": "fairbuds",
+      "models": [
+        "Fairbuds 2",
+        "Fairbuds XL"
+      ],
+      "status": "built",
+      "what": "The user's own frequency and Q per band, from the app's shapes.",
+      "reported": "Completeness review of brand/fairbuds, 2026-11-30"
+    },
+    {
+      "id": "fairbuds-original-firmware-switches",
+      "brand": "fairbuds",
+      "models": [
+        "Fairbuds on firmware 6.5"
+      ],
+      "status": "built",
+      "what": "Noise mode (2C), wear detection (26) and find (2A), read from the bundled firmware; the app has none of them.",
+      "reported": "Completeness review of brand/fairbuds, 2026-11-30"
+    },
+    {
+      "id": "fairbuds-xl-light-and-prompts",
+      "brand": "fairbuds",
+      "models": [
+        "Fairbuds XL"
+      ],
+      "status": "built",
+      "what": "LED and voice prompt switches over GAIA, named in the bundled firmware; shown once read.",
+      "reported": "Completeness review of brand/fairbuds, 2026-11-30"
+    },
+    {
+      "id": "fairbuds-not-in-app",
+      "brand": "fairbuds",
+      "models": [
+        "all"
+      ],
+      "status": "not-applicable",
+      "what": "Button remapping, multipoint and codec settings: the app has no control for them.",
+      "reported": "Completeness review of brand/fairbuds, 2026-11-30",
+      "read": [
+        {
+          "path": "E:/Builds/research/fairbuds-2026-11-20/vendor/sources/com/fairphone/fairsound/feature/settings/setting/AppSetting.java",
+          "what": "The whole settings list: colour, data export, tips, support, legal, firmware."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/fairbuds-2026-11-20/vendor/sources/com/fairphone/fairsound/feature",
+          "glob": "\\.java$",
+          "pattern": "(?i)multipoint|setGesture|keyMap",
+          "expect": "none"
+        }
+      ]
+    },
+    {
+      "id": "fairbuds-original-older-firmware-eq",
+      "brand": "fairbuds",
+      "models": [
+        "Fairbuds below firmware 6.5"
+      ],
+      "status": "needs-report",
+      "what": "Which EQ write firmware below 6.5 takes. The app bundles no image of it and treats it as due for an update.",
+      "reported": "Completeness review of brand/fairbuds, 2026-11-30",
+      "needs": "A device report from original Fairbuds below 6.5, or an image or Fairbuds app release for that firmware (the archive downloads tried returned 43-byte placeholder pictures).",
+      "read": [
+        {
+          "path": "E:/Builds/research/fairbuds-2026-11-20/legacy-apks",
+          "what": "The four downloads of older app releases are GIF placeholders."
+        },
+        {
+          "path": "E:/Builds/research/fairbuds-2026-11-20/vendor/resources/res/raw/fw_fairbuds_6_5.bin",
+          "what": "The only original Fairbuds image the app holds."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/fairbuds-2026-11-20/vendor/resources/res/raw",
+          "glob": "^fw_fairbuds_6_5\\.bin$",
+          "pattern": "COMMAND_EQ_PARM_SET",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "fairbuds-xl-stored-settings",
+      "brand": "fairbuds",
+      "models": [
+        "Fairbuds XL"
+      ],
+      "status": "needs-report",
+      "what": "The standby timer, transparency level, ANC type and ANC button choices the XL firmware stores: no message number is known.",
+      "reported": "Completeness review of brand/fairbuds, 2026-11-30",
+      "needs": "A Bluetooth capture of a tool or app that changes one of them, or an XAP disassembly of the firmware's GAIA handler.",
+      "read": [
+        {
+          "path": "E:/Builds/research/fairbuds-2026-11-20/vendor/resources/res/raw/fw_xl_v2_208.bin",
+          "what": "The debug text names the stored values and the GAIA handler; the code is XAP."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/fairbuds-2026-11-20/vendor/resources/res/raw",
+          "glob": "^fw_xl_v2_208\\.bin$",
+          "pattern": "StandbyTimer",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "fairbuds-hardware-validation",
+      "brand": "fairbuds",
+      "models": [
+        "all"
+      ],
+      "status": "needs-report",
+      "what": "Nothing has met a Fairphone product.",
+      "reported": "Completeness review of brand/fairbuds, 2026-11-30",
+      "needs": "A device report from any Fairbuds, and for the switches read from firmware what each did (docs/fairbuds/HARDWARE_CHECKS.md).",
+      "read": [
+        {
+          "path": "docs/fairbuds/VIRTUAL_TESTING.md",
+          "what": "Virtual devices only."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/fairbuds",
+          "glob": "^VIRTUAL_TESTING\\.md$",
+          "pattern": "(?i)synthetic",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "fairbuds-firmware-update",
+      "brand": "fairbuds",
+      "models": [
+        "all"
+      ],
+      "status": "blocked",
+      "what": "The app updates firmware.",
+      "reported": "Completeness review of brand/fairbuds, 2026-11-30",
+      "rule": "firmware",
+      "read": [
+        {
+          "path": "docs/fairbuds/SETTINGS.md",
+          "what": "Upgrade and reset paths are excluded from the write allowlists."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/fairbuds",
+          "glob": "^SETTINGS\\.md$",
+          "pattern": "excluded from the write allowlists",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "fairbuds-factory-reset",
+      "brand": "fairbuds",
+      "models": [
+        "Fairbuds on firmware 6.5"
+      ],
+      "status": "blocked",
+      "what": "The firmware takes a factory reset over QXW (24).",
+      "reported": "Completeness review of brand/fairbuds, 2026-11-30",
+      "rule": "factory reset",
+      "read": [
+        {
+          "path": "docs/fairbuds/PROTOCOL.md",
+          "what": "Command 24 is app_bt_factory_reset_from_ble_cmd; the allowlist refuses it."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/fairbuds",
+          "glob": "^PROTOCOL\\.md$",
+          "pattern": "app_bt_factory_reset_from_ble_cmd",
+          "expect": "some"
+        }
+      ]
     }
   ]
 }

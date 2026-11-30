@@ -14,6 +14,7 @@ internal class DellEqSave(
     bands: List<EqBandTune>,
     val gains: List<Double>,
     coefficients: ByteArray,
+    rateMask: Int,
 ) : DellNvJob(paired) {
     private val coefficient = byteArrayOf(path.coefficientKey.toByte(), (path.coefficientKey shr 8).toByte())
     private val savedSubset = if (path.createsGroup) {
@@ -42,7 +43,7 @@ internal class DellEqSave(
         verifyNv(path.subsetKey, path.subset)
         fun compatibleMetadata(ext: ByteArray): Boolean =
             ext.size == 18 && ext.copyOfRange(0, 4).contentEquals(i32(category)) &&
-                ext.copyOfRange(8, 12).contentEquals(i32(6)) && ext.u16(12) == 5 &&
+                ext.copyOfRange(8, 12).contentEquals(i32(rateMask)) && ext.u16(12) == 5 &&
                 ext.copyOfRange(14, 18).contentEquals(i32(0))
 
         if (!path.createsGroup) readNv(extKey, expects = ::compatibleMetadata)
@@ -53,7 +54,7 @@ internal class DellEqSave(
             if (!path.createsGroup) readNv(extKey, peer = true, expects = ::compatibleMetadata)
         }
         saveNv(uiKey, ui.size) { ui }
-        val newMetadata = if (path.createsGroup) i32(category) + i32(-1) + i32(6) + byteArrayOf(5, 0) + i32(0) else null
+        val newMetadata = if (path.createsGroup) i32(category) + i32(-1) + i32(rateMask) + byteArrayOf(5, 0) + i32(0) else null
         if (newMetadata != null) saveNv(extKey, newMetadata.size, peerReserveSize = ui.size) { newMetadata }
         saveNv(path.coefficientKey, coefficients.size) { coefficients }
         saveNv(path.subsetKey, savedSubset.size) { savedSubset }

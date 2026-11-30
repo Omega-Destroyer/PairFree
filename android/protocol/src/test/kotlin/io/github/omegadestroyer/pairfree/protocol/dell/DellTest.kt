@@ -607,6 +607,23 @@ class DellTest {
         }
     }
 
+    @Test
+    fun theWl727sCurveCoversFourSampleRatesAndTheOthersTwo() {
+        for ((product, ids) in listOf(DellProduct.WL727 to listOf(1, 2, 5, 6), DellProduct.WL527 to listOf(1, 2))) {
+            val talk = liveEditOnStoredCustomSlot(product)
+            val curve = RaceParser().feed(talk.bandEq.eqCustomFrames(listOf(3, 0, 0, 0, 0))!!.single()).single().payload
+            assertEquals(ids.size, curve.u8(1))
+            var at = 5
+            val found = ids.map {
+                val id = curve.u8(at)
+                at += 4 + curve.u16(at + 2) * 2
+                id
+            }
+            assertEquals(ids, found)
+            assertEquals(curve.size, at)
+        }
+    }
+
     private fun liveEditOnStoredCustomSlot(
         product: DellProduct,
         subset: ByteArray = dellEqSubset,

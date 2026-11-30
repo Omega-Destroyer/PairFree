@@ -14,7 +14,13 @@ import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
 import kotlin.math.roundToInt
 
 /** Dell's Airoha PEQ paths use the same subset and UI data records as the shared SDK reader. */
-internal class DellEq(private val isEarbud: Boolean) : BandEq {
+internal class DellEq(private val isEarbud: Boolean, hiRes: Boolean = false) : BandEq {
+    /** The sample rates a curve is computed for, by the SDK's rate ids: Dell Audio adds 88.2 and 96 kHz for the WL727 alone. */
+    private val rates = if (hiRes) RATES + HI_RATES else RATES
+
+    /** The same rates as the stored slot names them: one bit per id. */
+    private val rateMask = rates.fold(0) { mask, (id, _) -> mask or (1 shl id) }
+
     /** A curve as sent: its gains and the frequency and Q of each band. */
     private class Curve(val gains: List<Double>, val tune: List<EqBandTune>)
 
@@ -135,7 +141,7 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
         if (saveSlot == null) return null
         val (category, path) = saveTarget ?: return null
         val (packet, curve) = appliedCurve ?: return null
-        val store = DellEqSave(path, category, isEarbud, curve.tune, curve.gains, packet.payload.copyOfRange(1, packet.payload.size))
+        val store = DellEqSave(path, category, isEarbud, curve.tune, curve.gains, packet.payload.copyOfRange(1, packet.payload.size), rateMask)
         saving = store
         saveStatus = "saving"
         stagedCurves.clear()
@@ -203,7 +209,7 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
         ) return null
         // This library takes a band's width as its bandwidth in Hz: frequency over Q.
         val bands = tune.zip(gains) { band, gain -> AirohaPeqBand(band.hz.toDouble(), gain, band.hz / band.q) }
-        val blocks = RATES.map { (rateId, rate) ->
+        val blocks = rates.map { (rateId, rate) ->
             val values = AirohaPeq.coefficients(rate, bands, 0.0, AirohaPeq.Library.PEQ).shorts ?: return null
             byteArrayOf(rateId.toByte(), 0, values.size.toByte(), (values.size shr 8).toByte()) +
                 values.flatMap { listOf(it.toByte(), (it.toInt() shr 8).toByte()) }.toByteArray()
@@ -242,5 +248,6 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
         private val BANDS = listOf(125, 250, 1000, 4000, 8000)
         private const val DEFAULT_Q = 1.0
         private val RATES = listOf(1 to 44100.0, 2 to 48000.0)
+        private val HI_RATES = listOf(5 to 88200.0, 6 to 96000.0)
     }
 }

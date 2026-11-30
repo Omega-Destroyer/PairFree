@@ -63,7 +63,7 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
     private var sideLevel: Int? = null
     private val isEarbud = product.form == Form.EARBUDS
     private val gestures = DellGestures()
-    private val equalizer = DellEq(isEarbud)
+    private val equalizer = DellEq(isEarbud, hiRes = product == DellProduct.WL727)
 
     public val bandEq: BandEq get() = equalizer
     override val eq: Any? get() = equalizer.eqReport

@@ -24,6 +24,7 @@ internal class JblAirohaEq private constructor(
     private val masterDb: Float,
     private val library: AirohaPeq.Library = AirohaPeq.Library.PEQ,
     private val selectOnly: Boolean = false,
+    private val strictReadPaths: Boolean = false,
 ) {
     /** One step: the command (built when its turn comes, since it may need what earlier steps read) and what to do with the answer. */
     private class Step(val relay: Boolean, val build: () -> RacePacket?, val answer: (RacePacket) -> Boolean)
@@ -34,8 +35,64 @@ internal class JblAirohaEq private constructor(
 
     // What the reads found: the audio path's PEQ subset key, the subset's content and the records it lists.
     private var subsetKey = 0
+    private var path = ByteArray(0)
+    private var pathNamesSubset = false
     private var subset = ByteArray(0)
     private var records: List<Record> = emptyList()
+
+    /** A verified stream and its group table, before saving the current or the first custom slot. */
+    data class Path(
+        val key: Int,
+        val bytes: ByteArray,
+        val subsetKey: Int,
+        val subset: ByteArray,
+        val coefficientKey: Int,
+        val sourceGroup: Int,
+        val group: Int,
+    ) {
+        val createsGroup: Boolean get() = sourceGroup != group
+    }
+
+    fun customPath(category: Int): Path? {
+        if (category !in CUSTOM_FIRST..CUSTOM_FIRST + 3 ||
+            !done || !strictReadPaths || !pathNamesSubset || runningIndex !in 1..records.size
+        ) return null
+        val keys = subsetCoefficientKeys() ?: return null
+        val coefficient = coefBase + JblRace.PEQ_CUSTOM_OFFSET + (category - CUSTOM_FIRST)
+        val record = records[runningIndex - 1]
+        val target = when {
+            record.custom && record.category == category && keys.count { it == coefficient } == 1 -> runningIndex
+            category == CUSTOM_FIRST && coefficient !in keys && records.size < 255 -> records.size + 1
+            else -> return null
+        }
+        return Path(audioPathKey, path.copyOf(), subsetKey, subset.copyOf(), coefficient, runningIndex, target)
+    }
+
+    private fun subsetCoefficientKeys(): List<Int>? {
+        if (subset.size < 2 || u16(subset, 0) != records.size) return null
+        val keys = mutableListOf<Int>()
+        var at = 2
+        repeat(records.size) {
+            val count = u16(subset, at)
+            val end = at + 2 + count * 4
+            if (count == 0 || end > subset.size) return null
+            repeat(count) { keys.add(u16(subset, at + 4 + it * 4)) }
+            at = end
+        }
+        return keys.takeIf { at == subset.size }
+    }
+
+    /** Firmware group index by category, after an actual subset read. */
+    val presetGroups: Map<Int, Int>
+        get() = records.mapIndexedNotNull { index, record ->
+            if (record.custom) null else record.category to (index + 1)
+        }.toMap()
+
+    /** Firmware group index by custom category, after an actual subset read. */
+    val customGroups: Map<Int, Int>
+        get() = records.mapIndexedNotNull { index, record ->
+            if (record.custom) record.category to (index + 1) else null
+        }.toMap()
 
     /** One group the PEQ subset lists: its coefficient NV key, custom or not, its slot and the category it stands for. */
     private class Record(val coefKey: Int, val custom: Boolean, val offset: Int, val category: Int)
@@ -200,21 +257,26 @@ internal class JblAirohaEq private constructor(
     private fun readPath(coefKey: Int) {
         steps += Step(false, { nvRead(audioPathKey) }) { p ->
             val d = p.data
+            path = d
+            pathNamesSubset = false
             subsetKey = groupBase
+            if (strictReadPaths && (d.size < 2 || d.all { it.toInt() == 0 })) return@Step false
             if (d.any { it.toInt() != 0 } && d.size >= 2) {
                 val count = u16(d, 0)
                 for (i in 0 until count) {
                     val at = i * 4
                     if (at + 5 < d.size && u16(d, at + 2) == 0) {
                         subsetKey = u16(d, at + 4)
+                        pathNamesSubset = true
                         break
                     }
                 }
             }
-            true
+            !strictReadPaths || subsetKey in groupBase until coefBase
         }
         steps += Step(false, { nvRead(subsetKey) }) { p ->
             val d = p.data
+            if (strictReadPaths && (d.size < 2 || d.all { it.toInt() == 0 })) return@Step false
             subset = if (d.any { it.toInt() != 0 }) d else byteArrayOf(1, 0, 1, 0, 0, 0) + key(coefKey)
             records = records(subset)
             true
@@ -388,8 +450,11 @@ internal class JblAirohaEq private constructor(
          * [earbuds] relays every write to the other earbud. Null when Airoha's library refuses the curve.
          */
         /** The read of what the earbuds hold, for [chip]; see [planRead]. */
-        fun readBack(chip: RaceChip, earbuds: Boolean, nvdmVersion: Int?, library: AirohaPeq.Library = AirohaPeq.Library.SERIALIZE): JblAirohaEq {
-            val w = JblAirohaEq(chip, earbuds, nvdmVersion, 0, emptyList(), 0f, library, false)
+        fun readBack(
+            chip: RaceChip, earbuds: Boolean, nvdmVersion: Int?, library: AirohaPeq.Library = AirohaPeq.Library.SERIALIZE,
+            strictReadPaths: Boolean = false,
+        ): JblAirohaEq {
+            val w = JblAirohaEq(chip, earbuds, nvdmVersion, 0, emptyList(), 0f, library, false, strictReadPaths)
             w.reading = true
             w.planRead()
             return w

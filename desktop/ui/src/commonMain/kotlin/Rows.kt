@@ -68,7 +68,8 @@ internal class SettingRows(
     private val state: RowState,
     private val call: RowCallbacks,
 ) {
-    private val confirmKeys = setOf("restart", "power_off", "sh_personalized_reset", "hw_pair_new", "baseus_alarm_delete", "baseus_tip_reset")
+    private val dellLocalizedInformation = setOf("dell_case_charging", "dell_conversation_focus", "dell_eq_custom", "dell_eq_save_status")
+    private val confirmKeys = setOf("restart", "power_off", "sh_personalized_reset", "hw_pair_new", "baseus_alarm_delete", "baseus_tip_reset", "dell_save_eq", "dell_create_eq")
     private val confirmChoices = setOf("sh_peer_delete", "bose_peer_delete", "sc_peer_delete", "sc_dongle_remove", "hw_eq_delete")
     private val links = mapOf("find_hub" to "https://www.google.com/android/find", "sk_tile" to "https://www.tile.com/")
 
@@ -134,7 +135,7 @@ internal class SettingRows(
     }
 
     private fun information(setting: Setting.Information): String = when {
-        setting.key.startsWith("sh_wear") || setting.key.startsWith("sh_fit_") || setting.key == "codec_in_use" -> words.optionLabel(setting.key, setting.value)
+        setting.key.startsWith("sh_wear") || setting.key.startsWith("sh_fit_") || setting.key == "codec_in_use" || setting.key in dellLocalizedInformation -> words.optionLabel(setting.key, setting.value)
         setting.key == "sh_auracast_source" -> words.optionLabel(setting.key, setting.value.substringBefore(':')) + ": " + setting.value.substringAfter(':')
         else -> setting.value
     }
@@ -201,12 +202,15 @@ internal class SettingRows(
             val link = links[key]
             when {
                 link != null -> call.openUrl(link)
-                key in confirmKeys || key.startsWith("baseus_peer_forget_") -> {
+                key in confirmKeys || key.startsWith("baseus_peer_forget_") || key == "dell_find_sound" && !setting.active -> {
                     val body = if (key.startsWith("baseus_peer_forget_")) "setting_baseus_peer_forget_body" else when (key) {
                         "power_off" -> "setting_power_off_body"
                         "baseus_alarm_delete" -> "setting_baseus_alarm_delete_body"
                         "sh_personalized_reset" -> "setting_sh_personalized_reset_body"
                         "hw_pair_new" -> "setting_hw_pair_new_body"
+                        "dell_find_sound" -> "setting_dell_find_sound_warning"
+                        "dell_save_eq" -> "setting_dell_save_eq_warning"
+                        "dell_create_eq" -> "setting_dell_create_eq_confirm"
                         else -> "setting_restart_body"
                     }
                     call.confirm(s.text(words.actionStart(key)), s.text(body), s.text(words.actionStart(key))) { call.change(SettingChange.Press(key)) }

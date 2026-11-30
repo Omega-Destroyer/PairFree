@@ -15,6 +15,7 @@ class SettingWords(private val strings: DesktopStrings) {
 
     fun groupTitle(key: String): String = if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else t(
         if (key.startsWith("jb_")) JabraLabels.GROUP[key.removePrefix("jb_")] ?: "setting_group_other" else when (key) {
+            "dell_settings" -> "setting_dell_settings"
             "noise" -> "setting_group_noise"
             "nt_advanced_eq" -> "setting_advanced_eq"
             "codec_in_use" -> "setting_group_codec"
@@ -142,6 +143,45 @@ class SettingWords(private val strings: DesktopStrings) {
         else -> "anc_transparency"
     })
     else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key.startsWith("jb_")) t(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: "unknown") else if (key.startsWith("jbl_av_band_")) t("setting_jbl_av_band", key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
+        "dell_conversation_focus" -> t("noise_control")
+        "dell_case_charging" -> t("setting_dell_case_charging")
+        "dell_case_firmware" -> t("setting_dell_case_firmware")
+        "dell_connected" -> t("setting_dell_connected")
+        "dell_busy_light" -> t("setting_dell_busy_light")
+        "dell_answer_call" -> t("setting_dell_answer_call")
+        "dell_mic_noise" -> t("setting_dell_mic_noise")
+        "dell_incoming_audio" -> t("setting_dell_incoming_audio")
+        "dell_wear_detection" -> t("setting_dell_wear_detection")
+        "dell_sidetone" -> t("setting_dell_sidetone")
+        "dell_sidetone_level" -> t("setting_dell_sidetone_level")
+        "dell_quick_pause" -> t("setting_dell_quick_pause")
+        "dell_quick_pause_sensitivity" -> t("setting_dell_quick_pause_sensitivity")
+        "dell_wear_pause" -> t("setting_dell_wear_pause")
+        "dell_wear_mute" -> t("setting_dell_wear_mute")
+        "dell_wear_sensitivity" -> t("setting_dell_wear_sensitivity")
+        "dell_earbud_answer" -> t("setting_dell_earbud_answer")
+        "dell_auto_off" -> t("setting_dell_auto_off")
+        "dell_adaptive_anc" -> t("setting_dell_adaptive_anc")
+        "dell_transparency_level" -> t("setting_dell_transparency_level")
+        "dell_eq_save_slot" -> t("setting_dell_eq_save_slot")
+        "dell_eq_save_status" -> t("setting_dell_eq_save_status")
+        "dell_eq_custom" -> t("setting_dell_eq_custom")
+        "dell_gesture_left_tap" -> t("setting_dell_touch_left_tap")
+        "dell_gesture_left_double" -> t("setting_dell_touch_left_double")
+        "dell_gesture_left_triple" -> t("setting_dell_touch_left_triple")
+        "dell_gesture_left_hold" -> t("setting_dell_touch_left_hold")
+        "dell_gesture_right_tap" -> t("setting_dell_touch_right_tap")
+        "dell_gesture_right_double" -> t("setting_dell_touch_right_double")
+        "dell_gesture_right_triple" -> t("setting_dell_touch_right_triple")
+        "dell_gesture_right_hold" -> t("setting_dell_touch_right_hold")
+        "dell_gesture_left_tap_call" -> t("setting_dell_touch_left_tap_call")
+        "dell_gesture_left_double_call" -> t("setting_dell_touch_left_double_call")
+        "dell_gesture_left_triple_call" -> t("setting_dell_touch_left_triple_call")
+        "dell_gesture_left_hold_call" -> t("setting_dell_touch_left_hold_call")
+        "dell_gesture_right_tap_call" -> t("setting_dell_touch_right_tap_call")
+        "dell_gesture_right_double_call" -> t("setting_dell_touch_right_double_call")
+        "dell_gesture_right_triple_call" -> t("setting_dell_touch_right_triple_call")
+        "dell_gesture_right_hold_call" -> t("setting_dell_touch_right_hold_call")
         "sk_transparency_level" -> t("setting_sk_transparency_level")
         "sk_anc_level" -> t("setting_sk_anc_level")
         "sk_gaming_mode" -> t("setting_sk_gaming_mode")
@@ -1186,6 +1226,26 @@ class SettingWords(private val strings: DesktopStrings) {
 
     /** The screens' words for a brand row's [option]. */
     fun optionLabel(key: String, option: String): String = when {
+        key == "dell_conversation_focus" -> t("setting_dell_conversation_focus")
+        key == "dell_eq_custom" -> t("setting_dell_eq_preview_note")
+        key == "dell_eq_save_status" -> t(when (option) {
+            "saving" -> "setting_dell_eq_saving"
+            "saved" -> "setting_dell_eq_saved"
+            else -> "setting_dell_eq_save_failed"
+        })
+        key == "dell_case_charging" -> t(if (option == "charging") "setting_dell_charging" else "setting_dell_charge_idle")
+        key == "dell_auto_off" -> if (option == "0") t("action_off")
+            else option.toIntOrNull()?.let { t("setting_dell_auto_off_time", it) } ?: option
+        key.startsWith("dell_gesture_") -> t(when (option) {
+            "mic_toggle" -> "setting_dell_touch_mic_toggle"
+            "answer" -> "setting_dell_touch_answer"
+            "reject_end" -> "setting_dell_touch_reject_end"
+            "play_pause" -> "action_play_pause"
+            "next" -> "action_next"
+            "previous" -> "action_previous"
+            "cycle_noise" -> "setting_dell_touch_cycle"
+            else -> "action_none"
+        })
         key == "baseus_dynamic_sound" -> t(when (option) {
             "bass" -> "setting_baseus_dynamic_bass"
             "dynamic" -> "setting_baseus_dynamic_mode"
@@ -1962,6 +2022,9 @@ class SettingWords(private val strings: DesktopStrings) {
     }
 
     fun actionStart(key: String): String = when (key) {
+        "dell_save_eq" -> "setting_dell_save_eq"
+        "dell_create_eq" -> "setting_dell_create_eq"
+        "dell_find_sound" -> "setting_dell_find_sound_start"
         "baseus_pair_device" -> "setting_baseus_pair_device"
         "baseus_tip_reset" -> "setting_baseus_tip_reset"
         "baseus_anc_test" -> "setting_baseus_anc_test"
@@ -2011,6 +2074,7 @@ class SettingWords(private val strings: DesktopStrings) {
     }
 
     fun actionStop(key: String): String = when (key) {
+        "dell_find_sound" -> "setting_dell_find_sound_stop"
         "baseus_pair_device" -> "setting_baseus_pair_stop"
         "baseus_alarm_preview" -> "setting_baseus_alarm_preview_stop"
         "hw_ring_left", "hw_ring_right" -> "setting_find_stop"

@@ -701,6 +701,42 @@
    "device_sennheiser_cx_plus_tw_bud",
    "device_generic_case"
   ],
+  "dell earbuds eb525": [
+   "device_dell_eb525_bud",
+   "device_generic_case"
+  ],
+  "dell eb525": [
+   "device_dell_eb525_bud",
+   "device_generic_case"
+  ],
+  "dell eb525 earbuds": [
+   "device_dell_eb525_bud",
+   "device_generic_case"
+  ],
+  "dell headset wl7024": [
+   "device_dell_wl7024_bud",
+   null
+  ],
+  "dell sl525": [
+   "device_dell_sl525_bud",
+   null
+  ],
+  "dell sl525 speakerphone": [
+   "device_dell_sl525_bud",
+   null
+  ],
+  "dell speakerphone sl525": [
+   "device_dell_sl525_bud",
+   null
+  ],
+  "dell wl7024": [
+   "device_dell_wl7024_bud",
+   null
+  ],
+  "dell wl7024 headset": [
+   "device_dell_wl7024_bud",
+   null
+  ],
   "dime 2": [
    "device_skullcandy_dime_bud",
    "device_generic_case"
@@ -840,6 +876,10 @@
   "earfun wave pro x": [
    "device_earfun_wave_pro_x_bud",
    null
+  ],
+  "eb525": [
+   "device_dell_eb525_bud",
+   "device_generic_case"
   ],
   "elite 10": [
    "device_jabra_elite_10_bud",
@@ -3533,6 +3573,10 @@
    "device_huawei_freebuds_3_bud",
    "device_generic_case"
   ],
+  "sl525": [
+   "device_dell_sl525_bud",
+   null
+  ],
   "slyr pro wireless": [
    "device_skullcandy_slyr_pro_bud",
    null
@@ -4416,6 +4460,10 @@
   "wi-sp600n": [
    "device_sony_neckband_bud",
    null
+  ],
+  "wl7024": [
+   "device_dell_wl7024_bud",
+   null
   ]
  },
  "by_code": {
@@ -5115,6 +5163,10 @@
    "device_qcy_stem_bud",
    "device_generic_case"
   ],
+  "8222": [
+   "device_dell_sl525_bud",
+   null
+  ],
   "A3004": [
    "device_soundcore_q20_bud",
    null
@@ -5355,6 +5407,10 @@
    "device_soundcore_stem_bud",
    "device_soundcore_stem_case"
   ],
+  "A526": [
+   "device_dell_wl7024_bud",
+   null
+  ],
   "A6610": [
    "device_soundcore_sleep_bud",
    "device_soundcore_sleep_case"
@@ -5362,6 +5418,10 @@
   "A6611": [
    "device_soundcore_sleep_bud",
    "device_soundcore_sleep_case"
+  ],
+  "AB30": [
+   "device_dell_eb525_bud",
+   "device_generic_case"
   ],
   "AERO Q32": [
    "device_1more_aero_q32_bud",
@@ -5757,6 +5817,10 @@
   ],
   "Dime XT2": [
    "device_skullcandy_dime_bud",
+   "device_generic_case"
+  ],
+  "EB525": [
+   "device_dell_eb525_bud",
    "device_generic_case"
   ],
   "EC302": [
@@ -6943,6 +7007,10 @@
    "device_1more_s15_bud",
    "device_generic_case"
   ],
+  "SL525": [
+   "device_dell_sl525_bud",
+   null
+  ],
   "SLYR Pro Wireless": [
    "device_skullcandy_slyr_pro_bud",
    null
@@ -7285,6 +7353,10 @@
   ],
   "WI-SP600N": [
    "device_sony_neckband_bud",
+   null
+  ],
+  "WL7024": [
+   "device_dell_wl7024_bud",
    null
   ],
   "WQ7034MXGoFree2": [

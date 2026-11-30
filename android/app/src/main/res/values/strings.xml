@@ -1795,6 +1795,11 @@
     <string name="setting_sh_personalized_reset_body">The earbuds forget the sound profile made from your hearing test. You can make a new one in Sennheiser\'s app.</string>
     <string name="setting_sh_find_left">Play a sound in the left earbud</string>
     <string name="setting_sh_find_right">Play a sound in the right earbud</string>
+    <string name="setting_fairbuds_find_both">Play a sound in both earbuds</string>
+    <string name="setting_fairbuds_wear">Wear detection</string>
+    <string name="setting_fairbuds_led">Indicator light</string>
+    <string name="setting_fairbuds_find_warning">Take the earbuds out of your ears first. The tone is loud and repeats until you stop it.</string>
+    <string name="setting_fairbuds_environment">Environment detection</string>
     <string name="setting_group_sh_fit">Fit test</string>
     <string name="setting_sh_fit_test">Fit test</string>
     <string name="setting_sh_fit_start">Start the fit test</string>
@@ -1976,6 +1981,20 @@
     <string name="vendor_dance">Dance</string>
     <!-- EarFun, Soundcore -->
     <string name="vendor_latin">Latin</string>
+    <!-- Fairbuds -->
+    <string name="vendor_main">Main</string>
+    <!-- Fairbuds 2 -->
+    <string name="vendor_treble_boost">Treble Boost</string>
+    <!-- Fairbuds XL -->
+    <string name="vendor_amsterdam">Amsterdam</string>
+    <string name="vendor_boston">Boston</string>
+    <string name="vendor_copenhagen">Copenhagen</string>
+    <string name="vendor_detail_clarity">Detail Clarity</string>
+    <string name="vendor_tokyo">Tokyo</string>
+    <!-- Fairbuds, Fairbuds 2, Fairbuds XL, Skullcandy -->
+    <string name="vendor_bass_boost">Bass Boost</string>
+    <!-- Fairbuds, Soundcore -->
+    <string name="vendor_flat">Flat</string>
     <!-- JBL -->
     <string name="vendor_bass_cut">Bass cut</string>
     <string name="vendor_club">Club</string>
@@ -2050,7 +2069,6 @@
     <!-- Sennheiser, Skullcandy -->
     <string name="vendor_movie">Movie</string>
     <!-- Skullcandy -->
-    <string name="vendor_bass_boost">Bass Boost</string>
     <string name="vendor_fps">FPS</string>
     <string name="vendor_indoor">Indoor</string>
     <string name="vendor_mmo">MMO</string>
@@ -2091,7 +2109,6 @@
     <string name="vendor_bass_off">Bass Off</string>
     <string name="vendor_bass_reducer">Bass Reducer</string>
     <string name="vendor_bass_up">Bass Up</string>
-    <string name="vendor_flat">Flat</string>
     <string name="vendor_hip_hop">Hip Hop</string>
     <string name="vendor_original">Original</string>
     <string name="vendor_rnb">RnB</string>

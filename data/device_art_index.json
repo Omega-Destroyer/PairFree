@@ -1009,6 +1009,18 @@
    "device_jabra_evolve2_buds_bud",
    "device_generic_case"
   ],
+  "fairbuds": [
+   "device_fairbuds_fairbuds_bud",
+   "device_generic_case"
+  ],
+  "fairbuds 2": [
+   "device_fairbuds_fairbuds_2_bud",
+   "device_generic_case"
+  ],
+  "fairbuds xl": [
+   "device_fairbuds_fairbuds_xl_bud",
+   null
+  ],
   "flypods 3": [
    "device_huawei_freebuds_3i_bud",
    "device_generic_case"
@@ -5866,6 +5878,30 @@
   "ES903": [
    "device_1more_es903_bud",
    "device_generic_case"
+  ],
+  "FAIRBUDS": [
+   "device_fairbuds_fairbuds_bud",
+   "device_generic_case"
+  ],
+  "FAIRBUDS_V1_1": [
+   "device_fairbuds_fairbuds_bud",
+   "device_generic_case"
+  ],
+  "FAIRBUDS_V2": [
+   "device_fairbuds_fairbuds_2_bud",
+   "device_generic_case"
+  ],
+  "FAIRBUDS_XL": [
+   "device_fairbuds_fairbuds_xl_bud",
+   null
+  ],
+  "FAIRBUDS_XL_V1": [
+   "device_fairbuds_fairbuds_xl_bud",
+   null
+  ],
+  "FAIRBUDS_XL_V2": [
+   "device_fairbuds_fairbuds_xl_bud",
+   null
   ],
   "FreeBuds 3": [
    "device_huawei_freebuds_3_bud",

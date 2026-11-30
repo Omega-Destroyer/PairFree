@@ -119,15 +119,15 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Huawei and Honor](docs/devices/huawei.md) | 52 | — |
 | [Baseus](docs/devices/baseus.md) | 140 | — |
 | [Dell Audio](docs/devices/dell.md) | 9 | — |
-| **Total: 20 brands** | **1047** | **29 tried** |
+| [Fairphone](docs/devices/fairbuds.md) | 5 | — |
+| **Total: 21 brands** | **1052** | **29 tried** |
 <!-- devices-summary:end -->
 
 ## Coming next
 
 Brands PairFree does not support yet, in the order they are planned:
 
-1. Fairbuds
-2. Motorola (Moto Buds)
+1. Motorola (Moto Buds)
 
 If you own a pair and want to help test one, [open an issue](https://github.com/Omega-Destroyer/PairFree/issues).
 
@@ -185,6 +185,7 @@ Each brand also has a page on the [web site](https://omega-destroyer.github.io/P
 - [Open-source Skullcandy app alternative](https://omega-destroyer.github.io/PairFree/open-source-skullcandy-app/)
 - [Open-source Baseus app alternative](https://omega-destroyer.github.io/PairFree/open-source-baseus-app/)
 - [Open-source Dell Audio app alternative](https://omega-destroyer.github.io/PairFree/open-source-dell-app/)
+- [Open-source Fairbuds app alternative](https://omega-destroyer.github.io/PairFree/open-source-fairbuds-app/)
 - [Open-source HUAWEI AI Life alternative for FreeBuds](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
 - [Open-source HeyMelody alternative for OnePlus and OPPO earbuds](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
 <!-- site-links:end -->

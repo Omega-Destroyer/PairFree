@@ -2354,4 +2354,9 @@
     <string name="setting_hw_awareness_level">Farkındalık düzeyi</string>
     <string name="setting_hw_adaptive_awareness">Uyarlanabilir farkındalık</string>
     <string name="setting_hw_touch_enabled">Dokunmatik kontroller etkin</string>
+    <string name="setting_fairbuds_find_both">İki kulaklıkta da ses çal</string>
+    <string name="setting_fairbuds_wear">Takılı olma algılaması</string>
+    <string name="setting_fairbuds_led">Gösterge ışığı</string>
+    <string name="setting_fairbuds_find_warning">Önce kulaklıkları kulağınızdan çıkarın. Ses yüksektir ve siz durdurana kadar yinelenir.</string>
+    <string name="setting_fairbuds_environment">Ortam algılaması</string>
 </resources>

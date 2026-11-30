@@ -2558,4 +2558,9 @@
     <string name="setting_dell_touch_answer">Répondre à un appel</string>
     <string name="setting_dell_touch_reject_end">Refuser ou terminer l\'appel</string>
     <string name="setting_dell_touch_cycle">Changer de mode de bruit</string>
+    <string name="setting_fairbuds_find_both">Faire sonner les deux écouteurs</string>
+    <string name="setting_fairbuds_wear">Détection de port</string>
+    <string name="setting_fairbuds_led">Voyant lumineux</string>
+    <string name="setting_fairbuds_find_warning">Retirez d\'abord les écouteurs de vos oreilles. Le signal est fort et se répète jusqu\'à ce que vous l\'arrêtiez.</string>
+    <string name="setting_fairbuds_environment">Détection de l\'environnement</string>
 </resources>

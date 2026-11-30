@@ -38,6 +38,9 @@ class GattUuids(val service: String, val notify: String, val write: String, val 
 /** Sennheiser's Bluetooth LE bonding: the characteristic its pairing steps are written to, and the encrypted one whose read provokes the bond. */
 class GattPairing(val characteristic: String, val encrypted: String)
 
+/** An optional metadata query on a characteristic that supports both writing and notifications. */
+class GattStartupQuery(val service: String, val characteristic: String, val request: ByteArray)
+
 /**
  * How a GATT command channel opens. [rawNotify]: JBL's protocol 4 security modes 1 and 3 also subscribe the raw
  * characteristic (docs/jbl/PROTOCOL.md section 7). [rawPreamble]: mode 3 writes this frame (the host name's checksum) to
@@ -49,6 +52,7 @@ class GattSpec(
     val rawNotify: Boolean = false,
     val rawPreamble: ByteArray? = null,
     val pairing: GattPairing? = null,
+    val startupQuery: GattStartupQuery? = null,
 )
 
 /** A GATT command channel, where each notification is one frame. */

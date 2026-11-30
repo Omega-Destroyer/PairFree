@@ -50,12 +50,6 @@
       "reported": "issue #84"
     },
     {
-      "id": "dell-eb525",
-      "brand": "dell",
-      "what": "Dell Pro Plus earbuds EB525: a new vendor. PairFree does not list them, so no report can be made from the app; Dell's app is not among the reference APKs.",
-      "reported": "issue #87"
-    },
-    {
       "id": "samsung-manager-holds-channel",
       "brand": "samsung",
       "what": "When a Samsung earbuds manager package (com.samsung.accessory.atticmgr and its siblings) is installed it holds the channel and PairFree's closes every few seconds; say so on the connect screen.",

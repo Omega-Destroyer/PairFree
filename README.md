@@ -89,7 +89,7 @@ colours; on Windows, its accent colour) and **Sketchbook** (hand-drawn). A new l
 </p>
 
 PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing (and its
-CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus or OPPO.
+CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO or Dell Audio.
 
 ## Supported brands
 
@@ -118,7 +118,8 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Skullcandy](docs/devices/skullcandy.md) | 56 | — |
 | [Huawei and Honor](docs/devices/huawei.md) | 52 | — |
 | [Baseus](docs/devices/baseus.md) | 140 | — |
-| **Total: 19 brands** | **1038** | **29 tried** |
+| [Dell Audio](docs/devices/dell.md) | 9 | — |
+| **Total: 20 brands** | **1047** | **29 tried** |
 <!-- devices-summary:end -->
 
 ## Coming next
@@ -127,7 +128,6 @@ Brands PairFree does not support yet, in the order they are planned:
 
 1. Fairbuds
 2. Motorola (Moto Buds)
-3. Dell
 
 If you own a pair and want to help test one, [open an issue](https://github.com/Omega-Destroyer/PairFree/issues).
 
@@ -184,6 +184,7 @@ Each brand also has a page on the [web site](https://omega-destroyer.github.io/P
 - [Open-source Jabra Sound+ alternative](https://omega-destroyer.github.io/PairFree/open-source-jabra-app/)
 - [Open-source Skullcandy app alternative](https://omega-destroyer.github.io/PairFree/open-source-skullcandy-app/)
 - [Open-source Baseus app alternative](https://omega-destroyer.github.io/PairFree/open-source-baseus-app/)
+- [Open-source Dell Audio app alternative](https://omega-destroyer.github.io/PairFree/open-source-dell-app/)
 - [Open-source HUAWEI AI Life alternative for FreeBuds](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
 - [Open-source HeyMelody alternative for OnePlus and OPPO earbuds](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
 <!-- site-links:end -->

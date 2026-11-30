@@ -80,6 +80,7 @@ phone's language again. On Android 13 and later the choice also shows under the 
 | English | `values/strings.xml` | 2263 entries | 143 entries |
 | `fa` | `values-fa/strings.xml` | 100% (2263) | 100% (143) |
 | `fr` | `values-fr/strings.xml` | 100% (2263) | 100% (143) |
+| `tr` | `values-tr/strings.xml` | 94% (2145) | 96% (138) |
 <!-- END LANGUAGES -->
 
 Translators are credited in [CONTRIBUTORS.md](../CONTRIBUTORS.md).

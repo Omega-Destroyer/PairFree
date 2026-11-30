@@ -18,6 +18,11 @@ import io.github.omegadestroyer.pairfree.protocol.jbl.RaceParser
 
 private const val WEAR_READ = 0x0021
 private const val WEAR_WRITE = 0x0020
+private const val QUICK_PAUSE_KEY = "dell_quick_pause"
+private const val QUICK_SENSITIVITY_KEY = "dell_quick_pause_sensitivity"
+private const val QUICK_NORMAL = 0x10
+private const val QUICK_HIGH = 0x20
+private const val QUICK_MASK = 0x30
 private const val TIMER_READ = 0x002b
 private const val TIMER_WRITE = 0x002a
 private const val NOTIFICATION = 0x0090
@@ -85,6 +90,12 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
                     wear?.let { value ->
                         for ((key, bit) in WEAR_BITS) add(Setting.Toggle(key, value and (1 shl bit) != 0, bit == 0 || value and 1 != 0))
                         if (isEarbud) add(Setting.Toggle("dell_earbud_answer", value and 0x40 != 0, value and 1 != 0))
+                        if (product == DellProduct.WL7024) {
+                            val quickMode = value and QUICK_MASK
+                            val enabled = value and 1 != 0
+                            add(Setting.Toggle(QUICK_PAUSE_KEY, quickMode != 0, enabled))
+                            if (quickMode != 0) add(Setting.Toggle(QUICK_SENSITIVITY_KEY, quickMode == QUICK_HIGH, enabled))
+                        }
                     }
                     addAll(gestures.rows)
                 }
@@ -124,7 +135,7 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
                     }
                     equalizer.saveSlot?.let {
                         add(Setting.Information("dell_eq_save_slot", it))
-                        add(Setting.Action("dell_save_eq"))
+                        add(Setting.Action(if (equalizer.createsSlot) "dell_create_eq" else "dell_save_eq"))
                     }
                     equalizer.saveStatus?.let { add(Setting.Information("dell_eq_save_status", it)) }
                 }
@@ -174,7 +185,9 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
         return when (message.id) {
             WEAR_WRITE -> wear?.let { before ->
                 val changed = before xor message.payload.u16(0)
-                message.payload.size == 2 && changed and (if (isEarbud) 0xffb0 else 0xfff0) == 0
+                message.payload.size == 2 &&
+                    (changed and (if (isEarbud) 0xffb0 else 0xfff0) == 0 ||
+                        listOf(0, QUICK_NORMAL, QUICK_HIGH).any { quickPauseWrite(before, it) == message })
             } == true
             DellGestures.WRITE -> isEarbud && gestures.allowed(message)
             FIND_SOUND -> canFind && (message == FIND_START || message == FIND_STOP)
@@ -441,7 +454,10 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
     }
 
     override fun change(change: SettingChange): List<RacePacket>? {
-        if (change is SettingChange.Press && change.key == "dell_save_eq") return equalizer.save()?.let(::listOf)
+        if (change is SettingChange.Press) {
+            val saveKey = if (equalizer.createsSlot) "dell_create_eq" else "dell_save_eq"
+            if (change.key == saveKey) return equalizer.save()?.let(::listOf)
+        }
         if (change is SettingChange.Press && change.key == FIND_KEY && canFind) {
             finding = !finding
             return listOf(if (finding) FIND_START else FIND_STOP)
@@ -455,6 +471,14 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
             if (toggle != null) return confirming(RacePacket.of(toggle.write, value), RacePacket.of(toggle.read))
             val bit = WEAR_BITS[change.key] ?: 6.takeIf { isEarbud && change.key == "dell_earbud_answer" }
             val before = wear
+            if (before != null && change.key == QUICK_PAUSE_KEY) {
+                val mode = if (!change.on) 0 else if (before and QUICK_MASK == QUICK_HIGH) QUICK_HIGH else QUICK_NORMAL
+                return quickPauseWrite(before, mode)?.let { confirming(it, RacePacket.of(WEAR_READ)) }
+            }
+            if (before != null && change.key == QUICK_SENSITIVITY_KEY && before and QUICK_MASK != 0) {
+                val mode = if (change.on) QUICK_HIGH else QUICK_NORMAL
+                return quickPauseWrite(before, mode)?.let { confirming(it, RacePacket.of(WEAR_READ)) }
+            }
             if (bit != null && before != null && (bit == 0 || before and 1 != 0)) {
                 val next = (before and (1 shl bit).inv()) or (value shl bit)
                 return confirming(RacePacket.of(WEAR_WRITE, next and 255, next shr 8), RacePacket.of(WEAR_READ))
@@ -488,6 +512,12 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
                 sidetone(on, change.value)
             else -> null
         }
+    }
+
+    private fun quickPauseWrite(before: Int, mode: Int): RacePacket? {
+        if (product != DellProduct.WL7024 || before and 1 == 0) return null
+        val next = (before and QUICK_MASK.inv()) or mode
+        return RacePacket.of(WEAR_WRITE, next and 255, next shr 8)
     }
 
     private fun sidetone(on: Boolean, level: Int): List<RacePacket> {

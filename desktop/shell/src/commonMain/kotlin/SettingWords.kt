@@ -138,6 +138,8 @@ class SettingWords(private val strings: DesktopStrings) {
         "dell_wear_detection" -> t("setting_dell_wear_detection")
         "dell_sidetone" -> t("setting_dell_sidetone")
         "dell_sidetone_level" -> t("setting_dell_sidetone_level")
+        "dell_quick_pause" -> t("setting_dell_quick_pause")
+        "dell_quick_pause_sensitivity" -> t("setting_dell_quick_pause_sensitivity")
         "dell_wear_pause" -> t("setting_dell_wear_pause")
         "dell_wear_mute" -> t("setting_dell_wear_mute")
         "dell_wear_sensitivity" -> t("setting_dell_wear_sensitivity")
@@ -1846,6 +1848,7 @@ class SettingWords(private val strings: DesktopStrings) {
 
     fun actionStart(key: String): String = when (key) {
         "dell_save_eq" -> "setting_dell_save_eq"
+        "dell_create_eq" -> "setting_dell_create_eq"
         "dell_find_sound" -> "setting_dell_find_sound_start"
         "hw_ring_left", "hw_ring_right" -> "setting_find_start"
         "hw_pair_new" -> "setting_hw_pair_new_start"

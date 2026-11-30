@@ -203,6 +203,38 @@ class DellTest {
     }
 
     @Test
+    fun quickPauseUsesBothBitsAndKeepsOtherWearFlags() {
+        val talk = DellTalk(DellProduct.WL7024)
+        val toggle = SettingChange.Toggle("dell_quick_pause", true)
+        val sensitivity = SettingChange.Toggle("dell_quick_pause_sensitivity", true)
+        assertNull(talk.change(toggle))
+        talk.feed(reply(0x21, 0, 0x0d, 0xa0))
+        assertNull(talk.change(sensitivity))
+        val enable = talk.change(toggle)!!.single()
+        assertEquals(RacePacket.of(0x20, 0x1d, 0xa0), enable)
+        assertTrue(talk.allowed(enable))
+        assertFalse(talk.allowed(RacePacket.of(0x20, 0x3d, 0xa0)))
+        assertEquals(listOf(RacePacket.of(0x21)), talk.takeReadBacks())
+        talk.feed(reply(0x21, 0, 0x1d, 0xa0))
+        assertTrue(Setting.Toggle(toggle.key, true) in talk.groups.flatMap { it.settings })
+        val high = talk.change(sensitivity)!!.single()
+        assertEquals(RacePacket.of(0x20, 0x2d, 0xa0), high)
+        assertTrue(talk.allowed(high))
+        talk.feed(reply(0x21, 0, 0x2d, 0xa0))
+        assertTrue(Setting.Toggle(toggle.key, true) in talk.groups.flatMap { it.settings })
+        assertTrue(Setting.Toggle(sensitivity.key, true) in talk.groups.flatMap { it.settings })
+        assertEquals(RacePacket.of(0x20, 0x0d, 0xa0), talk.change(toggle.copy(on = false))!!.single())
+        talk.feed(reply(0x21, 0, 0x2c, 0xa0))
+        assertTrue(Setting.Toggle(toggle.key, true, false) in talk.groups.flatMap { it.settings })
+        assertNull(talk.change(toggle))
+        assertNull(talk.change(sensitivity))
+        val other = DellTalk(DellProduct.WL527)
+        other.feed(reply(0x21, 0, 0x0d, 0xa0))
+        assertNull(other.change(toggle))
+        assertFalse(other.allowed(enable))
+    }
+
+    @Test
     fun settingsRequireAValidReadAndUseExactPayloads() {
         val talk = DellTalk(DellProduct.WL7024)
         val light = SettingChange.Toggle("dell_busy_light", true)
@@ -329,15 +361,27 @@ class DellTest {
         verifySave(DellProduct.EB525)
     }
 
-    private fun verifySave(product: DellProduct) {
-        val talk = liveEditOnStoredCustomSlot(product)
+    @Test
+    fun createsFirstSlotFromStockWithoutChangingItsGroupAndUpdatesThePresetList() {
+        verifySave(DellProduct.WL527, creates = true)
+        verifySave(DellProduct.EB525, creates = true)
+    }
+
+    private fun verifySave(product: DellProduct, creates: Boolean = false) {
+        val originalSubset = if (creates) dellEqSubset.copyOf(8).also { it[0] = 1 } else dellEqSubset
+        val talk = liveEditOnStoredCustomSlot(product, originalSubset, if (creates) 1 else 2)
         val paired = product == DellProduct.EB525
         val destination = byteArrayOf(5, 7)
-        val startSave = SettingChange.Press("dell_save_eq")
-        val metadata = byteArrayOf(101, 0, 0, 0, 7, 0, 0, 0, 6, 0, 0, 0, 5, 0, 0, 0, 0, 0)
+        val startSave = SettingChange.Press(if (creates) "dell_create_eq" else "dell_save_eq")
+        assertEquals(!creates, "Custom 1" in talk.bandEq.eqPresetNames)
+        if (creates) assertNull(talk.change(SettingChange.Press("dell_save_eq")))
+        val oldMetadata = byteArrayOf(101, 0, 0, 0, 7, 0, 0, 0, 6, 0, 0, 0, 5, 0, 0, 0, 0, 0)
+        val newMetadata = byteArrayOf(101, 0, 0, 0, -1, -1, -1, -1, 6, 0, 0, 0, 5, 0, 0, 0, 0, 0)
         var step = talk.change(startSave)!!.single()
         assertNull(talk.change(startSave))
         assertNull(talk.bandEq.eqPresetFrames("Default"))
+        assertFalse(talk.feed(reply(JblRace.MMI_GET, 0, 0, 0, 1)).changed)
+        assertTrue(talk.takeOutbox().isEmpty())
         fun advance(expected: RacePacket, response: ByteArray) {
             assertEquals(expected, step)
             assertTrue(talk.allowed(step))
@@ -357,19 +401,19 @@ class DellTest {
             advance(command, ack.bytes())
         }
 
-        val currentGroup = reply(JblRace.MMI_GET, 0, 0, 0, 2)
+        val currentGroup = reply(JblRace.MMI_GET, 0, 0, 0, if (creates) 1 else 2)
         val readGroup = RacePacket.mmiGet(0)
         advance(readGroup, currentGroup)
         advance(RacePacket.nvRead(0xe401, 1000), nv(dellEqPath))
-        advance(RacePacket.nvRead(0xe402, 1000), nv(dellEqSubset))
-        advance(RacePacket.nvRead(0xef10, 1000), nv(metadata))
+        advance(RacePacket.nvRead(0xe402, 1000), nv(originalSubset))
+        if (!creates) advance(RacePacket.nvRead(0xef10, 1000), nv(oldMetadata))
         if (paired) {
             advance(RacePacket.of(JblRace.RELAY_DST), reply(JblRace.RELAY_DST, 1, 0, 5, 7))
             advancePeer(RacePacket.nvRead(0xe401, 1000), nv(dellEqPath))
-            advancePeer(RacePacket.nvRead(0xe402, 1000), nv(dellEqSubset))
-            advancePeer(RacePacket.nvRead(0xef10, 1000), nv(metadata))
+            advancePeer(RacePacket.nvRead(0xe402, 1000), nv(originalSubset))
+            if (!creates) advancePeer(RacePacket.nvRead(0xef10, 1000), nv(oldMetadata))
         }
-        fun saveRecord(key: Int): ByteArray {
+        fun saveRecord(key: Int, peerReserveSize: Int? = null): ByteArray {
             val reserve = if (paired) RaceParser().feed(step.payload.copyOfRange(2, step.payload.size)).single() else step
             assertEquals(0x0a03, reserve.id)
             if (paired) advancePeer(reserve, reply(0x0a03, 1)) else advance(reserve, reply(0x0a03, 1))
@@ -377,10 +421,10 @@ class DellTest {
             assertEquals(JblRace.NV_WRITE, write.id)
             assertEquals(key, write.payload.u16(0))
             val record = write.payload.copyOfRange(2, write.payload.size)
-            assertEquals(record.size, reserve.payload.u16(0))
+            assertEquals(if (paired) peerReserveSize ?: record.size else record.size, reserve.payload.u16(0))
             if (paired) {
                 advancePeer(write, reply(JblRace.NV_WRITE, 0))
-                advance(reserve, reply(0x0a03, 1))
+                advance(RacePacket.of(0x0a03, record.size and 255, record.size shr 8), reply(0x0a03, 1))
             }
             advance(write, reply(JblRace.NV_WRITE, 0))
             return record
@@ -390,6 +434,7 @@ class DellTest {
         assertArrayEquals(byteArrayOf(1, 0, 0, 0, 0, 1, 2), ui.copyOf(7))
         assertEquals(12500, ui.u16(7))
         assertEquals(300, ui.u16(11))
+        if (creates) assertArrayEquals(newMetadata, saveRecord(0xef10, peerReserveSize = 185))
         val coefficients = saveRecord(0xe42c)
         assertEquals(2, coefficients.u16(0))
         assertArrayEquals(dellEqSubset, saveRecord(0xe402))
@@ -402,18 +447,21 @@ class DellTest {
         advance(RacePacket.nvRead(0xe401, 1000), nv(dellEqPath))
         advance(RacePacket.nvRead(0xe402, 1000), nv(dellEqSubset))
         advance(RacePacket.nvRead(0xef00, 1000), nv(ui))
+        if (creates) advance(RacePacket.nvRead(0xef10, 1000), nv(newMetadata))
         advance(RacePacket.nvRead(0xe42c, 1000), nv(coefficients))
         if (paired) {
             advancePeer(RacePacket.nvRead(0xe401, 1000), nv(dellEqPath))
             advancePeer(RacePacket.nvRead(0xe402, 1000), nv(dellEqSubset))
             advancePeer(RacePacket.nvRead(0xef00, 1000), nv(ui))
+            if (creates) advancePeer(RacePacket.nvRead(0xef10, 1000), nv(newMetadata))
             advancePeer(RacePacket.nvRead(0xe42c, 1000), nv(coefficients))
         }
         advance(RacePacket.of(JblRace.MMI_SET, 0, 0, 2), reply(JblRace.MMI_SET, 0, 0, 0))
         assertEquals(readGroup, step)
         talk.bytes(step)
-        assertTrue(talk.feed(currentGroup).changed)
+        assertTrue(talk.feed(reply(JblRace.MMI_GET, 0, 0, 0, 2)).changed)
         assertTrue(talk.takeOutbox().isEmpty())
+        assertTrue("Custom 1" in talk.bandEq.eqPresetNames)
         assertEquals("Custom 1", talk.bandEq.eqReport?.preset)
         assertEquals(listOf(3, 0, 0, 0, 0), talk.bandEq.eqReport?.gains)
         assertEquals(Setting.Information("dell_eq_save_status", "saved"),
@@ -472,17 +520,23 @@ class DellTest {
         assertTrue(talk.takeOutbox().isEmpty())
     }
 
-    private fun liveEditOnStoredCustomSlot(product: DellProduct): DellTalk {
+    private fun liveEditOnStoredCustomSlot(
+        product: DellProduct,
+        subset: ByteArray = dellEqSubset,
+        active: Int = 2,
+    ): DellTalk {
         val talk = DellTalk(product)
         talk.feed(nv("AB158x".encodeToByteArray()))
         talk.takeOutbox()
         talk.feed(nv(dellEqPath))
         talk.takeOutbox()
-        talk.feed(nv(dellEqSubset))
+        talk.feed(nv(subset))
         talk.takeOutbox()
-        talk.feed(reply(JblRace.MMI_GET, 0, 0, 0, 2))
-        talk.takeOutbox()
-        talk.feed(nv(ByteArray(185)))
+        talk.feed(reply(JblRace.MMI_GET, 0, 0, 0, active))
+        if (active == 2) {
+            talk.takeOutbox()
+            talk.feed(nv(ByteArray(185)))
+        }
         val apply = RaceParser().feed(talk.bandEq.eqCustomFrames(listOf(3, 0, 0, 0, 0))!!.single()).single()
         talk.bytes(apply)
         talk.feed(reply(JblRace.PEQ_REALTIME, 0))

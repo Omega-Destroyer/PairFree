@@ -91,7 +91,7 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
                         },
                         Modifier.fillMaxWidth(),
                         primary = setting.active,
-                        destructive = setting.key in CONFIRM_KEYS,
+                        destructive = setting.key in CONFIRM_KEYS && setting.key != "dell_create_eq",
                     )
                     }
                     is Setting.Information -> Row(
@@ -117,11 +117,11 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
     confirming?.let { key ->
         ConfirmDialog(
             title = stringResource(actionStart(key)),
-            body = stringResource(when (key) { "power_off" -> R.string.setting_power_off_body; "sh_personalized_reset" -> R.string.setting_sh_personalized_reset_body; "jbl_case_saver_remove" -> R.string.setting_jbl_case_saver_remove_body; "sc_neck_clear" -> R.string.setting_sc_neck_clear_body; "sc_hear_id_delete" -> R.string.setting_sc_hear_id_delete_body; "hw_pair_new" -> R.string.setting_hw_pair_new_body; "dell_find_sound" -> R.string.setting_dell_find_sound_warning; "dell_save_eq" -> R.string.setting_dell_save_eq_warning; else -> R.string.setting_restart_body }),
+            body = stringResource(when (key) { "power_off" -> R.string.setting_power_off_body; "sh_personalized_reset" -> R.string.setting_sh_personalized_reset_body; "jbl_case_saver_remove" -> R.string.setting_jbl_case_saver_remove_body; "sc_neck_clear" -> R.string.setting_sc_neck_clear_body; "sc_hear_id_delete" -> R.string.setting_sc_hear_id_delete_body; "hw_pair_new" -> R.string.setting_hw_pair_new_body; "dell_find_sound" -> R.string.setting_dell_find_sound_warning; "dell_save_eq" -> R.string.setting_dell_save_eq_warning; "dell_create_eq" -> R.string.setting_dell_create_eq_confirm; else -> R.string.setting_restart_body }),
             confirm = stringResource(actionStart(key)),
             onConfirm = { onChange(SettingChange.Press(key)) },
             onDismiss = { confirming = null },
-            destructive = key != "dell_find_sound",
+            destructive = key != "dell_find_sound" && key != "dell_create_eq",
         )
     }
     typing?.let { text ->
@@ -257,7 +257,7 @@ private val TOUCH_SIDES = setOf("left", "right", "whole", "case", "dial")
 private val CONFIRM_CHOICES = setOf("sh_peer_delete", "bose_peer_delete", "sc_peer_delete", "sc_dongle_remove", "hw_eq_delete")
 
 private val DELL_LOCALIZED_INFORMATION = setOf("dell_case_charging", "dell_conversation_focus", "dell_eq_custom", "dell_eq_save_status")
-private val CONFIRM_KEYS = setOf("restart", "power_off", "sh_personalized_reset", "jbl_case_saver_remove", "sc_neck_clear", "sc_hear_id_delete", "hw_pair_new", "dell_save_eq")
+private val CONFIRM_KEYS = setOf("restart", "power_off", "sh_personalized_reset", "jbl_case_saver_remove", "sc_neck_clear", "sc_hear_id_delete", "hw_pair_new", "dell_save_eq", "dell_create_eq")
 
 /** Actions that open another app or a page instead of sending anything: Google's Find Hub for Pixel Buds. */
 private val LINKS = mapOf("find_hub" to "https://www.google.com/android/find", "sk_tile" to "https://play.google.com/store/apps/details?id=com.thetileapp.tile")
@@ -392,6 +392,8 @@ private fun settingTitle(key: String): String = if (key.startsWith("jb_")) strin
     "dell_wear_detection" -> stringResource(R.string.setting_dell_wear_detection)
     "dell_sidetone" -> stringResource(R.string.setting_dell_sidetone)
     "dell_sidetone_level" -> stringResource(R.string.setting_dell_sidetone_level)
+    "dell_quick_pause" -> stringResource(R.string.setting_dell_quick_pause)
+    "dell_quick_pause_sensitivity" -> stringResource(R.string.setting_dell_quick_pause_sensitivity)
     "dell_wear_pause" -> stringResource(R.string.setting_dell_wear_pause)
     "dell_wear_mute" -> stringResource(R.string.setting_dell_wear_mute)
     "dell_wear_sensitivity" -> stringResource(R.string.setting_dell_wear_sensitivity)
@@ -2108,6 +2110,7 @@ private fun eqBandTitle(key: String): String? {
 
 private fun actionStart(key: String): Int = when (key) {
     "dell_save_eq" -> R.string.setting_dell_save_eq
+    "dell_create_eq" -> R.string.setting_dell_create_eq
     "dell_find_sound" -> R.string.setting_dell_find_sound_start
     "hw_ring_left", "hw_ring_right" -> R.string.setting_find_start
     "hw_pair_new" -> R.string.setting_hw_pair_new_start

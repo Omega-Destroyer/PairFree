@@ -20,13 +20,15 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
     private val stagedCurves = LinkedHashMap<RacePacket, List<Double>>()
     private var pendingCurve: Pair<RacePacket, List<Double>>? = null
     private var appliedCurve: Pair<RacePacket, List<Double>>? = null
-    private var activeCustom: Pair<Int, JblAirohaEq.Path>? = null
+    private var saveTarget: Pair<Int, JblAirohaEq.Path>? = null
+    private var firstCustom: JblAirohaEq.Path? = null
+    val createsSlot: Boolean get() = saveTarget?.second?.createsGroup == true
     private var saving: DellEqSave? = null
     var saveStatus: String? = null
         private set
 
     val saveSlot: String?
-        get() = activeCustom?.first?.let(NAMES::get)?.takeIf {
+        get() = saveTarget?.first?.let(NAMES::get)?.takeIf {
             supportsNoiseWrites && reader == null && saving == null &&
                 appliedCurve != null && pendingCurve == null
         }
@@ -48,12 +50,17 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
 
     fun receive(packet: RacePacket): Boolean {
         val store = saving
-        if (store != null && store.receive(packet)) {
+        if (store != null) {
+            if (!store.receive(packet)) return false
             next = store.pending
             when {
                 store.failed -> finishSave("failed")
                 store.complete -> {
-                    val category = activeCustom?.first
+                    val category = store.category
+                    val path = store.savedPath
+                    presets = presets + (category to path.group)
+                    saveTarget = category to path
+                    if (category == CUSTOM_SLOTS.first) firstCustom = null
                     eqReport = BandEqReport(NAMES[category], store.gains.map(Double::roundToInt), store.gains)
                     finishSave("saved")
                 }
@@ -74,7 +81,7 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
         if (packet.id == JblRace.MMI_GET && packet.module == 0 && reader == null && packet.status == 0) {
             val selection = packet.data.u8(0)
             val category = presets.entries.firstOrNull { it.value == selection }?.key ?: return false
-            activeCustom = null
+            saveTarget = null
             appliedCurve = null
             saveStatus = null
             if (category in CUSTOM_SLOTS) {
@@ -82,6 +89,7 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
                 startRead(family)
                 return false
             }
+            saveTarget = firstCustom?.copy(sourceGroup = selection)?.let { CUSTOM_SLOTS.first to it }
             val report = BandEqReport(NAMES[category], null)
             if (eqReport == report) return false
             eqReport = report
@@ -104,8 +112,11 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
         }
         if (!query.done) return false
         val held = query.held ?: return false
-        activeCustom = query.activeCustomPath?.let { held.category to it }
         presets = (query.presetGroups + query.customGroups).filterKeys { it in NAMES }
+        firstCustom = query.customPath(CUSTOM_SLOTS.first)?.takeIf { it.createsGroup }
+        saveTarget = held.category.takeIf { held.custom }?.let { category ->
+            query.customPath(category)?.let { category to it }
+        } ?: firstCustom?.let { CUSTOM_SLOTS.first to it }
         val gains = if (held.custom && held.bands.map { it.hz.roundToInt() } == BANDS) {
             held.bands.map { it.gainDb.toDouble() }.takeIf { it.all { gain -> gain.isFinite() && gain in -6.0..6.0 } }
         } else null
@@ -115,9 +126,9 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
 
     fun save(): RacePacket? {
         if (saveSlot == null) return null
-        val (category, path) = activeCustom ?: return null
+        val (category, path) = saveTarget ?: return null
         val (packet, gains) = appliedCurve ?: return null
-        val store = DellEqSave(path, category - CUSTOM_SLOTS.first, isEarbud, BANDS, gains, packet.payload.copyOfRange(1, packet.payload.size))
+        val store = DellEqSave(path, category, isEarbud, BANDS, gains, packet.payload.copyOfRange(1, packet.payload.size))
         saving = store
         saveStatus = "saving"
         stagedCurves.clear()

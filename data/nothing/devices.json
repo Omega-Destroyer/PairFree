@@ -1145,9 +1145,10 @@
    "crc": true,
    "activate": true,
    "head_tracking": false,
+   "reports": ["data/nothing/reports/B174_1.0.1.28.txt"],
    "configs": [
     {
-     "anc": [],
+     "advanced_eq": true, "anc": [],
      "eq_presets": true,
      "simple_eq": {
       "freqLow": 140.0,

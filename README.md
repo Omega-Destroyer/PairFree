@@ -19,7 +19,7 @@ does what the Android app does for the same earbuds, in a window made for a mous
 | **Android** 12 or later | [F-Droid](https://f-droid.org/packages/io.github.omegadestroyer.pairfree/) or the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest) (the same signed APK) |
 | **Windows** 10 or 11, 64-bit | `PairFree.exe` from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). Put it anywhere and run it. |
 
-Latest release: v0.19.0. Your earbuds must be paired in the phone's or PC's Bluetooth settings first. A few brands need a newer Android:
+Latest release: v0.20.0. Your earbuds must be paired in the phone's or PC's Bluetooth settings first. A few brands need a newer Android:
 AirPods need Android 17, or one of the few phones on Android 16 that already open their settings channel
 ([AirPods and Beats](docs/devices/apple.md)); they are not on Windows.
 
@@ -40,7 +40,7 @@ Each model shows only what it has:
 
 - Battery for each earbud and the case.
 - Noise control: off, noise cancelling, transparency or ambient sound, with their scenes and levels.
-- The equalizer: the brand's presets, your own curves and saved profiles.
+- The equalizer: the brand's presets, your own curves and saved profiles, and on many models each band's frequency and Q.
 - Touch controls: what each tap and hold does on each earbud, and turning touch off.
 - Game mode, two devices at once, LDAC and LE Audio.
 - The ear tip fit test and a seal check, find my earbuds, voice prompts and water drain.
@@ -106,7 +106,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Bose](docs/devices/bose.md) | 22 | — |
 | [JBL](docs/devices/jbl.md) | 112 | Endurance Peak 4, Live Buds 3, Tour Pro 3 |
 | [AirPods and Beats](docs/devices/apple.md) | 30 | AirPods Max 2, AirPods Pro 2 (USB-C), AirPods Pro 3 |
-| [Nothing and CMF](docs/devices/nothing.md) | 19 | Nothing Ear |
+| [Nothing and CMF](docs/devices/nothing.md) | 19 | Nothing Ear, Nothing Ear (open) |
 | [Google Pixel Buds](docs/devices/pixel.md) | 5 | Pixel Buds Pro |
 | [QCY](docs/devices/qcy.md) | 194 | QCY H3 Pro, QCY MeloBuds Pro, QCY T13 ANC2 |
 | [1MORE](docs/devices/1more.md) | 48 | — |
@@ -114,21 +114,21 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Cambridge Audio](docs/devices/cambridge.md) | 8 | — |
 | [OnePlus and OPPO](docs/devices/oneplus.md) | 53 | OPPO Enco Buds2 Pro, OnePlus Buds 4 |
 | [Sennheiser](docs/devices/sennheiser.md) | 28 | Momentum 5 Wireless |
-| [Jabra](docs/devices/jabra.md) | 34 | Jabra Elite Active 75t |
+| [Jabra](docs/devices/jabra.md) | 34 | Jabra Elite 7 Active, Jabra Elite Active 75t |
 | [Skullcandy](docs/devices/skullcandy.md) | 56 | — |
 | [Huawei and Honor](docs/devices/huawei.md) | 52 | — |
+| [Baseus](docs/devices/baseus.md) | 140 | — |
 | [Dell Audio](docs/devices/dell.md) | 9 | — |
-| **Total: 19 brands** | **907** | **27 tried** |
+| **Total: 20 brands** | **1047** | **29 tried** |
 <!-- devices-summary:end -->
 
 ## Coming next
 
 Brands PairFree does not support yet, in the order they are planned:
 
-1. Baseus
-2. Fairbuds
-3. Motorola (Moto Buds)
-4. Dell
+1. Fairbuds
+2. Motorola (Moto Buds)
+3. Dell
 
 If you own a pair and want to help test one, [open an issue](https://github.com/Omega-Destroyer/PairFree/issues).
 
@@ -184,6 +184,7 @@ Each brand also has a page on the [web site](https://omega-destroyer.github.io/P
 - [Open-source Sennheiser Smart Control alternative](https://omega-destroyer.github.io/PairFree/open-source-sennheiser-app/)
 - [Open-source Jabra Sound+ alternative](https://omega-destroyer.github.io/PairFree/open-source-jabra-app/)
 - [Open-source Skullcandy app alternative](https://omega-destroyer.github.io/PairFree/open-source-skullcandy-app/)
+- [Open-source Baseus app alternative](https://omega-destroyer.github.io/PairFree/open-source-baseus-app/)
 - [Open-source HUAWEI AI Life alternative for FreeBuds](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
 - [Open-source HeyMelody alternative for OnePlus and OPPO earbuds](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
 <!-- site-links:end -->

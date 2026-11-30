@@ -271,6 +271,10 @@
         {
           "path": "E:/Builds/research/huawei-app-2026-11-28/jadx/sources/com/huawei/audiodevicekit/datarouter/base/collector/mbb/Mbb.java",
           "what": "names the commands, no layouts"
+        },
+        {
+          "path": "X:/Coding/PairFree/PairFree Reference APKs/Huawei/com.huaweioverseas.smarthome_11.0.2.305-2001102305_minAPI21(arm64-v8a,armeabi)(nodpi)_apkmirror.com.apk",
+          "what": "searched 2026-11-29 with its bundled Smart Audio plugin: no hearing aid, hearing test or neck health code"
         }
       ],
       "evidence": [
@@ -288,14 +292,18 @@
       "models": [
         "HUAWEI Eyewear (2022)"
       ],
-      "status": "needs-report",
-      "what": "The 2022 HUAWEI Eyewear (ZCA0) has the same product name as the first one AI Life describes; PairFree's entry for it is not matched by name.",
+      "status": "blocked",
+      "rule": "decision the owner has reserved",
+      "what": "Owner, 2026-11-29: the eyewear is not needed; not to be built. Solvable without a name: Audio Connect reads the model-name string from the device info (01 07, tag 10), takes its last six characters as the modelId and looks the product up (the 2022 Eyewear is 000139). PairFree asks 01 07 for the version alone. To build: ask tag 10 and switch the product of a session whose name two products share.",
       "reported": "Audio Connect read, 2026-11-28",
-      "needs": "The Bluetooth name of a 2022 HUAWEI Eyewear, or its device report.",
       "read": [
         {
           "path": "E:/Builds/research/huawei-app-2026-11-28/unz/assets/device_information.json",
           "what": "product names and ids; no Bluetooth name for ZCA0"
+        },
+        {
+          "path": "E:/Builds/research/huawei-app-2026-11-28/jadx/sources/com/huawei/audiodevicekit/datarouter/definition/device/converter/MbbToDeviceInfo.java",
+          "what": "tag 10 is parsed by parseModelName: modelId is its last six characters, productId follows from the table"
         }
       ],
       "evidence": [
@@ -347,6 +355,10 @@
         {
           "path": "E:/Builds/research/vendor-audit-2026-11-06/huawei/plugin-jadx/sources/com/huawei/roc",
           "what": "sound quality sets the phone's own Bluetooth codec preference (setCodecConfigPreference)"
+        },
+        {
+          "path": "E:/Builds/research/huawei-app-2026-11-28/unz/assets/00003C.json",
+          "what": "rechecked 2026-11-29: Audio Connect's file for the FreeBuds Pro has only Nearby, ControlCenter and LowBatteryWarn, no settings panel"
         }
       ],
       "evidence": [
@@ -382,6 +394,10 @@
         {
           "path": "E:/Builds/research/vendor-audit-2026-11-06/huawei/plugin-jadx/sources/com/huawei/accessory/ui/mine/basenoisecontrol/BaseNoiseControlActivity.java",
           "what": "the archived noise screen, reached from no product panel"
+        },
+        {
+          "path": "E:/Builds/research/huawei-app-2026-11-28/unz/assets/00003C.json",
+          "what": "rechecked 2026-11-29: Audio Connect's file for the FreeBuds Pro has only Nearby, ControlCenter and LowBatteryWarn, no settings panel"
         }
       ],
       "evidence": [
@@ -561,6 +577,14 @@
         {
           "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/onemore/OneMoreSession.kt",
           "what": "start() asks GET_CONNECTION_MODE for every model that has connection modes, and the answer sets the row; the session is made anew with each channel"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/1more-life-5.0.3/out/sources/com/onemore/life/c/a/c.java",
+          "what": "Life takes the mode from the reply's first byte, as PairFree does (case 27)"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/1more-life-5.0.3/res/resources/res/layout/bt_mode_setting.xml",
+          "what": "BtModeSetting shows 0 as stable connection, 1 low latency, 2 sound quality: the same names PairFree gives them"
         }
       ],
       "evidence": [
@@ -1012,6 +1036,10 @@
         {
           "path": "E:/Builds/research/decompiled/qcy/sources/com/jieli/jl_rcsp/util/CommandBuilder.java",
           "what": "buildGetEqValueCmd is the public system information read with mask 16 (attribute 4), as PairFree sends it"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/qcy/sources/com/jieli/jl_bt_rcsp/util/CommandBuilder.java",
+          "what": "rechecked 2026-11-29: function FF, mask 16, as PairFree sends; no newer report with a \"sys read status\" line has arrived"
         }
       ],
       "evidence": [
@@ -1039,10 +1067,9 @@
       "models": [
         "Soundcore Liberty Buds 2"
       ],
-      "status": "needs-report",
-      "what": "A user's Soundcore Liberty Buds 2 (D1206), which the docs list, are not found among the paired earbuds. PairFree matched the Bluetooth name only exactly; it now also accepts the name with or without Soundcore's or Anker's word and whatever the spacing, which may be the cause (issue #76).",
+      "status": "built",
+      "what": "Resolved: found since 0.18.0; the owner of a pair reports it working and its options showing (issue #76).",
       "reported": "issue #76",
-      "needs": "The Bluetooth name of the earbuds as Android's Bluetooth settings show it and, if the earbuds still do not appear, whether they appear under a different brand (a screenshot of the connect screen).",
       "read": [
         {
           "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore/SoundcoreModels.kt",
@@ -1088,10 +1115,9 @@
       "models": [
         "Galaxy Buds Pro (SM-R190)"
       ],
-      "status": "needs-report",
-      "what": "The serial channel of a user's Galaxy Buds Pro (SM-R190) opens and the earbuds close it within 0 to 4 s, again and again (connection report, Android 17). PairFree's connection report now says how many bytes each side sent and received before each close (issue #73).",
+      "status": "not-applicable",
+      "what": "Resolved 2026-11-27: the Galaxy Buds Pro's channel was held by Samsung's own Galaxy Buds Pro Manager app, still installed and running (the reporter found it, issue #73). Not PairFree's to change; a link to the phone's app settings is a wishlist item.",
       "reported": "issue #73",
-      "needs": "A new connection report from the next version (its 'closed after N s' lines now say how many bytes PairFree sent and the earbuds sent) and whether the Galaxy Wearable app or another app is installed on that phone; if the earbuds sent nothing, the Galaxy Buds Pro's own plugin APK (com.samsung.accessory.* for the SM-R190) to read what it sends first.",
       "read": [
         {
           "path": "E:/Builds/research/galaxybudsclient/GalaxyBudsClient/Message/SppMessage.cs",
@@ -1104,9 +1130,9 @@
       ],
       "evidence": [
         {
-          "root": "E:/Builds/research/galaxybudsclient/GalaxyBudsClient/Message",
-          "glob": "SppMessage\\.cs$",
-          "pattern": "SppLegacyMessageHeader",
+          "root": "x:/Coding/PairFree/PairFree/data",
+          "glob": "^wishlist\\.json$",
+          "pattern": "samsung-manager-holds-channel",
           "expect": "some"
         }
       ]
@@ -1247,9 +1273,9 @@
         "JBL Tour Pro 3 (20F2, serial channel, Airoha AB1585)"
       ],
       "status": "needs-report",
-      "what": "On a Tour Pro 3 the screens showed only the Speak to chat switch after some change, even after restarting the app (issue #1). The 255.255.255 firmware shown for a moment is fixed (FF FF FF is ignored).",
+      "what": "On a Tour Pro 3 the screens showed only the Speak to chat switch after some change (issue #1). Fixed since: the FF FF FF firmware placeholder; and (2026-11-29) the chip name, which every chip-dependent row waits for, was asked once per connection, now on every battery read until it answers. Whether that was the cause is not known: Speak to chat is the one row that does not wait for it.",
       "reported": "issue #1 (comments of 2026-11-26, device report from 0.18.0)",
-      "needs": "A device report copied while only Speak to chat shows (PairFree 0.18.1 or later), and which setting was changed just before.",
+      "needs": "If only Speak to chat still shows on PairFree 0.20.0: a device report copied then, and which setting was changed just before.",
       "read": [
         {
           "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/jbl/JblSession.kt",
@@ -1258,6 +1284,10 @@
         {
           "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/jbl/JblExtras.kt",
           "what": "each row shows only once its read answered, so rows missing after a restart mean the earbuds stopped answering those reads"
+        },
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/jbl/JblSession.kt",
+          "what": "raceStart sent the chip name read once and batteryRequests did not repeat it; it does now"
         }
       ],
       "evidence": [
@@ -1834,8 +1864,8 @@
       "models": [
         "R50i NC (A3959)"
       ],
-      "status": "open",
-      "what": "Bug: a notification button set to the surround switch sometimes disappears until the switch is changed in the app (0.18.0). Likely in the app's status notification, which every brand shares.",
+      "status": "built",
+      "what": "Fixed 2026-11-29: after Android let the user swipe the notification away, PairFree put it back without the settings' rows, so a button that is one of a brand's switches was missing until something changed. The same for the first notification of a service started while connected.",
       "reported": "issue #43, 2026-11-28"
     },
     {
@@ -1867,6 +1897,428 @@
       "status": "open",
       "what": "HeyMelody's high-quality audio codec choice (read 0114, list 0123, set 041A; the earbuds restart). This is the chosen codec, not the one in use; PairFree offers neither.",
       "reported": "found 2026-11-28 while looking for codec reads; listed as \"Not yet\" on the OnePlus page"
+    },
+    {
+      "id": "nothing-advanced-eq-curve",
+      "brand": "nothing",
+      "models": [
+        "models with Nothing X's advanced equalizer"
+      ],
+      "status": "built",
+      "what": "Built 2026-11-29: the eight bands' gain, frequency and Q on the Sound tab, from Nothing X's EQEntity and EQAlgorithm and issue #91's recording (docs/nothing/PROTOCOL.md 6.1). Not tried on real earbuds.",
+      "reported": "issue #91, 2026-11-29"
+    },
+    {
+      "id": "desktop-windows-sleep",
+      "brand": "all",
+      "models": [
+        "Windows app"
+      ],
+      "status": "needs-report",
+      "what": "A user says their laptop does not go to sleep while PairFree for Windows is in use (SOUNDPEATS Air5 Pro+).",
+      "reported": "issue #93, 2026-11-29",
+      "needs": "From the user: the output of `powercfg /requests` (as administrator) with PairFree running, whether quitting PairFree from the tray lets it sleep, and whether it is the idle timer or choosing Sleep that fails.",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/desktop/windows/src/mingwX64Main/kotlin/WinsockLink.kt",
+          "what": "the earbuds' RFCOMM socket stays open while connected, with a blocking read and the session's battery poll; whether Windows counts that against idle sleep is not documented in what was searched, and powercfg /requests needs the reporter's administrator prompt"
+        },
+        {
+          "path": "x:/Coding/PairFree/PairFree/desktop/windows/src/mingwX64Main/kotlin/AppWindow.kt",
+          "what": "no power request and no power message handling; a 50 ms window timer; closing to the tray only hides the window, so the Bluetooth channel stays open"
+        },
+        {
+          "path": "x:/Coding/PairFree/PairFree/desktop/windows/src/mingwX64Main/kotlin/WaveOutPlayer.kt",
+          "what": "the only audio output; opened by the fit and hearing tests and closed when they stop"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/desktop/windows/src",
+          "glob": "\\.kt$",
+          "pattern": "SetTimer",
+          "expect": "some"
+        },
+        {
+          "root": "x:/Coding/PairFree/PairFree/desktop/windows/src",
+          "glob": "\\.kt$",
+          "pattern": "SetThreadExecutionState|PowerSetRequest",
+          "expect": "none"
+        }
+      ]
+    },
+    {
+      "id": "jabra-ambience-replies",
+      "brand": "jabra",
+      "models": [
+        "models with the ambience command 13/BE"
+      ],
+      "status": "built",
+      "what": "Noise mode and levels never showed: the earbuds' replies do not repeat the selector PairFree expected. Fixed 2026-11-29 from two users' reports; not yet confirmed on earbuds.",
+      "reported": "found in the reports of issues #20 and #92"
+    },
+    {
+      "id": "baseus-catalogue-control-panels",
+      "brand": "baseus",
+      "models": [
+        "Baseus Eli Sport 1",
+        "Bowie 35 Max",
+        "Bowie P1",
+        "Bowie WX5 Pro",
+        "Storm 5"
+      ],
+      "status": "needs-report",
+      "what": "The Bluetooth LE layout of five models. Baseus' own layout list has no entry for them in the US, EU or Chinese region (fetched again 2026-11-29), and the app leaves the service and characteristics empty without one. PairFree tries the layouts the list names for other models. Everything else is untried on hardware.",
+      "reported": "Baseus Android 2.18.0 model audit",
+      "needs": "From an owner of one of the five: a connection report (it says which layout was tried), or the headphones' service list.",
+      "read": [
+        {
+          "path": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/baseus/ble/manager/BleToolManager.java",
+          "what": "b0 returns early when the model has no entry; the first-service rule applies only to useSelfUuidDevices (Baseus EX, now followed on Android)"
+        },
+        {
+          "path": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/control_center/intelligent/view/presenter/HomeFragmentPresenter.java",
+          "what": "the only source of the layouts is the app_device_ble_config dictionary"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/server_dump/baseus/ble-config-2026-11-29",
+          "glob": "\\.json$",
+          "pattern": "Baseus EX",
+          "expect": "some"
+        },
+        {
+          "root": "x:/Coding/PairFree/PairFree/server_dump/baseus/ble-config-2026-11-29",
+          "glob": "\\.json$",
+          "pattern": "\\\\\"(Bowie 35 Max|Bowie P1|Bowie WX5 Pro|Storm 5|Baseus Eli Sport 1)\\\\\"",
+          "expect": "none"
+        },
+        {
+          "root": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/baseus/ble/manager",
+          "glob": "BleToolManager\\.java$",
+          "pattern": "getServices\\(\\)\\.get\\(0\\)",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "baseus-mh1-newer-firmware-settings",
+      "brand": "baseus",
+      "models": [
+        "Baseus Bowie MH1"
+      ],
+      "status": "needs-report",
+      "what": "Only trying it on hardware: SoundFit, pairing and presets on a Bowie MH1 with firmware newer than 1.0.18. The app gates none of them by version, the rows follow the replies, and the public preset list for 1.0.19, 1.1.0 and 2.0.0 is the same as for 1.0.18 (fetched 2026-11-29).",
+      "reported": "Baseus Android 2.18.0 and collaborator's MH1 captures",
+      "needs": "A device report from a Bowie MH1, saying whether an equalizer preset and pairing work.",
+      "read": [
+        {
+          "path": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/base/module_common/constant/control/DeviceResVersion1.java",
+          "what": "maps the MH1 to its pictures, not to features"
+        },
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/baseus/BaseusMh1Talk.kt",
+          "what": "asks for each capability and shows rows only on replies"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/server_dump/baseus/eq-checks",
+          "glob": "\\.json$",
+          "pattern": "eq_sound_mode",
+          "expect": "some"
+        },
+        {
+          "root": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/baseus",
+          "glob": "BaseusMh1Talk\\.kt$",
+          "pattern": "BaseusSoundFit",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "baseus-sk1-and-sleep-helper",
+      "brand": "baseus",
+      "models": [
+        "Baseus Sleep SK1",
+        "Baseus Sleep helper models"
+      ],
+      "status": "built",
+      "what": "Added SK1 ringtone selection, preview and the three public EQ presets. Android loops a user-selected file and applies its local timer.",
+      "reported": "Baseus Android 2.18.0 settings audit and SK1 emulator verification"
+    },
+    {
+      "id": "baseus-soundfit-provisioning",
+      "brand": "baseus",
+      "models": [
+        "Baseus SoundFit-capable firmware"
+      ],
+      "status": "blocked",
+      "rule": "server authentication",
+      "what": "SoundFit profile creation and binding use authenticated Mimi SDK and Baseus account flows. PairFree can switch an existing profile after its capability and enabled-state messages.",
+      "reported": "Baseus Android 2.18.0 SoundFit audit",
+      "read": [
+        {
+          "path": "docs/baseus/COMMANDS.md",
+          "what": "MimiAuthManager and MimiLogicViewModel authenticate and bind the profile. The ARM64 native test engine exposes hearing reports through HTENativeWrapper."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/baseus",
+          "glob": "^COMMANDS[.]md$",
+          "pattern": "MimiAuthManager.*authenticates SDK users",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "baseus-find-earbuds",
+      "brand": "baseus",
+      "models": [
+        "models whose layout lists Find device"
+      ],
+      "status": "built",
+      "what": "Built 2026-11-29: `BA 10 side on`. Not tried on headphones.",
+      "reported": "Assessment of 2026-11-29 against Baseus 2.18.0"
+    },
+    {
+      "id": "baseus-switch-panel",
+      "brand": "baseus",
+      "models": [
+        "all 140 names"
+      ],
+      "status": "built",
+      "what": "Built 2026-11-29: rapid mode (`BA 49`/`50`). The others matched: hearing health is the volume limit, camera control and head gestures are the gesture editor, `BA 50` is rapid mode, `BA 4C` is call enhancement (recorded apart).",
+      "reported": "Assessment of 2026-11-29 against Baseus 2.18.0"
+    },
+    {
+      "id": "baseus-settings-v2",
+      "brand": "baseus",
+      "models": [
+        "all 140 names"
+      ],
+      "status": "built",
+      "what": "Built 2026-11-29: left and right adaptation, ear tip use counter, quick call. Not tried on headphones.",
+      "reported": "Assessment of 2026-11-29 against Baseus 2.18.0"
+    },
+    {
+      "id": "baseus-commands-unread",
+      "brand": "baseus",
+      "models": [
+        "all 140 names"
+      ],
+      "status": "built",
+      "what": "Mapped 2026-11-29 (docs/baseus/COMMANDS.md): built the hearing break reminder and quiet hours, personalised noise cancelling, the codec guard on the equalizer and the screen clock; every other number is recorded apart or belongs to another product.",
+      "reported": "Assessment of 2026-11-29 against Baseus 2.18.0"
+    },
+    {
+      "id": "baseus-report-raw",
+      "brand": "baseus",
+      "models": [
+        "all 140 names"
+      ],
+      "status": "built",
+      "what": "Built 2026-11-29: every Baseus session's report prints the replies, without the paired devices, the quick call number or the alarm list.",
+      "reported": "Assessment of 2026-11-29 against Baseus 2.18.0"
+    },
+    {
+      "id": "baseus-restore-defaults",
+      "brand": "baseus",
+      "models": [
+        "models with the older settings page"
+      ],
+      "status": "blocked",
+      "rule": "factory reset",
+      "what": "Restore default settings (`BA 37`): a reset of the headphones' settings, which PairFree does not send.",
+      "read": [
+        {
+          "path": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/control_center/intelligent/view/activity/headsetting/EarPhoneSettingActivity.java",
+          "what": "rl_restore_factory shows on the AA36 reply; confirming restore_default_operation_settings_tit sends BA37"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/control_center/intelligent/view/activity/headsetting",
+          "glob": "^EarPhoneSettingActivity[.]java$",
+          "pattern": "restore_default_operation_settings_tit",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "baseus-call-enhancement",
+      "brand": "baseus",
+      "models": [
+        "all"
+      ],
+      "status": "not-applicable",
+      "what": "Call Enhancement (`BA 4B`/`4C`): the app has the strings and reply handlers but no screen shows the row.",
+      "evidence": [
+        {
+          "root": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/control_center/intelligent",
+          "glob": "\\.java$",
+          "pattern": "mAllOtherFunction\\.get\\(9\\)|\"BA4B",
+          "expect": "none"
+        },
+        {
+          "root": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/control_center/intelligent",
+          "glob": "\\.java$",
+          "pattern": "str_call_enhance\\b",
+          "expect": "some"
+        }
+      ],
+      "read": [
+        {
+          "path": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/control_center/intelligent/view/activity/headphones/manager/EarFunctionManager.java",
+          "what": "item 9 is put in mAllOtherFunction and never added to a list"
+        }
+      ]
+    },
+    {
+      "id": "baseus-hidden-rows",
+      "brand": "baseus",
+      "models": [
+        "all"
+      ],
+      "status": "not-applicable",
+      "what": "The LHDC switch (`BA 77`): the older screen defines it and never shows it.",
+      "evidence": [
+        {
+          "root": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/control_center/intelligent/view/fragment/ear",
+          "glob": "\\.java$",
+          "pattern": "mFunctionList\\.add\\(10\\)|mAllOtherFunction\\.get\\(10\\)",
+          "expect": "none"
+        },
+        {
+          "root": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/control_center/intelligent/view/fragment/ear",
+          "glob": "\\.java$",
+          "pattern": "str_lhdc",
+          "expect": "some"
+        }
+      ],
+      "read": [
+        {
+          "path": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/control_center/intelligent/view/fragment/ear/FunctionManager.java",
+          "what": "item 10 is put in the map and never taken into a list"
+        }
+      ]
+    },
+    {
+      "id": "baseus-screen-wallpaper",
+      "brand": "baseus",
+      "models": [
+        "Bowie 30 Max",
+        "Bowie 35 Max",
+        "Bowie H1s Pro"
+      ],
+      "status": "not-applicable",
+      "what": "The headphones' screen wallpaper: Baseus' public list for the three models is empty.",
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/server_dump/baseus/wallpapers",
+          "glob": "\\.json$",
+          "pattern": "\"eq_sound_mode\":\\s*\\[\\]",
+          "expect": "some"
+        },
+        {
+          "root": "x:/Coding/PairFree/PairFree/server_dump/baseus/wallpapers",
+          "glob": "\\.json$",
+          "pattern": "\"eq_sound_mode\":\\s*\\[\\s*\\{",
+          "expect": "none"
+        }
+      ],
+      "read": [
+        {
+          "path": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/control_center/intelligent/view/viewmodel/WallpaperModel.java",
+          "what": "the pictures come from app_device_banner_<model>; with none the app says the server has no data"
+        },
+        {
+          "path": "E:/Builds/research/baseus-tools/fetch_wallpapers.py",
+          "what": "fetched the three lists without sign-in on 2026-11-29: all empty"
+        }
+      ]
+    },
+    {
+      "id": "baseus-ai-features",
+      "brand": "baseus",
+      "models": [
+        "models with the AI screens"
+      ],
+      "status": "blocked",
+      "what": "AI chat, translation and recording (`BA 2A` to `2E`, `5D`, `6E`, `6F`): they record from the microphone, a permission the owner has not allowed.",
+      "rule": "permission the owner has not allowed",
+      "read": [
+        {
+          "path": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/control_center/intelligent/view/activity/headphones/AiConversationActivity.java",
+          "what": "records the phone's microphone"
+        },
+        {
+          "path": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/control_center/intelligent/view/activity/headphones/ai/record/AiRecordFileDetailH5Activity.java",
+          "what": "requests android.permission.RECORD_AUDIO"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/control_center/intelligent/view/activity/headphones/ai/record",
+          "glob": "^AiRecordFileDetailH5Activity[.]java$",
+          "pattern": "android[.]permission[.]RECORD_AUDIO",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "baseus-transparency-kinds",
+      "brand": "baseus",
+      "models": [
+        "the newer earbud screen's noise models"
+      ],
+      "status": "built",
+      "what": "Full transparency and Voice mode (`BA 34 02 01`/`02`), shown while the headphones report one. Built 2026-11-29 from EarPodNewActivity."
+    },
+    {
+      "id": "baseus-short-preset-rows",
+      "brand": "baseus",
+      "models": [
+        "11 filter-row models"
+      ],
+      "status": "built",
+      "what": "Built 2026-11-29 as the app sends them (owner): a negative field is left out of the row. A bug of the app, noted in docs/baseus/IMPLEMENTATION.md; a user's report of how such a preset sounds would let it be fixed.",
+      "reported": "read 2026-11-29"
+    },
+    {
+      "id": "baseus-ex-first-service",
+      "brand": "baseus",
+      "models": [
+        "Baseus EX"
+      ],
+      "status": "built",
+      "what": "The app's rule for its discovery list: the first service, its first characteristic notifying and its second written to. Built 2026-11-29 on Android; the Windows app still tries the named layouts."
+    },
+    {
+      "id": "jbl-ui4-gesture-sets",
+      "brand": "jbl",
+      "models": [
+        "Endurance Peak 4",
+        "Endurance Zone",
+        "Endurance Race 2",
+        "Soundgear Clips",
+        "Sense Lite",
+        "Sense Pro",
+        "Tour One M3",
+        "Tour Pro 3",
+        "Tune 255NC",
+        "Vibe Beam 2",
+        "Vibe Buds 2",
+        "Vibe Flex 2",
+        "Wave Beam 2",
+        "Wave Buds 2",
+        "Wave Flex 2"
+      ],
+      "status": "built",
+      "what": "Built 2026-11-29: each model's sets from its dashboard file (docs/jbl/PROTOCOL.md section 4.9.1). Not tried on any of them.",
+      "reported": "issue #96, 2026-11-29"
     }
   ]
 }

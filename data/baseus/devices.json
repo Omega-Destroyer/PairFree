@@ -1,0 +1,1264 @@
+{
+  "_source": "Baseus Android 2.18.0 model and protocol catalogue. Hardware and synthetic verification are recorded per model.",
+  "products": [
+    {
+      "id": "AeQur 30 Air",
+      "name": "AeQur 30 Air",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, custom EQ, presets, lighting effects",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "AeQur DS10",
+      "name": "AeQur DS10",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, custom EQ, presets, lighting effects",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "AeQur G10",
+      "name": "AeQur G10",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, spatial modes, custom EQ, presets, button assignments, lighting effects",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "AeQur GH02",
+      "name": "AeQur GH02",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, spatial modes, custom EQ, presets, lighting effects",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "AeQur N10",
+      "name": "AeQur N10",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, desktop mode, spatial modes, custom EQ, presets, lighting effects",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "AeQur VO20",
+      "name": "AeQur VO20",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, custom EQ, presets, lighting effects",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "AirGo 1 Ring",
+      "name": "AirGo 1 Ring",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, spatial modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "AirGo AG20",
+      "name": "AirGo AG20",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "AirGo AS01",
+      "name": "AirGo AS01",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "AirNora 2",
+      "name": "AirNora 2",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes, wear detection, spatial modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "AirNora 3",
+      "name": "AirNora 3",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, spatial modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus AirNora",
+      "name": "Baseus AirNora",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus AS01",
+      "name": "Baseus AS01",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus AS01 Air",
+      "name": "Baseus AS01 Air",
+      "transport": "78 9C over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass 1+",
+      "name": "Baseus Bass 1+",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass BC1",
+      "name": "Baseus Bass BC1",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, multipoint and saved devices, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass BC1 Lite",
+      "name": "Baseus Bass BC1 Lite",
+      "transport": "78 9C over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, multipoint and saved devices, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass BC1 星光版",
+      "name": "Baseus Bass BC1 星光版",
+      "transport": "78 9C over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass BC2",
+      "name": "Baseus Bass BC2",
+      "transport": "78 9C over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass BC2s",
+      "name": "Baseus Bass BC2s",
+      "transport": "78 9C over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass BD1",
+      "name": "Baseus Bass BD1",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass BF1",
+      "name": "Baseus Bass BF1",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass BF1 Lite",
+      "name": "Baseus Bass BF1 Lite",
+      "transport": "78 9C over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass BH1",
+      "name": "Baseus Bass BH1",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, sleep switch, volume limit, multipoint and saved devices, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass BH1 Air",
+      "name": "Baseus Bass BH1 Air",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, multipoint and saved devices, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass BH1 Lite",
+      "name": "Baseus Bass BH1 Lite",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, sleep switch, volume limit, multipoint and saved devices, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass BH1 NC",
+      "name": "Baseus Bass BH1 NC",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint and saved devices, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass BP1 NC",
+      "name": "Baseus Bass BP1 NC",
+      "transport": "78 9C over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass BP1 Pro",
+      "name": "Baseus Bass BP1 Pro",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, multipoint and saved devices, custom EQ, presets, button assignments, dynamic sound",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass BP1 Ultra",
+      "name": "Baseus Bass BP1 Ultra",
+      "transport": "78 9C over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass BS1",
+      "name": "Baseus Bass BS1",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass BS1 Lite",
+      "name": "Baseus Bass BS1 Lite",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass BS1 NC",
+      "name": "Baseus Bass BS1 NC",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, multipoint and saved devices, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass BS2 Lite",
+      "name": "Baseus Bass BS2 Lite",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, multipoint and saved devices, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass BS2 NC",
+      "name": "Baseus Bass BS2 NC",
+      "transport": "78 9C over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass E19s",
+      "name": "Baseus Bass E19s",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, multipoint and saved devices, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass EH10 NC",
+      "name": "Baseus Bass EH10 NC",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint and saved devices, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass EP10 NC",
+      "name": "Baseus Bass EP10 NC",
+      "transport": "78 9C over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass EP10 Pro",
+      "name": "Baseus Bass EP10 Pro",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, multipoint and saved devices, custom EQ, presets, button assignments, dynamic sound",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass EP10 Ultra",
+      "name": "Baseus Bass EP10 Ultra",
+      "transport": "78 9C over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass GH03",
+      "name": "Baseus Bass GH03",
+      "transport": "78 9C over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, low latency, bass boost, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass TWS 1",
+      "name": "Baseus Bass TWS 1",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, multipoint and saved devices, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass W04",
+      "name": "Baseus Bass W04",
+      "transport": "78 9C over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass WM01s",
+      "name": "Baseus Bass WM01s",
+      "transport": "78 9C over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, low latency, sleep switch, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bass WM02s",
+      "name": "Baseus Bass WM02s",
+      "transport": "78 9C over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, low latency, sleep switch, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus BH1 NC Lite",
+      "name": "Baseus BH1 NC Lite",
+      "transport": "78 9C over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bowie E3 2025",
+      "name": "Baseus Bowie E3 2025",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bowie M3s",
+      "name": "Baseus Bowie M3s",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, multipoint and saved devices, custom EQ, button assignments, dynamic sound",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bowie M4s",
+      "name": "Baseus Bowie M4s",
+      "transport": "78 9C over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bowie MA10s",
+      "name": "Baseus Bowie MA10s",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, noise modes, low latency, spatial modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bowie MC1",
+      "name": "Baseus Bowie MC1",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bowie MC1 Pro",
+      "name": "Baseus Bowie MC1 Pro",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, multipoint and saved devices, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bowie MC2",
+      "name": "Baseus Bowie MC2",
+      "transport": "78 9C over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, low latency, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bowie MC2 Air",
+      "name": "Baseus Bowie MC2 Air",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, low latency, multipoint and saved devices, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bowie MC2 NC",
+      "name": "Baseus Bowie MC2 NC",
+      "transport": "78 9C over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, noise modes and ANC scenes, low latency, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": true,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bowie MC2 S",
+      "name": "Baseus Bowie MC2 S",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, low latency, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bowie MC2 S 先锋版",
+      "name": "Baseus Bowie MC2 S 先锋版",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, low latency, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bowie MF1",
+      "name": "Baseus Bowie MF1",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "MH1",
+      "name": "Baseus Bowie MH1",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery, firmware, noise control and scenes, wind reduction, seven presets, eight-band EQ, spatial audio, bass boost, button assignments, low latency, LDAC, multipoint, volume limit, sleep mode",
+      "virtual_test": true,
+      "hardware_test": false
+    },
+    {
+      "id": "Baseus Bowie MP1",
+      "name": "Baseus Bowie MP1",
+      "transport": "78 9C over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, multipoint and saved devices, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Bowie MS1",
+      "name": "Baseus Bowie MS1",
+      "transport": "78 9C over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus BowieE2",
+      "name": "Baseus BowieE2",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus BowieE3",
+      "name": "Baseus BowieE3",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus BowieE8",
+      "name": "Baseus BowieE8",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, wear detection, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus E9",
+      "name": "Baseus E9",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, wear detection, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus EH10 NC Lite",
+      "name": "Baseus EH10 NC Lite",
+      "transport": "78 9C over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Eli 15i Fit",
+      "name": "Baseus Eli 15i Fit",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Eli Sport 1",
+      "name": "Baseus Eli Sport 1",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "service_discovery"
+    },
+    {
+      "id": "Baseus Eli Sport2",
+      "name": "Baseus Eli Sport2",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, multipoint and saved devices, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus EX",
+      "name": "Baseus EX",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, wear detection, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "service_discovery"
+    },
+    {
+      "id": "Baseus Inspire XC1",
+      "name": "Baseus Inspire XC1",
+      "transport": "78 9C over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, low latency, LDAC, enhanced battery life, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Inspire XH1",
+      "name": "Baseus Inspire XH1",
+      "transport": "78 9C over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, sleep switch, volume limit, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Inspire XP1",
+      "name": "Baseus Inspire XP1",
+      "transport": "78 9C over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, noise modes and ANC scenes, low latency, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus NoraClip Air",
+      "name": "Baseus NoraClip Air",
+      "transport": "BA/AA over RFCOMM",
+      "controls": "Battery and firmware, spatial modes, low latency, multipoint and saved devices, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus P1",
+      "name": "Baseus P1",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, custom EQ, presets",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus P1 Lite",
+      "name": "Baseus P1 Lite",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, custom EQ, presets",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus P1x",
+      "name": "Baseus P1x",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, custom EQ, presets",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Sleep SK1",
+      "name": "Baseus Sleep SK1",
+      "transport": "55 AA over RFCOMM",
+      "controls": "Battery, alarm schedules and ringtone preview, sleep volume mode, auto power-off, EQ presets, Android sleep audio timer",
+      "virtual_test": true,
+      "hardware_test": false,
+      "verification": "virtual"
+    },
+    {
+      "id": "Baseus Storm 1",
+      "name": "Baseus Storm 1",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes and ANC scenes, wear detection, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus Storm 3",
+      "name": "Baseus Storm 3",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes and ANC scenes, wear detection, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus W04 Pro",
+      "name": "Baseus W04 Pro",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus W04+Pro",
+      "name": "Baseus W04+Pro",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, wear detection, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus W05Lite",
+      "name": "Baseus W05Lite",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus WM02",
+      "name": "Baseus WM02",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Baseus WM02+",
+      "name": "Baseus WM02+",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "BaseusEncokW04",
+      "name": "BaseusEncokW04",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "BaseusEncokW11",
+      "name": "BaseusEncokW11",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "BaseusEncokW12",
+      "name": "BaseusEncokW12",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bass E12x",
+      "name": "Bass E12x",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie  H1S",
+      "name": "Bowie  H1S",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes, low latency, spatial modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie 10 Max",
+      "name": "Bowie 10 Max",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes, low latency, spatial modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie 30",
+      "name": "Bowie 30",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie 30 Max",
+      "name": "Bowie 30 Max",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes, spatial modes, presets",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie 35",
+      "name": "Bowie 35",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie 35 Max",
+      "name": "Bowie 35 Max",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes, spatial modes, custom EQ",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "service_discovery"
+    },
+    {
+      "id": "Bowie D05",
+      "name": "Bowie D05",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, spatial modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie E10",
+      "name": "Bowie E10",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie E12",
+      "name": "Bowie E12",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie E13",
+      "name": "Bowie E13",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie E5",
+      "name": "Bowie E5",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie E5x",
+      "name": "Bowie E5x",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie EZ10",
+      "name": "Bowie EZ10",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie H1",
+      "name": "Bowie H1",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie H1 Pro",
+      "name": "Bowie H1 Pro",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes, spatial modes, custom EQ, presets",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie H1i",
+      "name": "Bowie H1i",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, spatial modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie H1s",
+      "name": "Bowie H1s",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, spatial modes, noise modes, low latency, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie H1s Pro",
+      "name": "Bowie H1s Pro",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes, spatial modes",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie H2",
+      "name": "Bowie H2",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes and ANC scenes, wear detection, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie M1",
+      "name": "Bowie M1",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes, wear detection, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie M2",
+      "name": "Bowie M2",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes, wear detection, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie M2+",
+      "name": "Bowie M2+",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes, wear detection, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie M2s",
+      "name": "Bowie M2s",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes, wear detection, spatial modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie M2s Pro",
+      "name": "Bowie M2s Pro",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, spatial modes, noise modes, wear detection, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie M3",
+      "name": "Bowie M3",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes, wear detection, spatial modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie MA10",
+      "name": "Bowie MA10",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie MA10 Pro",
+      "name": "Bowie MA10 Pro",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes, low latency, spatial modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie MA20",
+      "name": "Bowie MA20",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie MA20 Pro",
+      "name": "Bowie MA20 Pro",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes, low latency, spatial modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie MZ10",
+      "name": "Bowie MZ10",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes, wear detection, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie P1",
+      "name": "Bowie P1",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "service_discovery"
+    },
+    {
+      "id": "Bowie U2",
+      "name": "Bowie U2",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie U2 Pro",
+      "name": "Bowie U2 Pro",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie W04",
+      "name": "Bowie W04",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, spatial modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie W04 Plus",
+      "name": "Bowie W04 Plus",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes, wear detection, spatial modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie W04 Pro",
+      "name": "Bowie W04 Pro",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, spatial modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie W04+",
+      "name": "Bowie W04+",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, wear detection, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie WM01",
+      "name": "Bowie WM01",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie WM01Plus",
+      "name": "Bowie WM01Plus",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie WM03",
+      "name": "Bowie WM03",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, spatial modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie WM05",
+      "name": "Bowie WM05",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes, wear detection, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie WX5",
+      "name": "Bowie WX5",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, spatial modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Bowie WX5 Pro",
+      "name": "Bowie WX5 Pro",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, spatial modes, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "service_discovery"
+    },
+    {
+      "id": "C-Mic CM10",
+      "name": "C-Mic CM10",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, wear detection, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Eli 10i Fit",
+      "name": "Eli 10i Fit",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Eli 1i Fit",
+      "name": "Eli 1i Fit",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Eli Fit",
+      "name": "Eli Fit",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Eli Sport 1",
+      "name": "Eli Sport 1",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Encok WM01",
+      "name": "Encok WM01",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "M2s Ultra",
+      "name": "M2s Ultra",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, noise modes, wear detection, spatial modes, custom EQ, presets, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "apk"
+    },
+    {
+      "id": "Storm 5",
+      "name": "Storm 5",
+      "transport": "BA/AA over GATT",
+      "controls": "Battery and firmware, spatial modes, custom EQ, button assignments",
+      "virtual_test": false,
+      "hardware_test": false,
+      "verification": "service_discovery"
+    }
+  ]
+}

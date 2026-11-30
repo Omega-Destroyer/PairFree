@@ -72,6 +72,13 @@ Newer devices use CONFIG `13/BE` with a selector byte:
 | `06` | ANC/calibration balance | Signed two's-complement byte. |
 | `FF` | All current settings | Selected mode through balance, in schema order. |
 
+**The reply does not repeat the selector** (users' reports from an Elite Active 75t, `9420_01-61_2.0.0`, and an Elite 7 Active,
+`9447_01-6E_2.2.0`): the read of selector 0 answered `87 04 04 01 01 02` and `07 05 08 01 01 02`, the modes first, then the highest
+HearThrough and ANC levels, and the other reads answered their one value. So the vector indices below are one more than the offsets in
+the reply. PairFree files a reply under the selector its read asked for, by the sequence number. Until 2026-11-29 it took the first byte
+for the selector, so the noise mode and levels never showed on real earbuds. What an unasked ambience message holds is not known; one
+makes PairFree read the current values again.
+
 A read contains `BE selector`; a write adds the required value(s). Read support and preserve unrelated extended-setting bits when changing one setting. The native helpers parse maximum HT/ANC levels from supported-data vector indices 2/3, balance from index 6, mix/personalization support from bit 0 of indices 4/5, and maximum submode from their upper three bits. These are internal vector indices including the selector, not raw frame offsets.
 
 CONFIG `13/BF` handles the button's mode loop: the native setter emits a count followed by **SDK enum ordinals**: off 0, HearThrough 1, ANC 2. This differs from the selected-mode bit values above. Synthetic `[off, HearThrough, ANC]` produces `BF 03 00 01 02`. STATUS `12/13` reads ambience noise level.
@@ -180,7 +187,7 @@ Next useful validation is a whole-app virtual peer for representative GNP and GA
 ## PairFree's GNP session (2026-11-16)
 
 `JabraSession` (`protocol/jabra`, one `Talk`, no adapter) is written from this document and checked against the native encoder's vectors (`data/jabra/research/test_vectors.json`) and replies built
-from the app's own layouts. No Jabra product has been tried. `tools/import_jabra_app.py` turns the research files into the three tables the build reads (`data/jabra/commands.json`, `settings.json`,
+from the app's own layouts. Users' device reports from an Elite Active 75t (issue #20) and Elite 7 Active (issue #92) are the only trials so far. `tools/import_jabra_app.py` turns the research files into the three tables the build reads (`data/jabra/commands.json`, `settings.json`,
 `devices.json`); `tools/gen_jabra_strings.py` writes the words of the rows.
 
 **Opening.** A read of the product id (`02/11`, low byte first), of the firmware (`02/03`, a length byte and ASCII) and of the battery (`12/02`). The id picks the model's variant, the version the firmware

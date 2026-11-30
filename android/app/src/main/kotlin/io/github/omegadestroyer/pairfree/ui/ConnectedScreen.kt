@@ -79,7 +79,7 @@ internal enum class Tab(@StringRes val title: Int) {
 
 /** The tabs for connected earbuds. [live] is false while the channel is being reopened; the last state stays. */
 @Composable
-fun ConnectedScreen(vm: AppViewModel, device: Paired, live: Boolean) {
+internal fun ConnectedScreen(vm: AppViewModel, device: Paired, live: Boolean, localSleep: LocalSleepSelection) {
     val state by vm.connection.state.collectAsStateWithLifecycle()
     val model = modelOf(device, state)
     LaunchedEffect(device.address, model) { vm.openEqualizer(device, model) }
@@ -94,7 +94,7 @@ fun ConnectedScreen(vm: AppViewModel, device: Paired, live: Boolean) {
     StatusPrompts(prompt, device.address, vm::statusPromptDone)
     ConnectedScreen(
         device, state, vm, eq, vm.equalizer, live = live, touch = soundcore?.let(SoundcoreTouch::of), settings = settings,
-        status = status?.takeIf { it.address == device.address },
+        status = status?.takeIf { it.address == device.address }, localSleep = localSleep,
     )
 }
 
@@ -115,6 +115,7 @@ internal fun ConnectedScreen(
     touch: SoundcoreTouch? = null,
     settings: List<SettingGroup> = emptyList(),
     status: StatusUi? = null,
+    localSleep: LocalSleepSelection? = null,
 ) {
     var tab by rememberSaveable { mutableStateOf(startTab) }
     var fitTest by rememberSaveable { mutableStateOf(false) }
@@ -190,7 +191,7 @@ internal fun ConnectedScreen(
                     onFinder = if (eq != null && eq.target.hasCustom) ({ finder = true }) else null,
                 )
                 Tab.CONTROLS -> ControlsScreen(device, state, actions, touch, settings)
-                Tab.DEVICE -> DeviceScreen(device, state, model, actions, settings, status, { fitTest = true }, { sealCheck = true }, if (uploader != null) ({ sleepSounds = true }) else null)
+                Tab.DEVICE -> DeviceScreen(device, state, model, actions, settings, status, { fitTest = true }, { sealCheck = true }, if (uploader != null) ({ sleepSounds = true }) else null, localSleep)
             }
         }
         TabBar(tab) { tab = it }

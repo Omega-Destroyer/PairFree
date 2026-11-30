@@ -202,8 +202,8 @@ internal object LeScan {
         return found?.let { WinLeTarget(it) }
     }
 
-    /** A Skullcandy product paired at [address]: the device with the classic address itself, else the one device whose advertised name is one of the model's (docs/skullcandy/PROTOCOL.md section 17). */
-    suspend fun findSkullcandy(names: List<String>, address: String, log: (String) -> Unit): LeTarget? {
+    /** The paired address, or the single device advertising one of the model's names. */
+    suspend fun findNamedLe(names: List<String>, address: String, log: (String) -> Unit): LeTarget? {
         var sure: String? = null
         val byName = mutableMapOf<String, String>()
         scan(SCAN_MS, log) { a ->

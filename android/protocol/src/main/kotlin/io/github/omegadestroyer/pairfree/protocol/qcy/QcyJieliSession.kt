@@ -1,6 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol.qcy
 
 import io.github.omegadestroyer.pairfree.protocol.sortedByKey
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
@@ -125,6 +126,7 @@ public class QcyJieliSession(override val model: QcyModel?, advert: QcyAdvert? =
     override val eq: QcyEq? get() = inner.eq?.takeIf { inner.parametricOnly || !customOnly }
 
     override fun eqCustom(gains: List<Int>): List<ByteArray>? = inner.eqCustom(gains)?.takeIf { inner.parametricOnly || !customOnly }?.let(::translate)
+    override fun eqCustom(gains: List<Int>, tune: List<EqBandTune>): List<ByteArray>? = inner.eqCustom(gains, tune)?.takeIf { inner.parametricOnly }?.let(::translate)
 
     override fun eqPreset(name: String): List<ByteArray>? = inner.eqPreset(name)?.takeIf { inner.parametricOnly }?.let(::translate)
 

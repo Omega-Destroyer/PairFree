@@ -66,6 +66,30 @@
       "brand": "all",
       "what": "IBM Plex Sans Arabic beside the app's IBM Plex font, for a consistent look in Persian and Arabic.",
       "reported": "issue #89"
+    },
+    {
+      "id": "epos-headsets",
+      "brand": "all",
+      "what": "EPOS headsets (EPOS C20).",
+      "reported": "issue #95"
+    },
+    {
+      "id": "aukey-earbuds",
+      "brand": "all",
+      "what": "AUKEY earbuds (EP-N5).",
+      "reported": "issue #95"
+    },
+    {
+      "id": "phone-device-names",
+      "brand": "all",
+      "what": "Show the name the user gave a device in Android's settings, so two of one model can be told apart (reports keep the real name).",
+      "reported": "issue #95"
+    },
+    {
+      "id": "eq-tuning-jabra",
+      "brand": "jabra",
+      "what": "Frequency and Q on Jabra: Sound+ has no flat curve of its own to go back to, so it is off. It could be turned on with the bands first read as the defaults, if the owner accepts that those may not be the factory ones.",
+      "reported": "equalizer tuning, 2026-11-29"
     }
   ]
 }

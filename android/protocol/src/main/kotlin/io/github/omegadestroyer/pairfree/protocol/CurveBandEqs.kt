@@ -22,6 +22,12 @@ public abstract class CurveBandEq(protected val layout: EqLayout) : BandEq {
     public override val eqReportsState: Boolean = false
     public override val eqReport: BandEqReport? = null
 
+    /** Every write is the whole curve, each band with its frequency and Q, so the user may set them. */
+    public override val eqTuning: EqTuning = EqTuning()
+
+    public override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? =
+        if (gains.size != layout.bands.size || tune.size != gains.size) null else writeCurve(layout.masterGainDb + preampDb, layout.tuned(tune).curve(gains))
+
     /** The frames that put the complete [curve] on the earbuds, with [masterGainDb] on every band (the preamp already added). */
     protected abstract fun writeCurve(masterGainDb: Double, curve: List<EqBand>): List<ByteArray>
 
@@ -44,6 +50,12 @@ public class SoundpeatsBandEq(layout: EqLayout) : CurveBandEq(layout) {
 
     /** The band frames carry the gain in hundredths of a dB (scaled by 60 on the wire), so half steps go through. */
     public override val eqGainStepDb: Double = 0.5
+
+    /** SOUNDPEATS' own curves use Q up to 12 (data/soundpeats/devices.json). */
+    public override val eqTuning: EqTuning = EqTuning(maxQ = 12.0)
+
+    public override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? =
+        if (gains.size != layout.bands.size || tune.size != gains.size) null else layout.tuned(tune).frames(gains, preampDb)
 
     // The layout encodes its own frames (byte for byte as data/soundpeats/test_vectors.json pins them), so the model's layout writes, not a rebuilt curve.
     public override fun eqPresetFrames(name: String, preampDb: Int): List<ByteArray>? =

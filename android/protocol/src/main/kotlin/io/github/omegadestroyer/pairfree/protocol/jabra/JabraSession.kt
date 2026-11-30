@@ -42,6 +42,10 @@ public class JabraSession(public val model: JabraModel) : SessionTalk<JabraPacke
 
     /** The keys the earbuds answered a request under: a report keeps those whole, and four bytes of what they only sent unasked. */
     private val asked = HashSet<String>()
+
+    /** The selector each ambience read asked for, by its sequence number, and the last one sent: the replies do not repeat it. */
+    private val ambienceReads = HashMap<Int, Int>()
+    private var lastAmbienceRead: Int? = null
     public val answered: Map<String, ByteArray>
         get() = replies.mapValues { (key, body) -> if (key in asked) body else body.copyOf(minOf(body.size, 4)) }
 
@@ -109,6 +113,7 @@ public class JabraSession(public val model: JabraModel) : SessionTalk<JabraPacke
     private fun packet(destination: Int, attribute: Int, main: Int, sub: Int, body: ByteArray): JabraPacket {
         val p = JabraPacket(destination, JabraWire.SOURCE, next(), attribute, main, byteArrayOf(sub.toByte()) + body)
         sentKeys[p.sequence] = keyOf(main, sub, body, selectorCounts[(main shl 8) or sub] ?: 0)
+        if (isAmbience(main, sub) && attribute == JabraPacket.READ) ambienceReads[p.sequence] = body[0].toInt() and 0xFF else ambienceReads.remove(p.sequence)
         return p
     }
 
@@ -185,7 +190,27 @@ public class JabraSession(public val model: JabraModel) : SessionTalk<JabraPacke
         return message.isRead
     }
 
-    override fun bytes(message: JabraPacket): ByteArray = message.bytes()
+    override fun bytes(message: JabraPacket): ByteArray {
+        if (message.isRead) ambienceReads[message.sequence]?.let { lastAmbienceRead = it }
+        return message.bytes()
+    }
+
+    private fun isAmbience(main: Int, sub: Int): Boolean = main == JabraCommands.AMBIENCE.main && sub == JabraCommands.AMBIENCE.sub
+
+    /**
+     * An ambience message. A reply holds the value alone, as users' reports from an Elite Active 75t and an Elite 7 Active show
+     * (`13/be` answered `87 04 04 01 01 02` to the read of selector 0), so it is filed under the selector its read asked for: by
+     * the sequence number, or the last ambience read sent where the number is none PairFree used. What an unasked one holds no
+     * source shows, so it only has the current values read again. Returns the key of an answered read.
+     */
+    private fun ambienceKey(packet: JabraPacket): String? {
+        if (!packet.isReply) {
+            outbox = outbox + intArrayOf(1, 2, 3, 4).map { packet(JabraWire.DESTINATION, JabraPacket.READ, JabraCommands.AMBIENCE, it) }
+            return null
+        }
+        val selector = ambienceReads[packet.sequence] ?: lastAmbienceRead.takeIf { packet.sequence !in sentKeys } ?: return null
+        return "13/be/" + hex2(selector)
+    }
 
     override fun describe(message: JabraPacket): String = message.toString()
 
@@ -203,6 +228,14 @@ public class JabraSession(public val model: JabraModel) : SessionTalk<JabraPacke
                 packet.isReply || packet.isEvent -> {
                     val sub = packet.sub ?: return@guarded
                     val body = packet.body
+                    if (isAmbience(packet.main, sub)) {
+                        val key = ambienceKey(packet) ?: return@guarded
+                        answers += key
+                        asked += key
+                        replies[key] = body
+                        changed = true
+                        return@guarded
+                    }
                     val key = keyOf(packet.main, sub, body, selectorCounts[(packet.main shl 8) or sub] ?: 0)
                     if (packet.isReply) {
                         answers += key
@@ -335,7 +368,7 @@ public class JabraSession(public val model: JabraModel) : SessionTalk<JabraPacke
 
     private fun u8(key: String, at: Int): Int? = replies[key]?.getOrNull(at)?.toInt()?.and(0xFF)
 
-    private fun ambience(selector: Int): Int? = u8("13/be/" + hex2(selector), 1)
+    private fun ambience(selector: Int): Int? = u8("13/be/" + hex2(selector), 0)
 
     private fun refresh() {
         val next = current.values.toMutableMap()
@@ -419,15 +452,16 @@ public class JabraSession(public val model: JabraModel) : SessionTalk<JabraPacke
 
     private fun noiseRows(): List<Setting> = buildList {
         if (!hasAmbience()) return@buildList
-        val htMax = u8("13/be/00", 2)
-        val ancMax = u8("13/be/00", 3)
+        // The supported data as sent: the modes, then the highest HearThrough and ANC levels, then which extended settings there are.
+        val htMax = u8("13/be/00", 1)
+        val ancMax = u8("13/be/00", 2)
         val ht = ambience(2)
         val anc = ambience(3)
         if (htMax != null && htMax > 0 && ht != null) add(Setting.Level("jb_ht_level", htMax - ht.coerceIn(0, htMax) + 1, 1, htMax + 1))
         if (ancMax != null && ancMax > 0 && anc != null && variant?.noiseLoop?.contains("anc") != false) add(Setting.Level("jb_anc_level", ancMax - anc.coerceIn(0, ancMax) + 1, 1, ancMax + 1))
         // The music mix: bit 0 of the HearThrough extended settings, offered where the supported-data reply's bit 0 of that byte says the earbuds have it.
         val ext = ambience(4)
-        if (ext != null && (u8("13/be/00", 4) ?: 0) and 1 != 0) add(Setting.Toggle("jb_ht_mix", ext and 1 != 0))
+        if (ext != null && (u8("13/be/00", 3) ?: 0) and 1 != 0) add(Setting.Toggle("jb_ht_mix", ext and 1 != 0))
         loop()?.let { names -> add(Setting.Choice("jb_loop", names.joinToString("_"), LOOP_CHOICES.map { it.joinToString("_") })) }
     }
 
@@ -506,7 +540,7 @@ public class JabraSession(public val model: JabraModel) : SessionTalk<JabraPacke
             "transparency" -> AMBIENCE_HEARTHROUGH
             else -> return null
         }
-        replies["13/be/01"] = byteArrayOf(1, code.toByte())
+        replies["13/be/01"] = byteArrayOf(code.toByte())
         refresh()
         readBacks = listOf(packet(JabraWire.DESTINATION, JabraPacket.READ, JabraCommands.AMBIENCE, 1))
         return listOf(packet(JabraWire.DESTINATION, JabraPacket.WRITE, JabraCommands.AMBIENCE, 1, code))
@@ -570,17 +604,17 @@ public class JabraSession(public val model: JabraModel) : SessionTalk<JabraPacke
                 val on = (change as? SettingChange.Toggle)?.on ?: return null
                 val held = ambience(4) ?: return null
                 val value = if (on) held or 1 else held and 1.inv()
-                replies["13/be/04"] = byteArrayOf(4, value.toByte())
+                replies["13/be/04"] = byteArrayOf(value.toByte())
                 readBacks = listOf(packet(JabraWire.DESTINATION, JabraPacket.READ, JabraCommands.AMBIENCE, 4))
                 return listOf(packet(JabraWire.DESTINATION, JabraPacket.WRITE, JabraCommands.AMBIENCE, 4, value))
             }
             "jb_ht_level", "jb_anc_level" -> {
                 val value = (change as? SettingChange.Level)?.value ?: return null
                 val ht = change.key == "jb_ht_level"
-                val max = u8("13/be/00", if (ht) 2 else 3) ?: return null
+                val max = u8("13/be/00", if (ht) 1 else 2) ?: return null
                 val raw = (max + 1 - value).coerceIn(0, max)
                 val selector = if (ht) 2 else 3
-                replies["13/be/" + hex2(selector)] = byteArrayOf(selector.toByte(), raw.toByte())
+                replies["13/be/" + hex2(selector)] = byteArrayOf(raw.toByte())
                 readBacks = listOf(packet(JabraWire.DESTINATION, JabraPacket.READ, JabraCommands.AMBIENCE, selector))
                 return listOf(packet(JabraWire.DESTINATION, JabraPacket.WRITE, JabraCommands.AMBIENCE, selector, raw))
             }

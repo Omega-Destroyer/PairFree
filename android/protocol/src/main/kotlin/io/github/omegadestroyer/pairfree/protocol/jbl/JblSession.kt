@@ -2,6 +2,7 @@ package io.github.omegadestroyer.pairfree.protocol.jbl
 
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.Form
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
@@ -163,7 +164,7 @@ public class JblSession(initial: JblModel) {
      * reported in a form it keeps). Realtek's segment EQ is worked out on top of the design EQ, so without it nothing is
      * sent, as in JBL's app. Null on a model whose EQ PairFree does not write, or when there is nothing to send.
      */
-    public fun eqWrite(preset: JblEqPreset?, gains: List<Float>): List<JblFrame>? = eqFrames(preset, gains)?.also { eqOut = it }
+    public fun eqWrite(preset: JblEqPreset?, gains: List<Float>, tune: List<EqBandTune>? = null): List<JblFrame>? = eqFrames(preset, gains, tune)?.also { eqOut = it }
 
     // ---- PersoniFi's hearing test (docs/jbl/PROTOCOL.md section 4.14) ----
 
@@ -217,9 +218,9 @@ public class JblSession(initial: JblModel) {
     /** The frames of the last [eqWrite], once: the connection sends them as they are, since the 41 transfer's are not all frames. */
     public fun takeEqWrite(): List<JblFrame> = eqOut.also { eqOut = emptyList() }
 
-    private fun eqFrames(preset: JblEqPreset?, gains: List<Float>): List<JblFrame>? {
+    private fun eqFrames(preset: JblEqPreset?, gains: List<Float>, tune: List<EqBandTune>? = null): List<JblFrame>? {
         val spec = model.eq?.takeIf { it.written } ?: return null
-        val bands = preset?.bands ?: JblEq.custom(if (halvesCustom()) gains.map { it * HALF } else gains)
+        val bands = preset?.bands ?: JblEq.custom(if (halvesCustom()) gains.map { it * HALF } else gains, tune = tune)
         val calibration = when {
             !spec.calibrate -> 0f
             else -> designEq?.let { JblCalibration.of(it, bands) } ?: NO_DESIGN_EQ
@@ -336,6 +337,8 @@ public class JblSession(initial: JblModel) {
     /** The battery read, to send again now and then. */
     public fun batteryRequests(): List<JblFrame> = buildList {
         if (model.family == JblModel.Family.AIROHA) {
+            // Noise control and more wait for the chip's name: asked again until it answers (issue #1, rows gone but Speak to chat).
+            if (chip == null) add(RacePacket.nvRead(JblRace.NV_CHIP_NAME, RACE_NV_LENGTH))
             addAll(raceBatteries())
             return@buildList
         }
@@ -414,6 +417,10 @@ public class JblSession(initial: JblModel) {
             // The customized button page's gestures: each a feature of one byte, the function's value.
             if (model.p5GestureList.any { it.feature == id }) {
                 if (v.isNotEmpty()) p5Values[id] = v.u8(0)
+                continue
+            }
+            if (extras.p4Gesture(id, v)) {
+                _replies["p4." + id.toString(16).padStart(4, '0')] = v.copyOf()
                 continue
             }
             if (id !in REPORTED_P4 || v.isEmpty()) continue
@@ -643,7 +650,7 @@ public class JblSession(initial: JblModel) {
             group("find", SettingTab.DEVICE, extras.findRows()),
             group("touch_left", SettingTab.CONTROLS, if (model.airohaGestures != null) airohaTouchRows("left") else extras.touchRows("left")),
             group("touch_right", SettingTab.CONTROLS, if (model.airohaGestures != null) airohaTouchRows("right") else extras.touchRows("right")),
-            group("touch_buttons", SettingTab.CONTROLS, p5Rows()),
+            group("touch_buttons", SettingTab.CONTROLS, p5Rows() + extras.ui4HeadphoneRows()),
             group("function_buttons", SettingTab.CONTROLS, extras.buttonRows()),
             group("dials", SettingTab.CONTROLS, extras.dialRows()),
             group("touch_sensitivity", SettingTab.CONTROLS, extras.sensitivityRows()),

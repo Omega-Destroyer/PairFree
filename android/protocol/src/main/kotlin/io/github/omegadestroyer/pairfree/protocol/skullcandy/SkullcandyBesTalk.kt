@@ -1,6 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol.skullcandy
 
 import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Fed
 import io.github.omegadestroyer.pairfree.protocol.Pacing
@@ -99,6 +100,11 @@ public object BesEq {
     /** The Q byte the app writes for every band: 0.91 times 46.41, rounded. */
     public const val Q_BYTE: Int = 0x2A
 
+    /** A Q as its byte, at the app's 46.41 to one. */
+    public const val Q_PER_UNIT: Double = 46.41
+
+    public fun qByte(q: Double): Int = (q * Q_PER_UNIT).roundToInt().coerceIn(1, 255)
+
     /** The code of the custom curve in the EQ mode command. */
     public const val CUSTOM_MODE: Int = 101
 
@@ -121,7 +127,7 @@ public object BesEq {
     }
 
     /** The write of a curve: `08 63 21 00 03 00`, the band count and for each band `01`, the gain, the frequency (little endian) and the Q byte. */
-    public fun curve(hz: List<Int>, gains: List<Double>): BesMessage {
+    public fun curve(hz: List<Int>, gains: List<Double>, q: List<Double>? = null): BesMessage {
         val body = ArrayList<Byte>()
         body += hz.size.toByte()
         for (i in hz.indices) {
@@ -129,7 +135,7 @@ public object BesEq {
             gain(gains[i]).forEach { body += it }
             body += (hz[i] and 0xFF).toByte()
             body += ((hz[i] shr 8) and 0xFF).toByte()
-            body += Q_BYTE.toByte()
+            body += (q?.let { qByte(it[i]) } ?: Q_BYTE).toByte()
         }
         return BesCommand.write(BesCommand.CUSTOM_EQ, body.toByteArray())
     }
@@ -185,6 +191,7 @@ public class SkullcandyBesTalk(public val product: SkullcandyProduct, private va
     private var level: Int? = null
     private var eqMode: Int? = null
     private var curve: List<Pair<Int, Double>>? = null
+    private var curveQ: List<Double> = emptyList()
     private var buttons: List<BesButtons.Entry>? = null
 
     /** The curve's bands in Hz: what the earbuds reported, else the app's own default. */
@@ -192,6 +199,9 @@ public class SkullcandyBesTalk(public val product: SkullcandyProduct, private va
 
     /** The gain range the wire encodes. */
     public val eqRangeDb: Int = BesEq.RANGE_DB
+
+    /** The bands as the earbuds last gave them (or PairFree last wrote them), once known. */
+    public val eqBands: List<EqBandTune>? get() = curve?.takeIf { it.size == curveQ.size }?.mapIndexed { i, (hz, _) -> EqBandTune(hz, curveQ[i]) }
 
     /** The presets the earbuds hold, by the app's names and the number each is picked by. */
     public val eqPresets: List<Pair<String, Int>> = if (hasEqModes) SkullcandyEq.presets(product.enumName) else emptyList()
@@ -354,6 +364,11 @@ public class SkullcandyBesTalk(public val product: SkullcandyProduct, private va
             BesCommand.CUSTOM_EQ -> {
                 val count = d[0].toInt() and 0xFF
                 if (count < 1 || d.size < 1 + count * 6) return false
+                curveQ = (0 until count).map { i ->
+                    val raw = d[1 + i * 6 + 5].toInt() and 0xFF
+                    // The app's own byte reads as its own Q.
+                    if (raw == 0 || raw == BesEq.Q_BYTE) SkullcandyEq.DEFAULT_Q else raw / BesEq.Q_PER_UNIT
+                }
                 curve = (0 until count).map { i ->
                     val b = 1 + i * 6
                     val hz = (d[b + 3].toInt() and 0xFF) or ((d[b + 4].toInt() and 0xFF) shl 8)
@@ -443,12 +458,15 @@ public class SkullcandyBesTalk(public val product: SkullcandyProduct, private va
     }
 
     /** The frames (payloads) that put a custom curve of [gains] (one per band) on the earbuds, once the earbuds have reported their bands. */
-    public fun eqCurve(gains: List<Double>): List<ByteArray>? {
+    public fun eqCurve(gains: List<Double>, tune: List<EqBandTune>? = null): List<ByteArray>? {
         val c = curve ?: return null
-        if (!hasCustomEq || gains.size != c.size) return null
+        if (!hasCustomEq || gains.size != c.size || tune != null && tune.size != c.size) return null
         eqMode = BesEq.CUSTOM_MODE
-        curve = c.mapIndexed { i, (hz, _) -> hz to gains[i].coerceIn(-BesEq.RANGE_DB.toDouble(), BesEq.RANGE_DB.toDouble()) }
-        return listOf(BesCommand.write(BesCommand.EQ_MODE, BesEq.CUSTOM_MODE).payload, BesEq.curve(c.map { it.first }, gains).payload)
+        // The app writes its own frequencies, not the ones the earbuds report.
+        val hz = tune?.map { it.hz } ?: SkullcandyEq.APP_HZ.takeIf { it.size == c.size } ?: c.map { it.first }
+        tune?.let { t -> curveQ = t.map { it.q } }
+        curve = hz.mapIndexed { i, f -> f to gains[i].coerceIn(-BesEq.RANGE_DB.toDouble(), BesEq.RANGE_DB.toDouble()) }
+        return listOf(BesCommand.write(BesCommand.EQ_MODE, BesEq.CUSTOM_MODE).payload, BesEq.curve(hz, gains, tune?.map { it.q }).payload)
     }
 
     /** A message for a payload an equaliser frame holds. */

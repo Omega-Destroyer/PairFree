@@ -14,7 +14,8 @@ What it shows, where the model has it:
   to 4) and the kind of ambient sound.
 - **Sound:** the equalizer: EarFun's preset curves and a curve of your own, 10 bands from -6 to 6 dB (6 bands
   from -10 to 10 dB on the Air S, ATVEL Tune S5 ProX and Free 2S); spatial audio. The earbuds cannot report
-  their EQ, so PairFree shows the one this phone last set.
+  their EQ, so PairFree shows the one this phone last set. Each band's frequency and Q (width) can be changed; not
+  yet tried on earbuds.
 - **Controls:** what one, two and three taps and press and hold do on each earbud, the call gestures on the Air
   Pro 4+, 5 and Clip 2, turning the touch controls off, and on headphones what each button does.
 - **Device:** two devices at once, game mode, which microphone takes calls, the voice prompt volume and language,

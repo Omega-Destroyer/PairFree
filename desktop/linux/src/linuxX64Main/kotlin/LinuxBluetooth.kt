@@ -158,7 +158,7 @@ private fun deviceRecord(properties: CPointer<GVariant>): BluezDeviceRecord? {
     )
 }
 
-private fun stringProperty(properties: CPointer<GVariant>, name: String): String? {
+internal fun stringProperty(properties: CPointer<GVariant>, name: String): String? {
     val value = g_variant_lookup_value(properties, name.cstr, null) ?: return null
     return try {
         g_variant_get_string(value, null)?.toKString()
@@ -167,7 +167,7 @@ private fun stringProperty(properties: CPointer<GVariant>, name: String): String
     }
 }
 
-private fun booleanProperty(properties: CPointer<GVariant>, name: String): Boolean {
+internal fun booleanProperty(properties: CPointer<GVariant>, name: String): Boolean {
     val value = g_variant_lookup_value(properties, name.cstr, null) ?: return false
     return try {
         g_variant_get_boolean(value) != 0
@@ -197,7 +197,7 @@ private fun stringArrayProperty(properties: CPointer<GVariant>, name: String): L
     }
 }
 
-private fun dbusFailure(error: CPointer<GError>?, fallback: String): IOException {
+internal fun dbusFailure(error: CPointer<GError>?, fallback: String): IOException {
     val message = error?.pointed?.message?.toKString() ?: fallback
     error?.let(::g_error_free)
     return IOException(message)

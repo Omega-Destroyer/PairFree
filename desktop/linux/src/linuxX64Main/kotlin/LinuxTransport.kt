@@ -33,9 +33,8 @@ import platform.posix.time_tVar
 
 /**
  * Linux's Bluetooth as the brands open their channels through it: the classic serial channel (an RFCOMM socket whose
- * service channel comes from BlueZ's SDP, see [LinuxSdp] and [LinuxRfcommLink]) and the paired devices BlueZ already
- * knows ([LinuxBluetooth]). Bluetooth LE is declared unavailable for now ([hasLe]), so the brands fall back to their
- * serial channel where the model has one and the others say so plainly instead of failing inside a GATT call.
+ * service channel comes from BlueZ's SDP, see [LinuxSdp] and [LinuxRfcommLink]), the paired devices BlueZ already
+ * knows ([LinuxBluetooth]) and, over the same BlueZ connection, Bluetooth LE's command services ([LinuxGatt]).
  */
 class LinuxTransport : Transport {
     override val isOn: Boolean get() = bluezPowered()
@@ -46,7 +45,7 @@ class LinuxTransport : Transport {
 
     override fun deviceFacts(address: String): List<Pair<String, String>> = emptyList()
 
-    override val hasLe: Boolean get() = false
+    override val hasLe: Boolean get() = true
 
     override val mayScan: Boolean get() = true
 
@@ -83,10 +82,10 @@ class LinuxTransport : Transport {
     fun devices(): List<Paired> = LinuxBluetooth().pairedEarbuds()
 
     override fun gatt(target: LeTarget, spec: GattSpec, log: (String) -> Unit): GattChannel =
-        throw IOException("Bluetooth LE is not available on this PairFree build")
+        LinuxGatt(target.address, spec, log)
 
     override fun envelopeGatt(target: LeTarget, service: String, log: (String) -> Unit): ControlLink =
-        throw IOException("Bluetooth LE is not available on this PairFree build")
+        throw IOException("this PairFree build cannot open Bluetooth LE services read one characteristic at a time")
 
     override fun appleChannel(address: String, log: (String) -> Unit): ControlLink =
         throw IOException("AirPods are not supported on Linux")

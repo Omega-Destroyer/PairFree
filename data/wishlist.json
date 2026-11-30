@@ -108,6 +108,12 @@
       "brand": "fairbuds",
       "what": "The 6.5 noise, wear and find commands on revision 1.1 (6.6), which has no image to check.",
       "reported": "2026-11-30"
+    },
+    {
+      "id": "fairbuds-xl-stored-settings",
+      "brand": "fairbuds",
+      "what": "The XL firmware stores a standby timer, transparency level, ANC type and ANC button choices that Fairphone's app does not offer. Their message numbers are not established: the handler is XAP code, for which no disassembler has been tried or written yet.",
+      "reported": "2026-11-30"
     }
   ]
 }

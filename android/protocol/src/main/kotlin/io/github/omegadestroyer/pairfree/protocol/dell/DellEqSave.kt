@@ -4,10 +4,10 @@ import io.github.omegadestroyer.pairfree.protocol.jbl.JblAirohaEq
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
 import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
 
-/** Dell's acknowledged save of one existing PEQ slot on the agent and, for EB525, its peer. */
+/** Dell's acknowledged PEQ save on the agent and, for EB525, its peer. */
 internal class DellEqSave(
     private val path: JblAirohaEq.Path,
-    slot: Int,
+    val category: Int,
     private val paired: Boolean,
     bandsHz: List<Int>,
     val gains: List<Double>,
@@ -31,7 +31,16 @@ internal class DellEqSave(
             return RacePacket(JblRace.RELAY, dst + step.command.bytes())
         }
 
+    private val coefficient = byteArrayOf(path.coefficientKey.toByte(), (path.coefficientKey shr 8).toByte())
+    private val savedSubset = if (path.createsGroup) {
+        val size = path.group
+        byteArrayOf(size.toByte(), (size shr 8).toByte()) + path.subset.copyOfRange(2, path.subset.size) +
+            byteArrayOf(1, 0, 0, 0) + coefficient
+    } else path.subset
+    val savedPath: JblAirohaEq.Path get() = path.copy(subset = savedSubset, sourceGroup = path.group)
+
     init {
+        val slot = category - 101
         val uiKey = JblRace.PEQ_UI_DATA + slot
         val extKey = JblRace.PEQ_UI_EXT + slot
         val ui = byteArrayOf(1, 0, 0, 0, 0) + List(10) { i ->
@@ -42,15 +51,15 @@ internal class DellEqSave(
         }.reduce(ByteArray::plus)
         val select = RacePacket.of(JblRace.MMI_SET, 0, 0, path.group)
 
-        verifyGroup()
+        verifyGroup(path.sourceGroup)
         verifyNv(path.key, path.bytes)
         verifyNv(path.subsetKey, path.subset)
         fun compatibleMetadata(ext: ByteArray): Boolean =
-            ext.size == 18 && ext.copyOfRange(0, 4).contentEquals(i32(101 + slot)) &&
+            ext.size == 18 && ext.copyOfRange(0, 4).contentEquals(i32(category)) &&
                 ext.copyOfRange(8, 12).contentEquals(i32(6)) && ext.u16(12) == 5 &&
                 ext.copyOfRange(14, 18).contentEquals(i32(0))
 
-        readNv(extKey, expects = ::compatibleMetadata)
+        if (!path.createsGroup) readNv(extKey, expects = ::compatibleMetadata)
         if (paired) {
             add(RacePacket.of(JblRace.RELAY_DST)) { reply ->
                 val bytes = reply.payload
@@ -61,29 +70,32 @@ internal class DellEqSave(
             }
             verifyNv(path.key, path.bytes, peer = true)
             verifyNv(path.subsetKey, path.subset, peer = true)
-            readNv(extKey, peer = true, expects = ::compatibleMetadata)
+            if (!path.createsGroup) readNv(extKey, peer = true, expects = ::compatibleMetadata)
         }
         saveNv(uiKey, ui)
-        // The preview has the same band count and rate set as the already saved metadata.
+        val newMetadata = if (path.createsGroup) i32(category) + i32(-1) + i32(6) + byteArrayOf(5, 0) + i32(0) else null
+        if (newMetadata != null) saveNv(extKey, newMetadata, peerReserveSize = ui.size)
         saveNv(path.coefficientKey, coefficients)
-        saveNv(path.subsetKey, path.subset)
+        saveNv(path.subsetKey, savedSubset)
         if (paired) reserve(path.bytes.size, peer = true)
         reserve(path.bytes.size)
         val saveStatus = RacePacket.of(JblRace.PEQ_SAVE_STATUS, 0, path.coefficientKey and 255, path.coefficientKey shr 8)
         if (paired) add(saveStatus, peer = true) { it.status == 0 }
         add(saveStatus) { it.status == 0 }
         verifyNv(path.key, path.bytes)
-        verifyNv(path.subsetKey, path.subset)
+        verifyNv(path.subsetKey, savedSubset)
         verifyNv(uiKey, ui)
+        if (newMetadata != null) verifyNv(extKey, newMetadata)
         verifyNv(path.coefficientKey, coefficients)
         if (paired) {
             verifyNv(path.key, path.bytes, peer = true)
-            verifyNv(path.subsetKey, path.subset, peer = true)
+            verifyNv(path.subsetKey, savedSubset, peer = true)
             verifyNv(uiKey, ui, peer = true)
+            if (newMetadata != null) verifyNv(extKey, newMetadata, peer = true)
             verifyNv(path.coefficientKey, coefficients, peer = true)
         }
         add(select) { it.status == 0 }
-        verifyGroup()
+        verifyGroup(path.group)
         working = steps.removeFirst()
     }
 
@@ -115,8 +127,8 @@ internal class DellEqSave(
         steps += Step(command, peer, verify)
     }
 
-    private fun verifyGroup() {
-        add(DellEq.GROUP_READ) { it.status == 0 && it.data.u8(0) == path.group }
+    private fun verifyGroup(group: Int) {
+        add(DellEq.GROUP_READ) { it.status == 0 && it.data.u8(0) == group }
     }
 
     private fun readNv(key: Int, peer: Boolean = false, expects: (ByteArray) -> Boolean) {
@@ -131,10 +143,10 @@ internal class DellEqSave(
         add(RacePacket.of(NV_RESERVE, length and 255, length shr 8), peer) { it.status > 0 }
     }
 
-    private fun saveNv(key: Int, data: ByteArray) {
+    private fun saveNv(key: Int, data: ByteArray, peerReserveSize: Int = data.size) {
         val command = RacePacket(JblRace.NV_WRITE, byteArrayOf(key.toByte(), (key shr 8).toByte()) + data)
         if (paired) {
-            reserve(data.size, peer = true)
+            reserve(peerReserveSize, peer = true)
             add(command, peer = true) { it.status == 0 }
         }
         reserve(data.size)

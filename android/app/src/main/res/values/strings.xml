@@ -2401,6 +2401,8 @@
     <string name="setting_dell_wear_detection">Wear detection</string>
     <string name="setting_dell_sidetone">Sidetone</string>
     <string name="setting_dell_sidetone_level">Sidetone volume</string>
+    <string name="setting_dell_quick_pause">Quick Pause</string>
+    <string name="setting_dell_quick_pause_sensitivity">Higher Quick Pause sensitivity</string>
     <string name="setting_dell_wear_pause">Pause media when removed</string>
     <string name="setting_dell_wear_mute">Mute the microphone when removed</string>
     <string name="setting_dell_wear_sensitivity">Higher wear-detection sensitivity</string>
@@ -2411,7 +2413,9 @@
     <string name="setting_dell_transparency_level">Transparency level</string>
     <string name="setting_dell_save_eq">Save EQ to device</string>
     <string name="setting_dell_save_eq_warning">Replace the curve in the active custom slot on this device?</string>
-    <string name="setting_dell_eq_save_slot">Slot to replace</string>
+    <string name="setting_dell_create_eq">Create custom slot</string>
+    <string name="setting_dell_create_eq_confirm">Create Custom 1 on this device using the current curve?</string>
+    <string name="setting_dell_eq_save_slot">Device slot</string>
     <string name="setting_dell_eq_save_status">Device save</string>
     <string name="setting_dell_eq_saving">Saving?</string>
     <string name="setting_dell_eq_saved">Saved</string>

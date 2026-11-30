@@ -9,7 +9,7 @@
       ],
       "status": "built",
       "what": "Catalogue, shared RACE driver, paired RFCOMM and GATT routes, battery and firmware, read-gated settings, EB525 press records and case battery/version, custom transparency on EB525/WL527/WL727, adaptive ANC on WL527/WL727, firmware presets including existing custom slots, and live custom EQ.",
-      "reported": "Dell Audio Android 1.2.0 build 89 audit, 2026-11-29"
+      "reported": "issue #87 and Dell Audio Android 1.2.0 build 89 audit, 2026-11-29"
     },
     {
       "id": "dell-audible-find-case-charging-and-eq-save",
@@ -22,14 +22,115 @@
       "reported": "Dell Audio Android 1.2.0 build 89 follow-up, 2026-11-29"
     },
     {
-      "id": "dell-firmware-feature-variants",
+      "id": "dell-first-custom-slot-and-quick-pause",
       "brand": "dell",
       "models": [
-        "all nine Dell Audio 1.2.0 profiles"
+        "WL7024",
+        "all compatible Dell PEQ profiles"
       ],
-      "status": "open",
-      "what": "Create new EQ slots when the firmware has none. Resolve Adaptive Equalizer on WL527/WL727, Voice Clarity and Conversation Focus activation on WL727, individual EB525 bud charging telemetry, and WL7024 Quick Pause. The per-model audit records the evidence and source paths.",
+      "status": "built",
+      "what": "Create Custom 1 on a verified group table with the slot absent, and expose WL7024 Quick Pause and its two sensitivity modes.",
       "reported": "Dell Audio Android 1.2.0 build 89 audit, 2026-11-29"
+    },
+    {
+      "id": "dell-adaptive-equalizer-and-voice-clarity-wire",
+      "brand": "dell",
+      "models": [
+        "WL527",
+        "WL727"
+      ],
+      "status": "needs-report",
+      "what": "Establish whether Adaptive Equalizer and Voice Clarity can be changed and identify the settings traffic.",
+      "reported": "Dell Audio Android 1.2.0 build 89 audit, 2026-11-29",
+      "needs": "A Dell Audio build that exposes either setting, or a capture with model and firmware that shows an off/on cycle and the result in the vendor UI.",
+      "read": [
+        {
+          "path": "docs/dell/PROTOCOL.md",
+          "what": "Records the Flutter pull state, the native library audit and the dispatcher arms for 0E40 and 0E41."
+        },
+        {
+          "path": "E:/Builds/research/dell-2026-11-29/blutter/pp.txt",
+          "what": "Names the product flags for Adaptive Equalizer and Voice Clarity and the Adaptive Equalizer pull state."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/dell-2026-11-29/blutter",
+          "glob": "^pp\\.txt$",
+          "pattern": "isAdaptiveEqualizer",
+          "expect": "some"
+        },
+        {
+          "root": "docs/dell",
+          "glob": "^PROTOCOL\\.md$",
+          "pattern": "0x471da8",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "dell-wl727-conversation-focus-activation",
+      "brand": "dell",
+      "models": [
+        "WL727"
+      ],
+      "status": "needs-report",
+      "what": "Establish the control that activates WL727 Conversation Focus. PairFree decodes the reported state.",
+      "reported": "Dell Audio Android 1.2.0 build 89 audit, 2026-11-29",
+      "needs": "A WL727 trace from an ordinary ANC mode into Conversation Focus and back, with the app or hardware action and firmware version.",
+      "read": [
+        {
+          "path": "docs/dell/PROTOCOL.md",
+          "what": "Connects the combined reported flags and active banner to the feature, and traces the ordinary mode write builder."
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/dell/DellNoise.kt",
+          "what": "Decodes the combined type-3 mode and recognizes hardware mode changes."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main",
+          "glob": "^DellNoise\\.kt$",
+          "pattern": "CONVERSATION_FOCUS = 3",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "dell-eb525-individual-charging",
+      "brand": "dell",
+      "models": [
+        "EB525"
+      ],
+      "status": "needs-report",
+      "what": "Determine which telemetry reports charging for the two individual earbuds. The case charging bit is decoded.",
+      "reported": "Dell Audio Android 1.2.0 build 89 audit, 2026-11-29",
+      "needs": "An EB525 trace with each bud inserted and removed separately while the other stays fixed, and the case power state recorded.",
+      "read": [
+        {
+          "path": "docs/dell/PROTOCOL.md",
+          "what": "Traces the EB525 case bit, battery percentages and low-battery handling of the other observed notification bits."
+        },
+        {
+          "path": "E:/Builds/research/dell-2026-11-29/jadx/sources/p013c1/c.java",
+          "what": "The SDK hands the complete custom notification payload to the app on command 0090."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/dell-2026-11-29/jadx/sources/p013c1",
+          "glob": "^c\\.java$",
+          "pattern": "i6 != 93 \\|\\| i5 != 144",
+          "expect": "some"
+        },
+        {
+          "root": "android/protocol/src/main",
+          "glob": "^DellCase\\.kt$",
+          "pattern": "fun charging",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "dell-physical-confirmation",
@@ -57,15 +158,40 @@
       ]
     },
     {
-      "id": "dell-reset-and-update",
+      "id": "dell-firmware-update",
       "brand": "dell",
       "models": [
         "all nine Dell Audio 1.2.0 profiles"
       ],
       "status": "blocked",
-      "what": "The vendor app's restore defaults and FOTA workflow.",
+      "what": "Dell Audio exposes firmware download, staging and apply paths subject to the project's firmware rule.",
       "reported": "Dell Audio Android 1.2.0 build 89 audit, 2026-11-29",
-      "rule": "firmware and factory reset",
+      "rule": "firmware",
+      "read": [
+        {
+          "path": "docs/dell/PROTOCOL.md",
+          "what": "Vendor reset and update paths identified and excluded from Dell's outgoing allowlist."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/dell",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "Firmware updates and reset excluded",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "dell-factory-reset",
+      "brand": "dell",
+      "models": [
+        "all nine Dell Audio 1.2.0 profiles"
+      ],
+      "status": "blocked",
+      "what": "Dell Audio exposes restore-defaults commands subject to the project's factory-reset rule.",
+      "reported": "Dell Audio Android 1.2.0 build 89 audit, 2026-11-29",
+      "rule": "factory reset",
       "read": [
         {
           "path": "docs/dell/PROTOCOL.md",

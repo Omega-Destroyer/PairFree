@@ -40,17 +40,47 @@ internal class JblAirohaEq private constructor(
     private var subset = ByteArray(0)
     private var records: List<Record> = emptyList()
 
-    /** The exact link and group records a successful strict read found. */
-    data class Path(val key: Int, val bytes: ByteArray, val subsetKey: Int, val subset: ByteArray, val coefficientKey: Int, val group: Int)
+    /** A verified stream and its group table, before saving the current or the first custom slot. */
+    data class Path(
+        val key: Int,
+        val bytes: ByteArray,
+        val subsetKey: Int,
+        val subset: ByteArray,
+        val coefficientKey: Int,
+        val sourceGroup: Int,
+        val group: Int,
+    ) {
+        val createsGroup: Boolean get() = sourceGroup != group
+    }
 
-    val activeCustomPath: Path?
-        get() {
-            val record = records.getOrNull(runningIndex - 1) ?: return null
-            if (!done || !strictReadPaths || !record.custom || !pathNamesSubset || subset.size < 2 ||
-                u16(subset, 0) != records.size || records.count { it.coefKey == record.coefKey } != 1
-            ) return null
-            return Path(audioPathKey, path.copyOf(), subsetKey, subset.copyOf(), record.coefKey, runningIndex)
+    fun customPath(category: Int): Path? {
+        if (category !in CUSTOM_FIRST..CUSTOM_FIRST + 3 ||
+            !done || !strictReadPaths || !pathNamesSubset || runningIndex !in 1..records.size
+        ) return null
+        val keys = subsetCoefficientKeys() ?: return null
+        val coefficient = coefBase + JblRace.PEQ_CUSTOM_OFFSET + (category - CUSTOM_FIRST)
+        val record = records[runningIndex - 1]
+        val target = when {
+            record.custom && record.category == category && keys.count { it == coefficient } == 1 -> runningIndex
+            category == CUSTOM_FIRST && coefficient !in keys && records.size < 255 -> records.size + 1
+            else -> return null
         }
+        return Path(audioPathKey, path.copyOf(), subsetKey, subset.copyOf(), coefficient, runningIndex, target)
+    }
+
+    private fun subsetCoefficientKeys(): List<Int>? {
+        if (subset.size < 2 || u16(subset, 0) != records.size) return null
+        val keys = mutableListOf<Int>()
+        var at = 2
+        repeat(records.size) {
+            val count = u16(subset, at)
+            val end = at + 2 + count * 4
+            if (count == 0 || end > subset.size) return null
+            repeat(count) { keys.add(u16(subset, at + 4 + it * 4)) }
+            at = end
+        }
+        return keys.takeIf { at == subset.size }
+    }
 
     /** Firmware group index by category, after an actual subset read. */
     val presetGroups: Map<Int, Int>

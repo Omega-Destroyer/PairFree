@@ -69,7 +69,7 @@ internal class SettingRows(
     private val call: RowCallbacks,
 ) {
     private val dellLocalizedInformation = setOf("dell_case_charging", "dell_conversation_focus", "dell_eq_custom", "dell_eq_save_status")
-    private val confirmKeys = setOf("restart", "power_off", "sh_personalized_reset", "hw_pair_new", "dell_save_eq")
+    private val confirmKeys = setOf("restart", "power_off", "sh_personalized_reset", "hw_pair_new", "dell_save_eq", "dell_create_eq")
     private val confirmChoices = setOf("sh_peer_delete", "bose_peer_delete", "sc_peer_delete", "sc_dongle_remove", "hw_eq_delete")
     private val links = mapOf("find_hub" to "https://www.google.com/android/find", "sk_tile" to "https://www.tile.com/")
 
@@ -202,6 +202,7 @@ internal class SettingRows(
                         "hw_pair_new" -> "setting_hw_pair_new_body"
                         "dell_find_sound" -> "setting_dell_find_sound_warning"
                         "dell_save_eq" -> "setting_dell_save_eq_warning"
+                        "dell_create_eq" -> "setting_dell_create_eq_confirm"
                         else -> "setting_restart_body"
                     }
                     call.confirm(s.text(words.actionStart(key)), s.text(body), s.text(words.actionStart(key))) { call.change(SettingChange.Press(key)) }

@@ -3,6 +3,9 @@ package io.github.omegadestroyer.pairfree.protocol.fairbuds
 import io.github.omegadestroyer.pairfree.protocol.BandEq
 import io.github.omegadestroyer.pairfree.protocol.BandEqReport
 import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.EqBand
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
+import io.github.omegadestroyer.pairfree.protocol.EqTuning
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Fed
 import io.github.omegadestroyer.pairfree.protocol.Pacing
@@ -43,14 +46,6 @@ public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
     private var pendingEq: (() -> JblAirohaEq?)? = null
     private var transferFrame: RacePacket? = null
     private val outbox = mutableListOf<RacePacket>()
-    private var gestureFrame: RacePacket? = null
-
-    public var gestureMapLeft: String? = null
-        private set
-    public var gestureMapRight: String? = null
-        private set
-
-    private val canReadGestures: Boolean get() = agentRight != null && chip == RaceChip.AB158X && transfer == null
 
     override var state: EarbudState = EarbudState()
         private set
@@ -85,9 +80,6 @@ public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
                     Setting.Action(FIND_BOTH, ring == BOTH),
                 )))
             }
-            if (canReadGestures) {
-                add(SettingGroup("touch", SettingTab.DEVICE, listOf(Setting.Action(READ_GESTURES, gestureFrame != null))))
-            }
         }
 
     override fun start(): List<ByteArray> = (listOf(
@@ -115,7 +107,6 @@ public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
         val packet = decode(message) ?: return false
         val data = packet.payload
         if (packet.type != JblRace.TYPE_COMMAND) return false
-        if (packet == gestureFrame) return true
         if (transfer?.sent?.contains(packet) == true) return true
         return when (packet.id) {
             JblRace.AGENT_CHANNEL, CASE_BATTERY -> data.isEmpty()
@@ -139,19 +130,12 @@ public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
         val response = got as? RacePacket ?: return false
         if (request.id != response.id) return false
         if (request.id == JblRace.RELAY_DST) return response.type == JblRace.TYPE_RESPONSE || response.type == JblRace.TYPE_INDICATION
-        if (request.id == JblRace.RELAY && request.payload.drop(2) == GESTURE_READ.bytes().toList()) {
-            return relayedGesture(request, response) != null
-        }
         if (request.id == JblRace.RELAY || request.id == JblRace.BATTERY) return response.type == JblRace.TYPE_INDICATION
         return response.type == JblRace.TYPE_RESPONSE && (request.id != JblRace.MMI_GET || request.module == response.module)
     }
 
     override fun unanswered(sent: ByteArray): Boolean {
         val request = decode(sent) ?: return false
-        if (request == gestureFrame) {
-            gestureFrame = null
-            return true
-        }
         if (request == transferFrame) {
             transfer = null
             transferFrame = null
@@ -174,11 +158,6 @@ public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
         outbox.map(RacePacket::bytes).also { outbox.clear() }
 
     private fun receive(packet: RacePacket) {
-        val gesture = gestureFrame
-        if (gesture != null && answers(gesture.bytes(), packet)) {
-            receiveGesture(gesture, packet)
-            return
-        }
         val active = transfer
         val current = transferFrame
         if (active != null && current != null && (current.id != JblRace.MMI_GET || current.module == packet.module) && active.receive(packet) { next -> transferFrame = next; outbox += next }) {
@@ -186,9 +165,14 @@ public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
                 active.held?.let { held ->
                     val preset = PRESETS.entries.firstOrNull { it.value == held.category }?.key
                     eqReport = if (held.custom && held.category == CUSTOM) {
-                        val byHz = held.bands.associateBy { it.hz.roundToInt() }
-                        val gains = UI_BANDS.mapNotNull { byHz[it]?.gainDb?.roundToInt() }
-                        if (gains.size == UI_BANDS.size) BandEqReport(null, gains) else null
+                        // The stored bands come in the order written, so the screen's five are known by their places.
+                        held.bands.takeIf { it.size == DSP_BANDS.size }?.let { all ->
+                            val shown = UI_BANDS.map { all[DSP_BANDS.indexOf(it)] }
+                            BandEqReport(
+                                null, shown.map { it.gainDb.roundToInt() },
+                                tune = shown.map { EqBandTune(it.hz.roundToInt(), (it.q * 10).roundToInt() / 10.0) },
+                            )
+                        }
                     } else preset?.let { BandEqReport(it, null) }
                 }
                 val verify = active.done && !readBack
@@ -293,7 +277,7 @@ public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
                 else -> null
             }
         }
-        is SettingChange.Press -> if (change.key == READ_GESTURES) readGestures() else ring(change.key)
+        is SettingChange.Press -> ring(change.key)
         else -> null
     }
 
@@ -330,55 +314,30 @@ public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
         return listOf(RacePacket.of(FIND_ME, if (stop) 0 else 1, 0, if (stop) BOTH else side).bytes())
     }
 
-    private fun readGestures(): List<ByteArray>? {
-        if (!canReadGestures || gestureFrame != null) return null
-        gestureMapLeft = null
-        gestureMapRight = null
-        gestureFrame = GESTURE_READ
-        return listOf(GESTURE_READ.bytes())
-    }
-
-    private fun receiveGesture(request: RacePacket, reply: RacePacket) {
-        gestureFrame = when (request.id) {
-            JblRace.NV_READ -> {
-                storeGestureMap(reply, right = agentRight == true)
-                RacePacket.of(JblRace.RELAY_DST)
-            }
-            JblRace.RELAY_DST -> {
-                val dst = reply.payload.asList().chunked(2).firstOrNull {
-                    it.size == 2 && it[0].u8() == JblRace.PEQ_PARTNER_DST
-                }
-                dst?.let { RacePacket(JblRace.RELAY, it.toByteArray() + GESTURE_READ.bytes()) }
-            }
-            else -> {
-                relayedGesture(request, reply)?.let { storeGestureMap(it, right = agentRight == false) }
-                null
-            }
-        }
-        gestureFrame?.let { outbox += it }
-    }
-
-    private fun storeGestureMap(packet: RacePacket, right: Boolean) {
-        val p = packet.payload
-        if (p.size < 2) return
-        val length = p[0].u8() or (p[1].u8() shl 8)
-        if (length != p.size - 2 || length > JblRace.GESTURE_READ_LENGTH || length % 8 != 0) return
-        val map = if (length == 0) "Empty" else p.copyOfRange(2, p.size).hex().chunked(16).joinToString(" ")
-        if (right) gestureMapRight = map else gestureMapLeft = map
-    }
-
     override fun eqPresetFrames(name: String): List<ByteArray>? {
         val category = PRESETS[name] ?: return null
         val modelChip = chip ?: return null
         return queueEq { JblAirohaEq.of(modelChip, true, null, category - 1, emptyList(), 0f, AirohaPeq.Library.SERIALIZE, selectOnly = true) }
     }
 
-    override fun eqCustomFrames(gains: List<Int>): List<ByteArray>? {
+    override val eqBaseBands: List<EqBand> get() = UI_BANDS.map { EqBand(it, DEFAULT_Q, 0.0) }
+    override val eqTuning: EqTuning get() = EqTuning()
+
+    override fun eqCustomFrames(gains: List<Int>): List<ByteArray>? = curve(gains.map(Int::toDouble), null)
+
+    override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? =
+        if (preampDb != 0 || tune.size != UI_BANDS.size || tune.any { it.hz !in 20..20_000 || it.q !in 0.1..10.0 }) null
+        else curve(gains, tune)
+
+    private fun curve(gains: List<Double>, tune: List<EqBandTune>?): List<ByteArray>? {
         val modelChip = chip ?: return null
         if (gains.size != UI_BANDS.size) return null
-        val byHz = UI_BANDS.zip(gains).toMap()
+        // Ten bands in the order Fairphone's app writes them; the screen's five keep their places whatever frequency the user gives them.
         val bands = DSP_BANDS.map { hz ->
-            JblEqBand(2, hz.toFloat(), (byHz[hz] ?: 0).coerceIn(-eqRangeDb, eqRangeDb).toFloat(), 1f)
+            val shown = UI_BANDS.indexOf(hz)
+            val own = if (shown < 0) null else tune?.get(shown)
+            val gain = if (shown < 0) 0.0 else gains[shown].coerceIn(-eqRangeDb.toDouble(), eqRangeDb.toDouble())
+            JblEqBand(2, (own?.hz ?: hz).toFloat(), gain.toFloat(), (own?.q ?: DEFAULT_Q).toFloat())
         }
         return queueEq {
             JblAirohaEq.of(modelChip, true, null, CUSTOM, bands, -12f, AirohaPeq.Library.SERIALIZE, uiFields = CUSTOM_UI_FIELDS)
@@ -386,7 +345,6 @@ public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
     }
 
     private fun queueEq(make: () -> JblAirohaEq?): List<ByteArray>? {
-        if (gestureFrame != null) return null
         if (transfer != null) {
             pendingEq = make
             return emptyList()
@@ -442,6 +400,7 @@ public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
         private const val BOTH = 2
         private const val STOPPED = -1
         private const val CUSTOM = 101
+        private const val DEFAULT_Q = 1.0
         private val CUSTOM_UI_FIELDS = JblAirohaEq.UiFields(payloadId = CUSTOM, ratesMask = 0x66, autoRescale = false)
         private val UI_BANDS = listOf(200, 550, 2000, 4000, 16000)
         private const val ANC_LEVEL = "anc_level"
@@ -451,8 +410,6 @@ public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
         private const val FIND_LEFT = "sh_find_left"
         private const val FIND_RIGHT = "sh_find_right"
         private const val FIND_BOTH = "fairbuds_find_both"
-        private const val READ_GESTURES = "fairbuds_read_gestures"
-        private val GESTURE_READ = RacePacket.nvRead(JblRace.GESTURE_NV_OWN_V3, JblRace.GESTURE_READ_LENGTH)
         private val ANC_FILTERS = 1..3
         private val TRANSPARENCY_FILTERS = (5..7).toSet() + (9..14).toSet()
         private val DSP_BANDS = listOf(200, 280, 400, 550, 770, 1000, 2000, 4000, 8000, 16000)
@@ -460,14 +417,6 @@ public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
 
         private fun decode(bytes: ByteArray): RacePacket? =
             RaceParser().feed(bytes).singleOrNull()?.takeIf { it.bytes().contentEquals(bytes) }
-
-        private fun relayedGesture(request: RacePacket, reply: RacePacket): RacePacket? {
-            if (reply.type != JblRace.TYPE_INDICATION || reply.payload.size < 8 ||
-                !reply.payload.copyOfRange(0, 2).contentEquals(request.payload.copyOfRange(0, 2))) return null
-            return decode(reply.payload.copyOfRange(2, reply.payload.size))?.takeIf {
-                it.id == JblRace.NV_READ && it.type == JblRace.TYPE_RESPONSE
-            }
-        }
 
         private fun ByteArray.s16(offset: Int = 0): Int =
             (this[offset].u8() or (this[offset + 1].u8() shl 8)).toShort().toInt()

@@ -118,7 +118,7 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
     confirming?.let { key ->
         ConfirmDialog(
             title = stringResource(actionStart(key)),
-            body = stringResource(if (key.startsWith("baseus_peer_forget_")) R.string.setting_baseus_peer_forget_body else when (key) { "dell_find_sound" -> R.string.setting_dell_find_sound_warning; "dell_save_eq" -> R.string.setting_dell_save_eq_warning; "dell_create_eq" -> R.string.setting_dell_create_eq_confirm; "power_off" -> R.string.setting_power_off_body; "baseus_tip_reset" -> R.string.setting_baseus_tip_reset_body; "sh_personalized_reset" -> R.string.setting_sh_personalized_reset_body; "jbl_case_saver_remove" -> R.string.setting_jbl_case_saver_remove_body; "sc_neck_clear" -> R.string.setting_sc_neck_clear_body; "sc_hear_id_delete" -> R.string.setting_sc_hear_id_delete_body; "hw_pair_new" -> R.string.setting_hw_pair_new_body; else -> R.string.setting_restart_body }),
+            body = stringResource(if (key.startsWith("baseus_peer_forget_")) R.string.setting_baseus_peer_forget_body else when (key) { "dell_find_sound" -> R.string.setting_dell_find_sound_warning; "fairbuds_find" -> R.string.setting_fairbuds_find_warning; "dell_save_eq" -> R.string.setting_dell_save_eq_warning; "dell_create_eq" -> R.string.setting_dell_create_eq_confirm; "power_off" -> R.string.setting_power_off_body; "baseus_tip_reset" -> R.string.setting_baseus_tip_reset_body; "sh_personalized_reset" -> R.string.setting_sh_personalized_reset_body; "jbl_case_saver_remove" -> R.string.setting_jbl_case_saver_remove_body; "sc_neck_clear" -> R.string.setting_sc_neck_clear_body; "sc_hear_id_delete" -> R.string.setting_sc_hear_id_delete_body; "hw_pair_new" -> R.string.setting_hw_pair_new_body; else -> R.string.setting_restart_body }),
             confirm = stringResource(actionStart(key)),
             onConfirm = { onChange(SettingChange.Press(key)) },
             onDismiss = { confirming = null },
@@ -259,10 +259,10 @@ private val CONFIRM_CHOICES = setOf("sh_peer_delete", "bose_peer_delete", "sc_pe
 
 private val DELL_LOCALIZED_INFORMATION = setOf("dell_case_charging", "dell_conversation_focus", "dell_eq_custom", "dell_eq_save_status")
 private fun needsConfirmation(key: String, active: Boolean) =
-    key in CONFIRM_KEYS || key.startsWith("baseus_peer_forget_") || key == "dell_find_sound" && !active
+    key in CONFIRM_KEYS || key.startsWith("baseus_peer_forget_") || (key == "dell_find_sound" || key == "fairbuds_find") && !active
 
 /** Confirmed actions that change nothing the user could lose. */
-private val HARMLESS_CONFIRMS = setOf("dell_create_eq", "dell_find_sound")
+private val HARMLESS_CONFIRMS = setOf("dell_create_eq", "dell_find_sound", "fairbuds_find")
 
 private val CONFIRM_KEYS = setOf("restart", "power_off", "sh_personalized_reset", "jbl_case_saver_remove", "sc_neck_clear", "sc_hear_id_delete", "hw_pair_new", "baseus_alarm_delete", "baseus_tip_reset", "dell_save_eq", "dell_create_eq")
 
@@ -1148,6 +1148,9 @@ else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key
     "sleep_mode" -> stringResource(R.string.setting_sleep_mode)
     "wind_detection" -> stringResource(R.string.setting_wind_detection)
     "fairbuds_environment" -> stringResource(R.string.setting_fairbuds_environment)
+    "fairbuds_noise" -> stringResource(R.string.noise_control)
+    "fairbuds_wear" -> stringResource(R.string.setting_fairbuds_wear)
+    "fairbuds_led" -> stringResource(R.string.setting_fairbuds_led)
     "led" -> stringResource(R.string.setting_led)
     "transparency_mode" -> stringResource(R.string.setting_transparency_mode)
     "connection_mode" -> stringResource(R.string.setting_connection_mode)
@@ -1496,6 +1499,12 @@ private fun baseusGestureTitle(key: String): String {
 
 /** The screens' words for a brand row's [option], as a [Context] function so the home screen widget says the same. */
 internal fun Context.optionLabel(key: String, option: String): String = when {
+    key == "fairbuds_noise" -> getString(when (option) {
+        "anc" -> R.string.anc_cancelling
+        "transparency" -> R.string.anc_transparency
+        else -> R.string.action_off
+    })
+    key == "fairbuds_wear" -> getString(if (option == "on") R.string.on else R.string.action_off)
     key == "dell_conversation_focus" -> getString(R.string.setting_dell_conversation_focus)
     key == "dell_eq_custom" -> getString(R.string.setting_dell_eq_preview_note)
     key == "dell_eq_save_status" -> getString(when (option) {
@@ -2318,8 +2327,7 @@ private fun actionStart(key: String): Int = when (key) {
     "sh_personalized_reset" -> R.string.setting_sh_personalized_reset
     "sh_find_left" -> R.string.setting_sh_find_left
     "sh_find_right" -> R.string.setting_sh_find_right
-    "fairbuds_find_both" -> R.string.setting_fairbuds_find_both
-    "fairbuds_read_gestures" -> R.string.setting_fairbuds_read_gestures
+    "fairbuds_find_both", "fairbuds_find" -> R.string.setting_fairbuds_find_both
     "sh_fit_test" -> R.string.setting_sh_fit_start
     "sc_calibrate_table" -> R.string.setting_sc_calibrate_table
     "sc_calibrate_worn" -> R.string.setting_sc_calibrate_worn
@@ -2353,8 +2361,7 @@ private fun actionStop(key: String): Int = when (key) {
     "hw_ring_left", "hw_ring_right" -> R.string.setting_find_stop
     "find", "find_phone" -> R.string.setting_find_stop
     "nc_optimizer" -> R.string.setting_nc_optimizer_stop
-    "sh_find_left", "sh_find_right", "fairbuds_find_both" -> R.string.setting_find_stop
-    "fairbuds_read_gestures" -> R.string.setting_fairbuds_reading_gestures
+    "sh_find_left", "sh_find_right", "fairbuds_find_both", "fairbuds_find" -> R.string.setting_find_stop
     "sh_fit_test" -> R.string.setting_sh_fit_cancel
     "sc_calibrate_table", "sc_calibrate_worn", "sc_calibrate_in_ear", "sc_calibrate_neck" -> R.string.setting_sc_calibrating
     "sc_personal_anc" -> R.string.setting_sc_personal_anc_cancel

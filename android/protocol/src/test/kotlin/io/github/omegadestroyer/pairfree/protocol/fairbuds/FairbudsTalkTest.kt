@@ -1,6 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol.fairbuds
 
 import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
@@ -117,59 +118,6 @@ class FairbudsTalkTest {
     }
 
     @Test
-    fun secondCapturesBothGestureTablesOnRequestAndRejectsOtherNvKeys() {
-        val talk = Fairbuds2Talk()
-        val read = SettingChange.Press("fairbuds_read_gestures")
-        val own = bytes("055A0600000AD6F26400")
-        assertNull(talk.change(read))
-        assertFalse(talk.allowed(own))
-        talk.feed(bytes("055B0400D40C0001"))
-        talk.feed(nv("AB1577S_Earbuds".encodeToByteArray()))
-        talk.takeOutbox()
-        talk.feed(nv(bytes("0100000002E4")))
-        talk.takeOutbox()
-        talk.feed(nv(bytes("01000100000010E4")))
-        talk.takeOutbox()
-        talk.feed(bytes("055B0600010900000001"))
-
-        assertArrayEquals(own, talk.change(read)!!.single())
-        assertTrue(talk.allowed(own))
-        assertFalse(talk.allowed(bytes("055A0600000AEFF26400")))
-        assertFalse(talk.allowed(bytes("055A0600010AD6F20000")))
-        assertNull(talk.eqCustomFrames(List(5) { 0 }))
-        talk.feed(nv(bytes("05180B0001000000")))
-        assertEquals("05180b0001000000", talk.gestureMapRight)
-        val destination = talk.takeOutbox().single()
-        assertArrayEquals(bytes("055A0200000D"), destination)
-        assertTrue(talk.allowed(destination))
-        val destinations = RacePacket(JblRace.RELAY_DST, bytes("04000509"), JblRace.TYPE_INDICATION)
-        assertTrue(talk.answers(destination, destinations))
-        talk.feed(destinations.bytes())
-        val relay = talk.takeOutbox().single()
-        assertArrayEquals(bytes("055A0E00010D0509") + own, relay)
-        assertTrue(talk.allowed(relay))
-        val left = nv(bytes("05180A0001000000"))
-        val mismatch = RacePacket(JblRace.RELAY, bytes("0507") + left, JblRace.TYPE_INDICATION)
-        assertFalse(talk.answers(relay, mismatch))
-        talk.feed(mismatch.bytes())
-        assertNull(talk.gestureMapLeft)
-        val matching = RacePacket(JblRace.RELAY, bytes("0509") + left, JblRace.TYPE_INDICATION)
-        assertTrue(talk.answers(relay, matching))
-        talk.feed(matching.bytes())
-        assertEquals("05180a0001000000", talk.gestureMapLeft)
-        assertFalse(talk.allowed(relay))
-        assertTrue(talk.takeOutbox().isEmpty())
-
-        assertArrayEquals(own, talk.change(read)!!.single())
-        talk.feed(response(JblRace.NV_READ, bytes("0800FFFF")))
-        assertNull(talk.gestureMapRight)
-        val next = talk.takeOutbox().single()
-        assertTrue(talk.unanswered(next))
-        assertFalse(talk.allowed(next))
-        assertArrayEquals(own, talk.change(read)!!.single())
-    }
-
-    @Test
     fun secondPreservesGainAndSelectsTheAddressedFindSide() {
         val talk = Fairbuds2Talk()
         talk.feed(bytes("055B0400D40C0001"))
@@ -279,6 +227,76 @@ class FairbudsTalkTest {
         assertEquals(0, custom.first().u8())
         assertTrue(sent.any { it.id == JblRace.NV_WRITE && it.payload.contentEquals(bytes("10EF6500000065000000660000000A0050FBFFFF")) })
         assertEquals(profile, talk.eqReport?.gains)
+    }
+
+    @Test
+    fun originalOn65TakesTheSwitchesItsFirmwareHandlesAndNeverTheReset() {
+        val talk = FairbudsTwsTalk()
+        assertTrue(talk.groups.isEmpty())
+        assertNull(talk.change(SettingChange.Choice("fairbuds_noise", "anc")))
+        talk.feed(bytes("8F424553540000000605"))
+        val noise = talk.change(SettingChange.Choice("fairbuds_noise", "anc"))!!.single()
+        assertArrayEquals(bytes("5158572C020102"), noise)
+        val wear = talk.change(SettingChange.Choice("fairbuds_wear", "off"))!!.single()
+        assertArrayEquals(bytes("51585726010100"), wear)
+        val ring = talk.change(SettingChange.Press("fairbuds_find"))!!.single()
+        assertArrayEquals(bytes("5158572A010101"), ring)
+        val stop = talk.change(SettingChange.Press("fairbuds_find"))!!.single()
+        assertArrayEquals(bytes("5158572A010100"), stop)
+        assertTrue(listOf(noise, wear, ring, stop).all(talk::allowed))
+        assertFalse(talk.allowed(bytes("5158572401010100")))
+        assertFalse(talk.allowed(bytes("51585724010100")))
+        assertFalse(talk.allowed(bytes("5158572C020103")))
+        assertFalse(talk.allowed(bytes("5158572D01010041")))
+        val revision = FairbudsTwsTalk()
+        revision.feed(bytes("8F424553540000000606"))
+        assertTrue(revision.groups.isEmpty())
+        assertFalse(revision.allowed(noise))
+    }
+
+    @Test
+    fun xlShowsItsLightAndPromptsOnceAnsweredAndWritesTheUsersFrequencyAndQ() {
+        val talk = FairbudsXlTalk()
+        assertNull(talk.change(SettingChange.Toggle("fairbuds_led", false)))
+        assertTrue(talk.feed(bytes("FF010002000A82870001FF010002000A828A0000")).changed)
+        val rows = talk.groups.flatMap { it.settings }
+        assertEquals(listOf(Setting.Toggle("fairbuds_led", true), Setting.Toggle("voice_guidance", false)), rows)
+        val off = talk.change(SettingChange.Toggle("fairbuds_led", false))!!
+        assertArrayEquals(bytes("FF010001000A020700"), off.first())
+        assertTrue(off.all(talk::allowed))
+
+        talk.feed(bytes("FF010011000A830400") + ByteArray(15) + byteArrayOf(208.toByte()))
+        val defaults = talk.eqBaseBands.map { EqBandTune(it.hz, it.q) }
+        assertEquals(listOf(60, 250, 1000, 4000, 12000), defaults.map { it.hz })
+        val plain = talk.eqCustomFrames(List(5) { 0 })!!
+        val same = talk.eqTunedFrames(List(5) { 0.0 }, defaults, 0)!!
+        assertEquals(plain.size, same.size)
+        plain.zip(same).forEach { (a, b) -> assertArrayEquals(a, b) }
+        val moved = listOf(EqBandTune(100, 2.0)) + defaults.drop(1)
+        val written = talk.eqTunedFrames(List(5) { 0.0 }, moved, 0)!!
+        assertTrue(written.any { it.contentEquals(bytes("FF010005000A021A0111012C01")) })
+        assertTrue(written.any { it.contentEquals(bytes("FF010005000A021A0113200001")) })
+        assertTrue(written.all(talk::allowed))
+    }
+
+    @Test
+    fun secondMovesOnlyTheShownBandsAndLeavesUntouchedCurvesAsTheyWere() {
+        fun ready() = Fairbuds2Talk().also {
+            it.feed(nv("AB1577S_Earbuds".encodeToByteArray()))
+            it.takeOutbox()
+            it.feed(nv(bytes("0100000002E4")))
+            it.takeOutbox()
+            it.feed(nv(bytes("01000100000010E4")))
+            it.takeOutbox()
+            it.feed(bytes("055B0600010900000001"))
+        }
+        val gains = listOf(1.0, 2.0, 3.0, 4.0, 5.0)
+        val defaults = ready().eqBaseBands.map { EqBandTune(it.hz, it.q) }
+        val plain = ready().eqCustomFrames(gains.map { it.toInt() })!!
+        val same = ready().eqTunedFrames(gains, defaults, 0)!!
+        plain.zip(same).forEach { (a, b) -> assertArrayEquals(a, b) }
+        val moved = ready().eqTunedFrames(gains, listOf(EqBandTune(250, 2.0)) + defaults.drop(1), 0)!!
+        assertFalse(plain.first().contentEquals(moved.first()))
     }
 
     private fun response(id: Int, data: ByteArray): ByteArray = RacePacket(id, data, JblRace.TYPE_RESPONSE).bytes()

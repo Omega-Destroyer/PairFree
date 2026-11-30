@@ -15,12 +15,12 @@ The Fairbuds Android APK 5.3.0 contains five internal model entries. See [protoc
 | Feature | Evidence and disposition |
 |---|---|
 | Presets, custom curve, reset curve, saved profiles | `EQPreset`, `EqBandDefaults`, `EQRepositoryImpl` and provider writers. PairFree uses its Sound tab and profile store. The original and XL use device preset IDs. Fairbuds 2 resolves preset categories through its PEQ subset. |
-| ANC, off and transparency | The Fairbuds 2 home selector, `ANCManager` and Airoha MMI path apply only to Fairbuds 2 in this APK. Blocked for in-app adjustment on Fairbuds and XL. Checked: the home `ANCUiState` gate and method lists of `TWS2ProviderAndroid` and `FairbudsXLProviderAndroid`. [App guide](https://us.support.fairphone.com/hc/en-us/articles/37215074377874-How-to-use-the-Fairbuds-app-with-your-Fairbuds-or-Fairbuds-XL) |
-| Button and gesture remapping | The app's Product Tips screens document fixed controls. The Fairphone UI and adapters have no gesture editing calls. See the physical mappings and Fairbuds 2 key-map evidence below. |
-| Wind, environment, advanced ANC | PairFree adds the two toggles on successful readback. The SDK also has full adaptive ANC, ANC/passthrough in-ear detection and conversation denoising commands. Blocked for additional controls pending product capability and active layout evidence. Checked: `MainDeviceScreenKt.NOISE_MODES` exposes three modes, `AirohaProviderAndroid`, `AirohaExtensionsKt`, `m8.l0`, `w5.h` and `m8.e0` expose separate SDK routes. |
+| ANC, off and transparency | The app has them for the Fairbuds 2 only. The original Fairbuds' firmware 6.5 takes a mode too (QXW `2C`, [firmware notes](PROTOCOL.md#what-the-firmware-handles-beyond-the-app)), so PairFree offers it there. The XL's mode has no command PairFree could establish (below). |
+| Button and gesture remapping | Not applicable: the app has no editor and its Product Tips screens document fixed controls (checked: the UI, the provider adapters, the 6.5 firmware's QXW command table, which has no key command). |
+| Wind, environment, advanced ANC | Wind and environment are offered on the Fairbuds 2 once the earbuds answer their reads, although the app has no screen for them (checked: every string and the repositories). Adaptive ANC, in-ear ANC and conversation denoising have only calls in Airoha's bundled SDK, with no screen and no readable firmware to show the earbuds implement them (the Fairbuds 2 image is encrypted or compressed); they are on the wish list. |
 | Find | The Fairbuds 2 settings entry calls the Airoha ring stages. PairFree offers left, right, both and stop on its Device tab. The vendor's getter reads local SDK state. PairFree displays successful ring and stop writes during the current connection. |
 | Battery | Both revisions of Fairbuds read the two buds. Fairbuds 2 also reads the case. XL reads the single headphone battery. |
-| Multipoint, codecs, auto-pause | The hardware provides behavior such as multipoint on XL and wear detection on Fairbuds 2. Blocked for device settings in this app version. Checked: `AppSetting`, home, tips and provider adapters. The embedded Airoha SDK contains generic status and control APIs. |
+| Multipoint, codecs, auto-pause | Not applicable: the app has no such settings (checked: `AppSetting`, home, tips and provider adapters). Wear detection can be switched on the original Fairbuds 6.5 through its firmware's own command. |
 | Appearance, onboarding, help and data export | App-local UI and storage in `DeviceColorSelectionViewModel`, `DataExportViewModel`, onboarding and `AppSetting`. PairFree uses its own appearance and device report. |
 | Firmware and reset | Firmware version reads are implemented. Upgrade and reset paths are excluded from the write allowlists. |
 
@@ -54,25 +54,6 @@ those directions. Left down and right up is the best-supported documented defaul
 
 The Fairbuds XL printed guide, page 4, and web guide both show one joystick press to end an active call.
 The APK tutorial says to hold. Verify both XL firmware generations in an actual call. [Printed XL guide](https://support.fairphone.com/hc/en-us/article_attachments/21114707170322#page=4) [Web joystick guide](https://us.support.fairphone.com/hc/en-us/articles/37565172162322-How-to-use-Fairbuds-XL-joystick-and-button-controls-for-audio-calls-and-ANC)
-
-### Fairbuds 2 key-map read path
-
-`AirohaGestureSettings` gives SDK gesture IDs 1/2 for left/right single tap, 3/4 double tap, 5/6 long press and
-7/8 triple tap. SDK action IDs include 1 volume up, 2 volume down, 3 ANC, 5 transparency, 6 next, 7 previous,
-8 play/pause and 10 ANC/transparency switch. These are API enums. The on-device event values depend on the key table
-and its state masks, including separate handling during a call.
-
-The later-chip SDK path `m8.l0.K0` → `f8.c` reads `0a00` with payload `d6 f2 64 00` for the 100-byte
-key-map request. `a8.f` selects the partner destination from `0d00`, and `b6.a` wraps the read in `0d01`.
-`d8.a` parses each 8-byte row as key type, physical key ID, LE16 event and LE32 state mask. Its action lookup maps
-events 10/11 to volume up/down, 90/91 to next/previous, 145 to ANC, 144 to transparency and 146 to the ANC/transparency
-switch. The paired events 83 and 85 represent play/pause. The 1568-specific keys and the `f2ef` table are separate SDK paths.
-
-On a recognized Fairbuds 2 with an Airoha AB158x-family chip and known agent side, **Device → Read gesture map for
-device report** reads `f2d6` on both earbuds. Copy the device report after the button returns to its original label.
-The report lists the rows by physical side. `Empty` means the earbud returned a zero-length stored map. That can leave
-firmware defaults active. `unavailable` means no valid return for that side. These are read-only requests. The report
-preserves rows and state masks so call and pairing behavior can be accounted for before adding an editor.
 
 ## Verification
 

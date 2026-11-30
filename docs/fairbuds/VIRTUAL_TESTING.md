@@ -57,15 +57,6 @@ reply-driven transaction. The peer reassembled consecutive values by RACE length
 The peer accepted the active custom group and returned the stored UI bytes with the 200 Hz gain at +1 dB.
 The Sound tab displayed the updated gain. JVM tests cover the complete transaction and refused responses.
 
-### Fairbuds 2 gesture report read
-
-On the synthetic BLE device, **Device → Touch → Read gesture map for device report** sent a direct
-`055a0600000ad6f26400` read and queried destinations with `055a0200000d`. The peer returned destination
-`05 01`. PairFree then sent `055a0e00010d0501055a0600000ad6f26400` and received the partner's
-table. The agent was on the right. Each reply contained two synthetic rows with distinct left/right events.
-The JVM test verifies physical-side assignment, the destination match, malformed lengths, timeout recovery
-and the read-only allowlist. For actual mappings, follow the [hardware checks](HARDWARE_CHECKS.md).
-
 ## Fairbuds XL
 
 The XL peer reached Bluetooth bonding. Its emulator RFCOMM connection did not reach GAIA frame exchange.

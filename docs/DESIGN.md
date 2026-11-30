@@ -250,6 +250,7 @@ change both (`BandEq.eqTuning`, `eqTunedFrames`; `protocol/EqTuning.kt`):
 | Skullcandy | the BES models | 0.1 to 5.4 (Q is one byte) | defaults are the app's five bands at Q 0.91 |
 | Skullcandy | Bragi's parametric equalizer, where it has five bands | 0.1 to 10 | the same defaults |
 | QCY | the models whose control panel gives a Q and that answer for their parametric equalizer | 0.1 to 10 | defaults are the panel's frequencies and Q |
+| Dell | every product with an equalizer | 0.1 to 10 | Airoha stored settings, as the vendor app writes them; defaults are its five bands at Q 1 |
 
 On Airoha's chips (JBL and Skullcandy) the curve is kept in the earbuds' stored settings. PairFree writes the same keys, in the same layout, as the
 vendor app, with the user's frequencies and Qs in them (owner, 2026-11-29); `AirohaPeqTuningTest` checks that the coefficient library takes every value

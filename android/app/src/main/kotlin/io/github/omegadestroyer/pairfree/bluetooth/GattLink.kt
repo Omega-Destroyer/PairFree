@@ -73,12 +73,37 @@ class GattLink(
     private val main = android.os.Handler(android.os.Looper.getMainLooper())
     private var phase = Phase.NOTIFY_SUBSCRIBE
 
+    /** True once service discovery has started: after the MTU answer, or without it ([mtuSilent]). */
+    @Volatile private var discovering = false
+    private var mtuSilent: Runnable? = null
+
+    @Suppress("MissingPermission")
+    private fun discover(gatt: BluetoothGatt): Boolean {
+        if (!discovering) discovering = gatt.discoverServices()
+        return discovering
+    }
+
     private val callback = object : BluetoothGattCallback() {
         @Suppress("MissingPermission") // the link is only made with the permission
         override fun onConnectionStateChange(gatt: BluetoothGatt, status: Int, newState: Int) {
             when {
                 newState == BluetoothProfile.STATE_CONNECTED && status == BluetoothGatt.GATT_SUCCESS -> {
-                    if (!gatt.requestMtu(uuids.mtu)) gatt.discoverServices()
+                    // Logged so that a connection report tells a link that never came up from one that came up and went quiet (issue #96).
+                    log?.invoke("gatt: link up")
+                    if (!gatt.requestMtu(uuids.mtu)) {
+                        log?.invoke("gatt: mtu request refused")
+                        discover(gatt)
+                    } else {
+                        // Where Android never answers the request, go on with the least MTU instead of waiting out the whole connection.
+                        val silent = Runnable {
+                            if (!closed && !discovering) {
+                                log?.invoke("gatt: no mtu answer, discovering services")
+                                discover(gatt)
+                            }
+                        }
+                        mtuSilent = silent
+                        main.postDelayed(silent, MTU_MS)
+                    }
                 }
                 newState == BluetoothProfile.STATE_DISCONNECTED || status != BluetoothGatt.GATT_SUCCESS -> fail("disconnected (status $status)")
             }
@@ -88,11 +113,14 @@ class GattLink(
         override fun onMtuChanged(gatt: BluetoothGatt, mtu: Int, status: Int) {
             log?.invoke("mtu $mtu (status $status)")
             if (status == BluetoothGatt.GATT_SUCCESS) this@GattLink.mtu = mtu
-            if (!gatt.discoverServices()) fail("could not discover services")
+            mtuSilent?.let(main::removeCallbacks)
+            if (!discover(gatt)) fail("could not discover services")
         }
 
         @Suppress("MissingPermission")
         override fun onServicesDiscovered(gatt: BluetoothGatt, status: Int) {
+            if (write != null) return
+            log?.invoke("gatt: ${gatt.services.size} services (status $status)")
             // Baseus' app takes some models' channel as the first service's first two characteristics (GattUuids.FIRST_SERVICE).
             if (uuids.service == FIRST) {
                 val first = gatt.services.firstOrNull()
@@ -314,6 +342,7 @@ class GattLink(
     @Suppress("MissingPermission")
     override fun close() {
         closed = true
+        mtuSilent?.let(main::removeCallbacks)
         val g = gatt
         gatt = null
         try {
@@ -344,6 +373,9 @@ class GattLink(
 
         /** How long an LE connection may take before PairFree gives up on it. */
         const val CONNECT_MS = 10_000L
+
+        /** How long the MTU request may go unanswered before service discovery starts without it. */
+        private const val MTU_MS = 3_000L
 
         /** Sennheiser's pairing steps (the app's `RESET_REQ` and `USER_ACTION_REQUIRED_REQ`) and how long the bonding may take. */
         private const val PAIRING_RESET = 0

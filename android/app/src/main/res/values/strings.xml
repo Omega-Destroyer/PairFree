@@ -2541,7 +2541,7 @@
     <string name="setting_dell_create_eq_confirm">Create Custom 1 on this device using the current curve?</string>
     <string name="setting_dell_eq_save_slot">Device slot</string>
     <string name="setting_dell_eq_save_status">Device save</string>
-    <string name="setting_dell_eq_saving">Saving?</string>
+    <string name="setting_dell_eq_saving">Saving…</string>
     <string name="setting_dell_eq_saved">Saved</string>
     <string name="setting_dell_eq_save_failed">Save could not be verified</string>
     <string name="setting_dell_eq_preview_note">Live edits apply until you change presets or restart the device.</string>

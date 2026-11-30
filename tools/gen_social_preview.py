@@ -12,7 +12,7 @@ OUT = ROOT / "docs" / "assets" / "social-preview.png"
 FONTS = Path("C:/Windows/Fonts")
 
 BACKGROUND, PANEL, TEXT, SECONDARY, ACCENT = "#101214", "#181B1F", "#E8E6E1", "#A0A5AD", "#E6A23C"
-BRANDS = ["Soundcore", "Bose", "JBL", "Sony", "Galaxy Buds", "AirPods", "Nothing", "Pixel Buds", "SOUNDPEATS", "QCY", "1MORE", "EarFun", "Cambridge", "Sennheiser", "Jabra", "Skullcandy", "Huawei", "OnePlus", "Baseus"]
+BRANDS = ["Soundcore", "Bose", "JBL", "Sony", "Galaxy Buds", "AirPods", "Nothing", "Pixel Buds", "SOUNDPEATS", "QCY", "1MORE", "EarFun", "Cambridge", "Sennheiser", "Jabra", "Skullcandy", "Huawei", "OnePlus", "Baseus", "Dell"]
 
 
 def font(name, size):
@@ -31,15 +31,15 @@ def main():
     draw.text((88, 232), "One open-source app for your earbuds and headphones", font=font("arial.ttf", 44), fill=SECONDARY)
     # The brands as chips, wrapped to the width.
     chip_font = font("arialbd.ttf", 30)
-    x, y, gap, pad = 88, 330, 14, 20
+    x, y, gap, pad = 88, 312, 14, 20
     for name in BRANDS:
         w = draw.textlength(name, font=chip_font) + 2 * pad
         if x + w > 1200:
-            x, y = 88, y + 66
+            x, y = 88, y + 60
         draw.rounded_rectangle([x, y, x + w, y + 52], radius=8, fill=PANEL, outline="#2B3037", width=2)
         draw.text((x + pad, y + 7), name, font=chip_font, fill=TEXT)
         x += w + gap
-    draw.text((88, 548), "Android and Windows  ·  Open source (GPL-3.0)  ·  No account", font=font("arialbd.ttf", 34), fill=ACCENT)
+    draw.text((88, 566), "Android and Windows  ·  Open source (GPL-3.0)  ·  No account", font=font("arialbd.ttf", 34), fill=ACCENT)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     image.save(OUT, optimize=True)
     print(OUT, OUT.stat().st_size, "bytes")

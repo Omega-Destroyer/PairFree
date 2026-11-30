@@ -2505,7 +2505,7 @@
       "read": [
         {
           "path": "docs/fairbuds/VIRTUAL_TESTING.md",
-          "what": "Virtual devices only."
+          "what": "Every Fairbuds test used a synthetic device; no real product has answered."
         }
       ],
       "evidence": [

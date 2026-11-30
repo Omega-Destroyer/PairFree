@@ -2541,6 +2541,16 @@
           "expect": "some"
         }
       ]
+    },
+    {
+      "id": "nothing-headphone-a",
+      "brand": "nothing",
+      "models": [
+        "Nothing Headphone (a), product B198"
+      ],
+      "status": "open",
+      "what": "Not in PairFree's table. Nothing X 3.4.15, which the table is read from (dated 2025-11-16), has no such product; a current Nothing X is needed. The device report (firmware 1.0.1.52) goes under data/nothing/reports/ once the model is added.",
+      "reported": "issue #97"
     }
   ]
 }

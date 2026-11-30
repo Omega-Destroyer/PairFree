@@ -32,6 +32,9 @@ import io.github.omegadestroyer.pairfree.protocol.sony.SonyWire
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreTalk
 import io.github.omegadestroyer.pairfree.protocol.dell.DellProduct
 import io.github.omegadestroyer.pairfree.protocol.dell.DellTalk
+import io.github.omegadestroyer.pairfree.protocol.fairbuds.Fairbuds2Talk
+import io.github.omegadestroyer.pairfree.protocol.fairbuds.FairbudsTwsTalk
+import io.github.omegadestroyer.pairfree.protocol.fairbuds.FairbudsXlTalk
 import io.github.omegadestroyer.pairfree.protocol.huawei.HuaweiModels
 import io.github.omegadestroyer.pairfree.protocol.huawei.HuaweiTalk
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -278,6 +281,9 @@ class ConversationTest {
         opensAsItsSessionSays("AirPods") { AppleTalk() }
         for (model in HuaweiModels.all + listOfNotNull(HuaweiModels.unknown("FreeBuds Next"))) opensAsItsSessionSays("Huawei ${model.name}") { HuaweiTalk(model) }
         for (model in DellProduct.entries) opensAsItsSessionSays("Dell ${model.name}") { DellTalk(model) }
+        opensAsItsSessionSays("Fairbuds") { FairbudsTwsTalk() }
+        opensAsItsSessionSays("Fairbuds 2") { Fairbuds2Talk() }
+        opensAsItsSessionSays("Fairbuds XL") { FairbudsXlTalk() }
     }
 
     @Test

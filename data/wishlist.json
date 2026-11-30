@@ -90,6 +90,24 @@
       "brand": "jabra",
       "what": "Frequency and Q on Jabra: Sound+ has no flat curve of its own to go back to, so it is off. It could be turned on with the bands first read as the defaults, if the owner accepts that those may not be the factory ones.",
       "reported": "equalizer tuning, 2026-11-29"
+    },
+    {
+      "id": "fairbuds-2-sdk-noise-extras",
+      "brand": "fairbuds",
+      "what": "Adaptive ANC, in-ear ANC and conversation denoising on the Fairbuds 2: calls in Airoha's SDK only; needs proof the earbuds implement them.",
+      "reported": "2026-11-30"
+    },
+    {
+      "id": "fairbuds-2-touch-remap",
+      "brand": "fairbuds",
+      "what": "Remapping the Fairbuds 2's touches. It would write the key map in the earbuds' stored settings in a layout Fairphone's app never writes, which the owner's NV rule does not cover.",
+      "reported": "2026-11-30"
+    },
+    {
+      "id": "fairbuds-11-firmware-switches",
+      "brand": "fairbuds",
+      "what": "The 6.5 noise, wear and find commands on revision 1.1 (6.6), which has no image to check.",
+      "reported": "2026-11-30"
     }
   ]
 }

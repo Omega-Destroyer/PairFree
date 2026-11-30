@@ -147,14 +147,17 @@ class Hub(private val app: Application) {
     fun pairedEarbuds(): List<Paired> {
         if (!hasPermission() || adapter?.isEnabled != true) return emptyList()
         return adapter.bondedDevices
-            .filter { it.bluetoothClass?.majorDeviceClass == BluetoothClass.Device.Major.AUDIO_VIDEO }
             .mapNotNull { d ->
                 val name = d.name ?: d.address
                 val uuids = d.uuids.orEmpty().map { it.uuid.toString() }
                 // The brand first (Identify, data/identify.json), then that brand's own code picks the model and the
                 // service to open ([io.github.omegadestroyer.pairfree.brands.BrandSpec.paired]); a brand's earbuds it cannot
                 // control (Sony's LE side, 1MORE's Tuya models, EarFun's on other chips) drop out there.
-                Identify.maker(name, uuids)?.let { Brands[it].paired(d.address, name, uuids) }
+                val spec = Identify.maker(name, uuids)?.let { Brands[it] } ?: return@mapNotNull null
+                val major = d.bluetoothClass?.majorDeviceClass
+                val audio = major == BluetoothClass.Device.Major.AUDIO_VIDEO
+                val unspecified = major == null || major == BluetoothClass.Device.Major.UNCATEGORIZED
+                if (audio || (unspecified && spec.matchesWithoutAudioClass)) spec.paired(d.address, name, uuids) else null
             }
             .sortedBy { it.name }
     }

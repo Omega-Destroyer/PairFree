@@ -247,6 +247,14 @@ internal class WinRtGattChannel(private val address: String, private val spec: G
             }
             if (!notify.subscribe { incoming.trySend(it) }) throw IOException("subscribe refused")
             subscribed += notify
+            spec.startupQuery?.let { query ->
+                val characteristic = opened.characteristicsOf(query.service)
+                    .firstOrNull { it.uuid == query.characteristic.lowercase() }
+                if (characteristic != null && characteristic.subscribe { incoming.trySend(it) }) {
+                    subscribed += characteristic
+                    if (!characteristic.write(query.request, true)) log("gatt: metadata query unavailable")
+                }
+            }
         } catch (e: Throwable) {
             close()
             throw e

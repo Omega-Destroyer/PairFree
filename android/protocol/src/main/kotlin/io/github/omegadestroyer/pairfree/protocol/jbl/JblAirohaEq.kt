@@ -25,9 +25,13 @@ internal class JblAirohaEq private constructor(
     private val library: AirohaPeq.Library = AirohaPeq.Library.PEQ,
     private val selectOnly: Boolean = false,
     private val strictReadPaths: Boolean = false,
+    private val uiFields: UiFields = UiFields(),
 ) {
     /** One step: the command (built when its turn comes, since it may need what earlier steps read) and what to do with the answer. */
     private class Step(val relay: Boolean, val build: () -> RacePacket?, val answer: (RacePacket) -> Boolean)
+
+    /** Airoha vendors may set a payload ID, a bitmask of rates, and their own rescale flag. */
+    internal data class UiFields(val payloadId: Int = 0, val ratesMask: Int? = null, val autoRescale: Boolean = true)
 
     private val steps = ArrayDeque<Step>()
     private var waiting: Step? = null
@@ -149,13 +153,10 @@ internal class JblAirohaEq private constructor(
 
     private val enabled: List<AirohaPeqBand> get() = uiBands.filter { it.enable }.map { it.native(library) }
 
-    private fun rates(): List<Pair<Int, Double>> = buildList {
-        add(RATE_441 to 44100.0)
-        add(RATE_48 to 48000.0)
-        if (chip == RaceChip.AB158X) {
-            add(RATE_882 to 88200.0)
-            add(RATE_96 to 96000.0)
-        }
+    private fun rates(): List<Pair<Int, Double>> {
+        val mask = uiFields.ratesMask
+        if (mask != null) return ALL_RATES.filter { (id, _) -> (mask and (1 shl id)) != 0 }
+        return if (chip == RaceChip.AB158X) ALL_RATES else ALL_RATES.take(2)
     }
 
     /** The coefficient blocks (CoefParamStruct): the rate's id, the count of shorts, the shorts, all low byte first; null when the library refuses the curve. */
@@ -174,10 +175,11 @@ internal class JblAirohaEq private constructor(
         out
     }
 
-    /** PeqUiDataStru: keep-rescale (1), the rescale value (0), then ten bands of 18 bytes. */
+    /** PeqUiDataStru: the rescale flag, the rescale value (0), then ten bands of 18 bytes. */
     private fun uiData(): ByteArray {
         val out = ArrayList<Byte>(5 + UI_BANDS * 18)
-        out += listOf(1, 0, 0, 0, 0)
+        out += (if (uiFields.autoRescale) 1 else 0).toByte()
+        out += listOf(0, 0, 0, 0)
         for (b in uiBands) {
             out += (if (b.enable) 1 else 0).toByte()
             out += 2
@@ -186,9 +188,10 @@ internal class JblAirohaEq private constructor(
         return out.toByteArray()
     }
 
-    /** PeqUiExtDataStru: the category, the payload id (0), the sample rate (48 kHz, as JBL's app sets it), the band count and the master gain in hundredths. */
+    /** PeqUiExtDataStru: category, payload id, sample-rate field, band count and master gain in hundredths. */
     private fun uiExtData(): ByteArray =
-        int(airohaCategory) + int(0) + int(48000) + byteArrayOf(bands.size.toByte(), (bands.size shr 8).toByte()) + int((masterDb.toDouble() * 100.0).toInt())
+        int(airohaCategory) + int(uiFields.payloadId) + int(uiFields.ratesMask ?: 48000) +
+            byteArrayOf(bands.size.toByte(), (bands.size shr 8).toByte()) + int((masterDb.toDouble() * 100.0).toInt())
 
     private val peak100: Int by lazy { (AirohaPeq.peakDb(enabled, masterDb.toDouble(), library) * 100.0).toInt() }
 
@@ -444,6 +447,7 @@ internal class JblAirohaEq private constructor(
         private const val RATE_48 = 2
         private const val RATE_882 = 5
         private const val RATE_96 = 6
+        private val ALL_RATES = listOf(RATE_441 to 44100.0, RATE_48 to 48000.0, RATE_882 to 88200.0, RATE_96 to 96000.0)
 
         /**
          * The write of [bands] under JBL's [category] with the master gain [masterDb] (the curve's left gain) on [chip];
@@ -454,7 +458,7 @@ internal class JblAirohaEq private constructor(
             chip: RaceChip, earbuds: Boolean, nvdmVersion: Int?, library: AirohaPeq.Library = AirohaPeq.Library.SERIALIZE,
             strictReadPaths: Boolean = false,
         ): JblAirohaEq {
-            val w = JblAirohaEq(chip, earbuds, nvdmVersion, 0, emptyList(), 0f, library, false, strictReadPaths)
+            val w = JblAirohaEq(chip, earbuds, nvdmVersion, 0, emptyList(), 0f, library, false, strictReadPaths = strictReadPaths)
             w.reading = true
             w.planRead()
             return w
@@ -463,8 +467,9 @@ internal class JblAirohaEq private constructor(
         fun of(
             chip: RaceChip, earbuds: Boolean, nvdmVersion: Int?, category: Int, bands: List<JblEqBand>, masterDb: Float,
             library: AirohaPeq.Library = AirohaPeq.Library.PEQ, selectOnly: Boolean = false,
+            uiFields: UiFields = UiFields(),
         ): JblAirohaEq? {
-            val w = JblAirohaEq(chip, earbuds, nvdmVersion, category, bands, masterDb, library, selectOnly)
+            val w = JblAirohaEq(chip, earbuds, nvdmVersion, category, bands, masterDb, library, selectOnly, uiFields = uiFields)
             return if (w.plan()) w else null
         }
     }

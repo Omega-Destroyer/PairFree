@@ -40,6 +40,7 @@ class IdentifyTest {
                     Maker.PIXEL -> assertEquals(model, PixelModels.fromName(name)?.name, name)
                     Maker.EARFUN -> assertEquals(model, EarfunModels.fromName(name)?.name, name)
                     Maker.CAMBRIDGE -> assertEquals(model, CambridgeModels.fromName(name)?.name, name)
+                    Maker.FAIRBUDS -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.fairbuds.FairbudsModel.fromName(name)?.bluetoothName, name)
                     Maker.JABRA -> assertEquals(model, JabraModels.fromName(name)?.name, name)
                     Maker.SKULLCANDY -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyModels.fromName(name)?.name, name)
                     Maker.BASEUS -> assertEquals(model, BaseusModels.fromName(name)?.name, name)

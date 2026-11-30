@@ -207,6 +207,41 @@ BRANDS = [
         notes="Skullcandy support is read from the Skullcandy app 5.0.6 and its SDK. It has not been tried with PairFree on any product yet.",
     ),
     dict(
+        slug="baseus", page="baseus", name="Baseus", app="the Baseus app",
+        title="Open-source Baseus app alternative",
+        lead="PairFree is a free, open-source app for adjusting supported Baseus audio devices over Bluetooth on Android and Windows, without an account.",
+        does=[
+            "Battery, noise modes and cancellation strength.",
+            "Eight-band custom EQ, presets, spatial audio and bass boost.",
+            "Button assignments, sleep mode, volume limit and connection settings.",
+        ],
+        notes="Baseus coverage comes from the Android 2.18.0 app and public configuration. Bowie MH1 and Bowie MC2 NC have virtual test results. The supported-device table records which models still need service discovery or physical tests.",
+    ),
+    dict(
+        slug="dell", page="dell", name="Dell Audio", app="Dell Audio",
+        title="Open-source Dell Audio app alternative",
+        lead="PairFree is a free, open-source Android and Windows app that controls Dell headsets, earbuds and speakerphone without the Dell Audio app: no account, no internet access.",
+        does=[
+            "Battery, noise control and transparency levels, on the models that have them.",
+            "The equalizer: the headset's presets and your own curve with each band's frequency and Q, saved to the device.",
+            "Wear detection, sidetone, microphone noise cancelling, busy light and automatic power off, as the device reports them.",
+            "The EB525's press controls and case, and a find sound on the models that have one.",
+        ],
+        notes="Dell support is read from the Dell Audio app 1.2.0. It has not been tried with PairFree on any product yet.",
+    ),
+    dict(
+        slug="huawei", page="huawei", name="Huawei and Honor", app="HUAWEI Audio Connect (formerly AI Life)",
+        title="Open-source HUAWEI AI Life alternative for FreeBuds",
+        lead="PairFree is a free, open-source Android and Windows app that controls Huawei FreeBuds, FreeClip, FreeLace, Eyewear and Honor earbuds without HUAWEI AI Life: no account, no internet access.",
+        does=[
+            "Battery for each earbud and the case, and noise control with its levels where the model has it.",
+            "The equalizer: the earbuds' own sounds, your own curves where the model keeps them, and the saved ones.",
+            "Touch, pinch and swipe controls, wear detection, low latency, two devices at once and the paired devices.",
+            "The newer models' spatial audio, head gestures, find my earbuds, rest reminders and case prompt sounds.",
+        ],
+        notes="Huawei support is read from Huawei's own apps (HUAWEI Audio Connect 2.0.7.390, and AI Life 11.0.2.305 for the oldest models), checked against LibreBuds, HuaweiPods and OpenFreebuds. It has not been tried with PairFree on any product yet.",
+    ),
+    dict(
         slug="oneplus", page="oneplus", name="OnePlus and OPPO", app="HeyMelody",
         title="Open-source HeyMelody alternative for OnePlus and OPPO earbuds",
         lead="PairFree is a free, open-source Android and Windows app that controls OnePlus and OPPO earbuds without HeyMelody: no account, no internet access.",
@@ -224,7 +259,7 @@ QUESTIONS = [
         "Is there an open-source app for my earbuds?",
         "Yes, for the brands above. PairFree is one open-source app (GPL-3.0) that talks directly to the earbuds over Bluetooth, "
         "so one app can replace the Soundcore, Bose Music, JBL Headphones, Sony Sound Connect, Galaxy Wearable, Nothing X, PeatsAudio, "
-        "QCY, 1MORE, EarFun, Melomania, Sennheiser Smart Control, Jabra Sound+, Skullcandy and HeyMelody apps, on Android and on Windows.",
+        "QCY, 1MORE, EarFun, Melomania, Sennheiser Smart Control, Jabra Sound+, Skullcandy, HUAWEI AI Life and HeyMelody apps, on Android and on Windows.",
     ),
     (
         "Does it work without an account or internet?",
@@ -259,7 +294,7 @@ QUESTIONS = [
 
 NOT_AFFILIATED = (
     "PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, "
-    "Harman (JBL), Apple, Nothing, Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, OnePlus or OPPO; the names are used to say which earbuds it works with."
+    "Harman (JBL), Apple, Nothing, Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus or OPPO; the names are used to say which earbuds it works with."
 )
 
 
@@ -353,7 +388,7 @@ The same list is on [GitHub]({REPO}/blob/main/docs/devices/{b['page']}.md).
 - **No account and no internet.** The app has no internet permission, so it cannot go online.
 - **One app for several brands.** The same screens for every brand, instead of one app per pair of earbuds.
 - **Open source.** GPL-3.0; the protocol is documented in the repository with tests, so anyone can check what the app sends to the earbuds.
-- **Small and quick:** about 6 MB on Android and 16 MB on Windows, and reproducible: the published APK can be rebuilt from the source.
+- **Small and quick:** about 7 MB on Android and 22 MB on Windows, and reproducible: the published APK can be rebuilt from the source.
 - **On Windows as well as Android,** where most of these brands have no app at all.
 
 ## Get PairFree

@@ -43,6 +43,16 @@ class JblRaceTest {
     }
 
     @Test
+    fun theChipNameIsAskedAgainUntilItAnswers() {
+        val read = RacePacket.nvRead(JblRace.NV_CHIP_NAME, 1000).hex()
+        val silent = JblSession(JblModels.of(0x20F2)!!)
+        silent.start()
+        assertTrue(silent.batteryRequests().any { it.hex() == read })
+        val answered = session("JBL Tour Pro 3", "AB1585")
+        assertTrue(answered.batteryRequests().none { it.hex() == read })
+    }
+
+    @Test
     fun theAirohaModelsAreKnown() {
         val buds3 = model("JBL Live Buds 3")
         assertEquals(JblModel.Family.AIROHA, buds3.family)

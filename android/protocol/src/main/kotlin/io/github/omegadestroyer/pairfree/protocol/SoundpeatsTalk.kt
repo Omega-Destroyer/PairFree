@@ -33,7 +33,9 @@ public class SoundpeatsTalk(
     /** Every read the app knows, then the GAIA feature list, which [allowed] lets through to Qualcomm models alone. */
     override fun start(): List<ByteArray> = Requests.ON_CONNECT.map { Requests.get(it) } + listOf(gaiaFeatures)
 
-    override fun poll(): List<ByteArray> = Requests.BATTERY.map { Requests.get(it) }
+    /** The battery, and the codec in use once the earbuds have answered it: the phone can change it at any time. */
+    override fun poll(): List<ByteArray> =
+        (Requests.BATTERY + listOfNotNull(Command.PHONE_CODEC.takeIf(state::supports))).map { Requests.get(it) }
 
     /**
      * Qualcomm models also have GAIA v3 features, such as the fit test. The question is put when the read's turn comes:

@@ -84,12 +84,37 @@ class JabraSessionTest {
         assertEquals(40, s.state.batteryRight)
     }
 
+    /** The reply to the ambience read of [selector] among [reads]: its sequence number, and the value alone, as real earbuds send it. */
+    private fun ambience(reads: List<JabraPacket>, selector: Int, vararg value: Int): ByteArray {
+        val read = reads.first { it.main == 0x13 && it.sub == 0xBE && it.payload[1].toInt() == selector }
+        val payload = byteArrayOf(0xBE.toByte()) + ByteArray(value.size) { value[it].toByte() }
+        return JabraPacket(9, 4, read.sequence, JabraPacket.REPLY, 0x13, payload).bytes()
+    }
+
+    @Test
+    fun theNoiseRepliesOfRealEarbudsShowTheModeAndLevels() {
+        // data/jabra/reports/9447_01-6E_2.2.0.txt (Elite 7 Active): the supported data, then HearThrough, its level 0 and ANC's 1.
+        val s = JabraSession(JabraModels.ALL.single { it.name == "Jabra Elite 7 Active" })
+        s.start()
+        s.feed(reply(0x02, 0x11, 9447 and 0xFF, 9447 shr 8))
+        s.feed(reply(0x02, 0x03, 5, '2'.code, '.'.code, '2'.code, '.'.code, '0'.code))
+        val reads = s.takeOutbox()
+        s.feed(ambience(reads, 0, 0x87, 0x04, 0x04, 0x01, 0x01, 0x02))
+        s.feed(ambience(reads, 1, 0x02))
+        s.feed(ambience(reads, 2, 0x00))
+        s.feed(ambience(reads, 3, 0x01))
+        assertEquals(Command.ANC_MODE.labels.entries.first { it.value == "transparency" }.key, s.state.number(Command.ANC_MODE))
+        val noise = s.groups.first { it.key == "jb_noise" }.settings
+        assertEquals(Setting.Level("jb_ht_level", 5, 1, 5), noise.single { it.key == "jb_ht_level" })
+        assertEquals(Setting.Level("jb_anc_level", 4, 1, 5), noise.single { it.key == "jb_anc_level" })
+    }
+
     @Test
     fun noiseControlIsTheAmbienceCommandAndItsLevelsRunStrongestFirst() {
-        val (s, _) = opened()
-        s.feed(reply(0x13, 0xBE, 0x00, 0x07, 0x04, 0x04, 0x00, 0x00, 0x00))
-        s.feed(reply(0x13, 0xBE, 0x01, 0x04))
-        s.feed(reply(0x13, 0xBE, 0x03, 0x00))
+        val (s, reads) = opened()
+        s.feed(ambience(reads, 0, 0x07, 0x04, 0x04, 0x00, 0x00, 0x00))
+        s.feed(ambience(reads, 1, 0x04))
+        s.feed(ambience(reads, 3, 0x00))
         assertEquals(Command.ANC_MODE.labels.entries.first { it.value == "anc" }.key, s.state.number(Command.ANC_MODE))
         val noise = s.groups.first { it.key == "jb_noise" }.settings
         // ANC level 0 is the strongest on the wire; the screen shows it as the highest step.
@@ -174,8 +199,8 @@ class JabraSessionTest {
         assertTrue(reads.any { it.main == 0x13 && it.sub == 0xBF })
         // Loop of HearThrough and ANC: the SDK's ordinals (off 0, HearThrough 1, ANC 2) after the count, not the selected-mode bits.
         s.feed(reply(0x13, 0xBF, 2, 1, 2))
-        s.feed(reply(0x13, 0xBE, 0x00, 0x07, 0x04, 0x04, 0x01, 0x00, 0x00))
-        s.feed(reply(0x13, 0xBE, 0x04, 0x20))
+        s.feed(ambience(reads, 0, 0x07, 0x04, 0x04, 0x01, 0x00, 0x00))
+        s.feed(ambience(reads, 4, 0x20))
         val noise = s.groups.first { it.key == "jb_noise" }.settings
         assertEquals("HT_ANC", (noise.single { it.key == "jb_loop" } as Setting.Choice).value)
         val loop = s.change(SettingChange.Choice("jb_loop", "HT_ANC_Off"))!!.single()

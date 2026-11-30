@@ -281,6 +281,17 @@ positive, once, only after a change of its own. The channel drops and PairFree's
 **Sony is finished as far as the sources go:** every function id in `data/unused_ids.json` is used or carries a "blocked: reason; checked: what" line (speaker-only features, head
 tracking and its calibration, assistant setup, device lists, LE Audio mode switching, server-held sound curves, read-only status).
 
+### 7.3 Codec in use (2026-11-28)
+
+Headphones that list `CODEC_INDICATOR` (set 1 function 19, set 2 function 18) report the codec they are decoding, which PairFree shows read only
+on the Device tab. Read from Sony | Sound Connect 13.3.0's message classes:
+
+- Set 1: `COMMON_GET_AUDIO_CODEC` `18 00`; the reply `19 00 codec` and the notification `1B 00 codec`.
+- Set 2: the common status of type 2 (`AUDIO_CODEC`): `12 02`; the reply `13 02 codec` and the notification `15 02 codec`.
+- `codec`: 0 not settled, `01` SBC, `02` AAC, `10` LDAC, `20` aptX, `21` aptX HD, `30` LC3 (set 2 only), `FF` other.
+
+Not tried on real headphones.
+
 ## 8. Never sent
 
 Firmware update (`UPDT_*`), the test command and the logs are marked `never_send` in

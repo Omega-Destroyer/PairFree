@@ -1,5 +1,6 @@
 package io.github.omegadestroyer.pairfree.protocol.cambridge
 
+import io.github.omegadestroyer.pairfree.protocol.CodecInUse
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Setting
@@ -127,6 +128,13 @@ public class CambridgeSession(public val model: CambridgeModel) {
             }
         }
         if (device.isNotEmpty()) add(SettingGroup("ca_connection", SettingTab.DEVICE, device))
+        // Melomania's "Currently Used": 0 SBC, 1 AAC, 2 and 3 (TWS+) aptX.
+        when (activeCodec) {
+            0 -> "SBC"
+            1 -> "AAC"
+            2, CambridgeValue.CODEC_LOCKED -> "aptX"
+            else -> null
+        }?.let { add(CodecInUse.group(it)) }
     }
 
     /** Only a row currently offered by this model and its last reply may be changed. Confirm by reading back. */

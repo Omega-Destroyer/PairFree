@@ -67,7 +67,13 @@ object QcySpec : BrandSpec(Brand.QCY) {
         val jieli = QcyModels.of(found.advert.vendorId)?.protocol.let { it == QcyProtocol.JIELI || it == QcyProtocol.JIELI_CUSTOM }
         val service = if (jieli) JieliWire.SERVICE else QcyWire.SERVICE
         env.note("LE (GATT) service $service")
-        return env.hold(transport.envelopeGatt(found.target, service, env.linkLog)).apply { connect() }
+        return try {
+            env.hold(transport.envelopeGatt(found.target, service, env.linkLog)).apply { connect() }
+        } catch (e: Throwable) {
+            // The LE side's address can change, and QCY's app takes it from the latest advert: the next try scans again.
+            driver.found = null
+            throw e
+        }
     }
 
     override fun noiseOffline(device: Paired): List<NoiseChoice>? =
@@ -85,6 +91,11 @@ object QcySpec : BrandSpec(Brand.QCY) {
                 three(cancelling, transparency)
             }
         }
+
+    /** The listening test of the models whose panel has one; the same table for every entry the name matches (the N70 has two vendor ids), else none. */
+    override fun ownHearingTest(device: Paired): OwnHearingTest? =
+        if (device.soldAs == Brand.SOUNDPEATS) null
+        else QcyModels.fromName(device.name).map { it.eq?.personal }.distinct().singleOrNull()?.let { OwnHearingTest.Qcy(it) }
 
     override fun eqOffline(device: Paired): Pair<EqLayout, EqTarget>? =
         if (device.soldAs == Brand.SOUNDPEATS) Models.find(device.model, device.name)?.eq?.let { BandEqTarget(CapsuleBandEq(it)) }?.let { it.layout to it } else null
@@ -121,7 +132,7 @@ class QcyDriver(host: DriverHost, private val device: Paired) : TalkDriver<ByteA
         val eq = session.eq ?: return null
         val band = QcyBandEq(session, eq)
         val target = BandEqTarget(band)
-        return EqSource(session to eq.freqs, target.layout, target) { current -> this.session?.eq?.let { band.report(it) }?.let { target.reportedAs(it, current) } }
+        return EqSource(session to eq.freqs.size, target.layout, target) { current -> this.session?.eq?.let { band.report(it) }?.let { target.reportedAs(it, current) } }
     }
 
     override fun report(info: ReportInfo): String? {

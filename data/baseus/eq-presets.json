@@ -1,0 +1,3103 @@
+{
+  "source": "Baseus Android 2.18.0 public US EQ catalogue and APK legacy fallback. Base firmware settings and flags must select the applicable profile.",
+  "channel": "00",
+  "version": "",
+  "filter_row": "8-byte little-endian record, hex encoded. u16 centre Hz, u16 biased gain, u16 scaled Q, u8 filter type, u8 zero.",
+  "invalid_banks": [
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 1,
+      "bank": 0,
+      "reason": "nonnumeric filter",
+      "problem_row": [
+        "3100",
+        "2.7",
+        "1..2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 1,
+      "bank": 0,
+      "reason": "nonnumeric filter",
+      "problem_row": [
+        "3100",
+        "2.7",
+        "1..2",
+        "1"
+      ]
+    }
+  ],
+  "short_rows": [
+    {
+      "model": "Baseus Bass BC1 Lite",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "3800",
+        "0.9",
+        "-13",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BC1 Lite",
+      "preset_id": 1,
+      "bank": 0,
+      "row": [
+        "3800",
+        "0.9",
+        "-13",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BC1 Lite",
+      "preset_id": 7,
+      "bank": 0,
+      "row": [
+        "3800",
+        "0.9",
+        "-13",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BC1 Lite",
+      "preset_id": 10,
+      "bank": 0,
+      "row": [
+        "3800",
+        "0.9",
+        "-13",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BH1 Air",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "220",
+        "0.7",
+        "-19",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BH1 Air",
+      "preset_id": 1,
+      "bank": 0,
+      "row": [
+        "220",
+        "0.7",
+        "-20",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BH1 Air",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "220",
+        "0.7",
+        "-19",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BH1 Air",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "220",
+        "0.7",
+        "-13",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BH1 Air",
+      "preset_id": 7,
+      "bank": 0,
+      "row": [
+        "250",
+        "0.7",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BH1 Air",
+      "preset_id": 9,
+      "bank": 0,
+      "row": [
+        "220",
+        "0.7",
+        "-19",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 1,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "1150",
+        "-2",
+        "1.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "96",
+        "-6",
+        "1.2",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 7,
+      "bank": 0,
+      "row": [
+        "92",
+        "-6",
+        "1.2",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 7,
+      "bank": 0,
+      "row": [
+        "720",
+        "-5",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "980",
+        "-3",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "62",
+        "-2",
+        "0.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 9,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 10,
+      "bank": 0,
+      "row": [
+        "20",
+        "-6",
+        "0.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 10,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 10,
+      "bank": 0,
+      "row": [
+        "60",
+        "-5",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 14,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 14,
+      "bank": 0,
+      "row": [
+        "96",
+        "-6",
+        "1.2",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 15,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 15,
+      "bank": 0,
+      "row": [
+        "1260",
+        "-3",
+        "1.2",
+        "2"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 8,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 8,
+      "bank": 0,
+      "row": [
+        "720",
+        "-3",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 8,
+      "bank": 0,
+      "row": [
+        "2200",
+        "-3",
+        "0.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 8,
+      "bank": 0,
+      "row": [
+        "20",
+        "-6",
+        "0.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 16,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 17,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 17,
+      "bank": 0,
+      "row": [
+        "1360",
+        "-3",
+        "2",
+        "2"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 17,
+      "bank": 0,
+      "row": [
+        "92",
+        "-4",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 18,
+      "bank": 0,
+      "row": [
+        "130",
+        "-5",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 18,
+      "bank": 0,
+      "row": [
+        "1200",
+        "-3",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 19,
+      "bank": 0,
+      "row": [
+        "92",
+        "-5",
+        "1.5",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 20,
+      "bank": 0,
+      "row": [
+        "130",
+        "-8",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 20,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 20,
+      "bank": 0,
+      "row": [
+        "7200",
+        "-5",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 21,
+      "bank": 0,
+      "row": [
+        "92",
+        "-6",
+        "1.2",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 21,
+      "bank": 0,
+      "row": [
+        "1800",
+        "-3",
+        "1.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 22,
+      "bank": 0,
+      "row": [
+        "160",
+        "-2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 22,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 23,
+      "bank": 0,
+      "row": [
+        "720",
+        "-3",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 23,
+      "bank": 0,
+      "row": [
+        "2200",
+        "-3",
+        "1.8",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 24,
+      "bank": 0,
+      "row": [
+        "120",
+        "-5",
+        "0.8",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 24,
+      "bank": 0,
+      "row": [
+        "5800",
+        "-3",
+        "1.8",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 25,
+      "bank": 0,
+      "row": [
+        "2350",
+        "-3",
+        "2.5",
+        "2"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 26,
+      "bank": 0,
+      "row": [
+        "92",
+        "-4",
+        "1.2",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 26,
+      "bank": 0,
+      "row": [
+        "1800",
+        "-3",
+        "1.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 27,
+      "bank": 0,
+      "row": [
+        "62",
+        "-3",
+        "0.8",
+        "4"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 27,
+      "bank": 0,
+      "row": [
+        "3800",
+        "-3",
+        "1.5",
+        "2"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 27,
+      "bank": 0,
+      "row": [
+        "125",
+        "-2",
+        "1.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 28,
+      "bank": 0,
+      "row": [
+        "92",
+        "-3",
+        "1.2",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 28,
+      "bank": 0,
+      "row": [
+        "820",
+        "-3",
+        "1.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 28,
+      "bank": 0,
+      "row": [
+        "1400",
+        "-1",
+        "1.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 29,
+      "bank": 0,
+      "row": [
+        "92",
+        "-5",
+        "1.2",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass BP1 NC",
+      "preset_id": 29,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BS1",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-16",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BS1",
+      "preset_id": 1,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-16",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BS1",
+      "preset_id": 2,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-16",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BS1",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-16",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BS1",
+      "preset_id": 4,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-16",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BS1",
+      "preset_id": 5,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-16",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass BS1",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-16",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 1,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "1150",
+        "-2",
+        "1.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "96",
+        "-6",
+        "1.2",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 7,
+      "bank": 0,
+      "row": [
+        "92",
+        "-6",
+        "1.2",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 7,
+      "bank": 0,
+      "row": [
+        "720",
+        "-5",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "980",
+        "-3",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "62",
+        "-2",
+        "0.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 9,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 10,
+      "bank": 0,
+      "row": [
+        "20",
+        "-6",
+        "0.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 10,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 10,
+      "bank": 0,
+      "row": [
+        "60",
+        "-5",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 14,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 14,
+      "bank": 0,
+      "row": [
+        "96",
+        "-6",
+        "1.2",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 15,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 15,
+      "bank": 0,
+      "row": [
+        "1260",
+        "-3",
+        "1.2",
+        "2"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 8,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 8,
+      "bank": 0,
+      "row": [
+        "720",
+        "-3",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 8,
+      "bank": 0,
+      "row": [
+        "2200",
+        "-3",
+        "0.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 8,
+      "bank": 0,
+      "row": [
+        "20",
+        "-6",
+        "0.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 16,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 17,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 17,
+      "bank": 0,
+      "row": [
+        "1360",
+        "-3",
+        "2",
+        "2"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 17,
+      "bank": 0,
+      "row": [
+        "92",
+        "-4",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 18,
+      "bank": 0,
+      "row": [
+        "130",
+        "-5",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 18,
+      "bank": 0,
+      "row": [
+        "1200",
+        "-3",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 19,
+      "bank": 0,
+      "row": [
+        "92",
+        "-5",
+        "1.5",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 20,
+      "bank": 0,
+      "row": [
+        "130",
+        "-8",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 20,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 20,
+      "bank": 0,
+      "row": [
+        "7200",
+        "-5",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 21,
+      "bank": 0,
+      "row": [
+        "92",
+        "-6",
+        "1.2",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 21,
+      "bank": 0,
+      "row": [
+        "1800",
+        "-3",
+        "1.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 22,
+      "bank": 0,
+      "row": [
+        "160",
+        "-2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 22,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 23,
+      "bank": 0,
+      "row": [
+        "720",
+        "-3",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 23,
+      "bank": 0,
+      "row": [
+        "2200",
+        "-3",
+        "1.8",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 24,
+      "bank": 0,
+      "row": [
+        "120",
+        "-5",
+        "0.8",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 24,
+      "bank": 0,
+      "row": [
+        "5800",
+        "-3",
+        "1.8",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 25,
+      "bank": 0,
+      "row": [
+        "2350",
+        "-3",
+        "2.5",
+        "2"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 26,
+      "bank": 0,
+      "row": [
+        "92",
+        "-4",
+        "1.2",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 26,
+      "bank": 0,
+      "row": [
+        "1800",
+        "-3",
+        "1.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 27,
+      "bank": 0,
+      "row": [
+        "62",
+        "-3",
+        "0.8",
+        "4"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 27,
+      "bank": 0,
+      "row": [
+        "3800",
+        "-3",
+        "1.5",
+        "2"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 27,
+      "bank": 0,
+      "row": [
+        "125",
+        "-2",
+        "1.2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 28,
+      "bank": 0,
+      "row": [
+        "92",
+        "-3",
+        "1.2",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 28,
+      "bank": 0,
+      "row": [
+        "820",
+        "-3",
+        "1.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 28,
+      "bank": 0,
+      "row": [
+        "1400",
+        "-1",
+        "1.6",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 29,
+      "bank": 0,
+      "row": [
+        "92",
+        "-5",
+        "1.2",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Bass EP10 NC",
+      "preset_id": 29,
+      "bank": 0,
+      "row": [
+        "4200",
+        "-2",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "30",
+        "-2",
+        "0.5",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "245",
+        "-4.2",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "1700",
+        "-3",
+        "1.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "8500",
+        "-2",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "505",
+        "-4",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 1,
+      "bank": 0,
+      "row": [
+        "8000",
+        "-2",
+        "1.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 1,
+      "bank": 0,
+      "row": [
+        "1700",
+        "-4.6",
+        "1.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "30",
+        "-2",
+        "0.5",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "80",
+        "-4.5",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "245",
+        "-4.9",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "1700",
+        "-1",
+        "1.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "505",
+        "-4.8",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "1700",
+        "-4.6",
+        "1.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "8000",
+        "-3",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "505",
+        "-2.8",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "125000",
+        "3",
+        "1.8",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 7,
+      "bank": 0,
+      "row": [
+        "1700",
+        "-4.6",
+        "1.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 7,
+      "bank": 0,
+      "row": [
+        "8000",
+        "-3",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 7,
+      "bank": 0,
+      "row": [
+        "505",
+        "-2.8",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 9,
+      "bank": 0,
+      "row": [
+        "1700",
+        "-4.6",
+        "1.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 9,
+      "bank": 0,
+      "row": [
+        "245",
+        "-2",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 9,
+      "bank": 0,
+      "row": [
+        "505",
+        "-3.5",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 10,
+      "bank": 0,
+      "row": [
+        "100",
+        "-3",
+        "0.7",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 10,
+      "bank": 0,
+      "row": [
+        "1700",
+        "-4.6",
+        "1.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 10,
+      "bank": 0,
+      "row": [
+        "8000",
+        "-3",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus BH1 NC Lite",
+      "preset_id": 10,
+      "bank": 0,
+      "row": [
+        "505",
+        "-2.8",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "30",
+        "-2",
+        "0.5",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "245",
+        "-4.2",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "1700",
+        "-3",
+        "1.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "8500",
+        "-2",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "505",
+        "-4",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 1,
+      "bank": 0,
+      "row": [
+        "8000",
+        "-2",
+        "1.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 1,
+      "bank": 0,
+      "row": [
+        "1700",
+        "-4.6",
+        "1.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "30",
+        "-2",
+        "0.5",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "80",
+        "-4.5",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "245",
+        "-4.9",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "1700",
+        "-1",
+        "1.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "505",
+        "-4.8",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "1700",
+        "-4.6",
+        "1.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "8000",
+        "-3",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "505",
+        "-2.8",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "125000",
+        "3",
+        "1.8",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 7,
+      "bank": 0,
+      "row": [
+        "1700",
+        "-4.6",
+        "1.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 7,
+      "bank": 0,
+      "row": [
+        "8000",
+        "-3",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 7,
+      "bank": 0,
+      "row": [
+        "505",
+        "-2.8",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 9,
+      "bank": 0,
+      "row": [
+        "1700",
+        "-4.6",
+        "1.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 9,
+      "bank": 0,
+      "row": [
+        "245",
+        "-2",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 9,
+      "bank": 0,
+      "row": [
+        "505",
+        "-3.5",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 10,
+      "bank": 0,
+      "row": [
+        "100",
+        "-3",
+        "0.7",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 10,
+      "bank": 0,
+      "row": [
+        "1700",
+        "-4.6",
+        "1.7",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 10,
+      "bank": 0,
+      "row": [
+        "8000",
+        "-3",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus EH10 NC Lite",
+      "preset_id": 10,
+      "bank": 0,
+      "row": [
+        "505",
+        "-2.8",
+        "0.9",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Storm 3",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Storm 3",
+      "preset_id": 1,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Storm 3",
+      "preset_id": 2,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Storm 3",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Storm 3",
+      "preset_id": 4,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "0"
+      ]
+    },
+    {
+      "model": "Baseus Storm 3",
+      "preset_id": 5,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Storm 3",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Storm 3",
+      "preset_id": 7,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Baseus Storm 3",
+      "preset_id": 8,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2",
+      "preset_id": 1,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2",
+      "preset_id": 2,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2",
+      "preset_id": 4,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "0"
+      ]
+    },
+    {
+      "model": "Bowie M2",
+      "preset_id": 5,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2",
+      "preset_id": 7,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2",
+      "preset_id": 8,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2+",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2+",
+      "preset_id": 1,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2+",
+      "preset_id": 2,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2+",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2+",
+      "preset_id": 4,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "0"
+      ]
+    },
+    {
+      "model": "Bowie M2+",
+      "preset_id": 5,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2+",
+      "preset_id": 6,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2+",
+      "preset_id": 7,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Bowie M2+",
+      "preset_id": 8,
+      "bank": 0,
+      "row": [
+        "5000",
+        "2",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Eli 10i Fit",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "200",
+        "0.6",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Eli 10i Fit",
+      "preset_id": 0,
+      "bank": 0,
+      "row": [
+        "3000",
+        "0.7",
+        "-13",
+        "1"
+      ]
+    },
+    {
+      "model": "Eli 10i Fit",
+      "preset_id": 1,
+      "bank": 0,
+      "row": [
+        "200",
+        "0.6",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Eli 10i Fit",
+      "preset_id": 1,
+      "bank": 0,
+      "row": [
+        "3000",
+        "0.7",
+        "-13",
+        "1"
+      ]
+    },
+    {
+      "model": "Eli 10i Fit",
+      "preset_id": 2,
+      "bank": 0,
+      "row": [
+        "200",
+        "0.6",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Eli 10i Fit",
+      "preset_id": 2,
+      "bank": 0,
+      "row": [
+        "3000",
+        "0.7",
+        "-13",
+        "1"
+      ]
+    },
+    {
+      "model": "Eli 10i Fit",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "200",
+        "0.6",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Eli 10i Fit",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "1000",
+        "0.7",
+        "-15",
+        "1"
+      ]
+    },
+    {
+      "model": "Eli 10i Fit",
+      "preset_id": 3,
+      "bank": 0,
+      "row": [
+        "3000",
+        "0.7",
+        "-13",
+        "1"
+      ]
+    }
+  ],
+  "models": {
+    "AeQur 30 Air": 0,
+    "AeQur DS10": 1,
+    "AeQur G10": 2,
+    "AeQur GH02": 3,
+    "AeQur N10": 4,
+    "AeQur VO20": 5,
+    "AirGo 1 Ring": 6,
+    "AirGo AG20": 7,
+    "AirGo AS01": 8,
+    "AirNora 2": 9,
+    "AirNora 3": 10,
+    "Baseus AS01": null,
+    "Baseus AS01 Air": null,
+    "Baseus Bass 1+": 11,
+    "Baseus Bass BC1": 12,
+    "Baseus Bass BC1 Lite": 13,
+    "Baseus Bass BC1 星光版": null,
+    "Baseus Bass BC2": null,
+    "Baseus Bass BC2s": null,
+    "Baseus Bass BD1": 14,
+    "Baseus Bass BF1": null,
+    "Baseus Bass BF1 Lite": null,
+    "Baseus Bass BH1": 15,
+    "Baseus Bass BH1 Air": 16,
+    "Baseus Bass BH1 Lite": 17,
+    "Baseus Bass BH1 NC": 18,
+    "Baseus Bass BP1 NC": 19,
+    "Baseus Bass BP1 Pro": 20,
+    "Baseus Bass BP1 Ultra": null,
+    "Baseus Bass BS1": 21,
+    "Baseus Bass BS1 Lite": null,
+    "Baseus Bass BS1 NC": 22,
+    "Baseus Bass BS2 Lite": 23,
+    "Baseus Bass BS2 NC": null,
+    "Baseus Bass E19s": 23,
+    "Baseus Bass EH10 NC": 18,
+    "Baseus Bass EP10 NC": 19,
+    "Baseus Bass EP10 Pro": 20,
+    "Baseus Bass EP10 Ultra": null,
+    "Baseus Bass GH03": null,
+    "Baseus Bass TWS 1": 23,
+    "Baseus Bass W04": null,
+    "Baseus Bass WM01s": null,
+    "Baseus Bass WM02s": null,
+    "Baseus BH1 NC Lite": 24,
+    "Baseus Bowie E3 2025": 25,
+    "Baseus Bowie M3s": null,
+    "Baseus Bowie M4s": null,
+    "Baseus Bowie MA10s": 26,
+    "Baseus Bowie MC1": 27,
+    "Baseus Bowie MC1 Pro": 28,
+    "Baseus Bowie MC2": null,
+    "Baseus Bowie MC2 Air": 29,
+    "Baseus Bowie MC2 NC": null,
+    "Baseus Bowie MC2 S": null,
+    "Baseus Bowie MC2 S 先锋版": null,
+    "Baseus Bowie MF1": 30,
+    "Baseus Bowie MH1": 31,
+    "Baseus Bowie MP1": 32,
+    "Baseus Bowie MS1": null,
+    "Baseus Bowie Test": null,
+    "Baseus E9": 33,
+    "Baseus EH10 NC Lite": 24,
+    "Baseus Eli 15i Fit": 30,
+    "Baseus Eli Sport 1": null,
+    "Baseus Eli Sport2": 34,
+    "Baseus EX": 35,
+    "Baseus Inspire XC1": null,
+    "Baseus Inspire XH1": null,
+    "Baseus Inspire XP1": null,
+    "Baseus NoraClip Air": null,
+    "Baseus P1": 36,
+    "Baseus P1 Lite": 36,
+    "Baseus P1x": 37,
+    "Baseus Storm 1": 38,
+    "Baseus Storm 3": 39,
+    "Bass E12x": null,
+    "Bowie  H1S": 3,
+    "Bowie 10 Max": 3,
+    "Bowie 30": 40,
+    "Bowie 30 Max": 41,
+    "Bowie 35": 40,
+    "Bowie 35 Max": null,
+    "Bowie D05": 42,
+    "Bowie E10": 43,
+    "Bowie E12": 10,
+    "Bowie E13": 44,
+    "Bowie E5": 45,
+    "Bowie E5x": 45,
+    "Bowie EZ10": 46,
+    "Bowie H1": 47,
+    "Bowie H1 Pro": 48,
+    "Bowie H1i": 49,
+    "Bowie H1s": 3,
+    "Bowie H1s Pro": null,
+    "Bowie M1": 43,
+    "Bowie M2": 39,
+    "Bowie M2+": 39,
+    "Bowie M2s": 50,
+    "Bowie M2s Pro": 50,
+    "Bowie M3": 51,
+    "Bowie MA10": 8,
+    "Bowie MA10 Pro": 51,
+    "Bowie MA20": 51,
+    "Bowie MA20 Pro": 8,
+    "Bowie MZ10": 52,
+    "Bowie U2": 45,
+    "Bowie U2 Pro": 45,
+    "Bowie W04": 53,
+    "Bowie W04 Plus": 50,
+    "Bowie W04 Pro": 53,
+    "Bowie WM01": 46,
+    "Bowie WM01Plus": 46,
+    "Bowie WM03": 54,
+    "Bowie WM05": 55,
+    "Bowie WX5": 8,
+    "Bowie WX5 Pro": null,
+    "Eli 10i Fit": 56,
+    "Eli 1i Fit": null,
+    "Eli Fit": 57,
+    "Eli Sport 1": 57,
+    "M2s Ultra": 58,
+    "Storm 5": null
+  },
+  "apk_fallback": [
+    {"id": 0, "name": "Baseus经典", "banks": [["a000b40007000400", "04015a0014000100", "d0078c000c000100", "7017140019000100", "5c1296001e000100", "b80b640014000100", "401f5a0028000100", "f82aa0000f000500"]]},
+    {"id": 1, "name": "超重低音", "banks": [["b400a00007000400", "f00050000a000100", "080796000a000100", "94118c0028000100", "701728001e000100", "581b8c0028000100", "401f500028000100"]]},
+    {"id": 2, "name": "影院音效", "banks": [["b400960007000400", "f00078000a000100", "080796000a000100", "94118c0028000100", "701728001e000100", "581b960028000100", "401f640028000100"]]},
+    {"id": 3, "name": "HiFi现场", "banks": [["3c00780007000400", "c8003c0008000100", "080796000a000100", "94118c0028000100", "701728001e000100", "581b8c0028000100", "401f500028000100"]]},
+    {"id": 4, "name": "清澈人声", "banks": [["3c00960007000400", "dc00460007000100", "9808a00008000100", "94118c0028000100", "701728001e000100", "581b8c0028000100", "401f500028000100"]]},
+    {"id": 5, "name": "DJ音效", "banks": [["3c00960007000400", "dc00780007000100", "0807a00007000100", "94118c0028000100", "701728001e000100", "581b8c0028000100", "401f500028000100"]]},
+    {"id": 6, "name": "流行", "banks": [["3c008c0007000400", "dc005a0007000100", "dc05a00007000100", "9411820028000100", "70171e001e000100", "581b8c0028000100", "401f500028000100"]]},
+    {"id": 7, "name": "爵士", "banks": [["3c00a00007000400", "dc00640007000100", "4006960006000100", "9411820028000100", "70171e001e000100", "581b8c0028000100", "401f500028000100"]]},
+    {"id": 8, "name": "古典", "banks": [["3c00640007000400", "dc003c0007000100", "4006820006000100", "94118c0028000100", "70171e001e000100", "581b8c0028000100", "401f500028000100"]]},
+    {"id": 9, "name": "高音增强", "banks": [["3c005a0007000400", "dc00460007000100", "080796000a000100", "9411a00028000100", "701746001e000100", "581ba00028000100", "401f640028000100"]]},
+    {"id": 10, "name": "原声", "banks": [["3c00780007000400", "dc00780007000100", "080778000a000100", "9411780028000100", "701778001e000100", "581b780028000100", "401f780028000100"]]},
+    {"id": 11, "name": "摇滚经典", "banks": [["c800a00007000400", "dc00780007000100", "0807a0000a000100", "9411960028000100", "701732001e000100", "581b8c0028000100", "401f500028000100"]]}
+  ],
+  "profiles": [
+    [
+      {"id": 0, "name": "Normal mode", "banks": [["a000550005000100", "2c01660007000100", "e803a30006000100", "d007940014000100", "c012460032000100", "581baa0007000200", "b400a00007000000"]]},
+      {"id": 1, "name": "Vocal mode", "banks": [["a000550005000100", "2c01660007000100", "e803a30006000100", "d007940014000100", "c012460032000100", "581baa0007000200", "b400640007000000"]]}
+    ],
+    [
+      {"id": 0, "name": "Electronic sports mode", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000500"]]},
+      {"id": 1, "name": "Normal mode", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000500", "b400a00007000400"]]},
+      {"id": 2, "name": "Surrounded Sound", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000500", "b400960007000400", "c8008c0003000100"]]},
+      {"id": 3, "name": "Deep Bass", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000500", "b400640007000400"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["1e008c0005000100", "c800460003000100", "e803a00005000100", "1027b40005000500", "f00a960005000100", "f401640005000100"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["1e008c0005000100", "c800460003000100", "e803a00005000100", "1027aa0005000500", "f00a960005000100", "f401640005000100", "b400a00007000400"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["1e008c0005000100", "c800460003000100", "e803a00005000100", "1027aa0005000500", "f00a960005000100", "f401640005000100", "b400960007000400", "c800a00003000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["1e008c0005000100", "c800460003000100", "e803a00005000100", "1027aa0005000500", "f00a960005000100", "f401640005000100", "b400500007000400"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["1e008c0005000100", "c800460003000100", "e803a00005000100", "1027aa0005000500", "f00a960005000100", "f401640005000100", "b4005a0005000400", "f00a96000a000100"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["1e008c0005000100", "c800460003000100", "e803a00005000100", "1027aa0005000500", "f00a960005000100", "f401640005000100", "b400460007000400", "c800aa0005000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["1e008c0005000100", "c800460003000100", "e803a00005000100", "1027aa0005000500", "f00a960005000100", "f401640005000100", "500064000a000400", "9001a00003000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["1e008c0005000100", "c800460003000100", "e803a00005000100", "1027aa0005000500", "f00a960005000100", "f401640005000100", "b400a00007000400", "c800960003000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["1e008c0005000100", "c800460003000100", "e803a00005000100", "1027aa0005000500", "f00a960005000100", "f401640005000100", "b400960007000400", "b80b500014000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["1e008c0005000100", "c800460003000100", "e803a00005000100", "1027aa0005000500", "f00a960005000100", "f401640005000100", "8813a00014000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["1e00780005000100", "c800780003000100", "e803780005000100", "1027780005000500", "f00a780005000100", "f401780005000100"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["1e008c0005000100", "c800460003000100", "e803a00005000100", "1027aa0005000500", "f00a960005000100", "f401640005000100", "b400aa0007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["6400aa000b000400", "96008c0007000400", "b80baa000a000100", "e80369000a000100", "8813280032000100", "7017500014000100", "a00f960028000100", "6e0050000a000100", "e02e960007000500"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["6400aa000b000400", "96008c0007000400", "b80baa000a000100", "e80369000a000100", "8813280032000100", "7017500014000100", "a00f960028000100", "6e0050000a000100", "e02e960007000500", "b400a00007000400"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["6400aa000b000400", "96008c0007000400", "b80baa000a000100", "e80369000a000100", "8813280032000100", "7017500014000100", "a00f960028000100", "6e0050000a000100", "e02e960007000500", "b400960007000400", "c8008c0003000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["6400aa000b000400", "96008c0007000400", "b80baa000a000100", "e80369000a000100", "8813280032000100", "7017500014000100", "a00f960028000100", "6e0050000a000100", "e02e960007000500", "b400640007000400"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["6400aa000b000400", "96008c0007000400", "b80baa000a000100", "e80369000a000100", "8813280032000100", "7017500014000100", "a00f960028000100", "6e0050000a000100", "e02e960007000500", "b4006e0007000400", "c4098c000a000100"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["6400aa000b000400", "96008c0007000400", "b80baa000a000100", "e80369000a000100", "8813280032000100", "7017500014000100", "a00f960028000100", "6e0050000a000100", "e02e960007000500", "b4006e0007000400", "c4098c000a000100", "c8008c0003000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["6400aa000b000400", "96008c0007000400", "b80baa000a000100", "e80369000a000100", "8813280032000100", "7017500014000100", "a00f960028000100", "6e0050000a000100", "e02e960007000500", "b4006e0007000400", "c8008c0003000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["6400aa000b000400", "96008c0007000400", "b80baa000a000100", "e80369000a000100", "8813280032000100", "7017500014000100", "a00f960028000100", "6e0050000a000100", "e02e960007000500", "b400820007000400", "c8008c0003000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["6400aa000b000400", "96008c0007000400", "b80baa000a000100", "e80369000a000100", "8813280032000100", "7017500014000100", "a00f960028000100", "6e0050000a000100", "e02e960007000500", "b400820007000000", "b80b640014000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["6400aa000b000400", "96008c0007000400", "b80baa000a000100", "e80369000a000100", "8813280032000100", "7017500014000100", "a00f960028000100", "6e0050000a000100", "e02e960007000500", "7017a00014000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["640078000b000400", "9600780007000400", "b80b78000a000100", "e80378000a000100", "8813780032000100", "7017780014000100", "a00f780028000100", "6e0078000a000100", "e02e780007000500"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["6400aa000b000400", "96008c0007000400", "b80baa000a000100", "e80369000a000100", "8813280032000100", "7017500014000100", "a00f960028000100", "6e0050000a000100", "e02e960007000500", "b400aa0007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["6400960007000100", "1027960007000200", "200328000f000100", "b80b96000f000100"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["6400960007000100", "1027960007000200", "200346000f000100", "b80b96000f000100", "b400a00007000000"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["6400960007000100", "1027960007000200", "200328000f000100", "b80b96000f000100", "b400960007000000", "c8008c0003000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["6400960007000100", "1027960007000200", "200328000f000100", "b80b96000f000100", "b400640007000000"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["6400960007000100", "1027960007000200", "200328000f000100", "b80b96000f000100", "b4006e0007000000", "c4098c000a000100"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["6400960007000100", "1027960007000200", "200328000f000100", "b80b96000f000100", "b4006e0007000000", "c4098c000a000100", "c8008c0003000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["6400960007000100", "1027960007000200", "20035a000f000100", "b80b96000f000100", "b4006e0007000000", "c8008c0003000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["6400960007000100", "1027960007000200", "200328000f000100", "b80b96000f000100", "b400820007000000", "c8008c0003000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["6400960007000100", "1027960007000200", "200328000f000100", "b80b96000f000100", "b400820007000000", "b80b640014000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["6400960007000100", "1027960007000200", "200328000f000100", "b80b96000f000100", "8813a00014000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["6400780007000100", "1027780007000200", "200378000f000100", "b80b78000f000100"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["6400960007000100", "1027960007000200", "200328000f000100", "b80b96000f000100", "b400aa0007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Normal mode", "banks": [["a000550005000100", "2c01660007000100", "e803a30006000100", "d007940014000100", "c012460032000100", "581baa0007000200", "b400a00007000000"]]},
+      {"id": 1, "name": "Outdoor mode", "banks": [["a000550005000100", "2c01660007000100", "e803a30006000100", "d007940014000100", "c012460032000100", "581baa0007000200", "b400960007000000", "c8008c0003000100"]]},
+      {"id": 2, "name": "Vocal mode", "banks": [["a000550005000100", "2c01660007000100", "e803a30006000100", "d007940014000100", "c012460032000100", "581baa0007000200", "b400640007000000"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["f401960007000400", "70173c000a000100", "f401780007000100", "b400780007000100", "c800780007000100", "c409780007000100", "8813780007000100", "b80b780007000100"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["f401960007000400", "70173c000a000100", "b400960007000400", "b400780007000100", "c800780007000100", "c409780007000100", "8813780007000100", "b80b780007000100"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["f401960007000400", "70173c000a000100", "b4006e0007000400", "c8006e0003000100", "f401780007000100", "c409780007000100", "8813780007000100", "b80b780007000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["f401960007000400", "70173c000a000100", "b4005a0007000400", "f401780007000100", "c800780007000100", "c409780007000100", "8813780007000100", "b80b780007000100"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["f401960007000400", "70173c000a000100", "b4005a0007000400", "c4098c000a000100", "c800780007000100", "f401780007000100", "8813780007000100", "b80b780007000100"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["f401960007000400", "70173c000a000100", "b4005a0007000400", "c4096e000a000100", "c800780003000100", "f401780007000100", "8813780007000100", "b80b780007000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["f401960007000400", "70173c000a000100", "b400960007000400", "c8008c0003000100", "c409780007000100", "f401780007000100", "8813780007000100", "b80b780007000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["f401960007000400", "70173c000a000100", "b4006e0007000400", "c800780003000100", "c409780007000100", "f401780007000100", "8813780007000100", "b80b780007000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["f401960007000400", "70173c000a000100", "b400820007000400", "b80b5a0014000100", "c409780007000100", "f401780007000100", "8813780007000100", "c800780007000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["f401960007000400", "701764000a000100", "88138c0014000100", "c409780007000100", "f401780007000100", "b400780007000100", "c800780007000100", "b80b780007000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["f401780007000400", "70173c000a000100", "f401780007000100", "b400780007000100", "c800780007000100", "c409780007000100", "8813780007000100", "b80b780007000100"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["f401960007000400", "70173c000a000100", "b4008c0007000100", "f401780007000100", "c800780007000100", "c409780007000100", "8813780007000100", "b80b780007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["2800780007000200", "3200a0000a000100", "6e0096000a000100", "b00464000a000100", "f00a2d0014000100", "cc100a000f000100", "2d00780007000200", "6c078c0014000100", "fc08af000f000100", "8200820009000400"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["2800780007000200", "3200a0000a000100", "6e0096000a000100", "b00464000a000100", "f00a2d0014000100", "cc100a000f000100", "2d00780007000200", "6c078c0014000100", "fc08af000f000100", "fa00af0006000400"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["2800780007000200", "3200a0000a000100", "6e0096000a000100", "b00464000a000100", "f00a2d0014000100", "cc100a000f000100", "2d00780007000200", "6c078c0014000100", "fc08af000f000100", "b400a00007000400", "e600a50003000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["2800780007000200", "3200a0000a000100", "6e0096000a000100", "b00464000a000100", "f00a2d0014000100", "cc100a000f000100", "2d00780007000200", "6c078c0014000100", "fc08af000f000100", "b400410007000400"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["2800780007000200", "3200a0000a000100", "6e0096000a000100", "b00464000a000100", "f00a2d0014000100", "cc100a000f000100", "2d00780007000200", "6c078c0014000100", "fc08af000f000100", "b4005a0005000400", "f00aa0000a000100"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["2800780007000200", "3200a0000a000100", "6e0096000a000100", "b00464000a000100", "f00a2d0014000100", "cc100a000f000100", "2d00780007000200", "6c078c0014000100", "fc08af000f000100", "b400460007000400", "c800be0005000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["2800780007000200", "3200a0000a000100", "6e0096000a000100", "b00464000a000100", "f00a2d0014000100", "cc100a000f000100", "2d00780007000200", "6c078c0014000100", "fc08af000f000100", "50005a000a000400", "9001aa0003000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["2800780007000200", "3200a0000a000100", "6e0096000a000100", "b00464000a000100", "f00a2d0014000100", "cc100a000f000100", "2d00780007000200", "6c078c0014000100", "fc08af000f000100", "b400a50007000400", "c8009b0003000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["2800780007000200", "3200a0000a000100", "6e0096000a000100", "b00464000a000100", "f00a2d0014000100", "cc100a000f000100", "2d00780007000200", "6c078c0014000100", "fc08af000f000100", "b400aa0007000400", "b80b460014000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["2800780007000200", "3200a0000a000100", "6e0096000a000100", "b00464000a000100", "f00a2d0014000100", "cc100a000f000100", "2d00780007000200", "6c078c0014000100", "fc08af000f000100", "8200820009000400", "8813af0014000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["2800780007000200", "320082000a000100", "6e0082000a000100", "b00478000a000100", "f00a5a0014000100", "cc103c0014000100", "2d00780007000200", "6c07780014000100", "fc0878000f000100", "8200780009000400"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["2800780007000200", "3200a0000a000100", "6e0096000a000100", "b00464000a000100", "f00a2d0014000100", "cc100a000f000100", "2d00780007000200", "6c078c0014000100", "fc08af000f000100", "8200820009000400", "b400ad0014000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["c80050000a000100", "e8031e0003000100", "a00fb40005000100", "b80b8c0007000100"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["c80050000a000100", "e8031e0003000100", "a00fb40005000100", "b80b8c0007000100", "b400b40007000000"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["c80050000a000100", "e8031e0003000100", "a00fb40005000100", "b80b8c0007000100", "b400aa0007000000", "1801500003000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["c80050000a000100", "e8031e0003000100", "a00fb40005000100", "b80b8c0007000100", "c800460007000000"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["c80050000a000100", "e8031e0003000100", "a00fb40005000100", "b80b8c0007000100", "b80b96000a000100"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["c80050000a000100", "e8031e0003000100", "a00fb40005000100", "b80b8c0007000100", "b400460007000000", "a00f5a000a000100", "c800b40003000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["c80050000a000100", "e8031e0003000100", "a00fb40005000100", "b80b8c0007000100", "b4003c0007000000", "1801aa0003000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["c80050000a000100", "e8031e0003000100", "a00fb40005000100", "b80b8c0007000100", "3200a00007000100", "9001460003000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["c80050000a000100", "e8031e0003000100", "a00fb40005000100", "b80b8c0007000100", "3200aa0007000000", "b80b460014000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["c80050000a000100", "e8031e0003000100", "a00fb40005000100", "b80b8c0007000100", "6419960005000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["c80078000a000100", "e803780003000100", "a00f780005000100", "b80b780007000100"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["c80050000a000100", "e8031e0003000100", "a00fb40005000100", "b80b8c0007000100", "3200b40007000100", "e803a00003000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["b400280005000100", "08078c0014000100", "70173c000f000100", "1027aa0007000200"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["b400280005000100", "08078c0014000100", "70173c000f000100", "1027aa0007000200", "b400a00007000000"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["b400280005000100", "08078c0014000100", "70173c000f000100", "1027aa0007000200", "b400960007000000", "c8008c0003000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["b400280005000100", "08078c0014000100", "70173c000f000100", "1027aa0007000200", "b400640007000000"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["b400280005000100", "08078c0014000100", "70173c000f000100", "1027aa0007000200", "b4006e0007000000", "c4098c000a000100"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["b400280005000100", "08078c0014000100", "70173c000f000100", "1027aa0007000200", "b4006e0007000000", "c4098c000a000100", "c8008c0003000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["b400280005000100", "08078c0014000100", "70173c000f000100", "1027aa0007000200", "b4006e0007000000", "c8008c0003000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["b400280005000100", "08078c0014000100", "70173c000f000100", "1027aa0007000200", "b400820007000000", "c8008c0003000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["b400280005000100", "08078c0014000100", "70173c000f000100", "1027aa0007000200", "b400820007000000", "b80b640014000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["b400280005000100", "08078c0014000100", "70173c000f000100", "1027aa0007000200", "8813a00014000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["b400780005000100", "0807780014000100", "701778000f000100", "1027780007000200"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["b400280005000100", "08078c0014000100", "70173c000f000100", "1027aa0007000200", "b400aa0007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["9001500003000100", "e803640003000100", "1e00960005000100", "ac0daa000f000100"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["9001500003000100", "e803640003000100", "1e00960005000100", "ac0daa000f000100", "b400960007000000"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["9001500003000100", "e803640003000100", "1e00960005000100", "ac0daa000f000100", "b4008c0007000000", "1801500003000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["9001500003000100", "e803640003000100", "1e00960005000100", "ac0daa000f000100", "c800460007000000"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["9001500003000100", "e803640003000100", "1e00960005000100", "ac0daa000f000100", "b80b8c000a000100"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["9001500003000100", "e803640003000100", "1e00960005000100", "ac0daa000f000100", "b400460007000000", "a00f5a000a000100", "c8008c0003000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["9001500003000100", "e803640003000100", "1e00960005000100", "ac0daa000f000100", "b4003c0007000000", "1801960003000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["9001500003000100", "e803640003000100", "1e00960005000100", "ac0daa000f000100", "3200960007000100", "9001460003000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["9001500003000100", "e803640003000100", "1e00960005000100", "ac0daa000f000100", "32008c0007000000", "b80b460014000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["9001500003000100", "e803640003000100", "1e00960005000100", "ac0daa000f000100", "6419960005000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["9001780003000100", "e803780003000100", "1e00780005000100", "ac0d78000f000100"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["9001500003000100", "e803640003000100", "1e00960005000100", "ac0daa000f000100", "3200b40007000100", "e803a00003000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["6400960007000100", "1027960007000200", "200328000f000100", "b80b96000f000100"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["6400960007000100", "1027960007000200", "200346000f000100", "b80b96000f000100", "b400a00007000000"]]},
+      {"id": 7, "name": "Jazz", "banks": [["6400960007000100", "1027960007000200", "200328000f000100", "b80b96000f000100", "b400820007000000", "c8008c0003000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["6400960007000100", "1027960007000200", "200328000f000100", "b80b96000f000100", "8813a00014000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["6400780007000100", "1027780007000200", "200378000f000100", "b80b78000f000100"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["6400960007000100", "1027960007000200", "200328000f000100", "b80b96000f000100", "b400aa0007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["c800af0012000000", "b80b6e000c000100", "e015500014000100", "e81c500019000100", "1027aa0026000200", "32001e000e000000"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["c800af0012000000", "b80b6e000c000100", "e015500014000100", "e81c500019000100", "1027aa0026000200", "32001e000e000000", "1801460007000000"]]},
+      {"id": 7, "name": "Jazz", "banks": [["c800af0012000000", "b80b6e000c000100", "e015500014000100", "e81c500019000100", "1027aa0026000200", "32001e000e000000", "f401aa000a000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["c800af0012000000", "b80b6e000c000100", "e015500014000100", "e81c500019000100", "1027aa0026000200", "32001e000e000000", "a00fa0000a000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["c800af0012000000", "b80b6e000c000100", "e015500014000100", "e81c500019000100", "1027aa0026000200", "32001e000e000000", "180141000c000000", "401f460007000200"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["c800af0012000000", "b80b6e000c000100", "e015500014000100", "e81c500019000100", "1027aa0026000200", "32001e000e000000", "5e0196000a000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["3a0078000f000400", "4c00780006000400", "a0003c0008000200", "4501390005000100", "ec048a0008000100", "e02e0a0016000100", "d80e09000100", "280aa2000e000100", "0820b6000a000100", "c8196c0012000100", "440288000a000100"]]},
+      {"id": 1, "name": "Powerful bass", "banks": [["3a0078000f000400", "4c00780006000400", "b4001e0008000200", "4501390005000100", "ec048a0008000100", "e02e0a0016000100", "d80e09000100", "280aa2000e000100", "0820b6000a000100", "c8196c0012000100", "440288000a000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["3200780010000400", "4c00780005000400", "8e00320008000200", "4501520006000100", "ec048a0008000100", "e02e140016000100", "d80e0a0009000100", "280aa2000c000100", "0820b6000a000100", "c8196c0012000100", "440292000a000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["3a0078000f000400", "4c00780006000400", "dc00280008000200", "4001520006000100", "340369000c000100", "e02e0a0016000100", "d80e000009000100", "9808ce000e000100", "0820b6000a000100", "c819840012000100"]]},
+      {"id": 7, "name": "Jazz rock", "banks": [["380078000f000400", "4c00780005000400", "b40032000a000200", "4001520006000100", "340369000c000100", "e02e0a0016000100", "d80e09000100", "9808a8000e000100", "0820b6000a000100", "c8196c0012000100"]]},
+      {"id": 9, "name": "Clear treble", "banks": [["320078000c000400", "4100780005000400", "a0003c0008000200", "4501340006000100", "ec048a0008000100", "e02e140016000100", "d80e0a0009000100", "280ab2000e000100", "0820ca000a000100", "c8196c0012000100", "440288000a000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["320078000f000400", "4100780005000400", "a000280008000200", "4501340005000100", "ec04840008000100", "e02e0a0016000100", "d80e09000100", "60099e000e000100", "0820b6000a000100", "c819580012000100", "440288000a000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["5000780005000100", "c800460009000100", "d007640007000100", "7017640006000100"]]},
+      {"id": 1, "name": "Powerful bass", "banks": [["5000780005000100", "c800460009000100", "d007640007000100", "7017640006000100", "c800b40007000000"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["5000780005000100", "c800460009000100", "d007640007000100", "7017640006000100", "b4003c0007000000"]]},
+      {"id": 6, "name": "Pop", "banks": [["5000780005000100", "c800460009000100", "d007640007000100", "7017640006000100", "b4003c0007000000", "d007b40007000100"]]},
+      {"id": 7, "name": "Jazz rock", "banks": [["5000780005000100", "c800460009000100", "d007640007000100", "7017640006000100", "b400b40007000000", "d0073c0007000100"]]},
+      {"id": 9, "name": "Clear treble", "banks": [["5000780005000100", "c800460009000100", "d007640007000100", "7017640006000100", "8813b40014000100", "2823b40014000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["5000780005000100", "c800780009000100", "d007780007000100", "7017780006000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["7800aa0007000000", "4c0428000a000100", "d80eb4001e000100", "70173c001e000100"]]},
+      {"id": 1, "name": "Powerful bass", "banks": [["7800aa0007000000", "4c0428000a000100", "d80eb4001e000100", "70173c001e000100", "b400aa0007000100", "1801500007000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["7800aa0007000000", "4c0428000a000100", "d80eb4001e000100", "70173c001e000100", "b80b460007000100", "6419aa0007000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["7800aa0007000000", "4c0428000a000100", "d80eb4001e000100", "70173c001e000100", "2c01aa0007000100", "b400460007000000"]]},
+      {"id": 7, "name": "Jazz rock", "banks": [["7800aa0007000000", "4c0428000a000100", "d80eb4001e000100", "70173c001e000100", "8813aa0007000200", "740e500007000100"]]},
+      {"id": 9, "name": "Clear treble", "banks": [["7800aa0007000000", "4c0428000a000100", "d80eb4001e000100", "70173c001e000100", "7c15aa0007000100", "b400460007000000"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["7800780007000000", "4c0478000a000100", "d80e78001e000100", "701778001e000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["1900140005000100", "5a0046000f000100", "8c00820014000100", "dc0007000100", "c201910019000100", "e80328000c000100", "600996000c000100", "8813640012000100", "c832aa0005000100"]]},
+      {"id": 1, "name": "Powerful bass", "banks": [["1900140005000100", "5a0046000f000100", "8c00820014000100", "dc0007000100", "c201910019000100", "e80328000c000100", "600996000c000100", "8813640012000100", "c832aa0005000100", "7800aa000a000000"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["1900140005000100", "5a0028000f000100", "8c00820014000100", "dc0007000100", "c201910019000100", "e80328000c000100", "600996000c000100", "8813640012000100", "c832aa0005000100", "7c15640007000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["1900140005000100", "5a0046000f000100", "8c00820014000100", "dc0007000100", "c201910019000100", "e80328000c000100", "600996000c000100", "8813640012000100", "c832aa0005000100", "b80b460004000100"]]},
+      {"id": 7, "name": "Jazz rock", "banks": [["1900140005000100", "5a0046000f000100", "8c00820014000100", "fa0007000100", "c201910019000100", "e80328000c000100", "600996000c000100", "8813640012000100", "c832a00005000100", "70178c000a000100"]]},
+      {"id": 9, "name": "Clear treble", "banks": [["1900140005000100", "5a0046000f000100", "8c0046000a000000", "dc0007000100", "c201910019000100", "e80328000c000100", "600996000c000100", "8813640012000100", "c832a00005000100", "7017a0000a000200"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["1900780005000100", "5a0078000f000100", "8c00780014000100", "dc00780007000100", "c201780019000100", "e80378000c000100", "600978000c000100", "8813780012000100", "c832780005000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["1e009c0005000100", "5000a50006000100", "be008c0014000000", "fd015a0009000100", "a4064a0011000100", "ea0ba0000d000100", "7c15a0000a000100", "401f5a0014000100", "ec2c960012000100"]]},
+      {"id": 1, "name": "Powerful bass", "banks": [["1e009c0005000100", "5000a50006000100", "be008c0014000000", "9001820008000100", "a4064a0011000100", "ea0ba0000d000100", "7c15a0000a000100", "401f5a0014000100", "ec2c960012000100", "a00f96000a000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["1e009c0005000100", "5000730006000100", "be008c0014000000", "fd015a0009000100", "a4064a0011000100", "ea0ba0000d000100", "7c15a0000a000100", "401f5a0014000100", "ec2c960012000100", "7c155a0007000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["1e009c0005000100", "5000a50006000100", "be00aa0014000000", "fd015a0009000100", "a4064a0011000100", "ea0ba0000d000100", "7c15a0000a000100", "401f5a0014000100", "ec2c960012000100", "b80b960007000100"]]},
+      {"id": 7, "name": "Jazz rock", "banks": [["1e009c0005000100", "5000a50006000100", "be008c0014000000", "fd015a0009000100", "a4064a0011000100", "ea0bbe0005000100", "7c15a0000a000100", "401f5a0014000100", "ec2c960012000100", "2c01a0000a000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["1e009c0005000100", "5000a50006000100", "be008c0014000000", "fd015a0009000100", "a4064a0011000100", "ea0ba0000d000100", "7c15a0000a000100", "401f5a0014000100", "ec2c960012000100", "b80ba00007000200"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["1e009c0005000100", "5000a50006000100", "be008c0014000000", "fd015a0009000100", "a4064a0011000100", "ea0bc80008000100", "7c15a0000a000100", "401f5a0014000100", "ec2c960012000100", "64005a0007000000"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["c800280007000100", "ac0daa000a000100", "7017460014000100", "1405460007000100", "2823aa0007000200", "7800960007000000"]]},
+      {"id": 1, "name": "Powerful bass", "banks": [["c800280007000100", "ac0daa000a000100", "7017460014000100", "1405460007000100", "2823aa0007000200", "7800960007000000", "b4008c0007000100", "1801aa0007000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["c800280007000100", "ac0daa000a000100", "7017460014000100", "1405460007000100", "2823aa0007000200", "7800960007000000", "b80b460007000100", "6419aa0007000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["c800280007000100", "ac0daa000a000100", "7017460014000100", "1405460007000100", "2823aa0007000200", "7800960007000000", "2c01aa0007000100", "b400460007000000"]]},
+      {"id": 7, "name": "Jazz rock", "banks": [["c800280007000100", "ac0daa000a000100", "7017460014000100", "1405460007000100", "2823aa0007000200", "7800960007000000", "8813960007000100", "740e500007000100"]]},
+      {"id": 9, "name": "Clear treble", "banks": [["c800280007000100", "ac0daa000a000100", "7017460014000100", "1405460007000100", "2823aa0007000200", "7800960007000000", "7c15aa0007000100", "b400460007000000"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["c800780007000100", "ac0d78000a000100", "7017780014000100", "1405780007000100", "2823780007000200", "7800780007000000"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["2400940023000100", "68108e000100"]]},
+      {"id": 1, "name": "Powerful bass", "banks": [["2400940023000100", "68108e000100", "6000840028000000"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["7e0488000100", "68108e000100", "340384001e000200", "cc017f0005000100", "600084000000"]]},
+      {"id": 7, "name": "Jazz rock", "banks": [["2400940023000100", "70178e0014000100", "5c0084000000", "d00282000100", "b405840014000100", "7d0080001e000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["2400800000000400", "d40382000100", "b0048c001e000200", "7c01800014000100", "b4007e0032000100", "3e007e000100"]]},
+      {"id": 9, "name": "Clear treble", "banks": [["2400940023000100", "68108e000100", "b004800023000200"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["14007e000100", "68108e000100", "3c0082000100", "a8027e0014000100"]]},
+      {"id": 14, "name": "Reduced Bass", "banks": [["2400940023000100", "68108e000100", "600084000000"]]},
+      {"id": 15, "name": "Reduced Treble", "banks": [["2400820000000400", "68108e000100", "ec0484000200", "460580001e000100"]]},
+      {"id": 8, "name": "Classical School", "banks": [["78007e001e000100", "68108e000100", "d00282000100", "98087f000100", "14007e000100"]]},
+      {"id": 16, "name": "Podcast", "banks": [["32007e0000000400", "68108e000100", "a0007e000a000100", "980886001e000100"]]},
+      {"id": 17, "name": "Latin Groove", "banks": [["a401800014000100", "68108e000100", "50058c000200", "70178c001e000100", "5c0082000000", "f00a8c0014000100"]]},
+      {"id": 18, "name": "Hip-Hop", "banks": [["820082000000", "b00482000200", "3403800014000100", "401f82001e000200", "3200960023000100"]]},
+      {"id": 19, "name": "Energetic EDM", "banks": [["5c0087000000", "440782000a000100", "ec04840014000200", "a0007f0014000100", "4c00960023000100"]]},
+      {"id": 20, "name": "Flat", "banks": [["820082000000", "68108e000100", "ec04820014000200", "201c8c000100", "3200940023000100"]]},
+      {"id": 21, "name": "Blues", "banks": [["3200940023000100", "68108e000a000100", "5c0084000000", "080788000100", "70178c001e000100", "0802800014000100", "a000820014000100"]]},
+      {"id": 22, "name": "Psychedelic Electronic", "banks": [["a00082000000", "68108e000100", "f40180001e000100", "2823880014000200", "98088c0014000100"]]},
+      {"id": 23, "name": "Full Immersion", "banks": [["7d00800014000100", "20007e0014000100", "d00282000100", "98088a000100", "aa058c000a000100", "401f8c001e000200"]]},
+      {"id": 24, "name": "Traditional Chinese", "banks": [["780080000000", "68108e0014000100", "400682001e000100", "a8168a000100", "401f870014000200"]]},
+      {"id": 25, "name": "Church Reverb", "banks": [["2400800000000400", "401f8e0028000200", "a00080001e000100", "a80282000a000100", "2e0991000200"]]},
+      {"id": 26, "name": "Folk", "banks": [["3200940023000100", "68108e0014000100", "5c0084000000", "080788000100", "70178c001e000100", "080280001e000100"]]},
+      {"id": 27, "name": "Classic Vinyl", "banks": [["3e0080000400", "340388000a000100", "d007800014000100", "d80e87000200", "7d0084000100"]]},
+      {"id": 28, "name": "Bright Piano", "banks": [["2400940023000100", "68108e0014000100", "5c0084000000", "340388000100", "780588000100", "9808820014000100"]]},
+      {"id": 29, "name": "Vintage Gramophone", "banks": [["5200940023000100", "e8038c001e000200", "5c0084000000", "400182000a000100", "68108c000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["be003e0006000100", "ec131e0028000100", "f00a640014000100", "282346003c000100", "82005a0005000000", "2823aa0007000200", "4c1d8c0028000100"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["ec13320028000100", "f00a640014000100", "282346003c000100", "82005a0005000000", "2823aa0007000200", "4c1da00028000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["64000a0006000100", "7c151e000a000100", "f00a640014000100", "342114003c000100", "82005a0005000000", "2823aa0007000200", "4c1da00028000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["be005a0006000100", "ec13320028000100", "f00a8c0007000100", "282346003c000100", "82005a0005000000", "2823aa0007000200", "4c1da00028000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["be005a0006000100", "ec13320028000100", "b80b820007000100", "282346003c000100", "82005a0005000000", "2823aa0007000200", "4c1da00028000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["be003e0006000100", "ec13320028000100", "f00a640014000100", "282346003c000100", "82005a0005000000", "b80baa0007000200", "4c1da00028000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["be003e0006000100", "ec13320028000100", "f00a8c000a000100", "282346003c000100", "82003c0005000000", "2823aa0007000200", "4c1da00028000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["c800aa0007000000", "4d03440008000100", "881314000100", "d007aa0014000100", "f4015d000d000100", "1c0c460028000100", "401faa0007000200", "c8006e0014000100"]]},
+      {"id": 1, "name": "Hi-Fi Live", "banks": [["c800aa0007000000", "4d03440008000100", "881314000100", "d007aa0014000100", "f4015d000d000100", "1c0c460028000100", "401faa0007000200", "c8006e0014000100", "6400460007000100", "7c155a0007000100"]]},
+      {"id": 2, "name": "Jazz rock", "banks": [["c800aa0007000000", "4d03440008000100", "881314000100", "d007aa0014000100", "f4015d000d000100", "1c0c460028000100", "401faa0007000200", "c8006e0014000100", "2c01a0000a000100", "b80bb40004000100"]]},
+      {"id": 3, "name": "Pop", "banks": [["c800aa0007000000", "4d03440008000100", "881314000100", "d007aa0014000100", "f4015d000d000100", "1c0c460028000100", "401faa0007000200", "c8006e0014000100", "9600aa0007000100", "b80baa0007000100"]]},
+      {"id": 4, "name": "Acoustic", "banks": [["c800aa0007000000", "4d03440008000100", "881314000100", "d007aa0014000100", "f4015d000d000100", "1c0c460028000100", "401faa0007000200", "c8006e0014000100", "64005a0007000000", "b80bb40007000100"]]},
+      {"id": 5, "name": "Clear treble", "banks": [["c800aa0007000000", "4d03440008000100", "881314000100", "d007aa0014000100", "f4015d000d000100", "1c0c460028000100", "401f780007000200", "c8006e0014000100", "b80bb40007000200"]]},
+      {"id": 6, "name": "Powerful bass", "banks": [["c800aa0007000000", "4d03440008000100", "881314000100", "d007aa0014000100", "f4015d000d000100", "1c0c460028000100", "401faa0007000200", "c8006e0014000100", "9001960008000100", "a00f96000a000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["fa00b40005000000", "e803960005000100", "7017500014000100", "401fb40007000200"]]},
+      {"id": 1, "name": "Powerful bass", "banks": [["fa00b40005000000", "e803960005000100", "7017500014000100", "401fb40007000200", "b400960007000000"]]},
+      {"id": 2, "name": "Hi-Fi Live", "banks": [["fa00b40005000000", "e803960005000100", "7017500014000100", "401fb40007000200", "b400640007000000"]]},
+      {"id": 3, "name": "Jazz rock", "banks": [["fa00b40005000000", "e803960005000100", "7017500014000100", "401fb40007000200", "b400820007000000", "2c018c0003000100"]]},
+      {"id": 4, "name": "Pop", "banks": [["fa00b40005000000", "e803960005000100", "7017500014000100", "401fb40007000200", "b400640007000100", "2c018c0000000100"]]},
+      {"id": 5, "name": "Clear treble", "banks": [["fa00b40005000000", "e803960005000100", "7017500014000100", "401fb40007000200", "8813a00014000100"]]},
+      {"id": 6, "name": "Acoustic", "banks": [["fa00780005000000", "e803780005000100", "7017780014000100", "401f780007000200"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["a500dc0007000000", "f4015a0004000100", "b80bfa000c000100", "e8035a000c000100", "881328000a000100", "9808a0000f000100", "f82adc000a000200", "581b50001e000100", "8c00820023000100"]]},
+      {"id": 1, "name": "Powerful bass", "banks": [["a500dc0007000000", "f4015a0004000100", "b80bfa000c000100", "e8035a000c000100", "881328000a000100", "9808a0000f000100", "f82adc000a000200", "581b50001e000100", "8c00820023000100", "9001960008000100", "a00f96000a000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["a500dc0007000000", "f4015a0004000100", "b80bfa000c000100", "e8035a000c000100", "881328000a000100", "9808a0000f000100", "f82adc000a000200", "581b50001e000100", "8c00820023000100", "6400460007000100", "7c155a0007000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["a500dc0007000000", "f4015a0004000100", "b80bfa000c000100", "e8035a000c000100", "881328000a000100", "9808a0000f000100", "f82adc000a000200", "581b50001e000100", "8c00820023000100", "c800aa0007000100", "ac0daa0007000100"]]},
+      {"id": 7, "name": "Jazz rock", "banks": [["a500dc0007000000", "f4015a0004000100", "b80bfa000c000100", "e8035a000c000100", "881328000a000100", "9808a0000f000100", "f82adc000a000200", "581b50001e000100", "8c00820023000100", "2c01a0000a000100", "a00fb40007000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["a500dc0007000000", "f4015a0004000100", "b80bfa000c000100", "e8035a000c000100", "881328000a000100", "9808a0000f000100", "f82adc000a000200", "581b50001e000100", "8c00820023000100", "ac0db40007000200", "401f500007000200"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["a500dc0007000000", "f4015a0004000100", "b80bfa000c000100", "e8035a000c000100", "881328000a000100", "9808a0000f000100", "f82adc000a000200", "581b50001e000100", "8c00820023000100", "64005a0007000000", "ac0db40007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["1e007d000100", "5500800000000100", "be008c0007000000", "f50081000100", "a40689000100", "b80b870027000100", "6419820027000100", "34218c000100", "f90181000100", "d43082001e000100"]]},
+      {"id": 1, "name": "Powerful bass", "banks": [null]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["1e007d000100", "500081000100", "be008c0007000000", "f50081000100", "a40689000100", "b80b82002d000100", "641983002d000100", "2823820014000200", "f90181000100", "a4387d0028000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["1e007d0019000100", "50007e002d000100", "be008c0007000000", "f500810000000100", "a40689000100", "b80b80001e000100", "6419830023000100", "401f82000100", "f90181000100", "8a001e000100"]]},
+      {"id": 7, "name": "Jazz rock", "banks": [["1e007d0023000100", "50007e002d000100", "be008c0007000000", "f500810000000100", "a40689000100", "b80b7d0046000100", "641983002d000100", "401f82000100", "f90181000100", "d4308a001e000100"]]},
+      {"id": 9, "name": "Clear treble", "banks": [["1e007d000a000100", "50007f0014000100", "be008c0014000000", "2823870011000200", "a40689000100", "1c0c7e0046000100", "641982002d000100", "f50082000100", "f90181000100", "d43082001e000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["1e007d0022000100", "50007e002d000100", "be008c0007000000", "64007f000000", "a40689000100", "1c0c7e0050000100", "641982002d000100", "401f82000100", "f90181000100", "d4308a001e000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["fa00b40005000400", "e803960005000200", "7017500014000200", "401fb40007000300"]]},
+      {"id": 1, "name": "Powerful bass", "banks": [["fa00b40005000400", "e803960005000200", "7017500014000200", "401fb40007000300", "b400960007000400"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["fa00b40005000400", "e803960005000200", "7017500014000200", "401fb40007000300", "b400640007000400"]]},
+      {"id": 6, "name": "Pop", "banks": [["fa00b40005000400", "e803960005000200", "7017500014000200", "401fb40007000300", "b400640007000200", "2c018c0000000200"]]},
+      {"id": 7, "name": "Jazz rock", "banks": [["fa00b40005000400", "e803960005000200", "7017500014000200", "401fb40007000300", "b400820007000400", "2c018c0003000200"]]},
+      {"id": 9, "name": "Clear treble", "banks": [["fa00b40005000400", "e803960005000200", "7017500014000200", "401fb40007000300", "8813a00014000200"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["fa00780005000400", "e803780005000200", "7017780014000200", "401f780007000300"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["dc00140007000100", "c409b4000a000100", "3c00b40006000100", "19005a0007000100", "58025a000a000100"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["dc00140007000100", "c409b4000a000100", "3c00b40006000100", "19005a0007000100", "58025a000a000100", "dc00b4000a000100"]]},
+      {"id": 2, "name": "Jazz", "banks": [["dc00140007000100", "c409b4000a000100", "3c00b40006000100", "19005a0007000100", "58025a000a000100", "7c153c0005000100"]]},
+      {"id": 3, "name": "Acoustic", "banks": [["dc00780007000100", "c40978000a000100", "3c00780006000100", "1900780007000100", "580278000a000100"]]},
+      {"id": 4, "name": "Treble Boost", "banks": [["dc00140007000100", "c409b4000a000100", "3c00b40006000100", "19005a0007000100", "58025a000a000100", "b4003c000a000400", "581b8c0007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["3200780007000400", "941132000a000100", "e02ef00007000200", "c0125a0028000100", "5f00a00007000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["3200780007000400", "941132000a000100", "e02ef00007000200", "c0125a0028000100", "5f00a00007000100", "6400460007000100", "7c155a0007000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["3200780007000400", "941132000a000100", "e02ef00007000200", "c0125a0028000100", "5f00a00007000100", "2c01a0000a000100", "b80b960004000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["3200780007000400", "941132000a000100", "e02ef00007000200", "c0125a0028000100", "5f00a00007000100", "b80ba00007000200"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["3200780007000400", "941132000a000100", "e02ef00007000200", "c0125a0028000100", "5f00a00007000100", "64005a0007000000", "b80b460007000100"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["3200780007000400", "941132000a000100", "e02ef00007000200", "c0125a0028000100", "5f00a00007000100", "64005a0007000000", "b80ba00007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["3200780007000400", "ac0d5a0014000100", "7c1500000c000100", "e02ed20007000200"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["3200780007000400", "ac0d5a0014000100", "7c1500000c000100", "2c01a0000a000100", "e02ed20007000200"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["3200780007000400", "ac0d5a0014000100", "7c1500000c000100", "6400460007000100", "7c155a0007000100", "e02ed20007000200"]]},
+      {"id": 7, "name": "Jazz", "banks": [["3200780007000400", "ac0d5a0014000100", "7c1500000c000100", "2c01a0000a000100", "b80b960004000100", "e02ed20007000200"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["3200780007000400", "ac0d5a0014000100", "7c1500000c000100", "b80ba00007000200", "e02ed20007000200"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["3200780007000400", "ac0d5a0014000100", "7c1500000c000100", "64005a0007000100", "b80ba00007000100", "e02ed20007000200"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["3200780007000400", "ac0d5a0014000100", "7c1500000c000100", "b400960007000100", "b80b960007000100", "e02ed20007000200"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["3200780010000400", "4100780005000400", "a800320008000200", "7c01610006000100", "0c0862000e000100", "b80bba0014000100", "f811a2001a000100", "e01544001c000100", "401f110008000100", "bc34840006000100"]]},
+      {"id": 1, "name": "Powerful bass", "banks": [["3200780010000400", "4100780006000400", "b400140008000200", "7c01610006000100", "0c0861000e000100", "b80bba0014000100", "f811a2001a000100", "e01544001c000100", "401f110008000100", "bc34840006000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["2a0078000c000400", "4100780005000400", "a0003c0008000200", "0802820006000100", "0c084a000e000100", "b80bce0014000100", "f811ac001a000100", "e01544001c000100", "401f110008000100", "bc34840006000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["2a00780010000400", "4100780006000400", "f000280008000200", "7c01690006000100", "0c086b000e000100", "b80bd40014000100", "f811b6001a000100", "e01558001c000100", "401f1b0008000100", "bc34ac0006000100"]]},
+      {"id": 7, "name": "Jazz rock", "banks": [["2a00780010000400", "4100780006000400", "c8001e0008000200", "e0016c0006000100", "0c086b000e000100", "b80bba0014000100", "f811a2001a000100", "e01558001c000100", "401f110008000100", "bc34b60006000100"]]},
+      {"id": 9, "name": "Clear treble", "banks": [["3200780010000400", "4800780003000400", "a0003c0008000200", "6c02580006000100", "0c086b000e000100", "b80bba0014000100", "f811b6001a000100", "e01558001c000100", "401f110008000100", "bc34820006000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["2400780010000400", "4100780006000400", "b4003c0008000200", "7c016c0006000100", "0c0861000e000100", "b80bba0014000100", "f811ac001a000100", "e0154e001c000100", "401f2f0008000100", "bc34840006000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["a000d0000a000000", "e803b90009000100", "3805a00014000100", "3c0f6c001e000100", "2c01a0000a000100", "4006140014000100", "2616280028000100", "4826aa000a000200"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["a000d2000a000000", "8403c80009000100", "d404a00014000100", "a00fc80012000100", "9a06500014000100", "5e019b0008000100", "2d00780011000400", "2823dc0007000200"]]},
+      {"id": 7, "name": "Jazz", "banks": [["a000d0000a000000", "e8038c0009000100", "3805a00014000100", "3c0f6c001e000100", "2c01dc000a000100", "4006140014000100", "2616280028000100", "b80ba50004000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["a000d0000a000000", "e803b90009000100", "3805b40014000100", "3c0f6c001e000100", "2c01a0000a000100", "4006140014000100", "26165a0028000100", "701796000a000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["a000d0000a000000", "e803b90009000100", "3805a00014000100", "3c0f6c001e000100", "2c01c8000a000100", "4006140014000100", "2616550014000100", "4826b4000a000200"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["a000d0000a000000", "e803b90009000100", "3805a00014000100", "3c0f6c001e000100", "dc00aa000a000100", "4006140014000100", "2616460008000100", "f40196000a000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["e80314000a000100", "c80014000a000100", "640046000a000100", "ac0daa0014000100", "f82aaa000a000200", "401f460014000100", "5e015a000a000100"]]},
+      {"id": 1, "name": "Powerful bass", "banks": [["e80314000a000100", "c80014000a000100", "640046000a000100", "ac0daa0014000100", "f82aaa000a000200", "401f460014000100", "5e015a000a000100", "7800aa000a000000", "c8005a000a000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["e80314000a000100", "c80014000a000100", "640046000a000100", "ac0daa0014000100", "f82aaa000a000200", "401f460014000100", "5e015a000a000100", "6400460007000100", "7c155a0007000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["e80314000a000100", "c80014000a000100", "640046000a000100", "ac0daa0014000100", "f82aaa000a000200", "401f460014000100", "5e015a000a000100", "b400aa0007000100", "b80b460004000100"]]},
+      {"id": 7, "name": "Jazz rock", "banks": [["e80314000a000100", "c80014000a000100", "640046000a000100", "ac0daa0014000100", "f82aaa000a000200", "401f460014000100", "5e015a000a000100", "2c01a0000a000100", "7017960004000100"]]},
+      {"id": 9, "name": "Clear treble", "banks": [["e80314000a000100", "c80014000a000100", "640046000a000100", "ac0daa0014000100", "f82aaa000a000200", "401f460014000100", "5e015a000a000100", "780046000a000000", "7017a0000a000200"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["e80378000a000100", "c80078000a000100", "640078000a000100", "ac0d780014000100", "f82a78000a000200", "401f780014000100", "5e0178000a000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["1400920006000100", "41007d0008000100", "b4002c0006000100", "a401720008000100", "5c037d0009000100", "e02e780009000300", "f00ad70008000100", "b40568000c000100", "68105a001a000100", "9821bb0012000100", "e718a80016000100", "401f4b001e000100"]]},
+      {"id": 1, "name": "Powerful bass", "banks": [["1400920006000100", "41007d0008000100", "b4002c0006000100", "a401720008000100", "5c037d0009000100", "e02e780009000300", "f00ab4000b000100", "b40564000b000100", "68105a001a000100", "9821bb0012000100", "e718a50016000100", "401f4b001e000100", "9600b40007000000"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["1400920006000100", "41007d0008000100", "b4002c0006000100", "a401720008000100", "5c037d0009000100", "e02e780009000300", "f00ab4000b000100", "b40564000b000100", "68105a001a000100", "9821bb0012000100", "e718a50016000100", "401f4b001e000100", "96003c0007000000"]]},
+      {"id": 6, "name": "Pop", "banks": [["1400920006000100", "41007d0008000100", "b4002c0006000100", "a401720008000100", "5c037d0009000100", "e02e780009000300", "f00ab4000b000100", "b40564000b000100", "68105a001a000100", "9821bb0012000100", "e718a50016000100", "401f4b001e000100", "96003c0007000000", "d007b40007000100"]]},
+      {"id": 7, "name": "Jazz rock", "banks": [["1400920006000100", "41007d0008000100", "b4002c0006000100", "a401720008000100", "5c037d0009000100", "e02e780009000300", "f00ab4000b000100", "b40564000b000100", "68105a001a000100", "9821bb0012000100", "e718a50016000100", "401f4b001e000100", "9600b40007000000", "d0073c0007000100"]]},
+      {"id": 9, "name": "Clear treble", "banks": [["1400920006000100", "41007d0008000100", "b4002c0006000100", "a401720008000100", "5c037d0009000100", "e02e780009000300", "f00ab4000b000100", "b40564000b000100", "68105a001a000100", "9821bb0012000100", "e718a50016000100", "401f4b001e000100", "8813b40014000100", "28238c0014000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["3b01780006000100", "ed01780016000100", "8a02780007000100", "9001780007000100", "5203780007000100", "c02b78000a000100", "603b780014000100", "004b780012000100", "400678000a000100", "e803780019000100", "4c1d780014000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["a000b40007000400", "04015a0014000100", "d0078c000c000100", "7017140019000100", "5c1296001e000100", "b80b640014000100", "401f5a0028000100", "f82aa0000f000500"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["b400a00007000400", "f00050000a000100", "080796000a000100", "94118c0028000100", "701728001e000100", "581b8c0028000100", "401f500028000100"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["b400960007000400", "f00078000a000100", "080796000a000100", "94118c0028000100", "701728001e000100", "581b960028000100", "401f640028000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["3c00780007000400", "c8003c0008000100", "080796000a000100", "94118c0028000100", "701728001e000100", "581b8c0028000100", "401f500028000100"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["3c00960007000400", "dc00460007000100", "9808a00008000100", "94118c0028000100", "701728001e000100", "581b8c0028000100", "401f500028000100"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["3c00960007000400", "dc00780007000100", "0807a00007000100", "94118c0028000100", "701728001e000100", "581b8c0028000100", "401f500028000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["3c008c0007000400", "dc005a0007000100", "dc05a00007000100", "9411820028000100", "70171e001e000100", "581b8c0028000100", "401f500028000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["3c00a00007000400", "dc00640007000100", "4006960006000100", "9411820028000100", "70171e001e000100", "581b8c0028000100", "401f500028000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["3c00640007000400", "dc003c0007000100", "4006820006000100", "94118c0028000100", "70171e001e000100", "581b8c0028000100", "401f500028000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["3c005a0007000400", "dc00460007000100", "080796000a000100", "9411a00028000100", "701746001e000100", "581ba00028000100", "401f640028000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["3c00780007000400", "dc00780007000100", "080778000a000100", "9411780028000100", "701778001e000100", "581b780028000100", "401f780028000100"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["c800a00007000400", "dc00780007000100", "0807a0000a000100", "9411960028000100", "701732001e000100", "581b8c0028000100", "401f500028000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["a000a80007000000", "aa0571001e000100", "6009aa000f000100", "621128000a000100", "160d500028000100", "1027a0000a000200"]]},
+      {"id": 1, "name": "Powerful bass", "banks": [["a000a80007000000", "aa0571001e000100", "6009aa000f000100", "621128000a000100", "160d500028000100", "1027a0000a000200", "9001960008000100", "a00f96000a000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["a000a80007000000", "aa0571001e000100", "6009aa000f000100", "621128000a000100", "160d500028000100", "1027a0000a000200", "6400460007000100", "7c155a0007000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["a000a80007000000", "aa0571001e000100", "6009aa000f000100", "621128000a000100", "160d500028000100", "1027a0000a000200", "b400960007000100", "b80b960007000100"]]},
+      {"id": 7, "name": "Jazz rock", "banks": [["a000a80007000000", "aa0571001e000100", "6009aa000f000100", "621128000a000100", "160d500028000100", "1027a0000a000200", "2c01a0000a000100", "b80b960004000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["a000a80007000000", "aa0571001e000100", "6009aa000f000100", "621128000a000100", "160d500028000100", "1027a0000a000200", "b80ba00007000200"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["a000a80007000000", "aa0571001e000100", "6009aa000f000100", "621128000a000100", "160d500028000100", "1027a0000a000200", "64005a0007000000", "b80ba00007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000500"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000500", "b400a00007000400"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000500", "b400960007000400", "c8008c0003000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000500", "b400640007000400"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000500", "b4006e0007000400", "a00f8c000a000100"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000500", "b4006e0007000400", "a00f8c000a000100", "c8008c0003000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000500", "b4006e0007000400", "c8008c0003000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000500", "b400820007000400", "c8008c0003000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000500", "b400820007000400", "b80b640014000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000500", "8813a00014000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["b400780005000100", "8403780007000100", "d007780014000100", "941178001e000100", "641978000a000100", "1027780007000500"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000500", "b400aa0007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["5000910007000000", "6c07690032000100", "b80b91001e000100", "b414910028000100", "f82a91001c000100", "102778000a000100", "a43378000a000100", "e02e78000a000100"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["102778000a000000", "5e0178000a000100", "e80378000a000100", "b80b78000a000100", "c01278000a000100", "9c1878000a000100", "140078000a000100", "2c01460007000200"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["6400a00007000000", "c8008c000e000100", "a00f96000f000100", "401f960028000100", "c01278000a000100", "9c1878000a000100", "903378000a000100", "e02e78000a000200"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["6400870007000000", "c80082000a000100", "f40182000e000100", "e80387000c000100", "f82a910012000100", "9c1878000a000100", "541f78000a000100", "e02e78000a000200"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["bc0287000c000100", "b00482000e000100", "0807820028000100", "9001820010000100", "c01278000a000100", "9c1878000a000100", "140078000a000100", "e02e78000a000200"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["640096000a000000", "c800a00007000100", "401fa00012000100", "b80ba00010000100", "c01278000a000100", "9c1878000a000100", "140078000a000100", "f82a78000a000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["6400820007000000", "8a0287000e000100", "d0076e0012000100", "e80382000e000100", "c01278000a000100", "9c1878000a000100", "140078000a000100", "e02e78000a000200"]]},
+      {"id": 7, "name": "Jazz", "banks": [["f4018c000c000100", "b80b8c0010000100", "b4148c0050000100", "401f8c0028000100", "c01278000a000100", "9c1878000a000100", "140078000a000100", "e02e78000a000200"]]},
+      {"id": 8, "name": "Classical", "banks": [["6400870007000000", "20038c000d000100", "dc05690010000100", "f00a96001e000100", "cc108c000e000100", "900182000a000100", "2c0182000c000100", "401f96000a000200"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["b80b5a0007000000", "1c0c8c000c000100", "f82a910010000100", "e80378000a000100", "c01278000a000100", "9c1878000a000100", "140078000a000100", "e02e78000a000200"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["6400780007000000", "5e01780014000100", "e80378000a000100", "b80b78000f000100", "c012780014000100", "9c18780028000100", "1400780014000100", "e02e780007000200"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["6400a00007000000", "fa0096000c000100", "f40187000c000100", "520387000e000100", "f00aa00028000100", "cc108c0028000100", "781e960028000100", "f82a8c0050000200"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["64005a0007000500", "c8008c000c000100", "bc02a00008000100", "a00f9b001e000100", "f82a78000a000100", "102778000a000100", "a43378000a000100", "e02e78000a000100"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["320078000a000500", "96008c000c000100", "e80378000a000100", "b80b78000a000100", "c01278000a000100", "9c1878000a000100", "140078000a000100", "d007640007000200"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["640078000a000500", "bc02a00008000100", "a00f78000a000100", "401f78000a000100", "c01278000a000100", "9c1878000a000100", "903378000a000100", "e02e78000a000200"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["c8005a0007000500", "bc02a00008000100", "dc05870032000100", "e80378000a000100", "f82a78000a000100", "9c1878000a000100", "541f78000a000100", "983aa0000a000200"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["2c01500006000100", "bc02a00008000100", "4006870028000100", "9808960012000100", "c01278000a000100", "9c1878000a000100", "140078000a000100", "e02e78000a000200"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["640078000a000500", "c80096000c000100", "a00f9b001e000100", "1027820028000100", "581b8c0028000100", "9c1878000a000100", "140078000a000100", "f82a78000a000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["c8005a0007000500", "bc02a0000c000100", "280a8c000c000100", "e80382000a000100", "c01278000a000100", "9c1878000a000100", "140078000a000100", "e02e78000a000200"]]},
+      {"id": 7, "name": "Jazz", "banks": [["c8005a0007000100", "f4018c000c000100", "e80387000c000100", "280a87000c000100", "a00fa00032000100", "9c1878000a000100", "140078000a000100", "e02e78000a000200"]]},
+      {"id": 8, "name": "Classical", "banks": [["c8006e0007000500", "bc028c0008000100", "dc05960014000100", "b80b5a0028000100", "a00fa00032000100", "581ba00032000100", "2c0178000a000100", "983aa0000a000200"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["c8005a0007000500", "1c0c78000a000100", "f82a78000a000100", "e80378000a000100", "c01278000a000100", "9c1878000a000100", "140078000a000100", "e803a00007000200"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["c8005a0007000500", "5e0178000a000100", "e80378000a000100", "b80b78000a000100", "c01278000a000100", "9c1878000a000100", "140078000a000100", "e02e78000a000200"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["c80078000a000500", "9600960007000100", "a00fa00032000100", "581b8c0028000100", "f00a78000a000100", "cc1078000a000100", "781e78000a000100", "983aa0000a000200"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["1400500005000100", "b4000a0003000100", "c409d20009000100", "88133c0014000100", "dc056e000a000100", "1027be0007000200"], ["8c00dc0007000100", "7c01000007000100", "2c01aa001e000100", "b004500011000100", "c409d20009000100", "88133c0014000100", "1027be0007000200", "1400640014000100"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["1400500005000100", "b4000a0003000100", "c409d20009000100", "88133c0014000100", "dc056e000a000100", "1027be0007000200", "b400a00007000000"], ["8c00dc0007000100", "7c01000007000100", "2c01aa001e000100", "b004500011000100", "c409d20009000100", "88133c0014000100", "1027be0007000200", "1400640014000100", "b400a00007000000"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["1400500005000100", "b4000a0003000100", "c409d20009000100", "88133c0014000100", "dc056e000a000100", "1027be0007000200", "b400960007000000", "c8008c0003000100"], ["8c00dc0007000100", "7c01000007000100", "2c01aa001e000100", "b004500011000100", "c409d20009000100", "88133c0014000100", "1027be0007000200", "1400640014000100", "b400960007000000", "c8008c0003000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["1400500005000100", "b4000a0003000100", "c409d20009000100", "88133c0014000100", "dc056e000a000100", "1027be0007000200", "b400640007000000"], ["8c00dc0007000100", "7c01000007000100", "2c01aa001e000100", "b004500011000100", "c409d20009000100", "88133c0014000100", "1027be0007000200", "1400640014000100", "b400640007000000"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["1400500005000100", "b4000a0003000100", "c409e60009000100", "88133c0014000100", "dc056e000a000100", "1027be0007000200", "b4006e0007000000"], ["8c00dc0007000100", "7c01000007000100", "2c01aa001e000100", "b004500011000100", "c409e60009000100", "88133c0014000100", "1027be0007000200", "1400640014000100", "b4006e0007000000"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["1400500005000100", "b4000a0003000100", "c409e60009000100", "88133c0014000100", "dc056e000a000100", "1027be0007000200", "b4006e0007000000", "c8008c0003000100"], ["8c00dc0007000100", "7c01000007000100", "2c01aa001e000100", "b004500011000100", "c409e60009000100", "88133c0014000100", "1027be0007000200", "1400640014000100", "b4006e0007000000", "c8008c0003000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["1400500005000100", "b4000a0003000100", "c409d20009000100", "88133c0014000100", "dc056e000a000100", "1027be0007000200", "b4006e0007000000", "c8008c0003000100"], ["8c00dc0007000100", "7c01000007000100", "2c01aa001e000100", "b004500011000100", "c409d20009000100", "88133c0014000100", "1027be0007000200", "1400640014000100", "b4006e0007000000", "c8008c0003000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["1400500005000100", "b4000a0003000100", "c409d20009000100", "88133c0014000100", "dc056e000a000100", "1027be0007000200", "b400820007000000", "c8008c0003000100"], ["8c00dc0007000100", "7c01000007000100", "2c01aa001e000100", "b004500011000100", "c409d20009000100", "88133c0014000100", "1027be0007000200", "1400640014000100", "b400820007000000", "c8008c0003000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["1400500005000100", "b4000a0003000100", "c409d20009000100", "88133c0014000100", "dc056e000a000100", "1027be0007000200", "b4005a0007000000", "b80b640014000100"], ["8c00dc0007000100", "7c01000007000100", "2c01aa001e000100", "b004500011000100", "c409d20009000100", "88133c0014000100", "1027be0007000200", "1400640014000100", "b4005a0007000000", "b80b640014000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["1400500005000100", "b4000a0003000100", "c409d20009000100", "8813640014000100", "dc056e000a000100", "1027be0007000200"], ["8c00dc0007000100", "7c01000007000100", "2c01aa001e000100", "b004500011000100", "c409d20009000100", "8813640014000100", "1027be0007000200", "1400640014000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["1400500005000100", "b4000a0003000100", "c409a00009000100", "88133c0014000100", "dc056e000a000100", "1027be0007000200", "c800960005000100"], ["8c00dc0007000100", "7c01000007000100", "2c01aa001e000100", "b004500011000100", "c409a00009000100", "88133c0014000100", "1027be0007000200", "1400640014000100", "c800960005000100"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["1400500005000100", "b4000a0003000100", "c409d20009000100", "88133c0014000100", "dc056e000a000100", "1027be0007000200", "b400aa0007000100"], ["8c00dc0007000100", "7c01000007000100", "2c01aa001e000100", "b004500011000100", "c409d20009000100", "88133c0014000100", "1027be0007000200", "1400640014000100", "b400aa0007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["aa00320005000100", "2c018c0014000100", "20038c0005000100", "d007820014000100", "881314000100", "7017aa001e000100", "1027b40007000500"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["aa00320005000100", "2c018c0014000100", "20038c0005000100", "d007820014000100", "881314000100", "7017aa001e000100", "1027b40007000500", "b400a00007000400"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["aa00500005000100", "2c018c0014000100", "20038c0005000100", "d007820014000100", "881314000100", "7017aa001e000100", "1027b40007000500", "b400960007000400"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["aa00320005000100", "2c018c0014000100", "20038c0005000100", "d007820014000100", "881314000100", "7017aa001e000100", "1027b40007000500", "b400640007000400"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["aa00320005000000", "2c018c0014000000", "20038c0005000000", "c409960014000000", "881314000000", "7017aa001e000000", "1027b40007000000", "b4006e0007000000"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["aa00500005000100", "2c018c0014000100", "20038c0005000100", "c409960014000100", "881314000100", "7017aa001e000100", "1027b40007000500", "b4006e0007000400"]]},
+      {"id": 6, "name": "Pop", "banks": [["aa00500005000100", "2c018c0014000100", "20038c0005000100", "d007820014000100", "881314000100", "7017aa001e000100", "1027b40007000500", "b4006e0007000400"]]},
+      {"id": 7, "name": "Jazz", "banks": [["aa00500005000100", "2c018c0014000100", "20038c0005000100", "d007820014000100", "881314000100", "7017aa001e000100", "1027b40007000500", "b400820007000400"]]},
+      {"id": 8, "name": "Classical", "banks": [["aa00320005000100", "2c018c0014000100", "20038c0005000100", "b80b6e0014000100", "881314000100", "7017aa001e000100", "1027b40007000500", "b4005a0007000400"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["aa00320005000100", "2c018c0014000100", "20038c0005000100", "d007820014000100", "88130a0014000100", "7017aa001e000100", "1027b40007000500"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["aa00780005000100", "2c01780014000100", "2003780005000100", "d007780014000100", "8813780014000100", "701778001e000100", "1027780007000500"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["aa00500005000100", "2c018c0014000100", "20038c0005000100", "d007820014000100", "88130a0014000100", "7017aa001e000100", "1027b40007000500", "b400a00007000400"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["c8001e0005000100", "e803280005000100", "b80bc80005000100", "a00f8c000a000100", "88135a0014000100"]]},
+      {"id": 1, "name": "Rock Classic", "banks": [["c8001e0005000100", "e803280005000100", "b80bc80005000100", "a00f8c000a000100", "88135a0014000100", "b400960007000100"]]},
+      {"id": 2, "name": "Acoustic", "banks": [["c800780005000100", "e803780005000100", "b80b780005000100", "a00f78000a000100", "8813780014000100", "7c155a0007000100"]]},
+      {"id": 3, "name": "Rap", "banks": [["c8001e0005000100", "e803280005000100", "b80bc80005000100", "a00f8c000a000100", "88135a0014000100", "8813960007000200", "b80ba00007000100"]]},
+      {"id": 4, "name": "Hi-Fi Live", "banks": [["c8001e0005000100", "e803280005000100", "b80bc80005000100", "a00f8c000a000100", "88135a0014000100", "7c155a0007000100", "b400500007000000", "6400460007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["5a00b40008000000", "960055000c000100", "7c01aa000a000100", "b00464000a000100", "c4099b000a000100", "b80bb4000a000200"]]},
+      {"id": 1, "name": "Clear Vocals", "banks": [["5a00b40008000000", "960055000c000100", "7c01aa000a000100", "b00464000a000100", "c4099b000a000100", "b80bb4000a000200", "b4005a0005000000", "f00a96000a000100"]]},
+      {"id": 2, "name": "Hi-Fi Live", "banks": [["5a00b40008000000", "960055000c000100", "7c01aa000a000100", "b00464000a000100", "c4099b000a000100", "b80bb4000a000200", "b400500007000000"]]},
+      {"id": 3, "name": "Pop", "banks": [["5a00b40008000000", "960055000c000100", "7c01aa000a000100", "b00464000a000100", "c4099b000a000100", "b80bb4000a000200", "500064000a000000", "9001a00003000100"]]},
+      {"id": 4, "name": "Rock Classic", "banks": [["5a00b40008000000", "960055000c000100", "7c01aa000a000100", "b00464000a000100", "c4099b000a000100", "b80bb4000a000200", "b400aa0007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["be00aa0006000000", "840332000a000100", "b80b8c000a000100", "9411aa0014000100", "401fb4000a000200"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["be00aa0006000000", "840332000a000100", "b80b8c000a000100", "9411aa0014000100", "401fb4000a000200", "b400a00007000000"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["be00aa0006000000", "840332000a000100", "b80b8c000a000100", "9411aa0014000100", "401fb4000a000200", "b400960007000000", "c8008c0003000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["be00aa0006000000", "840332000a000100", "b80b8c000a000100", "9411aa0014000100", "401fb4000a000200", "b400640007000000"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["be00aa0006000000", "840332000a000100", "b80b8c000a000100", "9411aa0014000100", "401fb4000a000200", "b4006e0007000000", "c4098c000a000100"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["be00aa0006000000", "840332000a000100", "b80b8c000a000100", "9411aa0014000100", "401fb4000a000200", "b4006e0007000000", "c4098c000a000100", "c8008c0003000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["be00aa0006000000", "840332000a000100", "b80b8c000a000100", "9411aa0014000100", "401fb4000a000200", "b4006e0007000000", "c8008c0003000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["be00aa0006000000", "840332000a000100", "b80b8c000a000100", "9411aa0014000100", "401fb4000a000200", "b400820007000000", "c8008c0003000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["be00aa0006000000", "840332000a000100", "b80b8c000a000100", "9411aa0014000100", "401fb4000a000200", "b400820007000000", "b80b640014000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["be00aa0006000000", "840332000a000100", "b80b8c000a000100", "9411aa0014000100", "401fb4000a000200", "8813a00014000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["be00780006000000", "840378000a000100", "b80b78000a000100", "9411780014000100", "401f78000a000200"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["be00aa0006000000", "840332000a000100", "b80b8c000a000100", "9411aa0014000100", "401fb4000a000200", "b400aa0007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["b400320005000100", "d0078c000a000100", "800c50000f000100", "50145a0014000100", "0000780000000100", "0000780000000200"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["b400320005000100", "d0078c000a000100", "800c50000f000100", "50145a0014000100", "0000780000000100", "0000780000000200", "b400a00007000000"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["b400320005000100", "d0078c000a000100", "800c50000f000100", "50145a0014000100", "0000780000000100", "0000780000000200", "b400960007000000", "c8008c0003000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["b400320005000100", "d0078c000a000100", "800c50000f000100", "50145a0014000100", "0000780000000100", "0000780000000200", "b400640007000000"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["b400320005000100", "d0078c000a000100", "800c50000f000100", "50145a0014000100", "0000780000000100", "0000780000000200", "b4006e0007000000", "a00f8c000a000100"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["b400320005000100", "d0078c000a000100", "800c50000f000100", "50145a0014000100", "0000780000000100", "0000780000000200", "b4006e0007000000", "a00f8c000a000100", "c8008c0003000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["b400320005000100", "d0078c000a000100", "800c50000f000100", "50145a0014000100", "0000780000000100", "0000780000000200", "b4006e0007000000", "c8008c0003000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["b400320005000100", "d0078c000a000100", "800c50000f000100", "50145a0014000100", "0000780000000100", "0000780000000200", "b400820007000000", "c8008c0003000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["b400320005000100", "d0078c000a000100", "800c50000f000100", "50145a0014000100", "0000780000000100", "0000780000000200", "b400820007000000", "b80b640014000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["b400320005000100", "d0078c000a000100", "800c50000f000100", "50145a0014000100", "0000780000000100", "0000780000000200", "8813a00014000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["b400780000000100", "d007780000000100", "800c780000000100", "5014780000000100", "0000780000000100", "0000780000000200"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["b400320005000100", "d0078c000a000100", "800c50000f000100", "50145a0014000100", "0000780000000100", "0000780000000200", "b400aa0007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["5000960004000000", "18013c0005000100", "b004500007000100", "f00ac8000a000100", "a00f96000a000100", "1027960007000200", "88135a0019000100"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["5000960004000000", "18013c0005000100", "b004500007000100", "f00ac8000a000100", "a00f96000a000100", "1027960007000200", "88135a0019000100", "b400b40007000000"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["5000960004000000", "18013c0005000100", "b004500007000100", "f00ac8000a000100", "a00f96000a000100", "1027960007000200", "88135a0019000100", "b400aa0007000000", "1801500003000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["5000960004000000", "18013c0005000100", "b004500007000100", "f00ac8000a000100", "a00f96000a000100", "1027960007000200", "88135a0019000100", "c800460007000000"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["5000960004000000", "18013c0005000100", "b004500007000100", "f00ac8000a000100", "a00f96000a000100", "1027960007000200", "88135a0019000100", "b80b96000a000100"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["5000960004000000", "18013c0005000100", "b004500007000100", "f00ac8000a000100", "a00f96000a000100", "1027960007000200", "88135a0019000100", "b400460007000000", "a00f5a000a000100", "c800b40003000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["5000960004000000", "18013c0005000100", "b004500007000100", "f00ac8000a000100", "a00f96000a000100", "1027960007000200", "88135a0019000100", "b4003c0007000000", "1801aa0003000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["5000960004000000", "18013c0005000100", "b004500007000100", "f00ac8000a000100", "a00f96000a000100", "1027960007000200", "88135a0019000100", "3200a00007000100", "9001460003000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["5000960004000000", "18013c0005000100", "b004500007000100", "f00ac8000a000100", "a00f96000a000100", "1027960007000200", "88135a0019000100", "3200aa0007000000", "b80b460014000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["5000960004000000", "18013c0005000100", "b004500007000100", "f00ac8000a000100", "a00f96000a000100", "1027960007000200", "88135a0019000100", "6419960005000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["5000960004000000", "18013c0005000100", "b004500007000100", "f00ac8000a000100", "a00f96000a000100", "1027960007000200", "88135a0019000100"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["5000960004000000", "18013c0005000100", "b004500007000100", "f00ac8000a000100", "a00f96000a000100", "1027960007000200", "88135a0019000100", "3200b40007000100", "e803a00003000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["a0005a0005000100", "be00640007000100", "e803a00006000100", "540b5a0014000100", "c012500028000100", "7017be0005000200"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["a0005a0005000100", "be00640007000100", "e803a00006000100", "540b5a0014000100", "c012500028000100", "7017be0005000200", "b400a00007000000"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["a0005a0005000100", "be00640007000100", "e803a00006000100", "540b5a0014000100", "c012500028000100", "7017be0005000200", "b400960007000000", "c8008c0003000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["a0005a0005000100", "be00640007000100", "e803a00006000100", "540b5a0014000100", "c012500028000100", "7017be0005000200", "b400640007000000"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["a0005a0005000100", "be00640007000100", "e803a00006000100", "540b5a0014000100", "c012500028000100", "7017be0005000200", "b4006e0007000000", "c4098c000a000100"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["a0005a0005000100", "be00640007000100", "e803a00006000100", "540b5a0014000100", "c012500028000100", "7017be0005000200", "b4006e0007000000", "c4098c000a000100", "c8008c0003000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["a0005a0005000100", "be00640007000100", "e803a00006000100", "540b5a0014000100", "c012500028000100", "7017be0005000200", "b4006e0007000000", "c8008c0003000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["a0005a0005000100", "be00640007000100", "e803a00006000100", "540b5a0014000100", "c012500028000100", "7017be0005000200", "b400820007000000", "c8008c0003000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["a0005a0005000100", "be00640007000100", "e803a00006000100", "540b5a0014000100", "c012500028000100", "7017be0005000200", "b400820007000000", "b80b640014000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["a0005a0005000100", "be00640007000100", "e803a00006000100", "540b5a0014000100", "c012500028000100", "7017be0005000200", "8813a00014000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["a000780005000100", "be00780007000100", "e803780006000100", "540b780014000100", "c012780028000100", "7017780005000200"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["a0005a0005000100", "be00640007000100", "e803a00006000100", "540b5a0014000100", "c012500028000100", "7017be0005000200", "b400aa0007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["b400500005000200", "1e00460003000200", "84038c000a000200", "6419500005000200"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["b400500005000200", "1e00460003000200", "84038c000a000200", "6419500005000200", "6400b40007000200"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["b400500005000200", "1e00460003000200", "84038c000a000200", "6419500005000200", "9001b40003000200"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["b400500005000200", "1e00460003000200", "84038c000a000200", "6419500005000200", "64003c0007000200"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["b400500005000200", "1e00460003000200", "84038c000a000200", "6419500005000200", "b80bb4000a000200", "9411960005000200"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["b400500005000200", "1e00460003000200", "84038c000a000200", "6419500005000200", "b400460007000400", "a00f50000a000200", "f401b40003000200"]]},
+      {"id": 6, "name": "Pop", "banks": [["b400500005000200", "1e00460003000200", "84038c000a000200", "6419500005000200", "64005a0007000200", "9001b40003000200"]]},
+      {"id": 7, "name": "Jazz", "banks": [["b400500005000200", "1e00460003000200", "84038c000a000200", "6419500005000200", "b4008c0007000400", "f401b40003000200"]]},
+      {"id": 8, "name": "Classical", "banks": [["b400500005000200", "1e00460003000200", "84038c000a000200", "6419500005000200", "b400b40007000400", "b80b3c0014000200"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["b400500005000200", "1e00460003000200", "84038c000a000200", "6419500005000200", "7017b40014000200"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["b400780005000200", "1e00780003000200", "840378000a000200", "6419780005000200"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["b400500005000200", "1e00460003000200", "84038c000a000200", "6419500005000200", "2c01b40003000200"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["3700aa0007000100", "78001e0005000100", "c201a0000f000100", "b00428000a000100", "d80eb4000a000100", "701764000a000100", "1027aa0007000200"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["3700aa0007000100", "78001e0005000100", "c201a0000f000100", "b00428000a000100", "d80eb4000a000100", "701764000a000100", "1027aa0007000200", "b400a00007000000"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["3700aa0007000100", "78001e0005000100", "c201a0000f000100", "b00428000a000100", "d80eb4000a000100", "701764000a000100", "1027aa0007000200", "b400960007000000", "c8008c0003000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["3700aa0007000100", "78001e0005000100", "c201a0000f000100", "b00428000a000100", "d80eb4000a000100", "701764000a000100", "1027aa0007000200", "b400640007000000"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["3700aa0007000100", "78001e0005000100", "c201a0000f000100", "b00428000a000100", "d80eb4000a000100", "701764000a000100", "1027aa0007000200", "b4006e0007000000", "c4098c000a000100"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["3700aa0007000100", "78001e0005000100", "c201a0000f000100", "b00428000a000100", "d80eb4000a000100", "701764000a000100", "1027aa0007000200", "b4006e0007000000", "c4098c000a000100", "c8008c0003000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["3700aa0007000100", "78001e0005000100", "c201a0000f000100", "b00428000a000100", "d80eb4000a000100", "701764000a000100", "1027aa0007000200", "b4006e0007000000", "c8008c0003000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["3700aa0007000100", "78001e0005000100", "c201a0000f000100", "b00428000a000100", "d80eb4000a000100", "701764000a000100", "1027aa0007000200", "b400820007000000", "c8008c0003000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["7800460005000100", "2003460014000100", "c201960014000100", "a00faa000a000100", "1027aa0007000200", "b400820007000000", "b80b640014000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["3700aa0007000100", "78001e0005000100", "c201a0000f000100", "b00428000a000100", "d80eb4000a000100", "701764000a000100", "1027aa0007000200", "8813a00014000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["3700780007000100", "78001e0005000100", "c20178000f000100", "b00478000a000100", "d80e78000a000100", "701778000a000100", "1027780007000200"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["3700aa0007000100", "78001e0005000100", "c201a0000f000100", "b00428000a000100", "d80eb4000a000100", "701764000a000100", "1027aa0007000200", "b400aa0007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["7800460005000100", "2003460014000100", "c201960014000100", "a00faa000a000100", "1027aa0007000200"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["7800460005000100", "2003460014000100", "c201960014000100", "a00faa000a000100", "1027aa0007000200", "b400a00007000000"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["7800460005000100", "2003460014000100", "c201960014000100", "a00faa000a000100", "1027aa0007000200", "b400960007000000", "c8008c0003000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["7800460005000100", "2003460014000100", "c201960014000100", "a00faa000a000100", "1027aa0007000200", "b400640007000000"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["7800460005000100", "2003460014000100", "c201960014000100", "a00faa000a000100", "1027aa0007000200", "b4006e0007000000", "c4098c000a000100"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["7800460005000100", "2003460014000100", "c201960014000100", "a00faa000a000100", "1027aa0007000200", "b4006e0007000000", "c4098c000a000100", "c8008c0003000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["7800460005000100", "2003460014000100", "c201960014000100", "a00faa000a000100", "1027aa0007000200", "b4006e0007000000", "c8008c0003000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["7800460005000100", "2003460014000100", "c201960014000100", "a00faa000a000100", "1027aa0007000200", "b400820007000000", "c8008c0003000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["7800460005000100", "2003460014000100", "c201960014000100", "a00faa000a000100", "1027aa0007000200", "b400820007000000", "b80b640014000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["7800460005000100", "2003460014000100", "c201960014000100", "a00faa000a000100", "1027aa0007000200", "401fa00014000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["7800780005000100", "2003780014000100", "c201780014000100", "a00f78000a000100", "1027780007000200", "8813780014000100"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["7800460005000100", "2003460014000100", "c201960014000100", "a00faa000a000100", "1027aa0007000200", "b400aa0007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["6400c80007000000", "5e018c0014000100", "e8035a000a000100", "b80ba5000f000100", "c012960014000100", "9c183c0028000100", "14005a0014000100", "e02eaa0007000200"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["6400c80007000000", "5e018c0014000100", "e8035a000a000100", "b80ba5000f000100", "c012960014000100", "9c183c0028000100", "14005a0014000100", "e02eaa0007000200", "b400a00007000000"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["6400c80007000000", "5e018c0014000100", "e8035a000a000100", "b80ba5000f000100", "c012960014000100", "9c183c0028000100", "14005a0014000100", "e02eaa0007000200", "b400960007000000", "c8008c0003000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["6400c80007000000", "5e018c0014000100", "e8035a000a000100", "b80ba5000f000100", "c012960014000100", "9c183c0028000100", "14005a0014000100", "e02eaa0007000200", "b400640007000000"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["6400c80007000000", "5e018c0014000100", "e8035a000a000100", "b80ba5000f000100", "c012960014000100", "9c183c0028000100", "14005a0014000100", "e02eaa0007000200", "b4006e0007000000", "c4098c000a000100"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["6400c80007000000", "5e018c0014000100", "e8035a000a000100", "b80ba5000f000100", "c012960014000100", "9c183c0028000100", "14005a0014000100", "e02eaa0007000200", "b4006e0007000000", "c4098c000a000100", "c8008c0003000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["6400c80007000000", "5e018c0014000100", "e8035a000a000100", "b80ba5000f000100", "c012960014000100", "9c183c0028000100", "14005a0014000100", "e02eaa0007000200", "b4006e0007000000", "c8008c0003000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["6400c80007000000", "5e018c0014000100", "e8035a000a000100", "b80ba5000f000100", "c012960014000100", "9c183c0028000100", "14005a0014000100", "e02eaa0007000200", "b400820007000000", "c8008c0003000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["6400c80007000000", "5e018c0014000100", "e8035a000a000100", "b80ba5000f000100", "c012960014000100", "9c183c0028000100", "14005a0014000100", "e02eaa0007000200", "b400820007000000", "b80b640014000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["6400c80007000000", "5e018c0014000100", "e8035a000a000100", "b80ba5000f000100", "c012960014000100", "9c183c0028000100", "14005a0014000100", "e02eaa0007000200", "7017a00014000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["6400780007000000", "5e01780014000100", "e80378000a000100", "b80b78000f000100", "c012780014000100", "9c18780028000100", "1400780014000100", "e02e780007000200"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["6400c80007000000", "5e018c0014000100", "e8035a000a000100", "b80ba5000f000100", "c012960014000100", "9c183c0028000100", "14005a0014000100", "e02eaa0007000200", "b400aa0007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000200"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000200", "b400a00007000000"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000200", "b400960007000000", "c8008c0003000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000200", "b400640007000000"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000200", "b4006e0007000000", "a00f8c000a000100"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000200", "b4006e0007000000", "a00f8c000a000100", "c8008c0003000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000200", "b4006e0007000000", "c8008c0003000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000200", "b400820007000000", "c8008c0003000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000200", "b400820007000000", "b80b640014000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000200", "8813a00014000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["b400780005000100", "8403780007000100", "d007780014000100", "941178001e000100", "641978000a000100", "1027780007000200"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["b400500005000100", "8403a00007000100", "d007960014000100", "94113c001e000100", "64198c000a000100", "1027aa0007000200", "b400aa0007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["7800c80007000000", "b80b3c0007000000", "b80bb4000a000100", "dc0546000a000100", "820064000c000100", "881314000f000100", "401faa0007000200"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["7800be0007000000", "b80b3c0007000000", "b80bb4000a000100", "dc0546000a000100", "820064000c000100", "881314000f000100", "401faa0007000200", "b400a00007000000"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["7800c80007000000", "b80b3c0007000000", "b80bb4000a000100", "dc0546000a000100", "820064000c000100", "881314000f000100", "401faa0007000200", "b400960007000000", "c8008c0003000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["7800c80007000000", "b80b3c0007000000", "b80bb4000a000100", "dc0546000a000100", "820064000c000100", "881314000f000100", "401faa0007000200", "b400640007000000"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["7800c80007000000", "b80b3c0007000000", "b80bb4000a000100", "dc0546000a000100", "820064000c000100", "881314000f000100", "401faa0007000200", "b4006e0007000000", "c4098c000a000100"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["7800c80007000000", "b80b3c0007000000", "b80bb4000a000100", "dc0546000a000100", "820064000c000100", "881314000f000100", "401faa0007000200", "b4006e0007000000", "c4098c000a000100", "c8008c0003000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["7800c80007000000", "b80b3c0007000000", "b80bb4000a000100", "dc0546000a000100", "820064000c000100", "881314000f000100", "401faa0007000200", "b4006e0007000000", "c8008c0003000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["7800c80007000000", "b80b3c0007000000", "b80bb4000a000100", "dc0546000a000100", "820064000c000100", "881314000f000100", "401faa0007000200", "b400820007000000", "c8008c0003000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["7800c80007000000", "b80b3c0007000000", "b80bb4000a000100", "dc0546000a000100", "820064000c000100", "881314000f000100", "401faa0007000200", "b400820007000000", "b80b640014000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["7800c80007000000", "b80b3c0007000000", "b80bb4000a000100", "dc0546000a000100", "820064000c000100", "881314000f000100", "401faa0007000200", "8813a00014000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["7800c80007000000", "b80b3c0007000000", "b80bb4000a000100", "dc0546000a000100", "820078000c000100", "881314000f000100", "401faa0007000200"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["7800c80007000000", "b80b3c0007000000", "b80bb4000a000100", "dc0546000a000100", "820064000c000100", "881314000f000100", "401faa0007000200", "b400aa0007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["b400320005000100", "d0078c000a000100", "800c50000f000100", "50145a0014000100"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["b400320005000100", "d0078c000a000100", "800c50000f000100", "50145a0014000100", "b400a00007000200"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["b400320005000100", "d0078c000a000100", "800c50000f000100", "50145a0014000100", "b400960007000200", "c8008c0003000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["b400320005000100", "d0078c000a000100", "800c50000f000100", "50145a0014000100", "b400640007000200"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["b400320005000100", "d0078c000a000100", "800c50000f000100", "50145a0014000100", "b4006e0007000200", "a00f8c000a000100"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["b400320005000100", "d0078c000a000100", "800c50000f000100", "50145a0014000100", "b4006e0007000200", "a00f8c000a000100", "c8008c0003000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["b400320005000100", "d0078c000a000100", "800c50000f000100", "50145a0014000100", "b4006e0007000200", "c8008c0003000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["b400320005000100", "d0078c000a000100", "800c50000f000100", "50145a0014000100", "b400820007000200", "c8008c0003000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["b400320005000100", "d0078c000a000100", "800c50000f000100", "50145a0014000100", "b400820007000200", "b80b640014000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["b400320005000100", "d0078c000a000100", "800c50000f000100", "50145a0014000100", "8813a00014000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["b400780000000100", "d007780000000100", "800c780000000100", "5014780000000100"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["b400320005000100", "d0078c000a000100", "800c50000f000100", "50145a0014000100", "b400aa0007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["2c0146000a000100", "b80bb4000a000100", "a816460012000100", "e80350000a000100", "c800aa0007000000"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["2c0146000a000100", "b80bb4000a000100", "a816460012000100", "e80350000a000100", "c800aa0007000000", "5000a0000a000100"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["2c0146000a000100", "b80bb4000a000100", "a816460012000100", "e80350000a000100", "c800aa0007000000", "5000960007000000", "c201aa0003000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["2c0146000a000100", "b80bb4000a000100", "a816460012000100", "e80350000a000100", "c800aa0007000000", "50003c0007000000"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["2c0146000a000100", "b80bb4000a000100", "a816460012000100", "e80350000a000100", "c800aa0007000000", "800c960008000100"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["2c0146000a000100", "b80bb4000a000100", "a816460012000100", "e80350000a000100", "c800aa0007000000", "5000460007000000", "a00f5a000a000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["2c0146000a000100", "b80bb4000a000100", "a816460012000100", "e80350000a000100", "c800aa0007000000", "b4003c0007000000", "f401b40003000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["2c0146000a000100", "b80bb4000a000100", "a816460012000100", "e80350000a000100", "c800aa0007000000", "3200960007000100", "c201aa0003000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["2c0146000a000100", "b80bb4000a000100", "a816460012000100", "e80350000a000100", "c800aa0007000000", "3200a00007000000", "b80b46000a000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["2c0146000a000100", "b80bb4000a000100", "a816460012000100", "e80350000a000100", "c800aa0007000000", "6419b40014000100", "1027960005000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["2c01780000000100", "b80b780000000100", "a816780000000100", "e803780000000100", "c800780000000000"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["2c0146000a000100", "b80bb4000a000100", "a816460012000100", "e80350000a000100", "c800aa0007000000", "3200960007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["6400500003000100", "2003a00007000100", "9411b4000a000100", "6419460014000100", "5000960007000000", "0000780000000200"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["6400500003000100", "2003a00007000100", "9411b4000a000100", "6419460014000100", "5000960007000000", "0000780000000200", "b400a00007000000"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["6400500003000100", "2003a00007000100", "9411b4000a000100", "6419460014000100", "5000960007000000", "0000780000000200", "b400960007000000", "c800a00003000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["6400500003000100", "2003a00007000100", "9411b4000a000100", "6419460014000100", "5000960007000000", "0000780000000200", "b400500007000000"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["6400500003000100", "2003a00007000100", "9411b4000a000100", "6419460014000100", "5000960007000000", "0000780000000200", "b4006e0007000000", "f00a8c000a000100"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["6400500003000100", "2003a00007000100", "9411b4000a000100", "6419460014000100", "5000960007000000", "0000780000000200", "b400460007000000", "c800960003000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["6400500003000100", "2003a00007000100", "9411b4000a000100", "6419460014000100", "5000960007000000", "0000780000000200", "b4006e0007000000", "2c01a00003000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["6400500003000100", "2003a00007000100", "9411b4000a000100", "6419460014000100", "5000960007000000", "0000780000000200", "b400a00007000000", "c8008c0003000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["6400500003000100", "2003a00007000100", "9411b4000a000100", "6419460014000100", "5000960007000000", "0000780000000200", "b4008c0007000000", "b80b500014000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["6400500003000100", "2003a00007000100", "9411b4000a000100", "6419460014000100", "5000960007000000", "0000780000000200", "8813a00014000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["6400780003000100", "2003780007000100", "941178000a000100", "6419780014000100", "5000780007000000", "0000780000000200"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["6400500003000100", "2003a00007000100", "9411b4000a000100", "6419460014000100", "5000960007000000", "0000780000000200", "b400aa0007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["b400460004000100", "8a028c0007000100", "d0078c0014000100", "7017460028000100", "b80b64000a000100", "a00f8c0014000100", "1027aa0007000200"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["b400460004000100", "8a028c0007000100", "d0078c0014000100", "7017460028000100", "b80b64000a000100", "a00f8c0014000100", "1027aa0007000200", "b400a00007000000"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["b400460004000100", "8a028c0007000100", "d0078c0014000100", "7017460028000100", "b80b64000a000100", "a00f8c0014000100", "1027aa0007000200", "b400960007000000", "c8008c0003000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["b400460004000100", "8a028c0007000100", "d0078c0014000100", "7017460028000100", "b80b64000a000100", "a00f8c0014000100", "1027aa0007000200", "b400640007000000"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["b400460004000100", "8a028c0007000100", "d0078c0014000100", "7017460028000100", "b80b64000a000100", "a00f8c0014000100", "1027aa0007000200", "b4006e0007000000", "c4098c000a000100"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["b400460004000100", "8a028c0007000100", "d0078c0014000100", "7017460028000100", "b80b64000a000100", "a00f8c0014000100", "1027aa0007000200", "b4006e0007000000", "c4098c000a000100", "c8008c0003000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["b400460004000100", "8a028c0007000100", "d0078c0014000100", "7017460028000100", "b80b64000a000100", "a00f8c0014000100", "1027aa0007000200", "b4006e0007000000", "c8008c0003000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["b400460004000100", "8a028c0007000100", "d0078c0014000100", "7017460028000100", "b80b64000a000100", "a00f8c0014000100", "1027aa0007000200", "b400820007000000", "c8008c0003000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["b400460004000100", "8a028c0007000100", "d0078c0014000100", "7017460028000100", "b80b64000a000100", "a00f8c0014000100", "1027aa0007000200", "b400820007000000", "b80b640014000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["b400460004000100", "8a028c0007000100", "d0078c0014000100", "7017460028000100", "b80b64000a000100", "a00f8c0014000100", "1027aa0007000200", "8813a00014000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["b400780004000100", "8a02780007000100", "d007780014000100", "7017780028000100", "b80b78000a000100", "a00f780014000100", "1027780007000200"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["b400460004000100", "8a028c0007000100", "d0078c0014000100", "7017460028000100", "b80b64000a000100", "a00f8c0014000100", "1027aa0007000200", "b400aa0007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["c80006000100", "e803320007000100", "b80b07000100", "f401500007000100", "3421960007000100", "2d00780007000400", "941100000a000100"]]},
+      {"id": 1, "name": "Hi-Fi Live", "banks": [["c80006000100", "e803320007000100", "b80b07000100", "580214000c000100", "3421960007000100", "2d00780007000400", "941100000a000100", "641900000a000100"]]},
+      {"id": 2, "name": "Rock Classic", "banks": [["c80006000100", "e803320007000100", "b80b07000100", "f401500007000100", "3421960007000100", "2d00780007000400", "941100000a000100", "2c0114000a000100"]]},
+      {"id": 3, "name": "Jazz", "banks": [["c80006000100", "e80307000100", "b80b07000100", "f401500007000100", "64193c0007000100", "2d00780007000400", "941100000a000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["f40146000a000100", "dc05a00007000100", "a00f280014000100", "c80046000a000100", "d00700000a000100", "641914000f000100", "2d00790007000200", "9808500007000100", "2c015a000a000100", "840364000a000100", "3421aa0014000100", "7c15500014000100"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["f40146000a000100", "dc05a00007000100", "a00f280014000100", "c80046000a000100", "d00700000a000100", "641914000f000100", "2d00790007000200", "9808500007000100", "2c015a000a000100", "840364000a000100", "3421aa0014000100", "7c15500014000100", "b4008c0007000400"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["f40146000a000100", "dc05a00007000100", "a00f280014000100", "c80046000a000100", "d00700000a000100", "641914000f000100", "2d00790007000200", "9808500007000100", "2c015a000a000100", "840364000a000100", "3421aa0014000100", "7c15500014000100", "c800960003000100"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["f40146000a000100", "dc05a00007000100", "a00f280014000100", "c80046000a000100", "d00700000a000100", "641914000f000100", "2d00790007000200", "9808500007000100", "2c015a000a000100", "840364000a000100", "3421aa0014000100", "7c15500014000100", "b400500007000400"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["f40146000a000100", "dc05a00007000100", "a00f280014000100", "c80046000a000100", "d00700000a000100", "641914000f000100", "2d00790007000200", "9808500007000100", "2c015a000a000100", "840364000a000100", "3421aa0014000100", "7c15500014000100", "b4005a0005000400", "f00a8c000a000100"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["f40146000a000100", "dc05a00007000100", "a00f280014000100", "c80046000a000100", "d00700000a000100", "641914000f000100", "2d00790007000200", "9808500007000100", "2c015a000a000100", "840364000a000100", "3421aa0014000100", "7c15500014000100", "b400460007000400", "c800960005000100"]]},
+      {"id": 6, "name": "Pop", "banks": [["f40146000a000100", "dc05a00007000100", "a00f280014000100", "c80046000a000100", "d00700000a000100", "641914000f000100", "2d00790007000200", "9808500007000100", "2c015a000a000100", "840364000a000100", "3421aa0014000100", "7c15500014000100", "500064000a000400", "9001960003000100"]]},
+      {"id": 7, "name": "Jazz", "banks": [["f40146000a000100", "dc05a00007000100", "a00f280014000100", "c80046000a000100", "d00700000a000100", "641914000f000100", "2d00790007000200", "9808500007000100", "2c015a000a000100", "840364000a000100", "3421aa0014000100", "7c15500014000100", "b400960007000400", "c800960003000100"]]},
+      {"id": 8, "name": "Classical", "banks": [["f40146000a000100", "dc05a00007000100", "a00f280014000100", "c80046000a000100", "d00700000a000100", "641914000f000100", "2d00790007000200", "9808500007000100", "2c015a000a000100", "840364000a000100", "3421aa0014000100", "7c15500014000100", "b400960007000400", "b80b500014000100"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["f40146000a000100", "dc05a00007000100", "a00f280014000100", "c80046000a000100", "d00700000a000100", "641914000f000100", "2d00790007000200", "9808500007000100", "2c015a000a000100", "840364000a000100", "3421aa0014000100", "7c15500014000100", "7c15960014000100"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["b80b3c0007000400", "b80b3c0007000500", "a00f780000000100", "c800780000000100", "d007780000000100", "6419780000000100", "2d00780000000200", "9808780000000100", "2c01780000000100", "8403780000000100", "3421780000000100", "7c15780000000100"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["f40146000a000100", "dc05a00007000100", "a00f280014000100", "c80046000a000100", "d00700000a000100", "641914000f000100", "2d00790007000200", "9808500007000100", "2c015a000a000100", "840364000a000100", "3421aa0014000100", "7c15500014000100", "b4008c0007000100"]]}
+    ],
+    [
+      {"id": 0, "name": "Baseus Classic", "banks": [["32003c0003000200", "2c01500008000200", "7a0d460014000200", "5c12b4001e000200", "301196001e000200", "401f6e0014000200", "3c00820014000200", "d60687001e000200"]]},
+      {"id": 1, "name": "Deep Bass", "banks": [["32006e0003000200", "2c01500008000200", "7a0d460014000200", "5c12b4001e000200", "301196001e000200", "401f6e0014000200", "3c00820014000200", "d60687001e000200"]]},
+      {"id": 2, "name": "Cinematic Effect", "banks": [["32003c0003000200", "2c016e0008000200", "7a0d460014000200", "5c12b4001e000200", "3011a0001e000200", "401f6e0014000200", "3c00820014000200", "d60687001e000200"]]},
+      {"id": 3, "name": "Hi-Fi Live", "banks": [["32000a0003000200", "2c01500008000200", "7a0d640014000200", "5c12b4001e000200", "301196001e000200", "401f6e0014000200", "3c00820014000200", "d60687001e000200"]]},
+      {"id": 4, "name": "Clear Vocals", "banks": [["32003c0003000200", "2c01500008000200", "7a0d640014000200", "5c12b9001e000200", "3011aa001e000200", "401f6e0014000200", "3c00820014000200", "d60687001e000200"]]},
+      {"id": 5, "name": "DJ Effect", "banks": [["32005a0003000200", "2c01320008000200", "7a0d460014000200", "5c1296001e000200", "301196001e000200", "401f6e0014000200", "3c00820014000200", "d60687001e000200", "f401b40003000200"]]},
+      {"id": 6, "name": "Pop", "banks": [["3200280003000200", "2c01500008000200", "7a0d460014000200", "9411a0001e000200", "3c0f96000a000200", "401f460014000200", "3c00820014000200", "d60687001e000200"]]},
+      {"id": 7, "name": "Jazz", "banks": [["3200500003000200", "2c01500008000200", "7a0d460014000200", "5c12b4001e000200", "301196001e000200", "401f6e0014000200", "3c00820014000200", "d60687001e000200", "f401b40003000200"]]},
+      {"id": 8, "name": "Classical", "banks": [["3200500003000200", "2c01500008000200", "7a0d460014000200", "5c12b4001e000200", "30118c001e000200", "401f6e0014000200", "3c00820014000200", "d60687001e000200"]]},
+      {"id": 9, "name": "Treble Boost", "banks": [["32003c0003000200", "2c01500008000200", "7a0d460014000200", "9411b9001e000200", "301196001e000200", "401f960014000200", "3c00820014000200", "d60687001e000200"]]},
+      {"id": 10, "name": "Acoustic", "banks": [["32003c0003000200", "2c01500008000200", "7a0d460014000200", "941196001e000200", "301196001e000200", "401f820014000200", "3c00820014000200", "d60687001e000200"]]},
+      {"id": 11, "name": "Rock Classic", "banks": [["32003c0003000200", "2c01780008000200", "7a0d460014000200", "5c12b4001e000200", "301196001e000200", "401f6e0014000200", "3c00820014000200", "d60687001e000200"]]}
+    ]
+  ]
+}

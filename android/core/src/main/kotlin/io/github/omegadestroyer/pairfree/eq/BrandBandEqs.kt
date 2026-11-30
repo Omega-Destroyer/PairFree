@@ -2,6 +2,9 @@ package io.github.omegadestroyer.pairfree.eq
 
 import io.github.omegadestroyer.pairfree.protocol.BandEq
 import io.github.omegadestroyer.pairfree.protocol.BandEqReport
+import io.github.omegadestroyer.pairfree.protocol.EqBand
+import io.github.omegadestroyer.pairfree.protocol.EqTuning
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.cambridge.CambridgeConnectSession
 import io.github.omegadestroyer.pairfree.protocol.nothing.NothingEq
 import io.github.omegadestroyer.pairfree.protocol.nothing.NothingFrame
@@ -36,20 +39,49 @@ class QcyBandEq(private val session: QcyControl, eq: QcyEq) : BandEq {
     /** QCY's presets that are curves on this model's own bands (from its control panel), by name. */
     private val curves: Map<String, List<Double>> = session.model?.eq?.presetGains.orEmpty().filterValues { it.size == eq.freqs.size }
 
-    override val eqBandsHz: List<Int> = eq.freqs
+    /**
+     * QCY's flat curve for the model (its control panel's frequencies and Qs), where the earbuds answered for as many parametric bands. Null where the panel
+     * gives no Q, as QCY's app then sends gains only.
+     */
+    private val bands: List<EqBand>? = session.model?.eq?.let { spec ->
+        if (eq.qs == null || spec.defaultQs.size != spec.freqs.size || eq.freqs.size != spec.freqs.size) null
+        else spec.freqs.indices.map { EqBand(spec.freqs[it], spec.defaultQs[it], 0.0) }
+    }
+
+    override val eqBandsHz: List<Int> = bands?.map { it.hz } ?: eq.freqs
+    override val eqBaseBands: List<EqBand> = bands.orEmpty()
+    override val eqWritesBands: Boolean = bands != null
+
+    /** The parametric write carries each band's frequency and Q; the plain equalizer characteristic carries gains only. */
+    override val eqTuning: EqTuning? = bands?.let { EqTuning() }
+
+    override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? =
+        session.eqCustom(gains.map { it.roundToInt() }, tune)
+
     override val eqRangeDb: Int = eq.maxDb
-    override val eqPresetNames: List<String> = curves.keys.toList()
+    /** ... and the ones with bands of their own (QCY's parametric presets), which go as the parametric EQ and are drawn on those bands. */
+    private val own = session.model?.eq?.paramPresets.orEmpty().filter { it.name !in curves }
+
+    override val eqPresetNames: List<String> = curves.keys.toList() + own.map { it.name }
     override val eqPresetGains: Map<String, List<Double>> = curves
+    override val eqPresetBands: Map<String, List<EqBand>> = own.associate { p -> p.name to p.bands.map { EqBand(it.hz, it.q, it.gainDb) } }
     override val eqHasStock: Boolean = true
     override val eqReport: BandEqReport? = null
 
     /** A preset goes to the earbuds as the curve it is, through the same write as the user's own curve (whole dB, within the model's range). */
     override fun eqPresetFrames(name: String): List<ByteArray>? =
-        curves[name]?.let { c -> session.eqCustom(c.map { it.roundToInt().coerceIn(-eqRangeDb, eqRangeDb) }) }
+        curves[name]?.let { c -> session.eqCustom(c.map { it.roundToInt().coerceIn(-eqRangeDb, eqRangeDb) }) } ?: session.eqPreset(name)
     override fun eqCustomFrames(gains: List<Int>): List<ByteArray>? = session.eqCustom(gains)
 
     /** What [eq] says the earbuds hold; null while they hold one of QCY's presets, whose curve is unknown, or another band set. */
-    fun report(eq: QcyEq): BandEqReport? = eq.gains.takeIf { eq.custom && eq.freqs == eqBandsHz }?.let { BandEqReport(null, it) }
+    fun report(eq: QcyEq): BandEqReport? {
+        if (!eq.custom) return null
+        if (bands == null) return eq.gains.takeIf { eq.freqs == eqBandsHz }?.let { BandEqReport(null, it) }
+        val qs = eq.qs?.takeIf { it.size == bands.size } ?: return null
+        // A preset with bands of its own reads back as those bands: not a curve of the user's.
+        if (own.any { p -> p.bands.map { it.hz } == eq.freqs.take(p.bands.size) && p.bands.size == eq.freqs.size }) return null
+        return BandEqReport(null, eq.gains, tune = eq.freqs.indices.map { EqBandTune(eq.freqs[it], qs[it]) })
+    }
 }
 
 /**
@@ -63,6 +95,13 @@ class OneMoreBandEq(private val session: OneMoreSession) : BandEq {
     override val eqPresetNames: List<String> = keys.map { NAMES[it] ?: it }
     override val eqPresetOnlyBandsHz: List<Int> = DEFAULT_HZ
     override val eqReport: BandEqReport? = null
+    override val eqBaseBands: List<EqBand> = session.model?.eqBands?.let { b -> b.hz.indices.map { EqBand(b.hz[it], b.q[it] / 100.0, 0.0) } }.orEmpty()
+
+    /** The write carries each band's frequency and Q. */
+    override val eqTuning: EqTuning? = EqTuning().takeIf { session.model?.eqBands != null }
+
+    override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? =
+        session.eqCustom(gains.map { it.roundToInt() }, tune)?.map(OneMoreFrame::bytes)
 
     override fun eqPresetFrames(name: String): List<ByteArray>? =
         keys.firstOrNull { (NAMES[it] ?: it) == name }?.let { session.eqPreset(it) }?.map(OneMoreFrame::bytes)
@@ -71,7 +110,7 @@ class OneMoreBandEq(private val session: OneMoreSession) : BandEq {
 
     /** What [eq] says the earbuds hold: their custom curve, or the preset they apply. */
     fun report(eq: OneMoreEq): BandEqReport? {
-        if (eq.custom) return BandEqReport(null, eq.gains ?: return null)
+        if (eq.custom) return BandEqReport(null, eq.gains ?: return null, tune = eq.tune)
         val name = eq.preset ?: return null
         return BandEqReport(NAMES[name] ?: name, null)
     }

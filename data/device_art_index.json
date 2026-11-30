@@ -493,6 +493,14 @@
    "device_bose_uopen_bud",
    "device_generic_case"
   ],
+  "btft0013": [
+   "device_huawei_freebuds_5_bud",
+   "device_generic_case"
+  ],
+  "btft0020": [
+   "device_huawei_freebuds_6_bud",
+   "device_generic_case"
+  ],
   "c1": [
    "device_qcy_neckband_bud",
    null
@@ -500,6 +508,18 @@
   "c2": [
    "device_qcy_neckband_bud",
    null
+  ],
+  "cm-h-shark": [
+   "device_huawei_freebuds_3_bud",
+   "device_generic_case"
+  ],
+  "cm-shk00": [
+   "device_huawei_freebuds_3_bud",
+   "device_generic_case"
+  ],
+  "cm-shk09": [
+   "device_huawei_freebuds_3_bud",
+   "device_generic_case"
   ],
   "cmf buds": [
    "device_nothing_cmf_buds_bud",
@@ -681,6 +701,42 @@
    "device_sennheiser_cx_plus_tw_bud",
    "device_generic_case"
   ],
+  "dell earbuds eb525": [
+   "device_dell_eb525_bud",
+   "device_generic_case"
+  ],
+  "dell eb525": [
+   "device_dell_eb525_bud",
+   "device_generic_case"
+  ],
+  "dell eb525 earbuds": [
+   "device_dell_eb525_bud",
+   "device_generic_case"
+  ],
+  "dell headset wl7024": [
+   "device_dell_wl7024_bud",
+   null
+  ],
+  "dell sl525": [
+   "device_dell_sl525_bud",
+   null
+  ],
+  "dell sl525 speakerphone": [
+   "device_dell_sl525_bud",
+   null
+  ],
+  "dell speakerphone sl525": [
+   "device_dell_sl525_bud",
+   null
+  ],
+  "dell wl7024": [
+   "device_dell_wl7024_bud",
+   null
+  ],
+  "dell wl7024 headset": [
+   "device_dell_wl7024_bud",
+   null
+  ],
   "dime 2": [
    "device_skullcandy_dime_bud",
    "device_generic_case"
@@ -821,6 +877,10 @@
    "device_earfun_wave_pro_x_bud",
    null
   ],
+  "eb525": [
+   "device_dell_eb525_bud",
+   "device_generic_case"
+  ],
   "elite 10": [
    "device_jabra_elite_10_bud",
    "device_generic_case"
@@ -948,6 +1008,106 @@
   "evolve2 buds": [
    "device_jabra_evolve2_buds_bud",
    "device_generic_case"
+  ],
+  "flypods 3": [
+   "device_huawei_freebuds_3i_bud",
+   "device_generic_case"
+  ],
+  "freebuds 3": [
+   "device_huawei_freebuds_3_bud",
+   "device_generic_case"
+  ],
+  "freebuds 3 wired charging case": [
+   "device_huawei_freebuds_3_bud",
+   "device_generic_case"
+  ],
+  "freebuds 3i": [
+   "device_huawei_freebuds_3i_bud",
+   "device_generic_case"
+  ],
+  "freebuds 4": [
+   "device_huawei_freebuds_4_bud",
+   "device_generic_case"
+  ],
+  "freebuds 4 wired charging case": [
+   "device_huawei_freebuds_4_bud",
+   "device_generic_case"
+  ],
+  "freebuds 4e": [
+   "device_huawei_freebuds_4_bud",
+   "device_generic_case"
+  ],
+  "freebuds 4e (open fit)": [
+   "device_huawei_freebuds_4_bud",
+   "device_generic_case"
+  ],
+  "freebuds 4e 无降噪版": [
+   "device_huawei_freebuds_4_bud",
+   "device_generic_case"
+  ],
+  "freebuds 4i": [
+   "device_huawei_freebuds_3i_bud",
+   "device_generic_case"
+  ],
+  "freebuds 5": [
+   "device_huawei_freebuds_5_bud",
+   "device_generic_case"
+  ],
+  "freebuds 6": [
+   "device_huawei_freebuds_6_bud",
+   "device_generic_case"
+  ],
+  "freebuds 7": [
+   "device_huawei_freebuds_6_bud",
+   "device_generic_case"
+  ],
+  "freebuds pro": [
+   "device_huawei_freebuds_pro_2_bud",
+   "device_generic_case"
+  ],
+  "freebuds pro 2": [
+   "device_huawei_freebuds_pro_2_bud",
+   "device_generic_case"
+  ],
+  "freebuds pro 2 +": [
+   "device_huawei_freebuds_pro_2_bud",
+   "device_generic_case"
+  ],
+  "freebuds pro 2+": [
+   "device_huawei_freebuds_pro_2_bud",
+   "device_generic_case"
+  ],
+  "freebuds pro 3": [
+   "device_huawei_freebuds_pro_3_bud",
+   "device_generic_case"
+  ],
+  "freebuds pro 4": [
+   "device_huawei_freebuds_pro_3_bud",
+   "device_generic_case"
+  ],
+  "freebuds pro 5": [
+   "device_huawei_freebuds_pro_5_bud",
+   "device_generic_case"
+  ],
+  "freelace": [
+   "device_huawei_freelace_bud",
+   null
+  ],
+  "freelace lite": [
+   "device_huawei_freelace_bud",
+   null
+  ],
+  "freelace pro": [
+   "device_huawei_freelace_bud",
+   null
+  ],
+  "freelace pro 2": [
+   "device_huawei_freelace_bud",
+   null
+  ],
+  "freelace 活力版": [
+   "device_huawei_freelace_bud",
+   null
   ],
   "g1": [
    "device_qcy_stem_bud",
@@ -1089,6 +1249,14 @@
    "device_skullcandy_icon_180_bud",
    null
   ],
+  "honor flypods 3": [
+   "device_huawei_freebuds_3i_bud",
+   "device_generic_case"
+  ],
+  "honor magic earbuds": [
+   "device_huawei_freebuds_3i_bud",
+   "device_generic_case"
+  ],
   "ht01": [
    "device_qcy_round_bud",
    "device_generic_case"
@@ -1111,6 +1279,178 @@
   ],
   "ht08": [
    "device_qcy_melobuds_bud",
+   "device_generic_case"
+  ],
+  "huawei btft0013": [
+   "device_huawei_freebuds_5_bud",
+   "device_generic_case"
+  ],
+  "huawei btft0020": [
+   "device_huawei_freebuds_6_bud",
+   "device_generic_case"
+  ],
+  "huawei cm-h-shark": [
+   "device_huawei_freebuds_3_bud",
+   "device_generic_case"
+  ],
+  "huawei cm-shk00": [
+   "device_huawei_freebuds_3_bud",
+   "device_generic_case"
+  ],
+  "huawei cm-shk09": [
+   "device_huawei_freebuds_3_bud",
+   "device_generic_case"
+  ],
+  "huawei flypods 3": [
+   "device_huawei_freebuds_3i_bud",
+   "device_generic_case"
+  ],
+  "huawei freebuds 3": [
+   "device_huawei_freebuds_3_bud",
+   "device_generic_case"
+  ],
+  "huawei freebuds 3 wired charging case": [
+   "device_huawei_freebuds_3_bud",
+   "device_generic_case"
+  ],
+  "huawei freebuds 3i": [
+   "device_huawei_freebuds_3i_bud",
+   "device_generic_case"
+  ],
+  "huawei freebuds 4": [
+   "device_huawei_freebuds_4_bud",
+   "device_generic_case"
+  ],
+  "huawei freebuds 4 wired charging case": [
+   "device_huawei_freebuds_4_bud",
+   "device_generic_case"
+  ],
+  "huawei freebuds 4e": [
+   "device_huawei_freebuds_4_bud",
+   "device_generic_case"
+  ],
+  "huawei freebuds 4e (open fit)": [
+   "device_huawei_freebuds_4_bud",
+   "device_generic_case"
+  ],
+  "huawei freebuds 4e 无降噪版": [
+   "device_huawei_freebuds_4_bud",
+   "device_generic_case"
+  ],
+  "huawei freebuds 4i": [
+   "device_huawei_freebuds_3i_bud",
+   "device_generic_case"
+  ],
+  "huawei freebuds 5": [
+   "device_huawei_freebuds_5_bud",
+   "device_generic_case"
+  ],
+  "huawei freebuds 6": [
+   "device_huawei_freebuds_6_bud",
+   "device_generic_case"
+  ],
+  "huawei freebuds 7": [
+   "device_huawei_freebuds_6_bud",
+   "device_generic_case"
+  ],
+  "huawei freebuds pro": [
+   "device_huawei_freebuds_pro_2_bud",
+   "device_generic_case"
+  ],
+  "huawei freebuds pro 2": [
+   "device_huawei_freebuds_pro_2_bud",
+   "device_generic_case"
+  ],
+  "huawei freebuds pro 2 +": [
+   "device_huawei_freebuds_pro_2_bud",
+   "device_generic_case"
+  ],
+  "huawei freebuds pro 2+": [
+   "device_huawei_freebuds_pro_2_bud",
+   "device_generic_case"
+  ],
+  "huawei freebuds pro 3": [
+   "device_huawei_freebuds_pro_3_bud",
+   "device_generic_case"
+  ],
+  "huawei freebuds pro 4": [
+   "device_huawei_freebuds_pro_3_bud",
+   "device_generic_case"
+  ],
+  "huawei freebuds pro 5": [
+   "device_huawei_freebuds_pro_5_bud",
+   "device_generic_case"
+  ],
+  "huawei freelace": [
+   "device_huawei_freelace_bud",
+   null
+  ],
+  "huawei freelace lite": [
+   "device_huawei_freelace_bud",
+   null
+  ],
+  "huawei freelace pro": [
+   "device_huawei_freelace_bud",
+   null
+  ],
+  "huawei freelace pro 2": [
+   "device_huawei_freelace_bud",
+   null
+  ],
+  "huawei freelace 活力版": [
+   "device_huawei_freelace_bud",
+   null
+  ],
+  "huawei magic earbuds": [
+   "device_huawei_freebuds_3i_bud",
+   "device_generic_case"
+  ],
+  "huawei mermaidtws": [
+   "device_huawei_freebuds_pro_2_bud",
+   "device_generic_case"
+  ],
+  "huawei nile": [
+   "device_huawei_freelace_bud",
+   null
+  ],
+  "huawei nile-cn020": [
+   "device_huawei_freelace_bud",
+   null
+  ],
+  "huawei shark": [
+   "device_huawei_freebuds_3_bud",
+   "device_generic_case"
+  ],
+  "huawei t0003": [
+   "device_huawei_freebuds_pro_2_bud",
+   "device_generic_case"
+  ],
+  "huawei t0003c": [
+   "device_huawei_freebuds_pro_2_bud",
+   "device_generic_case"
+  ],
+  "huawei t0004": [
+   "device_huawei_freebuds_4_bud",
+   "device_generic_case"
+  ],
+  "huawei t0022": [
+   "device_huawei_freebuds_pro_3_bud",
+   "device_generic_case"
+  ],
+  "huawei t0022c": [
+   "device_huawei_freebuds_pro_3_bud",
+   "device_generic_case"
+  ],
+  "huawei wal-ct025": [
+   "device_huawei_freebuds_3i_bud",
+   "device_generic_case"
+  ],
+  "huawei walrus": [
+   "device_huawei_freebuds_3i_bud",
+   "device_generic_case"
+  ],
+  "huawei walrus-at020": [
+   "device_huawei_freebuds_3i_bud",
    "device_generic_case"
   ],
   "icon 180": [
@@ -1801,6 +2141,10 @@
    "device_sennheiser_momentum_5_bud",
    null
   ],
+  "magic earbuds": [
+   "device_huawei_freebuds_3i_bud",
+   "device_generic_case"
+  ],
   "magnum": [
    "device_sennheiser_momentum_sport_bud",
    "device_generic_case"
@@ -1868,6 +2212,10 @@
   "melomania x100": [
    "device_cambridge_melomania_x100_bud",
    null
+  ],
+  "mermaidtws": [
+   "device_huawei_freebuds_pro_2_bud",
+   "device_generic_case"
   ],
   "method 360 anc": [
    "device_skullcandy_method_bud",
@@ -2032,6 +2380,14 @@
   "mtw5": [
    "device_sennheiser_momentum_tw_4_bud",
    "device_generic_case"
+  ],
+  "nile": [
+   "device_huawei_freelace_bud",
+   null
+  ],
+  "nile-cn020": [
+   "device_huawei_freelace_bud",
+   null
   ],
   "nothing ear": [
    "device_nothing_ear_bud",
@@ -3213,6 +3569,14 @@
    "device_skullcandy_crusher_plyr_bud",
    null
   ],
+  "shark": [
+   "device_huawei_freebuds_3_bud",
+   "device_generic_case"
+  ],
+  "sl525": [
+   "device_dell_sl525_bud",
+   null
+  ],
   "slyr pro wireless": [
    "device_skullcandy_slyr_pro_bud",
    null
@@ -3837,6 +4201,26 @@
    "device_sennheiser_cx_sport_tw_bud",
    "device_generic_case"
   ],
+  "t0003": [
+   "device_huawei_freebuds_pro_2_bud",
+   "device_generic_case"
+  ],
+  "t0003c": [
+   "device_huawei_freebuds_pro_2_bud",
+   "device_generic_case"
+  ],
+  "t0004": [
+   "device_huawei_freebuds_4_bud",
+   "device_generic_case"
+  ],
+  "t0022": [
+   "device_huawei_freebuds_pro_3_bud",
+   "device_generic_case"
+  ],
+  "t0022c": [
+   "device_huawei_freebuds_pro_3_bud",
+   "device_generic_case"
+  ],
   "t11s": [
    "device_qcy_stem_bud",
    "device_generic_case"
@@ -4001,6 +4385,14 @@
    "device_sennheiser_accentum_bud",
    null
   ],
+  "wal-ct025": [
+   "device_huawei_freebuds_3i_bud",
+   "device_generic_case"
+  ],
+  "walrus-at020": [
+   "device_huawei_freebuds_3i_bud",
+   "device_generic_case"
+  ],
   "wf-1000xm3": [
    "device_sony_wfxm3_bud",
    "device_generic_case"
@@ -4067,6 +4459,10 @@
   ],
   "wi-sp600n": [
    "device_sony_neckband_bud",
+   null
+  ],
+  "wl7024": [
+   "device_dell_wl7024_bud",
    null
   ]
  },
@@ -4767,6 +5163,10 @@
    "device_qcy_stem_bud",
    "device_generic_case"
   ],
+  "8222": [
+   "device_dell_sl525_bud",
+   null
+  ],
   "A3004": [
    "device_soundcore_q20_bud",
    null
@@ -5007,6 +5407,10 @@
    "device_soundcore_stem_bud",
    "device_soundcore_stem_case"
   ],
+  "A526": [
+   "device_dell_wl7024_bud",
+   null
+  ],
   "A6610": [
    "device_soundcore_sleep_bud",
    "device_soundcore_sleep_case"
@@ -5014,6 +5418,10 @@
   "A6611": [
    "device_soundcore_sleep_bud",
    "device_soundcore_sleep_case"
+  ],
+  "AB30": [
+   "device_dell_eb525_bud",
+   "device_generic_case"
   ],
   "AERO Q32": [
    "device_1more_aero_q32_bud",
@@ -5411,6 +5819,10 @@
    "device_skullcandy_dime_bud",
    "device_generic_case"
   ],
+  "EB525": [
+   "device_dell_eb525_bud",
+   "device_generic_case"
+  ],
   "EC302": [
    "device_1more_ec302_bud",
    "device_generic_case"
@@ -5455,6 +5867,82 @@
    "device_1more_es903_bud",
    "device_generic_case"
   ],
+  "FreeBuds 3": [
+   "device_huawei_freebuds_3_bud",
+   "device_generic_case"
+  ],
+  "FreeBuds 3i": [
+   "device_huawei_freebuds_3i_bud",
+   "device_generic_case"
+  ],
+  "FreeBuds 4": [
+   "device_huawei_freebuds_4_bud",
+   "device_generic_case"
+  ],
+  "FreeBuds 4E": [
+   "device_huawei_freebuds_4_bud",
+   "device_generic_case"
+  ],
+  "FreeBuds 4E (open fit)": [
+   "device_huawei_freebuds_4_bud",
+   "device_generic_case"
+  ],
+  "FreeBuds 4i": [
+   "device_huawei_freebuds_3i_bud",
+   "device_generic_case"
+  ],
+  "FreeBuds 5": [
+   "device_huawei_freebuds_5_bud",
+   "device_generic_case"
+  ],
+  "FreeBuds 6": [
+   "device_huawei_freebuds_6_bud",
+   "device_generic_case"
+  ],
+  "FreeBuds 7": [
+   "device_huawei_freebuds_6_bud",
+   "device_generic_case"
+  ],
+  "FreeBuds Pro": [
+   "device_huawei_freebuds_pro_2_bud",
+   "device_generic_case"
+  ],
+  "FreeBuds Pro 2": [
+   "device_huawei_freebuds_pro_2_bud",
+   "device_generic_case"
+  ],
+  "FreeBuds Pro 2+": [
+   "device_huawei_freebuds_pro_2_bud",
+   "device_generic_case"
+  ],
+  "FreeBuds Pro 3": [
+   "device_huawei_freebuds_pro_3_bud",
+   "device_generic_case"
+  ],
+  "FreeBuds Pro 4": [
+   "device_huawei_freebuds_pro_3_bud",
+   "device_generic_case"
+  ],
+  "FreeBuds Pro 5": [
+   "device_huawei_freebuds_pro_5_bud",
+   "device_generic_case"
+  ],
+  "FreeLace": [
+   "device_huawei_freelace_bud",
+   null
+  ],
+  "FreeLace Lite": [
+   "device_huawei_freelace_bud",
+   null
+  ],
+  "FreeLace Pro": [
+   "device_huawei_freelace_bud",
+   null
+  ],
+  "FreeLace Pro 2": [
+   "device_huawei_freelace_bud",
+   null
+  ],
   "G50": [
    "device_1more_g50_bud",
    null
@@ -5482,6 +5970,14 @@
   "HILISTENING": [
    "device_stem_bud",
    "device_stem_case"
+  ],
+  "HONOR FlyPods 3": [
+   "device_huawei_freebuds_3i_bud",
+   "device_generic_case"
+  ],
+  "HONOR Magic Earbuds": [
+   "device_huawei_freebuds_3i_bud",
+   "device_generic_case"
   ],
   "HP1000": [
    "device_earfun_wave_pro_x_bud",
@@ -6511,6 +7007,10 @@
    "device_1more_s15_bud",
    "device_generic_case"
   ],
+  "SL525": [
+   "device_dell_sl525_bud",
+   null
+  ],
   "SLYR Pro Wireless": [
    "device_skullcandy_slyr_pro_bud",
    null
@@ -6853,6 +7353,10 @@
   ],
   "WI-SP600N": [
    "device_sony_neckband_bud",
+   null
+  ],
+  "WL7024": [
+   "device_dell_wl7024_bud",
    null
   ],
   "WQ7034MXGoFree2": [

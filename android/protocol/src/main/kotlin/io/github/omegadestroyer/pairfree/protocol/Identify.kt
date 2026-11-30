@@ -1,5 +1,6 @@
 package io.github.omegadestroyer.pairfree.protocol
 
+import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusModels
 import io.github.omegadestroyer.pairfree.protocol.cambridge.CambridgeModels
 import io.github.omegadestroyer.pairfree.protocol.fairbuds.FairbudsModel
 import io.github.omegadestroyer.pairfree.protocol.oneplus.OneplusModels
@@ -9,8 +10,11 @@ import io.github.omegadestroyer.pairfree.protocol.apple.AppleModels
 import io.github.omegadestroyer.pairfree.protocol.apple.AppleWire
 import io.github.omegadestroyer.pairfree.protocol.bose.BoseModels
 import io.github.omegadestroyer.pairfree.protocol.earfun.EarfunModels
+import io.github.omegadestroyer.pairfree.protocol.dell.DellProduct
+import io.github.omegadestroyer.pairfree.protocol.huawei.HuaweiModels
 import io.github.omegadestroyer.pairfree.protocol.jabra.JabraModels
 import io.github.omegadestroyer.pairfree.protocol.jabra.fromName
+import io.github.omegadestroyer.pairfree.protocol.jbl.AvneraModels
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblModels
 import io.github.omegadestroyer.pairfree.protocol.nothing.NothingModels
 import io.github.omegadestroyer.pairfree.protocol.nothing.NothingWire
@@ -31,7 +35,7 @@ import io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyServices
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreModels
 
 /** The brands PairFree controls. */
-public enum class Maker { SOUNDPEATS, SOUNDCORE, SAMSUNG, SONY, BOSE, JBL, APPLE, NOTHING, PIXEL, QCY, ONEMORE, EARFUN, CAMBRIDGE, ONEPLUS, SENNHEISER, JABRA, SKULLCANDY, FAIRBUDS }
+public enum class Maker { SOUNDPEATS, SOUNDCORE, SAMSUNG, SONY, BOSE, JBL, APPLE, NOTHING, PIXEL, QCY, ONEMORE, EARFUN, CAMBRIDGE, ONEPLUS, SENNHEISER, JABRA, SKULLCANDY, HUAWEI, BASEUS, DELL, FAIRBUDS }
 
 /**
  * Which brand a paired device is, from what Android keeps for it: its Bluetooth name and the services it lists
@@ -89,7 +93,7 @@ public object Identify {
             // The standard serial service, and Airoha's and JieLi's, which other brands' earbuds offer too.
             // Skullcandy's own serial services: the AT one its Airoha earbuds list and Bragi's RPC one (docs/skullcandy/PROTOCOL.md section 9).
             Maker.SKULLCANDY -> SkullcandyServices.AT.lowercase() in list || SkullcandyServices.RPC.lowercase() in list
-            Maker.SOUNDPEATS, Maker.JBL, Maker.QCY, Maker.ONEMORE, Maker.EARFUN, Maker.CAMBRIDGE, Maker.JABRA, Maker.FAIRBUDS -> false
+            Maker.SOUNDPEATS, Maker.JBL, Maker.QCY, Maker.ONEMORE, Maker.EARFUN, Maker.CAMBRIDGE, Maker.JABRA, Maker.HUAWEI, Maker.BASEUS, Maker.DELL, Maker.FAIRBUDS -> false
         }
     }
 
@@ -97,7 +101,7 @@ public object Identify {
         Maker.SOUNDPEATS -> Models.find(null, name) != null
         Maker.SOUNDCORE -> SoundcoreModels.fromName(name) != null
         Maker.SONY -> SonyModels.fromName(name) != null
-        Maker.JBL -> JblModels.fromName(name) != null
+        Maker.JBL -> JblModels.fromName(name) != null || AvneraModels.fromName(name) != null
         Maker.NOTHING -> NothingModels.fromName(name) != null
         Maker.PIXEL -> PixelModels.fromName(name) != null
         Maker.QCY -> QcyModels.fromName(name).isNotEmpty()
@@ -107,7 +111,10 @@ public object Identify {
         Maker.FAIRBUDS -> FairbudsModel.fromName(name) != null
         Maker.ONEPLUS -> OneplusModels.fromName(name) != null
         Maker.JABRA -> JabraModels.fromName(name) != null
+        Maker.DELL -> DellProduct.fromName(name) != null
+        Maker.HUAWEI -> HuaweiModels.fromName(name) != null
         Maker.SKULLCANDY -> SkullcandyModels.fromName(name) != null
+        Maker.BASEUS -> BaseusModels.fromName(name)?.supported == true
         Maker.SENNHEISER -> SennheiserModels.fromName(name) != null || Gaia2Models.fromName(name) != null || NautilusModels.fromName(name) != null
         // Galaxy Buds names hold "Galaxy"; Bose's "Bose"; the Beats that speak B2P are known by name.
         Maker.APPLE -> AppleModels.b2p(name) != null || AppleModels.bcd(name) != null

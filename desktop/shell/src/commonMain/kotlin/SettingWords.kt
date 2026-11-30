@@ -13,19 +13,44 @@ class SettingWords(private val strings: DesktopStrings) {
 
     private val TOUCH_SIDES = setOf("left", "right", "whole", "case", "dial")
 
-    fun groupTitle(key: String): String = t(
+    fun groupTitle(key: String): String = if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else t(
         if (key.startsWith("jb_")) JabraLabels.GROUP[key.removePrefix("jb_")] ?: "setting_group_other" else when (key) {
+            "dell_settings" -> "setting_dell_settings"
             "noise" -> "setting_group_noise"
+            "nt_advanced_eq" -> "setting_advanced_eq"
+            "codec_in_use" -> "setting_group_codec"
             "ef_cycle" -> "setting_group_ef_cycle"
             "sound" -> "setting_group_sound"
+            "hw_pinch" -> "setting_hw_pinch"
+            "hw_find" -> "setting_group_find_hub"
+            "hw_voice" -> "setting_hw_voice"
+            "hw_battery_health" -> "setting_group_hw_battery_health"
+            "hw_scenario" -> "setting_group_hw_scenario"
             "touch" -> "setting_group_touch"
             "ambient_customize" -> "setting_group_ambient_customize"
             "calls" -> "setting_group_calls"
+            "baseus_lamp" -> "setting_baseus_lighting"
+            "baseus_peers" -> "setting_baseus_peers"
+            "baseus_alarms" -> "setting_baseus_alarms"
+            "baseus_alarm_editor" -> "setting_baseus_alarm_editor"
             "connection" -> "connection"
             "other" -> "setting_group_other"
             "sound_effects" -> "setting_group_sound_effects"
             "noise_adaptive" -> "setting_group_noise_adaptive"
             "find" -> "find_earbuds"
+            "psap" -> "setting_group_psap"
+            "personifi" -> "setting_group_personifi"
+            "le_audio" -> "setting_group_le_audio"
+            "noise_levels" -> "setting_group_noise_levels"
+            "av_sound" -> "setting_group_av_sound"
+            "av_device" -> "setting_group_av_device"
+            "function_buttons" -> "setting_group_function_buttons"
+            "dials" -> "setting_group_dials"
+            "touch_sensitivity" -> "setting_group_touch_sensitivity"
+            "auracast" -> "setting_group_auracast"
+            "case" -> "setting_group_case"
+            "case_pages" -> "setting_group_case_pages"
+            "fit" -> "setting_group_fit"
             "find_hub" -> "setting_group_find_hub"
             "sk_tile" -> "setting_group_sk_tile"
             "light" -> "setting_group_light"
@@ -48,18 +73,30 @@ class SettingWords(private val strings: DesktopStrings) {
             "ca_sound" -> "setting_ca_sound"
             "ca_case" -> "setting_ca_case_group"
             "sc_device" -> "setting_sc_device"
+            "sc_neck" -> "setting_sc_neck"
+            "sc_player" -> "setting_sc_player"
+            "sc_health" -> "setting_sc_health"
+            "sc_dongle" -> "setting_sc_dongle"
+            "sc_tests" -> "setting_sc_tests"
+            "sc_limit" -> "setting_hearing_protection"
+            "sc_hear_id" -> "setting_sc_hear_id"
+            "sc_life_nc" -> "setting_eq_preset"
+            "sc_case" -> "setting_sc_case"
             "ca_touch" -> "setting_ca_touch_actions"
             "ca_connection" -> "connection"
             "oneplus_sound_switches" -> "setting_group_sound"
             "oneplus_head_motion" -> "setting_group_head_motion"
-            "oneplus_peers" -> "setting_group_peers"
+            "oneplus_peers", "sc_peers", "hw_peers" -> "setting_group_peers"
+            "hw_saved_sounds" -> "setting_hw_saved_sounds"
             else -> "setting_group_other"
         },
     )
 
     fun groupNote(key: String): String? = when (key) {
+        "baseus_peers" -> t("setting_baseus_pair_note")
         "ef_cycle" -> t("setting_group_ef_cycle_note")
         "find" -> t("setting_find_note")
+        "find_phone" -> t("setting_find_phone_note")
         "sh_fit" -> t("setting_sh_fit_note")
         "sh_auracast" -> t("setting_sh_auracast_note")
         "find_hub" -> t("setting_find_hub_note")
@@ -96,7 +133,55 @@ class SettingWords(private val strings: DesktopStrings) {
         return t("setting_ef_cycle_row", t(side), t(mode))
     }
 
-    fun settingTitle(key: String): String = if (key.startsWith("jb_")) t(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: "unknown") else when (key) {
+    fun settingTitle(key: String): String = if (key.startsWith("baseus_alarm_switch_")) key.substringAfterLast('_')
+    else if (key.startsWith("baseus_alarm_edit_")) t("setting_baseus_alarm_edit", key.substringAfterLast('_'))
+    else if (key.startsWith("baseus_peer_link_")) t("setting_baseus_peer_connection")
+    else if (key.startsWith("baseus_shutter_")) t("setting_baseus_shutter")
+    else if (key.startsWith("baseus_anc_cycle_")) t(when (key.substringAfterLast('_')) {
+        "0" -> "action_off"
+        "1" -> "anc_cancelling"
+        else -> "anc_transparency"
+    })
+    else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key.startsWith("jb_")) t(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: "unknown") else if (key.startsWith("jbl_av_band_")) t("setting_jbl_av_band", key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
+        "dell_conversation_focus" -> t("noise_control")
+        "dell_case_charging" -> t("setting_dell_case_charging")
+        "dell_case_firmware" -> t("setting_dell_case_firmware")
+        "dell_connected" -> t("setting_dell_connected")
+        "dell_busy_light" -> t("setting_dell_busy_light")
+        "dell_answer_call" -> t("setting_dell_answer_call")
+        "dell_mic_noise" -> t("setting_dell_mic_noise")
+        "dell_incoming_audio" -> t("setting_dell_incoming_audio")
+        "dell_wear_detection" -> t("setting_dell_wear_detection")
+        "dell_sidetone" -> t("setting_dell_sidetone")
+        "dell_sidetone_level" -> t("setting_dell_sidetone_level")
+        "dell_quick_pause" -> t("setting_dell_quick_pause")
+        "dell_quick_pause_sensitivity" -> t("setting_dell_quick_pause_sensitivity")
+        "dell_wear_pause" -> t("setting_dell_wear_pause")
+        "dell_wear_mute" -> t("setting_dell_wear_mute")
+        "dell_wear_sensitivity" -> t("setting_dell_wear_sensitivity")
+        "dell_earbud_answer" -> t("setting_dell_earbud_answer")
+        "dell_auto_off" -> t("setting_dell_auto_off")
+        "dell_adaptive_anc" -> t("setting_dell_adaptive_anc")
+        "dell_transparency_level" -> t("setting_dell_transparency_level")
+        "dell_eq_save_slot" -> t("setting_dell_eq_save_slot")
+        "dell_eq_save_status" -> t("setting_dell_eq_save_status")
+        "dell_eq_custom" -> t("setting_dell_eq_custom")
+        "dell_gesture_left_tap" -> t("setting_dell_touch_left_tap")
+        "dell_gesture_left_double" -> t("setting_dell_touch_left_double")
+        "dell_gesture_left_triple" -> t("setting_dell_touch_left_triple")
+        "dell_gesture_left_hold" -> t("setting_dell_touch_left_hold")
+        "dell_gesture_right_tap" -> t("setting_dell_touch_right_tap")
+        "dell_gesture_right_double" -> t("setting_dell_touch_right_double")
+        "dell_gesture_right_triple" -> t("setting_dell_touch_right_triple")
+        "dell_gesture_right_hold" -> t("setting_dell_touch_right_hold")
+        "dell_gesture_left_tap_call" -> t("setting_dell_touch_left_tap_call")
+        "dell_gesture_left_double_call" -> t("setting_dell_touch_left_double_call")
+        "dell_gesture_left_triple_call" -> t("setting_dell_touch_left_triple_call")
+        "dell_gesture_left_hold_call" -> t("setting_dell_touch_left_hold_call")
+        "dell_gesture_right_tap_call" -> t("setting_dell_touch_right_tap_call")
+        "dell_gesture_right_double_call" -> t("setting_dell_touch_right_double_call")
+        "dell_gesture_right_triple_call" -> t("setting_dell_touch_right_triple_call")
+        "dell_gesture_right_hold_call" -> t("setting_dell_touch_right_hold_call")
         "sk_transparency_level" -> t("setting_sk_transparency_level")
         "sk_anc_level" -> t("setting_sk_anc_level")
         "sk_gaming_mode" -> t("setting_sk_gaming_mode")
@@ -106,9 +191,20 @@ class SettingWords(private val strings: DesktopStrings) {
         "sk_anc_profile" -> t("setting_sk_anc_profile")
         "sk_transparency_profile" -> t("setting_sk_transparency_profile")
         "sk_sidetone_level" -> t("setting_sk_sidetone_level")
+        "sk_chat_mix" -> t("setting_sk_chat_mix")
+        "sk_mic_gain" -> t("setting_sk_mic_gain")
+        "sk_adaptive_anc" -> t("setting_sk_adaptive_anc")
         "sk_wear_transparency" -> t("setting_sk_wear_transparency")
         "sk_crusher_active" -> t("setting_sk_crusher_active")
         "sk_crusher_intensity" -> t("setting_sk_crusher_intensity")
+        "sk_thx_spatial" -> t("setting_sk_thx_spatial")
+        "sk_thx_head" -> t("setting_sk_thx_head")
+        "sk_thx_intensity" -> t("setting_sk_thx_intensity")
+        "sk_led_mode" -> t("setting_sk_led_mode")
+        "sk_led_brightness" -> t("setting_sk_led_brightness")
+        "sk_led_color" -> t("setting_sk_led_color")
+        "sk_personal_sound" -> t("setting_sk_personal_sound")
+        "sk_personal_intensity" -> t("setting_sk_personal_intensity")
         "sk_crusher_mode" -> t("setting_sk_crusher_mode")
         "sk_spatial" -> t("setting_sk_spatial")
         "sk_reduced_prompts" -> t("setting_sk_reduced_prompts")
@@ -162,6 +258,65 @@ class SettingWords(private val strings: DesktopStrings) {
         "sc_vibration" -> t("setting_sc_vibration")
         "sc_max_volume_switch" -> t("setting_sc_max_volume_switch")
         "sc_max_volume" -> t("setting_sc_max_volume")
+        "sc_hear_id" -> t("setting_sc_hear_id")
+        "sc_life_nc_eq" -> t("setting_sc_life_nc_eq")
+        "sc_case_firmware" -> t("setting_sc_case_firmware")
+        "sc_case_notifications" -> t("setting_sc_case_notifications")
+        "sc_case_low_battery" -> t("setting_sc_case_low_battery")
+        "sc_case_charging_reminder" -> t("setting_sc_case_charging_reminder")
+        "sc_case_data_sync" -> t("setting_sc_case_data_sync")
+        "sc_case_sleep_report" -> t("setting_sc_case_sleep_report")
+        "sc_case_noise_alert" -> t("setting_sc_case_noise_alert")
+        "sc_case_biosync" -> t("setting_sc_case_biosync")
+        "sc_case_sleep_check" -> t("setting_sc_case_sleep_check")
+        "sc_case_sound" -> t("setting_sc_case_sound")
+        "sc_a10_alarm" -> t("setting_sc_a10_alarm")
+        "sc_calibrate_in_ear_result" -> t("setting_sc_calibrate_in_ear_result")
+        "sc_calibrate_neck_result" -> t("setting_sc_calibrate_neck_result")
+        "sc_neck_report" -> t("setting_sc_neck_report")
+        "sc_neck_tilt_front" -> t("setting_sc_neck_tilt_front")
+        "sc_neck_tilt_side" -> t("setting_sc_neck_tilt_side")
+        "sc_neck_angle" -> t("setting_sc_neck_angle")
+        "sc_anc_sensor" -> t("setting_sc_anc_sensor")
+        "sc_voice_wake" -> t("setting_sc_voice_wake")
+        "sc_a10_volume" -> t("setting_sc_a10_volume")
+        "sc_a10_play_time" -> t("setting_sc_a10_play_time")
+        "sc_a10_countdown" -> t("setting_sc_a10_countdown")
+        "sc_heart_rate" -> t("setting_sc_heart_rate")
+        "sc_heart_rate_value" -> t("setting_sc_heart_rate_value")
+        "sc_blood_oxygen" -> t("setting_sc_blood_oxygen")
+        "sc_steps" -> t("setting_sc_steps")
+        "sc_sedentary" -> t("setting_sc_sedentary")
+        "sc_sitting_posture" -> t("setting_sc_sitting_posture")
+        "sc_dongle_connect" -> t("setting_sc_dongle_connect")
+        "sc_dongle_remove" -> t("setting_sc_dongle_remove")
+        "sc_dongle_type" -> t("setting_sc_dongle_type")
+        "sc_dongle_low_power" -> t("setting_sc_dongle_low_power")
+        "sc_calibrate_table_result" -> t("setting_sc_calibrate_table_result")
+        "sc_calibrate_worn_result" -> t("setting_sc_calibrate_worn_result")
+        "sc_personal_anc_result" -> t("setting_sc_personal_anc_result")
+        "sc_voice_language" -> t("setting_sc_voice_language")
+        "sc_open_surround" -> t("setting_sc_open_surround")
+        "sc_open_surround_level" -> t("setting_sc_open_surround_level")
+        "sc_voice_commands" -> t("setting_sc_voice_commands")
+        "sc_super_volume" -> t("setting_sc_super_volume")
+        "sc_manual_shutdown" -> t("setting_sc_manual_shutdown")
+        "sc_light_mode" -> t("setting_sc_light_mode")
+        "sc_light_colour" -> t("setting_sc_light_colour")
+        "sc_volume_limit" -> t("setting_sc_volume_limit")
+        "sc_volume_limit_db" -> t("setting_sc_volume_limit_db")
+        "sc_mode_voice_prompt", "sc_voice_prompt" -> t("setting_sc_mode_voice_prompt")
+        "sc_voice_tone" -> t("setting_sc_voice_tone")
+        "sc_battery_alert" -> t("setting_sc_battery_alert")
+        "sc_nc_double_press" -> t("setting_sc_nc_double_press")
+        "sc_mfb_hold" -> t("setting_sc_mfb_hold")
+        "sc_volume_balance" -> t("setting_sc_volume_balance")
+        "sc_power_off_tone" -> t("setting_sc_power_off_tone")
+        "sc_connect_tone" -> t("setting_sc_connect_tone")
+        "sc_easy_chat" -> t("setting_sc_easy_chat")
+        "sc_sound_field" -> t("setting_sc_sound_field")
+        "sc_call_noise" -> t("setting_sc_call_noise")
+        "sc_voice_pickup" -> t("setting_sc_voice_pickup")
         "sc_in_ear_tone" -> t("setting_sc_in_ear_tone")
         "sc_bass_up" -> t("setting_sc_bass_up")
         "sc_spatial_audio" -> t("setting_sc_spatial_audio")
@@ -336,8 +491,11 @@ class SettingWords(private val strings: DesktopStrings) {
         "bose_flip_to_off" -> t("setting_bose_flip_to_off")
         "bose_motion_auto_off" -> t("setting_bose_motion_auto_off")
         "bose_disable_touch" -> t("setting_bose_disable_touch")
+        "bose_touch_controls" -> t("touch_controls")
         "bose_auto_volume" -> t("setting_bose_auto_volume")
         "bose_cnc_persistence" -> t("setting_bose_cnc_persistence")
+        "bose_anc" -> t("setting_bose_anc")
+        "bose_wind_block" -> t("setting_bose_wind_block")
         "bose_alert_ringtone" -> t("setting_bose_alert_ringtone")
         "bose_alert_haptics" -> t("setting_bose_alert_haptics")
         "voice_guidance" -> t("setting_voice_guidance")
@@ -356,24 +514,188 @@ class SettingWords(private val strings: DesktopStrings) {
         "bose_button_128" -> t("setting_bose_button_shortcut")
         "audio_mode" -> t("setting_audio_mode")
         "anr" -> t("setting_anr")
-        "noise_level" -> t("setting_noise_level")
+        "noise_level", "bose_anc_level" -> t("setting_noise_level")
         "eq_bass" -> t("setting_eq_bass")
         "eq_low_mid" -> t("setting_eq_low_mid")
         "eq_mid" -> t("setting_eq_mid")
         "eq_high_mid" -> t("setting_eq_high_mid")
         "eq_treble" -> t("setting_eq_treble")
+        "hw_pinch_answer" -> t("setting_hw_pinch_answer")
+        "hw_pinch_reject" -> t("setting_hw_pinch_reject")
+        "hw_pinch_play" -> t("setting_hw_pinch_play")
+        "hw_pinch_next" -> t("setting_hw_pinch_next")
+        "hw_pinch_previous" -> t("setting_hw_pinch_previous")
+        "hw_pinch_hold_left" -> t("setting_hw_pinch_hold_left")
+        "hw_pinch_hold_right" -> t("setting_hw_pinch_hold_right")
+        "hw_glasses_double_left" -> t("setting_hw_glasses_double_left")
+        "hw_glasses_double_right" -> t("setting_hw_glasses_double_right")
+        "hw_touch_enabled" -> t("setting_hw_touch_enabled")
+        "hw_glasses_press" -> t("setting_hw_glasses_press")
+        "hw_glasses_hold" -> t("setting_hw_glasses_hold")
+        "hw_swipe_left" -> t("setting_hw_swipe_left")
+        "hw_swipe_right" -> t("setting_hw_swipe_right")
+        "hw_greeting" -> t("setting_hw_greeting")
+        "hw_saving" -> t("setting_hw_saving")
+        "hw_glasses_wear" -> t("setting_hw_glasses_wear")
+        "hw_nod" -> t("setting_hw_nod")
+        "hw_shake" -> t("setting_hw_shake")
+        "hw_awareness_level" -> t("setting_hw_awareness_level")
+        "hw_ring_left" -> t("setting_hw_ring_left")
+        "hw_ring_right" -> t("setting_hw_ring_right")
+        "hw_language" -> t("setting_hw_language")
+        "hw_double_left" -> t("setting_hw_double_left")
+        "hw_double_right" -> t("setting_hw_double_right")
+        "hw_triple_left" -> t("setting_hw_triple_left")
+        "hw_triple_right" -> t("setting_hw_triple_right")
+        "hw_hold_left" -> t("setting_hw_hold_left")
+        "hw_hold_right" -> t("setting_hw_hold_right")
+        "hw_hold_call" -> t("setting_hw_hold_call")
+        "hw_hold" -> t("setting_hw_hold")
+        "hw_cycle_left" -> t("setting_hw_cycle_left")
+        "hw_cycle_right" -> t("setting_hw_cycle_right")
+        "hw_power_tap" -> t("setting_hw_power_tap")
+        "hw_swipe" -> t("setting_hw_swipe")
+        "hw_auto_pause" -> t("setting_hw_auto_pause")
+        "hw_low_latency" -> t("setting_hw_low_latency")
+        "hw_anc_adjust" -> t("setting_hw_anc_adjust")
+        "hw_quality" -> t("setting_hw_quality")
+        "hw_single_anc" -> t("setting_hw_single_anc")
+        "hw_adaptive_volume" -> t("setting_hw_adaptive_volume")
+        "hw_conversation" -> t("setting_hw_conversation")
+        "hw_head_control" -> t("setting_hw_head_control")
+        "hw_case_sound" -> t("setting_hw_case_sound")
+        "hw_noisy_volume" -> t("setting_hw_noisy_volume")
+        "hw_voice_control" -> t("setting_hw_voice_control")
+        "hw_spatial" -> t("setting_hw_spatial")
+        "hw_spatial_off" -> t("setting_hw_spatial_off")
+        "hw_spatial_fixed" -> t("setting_hw_spatial_fixed")
+        "hw_spatial_tracking" -> t("setting_hw_spatial_tracking")
+        "hw_spatial_scene" -> t("setting_hw_spatial_scene")
+        "hw_scene_default" -> t("setting_hw_scene_default")
+        "hw_scene_theater" -> t("setting_hw_scene_theater")
+        "hw_scene_cinema" -> t("setting_hw_scene_cinema")
+        "hw_scene_hall" -> t("setting_hw_scene_hall")
+        "hw_wind_noise" -> t("setting_hw_wind_noise")
+        "hw_rest" -> t("setting_hw_rest")
+        "hw_hd_call" -> t("setting_hw_hd_call")
+        "hw_pickup" -> t("setting_hw_pickup")
+        "hw_pickup_voices" -> t("setting_hw_pickup_voices")
+        "hw_pickup_surroundings" -> t("setting_hw_pickup_surroundings")
+        "hw_ear_tip" -> t("setting_hw_ear_tip")
+        "hw_tips_silicone" -> t("setting_hw_tips_silicone")
+        "hw_tips_foam" -> t("setting_hw_tips_foam")
+        "hw_drop" -> t("setting_hw_drop")
+        "hw_swipe_side_left" -> t("setting_hw_swipe_side_left")
+        "hw_swipe_side_right" -> t("setting_hw_swipe_side_right")
+        "hw_voice_wake" -> t("setting_hw_voice_wake")
+        "hw_auto_lr" -> t("setting_hw_auto_lr")
+        "hw_smart_charge" -> t("setting_hw_smart_charge")
+        "hw_light_call" -> t("setting_hw_light_call")
+        "hw_light_media" -> t("setting_hw_light_media")
+        "hw_cycles_left" -> t("setting_hw_cycles_left")
+        "hw_cycles_right" -> t("setting_hw_cycles_right")
+        "hw_adaptive_sensitivity" -> t("setting_hw_adaptive_sensitivity")
+        "hw_pair_new" -> t("setting_hw_pair_new")
+        "hw_scene_detection" -> t("setting_hw_scene_detection")
+        "hw_game" -> t("setting_hw_game")
+        "hw_game_lock" -> t("setting_hw_game_lock")
+        "hw_game_latency" -> t("setting_hw_game_latency")
+        "hw_game_sound" -> t("setting_hw_game_sound")
+        "hw_sleep" -> t("setting_hw_sleep")
+        "hw_sleep_timer" -> t("setting_hw_sleep_timer")
+        "hw_sleep_mute" -> t("setting_hw_sleep_mute")
+        "hw_sleep_state" -> t("setting_hw_sleep_state")
         "multipoint" -> t("setting_multipoint")
+        "bose_peer_connect", "sc_peer_connect", "hw_peer_connect" -> t("setting_bose_peer_connect")
+        "bose_peer_disconnect", "sc_peer_disconnect", "hw_peer_disconnect" -> t("setting_bose_peer_disconnect")
+        "hw_peer_preferred" -> t("setting_hw_peer_preferred")
+        "hw_eq_delete" -> t("setting_hw_eq_delete")
+        "hw_peer_auto_on" -> t("setting_hw_peer_auto_on")
+        "hw_peer_auto_off" -> t("setting_hw_peer_auto_off")
+        "bose_peer_delete", "sc_peer_delete" -> t("setting_sh_peer_delete")
+        "bose_pairing_mode", "sc_pairing_mode" -> t("setting_bose_pairing_mode")
         "auto_answer" -> t("setting_auto_answer")
         "voice_prompts" -> t("setting_voice_prompts")
         "jbl_smart_audio_video" -> t("setting_jbl_smart_audio_video")
         "jbl_voice_aware" -> t("setting_jbl_voice_aware")
         "jbl_safe_sound" -> t("setting_jbl_safe_sound")
+        "jbl_psap" -> t("setting_jbl_psap")
+        "jbl_personifi" -> t("setting_jbl_personifi")
+        "jbl_le_audio" -> t("setting_jbl_le_audio")
+        "jbl_case_find" -> t("setting_jbl_case_find")
+        "jbl_anc_level" -> t("setting_jbl_anc_level")
+        "jbl_av_anc" -> t("setting_jbl_av_anc")
+        "jbl_av_ambient" -> t("setting_jbl_av_ambient")
+        "jbl_av_raw_left" -> t("setting_jbl_av_raw_left")
+        "jbl_av_raw_right" -> t("setting_jbl_av_raw_right")
+        "jbl_av_eq" -> t("setting_jbl_av_eq")
+        "jbl_av_auto_off" -> t("setting_jbl_av_auto_off")
+        "jbl_av_prompts" -> t("setting_jbl_av_prompts")
+        "jbl_av_smart_button" -> t("setting_jbl_av_smart_button")
+        "jbl_function_button" -> t("setting_jbl_function_button")
+        "jbl_sens_left" -> t("setting_jbl_sens_left")
+        "jbl_sens_right" -> t("setting_jbl_sens_right")
+        "jbl_touch_panel" -> t("setting_jbl_touch_panel")
+        "jbl_dial_1" -> t("setting_jbl_dial_1")
+        "jbl_dial_2" -> t("setting_jbl_dial_2")
+        "jbl_mic_button" -> t("setting_jbl_mic_button")
+        "jbl_leakage_comp" -> t("setting_jbl_leakage_comp")
+        "jbl_ear_canal_comp" -> t("setting_jbl_ear_canal_comp")
+        "jbl_aa_level" -> t("setting_jbl_aa_level")
+        "jbl_case_unlock" -> t("setting_jbl_case_unlock")
+        "jbl_case_saver" -> t("setting_jbl_case_saver")
+        "jbl_psap_balance" -> t("setting_jbl_psap_balance")
+        "jbl_psap_gain" -> t("setting_jbl_psap_gain")
+        "jbl_case_brightness" -> t("setting_jbl_case_brightness")
+        "jbl_case_notifications" -> t("setting_jbl_case_notifications")
+        "jbl_case_preview" -> t("setting_jbl_case_preview")
+        "jbl_case_screen_time" -> t("setting_jbl_case_screen_time")
+        "jbl_case_language" -> t("setting_jbl_case_language")
+        "jbl_case_wake" -> t("setting_jbl_case_wake")
+        "jbl_case_wake_tap" -> t("setting_jbl_case_wake_tap")
+        "jbl_case_version" -> t("setting_jbl_case_version")
+        "jbl_case_latest" -> t("setting_jbl_case_latest")
+        "jbl_fit_noise" -> t("setting_jbl_fit_noise")
+        "jbl_canal_result" -> t("setting_jbl_canal_result")
+        "jbl_ear_tips" -> t("setting_jbl_ear_tips")
+        "jbl_seal_left" -> t("setting_jbl_seal_left")
+        "jbl_psap_noise" -> t("setting_jbl_psap_noise")
+        "jbl_psap_voice" -> t("setting_jbl_psap_voice")
+        "jbl_case_24h" -> t("setting_jbl_case_24h")
+        "jbl_noise_left" -> t("setting_jbl_noise_left")
+        "jbl_noise_right" -> t("setting_jbl_noise_right")
+        "jbl_auracast_add" -> t("setting_jbl_auracast_add")
+        "jbl_auracast_code" -> t("setting_jbl_auracast_code")
+        "jbl_auracast_source" -> t("setting_jbl_auracast_source")
+        "jbl_auracast_subgroup" -> t("setting_jbl_auracast_subgroup")
+        "jbl_seal_right" -> t("setting_jbl_seal_right")
+        "jbl_case_page_ambient" -> t("setting_jbl_case_page_ambient")
+        "jbl_case_page_equalizer" -> t("setting_jbl_case_page_equalizer")
+        "jbl_case_page_speak_to_chat" -> t("setting_jbl_case_page_speak_to_chat")
+        "jbl_case_page_spatial" -> t("setting_jbl_case_page_spatial")
+        "jbl_case_page_low_eq" -> t("setting_jbl_case_page_low_eq")
+        "jbl_case_page_voice_aware" -> t("setting_jbl_case_page_voice_aware")
+        "jbl_case_page_auto_pause" -> t("setting_jbl_case_page_auto_pause")
+        "jbl_case_page_silent_now" -> t("setting_jbl_case_page_silent_now")
+        "jbl_case_page_in_case" -> t("setting_jbl_case_page_in_case")
+        "jbl_case_page_timer" -> t("setting_jbl_case_page_timer")
+        "jbl_case_page_wallpaper" -> t("setting_jbl_case_page_wallpaper")
+        "jbl_case_page_notification" -> t("setting_jbl_case_page_notification")
+        "jbl_case_page_find" -> t("setting_jbl_case_page_find")
+        "jbl_case_page_flashlight" -> t("setting_jbl_case_page_flashlight")
+        "jbl_case_page_music" -> t("setting_jbl_case_page_music")
+        "jbl_case_page_volume" -> t("setting_jbl_case_page_volume")
+        "jbl_case_page_brightness" -> t("setting_jbl_case_page_brightness")
+        "jbl_case_page_language" -> t("setting_jbl_case_page_language")
+        "jbl_case_page_time24" -> t("setting_jbl_case_page_time24")
         "jbl_spatial" -> t("setting_jbl_spatial")
         "jbl_call_effect" -> t("setting_jbl_call_effect")
         "jbl_audio_limiter" -> t("setting_jbl_audio_limiter")
         "jbl_speak_to_chat" -> t("setting_jbl_speak_to_chat")
         "jbl_hi_res" -> t("setting_jbl_hi_res")
         "jbl_touch_left", "jbl_touch_right" -> t("touch_controls")
+        "jbl_ui4_button" -> t("setting_jbl_place_button")
+        "jbl_ui4_panel" -> t("setting_jbl_place_touch_panel")
         "jbl_adaptive_anc" -> t("setting_jbl_adaptive_anc")
         "jbl_low_volume_eq" -> t("setting_jbl_low_volume_eq")
         "jbl_auto_compensation" -> t("setting_jbl_auto_compensation")
@@ -388,6 +710,42 @@ class SettingWords(private val strings: DesktopStrings) {
         "sp_dolby" -> t("setting_dolby")
         "sp_personal_volume" -> t("setting_personalized_volume")
         "sp_panoramic_sound" -> t("setting_panoramic_sound")
+        "baseus_anc_scene" -> t("setting_baseus_anc_scene")
+        "baseus_double_press" -> t("setting_baseus_double_press")
+        "baseus_triple_press" -> t("setting_baseus_triple_press")
+        "baseus_hold" -> t("setting_baseus_hold")
+        "baseus_sleep_mode" -> t("setting_sleep_mode")
+        "baseus_desktop_mode" -> t("setting_baseus_desktop_mode")
+        "baseus_low_frequency" -> t("setting_baseus_low_frequency")
+        "baseus_enhanced_battery" -> t("setting_baseus_enhanced_battery")
+        "baseus_alarm_time" -> t("setting_baseus_alarm_time")
+        "baseus_alarm_enabled" -> t("setting_baseus_alarm_enabled")
+        "baseus_alarm_volume" -> t("setting_baseus_alarm_volume")
+        "baseus_alarm_snooze" -> t("setting_baseus_alarm_snooze")
+        "baseus_alarm_sound" -> t("setting_baseus_alarm_sound")
+        "baseus_alarm_monday" -> t("setting_baseus_alarm_monday")
+        "baseus_alarm_tuesday" -> t("setting_baseus_alarm_tuesday")
+        "baseus_alarm_wednesday" -> t("setting_baseus_alarm_wednesday")
+        "baseus_alarm_thursday" -> t("setting_baseus_alarm_thursday")
+        "baseus_alarm_friday" -> t("setting_baseus_alarm_friday")
+        "baseus_alarm_saturday" -> t("setting_baseus_alarm_saturday")
+        "baseus_alarm_sunday" -> t("setting_baseus_alarm_sunday")
+        "baseus_dynamic_sound" -> t("setting_baseus_dynamic_sound")
+        "baseus_dynamic_bass" -> t("setting_baseus_dynamic_bass")
+        "baseus_lamp_mode" -> t("setting_light_mode")
+        "baseus_lamp_flash" -> t("setting_baseus_lamp_flash")
+        "baseus_lamp_preset" -> t("setting_baseus_lamp_preset")
+        "baseus_lamp_color" -> t("setting_baseus_lamp_color")
+        "baseus_lamp_brightness" -> t("setting_baseus_lamp_brightness")
+        "baseus_peer_connected" -> t("setting_baseus_peer_connected")
+        "baseus_peer_saved" -> t("setting_baseus_peer_saved")
+        "baseus_peer_count" -> t("setting_baseus_peer_count")
+        "baseus_alarm_count" -> t("setting_baseus_alarm_count")
+        "baseus_auto_power_off_minutes" -> t("setting_baseus_auto_power_off_minutes")
+        "baseus_sound_fit" -> t("setting_baseus_sound_fit")
+        "baseus_sleep_volume" -> t("setting_baseus_sleep_volume")
+        "baseus_volume_limit" -> t("setting_hearing_protection")
+        "baseus_spatial_mode" -> t("setting_spatial_audio")
         "sp_volume_balance" -> t("setting_balance")
         "sp_hearing_protection" -> t("setting_hearing_protection")
         "sp_anc_env_adaptive" -> t("setting_anc_env_adaptive")
@@ -424,6 +782,18 @@ class SettingWords(private val strings: DesktopStrings) {
         "sh_transparency_slider" -> t("setting_sh_transparency_slider")
         "sh_transparency_level" -> t("setting_sh_transparency_level")
         "sh_tap_sensitivity" -> t("setting_sh_tap_sensitivity")
+        "baseus_rapid_mode" -> t("setting_baseus_rapid_mode")
+        "baseus_auto_sides" -> t("setting_baseus_auto_sides")
+        "baseus_transparency_mode" -> t("setting_baseus_transparency_mode")
+        "baseus_personal_anc" -> t("setting_baseus_personal_anc")
+        "baseus_break_reminder" -> t("setting_baseus_break_reminder")
+        "baseus_quiet_hours" -> t("setting_baseus_quiet_hours")
+        "baseus_quiet_start" -> t("setting_baseus_quiet_start")
+        "baseus_quiet_end" -> t("setting_baseus_quiet_end")
+        "baseus_quick_call" -> t("setting_baseus_quick_call")
+        "baseus_quick_call_number" -> t("setting_baseus_quick_call_number")
+        "baseus_anc_test_state" -> t("setting_baseus_anc_test_state")
+        "baseus_tip_time" -> t("setting_baseus_tip_time")
         "sh_open_eartip" -> t("setting_sh_open_eartip")
         "sh_lossless" -> t("setting_sh_lossless")
         "sh_sample_rate" -> t("setting_sh_sample_rate")
@@ -529,6 +899,17 @@ class SettingWords(private val strings: DesktopStrings) {
         in EF_CYCLE_KEYS -> efCycleTitle(key)
         "call_transparency" -> t("setting_call_transparency")
         "advanced_eq" -> t("setting_advanced_eq")
+        "nt_eq_gain_1" -> t("setting_nt_eq_gain", 1)
+        "nt_eq_gain_2" -> t("setting_nt_eq_gain", 2)
+        "nt_eq_gain_3" -> t("setting_nt_eq_gain", 3)
+        "nt_eq_gain_4" -> t("setting_nt_eq_gain", 4)
+        "nt_eq_gain_5" -> t("setting_nt_eq_gain", 5)
+        "nt_eq_gain_6" -> t("setting_nt_eq_gain", 6)
+        "nt_eq_gain_7" -> t("setting_nt_eq_gain", 7)
+        "nt_eq_gain_8" -> t("setting_nt_eq_gain", 8)
+        "nt_eq_band" -> t("setting_nt_eq_band")
+        "nt_eq_hz" -> t("setting_nt_eq_hz")
+        "nt_eq_q" -> t("setting_nt_eq_q")
         "power_off_time" -> t("setting_power_off_time")
         "dirac_eq" -> t("setting_dirac_eq")
         "le_audio" -> t("setting_le_audio")
@@ -560,6 +941,7 @@ class SettingWords(private val strings: DesktopStrings) {
         "ef_extra_call_env" -> t("setting_ef_extra_call_env")
         "ef_extra_voice_tip" -> t("setting_ef_extra_voice_tip")
         "ef_codec_in_use" -> t("setting_ef_codec_in_use")
+        "codec_in_use" -> t("setting_ef_codec_in_use")
         "sound_mode" -> t("setting_sound_mode")
         "voice_enhancement" -> t("setting_voice_enhancement")
         "sound_leakage_reduction" -> t("setting_sound_leakage_reduction")
@@ -661,6 +1043,11 @@ class SettingWords(private val strings: DesktopStrings) {
     }
 
     fun settingNote(key: String): String? = when (key) {
+        "sc_easy_chat" -> t("setting_sc_easy_chat_note")
+        "sc_voice_wake" -> t("setting_sc_voice_wake_note")
+        "sc_hear_id" -> t("setting_sc_hear_id_note")
+        "sc_a10_alarm" -> t("setting_sc_a10_alarm_note")
+        "sc_call_noise" -> t("setting_sc_call_noise_note")
         "bose_default_mode" -> t("setting_bose_default_mode_note")
         "bose_modes_persist" -> t("setting_bose_modes_persist_note")
         "bose_latency" -> t("setting_bose_latency_note")
@@ -671,6 +1058,7 @@ class SettingWords(private val strings: DesktopStrings) {
         "bose_teams_button" -> t("setting_bose_teams_button_note")
         "call_transparency" -> t("setting_call_transparency_note")
         "advanced_eq" -> t("setting_advanced_eq_note")
+        "nt_eq_band" -> t("setting_nt_eq_band_note")
         "power_off_time" -> t("setting_power_off_time_note")
         "dirac_eq" -> t("setting_dirac_eq_note")
         "le_audio" -> t("setting_le_audio_note")
@@ -698,6 +1086,7 @@ class SettingWords(private val strings: DesktopStrings) {
         "ef_extra_call_env" -> t("setting_ef_extra_call_env_note")
         "ef_extra_voice_tip" -> t("setting_ef_extra_voice_tip_note")
         "ef_codec_in_use" -> t("setting_ef_codec_in_use_note")
+        "codec_in_use" -> t("setting_ef_codec_in_use_note")
         "sound_mode" -> t("setting_sound_mode_note")
         "voice_enhancement" -> t("setting_voice_enhancement_note")
         "qcy_music_mode" -> t("setting_qcy_music_mode_note")
@@ -719,6 +1108,7 @@ class SettingWords(private val strings: DesktopStrings) {
         "dsee" -> t("setting_dsee_note")
         "connection_priority" -> t("setting_sony_connection_priority_note")
         "noise_level" -> t("setting_noise_level_note")
+        "bose_anc_level" -> t("setting_bose_anc_level_note")
         "talk_thru" -> t("setting_talk_thru_note")
         "adaptive" -> t("setting_adaptive_audio_note")
         "adaptive_level" -> t("setting_adaptive_level_note")
@@ -731,8 +1121,15 @@ class SettingWords(private val strings: DesktopStrings) {
         "jbl_smart_audio_video" -> t("setting_jbl_smart_audio_video_note")
         "jbl_voice_aware" -> t("setting_jbl_voice_aware_note")
         "jbl_safe_sound" -> t("setting_jbl_safe_sound_note")
+        "jbl_psap" -> t("setting_jbl_psap_note")
+        "jbl_personifi" -> t("setting_jbl_personifi_note")
+        "jbl_le_audio" -> t("setting_jbl_le_audio_note")
+        "jbl_case_find" -> t("setting_jbl_case_find_note")
+        "jbl_case_unlock" -> t("setting_jbl_case_unlock_note")
+        "jbl_case_wake" -> t("setting_jbl_case_wake_note")
+        "jbl_ear_tips" -> t("setting_jbl_ear_tips_note")
         "jbl_speak_to_chat" -> t("setting_jbl_speak_to_chat_note")
-        "jbl_touch_left", "jbl_touch_right" -> t("setting_jbl_touch_note")
+        "jbl_touch_left", "jbl_touch_right", "jbl_ui4_button", "jbl_ui4_panel" -> t("setting_jbl_touch_note")
         "jbl_adaptive_anc" -> t("setting_jbl_adaptive_anc_note")
         "jbl_low_volume_eq" -> t("setting_jbl_low_volume_eq_note")
         "jbl_auto_compensation" -> t("setting_jbl_auto_compensation_note")
@@ -809,8 +1206,156 @@ class SettingWords(private val strings: DesktopStrings) {
         return gesture in if (side == "case" || side == "dial") DIAL_GESTURES else TOUCH_GESTURES
     }
 
+    private fun baseusGestureTitle(key: String): String {
+        val suffix = key.removePrefix("baseus_gesture_")
+        val press = t(when (suffix.substringAfter('_')) {
+            "0" -> "setting_baseus_double_press"
+            "1" -> "setting_baseus_triple_press"
+            "2" -> "setting_baseus_hold"
+            else -> "gesture_tap"
+        })
+        val button = when (suffix.substringBefore('_')) {
+            "0" -> "left"
+            "1" -> "right"
+            "3" -> "setting_baseus_power_button"
+            "4" -> "setting_baseus_volume_button"
+            "5" -> "setting_ef_button_nc"
+            else -> null
+        }
+        return if (button == null) press else t("setting_ef_button", t(button), press)
+    }
+
     /** The screens' words for a brand row's [option]. */
     fun optionLabel(key: String, option: String): String = when {
+        key == "dell_conversation_focus" -> t("setting_dell_conversation_focus")
+        key == "dell_eq_custom" -> t("setting_dell_eq_preview_note")
+        key == "dell_eq_save_status" -> t(when (option) {
+            "saving" -> "setting_dell_eq_saving"
+            "saved" -> "setting_dell_eq_saved"
+            else -> "setting_dell_eq_save_failed"
+        })
+        key == "dell_case_charging" -> t(if (option == "charging") "setting_dell_charging" else "setting_dell_charge_idle")
+        key == "dell_auto_off" -> if (option == "0") t("action_off")
+            else option.toIntOrNull()?.let { t("setting_dell_auto_off_time", it) } ?: option
+        key.startsWith("dell_gesture_") -> t(when (option) {
+            "mic_toggle" -> "setting_dell_touch_mic_toggle"
+            "answer" -> "setting_dell_touch_answer"
+            "reject_end" -> "setting_dell_touch_reject_end"
+            "play_pause" -> "action_play_pause"
+            "next" -> "action_next"
+            "previous" -> "action_previous"
+            "cycle_noise" -> "setting_dell_touch_cycle"
+            else -> "action_none"
+        })
+        key == "baseus_dynamic_sound" -> t(when (option) {
+            "bass" -> "setting_baseus_dynamic_bass"
+            "dynamic" -> "setting_baseus_dynamic_mode"
+            else -> "action_off"
+        })
+        key == "baseus_lamp_mode" -> t(when (option) {
+            "off" -> "action_off"
+            "on" -> "on"
+            "default" -> "setting_option_default"
+            "custom" -> "setting_effect_custom"
+            else -> "setting_baseus_lamp_smart"
+        })
+        key == "baseus_lamp_flash" -> t(if (option == "1") "setting_sk_led_breathing" else "setting_sk_led_solid")
+        key == "baseus_lamp_preset" -> t(when (option) {
+            "0" -> "setting_baseus_lamp_blue_breathing"
+            "1" -> "setting_baseus_lamp_blue_solid"
+            "2" -> "setting_baseus_lamp_orange_breathing"
+            else -> "setting_baseus_lamp_orange_solid"
+        })
+        key == "baseus_lamp_color" -> t("setting_baseus_lamp_color_id", option.toInt() + 1)
+        key.startsWith("baseus_shutter_") -> t(if (option == "0") "setting_baseus_shutter_immediate" else "setting_baseus_shutter_delayed")
+        key == "baseus_alarm_snooze" -> if (option == "0") t("action_off") else t("jb_fixed_min", option.toInt())
+        key == "baseus_sound_fit" -> t(if (option == "on") "on" else "action_off")
+        key == "baseus_alarm_sound" -> if (option == "0") t("setting_baseus_alarm_sound_default") else t("setting_baseus_alarm_sound_id", option.toInt())
+        key.startsWith("baseus_gesture_") -> t(when (option) {
+            "none" -> "action_none"
+            "play_pause" -> "action_play_pause"
+            "previous_track" -> "action_previous"
+            "next_track" -> "action_next"
+            "assistant" -> "action_voice_assistant"
+            "low_latency" -> "setting_sh_low_latency"
+            "noise_control" -> "action_anc_cycle"
+            "spatial_audio" -> "action_spatial_audio"
+            "gaming" -> "action_game_mode"
+            "rapid_mode" -> "setting_baseus_rapid_mode"
+            "lighting" -> "setting_baseus_lighting"
+            "volume_up" -> "action_volume_up"
+            "volume_down" -> "action_volume_down"
+            "bass_boost" -> "action_bass_boost"
+            "sleep_mode" -> "setting_sleep_mode"
+            else -> "unknown"
+        })
+        key == "baseus_volume_limit" -> if (option == "0") t("action_off") else t("jb_fixed_db", option)
+        key == "baseus_spatial_mode" -> t(when (option) {
+            "music" -> "setting_sound_mode_music"
+            "cinema" -> "setting_upmix_option_cinema"
+            "gaming" -> "action_game_mode"
+            else -> "action_off"
+        })
+        key == "baseus_transparency_mode" -> t(if (option == "voice") "setting_baseus_transparency_voice" else "setting_baseus_transparency_full")
+        key == "baseus_sleep_volume" -> t(if (option == "enhanced") "setting_baseus_volume_enhanced" else "op_level_standard")
+        key == "baseus_anc_scene" -> t(when (option) {
+            "adaptive" -> "scene_adaptive"
+            "mild" -> "setting_baseus_scene_mild"
+            "deep" -> "setting_baseus_scene_deep"
+            "normal" -> "setting_baseus_scene_normal"
+            "indoor" -> "setting_baseus_scene_indoor"
+            "outdoor" -> "setting_baseus_scene_outdoor"
+            "commute" -> "setting_baseus_scene_commute"
+            "travel" -> "setting_baseus_scene_travel"
+            else -> "setting_effect_custom"
+        })
+        key in setOf("baseus_double_press", "baseus_triple_press", "baseus_hold") -> t(when (option) {
+            "voice_assistant" -> "action_voice_assistant"
+            "low_latency" -> "setting_sh_low_latency"
+            "bass_boost" -> "action_bass_boost"
+            "spatial_audio" -> "action_spatial_audio"
+            else -> "unknown"
+        })
+        key == "codec_in_use" -> if (option == "other") t("option_codec_other") else option
+        key == "nt_eq_band" -> t("setting_nt_eq_band_number", option.removePrefix("band").toInt())
+        option == "hw_gesture_off" -> t("setting_hw_gesture_off")
+        option == "hw_play_pause" -> t("setting_hw_play_pause")
+        option == "hw_next_track" -> t("setting_hw_next_track")
+        option == "hw_previous_track" -> t("setting_hw_previous_track")
+        option == "hw_assistant" -> t("setting_hw_assistant")
+        option == "hw_change_track" -> t("setting_hw_change_track")
+        option == "hw_game_mode" -> t("setting_hw_game_mode")
+        option == "hw_sleep_15" -> t("setting_hw_sleep_15")
+        option == "hw_sleep_30" -> t("setting_hw_sleep_30")
+        option == "hw_sleep_60" -> t("setting_hw_sleep_60")
+        option == "hw_sleep_90" -> t("setting_hw_sleep_90")
+        option == "hw_sleep_always" -> t("setting_hw_sleep_always")
+        option == "hw_sleep_elsewhere" -> t("setting_hw_sleep_elsewhere")
+        option == "hw_sensitivity_low" -> t("setting_hw_sensitivity_low")
+        option == "hw_sensitivity_medium" -> t("setting_hw_sensitivity_medium")
+        option == "hw_sensitivity_high" -> t("setting_hw_sensitivity_high")
+        option == "hw_face_translate" -> t("setting_hw_face_translate")
+        option == "hw_voice_memo" -> t("setting_hw_voice_memo")
+        option == "hw_pair_glasses" -> t("setting_hw_pair_glasses")
+        option == "hw_cycle_noise" -> t("setting_hw_cycle_noise")
+        option == "hw_reject_call" -> t("setting_hw_reject_call")
+        option == "hw_answer_call" -> t("setting_hw_answer_call")
+        option == "hw_volume_up" -> t("setting_hw_volume_up")
+        option == "hw_volume_down" -> t("setting_hw_volume_down")
+        option == "hw_change_volume" -> t("setting_hw_change_volume")
+        option == "hw_off_anc" -> t("setting_hw_off_anc")
+        option == "hw_off_anc_aware" -> t("setting_hw_off_anc_aware")
+        option == "hw_anc_aware" -> t("setting_hw_anc_aware")
+        option == "hw_off_aware" -> t("setting_hw_off_aware")
+        option == "hw_switch_device" -> t("setting_hw_switch_device")
+        option == "hw_cozy" -> t("setting_hw_cozy")
+        option == "hw_general" -> t("setting_hw_general")
+        option == "hw_ultra" -> t("setting_hw_ultra")
+        option == "hw_dynamic" -> t("setting_hw_dynamic")
+        option == "hw_adaptive_awareness" -> t("setting_hw_adaptive_awareness")
+        option == "hw_voice_boost" -> t("setting_hw_voice_boost")
+        option == "hw_dual_engine" -> t("setting_hw_dual_engine")
+        key == "hw_language" -> option
         key.startsWith("jb_") -> when {
             option == "off" -> t("action_off")
             option.startsWith("min_") -> t("setting_power_off_timer_minutes", option.removePrefix("min_").toInt())
@@ -824,6 +1369,8 @@ class SettingWords(private val strings: DesktopStrings) {
             "off" -> "action_off"; "on" -> "setting_sh_nautilus_on"; "low" -> "setting_level_low"; "medium" -> "setting_level_medium"; "high" -> "setting_level_high"
             "near" -> "setting_sh_nautilus_near"; "far" -> "setting_sh_nautilus_far"; "rumble" -> "setting_sh_nautilus_rumble"; "thump" -> "setting_sh_nautilus_thump"; else -> "setting_sh_nautilus_voice"
         })
+        key == "sk_led_mode" -> t(when (option) { "off" -> "action_off"; "breathing" -> "setting_sk_led_breathing"; "solid" -> "setting_sk_led_solid"; else -> "setting_sk_led_random" })
+        key == "sk_led_color" -> t(when (option) { "red" -> "setting_sk_color_red"; "orange" -> "setting_sk_color_orange"; "yellow" -> "setting_sk_color_yellow"; "green" -> "setting_sk_color_green"; "cyan" -> "setting_sk_color_cyan"; "blue" -> "setting_sk_color_blue"; "purple" -> "setting_sk_color_purple"; "pink" -> "setting_sk_color_pink"; else -> "setting_sk_color_white" })
         key == "sk_crusher_mode" -> t(when (option) { "high" -> "setting_level_high"; "medium" -> "setting_level_medium"; else -> "setting_level_low" })
         key == "sk_spatial" -> t(when (option) { "off" -> "action_off"; "fixed_to_head" -> "setting_sk_spatial_head"; else -> "setting_sk_spatial_room" })
         key == "sk_language" -> option
@@ -832,6 +1379,8 @@ class SettingWords(private val strings: DesktopStrings) {
             "spotify" -> "setting_sk_action_spotify"
             "none" -> "setting_sk_action_none"
             "spatial" -> "setting_sk_action_spatial"
+            "cycle_eq" -> "setting_sk_action_cycle_eq"
+            "head_tracking" -> "setting_sk_action_head_tracking"
             "play_pause" -> "setting_sk_action_play_pause"
             "track_back" -> "setting_sk_action_track_back"
             "track_forward" -> "setting_sk_action_track_forward"
@@ -891,7 +1440,44 @@ class SettingWords(private val strings: DesktopStrings) {
             "assistant" -> "setting_ca_assistant"
             else -> "action_none"
         })
+        key.startsWith("sc_calibrate_") || key == "sc_personal_anc_result" -> t(if (option == "passed") "setting_sc_passed" else "setting_sc_failed")
+        key == "sc_neck_report" -> t(if (option == "on") "on" else "action_off")
+        key == "sc_dongle_type" -> t(when (option) {
+            "oculus" -> "setting_sc_dongle_oculus"
+            "playstation" -> "setting_sc_dongle_playstation"
+            "pc" -> "setting_sc_dongle_pc"
+            "switch" -> "setting_sc_dongle_switch"
+            "phone" -> "setting_sc_dongle_phone"
+            else -> "setting_sc_dongle_other"
+        })
+        key == "sc_voice_language" -> t(if (option == "chinese") "setting_sc_language_chinese" else "setting_sc_language_english")
+        key == "sc_light_mode" -> t(when (option) {
+            "breathing" -> "setting_sc_light_breathing"
+            "on" -> "setting_sc_light_on"
+            else -> "setting_sc_light_saving"
+        })
+        key == "sc_light_colour" -> t(when (option) {
+            "violet" -> "setting_sc_colour_violet"
+            "coral" -> "setting_sc_colour_coral"
+            "pink" -> "setting_sc_colour_pink"
+            "blue" -> "setting_sc_colour_blue"
+            else -> "setting_sc_colour_purple"
+        })
+        key == "sc_nc_double_press" || key == "sc_mfb_hold" -> t(when (option) {
+            "bass" -> "setting_sc_action_bass"
+            "assistant" -> "setting_ca_assistant"
+            "nap" -> "setting_sc_action_nap"
+            else -> "action_none"
+        })
+        key == "sc_life_nc_eq" -> t(when (option) {
+            "sc_life_nc_bass" -> "setting_sc_life_nc_bass"
+            "sc_life_nc_office" -> "setting_sc_life_nc_office"
+            else -> "setting_sc_life_nc_original"
+        })
         key == "sc_press_sensitivity" -> t(when (option) {
+            "low" -> "setting_sc_press_low"
+            "medium" -> "setting_sc_press_medium"
+            "high" -> "setting_sc_press_high"
             "softest" -> "setting_sc_press_softest"
             "soft" -> "setting_sc_press_soft"
             "normal" -> "setting_sc_press_normal"
@@ -1183,6 +1769,13 @@ class SettingWords(private val strings: DesktopStrings) {
                 else -> "action_off"
             },
         )
+        key == "jbl_case_language" -> JBL_CASE_LANGUAGES[option]?.let { t(it) } ?: option
+        key == "jbl_case_wake_tap" -> t(when (option) { "single_tap" -> "setting_jbl_tap_single"; "double_tap" -> "setting_jbl_tap_double"; else -> "setting_jbl_tap_triple" })
+        key == "jbl_ear_tips" -> t(if (option == "open") "setting_jbl_tips_open" else "setting_jbl_tips_sealing")
+        key == "jbl_seal_left" || key == "jbl_seal_right" -> t(if (option == "sealed") "setting_jbl_sealed" else "setting_jbl_not_sealed")
+        key == "jbl_noise_left" || key == "jbl_noise_right" -> t(if (option == "quiet") "setting_jbl_quiet" else "setting_jbl_noisy")
+        key == "jbl_psap_voice" -> t(when (option) { "medium" -> "setting_level_medium"; "high" -> "setting_level_high"; else -> "action_off" })
+        key == "jbl_canal_result" -> t(if (option == "done") "setting_jbl_canal_done" else "setting_jbl_canal_failed")
         key == "jbl_spatial" -> t(
             when (option) {
                 "music" -> "setting_jbl_music"
@@ -1190,7 +1783,7 @@ class SettingWords(private val strings: DesktopStrings) {
                 else -> "setting_jbl_movie"
             },
         )
-        key == "jbl_touch_left" || key == "jbl_touch_right" -> t(
+        key == "jbl_touch_left" || key == "jbl_touch_right" || key == "jbl_ui4_button" || key == "jbl_ui4_panel" -> t(
             when (option) {
                 "playback" -> "setting_jbl_touch_playback"
                 "ambient" -> "setting_jbl_touch_ambient"
@@ -1198,6 +1791,31 @@ class SettingWords(private val strings: DesktopStrings) {
                 "voice_assistant" -> "setting_jbl_touch_assistant"
                 "none" -> "action_none"
                 else -> "action_other"
+            },
+        )
+        key == "jbl_av_ambient" || key == "jbl_av_eq" -> t(
+            when (option) {
+                "low" -> "setting_jbl_av_low"
+                "medium" -> "setting_jbl_av_medium"
+                "high" -> "setting_jbl_av_high"
+                "jazz" -> "setting_jbl_av_jazz"
+                "vocal" -> "setting_jbl_av_vocal"
+                "bass" -> "setting_jbl_av_bass"
+                "user" -> "setting_jbl_av_user"
+                else -> "action_off"
+            },
+        )
+        key == "jbl_function_button" || key == "jbl_touch_panel" || key == "jbl_dial_1" || key == "jbl_dial_2" || key == "jbl_mic_button" -> t(
+            when (option) {
+                "voice_assistant" -> "setting_jbl_btn_assistant"
+                "ambient_sound" -> "setting_jbl_btn_ambient"
+                "active_mode" -> "setting_jbl_btn_active"
+                "talk_thru" -> "setting_jbl_fn_talk_thru"
+                "volume" -> "setting_jbl_btn_volume"
+                "game_chat" -> "setting_jbl_btn_game_chat"
+                "mic_mute" -> "setting_jbl_btn_mic_mute"
+                "led" -> "setting_jbl_btn_led"
+                else -> "action_none"
             },
         )
         key == "jbl_call_effect" -> when (option) {
@@ -1227,7 +1845,8 @@ class SettingWords(private val strings: DesktopStrings) {
         )
         key == "sleep_listening_mode" || key == "sleep_default_listening_mode" ->
             t(if (option == "local") "setting_sleep_mode_local" else "setting_sleep_mode_bluetooth")
-        key == "sleep_timer" -> option.toIntOrNull()?.let { t("shutdown_minutes", it) } ?: t("action_off")
+        (key == "sc_a10_play_time" || key == "sc_a10_countdown") && option == "keep" -> t("setting_sc_keep_playing")
+        key == "sleep_timer" || key == "sc_a10_play_time" || key == "sc_a10_countdown" -> option.toIntOrNull()?.let { t("shutdown_minutes", it) } ?: t("action_off")
         key == "auto_off" && option == "when_taken_off" -> t("shutdown_when_taken_off")
         key == "auto_off" -> option.toIntOrNull()?.let { t("shutdown_minutes", it) } ?: t("shutdown_never")
         key == "connection_priority" -> t(
@@ -1335,8 +1954,40 @@ class SettingWords(private val strings: DesktopStrings) {
         else -> option
     }
 
+    /** The smart case's languages, each named in itself. */
+    private val JBL_CASE_LANGUAGES = mapOf(
+        "english" to "setting_jbl_lang_english",
+        "dutch" to "setting_jbl_lang_dutch",
+        "french" to "setting_jbl_lang_french",
+        "german" to "setting_jbl_lang_german",
+        "italian" to "setting_jbl_lang_italian",
+        "japanese" to "setting_jbl_lang_japanese",
+        "korean" to "setting_jbl_lang_korean",
+        "portuguese" to "setting_jbl_lang_portuguese",
+        "russian" to "setting_jbl_lang_russian",
+        "chinese_simplified" to "setting_jbl_lang_chinese_simplified",
+        "spanish" to "setting_jbl_lang_spanish",
+        "thai" to "setting_jbl_lang_thai",
+        "vietnamese" to "setting_jbl_lang_vietnamese",
+    )
+
     /** A level's value in words where it has some: balance from the middle, the tone from soft to clear. */
     fun levelName(key: String, value: Int, max: Int): String = when (key) {
+        "jbl_case_screen_time" -> if (value == 0) t("setting_jbl_case_never") else t("setting_jbl_case_seconds", value * 5)
+        "jbl_psap_balance" -> {
+            val middle = max / 2
+            when {
+                value < middle -> t("setting_balance_left", middle - value)
+                value > middle -> t("setting_balance_right", value - middle)
+                else -> t("setting_balance_middle")
+            }
+        }
+        "sc_volume_limit_db", "a3954_volume_limit_db" -> t("db", value.toString())
+        "sc_volume_balance" -> when {
+            value < 0 -> t("setting_balance_left", -value)
+            value > 0 -> t("setting_balance_right", value)
+            else -> t("setting_balance_middle")
+        }
         "balance" -> {
             val middle = max / 2
             when {
@@ -1345,6 +1996,14 @@ class SettingWords(private val strings: DesktopStrings) {
                 else -> t("setting_balance_middle")
             }
         }
+        "nt_eq_gain_1", "nt_eq_gain_2", "nt_eq_gain_3", "nt_eq_gain_4", "nt_eq_gain_5", "nt_eq_gain_6", "nt_eq_gain_7", "nt_eq_gain_8" -> {
+            // Half dB steps, with the sign.
+            val half = if (value % 2 == 0) "" else ".5"
+            val size = "${kotlin.math.abs(value) / 2}$half"
+            t("db", if (value > 0) signed("+$size") else if (value < 0) signed("-$size") else size)
+        }
+        "nt_eq_hz" -> t("hz", value.toString())
+        "nt_eq_q" -> "${value / 10}.${value % 10}"
         "clear_bass", "eq_bass", "eq_low_mid", "eq_mid", "eq_high_mid", "eq_treble" -> if (value > 0) signed("+$value") else if (value < 0) signed(value.toString()) else value.toString()
         "ambient_custom_tone" -> when (value - max / 2) {
             -2 -> t("setting_tone_softer")
@@ -1364,8 +2023,22 @@ class SettingWords(private val strings: DesktopStrings) {
     }
 
     fun actionStart(key: String): String = when (key) {
+        "dell_save_eq" -> "setting_dell_save_eq"
+        "dell_create_eq" -> "setting_dell_create_eq"
+        "dell_find_sound" -> "setting_dell_find_sound_start"
+        "baseus_pair_device" -> "setting_baseus_pair_device"
+        "baseus_tip_reset" -> "setting_baseus_tip_reset"
+        "baseus_anc_test" -> "setting_baseus_anc_test"
+        "baseus_alarm_preview" -> "setting_baseus_alarm_preview"
+        "baseus_alarm_new" -> "setting_baseus_alarm_new"
+        "baseus_alarm_save" -> "setting_baseus_alarm_save"
+        "baseus_alarm_delete" -> "setting_baseus_alarm_delete"
+        "baseus_alarm_cancel" -> "cancel"
+        "hw_ring_left", "hw_ring_right" -> "setting_find_start"
+        "hw_pair_new" -> "setting_hw_pair_new_start"
         "op_eq_new" -> "setting_op_eq_new"
-        "find" -> "setting_find_start"
+        "find", "find_phone" -> "setting_find_start"
+        "nt_eq_reset" -> "setting_nt_eq_reset"
         "find_hub" -> "setting_find_hub_open"
         "sk_tile" -> "setting_sk_tile_open"
         "nc_optimizer" -> "setting_nc_optimizer_start"
@@ -1378,18 +2051,45 @@ class SettingWords(private val strings: DesktopStrings) {
         "fairbuds_find_both" -> "setting_fairbuds_find_both"
         "fairbuds_read_gestures" -> "setting_fairbuds_read_gestures"
         "sh_fit_test" -> "setting_sh_fit_start"
+        "sc_calibrate_table" -> "setting_sc_calibrate_table"
+        "sc_calibrate_worn" -> "setting_sc_calibrate_worn"
+        "sc_personal_anc" -> "setting_sc_personal_anc"
+        "sc_personal_anc_reset" -> "setting_sc_personal_anc_reset"
+        "sc_calibrate_in_ear" -> "setting_sc_calibrate_in_ear"
+        "sc_calibrate_neck" -> "setting_sc_calibrate_neck"
+        "sc_neck_history" -> "setting_sc_neck_history"
+        "sc_neck_clear" -> "setting_sc_neck_clear"
+        "sc_hear_id_delete" -> "setting_sc_hear_id_delete"
+        "sc_a10_play" -> "setting_sc_a10_play"
+        "sc_a10_pause" -> "setting_sc_a10_pause"
+        "sc_a10_alarm_clear" -> "setting_sc_a10_alarm_clear"
+        "sc_dongle_disconnect" -> "setting_sc_dongle_disconnect"
+        "jbl_seal_check" -> "setting_jbl_seal_check"
+        "jbl_case_saver_remove" -> "setting_jbl_case_saver_remove"
+        "jbl_auracast_scan" -> "setting_jbl_auracast_scan"
+        "jbl_auracast_stop" -> "setting_jbl_auracast_stop"
+        "jbl_noise_check" -> "setting_jbl_noise_check"
+        "jbl_canal_test" -> "setting_jbl_canal_test"
         "sh_auracast_scan" -> "setting_sh_auracast_scan"
         "sk_voice_on" -> "setting_sk_voice_on"
         "sk_voice_off" -> "setting_sk_voice_off"
-        else -> "setting_action_start"
+        else -> if (key.startsWith("baseus_peer_forget_")) "setting_baseus_peer_forget" else "setting_action_start"
     }
 
     fun actionStop(key: String): String = when (key) {
-        "find" -> "setting_find_stop"
+        "dell_find_sound" -> "setting_dell_find_sound_stop"
+        "baseus_pair_device" -> "setting_baseus_pair_stop"
+        "baseus_alarm_preview" -> "setting_baseus_alarm_preview_stop"
+        "hw_ring_left", "hw_ring_right" -> "setting_find_stop"
+        "find", "find_phone" -> "setting_find_stop"
         "nc_optimizer" -> "setting_nc_optimizer_stop"
         "sh_find_left", "sh_find_right", "fairbuds_find_both" -> "setting_find_stop"
         "fairbuds_read_gestures" -> "setting_fairbuds_reading_gestures"
         "sh_fit_test" -> "setting_sh_fit_cancel"
+        "sc_calibrate_table", "sc_calibrate_worn", "sc_calibrate_in_ear", "sc_calibrate_neck" -> "setting_sc_calibrating"
+        "sc_personal_anc" -> "setting_sc_personal_anc_cancel"
+        "jbl_seal_check", "jbl_noise_check", "jbl_canal_test" -> "setting_jbl_testing"
+        "jbl_auracast_scan" -> "setting_jbl_auracast_scanning"
         else -> "setting_action_stop"
     }
 }

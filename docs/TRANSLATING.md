@@ -77,8 +77,10 @@ phone's language again. On Android 13 and later the choice also shows under the 
 <!-- BEGIN LANGUAGES -->
 | Language | File | PairFree's text | Vendor wording |
 |---|---|---|---|
-| English | `values/strings.xml` | 1658 entries | 137 entries |
-| `fa` | `values-fa/strings.xml` | 80% (1333) | 93% (128) |
+| English | `values/strings.xml` | 2321 entries | 143 entries |
+| `fa` | `values-fa/strings.xml` | 97% (2263) | 100% (143) |
+| `fr` | `values-fr/strings.xml` | 100% (2321) | 100% (143) |
+| `tr` | `values-tr/strings.xml` | 92% (2145) | 96% (138) |
 <!-- END LANGUAGES -->
 
 Translators are credited in [CONTRIBUTORS.md](../CONTRIBUTORS.md).

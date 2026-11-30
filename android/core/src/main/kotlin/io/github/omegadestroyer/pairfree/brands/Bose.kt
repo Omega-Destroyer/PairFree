@@ -9,6 +9,7 @@ import io.github.omegadestroyer.pairfree.protocol.Form
 import io.github.omegadestroyer.pairfree.protocol.Model
 import io.github.omegadestroyer.pairfree.protocol.bose.BoseModels
 import io.github.omegadestroyer.pairfree.protocol.bose.BosePacket
+import io.github.omegadestroyer.pairfree.protocol.bose.BoseService
 import io.github.omegadestroyer.pairfree.protocol.bose.BoseSession
 import io.github.omegadestroyer.pairfree.protocol.bose.BoseTalk
 
@@ -18,13 +19,22 @@ object BoseSpec : BrandSpec(Brand.BOSE) {
 
     override fun eqNote(device: Paired): EqNote = EqNote.BOSE
 
-    override fun paired(address: String, name: String, uuids: List<String>): Paired = Paired(address, name, Brand.BOSE)
+    override fun paired(address: String, name: String, uuids: List<String>): Paired = Paired(address, name, Brand.BOSE, service = BoseService.forServices(uuids))
 
     /** By the product the device reports, which names the firmware line; before then, its name. */
     override fun model(device: Paired, state: EarbudState): Model? =
-        BoseModels.model(state.firmware?.code ?: device.name, if (state.supports(Command.BATTERY_RIGHT)) Form.EARBUDS else Form.HEADPHONES)
+        BoseModels.model(
+            state.firmware?.code ?: BoseModels.of(device.model?.toIntOrNull(16))?.name ?: device.name,
+            if (state.supports(Command.BATTERY_RIGHT)) Form.EARBUDS else Form.HEADPHONES,
+        )
 
     override fun driver(device: Paired, host: DriverHost): BrandDriver = BoseDriver(host)
+
+    override suspend fun open(env: OpenEnv, device: Paired, driver: BrandDriver): ControlLink {
+        if (!device.wired) return super.open(env, device, driver)
+        env.note("USB HID control channel")
+        return env.hold(env.transport.usb(device.address)).apply { connect() }
+    }
 }
 
 /** Bose headphones and earbuds ([BoseTalk]). */

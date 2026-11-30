@@ -26,7 +26,7 @@ Almost none of these brands makes a Windows app, so on a PC their earbuds are pl
 
 ## QCY models
 
-PairFree knows 194 QCY models. Models that have been tried on real earbuds: QCY H3 Pro, QCY T13 ANC2.
+PairFree knows 194 QCY models. Models that have been tried on real earbuds: QCY H3 Pro, QCY MeloBuds Pro, QCY T13 ANC2.
 
 QCY support is read from QCY's own app. It has not been tried with PairFree yet.
 
@@ -149,7 +149,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>QCY MeloBuds N70i</td><td><code>5D48</code></td><td>WUQI</td><td>Earbuds</td><td>ANC (5 scenes), transparency (7 levels)</td><td>game mode, wind detection, sleep mode, LDAC, two devices, balance, timed power off, touch controls</td><td>Not tested</td></tr>
 <tr><td>QCY MeloBuds N70i</td><td><code>5D49</code></td><td>WUQI</td><td>Earbuds</td><td>ANC (5 scenes), transparency (7 levels)</td><td>game mode, wind detection, sleep mode, LDAC, two devices, balance, timed power off, touch controls</td><td>Not tested</td></tr>
 <tr><td>QCY MeloBuds Neo</td><td><code>5A73</code></td><td>JieLi</td><td>Earbuds</td><td>—</td><td>sleep mode, game mode, balance, timed power off</td><td>Not tested</td></tr>
-<tr><td>QCY MeloBuds Pro</td><td><code>4D4A</code></td><td>WUQI</td><td>Earbuds</td><td>ANC (5 scenes), transparency (7 levels)</td><td>game mode, sleep mode, LDAC, two devices, balance, timed power off, touch controls</td><td>Not tested</td></tr>
+<tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/qcy/reports/MeloBudsPro_4D4A_2.0.6.txt">QCY MeloBuds Pro</a></td><td><code>4D4A</code></td><td>WUQI</td><td>Earbuds</td><td>ANC (5 scenes), transparency (7 levels)</td><td>game mode, sleep mode, LDAC, two devices, balance, timed power off, touch controls</td><td>Tested</td></tr>
 <tr><td>QCY QT10</td><td><code>4DC1</code></td><td>Realtek</td><td>Earbuds</td><td>—</td><td>touch controls</td><td>Not tested</td></tr>
 <tr><td>QCY QT10 Pro</td><td><code>4DC5</code></td><td>Realtek</td><td>Earbuds</td><td>—</td><td>game mode, touch controls</td><td>Not tested</td></tr>
 <tr><td>QCY QT10S</td><td><code>4D14</code></td><td>Qualcomm</td><td>Earbuds</td><td>—</td><td>touch controls</td><td>Not tested</td></tr>
@@ -245,7 +245,7 @@ The same list is on [GitHub](https://github.com/Omega-Destroyer/PairFree/blob/ma
 - **No account and no internet.** The app has no internet permission, so it cannot go online.
 - **One app for several brands.** The same screens for every brand, instead of one app per pair of earbuds.
 - **Open source.** GPL-3.0; the protocol is documented in the repository with tests, so anyone can check what the app sends to the earbuds.
-- **Small and quick:** about 6 MB on Android and 16 MB on Windows, and reproducible: the published APK can be rebuilt from the source.
+- **Small and quick:** about 7 MB on Android and 22 MB on Windows, and reproducible: the published APK can be rebuilt from the source.
 - **On Windows as well as Android,** where most of these brands have no app at all.
 
 ## Get PairFree
@@ -271,8 +271,11 @@ PairFree controls earbuds of other brands too:
 - [Sennheiser](https://omega-destroyer.github.io/PairFree/open-source-sennheiser-app/)
 - [Jabra](https://omega-destroyer.github.io/PairFree/open-source-jabra-app/)
 - [Skullcandy](https://omega-destroyer.github.io/PairFree/open-source-skullcandy-app/)
+- [Baseus](https://omega-destroyer.github.io/PairFree/open-source-baseus-app/)
+- [Dell Audio](https://omega-destroyer.github.io/PairFree/open-source-dell-app/)
+- [Huawei and Honor](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
 - [OnePlus and OPPO](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
 
 ---
 
-PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing, Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, OnePlus or OPPO; the names are used to say which earbuds it works with.
+PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing, Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus or OPPO; the names are used to say which earbuds it works with.

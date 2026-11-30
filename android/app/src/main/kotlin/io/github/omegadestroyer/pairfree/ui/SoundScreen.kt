@@ -57,9 +57,12 @@ import io.github.omegadestroyer.pairfree.eq.EqActions
 import io.github.omegadestroyer.pairfree.eq.EqProfile
 import io.github.omegadestroyer.pairfree.eq.EqState
 import io.github.omegadestroyer.pairfree.eq.Equalizer
+import io.github.omegadestroyer.pairfree.eq.PitchAxis
 import io.github.omegadestroyer.pairfree.eq.BandEqTarget
+import io.github.omegadestroyer.pairfree.eq.SoundcoreBandEq
 import io.github.omegadestroyer.pairfree.eq.SonyBandEq
 import io.github.omegadestroyer.pairfree.protocol.EqBand
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
@@ -148,7 +151,8 @@ internal fun SoundScreen(
             Text(stringResource(hint), style = Look.type.small, color = Look.colors.secondaryText)
         }
         if (!eq.target.confirmed) {
-            Text(stringResource(R.string.eq_unconfirmed), style = Look.type.small, color = Look.colors.secondaryText)
+            val message = if ((eq.target as? BandEqTarget)?.source is SoundcoreBandEq) R.string.eq_unconfirmed else R.string.eq_verification_pending
+            Text(stringResource(message), style = Look.type.small, color = Look.colors.secondaryText)
             if (onRecord != null) AppButton(stringResource(R.string.capture_open), onRecord, Modifier.fillMaxWidth())
         }
 
@@ -172,7 +176,7 @@ internal fun SoundScreen(
                     Modifier.horizontalScroll(rememberScrollState()),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    eq.layout.bands.forEachIndexed { i, b -> BandButton(bandShort(b), gains[i], i == selected) { band = i } }
+                    eq.bands.forEachIndexed { i, b -> BandButton(bandShort(b), gains[i], i == selected) { band = i } }
                 }
             }
 
@@ -180,7 +184,9 @@ internal fun SoundScreen(
                 val gain = gains[selected]
                 val step = eq.target.gainStepDb
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(bandName(eq.layout.bands[selected]), Modifier.weight(1f), style = Look.type.heading)
+                    // A moved band's frequency is rounded for the heading; the model's own are shown as always.
+                    val heading = eq.bands[selected].let { if (eq.setting.tune != null && it.label == null) hzText(it.hz.toDouble()) else bandName(it) }
+                    Text(heading, Modifier.weight(1f), style = Look.type.heading)
                     Text(dbText(gain), style = Look.type.number, color = Look.colors.accent)
                 }
                 Physical {
@@ -188,11 +194,12 @@ internal fun SoundScreen(
                         StepButton(plus = false, { actions.setGain(selected, gain - step) }, enabled = gain > -r)
                         // The slider counts steps (whole dB, or half dB where the earbuds take them).
                         val steps = (r / step).roundToInt()
-                        AppSlider((gain / step).roundToInt(), -steps..steps, { actions.setGain(selected, it * step) }, Modifier.weight(1f), bandName(eq.layout.bands[selected]), origin = 0)
+                        AppSlider((gain / step).roundToInt(), -steps..steps, { actions.setGain(selected, it * step) }, Modifier.weight(1f), bandName(eq.bands[selected]), origin = 0)
                         StepButton(plus = true, { actions.setGain(selected, gain + step) }, enabled = gain < r)
                     }
                 }
             }
+            eq.target.tuning?.let { BandTuningPanel(eq, it, selected, actions) }
         } else {
             val fixed = when {
                 !eq.target.presetCurves -> R.string.eq_preset_applied_by_earbuds
@@ -234,6 +241,7 @@ internal fun SoundScreen(
         message?.let { Text(stringResource(it), style = Look.type.small, color = Look.colors.secondaryText) }
         val note = when {
             (eq.target as? BandEqTarget)?.source is SonyBandEq -> R.string.eq_note_sony
+            eq.target.reportsEq && !eq.target.reportsCustom && !eq.target.restoresOnConnect -> R.string.eq_note_preset_readback
             !eq.target.presetCurves && !eq.target.reportsCustom -> R.string.eq_note_samsung
             eq.target.reportsEq -> R.string.eq_note_reported
             else -> R.string.eq_note
@@ -339,6 +347,9 @@ private fun EqGraph(eq: EqState, selected: Int, editable: Boolean, onSelect: (In
     val stepDb = eq.target.gainStepDb
     val n = gains.size
     val labels = eq.curveBands.map { bandShort(it) }
+    val axisHz = PitchAxis.of(eq)
+    val frequencies = eq.curveHz
+    val picked = if (editable && axisHz != null) eq.bands.getOrNull(selected)?.let { EqBandTune(it.hz, it.q).edges() } else null
     val select by rememberUpdatedState(onSelect)
     val gain by rememberUpdatedState(onGain)
     val description = stringResource(R.string.eq_graph_description)
@@ -346,9 +357,12 @@ private fun EqGraph(eq: EqState, selected: Int, editable: Boolean, onSelect: (In
     // Plot area inside the canvas: a gutter on the left for dB, one below for frequencies.
     class Geo(val width: Float, val height: Float, val left: Float, val top: Float, val bottom: Float) {
         val column = (width - left) / n
-        fun x(i: Int) = left + column * (i + 0.5f)
+        // Bands evenly spaced, or at their pitch where they can be moved (with a little room either side for the end points).
+        private val inset = if (axisHz == null) 0f else height * 0.04f
+        fun hzX(hz: Double) = left + inset + (width - left - 2 * inset) * (axisHz?.at(hz) ?: 0f)
+        fun x(i: Int) = if (axisHz == null) left + column * (i + 0.5f) else hzX(frequencies[i].toDouble())
         fun y(db: Double) = top + ((r - db) / (2.0 * r)).toFloat() * (bottom - top)
-        fun band(x: Float) = ((x - left) / column).toInt().coerceIn(0, n - 1)
+        fun band(x: Float) = (0 until n).minByOrNull { abs(x(it) - x) } ?: 0
         fun db(y: Float): Double = ((r - (y - top) / (bottom - top) * 2 * r) / stepDb).roundToInt() * stepDb
     }
 
@@ -357,12 +371,12 @@ private fun EqGraph(eq: EqState, selected: Int, editable: Boolean, onSelect: (In
             .fillMaxWidth()
             .height(200.dp)
             .semantics { contentDescription = description }
-            .pointerInput(n, r, editable) {
+            .pointerInput(n, r, editable, frequencies) {
                 if (!editable) return@pointerInput
                 val geo = Geo(size.width.toFloat(), size.height.toFloat(), 28.dp.toPx(), 10.dp.toPx(), size.height - 24.dp.toPx())
                 detectTapGestures { select(geo.band(it.x)) }
             }
-            .pointerInput(n, r, editable) {
+            .pointerInput(n, r, editable, frequencies) {
                 if (!editable) return@pointerInput
                 val geo = Geo(size.width.toFloat(), size.height.toFloat(), 28.dp.toPx(), 10.dp.toPx(), size.height - 24.dp.toPx())
                 var dragged = 0
@@ -375,8 +389,15 @@ private fun EqGraph(eq: EqState, selected: Int, editable: Boolean, onSelect: (In
         val geo = Geo(size.width, size.height, 28.dp.toPx(), 10.dp.toPx(), size.height - 24.dp.toPx())
         val hairline = 1.dp.toPx()
 
-        // The picked band's column.
-        if (editable) drawRect(c.raised, Offset(geo.left + geo.column * selected, geo.top), Size(geo.column, geo.bottom - geo.top))
+        // The picked band's column, or the stretch of pitch it mostly acts on at its Q.
+        if (picked != null) {
+            val from = geo.hzX(picked.first).coerceAtLeast(geo.left)
+            val to = geo.hzX(picked.second).coerceAtMost(size.width)
+            drawRect(c.raised, Offset(from, geo.top), Size((to - from).coerceAtLeast(2.dp.toPx()), geo.bottom - geo.top))
+            for (edge in listOf(from, to)) drawLine(c.accent, Offset(edge, geo.top), Offset(edge, geo.bottom), hairline)
+        } else if (editable) {
+            drawRect(c.raised, Offset(geo.left + geo.column * selected, geo.top), Size(geo.column, geo.bottom - geo.top))
+        }
 
         // dB lines and labels: the range, half of it, and 0.
         for (db in listOf(r, r / 2, 0, -r / 2, -r)) {
@@ -407,10 +428,17 @@ private fun EqGraph(eq: EqState, selected: Int, editable: Boolean, onSelect: (In
         }
 
         // Band frequencies along the bottom; the picked one in amber and heavier.
-        labels.forEachIndexed { i, label ->
+        // On a pitch axis bands can crowd together: the picked one's label comes first, and a label that would run into another is left out.
+        val taken = mutableListOf<ClosedFloatingPointRange<Float>>()
+        val order = if (editable) listOf(selected) + labels.indices.filter { it != selected } else labels.indices.toList()
+        for (i in order) {
             val style = if (editable && i == selected) axis.copy(color = c.accent, fontWeight = FontWeight.SemiBold) else axis
-            val t = measurer.measure(label, style)
-            drawText(t, topLeft = Offset(geo.x(i) - t.size.width / 2f, size.height - t.size.height.toFloat()))
+            val t = measurer.measure(labels[i], style)
+            val at = (geo.x(i) - t.size.width / 2f).coerceIn(0f, size.width - t.size.width)
+            val span = at..(at + t.size.width + 2.dp.toPx())
+            if (axisHz != null && taken.any { span.start < it.endInclusive && it.start < span.endInclusive }) continue
+            taken += span
+            drawText(t, topLeft = Offset(at, size.height - t.size.height.toFloat()))
         }
     }
 }
@@ -494,10 +522,12 @@ internal object NoEqActions : EqActions {
     override fun startNew() = Unit
     override fun setGain(band: Int, db: Double) = Unit
     override fun setPreamp(db: Int) = Unit
+    override fun setBand(band: Int, hz: Int, q: Double) = Unit
+    override fun resetBands() = Unit
     override fun save(name: String) = Unit
     override fun applyCurve(name: String, gains: List<Int>) = Unit
     override fun preview(gains: List<Int>) = Unit
-    override fun previewDb(gains: List<Double>) = Unit
+    override fun previewDb(gains: List<Double>, tune: List<EqBandTune>?) = Unit
     override fun delete(profile: EqProfile) = Unit
     override fun exportJson(): String = ""
     override fun importJson(text: String): Boolean = false

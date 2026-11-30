@@ -1,5 +1,6 @@
 package io.github.omegadestroyer.pairfree.protocol
 
+import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusModels
 import io.github.omegadestroyer.pairfree.protocol.cambridge.CambridgeModels
 import io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserModels
 
@@ -35,13 +36,14 @@ class IdentifyTest {
             assertEquals(want, Identify.maker(name, uuids), name)
             (e["model"] as? JsonPrimitive)?.content?.let { model ->
                 when (want) {
-                    Maker.JBL -> assertEquals(model, JblModels.fromName(name)?.name, name)
+                    Maker.JBL -> assertEquals(model, JblModels.fromName(name)?.name ?: io.github.omegadestroyer.pairfree.protocol.jbl.AvneraModels.fromName(name)?.name, name)
                     Maker.PIXEL -> assertEquals(model, PixelModels.fromName(name)?.name, name)
                     Maker.EARFUN -> assertEquals(model, EarfunModels.fromName(name)?.name, name)
                     Maker.CAMBRIDGE -> assertEquals(model, CambridgeModels.fromName(name)?.name, name)
                     Maker.FAIRBUDS -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.fairbuds.FairbudsModel.fromName(name)?.bluetoothName, name)
                     Maker.JABRA -> assertEquals(model, JabraModels.fromName(name)?.name, name)
                     Maker.SKULLCANDY -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyModels.fromName(name)?.name, name)
+                    Maker.BASEUS -> assertEquals(model, BaseusModels.fromName(name)?.name, name)
                     Maker.SENNHEISER -> assertEquals(model, SennheiserModels.fromName(name)?.name ?: io.github.omegadestroyer.pairfree.protocol.sennheiser.Gaia2Models.fromName(name)?.name ?: io.github.omegadestroyer.pairfree.protocol.sennheiser.NautilusModels.fromName(name)?.name, name)
                     else -> error("no model check for $want")
                 }

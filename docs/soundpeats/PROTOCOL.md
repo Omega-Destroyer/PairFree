@@ -97,7 +97,7 @@ model it has to be probed.
 | Reset custom keys        |         | `03 AC` | no payload                                                 |
 | Prompt volume            | `03 19` | `03 20` | 0 to 100                                                   |
 | Auto shutdown            | `03 6E` | `03 6F` | minutes: 5, 10, 30, 60, 120, or 0 for never                |
-| Voice prompt language    | `03 21` | `03 22` | 0 en, 1 zh, 2 de, 3 ja, 4 fr, 5 es, 6 it                   |
+| Voice prompt language    | `03 21` | `03 22` | 0 en, 1 zh, 2 de, 3 ja, 4 fr, 5 es, 6 it. Marked deprecated in SOUNDPEATS 2.5.3 (feature code FSN999, which none of the 81 models' feature lists holds); PairFree reads it but offers it only where a model lists it under `confirmed` (none does since 2026-11-24: a T3 Pro, which answers the read, bootlooped after a language change, issue #74) |
 | Dynamic EQ               | `03 31` | `03 32` | 0 off, 1 on                                                |
 | Dynamic bass             | `03 3C` | `03 3D` | 0 off, 1 on                                                |
 | Movie mode               | `03 27` | `03 28` | 0 off, 1 on                                                |
@@ -945,8 +945,11 @@ the `ldac` switch (`03 38`/`03 39`) and the LE Audio switch (`03 35`/`03 34`). T
 `ldac` changes which codecs the earbuds advertise over A2DP.
 
 SOUNDPEATS 2.5.3 also reads `03 77`, in which the earbuds report the codec they are playing:
-4 LDAC, 9 Opus, 0 other (the app accepts 0 to 9 and names only these). Not yet tried on the
-H3 or the Air5 Pro+. On the Air5 Pro+ it would show whether the earbuds ever see LDAC.
+4 LDAC, 9 Opus, 0 other. These three are the constants of the app's `PhoneCodecParser`; it accepts 0 to 9, shows no codec name and uses
+only whether the value is 4, and nothing read says what 1 to 3 or 5 to 8 mean. PairFree reads it on connect and with the battery once
+answered, and shows it on the Device tab as Codec in use, "Other" for any value but 4 and 9. Every saved report entry for it so far (13) reads
+"no reply", the owner's Air5 Pro+ (`S2_20250816_V1.2`) and H3 (`S5_20250605_V0.4.9`) among them, both with the `ldac` switch on
+(2026-11-29). So neither tells the codec this way and PairFree shows no line for it.
 
 Tested 2026-10-11 on a Samsung Galaxy S24 FE (SM-S721W, Android 16, One UI 8, build
 `S721WVLSEDZH9`); both earbuds are Qualcomm QCC3091. The phone's negotiation was read from
@@ -981,8 +984,8 @@ Evidence: `data/soundpeats/reports/air5-pro-plus_ldac.txt`.
 ### What PairFree does
 
 Android's public API does not let an app read the codec in use (`BluetoothA2dp.getCodecStatus` and
-the codec-changed broadcast are system APIs), so PairFree cannot tell whether the phone followed
-the earbuds. When the user turns LDAC on, it explains the phone's switch and offers a button to the
+the codec-changed broadcast are system APIs), so only earbuds that answer `03 77` can tell PairFree
+whether the phone followed them. When the user turns LDAC on, it explains the phone's switch and offers a button to the
 phone's Bluetooth settings, and while LDAC is on the Device tab says so under the switch.
 
 ## 13. Hearing test (Adaptive EQ, 2.5.3)

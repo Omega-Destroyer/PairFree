@@ -4,6 +4,7 @@ import io.github.omegadestroyer.pairfree.bluetooth.ControlLink
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblModel
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
 import io.github.omegadestroyer.pairfree.protocol.qcy.QcyAdvert
+import kotlinx.io.IOException
 
 /**
  * A Bluetooth LE device a channel can be opened to: the earbuds' classic address where their LE side answers on it
@@ -16,6 +17,11 @@ interface LeTarget {
 /** A command service over GATT: its UUID, the characteristic the device notifies on, the one PairFree writes to, and the MTU asked for. */
 class GattUuids(val service: String, val notify: String, val write: String, val mtu: Int) {
     companion object {
+        /**
+         * The channel is the first service the device lists, its first characteristic notifying and its second written to: what
+         * Baseus' app does for the models on its discovery list (`BleToolManager.b0`). Android only; elsewhere nothing matches it.
+         */
+        const val FIRST_SERVICE = "00000000-0000-0000-0000-000000000000"
         /** Harman's command service ("excelpoint.com" in ASCII) and its characteristics, from JBL's app (Constants), with the MTU it asks for. */
         val HARMAN = GattUuids(
             "65786365-6c70-6f69-6e74-2e636f6d0000",
@@ -58,6 +64,9 @@ interface GattChannel : ControlLink {
 /** QCY earbuds as a scan found them: their LE side, and the advert that names the model. */
 class QcyFound(val target: LeTarget, val advert: QcyAdvert)
 
+/** The local date and time as the system shows them; [weekday] is 0 for Sunday. */
+class LocalTime(val year: Int, val month: Int, val day: Int, val weekday: Int, val hour: Int, val minute: Int, val second: Int, val twentyFourHour: Boolean = true)
+
 /**
  * The Bluetooth of the system PairFree runs on, as the brands open their channels through it ([BrandSpec.open]): Android's
  * in the app, Windows' and macOS' in the desktop apps (docs/DESKTOP.md). A brand's file decides which channel its earbuds
@@ -95,11 +104,17 @@ interface Transport {
     /** This phone's or computer's own Bluetooth name, or null where it may not be read. */
     fun hostName(): String?
 
+    /** The local date and time, for the earbuds whose case keeps a clock (JBL's smart case); null where the system does not say. */
+    fun localTime(): LocalTime? = null
+
     /** The LE side of the device at its classic [address]. */
     fun at(address: String): LeTarget
 
     /** The classic serial channel (RFCOMM) to the service [uuid] of the device at [address]. */
     fun serial(address: String, uuid: String, log: (String) -> Unit): ControlLink
+
+    /** A wired device's USB control channel, identified by its local device key. */
+    fun usb(address: String): ControlLink = throw IOException("USB control is unavailable on this system")
 
     fun gatt(target: LeTarget, spec: GattSpec, log: (String) -> Unit): GattChannel
 
@@ -118,6 +133,6 @@ interface Transport {
     /** Scans for a Sennheiser product paired at [address] that advertises one of [names] (docs/sennheiser/PROTOCOL.md section 6). */
     suspend fun findSennheiser(names: List<String>, address: String, log: (String) -> Unit): LeTarget?
 
-    /** Scans for the LE side of a Skullcandy product paired at [address]: the device with that address itself, else the one device that advertises one of [names] (docs/skullcandy/PROTOCOL.md section 17). */
-    suspend fun findSkullcandy(names: List<String>, address: String, log: (String) -> Unit): LeTarget?
+    /** Finds the paired address on LE or the single nearby device with an exact name match. */
+    suspend fun findNamedLe(names: List<String>, address: String, log: (String) -> Unit): LeTarget?
 }

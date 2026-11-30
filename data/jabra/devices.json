@@ -2496,6 +2496,7 @@
   {
    "name": "Jabra Elite 7 Active",
    "kind": "earbuds",
+   "reports": ["data/jabra/reports/9447_01-6E_2.2.0.txt"],
    "variants": [
     {
      "pid": 9447,

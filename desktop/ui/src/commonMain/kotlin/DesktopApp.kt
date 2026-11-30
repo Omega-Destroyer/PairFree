@@ -150,6 +150,7 @@ class DesktopApp(
     val currentDevice: Paired? get() = device
 
     private var eqBand = 0
+    private var eqAboutQ = false
 
     @kotlin.concurrent.Volatile
     private var update: UpdateState = UpdateState.Idle
@@ -259,10 +260,12 @@ class DesktopApp(
         override fun startNew() = onConnection { equalizer.startNew() }
         override fun setGain(band: Int, db: Double) = onConnection { equalizer.setGain(band, db) }
         override fun setPreamp(db: Int) = onConnection { equalizer.setPreamp(db) }
+        override fun setBand(band: Int, hz: Int, q: Double) = onConnection { equalizer.setBand(band, hz, q) }
+        override fun resetBands() = onConnection { equalizer.resetBands() }
         override fun save(name: String) = onConnection { equalizer.save(name) }
         override fun applyCurve(name: String, gains: List<Int>) = onConnection { equalizer.applyCurve(name, gains) }
         override fun preview(gains: List<Int>) = onConnection { equalizer.preview(gains) }
-        override fun previewDb(gains: List<Double>) = onConnection { equalizer.previewDb(gains) }
+        override fun previewDb(gains: List<Double>, tune: List<io.github.omegadestroyer.pairfree.protocol.EqBandTune>?) = onConnection { equalizer.previewDb(gains, tune) }
         override fun delete(profile: EqProfile) = onConnection { equalizer.delete(profile) }
         override fun exportJson(): String = equalizer.exportJson()
         override fun importJson(text: String): Boolean = false
@@ -462,7 +465,7 @@ class DesktopApp(
         page?.let { return it.build(state) }
         return when (tab) {
             Tab.HOME -> HomeScreen(::act, current, state, status is LinkStatus.Connected, s, theme).build(wide, rows(SettingTab.HOME, theme))
-            Tab.SOUND -> Column(listOf(SoundScreen(equalizer.state.value, eqActions, eqBand, eqMessage, s, theme, soundCallbacks, hearingOpener(current)).build()) + rows(SettingTab.SOUND, theme), 16f)
+            Tab.SOUND -> Column(listOf(SoundScreen(equalizer.state.value, eqActions, eqBand, eqMessage, s, theme, soundCallbacks, hearingOpener(current), eqAboutQ).build()) + rows(SettingTab.SOUND, theme), 16f)
             Tab.CONTROLS -> ControlsTab(
                 current, state, (connection.extra.value as? SoundcoreState)?.let(SoundcoreTouch::of), rows(SettingTab.CONTROLS, theme), controlsSide, rowState, s, theme,
                 ControlsCallbacks(
@@ -505,6 +508,15 @@ class DesktopApp(
 
     private val soundCallbacks = SoundCallbacks(
         selectBand = { eqBand = it; invalidate() },
+        aboutQ = { eqAboutQ = !eqAboutQ; invalidate() },
+        askHz = { band, now, range ->
+            val title = strings.text("eq_frequency")
+            dialog = Dialog(title, strings.text("eq_frequency_range", range.first, range.last), strings.text("save"), true, "$now", "", 5) { typed ->
+                // The equalizer holds it between the neighbouring bands; Q stays as it is.
+                typed.trim().toIntOrNull()?.let { hz -> equalizer.state.value?.bands?.getOrNull(band)?.let { eqActions.setBand(band, hz, it.q) } }
+            }
+            invalidate()
+        },
         askSave = { suggested ->
             dialog = Dialog(strings.text("eq_save"), null, strings.text("save"), true, suggested, strings.text("eq_name_hint")) { name -> if (name.isNotBlank()) eqActions.save(name.trim().take(24)) }
             invalidate()
@@ -644,6 +656,7 @@ class DesktopApp(
                 val current = state.number(Command.ANC_MODE)
                 for ((name, key) in listOf("off" to "anc_off", "anc" to "anc_cancelling", "transparency" to "anc_transparency")) {
                     val value = Command.ANC_MODE.labels.entries.first { it.value == name }.key
+                    if (state.noiseModeValues?.contains(value) == false) continue
                     items += TrayItem.Action(s.text(key), checked = current == value) { act { set(Command.ANC_MODE, value) } }
                 }
             }

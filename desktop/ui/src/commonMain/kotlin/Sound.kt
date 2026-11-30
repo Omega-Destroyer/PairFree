@@ -1,12 +1,16 @@
 package io.github.omegadestroyer.pairfree.ui
 
 import io.github.omegadestroyer.pairfree.eq.BandEqTarget
+import io.github.omegadestroyer.pairfree.eq.SoundcoreBandEq
 import io.github.omegadestroyer.pairfree.eq.EqActions
 import io.github.omegadestroyer.pairfree.eq.EqProfile
 import io.github.omegadestroyer.pairfree.eq.EqState
 import io.github.omegadestroyer.pairfree.eq.Equalizer
+import io.github.omegadestroyer.pairfree.eq.PitchAxis
 import io.github.omegadestroyer.pairfree.eq.SonyBandEq
 import io.github.omegadestroyer.pairfree.protocol.EqBand
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
+import io.github.omegadestroyer.pairfree.protocol.EqTuning
 import io.github.omegadestroyer.pairfree.shell.DesktopStrings
 import kotlin.math.abs
 import kotlin.math.floor
@@ -19,6 +23,8 @@ internal class SoundCallbacks(
     val askDelete: (EqProfile) -> Unit,
     val importFile: () -> Unit,
     val exportFile: (fileName: String) -> Unit,
+    val askHz: (band: Int, now: Int, range: IntRange) -> Unit,
+    val aboutQ: () -> Unit,
 )
 
 /** The Sound tab: profiles, the curve, one band at a time, the preamp, and profile files (docs/DESKTOP.md). */
@@ -31,6 +37,8 @@ internal class SoundScreen(
     private val theme: Theme,
     private val call: SoundCallbacks,
     private val onHearingTest: (() -> Unit)? = null,
+    /** The note on what Q does is open. */
+    private val aboutQ: Boolean = false,
 ) {
     private fun label(text: String) = Label(text, theme.labelFont, theme.label, caps = true)
 
@@ -80,6 +88,53 @@ internal class SoundScreen(
         },
     )
 
+    /** `850 Hz`, `1.25 kHz`: a frequency for a sentence. */
+    private fun hzText(hz: Double): String =
+        if (hz < 1000) s.text("hz", "${hz.roundToInt()}") else s.text("khz", trimmed(hz / 1000))
+
+    /** Up to two decimals, without trailing zeros. */
+    private fun trimmed(v: Double): String {
+        val hundredths = (v * 100).roundToInt()
+        val fraction = (hundredths % 100).toString().padStart(2, '0').trimEnd('0')
+        return if (fraction.isEmpty()) "${hundredths / 100}" else "${hundredths / 100}.$fraction"
+    }
+
+    /** What a value is before anyone changes it, and a button that puts it back. */
+    private fun defaultRow(value: String, key: String, enabled: Boolean, use: () -> Unit): Widget =
+        Row(listOf(note(s.text("eq_default_value", value)), Button(s.text("eq_use_default"), key, enabled = enabled) { use() }), 10f, listOf(1.6f, 1f))
+
+    /** The picked band's frequency and Q, for earbuds whose equalizer write carries them. */
+    private fun tuningPanel(eq: EqState, tuning: EqTuning, selected: Int): Widget {
+        val band = eq.bands[selected]
+        val own = eq.layout.bands[selected]
+        val range = eq.hzRange(selected)
+        val rows = mutableListOf<Widget>(
+            Row(listOf(Label(s.text("eq_frequency")), Button("${band.hz} ${s.text("eq_hz_unit")}", "eq_hz") { call.askHz(selected, band.hz, range) }), 10f, listOf(1.6f, 1f)),
+            note(s.text("eq_frequency_range", range.first, range.last)),
+            defaultRow(s.text("hz", "${own.hz}"), "eq_hz_default", band.hz != own.hz && own.hz in range) { actions.setBand(selected, own.hz, band.q) },
+            Row(
+                listOf(Label(s.text("eq_q")), Button("i", "eq_q_about") { call.aboutQ() }, Label(trimmed(band.q), theme.bigNumber, theme.accent, Align.END)),
+                10f,
+                listOf(0.3f, 0.25f, 1.45f),
+            ),
+        )
+        if (aboutQ) rows += note(s.text("eq_q_about"))
+        rows += Row(
+            listOf(
+                StepButton("−", "q_minus", band.q > tuning.minQ) { actions.setBand(selected, band.hz, band.q - tuning.qStep) },
+                Slider(tuning.sliderAt(band.q), 0, EqTuning.SLIDER_STEPS, "q_slider") { actions.setBand(selected, band.hz, tuning.qAt(it)) },
+                StepButton("+", "q_plus", band.q < tuning.maxQ) { actions.setBand(selected, band.hz, band.q + tuning.qStep) },
+            ),
+            10f,
+            listOf(0.1f, 1f, 0.1f),
+        )
+        rows += defaultRow(trimmed(own.q), "eq_q_default", trimmed(band.q) != trimmed(own.q)) { actions.setBand(selected, band.hz, own.q) }
+        val (low, high) = EqBandTune(band.hz, band.q).edges()
+        rows += note(s.text("eq_band_covers", hzText(low.coerceAtLeast(tuning.minHz.toDouble())), hzText(high.coerceAtMost(tuning.maxHz.toDouble()))))
+        if (eq.setting.tune != null) rows += Button(s.text("eq_reset_bands"), "eq_reset_bands") { actions.resetBands() }
+        return Panel(Column(rows, 10f))
+    }
+
     fun build(): Widget {
         val title = Label(s.text("tab_sound"), theme.title)
         if (eq == null) return Column(listOf(title, Label(s.text("eq_unavailable"), theme.body, theme.secondaryText)), 16f)
@@ -95,22 +150,35 @@ internal class SoundScreen(
         parts += label(s.text("eq_on_earbuds", currentName(eq)))
         if (onHearingTest != null) parts += Button(s.text("hearing_test"), "hearing_open") { onHearingTest() }
         if (!eq.known) parts += note(s.text(if (eq.target.reportsEq) "eq_reading" else "eq_unknown_hint"))
-        if (!eq.target.confirmed) parts += note(s.text("eq_unconfirmed"))
+        if (!eq.target.confirmed) {
+            val message = if ((eq.target as? BandEqTarget)?.source is SoundcoreBandEq) "eq_unconfirmed" else "eq_verification_pending"
+            parts += note(s.text(message))
+        }
 
         val editable = eq.preset == null && eq.target.hasCustom
         if (editable || eq.target.presetCurves) {
             val curve = eq.curve
             val range = EqGraph.scale(curve, eq.layout.userRangeDb)
+            val axis = PitchAxis.of(eq)
+            val reach = if (editable && axis != null) {
+                val (from, to) = eq.bands[selected].let { EqBandTune(it.hz, it.q) }.edges()
+                axis.at(from) to axis.at(to)
+            } else {
+                null
+            }
             parts += Panel(
-                EqGraph(curve, eq.curveBands.map(::bandShort), range, eq.layout.userRangeDb, eq.target.gainStepDb, selected, editable, "eqgraph", call.selectBand) { b, g ->
-                    actions.setGain(b, g)
-                },
+                EqGraph(
+                    curve, eq.curveBands.map(::bandShort), range, eq.layout.userRangeDb, eq.target.gainStepDb, selected, editable, "eqgraph", call.selectBand,
+                    { b, g -> actions.setGain(b, g) },
+                    positions = axis?.let { a -> eq.curveHz.map { a.at(it.toDouble()) } },
+                    reach = reach,
+                ),
                 pad = 12f,
             )
         }
 
         if (editable) {
-            val cells = eq.layout.bands.mapIndexed { i, b -> BandCell(bandShort(b), signed(gains[i]), i == selected, "band$i") { call.selectBand(i) } as Widget }
+            val cells = eq.bands.mapIndexed { i, b -> BandCell(bandShort(b), signed(gains[i]), i == selected, "band$i") { call.selectBand(i) } as Widget }
             parts += Row(cells, 6f)
             val gain = gains[selected]
             val step = eq.target.gainStepDb
@@ -119,7 +187,7 @@ internal class SoundScreen(
             parts += Panel(
                 Column(
                     listOf(
-                        Stack(listOf(Label(bandName(eq.layout.bands[selected]), theme.heading), Label(db(gain), theme.bigNumber, theme.accent, Align.END))),
+                        Stack(listOf(Label(eq.bands[selected].let { if (eq.setting.tune != null && it.label == null) hzText(it.hz.toDouble()) else bandName(it) }, theme.heading), Label(db(gain), theme.bigNumber, theme.accent, Align.END))),
                         Row(
                             listOf(
                                 StepButton("−", "gain_minus", gain > -r) { actions.setGain(selected, gain - step) },
@@ -133,6 +201,7 @@ internal class SoundScreen(
                     10f,
                 ),
             )
+            eq.target.tuning?.let { parts += tuningPanel(eq, it, selected) }
         } else {
             parts += note(
                 s.text(
@@ -172,6 +241,7 @@ internal class SoundScreen(
         message?.let { parts += note(it) }
         val noteKey = when {
             (eq.target as? BandEqTarget)?.source is SonyBandEq -> "eq_note_sony"
+            eq.target.reportsEq && !eq.target.reportsCustom && !eq.target.restoresOnConnect -> "eq_note_preset_readback"
             !eq.target.presetCurves && !eq.target.reportsCustom -> "eq_note_samsung"
             eq.target.reportsEq -> "eq_note_reported"
             else -> "eq_note"

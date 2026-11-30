@@ -249,7 +249,9 @@
         "4": "fr",
         "5": "es",
         "6": "it"
-      }
+      },
+      "per_model": true,
+      "note": "Not offered unless a model lists it under confirmed: the official app marks this command deprecated (feature code FSN999) and none of the 81 models' feature lists holds it, and a user's T3 Pro, which answers this read, bootlooped after a language change (issue #74; whether PairFree sent it is not known): the newer models take their prompt languages as language packs, and a language the earbuds do not hold may be what stops them."
     },
     {
       "id": "dynamic_eq",
@@ -531,7 +533,7 @@
         "4": "ldac",
         "9": "opus"
       },
-      "note": "From SOUNDPEATS 2.5.3: the codec the earbuds are playing. The app accepts 0 to 9 and names only these three. See docs/soundpeats/PROTOCOL.md section 12."
+      "note": "From SOUNDPEATS 2.5.3: the codec the earbuds are playing. The app accepts 0 to 9, shows no codec name and only asks whether it is 4 (LDAC); its parser also has constants for 0 (other) and 9 (Opus). See docs/soundpeats/PROTOCOL.md section 12."
     },
     {
       "id": "device_history",

@@ -11,6 +11,12 @@ public object SkullcandyEq {
     /** Every band's Q, as the app writes it. */
     public const val Q: Float = 0.91f
 
+    /** [Q] as the screen holds it. */
+    public const val DEFAULT_Q: Double = 0.91
+
+    /** The five frequencies the app writes with a curve on its BES and Bragi models (`TotaSetCustomEq`; `n9.w`), whatever the earbuds report. */
+    public val APP_HZ: List<Int> = listOf(60, 250, 1000, 4000, 12000)
+
     /** The app's short names of its equalizer modes (its English strings `*_mode_short_label` and `product_*_mode`). */
     private val MODE_NAMES = mapOf(
         "musicMode" to "Music", "podcastMode" to "Podcast", "movieMode" to "Movie", "bassBoostMode" to "Bass Boost", "supremeSoundMode" to "Supreme Sound",

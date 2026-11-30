@@ -2,10 +2,13 @@
 
 package io.github.omegadestroyer.pairfree.windows
 
+import io.github.omegadestroyer.pairfree.bluetooth.Brand
 import io.github.omegadestroyer.pairfree.bluetooth.ControlLink
+import io.github.omegadestroyer.pairfree.bluetooth.Paired
 import io.github.omegadestroyer.pairfree.brands.GattChannel
 import io.github.omegadestroyer.pairfree.brands.GattSpec
 import io.github.omegadestroyer.pairfree.brands.LeTarget
+import io.github.omegadestroyer.pairfree.brands.LocalTime
 import io.github.omegadestroyer.pairfree.brands.PlatformInfo
 import io.github.omegadestroyer.pairfree.brands.QcyFound
 import io.github.omegadestroyer.pairfree.brands.Transport
@@ -17,6 +20,8 @@ import kotlinx.cinterop.ptr
 import kotlinx.cinterop.toKString
 import kotlinx.cinterop.value
 import kotlinx.io.IOException
+import platform.windows.GetLocalTime
+import platform.windows.SYSTEMTIME
 
 /**
  * Windows' Bluetooth as the brands open their channels through it: the classic serial channel (Winsock) and Bluetooth LE (the Windows
@@ -29,7 +34,8 @@ class WindowsTransport : Transport {
 
     override fun hiddenBySystem(failure: Throwable): Boolean = false
 
-    override fun deviceFacts(address: String): List<Pair<String, String>> = emptyList()
+    override fun deviceFacts(address: String): List<Pair<String, String>> =
+        if (address.startsWith("usb:")) listOf("Transport" to "USB HID") else emptyList()
 
     override val hasLe: Boolean get() = true
 
@@ -41,9 +47,26 @@ class WindowsTransport : Transport {
 
     override fun hostName(): String? = computerName()
 
+    override fun localTime(): LocalTime = memScoped {
+        val t = alloc<SYSTEMTIME>()
+        GetLocalTime(t.ptr)
+        LocalTime(t.wYear.toInt(), t.wMonth.toInt(), t.wDay.toInt(), t.wDayOfWeek.toInt(), t.wHour.toInt(), t.wMinute.toInt(), t.wSecond.toInt())
+    }
+
     override fun at(address: String): LeTarget = WinLeTarget(address)
 
     override fun serial(address: String, uuid: String, log: (String) -> Unit): ControlLink = WinsockLink(address, uuid, log)
+
+    /** Connected USB headsets are available even if the Windows Bluetooth radio is off. */
+    fun devices(): List<Paired> = BoseUsbHid.interfaces().map { path ->
+        Paired(BoseUsbHid.key(path), "Bose QC Ultra 2 HP (USB)", Brand.BOSE, model = "4082", wired = true)
+    } + PairedDevices.earbuds()
+
+    override fun usb(address: String): ControlLink {
+        val path = BoseUsbHid.interfaces().firstOrNull { BoseUsbHid.key(it) == address }
+            ?: throw IOException("the Bose USB headset is no longer connected")
+        return BoseUsbLink(path)
+    }
 
     override fun gatt(target: LeTarget, spec: GattSpec, log: (String) -> Unit): GattChannel = WinRtGattChannel(target.address, spec, log)
 
@@ -57,7 +80,7 @@ class WindowsTransport : Transport {
 
     override suspend fun findSennheiser(names: List<String>, address: String, log: (String) -> Unit): LeTarget? = LeScan.findSennheiser(names, address, log)
 
-    override suspend fun findSkullcandy(names: List<String>, address: String, log: (String) -> Unit): LeTarget? = LeScan.findSkullcandy(names, address, log)
+    override suspend fun findNamedLe(names: List<String>, address: String, log: (String) -> Unit): LeTarget? = LeScan.findNamedLe(names, address, log)
 
     companion object {
         /** What the connection and the reports say about this computer. */

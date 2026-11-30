@@ -110,6 +110,10 @@ class EqGraph(
     key: String,
     private val onSelect: (Int) -> Unit,
     private val onGain: (Int, Double) -> Unit,
+    /** Where each band sits across the plot, from 0 to 1, where bands can be moved; null spaces them evenly. */
+    private val positions: List<Float>? = null,
+    /** The stretch of the plot the picked band mostly acts on, from 0 to 1. */
+    private val reach: Pair<Float, Float>? = null,
 ) : Clickable(key, editable, {}) {
     private val left = 32f
     private val top = 10f
@@ -120,9 +124,11 @@ class EqGraph(
 
     private fun column() = (w - left) / n
 
-    private fun bandAt(px: Float) = ((px - x - left) / column()).toInt().coerceIn(0, n - 1)
+    private fun bandAt(px: Float) = (0 until n).minByOrNull { abs(xOf(it) - px) } ?: 0
 
-    private fun xOf(i: Int) = x + left + column() * (i + 0.5f)
+    private fun across(at: Float) = x + left + INSET + (w - left - 2 * INSET) * at
+
+    private fun xOf(i: Int) = positions?.let { across(it[i]) } ?: (x + left + column() * (i + 0.5f))
 
     private fun bottom() = y + h - 26f
 
@@ -147,7 +153,14 @@ class EqGraph(
     override fun draw(ctx: Ctx) {
         val t = ctx.theme
         val c = ctx.canvas
-        if (editable) c.fillRoundRect(x + left + column() * selected, y + top, column(), bottom() - y - top, 0f, t.raised)
+        if (reach != null) {
+            val from = across(reach.first)
+            val to = across(reach.second)
+            c.fillRoundRect(from, y + top, max(2f, to - from), bottom() - y - top, 0f, t.raised)
+            for (edge in listOf(from, to)) c.line(edge, y + top, edge, bottom(), t.accent, 1f)
+        } else if (editable) {
+            c.fillRoundRect(x + left + column() * selected, y + top, column(), bottom() - y - top, 0f, t.raised)
+        }
         for (db in listOf(range, range / 2, 0, -range / 2, -range)) {
             val ly = yOf(db.toDouble())
             c.line(x + left, ly, x + w, ly, if (db == 0) t.label else t.hairline, 1f)
@@ -168,13 +181,22 @@ class EqGraph(
                 c.fillCircle(xOf(i), yOf(gains[i]), 3.5f, t.panel)
             }
         }
-        for ((i, label) in labels.withIndex()) {
+        // Bands on a pitch axis can crowd together: the picked one's label comes first, and a label that would run into another is left out.
+        val taken = mutableListOf<Pair<Float, Float>>()
+        val order = if (editable) listOf(selected) + labels.indices.filter { it != selected } else labels.indices.toList()
+        for (i in order) {
             val ink = if (editable && i == selected) t.accent else t.label
-            c.text(label, xOf(i) - c.textWidth(label, t.labelFont) / 2f, y + h - c.lineHeight(t.labelFont), t.labelFont, ink)
+            val width = c.textWidth(labels[i], t.labelFont)
+            val at = (xOf(i) - width / 2f).coerceIn(x, x + w - width)
+            if (positions != null && taken.any { at < it.second && it.first < at + width + 2f }) continue
+            taken += at to at + width + 2f
+            c.text(labels[i], at, y + h - c.lineHeight(t.labelFont), t.labelFont, ink)
         }
     }
 
     internal companion object {
+        private const val INSET = 8f
+
         /** The dB scale: the user range, widened in steps of 6 dB when a preset reaches further from stock, so the grid at half the scale stays on whole steps. */
         fun scale(curve: List<Double>, userRange: Int): Int {
             val reach = curve.maxOfOrNull { abs(it) } ?: 0.0

@@ -56,6 +56,7 @@ fun PairFreeApp(vm: AppViewModel = viewModel()) {
     val status by vm.connection.status.collectAsStateWithLifecycle()
     val capture by vm.capture.collectAsStateWithLifecycle()
     val earbuds by vm.connection.state.collectAsStateWithLifecycle()
+    val localSleep = rememberLocalSleepSelection()
     Box(
         Modifier
             .fillMaxSize()
@@ -68,7 +69,7 @@ fun PairFreeApp(vm: AppViewModel = viewModel()) {
         when {
             capture != Capture.Closed -> CaptureScreen(capture, vm, earbuds.firmware?.code.takeIf { status is LinkStatus.Connected })
             !hasPermission -> PermissionScreen(vm::onPermissionResult)
-            shown != null -> ConnectedScreen(vm, shown, live = current is LinkStatus.Connected)
+            shown != null -> ConnectedScreen(vm, shown, live = current is LinkStatus.Connected, localSleep = localSleep)
             else -> NotConnectedScreen(vm, current)
         }
     }

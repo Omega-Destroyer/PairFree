@@ -8,10 +8,13 @@ import io.github.omegadestroyer.pairfree.eq.Stored.optInt
 import io.github.omegadestroyer.pairfree.eq.Stored.optString
 import io.github.omegadestroyer.pairfree.eq.Stored.string
 import io.github.omegadestroyer.pairfree.protocol.EqBand
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.EqLayout
 import io.github.omegadestroyer.pairfree.protocol.EqPreset
+import io.github.omegadestroyer.pairfree.protocol.EqTuning
 import io.github.omegadestroyer.pairfree.protocol.Model
 import io.github.omegadestroyer.pairfree.protocol.sameCurve
+import io.github.omegadestroyer.pairfree.protocol.tuned
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -19,10 +22,14 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlin.math.abs
 import kotlin.math.floor
+import kotlin.math.ln
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonObjectBuilder
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
@@ -33,7 +40,7 @@ import kotlinx.serialization.json.put
  * top of the model's base curve, or a [preset], a complete curve sent as it is. Stock
  * (all gains 0) and the model's presets are built in; the user's own are saved on the phone.
  */
-data class EqProfile(val id: String, val name: String, val gains: List<Double>, val preset: EqPreset? = null) {
+data class EqProfile(val id: String, val name: String, val gains: List<Double>, val preset: EqPreset? = null, val tune: List<EqBandTune>? = null) {
     /** Built in: Stock or a preset. Cannot be changed or deleted. */
     val builtIn: Boolean get() = !id.startsWith(USER)
 
@@ -45,7 +52,13 @@ data class EqProfile(val id: String, val name: String, val gains: List<Double>, 
 }
 
 /** What this phone last sent to the earbuds. The earbuds cannot report their EQ (docs/soundpeats/PROTOCOL.md section 4). */
-data class EqSetting(val profileId: String?, val gains: List<Double>, val preampDb: Int = 0)
+data class EqSetting(
+    val profileId: String?,
+    val gains: List<Double>,
+    val preampDb: Int = 0,
+    /** Every band's frequency and Q where the user changed any; null for the model's own bands. */
+    val tune: List<EqBandTune>? = null,
+)
 
 /**
  * How the Sound tab reaches one brand's earbuds. SoundPEATS earbuds cannot report their EQ,
@@ -77,6 +90,9 @@ interface EqTarget {
     /** False when nothing has confirmed the frames for this model yet: the screen says so. */
     val confirmed: Boolean get() = true
 
+    /** What the user may change of each band's frequency and Q; null where the bands are fixed. */
+    val tuning: EqTuning? get() = null
+
     /** The frames that put [setting] on the earbuds; [preset] when the setting is one of the model's presets. */
     fun frames(layout: EqLayout, setting: EqSetting, preset: EqPreset?): List<ByteArray>
 }
@@ -101,13 +117,13 @@ data class EqState(
     val selected: EqProfile?
         get() {
             if (!known) return null
-            profiles.firstOrNull { it.id == setting.profileId && (it.preset != null || it.gains == setting.gains) }?.let { return it }
+            profiles.firstOrNull { it.id == setting.profileId && (it.preset != null || it.gains == setting.gains && it.tune == setting.tune) }?.let { return it }
             // Presets the earbuds apply by number have no curve here: there the same gains are the same EQ (issue #2: a Sony crashed here).
-            if (!target.presetCurves) return profiles.firstOrNull { it.preset == null && it.gains == setting.gains }
-            val sent = layout.curve(setting.gains)
+            if (!target.presetCurves) return profiles.firstOrNull { it.preset == null && it.gains == setting.gains && it.tune == setting.tune }
+            val sent = layout.tuned(setting.tune).curve(setting.gains)
             // Earbuds that report their EQ name the preset they hold, so a custom curve is never a preset.
             return profiles.filter { it.preset == null || !target.reportsEq }
-                .firstOrNull { p -> sameCurve(sent, if (p.preset != null) p.preset.bands else layout.curve(p.gains)) }
+                .firstOrNull { p -> sameCurve(sent, if (p.preset != null) p.preset.bands else layout.tuned(p.tune).curve(p.gains)) }
         }
 
     /** The profile the setting started from, edited or not. */
@@ -126,10 +142,40 @@ data class EqState(
             ?: setting.gains
 
     /** The bands of [curve], leaving out the layout's fixed bands. A preset may move some bands. */
-    val curveBands: List<EqBand> get() = preset?.let(layout::ownBands)?.takeIf { it.size == layout.bands.size } ?: layout.bands
+    val curveBands: List<EqBand> get() = preset?.let(layout::ownBands)?.takeIf { it.size == layout.bands.size } ?: bands
+
+    /** The user's curve's bands, where the user put them. */
+    val bands: List<EqBand> get() = layout.tuned(setting.tune).bands
+
+    /** The frequencies band [i] may take: within the equalizer's limits and between its neighbours, so the bands keep their order. */
+    fun hzRange(i: Int): IntRange {
+        val now = bands
+        val t = target.tuning ?: return now[i].hz..now[i].hz
+        val low = maxOf(t.minHz, if (i > 0) now[i - 1].hz + 1 else t.minHz)
+        val high = minOf(t.maxHz, if (i < now.lastIndex) now[i + 1].hz - 1 else t.maxHz)
+        return if (low <= high) low..high else now[i].hz..now[i].hz
+    }
 
     /** The band frequencies of [curve]. */
     val curveHz: List<Int> get() = curveBands.map { it.hz }
+}
+
+/**
+ * The graph's pitch axis where bands can be moved: octaves evenly spaced, over the frequencies they may take and any a model's own bands have
+ * beyond them.
+ */
+class PitchAxis(private val low: Double, private val high: Double) {
+    /** Where [hz] falls, from 0 at the left to 1 at the right. */
+    fun at(hz: Double): Float = (ln(hz.coerceIn(low, high) / low) / ln(high / low)).toFloat()
+
+    companion object {
+        /** The axis for [eq], or null where its bands are fixed and are drawn evenly spaced. */
+        fun of(eq: EqState): PitchAxis? {
+            val tuning = eq.target.tuning ?: return null
+            val all = eq.bands.map { it.hz } + eq.curveHz
+            return PitchAxis(minOf(tuning.minHz, all.min()).toDouble(), maxOf(tuning.maxHz, all.max()).toDouble())
+        }
+    }
 }
 
 /** What the Sound tab can do. [Equalizer] does it; previews pass a stand-in. */
@@ -138,6 +184,12 @@ interface EqActions {
     fun startNew()
     fun setGain(band: Int, db: Double)
     fun setPreamp(db: Int)
+
+    /** Moves band [band] to [hz] and gives it [q], each brought within what the earbuds and the band's neighbours allow. */
+    fun setBand(band: Int, hz: Int, q: Double)
+
+    /** Puts every band back at the model's own frequency and Q; the gains stay. */
+    fun resetBands()
 
     /** Saves the current gains under [name], replacing a saved profile of that name. */
     fun save(name: String)
@@ -149,7 +201,10 @@ interface EqActions {
     fun preview(gains: List<Int>)
 
     /** The same for gains in dB that may be half steps: the finder puts back the curve it started from. */
-    fun previewDb(gains: List<Double>)
+    fun previewDb(gains: List<Double>) = previewDb(gains, null)
+
+    /** [previewDb] on the bands [tune] gives. */
+    fun previewDb(gains: List<Double>, tune: List<EqBandTune>?)
     fun delete(profile: EqProfile)
 
     /** The current gains as a profile file. */
@@ -226,13 +281,19 @@ class Equalizer(
      * custom curve ([gains] in dB, to the target's step). Ignored while a change from this phone is on its way,
      * so an older report does not undo it.
      */
-    fun reported(profileId: String?, gains: List<Double>) {
+    fun reported(profileId: String?, gains: List<Double>, tune: List<EqBandTune>? = null) {
         val s = _state.value ?: return
         if (!s.target.reportsEq || gains.size != s.layout.bands.size) return
         if (pending?.isActive == true || sentAt?.let { it.elapsedNow().inWholeMilliseconds < SETTLE_MS } == true) return
         // A custom curve that matches the profile it came from keeps that profile's name.
-        val id = profileId ?: s.setting.profileId?.takeIf { id -> s.profiles.any { it.id == id && it.preset == null && it.gains == gains } }
-        val setting = s.setting.copy(profileId = id, gains = gains)
+        // Earbuds that report their bands say where they are; the others leave them as this phone set them.
+        val held = if (profileId == null && tune != null && s.target.tuning != null) {
+            normalized(s.layout, tune.map { EqBandTune(it.hz, hundredths(it.q)) })
+        } else {
+            s.setting.tune
+        }
+        val id = profileId ?: s.setting.profileId?.takeIf { id -> s.profiles.any { it.id == id && it.preset == null && it.gains == gains && it.tune == held } }
+        val setting = s.setting.copy(profileId = id, gains = gains, tune = held)
         if (setting == s.setting && s.known) return
         _state.value = s.copy(setting = setting, known = true)
     }
@@ -293,12 +354,12 @@ class Equalizer(
     override fun select(profile: EqProfile) {
         val s = _state.value ?: return
         // A preset keeps the last user gains in the setting, so New and edits start from them.
-        apply(if (profile.preset != null) s.setting.copy(profileId = profile.id) else s.setting.copy(profileId = profile.id, gains = profile.gains))
+        apply(if (profile.preset != null) s.setting.copy(profileId = profile.id) else s.setting.copy(profileId = profile.id, gains = profile.gains, tune = profile.tune))
     }
 
     override fun startNew() {
         val s = _state.value ?: return
-        apply(s.setting.copy(profileId = null, gains = List(s.layout.bands.size) { 0.0 }))
+        apply(s.setting.copy(profileId = null, gains = List(s.layout.bands.size) { 0.0 }, tune = null))
     }
 
     override fun setGain(band: Int, db: Double) {
@@ -314,12 +375,37 @@ class Equalizer(
         apply(s.setting.copy(preampDb = db.coerceIn(PREAMP_MIN_DB, 0)))
     }
 
+    override fun setBand(band: Int, hz: Int, q: Double) {
+        val s = _state.value ?: return
+        val tuning = s.target.tuning ?: return
+        if (band !in s.layout.bands.indices || s.preset != null) return
+        val range = s.hzRange(band)
+        val tune = s.bands.map { EqBandTune(it.hz, it.q) }.toMutableList()
+        // Only what changed is brought into range: a model's own Q or frequency outside it stays until the user moves it.
+        val old = tune[band]
+        tune[band] = EqBandTune(
+            if (hz == old.hz) old.hz else hz.coerceIn(range.first, range.last),
+            when (q) {
+                old.q -> old.q
+                s.layout.bands[band].q -> q
+                else -> tuning.snapQ(q)
+            },
+        )
+        apply(s.setting.copy(tune = normalized(s.layout, tune)))
+    }
+
+    override fun resetBands() {
+        val s = _state.value ?: return
+        if (s.preset != null || s.setting.tune == null) return
+        apply(s.setting.copy(tune = null))
+    }
+
     override fun save(name: String) {
         val s = _state.value ?: return
         if (s.preset != null) return
         val clean = name.trim().take(MAX_NAME)
         if (clean.isEmpty()) return
-        val profile = EqProfile(EqProfile.USER + clean, clean, s.setting.gains)
+        val profile = EqProfile(EqProfile.USER + clean, clean, s.setting.gains, tune = s.setting.tune)
         val profiles = s.profiles.filter { it.id != profile.id } + profile
         _state.value = s.copy(profiles = profiles, setting = s.setting.copy(profileId = profile.id))
         storeProfiles(s.model.code, profiles)
@@ -330,16 +416,16 @@ class Equalizer(
         val s = _state.value ?: return
         if (gains.size != s.layout.bands.size) return
         val r = s.layout.userRangeDb
-        apply(s.setting.copy(profileId = null, gains = gains.map { it.coerceIn(-r, r).toDouble() }))
+        apply(s.setting.copy(profileId = null, gains = gains.map { it.coerceIn(-r, r).toDouble() }, tune = null))
         save(name)
     }
 
     override fun preview(gains: List<Int>) = previewDb(gains.map(Int::toDouble))
 
-    override fun previewDb(gains: List<Double>) {
+    override fun previewDb(gains: List<Double>, tune: List<EqBandTune>?) {
         val s = _state.value ?: return
         if (gains.size != s.layout.bands.size) return
-        apply(s.setting.copy(profileId = null, gains = gains.map { snap(it, s.target.gainStepDb, s.layout.userRangeDb) }))
+        apply(s.setting.copy(profileId = null, gains = gains.map { snap(it, s.target.gainStepDb, s.layout.userRangeDb) }, tune = tune))
     }
 
     override fun delete(profile: EqProfile) {
@@ -364,6 +450,11 @@ class Equalizer(
                 put("bands_hz", JsonArray(s.layout.bands.map { JsonPrimitive(it.hz) }))
                 put("gains_db", JsonArray(s.setting.gains.map(Stored::number)))
                 put("preamp_db", s.setting.preampDb)
+                // For equalizers whose bands the user may move. bands_hz stays the model's own, which says what the file is for.
+                s.setting.tune?.let { tune ->
+                    put("tuned_hz", JsonArray(tune.map { JsonPrimitive(it.hz) }))
+                    put("q", JsonArray(tune.map { Stored.number(it.q) }))
+                }
             },
         )
     }
@@ -380,11 +471,21 @@ class Equalizer(
             // One gain per band: a file with fewer or more would break the curve the screen draws.
             if (gains.size != hz.size) return false
             val name = json.optString("name").trim().take(MAX_NAME).ifEmpty { importedName().take(MAX_NAME) }
-            val profile = EqProfile(EqProfile.USER + name, name, gains)
+            val tune = if (json["tuned_hz"] == null && json["q"] == null) {
+                null
+            } else {
+                val tuning = s.target.tuning ?: return false
+                val at = json.array("tuned_hz").ints()
+                val q = json.array("q").doubles()
+                if (at.size != hz.size || q.size != hz.size) return false
+                if (at.any { it !in tuning.minHz..tuning.maxHz } || at.zipWithNext().any { (a, b) -> a >= b }) return false
+                normalized(s.layout, at.indices.map { EqBandTune(at[it], tuning.snapQ(q[it])) })
+            }
+            val profile = EqProfile(EqProfile.USER + name, name, gains, tune = tune)
             val profiles = s.profiles.filter { it.id != profile.id } + profile
             _state.value = s.copy(profiles = profiles)
             storeProfiles(s.model.code, profiles)
-            apply(EqSetting(profile.id, gains, json.optInt("preamp_db", 0).coerceIn(PREAMP_MIN_DB, 0)))
+            apply(EqSetting(profile.id, gains, json.optInt("preamp_db", 0).coerceIn(PREAMP_MIN_DB, 0), tune))
             true
         } catch (_: IllegalArgumentException) {
             false
@@ -413,7 +514,7 @@ class Equalizer(
     fun loadProfiles(code: String, layout: EqLayout): List<EqProfile> = try {
         Stored.arrayOf(prefs.get(KEY_PROFILES + code) ?: "[]").objects().mapNotNull { o ->
             val gains = o.array("gains").doubles()
-            if (gains.size != layout.bands.size) null else EqProfile(EqProfile.USER + o.string("name"), o.string("name"), gains)
+            if (gains.size != layout.bands.size) null else EqProfile(EqProfile.USER + o.string("name"), o.string("name"), gains, tune = storedTune(o, layout))
         }
     } catch (_: IllegalArgumentException) {
         emptyList()
@@ -421,7 +522,9 @@ class Equalizer(
 
     private fun storeProfiles(code: String, profiles: List<EqProfile>) {
         val array = buildJsonArray {
-            for (p in profiles.filter { !it.builtIn }) add(buildJsonObject { put("name", p.name); put("gains", JsonArray(p.gains.map(Stored::number))) })
+            for (p in profiles.filter { !it.builtIn }) {
+                add(buildJsonObject { put("name", p.name); put("gains", JsonArray(p.gains.map(Stored::number))); p.tune?.let { putTune(it) } })
+            }
         }
         prefs.put(KEY_PROFILES + code, array.toString())
     }
@@ -431,7 +534,7 @@ class Equalizer(
             val o = Stored.objectOf(text)
             val gains = o.array("gains").doubles()
             if (gains.size != layout.bands.size) null
-            else EqSetting(o.optString("profile").ifEmpty { null }, gains, o.optInt("preamp", 0))
+            else EqSetting(o.optString("profile").ifEmpty { null }, gains, o.optInt("preamp", 0), storedTune(o, layout))
         }
     } catch (_: IllegalArgumentException) {
         null
@@ -445,11 +548,38 @@ class Equalizer(
             put("profile", setting.profileId ?: "")
             put("gains", JsonArray(setting.gains.map(Stored::number)))
             put("preamp", setting.preampDb)
+            setting.tune?.let { putTune(it) }
         }
         prefs.put(KEY_SETTING + a, o.toString())
     }
 
+    private fun JsonObjectBuilder.putTune(tune: List<EqBandTune>) {
+        put("hz", JsonArray(tune.map { JsonPrimitive(it.hz) }))
+        put("q", JsonArray(tune.map { Stored.number(it.q) }))
+    }
+
+    private fun storedTune(o: JsonObject, layout: EqLayout): List<EqBandTune>? = readTune(o, layout.bands.size)?.let { normalized(layout, it) }
+
+    private fun readTune(o: JsonObject, bands: Int): List<EqBandTune>? {
+        if (o["hz"] == null || o["q"] == null) return null
+        val hz = o.array("hz").ints()
+        val q = o.array("q").doubles()
+        if (hz.size != bands || q.size != hz.size) return null
+        return hz.indices.map { EqBandTune(hz[it], q[it]) }
+    }
+
+    /** Q as the earbuds give it, to two decimals: they hold it in their own fractions. */
+    private fun hundredths(q: Double): Double = floor(q * 100 + 0.5) / 100
+
     companion object {
+        /** [tune], or null when it is the model's own bands: an equalizer whose bands were not moved is stored, sent and matched as before. */
+        fun normalized(layout: EqLayout, tune: List<EqBandTune>): List<EqBandTune>? =
+            tune.takeIf { t ->
+                t.size == layout.bands.size && t.indices.any { t[it].hz != layout.bands[it].hz || abs(t[it].q - layout.bands[it].q) > Q_SAME }
+            }
+
+        private const val Q_SAME = 0.005
+
         /** Wait this long after the last change before sending; a drag sends once it settles. */
         const val SEND_AFTER_MS = 300L
 

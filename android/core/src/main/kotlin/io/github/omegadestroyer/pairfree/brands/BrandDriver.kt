@@ -62,6 +62,9 @@ interface DriverHost {
     /** Whether the phone's digital assistant is Google's (Samsung's touch-and-hold option asks). */
     fun assistantIsGoogle(): Boolean
 
+    /** The local date and time, for the earbuds whose case keeps a clock (JBL's smart case); null where the system does not say. */
+    fun localTime(): LocalTime?
+
     /** The system PairFree runs on. */
     val platform: PlatformInfo
 }
@@ -77,7 +80,7 @@ class PlatformInfo(val os: String, val osAndDevice: String, val madeBySamsung: B
 /** What the Sound tab says while a brand's earbuds have no equalizer to show; each has a text of its own in the language file (`eq_<name>`). */
 enum class EqNote {
     UNAVAILABLE, APPLE, BEATS, BOSE, CAMBRIDGE, CAMBRIDGE_CONNECT, EARFUN, JBL, NOTHING, ONEMORE, ONEPLUS, PIXEL, QCY, SENNHEISER, SONY_NONE,
-    SOUNDCORE_UNCHECKED,
+    SOUNDCORE_UNCHECKED, BASEUS,
 }
 
 /** What changed about the earbuds' EQ, for [io.github.omegadestroyer.pairfree.eq.EqOpener]. */
@@ -411,6 +414,59 @@ abstract class BrandSpec(val brand: Brand) {
 sealed interface OwnHearingTest {
     /** The Galaxy Buds' (the Buds4 family); [legacy] picks the older packet framing. */
     data class Samsung(val legacy: Boolean) : OwnHearingTest
+
+    /** JBL's PersoniFi (docs/jbl/PROTOCOL.md section 4.14); [openFit] models leave their lowest tone out of the curve. */
+    data class Jbl(val openFit: Boolean) : OwnHearingTest
+
+    /** QCY's personalised listening test (docs/qcy/PROTOCOL.md section 8), on the 8 models whose panel has it. */
+    data class Qcy(val spec: io.github.omegadestroyer.pairfree.protocol.qcy.QcyPersonal) : OwnHearingTest
+
+    /** Soundcore's HearID test (docs/soundcore/PROTOCOL.md, HearID), on the models whose screen in its app was read. */
+    data class Soundcore(val spec: io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreHearingSpec) : OwnHearingTest
+}
+
+/** What Soundcore's hearing test needs of the open channel. Implemented by the Soundcore driver. */
+interface SoundcoreHearingHost {
+    val spec: io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreHearingSpec
+
+    /** The earbuds are told the test starts, or that it has ended. */
+    fun testing(running: Boolean)
+
+    /** Plays [result] for a moment while the listener compares (HearID 3's music step); false when it could not be sent. */
+    fun preview(result: io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreHearingResult): Boolean
+
+    /** Puts back what the earbuds held before the first [preview]; nothing when there was none or a result was saved since. */
+    fun restore()
+
+    /** Stores [result] in the earbuds and turns HearID on; false when it could not be sent. */
+    fun save(result: io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreHearingResult): Boolean
+}
+
+/**
+ * What JBL's hearing test needs of the open channel: the messages around each tone, the earbuds' answers it waits for, and the curve's write. Every call goes through the
+ * brand's own queue. Implemented by the JBL driver.
+ */
+interface PersonifiHost {
+    /** True on the open-fit models. */
+    val openFit: Boolean
+
+    /** The setup flow starts. */
+    fun begin()
+
+    /** The earbuds are told which tone comes next: [left] earbud, [hz]. */
+    fun tone(left: Boolean, hz: Int)
+
+    /** The frequency the earbuds say they have ready, or null until they say. */
+    val readyHz: Int?
+
+    /** The hearing test's status as the earbuds last reported it: 1 on, 3 and 4 failed (a call, or lost focus). */
+    val status: Int?
+
+    /** Puts the curve of the finished test on the earbuds and turns PersoniFi on. False when the model's EQ cannot take it. */
+    fun apply(curve: io.github.omegadestroyer.pairfree.protocol.jbl.JblPersonifi.Curve): Boolean
+
+    /** The test is over or left: the flags go back. */
+    fun end()
 }
 
 /** What a brand's Controls tab is made of. */
@@ -430,7 +486,7 @@ object Brands {
     val ALL: List<BrandSpec> by lazy {
         listOf(
             SoundpeatsSpec, SoundcoreSpec, SamsungSpec, SonySpec, BoseSpec, JblSpec, AppleSpec, NothingSpec, PixelSpec,
-            QcySpec, OneMoreSpec, EarfunSpec, CambridgeSpec, OneplusSpec, SennheiserSpec, JabraSpec, SkullcandySpec, FairbudsSpec,
+            QcySpec, OneMoreSpec, EarfunSpec, CambridgeSpec, OneplusSpec, SennheiserSpec, JabraSpec, SkullcandySpec, HuaweiSpec, BaseusSpec, DellSpec, FairbudsSpec,
         )
     }
 

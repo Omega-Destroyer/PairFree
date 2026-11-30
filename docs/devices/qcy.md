@@ -16,8 +16,10 @@ What it shows, where the model has it:
 - **Home:** the battery (each earbud and the case, or one for headphones), noise control (off, noise
   cancelling, transparency), the noise cancelling scene (adaptive, indoor, commuting, noisy or wind)
   and its strength, and the transparency level.
+- **Equalizer bands:** on the models with QCY's parametric equalizer whose control panel gives a Q, each band's frequency and Q
+  (width) can be changed; not yet tried on earbuds.
 - **Sound:** the equalizer, as a curve of your own over the bands the earbuds report and, on the models whose control panel lists
-  them, QCY's presets (as curves; the panels are QCY's server data, read once by a script outside the app), the balance between the earbuds,
+  them, QCY's presets (the ones on the model's own bands as curves, the ones with bands of their own as the parametric equalizer; the panels are QCY's server data, read once by a script outside the app), the balance between the earbuds,
   spatial audio, dynamic EQ and adaptive volume.
 - **Controls:** what a tap, double tap, triple tap and hold do on each earbud, from the actions the model's control panel lists (on
   the JieLi models as QCY's app sends them; 0.12.0 added the older panel screens, for example the T13 ANC2, issue #35, and the older JieLi models' equalizer, JieLi's own EQ setting; both not yet tried on real earbuds).
@@ -27,7 +29,9 @@ What it shows, where the model has it:
 
 Added in 0.12.0: the music mode and the touch sensitivity on the models whose panel lists them (not tried on real earbuds).
 
-Not yet: the per-ear personalised equalizer and the ear tip fit test (QCY's fit detection).
+Added in 0.18.0 (not tried on real earbuds): QCY's presets with bands of their own, the ear tip fit test on the 20 models whose app has "Fit detection" (PairFree plays a sound of its own while the earbuds measure, so a report on whether the earbuds accept it is welcome), and the noise strength slider on the DT10 and T13 ANC.
+
+Also added in 0.18.0 (not tried): the personalised listening test of eight models (the MeloBuds N70, N60, N70i, HT18 Lite and HT19), on the Sound tab's hearing test button: tones per band and ear, then the left and right equalizer put on the earbuds, as QCY's "Personalized listening experience" does.
 
 QCY support is written from QCY's own app (QCY 4.0.7), read for its messages, and checked against
 [OpenQCY-Desktop](https://github.com/GiorgioRafael/OpenQCY-Desktop) by GiorgioRafael (MIT), which was
@@ -162,7 +166,7 @@ number, address or name. Say which settings worked and which did nothing.
 <tr><td>QCY MeloBuds N70i</td><td><code>5D48</code></td><td>WUQI</td><td>Earbuds</td><td>ANC (5 scenes), transparency (7 levels)</td><td>game mode, wind detection, sleep mode, LDAC, two devices, balance, timed power off, touch controls</td><td>Not tested</td></tr>
 <tr><td>QCY MeloBuds N70i</td><td><code>5D49</code></td><td>WUQI</td><td>Earbuds</td><td>ANC (5 scenes), transparency (7 levels)</td><td>game mode, wind detection, sleep mode, LDAC, two devices, balance, timed power off, touch controls</td><td>Not tested</td></tr>
 <tr><td>QCY MeloBuds Neo</td><td><code>5A73</code></td><td>JieLi</td><td>Earbuds</td><td>—</td><td>sleep mode, game mode, balance, timed power off</td><td>Not tested</td></tr>
-<tr><td>QCY MeloBuds Pro</td><td><code>4D4A</code></td><td>WUQI</td><td>Earbuds</td><td>ANC (5 scenes), transparency (7 levels)</td><td>game mode, sleep mode, LDAC, two devices, balance, timed power off, touch controls</td><td>Not tested</td></tr>
+<tr><td><a href="../../data/qcy/reports/MeloBudsPro_4D4A_2.0.6.txt">QCY MeloBuds Pro</a></td><td><code>4D4A</code></td><td>WUQI</td><td>Earbuds</td><td>ANC (5 scenes), transparency (7 levels)</td><td>game mode, sleep mode, LDAC, two devices, balance, timed power off, touch controls</td><td>Tested</td></tr>
 <tr><td>QCY QT10</td><td><code>4DC1</code></td><td>Realtek</td><td>Earbuds</td><td>—</td><td>touch controls</td><td>Not tested</td></tr>
 <tr><td>QCY QT10 Pro</td><td><code>4DC5</code></td><td>Realtek</td><td>Earbuds</td><td>—</td><td>game mode, touch controls</td><td>Not tested</td></tr>
 <tr><td>QCY QT10S</td><td><code>4D14</code></td><td>Qualcomm</td><td>Earbuds</td><td>—</td><td>touch controls</td><td>Not tested</td></tr>

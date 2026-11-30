@@ -119,10 +119,6 @@
   },
   {
    "file": "docs/nothing/PROTOCOL.md",
-   "line": "Not built: the super mic and walkie-talkie modes of the Ear (3) (`F05F`/`F061`: phone recording features), and the advanced equalizer's curve (the eight bands are edited by Nothing X's"
-  },
-  {
-   "file": "docs/nothing/PROTOCOL.md",
    "line": "- **Ear tip fit test:** started with `F014` (`SET_LEAK_DETECT`) and the byte 1; the result arrives as `E00D`, one byte per earbud (left, right). The start and the layout are from the open-source web client ear-web and desktop client attune (AGPL-3.0: facts only), which send them on the Ear (2), Ear (a), Ear, Ear (3) and the CMF Buds models; Nothing X's own start sits in its Dart code (`libapp.so`, not yet read, `isSupportEarTipFitTest` gates the screen). Which value means what (0 good, 1 poor, 2 not in the ear) is attune's reading, not Nothing X's: inferred, to be settled by a recording or the Dart code. PairFree offers the test on the models whose feature table says `fit_test` (`NothingTest.fitTestOnTheModelsThatHaveItAndNoOther`)."
   },
   {
@@ -148,26 +144,6 @@
   {
    "file": "docs/pixel/PROTOCOL.md",
    "line": "- **Finding the earbuds** goes through Fast Pair's message stream, a second channel PairFree does not open."
-  },
-  {
-   "file": "docs/qcy/PROTOCOL.md",
-   "line": "reset among them), the attributes PairFree does not write (the name among them), and QCY's never-sent"
-  },
-  {
-   "file": "docs/qcy/PROTOCOL.md",
-   "line": "**Built 2026-11-13 (issue #35):** the touch controls and the noise control of the older panel screens. Quicky's list has none, but QCY's own panels do: 61 JieLi models' panels have the button screen as type 1 (left and right, single, double and triple touch, each action with its byte, `ANC mode` is `0A`), and four have the noise screen as type 11 (`ancindex` 1 on, 2 off, 3 transparency). QCY's app sets a key on a new JieLi device as the custom command `2B 02 <key> <action>` (`JLDeviceImpl.setBtnClickFunction`; odd keys left, even right: 1 and 2 touch, 3 and 4 double, 5 and 6 triple, 9 and 10 hold) and on an old one as the JieLi advanced-info attribute 2 with three bytes (action 0 sent as 127); the noise mode goes through JieLi's own noise mode command (`setCurrentNoiseMode`). `tools/import_qcy_panels.py --keys` reads them (touch and its `extra_actions`, since the panel gives its own byte for an action the standard table lacks: ANC mode is `0A` on some models and `0B` on others, take a picture `08`; and `jieli_noise` with each mode packed as `ancindex << 16`) and `QcyJieliSession` sends them: a key as the custom command `2B` with the key and the action on the newer models, as the key settings attribute (2: earbud, gesture 1 to 5, action) on the older ones, and the noise mode as attribute 11 (the mode, then the length and the minimum, maximum and current gain the earbuds last reported, two bytes each, high first: `NoiseMode.toData`); the panel's noise strength sliders (`progress` 100, two models) are not offered. 106 models gained their buttons, four their noise control. Not tried on real earbuds. The EQ is the older models' JieLi setting and the newer ones' items `20` and `22`."
-  },
-  {
-   "file": "docs/qcy/PROTOCOL.md",
-   "line": "own curve. The 77 models whose presets are parametric get none yet, and two presets that share a name on one model keep the first. Not tried on any earbuds. A characteristic that reports a preset's type counts as an EQ PairFree does not know."
-  },
-  {
-   "file": "docs/qcy/PROTOCOL.md",
-   "line": "## 8. Not yet"
-  },
-  {
-   "file": "docs/qcy/PROTOCOL.md",
-   "line": "- **Fit test (`11`):** Quicky's dump gives no command, but **QCY's own panels do (corrected 2026-11-12): 20 of the saved panels in `server_dump/qcy/panels` carry \"Fit detection\" as type 110 with cmdid 17** (`CMDID_COMPACTNESS`); the reply layout is not read yet."
   },
   {
    "file": "docs/samsung/PROTOCOL.md",
@@ -235,14 +211,6 @@
   },
   {
    "file": "docs/soundcore/PROTOCOL.md",
-   "line": "Built (2026-11-13): the layout is in `data/soundcore/devices.json` (the HearID block, the button block with its length byte and the personalised ANC test fields are skipped; every other row of the table is read), so the Liberty 4 shows its battery with the case, firmware, noise mode (written with the existing `06 81` block write, as `A3953CmdService.q1` builds it), LDAC (`01 FF`), two devices at once (`0B 84`) and, as earbud settings, wear detection (`01 81`), bass boost (`02 84`), in-ear beep (`01 8C`), low battery prompt (`10 82`), ambient sound prompt (`10 83`), spatial audio (`10 81`: switch, effect, mode, the last two kept) and automatic power off (`01 86`: switch and duration index, the index kept), plus the press sensitivity (`04 85`, levels 0 to 4: softest, soft, normal, firm, firmest). Every command is named by its callback in `CMM2_COMMANDS.md`. Not built yet for the model: the equalizer (the app writes `03 87` or `02 81`; the HearID part is 49 bytes here, not the 48 of the A3947's), the touch controls (the 24-byte button block), and the HearID and ANC tests. Nothing has been tried on a Liberty 4."
-  },
-  {
-   "file": "docs/soundcore/PROTOCOL.md",
-   "line": "mode and high volume limit, the Sleep Earbuds 4 pair's double and triple taps and two switches. Not offered: the switches of records 26 and 27 whose screens were not read, the Space 2's one-button records (72, 73), the"
-  },
-  {
-   "file": "docs/soundcore/PROTOCOL.md",
    "line": "(HearID). The A3909 and A3913 carry a transparency switch byte after the buttons that PairFree does not read."
   },
   {
@@ -276,10 +244,6 @@
   {
    "file": "docs/soundpeats/PROTOCOL.md",
    "line": "Not offered: the prompt language (`19`). None of this has been tried on the earbuds."
-  },
-  {
-   "file": "docs/soundpeats/PROTOCOL.md",
-   "line": "4 LDAC, 9 Opus, 0 other (the app accepts 0 to 9 and names only these). Not yet tried on the"
   }
  ]
 }

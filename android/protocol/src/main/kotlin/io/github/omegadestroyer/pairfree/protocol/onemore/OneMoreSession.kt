@@ -2,6 +2,7 @@ package io.github.omegadestroyer.pairfree.protocol.onemore
 
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.Form
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
@@ -61,6 +62,9 @@ public class OneMoreSession(public val model: OneMoreModel?) {
     private var findSupported = false
     private var presetSound: Int? = null
     private var eqRaw: List<Int>? = null   // the custom EQ's raw gain per band, as the earbuds reported it
+    /** The bands' frequencies and Qs as the earbuds last gave them, and the frequencies this phone last wrote, which its read asks for. */
+    private var eqTune: List<EqBandTune>? = null
+    private var eqHz: List<Int>? = null
     private val ringing = mutableSetOf<String>()
 
     /** A frame to the earbuds with the next sequence number. */
@@ -175,7 +179,13 @@ public class OneMoreSession(public val model: OneMoreModel?) {
             OneMoreCommand.GET_PRESET_SOUND -> presetSound = v
             // One record per band: a flag, then the gain, frequency and Q, two bytes each, high first.
             OneMoreCommand.GET_EQ_PARAMETERS -> model?.eqBands?.let { b ->
-                if (p.size >= b.hz.size * EQ_RECORD) eqRaw = b.hz.indices.map { i -> (p.u8(i * EQ_RECORD + 1) shl 8) or p.u8(i * EQ_RECORD + 2) }
+                if (p.size >= b.hz.size * EQ_RECORD) {
+                    fun u16(at: Int) = (p.u8(at) shl 8) or p.u8(at + 1)
+                    eqRaw = b.hz.indices.map { i -> u16(i * EQ_RECORD + 1) }
+                    val bands = b.hz.indices.map { i -> EqBandTune(u16(i * EQ_RECORD + 3), u16(i * EQ_RECORD + 5) / 100.0) }
+                    // Taken only when it reads as bands: audible frequencies, low to high, each with a Q.
+                    eqTune = bands.takeIf { all -> all.all { it.hz in 20..20_000 && it.q > 0 } && all.zipWithNext().all { (a, c) -> a.hz < c.hz } }
+                }
             }
             // The earbuds report which side is ringing: a 0 ends that side's ring.
             OneMoreCommand.FIND_DEVICE -> {
@@ -242,7 +252,8 @@ public class OneMoreSession(public val model: OneMoreModel?) {
      */
     private fun eqRead(): OneMoreFrame? {
         val b = model?.eqBands ?: return null
-        val payload = ByteArray(b.hz.size * 2) { i -> (if (i % 2 == 0) b.hz[i / 2] shr 8 else b.hz[i / 2]).toByte() }
+        val hz = eqHz?.takeIf { it.size == b.hz.size } ?: b.hz
+        val payload = ByteArray(hz.size * 2) { i -> (if (i % 2 == 0) hz[i / 2] shr 8 else hz[i / 2]).toByte() }
         return OneMoreFrame(OneMoreCommand.GET_EQ_PARAMETERS, payload, nextSequence(), declaredLength = EQ_READ_LENGTH)
     }
 
@@ -266,7 +277,7 @@ public class OneMoreSession(public val model: OneMoreModel?) {
             val gains = m.eqBands?.let { b -> eqRaw?.mapIndexed { i, r -> db(b, i, r) } }
             if (byte == null && gains == null) return null
             val custom = byte != null && presetTable()[byte] == CUSTOM_PRESET || byte == null && m.eqPresets.isEmpty()
-            return OneMoreEq(m.eqPresets.firstOrNull { presetByte(it) == byte }, custom, gains)
+            return OneMoreEq(m.eqPresets.firstOrNull { presetByte(it) == byte }, custom, gains, eqTune)
         }
 
     /** The byte for preset sound [name]; SOUND BY LUCA, on the HQ60, goes as acoustic's (getStyleCmd). */
@@ -291,13 +302,16 @@ public class OneMoreSession(public val model: OneMoreModel?) {
      * first unless the earbuds already hold it: the app sends it when its user chooses Custom, before the curve is edited
      * (virtual Aero run, docs/1more/VIRTUAL_TESTING.md).
      */
-    public fun eqCustom(gains: List<Int>): List<OneMoreFrame>? {
+    public fun eqCustom(gains: List<Int>, tune: List<EqBandTune>? = null): List<OneMoreFrame>? {
         val b = model?.eqBands ?: return null
-        if (gains.size != b.hz.size) return null
+        if (gains.size != b.hz.size || tune != null && tune.size != b.hz.size) return null
         val raws = gains.mapIndexed { i, g -> raw(b, i, g.coerceIn(-EQ_RANGE, EQ_RANGE)) }
         eqRaw = raws
         val payload = mutableListOf<Int>()
-        for (i in b.hz.indices) payload += listOf(1, raws[i] shr 8, raws[i] and 0xFF, b.hz[i] shr 8, b.hz[i] and 0xFF, b.q[i] shr 8, b.q[i] and 0xFF)
+        val hz = tune?.map { it.hz } ?: b.hz
+        val q = tune?.map { (it.q * 100 + 0.5).toInt() } ?: b.q
+        for (i in b.hz.indices) payload += listOf(1, raws[i] shr 8, raws[i] and 0xFF, hz[i] shr 8, hz[i] and 0xFF, q[i] shr 8, q[i] and 0xFF)
+        eqHz = hz
         eqRead()?.let { readBacks += it }
         readBacks += frame(OneMoreCommand.GET_PRESET_SOUND)
         val customByte = ONEMORE_PRESET_SOUNDS.entries.firstOrNull { it.value == CUSTOM_PRESET }?.key
@@ -328,9 +342,10 @@ public class OneMoreSession(public val model: OneMoreModel?) {
             val m = model
             return listOfNotNull(
                 group("noise", SettingTab.HOME, noiseRows()),
-                group("sound", SettingTab.SOUND, listOfNotNull(spatial?.takeIf { m?.spatialAudio == true }?.let { Setting.Toggle("spatial_audio", it) })),
+                // spatial audio and the connection mode sit on the Home tab, where Life's home page puts them (issue #58)
+                group("sound", SettingTab.HOME, listOfNotNull(spatial?.takeIf { m?.spatialAudio == true }?.let { Setting.Toggle("spatial_audio", it) })),
                 group(
-                    "connection", SettingTab.DEVICE,
+                    "connection", SettingTab.HOME,
                     listOfNotNull(
                         connection?.takeIf { m != null && m.connection.isNotEmpty() }?.let { v ->
                             Setting.Choice("connection_mode", CONNECTION[v], listOf(STANDARD) + CONNECTION.values.filter { it in m!!.connection })
@@ -704,4 +719,4 @@ public class OneMoreSession(public val model: OneMoreModel?) {
  * 1MORE earbuds' EQ as they last reported it: the [preset] sound by the model's names, [custom] while they hold the
  * custom curve, and [gains] that curve in whole dB, where they reported one.
  */
-public data class OneMoreEq(val preset: String?, val custom: Boolean, val gains: List<Int>?)
+public data class OneMoreEq(val preset: String?, val custom: Boolean, val gains: List<Int>?, val tune: List<EqBandTune>? = null)

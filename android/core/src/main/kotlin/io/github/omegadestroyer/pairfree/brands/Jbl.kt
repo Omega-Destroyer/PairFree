@@ -12,7 +12,11 @@ import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.EqLayout
 import io.github.omegadestroyer.pairfree.protocol.Model
 import io.github.omegadestroyer.pairfree.protocol.Wire
+import io.github.omegadestroyer.pairfree.protocol.jbl.AvneraModels
+import io.github.omegadestroyer.pairfree.protocol.jbl.AvneraPacket
+import io.github.omegadestroyer.pairfree.protocol.jbl.AvneraTalk
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblAdvert
+import io.github.omegadestroyer.pairfree.protocol.jbl.JblEqSpec
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblFrame
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblModel
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblModels
@@ -21,6 +25,7 @@ import io.github.omegadestroyer.pairfree.protocol.jbl.JblP4Packet
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblSession
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblTalk
+import io.github.omegadestroyer.pairfree.protocol.jbl.JblWallClock
 import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
 import kotlinx.io.IOException
 import kotlinx.coroutines.currentCoroutineContext
@@ -35,13 +40,22 @@ object JblSpec : BrandSpec(Brand.JBL) {
 
     override fun eqNote(device: Paired): EqNote = EqNote.JBL
 
+    /** PersoniFi's test, on the models whose dashboard has it and whose EQ PairFree can write its curve to. */
+    override fun ownHearingTest(device: Paired): OwnHearingTest? =
+        modelOf(device)?.takeIf { "personifi" in it.extras && it.eq?.path.let { p -> p == JblEqSpec.Path.A2 || p == JblEqSpec.Path.A2_Q10 || p == JblEqSpec.Path.P4 || p == JblEqSpec.Path.CLUB } }
+            ?.let { OwnHearingTest.Jbl("personifi_open" in it.extras) }
+
     override fun paired(address: String, name: String, uuids: List<String>): Paired? =
         JblModels.fromName(name)?.let { Paired(address, name, Brand.JBL, model = it.name) }
+            // The Everest Elite range and the Reflect Aware: Avnera's LightX over the standard serial port (docs/jbl/PROTOCOL.md section 12).
+            ?: AvneraModels.fromName(name)?.let { Paired(address, name, Brand.JBL, model = it.name) }
 
     /** By the model its product id names, which the firmware line carries; before then, its name. */
-    override fun model(device: Paired, state: EarbudState): Model? = JblModels.model(state.firmware?.code ?: device.model ?: device.name)
+    override fun model(device: Paired, state: EarbudState): Model? =
+        JblModels.model(state.firmware?.code ?: device.model ?: device.name) ?: AvneraModels.model(device.model ?: device.name)
 
-    override fun driver(device: Paired, host: DriverHost): BrandDriver = JblDriver(host, device)
+    override fun driver(device: Paired, host: DriverHost): BrandDriver =
+        if (JblModels.fromName(device.name) == null && AvneraModels.fromName(device.name) != null) AvneraDriver(host, device) else JblDriver(host, device)
 
     internal fun modelOf(device: Paired): JblModel? = JblModels.fromName(device.name) ?: JblModels.ALL.firstOrNull { it.name == device.model }
 
@@ -104,8 +118,10 @@ class JblDriver(host: DriverHost, private val device: Paired) : TalkDriver<JblFr
     /** The session of the channel now or last open; for the device report and the EQ. */
     val session: JblSession? get() = talk?.session
 
+    private fun clock(): JblWallClock? = host.localTime()?.let { JblWallClock(it.year, it.month, it.day, it.weekday, it.hour, it.minute, it.second) }
+
     override fun talk(opened: ControlLink): JblTalk? =
-        JblSpec.modelOf(device)?.let { JblTalk(it, notifications = opened is GattChannel, mtu = (opened as? GattChannel)?.mtu) }
+        JblSpec.modelOf(device)?.let { JblTalk(it, notifications = opened is GattChannel, mtu = (opened as? GattChannel)?.mtu, clock = ::clock) }
 
     /**
      * JBL's EQ target has its session build the write; its frames go through the talk's queue as the session built
@@ -115,6 +131,25 @@ class JblDriver(host: DriverHost, private val device: Paired) : TalkDriver<JblFr
         val talk = talk ?: return
         if (!host.connected) return
         if (send(talk, talk.session.takeEqWrite())) publish(talk)
+    }
+
+    /** The hearing test's hold on the channel: each call has the session build its messages, which go out through the talk's queue. */
+    fun personifi(): PersonifiHost? {
+        val talk = talk ?: return null
+        val session = talk.session
+        if (!session.personifiTest) return null
+        fun go() {
+            if (host.connected && send(talk, session.takeEqWrite())) publish(talk)
+        }
+        return object : PersonifiHost {
+            override val openFit get() = session.personifiOpenFit
+            override fun begin() { session.personifiBegin(); go() }
+            override fun tone(left: Boolean, hz: Int) { session.personifiTone(left, hz); go() }
+            override val readyHz get() = session.personifiReadyHz
+            override val status get() = session.personifiStatus
+            override fun apply(curve: io.github.omegadestroyer.pairfree.protocol.jbl.JblPersonifi.Curve): Boolean = session.personifiApply(curve).also { if (it) go() }
+            override fun end() { session.personifiEnd(); go() }
+        }
     }
 
     /** JBL models whose EQ PairFree writes, once the ones that report their EQ have reported it. */
@@ -144,6 +179,24 @@ class JblDriver(host: DriverHost, private val device: Paired) : TalkDriver<JblFr
             appendLine("The last answer to each of PairFree's reads (command, with the status type or feature id:")
             appendLine("payload as hex; the device info's name and address are blanked):")
             reportReplies(session.replies)
+        }
+    }
+}
+
+/** The Everest Elite range and the Reflect Aware ([AvneraTalk]): one conversation of Avnera's own packets, every setting a row. */
+class AvneraDriver(host: DriverHost, private val device: Paired) : TalkDriver<AvneraPacket, AvneraTalk>(host) {
+    override fun talk(opened: ControlLink): AvneraTalk? = AvneraModels.fromName(device.name)?.let { AvneraTalk(it) }
+
+    override fun report(info: ReportInfo): String? {
+        val talk = talk ?: return null
+        return buildString {
+            reportHead(info)
+            appendLine("Brand:           JBL (Avnera platform)")
+            appendLine("Model:           ${talk.model.name}")
+            reportApp(info)
+            appendLine()
+            appendLine("The last answer to each of PairFree's reads (the key, then the buffer as hex):")
+            reportReplies(talk.replies.mapKeys { it.key.toString() })
         }
     }
 }

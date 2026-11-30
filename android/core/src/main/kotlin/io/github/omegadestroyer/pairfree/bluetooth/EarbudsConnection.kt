@@ -3,6 +3,7 @@ package io.github.omegadestroyer.pairfree.bluetooth
 import io.github.omegadestroyer.pairfree.brands.BrandDriver
 import io.github.omegadestroyer.pairfree.brands.Brands
 import io.github.omegadestroyer.pairfree.brands.DriverHost
+import io.github.omegadestroyer.pairfree.brands.LocalTime
 import io.github.omegadestroyer.pairfree.brands.EqEvent
 import io.github.omegadestroyer.pairfree.brands.NeedsNewerAndroid
 import io.github.omegadestroyer.pairfree.brands.NotFound
@@ -57,6 +58,8 @@ data class Paired(
     val modelId: Int? = null,
     /** The brand the earbuds are sold as, when another brand's protocol runs them (SOUNDPEATS' QCY-built Capsule3 Pro). */
     val soldAs: Brand? = null,
+    /** The control channel is on a USB cable. [address] is then an opaque local device key. */
+    val wired: Boolean = false,
 )
 
 sealed interface LinkStatus {
@@ -148,6 +151,7 @@ class EarbudsConnection(
             _eqEvents.tryEmit(event)
         }
         override fun assistantIsGoogle(): Boolean = this@EarbudsConnection.assistantIsGoogle()
+        override fun localTime(): LocalTime? = transport.localTime()
         override val platform: PlatformInfo get() = this@EarbudsConnection.platform
     }
 
@@ -255,7 +259,7 @@ class EarbudsConnection(
                     note("stopped: ${ConnectionReport.describe(e)}")
                 }
                 log?.invoke("closed")
-                note("closed after ${openedAt.elapsedNow().inWholeSeconds} s")
+                note("closed after ${openedAt.elapsedNow().inWholeSeconds} s" + (opened.traffic?.let { " ($it)" } ?: ""))
                 opened.close()
                 // A channel that keeps closing straight away does not earn fresh retries.
                 if (openedAt.elapsedNow().inWholeMilliseconds >= STABLE_MS) retries = 0

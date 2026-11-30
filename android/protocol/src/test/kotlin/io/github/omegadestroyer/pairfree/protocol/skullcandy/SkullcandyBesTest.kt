@@ -186,6 +186,11 @@ class SkullcandyBesTest {
         assertEquals("08630300020065", hex(frames[0]))
         assertTrue(frames.all { talk.allowed(talk.messageOf(it)) })
         assertEquals("05", hex(frames[1]).substring(12, 14))
+        // The earbuds' own bands given back are the same write; a moved band has its frequency and a Q byte of its own (3 at 46.41 is 8B).
+        val own = talk.eqBands!!
+        assertEquals(hex(frames[1]), hex(talk.eqCurve(listOf(1.0, 0.0, -2.0, 0.0, 3.0), own)!![1]))
+        val moved = own.toMutableList().also { it[1] = io.github.omegadestroyer.pairfree.protocol.EqBandTune(500, 3.0) }
+        assertEquals("f4018b", hex(talk.eqCurve(listOf(1.0, 0.0, -2.0, 0.0, 3.0), moved)!![1]).substring(14 + 12 + 6, 14 + 12 + 12))
         val eq = SkullcandyBesBandEq(talk)
         assertEquals(5, eq.eqRangeDb)
         assertEquals(listOf(1, 0, -2, 0, 3), eq.eqReport!!.gains)

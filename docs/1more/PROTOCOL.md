@@ -29,7 +29,12 @@ No open-source project for 1MORE's earbuds was found.
 head (2) | command (2) | length (2) | sequence (2) | xor (1) | payload
 ```
 
-- **Head:** `11 01` from the phone, `01 00` from the earbuds.
+- **Head:** `11 01` from the phone, `01 00` from the earbuds. Life 5.0.3 sends `11 00` to its older models and `11 01` to the
+  newer ones, the Q30 among them (`com.bitaxon.n2.c.f`, the header builder). Neither app checks a reply's head: the Music app
+  splits by the command at offset 3 (`BluetoothService`, `getFeedbackLength`), Life reads the command at offset 3 of whatever
+  one read returns (`com.onemore.life.c.a.c`). So what the newer models answer with is not pinned, and since 2026-11-20 (issues
+  #58, #63) PairFree takes any reply that starts `01`: with `01 00` or `01 01` as before, with another second byte only when its
+  XOR matches.
 - **Command, length, sequence:** two bytes each, high byte first. The length counts the payload. The
   sequence number counts up from 0 for every frame the phone sends and starts over after `FFFF`
   (`Cmd.kt`, `makeData`).
@@ -72,7 +77,7 @@ read again at once.
 | `004E` | — | Both earbuds | left is master (0); left version (3 bytes); left battery; right version (3 bytes); right battery; case battery |
 | `005F` | `005E` | Listen mode | 0 off; cancelling 7 adaptive, 1 strong, 2 mild, 4 wind; transparency 3, 5 pass-through, 6 voice enhancement |
 | `006C` | `006B` | Connection mode | 0 standard, 1 game ("entertainment"), 2 LDAC |
-| `0077` | `0076` | Two devices | 0 off, 1 on |
+| `0077` | `0076` | Two devices | 0 off, 1 on; Life's Lab features page (`ExperimentActivity`, 5.0.3) shows the switch by model, not by the product list's `dobleConnection`: EH902, ES903, EC305 (the Q30), HC905, HC306, EF906 (firmware 10405 or later), S51 and S70 (`tools/import_1more_list.py`, `LAB_DUAL_DEVICE`); the app says the earbuds restart when it changes |
 | `0083` | `0082` | Spatial audio | 0 off, 1 on |
 | `0063` | `0062` | Taking them out | 0 pause only, 1 pause and play again, 2 nothing |
 | `0070` | `006F` | Sleep detection | 0 off, 1 on |
@@ -86,6 +91,10 @@ read again at once.
 | `008C` | `008D` | The NANO's light colour | 0 ice blue, 1 white, 2 green, 3 red, 4 yellow |
 | `005B` | — | Finding the earbuds | sent with `01`; earbuds that can ring answer it |
 | — | `005A` | Ring | left, right: 1 ring, 0 stop; the earbuds report the same two bytes, and 0 when a side stops |
+
+**What shows on Life's home page, by model (read 2026-11-21, 1MORE Life 5.0.3: `e/c.java`, `fragment/d.java`, `utils/ah.java`).** A product that comes from the product list (`com.bitaxon.n2.d.a.a.u()`, which is every model PairFree takes from the list, the Q30 among them) shows each row by the list's own flags (`aVarJ.g()` to `t()`), which PairFree carries from the same list; which flag drives which row was not mapped one by one. The `ah.*` model predicates decide only for products without a list entry and for four rows: the Lab page (above); `ah.ad` (EH902, ES903, EC305, HC905, HC306: a row with no action behind it); `ah.j` (EH902 from firmware 10002, ES903: the Major EQ page, a choice of
+Sound ID, the presets and the custom curve; Sound ID is cloud data and is hidden on the ES903, EC305, HC905 and HC306) and `ah.ac` (the sleep songs: the soothing music player, whose transfer commands are never sent, `data/unused_ids.json`). So no row of the Q30's home page is missing for want of a model rule. checked: `e/c.java` (the flag
+setters), `utils/ah.java` (every predicate), `fragment/d.java` (the click handler behind each row: `d.j` to `d.m`), `MajorEQActivity`.
 
 - **Battery:** percent; 0 is an earbud that is not there. 1MORE's app rounds to the nearest ten.
 - **Version:** each byte in hex, joined by dots, as 1MORE's app shows it.
@@ -155,6 +164,10 @@ actions without the assistant, and hearing your own voice and the volume limit (
   handshake `004D 01` comes later, on its own event), its command table (`com.onemore.life.c.a.a`, the same numbers as `commands.json`), its name mapping (`1MORE PistonBuds PRO`, `1MORE Pistonbuds PRO Q30` and `... PRO Q30`
   all map to EC305) and the EC305 handlers (the battery reply carries one more byte, `[11]`, which no other model of the app's reads; the custom EQ's reply is offset by a per-model table). Nothing there explains
   silence, so the cause is on the channel (a secure socket after `getUuids()`, which PairFree 0.16.1 now also tries, then insecure and channel 1) or in the earbuds' state; waiting for a connection report from 0.16.1.
+  A device report from 0.17.0 (#58, 2026-11-20, Android 17) is still empty. A second look found one place where PairFree was stricter than both apps: it dropped every
+  reply not headed `01 00`, while the apps never check the head and Life heads the Q30's requests `11 01` (section 2). If the Q30 answers `01 01`, PairFree threw
+  every answer away, which would look exactly like silence. PairFree now takes such replies, and the device report says how many bytes arrived and their first four,
+  so the next report tells silent earbuds from replies PairFree had to skip. Not confirmed on a Q30.
 
 - **Models from 1MORE Life 5.0.3, added 2026-11-19** (`LIFE` in `tools/import_1more_list.py`; the Music app's product list lacks them): ComfoBuds 2 (ES303), ColorBuds 2 (ES602), PistonBuds Pro (EC302), ComfoBuds Pro (ES901),
   SonoFlow (HC905), SonoFlow SE (HC306), Fit (EF906), Fit SE (EF606) and S31. Source: Life's `DeviceFactoryImpl` (name to model), its per-model classes (`com.bitaxon.n2.d.a`: the requests it sends on connecting, which show

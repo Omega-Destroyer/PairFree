@@ -336,7 +336,7 @@ abstract class GenerateSoundcoreTables : DefaultTask() {
                 (app["features"] as List<*>? ?: emptyList<Any>()) + (d["extra_features"] as List<*>? ?: emptyList<Any>())) -
                 (app["lacks"] as List<*>? ?: emptyList<Any>()).toSet()).distinct().joinToString(", ", "setOf(", ")") { str(it) }
             val vendorIds = (d["vendor_ids"] as List<*>? ?: emptyList<Any>()).joinToString(", ", "setOf(", ")") { str(it) }
-            // A model that answers in tag-length-value records: [tag, at, size] bytes, [tag, at, "bit", n], or [tag, at, "lo" | "hi" | "pack" | "level"].
+            // A model that answers in tag-length-value records: [tag, at, size] bytes, [tag, at, "bit", n], or [tag, at, "opt" | "lo" | "hi" | "pack" | "level"].
             @Suppress("UNCHECKED_CAST")
             val tlvItems = d["tlv"] as List<List<Any?>>?
             val tlv = if (tlvItems == null) "" else tlvItems.joinToString(", ", ", tlv = listOf(", ")") { item ->
@@ -346,6 +346,7 @@ abstract class GenerateSoundcoreTables : DefaultTask() {
                 when (kind) {
                     is Number -> "SoundcoreTlv($tag, $at, SoundcoreTlv.Op.BYTES, ${kind.toInt()})"
                     "bit" -> "SoundcoreTlv($tag, $at, SoundcoreTlv.Op.BIT, 1, ${(item[3] as Number).toInt()})"
+                    "opt" -> "SoundcoreTlv($tag, $at, SoundcoreTlv.Op.OPTIONAL)"
                     "lo" -> "SoundcoreTlv($tag, $at, SoundcoreTlv.Op.LOW)"
                     "hi" -> "SoundcoreTlv($tag, $at, SoundcoreTlv.Op.HIGH)"
                     "pack" -> "SoundcoreTlv($tag, $at, SoundcoreTlv.Op.PACK)"
@@ -418,7 +419,8 @@ abstract class GenerateSoundcoreTables : DefaultTask() {
         val sets = (JsonSlurper().parse(eqPresetsJson.get().asFile) as Map<String, Any?>).getValue("sets") as Map<String, Map<String, Any?>>
         out.appendLine()
         out.appendLine("/** The EQ preset sets in data/soundcore/eq_presets.json, read from OpenSCQ30. */")
-        out.appendLine("internal val SOUNDCORE_PRESET_SETS: Map<String, SoundcorePresetSet> = mapOf(")
+        // One function a set: the whole map in one initializer is too large a method for the JVM.
+        val functions = mutableListOf<Pair<String, String>>()
         for ((name, s) in sets) {
             @Suppress("UNCHECKED_CAST")
             val presets = (s.getValue("presets") as List<Map<String, Any?>>).joinToString(",\n        ", "listOf(\n        ", ",\n    )") { p ->
@@ -426,9 +428,13 @@ abstract class GenerateSoundcoreTables : DefaultTask() {
             }
             val custom = (s["custom_preset"] as Number?)?.toInt()?.toString() ?: "null"
             val range = s.getValue("custom_range") as List<*>
-            out.appendLine("    ${str(name)} to SoundcorePresetSet($custom, listOf(${ints(s["band_hz"])}), listOf(${ints(s["hidden_bands"])}), " +
-                "${(range[0] as Number).toInt()}, ${(range[1] as Number).toInt()}, $presets),")
+            val function = "soundcorePresets${functions.size}"
+            functions += name to function
+            out.appendLine("private fun $function(): SoundcorePresetSet = SoundcorePresetSet($custom, listOf(${ints(s["band_hz"])}), listOf(${ints(s["hidden_bands"])}), " +
+                "${(range[0] as Number).toInt()}, ${(range[1] as Number).toInt()}, $presets)")
         }
+        out.appendLine("internal val SOUNDCORE_PRESET_SETS: Map<String, SoundcorePresetSet> = mapOf(")
+        for ((name, function) in functions) out.appendLine("    ${str(name)} to $function(),")
         out.appendLine(")")
 
         out.appendLine()
@@ -815,6 +821,16 @@ val generateBoseTables = tasks.register<GenerateBoseTables>("generateBoseTables"
 
 /** Writes JBL's Harman commands and models from data/jbl. */
 abstract class GenerateJblTables : DefaultTask() {
+    /** A model's newer gesture page sets as one string (JblModel.ui4Gestures), or null. */
+    private fun ui4(value: Any?): String {
+        val sides = value as Map<*, *>? ?: return "null"
+        return sides.entries.joinToString("|", "\"", "\"") { (side, sets) ->
+            "$side:" + (sets as Map<*, *>).entries.joinToString(";") { (set, actions) ->
+                "$set=" + (actions as List<*>).joinToString(",") { if (it == null) "" else (it as Number).toInt().toString() }
+            }
+        }
+    }
+
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     abstract val commandsJson: RegularFileProperty
@@ -943,32 +959,8 @@ abstract class GenerateJblTables : DefaultTask() {
         // Airoha's gesture key map per chip variant (data/jbl/commands.json, airoha.gesture): K, the gesture's own key type, is -1.
         @Suppress("UNCHECKED_CAST")
         val gestureVariants = raceMap("gesture").getValue("variants") as Map<String, Map<String, Any?>>
-        fun keyType(v: Any?) = if (v == "K") "-1" else int(v).toString()
-        out.appendLine("/** Airoha's gesture key map per chip variant (data/jbl/commands.json, airoha.gesture). */")
-        out.appendLine("internal val AIROHA_GESTURE_VARIANTS: Map<String, AirohaGestureVariant> = mapOf(")
-        for ((name, v) in gestureVariants) {
-            @Suppress("UNCHECKED_CAST")
-            fun entries(list: Any?) = (list as List<List<Any?>>).joinToString(", ", "listOf(", ")") { e -> "intArrayOf(${keyType(e[0])}, ${e.drop(1).joinToString(", ") { "${(it as Number).toLong()}L.toInt()" }})" }
-            @Suppress("UNCHECKED_CAST")
-            val write = (v.getValue("write") as Map<String, Any?>).entries.joinToString(", ", "mapOf(", ")") { "${it.key} to ${entries(it.value)}" }
-            @Suppress("UNCHECKED_CAST")
-            val overrides = (v.getValue("write_overrides") as Map<String, Any?>).entries.joinToString(", ", "mapOf(", ")") { (k, e) ->
-                val (g, act) = k.split("/")
-                "($g to $act) to ${entries(e)}"
-            }
-            @Suppress("UNCHECKED_CAST")
-            val keyTypes = (v.getValue("key_types") as Map<String, Any?>).entries.joinToString(", ", "mapOf(", ")") { "${it.key} to ${int(it.value)}" }
-            @Suppress("UNCHECKED_CAST")
-            val read = (v.getValue("read") as List<List<Any?>>).joinToString(", ", "listOf(", ")") { r -> "${int(r[0])} to ${entries(r[1])}" }
-            @Suppress("UNCHECKED_CAST")
-            val order = (v.getValue("read_order") as List<Any?>).joinToString(", ", "listOf(", ")") { int(it).toString() }
-            out.appendLine("    ${str(name)} to AirohaGestureVariant(${int(v["key_id"])}, ${v["key_id_from_read"]}, ${v["fills_unmatched"]}, $keyTypes,")
-            out.appendLine("        $write,")
-            out.appendLine("        $overrides,")
-            out.appendLine("        $order, $read),")
-        }
-        out.appendLine(")")
-        out.appendLine()
+        // JBL's plain variant writes eight zero bytes for an earbud with no gesture (MmiStage_SetGesture).
+        AirohaGestureCode.write("AIROHA_GESTURE_VARIANTS", "data/jbl/commands.json, airoha.gesture", gestureVariants, setOf("plain"), out)
 
         // JBL's presets (data/jbl/eq_presets.json): one list per preset file, and per series the standard ones its group names
         // after an Off of flat bands, as JBL's app adds it (pp.a.f).
@@ -1070,7 +1062,7 @@ abstract class GenerateJblTables : DefaultTask() {
                     "extras = $extras, smartAudioVideo = $sav, besSmartSwitch = ${d["smart_switch"] == "bes"}, effects = $effects, gestureNoise = ${(d["gesture_noise"] as Number?)?.toInt() ?: 11}, " +
                     "racePush = ${d["push_status"] != false}, names = ${(d["names"] as List<*>? ?: emptyList<Any>()).joinToString(", ", "listOf(", ")") { str(it) }}, eq = $eq, " +
                     "airohaGestures = ${d["airoha_gestures"]?.let { str(it) } ?: "null"}, gestureUll = ${d["gesture_ull"] == true}, " +
-                    "p5Gestures = ${d["p5_gestures"]?.let { str(it) } ?: "null"}),",
+                    "p5Gestures = ${d["p5_gestures"]?.let { str(it) } ?: "null"}, ui4Gestures = ${ui4(d["ui4_gestures"])}),",
             )
         }
         out.appendLine(")")
@@ -1615,7 +1607,7 @@ abstract class GenerateQcyTables : DefaultTask() {
                 val scenes = (m["scenes"] as List<Map<String, Any?>>?).orEmpty().joinToString(", ", "listOf(", ")") { s ->
                     "QcyScene(${str(s["scene"])}, ${hex(s["from"])}, ${hex(s["to"])})"
                 }
-                "QcyNoiseMode(${str(m["mode"])}, ${hex(m["from"])}, ${hex(m["to"])}, ${hex(m["default"])}, $scenes)"
+                "QcyNoiseMode(${str(m["mode"])}, ${hex(m["from"])}, ${hex(m["to"])}, ${hex(m["default"])}, $scenes, strength = ${m["strength"] == true})"
             }
             @Suppress("UNCHECKED_CAST")
             val touch = (d["touch"] as Map<String, Any?>?)?.let { "QcyTouch(${strings(it["gestures"])}, ${strings(it["actions"])}${(it["extra_actions"] as Map<String, String>?)?.entries?.joinToString(", ", ", mapOf(", ")") { e -> "${e.key} to ${str(e.value)}" } ?: ""})" } ?: "null"
@@ -1631,9 +1623,16 @@ abstract class GenerateQcyTables : DefaultTask() {
                 val curves = str((e["preset_gains"] as List<Map<String, Any?>>?).orEmpty().joinToString(";") { p ->
                     "${p["name"]}=${(p["gains"] as List<*>).joinToString(",") { (it as Number).toDouble().toString() }}"
                 })
-                "QcyEqSpec(${int(e["bands"])}, ${int(e["max_db"])}, ${(e["freqs"] as List<*>).joinToString(", ", "listOf(", ")") { int(it).toString() }}, ${strings(e["presets"])}, $curves)"
+                // The parametric presets the same way: "name|id|master|hz/gain/q/type hz/..." joined by ";", the id and master empty where the panel has none.
+                val params = str((e["preset_params"] as List<Map<String, Any?>>?).orEmpty().joinToString(";") { p ->
+                    "${p["name"]}|${p["id"] ?: ""}|${p["master"] ?: ""}|${p["bands"]}"
+                })
+                // The personalised listening test as "bands|db|volume|base" (QcyPersonal.parse), empty where the panel has none.
+                val personal = str((e["personal"] as Map<String, Any?>?)?.let { p -> "${p["bands"]}|${p["db"]}|${p["volume"]}|${p["base"]}" } ?: "")
+                val q = str((e["q"] as List<*>?).orEmpty().joinToString(",") { (it as Number).toDouble().toString() })
+                "QcyEqSpec(${int(e["bands"])}, ${int(e["max_db"])}, ${(e["freqs"] as List<*>).joinToString(", ", "listOf(", ")") { int(it).toString() }}, ${strings(e["presets"])}, $curves, $params, $personal, $q)"
             } ?: "null"
-            out.appendLine("        touch = $touch, balance = ${d["balance"] == true}, settings = $settings, sleepTimer = ${d["sleep_timer"] == true}, jieliNoise = ${d["jieli_noise"] == true},")
+            out.appendLine("        touch = $touch, balance = ${d["balance"] == true}, settings = $settings, sleepTimer = ${d["sleep_timer"] == true}, fitTest = ${d["fit_test"] == true}, jieliNoise = ${d["jieli_noise"] == true},")
             out.appendLine("        eq = $eq,")
             out.appendLine("    ),")
         }
@@ -2623,8 +2622,50 @@ val generateSkullcandyTables = tasks.register<GenerateSkullcandyTables>("generat
     outputDir = layout.buildDirectory.dir("generated/skullcandy")
 }
 
+/**
+ * Airoha's gesture key map per chip variant as Kotlin, in the schema of data/jbl/commands.json airoha.gesture (K, the gesture's own key type, is -1);
+ * [emptyZeros] names the variants that write eight zero bytes for an earbud with no gesture. JBL's tables and Skullcandy's share it.
+ */
+object AirohaGestureCode {
+    fun write(name: String, source: String, variants: Map<String, Map<String, Any?>>, emptyZeros: Set<String>, out: StringBuilder) {
+        fun int(v: Any?) = (v as Number).toInt()
+        fun str(v: Any?) = "\"" + (v as String) + "\""
+        fun keyType(v: Any?) = if (v == "K") "-1" else int(v).toString()
+        out.appendLine("/** Airoha's gesture key map per chip variant ($source). */")
+        out.appendLine("internal val $name: Map<String, AirohaGestureVariant> = mapOf(")
+        for ((variant, v) in variants) {
+            @Suppress("UNCHECKED_CAST")
+            fun entries(list: Any?) = (list as List<List<Any?>>).joinToString(", ", "listOf(", ")") { e -> "intArrayOf(${keyType(e[0])}, ${e.drop(1).joinToString(", ") { "${(it as Number).toLong()}L.toInt()" }})" }
+            @Suppress("UNCHECKED_CAST")
+            val write = (v.getValue("write") as Map<String, Any?>).entries.joinToString(", ", "mapOf(", ")") { "${it.key} to ${entries(it.value)}" }
+            @Suppress("UNCHECKED_CAST")
+            val overrides = (v.getValue("write_overrides") as Map<String, Any?>).entries.joinToString(", ", "mapOf(", ")") { (k, e) ->
+                val (g, act) = k.split("/")
+                "($g to $act) to ${entries(e)}"
+            }
+            @Suppress("UNCHECKED_CAST")
+            val keyTypes = (v.getValue("key_types") as Map<String, Any?>).entries.joinToString(", ", "mapOf(", ")") { "${it.key} to ${int(it.value)}" }
+            @Suppress("UNCHECKED_CAST")
+            val read = (v.getValue("read") as List<List<Any?>>).joinToString(", ", "listOf(", ")") { r -> "${int(r[0])} to ${entries(r[1])}" }
+            @Suppress("UNCHECKED_CAST")
+            val order = (v.getValue("read_order") as List<Any?>).joinToString(", ", "listOf(", ")") { int(it).toString() }
+            val unmatched = (v["unmatched"] as Number?)?.toInt() ?: 0
+            out.appendLine("    ${str(variant)} to AirohaGestureVariant(${int(v["key_id"])}, ${v["key_id_from_read"]}, ${v["fills_unmatched"]}, $keyTypes,")
+            out.appendLine("        $write,")
+            out.appendLine("        $overrides,")
+            out.appendLine("        $order, $read, unmatched = $unmatched, emptyZeros = ${variant in emptyZeros}),")
+        }
+        out.appendLine(")")
+        out.appendLine()
+    }
+}
+
 /** Writes the Skullcandy product table from data/skullcandy/devices.json (the app's manifest joined to its chip table). */
 abstract class GenerateSkullcandyProducts : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val buttonsJson: RegularFileProperty
+
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     abstract val devicesJson: RegularFileProperty
@@ -2647,6 +2688,8 @@ abstract class GenerateSkullcandyProducts : DefaultTask() {
         val out = StringBuilder("// Generated from data/skullcandy/devices.json by the generateSkullcandyModels task. Do not edit.\n")
         out.appendLine("package io.github.omegadestroyer.pairfree.protocol.skullcandy")
         out.appendLine()
+        out.appendLine("import io.github.omegadestroyer.pairfree.protocol.jbl.AirohaGestureVariant")
+        out.appendLine()
         out.appendLine("/** One product of Skullcandy's app (5.0.6), by its product id, with the chip family the app puts it on and the features its firmware lists. */")
         out.appendLine("public class SkullcandyProduct(")
         out.appendLine("    public val id: Int,")
@@ -2659,14 +2702,26 @@ abstract class GenerateSkullcandyProducts : DefaultTask() {
         out.appendLine("    public val chip: String,")
         out.appendLine("    public val sdk: String?,")
         out.appendLine("    public val features: Set<String>,")
+        out.appendLine("    /** The actions the app lets each button take (the manifest's mappable_buttons). */")
+        out.appendLine("    public val mappableButtons: List<String> = emptyList(),")
+        out.appendLine("    /** The firmware's button settings out of the box, by press (the manifest's default_buttons). */")
+        out.appendLine("    public val defaultButtons: Map<String, List<SkullcandyDefaultButton>> = emptyMap(),")
         out.appendLine(")")
+        out.appendLine()
+        out.appendLine("/** One press's default action on one button: the side (left, right) or none on headphones, and the button's key id where the manifest gives one (hex). */")
+        out.appendLine("public class SkullcandyDefaultButton(public val side: String?, public val keyId: String?, public val action: String)")
         out.appendLine()
         out.appendLine("public object SkullcandyProducts {")
         out.appendLine("    public val ALL: List<SkullcandyProduct> = listOf(")
         for (p in products) {
             val id = Integer.decode(p["id"] as String)
             val sdk = (p["sdk"] as String?)?.let { str(it) } ?: "null"
-            out.appendLine("        SkullcandyProduct($id, ${str(p["name"])}, ${str(p["enum"])}, ${strings(p["models"])}, ${strings(p["alternate_names"])}, ${strings(p["sdk_names"])}, ${strings(p["android"])}, ${str(p["chip"])}, $sdk, ${strings(p["features"])}.toSet()),")
+            fun opt(v: Any?) = (v as String?)?.let { str(it) } ?: "null"
+            @Suppress("UNCHECKED_CAST")
+            val defaults = (p["default_buttons"] as Map<String, List<Map<String, Any?>>>?).orEmpty().entries.joinToString(", ", "mapOf(", ")") { (press, list) ->
+                "${str(press)} to listOf(" + list.joinToString(", ") { b -> "SkullcandyDefaultButton(${opt(b["side"])}, ${opt(b["keyId"])}, ${str(b["action"])})" } + ")"
+            }
+            out.appendLine("        SkullcandyProduct($id, ${str(p["name"])}, ${str(p["enum"])}, ${strings(p["models"])}, ${strings(p["alternate_names"])}, ${strings(p["sdk_names"])}, ${strings(p["android"])}, ${str(p["chip"])}, $sdk, ${strings(p["features"])}.toSet(), ${strings(p["mappable_buttons"])}, $defaults),")
         }
         out.appendLine("    )")
         out.appendLine("}")
@@ -2681,6 +2736,39 @@ abstract class GenerateSkullcandyProducts : DefaultTask() {
         }
         out.appendLine("    )")
         out.appendLine("}")
+        // The buttons of the Airoha models without an SDK configuration (data/skullcandy/buttons.json).
+        @Suppress("UNCHECKED_CAST")
+        val buttons = JsonSlurper().parse(buttonsJson.get().asFile) as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        AirohaGestureCode.write("SKULLCANDY_AIROHA_GESTURE_VARIANTS", "data/skullcandy/buttons.json, variants", buttons.getValue("variants") as Map<String, Map<String, Any?>>, emptySet(), out)
+        @Suppress("UNCHECKED_CAST")
+        val generic = buttons.getValue("generic") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val vendor = buttons.getValue("vendor") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        fun pairs(v: Any?) = (v as Map<String, List<Number>>).entries.joinToString(", ", "mapOf(", ")") { "${str(it.key)} to (${it.value[0].toInt()} to ${it.value[1].toInt()})" }
+        @Suppress("UNCHECKED_CAST")
+        fun ints(v: Any?) = (v as Map<String, Number>).entries.joinToString(", ", "mapOf(", ")") { "${str(it.key)} to ${it.value.toInt()}" }
+        @Suppress("UNCHECKED_CAST")
+        fun lists(v: Any?) = (v as Map<String, List<Number>>).entries.joinToString(", ", "mapOf(", ")") { "${str(it.key)} to listOf(${it.value.joinToString(", ") { n -> n.toInt().toString() }})" }
+        fun num(v: Any?) = (v as Number).toInt()
+        out.appendLine("/** The button tables of the Airoha models without an SDK configuration (data/skullcandy/buttons.json). */")
+        out.appendLine("internal object SkullcandyButtonTables {")
+        out.appendLine("    /** Each press's Airoha gesture ids, left then right. */")
+        out.appendLine("    val GESTURES: Map<String, Pair<Int, Int>> = ${pairs(generic["gestures"])}")
+        out.appendLine("    /** The Mod's own. */")
+        out.appendLine("    val GESTURES_MOD: Map<String, Pair<Int, Int>> = ${pairs(generic["gestures_mod"])}")
+        out.appendLine("    /** Each action's Airoha action id. */")
+        out.appendLine("    val ACTIONS: Map<String, Int> = ${ints(generic["actions"])}")
+        out.appendLine("    val STAY_AWARE_SWITCH_MODELS: Set<String> = ${strings(generic["stay_aware_switch_models"])}.toSet()")
+        out.appendLine("    const val STAY_AWARE_SWITCH: Int = ${num(generic["stay_aware_switch"])}")
+        out.appendLine("    const val DEFAULT: Int = ${num(generic["default"])}")
+        out.appendLine("    /** The products whose key map the app reads and writes itself, by a vendor key id. */")
+        out.appendLine("    val VENDOR_MODELS: Set<String> = ${strings(vendor["models"])}.toSet()")
+        out.appendLine("    const val VENDOR_NV_KEY: Int = 0x${vendor["nv_key"]}")
+        out.appendLine("    val VENDOR_KEY_TYPES: Map<String, Int> = ${ints(vendor["key_types"])}")
+        out.appendLine("    val VENDOR_EVENTS: Map<String, List<Int>> = ${lists(vendor["events"])}")
+        out.appendLine("}")
         val target = outputDir.get().asFile.resolve("io/github/omegadestroyer/pairfree/protocol/skullcandy/SkullcandyProducts.kt")
         target.parentFile.mkdirs()
         target.writeText(out.toString())
@@ -2690,5 +2778,201 @@ abstract class GenerateSkullcandyProducts : DefaultTask() {
 val generateSkullcandyModels = tasks.register<GenerateSkullcandyProducts>("generateSkullcandyModels") {
     devicesJson = rootProject.layout.projectDirectory.file("../data/skullcandy/devices.json")
     modesJson = rootProject.layout.projectDirectory.file("../data/skullcandy/eq_modes.json")
+    buttonsJson = rootProject.layout.projectDirectory.file("../data/skullcandy/buttons.json")
     outputDir = layout.buildDirectory.dir("generated/skullcandyProducts")
+}
+
+abstract class GenerateHuaweiTables : DefaultTask() {
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
+    abstract val sourceJson: RegularFileProperty
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
+    abstract val devicesJson: RegularFileProperty
+    @get:OutputDirectory abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        @Suppress("UNCHECKED_CAST")
+        val sections = JsonSlurper().parse(sourceJson.get().asFile) as Map<String, Any?>
+        val text = StringBuilder("// Generated from data/huawei/commands.json; do not edit.\npackage io.github.omegadestroyer.pairfree.protocol.huawei\n\n")
+        for ((section, raw) in sections.filterKeys { !it.startsWith("_") }) {
+            check(section.matches(Regex("[a-z]+")))
+            text.appendLine("public object Huawei${section.replaceFirstChar { it.uppercase() }} {")
+            @Suppress("UNCHECKED_CAST")
+            for ((key, value) in raw as Map<String, Any>) {
+                check(key.matches(Regex("[A-Z_0-9]+")) && (value is String || value is Number))
+                text.appendLine("    public const val $key: ${if (value is String) "String" else "Int"} = ${groovy.json.JsonOutput.toJson(value)}")
+            }
+            // What is never sent, as a set the session checks before anything else.
+            if (section.startsWith("never")) text.appendLine("    public val ALL: Set<Int> = setOf(${(raw as Map<String, Any>).values.joinToString(", ")})")
+            text.appendLine("}")
+        }
+        val products = (JsonSlurper().parse(devicesJson.get().asFile) as Map<*, *>)["products"] as List<*>
+        fun quote(value: Any?): String = groovy.json.JsonOutput.toJson(value)
+        fun strings(value: Any?): String = (value as? List<*>).orEmpty().joinToString(", ", transform = ::quote)
+        text.appendLine("internal val HUAWEI_PRODUCTS: List<HuaweiProduct> = listOf(")
+        for (raw in products) {
+            val product = raw as Map<*, *>
+            val presets = (product["presets"] as? Map<*, *>).orEmpty().entries.joinToString(", ") { (id, name) ->
+                "${id.toString().toInt()} to ${quote(name)}"
+            }
+            text.appendLine("    HuaweiProduct(${quote(product["id"])}, ${quote(product["name"])}, " +
+                "listOf(${strings(product["aliases"])}), io.github.omegadestroyer.pairfree.protocol.Form.${product["form"]}, " +
+                "setOf(${strings(product["features"])}), linkedMapOf($presets)" +
+                (product["curves"] as? Map<*, *>)?.entries?.joinToString(", ", ", linkedMapOf(", ")") { (name, gains) ->
+                    "${quote(name)} to listOf(${(gains as List<*>).joinToString(", ")})"
+                }.orEmpty() +
+                (product["curve_ids"] as? Map<*, *>)?.entries?.joinToString(", ", ", curveIds = mapOf(", ")") { (name, id) ->
+                    "${quote(name)} to $id"
+                }.orEmpty() +
+                (product["gestures"] as? Map<*, *>)?.entries?.joinToString(", ", ", gestures = mapOf(", ")") { (name, values) ->
+                    "${quote(name)} to listOf(${(values as List<*>).joinToString(", ")})"
+                }.orEmpty() + "),")
+        }
+        text.appendLine(")")
+        val target = outputDir.get().asFile.resolve("io/github/omegadestroyer/pairfree/protocol/huawei/HuaweiTables.kt")
+        target.parentFile.mkdirs()
+        target.writeText(text.toString())
+    }
+}
+val generateHuaweiTables = tasks.register<GenerateHuaweiTables>("generateHuaweiTables") {
+    sourceJson = rootProject.layout.projectDirectory.file("../data/huawei/commands.json")
+    devicesJson = rootProject.layout.projectDirectory.file("../data/huawei/devices.json")
+    outputDir = layout.buildDirectory.dir("generated/huawei")
+}
+
+/** Baseus model routes, settings and filters from the APK catalogue and public preset data. */
+abstract class GenerateBaseusTables : DefaultTask() {
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
+    abstract val catalogue: RegularFileProperty
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
+    abstract val presets: RegularFileProperty
+    @get:OutputDirectory abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        val source = JsonSlurper().parse(catalogue.get().asFile) as Map<*, *>
+        val eq = JsonSlurper().parse(presets.get().asFile) as Map<*, *>
+        val presetProfiles = eq["profiles"] as List<*>
+        val modelProfiles = eq["models"] as Map<*, *>
+        fun q(value: Any?): String = groovy.json.JsonOutput.toJson(value).replace("$", "\\$")
+        val out = StringBuilder("// Generated from data/baseus.\npackage io.github.omegadestroyer.pairfree.protocol.baseus\n\n")
+
+        // One function per row keeps the initialiser small enough for the JVM.
+        val models = (source["models"] as List<*>).map { it as Map<*, *> }.filter { it["passes_audio_gate"] == true }
+        for ((index, row) in models.withIndex()) {
+            val name = row["model"]
+            val aliases = (row["bluetooth_aliases"] as List<*>).joinToString(", ", transform = ::q)
+            val groups = (row["static_controls"] as List<*>).joinToString(", ", transform = ::q)
+            val protocol = row["protocol"] as? Map<*, *>
+            val eqMode = protocol?.get("eq_editor_preset_write")?.toString()?.uppercase() ?: "NONE"
+            val gatt = (row["gatt"] as? Map<*, *>)?.let {
+                "BaseusGatt(${q(it["service"])}, ${q(it["notify"])}, ${q(it["write"])}, ${it["use_discovered_uuids"] == true})"
+            } ?: "null"
+            val listings = row["public_listings"] as Map<*, *>
+            val category = (listings.values.firstOrNull() as? Map<*, *>)?.get("category")?.toString()
+            val form = when {
+                category == "Speaker series" || name.toString().startsWith("AeQur ") && name in setOf("AeQur DS10", "AeQur N10", "AeQur VO20") -> "SPEAKER"
+                category == "Headwear series" || name.toString().contains(Regex("(Bowie (H[12]|D05|35 Max|30 Max)|(?:BH|EH)[0-9]|Inspire XH1|AeQur GH)")) -> "HEADPHONES"
+                else -> "EARBUDS"
+            }
+            val gesture = row["gesture"] as Map<*, *>
+            val v1 = gesture["v1"] as? Map<*, *>
+            val v2 = gesture["v2"] as? Map<*, *>
+            val layouts = v1?.get("layouts") as? List<*>
+            val layout = layouts?.singleOrNull() as? Map<*, *>
+            val defaults = layout?.get("defaults") as? Map<*, *>
+            val slots = listOf(3 to "singleClick", 0 to "doubleClick", 1 to "tripleClick", 2 to "longPress")
+            val v1Buttons = if (defaults == null) emptyList() else slots.mapNotNull { (slot, press) ->
+                val actions = ((v1?.get(press) as? List<*>)?.singleOrNull() as? Map<*, *>)?.get("actions") as? List<*> ?: return@mapNotNull null
+                val title = press.replaceFirstChar(Char::uppercase)
+                val shared = defaults.containsKey("dual$title") ||
+                    slot == 1 && row["panel"] == "EarPhoneActivity" && protocol?.get("legacy_v1_split_triple_press") != true
+                if (!shared && !defaults.containsKey("${press}Left") && !defaults.containsKey("${press}Right")) return@mapNotNull null
+                "BaseusGesture($slot, $shared, setOf(${actions.joinToString(", ")}))"
+            }
+            val v2Buttons = ((v2?.get("layouts") as? List<*>)?.singleOrNull() as? List<*>).orEmpty()
+                .flatMap { it as Map<*, *>
+                    val button = it["button_id"] as Number
+                    (it["layout_types"] as List<*>).mapNotNull { slot ->
+                        val press = slots.firstOrNull { (id, _) -> id == slot }?.second ?: return@mapNotNull null
+                        val cfg = ((v2?.get("$button/$press") as? List<*>)?.singleOrNull() as? Map<*, *>)
+                            ?: return@mapNotNull null
+                        val subchoices = (cfg["subchoices"] as? Map<*, *>).orEmpty()
+                        val actions = cfg["actions"] as List<*>
+                        if (actions.isEmpty()) return@mapNotNull null
+                        val children = subchoices.entries.joinToString(", ") { (action, values) ->
+                            "$action to listOf(${(values as List<*>).joinToString(", ")})"
+                        }
+                        "BaseusGesture($slot, true, setOf(${actions.joinToString(", ")}), $button, mapOf($children))"
+                    }
+                }
+            val buttons = v1Buttons + v2Buttons
+            val ref = (modelProfiles[name] as? Number)?.toInt()?.let { "presets$it()" } ?: "emptyList()"
+            out.appendLine("private fun model$index() = BaseusProduct(${q(name)}, listOf($aliases), BaseusTransport.${row["transport"].toString().uppercase()}, $gatt, io.github.omegadestroyer.pairfree.protocol.Form.$form, setOf($groups), BaseusEqMode.$eqMode, ${protocol?.get("eq_alternate_grid") == true}, $ref, listOf(${buttons.joinToString(", ")}), ${row["panel"] == "EarPodNewActivity"})")
+        }
+        for ((index, row) in presetProfiles.withIndex()) {
+            val entries = (row as List<*>).joinToString(", ") { entry ->
+                val preset = entry as Map<*, *>
+                val banks = (preset["banks"] as List<*>).joinToString(", ") { bank ->
+                    q((bank as? List<*>)?.joinToString(""))
+                }
+                "BaseusPreset(${preset["id"]}, ${q(preset["name"])}, listOf($banks))"
+            }
+            out.appendLine("private fun presets$index(): List<BaseusPreset> = listOf($entries)")
+        }
+        out.appendLine("internal val BASEUS_PRODUCTS: List<BaseusProduct> = listOf(${models.indices.joinToString(", ") { "model$it()" }})")
+        val target = outputDir.get().asFile.resolve("io/github/omegadestroyer/pairfree/protocol/baseus/BaseusTables.kt")
+        target.parentFile.mkdirs()
+        target.writeText(out.toString())
+    }
+}
+
+val generateBaseusTables = tasks.register<GenerateBaseusTables>("generateBaseusTables") {
+    catalogue = rootProject.layout.projectDirectory.file("../data/baseus/catalogue.json")
+    presets = rootProject.layout.projectDirectory.file("../data/baseus/eq-presets.json")
+    outputDir = layout.buildDirectory.dir("generated/baseus")
+}
+
+/** Writes the Dell Audio SKU catalogue from the same data that drives the device page. */
+abstract class GenerateDellModels : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val productsJson: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        val data = JsonSlurper().parse(productsJson.get().asFile) as Map<*, *>
+        val products = data["products"] as List<*>
+        val dir = outputDir.get().asFile
+        dir.mkdirs()
+        dir.resolve("DellCatalog.kt").writeText(buildString {
+            appendLine("// Generated from data/dell/devices.json. Do not edit.")
+            appendLine("package io.github.omegadestroyer.pairfree.protocol.dell")
+            appendLine()
+            appendLine("import io.github.omegadestroyer.pairfree.protocol.Form")
+            appendLine()
+            appendLine("internal data class DellEntry(val id: String, val form: Form, val noise: Boolean)")
+            appendLine("internal val DELL_CATALOG: Map<String, DellEntry> = mapOf(")
+            for (product in products) {
+                val row = product as Map<*, *>
+                val model = row["model"] as String
+                val id = row["product_id"] as String
+                val form = row["type"] as String
+                val noise = row["noise_control"] as Boolean
+                require(model.matches(Regex("[A-Z]{2}[0-9]{3,4}")))
+                require(id.matches(Regex("[0-9A-F]{4}")))
+                require(form in setOf("HEADPHONES", "EARBUDS", "SPEAKER"))
+                appendLine("    \"$model\" to DellEntry(\"$id\", Form.$form, $noise),")
+            }
+            appendLine(")")
+        })
+    }
+}
+
+tasks.register<GenerateDellModels>("generateDellModels") {
+    productsJson = rootProject.layout.projectDirectory.file("../data/dell/devices.json")
+    outputDir = layout.buildDirectory.dir("generated/dell")
 }

@@ -1,6 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol.bose
 
 import io.github.omegadestroyer.pairfree.protocol.sortedValues
+import io.github.omegadestroyer.pairfree.protocol.toHex2
 
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
@@ -75,6 +76,11 @@ public class BoseSession : FitTest {
     private var modesPersist: Boolean? = null    // whether the headphones keep the mode they were in
     private var latency: Triple<Int, Int, Int>? = null   // the audio delay in ms: current, lowest, highest
     private var chirping: Boolean? = null         // the find chirp, null while the headphones have not answered
+    private val peers = linkedMapOf<String, Peer>()   // the devices the headphones have paired (DeviceManagement), by address as hex
+    private var pairingMode: Boolean? = null
+
+    /** One device the headphones have paired: Bose's PairedDevice. The names and the phone's own entry come from the Info reply. */
+    public class Peer(public val mac: ByteArray, public val name: String?, public val connected: Boolean, public val local: Boolean)
 
     /** One EQ band as the device reports it: its id, range and value (Bose's RangeControl). */
     public data class EqBand(val id: Int, val min: Int, val max: Int, val value: Int)
@@ -110,6 +116,9 @@ public class BoseSession : FitTest {
         add(BosePacket.get(BoseFunction.AUDIO_MANAGEMENT_SPATIAL_AUDIO_MODE))
         add(BosePacket.get(BoseFunction.AUDIO_MODES_CURRENT_MODE))
         add(BosePacket.get(BoseFunction.AUDIO_MODES_SETTINGS_CONFIG))
+        // The paired devices (multipoint, issue #71): the list, then each one's name as the list's answer asks.
+        add(BosePacket.get(BoseFunction.DEVICE_MANAGEMENT_LIST_DEVICES))
+        add(BosePacket.get(BoseFunction.DEVICE_MANAGEMENT_PAIRING_MODE))
         // Every mode's configuration, as STATUS messages (bosectl's mode list).
         add(BosePacket.start(BoseFunction.AUDIO_MODES_GET_ALL))
     }
@@ -176,6 +185,78 @@ public class BoseSession : FitTest {
             BoseFunction.AUDIO_MODES_CURRENT_MODE -> if (p.isNotEmpty()) currentMode = p.u8(0)
             BoseFunction.AUDIO_MODES_SETTINGS_CONFIG -> if (p.size >= SETTINGS_CONFIG_SIZE) settingsConfig = p.copyOf(SETTINGS_CONFIG_SIZE)
             BoseFunction.AUDIO_MODES_MODE_CONFIG -> mode(p)?.let { modes[it.index] = it }
+            BoseFunction.DEVICE_MANAGEMENT_LIST_DEVICES -> peerList(p)
+            BoseFunction.DEVICE_MANAGEMENT_INFO -> peerInfo(p)
+            BoseFunction.DEVICE_MANAGEMENT_PAIRING_MODE -> if (p.isNotEmpty()) pairingMode = p.u8(0) and 1 == 1
+            // A connection, disconnection or removal finished: the list as it is now, and the name of any device new to it.
+            BoseFunction.DEVICE_MANAGEMENT_CONNECT, BoseFunction.DEVICE_MANAGEMENT_DISCONNECT, BoseFunction.DEVICE_MANAGEMENT_REMOVE_DEVICE ->
+                outbox += BosePacket.get(BoseFunction.DEVICE_MANAGEMENT_LIST_DEVICES)
+        }
+    }
+
+    /**
+     * The list of paired devices (Bose's DeviceManagementListDevicesResponse): a byte with a bit for each entry that is connected, then each device's address, six bytes.
+     * A list of one byte is empty. A device whose name is not known is asked for with the Info read.
+     */
+    private fun peerList(p: ByteArray) {
+        val next = linkedMapOf<String, Peer>()
+        if (p.size > 1) {
+            val mask = p.u8(0)
+            for (i in 0 until (p.size - 1) / MAC) {
+                val mac = p.copyOfRange(1 + i * MAC, 1 + (i + 1) * MAC)
+                val key = mac.joinToString("") { it.toHex2() }
+                val known = peers[key]
+                next[key] = Peer(mac, known?.name, mask and (1 shl i) != 0, known?.local ?: false)
+                if (known?.name == null) outbox += BosePacket(BoseFunction.DEVICE_MANAGEMENT_INFO, BoseOperator.GET, mac)
+            }
+        }
+        peers.clear()
+        peers.putAll(next)
+    }
+
+    /**
+     * One device's information (Bose's DeviceManagementInfoProcessingStatusResultResponse): its address, a flags byte (bit 0 connected, bit 1 this phone, bit 2 a Bose product, bit 3 a component),
+     * two bytes, and the name as text: after one more byte for a Bose product, else right after them.
+     */
+    private fun peerInfo(p: ByteArray) {
+        if (p.size < 9) return
+        val mac = p.copyOf(MAC)
+        val key = mac.joinToString("") { it.toHex2() }
+        val flags = p.u8(MAC)
+        val start = if (flags and 4 != 0) 10 else 9
+        val name = if (p.size > start) p.copyOfRange(start, p.size).decodeToString().trim { it <= ' ' || it == '\u0000' }.ifEmpty { null } else null
+        peers[key] = Peer(mac, name, flags and 1 != 0, flags and 2 != 0)
+    }
+
+    /** What the screens name a device: its name, or its address's last two bytes when it has none or another carries the same name. */
+    private fun peerLabel(p: Peer, all: Collection<Peer>): String {
+        val tail = p.mac.takeLast(2).joinToString("") { it.toHex2().uppercase() }
+        val name = p.name ?: return "?? $tail"
+        return if (all.count { it.name == name } > 1) "$name ($tail)" else name
+    }
+
+    private fun peerRows(): List<Setting> {
+        // This phone's own entry is left out of every action: cutting it would cut PairFree's channel.
+        val others = peers.values.filter { !it.local }
+        if (others.isEmpty()) return emptyList()
+        val off = others.filter { !it.connected }.map { peerLabel(it, others) }
+        val on = others.filter { it.connected }.map { peerLabel(it, others) }
+        return buildList {
+            if (off.isNotEmpty()) add(Setting.Choice(KEY_PEER_CONNECT, null, off))
+            if (on.isNotEmpty()) add(Setting.Choice(KEY_PEER_DISCONNECT, null, on))
+            add(Setting.Choice(KEY_PEER_DELETE, null, others.map { peerLabel(it, others) }))
+        }
+    }
+
+    /** The packet that connects, disconnects or forgets the device [label] names (the screens confirm forgetting first), as Bose's app writes each. */
+    private fun peerChange(key: String, label: String): BosePacket? {
+        val others = peers.values.filter { !it.local }
+        val target = others.firstOrNull { peerLabel(it, others) == label } ?: return null
+        return when (key) {
+            // Connect takes a zero byte before the address (DeviceManagementConnectStartPacket), disconnect and remove the address alone.
+            KEY_PEER_CONNECT -> BosePacket(BoseFunction.DEVICE_MANAGEMENT_CONNECT, BoseOperator.START, byteArrayOf(0) + target.mac)
+            KEY_PEER_DISCONNECT -> BosePacket(BoseFunction.DEVICE_MANAGEMENT_DISCONNECT, BoseOperator.START, target.mac)
+            else -> BosePacket(BoseFunction.DEVICE_MANAGEMENT_REMOVE_DEVICE, BoseOperator.START, target.mac).also { peers.remove(target.mac.joinToString("") { it.toHex2() }) }
         }
     }
 
@@ -258,6 +339,7 @@ public class BoseSession : FitTest {
     }
 
     private val hasFitTest: Boolean get() = model?.name in FIT_MODELS
+    private val isUltra2Headphones: Boolean get() = productId == 0x4082
 
     override fun startFitTest(): List<ByteArray>? {
         if (!hasFitTest) return null
@@ -283,11 +365,19 @@ public class BoseSession : FitTest {
                     listOfNotNull(
                         volume?.let { (max, now) -> Setting.Level("bose_volume", now, 0, max) },
                         latency?.takeIf { it.third > it.second }?.let { (now, low, high) -> Setting.Level("bose_latency", now.coerceIn(low, high), low, high) },
-                        spatial?.let { v -> SPATIAL.firstOrNull { it.first == v }?.let { Setting.Choice(SPATIAL_KEY, it.second, SPATIAL.map { s -> s.second }) } },
+                        (ultra2Config()?.u8(2) ?: spatial)?.let { v ->
+                            SPATIAL.firstOrNull { it.first == v }?.let { Setting.Choice(SPATIAL_KEY, it.second, SPATIAL.map { s -> s.second }) }
+                        },
                     ),
             ),
             group("find", SettingTab.DEVICE, listOfNotNull(chirping?.let { Setting.Action("find", it) })),
-            group("touch", SettingTab.CONTROLS, listOfNotNull(button?.let(::buttonRow))),
+            group(
+                "touch", SettingTab.CONTROLS,
+                listOfNotNull(
+                    flags[DISABLE_TOUCH_KEY]?.takeIf { isUltra2Headphones }?.let { Setting.Toggle(TOUCH_CONTROLS_KEY, it) },
+                    button?.let(::buttonRow),
+                ),
+            ),
             group(
                 "connection", SettingTab.DEVICE,
                 listOfNotNull(
@@ -302,7 +392,8 @@ public class BoseSession : FitTest {
                     },
                     autoPlayPause?.let { Setting.Toggle("pause_taken_off", it) },
                     autoAnswer?.let { Setting.Toggle("auto_answer", it) },
-                ) + FLAGS.keys.mapNotNull { key -> flags[key]?.let { Setting.Toggle(key, it) } } + onHeadRows() + listOfNotNull(
+                ) + FLAGS.keys.filterNot { it == DISABLE_TOUCH_KEY && isUltra2Headphones }
+                    .mapNotNull { key -> flags[key]?.let { Setting.Toggle(key, it) } } + onHeadRows() + listOfNotNull(
                     leAudio?.let { Setting.Toggle("bose_le_audio", it) },
                     modesPersist?.let { Setting.Toggle("bose_modes_persist", it) },
                     volumeControl?.takeIf { it.second != 0 }?.let { (value, bits) ->
@@ -313,7 +404,7 @@ public class BoseSession : FitTest {
                     alerts?.let { Setting.Toggle(ALERT_HAPTICS, it and 2 != 0) },
                 ) + listOfNotNull(
                     voicePrompts?.takeIf { it and PROMPTS_TOGGLABLE != 0 }?.let { Setting.Toggle("voice_prompts", it and PROMPTS_ENABLED != 0) },
-                ),
+                ) + peerRows() + listOfNotNull(pairingMode?.let { Setting.Action(KEY_PAIRING_MODE, it) }),
             ),
             group(
                 "calls", SettingTab.DEVICE,
@@ -337,9 +428,17 @@ public class BoseSession : FitTest {
             defaultMode?.let { d -> add(Setting.Choice("bose_default_mode", listed.firstOrNull { it.index == d }?.let(::optionOf), listed.map(::optionOf))) }
         }
         anr?.let { v -> add(Setting.Choice("anr", ANR.firstOrNull { it.first == v }?.second, ANR.map { it.second })) }
+        ultra2Config()?.let { config ->
+            if (config.u8(4) in 0..1) add(Setting.Toggle(ANC_KEY, config.u8(4) == 1))
+            if (config.u8(3) in 0..1) add(Setting.Toggle(WIND_BLOCK_KEY, config.u8(3) == 1))
+        }
         cnc?.let { c ->
             val max = c.u8(0) - 1
-            if (max > 0) add(Setting.Level("noise_level", c.u8(1).coerceIn(0, max), 0, max))
+            val step = ultra2Config()?.u8(0) ?: c.u8(1)
+            if (max > 0) {
+                val key = if (productId == QC_ULTRA_2_HEADPHONES) ANC_LEVEL_KEY else "noise_level"
+                add(Setting.Level(key, convertNoiseLevel(step.coerceIn(0, max), max), 0, max))
+            }
         }
     }
 
@@ -386,6 +485,8 @@ public class BoseSession : FitTest {
                     }
                     "pause_taken_off" -> BosePacket.setGet(BoseFunction.SETTINGS_AUTO_PLAY_PAUSE, b).also { autoPlayPause = on }
                     "auto_answer" -> BosePacket.setGet(BoseFunction.SETTINGS_AUTO_ANSWER, b).also { autoAnswer = on }
+                    ANC_KEY -> changeAudioConfig(4, b) ?: return null
+                    WIND_BLOCK_KEY -> changeAudioConfig(3, b) ?: return null
                     ALERT_RINGTONE, ALERT_HAPTICS -> {
                         // Bose's SettingsAlertsSetGetPacket: bit 0 the ringtone, bit 1 the haptics, in one byte.
                         val held = alerts ?: return null
@@ -394,7 +495,10 @@ public class BoseSession : FitTest {
                         alerts = next
                         BosePacket.setGet(BoseFunction.SETTINGS_ALERTS, next and 3)
                     }
-                    in FLAGS.keys -> BosePacket.setGet(FLAGS.getValue(change.key), b).also { flags[change.key] = on }
+                    in FLAGS.keys, TOUCH_CONTROLS_KEY -> {
+                        val flagKey = if (change.key == TOUCH_CONTROLS_KEY) DISABLE_TOUCH_KEY else change.key
+                        BosePacket.setGet(FLAGS.getValue(flagKey), b).also { flags[flagKey] = on }
+                    }
                     "bose_le_audio" -> BosePacket.setGet(BoseFunction.SETTINGS_LE_AUDIO_CONTROL, b).also { leAudio = on }
                     "bose_modes_persist" -> BosePacket.setGet(BoseFunction.AUDIO_MODES_PERSISTENCE, b).also { modesPersist = on }
                     ON_HEAD_KEY, ON_HEAD_PLAY_KEY, ON_HEAD_ANSWER_KEY, ON_HEAD_TRANSPARENCY_KEY -> {
@@ -423,7 +527,7 @@ public class BoseSession : FitTest {
                 if (setting !is Setting.Level) return null
                 val v = change.value.coerceIn(setting.min, setting.max)
                 when (change.key) {
-                    "noise_level" -> noiseLevel(v) ?: return null
+                    "noise_level", ANC_LEVEL_KEY -> noiseLevel(convertNoiseLevel(v, setting.max)) ?: return null
                     "bose_latency" -> {
                         latency = latency?.copy(first = v) ?: return null
                         BosePacket.setGet(BoseFunction.AUDIO_MANAGEMENT_LATENCY, v shr 8, v and 0xFF)
@@ -477,9 +581,10 @@ public class BoseSession : FitTest {
                     }
                     SPATIAL_KEY -> {
                         val v = SPATIAL.firstOrNull { it.second == change.option }?.first ?: return null
-                        spatial = v
-                        BosePacket.setGet(BoseFunction.AUDIO_MANAGEMENT_SPATIAL_AUDIO_MODE, v)
+                        if (ultra2Config() != null) changeAudioConfig(2, v) ?: return null
+                        else BosePacket.setGet(BoseFunction.AUDIO_MANAGEMENT_SPATIAL_AUDIO_MODE, v).also { spatial = v }
                     }
+                    KEY_PEER_CONNECT, KEY_PEER_DISCONNECT, KEY_PEER_DELETE -> peerChange(change.key, change.option) ?: return null
                     "sidetone_level" -> {
                         val s = sidetone ?: return null
                         val v = SIDETONE.firstOrNull { it.second == change.option }?.first ?: return null
@@ -505,6 +610,12 @@ public class BoseSession : FitTest {
                     chirping = !on
                     BosePacket.start(BoseFunction.CONTROL_CHIRP, if (on) 0 else 1)
                 }
+                // Pairing mode, so another device can pair: on (1) or off (0), as Bose's DeviceManagementPairingModeStartPacket.
+                KEY_PAIRING_MODE -> {
+                    val on = pairingMode ?: return null
+                    pairingMode = !on
+                    BosePacket.start(BoseFunction.DEVICE_MANAGEMENT_PAIRING_MODE, if (on) 0 else 1)
+                }
                 else -> return null
             }
         }
@@ -519,12 +630,21 @@ public class BoseSession : FitTest {
     private fun noiseLevel(v: Int): BosePacket? {
         val c = cnc ?: return null
         cnc = c.copyOf().also { it[1] = v.toByte() }
-        val config = settingsConfig
-        if (config != null) {
-            settingsConfig = config.copyOf().also { it[0] = v.toByte() }
-            return BosePacket(BoseFunction.AUDIO_MODES_SETTINGS_CONFIG, BoseOperator.SETGET, settingsConfig!!.copyOf())
-        }
-        return BosePacket.setGet(BoseFunction.SETTINGS_CNC, v, c.u8(2) and CNC_ENABLED)
+        return changeAudioConfig(0, v) ?: BosePacket.setGet(BoseFunction.SETTINGS_CNC, v, c.u8(2) and CNC_ENABLED)
+    }
+
+    private fun ultra2Config(): ByteArray? = settingsConfig.takeIf { productId == QC_ULTRA_2_HEADPHONES }
+
+    /** Convert between the QC Ultra 2's ambient step and the displayed cancellation strength. */
+    private fun convertNoiseLevel(level: Int, max: Int): Int =
+        if (productId == QC_ULTRA_2_HEADPHONES) max - level else level
+
+    /** Change one field of the five-byte live configuration while preserving the others. */
+    private fun changeAudioConfig(offset: Int, value: Int): BosePacket? {
+        val next = settingsConfig?.copyOf() ?: return null
+        next[offset] = value.toByte()
+        settingsConfig = next
+        return BosePacket(BoseFunction.AUDIO_MODES_SETTINGS_CONFIG, BoseOperator.SETGET, next.copyOf())
     }
 
     /** False for what PairFree never sends: firmware update, factory default, ship mode, reset, authentication. Power off passes: it comes only from an action the user confirms. */
@@ -552,9 +672,11 @@ public class BoseSession : FitTest {
         private val FLAGS = linkedMapOf(
             "bose_conversation_mode" to BoseFunction.SETTINGS_CONVERSATION_MODE, "bose_auto_aware" to BoseFunction.SETTINGS_AUTO_AWARE_MODE,
             "bose_head_gesture" to BoseFunction.SETTINGS_HEAD_GESTURE, "bose_flip_to_off" to BoseFunction.SETTINGS_FLIP_TO_OFF,
-            "bose_motion_auto_off" to BoseFunction.SETTINGS_MOTION_INACTIVITY_AUTO_OFF, "bose_disable_touch" to BoseFunction.SETTINGS_DISABLE_CAPTOUCH,
+            "bose_motion_auto_off" to BoseFunction.SETTINGS_MOTION_INACTIVITY_AUTO_OFF, DISABLE_TOUCH_KEY to BoseFunction.SETTINGS_DISABLE_CAPTOUCH,
             "bose_auto_volume" to BoseFunction.SETTINGS_AUTO_VOLUME_LEVEL, "bose_cnc_persistence" to BoseFunction.SETTINGS_CNC_PERSISTENCE,
         )
+        private const val DISABLE_TOUCH_KEY = "bose_disable_touch"
+        private const val TOUCH_CONTROLS_KEY = "bose_touch_controls"
         private const val ON_HEAD_KEY = "bose_on_head"
         private const val ON_HEAD_PLAY_KEY = "bose_on_head_play"
         private const val ON_HEAD_ANSWER_KEY = "bose_on_head_answer"
@@ -563,6 +685,11 @@ public class BoseSession : FitTest {
         private const val TEAMS_BUTTON_KEY = "bose_teams_button"
         private val VOLUME_CONTROL = linkedMapOf(0 to "bose_volume_off", 1 to "bose_volume_buttons", 2 to "bose_volume_touch", 3 to "bose_volume_motion")
         private val TEAMS_BUTTON = linkedMapOf(0 to "bose_teams_combination", 1 to "bose_teams_dedicated")
+        public const val KEY_PEER_CONNECT: String = "bose_peer_connect"
+        public const val KEY_PEER_DISCONNECT: String = "bose_peer_disconnect"
+        public const val KEY_PEER_DELETE: String = "bose_peer_delete"
+        public const val KEY_PAIRING_MODE: String = "bose_pairing_mode"
+        private const val MAC = 6
         private const val ALERT_RINGTONE = "bose_alert_ringtone"
         private const val ALERT_HAPTICS = "bose_alert_haptics"
 
@@ -594,6 +721,10 @@ public class BoseSession : FitTest {
         private const val MODE_NAME_START = 6
         private const val MODE_NAME_END = 38
         private const val SETTINGS_CONFIG_SIZE = 5
+        private const val QC_ULTRA_2_HEADPHONES = 0x4082
+        private const val ANC_KEY = "bose_anc"
+        private const val ANC_LEVEL_KEY = "bose_anc_level"
+        private const val WIND_BLOCK_KEY = "bose_wind_block"
 
         // Bose's SettingsMultipointResponse: bit 0 on, bit 1 supported, bit 2 can be turned off.
         private const val MULTIPOINT_ENABLED = 1

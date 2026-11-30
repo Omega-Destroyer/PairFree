@@ -43,6 +43,7 @@ public object SoundpeatsSettings {
             }
         }
         if (sound.isNotEmpty()) add(SettingGroup("sound_effects", SettingTab.SOUND, sound))
+        state.number(Command.PHONE_CODEC)?.let { add(CodecInUse.group(codecName(it))) }
         state.switch(Command.ANC_ENV_ADAPTIVE)?.let {
             add(SettingGroup("noise_adaptive", SettingTab.HOME, listOf(Setting.Toggle(key(Command.ANC_ENV_ADAPTIVE), it))))
         }
@@ -50,6 +51,13 @@ public object SoundpeatsSettings {
         if (device.isNotEmpty()) add(SettingGroup("other", SettingTab.DEVICE, device))
         // Every SOUNDPEATS model's table has the reboot (03 16); the screen asks the user to confirm first.
         if (state.firmware != null) add(SettingGroup(PowerActions.GROUP, SettingTab.DEVICE, listOf(Setting.Action(PowerActions.RESTART))))
+    }
+
+    /** The values SOUNDPEATS 2.5.3 has constants for are LDAC (4), Opus (9) and "other" (0); the rest of 0 to 9 it does not name. */
+    private fun codecName(value: Int): String = when (Command.PHONE_CODEC.labels[value]) {
+        "ldac" -> "LDAC"
+        "opus" -> "Opus"
+        else -> CodecInUse.OTHER
     }
 
     /** The command and value a change to one of [groups]' rows sends, or null when the change is not one of them. */

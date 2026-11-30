@@ -31,7 +31,7 @@ class NothingTable(unittest.TestCase):
     def test_summary(self):
         s = gen.summary()
         self.assertEqual(len(self.data["devices"]), s["models"])
-        self.assertEqual(["Nothing Ear"], s["tested"], "the Nothing Ear, from a user's device report (issue #41)")
+        self.assertEqual(["Nothing Ear", "Nothing Ear (open)"], s["tested"], "from users' device reports (issues #41 and #91)")
 
     def test_rows(self):
         b184 = self.row("B184")

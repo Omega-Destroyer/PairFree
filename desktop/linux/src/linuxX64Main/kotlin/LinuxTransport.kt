@@ -47,7 +47,9 @@ class LinuxTransport : Transport {
 
     override val hasLe: Boolean get() = true
 
-    override val mayScan: Boolean get() = true
+    // No LE advert scan yet: BlueZ discovery and the brands' adverts over it are not wired, so the brands that must
+    // find their earbuds by advert stop here instead of scanning for nothing.
+    override val mayScan: Boolean get() = false
 
     override val opensAppleChannel: Boolean get() = false
 
@@ -96,7 +98,7 @@ class LinuxTransport : Transport {
 
     override suspend fun findSennheiser(names: List<String>, address: String, log: (String) -> Unit): LeTarget? = null
 
-    override suspend fun findSkullcandy(names: List<String>, address: String, log: (String) -> Unit): LeTarget? = null
+    override suspend fun findNamedLe(names: List<String>, address: String, log: (String) -> Unit): LeTarget? = null
 
     companion object {
         /** What the connection and the reports say about this computer. */

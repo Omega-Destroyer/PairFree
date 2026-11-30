@@ -1,36 +1,20 @@
 package io.github.omegadestroyer.pairfree.protocol.dell
 
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblAirohaEq
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
 import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
+import kotlin.math.roundToInt
 
 /** Dell's acknowledged PEQ save on the agent and, for EB525, its peer. */
 internal class DellEqSave(
     private val path: JblAirohaEq.Path,
     val category: Int,
-    private val paired: Boolean,
-    bandsHz: List<Int>,
+    paired: Boolean,
+    bands: List<EqBandTune>,
     val gains: List<Double>,
     coefficients: ByteArray,
-) {
-    private class Step(val command: RacePacket, val peer: Boolean, val verify: (RacePacket) -> Boolean)
-
-    private val steps = ArrayDeque<Step>()
-    private var working: Step? = null
-    private var destination: ByteArray? = null
-    private var inFlight = false
-    var complete = false
-        private set
-    var failed = false
-        private set
-    val pending: RacePacket?
-        get() {
-            val step = working ?: return null
-            if (!step.peer) return step.command
-            val dst = destination ?: return null
-            return RacePacket(JblRace.RELAY, dst + step.command.bytes())
-        }
-
+) : DellNvJob(paired) {
     private val coefficient = byteArrayOf(path.coefficientKey.toByte(), (path.coefficientKey shr 8).toByte())
     private val savedSubset = if (path.createsGroup) {
         val size = path.group
@@ -44,10 +28,12 @@ internal class DellEqSave(
         val uiKey = JblRace.PEQ_UI_DATA + slot
         val extKey = JblRace.PEQ_UI_EXT + slot
         val ui = byteArrayOf(1, 0, 0, 0, 0) + List(10) { i ->
-            val hz = bandsHz.getOrElse(i) { 0 }
+            val hz = bands.getOrNull(i)?.hz ?: 0
+            val q = bands.getOrNull(i)?.q ?: 0.0
+            val width = if (hz != 0) (hz * 100 / q).roundToInt() else 0
             val gain = gains.getOrElse(i) { 0.0 }
             byteArrayOf((if (hz != 0) 1 else 0), 2) + i32(hz * 100) +
-                i32((gain.toFloat() * 100f).toInt()) + i32(hz * 100) + i32(if (hz != 0) 100 else 0)
+                i32((gain.toFloat() * 100f).toInt()) + i32(width) + i32((q * 100).roundToInt())
         }.reduce(ByteArray::plus)
         val select = RacePacket.of(JblRace.MMI_SET, 0, 0, path.group)
 
@@ -61,22 +47,16 @@ internal class DellEqSave(
 
         if (!path.createsGroup) readNv(extKey, expects = ::compatibleMetadata)
         if (paired) {
-            add(RacePacket.of(JblRace.RELAY_DST)) { reply ->
-                val bytes = reply.payload
-                destination = bytes.asList().chunked(2).singleOrNull {
-                    it.size == 2 && it[0].toInt() == JblRace.PEQ_PARTNER_DST
-                }?.toByteArray()?.takeIf { bytes.size % 2 == 0 }
-                destination != null
-            }
+            findPeer()
             verifyNv(path.key, path.bytes, peer = true)
             verifyNv(path.subsetKey, path.subset, peer = true)
             if (!path.createsGroup) readNv(extKey, peer = true, expects = ::compatibleMetadata)
         }
-        saveNv(uiKey, ui)
+        saveNv(uiKey, ui.size) { ui }
         val newMetadata = if (path.createsGroup) i32(category) + i32(-1) + i32(6) + byteArrayOf(5, 0) + i32(0) else null
-        if (newMetadata != null) saveNv(extKey, newMetadata, peerReserveSize = ui.size)
-        saveNv(path.coefficientKey, coefficients)
-        saveNv(path.subsetKey, savedSubset)
+        if (newMetadata != null) saveNv(extKey, newMetadata.size, peerReserveSize = ui.size) { newMetadata }
+        saveNv(path.coefficientKey, coefficients.size) { coefficients }
+        saveNv(path.subsetKey, savedSubset.size) { savedSubset }
         if (paired) reserve(path.bytes.size, peer = true)
         reserve(path.bytes.size)
         val saveStatus = RacePacket.of(JblRace.PEQ_SAVE_STATUS, 0, path.coefficientKey and 255, path.coefficientKey shr 8)
@@ -96,85 +76,14 @@ internal class DellEqSave(
         }
         add(select) { it.status == 0 }
         verifyGroup(path.group)
-        working = steps.removeFirst()
-    }
-
-    fun sent(packet: RacePacket) {
-        if (pending == packet) inFlight = true
-    }
-
-    fun receive(reply: RacePacket): Boolean {
-        val current = working ?: return false
-        if (!inFlight) return false
-        val answer = if (current.peer) unwrap(reply, destination ?: return false) ?: return false else reply
-        if (!matches(current.command, answer)) return false
-        inFlight = false
-        failed = !current.verify(answer)
-        working = if (failed) null else steps.removeFirstOrNull()
-        complete = !failed && working == null
-        return true
-    }
-
-    fun timeout(packet: RacePacket): Boolean {
-        if (!inFlight || packet != pending) return false
-        failed = true
-        working = null
-        inFlight = false
-        return true
-    }
-
-    private fun add(command: RacePacket, peer: Boolean = false, verify: (RacePacket) -> Boolean) {
-        steps += Step(command, peer, verify)
+        begin()
     }
 
     private fun verifyGroup(group: Int) {
         add(DellEq.GROUP_READ) { it.status == 0 && it.data.u8(0) == group }
     }
 
-    private fun readNv(key: Int, peer: Boolean = false, expects: (ByteArray) -> Boolean) {
-        add(RacePacket.nvRead(key, JblRace.PEQ_READ_LENGTH), peer) {
-            it.payload.u16(0) == it.payload.size - 2 && expects(it.data)
-        }
-    }
-
-    private fun verifyNv(key: Int, data: ByteArray, peer: Boolean = false) = readNv(key, peer) { it.contentEquals(data) }
-
-    private fun reserve(length: Int, peer: Boolean = false) {
-        add(RacePacket.of(NV_RESERVE, length and 255, length shr 8), peer) { it.status > 0 }
-    }
-
-    private fun saveNv(key: Int, data: ByteArray, peerReserveSize: Int = data.size) {
-        val command = RacePacket(JblRace.NV_WRITE, byteArrayOf(key.toByte(), (key shr 8).toByte()) + data)
-        if (paired) {
-            reserve(peerReserveSize, peer = true)
-            add(command, peer = true) { it.status == 0 }
-        }
-        reserve(data.size)
-        add(command) { it.status == 0 }
-    }
-
-    companion object {
-        const val NV_RESERVE = 0x0a03
-        private val MMI = setOf(JblRace.MMI_GET, JblRace.MMI_SET)
-        private fun i32(value: Int) = ByteArray(4) { (value shr (it * 8)).toByte() }
-
-        private fun matches(command: RacePacket, reply: RacePacket): Boolean =
-            command.id == reply.id && reply.type == JblRace.TYPE_RESPONSE &&
-                (command.id !in MMI || command.module == reply.module)
-
-        private fun nested(payload: ByteArray): RacePacket? {
-            if (payload.size < 8 || payload.u8(2) != JblRace.START || payload.u16(4) != payload.size - 6) return null
-            return RacePacket(payload.u16(6), payload.copyOfRange(8, payload.size), payload.u8(3))
-        }
-
-        private fun unwrap(reply: RacePacket, destination: ByteArray): RacePacket? =
-            if (reply.id == JblRace.RELAY && reply.type == JblRace.TYPE_INDICATION &&
-                reply.payload.size >= 8 && reply.payload.copyOf(2).contentEquals(destination)) nested(reply.payload) else null
-
-        fun matchesRelay(sent: RacePacket, reply: RacePacket): Boolean {
-            val command = nested(sent.payload) ?: return false
-            val answer = unwrap(reply, sent.payload.copyOf(2)) ?: return false
-            return matches(command, answer)
-        }
+    private companion object {
+        fun i32(value: Int) = ByteArray(4) { (value shr (it * 8)).toByte() }
     }
 }

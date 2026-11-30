@@ -2516,6 +2516,7 @@
     <string name="setting_dell_find_sound_stop">Stop sound</string>
     <string name="setting_dell_find_sound_warning">Take off the headset or earbuds first. The chime is loud.</string>
     <string name="setting_dell_case_firmware">Case firmware</string>
+    <string name="setting_dell_connected">Connected devices</string>
     <string name="setting_dell_settings">Dell settings</string>
     <string name="setting_dell_busy_light">Busy light on calls</string>
     <string name="setting_dell_answer_call">Answer calls when lowering the boom microphone</string>

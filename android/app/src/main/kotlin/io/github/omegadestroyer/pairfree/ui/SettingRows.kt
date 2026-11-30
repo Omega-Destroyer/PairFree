@@ -407,6 +407,7 @@ else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key
     "dell_conversation_focus" -> stringResource(R.string.noise_control)
     "dell_case_charging" -> stringResource(R.string.setting_dell_case_charging)
     "dell_case_firmware" -> stringResource(R.string.setting_dell_case_firmware)
+    "dell_connected" -> stringResource(R.string.setting_dell_connected)
     "dell_busy_light" -> stringResource(R.string.setting_dell_busy_light)
     "dell_answer_call" -> stringResource(R.string.setting_dell_answer_call)
     "dell_mic_noise" -> stringResource(R.string.setting_dell_mic_noise)

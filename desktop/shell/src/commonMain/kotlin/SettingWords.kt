@@ -146,6 +146,7 @@ class SettingWords(private val strings: DesktopStrings) {
         "dell_conversation_focus" -> t("noise_control")
         "dell_case_charging" -> t("setting_dell_case_charging")
         "dell_case_firmware" -> t("setting_dell_case_firmware")
+        "dell_connected" -> t("setting_dell_connected")
         "dell_busy_light" -> t("setting_dell_busy_light")
         "dell_answer_call" -> t("setting_dell_answer_call")
         "dell_mic_noise" -> t("setting_dell_mic_noise")

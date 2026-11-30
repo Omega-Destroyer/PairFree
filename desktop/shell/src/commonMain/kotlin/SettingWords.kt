@@ -887,6 +887,9 @@ class SettingWords(private val strings: DesktopStrings) {
         "sleep_mode" -> t("setting_sleep_mode")
         "wind_detection" -> t("setting_wind_detection")
         "fairbuds_environment" -> t("setting_fairbuds_environment")
+        "fairbuds_noise" -> t("noise_control")
+        "fairbuds_wear" -> t("setting_fairbuds_wear")
+        "fairbuds_led" -> t("setting_fairbuds_led")
         "led" -> t("setting_led")
         "transparency_mode" -> t("setting_transparency_mode")
         "connection_mode" -> t("setting_connection_mode")
@@ -1227,6 +1230,12 @@ class SettingWords(private val strings: DesktopStrings) {
 
     /** The screens' words for a brand row's [option]. */
     fun optionLabel(key: String, option: String): String = when {
+        key == "fairbuds_noise" -> t(when (option) {
+            "anc" -> "anc_cancelling"
+            "transparency" -> "anc_transparency"
+            else -> "action_off"
+        })
+        key == "fairbuds_wear" -> t(if (option == "on") "on" else "action_off")
         key == "dell_conversation_focus" -> t("setting_dell_conversation_focus")
         key == "dell_eq_custom" -> t("setting_dell_eq_preview_note")
         key == "dell_eq_save_status" -> t(when (option) {
@@ -2048,8 +2057,7 @@ class SettingWords(private val strings: DesktopStrings) {
         "sh_personalized_reset" -> "setting_sh_personalized_reset"
         "sh_find_left" -> "setting_sh_find_left"
         "sh_find_right" -> "setting_sh_find_right"
-        "fairbuds_find_both" -> "setting_fairbuds_find_both"
-        "fairbuds_read_gestures" -> "setting_fairbuds_read_gestures"
+        "fairbuds_find_both", "fairbuds_find" -> "setting_fairbuds_find_both"
         "sh_fit_test" -> "setting_sh_fit_start"
         "sc_calibrate_table" -> "setting_sc_calibrate_table"
         "sc_calibrate_worn" -> "setting_sc_calibrate_worn"
@@ -2083,8 +2091,7 @@ class SettingWords(private val strings: DesktopStrings) {
         "hw_ring_left", "hw_ring_right" -> "setting_find_stop"
         "find", "find_phone" -> "setting_find_stop"
         "nc_optimizer" -> "setting_nc_optimizer_stop"
-        "sh_find_left", "sh_find_right", "fairbuds_find_both" -> "setting_find_stop"
-        "fairbuds_read_gestures" -> "setting_fairbuds_reading_gestures"
+        "sh_find_left", "sh_find_right", "fairbuds_find_both", "fairbuds_find" -> "setting_find_stop"
         "sh_fit_test" -> "setting_sh_fit_cancel"
         "sc_calibrate_table", "sc_calibrate_worn", "sc_calibrate_in_ear", "sc_calibrate_neck" -> "setting_sc_calibrating"
         "sc_personal_anc" -> "setting_sc_personal_anc_cancel"

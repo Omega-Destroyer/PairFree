@@ -135,10 +135,7 @@ private class FairbudsDriver(host: DriverHost, private val product: FairbudsMode
             appendLine("Firmware:        ${active.state.firmware?.text ?: "unknown"}")
             appendLine("Battery:         ${active.state.batteryLeft ?: "-"}/${active.state.batteryRight ?: "-"}/${active.state.batteryCase ?: "-"}")
             appendLine("EQ:              ${(active as? BandEq)?.eqReport ?: "unknown"}")
-            if (active is Fairbuds2Talk) {
-                appendLine("Gestures left:   ${active.gestureMapLeft ?: "unavailable"}")
-                appendLine("Gestures right:  ${active.gestureMapRight ?: "unavailable"}")
-            }
+            appendLine("Settings read:   ${active.groups.flatMap { it.settings }.joinToString { it.key }}")
             reportApp(info)
         }
     }

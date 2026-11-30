@@ -202,13 +202,14 @@ internal class SettingRows(
             val link = links[key]
             when {
                 link != null -> call.openUrl(link)
-                key in confirmKeys || key.startsWith("baseus_peer_forget_") || key == "dell_find_sound" && !setting.active -> {
+                key in confirmKeys || key.startsWith("baseus_peer_forget_") || (key == "dell_find_sound" || key == "fairbuds_find") && !setting.active -> {
                     val body = if (key.startsWith("baseus_peer_forget_")) "setting_baseus_peer_forget_body" else when (key) {
                         "power_off" -> "setting_power_off_body"
                         "baseus_alarm_delete" -> "setting_baseus_alarm_delete_body"
                         "sh_personalized_reset" -> "setting_sh_personalized_reset_body"
                         "hw_pair_new" -> "setting_hw_pair_new_body"
                         "dell_find_sound" -> "setting_dell_find_sound_warning"
+                        "fairbuds_find" -> "setting_fairbuds_find_warning"
                         "dell_save_eq" -> "setting_dell_save_eq_warning"
                         "dell_create_eq" -> "setting_dell_create_eq_confirm"
                         else -> "setting_restart_body"

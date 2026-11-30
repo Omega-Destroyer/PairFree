@@ -7,14 +7,50 @@ import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Fed
 import io.github.omegadestroyer.pairfree.protocol.Pacing
 import io.github.omegadestroyer.pairfree.protocol.SessionTalk
+import io.github.omegadestroyer.pairfree.protocol.Setting
+import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
+import io.github.omegadestroyer.pairfree.protocol.SettingTab
 import io.github.omegadestroyer.pairfree.protocol.Value
 
 /** Fairbuds and Fairbuds hardware revision 1.1, over the QXW characteristic. */
 public class FairbudsTwsTalk(private val mtu: Int = 512) : SessionTalk<ByteArray>(), BandEq {
     override var state: EarbudState = EarbudState()
         private set
-    override val groups: List<SettingGroup> get() = emptyList()
+    /*
+     * Firmware 6.5 takes these three, which Fairphone's app has no control for (docs/fairbuds/PROTOCOL.md). It reports none of them back, so a row
+     * shows only what was set in this connection.
+     */
+    private var noiseSet: Int? = null
+    private var wearSet: Boolean? = null
+    private var finding = false
+
+    override val groups: List<SettingGroup>
+        get() = if (!legacy) emptyList() else listOf(
+            SettingGroup("noise", SettingTab.HOME, listOf(Setting.Choice(NOISE, noiseSet?.let(NOISE_MODES::get), NOISE_MODES))),
+            SettingGroup("touch", SettingTab.CONTROLS, listOf(Setting.Choice(WEAR, wearSet?.let { if (it) "on" else "off" }, listOf("on", "off")))),
+            SettingGroup("find", SettingTab.DEVICE, listOf(Setting.Action(FIND, finding))),
+        )
+
+    override fun change(change: SettingChange): List<ByteArray>? {
+        if (!legacy) return null
+        return when {
+            change is SettingChange.Choice && change.key == NOISE -> {
+                val mode = NOISE_MODES.indexOf(change.option).takeIf { it >= 0 } ?: return null
+                noiseSet = mode
+                listOf(request(SET_NOISE, mode, type = NOISE_TYPE))
+            }
+            change is SettingChange.Choice && change.key == WEAR && change.option in setOf("on", "off") -> {
+                wearSet = change.option == "on"
+                listOf(request(SET_WEAR, if (change.option == "on") 1 else 0))
+            }
+            change is SettingChange.Press && change.key == FIND -> {
+                finding = !finding
+                listOf(request(SET_FIND, if (finding) 1 else 0))
+            }
+            else -> null
+        }
+    }
     override val pacing: Pacing = Pacing(gapMs = 100)
     private val legacy: Boolean get() = state.firmware?.text == "6.5"
     private val presetIds: Map<String, Int> get() = if (legacy) LEGACY_PRESETS else PRESETS
@@ -48,7 +84,7 @@ public class FairbudsTwsTalk(private val mtu: Int = 512) : SessionTalk<ByteArray
     override fun allowed(message: ByteArray): Boolean {
         if (!message.hasQxwPrefix() || message.size !in 6..(mtu - 3) || message[5].u8() != message.size - 6) return false
         val command = message[3].u8()
-        val type = if (legacy && command == SET_CUSTOM) 3 else 1
+        val type = if (legacy && command == SET_CUSTOM) 3 else if (legacy && command == SET_NOISE) NOISE_TYPE else 1
         if (message[4].u8() != type) return false
         val data = message.copyOfRange(6, message.size)
         return when (command) {
@@ -57,6 +93,8 @@ public class FairbudsTwsTalk(private val mtu: Int = 512) : SessionTalk<ByteArray
             SET_CUSTOM -> data.size == bandsHz.size * 3 && bandsHz.indices.all {
                 data[3 * it].u8() == it && data[3 * it + 1].u8() in 0..240 && data[3 * it + 2].u8() == Q
             }
+            SET_NOISE -> legacy && data.size == 1 && data[0].u8() in NOISE_MODES.indices
+            SET_WEAR, SET_FIND -> legacy && data.size == 1 && data[0].u8() in 0..1
             else -> false
         }
     }
@@ -131,6 +169,16 @@ public class FairbudsTwsTalk(private val mtu: Int = 512) : SessionTalk<ByteArray
         private const val INFO_PUSH = 0x28
         private const val SET_PRESET = 0x10
         private const val SET_CUSTOM = 0x20
+        private const val SET_WEAR = 0x26
+        private const val SET_FIND = 0x2A
+        private const val SET_NOISE = 0x2C
+        private const val NOISE_TYPE = 2
+        private const val NOISE = "fairbuds_noise"
+        private const val WEAR = "fairbuds_wear"
+        private const val FIND = "fairbuds_find"
+
+        /** The firmware's own numbers, in order: 0 off, 1 transparency, 2 noise cancelling. */
+        private val NOISE_MODES = listOf("off", "transparency", "anc")
         private const val BATTERY_TAG = 1
         private const val PRESET_TAG = 4
         private const val CUSTOM_TAG = 21

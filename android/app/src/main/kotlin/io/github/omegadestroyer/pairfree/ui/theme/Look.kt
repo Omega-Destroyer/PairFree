@@ -70,6 +70,18 @@ val PlexMono = FontFamily(
     Font(R.font.ibm_plex_mono_medium, FontWeight.Medium),
 )
 
+/**
+ * IBM Plex Sans Arabic, which stands in for both Plex fonts in languages written in the Arabic script (issue #89): they have no Arabic letters, so the
+ * phone's own font drew them. Its Latin letters are Plex Sans'. SIL Open Font License, bundled.
+ */
+val PlexSansArabic = FontFamily(
+    Font(R.font.ibm_plex_sans_arabic_regular, FontWeight.Normal),
+    Font(R.font.ibm_plex_sans_arabic_medium, FontWeight.Medium),
+    Font(R.font.ibm_plex_sans_arabic_semibold, FontWeight.SemiBold),
+)
+
+private val ARABIC_SCRIPT_LANGUAGES = setOf("ar", "ckb", "fa", "ps", "sd", "ug", "ur")
+
 /** Fredoka, Sketchbook's rounded font for titles and headings. SIL Open Font License, bundled. */
 val Fredoka = FontFamily(
     Font(R.font.fredoka, FontWeight.Medium, variationSettings = FontVariation.Settings(FontVariation.weight(500))),
@@ -88,9 +100,10 @@ val Nunito = FontFamily(
  * The fonts a look can name (`type` in its file). A look with a font of its own adds the files to `res/font` (SIL Open
  * Font License or as free) and a line here; tools/test_looks.py checks each look's names against this list.
  */
-fun fontFamily(name: String): FontFamily = when (name) {
-    "plex_sans" -> PlexSans
-    "plex_mono" -> PlexMono
+fun fontFamily(name: String, arabicScript: Boolean = false): FontFamily = when (name) {
+    "plex_sans" -> if (arabicScript) PlexSansArabic else PlexSans
+    // Labels use this font too, and labels are words, so it changes with the language as well.
+    "plex_mono" -> if (arabicScript) PlexSansArabic else PlexMono
     "fredoka" -> Fredoka
     "nunito" -> Nunito
     "system_mono" -> FontFamily.Monospace
@@ -178,7 +191,10 @@ private fun colors(palette: Palette, dark: Boolean, resolve: (io.github.omegades
     dark = dark,
 )
 
-private fun type(spec: LookSpec) = LookType.of(fontFamily(spec.textFont), fontFamily(spec.headingFont), fontFamily(spec.numberFont), spec.labelCaps)
+private fun type(spec: LookSpec, language: String = "en"): LookType {
+    val arabic = language in ARABIC_SCRIPT_LANGUAGES
+    return LookType.of(fontFamily(spec.textFont, arabic), fontFamily(spec.headingFont, arabic), fontFamily(spec.numberFont, arabic), spec.labelCaps)
+}
 private fun shape(spec: LookSpec) = LookShape(spec.hairline.dp, spec.corner.dp, spec.smallCorner.dp, spec.panelBorder, spec.uneven, spec.shadow.dp, spec.selectedFill)
 private fun art(spec: LookSpec) = LookArt(spec.artStyle, spec.artStroke, spec.artOffset)
 
@@ -215,7 +231,7 @@ fun LookTheme(look: LookSpec? = null, content: @Composable () -> Unit) {
     val colors = remember(spec, night, configuration) { colors(spec.palette(night), spec.isDark(night)) { it.resolve(context) } }
     CompositionLocalProvider(
         LocalLookColors provides colors,
-        LocalLookType provides remember(spec) { type(spec) },
+        LocalLookType provides remember(spec, configuration) { type(spec, configuration.locales[0].language) },
         LocalLookShape provides remember(spec) { shape(spec) },
         LocalLookArt provides remember(spec) { art(spec) },
         content = content,

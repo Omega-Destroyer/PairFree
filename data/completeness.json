@@ -109,10 +109,9 @@
       "models": [
         "EB525"
       ],
-      "status": "needs-report",
-      "what": "Determine which telemetry reports charging for the two individual earbuds. The case charging bit is decoded.",
+      "status": "not-applicable",
+      "what": "Dell Audio keeps no charging state for each EB525 earbud: its record's isRightCharging is never given a value, and the EB525 notification arm sets isCharging to false and stores only the case's.",
       "reported": "Dell Audio Android 1.2.0 build 89 audit, 2026-11-29",
-      "needs": "An EB525 trace with each bud inserted and removed separately while the other stays fixed, and the case power state recorded.",
       "read": [
         {
           "path": "docs/dell/PROTOCOL.md",
@@ -125,20 +124,24 @@
         {
           "path": "E:/Builds/research/dell-2026-11-29/native/lib/arm64-v8a/libapp.so",
           "what": "The 0CC7 arm at 0x79ea64 passes all three battery bytes through the decoder at 0x472224, which drops the high bit and keeps no charging state from it."
+        },
+        {
+          "path": "E:/Builds/research/dell-2026-11-29/native/lib/arm64-v8a/libapp.so",
+          "what": "Mapped isCharging, isRightCharging and isCaseCharging to record offsets 0x97, 0xfb and 0xff (toString at 0x5f8a20 and 0x5f8f40, toJson at 0x2ab750 and 0x2abccc) and scanned every store and load: 0xfb is written only by the constructors (false), copies and deserialisation, and read only by serialising and equality code; the EB525 arm at 0x7a6128-0x7a6198 stores false at 0x97 and bit 0 of the third byte at 0xff; its other two bits (1 and 5) only raise a Battery notification at 0x7a61bc. The Java plugin passes no charging state."
         }
       ],
       "evidence": [
         {
-          "root": "E:/Builds/research/dell-2026-11-29/jadx/sources/p013c1",
-          "glob": "^c\\.java$",
-          "pattern": "i6 != 93 \\|\\| i5 != 144",
+          "root": "E:/Builds/research/dell-2026-11-29/blutter",
+          "glob": "^pp\\.txt$",
+          "pattern": "isRightCharging",
           "expect": "some"
         },
         {
-          "root": "android/protocol/src/main",
-          "glob": "^DellCase\\.kt$",
-          "pattern": "fun charging",
-          "expect": "some"
+          "root": "E:/Builds/research/dell-2026-11-29/jadx/sources/G3",
+          "glob": "\\.java$",
+          "pattern": "(?i)charging",
+          "expect": "none"
         }
       ]
     },

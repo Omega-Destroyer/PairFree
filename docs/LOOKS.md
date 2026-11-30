@@ -46,7 +46,8 @@ lists what it finds. You are credited in `CONTRIBUTORS.md`.
 - `order`: where the picker lists it. Leave it out to come after the built-in looks.
 - `dark`, `light`: the palettes. Give one, or both: a look with both follows the phone's dark mode.
 - `type.text`, `type.numbers`, and `type.headings` where titles have a font of their own: fonts by name.
-  `plex_sans`, `plex_mono`, `fredoka`, `nunito`, `system` (the phone's font) and `system_mono` exist. A look with
+  `plex_sans`, `plex_mono`, `fredoka`, `nunito`, `system` (the phone's font) and `system_mono` exist. In languages written
+  in the Arabic script both Plex names give IBM Plex Sans Arabic. A look with
   another font adds the font files to `android/app/src/main/res/font/` (SIL Open Font License or as free), its
   licence to `android/app/src/main/assets/licenses/`, and one line to `fontFamily()` in `ui/theme/Look.kt`.
 - `type.label_caps`: whether small labels are set in capitals, as Studio's are.

@@ -59,6 +59,4 @@ The Sound tab displayed the updated gain. JVM tests cover the complete transacti
 
 ## Fairbuds XL
 
-The XL peer reached Bluetooth bonding. Its emulator RFCOMM connection did not reach GAIA frame exchange.
-The build-208 peer was retried with both the GAIA and standard serial service UUIDs and still received no frames.
-Both firmware generations have JVM tests for model selection, serial response fragmentation, preset labels and EQ packets.
+Retested on 2026-11-30 with the finished build against a synthetic XL of build 90 (Android API 37 emulator). PairFree listed it, opened RFCOMM on the GAIA service `00001107-d102-11e1-9b23-00025b00a5a5`, read build 90, battery, the preset and the band parameters, and showed the battery, the first generation's preset names and the active preset on the Sound tab. The stand-in did not answer the light and prompt reads, so those rows stayed hidden. An earlier run had exchanged no frames; stand-ins of earlier runs were then advertising under the same name. No EQ write was made in this run, and build 208 is covered by the protocol tests only.

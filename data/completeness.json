@@ -39,10 +39,9 @@
         "WL527",
         "WL727"
       ],
-      "status": "needs-report",
-      "what": "Establish whether Adaptive Equalizer and Voice Clarity can be changed and identify the settings traffic.",
+      "status": "not-applicable",
+      "what": "Adaptive Equalizer and Voice Clarity exist in the app only as product flags that are never turned on: it has no screen text or control for either.",
       "reported": "Dell Audio Android 1.2.0 build 89 audit, 2026-11-29",
-      "needs": "A Dell Audio build that exposes either setting, or a capture with model and firmware that shows an off/on cycle and the result in the vendor UI.",
       "read": [
         {
           "path": "docs/dell/PROTOCOL.md",
@@ -51,19 +50,23 @@
         {
           "path": "E:/Builds/research/dell-2026-11-29/blutter/pp.txt",
           "what": "Names the product flags for Adaptive Equalizer and Voice Clarity and the Adaptive Equalizer pull state."
+        },
+        {
+          "path": "E:/Builds/research/dell-2026-11-29/blutter/pp.txt",
+          "what": "Searched every string for Voice Clarity and Adaptive Equalizer in words: only the field names isAdaptiveEqualizer and isVoiceClarity occur."
         }
       ],
       "evidence": [
         {
           "root": "E:/Builds/research/dell-2026-11-29/blutter",
           "glob": "^pp\\.txt$",
-          "pattern": "isAdaptiveEqualizer",
-          "expect": "some"
+          "pattern": "Voice Clarity|Adaptive Equali[sz]er",
+          "expect": "none"
         },
         {
-          "root": "docs/dell",
-          "glob": "^PROTOCOL\\.md$",
-          "pattern": "0x471da8",
+          "root": "E:/Builds/research/dell-2026-11-29/blutter",
+          "glob": "^pp\\.txt$",
+          "pattern": "isAdaptiveEqualizer",
           "expect": "some"
         }
       ]
@@ -74,10 +77,9 @@
       "models": [
         "WL727"
       ],
-      "status": "needs-report",
-      "what": "Establish the control that activates WL727 Conversation Focus. PairFree decodes the reported state.",
+      "status": "not-applicable",
+      "what": "Dell Audio has no control for Conversation Focus: it only shows a banner while the headset reports it, which PairFree does too.",
       "reported": "Dell Audio Android 1.2.0 build 89 audit, 2026-11-29",
-      "needs": "A WL727 trace from an ordinary ANC mode into Conversation Focus and back, with the app or hardware action and firmware version.",
       "read": [
         {
           "path": "docs/dell/PROTOCOL.md",
@@ -86,13 +88,17 @@
         {
           "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/dell/DellNoise.kt",
           "what": "Decodes the combined type-3 mode and recognizes hardware mode changes."
+        },
+        {
+          "path": "E:/Builds/research/dell-2026-11-29/blutter/pp.txt",
+          "what": "The only strings are the banner \"Conversation Focus is in use on your headset\" and its translations; the 0045 builder writes the three ordinary modes."
         }
       ],
       "evidence": [
         {
-          "root": "android/protocol/src/main",
-          "glob": "^DellNoise\\.kt$",
-          "pattern": "CONVERSATION_FOCUS = 3",
+          "root": "E:/Builds/research/dell-2026-11-29/blutter",
+          "glob": "^pp\\.txt$",
+          "pattern": "Conversation Focus is in use on your headset",
           "expect": "some"
         }
       ]
@@ -115,6 +121,10 @@
         {
           "path": "E:/Builds/research/dell-2026-11-29/jadx/sources/p013c1/c.java",
           "what": "The SDK hands the complete custom notification payload to the app on command 0090."
+        },
+        {
+          "path": "E:/Builds/research/dell-2026-11-29/native/lib/arm64-v8a/libapp.so",
+          "what": "The 0CC7 arm at 0x79ea64 passes all three battery bytes through the decoder at 0x472224, which drops the high bit and keeps no charging state from it."
         }
       ],
       "evidence": [
@@ -2319,6 +2329,46 @@
       "status": "built",
       "what": "Built 2026-11-29: each model's sets from its dashboard file (docs/jbl/PROTOCOL.md section 4.9.1). Not tried on any of them.",
       "reported": "issue #96, 2026-11-29"
+    },
+    {
+      "id": "dell-connected-devices",
+      "brand": "dell",
+      "models": [
+        "all"
+      ],
+      "status": "built",
+      "what": "The devices the headset is connected to (0CC5 and 0CC6), as a row; the names stay out of reports.",
+      "reported": "Completeness review of brand/dell, 2026-11-30"
+    },
+    {
+      "id": "dell-eq-frequency-and-q",
+      "brand": "dell",
+      "models": [
+        "all"
+      ],
+      "status": "built",
+      "what": "The user's own frequency and Q per band, in the live curve and the stored record, from the app's flat curve of Q 1.",
+      "reported": "Completeness review of brand/dell, 2026-11-30"
+    },
+    {
+      "id": "dell-noise-mode-kept",
+      "brand": "dell",
+      "models": [
+        "AB1568 and AB158x models without the custom noise path"
+      ],
+      "status": "built",
+      "what": "Noise cancelling and transparency are saved to key E1E0 after each change, as the SDK does with save on; off is not.",
+      "reported": "Completeness review of brand/dell, 2026-11-30"
+    },
+    {
+      "id": "dell-wl727-sample-rates",
+      "brand": "dell",
+      "models": [
+        "WL727"
+      ],
+      "status": "built",
+      "what": "The curve covers 44.1, 48, 88.2 and 96 kHz, the list the app's Flutter code passes for the WL727 (0x4b9c20).",
+      "reported": "Completeness review of brand/dell, 2026-11-30"
     }
   ]
 }

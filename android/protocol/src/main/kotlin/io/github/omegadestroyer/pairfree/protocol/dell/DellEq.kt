@@ -2,6 +2,9 @@ package io.github.omegadestroyer.pairfree.protocol.dell
 
 import io.github.omegadestroyer.pairfree.protocol.BandEq
 import io.github.omegadestroyer.pairfree.protocol.BandEqReport
+import io.github.omegadestroyer.pairfree.protocol.EqBand
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
+import io.github.omegadestroyer.pairfree.protocol.EqTuning
 import io.github.omegadestroyer.pairfree.protocol.airoha.AirohaPeq
 import io.github.omegadestroyer.pairfree.protocol.airoha.AirohaPeqBand
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblAirohaEq
@@ -12,14 +15,17 @@ import kotlin.math.roundToInt
 
 /** Dell's Airoha PEQ paths use the same subset and UI data records as the shared SDK reader. */
 internal class DellEq(private val isEarbud: Boolean) : BandEq {
+    /** A curve as sent: its gains and the frequency and Q of each band. */
+    private class Curve(val gains: List<Double>, val tune: List<EqBandTune>)
+
     private var reader: JblAirohaEq? = null
     private var waiting: RacePacket? = null
     private var chip: RaceChip? = null
     private var nvdmVersion = 1
     private var presets: Map<Int, Int> = emptyMap()
-    private val stagedCurves = LinkedHashMap<RacePacket, List<Double>>()
-    private var pendingCurve: Pair<RacePacket, List<Double>>? = null
-    private var appliedCurve: Pair<RacePacket, List<Double>>? = null
+    private val stagedCurves = LinkedHashMap<RacePacket, Curve>()
+    private var pendingCurve: Pair<RacePacket, Curve>? = null
+    private var appliedCurve: Pair<RacePacket, Curve>? = null
     private var saveTarget: Pair<Int, JblAirohaEq.Path>? = null
     private var firstCustom: JblAirohaEq.Path? = null
     val createsSlot: Boolean get() = saveTarget?.second?.createsGroup == true
@@ -61,7 +67,7 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
                     presets = presets + (category to path.group)
                     saveTarget = category to path
                     if (category == CUSTOM_SLOTS.first) firstCustom = null
-                    eqReport = BandEqReport(NAMES[category], store.gains.map(Double::roundToInt), store.gains)
+                    eqReport = BandEqReport(NAMES[category], store.gains.map(Double::roundToInt), store.gains, eqReport?.tune)
                     finishSave("saved")
                 }
                 else -> return false
@@ -75,7 +81,7 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
             if (packet.payload.u8(0) != 0) return false
             appliedCurve = custom
             saveStatus = null
-            eqReport = BandEqReport(null, custom.second.map(Double::roundToInt), custom.second)
+            eqReport = BandEqReport(null, custom.second.gains.map(Double::roundToInt), custom.second.gains, custom.second.tune)
             return true
         }
         if (packet.id == JblRace.MMI_GET && packet.module == 0 && reader == null && packet.status == 0) {
@@ -117,18 +123,19 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
         saveTarget = held.category.takeIf { held.custom }?.let { category ->
             query.customPath(category)?.let { category to it }
         } ?: firstCustom?.let { CUSTOM_SLOTS.first to it }
-        val gains = if (held.custom && held.bands.map { it.hz.roundToInt() } == BANDS) {
-            held.bands.map { it.gainDb.toDouble() }.takeIf { it.all { gain -> gain.isFinite() && gain in -6.0..6.0 } }
-        } else null
-        eqReport = BandEqReport(NAMES[held.category], gains?.map(Double::roundToInt), gains)
+        // A stored curve's bands come in the order written: the user may have moved them.
+        val own = held.bands.takeIf { held.custom && it.size == BANDS.size }
+        val gains = own?.map { it.gainDb.toDouble() }?.takeIf { it.all { gain -> gain.isFinite() && gain in -6.0..6.0 } }
+        val tune = own?.takeIf { gains != null }?.map { EqBandTune(it.hz.roundToInt(), it.q.toString().toDouble()) }
+        eqReport = BandEqReport(NAMES[held.category], gains?.map(Double::roundToInt), gains, tune)
         return presets.isNotEmpty()
     }
 
     fun save(): RacePacket? {
         if (saveSlot == null) return null
         val (category, path) = saveTarget ?: return null
-        val (packet, gains) = appliedCurve ?: return null
-        val store = DellEqSave(path, category, isEarbud, BANDS, gains, packet.payload.copyOfRange(1, packet.payload.size))
+        val (packet, curve) = appliedCurve ?: return null
+        val store = DellEqSave(path, category, isEarbud, curve.tune, curve.gains, packet.payload.copyOfRange(1, packet.payload.size))
         saving = store
         saveStatus = "saving"
         stagedCurves.clear()
@@ -180,11 +187,22 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
 
     override fun eqCustomFrames(gains: List<Int>): List<ByteArray>? = eqCustomFramesDb(gains.map(Int::toDouble), 0)
 
-    override fun eqCustomFramesDb(gains: List<Double>, preampDb: Int): List<ByteArray>? {
-        if (saving != null || presets.isEmpty() || preampDb != 0 || gains.size != BANDS.size ||
-            gains.any { !it.isFinite() || it !in -6.0..6.0 }
+    /** Dell Audio's flat curve: five peaking bands of Q 1. */
+    override val eqBaseBands: List<EqBand> get() = eqBandsHz.map { EqBand(it, DEFAULT_Q, 0.0) }
+
+    override val eqTuning: EqTuning? get() = EqTuning().takeIf { presets.isNotEmpty() }
+
+    override fun eqCustomFramesDb(gains: List<Double>, preampDb: Int): List<ByteArray>? =
+        curve(gains, BANDS.map { EqBandTune(it, DEFAULT_Q) }, preampDb)
+
+    override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? = curve(gains, tune, preampDb)
+
+    private fun curve(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? {
+        if (saving != null || presets.isEmpty() || preampDb != 0 || gains.size != BANDS.size || tune.size != BANDS.size ||
+            gains.any { !it.isFinite() || it !in -6.0..6.0 } || tune.any { it.hz !in 20..20_000 || it.q !in 0.1..10.0 }
         ) return null
-        val bands = BANDS.zip(gains) { hz, gain -> AirohaPeqBand(hz.toDouble(), gain, hz.toDouble()) }
+        // This library takes a band's width as its bandwidth in Hz: frequency over Q.
+        val bands = tune.zip(gains) { band, gain -> AirohaPeqBand(band.hz.toDouble(), gain, band.hz / band.q) }
         val blocks = RATES.map { (rateId, rate) ->
             val values = AirohaPeq.coefficients(rate, bands, 0.0, AirohaPeq.Library.PEQ).shorts ?: return null
             byteArrayOf(rateId.toByte(), 0, values.size.toByte(), (values.size shr 8).toByte()) +
@@ -192,7 +210,7 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
         }
         val data = byteArrayOf(0, blocks.size.toByte(), 0, 0, 0) + blocks.reduce(ByteArray::plus)
         val packet = RacePacket(JblRace.PEQ_REALTIME, data)
-        stagedCurves[packet] = gains.toList()
+        stagedCurves[packet] = Curve(gains.toList(), tune.toList())
         if (stagedCurves.size > 16) stagedCurves.remove(stagedCurves.keys.first())
         return listOf(packet.bytes())
     }
@@ -222,6 +240,7 @@ internal class DellEq(private val isEarbud: Boolean) : BandEq {
         private val NAMES = linkedMapOf(1 to "Default", 2 to "Bass Boost", 3 to "Speech Boost", 4 to "Treble Boost") +
             CUSTOM_SLOTS.associateWith { "Custom ${it - CUSTOM_SLOTS.first + 1}" }
         private val BANDS = listOf(125, 250, 1000, 4000, 8000)
+        private const val DEFAULT_Q = 1.0
         private val RATES = listOf(1 to 44100.0, 2 to 48000.0)
     }
 }

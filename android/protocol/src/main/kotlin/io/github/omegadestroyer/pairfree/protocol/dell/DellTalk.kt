@@ -41,6 +41,9 @@ private val NOISE_READ = RacePacket.mmiGet(JblRace.MMI_ANC)
 private val GAIN_READ = RacePacket.mmiGet(7)
 private const val SIDE_LEVEL = 6
 private const val SIDE_ENABLED = 7
+private const val LE_HOSTS = 0x0cc5
+private const val CLASSIC_HOSTS = 0x0cc6
+private val HOST_READS = listOf(RacePacket.of(LE_HOSTS), RacePacket.of(CLASSIC_HOSTS))
 
 /** The byte-valued MMI controls reached by Dell Audio's Flutter bridge. */
 private enum class DellToggle(val key: String, val read: Int, val write: Int, val tab: SettingTab) {
@@ -73,6 +76,9 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
     private var caseFirmware: String? = null
     private var caseCharging: Boolean? = null
     private var finding = false
+    private val hosts = mutableMapOf<Int, List<String>>()
+    private var noiseSave: DellNoiseSave? = null
+    private var noiseSaveNext: RacePacket? = null
     private var sentFind: RacePacket? = null
     private val canFind: Boolean get() = product.hasFindSound && state.firmware != null
     private val roleLevels = mutableMapOf<Int, Int>()
@@ -107,6 +113,8 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
                         add(Setting.Choice("dell_auto_off", minutes.toString(), TIMER_MINUTES.map(Int::toString)))
                     }
                     if (canFind) add(Setting.Action(FIND_KEY, finding))
+                    val connected = (hosts[LE_HOSTS].orEmpty() + hosts[CLASSIC_HOSTS].orEmpty()).distinct()
+                    if (connected.isNotEmpty()) add(Setting.Information("dell_connected", connected.joinToString()))
                 }
                 if (tab == SettingTab.HOME && product.hasAdaptiveAnc) {
                     val custom = customNoise
@@ -153,6 +161,7 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
             add(RacePacket.of(DellGestures.READ))
         }
         if (product.hasCustomAnc) add(DellNoise.read)
+        addAll(HOST_READS)
         if (product.hasNoise) {
             add(NOISE_READ)
             add(GAIN_READ)
@@ -175,11 +184,12 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
             add(RacePacket.of(JblRace.BATTERY, 1))
             add(RacePacket.of(DellCase.BATTERY))
         }
+        addAll(HOST_READS)
     }
 
     override fun allowed(message: RacePacket): Boolean {
         if (message.type != JblRace.TYPE_COMMAND) return false
-        if (message in start() || equalizer.allowed(message)) return true
+        if (message in start() || equalizer.allowed(message) || message == noiseSave?.pending) return true
         val direct = DellToggle.entries.firstOrNull { it.write == message.id }
         if (direct != null) return direct in toggles && message.payload.size == 1 && message.payload.u8(0) in 0..1
         return when (message.id) {
@@ -211,6 +221,7 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
 
     override fun bytes(message: RacePacket): ByteArray {
         if (message.id == FIND_SOUND) sentFind = message
+        noiseSave?.sent(message)
         equalizer.sending(message)
         return message.bytes()
     }
@@ -220,20 +231,25 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
     public fun eqReadBack(packets: List<RacePacket>): List<RacePacket> =
         if (packets.any { it.id == JblRace.MMI_SET }) listOf(DellEq.GROUP_READ) else emptyList()
 
-    override fun takeOutbox(): List<RacePacket> = listOfNotNull(equalizer.takeNext())
+    override fun takeOutbox(): List<RacePacket> =
+        listOfNotNull(equalizer.takeNext(), noiseSaveNext.also { noiseSaveNext = null })
 
     override fun unanswered(sent: RacePacket): Boolean {
         if (sent == sentFind) sentFind = null
+        if (noiseSave?.timeout(sent) == true) {
+            noiseSave = null
+            return false
+        }
         return equalizer.timeout(sent)
     }
 
     override fun replyMs(message: RacePacket): Long =
-        if (message.id in setOf(JblRace.PEQ_REALTIME, JblRace.NV_READ, JblRace.NV_WRITE, JblRace.PEQ_SAVE_STATUS, JblRace.RELAY, DellEqSave.NV_RESERVE))
+        if (message.id in setOf(JblRace.PEQ_REALTIME, JblRace.NV_READ, JblRace.NV_WRITE, JblRace.PEQ_SAVE_STATUS, JblRace.RELAY, DellNvJob.NV_RESERVE))
             3000 else pacing.replyMs
 
     override fun answers(sent: RacePacket, got: Any): Boolean {
         val reply = got as? RacePacket ?: return false
-        if (sent.id == JblRace.RELAY) return DellEqSave.matchesRelay(sent, reply)
+        if (sent.id == JblRace.RELAY) return DellNvJob.matchesRelay(sent, reply)
         if (reply.id != sent.id || reply.type == JblRace.TYPE_INDICATION && sent.id !in setOf(JblRace.BATTERY, JblRace.FIRMWARE)) {
             return false
         }
@@ -254,6 +270,12 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
         }
         var changed = false
         for (packet in frames) guarded {
+            val save = noiseSave
+            if (save != null && save.receive(packet)) {
+                noiseSaveNext = save.pending
+                if (save.complete || save.failed) noiseSave = null
+                return@guarded
+            }
             val other = receive(packet)
             val eqChanged = equalizer.receive(packet)
             val noiseChanged = customNoise == null && equalizer.supportsNoiseWrites &&
@@ -266,6 +288,7 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
     private fun receive(packet: RacePacket): Boolean {
         val p = packet.payload
         if (packet.id == JblRace.MMI_GET) return receiveModule(packet)
+        if (packet.id == LE_HOSTS || packet.id == CLASSIC_HOSTS) return receiveHosts(packet)
         if (packet.id == NOTIFICATION && packet.type == JblRace.TYPE_INDICATION) {
             if (product == DellProduct.WL727 && customNoise != null) {
                 return DellNoise.wl727Notification(p, customTransparency)?.let(::publishNoise) ?: false
@@ -363,6 +386,23 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
         }
     }
 
+    /** The devices the headset is connected to: a status byte, then for each seven bytes of its own, the name's length in four, and the name. */
+    private fun receiveHosts(packet: RacePacket): Boolean {
+        val p = packet.payload
+        if (packet.type != JblRace.TYPE_RESPONSE || p.u8(0) != 0) return false
+        val names = mutableListOf<String>()
+        var at = 1
+        while (at < p.size) {
+            if (p.size - at < 11) return false
+            val length = p.u16(at + 7)
+            if (p.u16(at + 9) != 0 || length > p.size - at - 11) return false
+            val name = p.copyOfRange(at + 11, at + 11 + length).decodeToString().trim { it <= ' ' }
+            if (name.isNotEmpty()) names += name
+            at += 11 + length
+        }
+        return hosts.put(packet.id, names) != names
+    }
+
     private fun timerMinutes(raw: Int): Int? =
         if (raw < 0) null else (if (raw and 1 == 0) 0 else raw shr 2).takeIf { it in TIMER_MINUTES }
 
@@ -444,7 +484,20 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
         if (!equalizer.supportsNoiseWrites) return null
         readBacks += NOISE_READ
         readBacks += GAIN_READ
-        return if (value == 0) listOf(noiseWrite(value)) else listOf(noiseWrite(value), gainWrite(if (value == 1) 20 else gain ?: 20))
+        if (value == 0) {
+            noiseSave = null
+            return listOf(noiseWrite(value))
+        }
+        val level = if (value == 1) 20 else gain ?: 20
+        return listOf(noiseWrite(value), gainWrite(level)) + keepNoise(value, level)
+    }
+
+    /** Starts the save of the noise mode just set; its first message goes with the change, the rest as each is answered. */
+    private fun keepNoise(mode: Int, level: Int): List<RacePacket> {
+        val save = DellNoiseSave(isEarbud, mode, (level - 20) * 100)
+        noiseSave = save
+        noiseSaveNext = null
+        return listOfNotNull(save.pending)
     }
 
     private fun put(command: Command, value: Value): Boolean {
@@ -498,7 +551,7 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
                 return confirming(customNoiseWrite(2, change.value - 1), DellNoise.read)
             }
             if (custom == null && equalizer.supportsNoiseWrites && gain != null && change.value in 0..20) {
-                return confirming(gainWrite(change.value), GAIN_READ)
+                return confirming(gainWrite(change.value), GAIN_READ) + keepNoise(2, change.value)
             }
             return null
         }

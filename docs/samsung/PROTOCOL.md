@@ -132,8 +132,9 @@ reads do.
 - **Battery:** an earbud whose place reads 0 is not connected, and PairFree shows no level for
   it. Newer models also report whether each earbud and the case are charging.
 - **Unchecked layouts:** GalaxyBudsClient's tests hold no state for the Buds Core, Buds3,
-  Buds3 Pro, Buds3 FE, Buds4 or Buds4 Pro. Their layouts are its code alone. It reads the Buds
-  Core and Buds3 FE as the Buds FE, as the likeliest layout.
+  Buds3 Pro, Buds3 FE, Buds4 or Buds4 Pro. Samsung's own apps for the Buds Pro, Core and
+  Buds3 FE settle those three (section 13, The Buds Pro, Core and Buds3 FE); the Buds3 Pro's
+  is GalaxyBudsClient's code alone.
 
 ## 6. Equalizer
 
@@ -242,10 +243,6 @@ offers none.
 - every firmware update message (176 to 178, 187 to 190).
 
 Some settings PairFree reads but does not offer:
-- **Gaming mode** on the other models. blocked: no Samsung app for the Buds Pro, Core or Buds3 FE is to hand, so whether their switch is the
-  same is not established; checked: the reference APKs hold no app for them, GalaxyBudsClient lists the feature and decodes the byte but never
-  writes it, and the Buds4 family's plugin (budsunitemgr 9.0.10) parses the byte and has no Gaming mode screen. The models with the switch are in
-  section 13, Gaming mode.
 - **Spatial audio** (`SET_SPATIAL_AUDIO`): GalaxyBudsClient turns it on only while it streams
   the head-tracking sensor to its own page.
 - **Also read only:** the hearing test values and the Buds3's newer settings (adaptive volume,
@@ -256,7 +253,7 @@ Some settings PairFree reads but does not offer:
 
 Each of these needs a user's device report:
 
-- The layouts of the Buds Core, Buds3, Buds3 Pro and Buds3 FE (section 5); for the Buds4 family
+- The layouts of the Buds Core, Buds3, Buds3 Pro and Buds3 FE (section 5), read from code only; for the Buds4 family
   Samsung's plugin gives one, still to be checked against a real reply (section 12).
 - The write for which modes touch and hold switches between on the Buds3 models (section 7).
 - What one step of the custom EQ is in dB (section 6).
@@ -422,3 +419,27 @@ a Samsung with its Game Optimizing Service, which is where the app learns which 
 PairFree offers the switch on those seven models. On other phones it sends 135 with a game running (0x11) after turning the switch on, and again on
 connecting while the earbuds report it on; turning it off sends 135 with 0x01 first. On a Samsung phone it writes only the switch and leaves 135 to
 Samsung's app. Not tried on earbuds, and what the delay does is not measured.
+The same switch, writes and Samsung-phone condition are in the apps for the Buds Pro (`atticmgr`), Buds Core (`pianomgr`) and Buds3 FE
+(`gemstonemgr`), read the same day, so PairFree offers it on those three too. The Core's and Buds3 FE's apps can also set bit 6 of message 135,
+for what they call the dial state. blocked: it follows the Samsung phone's own dialling, which these apps watch behind their Samsung-phone check;
+checked: `sendCurrentDailState` in both apps' `GameModeManager`.
+
+### The Buds Pro, Core and Buds3 FE (read 2026-12-01)
+
+Samsung's apps for these three (`atticmgr` 6.0.26031351, `pianomgr` and `gemstonemgr` 8.5.26070351), decompiled outside the repo; each is signed
+with the same Samsung certificate as the other plugins. None tried on earbuds.
+
+- **Buds Pro (R190):** the state is read byte for byte and revision by revision as PairFree already reads it. Byte 25 is skipped by the app.
+- **Buds Core (R410):** the app's feature list has none of the optional parts (ear adaptation, sound detect, auto adjust sound, extra clear call
+  sound, extra loud ambient, auto pause, voice boost), so the state ends with the charging byte at 43, as the Buds FE's does.
+- **Buds3 FE (R420):** the state is the Buds4 family's from byte 34 to the digital assistant at 59, not the Buds FE's, which PairFree read before
+  (auto adjust sound was then worked out from byte 40, which is the noise reduction amplify switch). It is read so now (`SamsungStatus.readBuds4`).
+- **Buds3 FE, switches left as they were:** the app holds code for auto ambient sound (voice detect 122, siren detect 222) and for pausing media
+  when an earbud is taken out (108). blocked: the Buds3 FE's app gives its user no way to those screens, so it offers no such control; checked:
+  no class in `gemstonemgr` opens `AutoAmbientSoundActivity` or `InEarDetectionActivity`, and its in-ear screen
+  (`InEarDetection4Buds3Activity`) has the call path alone. Extra clear call sound on its quality screen is the Samsung phone's own Bluetooth
+  setting (`AdvancedSoundQualityActivity` reads and sets it on the phone's headset profile).
+- **Touch and hold on the Buds3 FE:** its app sends the touch option message (146) with four bytes, the two options and then the digital assistant
+  of each side as the state last had it (the Buds3's app does the same); PairFree sends the two options, as GalaxyBudsClient does and as it did
+  before.
+

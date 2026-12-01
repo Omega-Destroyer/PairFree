@@ -27,7 +27,7 @@ Almost none of these brands makes a Windows app, so on a PC their earbuds are pl
 
 ## SOUNDPEATS models
 
-PairFree knows 88 SOUNDPEATS models. Models that have been tried on real earbuds: Air5 Pro+, C30, H3, T3 Pro, TRUEFREE Clip C10.
+PairFree knows 88 SOUNDPEATS models. Models that have been tried on real earbuds: Air5 Pro+, C30, Clip1, H3, POP Clip2, T3 Pro, TRUEFREE Clip C10.
 
 SOUNDPEATS earbuds are the project's origin: the owner's H3 and Air5 Pro+ are tested in every feature, and users' reports cover the C30 and the TRUEFREE Clip C10.
 
@@ -36,7 +36,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 ## What works on each SOUNDPEATS model
 
 <div style="overflow-x:auto">
-88 models in SOUNDPEATS' model list, 5 with a device report and 78 with their equalizer (untested on the models without a report). Some models have more than one firmware code: PairFree tells them apart by the code the earbuds report.
+88 models in SOUNDPEATS' model list, 7 with a device report and 78 with their equalizer (untested on the models without a report). Some models have more than one firmware code: PairFree tells them apart by the code the earbuds report.
 
 ✅ works with PairFree on this model. — the model does not have it, or PairFree does not offer it there. A model without a device report can still be used: PairFree shows whatever the earbuds answer, but nobody has reported what that is yet.
 
@@ -73,7 +73,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>Clear</td><td>JL6973Clear</td><td>Jieli</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>
 <tr><td>Clear Dot</td><td>JEILIClearDot</td><td>Jieli</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>
 <tr><td>Clear-Pods</td><td>JL6973D8ClearPods</td><td>Jieli</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>
-<tr><td>Clip1</td><td>S7</td><td>BES</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>
+<tr><td>Clip1</td><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/soundpeats/reports/S7_0.0.26.txt">S7</a></td><td>BES</td><td>✅</td><td>—</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>—</td><td>✅</td></tr>
 <tr><td>Cove Pro</td><td>S21</td><td>Jieli</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>
 <tr><td>CyberGear</td><td>ATS3019DK12</td><td>Actions</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>
 <tr><td>Engine 4</td><td>WuQiEngine4</td><td>WUQI</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>
@@ -101,7 +101,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>PearlClip Pro</td><td>S13</td><td>Bluetrum</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>
 <tr><td>POP Clip</td><td>S24</td><td>Bluetrum</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>
 <tr><td>POP Clip</td><td>S6</td><td>Bluetrum</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>
-<tr><td>POP Clip2</td><td>S19</td><td>Bluetrum</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>
+<tr><td>POP Clip2</td><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/soundpeats/reports/S19_0.2.9.txt">S19</a></td><td>Bluetrum</td><td>✅</td><td>—</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>✅</td></tr>
 <tr><td>POP Clip2</td><td>S33</td><td>Bluetrum</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>
 <tr><td>Q3 Pro</td><td>S12</td><td>Bluetrum</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>
 <tr><td>Q30 HD+</td><td>QCC3040Q30HD</td><td>Qualcomm</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>

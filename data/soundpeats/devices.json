@@ -27251,7 +27251,9 @@
       "reports": [
         "data/soundpeats/reports/S22_0.7.5.txt",
         "data/soundpeats/reports/S22_0.7.5_recording.txt",
-        "data/soundpeats/reports/S22_0.7.5_recording_peatsaudio.txt"
+        "data/soundpeats/reports/S22_0.7.5_recording_peatsaudio.txt",
+        "data/soundpeats/reports/S22_0.7.5_recording_peatsaudio_2.txt",
+        "data/soundpeats/reports/S22_0.7.5_recording_2.txt"
       ],
       "notes": "Not in the official app's model lists; known from a user's device report (GitHub issue #5). Its chip family is not known. The EQ (9 bands, merged onto the classic bands as PeatsAudio does for S22) is from the user's recording of the official app (issue #10).",
       "eq": {
@@ -51387,7 +51389,12 @@
       "family_conflict": false,
       "transport": "spp",
       "eq_command": "0E02",
-      "notes": "Untested.",
+      "reports": [
+        "data/soundpeats/reports/S7_0.0.26.txt",
+        "data/soundpeats/reports/S7_0.0.26_recording_peatsaudio.txt",
+        "data/soundpeats/reports/S7_0.0.26_recording.txt"
+      ],
+      "notes": "A user's device report and recordings of PeatsAudio and SOUNDPEATS (GitHub issues #99 and #102). PeatsAudio's presets are the table's byte for byte; its Classic curve, which is also its flat one, sends 0.1 dB on the adjustable bands, so those are the base here.",
       "eq_merge": "append_after_classic",
       "custom_eq_bands": 10,
       "eq": {
@@ -51450,52 +51457,52 @@
           {
             "hz": 31,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 62,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 125,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 250,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 500,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 1000,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 2000,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 4000,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 8000,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 16000,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           }
         ],
         "presets": [
@@ -59728,7 +59735,12 @@
       "family_conflict": false,
       "transport": "spp",
       "eq_command": "0E02",
-      "notes": "Untested.",
+      "reports": [
+        "data/soundpeats/reports/S19_0.2.9.txt",
+        "data/soundpeats/reports/S19_0.2.9_recording_peatsaudio.txt",
+        "data/soundpeats/reports/S19_0.2.9_recording.txt"
+      ],
+      "notes": "A user's device report and recordings of PeatsAudio and SOUNDPEATS (GitHub issues #98 and #101). PeatsAudio's presets are the table's byte for byte; its Classic curve, which is also its flat one, sends 0.1 dB on the adjustable bands, so those are the base here.",
       "eq_merge": "append_after_classic",
       "custom_eq_bands": 8,
       "eq": {
@@ -59781,42 +59793,42 @@
           {
             "hz": 62,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 125,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 250,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 500,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 1000,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 2000,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 4000,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 8000,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           }
         ],
         "presets": [

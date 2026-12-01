@@ -1,0 +1,15 @@
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Brand:           Dell Audio
+Model:           Dell Earbuds EB525
+Product ID:      AB30
+Firmware:        0x1560
+EQ presets:      Default, Bass Boost, Speech Boost, Treble Boost, Custom 1
+Shared values:   BATTERY_LEFT, BATTERY_RIGHT, BATTERY_CASE, FIRMWARE_VERSION, ANC_MODE
+Settings read:   dell_mic_noise, dell_sidetone, dell_sidetone_level, dell_eq_custom, dell_wear_detection, dell_wear_pause, dell_wear_mute, dell_wear_sensitivity, dell_earbud_answer, dell_case_firmware, dell_auto_off, dell_find_sound, dell_connected
+App:             PairFree 0.22.0
+OS:              Android 17 (API 37)
+Captured:        2026-11-30 20:10 UTC

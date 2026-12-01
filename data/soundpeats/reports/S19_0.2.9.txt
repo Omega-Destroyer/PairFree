@@ -1,0 +1,58 @@
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help add support
+for this model. It holds no account, address or other personal data.
+
+Bluetooth name:  SOUNDPEATS POP Clip2
+Firmware:        S19_20260713_v0.2.9
+Firmware code:   S19
+App:             PairFree 0.22.0 (SPP)
+OS:              Android 16 (API 36)
+Captured:        2026-11-30 22:05 UTC
+
+The app asked the earbuds every read it knows. Each line is the feature,
+its command, the decoded reply and the raw bytes. "no reply" means the
+firmware does not support that read.
+
+firmware_version     0309  'S19_20260713_v0.2.9'                    raw=53 31 39 5f 32 30 32 36 30 37 31 33 5f 76 30 2e 32 2e 39
+battery_left         0306  90                                       raw=00 5a
+battery_right        0307  90                                       raw=00 5a
+battery_case         0323  100                                      raw=00 64
+anc_mode             0310  no reply
+anc_level            0324  no reply
+transparency_level   034C  no reply
+anc_env_adaptive     0364  no reply
+game_mode            030E  0                                        raw=00 00
+multipoint           0314  0                                        raw=00 00
+ldac                 0338  1                                        raw=00 01
+le_audio             0335  no reply
+in_ear_detection     030C  no reply
+touch_disabled       0312                                           raw=00
+custom_keys          03AA  tap L -> vol-, tap R -> vol+, double L -> play/pause, double R -> play/pause, triple L -> game mode, triple R -> assistant, hold L -> prev, hold R -> next raw=01 02 02 01 03 03 04 03 05 04 06 08 07 05 08 06
+prompt_volume        0319  40                                       raw=00 28
+auto_shutdown        036E  0                                        raw=00 00
+voice_language       0321  0                                        raw=00 00
+dynamic_eq           0331  1                                        raw=00 01
+dynamic_bass         033C  no reply
+movie_mode           0327  0                                        raw=00 00
+spatial_audio        0357  0                                        raw=00 00
+panoramic_sound      0329  no reply
+dolby                0348  no reply
+adaptive_volume      0346  0                                        raw=00 00
+personal_volume      0340  no reply
+ear_volume_left      0342  no reply
+ear_volume_right     0343  no reply
+light_effect         030A  no reply
+privacy_mode         036B  0                                        raw=00 00
+fall_detection       0355  no reply
+water_drain          0350  0                                        raw=00 00
+reset_state          0367  0                                        raw=00 00
+find_left            034A  0                                        raw=00 00
+find_right           034B  0                                        raw=00 00
+earbud_color         0326  no reply
+hearing_protection   034E  no reply
+volume_balance       0375  no reply
+phone_codec          0377  4                                        raw=00 04
+
+This is enough to add this model's controls. For its equalizer too, use
+"Record from the official app" on PairFree's Device tab instead.

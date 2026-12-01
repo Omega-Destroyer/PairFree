@@ -31,7 +31,10 @@
       "type": "EARBUDS",
       "name": "Dell Pro 5 Earbuds",
       "noise_control": true,
-      "tested": false
+      "tested": true,
+      "reports": [
+        "data/dell/reports/EB525_0x1560.txt"
+      ]
     },
     {
       "model": "SL525",

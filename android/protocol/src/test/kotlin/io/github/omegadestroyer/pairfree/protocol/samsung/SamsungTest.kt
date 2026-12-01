@@ -257,8 +257,38 @@ class SamsungSessionTest {
             val switchOff = packet(SamsungMessage.ADJUST_SOUND_SYNC, 0)
             assertEquals(if (samsungPhone) listOf(switchOff) else listOf(packet(SamsungMessage.GAME_STATE, 0x01), switchOff), off)
         }
-        // A model whose app was not read has no switch, though it reports the byte.
-        assertNull(connected("SM-R190").setting("samsung_game_mode"))
+        // The Galaxy Buds (2019) have no such switch.
+        assertNull(connected("SM-R170").setting("samsung_game_mode"))
+    }
+
+    /** The bytes after 33 as the Buds3 FE's own plugin reads them (gemstonemgr, docs/samsung/PROTOCOL.md section 13). */
+    @Test
+    fun theBuds3FeStateIsReadAsItsOwnPluginReadsIt() {
+        val p = ByteArray(61)
+        p[0] = 2 // revision
+        p[41] = 1 // auto adjust sound
+        p[42] = 1 // head tracking
+        p[43] = 0x14 // both earbuds charging
+        p[46] = 1 // auto pause
+        p[52] = 1 // siren detection
+        p[54] = 1
+        p[55] = 2
+        p[56] = 3 // the voice commands' version
+        p[57] = 1 // voice boost
+        p[59] = 0x12 // the digital assistant, left and right
+
+        val s = SamsungStatus.parse(SamsungModels.of("SM-R420")!!, p)!!
+
+        assertEquals(true, s.flag("auto_adjust_sound"))
+        assertEquals(true, s.flag("spatial_audio_head_tracking"))
+        assertEquals(true, s.flag("is_left_charging"))
+        assertEquals(true, s.flag("is_right_charging"))
+        assertEquals(true, s.flag("auto_pause_resume"))
+        assertEquals(true, s.flag("siren_detect"))
+        assertEquals("1.2.3", s.values["hot_command_version"])
+        assertEquals(true, s.flag("voice_boost"))
+        assertEquals(false, s.flag("volume_normalization"))
+        assertEquals(0x12, s.int("digital_assistant"))
     }
 
     @Test

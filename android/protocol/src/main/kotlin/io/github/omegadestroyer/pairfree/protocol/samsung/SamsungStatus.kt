@@ -249,8 +249,9 @@ public class SamsungStatus private constructor(public val model: SamsungModel, p
                 f["is_case_charging"] = b and 0x01 != 0
             }
 
-            // The Galaxy Buds3 is read as its own plugin reads it (jellymgr, SM-R530): see [readBuds4], whose first bytes it shares.
-            if (model.buds4Layout || model.device == "Buds3") return readBuds4(model, p, f, revision)
+            // The Galaxy Buds3 and Buds3 FE are read as their own plugins read them (jellymgr, SM-R530; gemstonemgr, SM-R420):
+            // see [readBuds4], whose bytes they share.
+            if (model.buds4Layout || model.device == "Buds3" || model.device == "Buds3Fe") return readBuds4(model, p, f, revision)
 
             if (model.device == "Buds2Pro") {
                 if (revision >= 1) {
@@ -285,8 +286,8 @@ public class SamsungStatus private constructor(public val model: SamsungModel, p
             val hearing = next()
             f["hearing_test_value"] = hearing
             f["auto_adjust_sound"] = hearing != 0 && hearing != 1
-            if (model.device in setOf("BudsFe", "BudsCore", "Buds3Fe")) {
-                // GalaxyBudsClient reads the Buds Core and Buds3 FE as the Buds FE, as the likeliest layout.
+            if (model.device in setOf("BudsFe", "BudsCore")) {
+                // The Buds Core read as the Buds FE: so does its own plugin (pianomgr), which has none of the optional parts.
                 next() // amplify ambient sound, unused
                 f["spatial_audio_head_tracking"] = next() != 0
                 charging(next())
@@ -315,7 +316,7 @@ public class SamsungStatus private constructor(public val model: SamsungModel, p
 
         /**
          * The rest of the state as Samsung's own plugin reads it for the Buds4 family and the models only it knows (and, to byte 51, the Buds3)
-         * (docs/samsung/PROTOCOL.md section 12), from byte 34. It differs from GalaxyBudsClient's from byte 40: an auto
+         * (docs/samsung/PROTOCOL.md section 12), from byte 34; the Buds3 FE's plugin reads the same bytes. It differs from GalaxyBudsClient's from byte 40: an auto
          * adjust sound byte at 41 and no lighting byte, so head tracking, charging and the settings after them sit one
          * byte later. Each model then adds its own fields.
          */

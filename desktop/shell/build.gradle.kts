@@ -1,5 +1,6 @@
-// The desktop apps' shared shell code: settings, strings, looks and generated tables, written once in common Kotlin.
-// OS calls live in platform-specific modules.
+// The desktop apps' shared shell code: what the desktop systems all need and Android does not (the settings file, the strings
+// table, the looks), written once in common Kotlin (docs/DESKTOP.md). Only the OS calls live in desktop/windows, desktop/linux and,
+// later, desktop/macos.
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)

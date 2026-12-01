@@ -137,6 +137,7 @@ internal class SealCheckPage(
     private val check = SealCheck()
     private var started = false
     private var busy = false
+    private var noVolume = false
 
     override fun stop() = tones.end()
 
@@ -152,8 +153,11 @@ internal class SealCheckPage(
             !started -> {
                 parts += Label(s.text("seal_check_intro"), theme.body, theme.secondaryText)
                 if (busy) parts += Label(s.text("hearing_test_music"), theme.body, theme.destructive)
+                if (noVolume) parts += Label(s.text("desktop_test_no_volume"), theme.body, theme.destructive)
                 parts += Button(s.text("hearing_test_start"), "seal_start", primary = true) {
-                    if (tones.musicActive) busy = true else { busy = false; started = true; tones.begin(); playCurrent() }
+                    noVolume = !tones.canSetLevel
+                    busy = !noVolume && tones.musicActive
+                    if (!noVolume && !busy) { started = true; tones.begin(); playCurrent() }
                     invalidate()
                 }
             }
@@ -215,6 +219,7 @@ internal class HearingTestPage(
     private val test = StaircaseTest(table)
     private var started = false
     private var busy = false
+    private var noVolume = false
 
     override fun stop() = tones.end()
 
@@ -233,8 +238,11 @@ internal class HearingTestPage(
             !started -> {
                 parts += Label(s.text("hearing_test_intro"), theme.body, theme.secondaryText)
                 if (busy) parts += Label(s.text("hearing_test_music"), theme.body, theme.destructive)
+                if (noVolume) parts += Label(s.text("desktop_test_no_volume"), theme.body, theme.destructive)
                 parts += Button(s.text("hearing_test_start"), "hearing_start", primary = true) {
-                    if (tones.musicActive) busy = true else { busy = false; started = true; tones.begin(); playCurrent() }
+                    noVolume = !tones.canSetLevel
+                    busy = !noVolume && tones.musicActive
+                    if (!noVolume && !busy) { started = true; tones.begin(); playCurrent() }
                     invalidate()
                 }
             }

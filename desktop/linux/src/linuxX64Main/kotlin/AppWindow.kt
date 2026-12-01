@@ -66,10 +66,13 @@ import kotlinx.cinterop.StableRef
 import kotlinx.cinterop.asStableRef
 import kotlinx.cinterop.reinterpret
 import kotlinx.cinterop.staticCFunction
+import kotlinx.cinterop.toKString
+import platform.posix.getenv
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import kotlin.concurrent.AtomicInt
 import kotlin.concurrent.AtomicReference
 
 /** Work other threads ask the GTK thread to run. */
@@ -83,6 +86,7 @@ private object State {
     var settings: DesktopSettings? = null
     var settingsPath: String = ""
     var tray: LinuxTray? = null
+    var host: Host? = null
 }
 
 private fun invalidate() {
@@ -98,14 +102,14 @@ private fun runOnUi(block: () -> Unit) {
     scheduleIdle()
 }
 
-@kotlin.native.concurrent.ThreadLocal
-private var idleScheduled = false
+/** 1 while a callback is waiting on the GTK thread; shared by every thread that asks for one. */
+private val idleScheduled = AtomicInt(0)
 
 private fun scheduleIdle() {
-    if (idleScheduled) return
-    idleScheduled = true
+    if (!idleScheduled.compareAndSet(0, 1)) return
     g_idle_add(staticCFunction { _: COpaquePointer? ->
-        idleScheduled = false
+        // Cleared before the work is taken, so work added from now on schedules another callback.
+        idleScheduled.value = 0
         val runs = pendingRuns.getAndSet(emptyList())
         runs.forEach { it() }
         0 /* G_SOURCE_REMOVE */
@@ -125,8 +129,16 @@ private val drawFunc = staticCFunction { _: CPointer<GtkDrawingArea>?, cr: CPoin
 
 private val onActivate = staticCFunction { gapp: CPointer<GtkApplication>?, _: COpaquePointer? ->
     if (gapp == null) return@staticCFunction
+    // Starting PairFree again activates this process: show the window there is.
+    State.window?.let {
+        gtk_window_present(it.reinterpret())
+        return@staticCFunction
+    }
     val window = gtk_application_window_new(gapp) ?: return@staticCFunction
     State.window = window
+    // Keep the application alive when the window is hidden to the tray. Here and not before the application runs: a second
+    // start only passes its activation to this process and must then end, which a hold of its own would prevent.
+    g_application_hold(gapp.reinterpret())
     gtk_window_set_title(window.reinterpret(), "PairFree")
     gtk_window_set_icon_name(window.reinterpret(), "audio-headphones")
     gtk_window_set_default_size(window.reinterpret(), 840, 720)
@@ -140,6 +152,7 @@ private val onActivate = staticCFunction { gapp: CPointer<GtkApplication>?, _: C
     gtk_window_set_child(window.reinterpret(), area)
 
     val host = LinuxHost(State.settingsPath)
+    State.host = host
     val create = pendingCreate
     if (create != null) {
         val app = create(host) { runOnUi { invalidate() } }
@@ -176,7 +189,7 @@ private val onActivate = staticCFunction { gapp: CPointer<GtkApplication>?, _: C
     // Scroll
     val scroll = gtk_event_controller_scroll_new(3u /* GTK_EVENT_CONTROLLER_SCROLL_BOTH_AXES */)
     connect(scroll, "scroll", staticCFunction<CPointer<GtkEventControllerScroll>?, Double, Double, COpaquePointer?, Int> { _, _, dy, _ ->
-        State.app?.wheel(-dy.toFloat())
+        State.app?.wheel(dy.toFloat())
         1 /* TRUE */
     })
     gtk_widget_add_controller(area, scroll!!.reinterpret())
@@ -208,7 +221,7 @@ private val onActivate = staticCFunction { gapp: CPointer<GtkApplication>?, _: C
     })
     gtk_widget_add_controller(area, keys!!.reinterpret())
 
-    // Close behavior: honor close-to-tray setting if tray exists, else exit/hide per settings.
+    // The close button: to the tray where something shows the tray icon, unless the settings say to close the app.
     connect(window, "close-request", staticCFunction<CPointer<GtkWidget>?, COpaquePointer?, Int> { win, _ ->
         onCloseRequest(win)
         1 /* TRUE - we handle it */
@@ -219,35 +232,13 @@ private val onActivate = staticCFunction { gapp: CPointer<GtkApplication>?, _: C
 }
 
 private fun onCloseRequest(window: CPointer<GtkWidget>?) {
-    val settings = State.settings ?: run {
-        State.gtkApp?.let { io.github.omegadestroyer.pairfree.linux.gtk.g_application_quit(it.reinterpret()) }
-        return
-    }
-    var action = settings.closeAction ?: CloseAction.EXIT
-    if (settings.closeAction == null) {
-        val answer = askCloseAction()
-        when (answer) {
-            CloseAction.TRAY -> {
-                settings.closeAction = CloseAction.TRAY
-                action = CloseAction.TRAY
-            }
-            CloseAction.EXIT -> {
-                settings.closeAction = CloseAction.EXIT
-                action = CloseAction.EXIT
-            }
-            null -> return // cancelled
-        }
-    }
-    if (action == CloseAction.TRAY) {
+    // Without a tray host a hidden window could not be reached from the screen, so PairFree ends.
+    val toTray = State.settings?.closeAction != CloseAction.EXIT && trayHostRegistered()
+    if (toTray) {
         window?.let { gtk_widget_set_visible(it, 0) }
     } else {
         State.gtkApp?.let { io.github.omegadestroyer.pairfree.linux.gtk.g_application_quit(it.reinterpret()) }
     }
-}
-
-private fun askCloseAction(): CloseAction? {
-    // First-close prompt: keep it simple until we have a native GTK dialog. Default tray now that SNI tray exists.
-    return CloseAction.TRAY
 }
 
 /**
@@ -258,11 +249,11 @@ fun runAppWindow(settings: DesktopSettings, settingsPath: String, create: (Host,
     State.settingsPath = settingsPath
     val gtkApp = gtk_application_new("io.github.omegadestroyer.PairFree", G_APPLICATION_FLAGS_NONE) ?: return
     State.gtkApp = gtkApp
-    // Keep the application alive when the window is hidden to tray.
-    g_application_hold(gtkApp.reinterpret())
     pendingCreate = create
     connect(gtkApp, "activate", onActivate)
     g_application_run(gtkApp.reinterpret(), 0, null)
+    // A hearing test still open turned the volume up: put it back.
+    State.host?.tones?.end()
     pendingCreate = null
     g_object_unref(gtkApp)
 }
@@ -277,7 +268,9 @@ private class LinuxHost(
     val systemColors: () -> SystemColors = ::linuxSystemColors
 
     override fun openBluetoothSettings() {
-        spawn("xdg-open", "bluetooth:")
+        val desktop = getenv("XDG_CURRENT_DESKTOP")?.toKString().orEmpty()
+        val command = bluetoothSettingsCommands(desktop).firstOrNull { hasProgram(it.first()) }
+        launchProgram(command ?: listOf("xdg-open", "bluetooth:"))
     }
 
     override fun showWindow() {
@@ -293,7 +286,7 @@ private class LinuxHost(
     override fun saveTextFile(name: String, text: String): Boolean = FileDialogs.saveText(name, text)
 
     override fun openUrl(url: String) {
-        spawn("xdg-open", url)
+        launchProgram(listOf("xdg-open", url))
     }
 
     override fun copyText(text: String) {
@@ -315,24 +308,9 @@ private class LinuxHost(
 
     override val canInstallUpdates: Boolean get() = false
 
+    override val canCheckUpdates: Boolean get() = false
+
     override fun fetchLatestRelease(): io.github.omegadestroyer.pairfree.shell.ReleaseInfo? = null
 
     override fun installUpdate(release: io.github.omegadestroyer.pairfree.shell.ReleaseInfo): String? = "not supported"
-}
-
-private fun spawn(cmd: String, arg: String) {
-    try {
-        val p = platform.posix.fork()
-        if (p == 0) {
-            platform.posix.execlp(cmd, cmd, arg, null)
-            platform.posix._exit(127)
-        }
-    } catch (_: Throwable) {}
-}
-
-/** A no-op tone player until Linux audio is wired up. */
-private class SilentTonePlayer : io.github.omegadestroyer.pairfree.ui.TonePlayer {
-    override fun play(hz: Float, levelDb: Float, seconds: Int, side: Int, loop: Boolean, onEnd: () -> Unit) { if (!loop) onEnd() }
-    override fun stop() {}
-    override val musicActive: Boolean get() = false
 }

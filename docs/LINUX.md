@@ -10,9 +10,12 @@ so nothing is a surprise.
 - A Linux desktop with BlueZ, which every mainstream distribution has. Pair the earbuds in the system's own Bluetooth settings first: PairFree works with
   the devices the system already knows, and pairs nothing itself.
 - GTK 4 and BlueZ's development files to build it, found with `pkg-config` under the names `gtk4`, `gio-2.0`, `cairo` and `bluez` — on Debian or Ubuntu
-  `pkg-config libgtk-4-dev libglib2.0-dev libcairo2-dev libbluetooth-dev`, on Fedora `pkgconf gtk4-devel glib2-devel cairo-devel bluez-libs-devel`.
+  `sudo apt install pkg-config libgtk-4-dev libglib2.0-dev libcairo2-dev libbluetooth-dev`, on Fedora `pkgconf gtk4-devel glib2-devel cairo-devel bluez-libs-devel`.
 - Java 17 or newer to run the build. The Kotlin/Native toolchain is downloaded the first time you build.
-- `paplay`, `pw-play` or `aplay` for the hearing and fit tests' tones: PairFree plays them through whichever of the three your system has.
+- For the hearing, seal and fit tests' tones: `paplay`, `pw-play` or `aplay`. The hearing and seal tests also need `pactl` (version 15 or newer,
+  usually in the package `pulseaudio-utils`; it works with PipeWire too): a test turns the volume to the top and puts it back after, and without
+  `pactl` PairFree does not start one.
+- `zenity` or `kdialog` to import and export equalizer profiles.
 
 ## Building it
 
@@ -35,8 +38,9 @@ Then run it from the repository root:
 
 The same screens as the Android and Windows apps: **Home** (battery and noise control), **Sound** (the equalizer with its profiles, import and export, and
 the hearing test), **Controls** (touch controls), **Device** (the earbuds' own settings and the report to paste into an issue) and **Settings**, in the same
-looks. The tray icon appears in the system tray (any StatusNotifier host) with the battery and a menu, closing the window can keep PairFree in the tray,
-and the settings are one readable file, `PairFree.toml`, in `~/.config/pairfree/` (or `$XDG_CONFIG_HOME/pairfree/`). The **System** look follows the
+looks. The tray icon appears in the system tray (any StatusNotifier host) with the battery and a menu. Closing the window keeps PairFree in the tray,
+unless Settings says to close the app. Stock GNOME shows no tray icons without an extension (AppIndicator and KStatusNotifierItem Support); without a
+tray, closing the window ends PairFree. The settings are one readable file, `PairFree.toml`, in `~/.config/pairfree/` (or `$XDG_CONFIG_HOME/pairfree/`). The **System** look follows the
 desktop's dark or light preference, with a blue accent.
 
 GTK 4 draws it, so it runs on Wayland and on X11 alike.
@@ -59,7 +63,7 @@ What is not there yet:
 
 ## Updates
 
-There is no update check on Linux yet: **Check now** says PairFree could not check for an update, and you can switch the check off in Settings. Get new
+There is no update check on Linux yet, so PairFree does not ask about it on the first run, and **Check now** says it could not check. Get new
 versions from the [releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest) yourself. Like the other versions, the program otherwise
 contacts nothing: no account, no server, nothing about you or your earbuds leaves the computer.
 

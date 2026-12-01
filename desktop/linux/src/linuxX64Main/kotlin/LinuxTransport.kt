@@ -80,8 +80,15 @@ class LinuxTransport : Transport {
     override fun serial(address: String, uuid: String, log: (String) -> Unit): ControlLink =
         LinuxRfcommLink(address, uuid, log)
 
-    /** The paired earbuds BlueZ reports, refreshed on every call: the app polls this while it runs. */
-    fun devices(): List<Paired> = LinuxBluetooth().pairedEarbuds()
+    /**
+     * The paired earbuds BlueZ reports, refreshed on every call: the app polls this while it runs. None when BlueZ does not
+     * answer (no system bus, or bluetoothd stopped or not installed), which [isOn] shows as Bluetooth off.
+     */
+    fun devices(): List<Paired> = try {
+        LinuxBluetooth().pairedEarbuds()
+    } catch (_: IOException) {
+        emptyList()
+    }
 
     override fun gatt(target: LeTarget, spec: GattSpec, log: (String) -> Unit): GattChannel =
         LinuxGatt(target.address, spec, log)

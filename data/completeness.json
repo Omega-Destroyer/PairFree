@@ -2548,8 +2548,8 @@
       "models": [
         "Nothing Headphone (a), product B198"
       ],
-      "status": "open",
-      "what": "Not in PairFree's table. Nothing X 3.4.15, which the table is read from (dated 2025-11-16), has no such product; a current Nothing X is needed. The device report (firmware 1.0.1.52) goes under data/nothing/reports/ once the model is added.",
+      "status": "built",
+      "what": "Nothing Headphone (a) (B198 and B186), from Nothing X 3.10.5, with the other products that version adds and its feature changes.",
       "reported": "issue #97"
     },
     {
@@ -2666,6 +2666,50 @@
       "status": "built",
       "what": "Pause media when an earbud is removed (message 108) on the Buds3 and Buds3 Pro, and siren detect (222) on the Buds3 Pro, as their own apps show them (jellymgr, paranmgr). The Buds3 Pro's state is read as paranmgr reads it.",
       "reported": "owner's question, 2026-12-01"
+    },
+    {
+      "id": "nothing-headphone-1-pro-middle-eq",
+      "brand": "nothing",
+      "models": [
+        "Nothing Headphone (1) Pro (B192)"
+      ],
+      "status": "open",
+      "what": "The third-driver (middle) equalizer of Nothing X 3.10.5 (supportMiddleEq): four bands with ranges of their own (AdvanceEQViewModel MID_BAND_SEGMENTS), read and written with C06D and F06D, with a mid-band mode and a merge with the main curve that are still to be read.",
+      "reported": "the owner's Nothing X 3.10.5, 2026-12-01"
+    },
+    {
+      "id": "nothing-new-headphones-head-tracking",
+      "brand": "nothing",
+      "models": [
+        "Nothing Headphone (a) (B198, B186)",
+        "Nothing Headphone (1) Pro (B192)"
+      ],
+      "status": "needs-report",
+      "what": "Whether spatial audio on these headphones offers head tracking. PairFree shows spatial audio alone.",
+      "reported": "the owner's Nothing X 3.10.5, 2026-12-01",
+      "needs": "From an owner: whether Nothing X's spatial audio on their headphones offers head tracking, or a device report with Nothing X recorded while changing spatial audio.",
+      "read": [
+        {
+          "path": "E:/Builds/research/nothing-3.10.5/assets/ear_white_list.json",
+          "what": "spatialAudio is 28 for B198 and B186 and 7 for B192; no key names head tracking"
+        },
+        {
+          "path": "E:/Builds/research/nothing-3.10.5/decompiled/sources/com/nothing/core/ext/TWSDeviceExtKt.java",
+          "what": "the write takes a second byte for head tracking only when the caller gives one; these products have no Kotlin class that says"
+        },
+        {
+          "path": "E:/Builds/research/nothing-3.10.5/lib/arm64-v8a/libapp.so",
+          "what": "the Dart layer decides it; built with Dart 3.13, which blutter (latest commit of 2026-08-18) cannot read"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin",
+          "glob": "NothingSession\\.kt$",
+          "pattern": "headTracking",
+          "expect": "some"
+        }
+      ]
     }
   ]
 }

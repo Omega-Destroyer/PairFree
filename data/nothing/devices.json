@@ -1,5 +1,5 @@
 {
- "_about": "Nothing and CMF earbuds and headphones by the product id they report (read 0xC01C), from Nothing X 3.4.15 (com.nothing.smartcenter, decompiled outside the repo on 2026-10-18; none of its code or files are here): the product classes (IOTProductDevice*, their protocol class for crc and activate) and the per-model feature table the app bundles (ear_white_list.json), one entry in configs per firmware range. Names the app gives only as project numbers come from nada and nadamas (MIT), which read them from real devices; B183 is unknown. B190 comes from nadamas alone (its source field). anc decodes ancLevel as bits 0 high, 1 mid, 2 low, 3 adaptive, 4 transparency, 5 off (inferred: the app reads it in its Dart code; docs/nothing/PROTOCOL.md section 6). codecs decodes highQualityAudio (2 LHDC, 4 LDAC). eq_presets is false where the table sets eq 0 (Dirac Opteo models). gestures: device 2 left, 3 right, 4 the CMF Buds Pro 2's case dial, 6 the whole product; button 1 the gesture, and button 9 what the same gesture does during a call (Nothing X's call controls group, callControlsButton); operations the actions the app offers, fixed the ones it shows but does not let the user pick. tried names the open-source project (nada or nadamas, both MIT) that was used with a real one, sending the same messages PairFree sends. reports lists device reports under data/nothing/reports.",
+ "_about": "Nothing and CMF earbuds and headphones by the product id they report (read 0xC01C), from Nothing X 3.10.5 (com.nothing.smartcenter, decompiled outside the repo on 2026-12-01, first read as 3.4.15 on 2026-10-18; none of its code or files are here): the product classes (IOTProductDevice*, their protocol class for crc and activate) and the per-model feature table the app bundles (ear_white_list.json), one entry in configs per firmware range. Names the app gives only as project numbers come from nada and nadamas (MIT), which read them from real devices; B183 is unknown. B190 comes from nadamas alone (its source field). anc decodes ancLevel as bits 0 high, 1 mid, 2 low, 3 adaptive, 4 transparency, 5 off (inferred: the app reads it in its Dart code; docs/nothing/PROTOCOL.md section 6). codecs decodes highQualityAudio (2 LHDC, 4 LDAC). eq_presets is false where the table sets eq 0 (Dirac Opteo models). gestures: device 2 left, 3 right, 4 the CMF Buds Pro 2's case dial, 6 the whole product; button 1 the gesture, and button 9 what the same gesture does during a call (Nothing X's call controls group, callControlsButton); operations the actions the app offers, fixed the ones it shows but does not let the user pick. tried names the open-source project (nada or nadamas, both MIT) that was used with a real one, sending the same messages PairFree sends. reports lists device reports under data/nothing/reports. Products new in 3.10.5 have no class of their own, so the app drives them with its generic protocol (CRC, activation); their head tracking is left off, which the app decides in its Dart code. E494 and E495 are speakers and are not listed.",
  "devices": [
   {
    "product_id": "B181",
@@ -241,7 +241,6 @@
    ],
    "kind": "earbuds",
    "brand": "Nothing",
-   "tried": "nadamas",
    "crc": true,
    "activate": false,
    "head_tracking": false,
@@ -451,7 +450,8 @@
       }
      ]
     }
-   ]
+   ],
+   "tried": "nadamas"
   },
   {
    "product_id": "B157",
@@ -874,8 +874,7 @@
    "crc": true,
    "activate": true,
    "head_tracking": false,
-   "reports": ["data/nothing/reports/B171_1.0.1.56.txt"],
-      "configs": [
+   "configs": [
     {
      "anc": [
       "high",
@@ -981,6 +980,9 @@
       }
      ]
     }
+   ],
+   "reports": [
+    "data/nothing/reports/B171_1.0.1.56.txt"
    ]
   },
   {
@@ -1025,6 +1027,7 @@
      "low_latency": true,
      "dual_connection": true,
      "fit_test": true,
+     "call_transparency": true,
      "default_controls": "0902010209030102090201030803010308020107160301071602010901030109010401070b",
      "gestures": [
       {
@@ -1128,8 +1131,7 @@
        ],
        "default": null
       }
-     ],
-     "call_transparency": true
+     ]
     }
    ]
   },
@@ -1145,10 +1147,10 @@
    "crc": true,
    "activate": true,
    "head_tracking": false,
-   "reports": ["data/nothing/reports/B174_1.0.1.28.txt"],
    "configs": [
     {
-     "advanced_eq": true, "anc": [],
+     "max_firmware": "1.0.1.26",
+     "anc": [],
      "eq_presets": true,
      "simple_eq": {
       "freqLow": 140.0,
@@ -1158,6 +1160,196 @@
       "freqHigh": 3400.0,
       "qHigh": 1.0
      },
+     "advanced_eq": true,
+     "bass_boost": false,
+     "spatial_audio": false,
+     "codecs": [],
+     "ear_detection": false,
+     "low_latency": true,
+     "dual_connection": true,
+     "fit_test": false,
+     "default_controls": "080201020903010209020103080301030802010713030107120201090103010901",
+     "gestures": [
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 2,
+       "custom": true,
+       "operations": [
+        8,
+        9,
+        11,
+        31
+       ],
+       "fixed": [
+        29
+       ],
+       "default": 9
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 3,
+       "custom": true,
+       "operations": [
+        8,
+        9,
+        11,
+        31
+       ],
+       "fixed": [],
+       "default": 8
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 7,
+       "custom": true,
+       "operations": [
+        18,
+        19,
+        11,
+        31
+       ],
+       "fixed": [],
+       "default": null
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 9,
+       "custom": true,
+       "operations": [
+        18,
+        19,
+        11,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 1
+      },
+      {
+       "device": 2,
+       "button": 8,
+       "gesture": 1,
+       "custom": false,
+       "operations": [],
+       "fixed": [
+        -1
+       ],
+       "default": null
+      }
+     ]
+    },
+    {
+     "min_firmware": "1.0.1.27",
+     "max_firmware": "1.0.1.27",
+     "anc": [],
+     "eq_presets": true,
+     "simple_eq": {
+      "freqLow": 140.0,
+      "qLow": 0.8,
+      "freqPeak": 980.0,
+      "qPeak": 0.7,
+      "freqHigh": 3400.0,
+      "qHigh": 1.0
+     },
+     "advanced_eq": true,
+     "bass_boost": false,
+     "spatial_audio": false,
+     "codecs": [],
+     "ear_detection": false,
+     "low_latency": true,
+     "dual_connection": true,
+     "fit_test": false,
+     "default_controls": "080201020903010209020103080301030802010713030107120201090103010901",
+     "gestures": [
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 2,
+       "custom": true,
+       "operations": [
+        8,
+        9,
+        11,
+        31
+       ],
+       "fixed": [
+        29
+       ],
+       "default": 9
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 3,
+       "custom": true,
+       "operations": [
+        8,
+        9,
+        11,
+        31
+       ],
+       "fixed": [],
+       "default": 8
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 7,
+       "custom": true,
+       "operations": [
+        18,
+        19,
+        11,
+        31
+       ],
+       "fixed": [],
+       "default": null
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 9,
+       "custom": true,
+       "operations": [
+        18,
+        19,
+        11,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 1
+      },
+      {
+       "device": 2,
+       "button": 8,
+       "gesture": 1,
+       "custom": false,
+       "operations": [],
+       "fixed": [
+        -1
+       ],
+       "default": null
+      }
+     ]
+    },
+    {
+     "min_firmware": "1.0.1.28",
+     "anc": [],
+     "eq_presets": true,
+     "simple_eq": {
+      "freqLow": 140.0,
+      "qLow": 0.8,
+      "freqPeak": 980.0,
+      "qPeak": 0.7,
+      "freqHigh": 3400.0,
+      "qHigh": 1.0
+     },
+     "advanced_eq": true,
      "bass_boost": false,
      "spatial_audio": false,
      "codecs": [],
@@ -1239,6 +1431,9 @@
       }
      ]
     }
+   ],
+   "reports": [
+    "data/nothing/reports/B174_1.0.1.28.txt"
    ]
   },
   {
@@ -1360,19 +1555,19 @@
   {
    "product_id": "B190",
    "name": "Nothing Ear (3a)",
-   "codename": "",
+   "codename": "b190",
    "names": [
-    "Nothing Ear (3a)"
+    "Nothing Ear (3a)",
+    "Ear (3a)"
    ],
    "kind": "earbuds",
    "brand": "Nothing",
-   "tried": "nadamas",
    "crc": true,
    "activate": true,
    "head_tracking": false,
-   "source": "nadamas (MIT), which read product B190 (90 b1) from a real Ear (3a); Nothing X 3.4.15 does not list it, so its features are nadamas' and its gestures unknown",
    "configs": [
     {
+     "max_firmware": "1.0.1.36",
      "anc": [
       "high",
       "mid",
@@ -1382,7 +1577,16 @@
       "off"
      ],
      "eq_presets": true,
-     "bass_boost": true,
+     "simple_eq": {
+      "freqLow": 140,
+      "qLow": 0.8,
+      "freqPeak": 980,
+      "qPeak": 0.7,
+      "freqHigh": 3400,
+      "qHigh": 1
+     },
+     "advanced_eq": true,
+     "bass_boost": false,
      "spatial_audio": true,
      "codecs": [
       "ldac"
@@ -1390,11 +1594,471 @@
      "ear_detection": true,
      "low_latency": true,
      "dual_connection": true,
-     "fit_test": false,
-     "default_controls": "",
-     "gestures": []
+     "fit_test": true,
+     "default_controls": "0c020102090301020902010308030103080201071603010716020109250301092502010b2503010b2502010c0103010c01",
+     "gestures": [
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 2,
+       "custom": true,
+       "operations": [
+        9,
+        8,
+        11,
+        31
+       ],
+       "fixed": [
+        29
+       ],
+       "default": 9
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 3,
+       "custom": true,
+       "operations": [
+        9,
+        8,
+        11,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 8
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 7,
+       "custom": true,
+       "operations": [
+        10,
+        18,
+        19,
+        37,
+        11,
+        31,
+        29,
+        1
+       ],
+       "fixed": [],
+       "default": 22
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 9,
+       "custom": true,
+       "operations": [
+        10,
+        18,
+        19,
+        37,
+        11,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 37
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 11,
+       "custom": true,
+       "operations": [
+        37,
+        1
+       ],
+       "fixed": [],
+       "default": 37
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 3,
+       "custom": false,
+       "operations": [],
+       "fixed": [
+        -1
+       ],
+       "default": null
+      }
+     ]
+    },
+    {
+     "min_firmware": "1.0.1.37",
+     "max_firmware": "1.0.1.60",
+     "anc": [
+      "high",
+      "mid",
+      "low",
+      "adaptive",
+      "transparency",
+      "off"
+     ],
+     "eq_presets": true,
+     "simple_eq": {
+      "freqLow": 140,
+      "qLow": 0.8,
+      "freqPeak": 980,
+      "qPeak": 0.7,
+      "freqHigh": 3400,
+      "qHigh": 1
+     },
+     "advanced_eq": true,
+     "bass_boost": false,
+     "spatial_audio": true,
+     "codecs": [
+      "ldac"
+     ],
+     "ear_detection": true,
+     "low_latency": true,
+     "dual_connection": true,
+     "fit_test": true,
+     "default_controls": "0c020102090301020902010308030103080201071603010716020109250301092502010b2503010b2502010c0103010c01",
+     "gestures": [
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 2,
+       "custom": true,
+       "operations": [
+        9,
+        8,
+        11,
+        31
+       ],
+       "fixed": [
+        29
+       ],
+       "default": 9
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 3,
+       "custom": true,
+       "operations": [
+        9,
+        8,
+        11,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 8
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 7,
+       "custom": true,
+       "operations": [
+        10,
+        18,
+        19,
+        37,
+        11,
+        31,
+        29,
+        1
+       ],
+       "fixed": [],
+       "default": 22
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 9,
+       "custom": true,
+       "operations": [
+        10,
+        18,
+        19,
+        37,
+        11,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 37
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 11,
+       "custom": true,
+       "operations": [
+        37,
+        1
+       ],
+       "fixed": [],
+       "default": 37
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 3,
+       "custom": false,
+       "operations": [],
+       "fixed": [
+        -1
+       ],
+       "default": null
+      }
+     ]
+    },
+    {
+     "min_firmware": "1.0.1.61",
+     "max_firmware": "1.0.1.72",
+     "anc": [
+      "high",
+      "mid",
+      "low",
+      "adaptive",
+      "transparency",
+      "off"
+     ],
+     "eq_presets": true,
+     "simple_eq": {
+      "freqLow": 140,
+      "qLow": 0.8,
+      "freqPeak": 980,
+      "qPeak": 0.7,
+      "freqHigh": 3400,
+      "qHigh": 1
+     },
+     "advanced_eq": true,
+     "bass_boost": false,
+     "spatial_audio": true,
+     "codecs": [
+      "ldac"
+     ],
+     "ear_detection": true,
+     "low_latency": true,
+     "dual_connection": true,
+     "fit_test": true,
+     "default_controls": "0c020102090301020902010308030103080201071603010716020109250301092502010b2503010b2502010c0103010c01",
+     "gestures": [
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 2,
+       "custom": true,
+       "operations": [
+        9,
+        8,
+        11,
+        31
+       ],
+       "fixed": [
+        29
+       ],
+       "default": 9
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 3,
+       "custom": true,
+       "operations": [
+        9,
+        8,
+        11,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 8
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 7,
+       "custom": true,
+       "operations": [
+        10,
+        18,
+        19,
+        37,
+        11,
+        31,
+        29,
+        1
+       ],
+       "fixed": [],
+       "default": 22
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 9,
+       "custom": true,
+       "operations": [
+        10,
+        18,
+        19,
+        37,
+        11,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 37
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 11,
+       "custom": true,
+       "operations": [
+        37,
+        1
+       ],
+       "fixed": [],
+       "default": 37
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 3,
+       "custom": false,
+       "operations": [],
+       "fixed": [
+        -1
+       ],
+       "default": null
+      }
+     ]
+    },
+    {
+     "min_firmware": "1.0.1.73",
+     "anc": [
+      "high",
+      "mid",
+      "low",
+      "adaptive",
+      "transparency",
+      "off"
+     ],
+     "eq_presets": true,
+     "simple_eq": {
+      "freqLow": 140,
+      "qLow": 0.8,
+      "freqPeak": 980,
+      "qPeak": 0.7,
+      "freqHigh": 3400,
+      "qHigh": 1
+     },
+     "advanced_eq": true,
+     "bass_boost": false,
+     "spatial_audio": true,
+     "codecs": [
+      "ldac"
+     ],
+     "ear_detection": true,
+     "low_latency": true,
+     "dual_connection": true,
+     "fit_test": true,
+     "default_controls": "0c020102090301020902010308030103080201071603010716020109250301092502010b2503010b2502010c0103010c01",
+     "gestures": [
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 2,
+       "custom": true,
+       "operations": [
+        9,
+        8,
+        11,
+        31
+       ],
+       "fixed": [
+        29
+       ],
+       "default": 9
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 3,
+       "custom": true,
+       "operations": [
+        9,
+        8,
+        11,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 8
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 7,
+       "custom": true,
+       "operations": [
+        10,
+        18,
+        19,
+        37,
+        11,
+        31,
+        29,
+        1
+       ],
+       "fixed": [],
+       "default": 22
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 9,
+       "custom": true,
+       "operations": [
+        10,
+        18,
+        19,
+        37,
+        11,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 37
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 11,
+       "custom": true,
+       "operations": [
+        37,
+        1
+       ],
+       "fixed": [],
+       "default": 37
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 3,
+       "custom": false,
+       "operations": [],
+       "fixed": [
+        -1
+       ],
+       "default": null
+      }
+     ]
     }
-   ]
+   ],
+   "tried": "nadamas",
+   "source": "nadamas (MIT), which read product B190 (90 b1) from a real Ear (3a) before Nothing X listed it; its features and gestures are now Nothing X 3.10.5's"
   },
   {
    "product_id": "B163",
@@ -2072,7 +2736,6 @@
    ],
    "kind": "earbuds",
    "brand": "CMF",
-   "tried": "nada",
    "crc": true,
    "activate": true,
    "head_tracking": false,
@@ -2173,7 +2836,8 @@
       }
      ]
     }
-   ]
+   ],
+   "tried": "nada"
   },
   {
    "product_id": "B185",
@@ -2290,7 +2954,6 @@
    ],
    "kind": "earbuds",
    "brand": "CMF",
-   "tried": "nadamas",
    "crc": true,
    "activate": true,
    "head_tracking": false,
@@ -2506,7 +3169,8 @@
       }
      ]
     }
-   ]
+   ],
+   "tried": "nadamas"
   },
   {
    "product_id": "B170",
@@ -2824,6 +3488,7 @@
      "dual_connection": true,
      "fit_test": false,
      "dirac_opteo": true,
+     "power_off_time": true,
      "default_controls": "04060a0701060a010b0605012306010716",
      "gestures": [
       {
@@ -2926,8 +3591,1141 @@
        ],
        "default": null
       }
+     ]
+    }
+   ]
+  },
+  {
+   "product_id": "B198",
+   "name": "Nothing Headphone (a)",
+   "codename": "b198",
+   "names": [
+    "Nothing Headphone (a)"
+   ],
+   "kind": "headphones",
+   "brand": "Nothing",
+   "crc": true,
+   "activate": true,
+   "head_tracking": false,
+   "configs": [
+    {
+     "anc": [
+      "high",
+      "mid",
+      "low",
+      "adaptive",
+      "transparency",
+      "off"
      ],
-     "power_off_time": true
+     "eq_presets": true,
+     "simple_eq": {
+      "freqLow": 140,
+      "qLow": 0.8,
+      "freqPeak": 980,
+      "qPeak": 0.7,
+      "freqHigh": 3500,
+      "qHigh": 1
+     },
+     "advanced_eq": true,
+     "bass_boost": true,
+     "spatial_audio": true,
+     "codecs": [
+      "ldac"
+     ],
+     "ear_detection": false,
+     "low_latency": true,
+     "dual_connection": true,
+     "fit_test": false,
+     "power_off_time": true,
+     "default_controls": "0306010716060a010b060a0701",
+     "gestures": [
+      {
+       "device": 6,
+       "button": 10,
+       "gesture": 1,
+       "custom": true,
+       "operations": [
+        32,
+        11,
+        31,
+        10,
+        24,
+        29,
+        34,
+        1
+       ],
+       "fixed": [
+        -3
+       ],
+       "default": 11
+      },
+      {
+       "device": 6,
+       "button": 10,
+       "gesture": 7,
+       "custom": true,
+       "operations": [
+        32,
+        11,
+        31,
+        10,
+        33,
+        29,
+        34,
+        1
+       ],
+       "fixed": [
+        -3
+       ],
+       "default": 1
+      },
+      {
+       "device": 6,
+       "button": 1,
+       "gesture": 1,
+       "custom": false,
+       "operations": [],
+       "fixed": [
+        2
+       ],
+       "default": null
+      },
+      {
+       "device": 6,
+       "button": 1,
+       "gesture": 7,
+       "custom": true,
+       "operations": [
+        10,
+        1
+       ],
+       "fixed": [],
+       "default": 22
+      },
+      {
+       "device": 6,
+       "button": 1,
+       "gesture": -4,
+       "custom": false,
+       "operations": [],
+       "fixed": [
+        -4
+       ],
+       "default": null
+      },
+      {
+       "device": 6,
+       "button": 1,
+       "gesture": -5,
+       "custom": false,
+       "operations": [],
+       "fixed": [
+        -1
+       ],
+       "default": null
+      },
+      {
+       "device": 6,
+       "button": 1,
+       "gesture": -6,
+       "custom": false,
+       "operations": [],
+       "fixed": [
+        -2
+       ],
+       "default": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "product_id": "B186",
+   "name": "Nothing Headphone (a)",
+   "codename": "b186",
+   "names": [
+    "Nothing Headphone (a)"
+   ],
+   "kind": "headphones",
+   "brand": "Nothing",
+   "crc": true,
+   "activate": true,
+   "head_tracking": false,
+   "configs": [
+    {
+     "anc": [
+      "high",
+      "mid",
+      "low",
+      "adaptive",
+      "transparency",
+      "off"
+     ],
+     "eq_presets": true,
+     "simple_eq": {
+      "freqLow": 140,
+      "qLow": 0.8,
+      "freqPeak": 980,
+      "qPeak": 0.7,
+      "freqHigh": 3500,
+      "qHigh": 1
+     },
+     "advanced_eq": true,
+     "bass_boost": true,
+     "spatial_audio": true,
+     "codecs": [
+      "ldac"
+     ],
+     "ear_detection": false,
+     "low_latency": true,
+     "dual_connection": true,
+     "fit_test": false,
+     "power_off_time": true,
+     "default_controls": "0306010716060a010b060a0701",
+     "gestures": [
+      {
+       "device": 6,
+       "button": 10,
+       "gesture": 1,
+       "custom": true,
+       "operations": [
+        32,
+        11,
+        31,
+        10,
+        24,
+        29,
+        34,
+        1
+       ],
+       "fixed": [
+        -3
+       ],
+       "default": 11
+      },
+      {
+       "device": 6,
+       "button": 10,
+       "gesture": 7,
+       "custom": true,
+       "operations": [
+        32,
+        11,
+        31,
+        10,
+        33,
+        29,
+        34,
+        1
+       ],
+       "fixed": [
+        -3
+       ],
+       "default": 1
+      },
+      {
+       "device": 6,
+       "button": 1,
+       "gesture": 1,
+       "custom": false,
+       "operations": [],
+       "fixed": [
+        2
+       ],
+       "default": null
+      },
+      {
+       "device": 6,
+       "button": 1,
+       "gesture": 7,
+       "custom": true,
+       "operations": [
+        10,
+        1
+       ],
+       "fixed": [],
+       "default": 22
+      },
+      {
+       "device": 6,
+       "button": 1,
+       "gesture": -4,
+       "custom": false,
+       "operations": [],
+       "fixed": [
+        -4
+       ],
+       "default": null
+      },
+      {
+       "device": 6,
+       "button": 1,
+       "gesture": -5,
+       "custom": false,
+       "operations": [],
+       "fixed": [
+        -1
+       ],
+       "default": null
+      },
+      {
+       "device": 6,
+       "button": 1,
+       "gesture": -6,
+       "custom": false,
+       "operations": [],
+       "fixed": [
+        -2
+       ],
+       "default": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "product_id": "B192",
+   "name": "Nothing Headphone (1) Pro",
+   "codename": "b192",
+   "names": [
+    "Nothing Headphone (1) Pro"
+   ],
+   "kind": "headphones",
+   "brand": "Nothing",
+   "crc": true,
+   "activate": true,
+   "head_tracking": false,
+   "configs": [
+    {
+     "anc": [
+      "high",
+      "mid",
+      "low",
+      "adaptive",
+      "transparency",
+      "off"
+     ],
+     "eq_presets": true,
+     "simple_eq": {
+      "freqLow": 140,
+      "qLow": 0.8,
+      "freqPeak": 980,
+      "qPeak": 0.7,
+      "freqHigh": 3500,
+      "qHigh": 1
+     },
+     "advanced_eq": true,
+     "bass_boost": false,
+     "spatial_audio": true,
+     "codecs": [
+      "ldac"
+     ],
+     "ear_detection": true,
+     "low_latency": true,
+     "dual_connection": true,
+     "fit_test": false,
+     "middle_eq": true,
+     "default_controls": "0306010716060a010b060a0701",
+     "gestures": [
+      {
+       "device": 6,
+       "button": 10,
+       "gesture": 1,
+       "custom": true,
+       "operations": [
+        11,
+        31,
+        10,
+        29,
+        24,
+        1
+       ],
+       "fixed": [],
+       "default": 11
+      },
+      {
+       "device": 6,
+       "button": 10,
+       "gesture": 7,
+       "custom": true,
+       "operations": [
+        11,
+        10,
+        29,
+        1
+       ],
+       "fixed": [],
+       "default": 1
+      },
+      {
+       "device": 6,
+       "button": 1,
+       "gesture": 1,
+       "custom": false,
+       "operations": [],
+       "fixed": [
+        2
+       ],
+       "default": null
+      },
+      {
+       "device": 6,
+       "button": 1,
+       "gesture": 7,
+       "custom": true,
+       "operations": [
+        10,
+        1
+       ],
+       "fixed": [],
+       "default": 22
+      },
+      {
+       "device": 6,
+       "button": 1,
+       "gesture": -4,
+       "custom": false,
+       "operations": [],
+       "fixed": [
+        -4
+       ],
+       "default": null
+      },
+      {
+       "device": 6,
+       "button": 1,
+       "gesture": -5,
+       "custom": false,
+       "operations": [],
+       "fixed": [
+        -1
+       ],
+       "default": null
+      },
+      {
+       "device": 6,
+       "button": 1,
+       "gesture": -6,
+       "custom": false,
+       "operations": [],
+       "fixed": [
+        -2
+       ],
+       "default": null
+      },
+      {
+       "device": 6,
+       "button": 1,
+       "gesture": -7,
+       "custom": false,
+       "operations": [],
+       "fixed": [
+        -7
+       ],
+       "default": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "product_id": "B189",
+   "name": "CMF Clip Pro",
+   "codename": "b189",
+   "names": [
+    "CMF Clip Pro"
+   ],
+   "kind": "earbuds",
+   "brand": "CMF",
+   "crc": true,
+   "activate": true,
+   "head_tracking": false,
+   "configs": [
+    {
+     "max_firmware": "1.0.1.83",
+     "anc": [],
+     "eq_presets": true,
+     "simple_eq": {
+      "freqLow": 140,
+      "qLow": 0.8,
+      "freqPeak": 980,
+      "qPeak": 0.7,
+      "freqHigh": 3400,
+      "qHigh": 1
+     },
+     "bass_boost": true,
+     "spatial_audio": true,
+     "codecs": [
+      "ldac"
+     ],
+     "ear_detection": false,
+     "low_latency": true,
+     "dual_connection": true,
+     "fit_test": false,
+     "dirac_opteo": true,
+     "leakage_protection": true,
+     "default_controls": "0f03010209030103080301071203010901020102090201030802010713020109010401010104010201040103010401070104010a010409020104090301",
+     "gestures": [
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 2,
+       "custom": true,
+       "operations": [
+        8,
+        9,
+        11,
+        31,
+        1
+       ],
+       "fixed": [
+        29
+       ],
+       "default": 9
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 3,
+       "custom": true,
+       "operations": [
+        8,
+        9,
+        11,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 8
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 7,
+       "custom": true,
+       "operations": [
+        18,
+        19,
+        11,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": null
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 9,
+       "custom": true,
+       "operations": [
+        18,
+        19,
+        11,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 1
+      },
+      {
+       "device": 4,
+       "button": 1,
+       "gesture": 10,
+       "custom": true,
+       "operations": [
+        23,
+        1
+       ],
+       "fixed": [],
+       "default": 1
+      },
+      {
+       "device": 4,
+       "button": 1,
+       "gesture": 1,
+       "custom": true,
+       "operations": [
+        2,
+        9,
+        8,
+        11,
+        17,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 1
+      },
+      {
+       "device": 4,
+       "button": 1,
+       "gesture": 2,
+       "custom": true,
+       "operations": [
+        2,
+        9,
+        8,
+        11,
+        17,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 1
+      },
+      {
+       "device": 4,
+       "button": 9,
+       "gesture": 2,
+       "custom": true,
+       "operations": [
+        3,
+        25,
+        1
+       ],
+       "fixed": [],
+       "default": null
+      },
+      {
+       "device": 4,
+       "button": 1,
+       "gesture": 3,
+       "custom": true,
+       "operations": [
+        2,
+        9,
+        8,
+        11,
+        17,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 1
+      },
+      {
+       "device": 4,
+       "button": 9,
+       "gesture": 3,
+       "custom": true,
+       "operations": [
+        26,
+        1
+       ],
+       "fixed": [],
+       "default": null
+      },
+      {
+       "device": 4,
+       "button": 1,
+       "gesture": 7,
+       "custom": true,
+       "operations": [
+        11,
+        17,
+        31,
+        1
+       ],
+       "fixed": [
+        -1
+       ],
+       "default": 1
+      },
+      {
+       "device": 2,
+       "button": 8,
+       "gesture": 1,
+       "custom": false,
+       "operations": [],
+       "fixed": [
+        -1
+       ],
+       "default": null
+      },
+      {
+       "device": 4,
+       "button": 1,
+       "gesture": 9,
+       "custom": false,
+       "operations": [],
+       "fixed": [
+        -1
+       ],
+       "default": null
+      }
+     ]
+    },
+    {
+     "min_firmware": "1.0.1.84",
+     "anc": [],
+     "eq_presets": true,
+     "simple_eq": {
+      "freqLow": 140,
+      "qLow": 0.8,
+      "freqPeak": 980,
+      "qPeak": 0.7,
+      "freqHigh": 3400,
+      "qHigh": 1
+     },
+     "bass_boost": true,
+     "spatial_audio": true,
+     "codecs": [
+      "ldac"
+     ],
+     "ear_detection": false,
+     "low_latency": true,
+     "dual_connection": true,
+     "fit_test": false,
+     "dirac_opteo": true,
+     "leakage_protection": true,
+     "default_controls": "0f03010209030103080301071203010901020102090201030802010713020109010401010104010201040103010401070104010a010409020104090301",
+     "gestures": [
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 2,
+       "custom": true,
+       "operations": [
+        8,
+        9,
+        11,
+        31,
+        1
+       ],
+       "fixed": [
+        29
+       ],
+       "default": 9
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 3,
+       "custom": true,
+       "operations": [
+        8,
+        9,
+        11,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 8
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 7,
+       "custom": true,
+       "operations": [
+        18,
+        19,
+        11,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": null
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 9,
+       "custom": true,
+       "operations": [
+        18,
+        19,
+        11,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 1
+      },
+      {
+       "device": 4,
+       "button": 1,
+       "gesture": 10,
+       "custom": true,
+       "operations": [
+        23,
+        1
+       ],
+       "fixed": [],
+       "default": 1
+      },
+      {
+       "device": 4,
+       "button": 1,
+       "gesture": 1,
+       "custom": true,
+       "operations": [
+        2,
+        9,
+        8,
+        11,
+        17,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 1
+      },
+      {
+       "device": 4,
+       "button": 1,
+       "gesture": 2,
+       "custom": true,
+       "operations": [
+        2,
+        9,
+        8,
+        11,
+        17,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 1
+      },
+      {
+       "device": 4,
+       "button": 9,
+       "gesture": 2,
+       "custom": true,
+       "operations": [
+        3,
+        25,
+        1
+       ],
+       "fixed": [],
+       "default": null
+      },
+      {
+       "device": 4,
+       "button": 1,
+       "gesture": 3,
+       "custom": true,
+       "operations": [
+        2,
+        9,
+        8,
+        11,
+        17,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 1
+      },
+      {
+       "device": 4,
+       "button": 9,
+       "gesture": 3,
+       "custom": true,
+       "operations": [
+        26,
+        1
+       ],
+       "fixed": [],
+       "default": null
+      },
+      {
+       "device": 4,
+       "button": 1,
+       "gesture": 7,
+       "custom": true,
+       "operations": [
+        11,
+        17,
+        31,
+        1
+       ],
+       "fixed": [
+        -1
+       ],
+       "default": 1
+      },
+      {
+       "device": 2,
+       "button": 8,
+       "gesture": 1,
+       "custom": false,
+       "operations": [],
+       "fixed": [
+        -1
+       ],
+       "default": null
+      },
+      {
+       "device": 4,
+       "button": 1,
+       "gesture": 9,
+       "custom": false,
+       "operations": [],
+       "fixed": [
+        -1
+       ],
+       "default": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "product_id": "B193",
+   "name": "CMF Buds Neo",
+   "codename": "b193",
+   "names": [
+    "CMF Buds Neo"
+   ],
+   "kind": "earbuds",
+   "brand": "CMF",
+   "crc": true,
+   "activate": true,
+   "head_tracking": false,
+   "configs": [
+    {
+     "anc": [
+      "high",
+      "mid",
+      "low",
+      "adaptive",
+      "transparency",
+      "off"
+     ],
+     "eq_presets": true,
+     "simple_eq": {
+      "freqLow": 140,
+      "qLow": 0.8,
+      "freqPeak": 980,
+      "qPeak": 0.7,
+      "freqHigh": 3400,
+      "qHigh": 1
+     },
+     "bass_boost": true,
+     "spatial_audio": true,
+     "codecs": [],
+     "ear_detection": false,
+     "low_latency": true,
+     "dual_connection": true,
+     "fit_test": false,
+     "dirac_opteo": true,
+     "default_controls": "080201020902010308020107160201090103010209030103080301071603010901",
+     "gestures": [
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 2,
+       "custom": true,
+       "operations": [
+        2,
+        8,
+        9,
+        11,
+        31,
+        1
+       ],
+       "fixed": [
+        3
+       ],
+       "default": 9
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 3,
+       "custom": true,
+       "operations": [
+        8,
+        9,
+        11,
+        31,
+        1
+       ],
+       "fixed": [
+        -1
+       ],
+       "default": 8
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 7,
+       "custom": true,
+       "operations": [
+        10,
+        11,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 22
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 9,
+       "custom": true,
+       "operations": [
+        18,
+        19,
+        11,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "product_id": "B201",
+   "name": "Nothing (product B201)",
+   "codename": "b201",
+   "names": [],
+   "kind": "earbuds",
+   "brand": "Nothing",
+   "crc": true,
+   "activate": true,
+   "head_tracking": false,
+   "configs": [
+    {
+     "anc": [
+      "high",
+      "mid",
+      "low",
+      "adaptive",
+      "transparency",
+      "off"
+     ],
+     "eq_presets": true,
+     "simple_eq": {
+      "freqLow": 140.0,
+      "qLow": 0.8,
+      "freqPeak": 980.0,
+      "qPeak": 0.7,
+      "freqHigh": 3400.0,
+      "qHigh": 1.0
+     },
+     "advanced_eq": true,
+     "bass_boost": true,
+     "spatial_audio": true,
+     "codecs": [
+      "ldac"
+     ],
+     "ear_detection": true,
+     "low_latency": true,
+     "dual_connection": true,
+     "fit_test": true,
+     "call_transparency": true,
+     "default_controls": "0902010209030102090201030803010308020107160301071602010901030109010401070b",
+     "gestures": [
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 2,
+       "custom": true,
+       "operations": [
+        9,
+        8,
+        11,
+        31
+       ],
+       "fixed": [
+        29
+       ],
+       "default": 9
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 3,
+       "custom": true,
+       "operations": [
+        9,
+        8,
+        11,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 8
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 7,
+       "custom": true,
+       "operations": [
+        10,
+        11,
+        31,
+        18,
+        19,
+        29,
+        1
+       ],
+       "fixed": [],
+       "default": 22
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 9,
+       "custom": true,
+       "operations": [
+        10,
+        11,
+        31,
+        18,
+        19,
+        1
+       ],
+       "fixed": [],
+       "default": 1
+      },
+      {
+       "device": 4,
+       "button": 1,
+       "gesture": 7,
+       "custom": true,
+       "operations": [
+        33,
+        11,
+        1
+       ],
+       "fixed": [
+        29
+       ],
+       "default": 11
+      },
+      {
+       "device": 4,
+       "button": 1,
+       "gesture": 2,
+       "custom": true,
+       "operations": [],
+       "fixed": [
+        29
+       ],
+       "default": 29
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 3,
+       "custom": false,
+       "operations": [],
+       "fixed": [
+        -1
+       ],
+       "default": null
+      }
+     ]
     }
    ]
   }

@@ -77,6 +77,9 @@ brand's protocol doc. When it is reported, add the link; when the project fixes 
 |---|---|---|
 | EQ preset numbers (`C01F`, `F010`): Nothing X uses 0 balanced, 1 voice, 2 more treble, 3 more bass, 4 Dirac, 5 custom, consistently in three places; nada and nadamas number them in screen order (1 more bass, 3 voice). Not settled on hardware yet. | Nothing X 3.4.15; `docs/nothing/PROTOCOL.md` section 5 | No |
 
+- **Ear (3a) bass boost (2026-12-01):** nadamas lists it; Nothing X 3.10.5's feature table has the model's `ultraBass` off. PairFree follows
+  Nothing X.
+
 ## Earshot (Skullcandy / Bragi, research only)
 
 [github.com/HellzYeahh/earshot](https://github.com/HellzYeahh/earshot), MIT. Read at revision

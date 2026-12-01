@@ -252,6 +252,28 @@ noise reduction for cancelling and for calls, volume adjust); Nothing X 3.4.15 w
 PairFree offers no others. The app there also sent `C063`, `F00A` (the clock), `F070` (not in 3.4.15) and `FC21` (a log), none of which
 PairFree needs.
 
+## 6.3 Nothing X 3.10.5 (read 2026-12-01)
+
+The owner supplied Nothing X 3.10.5; its Kotlin layer, command table and bundled lists were read as for 3.4.15 (decompiled outside the repo).
+
+- **Products added:** Headphone (a) (B198 and B186; a user's report is B198), Headphone (1) Pro (B192), CMF Clip Pro (B189), CMF Buds Neo
+  (B193) and B201, which the app names nowhere (it shares the Ear (3)'s table row). Names are from `devices_info_list.json`. None has a Kotlin
+  class: the app drives them with its generic protocol (CRC, activation). E494 and E495 are speakers and are left out.
+- **Feature table:** the Ear (open) has the presets and the advanced equalizer from 1.0.1.28; the Ear (3a) is now Nothing X's own row (bass
+  boost off, unlike nadamas'; the advanced equalizer and the fit test on); some gesture tables and Dirac values changed.
+- **Sound leakage protection** (CMF Clip Pro, `supportLeakageProtection`): the scenario mode, `F075` writes and `C071` reads one byte, 2
+  protection and 0 off (`EqualizerLeakageGuard.isLeakageOn`, `SCENARIO_MODE_OFF`). Inferred for the write: the app was seen in code to write 0,
+  and 2 is the value it treats as on.
+- **Middle equalizer** (Headphone (1) Pro, `supportMiddleEq`): `C06C`/`F06C` its mode, `C06D`/`F06D` its curve, four bands. Listed as open in
+  `data/completeness.json`.
+- **Also new:** studio mode (`C068`, `E01C`; read only in the app), detail enhancement (`C069`/`F069`; no product has it), and an unnamed mode
+  (`C072`/`F076`). `data/unused_ids.json` says why each is unused.
+- **The Flutter layer of 3.10.5:** blocked: it is built with Dart 3.13 and blutter cannot read that snapshot format yet; checked: `libapp.so`'s
+  symbols (`_kDartSnapshotData` and `_kDartSnapshotText` in one snapshot, where blutter wants the VM and isolate snapshots apart) and blutter's
+  latest commit (2026-08-18), which stops at that symbol. Head tracking on the new headphones is decided there (`data/completeness.json`).
+
+None of this has been tried on earbuds, apart from what the user's Headphone (a) report shows (PairFree 0.12.0's reads answered).
+
 ## 7. Not yet
 
 - **Dual connection** (`F01A` write, `C027` read): built 2026-11-13 from Nothing X's Kotlin (`TWSDeviceExtKt.dual`, `DualConnectViewModel`): one byte, 1 on and 0 off, any

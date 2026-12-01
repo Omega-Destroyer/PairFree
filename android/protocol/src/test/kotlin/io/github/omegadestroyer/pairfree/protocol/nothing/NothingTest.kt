@@ -71,6 +71,21 @@ class NothingTest {
         assertEquals(null, setting(one, "power_off_time"))
     }
 
+    /** Nothing X 3.10.5: the scenario mode's 2 is sound leakage protection, on the models whose table row has it. */
+    @Test
+    fun soundLeakageProtectionOnTheClipPro() {
+        val clip = session("B189")
+        clip.receive(reply(NothingCommand.GET_SCENARIO_MODE, "00"))
+        assertEquals(Setting.Toggle("leakage_protection", false), setting(clip, "leakage_protection"))
+        val on = clip.change(SettingChange.Toggle("leakage_protection", true))!!.single()
+        assertEquals(NothingCommand.SET_SCENARIO_MODE, on.command)
+        assertEquals("02", hex(on.payload))
+        assertEquals("00", hex(clip.change(SettingChange.Toggle("leakage_protection", false))!!.single().payload))
+        val other = session("B171")
+        other.receive(reply(NothingCommand.GET_SCENARIO_MODE, "02"))
+        assertEquals(null, setting(other, "leakage_protection"))
+    }
+
     @Test
     fun theAdvancedEqualizerCurveOfARecording() {
         // data/nothing/reports/B174_1.0.1.28.txt (issue #91): the curve an Ear (open) answered C04D with, which is the one Nothing X had written.

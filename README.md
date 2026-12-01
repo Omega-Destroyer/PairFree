@@ -1,16 +1,29 @@
-# PairFree: open-source app for earbuds and headphones, on Android and Windows
+# PairFree: open-source app for earbuds and headphones, on Android, Windows and Linux
 
-PairFree is a free, open-source app that controls wireless earbuds and headphones of many brands from one place, on **Android and on Windows**. It
+PairFree is a free, open-source app that controls wireless earbuds and headphones of many brands from one place, on **Android, Windows and Linux**. It
 is an alternative to the Soundcore, Bose Music, JBL Headphones, Sony | Sound Connect, Galaxy Wearable, Nothing X, PeatsAudio (SOUNDPEATS), QCY,
-1MORE, EarFun, Melomania (Cambridge Audio), Sennheiser Smart Control, Jabra Sound+, Skullcandy, HUAWEI AI Life and HeyMelody (OnePlus and OPPO) apps, and a way to change AirPods
-and Pixel Buds settings on Android: noise cancelling, the equalizer, touch controls and more, with no account and no internet.
+1MORE, EarFun, Melomania (Cambridge Audio), Sennheiser Smart Control, Jabra Sound+, Skullcandy, HUAWEI AI Life, HeyMelody (OnePlus and OPPO), Baseus,
+Dell Audio and Fairbuds apps, and a way to change AirPods and Pixel Buds settings on Android: noise cancelling, the equalizer, touch controls and more,
+with no account and no internet.
 
-## Now on Windows
+## Why this project exists
+
+- **Interoperability.** Earbuds and headphones are sold as ordinary Bluetooth devices, but the settings that make them worth buying live behind
+  the maker's phone app. On a computer, or on a phone the maker did not plan for, they work as plain audio and nothing more. PairFree speaks the same
+  control protocol the maker's app does, so the same settings work on Android, Windows and Linux.
+- **One app for many devices.** Whoever owns earbuds from more than one maker, or a household that does, otherwise installs one app per brand, each
+  with its own account, permissions, updates and look. PairFree gives every brand the same screens.
+- **Your devices, your data.** No account, no analytics, no server in between, and on Android not even the internet permission. The settings of a
+  device you own should not depend on a company's server or on an app that may one day be withdrawn.
+- **In the open.** Every protocol is documented, the code is GPL-licensed, and the way the protocols were worked out, and why that is lawful
+  interoperability work, is written down: see [Is this allowed?](#is-this-allowed).
+
+## Now on Windows and Linux
 
 **Almost none of these earbuds and headphones has an app for Windows.** Their settings (noise cancelling, the equalizer, touch controls) can only be
-changed from a phone, and a PC is left with plain Bluetooth audio. PairFree for Windows changes that: one small portable program, no installer, that
+changed from a phone, and a PC is left with plain Bluetooth audio. PairFree for Windows and Linux changes that: one small program, no installer, that
 does what the Android app does for the same earbuds, in a window made for a mouse, with a tray icon for the battery and quick switches.
-[Everything about it is on its page](docs/WINDOWS.md).
+[Everything about the Windows program is on its page](docs/WINDOWS.md), and [the Linux one's is here](docs/LINUX.md).
 
 ## Get it
 
@@ -20,18 +33,18 @@ does what the Android app does for the same earbuds, in a window made for a mous
 | **Windows** 10 or 11, 64-bit | `PairFree.exe` from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). Put it anywhere and run it. |
 | **Linux**, 64-bit, with GTK 4 and BlueZ | `PairFree-<version>-linux-x86_64.tar.gz` from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). Unpack it and run `./PairFree`, or `./install.sh`. See [PairFree for Linux](docs/LINUX.md). |
 
-Latest release: v0.23.0. Your earbuds must be paired in the phone's or PC's Bluetooth settings first. A few brands need a newer Android:
+Latest release: v0.23.0. Your earbuds must be paired in the phone's or computer's Bluetooth settings first. A few brands need a newer Android:
 AirPods need Android 17, or one of the few phones on Android 16 that already open their settings channel
-([AirPods and Beats](docs/devices/apple.md)); they are not on Windows.
+([AirPods and Beats](docs/devices/apple.md)); they are not on Windows or Linux.
 
 ## Why PairFree
 
 - **No account, no internet.** Nothing to sign up for. The Android app does not even have the internet permission.
-- **Nothing leaves your phone or PC** unless you share it yourself, such as a device report or an equalizer profile. No ads, no analytics, no crash
-  reports. (The Windows program asks once whether it may look for updates on GitHub, and does nothing else online.)
+- **Nothing leaves your phone or computer** unless you share it yourself, such as a device report or an equalizer profile. No ads, no analytics, no
+  crash reports. (The Windows program asks once whether it may look for updates on GitHub, and does nothing else online; Linux has no update check.)
 - **One app instead of a drawer full of them.** Every brand gets the same screens.
-- **Light and quick.** About 7 MB on Android and 22 MB on Windows, with no login and no server to wait for.
-- **Open source** (GPL-3.0), with every protocol documented and tested, and reproducible builds.
+- **Light and quick.** About 8 MB on Android and 26 MB on Windows and Linux (7 MB to download on Linux), with no login and no server to wait for.
+- **Open source** (GPL-3.0), with every protocol documented and tested, and reproducible Android builds.
 - **Your look.** Four are built in, and they follow through the screens, the device drawings and the widget (below).
 - **Your equalizer, as files.** Save your own curves, and export and share them.
 
@@ -76,24 +89,31 @@ The same screens and the same earbuds' settings, laid out for a window: a sideba
 battery and a menu for noise control and equalizer profiles. Settings live in one readable file, `PairFree.toml`, beside the program. It needs Windows 10
 (version 1809) or 11 and the earbuds paired in Windows' Bluetooth settings; every brand is there except AirPods and the Beats on Apple's chips, which
 Windows gives programs no way to reach. See [PairFree for Windows](docs/WINDOWS.md).
-On Windows, the Bose QuietComfort Ultra Headphones (2nd Gen) can also be set over their USB-C cable, from the next release on.
+On Windows, the Bose QuietComfort Ultra Headphones (2nd Gen) can also be set over their USB-C cable.
 
-**Linux:** a version contributed by [@YoannDev90](https://github.com/YoannDev90) is released from 0.23.0, with the same screens, GTK 4 and BlueZ; see
-[PairFree for Linux](docs/LINUX.md) for what it covers and leaves out.
+## On Linux
+
+New in 0.23.0, contributed by [@YoannDev90](https://github.com/YoannDev90) ([pull request #94](https://github.com/Omega-Destroyer/PairFree/pull/94)): the same
+screens and the same earbuds' settings, drawn with GTK 4, on X11 and Wayland, with a tray icon on desktops that show one and the settings in one readable file
+under `~/.config/pairfree/`. Download `PairFree-<version>-linux-x86_64.tar.gz` from the releases, unpack it and run `./PairFree`, or run `./install.sh` for a menu entry
+(no root needed). It needs GTK 4 and BlueZ, which every mainstream desktop has, and the earbuds paired in the system's Bluetooth settings.
+It talks to the earbuds over BlueZ, both the classic serial channel most brands use and Bluetooth LE command services.
+
+**Left out for now:** earbuds that can only be found by scanning for a Bluetooth LE advert (every QCY model among them), AirPods and the Beats on
+Apple's chips, Bose over USB-C, and an update check. Stock GNOME shows no tray icons without an extension, and without a tray, closing the window ends
+PairFree. A JBL Endurance Peak 4 has been tried on real earbuds with an earlier build; the release builds were checked to start on Ubuntu 24.04, Debian 13 and
+Fedora 44. [PairFree for Linux](docs/LINUX.md) has the details.
 
 ## Looks
 
 The screens, the device drawings and the widget follow the look you choose: Studio (dark, the default), Studio Light, **Material You** (your phone's own
-colours; on Windows, its accent colour) and **Sketchbook** (hand-drawn). A new look is one file added by pull request ([docs/LOOKS.md](docs/LOOKS.md)).
+colours; on Windows, its accent colour; on Linux, its light or dark setting) and **Sketchbook** (hand-drawn). A new look is one file added by pull request ([docs/LOOKS.md](docs/LOOKS.md)).
 
 <p>
   <img src="docs/screenshots/look-studio-light.png" width="250" alt="The Studio Light look">
   <img src="docs/screenshots/look-material-you.png" width="250" alt="The Material You look">
   <img src="docs/screenshots/look-sketchbook.png" width="250" alt="The Sketchbook look">
 </p>
-
-PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing (and its
-CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO, Baseus, Dell or Fairphone.
 
 ## Supported brands
 
@@ -151,7 +171,8 @@ differ, and credit you in [CONTRIBUTORS.md](CONTRIBUTORS.md).
 2. Tap **Copy device report**.
 3. [Open a new issue](https://github.com/Omega-Destroyer/PairFree/issues/new) and paste it. Say what worked and what did not.
 
-If PairFree cannot connect, the connect screen has **Copy connection report**: paste that instead.
+If PairFree cannot connect, the connect screen has **Copy connection report**: paste that instead. If your earbuds are paired but PairFree does not list them
+at all, the same screen has **Missing your earbuds?**: pick the device and it copies what Android says about it (the address and your name masked) for the issue.
 
 ### Record from the official app
 
@@ -197,6 +218,32 @@ Each brand also has a page on the [web site](https://omega-destroyer.github.io/P
 - [Open-source HUAWEI AI Life alternative for FreeBuds](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
 - [Open-source HeyMelody alternative for OnePlus and OPPO earbuds](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
 <!-- site-links:end -->
+
+## Is this allowed?
+
+PairFree exists so that devices you own work with the systems you use, and so that one app can replace many. To do that it speaks the same Bluetooth
+protocol each maker's own app speaks, which the project learns by studying how those devices and apps behave. The project believes this is lawful, and
+says why in the open, because the law recognises it:
+
+- **Reverse engineering for interoperability is lawful in the places most of its users and authors live.** In the European Union the Software
+  Directive (2009/24/EC, Articles 5(3), 6 and 8) lets a lawful user study a program and decompile it where that is needed to make an independent program
+  work with it, and makes contract terms that say otherwise void. Canada's Copyright Act (section 30.61) has an interoperability exception, and in the United States
+  courts have held that studying software to build compatible products is fair use (*Sega v. Accolade*, *Sony v. Connectix*), a view the Supreme
+  Court's *Google v. Oracle* decision supports for reusing an interface so that others can work with a platform.
+- **Facts about how a device works are not owned.** A command number, or which byte means which noise mode, is a fact. PairFree publishes facts about
+  protocols and writes its own code from them; it does not copy anyone's expression.
+- **Nothing that belongs to a maker is in this repository.** No app code, libraries, firmware images, keys or credentials. Apps are read on the authors' own
+  computers, outside the repository. PairFree's programs call no maker's servers and need no account, and they never send firmware-update or
+  factory-reset traffic without your explicit confirmation in that moment.
+- **Names identify, they do not endorse.**
+
+[docs/LEGAL.md](docs/LEGAL.md) says what the project does and does not do; it is not legal advice, and
+laws differ by country. **If you represent a maker and think something here is yours to protect, please open an issue and say what and where**: it will
+be read promptly and anything that is your protected material will be removed. And if you publish official documentation or an open control protocol,
+PairFree will use it and credit you.
+
+PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing (and its
+CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO, Baseus, Dell or Fairphone.
 
 ## Credits
 
@@ -253,6 +300,8 @@ The Galaxy Buds code in `android/protocol/src/main/kotlin/io/github/omegadestroy
 is ported from GalaxyBudsClient, which is licensed under version 3 of the GPL only, so those
 files are GPL-3.0-only. The app built with them is shared under version 3.
 
-The app uses one library besides AndroidX and Kotlin: [hiddenapibypass](https://github.com/LSPosed/AndroidHiddenApiBypass) by LSPosed (Apache-2.0),
+The Linux program links to GTK 4, GLib, Cairo, Pango and BlueZ's library, which your system provides; PairFree does not ship them.
+
+The Android app uses one library besides AndroidX and Kotlin: [hiddenapibypass](https://github.com/LSPosed/AndroidHiddenApiBypass) by LSPosed (Apache-2.0),
 which lets it open the AirPods' Bluetooth channel on phones where Android hides the needed socket (see the note under the
 [AirPods and Beats table](docs/devices/apple.md)).

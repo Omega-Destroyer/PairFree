@@ -110,12 +110,6 @@
       "reported": "2026-11-30"
     },
     {
-      "id": "unlisted-device-report",
-      "brand": "all",
-      "what": "A way to copy what Android says about a paired device PairFree does not list (name, class, services), for missing or unsupported earbuds.",
-      "reported": "issues #95 and #103"
-    },
-    {
       "id": "samsung-buds2-phone-side-features",
       "brand": "samsung",
       "what": "Galaxy Buds2 on a non-Samsung phone: 360 Audio and the Samsung Seamless Codec. Both are the phone's work (the surround rendering from the head sensor, and the codec in its Bluetooth stack), so PairFree cannot supply them; Gaming mode, asked for with them, was built.",

@@ -1,6 +1,8 @@
 package io.github.omegadestroyer.pairfree
 
 
+import io.github.omegadestroyer.pairfree.protocol.UnlistedReport
+import android.bluetooth.BluetoothDevice
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Application
@@ -147,20 +149,54 @@ class Hub(private val app: Application) {
     fun pairedEarbuds(): List<Paired> {
         if (!hasPermission() || adapter?.isEnabled != true) return emptyList()
         return adapter.bondedDevices
+            .mapNotNull { listing(it).first }
+            .sortedBy { it.shownName }
+    }
+
+    /** A paired device PairFree does not list, as the connect screen offers it and as Android describes it (issues #95 and #103). */
+    data class Unlisted(val shownName: String, val device: UnlistedReport.Device, val verdict: String)
+
+    @SuppressLint("MissingPermission") // checked first
+    fun unlistedDevices(): List<Unlisted> {
+        if (!hasPermission() || adapter?.isEnabled != true) return emptyList()
+        return adapter.bondedDevices
             .mapNotNull { d ->
-                val name = d.name ?: d.address
-                val uuids = d.uuids.orEmpty().map { it.uuid.toString() }
-                // The brand first (Identify, data/identify.json), then that brand's own code picks the model and the
-                // service to open ([io.github.omegadestroyer.pairfree.brands.BrandSpec.paired]); a brand's earbuds it cannot
-                // control (Sony's LE side, 1MORE's Tuya models, EarFun's on other chips) drop out there.
-                val spec = Identify.maker(name, uuids)?.let { Brands[it] } ?: return@mapNotNull null
-                val major = d.bluetoothClass?.majorDeviceClass
-                val audio = major == BluetoothClass.Device.Major.AUDIO_VIDEO
-                val unspecified = major == null || major == BluetoothClass.Device.Major.UNCATEGORIZED
-                val alias = d.alias?.takeIf { it.isNotBlank() && it != name }
-                if (audio || (unspecified && spec.matchesWithoutAudioClass)) spec.paired(d.address, name, uuids)?.copy(alias = alias) else null
+                val (paired, verdict) = listing(d)
+                if (paired != null) return@mapNotNull null
+                val type = when (d.type) {
+                    BluetoothDevice.DEVICE_TYPE_CLASSIC -> "classic"
+                    BluetoothDevice.DEVICE_TYPE_LE -> "LE"
+                    BluetoothDevice.DEVICE_TYPE_DUAL -> "classic and LE"
+                    else -> "unknown"
+                }
+                Unlisted(
+                    d.alias?.takeIf { it.isNotBlank() } ?: d.name ?: d.address,
+                    UnlistedReport.Device(
+                        d.name, d.address, d.bluetoothClass?.majorDeviceClass, d.bluetoothClass?.deviceClass, type,
+                        d.uuids.orEmpty().map { it.uuid.toString() },
+                    ),
+                    verdict,
+                )
             }
             .sortedBy { it.shownName }
+    }
+
+    /** [d] as earbuds PairFree can control, or else why it is not one (in English, for the report). */
+    @SuppressLint("MissingPermission") // the callers checked
+    private fun listing(d: BluetoothDevice): Pair<Paired?, String> {
+        val name = d.name ?: d.address
+        val uuids = d.uuids.orEmpty().map { it.uuid.toString() }
+        // The brand first (Identify, data/identify.json), then that brand's own code picks the model and the
+        // service to open ([io.github.omegadestroyer.pairfree.brands.BrandSpec.paired]); a brand's earbuds it cannot
+        // control (Sony's LE side, 1MORE's Tuya models, EarFun's on other chips) drop out there.
+        val spec = Identify.maker(name, uuids)?.let { Brands[it] } ?: return null to "no brand recognised from its name or services"
+        val major = d.bluetoothClass?.majorDeviceClass
+        val audio = major == BluetoothClass.Device.Major.AUDIO_VIDEO
+        val unspecified = major == null || major == BluetoothClass.Device.Major.UNCATEGORIZED
+        val brand = spec.brand.name.lowercase()
+        if (!audio && !(unspecified && spec.matchesWithoutAudioClass)) return null to "taken for $brand, but Android does not class it as audio"
+        val paired = spec.paired(d.address, name, uuids) ?: return null to "taken for $brand, but PairFree cannot control this one"
+        return paired.copy(alias = d.alias?.takeIf { it.isNotBlank() && it != name }) to ""
     }
 
     /** When the current channel opened, on [snoopClockMs]; null while none is open. */

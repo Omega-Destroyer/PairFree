@@ -1024,6 +1024,10 @@
     <string name="status_battery_one">Battery %1$s</string>
     <string name="copy_report">Copy device report</string>
     <string name="report_copied">Copied. Paste it into a device report issue on the project page to help support these earbuds.</string>
+    <string name="missing_device">Missing your earbuds?</string>
+    <string name="missing_device_pick">Which paired device is missing?</string>
+    <string name="missing_device_copied">Copied what Android says about it. Paste it into a new issue on the project page.</string>
+    <string name="missing_device_none">Every paired device is already in the list. If yours is missing, pair it in Android\'s Bluetooth settings first.</string>
     <string name="copy_connection_report">Copy connection report</string>
     <string name="connection_report_copied">Copied. Paste it into a new issue on the project page, so we can see why the connection failed.</string>
     <string name="factory_reset">Factory reset</string>

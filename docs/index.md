@@ -21,7 +21,7 @@ The screens, the device drawings and the widget follow the look you choose:
 
 <p><img src="https://omega-destroyer.github.io/PairFree/screenshots/look-studio-light.png" width="250" alt="The Studio Light look"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/look-material-you.png" width="250" alt="The Material You look"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/look-sketchbook.png" width="250" alt="The Sketchbook look"></p>
 
-It covers 1052 models from 21 brands. Pick yours:
+It covers 1058 models from 21 brands. Pick yours:
 
 - [Open-source SOUNDPEATS app (a PeatsAudio alternative)](https://omega-destroyer.github.io/PairFree/open-source-soundpeats-app/): 88 SOUNDPEATS models
 - [Open-source Soundcore app (for Anker Soundcore earbuds)](https://omega-destroyer.github.io/PairFree/open-source-soundcore-app/): 83 Soundcore models
@@ -30,7 +30,7 @@ It covers 1052 models from 21 brands. Pick yours:
 - [Open-source Sony headphones app (a Sound Connect alternative)](https://omega-destroyer.github.io/PairFree/open-source-sony-app/): 24 Sony models
 - [Open-source Galaxy Buds app (without Galaxy Wearable)](https://omega-destroyer.github.io/PairFree/open-source-galaxy-buds-app/): 16 Samsung Galaxy Buds models
 - [Open-source AirPods app for Android (noise control and settings)](https://omega-destroyer.github.io/PairFree/open-source-airpods-beats-app/): 30 AirPods and Beats models
-- [Open-source Nothing X app alternative (Nothing Ear and CMF Buds)](https://omega-destroyer.github.io/PairFree/open-source-nothing-app/): 19 Nothing and CMF models
+- [Open-source Nothing X app alternative (Nothing Ear and CMF Buds)](https://omega-destroyer.github.io/PairFree/open-source-nothing-app/): 25 Nothing and CMF models
 - [Open-source Pixel Buds app (for Android phones that are not Pixels)](https://omega-destroyer.github.io/PairFree/open-source-pixel-buds-app/): 5 Google Pixel Buds models
 - [Open-source QCY app alternative](https://omega-destroyer.github.io/PairFree/open-source-qcy-app/): 194 QCY models
 - [Open-source 1MORE app alternative](https://omega-destroyer.github.io/PairFree/open-source-1more-app/): 48 1MORE models

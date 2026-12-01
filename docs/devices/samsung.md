@@ -18,6 +18,7 @@ Every other setting the model has appears as its own row on the tab where it fit
 - **Noise cancelling:** level, with one earbud, and voice detect.
 - **Calls and connection:** call settings, seamless connection, voice wake-up and balance.
 - **Gaming mode** on the Buds+, Live, Pro, Buds2, Buds2 Pro, FE, Core, Buds3, Buds3 Pro and Buds3 FE, also on phones that are not Samsung's (Samsung's app hides it there). Not tried on earbuds.
+- **Pause media when an earbud is taken out** and **siren detect** where Samsung's app has them, including on the Buds3 (pause media) and Buds3 Pro (both).
 - **Fit test and Find my earbuds.**
 - **Adapt Sound hearing test** (the earbuds make the tones; the result is kept as their Adapt Sound profile) on the Buds4 family, Buds On, H1 and T1.
 

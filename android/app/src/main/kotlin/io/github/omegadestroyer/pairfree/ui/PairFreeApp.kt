@@ -1,5 +1,6 @@
 package io.github.omegadestroyer.pairfree.ui
 
+import io.github.omegadestroyer.pairfree.Hub
 import android.Manifest
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -180,6 +181,7 @@ private fun NotConnectedScreen(vm: AppViewModel, status: LinkStatus) {
                 }
             }
         }
+        if (bluetoothOn) MissingDevice(vm)
         LanguageButton(Modifier.fillMaxWidth())
         LookButton(Modifier.fillMaxWidth())
         AppButton(
@@ -193,6 +195,40 @@ private fun NotConnectedScreen(vm: AppViewModel, status: LinkStatus) {
             style = Look.type.small,
             color = Look.colors.label,
             textAlign = TextAlign.Center,
+        )
+    }
+}
+
+/** For a paired device that is not in the list: the user picks it, and what Android says about it goes on the clipboard (issues #95 and #103). */
+@Composable
+private fun MissingDevice(vm: AppViewModel) {
+    val context = LocalContext.current
+    var offered by remember { mutableStateOf<List<Hub.Unlisted>?>(null) }
+    var result by remember { mutableStateOf<String?>(null) }
+    val label = stringResource(R.string.missing_device)
+    val copied = stringResource(R.string.missing_device_copied)
+    val none = stringResource(R.string.missing_device_none)
+    AppButton(
+        label,
+        {
+            val devices = vm.unlistedDevices()
+            result = if (devices.isEmpty()) none else null
+            offered = devices.takeIf { it.isNotEmpty() }
+        },
+        Modifier.fillMaxWidth(),
+    )
+    result?.let { Text(it, style = Look.type.small, color = Look.colors.secondaryText) }
+    offered?.let { devices ->
+        PickerDialog(
+            title = stringResource(R.string.missing_device_pick),
+            options = devices,
+            selected = null,
+            label = { it.shownName },
+            onPick = {
+                context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText(label, vm.unlistedReport(it)))
+                result = copied
+            },
+            onDismiss = { offered = null },
         )
     }
 }

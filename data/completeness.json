@@ -2551,6 +2551,81 @@
       "status": "open",
       "what": "Not in PairFree's table. Nothing X 3.4.15, which the table is read from (dated 2025-11-16), has no such product; a current Nothing X is needed. The device report (firmware 1.0.1.52) goes under data/nothing/reports/ once the model is added.",
       "reported": "issue #97"
+    },
+    {
+      "id": "dell-eb525-noise-control",
+      "brand": "dell",
+      "models": [
+        "Dell Pro 5 Earbuds (EB525), firmware 0x1560"
+      ],
+      "status": "open",
+      "what": "The noise control choice does nothing on a real EB525. Re-trace the write the Dell Audio app makes for this model, and make the Dell device report say which noise path was used and what the earbuds answered.",
+      "reported": "issue #87, 2026-11-30"
+    },
+    {
+      "id": "choice-row-long-value",
+      "brand": "all",
+      "models": [
+        "Android app"
+      ],
+      "status": "open",
+      "what": "A choice row with a long value squeezes its title to one letter per line (JBL touch control sets on the Endurance Peak 4).",
+      "reported": "issue #96, 2026-11-30, with screenshots"
+    },
+    {
+      "id": "jbl-peak4-no-answer-over-le",
+      "brand": "jbl",
+      "models": [
+        "JBL Endurance Peak 4"
+      ],
+      "status": "needs-report",
+      "what": "On one user's Xiaomi (Android 15) the Peak 4 gives no answer over LE, on the classic address and on the scanned one.",
+      "reported": "issue #96, 2026-11-30",
+      "needs": "A connection report from PairFree 0.22.0, which says how far the LE link got, taken with Bluetooth off on the Linux computer they also use with these earbuds.",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth/GattLink.kt",
+          "what": "since 0.22.0 it logs link up, the MTU request and the services found; the 0.20.0 report the user sent predates those lines"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin",
+          "glob": "\\.kt$",
+          "pattern": "gatt: link up",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "sony-paired-model-not-listed",
+      "brand": "sony",
+      "models": [
+        "WF-1000XM5",
+        "WF-1000XM6"
+      ],
+      "status": "needs-report",
+      "what": "A user with both sees only the XM6 on one phone and only the XM5 on another.",
+      "reported": "issue #103, 2026-12-01",
+      "needs": "The PairFree version, each pair's Bluetooth name as Android shows it on each phone, and whether Sony's own app finds the missing pair on that phone.",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/PairFreeApplication.kt",
+          "what": "pairedEarbuds lists every bonded audio device Identify gives a brand, with no limit and nothing merged by name or model"
+        },
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/sony/SonyModels.kt",
+          "what": "identify drops a name starting LE_ that offers neither Sony service; otherwise both models are accepted by name"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin",
+          "glob": "SonyModels\\.kt$",
+          "pattern": "LE_PREFIX",
+          "expect": "some"
+        }
+      ]
     }
   ]
 }

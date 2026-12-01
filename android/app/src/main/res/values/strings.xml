@@ -859,6 +859,8 @@
     <string name="setting_spatial_audio_note">Spatial audio turns bass boost and the equalizer presets off while it is on.</string>
     <string name="setting_head_tracking">Head tracking</string>
     <string name="setting_audio_360">360 Audio</string>
+    <string name="setting_samsung_game_mode">Gaming mode</string>
+    <string name="setting_samsung_game_mode_note">Less delay between picture and sound. Samsung\'s own app offers this only on Samsung phones, and turns it on while a game is open; on other phones PairFree keeps it on until you switch it off. The sound may break up where many wireless devices are in use.</string>
     <string name="setting_adjust_sound_fit">Adjust sound to fit</string>
     <string name="setting_adjust_sound_fit_note">The earbuds tune their sound to how they sit in your ears.</string>
     <string name="setting_voice_boost">Voice boost</string>

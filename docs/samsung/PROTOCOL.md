@@ -242,9 +242,10 @@ offers none.
 - every firmware update message (176 to 178, 187 to 190).
 
 Some settings PairFree reads but does not offer:
-- **Game mode** (message 135): every model but the 2019 Buds lists it, but GalaxyBudsClient
-  never sends it. Samsung's plugin shows why: on the Buds4 family it is not a setting but the
-  phone's state, which the app reports by itself (section 12).
+- **Gaming mode** on the other models. blocked: no Samsung app for the Buds Pro, Core or Buds3 FE is to hand, so whether their switch is the
+  same is not established; checked: the reference APKs hold no app for them, GalaxyBudsClient lists the feature and decodes the byte but never
+  writes it, and the Buds4 family's plugin (budsunitemgr 9.0.10) parses the byte and has no Gaming mode screen. The models with the switch are in
+  section 13, Gaming mode.
 - **Spatial audio** (`SET_SPATIAL_AUDIO`): GalaxyBudsClient turns it on only while it streams
   the head-tracking sensor to its own page.
 - **Also read only:** the hearing test values and the Buds3's newer settings (adaptive volume,
@@ -410,3 +411,14 @@ What was compared with GalaxyBudsClient's layout and what changed in PairFree:
 
 None of this has been tried on earbuds.
 
+### Gaming mode (read 2026-12-01, issue #100)
+
+Samsung's apps for the Buds+ (`popcornmgr`), Buds Live (`neobeanmgr`), Buds2 (`berrymgr`), Buds2 Pro (`zenithmgr`), Buds FE (`pearlmgr`),
+Buds3 (`jellymgr`) and Buds3 Pro (`paranmgr`) have a Gaming mode switch on their Labs screen ("Minimize audio delay"). It writes message 133
+with 1 or 0, the earbuds keep it, and their state reports it (`adjust_sound_sync`: byte 10 on the Buds+, byte 8 on later models). While it is on,
+each app also sends message 135: bit 0 the phone in use, bit 4 a game in the foreground (`GameModeManager`). All of it is hidden unless the phone is
+a Samsung with its Game Optimizing Service, which is where the app learns which app is in front.
+
+PairFree offers the switch on those seven models. On other phones it sends 135 with a game running (0x11) after turning the switch on, and again on
+connecting while the earbuds report it on; turning it off sends 135 with 0x01 first. On a Samsung phone it writes only the switch and leaves 135 to
+Samsung's app. Not tried on earbuds, and what the delay does is not measured.

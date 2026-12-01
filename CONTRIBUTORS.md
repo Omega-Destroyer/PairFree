@@ -81,6 +81,7 @@ A language is one file ([docs/TRANSLATING.md](docs/TRANSLATING.md)). Translators
 | [@iJahangard](https://github.com/iJahangard) | Persian (`fa`) ([#44](https://github.com/Omega-Destroyer/PairFree/issues/44)); the entries added after their file (about 1,000 by 2026-11-29: the newer brands and settings) were translated by AI and need a native speaker's check. Also the first right-to-left review with screenshots (the earbuds, sliders, arrows, signs and percentages fixed in 0.13.0) |
 | [@YoannDev90](https://github.com/YoannDev90) | French (`fr`) ([#90](https://github.com/Omega-Destroyer/PairFree/pull/90)); the entries left in English and the ones added since (about 930) were translated by AI and need a French speaker's check |
 | [@fthbrs](https://github.com/fthbrs) | Turkish (`tr`) ([#88](https://github.com/Omega-Destroyer/PairFree/issues/88)) |
+| [@ulikoenig](https://github.com/ulikoenig) | German (`de`): the whole file, checked line by line against the English |
 | [@louim-lbs](https://github.com/louim-lbs) | Jabra Elite Active 75t | The first Jabra device report: PairFree read the settings its firmware lists ([#20](https://github.com/Omega-Destroyer/PairFree/issues/20)) |
 
 ## And the projects PairFree learns from

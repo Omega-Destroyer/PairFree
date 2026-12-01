@@ -114,6 +114,18 @@
       "brand": "samsung",
       "what": "Galaxy Buds2 on a non-Samsung phone: 360 Audio and the Samsung Seamless Codec. Both are the phone's work (the surround rendering from the head sensor, and the codec in its Bluetooth stack), so PairFree cannot supply them; Gaming mode, asked for with them, was built.",
       "reported": "issue #100"
+    },
+    {
+      "id": "moondrop-brand",
+      "brand": "all",
+      "what": "Moondrop earbuds (Space Travel 2): not a brand PairFree has.",
+      "reported": "issue #104"
+    },
+    {
+      "id": "kz-brand",
+      "brand": "all",
+      "what": "KZ Bluetooth adapters (AZ09 and others, with the ZS10 Pro X): not a brand PairFree has.",
+      "reported": "issue #105"
     }
   ]
 }

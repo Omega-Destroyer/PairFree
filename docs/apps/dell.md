@@ -26,7 +26,7 @@ Almost none of these brands makes a Windows app, so on a PC their earbuds are pl
 
 ## Dell Audio models
 
-PairFree knows 9 Dell Audio models. No model of this brand has been tried on real earbuds with PairFree yet; support comes from the brand's own app and reports.
+PairFree knows 9 Dell Audio models. Models that have been tried on real earbuds: EB525.
 
 Dell support is read from the Dell Audio app 1.2.0. It has not been tried with PairFree on any product yet.
 
@@ -40,7 +40,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>WL3024</td><td>Dell Pro Wireless Headset</td><td>Battery, firmware, settings and EQ as reported</td><td>Awaiting hardware test</td></tr>
 <tr><td>WL5024</td><td>Dell Pro Plus Wireless ANC Headset</td><td>Battery, firmware, settings and EQ as reported, noise control</td><td>Awaiting hardware test</td></tr>
 <tr><td>WL7024</td><td>Dell Pro Premium Wireless ANC Headset</td><td>Battery, firmware, settings and EQ as reported, noise control</td><td>Awaiting hardware test</td></tr>
-<tr><td>EB525</td><td>Dell Pro 5 Earbuds</td><td>Battery, firmware, settings and EQ as reported, noise control, press controls</td><td>Awaiting hardware test</td></tr>
+<tr><td>EB525</td><td>Dell Pro 5 Earbuds</td><td>Battery, firmware, settings and EQ as reported, noise control, press controls</td><td>Hardware tested</td></tr>
 <tr><td>SL525</td><td>Dell Pro 5 Wireless Speakerphone</td><td>Battery, firmware, settings and EQ as reported</td><td>Awaiting hardware test</td></tr>
 <tr><td>WL327</td><td>Dell Pro 3 Wireless ANC Headset</td><td>Battery, firmware, settings and EQ as reported, noise control</td><td>Awaiting hardware test</td></tr>
 <tr><td>WL527</td><td>Dell Pro 5 Wireless ANC Headset</td><td>Battery, firmware, settings and EQ as reported, noise control</td><td>Awaiting hardware test</td></tr>

@@ -1,5 +1,8 @@
 # PairFree for Windows and macOS: the plan
 
+Linux builds from source and is not released yet: [LINUX.md](LINUX.md) says what it covers. It is the same shared code with its own side in
+`desktop/linux` (GTK 4, BlueZ), contributed by YoannDev90 ([pull request #94](https://github.com/Omega-Destroyer/PairFree/pull/94)).
+
 Approved by the owner on 2026-11-16. Phase 0 (the spike) is done: `desktop/spike/RESULTS.md`. This file is the plan the later phases follow;
 change it when a decision changes.
 

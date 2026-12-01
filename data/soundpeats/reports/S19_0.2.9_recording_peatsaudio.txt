@@ -1,0 +1,107 @@
+PairFree recording from the official app
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues so this model's controls and
+equalizer can be added. It holds no names, addresses or other personal data.
+
+Model:     SOUNDPEATS POP Clip2, firmware S19_20260713_v0.2.9
+App:       PairFree 0.22.0
+Phone:     Android 16 (API 36), motorola moto g37
+Recorded:  2026-11-30 23:05, phone's local time
+
+---- What PeatsAudio read from SOUNDPEATS POP Clip2, firmware S19_20260713_v0.2.9 (from the Bluetooth log) ----
+firmware_version 0309  raw=53 31 39 5f 32 30 32 36 30 37 31 33 5f 76 30 2e 32 2e 39
+battery_left 0306  raw=00 5a
+battery_right 0307  raw=00 5a
+battery_case 0323  raw=00 41
+game_mode 030E  raw=00 00
+multipoint 0314  raw=00 01
+ldac 0338  raw=00 00
+custom_keys 03AA  raw=01 02 02 01 03 03 04 03 05 04 06 08 07 05 08 06
+prompt_volume 0319  raw=00 28
+voice_language 0321  raw=00 00
+dynamic_eq 0331  raw=00 00
+spatial_audio 0357  raw=00 00
+ear_volume_left 0342  no reply
+ear_volume_right 0343  no reply
+privacy_mode 036B  raw=00 00
+water_drain 0350  raw=00 00
+reset_state 0367  raw=00 00
+phone_codec 0377  raw=00 05
+
+---- What PairFree reads on connect from SOUNDPEATS POP Clip2, firmware S19_20260713_v0.2.9 ----
+firmware_version 0309  raw=53 31 39 5f 32 30 32 36 30 37 31 33 5f 76 30 2e 32 2e 39
+battery_left 0306  raw=00 5a
+battery_right 0307  raw=00 5a
+battery_case 0323  raw=00 41
+anc_mode 0310  no reply
+anc_level 0324  no reply
+transparency_level 034C  no reply
+anc_env_adaptive 0364  no reply
+game_mode 030E  raw=00 00
+multipoint 0314  raw=00 01
+ldac 0338  raw=00 00
+le_audio 0335  no reply
+in_ear_detection 030C  no reply
+touch_disabled 0312  raw=00
+custom_keys 03AA  raw=01 02 02 01 03 03 04 03 05 04 06 08 07 05 08 06
+prompt_volume 0319  raw=00 28
+auto_shutdown 036E  raw=00 00
+voice_language 0321  raw=00 00
+dynamic_eq 0331  raw=00 00
+dynamic_bass 033C  no reply
+movie_mode 0327  raw=00 00
+spatial_audio 0357  raw=00 00
+panoramic_sound 0329  no reply
+dolby 0348  no reply
+adaptive_volume 0346  raw=00 00
+personal_volume 0340  no reply
+ear_volume_left 0342  no reply
+ear_volume_right 0343  no reply
+light_effect 030A  no reply
+privacy_mode 036B  raw=00 00
+fall_detection 0355  no reply
+water_drain 0350  raw=00 00
+reset_state 0367  raw=00 00
+find_left 034A  raw=00 00
+find_right 034B  raw=00 00
+earbud_color 0326  no reply
+hearing_protection 034E  no reply
+volume_balance 0375  no reply
+phone_codec 0377  raw=00 05
+
+---- Equalizer: the curves PeatsAudio sent ----
+Firmware:  S19_20260713_v0.2.9
+EQ:        command 0E02, 16 bands, master gain -0.5 dB
+
+1. SOUNDPEATS Classic
+1001ffe2007800000e66 1002ffe2010e00b40ccc 1003ffe2030cfed41800 1004ffe204b0003c0ccc 1005ffe21af400d21333 1006ffe22de4fe5c14cc 1007ffe24fb0fe982000 1008ffe2697800781999 1009ffe200ba00061ccc 100affe2017700061ccc 100bffe202ee00061ccc 100cffe205dc00061ccc 100dffe20bb800061ccc 100effe2177000061ccc 100fffe22ee000061ccc 1010ffe25dc000061ccc
+
+2. Treble enhancement
+1001ffe2007800000e66 1002ffe2010e00b40ccc 1003ffe2030cfed41800 1004ffe204b0003c0ccc 1005ffe21af400d21333 1006ffe22de4fe5c14cc 1007ffe24fb0fe982000 1008ffe2697800781999 1009ffe200ba00000ccc 100affe2017700000ccc 100bffe202ee00000ccc 100cffe205dc00000ccc 100dffe20bb800000ccc 100effe21770003c0ccc 100fffe22ee000780ccc 1010ffe25dc000780ccc
+
+3. Bass boost
+1001ffe2007800000e66 1002ffe2010e00b40ccc 1003ffe2030cfed41800 1004ffe204b0003c0ccc 1005ffe21af400d21333 1006ffe22de4fe5c14cc 1007ffe24fb0fe982000 1008ffe2697800781999 1009ffe200ba00780ccc 100affe2017700780ccc 100bffe202ee00780ccc 100cffe205dc003c0ccc 100dffe20bb800000ccc 100effe2177000000ccc 100fffe22ee000000ccc 1010ffe25dc000000ccc
+
+4. Bass reduction
+1001ffe2007800000e66 1002ffe2010e00b40ccc 1003ffe2030cfed41800 1004ffe204b0003c0ccc 1005ffe21af400d21333 1006ffe22de4fe5c14cc 1007ffe24fb0fe982000 1008ffe2697800781999 1009ffe200baff880ccc 100affe20177ff880ccc 100bffe202eeff880ccc 100cffe205dcffc40ccc 100dffe20bb800000ccc 100effe2177000000ccc 100fffe22ee000000ccc 1010ffe25dc000000ccc
+
+5. Rock&roll
+1001ffe2007800000e66 1002ffe2010e00b40ccc 1003ffe2030cfed41800 1004ffe204b0003c0ccc 1005ffe21af400d21333 1006ffe22de4fe5c14cc 1007ffe24fb0fe982000 1008ffe2697800781999 1009ffe200ba003c0ccc 100affe2017700780ccc 100bffe202ee00780ccc 100cffe205dc00780ccc 100dffe20bb8ff100ccc 100effe21770003c0ccc 100fffe22ee000780ccc 1010ffe25dc000780ccc
+
+6. Popular
+1001ffe2007800000e66 1002ffe2010e00b40ccc 1003ffe2030cfed41800 1004ffe204b0003c0ccc 1005ffe21af400d21333 1006ffe22de4fe5c14cc 1007ffe24fb0fe982000 1008ffe2697800781999 1009ffe200baff880ccc 100affe20177003c0ccc 100bffe202ee00780ccc 100cffe205dc00780ccc 100dffe20bb8003c0ccc 100effe21770ff880ccc 100fffe22ee0ffc40ccc 1010ffe25dc0ff880ccc
+
+7. Electronic
+1001ffe2007800000e66 1002ffe2010e00b40ccc 1003ffe2030cfed41800 1004ffe204b0003c0ccc 1005ffe21af400d21333 1006ffe22de4fe5c14cc 1007ffe24fb0fe982000 1008ffe2697800781999 1009ffe200ba00780ccc 100affe2017700780ccc 100bffe202ee003c0ccc 100cffe205dcffc40ccc 100dffe20bb8003c0ccc 100effe2177000000ccc 100fffe22ee0003c0ccc 1010ffe25dc000b40ccc
+
+8. Folk
+1001ffe2007800000e66 1002ffe2010e00b40ccc 1003ffe2030cfed41800 1004ffe204b0003c0ccc 1005ffe21af400d21333 1006ffe22de4fe5c14cc 1007ffe24fb0fe982000 1008ffe2697800781999 1009ffe200baff100ccc 100affe2017700f00ccc 100bffe202eeff880ccc 100cffe205dcffc40ccc 100dffe20bb8003c0ccc 100effe2177000780ccc 100fffe22ee000780ccc 1010ffe25dc0ffc40ccc
+
+9. Classical Music
+1001ffe2007800000e66 1002ffe2010e00b40ccc 1003ffe2030cfed41800 1004ffe204b0003c0ccc 1005ffe21af400d21333 1006ffe22de4fe5c14cc 1007ffe24fb0fe982000 1008ffe2697800781999 1009ffe200ba00780ccc 100affe2017700780ccc 100bffe202ee003c0ccc 100cffe205dc003c0ccc 100dffe20bb8ffc40ccc 100effe21770ffc40ccc 100fffe22ee0ff880ccc 1010ffe25dc0ff4c0ccc
+
+10. Book Whisper
+1001ffe2007800000e66 1002ffe2010e00b40ccc 1003ffe2030cfed41800 1004ffe204b0003c0ccc 1005ffe21af400d21333 1006ffe22de4fe5c14cc 1007ffe24fb0fe982000 1008ffe2697800781999 1009ffe200bafd300ccc 100affe2017700780ccc 100bffe202ee00780ccc 100cffe205dc003c0ccc 100dffe20bb8003c0ccc 100effe2177000f00ccc 100fffe22ee000780ccc 1010ffe25dc0fd300ccc
+
+11. SOUNDPEATS Classic
+1001ffe2007800000e66 1002ffe2010e00b40ccc 1003ffe2030cfed41800 1004ffe204b0003c0ccc 1005ffe21af400d21333 1006ffe22de4fe5c14cc 1007ffe24fb0fe982000 1008ffe2697800781999 1009ffe200ba00061ccc 100affe2017700061ccc 100bffe202ee00061ccc 100cffe205dc00061ccc 100dffe20bb800061ccc 100effe2177000061ccc 100fffe22ee000061ccc 1010ffe25dc000061ccc

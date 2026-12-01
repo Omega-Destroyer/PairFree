@@ -1,0 +1,389 @@
+PairFree recording from the official app
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues so this model's controls and
+equalizer can be added. It holds no names, addresses or other personal data.
+
+Model:     SOUNDPEATS POP Clip2, firmware S19_20260713_v0.2.9
+App:       PairFree 0.22.0
+Phone:     Android 16 (API 36), motorola moto g37
+Recorded:  2026-12-01 00:14, phone's local time
+
+---- What PeatsAudio read from SOUNDPEATS POP Clip2, firmware S19_20260713_v0.2.9 (from the Bluetooth log) ----
+firmware_version     0309  'S19_20260713_v0.2.9'                    raw=53 31 39 5f 32 30 32 36 30 37 31 33 5f 76 30 2e 32 2e 39
+battery_left         0306  100                                      raw=00 64
+battery_right        0307  100                                      raw=00 64
+battery_case         0323  60                                       raw=00 3c
+anc_mode             0310  no reply
+anc_level            0324  no reply
+transparency_level   034C  no reply
+anc_env_adaptive     0364  no reply
+game_mode            030E  0                                        raw=00 00
+multipoint           0314  1                                        raw=00 01
+ldac                 0338  0                                        raw=00 00
+le_audio             0335  no reply
+in_ear_detection     030C  no reply
+touch_disabled       0312                                           raw=00
+custom_keys          03AA  tap L -> vol-, tap R -> vol+, double L -> play/pause, double R -> play/pause, triple L -> game mode, triple R -> assistant, hold L -> prev, hold R -> next raw=01 02 02 01 03 03 04 03 05 04 06 08 07 05 08 06
+prompt_volume        0319  40                                       raw=00 28
+auto_shutdown        036E  0                                        raw=00 00
+voice_language       0321  0                                        raw=00 00
+dynamic_eq           0331  0                                        raw=00 00
+dynamic_bass         033C  no reply
+movie_mode           0327  0                                        raw=00 00
+spatial_audio        0357  0                                        raw=00 00
+panoramic_sound      0329  no reply
+dolby                0348  no reply
+adaptive_volume      0346  0                                        raw=00 00
+personal_volume      0340  no reply
+ear_volume_left      0342  no reply
+ear_volume_right     0343  no reply
+light_effect         030A  no reply
+privacy_mode         036B  0                                        raw=00 00
+fall_detection       0355  no reply
+water_drain          0350  0                                        raw=00 00
+reset_state          0367  0                                        raw=00 00
+find_left            034A  0                                        raw=00 00
+find_right           034B  0                                        raw=00 00
+earbud_color         0326  no reply
+hearing_protection   034E  no reply
+volume_balance       0375  no reply
+phone_codec          0377  5                                        raw=00 05
+
+---- What PairFree reads on connect from SOUNDPEATS POP Clip2, firmware S19_20260713_v0.2.9 ----
+firmware_version     0309  'S19_20260713_v0.2.9'                    raw=53 31 39 5f 32 30 32 36 30 37 31 33 5f 76 30 2e 32 2e 39
+battery_left         0306  100                                      raw=00 64
+battery_right        0307  100                                      raw=00 64
+battery_case         0323  60                                       raw=00 3c
+anc_mode             0310  no reply
+anc_level            0324  no reply
+transparency_level   034C  no reply
+anc_env_adaptive     0364  no reply
+game_mode            030E  0                                        raw=00 00
+multipoint           0314  1                                        raw=00 01
+ldac                 0338  0                                        raw=00 00
+le_audio             0335  no reply
+in_ear_detection     030C  no reply
+touch_disabled       0312                                           raw=00
+custom_keys          03AA  tap L -> vol-, tap R -> vol+, double L -> play/pause, double R -> play/pause, triple L -> game mode, triple R -> assistant, hold L -> prev, hold R -> next raw=01 02 02 01 03 03 04 03 05 04 06 08 07 05 08 06
+prompt_volume        0319  40                                       raw=00 28
+auto_shutdown        036E  0                                        raw=00 00
+voice_language       0321  0                                        raw=00 00
+dynamic_eq           0331  0                                        raw=00 00
+dynamic_bass         033C  no reply
+movie_mode           0327  0                                        raw=00 00
+spatial_audio        0357  0                                        raw=00 00
+panoramic_sound      0329  no reply
+dolby                0348  no reply
+adaptive_volume      0346  0                                        raw=00 00
+personal_volume      0340  no reply
+ear_volume_left      0342  no reply
+ear_volume_right     0343  no reply
+light_effect         030A  no reply
+privacy_mode         036B  0                                        raw=00 00
+fall_detection       0355  no reply
+water_drain          0350  0                                        raw=00 00
+reset_state          0367  0                                        raw=00 00
+find_left            034A  0                                        raw=00 00
+find_right           034B  0                                        raw=00 00
+earbud_color         0326  no reply
+hearing_protection   034E  no reply
+volume_balance       0375  no reply
+phone_codec          0377  5                                        raw=00 05
+
+---- Equalizer: the curves PeatsAudio sent ----
+Firmware:  S19_20260713_v0.2.9
+EQ:        command 0E02, 16 bands, master gain -0.5 dB
+
+1. Classic
+   Hz   40 62 90 125 250 260 400 500 1000 2000 2300 3916 4000 6800 8000 9000
+   dB   +0 +0 +3 +0 +0 -5 +1 +0 +0 +0 +3.5 -7 +0 -6 +0 +2
+   Q    0.9 0.8 0.8 0.8 0.8 1.5 0.8 0.8 0.8 0.8 1.2 1.3 0.8 2 0.8 1.6
+   1001ffe2007800000e66
+   1002ffe200ba00000ccc
+   1003ffe2010e00b40ccc
+   1004ffe2017700000ccc
+   1005ffe202ee00000ccc
+   1006ffe2030cfed41800
+   1007ffe204b0003c0ccc
+   1008ffe205dc00000ccc
+   1009ffe20bb800000ccc
+   100affe2177000000ccc
+   100bffe21af400d21333
+   100cffe22de4fe5c14cc
+   100dffe22ee000000ccc
+   100effe24fb0fe982000
+   100fffe25dc000000ccc
+   1010ffe2697800781999
+
+2. Treble enhancement
+   Hz   40 62 90 125 250 260 400 500 1000 2000 2300 3916 4000 6800 8000 9000
+   dB   +0 +0 +3 +0 +0 -5 +1 +0 +0 +1 +3.5 -7 +2 -6 +2 +2
+   Q    0.9 0.8 0.8 0.8 0.8 1.5 0.8 0.8 0.8 0.8 1.2 1.3 0.8 2 0.8 1.6
+   1001ffe2007800000e66
+   1002ffe200ba00000ccc
+   1003ffe2010e00b40ccc
+   1004ffe2017700000ccc
+   1005ffe202ee00000ccc
+   1006ffe2030cfed41800
+   1007ffe204b0003c0ccc
+   1008ffe205dc00000ccc
+   1009ffe20bb800000ccc
+   100affe21770003c0ccc
+   100bffe21af400d21333
+   100cffe22de4fe5c14cc
+   100dffe22ee000780ccc
+   100effe24fb0fe982000
+   100fffe25dc000780ccc
+   1010ffe2697800781999
+
+3. Bass boost
+   Hz   40 62 90 125 250 260 400 500 1000 2000 2300 3916 4000 6800 8000 9000
+   dB   +0 +2 +3 +2 +2 -5 +1 +1 +0 +0 +3.5 -7 +0 -6 +0 +2
+   Q    0.9 0.8 0.8 0.8 0.8 1.5 0.8 0.8 0.8 0.8 1.2 1.3 0.8 2 0.8 1.6
+   1001ffe2007800000e66
+   1002ffe200ba00780ccc
+   1003ffe2010e00b40ccc
+   1004ffe2017700780ccc
+   1005ffe202ee00780ccc
+   1006ffe2030cfed41800
+   1007ffe204b0003c0ccc
+   1008ffe205dc003c0ccc
+   1009ffe20bb800000ccc
+   100affe2177000000ccc
+   100bffe21af400d21333
+   100cffe22de4fe5c14cc
+   100dffe22ee000000ccc
+   100effe24fb0fe982000
+   100fffe25dc000000ccc
+   1010ffe2697800781999
+
+4. Bass reduction
+   Hz   40 62 90 125 250 260 400 500 1000 2000 2300 3916 4000 6800 8000 9000
+   dB   +0 -2 +3 -2 -2 -5 +1 -1 +0 +0 +3.5 -7 +0 -6 +0 +2
+   Q    0.9 0.8 0.8 0.8 0.8 1.5 0.8 0.8 0.8 0.8 1.2 1.3 0.8 2 0.8 1.6
+   1001ffe2007800000e66
+   1002ffe200baff880ccc
+   1003ffe2010e00b40ccc
+   1004ffe20177ff880ccc
+   1005ffe202eeff880ccc
+   1006ffe2030cfed41800
+   1007ffe204b0003c0ccc
+   1008ffe205dcffc40ccc
+   1009ffe20bb800000ccc
+   100affe2177000000ccc
+   100bffe21af400d21333
+   100cffe22de4fe5c14cc
+   100dffe22ee000000ccc
+   100effe24fb0fe982000
+   100fffe25dc000000ccc
+   1010ffe2697800781999
+
+5. Rock&roll
+   Hz   40 62 90 125 250 260 400 500 1000 2000 2300 3916 4000 6800 8000 9000
+   dB   +0 +1 +3 +2 +2 -5 +1 +2 -4 +1 +3.5 -7 +2 -6 +2 +2
+   Q    0.9 0.8 0.8 0.8 0.8 1.5 0.8 0.8 0.8 0.8 1.2 1.3 0.8 2 0.8 1.6
+   1001ffe2007800000e66
+   1002ffe200ba003c0ccc
+   1003ffe2010e00b40ccc
+   1004ffe2017700780ccc
+   1005ffe202ee00780ccc
+   1006ffe2030cfed41800
+   1007ffe204b0003c0ccc
+   1008ffe205dc00780ccc
+   1009ffe20bb8ff100ccc
+   100affe21770003c0ccc
+   100bffe21af400d21333
+   100cffe22de4fe5c14cc
+   100dffe22ee000780ccc
+   100effe24fb0fe982000
+   100fffe25dc000780ccc
+   1010ffe2697800781999
+
+6. Popular
+   Hz   40 62 90 125 250 260 400 500 1000 2000 2300 3916 4000 6800 8000 9000
+   dB   +0 -2 +3 +1 +2 -5 +1 +2 +1 -2 +3.5 -7 -1 -6 -2 +2
+   Q    0.9 0.8 0.8 0.8 0.8 1.5 0.8 0.8 0.8 0.8 1.2 1.3 0.8 2 0.8 1.6
+   1001ffe2007800000e66
+   1002ffe200baff880ccc
+   1003ffe2010e00b40ccc
+   1004ffe20177003c0ccc
+   1005ffe202ee00780ccc
+   1006ffe2030cfed41800
+   1007ffe204b0003c0ccc
+   1008ffe205dc00780ccc
+   1009ffe20bb8003c0ccc
+   100affe21770ff880ccc
+   100bffe21af400d21333
+   100cffe22de4fe5c14cc
+   100dffe22ee0ffc40ccc
+   100effe24fb0fe982000
+   100fffe25dc0ff880ccc
+   1010ffe2697800781999
+
+7. Electronic
+   Hz   40 62 90 125 250 260 400 500 1000 2000 2300 3916 4000 6800 8000 9000
+   dB   +0 +2 +3 +2 +1 -5 +1 -1 +1 +0 +3.5 -7 +1 -6 +3 +2
+   Q    0.9 0.8 0.8 0.8 0.8 1.5 0.8 0.8 0.8 0.8 1.2 1.3 0.8 2 0.8 1.6
+   1001ffe2007800000e66
+   1002ffe200ba00780ccc
+   1003ffe2010e00b40ccc
+   1004ffe2017700780ccc
+   1005ffe202ee003c0ccc
+   1006ffe2030cfed41800
+   1007ffe204b0003c0ccc
+   1008ffe205dcffc40ccc
+   1009ffe20bb8003c0ccc
+   100affe2177000000ccc
+   100bffe21af400d21333
+   100cffe22de4fe5c14cc
+   100dffe22ee0003c0ccc
+   100effe24fb0fe982000
+   100fffe25dc000b40ccc
+   1010ffe2697800781999
+
+8. Folk
+   Hz   40 62 90 125 250 260 400 500 1000 2000 2300 3916 4000 6800 8000 9000
+   dB   +0 -4 +3 +4 -2 -5 +1 -1 +1 +2 +3.5 -7 +2 -6 -1 +2
+   Q    0.9 0.8 0.8 0.8 0.8 1.5 0.8 0.8 0.8 0.8 1.2 1.3 0.8 2 0.8 1.6
+   1001ffe2007800000e66
+   1002ffe200baff100ccc
+   1003ffe2010e00b40ccc
+   1004ffe2017700f00ccc
+   1005ffe202eeff880ccc
+   1006ffe2030cfed41800
+   1007ffe204b0003c0ccc
+   1008ffe205dcffc40ccc
+   1009ffe20bb8003c0ccc
+   100affe2177000780ccc
+   100bffe21af400d21333
+   100cffe22de4fe5c14cc
+   100dffe22ee000780ccc
+   100effe24fb0fe982000
+   100fffe25dc0ffc40ccc
+   1010ffe2697800781999
+
+9. Classical Music
+   Hz   40 62 90 125 250 260 400 500 1000 2000 2300 3916 4000 6800 8000 9000
+   dB   +0 +2 +3 +2 +1 -5 +1 +1 -1 -1 +3.5 -7 -2 -6 -3 +2
+   Q    0.9 0.8 0.8 0.8 0.8 1.5 0.8 0.8 0.8 0.8 1.2 1.3 0.8 2 0.8 1.6
+   1001ffe2007800000e66
+   1002ffe200ba00780ccc
+   1003ffe2010e00b40ccc
+   1004ffe2017700780ccc
+   1005ffe202ee003c0ccc
+   1006ffe2030cfed41800
+   1007ffe204b0003c0ccc
+   1008ffe205dc003c0ccc
+   1009ffe20bb8ffc40ccc
+   100affe21770ffc40ccc
+   100bffe21af400d21333
+   100cffe22de4fe5c14cc
+   100dffe22ee0ff880ccc
+   100effe24fb0fe982000
+   100fffe25dc0ff4c0ccc
+   1010ffe2697800781999
+
+10. ACG
+   Hz   40 62 90 125 250 260 400 500 1000 2000 2300 3916 4000 6800 8000 9000
+   dB   +0 +3 +3 +2 -5 -5 +1 -3 +2 +3 +3.5 -7 -4 -6 +3 +2
+   Q    0.9 0.7 0.8 1 3 1.5 0.8 1.5 1 1.2 1.2 1.3 4 2 1 1.6
+   1001ffe2007800000e66
+   1002ffe200ba00b40b33
+   1003ffe2010e00b40ccc
+   1004ffe2017700781000
+   1005ffe202eefed43000
+   1006ffe2030cfed41800
+   1007ffe204b0003c0ccc
+   1008ffe205dcff4c1800
+   1009ffe20bb800781000
+   100affe2177000b41333
+   100bffe21af400d21333
+   100cffe22de4fe5c14cc
+   100dffe22ee0ff104000
+   100effe24fb0fe982000
+   100fffe25dc000b41000
+   1010ffe2697800781999
+
+11. HIFI
+   Hz   40 62 90 250 260 400 600 1000 2300 2800 3916 4000 6800 8000 9000 14000
+   dB   +0 +2 +3 -5 -5 +1 -4 +1 +3.5 +4 -7 -5 -6 +3 +2 +8
+   Q    0.9 0.7 0.8 2 1.5 0.8 1 1 1.2 1 1.3 4 2 2 1.6 1.5
+   1001ffe2007800000e66
+   1002ffe200ba00780b33
+   1003ffe2010e00b40ccc
+   1004ffe202eefed42000
+   1005ffe2030cfed41800
+   1006ffe204b0003c0ccc
+   1007ffe20708ff101000
+   1008ffe20bb8003c1000
+   1009ffe21af400d21333
+   100affe220d000f01000
+   100bffe22de4fe5c14cc
+   100cffe22ee0fed44000
+   100dffe24fb0fe982000
+   100effe25dc000b42000
+   100fffe2697800781999
+   1010ffe2a41001e01800
+
+12. Book Whisper
+   Hz   40 62 90 125 250 260 400 500 1000 2000 2300 3916 4000 6800 8000 9000
+   dB   +0 -12 +3 +2 +2 -5 +1 +1 +1 +4 +3.5 -7 +2 -6 -12 +2
+   Q    0.9 0.8 0.8 0.8 0.8 1.5 0.8 0.8 0.8 0.8 1.2 1.3 0.8 2 0.8 1.6
+   1001ffe2007800000e66
+   1002ffe200bafd300ccc
+   1003ffe2010e00b40ccc
+   1004ffe2017700780ccc
+   1005ffe202ee00780ccc
+   1006ffe2030cfed41800
+   1007ffe204b0003c0ccc
+   1008ffe205dc003c0ccc
+   1009ffe20bb8003c0ccc
+   100affe2177000f00ccc
+   100bffe21af400d21333
+   100cffe22de4fe5c14cc
+   100dffe22ee000780ccc
+   100effe24fb0fe982000
+   100fffe25dc0fd300ccc
+   1010ffe2697800781999
+
+13. Classic
+   Hz   40 62 90 125 250 260 400 500 1000 2000 2300 3916 4000 6800 8000 9000
+   dB   +0 +0 +3 +0 +0 -5 +1 +0 +0 +0 +3.5 -7 +0 -6 +0 +2
+   Q    0.9 0.8 0.8 0.8 0.8 1.5 0.8 0.8 0.8 0.8 1.2 1.3 0.8 2 0.8 1.6
+   1001ffe2007800000e66
+   1002ffe200ba00000ccc
+   1003ffe2010e00b40ccc
+   1004ffe2017700000ccc
+   1005ffe202ee00000ccc
+   1006ffe2030cfed41800
+   1007ffe204b0003c0ccc
+   1008ffe205dc00000ccc
+   1009ffe20bb800000ccc
+   100affe2177000000ccc
+   100bffe21af400d21333
+   100cffe22de4fe5c14cc
+   100dffe22ee000000ccc
+   100effe24fb0fe982000
+   100fffe25dc000000ccc
+   1010ffe2697800781999
+
+14. SOUNDPEATS Classic
+   Hz   40 90 260 400 2300 3916 6800 9000 62 125 250 500 1000 2000 4000 8000
+   dB   +0 +3 -5 +1 +3.5 -7 -6 +2 +0 +0 +0 +0 +0 +0 +0 +0
+   Q    0.9 0.8 1.5 0.8 1.2 1.3 2 1.6 1.8 1.8 1.8 1.8 1.8 1.8 1.8 1.8
+   1001ffe2007800000e66
+   1002ffe2010e00b40ccc
+   1003ffe2030cfed41800
+   1004ffe204b0003c0ccc
+   1005ffe21af400d21333
+   1006ffe22de4fe5c14cc
+   1007ffe24fb0fe982000
+   1008ffe2697800781999
+   1009ffe200ba00001ccc
+   100affe2017700001ccc
+   100bffe202ee00001ccc
+   100cffe205dc00001ccc
+   100dffe20bb800001ccc
+   100effe2177000001ccc
+   100fffe22ee000001ccc
+   1010ffe25dc000001ccc

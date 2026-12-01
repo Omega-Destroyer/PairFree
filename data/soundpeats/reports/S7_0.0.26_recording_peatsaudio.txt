@@ -1,0 +1,104 @@
+PairFree recording from the official app
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues so this model's controls and
+equalizer can be added. It holds no names, addresses or other personal data.
+
+Model:     SOUNDPEATS Clip1, firmware S7_20251104_v0.0.26
+App:       PairFree 0.22.0
+Phone:     Android 16 (API 36), motorola moto g37
+Recorded:  2026-11-30 23:29, phone's local time
+
+---- What PeatsAudio read from SOUNDPEATS Clip1, firmware S7_20251104_v0.0.26 (from the Bluetooth log) ----
+firmware_version 0309  raw=53 37 5f 32 30 32 35 31 31 30 34 5f 76 30 2e 30 2e 32 36
+battery_left 0306  raw=00 64
+battery_right 0307  raw=00 64
+battery_case 0323  raw=00 50
+game_mode 030E  raw=00 00
+multipoint 0314  raw=00 01
+ldac 0338  raw=00 00
+in_ear_detection 030C  raw=00 01
+touch_disabled 0312  raw=00 00
+custom_keys 03AA  raw=03 04 04 03 05 05 06 06
+prompt_volume 0319  raw=00 28
+voice_language 0321  raw=00 00
+dynamic_eq 0331  raw=00 00
+dolby 0348  raw=00 00
+ear_volume_left 0342  no reply
+ear_volume_right 0343  no reply
+water_drain 0350  raw=00 00
+reset_state 0367  no reply
+
+---- What PairFree reads on connect from SOUNDPEATS Clip1, firmware S7_20251104_v0.0.26 ----
+firmware_version 0309  raw=53 37 5f 32 30 32 35 31 31 30 34 5f 76 30 2e 30 2e 32 36
+battery_left 0306  raw=00 64
+battery_right 0307  raw=00 64
+battery_case 0323  raw=00 50
+anc_mode 0310  no reply
+anc_level 0324  no reply
+transparency_level 034C  no reply
+anc_env_adaptive 0364  no reply
+game_mode 030E  raw=00 00
+multipoint 0314  raw=00 01
+ldac 0338  raw=00 00
+le_audio 0335  no reply
+in_ear_detection 030C  raw=00 01
+touch_disabled 0312  raw=00 00
+custom_keys 03AA  raw=03 04 04 03 05 05 06 06
+prompt_volume 0319  raw=00 28
+auto_shutdown 036E  no reply
+voice_language 0321  raw=00 00
+dynamic_eq 0331  raw=00 00
+dynamic_bass 033C  no reply
+movie_mode 0327  no reply
+spatial_audio 0357  no reply
+panoramic_sound 0329  no reply
+dolby 0348  raw=00 00
+adaptive_volume 0346  no reply
+personal_volume 0340  no reply
+ear_volume_left 0342  no reply
+ear_volume_right 0343  no reply
+light_effect 030A  no reply
+privacy_mode 036B  no reply
+fall_detection 0355  raw=00 00
+water_drain 0350  raw=00 00
+reset_state 0367  no reply
+find_left 034A  raw=00 00
+find_right 034B  raw=00 00
+earbud_color 0326  raw=00 08
+hearing_protection 034E  no reply
+volume_balance 0375  no reply
+phone_codec 0377  no reply
+
+---- Equalizer: the curves PeatsAudio sent ----
+Firmware:  S7_20251104_v0.0.26
+EQ:        command 0E02, 20 bands, master gain -3 dB
+
+1. SOUNDPEATS Classic
+1401ff4c007800001000 1402ff4c00f000781000 1403ff4c02eefee01666 1404ff4c0708ffc41000 1405ff4c122a00961800 1406ff4c1770ffca1000 1407ff4c1e3cfde40ccc 1408ff4c48a8fe202800 1409ff4c5bc2fd6c2ccc 140aff4c86c4003c3000 140bff4c005d00061ccc 140cff4c00ba00061ccc 140dff4c017700061ccc 140eff4c02ee00061ccc 140fff4c05dc00061ccc 1410ff4c0bb800061ccc 1411ff4c177000061ccc 1412ff4c2ee000061ccc 1413ff4c5dc000061ccc 1414ff4cbb8000061ccc
+
+2. Treble Boost
+1201ff4c007800001000 1202ff4c00f000781000 1203ff4c02eefee01666 1204ff4c0708ffc41000 1205ff4c122a00961800 1206ff4c1770ffca1000 1207ff4c1e3cfde40ccc 1208ff4c48a8fe202800 1209ff4c5bc2fd6c2ccc 120aff4c86c4003c3000 120bff4c00ba00000ccc 120cff4c017700000ccc 120dff4c02ee00000ccc 120eff4c05dc00000ccc 120fff4c0bb800000ccc 1210ff4c1770003c0ccc 1211ff4c2ee000780ccc 1212ff4c5dc000780ccc
+
+3. Bass Boost
+1201ff4c007800001000 1202ff4c00f000781000 1203ff4c02eefee01666 1204ff4c0708ffc41000 1205ff4c122a00961800 1206ff4c1770ffca1000 1207ff4c1e3cfde40ccc 1208ff4c48a8fe202800 1209ff4c5bc2fd6c2ccc 120aff4c86c4003c3000 120bff4c00ba00780ccc 120cff4c017700780ccc 120dff4c02ee00780ccc 120eff4c05dc003c0ccc 120fff4c0bb800000ccc 1210ff4c177000000ccc 1211ff4c2ee000000ccc 1212ff4c5dc000000ccc
+
+4. Bass Reduce
+1201ff4c007800001000 1202ff4c00f000781000 1203ff4c02eefee01666 1204ff4c0708ffc41000 1205ff4c122a00961800 1206ff4c1770ffca1000 1207ff4c1e3cfde40ccc 1208ff4c48a8fe202800 1209ff4c5bc2fd6c2ccc 120aff4c86c4003c3000 120bff4c00baff880ccc 120cff4c0177ff880ccc 120dff4c02eeff880ccc 120eff4c05dcffc40ccc 120fff4c0bb800000ccc 1210ff4c177000000ccc 1211ff4c2ee000000ccc 1212ff4c5dc000000ccc
+
+5. Rock
+1201ff4c007800001000 1202ff4c00f000781000 1203ff4c02eefee01666 1204ff4c0708ffc41000 1205ff4c122a00961800 1206ff4c1770ffca1000 1207ff4c1e3cfde40ccc 1208ff4c48a8fe202800 1209ff4c5bc2fd6c2ccc 120aff4c86c4003c3000 120bff4c00ba003c0ccc 120cff4c017700780ccc 120dff4c02ee00780ccc 120eff4c05dc00780ccc 120fff4c0bb8ff100ccc 1210ff4c1770003c0ccc 1211ff4c2ee000780ccc 1212ff4c5dc000780ccc
+
+6. Pop
+1201ff4c007800001000 1202ff4c00f000781000 1203ff4c02eefee01666 1204ff4c0708ffc41000 1205ff4c122a00961800 1206ff4c1770ffca1000 1207ff4c1e3cfde40ccc 1208ff4c48a8fe202800 1209ff4c5bc2fd6c2ccc 120aff4c86c4003c3000 120bff4c00baff880ccc 120cff4c0177003c0ccc 120dff4c02ee00780ccc 120eff4c05dc00780ccc 120fff4c0bb8003c0ccc 1210ff4c1770ff880ccc 1211ff4c2ee0ffc40ccc 1212ff4c5dc0ff880ccc
+
+7. Electronic
+1201ff4c007800001000 1202ff4c00f000781000 1203ff4c02eefee01666 1204ff4c0708ffc41000 1205ff4c122a00961800 1206ff4c1770ffca1000 1207ff4c1e3cfde40ccc 1208ff4c48a8fe202800 1209ff4c5bc2fd6c2ccc 120aff4c86c4003c3000 120bff4c00ba00780ccc 120cff4c017700780ccc 120dff4c02ee003c0ccc 120eff4c05dcffc40ccc 120fff4c0bb8003c0ccc 1210ff4c177000000ccc 1211ff4c2ee0003c0ccc 1212ff4c5dc000b40ccc
+
+8. Folk
+1201ff4c007800001000 1202ff4c00f000781000 1203ff4c02eefee01666 1204ff4c0708ffc41000 1205ff4c122a00961800 1206ff4c1770ffca1000 1207ff4c1e3cfde40ccc 1208ff4c48a8fe202800 1209ff4c5bc2fd6c2ccc 120aff4c86c4003c3000 120bff4c00baff100ccc 120cff4c017700f00ccc 120dff4c02eeff880ccc 120eff4c05dcffc40ccc 120fff4c0bb8003c0ccc 1210ff4c177000780ccc 1211ff4c2ee000780ccc 1212ff4c5dc0ffc40ccc
+
+9. Classical
+1201ff4c007800001000 1202ff4c00f000781000 1203ff4c02eefee01666 1204ff4c0708ffc41000 1205ff4c122a00961800 1206ff4c1770ffca1000 1207ff4c1e3cfde40ccc 1208ff4c48a8fe202800 1209ff4c5bc2fd6c2ccc 120aff4c86c4003c3000 120bff4c00ba00780ccc 120cff4c017700780ccc 120dff4c02ee003c0ccc 120eff4c05dc003c0ccc 120fff4c0bb8ffc40ccc 1210ff4c1770ffc40ccc 1211ff4c2ee0ff880ccc 1212ff4c5dc0ff4c0ccc
+
+10. Book Whisper
+1201ff4c007800001000 1202ff4c00f000781000 1203ff4c02eefee01666 1204ff4c0708ffc41000 1205ff4c122a00961800 1206ff4c1770ffca1000 1207ff4c1e3cfde40ccc 1208ff4c48a8fe202800 1209ff4c5bc2fd6c2ccc 120aff4c86c4003c3000 120bff4c00bafd300ccc 120cff4c017700780ccc 120dff4c02ee00780ccc 120eff4c05dc003c0ccc 120fff4c0bb8003c0ccc 1210ff4c177000f00ccc 1211ff4c2ee000780ccc 1212ff4c5dc0fd300ccc

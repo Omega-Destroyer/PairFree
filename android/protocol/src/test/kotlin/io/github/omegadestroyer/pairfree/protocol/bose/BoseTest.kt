@@ -110,6 +110,15 @@ class BoseTest {
     }
 
     @Test
+    fun theQuietComfortHeadphonesShowNoStartModeRows() {
+        // Issue #106: Bose's app has neither row on that model, though it answers both reads.
+        val s = ultra2()
+        val before = listOf("bose_default_mode", "bose_modes_persist").filter { setting(s, it) != null }
+        s.receive(status(BoseFunction.PRODUCT_INFO_PRODUCT_ID_VARIANTS, "407500"))
+        assertTrue(before.all { setting(s, it) == null } && listOf("bose_default_mode", "bose_modes_persist").none { setting(s, it) != null })
+    }
+
+    @Test
     fun readsTheUltra2AsCaptured() {
         val s = ultra2()
         assertEquals(0x4082, s.productId)

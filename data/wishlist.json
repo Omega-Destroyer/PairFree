@@ -110,12 +110,6 @@
       "reported": "2026-11-30"
     },
     {
-      "id": "paired-device-alias-names",
-      "brand": "all",
-      "what": "Show the name the user gave a device in Android's Bluetooth settings (two Soundcore 3 speakers look the same). Identification and reports keep using the device's own name.",
-      "reported": "issue #95, 2026-11-30"
-    },
-    {
       "id": "unlisted-device-report",
       "brand": "all",
       "what": "A way to copy what Android says about a paired device PairFree does not list (name, class, services), for missing or unsupported earbuds.",

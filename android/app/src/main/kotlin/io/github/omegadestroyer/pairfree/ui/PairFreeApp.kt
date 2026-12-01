@@ -200,7 +200,7 @@ private fun NotConnectedScreen(vm: AppViewModel, status: LinkStatus) {
 @Composable
 private fun PairedRow(device: Paired, connecting: Boolean, onConnect: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(device.name, Modifier.weight(1f), style = Look.type.heading)
+        Text(device.shownName, Modifier.weight(1f), style = Look.type.heading)
         if (connecting) {
             Label(stringResource(R.string.connecting))
         } else {
@@ -212,7 +212,7 @@ private fun PairedRow(device: Paired, connecting: Boolean, onConnect: () -> Unit
 @Composable
 private fun failure(status: LinkStatus): String? {
     if (status !is LinkStatus.Failed) return null
-    val name = status.device.name
+    val name = status.device.shownName
     return when (status.reason) {
         LinkStatus.Reason.COULD_NOT_OPEN -> {
             // The brand's own app holds the channel while it is open; AirPods have none on Android to close (issue #3).

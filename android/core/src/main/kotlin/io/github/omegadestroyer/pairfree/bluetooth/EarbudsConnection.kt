@@ -60,7 +60,12 @@ data class Paired(
     val soldAs: Brand? = null,
     /** The control channel is on a USB cable. [address] is then an opaque local device key. */
     val wired: Boolean = false,
-)
+    /** The name the user gave the device in Android's Bluetooth settings, when it differs from [name] (issue #95). */
+    val alias: String? = null,
+) {
+    /** What the screens call the device. Identification and reports keep [name], the device's own. */
+    val shownName: String get() = alias ?: name
+}
 
 sealed interface LinkStatus {
     data object Idle : LinkStatus

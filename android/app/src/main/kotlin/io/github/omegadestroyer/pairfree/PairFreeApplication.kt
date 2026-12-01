@@ -157,9 +157,10 @@ class Hub(private val app: Application) {
                 val major = d.bluetoothClass?.majorDeviceClass
                 val audio = major == BluetoothClass.Device.Major.AUDIO_VIDEO
                 val unspecified = major == null || major == BluetoothClass.Device.Major.UNCATEGORIZED
-                if (audio || (unspecified && spec.matchesWithoutAudioClass)) spec.paired(d.address, name, uuids) else null
+                val alias = d.alias?.takeIf { it.isNotBlank() && it != name }
+                if (audio || (unspecified && spec.matchesWithoutAudioClass)) spec.paired(d.address, name, uuids)?.copy(alias = alias) else null
             }
-            .sortedBy { it.name }
+            .sortedBy { it.shownName }
     }
 
     /** When the current channel opened, on [snoopClockMs]; null while none is open. */

@@ -375,7 +375,7 @@ internal object StatusNotification {
      * elsewhere opens PairFree.
      */
     fun build(context: Context, device: Paired?, state: EarbudState, status: LinkStatus, groups: List<io.github.omegadestroyer.pairfree.protocol.SettingGroup>): Notification = with(context) {
-        val title = device?.name ?: getString(R.string.app_name)
+        val title = device?.shownName ?: getString(R.string.app_name)
         val connected = status is LinkStatus.Connected
         val line = when (status) {
             is LinkStatus.Connected -> batteryLine(state) ?: getString(R.string.status_connected)

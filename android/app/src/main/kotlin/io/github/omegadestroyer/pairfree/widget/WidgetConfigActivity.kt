@@ -106,7 +106,7 @@ class WidgetConfigActivity : ComponentActivity() {
                             val set = layouts[device.address].orEmpty().count { it != WidgetSlot.Empty }
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                 Column(Modifier.weight(1f)) {
-                                    Text(device.name, style = Look.type.heading)
+                                    Text(device.shownName, style = Look.type.heading)
                                     Label(if (set == 0) stringResource(R.string.widget_not_set_up) else stringResource(R.string.widget_buttons_set, set))
                                 }
                                 AppButton(stringResource(R.string.widget_title), { editing = device })
@@ -140,7 +140,7 @@ class WidgetConfigActivity : ComponentActivity() {
         val options = remember(device) { WidgetOptions.of(context, device) }
         val slots = WidgetStore.padded(saved.ifEmpty { defaults(options) })
         var editing by remember { mutableStateOf<Int?>(null) }
-        Text(device.name, style = Look.type.heading)
+        Text(device.shownName, style = Look.type.heading)
         if (options.needsConnection) Text(stringResource(R.string.widget_connect_once), color = Look.colors.secondaryText)
         if (options.noise.isEmpty() && options.eq.isEmpty()) {
             Text(stringResource(R.string.widget_nothing_to_offer), color = Look.colors.secondaryText)

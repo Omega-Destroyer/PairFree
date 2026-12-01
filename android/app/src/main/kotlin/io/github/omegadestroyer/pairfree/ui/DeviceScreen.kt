@@ -61,7 +61,7 @@ internal fun DeviceScreen(
 
     TabContent {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(device.name, style = Look.type.title)
+            Text(device.shownName, style = Look.type.title)
             state.firmware?.let {
                 Label(stringResource(R.string.firmware, it.version))
                 Label(it.text)

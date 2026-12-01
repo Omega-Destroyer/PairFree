@@ -1298,6 +1298,8 @@
     <string name="setting_bose_teams_button_note">Whether the Microsoft Teams button works on its own or in combination with another button.</string>
     <string name="setting_bose_teams_dedicated">Its own button</string>
     <string name="setting_bose_teams_combination">In combination</string>
+    <string name="setting_leakage_protection">Sound leakage protection</string>
+    <string name="setting_leakage_protection_note">Keeps more of the sound from being heard around you. Turn it off to use the equalizer.</string>
     <string name="setting_call_transparency">Call transparency</string>
     <string name="setting_call_transparency_note">Lets you hear your own voice and the room during calls.</string>
     <string name="setting_advanced_eq">Advanced equalizer</string>

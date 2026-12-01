@@ -64,7 +64,7 @@ class NothingData(unittest.TestCase):
         # The Ear (1) alone sends no CRC.
         self.assertEqual(["B181"], [d["product_id"] for d in devices if not d["crc"]])
         repeated = {n for n in names if names.count(n) > 1}
-        self.assertEqual({"cmf buds pro 2"}, repeated, "the B172 and B187 share a name; the product id tells them apart")
+        self.assertEqual({"cmf buds pro 2", "nothing headphone (a)"}, repeated, "B172 and B187, and B186 and B198, share a name each; the product id tells them apart")
 
     def test_commands(self):
         data = load("commands.json")

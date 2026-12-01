@@ -264,8 +264,12 @@ The owner supplied Nothing X 3.10.5; its Kotlin layer, command table and bundled
 - **Sound leakage protection** (CMF Clip Pro, `supportLeakageProtection`): the scenario mode, `F075` writes and `C071` reads one byte, 2
   protection and 0 off (`EqualizerLeakageGuard.isLeakageOn`, `SCENARIO_MODE_OFF`). Inferred for the write: the app was seen in code to write 0,
   and 2 is the value it treats as on.
-- **Middle equalizer** (Headphone (1) Pro, `supportMiddleEq`): `C06C`/`F06C` its mode, `C06D`/`F06D` its curve, four bands. Listed as open in
-  `data/completeness.json`.
+- **Middle equalizer** (Headphone (1) Pro, `supportMiddleEq`): `C06C`/`F06C` its mode, `C06D`/`F06D` its curve, four bands. blocked: the app turns
+  it off for everyone; checked: `AdvanceEQViewModel.resolveSupportMiddleEq` and `UnknownFunction.isSupportMiddleEq` both return `false` in
+  3.10.5 (`data/completeness.json`). Nothing's own page for the headphones says the advanced equalizer can "control individual drivers", which the
+  eight-band curve is taken to be.
+- **Head tracking:** the Headphone (1) Pro's page lists "Spatial audio with head tracking", so PairFree offers it there (the write then carries
+  the second byte). The Headphone (a)'s page mentions neither spatial audio nor head tracking, so it has spatial audio alone until a report says more.
 - **Also new:** studio mode (`C068`, `E01C`; read only in the app), detail enhancement (`C069`/`F069`; no product has it), and an unnamed mode
   (`C072`/`F076`). `data/unused_ids.json` says why each is unused.
 - **The Flutter layer of 3.10.5:** blocked: it is built with Dart 3.13 and blutter cannot read that snapshot format yet; checked: `libapp.so`'s

@@ -653,9 +653,10 @@ public class SamsungSession(
         private const val PHONE_IN_USE = 0x01
         private const val GAME_RUNNING = 0x10
 
-        // The models whose own Samsung app has the Gaming mode screen: popcornmgr, neobeanmgr, berrymgr, zenithmgr,
-        // pearlmgr, jellymgr and paranmgr.
-        private val GAMING_MODE_MODELS = setOf("SM-R175", "SM-R180", "SM-R177", "SM-R510", "SM-R400N", "SM-R530", "SM-R630")
+        // The models whose own Samsung app has the Gaming mode screen: popcornmgr, neobeanmgr, atticmgr, berrymgr,
+        // zenithmgr, pearlmgr, jellymgr, paranmgr, pianomgr and gemstonemgr.
+        private val GAMING_MODE_MODELS =
+            setOf("SM-R175", "SM-R180", "SM-R190", "SM-R177", "SM-R510", "SM-R400N", "SM-R410", "SM-R530", "SM-R630", "SM-R420")
         private const val BALANCE_MAX = 32
         private const val TONE_MAX = 4
         private const val NOISE_OPTION = "noise_control"

@@ -99,6 +99,7 @@ internal class LinuxGatt(
     private val state = AtomicInt(UNOPENED)
     private val notifyDescriptor = AtomicInt(NO_FD)
     private val rawDescriptor = AtomicInt(NO_FD)
+    private val queryDescriptor = AtomicInt(NO_FD)
     private val sentBytes = AtomicInt(0)
     private val receivedBytes = AtomicInt(0)
 
@@ -144,7 +145,7 @@ internal class LinuxGatt(
 
     /** Each notification as it comes, read straight off the characteristic's descriptor. Ends with an IOException when the link drops. */
     override fun reads(): Flow<ByteArray> = flow {
-        val descriptors = listOf(notifyDescriptor.load(), rawDescriptor.load()).filter { it >= 0 }
+        val descriptors = listOf(notifyDescriptor.load(), rawDescriptor.load(), queryDescriptor.load()).filter { it >= 0 }
         if (descriptors.isEmpty()) throw IOException("GATT channel closed")
         val flows = descriptors.map(::descriptorFlow)
         if (flows.size == 1) emitAll(flows.first()) else emitAll(flows.merge())
@@ -189,10 +190,13 @@ internal class LinuxGatt(
 
     override fun close() = release()
 
-    /** Closes the descriptors and forgets the link; safe to call more than once and while [connect] waits. */
+    /**
+     * Closes the descriptors and forgets the link; safe to call more than once and while [connect] waits. Every call closes
+     * what is held, so a descriptor [connect] takes after a close is closed when it then gives up.
+     */
     private fun release() {
-        if (state.exchange(CLOSED) == CLOSED) return
-        listOf(notifyDescriptor, rawDescriptor).forEach { holder ->
+        state.store(CLOSED)
+        listOf(notifyDescriptor, rawDescriptor, queryDescriptor).forEach { holder ->
             val descriptor = holder.exchange(NO_FD)
             if (descriptor >= 0) {
                 shutdown(descriptor, SHUT_RDWR)
@@ -279,8 +283,8 @@ internal class LinuxGatt(
         val started = TimeSource.Monotonic.markNow()
         while (true) {
             if (state.load() == CLOSED) throw IOException("closed")
-            val found = onBus { readGatt(it) }
-            if (found.chars.any { it.uuid == spec.uuids.notify }) return found
+            val found = onBus { readGatt(it, path) }
+            if (found.chars.any { sameUuid(it.uuid, spec.uuids.notify) }) return found
             if (started.elapsedNow().inWholeMilliseconds > RESOLVE_MS) {
                 throw IOException("no command service over LE at $path")
             }
@@ -292,18 +296,13 @@ internal class LinuxGatt(
     private fun subscribe(connection: CPointer<GDBusConnection>) {
         val found = objects ?: throw IOException("not connected")
         val uuids = spec.uuids
-        val service = found.services.firstOrNull { it.uuid == uuids.service }?.path
-        val notify = found.chars.firstOrNull { it.uuid == uuids.notify && it.inService(service) }
-            ?: found.chars.firstOrNull { it.uuid == uuids.notify }
-            ?: throw IOException("no command service")
-        val write = found.chars.firstOrNull { it.uuid == uuids.write && it.inService(service) }
-            ?: found.chars.firstOrNull { it.uuid == uuids.write }
-            ?: throw IOException("no command service")
+        val notify = found.characteristic(uuids.service, uuids.notify) ?: throw IOException("no command service")
+        val write = found.characteristic(uuids.service, uuids.write) ?: throw IOException("no command service")
         writePath = write.path
 
         // Modes 1 and 3 subscribe the raw characteristic first, as JBL's app does; the raw steps are best effort.
         if (spec.rawNotify) {
-            found.chars.firstOrNull { it.uuid == RAW }?.let { raw ->
+            found.chars.firstOrNull { sameUuid(it.uuid, RAW) }?.let { raw ->
                 runCatching { rawDescriptor.store(acquireNotify(connection, raw.path)) }
                     .onSuccess { rawPath = raw.path }
                     .onFailure { log?.invoke("gatt: raw subscription refused: ${it.message}") }
@@ -314,13 +313,22 @@ internal class LinuxGatt(
         }
         notifyDescriptor.store(acquireNotify(connection, notify.path))
         log?.invoke("gatt: mtu $mtu")
+
+        // The original Fairbuds tell their firmware version on a second characteristic; the link works without it.
+        spec.startupQuery?.let { query ->
+            val characteristic = found.characteristic(query.service, query.characteristic, onlyThere = true) ?: return@let
+            runCatching {
+                queryDescriptor.store(acquireNotify(connection, characteristic.path))
+                writeValue(connection, characteristic.path, query.request)
+            }.onFailure { log?.invoke("gatt: metadata query unavailable") }
+        }
     }
 
     /** Sennheiser's steps: reset the earbuds' pairing state, ask for the user's action, then read the encrypted characteristic each second, which makes BlueZ bond. */
     private suspend fun pair(pairing: GattPairing) {
         val found = objects ?: throw IOException("not connected")
-        val steps = found.chars.firstOrNull { it.uuid == pairing.characteristic } ?: return
-        val encrypted = found.chars.firstOrNull { it.uuid == pairing.encrypted } ?: return
+        val steps = found.chars.firstOrNull { sameUuid(it.uuid, pairing.characteristic) } ?: return
+        val encrypted = found.chars.firstOrNull { sameUuid(it.uuid, pairing.encrypted) } ?: return
         if (readValue(encrypted.path) != null) return // already bonded
         log?.invoke("gatt: not bonded, starting Sennheiser's pairing steps")
         onBus { writeValue(it, steps.path, byteArrayOf(0)) }
@@ -478,7 +486,8 @@ internal class LinuxGatt(
         }
     }
 
-    private fun readGatt(connection: CPointer<GDBusConnection>): GattObjects {
+    /** The services and characteristics of the device at [devicePath]; BlueZ lists every device's together. */
+    private fun readGatt(connection: CPointer<GDBusConnection>, devicePath: String): GattObjects {
         val reply = enumerate(connection)
         val map = g_variant_get_child_value(reply, 0u)
         if (map == null) {
@@ -497,7 +506,7 @@ internal class LinuxGatt(
                         val interfaces = g_variant_get_child_value(entry, 1u)
                         try {
                             val text = pathString(path)
-                            if (interfaces != null) {
+                            if (interfaces != null && text.startsWith("$devicePath/")) {
                                 lookup(interfaces, GATT_SERVICE)?.let { properties ->
                                     stringProperty(properties, "UUID")?.let { services += BluezService(text, it) }
                                     g_variant_unref(properties)
@@ -547,20 +556,31 @@ internal class LinuxGatt(
         const val POLL_MS = 250L
         const val BOND_MS = 60_000L
 
-        /** The earbuds BlueZ knows: which object they are, and whether they are paired already. */
-        class BluezDevice(val path: String, val paired: Boolean)
-
-        /** One BlueZ GATT object: its path and what it is. */
-        class BluezService(val path: String, val uuid: String)
-
-        class BluezCharacteristic(val path: String, val uuid: String, val mtu: Int) {
-            fun inService(service: String?): Boolean = service != null && path.startsWith("$service/")
-        }
-
-        /** The services and characteristics BlueZ has discovered for one device. */
-        class GattObjects(val services: List<BluezService>, val chars: List<BluezCharacteristic>)
     }
 }
+
+/** The earbuds BlueZ knows: which object they are, and whether they are paired already. */
+private class BluezDevice(val path: String, val paired: Boolean)
+
+/** One BlueZ GATT object: its path and what it is. */
+internal class BluezService(val path: String, val uuid: String)
+
+internal class BluezCharacteristic(val path: String, val uuid: String, val mtu: Int) {
+    fun inService(service: String): Boolean = path.startsWith("$service/")
+}
+
+/** The services and characteristics BlueZ has discovered for one device. */
+internal class GattObjects(val services: List<BluezService>, val chars: List<BluezCharacteristic>) {
+    /** The characteristic [uuid] in the service [service]; where it is not there, any of the device's, unless [onlyThere]. */
+    fun characteristic(service: String, uuid: String, onlyThere: Boolean = false): BluezCharacteristic? {
+        val paths = services.filter { sameUuid(it.uuid, service) }.map { it.path }
+        val matching = chars.filter { sameUuid(it.uuid, uuid) }
+        return matching.firstOrNull { c -> paths.any(c::inService) } ?: if (onlyThere) null else matching.firstOrNull()
+    }
+}
+
+/** BlueZ writes UUIDs in lowercase; some brands' tables write theirs in capitals. */
+internal fun sameUuid(a: String, b: String): Boolean = a.equals(b, ignoreCase = true)
 
 private fun closeDescriptor(descriptor: Int) {
     platform.posix.close(descriptor)

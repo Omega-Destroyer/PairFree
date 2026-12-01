@@ -30,6 +30,8 @@ import io.github.omegadestroyer.pairfree.linux.gio.g_variant_get_child_value
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_get_int32
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_get_string
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_array
+import io.github.omegadestroyer.pairfree.linux.gio.g_variant_type_free
+import io.github.omegadestroyer.pairfree.linux.gio.g_variant_type_new
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_boolean
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_dict_entry
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_int32
@@ -54,9 +56,7 @@ import kotlinx.cinterop.allocArray
 import kotlinx.cinterop.asStableRef
 import kotlinx.cinterop.get
 import kotlinx.cinterop.memScoped
-import kotlinx.cinterop.nativeHeap
 import kotlinx.cinterop.ptr
-import kotlinx.cinterop.rawValue
 import kotlinx.cinterop.reinterpret
 import kotlinx.cinterop.set
 import kotlinx.cinterop.staticCFunction
@@ -210,7 +210,7 @@ internal class LinuxTray(
     private fun buildTooltip(): CPointer<GVariant>? = memScoped {
         val tip = tipProvider()
         // (sa(iiay)ss) - icon name, icon pixmap array, title, description
-        val pixmaps = g_variant_new_array(null, null, 0u)
+        val pixmaps = emptyArrayOf("(iiay)")
         val items = allocArray<CPointerVar<GVariant>>(4)
         items[0] = g_variant_new_string("audio-headphones")
         items[1] = pixmaps!!
@@ -228,24 +228,12 @@ internal class LinuxTray(
                 out[1] = layout
                 g_dbus_method_invocation_return_value(invocation, g_variant_new_tuple(out, 2u))
             }
-            "GetGroupProperties" -> {
-                val empty = g_variant_new_array(null, null, 0u)
-                val out = nativeHeap.allocArray<CPointerVar<GVariant>>(1)
-                out[0] = empty!!
-                g_dbus_method_invocation_return_value(invocation, g_variant_new_tuple(out, 1u))
-                nativeHeap.free(out.rawValue)
-            }
+            "GetGroupProperties" -> replyEmptyArray(invocation, "(ia{sv})")
             "Event" -> {
                 handleEvent(params)
                 g_dbus_method_invocation_return_value(invocation, g_variant_new_tuple(null, 0u))
             }
-            "EventGroup" -> {
-                val empty = g_variant_new_array(null, null, 0u)
-                val out = nativeHeap.allocArray<CPointerVar<GVariant>>(1)
-                out[0] = empty!!
-                g_dbus_method_invocation_return_value(invocation, g_variant_new_tuple(out, 1u))
-                nativeHeap.free(out.rawValue)
-            }
+            "EventGroup" -> replyEmptyArray(invocation, "i")
             "AboutToShow" -> memScoped {
                 val out = allocArray<CPointerVar<GVariant>>(1)
                 out[0] = g_variant_new_boolean(0)
@@ -259,8 +247,14 @@ internal class LinuxTray(
         "Version" -> g_variant_new_uint32(3u)
         "TextDirection" -> g_variant_new_string("ltr")
         "Status" -> g_variant_new_string("normal")
-        "IconThemePath" -> g_variant_new_array(null, null, 0u)
+        "IconThemePath" -> emptyArrayOf("s")
         else -> null
+    }
+
+    private fun replyEmptyArray(invocation: CPointer<GDBusMethodInvocation>, element: String) = memScoped {
+        val out = allocArray<CPointerVar<GVariant>>(1)
+        out[0] = emptyArrayOf(element)
+        g_dbus_method_invocation_return_value(invocation, g_variant_new_tuple(out, 1u))
     }
 
     private fun buildLayout(): CPointer<GVariant>? {
@@ -454,4 +448,14 @@ private fun onMenuGetProperty(
 ): CPointer<GVariant>? {
     val tray = userData?.asStableRef<LinuxTray>()?.get() ?: return null
     return tray.handleMenuGetProperty(propertyName?.toKString() ?: return null)
+}
+
+/** An empty array of [element]s: GLib cannot make one without knowing their type. */
+private fun emptyArrayOf(element: String): CPointer<GVariant>? {
+    val type = g_variant_type_new(element)
+    try {
+        return g_variant_new_array(type, null, 0u)
+    } finally {
+        g_variant_type_free(type)
+    }
 }

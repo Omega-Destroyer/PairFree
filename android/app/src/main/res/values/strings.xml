@@ -58,6 +58,7 @@
     <string name="desktop_tray_disconnect">Disconnect</string>
     <string name="desktop_tray_noise">Noise control</string>
     <string name="desktop_tray_sound">Sound profile</string>
+    <string name="desktop_test_no_volume">PairFree cannot set this computer\'s volume, which the test needs. On Linux it uses the pactl command (PulseAudio or PipeWire) and one of paplay, pw-play or aplay.</string>
     <string name="desktop_fit_quiet">Before you start, stop any other sound playing on this computer (music, video, a call): the test is spoiled by it.</string>
     <string name="desktop_fit_sound_playing">Sound is playing on this computer right now. Stop it before you start the test.</string>
     <string name="desktop_update_title">Updates</string>

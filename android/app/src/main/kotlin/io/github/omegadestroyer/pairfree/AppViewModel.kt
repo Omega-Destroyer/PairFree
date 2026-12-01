@@ -1,5 +1,6 @@
 package io.github.omegadestroyer.pairfree
 
+import io.github.omegadestroyer.pairfree.protocol.UnlistedReport
 import android.annotation.SuppressLint
 import android.app.Application
 import android.net.Uri
@@ -271,6 +272,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
         val name = (connection.status.value as? LinkStatus.Connected)?.device?.name
         val model = Models.find(connection.state.value.firmware?.code, name)
         connection.startFitTest(keepAnc = model?.fitKeepsAnc == true)
+    }
+
+    /** Paired devices that are not listed, read when the user asks about one that is missing. */
+    fun unlistedDevices() = hub.unlistedDevices()
+
+    fun unlistedReport(missing: Hub.Unlisted): String {
+        val app = getApplication<Application>()
+        val version = app.packageManager.getPackageInfo(app.packageName, 0).versionName
+        val phone = "${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})"
+        return UnlistedReport.text(missing.device, missing.verdict, "PairFree $version", phone, ISSUES)
     }
 
     /**

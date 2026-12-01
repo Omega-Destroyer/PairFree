@@ -2645,6 +2645,16 @@
           "expect": "some"
         }
       ]
+    },
+    {
+      "id": "samsung-gaming-mode",
+      "brand": "samsung",
+      "models": [
+        "Galaxy Buds+, Live, Buds2, Buds2 Pro, FE, Buds3, Buds3 Pro"
+      ],
+      "status": "built",
+      "what": "Gaming mode, which Samsung's own app for each of these models offers (messages 133 and 135) and shows only on Samsung phones.",
+      "reported": "issue #100, 2026-11-30"
     }
   ]
 }

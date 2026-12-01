@@ -39,6 +39,8 @@
     {"id": "customize_ambient_sound", "number": 130, "to": "earbuds", "note": "Payload: on, left volume, right volume, tone. On the Buds4 family (Samsung's plugin): on, left, right, conversation boost, noise reduction amplify, its level."},
     {"id": "noise_reduction_level", "number": 131, "to": "earbuds", "note": "Noise cancelling level on models with two. Payload: 1 high, 0 low."},
     {"id": "ambient_volume", "number": 132, "to": "both", "note": "Ambient sound volume step, 0 to the model's highest."},
+    {"id": "adjust_sound_sync", "number": 133, "to": "earbuds", "note": "Gaming mode, kept on the earbuds (Samsung's apps for the Buds+, Live, Buds2, Buds2 Pro, FE, Buds3 and Buds3 Pro). Payload: 1 on, 0 off."},
+    {"id": "game_state", "number": 135, "to": "earbuds", "note": "What the phone is doing: bit 0 in use, bit 4 a game running (the same apps, while Gaming mode is on)."},
     {"id": "ambient_voice_focus", "number": 133, "to": "earbuds", "note": "Voice focus on the Galaxy Buds (2019). Payload: 1 on, 0 off. Later models use 133 for another setting."},
     {"id": "equalizer", "number": 134, "to": "earbuds", "note": "Payload: 0 off, or the preset + 1 (presets: 0 bass boost, 1 soft, 2 dynamic, 3 clear, 4 treble boost; 6 the custom curve). The Galaxy Buds (2019): on, then the preset + 5."},
     {"id": "manager_info", "number": 136, "to": "earbuds", "note": "Sent after the first extended status. Payload: 1, the phone (1 Samsung, 2 other), its Android SDK version."},

@@ -3737,7 +3737,11 @@
       }
      ]
     }
-   ]
+   ],
+   "reports": [
+    "data/nothing/reports/B198_1.0.1.52.txt"
+   ],
+   "notes": "A user's device report from PairFree 0.12.0, before the model was in the table (issue #97): the reads answered; noise control was off, with adaptive as the strength to return to."
   },
   {
    "product_id": "B186",

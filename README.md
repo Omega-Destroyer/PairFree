@@ -109,7 +109,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Bose](docs/devices/bose.md) | 22 | — |
 | [JBL](docs/devices/jbl.md) | 112 | Endurance Peak 4, Live Buds 3, Tour Pro 3 |
 | [AirPods and Beats](docs/devices/apple.md) | 30 | AirPods Max 2, AirPods Pro 2 (USB-C), AirPods Pro 3 |
-| [Nothing and CMF](docs/devices/nothing.md) | 25 | Nothing Ear, Nothing Ear (open) |
+| [Nothing and CMF](docs/devices/nothing.md) | 25 | Nothing Ear, Nothing Ear (open), Nothing Headphone (a) |
 | [Google Pixel Buds](docs/devices/pixel.md) | 5 | Pixel Buds Pro |
 | [QCY](docs/devices/qcy.md) | 194 | QCY H3 Pro, QCY MeloBuds Pro, QCY T13 ANC2 |
 | [1MORE](docs/devices/1more.md) | 48 | — |
@@ -123,7 +123,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Baseus](docs/devices/baseus.md) | 140 | — |
 | [Dell Audio](docs/devices/dell.md) | 9 | EB525 |
 | [Fairphone](docs/devices/fairbuds.md) | 5 | — |
-| **Total: 21 brands** | **1058** | **32 tried** |
+| **Total: 21 brands** | **1058** | **33 tried** |
 <!-- devices-summary:end -->
 
 ## Coming next

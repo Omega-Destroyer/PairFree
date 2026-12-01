@@ -50,7 +50,7 @@ At `0x7a30f8`, the firmware word decoder maps bit 4 to mode 1 and bit 5 to mode 
 
 ### Keeping the noise mode
 
-The app calls the SDK's `setAncSetting` with save on (`p114y3.C0384f`). For noise cancelling and for transparency, after the runtime command the SDK (`p104w1.B.m1`, `p013c1.c.A`) reads the 12-byte record at NV key `E1E0` and writes it back as: `01`, the filter (`01` cancelling, `09` transparency), two zeros, the cancelling gain and the passthrough gain (signed, 0.01 dB; the one not being set stays as read), and the ANC mode in four bytes (`0` cancelling, `1` transparency). Each write is preceded by `0A03` for 12 bytes, and on a pair goes to the partner first through `0D01`. Switching off saves nothing. PairFree does the same on the legacy path, also on a level change in transparency.
+The app calls the SDK's `setAncSetting` with save on (`p114y3.C0384f`). For noise cancelling and for transparency, after the runtime command the SDK (`p104w1.B.m1`, `p013c1.c.A`) reads the 12-byte record at NV key `E1E0` and writes it back as: `01`, the filter (`01` cancelling, `09` transparency), two zeros, the cancelling gain and the passthrough gain (signed, 0.01 dB; the one not being set stays as read), and the ANC mode in four bytes (`0` cancelling, `1` transparency). Each write is preceded by `0A03` for 12 bytes. Switching off saves nothing. PairFree does the same on the standard path, also on a level change in transparency. Only headsets take that path.
 
 ### Dell custom ANC
 
@@ -60,7 +60,7 @@ The product test at `0x4722b8` selects WL527 and WL727 for the custom read in Fl
 - Transparency uses a high nibble of 1 through 5. Example write `0045 30 02` selects level 3. The corresponding read has `0046 00 02 30`. Off and cancelling write a zero transparency byte.
 - The decoder treats value 3 on WL727 as a separate state and assigns vendor UI mode 0. In `0090` type-3 notifications, byte 2 uses bit 4 for ANC, bit 5 for transparency and bit 6 for Adaptive ANC. The WL727 branch at `0x7a66b8` assigns the same UI mode when bits 4 and 5 are both set. Dell describes Conversation Focus as simultaneous cancellation and nearby speech passthrough. PairFree uses that label for the reported state and accepts normal mode changes. The `0045` builder emits only low bits 0, 1 and 2. [Dell WL727 announcement](https://www.dell.com/en-us/blog/dell-raises-the-bar-for-business-headsets-with-smarter-audio-and-lasting-comfort/).
 
-PairFree switches to the custom path after a valid read. Legacy reads remain available as a fallback.
+On these three models Dell Audio sets noise control with `0045` alone: every place that creates a noise change (AOT `0x578960` to `0x6678e4`) takes the product test at `0x477514` (EB525, WL527, WL727) or the constant true, and the handler at `0x4b6860` then calls `saveCustomAnc`, never the SDK's `setAncSetting`. PairFree does the same: until `0046` answers it offers no noise control, and it asks again with each poll. It had fallen back to the standard command until 0.22.0, which a real EB525 showed doing nothing (issue #87). The device report holds the path and the earbuds' noise answers.
 
 ### EB525 case telemetry
 

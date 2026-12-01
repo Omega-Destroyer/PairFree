@@ -1,0 +1,3 @@
+headers = gio/gio.h
+package = io.github.omegadestroyer.pairfree.linux.gio
+linkerOpts = -lgio-2.0 -lgobject-2.0 -lglib-2.0

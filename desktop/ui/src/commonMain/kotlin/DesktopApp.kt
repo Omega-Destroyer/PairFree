@@ -79,6 +79,9 @@ interface Host {
     /** True when this copy has a key to check a downloaded update with, so it may install one. */
     val canInstallUpdates: Boolean
 
+    /** False where this system's version cannot ask for the latest release yet, so the first run does not offer it. */
+    val canCheckUpdates: Boolean get() = true
+
     /** Asks GitHub for the latest release ([Updates.LATEST_URL]); null when it could not be read. Blocks: call from [background]. */
     fun fetchLatestRelease(): ReleaseInfo?
 
@@ -187,6 +190,7 @@ class DesktopApp(
 
     /** Called once when the window is up: asks the question on the first run, else checks if the user said so. */
     fun started() {
+        if (!host.canCheckUpdates) return
         when (settings.checkForUpdates) {
             null -> {
                 dialog = Dialog(

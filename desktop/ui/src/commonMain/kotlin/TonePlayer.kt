@@ -14,6 +14,9 @@ interface TonePlayer {
     /** Stops what is playing. */
     fun stop()
 
+    /** False when the system's volume cannot be set, so a test whose levels mean something cannot run. */
+    val canSetLevel: Boolean get() = true
+
     /** A test is starting: the tones' levels mean something only at a known volume, so the system's goes to the top until [end]. */
     fun begin() = Unit
 

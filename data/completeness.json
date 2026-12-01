@@ -2733,6 +2733,26 @@
           "expect": "some"
         }
       ]
+    },
+    {
+      "id": "bose-qc-headphones-mode-switch",
+      "brand": "bose",
+      "models": [
+        "Bose QuietComfort Headphones (product 4075)"
+      ],
+      "status": "open",
+      "what": "Switching modes does nothing on a real QuietComfort Headphones (0.22.0, firmware 1.0.6), and PairFree shows a 'mode at start' setting that Bose's own app does not offer for them (user's screenshots of both apps).",
+      "reported": "issue #106, 2026-12-01"
+    },
+    {
+      "id": "pixel-buds-2-pro-noise-change-twice",
+      "brand": "pixel",
+      "models": [
+        "Pixel Buds 2 Pro"
+      ],
+      "status": "open",
+      "what": "Changing the noise mode makes the earbuds sound their mode chime twice, as if the change were sent twice (0.23.0 on Windows 11 on ARM).",
+      "reported": "issue #107, 2026-12-01"
     }
   ]
 }

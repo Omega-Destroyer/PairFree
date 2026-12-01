@@ -43,6 +43,7 @@ public class SamsungSession(
         private set
 
     private var firmware: String? = null
+    private val hasGamingMode = model.model in GAMING_MODE_MODELS
 
     /**
      * Each EQ preset's curve as the earbuds reported it (message 105), by equalizer number: Normal
@@ -75,6 +76,7 @@ public class SamsungSession(
                     else outbox += SamsungPacket(SamsungMessage.VERSION_INFO_LONG, ByteArray(0))
                     // Samsung's plugin asks for every preset's curve; the earbuds hold them.
                     if (model.buds4Layout && SamsungEq.hasCustom(model)) outbox += SamsungPacket(SamsungMessage.CUSTOM_EQUALIZE_RECV, ByteArray(0))
+                    if (hasGamingMode && !phoneIsSamsung && status?.flag(GAMING_FIELD) == true) outbox += gameState(true)
                 }
             }
             SamsungMessage.STATUS_UPDATED -> status = status?.with(basicStatus(p) ?: return false)
@@ -101,6 +103,24 @@ public class SamsungSession(
     private fun update(name: String, value: Any) {
         status = status?.with(name, value)
     }
+
+    /**
+     * Gaming mode (Samsung's apps, docs/samsung/PROTOCOL.md section 13): the switch the earbuds keep (133), and what those apps
+     * tell the earbuds while a game is open (135). They offer it and send both only on Samsung phones, where Galaxy Wearable can
+     * see which app is in front. Elsewhere PairFree says a game is running for as long as the switch is on.
+     */
+    private fun gamingMode(on: Boolean): List<SamsungPacket> {
+        update(GAMING_FIELD, on)
+        val switch = SamsungPacket(SamsungMessage.ADJUST_SOUND_SYNC, byteArrayOf(if (on) 1 else 0))
+        return when {
+            phoneIsSamsung -> listOf(switch)
+            on -> listOf(switch, gameState(true))
+            else -> listOf(gameState(false), switch)
+        }
+    }
+
+    private fun gameState(game: Boolean): SamsungPacket =
+        SamsungPacket(SamsungMessage.GAME_STATE, byteArrayOf((PHONE_IN_USE or (if (game) GAME_RUNNING else 0)).toByte()))
 
     /** What an acknowledgement confirms: the message it answers and the value set. */
     private fun acknowledged(id: Int, v: Int) {
@@ -176,6 +196,7 @@ public class SamsungSession(
                     listOfNotNull(
                         level(s, "balance", "hearing_enhancements", 0, BALANCE_MAX, "stereo_pan"),
                         toggle(s, "adaptive_volume", "adaptive_volume_enabled", "adaptive_volume"),
+                        s.flag(GAMING_FIELD)?.takeIf { hasGamingMode }?.let { Setting.Toggle("samsung_game_mode", it) },
                     ) + buds4SoundRows(s),
                 ),
                 touchGroup(s),
@@ -367,6 +388,7 @@ public class SamsungSession(
                     "ambient_sound" -> listOf(SamsungPacket(SamsungMessage.SET_AMBIENT_MODE, flag(on))).also { update("ambient_sound_enabled", on) }
                     "anc" -> listOf(SamsungPacket(SamsungMessage.SET_NOISE_REDUCTION, flag(on))).also { update("noise_cancelling", on) }
                     "relieve_pressure" -> listOf(SamsungPacket(SamsungMessage.PASS_THROUGH, flag(on))).also { update("relieve_ambient", on) }
+                    "samsung_game_mode" -> gamingMode(on)
                     "voice_focus" -> listOf(SamsungPacket(SamsungMessage.AMBIENT_VOICE_FOCUS, flag(on))).also { update("ambient_sound_mode", if (on) 1 else 0) }
                     "extra_loud" -> extraLoud(s, on)
                     "noise_one_earbud" -> listOf(SamsungPacket(SamsungMessage.SET_ANC_WITH_ONE_EARBUD, flag(on))).also { update("noise_controls_with_one_earbud", on) }
@@ -627,6 +649,13 @@ public class SamsungSession(
 
     public companion object {
         private const val PLACEMENT_DISCONNECTED = 0
+        private const val GAMING_FIELD = "adjust_sound_sync"
+        private const val PHONE_IN_USE = 0x01
+        private const val GAME_RUNNING = 0x10
+
+        // The models whose own Samsung app has the Gaming mode screen: popcornmgr, neobeanmgr, berrymgr, zenithmgr,
+        // pearlmgr, jellymgr and paranmgr.
+        private val GAMING_MODE_MODELS = setOf("SM-R175", "SM-R180", "SM-R177", "SM-R510", "SM-R400N", "SM-R530", "SM-R630")
         private const val BALANCE_MAX = 32
         private const val TONE_MAX = 4
         private const val NOISE_OPTION = "noise_control"
@@ -677,6 +706,7 @@ public class SamsungSession(
             SamsungMessage.NECK_STRETCH to ("neck_stretch" to { v: Int -> v == 1 }),
             SamsungMessage.ADAPTIVE_EQ_CONTROL to ("adjust_sound_fit" to { v: Int -> v }),
             SamsungMessage.AUTO_POWER_OFF_TIMER to ("auto_power_off_timer" to { v: Int -> v }),
+            SamsungMessage.ADJUST_SOUND_SYNC to (GAMING_FIELD to { v: Int -> v == 1 }),
         )
 
         // The H1's auto power-off timer, in minutes (Samsung's plugin, wl.j).

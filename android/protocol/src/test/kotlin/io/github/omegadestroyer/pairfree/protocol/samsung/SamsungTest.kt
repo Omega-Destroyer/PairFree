@@ -240,6 +240,28 @@ class SamsungSessionTest {
     }
 
     @Test
+    fun gamingModeWritesTheSwitchAndSaysAGameRunsExceptOnSamsungPhones() {
+        val c = cases.first { it.str("model") == "SM-R510" }
+        val model = SamsungModels.of("SM-R510")!!
+        val frame = c.str("frame").hexBytes()
+        for (samsungPhone in listOf(false, true)) {
+            val s = SamsungSession(model, phoneIsSamsung = samsungPhone)
+            assertTrue(s.receive(SamsungPacket.parse(frame, model.legacy)!!))
+            s.takeOutbox()
+            assertEquals(Setting.Toggle("samsung_game_mode", false), s.setting("samsung_game_mode"))
+            val on = s.change(SettingChange.Toggle("samsung_game_mode", true))!!
+            val switchOn = packet(SamsungMessage.ADJUST_SOUND_SYNC, 1)
+            assertEquals(if (samsungPhone) listOf(switchOn) else listOf(switchOn, packet(SamsungMessage.GAME_STATE, 0x11)), on)
+            assertEquals(Setting.Toggle("samsung_game_mode", true), s.setting("samsung_game_mode"))
+            val off = s.change(SettingChange.Toggle("samsung_game_mode", false))!!
+            val switchOff = packet(SamsungMessage.ADJUST_SOUND_SYNC, 0)
+            assertEquals(if (samsungPhone) listOf(switchOff) else listOf(packet(SamsungMessage.GAME_STATE, 0x01), switchOff), off)
+        }
+        // A model whose app was not read has no switch, though it reports the byte.
+        assertNull(connected("SM-R190").setting("samsung_game_mode"))
+    }
+
+    @Test
     fun settingsFromTheState() {
         val s = connected("SM-R510")
         assertEquals(Setting.Level("ambient_volume", 3, 0, 3), s.setting("ambient_volume"), "extra loud adds a step")

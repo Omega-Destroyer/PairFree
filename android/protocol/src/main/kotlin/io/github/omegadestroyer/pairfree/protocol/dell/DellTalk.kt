@@ -1,5 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol.dell
 
+import io.github.omegadestroyer.pairfree.protocol.airoha.AirohaNvJob
+
 import io.github.omegadestroyer.pairfree.protocol.BandEq
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
@@ -244,12 +246,12 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
     }
 
     override fun replyMs(message: RacePacket): Long =
-        if (message.id in setOf(JblRace.PEQ_REALTIME, JblRace.NV_READ, JblRace.NV_WRITE, JblRace.PEQ_SAVE_STATUS, JblRace.RELAY, DellNvJob.NV_RESERVE))
+        if (message.id in setOf(JblRace.PEQ_REALTIME, JblRace.NV_READ, JblRace.NV_WRITE, JblRace.PEQ_SAVE_STATUS, JblRace.RELAY, AirohaNvJob.NV_RESERVE))
             3000 else pacing.replyMs
 
     override fun answers(sent: RacePacket, got: Any): Boolean {
         val reply = got as? RacePacket ?: return false
-        if (sent.id == JblRace.RELAY) return DellNvJob.matchesRelay(sent, reply)
+        if (sent.id == JblRace.RELAY) return AirohaNvJob.matchesRelay(sent, reply)
         if (reply.id != sent.id || reply.type == JblRace.TYPE_INDICATION && sent.id !in setOf(JblRace.BATTERY, JblRace.FIRMWARE)) {
             return false
         }

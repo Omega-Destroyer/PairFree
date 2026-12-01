@@ -19,6 +19,9 @@ class SettingWords(private val strings: DesktopStrings) {
             "tech_noise" -> "setting_tech_noise"
             "tech_device" -> "setting_tech_device"
             "tech_controls" -> "setting_tech_controls"
+            "tech_connection_group" -> "setting_tech_connection_group"
+            "tech_announcement_group" -> "setting_tech_announcement_group"
+            "tech_eq_group" -> "setting_tech_eq_group"
             "noise" -> "setting_group_noise"
             "nt_advanced_eq" -> "setting_advanced_eq"
             "codec_in_use" -> "setting_group_codec"
@@ -138,6 +141,8 @@ class SettingWords(private val strings: DesktopStrings) {
 
     fun settingTitle(key: String): String = if (key.startsWith("baseus_alarm_switch_")) key.substringAfterLast('_')
     else if (key.startsWith("baseus_alarm_edit_")) t("setting_baseus_alarm_edit", key.substringAfterLast('_'))
+    else if (key.startsWith("tech_registered_")) t("setting_tech_device_name")
+    else if (key.startsWith("tech_peer_prompt_")) t("setting_tech_peer_prompt")
     else if (key.startsWith("baseus_peer_link_")) t("setting_baseus_peer_connection")
     else if (key.startsWith("baseus_shutter_")) t("setting_baseus_shutter")
     else if (key.startsWith("baseus_anc_cycle_")) t(when (key.substringAfterLast('_')) {
@@ -146,6 +151,11 @@ class SettingWords(private val strings: DesktopStrings) {
         else -> "anc_transparency"
     })
     else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key.startsWith("jb_")) t(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: "unknown") else if (key.startsWith("jbl_av_band_")) t("setting_jbl_av_band", key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
+        "tech_anc_calibration" -> t("setting_tech_anc_calibration")
+        "tech_connected_devices" -> t("setting_tech_connected_devices")
+        "tech_battery_prompt" -> t("setting_tech_battery_prompt")
+        "tech_case_version" -> t("setting_tech_case_version")
+        "tech_eq_status" -> t("setting_tech_eq_status")
         "tech_anc_level" -> t("setting_tech_anc_level")
         "tech_ambient_level" -> t("setting_tech_ambient_level")
         "tech_adaptive" -> t("setting_tech_adaptive")
@@ -1290,6 +1300,7 @@ class SettingWords(private val strings: DesktopStrings) {
 
     /** The screens' words for a brand row's [option]. */
     fun optionLabel(key: String, option: String): String = when {
+        key == "tech_anc_calibration" && option.startsWith("db_") -> t("jb_fixed_db", option.removePrefix("db_"))
         option.startsWith("tech_") -> when (option) {
             "tech_transparent" -> t("option_tech_transparent")
             "tech_attention" -> t("option_tech_attention")
@@ -1342,6 +1353,17 @@ class SettingWords(private val strings: DesktopStrings) {
             "tech_end" -> t("option_tech_end")
             "tech_mute" -> t("option_tech_mute")
             "tech_call_noise" -> t("option_tech_call_noise")
+            "tech_prompt_connected" -> t("option_tech_prompt_connected")
+            "tech_prompt_tone" -> t("option_tech_prompt_tone")
+            "tech_prompt_phone" -> t("option_tech_prompt_phone")
+            "tech_prompt_computer" -> t("option_tech_prompt_computer")
+            "tech_prompt_player" -> t("option_tech_prompt_player")
+            "tech_prompt_phone2" -> t("option_tech_prompt_phone2")
+            "tech_prompt_tablet" -> t("option_tech_prompt_tablet")
+            "tech_prompt_device" -> t("option_tech_prompt_device")
+            "tech_eq_saving" -> t("option_tech_eq_saving")
+            "tech_eq_saved" -> t("option_tech_eq_saved")
+            "tech_eq_failed" -> t("option_tech_eq_failed")
             else -> option
         }
         key == "fairbuds_noise" -> t(when (option) {
@@ -2106,7 +2128,7 @@ class SettingWords(private val strings: DesktopStrings) {
             }
         }
         "sc_volume_limit_db", "a3954_volume_limit_db" -> t("db", value.toString())
-        "sc_volume_balance" -> when {
+        "sc_volume_balance", "tech_balance" -> when {
             value < 0 -> t("setting_balance_left", -value)
             value > 0 -> t("setting_balance_right", value)
             else -> t("setting_balance_middle")
@@ -2145,7 +2167,10 @@ class SettingWords(private val strings: DesktopStrings) {
         return if (hz >= 1000) "${hz / 1000} kHz" else "$hz Hz"
     }
 
-    fun actionStart(key: String): String = when (key) {
+    fun actionStart(key: String): String = if (key.startsWith("tech_peer_link_")) "setting_tech_connect" else when (key) {
+        "tech_find" -> "setting_dell_find_sound_start"
+        "tech_eq_save" -> "setting_tech_eq_save"
+        "tech_play_prompt" -> "setting_tech_play_prompt"
         "dell_save_eq" -> "setting_dell_save_eq"
         "dell_create_eq" -> "setting_dell_create_eq"
         "dell_find_sound" -> "setting_dell_find_sound_start"
@@ -2198,7 +2223,8 @@ class SettingWords(private val strings: DesktopStrings) {
         else -> if (key.startsWith("baseus_peer_forget_")) "setting_baseus_peer_forget" else "setting_action_start"
     }
 
-    fun actionStop(key: String): String = when (key) {
+    fun actionStop(key: String): String = if (key.startsWith("tech_peer_link_")) "setting_tech_disconnect" else when (key) {
+        "tech_find" -> "setting_dell_find_sound_stop"
         "dell_find_sound" -> "setting_dell_find_sound_stop"
         "baseus_pair_device" -> "setting_baseus_pair_stop"
         "baseus_alarm_preview" -> "setting_baseus_alarm_preview_stop"

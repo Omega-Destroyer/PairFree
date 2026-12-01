@@ -15,8 +15,17 @@ internal class TechnicsEq(private val model: TechnicsProduct) {
     private var selection: Int? = null
     private var curve: List<Double>? = null
     private var waitingForCurve: RacePacket? = null
+    private var storedUi: ByteArray? = null
     private val stagedPreviews = linkedMapOf<RacePacket, List<Double>>()
     private var preview: Pair<RacePacket, List<Double>>? = null
+    private var applied: RacePacket? = null
+    private var save: TechnicsEqSave? = null
+    private var savingUi: ByteArray? = null
+    var saveStatus: String? = null
+        private set
+    val saving: Boolean get() = save != null
+    val canSave: Boolean get() = editable && storedUi != null && applied != null && preview == null && !saving
+    val nextSave: RacePacket? get() = save?.pending
 
     val names: List<String> get() = if (selection == null) emptyList() else model.presets.values.toList()
     val editable: Boolean get() = customIndex() != null && curve != null
@@ -27,13 +36,17 @@ internal class TechnicsEq(private val model: TechnicsProduct) {
     }
 
     fun pick(name: String): RacePacket? = model.presets.entries
-        .firstOrNull { selection != null && it.value == name }
+        .firstOrNull { selection != null && !saving && it.value == name }
         ?.let { RacePacket.of(JblRace.MMI_SET, 0, 0, it.key) }
 
     fun select(index: Int): RacePacket? {
         selection = index
         curve = null
         preview = null
+        applied = null
+        storedUi = null
+        stagedPreviews.clear()
+        saveStatus = null
         waitingForCurve = customIndex()?.let { RacePacket.nvRead(0xEF00 + it, 1000) }
         return waitingForCurve
     }
@@ -52,6 +65,8 @@ internal class TechnicsEq(private val model: TechnicsProduct) {
             preview = null
             if (packet.status != 0 || customIndex() == null) return false
             curve = pending.second
+            applied = pending.first
+            saveStatus = null
             return true
         }
         if (packet.id != JblRace.NV_READ || waitingForCurve == null) return false
@@ -68,22 +83,71 @@ internal class TechnicsEq(private val model: TechnicsProduct) {
         }
         if (gains.any { it !in -range.toDouble()..range.toDouble() }) return false
         curve = gains
+        storedUi = data.copyOf()
         return true
     }
 
-    fun allows(packet: RacePacket): Boolean = packet == waitingForCurve || editable && packet in stagedPreviews
-
-    fun sending(packet: RacePacket) {
-        stagedPreviews.remove(packet)?.let { preview = packet to it }
+    fun startSave(): RacePacket? {
+        if (!canSave) return null
+        val original = storedUi ?: return null
+        val slot = customIndex() ?: return null
+        val bank = selection ?: return null
+        val gains = curve ?: return null
+        val packet = applied ?: return null
+        val ui = original.copyOf()
+        val wireGains = if (modern) listOf(-gains[0] / 2) + gains else gains
+        for ((i, gain) in wireGains.withIndex()) {
+            val value = (gain.toFloat() * 100f).toInt()
+            val at = 5 + i * 18 + 6
+            for (offset in 0..3) ui[at + offset] = (value ushr (offset * 8)).toByte()
+        }
+        save = TechnicsEqSave(model, bank, slot, original, ui, packet.payload.copyOfRange(1, packet.payload.size))
+        savingUi = ui
+        saveStatus = "tech_eq_saving"
+        return nextSave
     }
 
-    fun unanswered(packet: RacePacket) {
+    fun receiveSave(packet: RacePacket): Boolean {
+        val job = save ?: return false
+        if (!job.receive(packet)) return false
+        if (job.complete || job.failed) finishSave(job.complete)
+        return true
+    }
+
+    private fun finishSave(success: Boolean) {
+        save = null
+        storedUi = savingUi.takeIf { success }
+        savingUi = null
+        saveStatus = if (success) "tech_eq_saved" else "tech_eq_failed"
+        applied = null
+    }
+
+    fun allows(packet: RacePacket): Boolean =
+        if (saving) packet == nextSave else packet == waitingForCurve || editable && packet in stagedPreviews
+
+    fun sending(packet: RacePacket) {
+        if (saving) {
+            save?.sent(packet)
+            return
+        }
+        stagedPreviews.remove(packet)?.let {
+            applied = null
+            preview = packet to it
+        }
+    }
+
+    fun unanswered(packet: RacePacket): Boolean {
+        if (save?.timeout(packet) == true) {
+            finishSave(false)
+            return true
+        }
         if (packet == waitingForCurve) waitingForCurve = null
         if (packet == preview?.first) preview = null
+        return false
     }
 
     fun stage(gains: List<Double>, preampDb: Int): RacePacket? {
-        if (!editable || preampDb != 0 || gains.size != bands.size || gains.any { !it.isFinite() || it !in -range.toDouble()..range.toDouble() }) return null
+        if (!editable || saving || preampDb != 0 || gains.size != bands.size || gains.any { !it.isFinite() || it !in -range.toDouble()..range.toDouble() }) return null
         val library = if (model.legacy) AirohaPeq.Library.PEQ else AirohaPeq.Library.PEQ_Q
         val points = when {
             modern -> listOf(AirohaPeqBand(20.0, -0.5 * gains[0], 1.0)) +

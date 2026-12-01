@@ -7,7 +7,8 @@ public data class TechnicsProduct internal constructor(
     val name: String, val generation: Int, val form: Form, val ids: Set<Int>, val anc: Boolean, val legacy: Boolean,
     val aliases: List<String>,
 ) {
-    public val model: Model get() = Model(name.lowercase(), listOf(name, "Technics $name") + aliases, "RACE $generation", form = form)
+    public val model: Model get() =
+        Model(name.lowercase(), listOf(name, "Technics $name") + aliases, "RACE $generation", fitKeepsAnc = true, form = form)
     internal val earbuds: Boolean get() = form == Form.EARBUDS
     internal val presets: Map<Int, String>
         get() = when {

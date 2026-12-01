@@ -7,6 +7,7 @@ import io.github.omegadestroyer.pairfree.eq.BandEqTarget
 import io.github.omegadestroyer.pairfree.eq.EqSource
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Model
+import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.Wire
 import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
 import io.github.omegadestroyer.pairfree.protocol.jbl.RaceParser
@@ -14,6 +15,8 @@ import io.github.omegadestroyer.pairfree.protocol.technics.TechnicsModels
 import io.github.omegadestroyer.pairfree.protocol.technics.TechnicsProduct
 import io.github.omegadestroyer.pairfree.protocol.technics.TechnicsTalk
 import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.io.IOException
 
 object TechnicsSpec : BrandSpec(Brand.TECHNICS) {
@@ -65,8 +68,31 @@ object TechnicsSpec : BrandSpec(Brand.TECHNICS) {
 }
 
 private class TechnicsDriver(host: DriverHost, private val product: TechnicsProduct?) : TalkDriver<RacePacket, TechnicsTalk>(host) {
+    private var findTimer: Job? = null
     override val followsEqReports = true
-    override fun talk(opened: ControlLink): TechnicsTalk? = product?.let(::TechnicsTalk)
+    override fun talk(opened: ControlLink): TechnicsTalk? =
+        product?.let { TechnicsTalk(it, stopFindingOnConnect = talk?.findMayBeRinging == true) }
+
+    override fun startFitTest(keepAnc: Boolean) {
+        val active = talk ?: return
+        val start = active.startWearingTest() ?: return
+        if (send(active, start)) publish(active)
+    }
+
+    override fun changeSetting(change: SettingChange) {
+        if (change !is SettingChange.Press || change.key != "tech_find") {
+            super.changeSetting(change)
+            return
+        }
+        val active = talk ?: return
+        if (!host.connected) return
+        super.changeSetting(change)
+        findTimer?.cancel()
+        findTimer = if (!active.finding) null else host.launch {
+            delay(60_000)
+            if (talk === active) active.stopFinding()?.let { if (send(active, it)) publish(active) }
+        }
+    }
 
     override fun eqSource(device: Paired, model: Model?): EqSource? {
         val active = talk ?: return null

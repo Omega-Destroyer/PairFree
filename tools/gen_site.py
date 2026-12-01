@@ -247,10 +247,10 @@ BRANDS = [
         lead="PairFree is a free, open-source Android and Windows app for Technics earbuds and headphones. It controls paired devices over Bluetooth.",
         does=[
             "Battery, noise cancellation and ambient sound on supported models.",
-            "EQ presets and custom EQ preview, with five or eight bands depending on the model.",
+            "EQ presets, custom EQ preview, and saving to a device slot, with five or eight bands depending on the model.",
             "Earbud gestures, headset button assignments, and settings including wear detection, multipoint and spatial audio when available.",
         ],
-        notes="Technics support comes from Audio Connect 5.0.1. The model table lists the Android emulator checks. Physical PairFree validation and saving EQ curves to the device are pending.",
+        notes="Technics support comes from Audio Connect 5.0.1. The model table lists the Android emulator checks. Testing on physical Technics devices is pending.",
     ),
     dict(
         slug="huawei", page="huawei", name="Huawei and Honor", app="HUAWEI Audio Connect (formerly AI Life)",

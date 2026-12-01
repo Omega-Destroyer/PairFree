@@ -4,7 +4,7 @@ The command IDs in this table are **decimal**. Reads use empty payloads unless i
 
 | Control | Read / write | Values |
 | --- | --- | --- |
-| Outside sound | 10 / 11 | Mode 0 off, 1 ANC, 2 ambient, then ANC and ambient levels. Edits use 1–100 and carry both levels. The AZ40 uses ambient and off. |
+| Outside sound | 10 / 11, 48 | Mode 0 off, 1 ANC, 2 ambient, then ANC and ambient levels. Edits use 1–100 and carry both levels. The AZ40 uses ambient and off. Command 48 commits an accepted normal change. |
 | Outside sound cycle | 21 / 22 | Selection bitmask 1 off, 2 ANC, 4 ambient. Preserve two selections. |
 | Ambient style | 33 / 34 | 0 transparent or 1 attention, repeated in the setter. |
 | Adaptive ANC | 103 / 104 | 0 manual, 1 adaptive. |
@@ -18,12 +18,18 @@ The command IDs in this table are **decimal**. Reads use empty payloads unless i
 | Multipoint | 50 / 51 | 0 off, 1 two devices, 2 three devices on generation 3+. |
 | Call noise reduction | 52 / 53 | 0 normal, 1 high. |
 | Audio delay | 58 / 59 | 0 automatic, 1 music, 2 video. |
-| Voice prompts | 67 / 68 and 69 | Read gives volume, outside prompt mode and connected-device prompt data. Volume 1–15, outside mode 0 tone or 1 mode name. |
+| Voice prompts | 67 / 68, 69, 70, 71, 72 | Read gives volume from 1–15, outside prompt mode 0 tone or 1 mode name, and connected-device records. Command 71 previews guidance and 72 commits accepted edits. |
 | Switch during playback | 85 / 86 | Multipoint behavior capability. |
 | Ringtone while talking | 87 / 88 | Separate one-byte switch. |
 | Spatial audio and head tracking | 99 / 100 | Two booleans carried together. |
-| A1000 volume balance | 110 / 111 | Signed byte, −16 to +16. Command 112 fixes the preview into stored settings. |
-| Codec preference, LE Audio, maximum volume limit | 16, 89, 92 | Shown as read-only. The current codec has a separate read at 18. |
+| A1000 volume balance | 110 / 111, 112 | Signed byte, −16 to +16. Command 112 commits an accepted change. |
+| Codec preference | 16 / 17 | Connection priority, sound quality, and LDAC where the APK lists it. An earbud model must report both batteries. If LE Audio is available, its reported setting must be off. Active codec is read at 18. |
+| LE Audio | 89 | Displays the current state. |
+| Maximum volume limit | 92 / 93 | 25 to 100 percent, on firmware advertising the feature. |
+| ANC optimization | 56 / 57 | Offset codes 20–40 correspond to −6 to +4 dB in half-step increments. |
+| Case firmware | 240, subcommand 97 | ASCII version after the item status. |
+| A1000 low-battery announcement | 240, subcommand 105 / 106, 72 | The first byte after the item status is the switch. Command 72 commits it. |
+| A1000 audio connections | 108 / 109 | Each registered record is 40 bytes. The write sends the new state and the six address bytes from the selected record. |
 
 ## Gestures
 
@@ -40,14 +46,15 @@ Four assignments per context are ordered single, double, triple, hold. Contexts 
 | 48, 49 | Answer, reject |
 | 64, 65, 66 | Hang up, mic mute, call noise reduction / voice focus AI |
 
-## Remaining workflows
+## Device workflows
 
-- **EQ save.** The read, bank map and preview cover all five generations after a valid device curve is read. For persistent saving, the SDK uses separate transactions for per-slot UI data and coefficients. Device confirmation and recovery after a partial save on either side remain open.
-- **Find sound.** Both SDKs provide Airoha `2C01`. Audio Connect sends blink, ring, target bytes `01 01 02` to start both sides. It sends `00 00 02` on Stop or after 60 seconds and warns the user to remove the headphones. The workflow needs equivalent confirmation and reliable timed stop in PairFree.
-- **Fit test and ANC optimization.** The wearing test uses 79–82 and depends on model, per-bud result and calibration state. ANC optimization uses 56/57 and drives temporary, commit, and restore modes. The application interactions and test state are separate from the normal outside sound read and write.
-- **Prompt persistence and connected devices.** IDs 70–73 cover connected-device prompt data, playback, commit and list retrieval. Commands 105/106 add battery prompt settings on newer firmware. A1000 adds a registered-device list and phone-switch request at 108/109. These need record parsing and playback or link-transition verification. The low battery prompt data is returned by the SDK's aggregate parser.
-- **LE Audio and codec preference.** The LE Audio setting changes transport and clears existing pairings. It is read-only in PairFree. Codec option 17 may drop the link and needs model-specific recovery with both earbuds present. [AZ100E capture and transport notes](https://github.com/benk7557/technics-az100-windows-app/blob/fe4ce85/docs/PROTOCOL.md)
-- **Device management.** Firmware update, immediate power-off, and initialization are excluded from the write allowlists. The APK exposes diagnostic, retail demo, firmware, and usage logging commands separately. Usage guides, account services, location history, and QR import/export are phone workflows. Leakage prevention is present in the SDK but globally hidden by `Constants.hasLeakagePrevention` in this APK.
+- **Custom EQ save.** The Sound tab offers a device save after it reads the active custom slot and the device acknowledges a preview. It confirms the selected bank and previous UI record before writing the coefficients and UI gains. The result requires reading back the saved records. Earbuds include the relay peer. After a verification failure, selecting the custom slot again reloads device state for a retry.
+- **Find sound.** Confirmed start uses Airoha `2C01 01 01 02` for blink and ring on both sides. Stop sends `2C01 00 00 02` on request or after 60 seconds. If the link drops and the same connection session reopens, PairFree sends stop after identifying the model.
+- **Ear tip fit.** PairFree reports the current fit on each side from the final scores and queues stop after a result, error, or timeout. The longer Audio Connect wizard also recommends sizes across test runs.
+- **ANC optimization.** PairFree temporarily sets ANC to full strength, executes the selected offset, restores the previous outside sound and reads both settings back. The control is available in manual ANC mode on models advertising optimization.
+- **Connected devices and announcements.** Command 73 lists current device names. Command 67 holds 39-byte prompt records with a six-byte address, 32-byte name, and label code. Command 70 writes the reported address and selected label. Addresses stay out of the screens and device reports. Command 71 previews guidance. A1000 records from 108 supply the selected device and its state for 109.
+- **Codec preference.** The confirmation describes a possible link interruption before command 17. PairFree's standard connection recovery reopens the control channel and reads the resulting preference.
+- **LE Audio and administration.** LE Audio is read-only because Audio Connect warns that changing transport clears stored pairings. Firmware update, initialization and immediate power-off are excluded from the write allowlists. The JustMyVoice trial includes phone microphone recording and playback. Other vendor workflows include account services, location history and QR sharing. [AZ100E capture and transport notes](https://github.com/benk7557/technics-az100-windows-app/blob/fe4ce85/docs/PROTOCOL.md)
 
 
 ## Fit-test calibration references
@@ -60,4 +67,4 @@ Four assignments per context are ordered single, double, triple, hold. Contexts 
 | EAH-AZ60M2 | 138412032 | 104857600 | 51636 | 85 upper, 60 lower |
 | EAH-AZ100 | 40000 | 13000 | 15730 | 70 upper, 10 lower |
 
-`WearingTestManager` uses the upper threshold for its seal classification and the lower threshold for a separate very-low-score case. The UI starts a test session, asks for a measurement and processes the per-side score indications. Its separate keepalive and stop commands belong to that session.
+`WearingTestManager` uses the upper threshold for its seal classification and the lower threshold for a separate very-low-score case. The single measurement uses 79, 81 and 80 in that order. The response to 79 starts measurement. The second indication for 81 contains status, right score and left score. Keepalive 82 refreshes the vendor wizard during its longer multi-measurement session.

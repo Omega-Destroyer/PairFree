@@ -24,7 +24,7 @@ def table():
         controls = ["Ambient sound", "EQ presets", "battery and firmware"]
         if row["anc"]:
             controls.insert(0, "noise cancellation")
-        controls.append("custom EQ preview")
+        controls.append("custom EQ with device save")
         status = "Hardware tested" if row["hardware_test"] else "Awaiting hardware test"
         if row.get("virtual_test") and not row["hardware_test"]:
             status = "Virtual Android test"

@@ -14,7 +14,7 @@ PairFree does not need Technics Audio Connect to run, but only one app can hold 
 Each model shows only the settings it has:
 
 - Battery, noise cancellation and ambient sound on supported models.
-- EQ presets and custom EQ preview, with five or eight bands depending on the model.
+- EQ presets, custom EQ preview, and saving to a device slot, with five or eight bands depending on the model.
 - Earbud gestures, headset button assignments, and settings including wear detection, multipoint and spatial audio when available.
 
 ## On Windows too
@@ -27,7 +27,7 @@ Almost none of these brands makes a Windows app, so on a PC their earbuds are pl
 
 PairFree knows 9 Technics models. No model of this brand has been tried on real earbuds with PairFree yet; support comes from the brand's own app and reports.
 
-Technics support comes from Audio Connect 5.0.1. The model table lists the Android emulator checks. Physical PairFree validation and saving EQ curves to the device are pending.
+Technics support comes from Audio Connect 5.0.1. The model table lists the Android emulator checks. Testing on physical Technics devices is pending.
 
 If your model is not marked as tried, a device report from you adds it: see [how to help](https://github.com/Omega-Destroyer/PairFree#help-add-your-model).
 
@@ -36,15 +36,15 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <div style="overflow-x:auto">
 <table>
 <tr><th>Model</th><th>Type</th><th>PairFree controls</th><th>Validation</th></tr>
-<tr><td>EAH-AZ70W</td><td>Earbuds</td><td>noise cancellation, Ambient sound, EQ presets, battery and firmware, custom EQ preview</td><td>Awaiting hardware test</td></tr>
-<tr><td>EAH-A800</td><td>Headphones</td><td>noise cancellation, Ambient sound, EQ presets, battery and firmware, custom EQ preview</td><td>Awaiting hardware test</td></tr>
-<tr><td>EAH-AZ60</td><td>Earbuds</td><td>noise cancellation, Ambient sound, EQ presets, battery and firmware, custom EQ preview</td><td>Awaiting hardware test</td></tr>
-<tr><td>EAH-AZ40</td><td>Earbuds</td><td>Ambient sound, EQ presets, battery and firmware, custom EQ preview</td><td>Awaiting hardware test</td></tr>
-<tr><td>EAH-AZ80</td><td>Earbuds</td><td>noise cancellation, Ambient sound, EQ presets, battery and firmware, custom EQ preview</td><td>Virtual Android test</td></tr>
-<tr><td>EAH-AZ60M2</td><td>Earbuds</td><td>noise cancellation, Ambient sound, EQ presets, battery and firmware, custom EQ preview</td><td>Awaiting hardware test</td></tr>
-<tr><td>EAH-AZ40M2</td><td>Earbuds</td><td>noise cancellation, Ambient sound, EQ presets, battery and firmware, custom EQ preview</td><td>Awaiting hardware test</td></tr>
-<tr><td>EAH-AZ100</td><td>Earbuds</td><td>noise cancellation, Ambient sound, EQ presets, battery and firmware, custom EQ preview</td><td>Virtual Android test</td></tr>
-<tr><td>EAH-A1000</td><td>Headphones</td><td>noise cancellation, Ambient sound, EQ presets, battery and firmware, custom EQ preview</td><td>Virtual Android test</td></tr>
+<tr><td>EAH-AZ70W</td><td>Earbuds</td><td>noise cancellation, Ambient sound, EQ presets, battery and firmware, custom EQ with device save</td><td>Awaiting hardware test</td></tr>
+<tr><td>EAH-A800</td><td>Headphones</td><td>noise cancellation, Ambient sound, EQ presets, battery and firmware, custom EQ with device save</td><td>Awaiting hardware test</td></tr>
+<tr><td>EAH-AZ60</td><td>Earbuds</td><td>noise cancellation, Ambient sound, EQ presets, battery and firmware, custom EQ with device save</td><td>Awaiting hardware test</td></tr>
+<tr><td>EAH-AZ40</td><td>Earbuds</td><td>Ambient sound, EQ presets, battery and firmware, custom EQ with device save</td><td>Awaiting hardware test</td></tr>
+<tr><td>EAH-AZ80</td><td>Earbuds</td><td>noise cancellation, Ambient sound, EQ presets, battery and firmware, custom EQ with device save</td><td>Virtual Android test</td></tr>
+<tr><td>EAH-AZ60M2</td><td>Earbuds</td><td>noise cancellation, Ambient sound, EQ presets, battery and firmware, custom EQ with device save</td><td>Awaiting hardware test</td></tr>
+<tr><td>EAH-AZ40M2</td><td>Earbuds</td><td>noise cancellation, Ambient sound, EQ presets, battery and firmware, custom EQ with device save</td><td>Awaiting hardware test</td></tr>
+<tr><td>EAH-AZ100</td><td>Earbuds</td><td>noise cancellation, Ambient sound, EQ presets, battery and firmware, custom EQ with device save</td><td>Virtual Android test</td></tr>
+<tr><td>EAH-A1000</td><td>Headphones</td><td>noise cancellation, Ambient sound, EQ presets, battery and firmware, custom EQ with device save</td><td>Virtual Android test</td></tr>
 </table>
 </div>
 

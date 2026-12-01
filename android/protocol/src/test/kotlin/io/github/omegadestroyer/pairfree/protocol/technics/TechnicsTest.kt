@@ -1,6 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol.technics
 
 import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.FitResult
 import io.github.omegadestroyer.pairfree.protocol.Identify
 import io.github.omegadestroyer.pairfree.protocol.Maker
 import io.github.omegadestroyer.pairfree.protocol.Setting
@@ -150,6 +151,171 @@ class TechnicsTest {
     private fun connect(id: Int): TechnicsTalk = TechnicsTalk(TechnicsModels.byId(id)!!).apply {
         modelReply(this, id)
         takeOutbox()
+    }
+
+    @Test fun fitUsesFinalIndicationAndAlwaysQueuesStop() {
+        val talk = TechnicsTalk(TechnicsModels.byId(0xa1)!!)
+        talk.feed(reply(0, 0xa1, 0, 1, 0xfc, 0x0c, 1).bytes())
+        talk.takeOutbox()
+        assertTrue(talk.state.hasFitTest)
+        val start = talk.startWearingTest()!!.single()
+        assertEquals(79, start.id)
+        assertEquals(34, start.payload.size)
+        assertEquals(15730, start.payload.le16(32))
+        assertTrue(talk.allowed(start))
+        talk.bytes(start)
+        talk.feed(reply(79).bytes())
+        val measure = talk.takeOutbox().single()
+        assertEquals(RacePacket.of(81), measure)
+        talk.bytes(measure)
+        val interim = reply(81, 100, 100, type = JblRace.TYPE_INDICATION)
+        talk.feed(interim.bytes())
+        assertFalse(talk.answers(measure, interim))
+        assertNull(talk.state.fit)
+        val final = reply(81, 69, 70, type = JblRace.TYPE_INDICATION)
+        talk.feed(final.bytes())
+        assertTrue(talk.answers(measure, final))
+        assertEquals(FitResult(FitResult.Fit.GOOD, FitResult.Fit.NOT_FIT), talk.state.fit)
+        val stop = talk.takeOutbox().single()
+        assertEquals(RacePacket.of(80), stop)
+        talk.bytes(stop)
+        talk.feed(reply(80, type = JblRace.TYPE_INDICATION).bytes())
+        val retry = talk.startWearingTest()!!.single()
+        talk.bytes(retry)
+        talk.unanswered(retry)
+        assertEquals(listOf(RacePacket.of(80)), talk.takeOutbox())
+    }
+
+    @Test fun calibrationRestoresTheOriginalModeEvenIfTheApplyTimesOut() {
+        val talk = TechnicsTalk(TechnicsModels.byId(0x70)!!)
+        talk.feed(reply(0, 0x70, 0, 1, 0xfc, 0x04, 1).bytes())
+        talk.takeOutbox()
+        talk.feed(reply(10, 2, 75, 50).bytes())
+        talk.feed(reply(56, 32).bytes())
+        val start = talk.change(SettingChange.Choice("tech_anc_calibration", "db_-1.5"))!!.single()
+        assertEquals(RacePacket.of(11, 1, 100, 50), start)
+        talk.bytes(start)
+        talk.feed(reply(11).bytes())
+        val apply = talk.takeOutbox().single()
+        assertEquals(RacePacket.of(57, 29, 1), apply)
+        assertFalse(talk.allowed(RacePacket.of(57, 29, 2)))
+        talk.bytes(apply)
+        talk.unanswered(apply)
+        val restore = talk.takeOutbox().single()
+        assertEquals(RacePacket.of(11, 2, 75, 50), restore)
+        talk.bytes(restore)
+        talk.feed(reply(11).bytes())
+        assertEquals(listOf(RacePacket.of(10), RacePacket.of(56)), talk.takeOutbox())
+    }
+
+    @Test fun persistedOptionsFollowAcknowledgedWritesAndUseSelectiveAggregateRead() {
+        val talk = connect(0xc0)
+        val notification = reply(240, 1, 105, 0, 5, 0, 1, 0, 0, 0)
+        assertTrue(talk.feed(notification.bytes()).changed)
+        val toggle = talk.change(SettingChange.Toggle("tech_battery_prompt", false))!!.single()
+        assertEquals(RacePacket.of(106, 0), toggle)
+        assertTrue(talk.takeReadBacks().isEmpty())
+        assertFalse(talk.allowed(RacePacket.of(72)))
+        talk.bytes(toggle)
+        talk.feed(reply(106).bytes())
+        val commit = talk.takeOutbox().single()
+        assertEquals(RacePacket.of(72), commit)
+        assertTrue(talk.allowed(commit))
+        talk.bytes(commit)
+        talk.feed(reply(72).bytes())
+        assertEquals(listOf(RacePacket.of(240, 1, 105, 0)), talk.takeOutbox())
+        for (protected in listOf(65, 66, 90)) assertFalse(talk.allowed(RacePacket.of(protected, 0)))
+    }
+
+    @Test fun registeredPeerControlsUseAnAddressOnlyFromTheCurrentRecord() {
+        val talk = connect(0xc0)
+        val address = techBytes(1, 2, 3, 4, 5, 6)
+        val record = address + "Desktop".encodeToByteArray().copyOf(32) + techBytes(1, 0)
+        val payload = techBytes(0, 1) + record
+        talk.feed(RacePacket(108, payload, JblRace.TYPE_INDICATION).bytes())
+        assertEquals(Setting.Information("tech_registered_0", "Desktop"),
+            talk.groups.flatMap { it.settings }.single { it.key == "tech_registered_0" })
+        val disconnect = talk.change(SettingChange.Press("tech_peer_link_0"))!!.single()
+        assertEquals(RacePacket.of(109, 0, 1, 2, 3, 4, 5, 6), disconnect)
+        assertNull(talk.change(SettingChange.Press("tech_peer_link_7")))
+    }
+
+    @Test fun findStopsOnExplicitRequestAndAfterAnInterruptedSession() {
+        val talk = connect(0xa1)
+        assertFalse(talk.allowed(RacePacket.of(0x2c01, 1, 1, 2)))
+        val start = talk.change(SettingChange.Press("tech_find"))!!.single()
+        assertEquals(RacePacket.of(0x2c01, 1, 1, 2), start)
+        talk.bytes(start)
+        talk.feed(reply(0x2c01).bytes())
+        assertTrue(talk.findMayBeRinging)
+        val reopened = TechnicsTalk(TechnicsModels.byId(0xa1)!!, stopFindingOnConnect = talk.findMayBeRinging)
+        modelReply(reopened, 0xa1)
+        val stop = reopened.takeOutbox().first()
+        assertEquals(RacePacket.of(0x2c01, 0, 0, 2), stop)
+        reopened.bytes(stop)
+        reopened.feed(reply(0x2c01).bytes())
+        assertFalse(reopened.findMayBeRinging)
+        assertEquals(stop, talk.stopFinding()!!.single())
+    }
+
+    @Test fun earbudSaveDoesNotWriteBeforeVerifyingItsRelayPeer() {
+        val bytes = techBytes(0, 2, 0, 0)
+        val model = TechnicsModels.byId(0xa1)!!
+        val job = TechnicsEqSave(model, 3, 0, bytes, bytes, bytes)
+        fun advance(packet: RacePacket) {
+            job.sent(checkNotNull(job.pending))
+            assertTrue(job.receive(packet))
+        }
+        advance(RacePacket(JblRace.MMI_GET, techBytes(0, 0, 0, 3), JblRace.TYPE_RESPONSE))
+        advance(RacePacket(JblRace.NV_READ, techBytes(bytes.size, 0) + bytes, JblRace.TYPE_RESPONSE))
+        assertEquals(RacePacket.of(JblRace.RELAY_DST), job.pending)
+        advance(RacePacket(JblRace.RELAY_DST, techBytes(4, 1), JblRace.TYPE_RESPONSE))
+        assertTrue(job.failed)
+        assertNull(job.pending)
+    }
+
+    @Test fun savingUsesTheSelectedSlotAndReportsSuccessOnlyAfterReadback() {
+        val talk = connect(0xc0)
+        fun bank() = RacePacket(JblRace.MMI_GET, techBytes(0, 0, 0, 10), JblRace.TYPE_RESPONSE)
+        talk.feed(bank().bytes())
+        talk.takeOutbox()
+        val record = ByteArray(5) + listOf(20, 110, 250, 500, 1000, 2500, 4000, 8000, 12000).mapIndexed { i, hz ->
+            techBytes(1, if (i == 1) 3 else 2) + int32(hz * 100) + int32(0) + int32(hz * 100) + int32(100)
+        }.reduce(ByteArray::plus)
+        fun nv(data: ByteArray) =
+            RacePacket(JblRace.NV_READ, techBytes(data.size, data.size shr 8) + data, JblRace.TYPE_RESPONSE)
+        talk.feed(nv(record).bytes())
+        assertNull(talk.change(SettingChange.Press("tech_eq_save")))
+        val preview = parse(talk.eqCustomFrames(listOf(2, 0, 0, 0, 0, 0, 0, 0))!!.single())
+        talk.bytes(preview)
+        talk.feed(reply(JblRace.PEQ_REALTIME).bytes())
+        val stored = mutableMapOf(0xef01 to record)
+        val writes = mutableListOf<Int>()
+        var next: RacePacket? = talk.change(SettingChange.Press("tech_eq_save"))!!.single()
+        repeat(12) {
+            val step = next ?: return@repeat
+            assertTrue(talk.allowed(step))
+            talk.bytes(step)
+            val response = when (step.id) {
+                JblRace.MMI_GET -> bank()
+                JblRace.NV_READ -> nv(stored.getValue(step.payload.le16(0)))
+                JblRace.NV_WRITE -> {
+                    val key = step.payload.le16(0)
+                    writes += key
+                    stored[key] = step.payload.copyOfRange(2, step.payload.size)
+                    reply(step.id)
+                }
+                0x0a03 -> RacePacket(step.id, techBytes(1), JblRace.TYPE_RESPONSE)
+                else -> reply(step.id)
+            }
+            talk.feed(response.bytes())
+            next = talk.takeOutbox().singleOrNull()
+        }
+        assertNull(next)
+        assertEquals(listOf(58413, 0xef01), writes)
+        assertEquals(preview.payload.copyOfRange(1, preview.payload.size).toList(), stored.getValue(58413).toList())
+        assertEquals(200, stored.getValue(0xef01).le16(29))
+        assertTrue(talk.groups.flatMap { it.settings }.contains(Setting.Information("tech_eq_status", "tech_eq_saved")))
     }
 
     private fun modelReply(talk: TechnicsTalk, id: Int) {

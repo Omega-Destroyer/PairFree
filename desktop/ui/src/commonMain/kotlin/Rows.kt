@@ -69,8 +69,8 @@ internal class SettingRows(
     private val call: RowCallbacks,
 ) {
     private val dellLocalizedInformation = setOf("dell_case_charging", "dell_conversation_focus", "dell_eq_custom", "dell_eq_save_status")
-    private val confirmKeys = setOf("restart", "power_off", "sh_personalized_reset", "hw_pair_new", "baseus_alarm_delete", "baseus_tip_reset", "dell_save_eq", "dell_create_eq")
-    private val confirmChoices = setOf("sh_peer_delete", "bose_peer_delete", "sc_peer_delete", "sc_dongle_remove", "hw_eq_delete")
+    private val confirmKeys = setOf("tech_eq_save", "restart", "power_off", "sh_personalized_reset", "hw_pair_new", "baseus_alarm_delete", "baseus_tip_reset", "dell_save_eq", "dell_create_eq")
+    private val confirmChoices = setOf("tech_codec_priority", "sh_peer_delete", "bose_peer_delete", "sc_peer_delete", "sc_dongle_remove", "hw_eq_delete")
     private val links = mapOf("find_hub" to "https://www.google.com/android/find", "sk_tile" to "https://www.tile.com/")
 
     fun panels(): List<Widget> {
@@ -135,7 +135,7 @@ internal class SettingRows(
     }
 
     private fun information(setting: Setting.Information): String = when {
-        setting.key.startsWith("sh_wear") || setting.key.startsWith("sh_fit_") || setting.key == "codec_in_use" || setting.key in dellLocalizedInformation || setting.key == "tech_le_audio" || setting.key == "tech_codec_priority" -> words.optionLabel(setting.key, setting.value)
+        setting.key.startsWith("sh_wear") || setting.key.startsWith("sh_fit_") || setting.key == "codec_in_use" || setting.key in dellLocalizedInformation || setting.key == "tech_le_audio" || setting.key == "tech_codec_priority" || setting.key == "tech_eq_status" -> words.optionLabel(setting.key, setting.value)
         setting.key == "sh_auracast_source" -> words.optionLabel(setting.key, setting.value.substringBefore(':')) + ": " + setting.value.substringAfter(':')
         else -> setting.value
     }
@@ -159,7 +159,9 @@ internal class SettingRows(
             val option = setting.options[i]
             val send = { call.change(SettingChange.Choice(setting.key, option)) }
             val sound = setting.key == "hw_eq_delete"
-            if (setting.key in confirmChoices) call.confirm(words.settingTitle(setting.key), s.text(if (sound) "setting_hw_eq_delete_body" else "setting_sh_peer_delete_body", option),
+            if (setting.key == "tech_codec_priority") call.confirm(words.settingTitle(setting.key), s.text("setting_tech_codec_confirm"),
+                s.text("setting_tech_apply")) { send() }
+            else if (setting.key in confirmChoices) call.confirm(words.settingTitle(setting.key), s.text(if (sound) "setting_hw_eq_delete_body" else "setting_sh_peer_delete_body", option),
                 s.text(if (sound) "setting_hw_eq_delete_confirm" else "setting_sh_peer_delete_confirm")) { send() } else send()
         }
     }
@@ -202,19 +204,20 @@ internal class SettingRows(
             val link = links[key]
             when {
                 link != null -> call.openUrl(link)
-                key in confirmKeys || key.startsWith("baseus_peer_forget_") || (key == "dell_find_sound" || key == "fairbuds_find") && !setting.active -> {
-                    val body = if (key.startsWith("baseus_peer_forget_")) "setting_baseus_peer_forget_body" else when (key) {
+                key in confirmKeys || key.startsWith("baseus_peer_forget_") || key.startsWith("tech_peer_link_") || key in setOf("dell_find_sound", "fairbuds_find", "tech_find") && !setting.active -> {
+                    val body = if (key.startsWith("tech_peer_link_")) "setting_tech_peer_link_confirm" else if (key.startsWith("baseus_peer_forget_")) "setting_baseus_peer_forget_body" else when (key) {
                         "power_off" -> "setting_power_off_body"
                         "baseus_alarm_delete" -> "setting_baseus_alarm_delete_body"
                         "sh_personalized_reset" -> "setting_sh_personalized_reset_body"
                         "hw_pair_new" -> "setting_hw_pair_new_body"
-                        "dell_find_sound" -> "setting_dell_find_sound_warning"
+                        "dell_find_sound", "tech_find" -> "setting_dell_find_sound_warning"
+                        "tech_eq_save" -> "setting_dell_save_eq_warning"
                         "fairbuds_find" -> "setting_fairbuds_find_warning"
                         "dell_save_eq" -> "setting_dell_save_eq_warning"
                         "dell_create_eq" -> "setting_dell_create_eq_confirm"
                         else -> "setting_restart_body"
                     }
-                    call.confirm(s.text(words.actionStart(key)), s.text(body), s.text(words.actionStart(key))) { call.change(SettingChange.Press(key)) }
+                    call.confirm(text, s.text(body), text) { call.change(SettingChange.Press(key)) }
                 }
                 else -> call.change(SettingChange.Press(key))
             }

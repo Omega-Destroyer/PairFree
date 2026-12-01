@@ -74,7 +74,7 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
                     is Setting.Action -> {
                     if (setting.key == "sh_fit_test") FitTone(setting.active)
                     if (setting.key == "find_phone") FindTone(setting.active, group)
-                    val needsConfirmation = setting.key in CONFIRM_KEYS || setting.key == "dell_find_sound" && !setting.active
+                    val needsConfirmation = needsConfirmation(setting.key, setting.active)
                     AppButton(
                         if (setting.key.startsWith("baseus_alarm_edit_")) settingTitle(setting.key)
                         else stringResource(if (setting.active) actionStop(setting.key) else actionStart(setting.key)),
@@ -103,7 +103,7 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
                         Text(settingTitle(setting.key), Modifier.weight(1f))
                         Text(
                             when {
-                                setting.key.startsWith("sh_wear") || setting.key.startsWith("sh_fit_") || setting.key.startsWith("sc_calibrate_") || setting.key == "sc_personal_anc_result" || setting.key == "hw_sleep_state" || setting.key in DELL_LOCALIZED_INFORMATION || setting.key == "codec_in_use" || setting.key == "tech_le_audio" || setting.key == "tech_codec_priority" || setting.key == "jbl_canal_result" || setting.key == "jbl_seal_left" || setting.key == "jbl_seal_right" || setting.key == "jbl_noise_left" || setting.key == "jbl_noise_right" -> optionName(setting.key, setting.value)
+                                setting.key.startsWith("sh_wear") || setting.key.startsWith("sh_fit_") || setting.key.startsWith("sc_calibrate_") || setting.key == "sc_personal_anc_result" || setting.key == "hw_sleep_state" || setting.key in DELL_LOCALIZED_INFORMATION || setting.key == "codec_in_use" || setting.key == "tech_le_audio" || setting.key == "tech_codec_priority" || setting.key == "tech_eq_status" || setting.key == "jbl_canal_result" || setting.key == "jbl_seal_left" || setting.key == "jbl_seal_right" || setting.key == "jbl_noise_left" || setting.key == "jbl_noise_right" -> optionName(setting.key, setting.value)
                                 setting.key == "sh_auracast_source" -> optionName(setting.key, setting.value.substringBefore(':')) + ": " + setting.value.substringAfter(':')
                                 else -> setting.value
                             },
@@ -118,7 +118,7 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
     confirming?.let { key ->
         ConfirmDialog(
             title = stringResource(actionStart(key)),
-            body = stringResource(if (key.startsWith("baseus_peer_forget_")) R.string.setting_baseus_peer_forget_body else when (key) { "dell_find_sound" -> R.string.setting_dell_find_sound_warning; "fairbuds_find" -> R.string.setting_fairbuds_find_warning; "dell_save_eq" -> R.string.setting_dell_save_eq_warning; "dell_create_eq" -> R.string.setting_dell_create_eq_confirm; "power_off" -> R.string.setting_power_off_body; "baseus_tip_reset" -> R.string.setting_baseus_tip_reset_body; "sh_personalized_reset" -> R.string.setting_sh_personalized_reset_body; "jbl_case_saver_remove" -> R.string.setting_jbl_case_saver_remove_body; "sc_neck_clear" -> R.string.setting_sc_neck_clear_body; "sc_hear_id_delete" -> R.string.setting_sc_hear_id_delete_body; "hw_pair_new" -> R.string.setting_hw_pair_new_body; else -> R.string.setting_restart_body }),
+            body = stringResource(if (key.startsWith("tech_peer_link_")) R.string.setting_tech_peer_link_confirm else if (key.startsWith("baseus_peer_forget_")) R.string.setting_baseus_peer_forget_body else when (key) { "tech_find" -> R.string.setting_dell_find_sound_warning; "tech_eq_save" -> R.string.setting_dell_save_eq_warning; "dell_find_sound" -> R.string.setting_dell_find_sound_warning; "fairbuds_find" -> R.string.setting_fairbuds_find_warning; "dell_save_eq" -> R.string.setting_dell_save_eq_warning; "dell_create_eq" -> R.string.setting_dell_create_eq_confirm; "power_off" -> R.string.setting_power_off_body; "baseus_tip_reset" -> R.string.setting_baseus_tip_reset_body; "sh_personalized_reset" -> R.string.setting_sh_personalized_reset_body; "jbl_case_saver_remove" -> R.string.setting_jbl_case_saver_remove_body; "sc_neck_clear" -> R.string.setting_sc_neck_clear_body; "sc_hear_id_delete" -> R.string.setting_sc_hear_id_delete_body; "hw_pair_new" -> R.string.setting_hw_pair_new_body; else -> R.string.setting_restart_body }),
             confirm = stringResource(actionStart(key)),
             onConfirm = { onChange(SettingChange.Press(key)) },
             onDismiss = { confirming = null },
@@ -138,13 +138,16 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
     }
     confirmingChoice?.let { change ->
         val sound = change.key == "hw_eq_delete"
+        val codec = change.key == "tech_codec_priority"
         ConfirmDialog(
             title = settingTitle(change.key),
-            body = stringResource(if (sound) R.string.setting_hw_eq_delete_body else R.string.setting_sh_peer_delete_body, change.option),
-            confirm = stringResource(if (sound) R.string.setting_hw_eq_delete_confirm else R.string.setting_sh_peer_delete_confirm),
+            body = if (codec) stringResource(R.string.setting_tech_codec_confirm)
+            else stringResource(if (sound) R.string.setting_hw_eq_delete_body else R.string.setting_sh_peer_delete_body, change.option),
+            confirm = if (codec) stringResource(R.string.setting_tech_apply)
+            else stringResource(if (sound) R.string.setting_hw_eq_delete_confirm else R.string.setting_sh_peer_delete_confirm),
             onConfirm = { onChange(change) },
             onDismiss = { confirmingChoice = null },
-            destructive = true,
+            destructive = !codec,
         )
     }
     picking?.let { choice ->
@@ -247,7 +250,7 @@ private fun LevelRow(setting: Setting.Level, onChange: (SettingChange) -> Unit) 
 
 /** The slider's centre for levels that run from one side to the other, such as balance. */
 private fun levelOrigin(setting: Setting.Level): Int =
-    if (setting.key == "balance" || setting.key == "sc_volume_balance" || setting.key == "clear_bass" || setting.key.startsWith("eq_")) (setting.min + setting.max) / 2 else setting.min
+    if (setting.key in setOf("balance", "sc_volume_balance", "tech_balance", "clear_bass") || setting.key.startsWith("eq_")) (setting.min + setting.max) / 2 else setting.min
 
 private const val SEND_AFTER_MS = 300L
 
@@ -255,16 +258,17 @@ private val TOUCH_SIDES = setOf("left", "right", "whole", "case", "dial")
 
 /** Actions the user confirms first: restarting and powering off the earbuds (EarFun's). */
 /** Choices whose pick the user confirms first: deleting a paired device from the earbuds' list. */
-private val CONFIRM_CHOICES = setOf("sh_peer_delete", "bose_peer_delete", "sc_peer_delete", "sc_dongle_remove", "hw_eq_delete")
+private val CONFIRM_CHOICES = setOf("tech_codec_priority", "sh_peer_delete", "bose_peer_delete", "sc_peer_delete", "sc_dongle_remove", "hw_eq_delete")
 
 private val DELL_LOCALIZED_INFORMATION = setOf("dell_case_charging", "dell_conversation_focus", "dell_eq_custom", "dell_eq_save_status")
 private fun needsConfirmation(key: String, active: Boolean) =
-    key in CONFIRM_KEYS || key.startsWith("baseus_peer_forget_") || (key == "dell_find_sound" || key == "fairbuds_find") && !active
+    key in CONFIRM_KEYS || key.startsWith("baseus_peer_forget_") || key.startsWith("tech_peer_link_") ||
+        key in setOf("dell_find_sound", "fairbuds_find", "tech_find") && !active
 
 /** Confirmed actions that change nothing the user could lose. */
-private val HARMLESS_CONFIRMS = setOf("dell_create_eq", "dell_find_sound", "fairbuds_find")
+private val HARMLESS_CONFIRMS = setOf("tech_find", "dell_create_eq", "dell_find_sound", "fairbuds_find")
 
-private val CONFIRM_KEYS = setOf("restart", "power_off", "sh_personalized_reset", "jbl_case_saver_remove", "sc_neck_clear", "sc_hear_id_delete", "hw_pair_new", "baseus_alarm_delete", "baseus_tip_reset", "dell_save_eq", "dell_create_eq")
+private val CONFIRM_KEYS = setOf("tech_eq_save", "restart", "power_off", "sh_personalized_reset", "jbl_case_saver_remove", "sc_neck_clear", "sc_hear_id_delete", "hw_pair_new", "baseus_alarm_delete", "baseus_tip_reset", "dell_save_eq", "dell_create_eq")
 
 /** Actions that open another app or a page instead of sending anything: Google's Find Hub for Pixel Buds. */
 private val LINKS = mapOf("find_hub" to "https://www.google.com/android/find", "sk_tile" to "https://play.google.com/store/apps/details?id=com.thetileapp.tile")
@@ -276,6 +280,9 @@ private fun groupTitle(key: String): String = if (key.startsWith("baseus_gesture
         "tech_noise" -> R.string.setting_tech_noise
         "tech_device" -> R.string.setting_tech_device
         "tech_controls" -> R.string.setting_tech_controls
+        "tech_connection_group" -> R.string.setting_tech_connection_group
+        "tech_announcement_group" -> R.string.setting_tech_announcement_group
+        "tech_eq_group" -> R.string.setting_tech_eq_group
         "noise" -> R.string.setting_group_noise
         "nt_advanced_eq" -> R.string.setting_advanced_eq
         "codec_in_use" -> R.string.setting_group_codec
@@ -399,6 +406,8 @@ private fun efCycleTitle(key: String): String {
 @Composable
 private fun settingTitle(key: String): String = if (key.startsWith("baseus_alarm_switch_")) key.substringAfterLast('_')
 else if (key.startsWith("baseus_alarm_edit_")) stringResource(R.string.setting_baseus_alarm_edit, key.substringAfterLast('_'))
+else if (key.startsWith("tech_registered_")) stringResource(R.string.setting_tech_device_name)
+else if (key.startsWith("tech_peer_prompt_")) stringResource(R.string.setting_tech_peer_prompt)
 else if (key.startsWith("baseus_peer_link_")) stringResource(R.string.setting_baseus_peer_connection)
 else if (key.startsWith("baseus_shutter_")) stringResource(R.string.setting_baseus_shutter)
 else if (key.startsWith("baseus_anc_cycle_")) stringResource(when (key.substringAfterLast('_')) {
@@ -407,6 +416,11 @@ else if (key.startsWith("baseus_anc_cycle_")) stringResource(when (key.substring
     else -> R.string.anc_transparency
 })
 else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key.startsWith("jb_")) stringResource(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: R.string.unknown) else if (key.startsWith("jbl_av_band_")) stringResource(R.string.setting_jbl_av_band, key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
+    "tech_anc_calibration" -> stringResource(R.string.setting_tech_anc_calibration)
+    "tech_connected_devices" -> stringResource(R.string.setting_tech_connected_devices)
+    "tech_battery_prompt" -> stringResource(R.string.setting_tech_battery_prompt)
+    "tech_case_version" -> stringResource(R.string.setting_tech_case_version)
+    "tech_eq_status" -> stringResource(R.string.setting_tech_eq_status)
     "tech_anc_level" -> stringResource(R.string.setting_tech_anc_level)
     "tech_ambient_level" -> stringResource(R.string.setting_tech_ambient_level)
     "tech_adaptive" -> stringResource(R.string.setting_tech_adaptive)
@@ -1559,6 +1573,7 @@ private fun baseusGestureTitle(key: String): String {
 
 /** The screens' words for a brand row's [option], as a [Context] function so the home screen widget says the same. */
 internal fun Context.optionLabel(key: String, option: String): String = when {
+    key == "tech_anc_calibration" && option.startsWith("db_") -> getString(R.string.jb_fixed_db, option.removePrefix("db_"))
     option.startsWith("tech_") -> when (option) {
         "tech_transparent" -> getString(R.string.option_tech_transparent)
         "tech_attention" -> getString(R.string.option_tech_attention)
@@ -1611,6 +1626,17 @@ internal fun Context.optionLabel(key: String, option: String): String = when {
         "tech_end" -> getString(R.string.option_tech_end)
         "tech_mute" -> getString(R.string.option_tech_mute)
         "tech_call_noise" -> getString(R.string.option_tech_call_noise)
+        "tech_prompt_connected" -> getString(R.string.option_tech_prompt_connected)
+        "tech_prompt_tone" -> getString(R.string.option_tech_prompt_tone)
+        "tech_prompt_phone" -> getString(R.string.option_tech_prompt_phone)
+        "tech_prompt_computer" -> getString(R.string.option_tech_prompt_computer)
+        "tech_prompt_player" -> getString(R.string.option_tech_prompt_player)
+        "tech_prompt_phone2" -> getString(R.string.option_tech_prompt_phone2)
+        "tech_prompt_tablet" -> getString(R.string.option_tech_prompt_tablet)
+        "tech_prompt_device" -> getString(R.string.option_tech_prompt_device)
+        "tech_eq_saving" -> getString(R.string.option_tech_eq_saving)
+        "tech_eq_saved" -> getString(R.string.option_tech_eq_saved)
+        "tech_eq_failed" -> getString(R.string.option_tech_eq_failed)
         else -> option
     }
     key == "fairbuds_noise" -> getString(when (option) {
@@ -2376,7 +2402,7 @@ private fun levelName(key: String, value: Int, max: Int): String = when (key) {
         }
     }
     "sc_volume_limit_db", "a3954_volume_limit_db" -> stringResource(R.string.db, value.toString())
-    "sc_volume_balance" -> when {
+    "sc_volume_balance", "tech_balance" -> when {
         value < 0 -> stringResource(R.string.setting_balance_left, -value)
         value > 0 -> stringResource(R.string.setting_balance_right, value)
         else -> stringResource(R.string.setting_balance_middle)
@@ -2415,7 +2441,10 @@ private fun eqBandTitle(key: String): String? {
     return if (hz >= 1000) "${hz / 1000} kHz" else "$hz Hz"
 }
 
-private fun actionStart(key: String): Int = when (key) {
+private fun actionStart(key: String): Int = if (key.startsWith("tech_peer_link_")) R.string.setting_tech_connect else when (key) {
+    "tech_find" -> R.string.setting_dell_find_sound_start
+    "tech_eq_save" -> R.string.setting_tech_eq_save
+    "tech_play_prompt" -> R.string.setting_tech_play_prompt
     "dell_save_eq" -> R.string.setting_dell_save_eq
     "dell_create_eq" -> R.string.setting_dell_create_eq
     "dell_find_sound" -> R.string.setting_dell_find_sound_start
@@ -2468,7 +2497,8 @@ private fun actionStart(key: String): Int = when (key) {
     else -> if (key.startsWith("baseus_peer_forget_")) R.string.setting_baseus_peer_forget else R.string.setting_action_start
 }
 
-private fun actionStop(key: String): Int = when (key) {
+private fun actionStop(key: String): Int = if (key.startsWith("tech_peer_link_")) R.string.setting_tech_disconnect else when (key) {
+    "tech_find" -> R.string.setting_dell_find_sound_stop
     "dell_find_sound" -> R.string.setting_dell_find_sound_stop
     "baseus_pair_device" -> R.string.setting_baseus_pair_stop
     "baseus_alarm_preview" -> R.string.setting_baseus_alarm_preview_stop

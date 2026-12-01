@@ -92,6 +92,7 @@ public class Conversation<M>(
                     }
                     if (!answeredInTime) {
                         if (talk.unanswered(message)) changed()
+                        send(talk.takeOutbox())
                         if (pacing.closeWhenUnanswered) {
                             // The two sides' sequence numbers are in doubt: the channel closes and opens again.
                             log?.invoke("no acknowledgement for ${talk.describe(message) ?: message}")

@@ -84,8 +84,7 @@
     {
       "id": 17,
       "name": "SET_A2DP_OPTION",
-      "pairfree": "deferred",
-      "reason": "Confirmed read-only preference in PairFree. The write can drop the control link."
+      "pairfree": "implemented"
     },
     {
       "id": 18,
@@ -231,8 +230,7 @@
     {
       "id": 48,
       "name": "FIX_OUTSIDECTRL",
-      "pairfree": "deferred",
-      "reason": "Separate save after previewing outside sound."
+      "pairfree": "implemented"
     },
     {
       "id": 50,
@@ -269,14 +267,12 @@
     {
       "id": 56,
       "name": "GET_NOISE_CANCELING_ADJUST",
-      "pairfree": "deferred",
-      "reason": "ANC optimization state."
+      "pairfree": "implemented"
     },
     {
       "id": 57,
       "name": "SET_NOISE_CANCELING_ADJUST",
-      "pairfree": "deferred",
-      "reason": "ANC optimization preview, commit and restoration."
+      "pairfree": "implemented"
     },
     {
       "id": 58,
@@ -323,26 +319,22 @@
     {
       "id": 70,
       "name": "SET_VP_CONNECTED",
-      "pairfree": "deferred",
-      "reason": "Connected-device voice prompt list."
+      "pairfree": "implemented"
     },
     {
       "id": 71,
       "name": "REQUEST_VP_PLAY",
-      "pairfree": "deferred",
-      "reason": "Voice prompt playback request."
+      "pairfree": "implemented"
     },
     {
       "id": 72,
       "name": "FIX_VP_SETTINGS",
-      "pairfree": "deferred",
-      "reason": "Commit of prompt settings."
+      "pairfree": "implemented"
     },
     {
       "id": 73,
       "name": "GET_CONNECTED_DEVICES",
-      "pairfree": "deferred",
-      "reason": "Connected peer list."
+      "pairfree": "implemented"
     },
     {
       "id": 74,
@@ -375,20 +367,17 @@
     {
       "id": 79,
       "name": "START_WEARING_TEST",
-      "pairfree": "deferred",
-      "reason": "Start ear tip measurement with model-specific calibration parameters."
+      "pairfree": "implemented"
     },
     {
       "id": 80,
       "name": "STOP_WEARING_TEST",
-      "pairfree": "deferred",
-      "reason": "Stop ear tip measurement."
+      "pairfree": "implemented"
     },
     {
       "id": 81,
       "name": "MEASURE_WEARING_TEST",
-      "pairfree": "deferred",
-      "reason": "Take ear tip measurement."
+      "pairfree": "implemented"
     },
     {
       "id": 82,
@@ -453,8 +442,7 @@
     {
       "id": 93,
       "name": "SET_SAFE_MAX_VOL",
-      "pairfree": "deferred",
-      "reason": "Maximum-volume limit edit. PairFree currently reads the reported limit."
+      "pairfree": "implemented"
     },
     {
       "id": 94,
@@ -471,8 +459,7 @@
     {
       "id": 97,
       "name": "GET_CRADLE_VERSION",
-      "pairfree": "deferred",
-      "reason": "Charging case firmware metadata."
+      "pairfree": "implemented"
     },
     {
       "id": 98,
@@ -515,14 +502,12 @@
     {
       "id": 105,
       "name": "GET_VP_SETTINGS2",
-      "pairfree": "deferred",
-      "reason": "Second voice-prompt settings record."
+      "pairfree": "implemented"
     },
     {
       "id": 106,
       "name": "SET_VP_BATTERY_LOW",
-      "pairfree": "deferred",
-      "reason": "Battery prompt configuration."
+      "pairfree": "implemented"
     },
     {
       "id": 107,
@@ -533,14 +518,12 @@
     {
       "id": 108,
       "name": "GET_REGISTERED_DEVICE",
-      "pairfree": "deferred",
-      "reason": "A1000 registered device records."
+      "pairfree": "implemented"
     },
     {
       "id": 109,
       "name": "REQ_DEVICE_STATUS",
-      "pairfree": "deferred",
-      "reason": "A1000 connected-device status request."
+      "pairfree": "implemented"
     },
     {
       "id": 110,
@@ -555,8 +538,7 @@
     {
       "id": 112,
       "name": "FIX_VOLUME_BALANCE",
-      "pairfree": "deferred",
-      "reason": "Separate volume balance commit after preview."
+      "pairfree": "implemented"
     },
     {
       "id": 113,
@@ -597,8 +579,7 @@
     {
       "id": 240,
       "name": "GET_ALL_DATA",
-      "pairfree": "catalogued",
-      "reason": "SDK aggregate state. PairFree requests individual supported settings."
+      "pairfree": "implemented"
     }
   ]
 }

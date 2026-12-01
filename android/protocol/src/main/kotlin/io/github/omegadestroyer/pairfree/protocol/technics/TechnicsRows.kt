@@ -9,6 +9,7 @@ import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
 internal class TechnicsRows(
     private val product: TechnicsProduct,
     private val values: Map<Int, ByteArray>,
+    private val canChangeCodec: Boolean,
 ) {
     private data class Row(val setting: Setting, val tab: SettingTab, val write: (SettingChange) -> TechEdit?)
 
@@ -28,6 +29,12 @@ internal class TechnicsRows(
             })
         }
         toggle(this, TechId.ADAPTIVE, "tech_adaptive", home)
+        values[TechId.ANC_ADJUST]?.u8(0)?.let { value ->
+            val current = if (value == 0) "db_0" else TECH_ADJUST_OPTIONS[value]
+            if (current != null && (values[TechId.ADAPTIVE]?.u8(0) ?: 0) == 0) {
+                add(Row(Setting.Choice("tech_anc_calibration", current, TECH_ADJUST_OPTIONS.values.toList()), home) { null })
+            }
+        }
         val ambient = values[TechId.AMBIENT]
         if (ambient != null && ambient.size == 2 && ambient.u8(0) in 0..1) {
             val styles = listOf("tech_transparent", "tech_attention")
@@ -90,13 +97,23 @@ internal class TechnicsRows(
         values[TechId.PROMPTS]?.u8(0)?.takeIf { it in 1..15 }?.let { volume ->
             add(Row(Setting.Level("tech_prompt_volume", volume, 1, 15), device) { change ->
                 val amount = (change as? SettingChange.Level)?.value?.takeIf { it in 1..15 } ?: return@Row null
-                TechEdit(RacePacket.of(68, amount), RacePacket.of(TechId.PROMPTS))
+                TechEdit(RacePacket.of(68, amount), RacePacket.of(TechId.PROMPTS), commit = 72)
             })
         }
         values[TechId.PROMPTS]?.u8(1)?.takeIf { it in 0..1 }?.let { mode ->
             add(Row(Setting.Toggle("tech_prompt_mode", mode == 1), device) { change ->
-                (change as? SettingChange.Toggle)?.let { TechEdit(RacePacket.of(69, if (it.on) 1 else 0), RacePacket.of(TechId.PROMPTS)) }
+                (change as? SettingChange.Toggle)?.let {
+                    TechEdit(RacePacket.of(69, if (it.on) 1 else 0), RacePacket.of(TechId.PROMPTS), commit = 72)
+                }
             })
+        }
+        if ((values[TechId.PROMPTS]?.u8(0) ?: -1) in 1..15) {
+            add(Row(Setting.Action("tech_play_prompt"), device) { change ->
+                if (change is SettingChange.Press) TechEdit(RacePacket.of(71), null) else null
+            })
+        }
+        values[TechId.PROMPTS2]?.u8(0)?.takeIf { it in 0..1 }?.let {
+            add(Row(Setting.Toggle("tech_battery_prompt", it == 1), device) { null })
         }
         values[TechId.BALANCE]?.firstOrNull()?.toInt()?.takeIf { it in -16..16 }?.let { balance ->
             add(Row(Setting.Level("tech_balance", balance, -16, 16), device) { change ->
@@ -105,14 +122,31 @@ internal class TechnicsRows(
             })
         }
         values[TechId.SAFE_VOLUME]?.u8(0)?.takeIf { it in 0..100 }?.let { limit ->
-            add(Row(Setting.Information("tech_safe_volume", "$limit%"), device) { null })
+            add(Row(Setting.Level("tech_safe_volume", limit.coerceAtLeast(25), 25, 100), device) { change ->
+                val amount = (change as? SettingChange.Level)?.value?.takeIf { it in 25..100 } ?: return@Row null
+                update(TechId.SAFE_VOLUME, techBytes(amount))
+            })
         }
         values[TechId.LE_AUDIO]?.u8(0)?.takeIf { it in 0..1 }?.let {
             add(Row(Setting.Information("tech_le_audio", if (it == 1) "tech_on" else "tech_off"), device) { null })
         }
-        values[TechId.A2DP]?.u8(0)?.let { value ->
+        values[TechId.CASE_VERSION]?.decodeToString()?.trimEnd('\u0000')
+            ?.takeIf { it.matches(Regex("[A-Za-z0-9 ._-]{1,32}")) }?.let {
+                add(Row(Setting.Information("tech_case_version", it), device) { null })
+            }
+        values[TechId.A2DP]?.u8(0)?.takeIf { it in setOf(0, 1, 16, 17) }?.let { value ->
             val options = mapOf(0 to "tech_connection", 1 to "tech_quality", 16 to "tech_connection", 17 to "tech_ldac")
-            options[value]?.let { add(Row(Setting.Information("tech_codec_priority", it), device) { null }) }
+            val current = options.getValue(value)
+            if (canChangeCodec) {
+                val choices = mapOf("tech_connection" to (value and 16), "tech_quality" to 1) +
+                    if (product.name in LDAC_MODELS) mapOf("tech_ldac" to 17) else emptyMap()
+                add(Row(Setting.Choice("tech_codec_priority", current, choices.keys.toList()), device) { change ->
+                    val next = choices[(change as? SettingChange.Choice)?.option] ?: return@Row null
+                    update(TechId.A2DP, techBytes(next)).takeIf { next != value }
+                })
+            } else {
+                add(Row(Setting.Information("tech_codec_priority", current), device) { null })
+            }
         }
     }
 
@@ -139,8 +173,14 @@ internal class TechnicsRows(
         }
     }
 
-    private fun update(id: Int, payload: ByteArray): TechEdit =
-        TechEdit(RacePacket(id + 1, payload), RacePacket.of(id), payload)
+    private fun update(id: Int, payload: ByteArray): TechEdit {
+        val commit = when (id) {
+            TechId.OUTSIDE -> 48
+            TechId.BALANCE -> 112
+            else -> null
+        }
+        return TechEdit(RacePacket(id + 1, payload), RacePacket.of(id), payload, commit)
+    }
 
     val groups: List<SettingGroup> get() =
         rows().groupBy { it.tab }.map { (tab, records) ->
@@ -151,7 +191,13 @@ internal class TechnicsRows(
     fun edit(change: SettingChange): TechEdit? = rows().firstOrNull { it.setting.key == change.key }?.write?.invoke(change)
 
     private companion object {
+        val LDAC_MODELS = setOf("EAH-A800", "EAH-AZ60", "EAH-AZ80", "EAH-AZ60M2", "EAH-AZ40M2", "EAH-AZ100", "EAH-A1000")
         val LANGUAGES = listOf("tech_japanese", "tech_english", "tech_german", "tech_french", "tech_french_ca", "tech_spanish",
             "tech_italian", "tech_polish", "tech_russian", "tech_ukrainian", "tech_chinese", "tech_cantonese")
     }
+}
+
+internal val TECH_ADJUST_OPTIONS: Map<Int, String> = (20..40).associateWith {
+    val halfSteps = it - 32
+    if (halfSteps % 2 == 0) "db_${halfSteps / 2}" else "db_${halfSteps / 2.0}"
 }

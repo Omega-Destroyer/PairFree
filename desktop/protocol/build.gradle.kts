@@ -1,6 +1,6 @@
 // The protocol module for the desktop apps: the very sources Android compiles (android/protocol/src/main/kotlin) and the same
-// generated tables, built as Kotlin Multiplatform for Windows. Nothing is copied: a brand added for Android is here at once.
-// `compileKotlinMingwX64` is also the check that those sources stay free of JVM-only calls.
+// generated tables, built as Kotlin Multiplatform for Windows and Linux. Nothing is copied: a brand added for Android is here at once.
+// Native compilation is also the check that those sources stay free of JVM-only calls.
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -12,6 +12,7 @@ apply(from = "../../android/protocol/tables.gradle.kts")
 kotlin {
     explicitApi()
     mingwX64()
+    linuxX64()
 
     sourceSets {
         commonMain {

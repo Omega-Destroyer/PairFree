@@ -362,6 +362,12 @@ connection report button (GitHub issue #3): which channel PairFree tried and how
 phone's make, Android version and build. Release builds log nothing, so this is the only way to see why
 a connection failed. Addresses keep only their first three bytes, and no serial number is read.
 
+A paired device that is not in the list at all has no connection to report, so the connect screen has a Missing your earbuds? button (issues
+#95 and #103): the user picks one of the paired devices that are not listed, and what Android says about it is copied (`UnlistedReport`): its
+own Bluetooth name with the owner's part masked, the first three bytes of its address, class, type, cached services, why PairFree left it out,
+and the phone. Nothing is sent to the device. Screens call a device by the name the user gave it in Android (`Paired.shownName`); every
+report and the identification use the device's own.
+
 ### Settings only one brand has
 
 A brand's settings that fit none of the screens above show as generic rows (Galaxy Buds first,

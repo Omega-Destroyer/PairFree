@@ -24,7 +24,7 @@ What it shows, where the model has it:
 
 - **Sound leakage protection** on the CMF Clip Pro, from Nothing X 3.10.5 (the app's own table; its write is inferred from what the app treats as on).
 
-Added from Nothing X 3.10.5 (2026-12-01, none tried): the Nothing Headphone (a), the Headphone (1) Pro, the CMF Clip Pro and the CMF Buds Neo, a model the app does not name (B201), the advanced equalizer for the Ear (open) from firmware 1.0.1.28, and Nothing X's own table for the Ear (3a). The Headphone (1) Pro's middle equalizer and head tracking on the new headphones are not offered yet.
+Added from Nothing X 3.10.5 (2026-12-01, none tried): the Nothing Headphone (a), the Headphone (1) Pro, the CMF Clip Pro and the CMF Buds Neo, a model the app does not name (B201), the advanced equalizer for the Ear (open) from firmware 1.0.1.28, and Nothing X's own table for the Ear (3a). Head tracking is on for the Headphone (1) Pro, whose page lists it, and not for the Headphone (a) until a report says so.
 
 - **Ear tip fit test** on the models whose table has it (start and result from open-source clients; which value is a good fit is inferred).
 

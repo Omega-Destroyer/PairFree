@@ -86,6 +86,20 @@ class NothingTest {
         assertEquals(null, setting(other, "leakage_protection"))
     }
 
+    /** The Headphone (1) Pro has head tracking (Nothing's page for it); the Headphone (a) has spatial audio alone. */
+    @Test
+    fun headTrackingOnTheHeadphone1ProOnly() {
+        val pro = session("B192")
+        pro.receive(reply(NothingCommand.GET_SPATIAL_AUDIO, "0100"))
+        assertEquals(Setting.Toggle("head_tracking", false, enabled = true), setting(pro, "head_tracking"))
+        assertEquals("0101", hex(pro.change(SettingChange.Toggle("head_tracking", true))!!.single().payload))
+        val a = session("B198")
+        a.receive(reply(NothingCommand.GET_SPATIAL_AUDIO, "0100"))
+        assertEquals(Setting.Toggle("spatial_audio", true), setting(a, "spatial_audio"))
+        assertEquals(null, setting(a, "head_tracking"))
+        assertEquals("00", hex(a.change(SettingChange.Toggle("spatial_audio", false))!!.single().payload))
+    }
+
     @Test
     fun theAdvancedEqualizerCurveOfARecording() {
         // data/nothing/reports/B174_1.0.1.28.txt (issue #91): the curve an Ear (open) answered C04D with, which is the one Nothing X had written.

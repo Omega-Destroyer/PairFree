@@ -340,6 +340,8 @@ public class BoseSession : FitTest {
 
     private val hasFitTest: Boolean get() = model?.name in FIT_MODELS
     private val isUltra2Headphones: Boolean get() = productId == 0x4082
+    // Bose's app shows no start mode or remembered mode on the QuietComfort Headphones (issue #106, its screenshots), although they answer both reads.
+    private val offersModeStartup: Boolean get() = productId != 0x4075
 
     override fun startFitTest(): List<ByteArray>? {
         if (!hasFitTest) return null
@@ -395,7 +397,7 @@ public class BoseSession : FitTest {
                 ) + FLAGS.keys.filterNot { it == DISABLE_TOUCH_KEY && isUltra2Headphones }
                     .mapNotNull { key -> flags[key]?.let { Setting.Toggle(key, it) } } + onHeadRows() + listOfNotNull(
                     leAudio?.let { Setting.Toggle("bose_le_audio", it) },
-                    modesPersist?.let { Setting.Toggle("bose_modes_persist", it) },
+                    modesPersist?.takeIf { offersModeStartup }?.let { Setting.Toggle("bose_modes_persist", it) },
                     volumeControl?.takeIf { it.second != 0 }?.let { (value, bits) ->
                         Setting.Choice(VOLUME_CONTROL_KEY, VOLUME_CONTROL[value], volumeOptions(bits, value))
                     },
@@ -425,7 +427,7 @@ public class BoseSession : FitTest {
         val current = currentMode
         if (listed.isNotEmpty() && current != null) {
             add(Setting.Choice("audio_mode", listed.firstOrNull { it.index == current }?.let(::optionOf), listed.map(::optionOf)))
-            defaultMode?.let { d -> add(Setting.Choice("bose_default_mode", listed.firstOrNull { it.index == d }?.let(::optionOf), listed.map(::optionOf))) }
+            defaultMode?.takeIf { offersModeStartup }?.let { d -> add(Setting.Choice("bose_default_mode", listed.firstOrNull { it.index == d }?.let(::optionOf), listed.map(::optionOf))) }
         }
         anr?.let { v -> add(Setting.Choice("anr", ANR.firstOrNull { it.first == v }?.second, ANR.map { it.second })) }
         ultra2Config()?.let { config ->

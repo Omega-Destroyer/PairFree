@@ -11,6 +11,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -381,7 +383,8 @@ fun SwitchRow(
     }
 }
 
-/** A row that shows a current value and opens a choice when tapped. */
+/** A row that shows a current value and opens a choice when tapped. A value too long to sit beside the title goes under it. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ValueRow(title: String, value: String, onClick: () -> Unit, modifier: Modifier = Modifier, note: String? = null) {
     val c = Look.colors
@@ -395,11 +398,13 @@ fun ValueRow(title: String, value: String, onClick: () -> Unit, modifier: Modifi
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-                Text(title, Modifier.weight(1f, fill = false))
-                if (note != null) InfoButton(open) { open = !open }
+            FlowRow(Modifier.weight(1f).padding(vertical = 6.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                Row(Modifier.align(Alignment.CenterVertically).padding(end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(title, Modifier.weight(1f, fill = false))
+                    if (note != null) InfoButton(open) { open = !open }
+                }
+                Text(value, Modifier.align(Alignment.CenterVertically), color = c.accent)
             }
-            Text(value, color = c.accent, textAlign = TextAlign.End)
             Chevron()
         }
         if (note != null && open) Text(note, style = Look.type.small, color = c.secondaryText)
@@ -639,7 +644,9 @@ fun <T> PickerDialog(
                         .selectable(selected = on, role = Role.RadioButton) {
                             onDismiss()
                             onPick(option)
-                        },
+                        }
+                        // Options of several lines would run into each other.
+                        .padding(vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {

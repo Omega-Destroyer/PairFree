@@ -2587,8 +2587,8 @@
       "models": [
         "Android app"
       ],
-      "status": "open",
-      "what": "A choice row with a long value squeezes its title to one letter per line (JBL touch control sets on the Endurance Peak 4).",
+      "status": "built",
+      "what": "A choice row with a long value squeezes its title to one letter per line (JBL touch control sets on the Endurance Peak 4). A value that does not fit beside its title now goes under it, and the choice dialog spaces its options.",
       "reported": "issue #96, 2026-11-30, with screenshots"
     },
     {

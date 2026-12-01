@@ -85,6 +85,7 @@ private class DellDriver(host: DriverHost, private val product: DellProduct) : T
             appendLine("EQ presets:      ${current.bandEq.eqPresetNames.joinToString()}")
             appendLine("Shared values:   ${current.state.values.keys.joinToString()}")
             appendLine("Settings read:   ${current.groups.flatMap { it.settings }.joinToString { it.key }}")
+            current.noiseReport.forEach { appendLine(it) }
             reportApp(info)
         }
     }

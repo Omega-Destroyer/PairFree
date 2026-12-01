@@ -568,42 +568,53 @@ class DellTest {
 
     @Test
     fun noiseModeIsKeptAsTheAppKeepsItAndOffIsNot() {
-        for (product in listOf(DellProduct.WL5024, DellProduct.EB525)) {
-            val paired = product == DellProduct.EB525
+        val talk = DellTalk(DellProduct.WL5024)
+        talk.feed(nv("AB158x".encodeToByteArray()))
+        talk.takeOutbox()
+        talk.feed(reply(JblRace.MMI_GET, JblRace.MMI_ANC, 0, 0, 0))
+        val off = talk.set(Command.ANC_MODE, 0)!!
+        assertEquals(1, off.size)
+
+        val writes = talk.set(Command.ANC_MODE, 2)!!
+        var step = writes.last()
+        assertEquals(RacePacket.nvRead(0xe1e0, 1000), step)
+        val held = byteArrayOf(1, 1, 7, 7, 10, 0, 20, 0, 0, 0, 0, 0)
+        val record = byteArrayOf(1, 9, 0, 0, 10, 0, 0, 0, 1, 0, 0, 0)
+        fun advance(expected: RacePacket, response: ByteArray) {
+            assertEquals(expected, step)
+            assertTrue(talk.allowed(step))
+            talk.bytes(step)
+            talk.feed(response)
+            step = talk.takeOutbox().singleOrNull() ?: RacePacket.of(0)
+        }
+        val write = RacePacket(JblRace.NV_WRITE, byteArrayOf(0xe0.toByte(), 0xe1.toByte()) + record)
+        val reserve = RacePacket.of(0x0a03, 12, 0)
+        advance(step, nv(held))
+        advance(reserve, reply(0x0a03, 1))
+        advance(write, reply(JblRace.NV_WRITE, 0))
+        assertEquals(RacePacket.of(0), step)
+        assertFalse(talk.allowed(write))
+    }
+
+    @Test
+    fun theCustomNoiseModelsNeverUseTheStandardCommandAndReportWhatTheyWereTold() {
+        for (product in listOf(DellProduct.EB525, DellProduct.WL527, DellProduct.WL727)) {
             val talk = DellTalk(product)
             talk.feed(nv("AB158x".encodeToByteArray()))
             talk.takeOutbox()
+            talk.feed(reply(0x0046, 1, 0, 0))
             talk.feed(reply(JblRace.MMI_GET, JblRace.MMI_ANC, 0, 0, 0))
-            val off = talk.set(Command.ANC_MODE, 0)!!
-            assertEquals(1, off.size)
+            assertNull(talk.state.number(Command.ANC_MODE))
+            assertNull(talk.set(Command.ANC_MODE, 1))
+            assertFalse(talk.allowed(RacePacket.of(JblRace.ANC, 0, 0x0a, 1, 0)))
+            assertTrue(RacePacket.of(0x46) in talk.poll())
+            assertEquals("Noise path:      custom command 0045/0046, not answered", talk.noiseReport.first())
+            assertTrue("  read 0046: 01 00 00" in talk.noiseReport)
 
-            val writes = talk.set(Command.ANC_MODE, 2)!!
-            var step = writes.last()
-            assertEquals(RacePacket.nvRead(0xe1e0, 1000), step)
-            val held = byteArrayOf(1, 1, 7, 7, 10, 0, 20, 0, 0, 0, 0, 0)
-            val record = byteArrayOf(1, 9, 0, 0, 10, 0, 0, 0, 1, 0, 0, 0)
-            fun advance(expected: RacePacket, response: ByteArray) {
-                assertEquals(expected, step)
-                assertTrue(talk.allowed(step))
-                talk.bytes(step)
-                talk.feed(response)
-                step = talk.takeOutbox().singleOrNull() ?: RacePacket.of(0)
-            }
-            val write = RacePacket(JblRace.NV_WRITE, byteArrayOf(0xe0.toByte(), 0xe1.toByte()) + record)
-            val reserve = RacePacket.of(0x0a03, 12, 0)
-            advance(step, nv(held))
-            if (paired) {
-                advance(RacePacket.of(JblRace.RELAY_DST), reply(JblRace.RELAY_DST, 1, 0, 5, 7))
-                val to = byteArrayOf(5, 7)
-                fun relayed(command: RacePacket, answer: ByteArray) =
-                    advance(RacePacket(JblRace.RELAY, to + command.bytes()), RacePacket(JblRace.RELAY, to + answer, JblRace.TYPE_INDICATION).bytes())
-                relayed(reserve, reply(0x0a03, 1))
-                relayed(write, reply(JblRace.NV_WRITE, 0))
-            }
-            advance(reserve, reply(0x0a03, 1))
-            advance(write, reply(JblRace.NV_WRITE, 0))
-            assertEquals(RacePacket.of(0), step)
-            assertFalse(talk.allowed(write))
+            talk.feed(reply(0x0046, 0, 1, 0))
+            assertEquals(1, talk.state.number(Command.ANC_MODE))
+            assertEquals(RacePacket.of(0x45, 0, 0), talk.set(Command.ANC_MODE, 0)?.single())
+            assertEquals("Noise path:      custom command 0045/0046", talk.noiseReport.first())
         }
     }
 

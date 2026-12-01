@@ -2,9 +2,10 @@ package io.github.omegadestroyer.pairfree.protocol.dell
 
 /**
  * Keeps the noise mode on the headset as Dell Audio does after switching to noise cancelling or transparency (not off): the SDK reads its 12-byte record,
- * changes the part for that mode and writes it back, on the peer too (setAncSetting with save, key E1E0).
+ * changes the part for that mode and writes it back (setAncSetting with save, key E1E0). Only headsets take this path: the earbuds (EB525) set noise
+ * control with Dell's own command, so there is no peer to write to.
  */
-internal class DellNoiseSave(paired: Boolean, mode: Int, gain100: Int) : DellNvJob(paired) {
+internal class DellNoiseSave(mode: Int, gain100: Int) : DellNvJob(false) {
     private var record = ByteArray(SIZE)
 
     init {
@@ -23,7 +24,6 @@ internal class DellNoiseSave(paired: Boolean, mode: Int, gain100: Int) : DellNvJ
             }
             true
         }
-        if (paired) findPeer()
         saveNv(KEY, SIZE) { record }
         begin()
     }

@@ -2558,9 +2558,28 @@
       "models": [
         "Dell Pro 5 Earbuds (EB525), firmware 0x1560"
       ],
-      "status": "open",
-      "what": "The noise control choice does nothing on a real EB525. Re-trace the write the Dell Audio app makes for this model, and make the Dell device report say which noise path was used and what the earbuds answered.",
-      "reported": "issue #87, 2026-11-30"
+      "status": "needs-report",
+      "what": "The noise control choice did nothing on a real EB525 with 0.22.0. PairFree's custom command matches Dell Audio's byte for byte; its fallback to the standard command, which the app never uses on this model, is removed, and the device report now holds the noise path and the earbuds' answers.",
+      "reported": "issue #87, 2026-11-30",
+      "needs": "A device report from the version with these lines, taken after choosing a noise mode: it shows whether 0046 was answered and what the earbuds said to 0045.",
+      "read": [
+        {
+          "path": "E:/Builds/research/dell-2026-11-29/blutter/asm/oki.dart",
+          "what": "the noise handler at 0x4b6860 calls saveCustomAnc or saveAnc by a flag in the event; the flag comes from the test at 0x477514, true for EB525, WL527 and WL727"
+        },
+        {
+          "path": "E:/Builds/research/dell-2026-11-29/blutter/pp.txt",
+          "what": "saveCustomAnc builds command 0045 with the transparency byte then the flags, sent through setCustomCommand with no relay to the other earbud"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/dell-2026-11-29/blutter",
+          "glob": "pp\\.txt$",
+          "pattern": "saveCustomAnc",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "choice-row-long-value",

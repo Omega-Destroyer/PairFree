@@ -2551,6 +2551,135 @@
       "status": "open",
       "what": "Not in PairFree's table. Nothing X 3.4.15, which the table is read from (dated 2025-11-16), has no such product; a current Nothing X is needed. The device report (firmware 1.0.1.52) goes under data/nothing/reports/ once the model is added.",
       "reported": "issue #97"
+    },
+    {
+      "id": "technics-eq-persistence",
+      "brand": "technics",
+      "models": [
+        "all"
+      ],
+      "status": "open",
+      "what": "Complete and verify the model-specific custom EQ save sequence, including paired-device relay, in-device slot contents and partial failure recovery.",
+      "reported": "Audio Connect 5.0.1 integration, 2026-12-01"
+    },
+    {
+      "id": "technics-fit-and-anc-calibration",
+      "brand": "technics",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ100",
+        "other models advertising ANC adjustment"
+      ],
+      "status": "open",
+      "what": "Implement the fit-test and ANC calibration transactions, including their DSP states, result interpretation, cancellation and restoration.",
+      "reported": "Audio Connect 5.0.1 integration, 2026-12-01"
+    },
+    {
+      "id": "technics-prompts-and-peers",
+      "brand": "technics",
+      "models": [
+        "generation 3 and later",
+        "EAH-A1000"
+      ],
+      "status": "open",
+      "what": "Complete the additional voice prompt choices and their commit paths, connected-device lists, A1000 device switching, and status notifications.",
+      "reported": "Audio Connect 5.0.1 integration, 2026-12-01"
+    },
+    {
+      "id": "technics-link-settings",
+      "brand": "technics",
+      "models": [
+        "models with codec priority or LE Audio"
+      ],
+      "status": "open",
+      "what": "Implement codec link-transition recovery. LE Audio remains read-only because the vendor write clears all stored pairings.",
+      "reported": "Audio Connect 5.0.1 integration, 2026-12-01"
+    },
+    {
+      "id": "technics-find-and-persistence",
+      "brand": "technics",
+      "models": [
+        "all"
+      ],
+      "status": "open",
+      "what": "Implement the timed finding sound with a confirmed start and reliable stop, and verify the separate persistence operations for outside sound, prompts and balance.",
+      "reported": "Audio Connect 5.0.1 integration, 2026-12-01"
+    },
+    {
+      "id": "technics-hardware-validation",
+      "brand": "technics",
+      "models": [
+        "all"
+      ],
+      "status": "needs-report",
+      "what": "PairFree validation used synthetic peers and the vendor DSP libraries.",
+      "reported": "Audio Connect 5.0.1 integration, 2026-12-01",
+      "read": [
+        {
+          "path": "docs/technics/VIRTUAL_TESTING.md",
+          "what": "The Android app exchanged RACE frames with the synthetic Bluetooth peers."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/technics",
+          "glob": "^VIRTUAL_TESTING\\.md$",
+          "pattern": "synthetic",
+          "expect": "some"
+        }
+      ],
+      "needs": "A PairFree device report from a physical Technics model, with the firmware, active controls, and which reads or writes differed from Audio Connect."
+    },
+    {
+      "id": "technics-firmware-update",
+      "brand": "technics",
+      "models": [
+        "all"
+      ],
+      "status": "blocked",
+      "what": "Audio Connect can update the device firmware.",
+      "reported": "Audio Connect 5.0.1 integration, 2026-12-01",
+      "read": [
+        {
+          "path": "docs/technics/SETTINGS.md",
+          "what": "The firmware feature is separate from the device version read and is excluded from the write allowlists."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/technics",
+          "glob": "^SETTINGS\\.md$",
+          "pattern": "Firmware update",
+          "expect": "some"
+        }
+      ],
+      "rule": "firmware"
+    },
+    {
+      "id": "technics-factory-reset",
+      "brand": "technics",
+      "models": [
+        "all"
+      ],
+      "status": "blocked",
+      "what": "Audio Connect can initialize the device.",
+      "reported": "Audio Connect 5.0.1 integration, 2026-12-01",
+      "read": [
+        {
+          "path": "docs/technics/SETTINGS.md",
+          "what": "Initialization is excluded from the write allowlists. The command inventory identifies its factory reset role."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/technics",
+          "glob": "^SETTINGS\\.md$",
+          "pattern": "initialization are excluded",
+          "expect": "some"
+        }
+      ],
+      "rule": "factory reset"
     }
   ]
 }

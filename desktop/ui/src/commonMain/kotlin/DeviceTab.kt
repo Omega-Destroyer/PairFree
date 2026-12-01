@@ -4,6 +4,7 @@ import io.github.omegadestroyer.pairfree.bluetooth.Paired
 import io.github.omegadestroyer.pairfree.brands.Brands
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
+import io.github.omegadestroyer.pairfree.protocol.Form
 import io.github.omegadestroyer.pairfree.protocol.Model
 import io.github.omegadestroyer.pairfree.protocol.blockedByLdac
 import io.github.omegadestroyer.pairfree.protocol.offers
@@ -74,16 +75,18 @@ internal class DeviceTab(
         // Earbuds without a fit test of their own can still use the tone check (PairFree's version, for every brand). A test that needs a sound from the phone (QCY's) is left to
         // Android until the desktop plays it: without the sound the earbuds' result would mean nothing.
         val ownFit = state.hasFitTest && !state.fitSound
-        parts += Panel(
-            Column(
-                listOf(
-                    label(s.text("ear_tips")),
-                    note(s.text(if (ownFit) "fit_test_about" else "seal_check_about")),
-                    if (ownFit) Button(s.text("fit_test_open"), "fit_open") { call.openFit() } else Button(s.text("seal_check_open"), "seal_open") { call.openSeal() },
+        if (ownFit || model == null || model.form == Form.EARBUDS) {
+            parts += Panel(
+                Column(
+                    listOf(
+                        label(s.text("ear_tips")),
+                        note(s.text(if (ownFit) "fit_test_about" else "seal_check_about")),
+                        if (ownFit) Button(s.text("fit_test_open"), "fit_open") { call.openFit() } else Button(s.text("seal_check_open"), "seal_open") { call.openSeal() },
+                    ),
+                    8f,
                 ),
-                8f,
-            ),
-        )
+            )
+        }
 
         if (state.supports(Command.WATER_DRAIN)) {
             val draining = state.switch(Command.WATER_DRAIN) == true

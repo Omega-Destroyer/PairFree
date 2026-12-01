@@ -242,6 +242,17 @@ BRANDS = [
         notes="Fairphone support is read from the Fairbuds app 5.3.0 and the firmware it carries. It has not been tried with PairFree on any product yet.",
     ),
     dict(
+        slug="technics", page="technics", name="Technics", app="Technics Audio Connect",
+        title="Open-source Technics Audio Connect alternative",
+        lead="PairFree is a free, open-source Android and Windows app for Technics earbuds and headphones. It controls paired devices over Bluetooth.",
+        does=[
+            "Battery, noise cancellation and ambient sound on supported models.",
+            "EQ presets and custom EQ preview, with five or eight bands depending on the model.",
+            "Earbud gestures, headset button assignments, and settings including wear detection, multipoint and spatial audio when available.",
+        ],
+        notes="Technics support comes from Audio Connect 5.0.1. The model table lists the Android emulator checks. Physical PairFree validation and saving EQ curves to the device are pending.",
+    ),
+    dict(
         slug="huawei", page="huawei", name="Huawei and Honor", app="HUAWEI Audio Connect (formerly AI Life)",
         title="Open-source HUAWEI AI Life alternative for FreeBuds",
         lead="PairFree is a free, open-source Android and Windows app that controls Huawei FreeBuds, FreeClip, FreeLace, Eyewear and Honor earbuds without HUAWEI AI Life: no account, no internet access.",

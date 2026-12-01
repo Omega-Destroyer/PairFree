@@ -11,6 +11,7 @@ import io.github.omegadestroyer.pairfree.protocol.apple.AppleWire
 import io.github.omegadestroyer.pairfree.protocol.bose.BoseModels
 import io.github.omegadestroyer.pairfree.protocol.earfun.EarfunModels
 import io.github.omegadestroyer.pairfree.protocol.dell.DellProduct
+import io.github.omegadestroyer.pairfree.protocol.technics.TechnicsModels
 import io.github.omegadestroyer.pairfree.protocol.huawei.HuaweiModels
 import io.github.omegadestroyer.pairfree.protocol.jabra.JabraModels
 import io.github.omegadestroyer.pairfree.protocol.jabra.fromName
@@ -35,7 +36,7 @@ import io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyServices
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreModels
 
 /** The brands PairFree controls. */
-public enum class Maker { SOUNDPEATS, SOUNDCORE, SAMSUNG, SONY, BOSE, JBL, APPLE, NOTHING, PIXEL, QCY, ONEMORE, EARFUN, CAMBRIDGE, ONEPLUS, SENNHEISER, JABRA, SKULLCANDY, HUAWEI, BASEUS, DELL, FAIRBUDS }
+public enum class Maker { SOUNDPEATS, SOUNDCORE, SAMSUNG, SONY, BOSE, JBL, APPLE, NOTHING, PIXEL, QCY, ONEMORE, EARFUN, CAMBRIDGE, ONEPLUS, SENNHEISER, JABRA, SKULLCANDY, HUAWEI, BASEUS, DELL, FAIRBUDS, TECHNICS }
 
 /**
  * Which brand a paired device is, from what Android keeps for it: its Bluetooth name and the services it lists
@@ -93,7 +94,7 @@ public object Identify {
             // The standard serial service, and Airoha's and JieLi's, which other brands' earbuds offer too.
             // Skullcandy's own serial services: the AT one its Airoha earbuds list and Bragi's RPC one (docs/skullcandy/PROTOCOL.md section 9).
             Maker.SKULLCANDY -> SkullcandyServices.AT.lowercase() in list || SkullcandyServices.RPC.lowercase() in list
-            Maker.SOUNDPEATS, Maker.JBL, Maker.QCY, Maker.ONEMORE, Maker.EARFUN, Maker.CAMBRIDGE, Maker.JABRA, Maker.HUAWEI, Maker.BASEUS, Maker.DELL, Maker.FAIRBUDS -> false
+            Maker.SOUNDPEATS, Maker.JBL, Maker.QCY, Maker.ONEMORE, Maker.EARFUN, Maker.CAMBRIDGE, Maker.JABRA, Maker.HUAWEI, Maker.BASEUS, Maker.DELL, Maker.FAIRBUDS, Maker.TECHNICS -> false
         }
     }
 
@@ -112,6 +113,7 @@ public object Identify {
         Maker.ONEPLUS -> OneplusModels.fromName(name) != null
         Maker.JABRA -> JabraModels.fromName(name) != null
         Maker.DELL -> DellProduct.fromName(name) != null
+        Maker.TECHNICS -> TechnicsModels.fromName(name) != null
         Maker.HUAWEI -> HuaweiModels.fromName(name) != null
         Maker.SKULLCANDY -> SkullcandyModels.fromName(name) != null
         Maker.BASEUS -> BaseusModels.fromName(name)?.supported == true

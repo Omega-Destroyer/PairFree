@@ -120,7 +120,8 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Baseus](docs/devices/baseus.md) | 140 | — |
 | [Dell Audio](docs/devices/dell.md) | 9 | — |
 | [Fairphone](docs/devices/fairbuds.md) | 5 | — |
-| **Total: 21 brands** | **1052** | **29 tried** |
+| [Technics](docs/devices/technics.md) | 9 | — |
+| **Total: 22 brands** | **1061** | **29 tried** |
 <!-- devices-summary:end -->
 
 ## Coming next
@@ -190,6 +191,7 @@ Each brand also has a page on the [web site](https://omega-destroyer.github.io/P
 - [Open-source Baseus app alternative](https://omega-destroyer.github.io/PairFree/open-source-baseus-app/)
 - [Open-source Dell Audio app alternative](https://omega-destroyer.github.io/PairFree/open-source-dell-app/)
 - [Open-source Fairbuds app alternative](https://omega-destroyer.github.io/PairFree/open-source-fairbuds-app/)
+- [Open-source Technics Audio Connect alternative](https://omega-destroyer.github.io/PairFree/open-source-technics-app/)
 - [Open-source HUAWEI AI Life alternative for FreeBuds](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
 - [Open-source HeyMelody alternative for OnePlus and OPPO earbuds](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
 <!-- site-links:end -->

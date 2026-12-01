@@ -63,6 +63,13 @@ public class RacePacket(
         /** A command [id] with the bytes [bytes]. */
         public fun of(id: Int, vararg bytes: Int): RacePacket = RacePacket(id, ByteArray(bytes.size) { bytes[it].toByte() })
 
+        /** Airoha sends successive ATT writes as one RACE byte stream. */
+        public fun gattWrites(frame: ByteArray, mtu: Int): List<ByteArray> {
+            val limit = (mtu.coerceAtLeast(23) - 3).coerceAtMost(512)
+            if (frame.size <= limit) return listOf(frame)
+            return (frame.indices step limit).map { frame.copyOfRange(it, minOf(it + limit, frame.size)) }
+        }
+
         /** A read of module [module] (id 0901), as JBL's app reads noise control. */
         public fun mmiGet(module: Int): RacePacket = of(JblRace.MMI_GET, module and 0xFF, module shr 8)
 

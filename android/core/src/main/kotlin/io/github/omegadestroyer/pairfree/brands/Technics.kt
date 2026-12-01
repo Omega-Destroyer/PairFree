@@ -1,0 +1,100 @@
+package io.github.omegadestroyer.pairfree.brands
+
+import io.github.omegadestroyer.pairfree.bluetooth.Brand
+import io.github.omegadestroyer.pairfree.bluetooth.ControlLink
+import io.github.omegadestroyer.pairfree.bluetooth.Paired
+import io.github.omegadestroyer.pairfree.eq.BandEqTarget
+import io.github.omegadestroyer.pairfree.eq.EqSource
+import io.github.omegadestroyer.pairfree.protocol.EarbudState
+import io.github.omegadestroyer.pairfree.protocol.Model
+import io.github.omegadestroyer.pairfree.protocol.Wire
+import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
+import io.github.omegadestroyer.pairfree.protocol.jbl.RaceParser
+import io.github.omegadestroyer.pairfree.protocol.technics.TechnicsModels
+import io.github.omegadestroyer.pairfree.protocol.technics.TechnicsProduct
+import io.github.omegadestroyer.pairfree.protocol.technics.TechnicsTalk
+import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
+import kotlinx.io.IOException
+
+object TechnicsSpec : BrandSpec(Brand.TECHNICS) {
+    override val officialApp = "Technics Audio Connect"
+    override val offersRecording = false
+    override val mayHaveNoise = true
+
+    private fun product(device: Paired): TechnicsProduct? = TechnicsModels.fromName(device.model ?: device.name)
+
+    override fun paired(address: String, name: String, uuids: List<String>): Paired? {
+        val model = TechnicsModels.fromName(name) ?: return null
+        val service = listOf(TechnicsModels.SPP, Wire.SPP_UUID).firstOrNull { id -> uuids.any { it.equals(id, true) } }
+        return Paired(address, name, brand, service = service ?: TechnicsModels.SPP, model = model.name)
+    }
+
+    override fun model(device: Paired, state: EarbudState): Model? = product(device)?.model
+    override fun mayHaveEq(device: Paired): Boolean = true
+    override fun noiseOffline(device: Paired): List<NoiseChoice>? = null
+    override fun driver(device: Paired, host: DriverHost): BrandDriver = TechnicsDriver(host, product(device))
+
+    override suspend fun open(env: OpenEnv, device: Paired, driver: BrandDriver): ControlLink {
+        val transport = env.transport
+        var serialFailure: IOException? = null
+        if (!transport.isLeOnly(device.address)) {
+            val serials = listOfNotNull(device.service, TechnicsModels.SPP, Wire.SPP_UUID).distinct()
+            for (service in serials) {
+                try {
+                    return super.open(env, device.copy(service = service), driver)
+                } catch (failure: IOException) {
+                    if (transport.notPermitted(failure)) throw failure
+                    serialFailure = failure
+                }
+            }
+        }
+        if (!transport.hasLe) throw serialFailure ?: IOException("Technics control channel unavailable")
+        val uuids = GattUuids.AIROHA
+        val spec = GattSpec(uuids)
+        env.note("Technics RACE over GATT")
+        try {
+            return env.hold(RaceGattChannel(transport.gatt(transport.at(device.address), spec, env.linkLog))).apply { connect() }
+        } catch (failure: IOException) {
+            if (!transport.mayScan || transport.notPermitted(failure)) throw failure
+            val names = product(device)?.model?.names.orEmpty() + device.name
+            val target = transport.findNamedLe(names, device.address, env.linkLog) ?: throw failure
+            if (target.address == device.address) throw failure
+            return env.hold(RaceGattChannel(transport.gatt(target, spec, env.linkLog))).apply { connect() }
+        }
+    }
+}
+
+private class TechnicsDriver(host: DriverHost, private val product: TechnicsProduct?) : TalkDriver<RacePacket, TechnicsTalk>(host) {
+    override val followsEqReports = true
+    override fun talk(opened: ControlLink): TechnicsTalk? = product?.let(::TechnicsTalk)
+
+    override fun eqSource(device: Paired, model: Model?): EqSource? {
+        val active = talk ?: return null
+        if (active.eqPresetNames.isEmpty()) return null
+        val target = BandEqTarget(active)
+        return EqSource(Triple(active, active.eqPresetNames, active.eqBandsHz), target.layout, target) { current ->
+            active.eqReport?.let { target.reportedAs(it, current) }
+        }
+    }
+
+    override fun sendEq(frames: List<ByteArray>) {
+        val active = talk ?: return
+        val packets = frames.mapNotNull { RaceParser().feed(it).singleOrNull() }
+        if (packets.size == frames.size && packets.isNotEmpty()) send(active, packets, replaces = EQ_WRITE)
+    }
+
+    override fun report(info: ReportInfo): String? {
+        val active = talk ?: return null
+        return buildString {
+            reportHead(info)
+            appendLine("Brand:           Technics")
+            appendLine("Model:           ${active.product?.name ?: product?.name ?: "unknown"}")
+            appendLine("Model ID:        ${active.modelId?.toString(16) ?: "unknown"}")
+            appendLine("Unit generation: ${active.product?.generation ?: "-"}")
+            appendLine("Capability bytes: ${active.capabilityBytes.joinToString(" ") { it.toString(16).padStart(2, '0') }}")
+            appendLine("Firmware:        ${active.state.firmware?.text ?: "unknown"}")
+            appendLine("Settings read:   ${active.groups.flatMap { it.settings }.joinToString { it.key }}")
+            reportApp(info)
+        }
+    }
+}

@@ -1,0 +1,604 @@
+{
+  "source": "Audio Connect 5.0.1, RaceIdPana in com.airoha.libbase.RaceCommand.constant. IDs are decimal. Identifiers are transcribed from the SDK table. A declaration alone does not confirm firmware support.",
+  "commands": [
+    {
+      "id": 0,
+      "name": "GET_MODEL_ID",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 1,
+      "name": "SET_MODEL_ID",
+      "pairfree": "catalogued",
+      "reason": "Factory model provisioning."
+    },
+    {
+      "id": 2,
+      "name": "GET_COLOR",
+      "pairfree": "catalogued",
+      "reason": "Physical product color metadata."
+    },
+    {
+      "id": 3,
+      "name": "SET_COLOR",
+      "pairfree": "catalogued",
+      "reason": "Factory product color provisioning."
+    },
+    {
+      "id": 4,
+      "name": "GET_LANG",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 5,
+      "name": "SET_LANG",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 6,
+      "name": "GET_AUTO_PWROFF",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 7,
+      "name": "SET_AUTO_PWROFF",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 8,
+      "name": "GET_ASSISTANT",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 9,
+      "name": "SET_ASSISTANT",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 10,
+      "name": "GET_OUTSIDE_CTRL",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 11,
+      "name": "SET_OUTSIDE_CTRL",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 12,
+      "name": "GET_SOUND_MODE",
+      "pairfree": "catalogued",
+      "reason": "The sound screen reads bank module 0 instead."
+    },
+    {
+      "id": 13,
+      "name": "SET_SOUND_MODE",
+      "pairfree": "catalogued",
+      "reason": "The sound screen selects the Airoha PEQ bank instead."
+    },
+    {
+      "id": 16,
+      "name": "GET_A2DP_OPTION",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 17,
+      "name": "SET_A2DP_OPTION",
+      "pairfree": "deferred",
+      "reason": "Confirmed read-only preference in PairFree. The write can drop the control link."
+    },
+    {
+      "id": 18,
+      "name": "GET_CODEC_INFO",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 19,
+      "name": "GET_LED_FLASH",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 20,
+      "name": "SET_LED_FLASH",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 21,
+      "name": "GET_OUTSIDE_TOGGLE",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 22,
+      "name": "SET_OUTSIDE_TOGGLE",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 23,
+      "name": "GET_KEY_ENABLE",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 24,
+      "name": "SET_KEY_ENABLE",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 25,
+      "name": "GET_KEYMAP",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 26,
+      "name": "SET_KEYMAP",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 27,
+      "name": "INIT_KEYMAP",
+      "pairfree": "deferred",
+      "reason": "Resets the stored gesture table. Individual per-context assignments use command 26."
+    },
+    {
+      "id": 32,
+      "name": "FINDME_ALARM",
+      "pairfree": "catalogued",
+      "reason": "Legacy SDK alarm declaration. Current UI uses the parameterized Airoha 2C01 path."
+    },
+    {
+      "id": 33,
+      "name": "GET_AMBIENT_MODE",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 34,
+      "name": "SET_AMBIENT_MODE",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 35,
+      "name": "GET_WEARING_DETECTION",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 36,
+      "name": "SET_WEARING_DETECTION",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 37,
+      "name": "GET_LANG_REV",
+      "pairfree": "catalogued",
+      "reason": "Language package revision metadata."
+    },
+    {
+      "id": 38,
+      "name": "GET_VTRIGGER_LANG",
+      "pairfree": "catalogued",
+      "reason": "Assistant trigger language metadata."
+    },
+    {
+      "id": 39,
+      "name": "SET_VTRIGGER_LANG",
+      "pairfree": "catalogued",
+      "reason": "Assistant trigger language provisioning."
+    },
+    {
+      "id": 40,
+      "name": "GET_VTRIGGER_LANGREV",
+      "pairfree": "catalogued",
+      "reason": "Assistant trigger language package revision."
+    },
+    {
+      "id": 41,
+      "name": "ERASE_LOG",
+      "pairfree": "catalogued",
+      "reason": "Diagnostic log erasure."
+    },
+    {
+      "id": 42,
+      "name": "GET_LOGOUTPUT_PATH",
+      "pairfree": "catalogued",
+      "reason": "Diagnostic log routing."
+    },
+    {
+      "id": 43,
+      "name": "SET_LOGOUTPUT_PATH",
+      "pairfree": "catalogued",
+      "reason": "Diagnostic log routing."
+    },
+    {
+      "id": 44,
+      "name": "GET_SENSORINFO",
+      "pairfree": "catalogued",
+      "reason": "Diagnostic sensor data."
+    },
+    {
+      "id": 45,
+      "name": "SET_JUSTMYVOICE",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 46,
+      "name": "GET_JUSTMYVOICE",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 47,
+      "name": "START_JUSTMYVOICE",
+      "pairfree": "deferred",
+      "reason": "JustMyVoice measurement workflow."
+    },
+    {
+      "id": 48,
+      "name": "FIX_OUTSIDECTRL",
+      "pairfree": "deferred",
+      "reason": "Separate save after previewing outside sound."
+    },
+    {
+      "id": 50,
+      "name": "GET_MULTI_POINT",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 51,
+      "name": "SET_MULTI_POINT",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 52,
+      "name": "GET_NOISE_REDUCTION",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 53,
+      "name": "SET_NOISE_REDUCTION",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 54,
+      "name": "GET_BT_INFO",
+      "pairfree": "catalogued",
+      "reason": "Bluetooth internal information."
+    },
+    {
+      "id": 55,
+      "name": "GET_QUALITYINFO",
+      "pairfree": "catalogued",
+      "reason": "Quality and diagnostic transport information."
+    },
+    {
+      "id": 56,
+      "name": "GET_NOISE_CANCELING_ADJUST",
+      "pairfree": "deferred",
+      "reason": "ANC optimization state."
+    },
+    {
+      "id": 57,
+      "name": "SET_NOISE_CANCELING_ADJUST",
+      "pairfree": "deferred",
+      "reason": "ANC optimization preview, commit and restoration."
+    },
+    {
+      "id": 58,
+      "name": "GET_MUSICVIDEO_BUFFER",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 59,
+      "name": "SET_MUSICVIDEO_BUFFER",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 64,
+      "name": "GET_CRADLE_BATTERY",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 65,
+      "name": "REQUEST_INITIALIZE",
+      "pairfree": "deferred",
+      "reason": "Factory reset."
+    },
+    {
+      "id": 66,
+      "name": "REQ_POWEROFF",
+      "pairfree": "deferred",
+      "reason": "Immediate power-off."
+    },
+    {
+      "id": 67,
+      "name": "GET_VP_SETTINGS",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 68,
+      "name": "SET_VP_VOLUME",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 69,
+      "name": "SET_VP_OUTSIDE_CTRL",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 70,
+      "name": "SET_VP_CONNECTED",
+      "pairfree": "deferred",
+      "reason": "Connected-device voice prompt list."
+    },
+    {
+      "id": 71,
+      "name": "REQUEST_VP_PLAY",
+      "pairfree": "deferred",
+      "reason": "Voice prompt playback request."
+    },
+    {
+      "id": 72,
+      "name": "FIX_VP_SETTINGS",
+      "pairfree": "deferred",
+      "reason": "Commit of prompt settings."
+    },
+    {
+      "id": 73,
+      "name": "GET_CONNECTED_DEVICES",
+      "pairfree": "deferred",
+      "reason": "Connected peer list."
+    },
+    {
+      "id": 74,
+      "name": "GET_DEMO_MODE",
+      "pairfree": "catalogued",
+      "reason": "Retail demo state."
+    },
+    {
+      "id": 75,
+      "name": "SET_DEMO_MODE",
+      "pairfree": "catalogued",
+      "reason": "Retail demo configuration."
+    },
+    {
+      "id": 76,
+      "name": "GET_USAGE_TIME",
+      "pairfree": "catalogued",
+      "reason": "Accumulated usage counter."
+    },
+    {
+      "id": 77,
+      "name": "GET_WEARING_DETECTION3",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 78,
+      "name": "SET_WEARING_DETECTION3",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 79,
+      "name": "START_WEARING_TEST",
+      "pairfree": "deferred",
+      "reason": "Start ear tip measurement with model-specific calibration parameters."
+    },
+    {
+      "id": 80,
+      "name": "STOP_WEARING_TEST",
+      "pairfree": "deferred",
+      "reason": "Stop ear tip measurement."
+    },
+    {
+      "id": 81,
+      "name": "MEASURE_WEARING_TEST",
+      "pairfree": "deferred",
+      "reason": "Take ear tip measurement."
+    },
+    {
+      "id": 82,
+      "name": "DURING_WEARING_TEST",
+      "pairfree": "deferred",
+      "reason": "Keep ear tip measurement active."
+    },
+    {
+      "id": 83,
+      "name": "GET_CHARGE_ERROR",
+      "pairfree": "catalogued",
+      "reason": "Charging error state."
+    },
+    {
+      "id": 84,
+      "name": "CLEAR_CHARGE_ERROR",
+      "pairfree": "catalogued",
+      "reason": "Clear charging error history."
+    },
+    {
+      "id": 85,
+      "name": "GET_SWITCH_WHILE_PLAYING",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 86,
+      "name": "SET_SWITCH_WHILE_PLAYING",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 87,
+      "name": "GET_RINGTONE_WHILE_TALKING",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 88,
+      "name": "SET_RINGTONE_WHILE_TALKING",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 89,
+      "name": "GET_LE_AUDIO",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 90,
+      "name": "SET_LE_AUDIO",
+      "pairfree": "deferred",
+      "reason": "Transport change. The vendor dialog warns that this clears pairing information."
+    },
+    {
+      "id": 91,
+      "name": "GET_STATUS",
+      "pairfree": "catalogued",
+      "reason": "Device role, charging and wearing status aggregated by the vendor."
+    },
+    {
+      "id": 92,
+      "name": "GET_SAFE_MAX_VOL",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 93,
+      "name": "SET_SAFE_MAX_VOL",
+      "pairfree": "deferred",
+      "reason": "Maximum-volume limit edit. PairFree currently reads the reported limit."
+    },
+    {
+      "id": 94,
+      "name": "GET_BOARD_FOR_MESH",
+      "pairfree": "catalogued",
+      "reason": "Board information for manufacturing."
+    },
+    {
+      "id": 95,
+      "name": "GET_MESH_TYPE",
+      "pairfree": "catalogued",
+      "reason": "Assembly mesh information."
+    },
+    {
+      "id": 97,
+      "name": "GET_CRADLE_VERSION",
+      "pairfree": "deferred",
+      "reason": "Charging case firmware metadata."
+    },
+    {
+      "id": 98,
+      "name": "SET_USAGE_GUIDE",
+      "pairfree": "catalogued",
+      "reason": "Vendor setup guide sharing state."
+    },
+    {
+      "id": 99,
+      "name": "GET_SPATIAL_AUDIO",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 100,
+      "name": "SET_SPATIAL_AUDIO",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 101,
+      "name": "SET_DOLBY_DEVICE",
+      "pairfree": "deferred",
+      "reason": "Spatial audio host registration. Separate from spatial enable and tracking."
+    },
+    {
+      "id": 102,
+      "name": "GET_DOLBY_PLAY_COUNT",
+      "pairfree": "catalogued",
+      "reason": "Spatial audio playback counter."
+    },
+    {
+      "id": 103,
+      "name": "GET_ADAPTIVE_ANC",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 104,
+      "name": "SET_ADAPTIVE_ANC",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 105,
+      "name": "GET_VP_SETTINGS2",
+      "pairfree": "deferred",
+      "reason": "Second voice-prompt settings record."
+    },
+    {
+      "id": 106,
+      "name": "SET_VP_BATTERY_LOW",
+      "pairfree": "deferred",
+      "reason": "Battery prompt configuration."
+    },
+    {
+      "id": 107,
+      "name": "SET_PAIRING_STATUS",
+      "pairfree": "deferred",
+      "reason": "Pairing status mutation."
+    },
+    {
+      "id": 108,
+      "name": "GET_REGISTERED_DEVICE",
+      "pairfree": "deferred",
+      "reason": "A1000 registered device records."
+    },
+    {
+      "id": 109,
+      "name": "REQ_DEVICE_STATUS",
+      "pairfree": "deferred",
+      "reason": "A1000 connected-device status request."
+    },
+    {
+      "id": 110,
+      "name": "GET_VOLUME_BALANCE",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 111,
+      "name": "SET_VOLUME_BALANCE",
+      "pairfree": "implemented"
+    },
+    {
+      "id": 112,
+      "name": "FIX_VOLUME_BALANCE",
+      "pairfree": "deferred",
+      "reason": "Separate volume balance commit after preview."
+    },
+    {
+      "id": 113,
+      "name": "GET_MUSIC_LOG_INFO",
+      "pairfree": "catalogued",
+      "reason": "Playback history."
+    },
+    {
+      "id": 114,
+      "name": "GET_CALL_LOG_INFO",
+      "pairfree": "catalogued",
+      "reason": "Call history."
+    },
+    {
+      "id": 115,
+      "name": "GET_LOG_INFO",
+      "pairfree": "catalogued",
+      "reason": "Diagnostic log information."
+    },
+    {
+      "id": 116,
+      "name": "GET_LEAKAGE_PREVENTION",
+      "pairfree": "catalogued",
+      "reason": "Declared in the SDK. The APK model helper returns false for leakage prevention."
+    },
+    {
+      "id": 117,
+      "name": "SET_LEAKAGE_PREVENTION",
+      "pairfree": "catalogued",
+      "reason": "Declared in the SDK. The APK model helper returns false for leakage prevention."
+    },
+    {
+      "id": 118,
+      "name": "GET_NC_BUTTON_COUNT",
+      "pairfree": "catalogued",
+      "reason": "NC button diagnostic counter."
+    },
+    {
+      "id": 240,
+      "name": "GET_ALL_DATA",
+      "pairfree": "catalogued",
+      "reason": "SDK aggregate state. PairFree requests individual supported settings."
+    }
+  ]
+}

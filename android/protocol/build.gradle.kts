@@ -27,6 +27,7 @@ val dataDir: Directory = rootProject.layout.projectDirectory.dir("../data/soundp
 
 kotlin.sourceSets.main {
     kotlin.srcDir(tasks.named("generateDellModels"))
+    kotlin.srcDir(tasks.named("generateTechnicsModels"))
     kotlin.srcDir(tasks.named("generateHuaweiTables"))
     kotlin.srcDir(tasks.named("generateBaseusTables"))
     kotlin.srcDir(tasks.named("generateCambridgeTables"))

@@ -103,7 +103,7 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
                         Text(settingTitle(setting.key), Modifier.weight(1f))
                         Text(
                             when {
-                                setting.key.startsWith("sh_wear") || setting.key.startsWith("sh_fit_") || setting.key.startsWith("sc_calibrate_") || setting.key == "sc_personal_anc_result" || setting.key == "hw_sleep_state" || setting.key in DELL_LOCALIZED_INFORMATION || setting.key == "codec_in_use" || setting.key == "jbl_canal_result" || setting.key == "jbl_seal_left" || setting.key == "jbl_seal_right" || setting.key == "jbl_noise_left" || setting.key == "jbl_noise_right" -> optionName(setting.key, setting.value)
+                                setting.key.startsWith("sh_wear") || setting.key.startsWith("sh_fit_") || setting.key.startsWith("sc_calibrate_") || setting.key == "sc_personal_anc_result" || setting.key == "hw_sleep_state" || setting.key in DELL_LOCALIZED_INFORMATION || setting.key == "codec_in_use" || setting.key == "tech_le_audio" || setting.key == "tech_codec_priority" || setting.key == "jbl_canal_result" || setting.key == "jbl_seal_left" || setting.key == "jbl_seal_right" || setting.key == "jbl_noise_left" || setting.key == "jbl_noise_right" -> optionName(setting.key, setting.value)
                                 setting.key == "sh_auracast_source" -> optionName(setting.key, setting.value.substringBefore(':')) + ": " + setting.value.substringAfter(':')
                                 else -> setting.value
                             },
@@ -273,6 +273,9 @@ private val LINKS = mapOf("find_hub" to "https://www.google.com/android/find", "
 private fun groupTitle(key: String): String = if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else stringResource(
     if (key.startsWith("jb_")) JabraLabels.GROUP[key.removePrefix("jb_")] ?: R.string.setting_group_other else when (key) {
         "dell_settings" -> R.string.setting_dell_settings
+        "tech_noise" -> R.string.setting_tech_noise
+        "tech_device" -> R.string.setting_tech_device
+        "tech_controls" -> R.string.setting_tech_controls
         "noise" -> R.string.setting_group_noise
         "nt_advanced_eq" -> R.string.setting_advanced_eq
         "codec_in_use" -> R.string.setting_group_codec
@@ -404,6 +407,63 @@ else if (key.startsWith("baseus_anc_cycle_")) stringResource(when (key.substring
     else -> R.string.anc_transparency
 })
 else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key.startsWith("jb_")) stringResource(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: R.string.unknown) else if (key.startsWith("jbl_av_band_")) stringResource(R.string.setting_jbl_av_band, key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
+    "tech_anc_level" -> stringResource(R.string.setting_tech_anc_level)
+    "tech_ambient_level" -> stringResource(R.string.setting_tech_ambient_level)
+    "tech_adaptive" -> stringResource(R.string.setting_tech_adaptive)
+    "tech_ambient_style" -> stringResource(R.string.setting_tech_ambient_style)
+    "tech_cycle_off" -> stringResource(R.string.setting_tech_cycle_off)
+    "tech_cycle_anc" -> stringResource(R.string.setting_tech_cycle_anc)
+    "tech_cycle_ambient" -> stringResource(R.string.setting_tech_cycle_ambient)
+    "tech_led" -> stringResource(R.string.setting_tech_led)
+    "tech_touch" -> stringResource(R.string.setting_tech_touch)
+    "tech_voice_focus" -> stringResource(R.string.setting_tech_voice_focus)
+    "tech_leakage" -> stringResource(R.string.setting_tech_leakage)
+    "tech_ringtone" -> stringResource(R.string.setting_tech_ringtone)
+    "tech_switch_playing" -> stringResource(R.string.setting_tech_switch_playing)
+    "tech_call_noise" -> stringResource(R.string.setting_tech_call_noise)
+    "tech_delay" -> stringResource(R.string.setting_tech_delay)
+    "tech_multipoint" -> stringResource(R.string.setting_tech_multipoint)
+    "tech_language" -> stringResource(R.string.setting_tech_language)
+    "tech_assistant" -> stringResource(R.string.setting_tech_assistant)
+    "tech_timer" -> stringResource(R.string.setting_tech_timer)
+    "tech_wear" -> stringResource(R.string.setting_tech_wear)
+    "tech_wear_pause" -> stringResource(R.string.setting_tech_wear_pause)
+    "tech_wear_touch" -> stringResource(R.string.setting_tech_wear_touch)
+    "tech_wear_resume" -> stringResource(R.string.setting_tech_wear_resume)
+    "tech_spatial" -> stringResource(R.string.setting_tech_spatial)
+    "tech_tracking" -> stringResource(R.string.setting_tech_tracking)
+    "tech_prompt_volume" -> stringResource(R.string.setting_tech_prompt_volume)
+    "tech_prompt_mode" -> stringResource(R.string.setting_tech_prompt_mode)
+    "tech_le_audio" -> stringResource(R.string.setting_tech_le_audio)
+    "tech_codec_priority" -> stringResource(R.string.setting_tech_codec_priority)
+    "tech_balance" -> stringResource(R.string.setting_tech_balance)
+    "tech_safe_volume" -> stringResource(R.string.setting_tech_safe_volume)
+    "tech_key_left_0" -> stringResource(R.string.setting_tech_key_left_0)
+    "tech_key_left_1" -> stringResource(R.string.setting_tech_key_left_1)
+    "tech_key_left_2" -> stringResource(R.string.setting_tech_key_left_2)
+    "tech_key_left_3" -> stringResource(R.string.setting_tech_key_left_3)
+    "tech_key_left_4" -> stringResource(R.string.setting_tech_key_left_4)
+    "tech_key_left_7" -> stringResource(R.string.setting_tech_key_left_7)
+    "tech_key_left_9" -> stringResource(R.string.setting_tech_key_left_9)
+    "tech_key_left_10" -> stringResource(R.string.setting_tech_key_left_10)
+    "tech_key_left_11" -> stringResource(R.string.setting_tech_key_left_11)
+    "tech_key_right_0" -> stringResource(R.string.setting_tech_key_right_0)
+    "tech_key_right_1" -> stringResource(R.string.setting_tech_key_right_1)
+    "tech_key_right_2" -> stringResource(R.string.setting_tech_key_right_2)
+    "tech_key_right_3" -> stringResource(R.string.setting_tech_key_right_3)
+    "tech_key_right_4" -> stringResource(R.string.setting_tech_key_right_4)
+    "tech_key_right_7" -> stringResource(R.string.setting_tech_key_right_7)
+    "tech_key_right_9" -> stringResource(R.string.setting_tech_key_right_9)
+    "tech_key_right_10" -> stringResource(R.string.setting_tech_key_right_10)
+    "tech_key_right_11" -> stringResource(R.string.setting_tech_key_right_11)
+    "tech_key_button_1" -> stringResource(R.string.setting_tech_key_button_1)
+    "tech_key_button_2" -> stringResource(R.string.setting_tech_key_button_2)
+    "tech_key_button_5" -> stringResource(R.string.setting_tech_key_button_5)
+    "tech_key_button_6" -> stringResource(R.string.setting_tech_key_button_6)
+    "tech_key_button_7" -> stringResource(R.string.setting_tech_key_button_7)
+    "tech_key_button_9" -> stringResource(R.string.setting_tech_key_button_9)
+    "tech_key_button_10" -> stringResource(R.string.setting_tech_key_button_10)
+    "tech_key_button_11" -> stringResource(R.string.setting_tech_key_button_11)
     "dell_conversation_focus" -> stringResource(R.string.noise_control)
     "dell_case_charging" -> stringResource(R.string.setting_dell_case_charging)
     "dell_case_firmware" -> stringResource(R.string.setting_dell_case_firmware)
@@ -1499,6 +1559,60 @@ private fun baseusGestureTitle(key: String): String {
 
 /** The screens' words for a brand row's [option], as a [Context] function so the home screen widget says the same. */
 internal fun Context.optionLabel(key: String, option: String): String = when {
+    option.startsWith("tech_") -> when (option) {
+        "tech_transparent" -> getString(R.string.option_tech_transparent)
+        "tech_attention" -> getString(R.string.option_tech_attention)
+        "tech_normal" -> getString(R.string.option_tech_normal)
+        "tech_high" -> getString(R.string.option_tech_high)
+        "tech_auto" -> getString(R.string.option_tech_auto)
+        "tech_music" -> getString(R.string.option_tech_music)
+        "tech_video" -> getString(R.string.option_tech_video)
+        "tech_off" -> getString(R.string.option_tech_off)
+        "tech_on" -> getString(R.string.option_tech_on)
+        "tech_two" -> getString(R.string.option_tech_two)
+        "tech_three" -> getString(R.string.option_tech_three)
+        "tech_default" -> getString(R.string.option_tech_default)
+        "tech_google" -> getString(R.string.option_tech_google)
+        "tech_alexa" -> getString(R.string.option_tech_alexa)
+        "tech_5_min" -> getString(R.string.option_tech_5_min)
+        "tech_10_min" -> getString(R.string.option_tech_10_min)
+        "tech_30_min" -> getString(R.string.option_tech_30_min)
+        "tech_60_min" -> getString(R.string.option_tech_60_min)
+        "tech_connection" -> getString(R.string.option_tech_connection)
+        "tech_quality" -> getString(R.string.option_tech_quality)
+        "tech_ldac" -> getString(R.string.option_tech_ldac)
+        "tech_japanese" -> getString(R.string.option_tech_japanese)
+        "tech_english" -> getString(R.string.option_tech_english)
+        "tech_german" -> getString(R.string.option_tech_german)
+        "tech_french" -> getString(R.string.option_tech_french)
+        "tech_french_ca" -> getString(R.string.option_tech_french_ca)
+        "tech_spanish" -> getString(R.string.option_tech_spanish)
+        "tech_italian" -> getString(R.string.option_tech_italian)
+        "tech_polish" -> getString(R.string.option_tech_polish)
+        "tech_russian" -> getString(R.string.option_tech_russian)
+        "tech_ukrainian" -> getString(R.string.option_tech_ukrainian)
+        "tech_chinese" -> getString(R.string.option_tech_chinese)
+        "tech_cantonese" -> getString(R.string.option_tech_cantonese)
+        "tech_none" -> getString(R.string.option_tech_none)
+        "tech_play" -> getString(R.string.option_tech_play)
+        "tech_previous" -> getString(R.string.option_tech_previous)
+        "tech_next" -> getString(R.string.option_tech_next)
+        "tech_volume_down" -> getString(R.string.option_tech_volume_down)
+        "tech_volume_up" -> getString(R.string.option_tech_volume_up)
+        "tech_anc" -> getString(R.string.option_tech_anc)
+        "tech_ambient" -> getString(R.string.option_tech_ambient)
+        "tech_cycle" -> getString(R.string.option_tech_cycle)
+        "tech_power_action" -> getString(R.string.option_tech_power_action)
+        "tech_assistant" -> getString(R.string.option_tech_assistant)
+        "tech_spatial" -> getString(R.string.option_tech_spatial)
+        "tech_leakage" -> getString(R.string.option_tech_leakage)
+        "tech_answer" -> getString(R.string.option_tech_answer)
+        "tech_reject" -> getString(R.string.option_tech_reject)
+        "tech_end" -> getString(R.string.option_tech_end)
+        "tech_mute" -> getString(R.string.option_tech_mute)
+        "tech_call_noise" -> getString(R.string.option_tech_call_noise)
+        else -> option
+    }
     key == "fairbuds_noise" -> getString(when (option) {
         "anc" -> R.string.anc_cancelling
         "transparency" -> R.string.anc_transparency

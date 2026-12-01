@@ -114,7 +114,7 @@ internal fun DeviceScreen(
             settings.any { group -> group.settings.any { it.key == "baseus_sleep_mode" } }
         if (localSleep != null && supportsSleepAudio) LocalSleepSound(localSleep)
 
-        if (!state.hasFitTest && model?.form != Form.SPEAKER) {
+        if (!state.hasFitTest && (model == null || model.form == Form.EARBUDS)) {
             // Earbuds without a fit test of their own can still use JBL's tone check (PairFree's version, for every brand).
             Panel {
                 Label(stringResource(R.string.ear_tips))

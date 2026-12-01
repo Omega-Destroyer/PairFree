@@ -384,11 +384,7 @@ public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
         public const val SPP: String = "00000000-0000-0000-0099-aabbccddeeff"
 
         /** The vendor's GATT byte stream uses at most 512 bytes per value, within the negotiated ATT limit. */
-        public fun gattWrites(frame: ByteArray, mtu: Int): List<ByteArray> {
-            val limit = (mtu.coerceAtLeast(23) - 3).coerceAtMost(512)
-            if (frame.size <= limit) return listOf(frame)
-            return (frame.indices step limit).map { frame.copyOfRange(it, minOf(it + limit, frame.size)) }
-        }
+        public fun gattWrites(frame: ByteArray, mtu: Int): List<ByteArray> = RacePacket.gattWrites(frame, mtu)
 
         private const val CASE_BATTERY = 0x0015
         private const val CAPABILITIES = 0x0E30

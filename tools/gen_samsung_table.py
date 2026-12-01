@@ -40,8 +40,11 @@ def checked_models():
 
 
 def spec(model):
-    """GalaxyBudsClient's block with Samsung's plugin's (samsung_app) over it, field by field."""
-    return {**model.get("galaxybudsclient", {}), **model.get("samsung_app", {})}
+    """GalaxyBudsClient's block with Samsung's plugin's (samsung_app) over it, field by field, plus its added features."""
+    out = {**model.get("galaxybudsclient", {}), **model.get("samsung_app", {})}
+    if "added_features" in out:
+        out["features"] = {**out.get("features", {}), **out["added_features"]}
+    return out
 
 
 def mark(features, name):
@@ -110,7 +113,7 @@ def rows(devices, checked=frozenset()):
             status = "Checked"
         else:
             status = "Not tested"
-        if status == "Not tested" and "samsung_app" in m:
+        if status == "Not tested" and set(m.get("samsung_app", {})) - {"plugin", "added_features"}:
             status = "Samsung's app"
         kind = "One" if m.get("kind") == "headphones" else battery(spec(m)["features"])
         cells = [name, code, status, kind]

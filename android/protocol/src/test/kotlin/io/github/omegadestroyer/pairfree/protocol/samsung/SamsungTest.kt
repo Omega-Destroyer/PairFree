@@ -69,11 +69,12 @@ class SamsungProtocolTest {
         assertEquals(16, SamsungModels.ALL.size)
         for (d in devices) {
             val m = SamsungModels.of(d.str("model"))!!
-            // Samsung's own plugin (samsung_app) wins over GalaxyBudsClient where both exist.
+            // Samsung's own plugin (samsung_app) wins over GalaxyBudsClient where both exist, and may only add features to its list.
             val app = d["samsung_app"]?.jsonObject
             val g = d["galaxybudsclient"]?.jsonObject
-            assertEquals((app ?: g)!!.getValue("features").jsonObject.keys, m.features.keys, m.model)
-            assertEquals(app != null, m.buds4Layout, m.model)
+            val listed = (app?.get("features") ?: g!!.getValue("features")).jsonObject.keys
+            assertEquals(listed + app?.get("added_features")?.jsonObject?.keys.orEmpty(), m.features.keys, m.model)
+            assertEquals(app?.get("layout") != null, m.buds4Layout, m.model)
             if (g != null) {
                 assertEquals(g.str("base_name"), m.baseName)
                 assertEquals(g.str("framing") == "legacy", m.legacy)
@@ -289,6 +290,46 @@ class SamsungSessionTest {
         assertEquals(true, s.flag("voice_boost"))
         assertEquals(false, s.flag("volume_normalization"))
         assertEquals(0x12, s.int("digital_assistant"))
+    }
+
+    /** The Buds3 Pro's bytes after 33 as its own plugin reads them (paranmgr), and the switches its app and the Buds3's add. */
+    @Test
+    fun theBuds3ProStateAndTheSwitchesSamsungsAppsAdd() {
+        val p = ByteArray(62)
+        p[0] = 4 // revision
+        p[41] = 1 // auto adjust sound
+        p[43] = 0x10 // the left earbud charging
+        p[44] = 1 // extra clear call sound
+        p[46] = 1 // pause media
+        p[53] = 1 // siren detection
+        p[55] = 1
+        p[56] = 2
+        p[57] = 3 // the voice commands' version
+        p[58] = 1 // voice boost
+        p[60] = 0x21 // the digital assistant
+
+        val model = SamsungModels.of("SM-R630")!!
+        val s = SamsungStatus.parse(model, p)!!
+
+        assertEquals(true, s.flag("auto_adjust_sound"))
+        assertEquals(true, s.flag("is_left_charging"))
+        assertEquals(false, s.flag("is_right_charging"))
+        assertEquals(true, s.flag("extra_clear_call_sound"))
+        assertEquals(true, s.flag("auto_pause_resume"))
+        assertEquals(true, s.flag("siren_detect"))
+        assertEquals("1.2.3", s.values["hot_command_version"])
+        assertEquals(true, s.flag("voice_boost"))
+        assertEquals(0x21, s.int("digital_assistant"))
+
+        val session = SamsungSession(model)
+        assertTrue(session.receive(SamsungPacket(SamsungMessage.EXTENDED_STATUS_UPDATED, p)))
+        assertEquals(listOf(packet(SamsungMessage.SET_PAUSE_MEDIA_ONE_BUD_REMOVED, 0)), session.change(SettingChange.Toggle("auto_pause", false)))
+        assertEquals(listOf(packet(SamsungMessage.SET_SIREN_DETECT, 0)), session.change(SettingChange.Toggle("siren_detect", false)))
+
+        val buds3 = SamsungSession(SamsungModels.of("SM-R530")!!)
+        assertTrue(buds3.receive(SamsungPacket(SamsungMessage.EXTENDED_STATUS_UPDATED, p)))
+        assertEquals(Setting.Toggle("auto_pause", true), buds3.setting("auto_pause"))
+        assertNull(buds3.setting("siren_detect"), "the Buds3's app has no siren detection")
     }
 
     @Test

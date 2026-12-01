@@ -132,9 +132,8 @@ reads do.
 - **Battery:** an earbud whose place reads 0 is not connected, and PairFree shows no level for
   it. Newer models also report whether each earbud and the case are charging.
 - **Unchecked layouts:** GalaxyBudsClient's tests hold no state for the Buds Core, Buds3,
-  Buds3 Pro, Buds3 FE, Buds4 or Buds4 Pro. Samsung's own apps for the Buds Pro, Core and
-  Buds3 FE settle those three (section 13, The Buds Pro, Core and Buds3 FE); the Buds3 Pro's
-  is GalaxyBudsClient's code alone.
+  Buds3 Pro, Buds3 FE, Buds4 or Buds4 Pro. Samsung's own apps give the layouts of the Buds Pro,
+  Core, Buds3, Buds3 Pro and Buds3 FE (section 13).
 
 ## 6. Equalizer
 
@@ -404,7 +403,7 @@ What was compared with GalaxyBudsClient's layout and what changed in PairFree:
 - **Buds3 (R530):** differs from GalaxyBudsClient from byte 41, as the Buds4 family does: byte 41 is auto adjust sound (GalaxyBudsClient has head tracking there), so head tracking, the charging byte, extra clear call sound, extra high ambient and auto pause sit one byte later, and there is no lighting byte. After the hot command language (48), the adaptive volume (50) and adapt sound (51) come the hot command version (52 to 54), voice boost (55), volume normalization (56) and the digital assistant's two sides (57). PairFree now reads the Buds3 so (`SamsungStatus.readBuds4`, the Buds3 branch); writes are unchanged, since the plugin's writes for the Buds3 have not been compared.
 - **Buds2 Pro (R510):** the plugin's table adds voice boost and volume normalization from revision 14 (read now), and at revision 1 only an ear adaptation status and fitting and sound detect modes (bytes 41 to 44; not read: revision 1 is the first firmware), and at revision 6 only a skipped byte (amplify ambient sound). Auto adjust sound from revision 3, head tracking from 8, charging from 11 and extra clear call sound and extra high ambient from 13 match GalaxyBudsClient.
 - **Buds2 (R177):** the plugin's table: fit test from revision 2, bixby from 1, double tap side and customised ambient sound from 5, ambient during calls from 6, touch control for calls and in-ear detection from 7, 360 audio and its calibration from 8, background auto update and ring on wearing from 9, charging from 10; ANC with one earbud only at revisions 3 and 4. GalaxyBudsClient's Buds2 path agrees except that it reads the one-earbud switch at every revision from 3 (byte 28); the plugin lists it for 3 and 4 only. Not changed: no firmware with such a reply is known.
-- **Buds3 Pro (R630), Buds FE (R400N), Buds+, Live, Buds:** their parsers are present (only the Buds3's and the Buds2 Pro's tails were compared here). The Buds3 Pro's decompiled constructor holds more feature-gated fields than the Buds3's, so its layout still follows GalaxyBudsClient. Open, not blocked: the feature table of the Buds3 Pro (`paranmgr`, `p097i7`-style class) has to be read the way the Buds3's was.
+- **Buds FE (R400N), Buds+, Live, Buds:** their parsers are present; their tails were not compared here.
 
 None of this has been tried on earbuds.
 
@@ -442,4 +441,18 @@ with the same Samsung certificate as the other plugins. None tried on earbuds.
 - **Touch and hold on the Buds3 FE:** its app sends the touch option message (146) with four bytes, the two options and then the digital assistant
   of each side as the state last had it (the Buds3's app does the same); PairFree sends the two options, as GalaxyBudsClient does and as it did
   before.
+
+### The Buds3 and Buds3 Pro: pause media and siren detect (read 2026-12-01)
+
+- **Buds3 Pro's state (`paranmgr`):** from byte 34 as the Buds4 family's to the adaptive volume at 50, then lighting (51), the longer pinch (52),
+  siren detect (53), adapt sound (54); from revision 3 the voice commands' version (55 to 57), voice boost and volume normalization (58, 59); from
+  revision 4 the digital assistant (60). PairFree read it by GalaxyBudsClient's layout before, which lacks the byte at 41, so charging, extra
+  clear call sound, extra loud ambient and auto pause were each read one byte early.
+- **Noise monitor (byte 61, revision 5):** blocked: another Samsung app switches it through this one, and the Buds3 Pro's app has no control for
+  it; checked: `paranmgr`'s state parser (`monitorEnable`) and the handler of the `set_noise_monitor` request that sets it.
+- **Pause media (108):** the switch on the in-ear screen of both apps (`InEarDetection4Buds3Activity`, `switch_pause_media`).
+- **Siren detect (222):** the Buds3 Pro's auto switch to ambient sound screen, opened from its noise control card.
+- Both apps' search tables (`searchUI8_db.xml`) name the models each switch is shown on, and leave the Buds3 FE out of both.
+
+Not tried on earbuds.
 

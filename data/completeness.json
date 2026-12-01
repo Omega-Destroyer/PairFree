@@ -2673,19 +2673,42 @@
       "models": [
         "Nothing Headphone (1) Pro (B192)"
       ],
-      "status": "open",
-      "what": "The third-driver (middle) equalizer of Nothing X 3.10.5 (supportMiddleEq): four bands with ranges of their own (AdvanceEQViewModel MID_BAND_SEGMENTS), read and written with C06D and F06D, with a mid-band mode and a merge with the main curve that are still to be read.",
-      "reported": "the owner's Nothing X 3.10.5, 2026-12-01"
+      "status": "not-applicable",
+      "what": "The third-driver (middle) equalizer exists in Nothing X 3.10.5's code and table (supportMiddleEq, C06C/C06D, F06C/F06D) but is switched off: AdvanceEQViewModel.resolveSupportMiddleEq and UnknownFunction.isSupportMiddleEq both return false, so the app shows it to nobody.",
+      "reported": "the owner's Nothing X 3.10.5, 2026-12-01",
+      "read": [
+        {
+          "path": "E:/Builds/research/nothing-3.10.5/decompiled/sources/com/nothing/earbase/equalizer/viewmodel/AdvanceEQViewModel.java",
+          "what": "resolveSupportMiddleEq() is `return false`, and it alone sets supportMiddleEq, which gates every middle-band path (also checked in the bytecode with --show-bad-code)"
+        },
+        {
+          "path": "E:/Builds/research/nothing-3.10.5/decompiled/sources/com/nothing/earbase/unknown/entity/UnknownFunction.java",
+          "what": "isSupportMiddleEq() is `return false` although the white list's B192 row has supportMiddleEq"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/nothing-3.10.5/decompiled/sources/com/nothing/earbase/equalizer/viewmodel",
+          "glob": "^AdvanceEQViewModel\\.java$",
+          "pattern": "supportMiddleEq\\.setValue\\(Boolean\\.valueOf\\(resolveSupportMiddleEq\\(\\)\\)\\)",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/nothing-3.10.5/decompiled/sources/com/nothing/earbase/unknown/entity",
+          "glob": "^UnknownFunction\\.java$",
+          "pattern": "boolean isSupportMiddleEq",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "nothing-new-headphones-head-tracking",
       "brand": "nothing",
       "models": [
-        "Nothing Headphone (a) (B198, B186)",
-        "Nothing Headphone (1) Pro (B192)"
+        "Nothing Headphone (a) (B198, B186)"
       ],
       "status": "needs-report",
-      "what": "Whether spatial audio on these headphones offers head tracking. PairFree shows spatial audio alone.",
+      "what": "Whether spatial audio on the Headphone (a) offers head tracking. PairFree shows spatial audio alone. Nothing's own page for the Headphone (a) mentions neither (read 2026-12-01); the Headphone (1) Pro's says \"Spatial audio with head tracking\" and has it on.",
       "reported": "the owner's Nothing X 3.10.5, 2026-12-01",
       "needs": "From an owner: whether Nothing X's spatial audio on their headphones offers head tracking, or a device report with Nothing X recorded while changing spatial audio.",
       "read": [

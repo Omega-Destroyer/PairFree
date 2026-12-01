@@ -247,7 +247,7 @@ private fun HomeScreen(
         // Model name and connection state, and a button to switch earbuds.
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(device.name, style = Look.type.title)
+                Text(device.shownName, style = Look.type.title)
                 val firmware = state.firmware?.let { stringResource(R.string.firmware, it.version) }
                 val link = stringResource(if (live) R.string.connected else R.string.reconnecting)
                 Label(listOfNotNull(link, firmware).joinToString("  ·  "), color = if (live) Look.colors.label else Look.colors.accent)

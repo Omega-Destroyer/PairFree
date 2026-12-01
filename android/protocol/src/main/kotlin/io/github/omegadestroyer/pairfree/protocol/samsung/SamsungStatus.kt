@@ -249,10 +249,6 @@ public class SamsungStatus private constructor(public val model: SamsungModel, p
                 f["is_case_charging"] = b and 0x01 != 0
             }
 
-            // The Galaxy Buds3 and Buds3 FE are read as their own plugins read them (jellymgr, SM-R530; gemstonemgr, SM-R420):
-            // see [readBuds4], whose bytes they share.
-            if (model.buds4Layout || model.device == "Buds3" || model.device == "Buds3Fe") return readBuds4(model, p, f, revision)
-
             if (model.device == "Buds2Pro") {
                 if (revision >= 1) {
                     f["call_path_control"] = next() == 0
@@ -276,7 +272,11 @@ public class SamsungStatus private constructor(public val model: SamsungModel, p
                 return
             }
 
-            // The Galaxy Buds FE and later.
+            // The Buds4 family, and the Buds3, Buds3 Pro and Buds3 FE as their own plugins read them (jellymgr, SM-R530; paranmgr,
+            // SM-R630; gemstonemgr, SM-R420): see [readBuds4], whose bytes they share.
+            if (model.device !in setOf("BudsFe", "BudsCore")) return readBuds4(model, p, f, revision)
+
+            // The Galaxy Buds FE. The Buds Core read as it does: so does its own plugin (pianomgr), which has none of the optional parts.
             f["call_path_control"] = next() == 0
             f["spatial_audio"] = next() != 0
             f["customize_conversation_boost"] = next() != 0
@@ -286,37 +286,14 @@ public class SamsungStatus private constructor(public val model: SamsungModel, p
             val hearing = next()
             f["hearing_test_value"] = hearing
             f["auto_adjust_sound"] = hearing != 0 && hearing != 1
-            if (model.device in setOf("BudsFe", "BudsCore")) {
-                // The Buds Core read as the Buds FE: so does its own plugin (pianomgr), which has none of the optional parts.
-                next() // amplify ambient sound, unused
-                f["spatial_audio_head_tracking"] = next() != 0
-                charging(next())
-                return
-            }
-            // The Galaxy Buds3 and later.
+            next() // amplify ambient sound, unused
             f["spatial_audio_head_tracking"] = next() != 0
             charging(next())
-            f["extra_clear_call_sound"] = next() != 0
-            if (more()) f["extra_high_ambient_enabled"] = next() != 0
-            if (more()) f["auto_pause_resume"] = next() != 0
-            f["hot_command_enabled"] = next() != 0
-            f["hot_command_language"] = next()
-            f["peq_mod"] = next()
-            f["adaptive_volume_enabled"] = next() != 0
-            if (model.device == "Buds3") {
-                f["adapt_sound_enabled"] = next() != 0
-            } else {
-                f["lighting_control"] = next()
-                f["double_pinch_and_hold_advanced"] = next()
-                f["siren_detect"] = next() != 0
-                f["adapt_sound_enabled"] = next() != 0
-            }
-            if (model.supports("hot_command_language_update", revision)) f["hot_command_version"] = "${next()}.${next()}.${next()}"
         }
 
         /**
-         * The rest of the state as Samsung's own plugin reads it for the Buds4 family and the models only it knows (and, to byte 51, the Buds3)
-         * (docs/samsung/PROTOCOL.md section 12), from byte 34; the Buds3 FE's plugin reads the same bytes. It differs from GalaxyBudsClient's from byte 40: an auto
+         * The rest of the state as Samsung's own plugin reads it for the Buds4 family and the models only it knows (docs/samsung/PROTOCOL.md
+         * section 12), from byte 34; the Buds3 and Buds3 Pro plugins read the same to byte 50, the Buds3 FE's to 59. It differs from GalaxyBudsClient's from byte 40: an auto
          * adjust sound byte at 41 and no lighting byte, so head tracking, charging and the settings after them sit one
          * byte later. Each model then adds its own fields.
          */
@@ -344,6 +321,22 @@ public class SamsungStatus private constructor(public val model: SamsungModel, p
             f["hot_command_language"] = u8(48)
             f["adjust_sound_fit"] = u8(49)
             f["adaptive_volume_enabled"] = bool(50)
+            if (model.device == "Buds3Pro") {
+                // Samsung's Buds3 Pro plugin: lighting, the longer pinch, siren detection and adapt sound; the voice commands' version,
+                // voice boost and volume normalization from revision 3, the digital assistant from 4. Each only where the reply holds it.
+                fun has(i: Int) = i < p.size
+                if (has(51)) f["lighting_control"] = u8(51)
+                if (has(52)) f["double_pinch_and_hold_advanced"] = u8(52)
+                if (has(53)) f["siren_detect"] = bool(53)
+                if (has(54)) f["adapt_sound_enabled"] = bool(54)
+                if (revision >= 3) {
+                    if (has(57)) f["hot_command_version"] = "${u8(55)}.${u8(56)}.${u8(57)}"
+                    if (has(58)) f["voice_boost"] = bool(58)
+                    if (has(59)) f["volume_normalization"] = bool(59)
+                }
+                if (revision >= 4 && has(60)) f["digital_assistant"] = u8(60)
+                return
+            }
             if (model.device == "Buds3") {
                 // Samsung's Buds3 plugin has no lighting byte or siren detection: adapt sound follows, then the hot command version,
                 // voice boost, volume normalization and the digital assistant's two sides. Each is read only where the reply holds it.

@@ -575,7 +575,9 @@ abstract class GenerateSamsungTables : DefaultTask() {
             @Suppress("UNCHECKED_CAST")
             val colors = (g.getValue("colors") as Map<String, Any?>).entries.joinToString(", ", "mapOf(", ")") { (k, v) -> "$k to ${str(v)}" }
             @Suppress("UNCHECKED_CAST")
-            val features = (g.getValue("features") as Map<String, Any?>).entries.joinToString(", ", "mapOf(", ")") { (k, v) ->
+            val added = app["added_features"] as Map<String, Any?>? ?: emptyMap()
+            @Suppress("UNCHECKED_CAST")
+            val features = ((g.getValue("features") as Map<String, Any?>) + added).entries.joinToString(", ", "mapOf(", ")") { (k, v) ->
                 "${str(k)} to ${(v as Number?)?.toInt() ?: "null"}"
             }
             out.appendLine(

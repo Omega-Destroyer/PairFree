@@ -2663,8 +2663,8 @@
         "Galaxy Buds3 (SM-R530)",
         "Galaxy Buds3 Pro (SM-R630)"
       ],
-      "status": "open",
-      "what": "Pause media when an earbud is removed (message 108): the switch_pause_media switch on InEarDetection4Buds3Activity in both models' own apps (jellymgr, paranmgr). Siren detect (222) on the Buds3 Pro: paranmgr opens AutoAmbientSoundActivity from the noise control card. PairFree offers neither. The Buds3 Pro's state layout has to be read from paranmgr first, to know where it reports them.",
+      "status": "built",
+      "what": "Pause media when an earbud is removed (message 108) on the Buds3 and Buds3 Pro, and siren detect (222) on the Buds3 Pro, as their own apps show them (jellymgr, paranmgr). The Buds3 Pro's state is read as paranmgr reads it.",
       "reported": "owner's question, 2026-12-01"
     }
   ]

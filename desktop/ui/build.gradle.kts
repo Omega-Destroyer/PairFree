@@ -1,5 +1,4 @@
-// The desktop apps' screens and the small toolkit they are drawn with, in common Kotlin for Windows and macOS (docs/DESKTOP.md).
-// The toolkit draws through the Canvas interface; each system's module backs it with its own drawing calls.
+// The desktop apps' screens and drawing toolkit, in common Kotlin. Each system's module backs Canvas with its own drawing calls.
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -7,6 +6,7 @@ plugins {
 
 kotlin {
     mingwX64()
+    linuxX64()
 
     sourceSets {
         commonMain {

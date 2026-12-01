@@ -57,6 +57,8 @@ public data class NothingConfig(
     val callTransparency: Boolean = false,
     /** The model has the advanced equalizer (`advancedEq`; `F04F` writes the mode, `C04C` reads it). */
     val advancedEq: Boolean = false,
+    /** The model has sound leakage protection (`supportLeakageProtection`; the scenario mode, `F075` writes, `C071` reads). */
+    val leakageProtection: Boolean = false,
 ) {
     /**
      * True when [firmware] is in this range. Nothing X's ranges name the last two fields ("*.*.1.74"),

@@ -69,6 +69,7 @@ public class NothingSession(private val hint: NothingModel? = null) : FitTest {
     private var dirac: Int? = null
     private var powerOff: Pair<Int, Int>? = null     // the power off mode (0 shut down, 1 standby) and its minutes
     private var callTransparency: Boolean? = null
+    private var scenario: Int? = null       // the scenario mode: 0 none, 2 leakage protection
     private var advancedEq: Boolean? = null
     private var advancedCurve: NothingAdvancedEq? = null
     private var advancedBand = 0    // the band whose frequency and Q the rows show; the phone's, not the earbuds'
@@ -108,6 +109,7 @@ public class NothingSession(private val hint: NothingModel? = null) : FitTest {
         add(frame(NothingCommand.GET_DIRAC_OPTEO_EQ))
         add(frame(NothingCommand.GET_AUTO_POWER_OFF_TIME))
         add(frame(NothingCommand.GET_CALL_TRANSPARENCY))
+        if (config?.leakageProtection != false) add(frame(NothingCommand.GET_SCENARIO_MODE))
         add(frame(NothingCommand.GET_ADVANCE_CUSTOM_EQ_MODE))
         if (config?.advancedEq != false) add(frame(NothingCommand.GET_ADVANCE_CUSTOM_EQ_VALUE, CURRENT_PROFILE, 0))
         add(frame(NothingCommand.GET_KEY_CONFIGURATION))
@@ -208,6 +210,7 @@ public class NothingSession(private val hint: NothingModel? = null) : FitTest {
             // Timed power off (Nothing X's NtEarPowerTime): 0 shut down or 1 standby, then the minutes in two bytes, low first.
             NothingCommand.GET_AUTO_POWER_OFF_TIME -> if (p.size >= 3 && p.u8(0) in 0..1) powerOff = p.u8(0) to (p.u8(1) or (p.u8(2) shl 8))
             NothingCommand.GET_CALL_TRANSPARENCY -> callTransparency = p.u8(0) == 1
+            NothingCommand.GET_SCENARIO_MODE -> scenario = p.u8(0)
             NothingCommand.GET_ADVANCE_CUSTOM_EQ_MODE -> advancedEq = p.u8(0) == 1
             NothingCommand.GET_ADVANCE_CUSTOM_EQ_VALUE -> NothingAdvancedEq.parse(p)?.let { advancedCurve = it }
             NothingCommand.GET_KEY_CONFIGURATION -> {
@@ -375,6 +378,8 @@ public class NothingSession(private val hint: NothingModel? = null) : FitTest {
                         eqMode?.takeIf { c == null }?.let { Setting.Choice("eq_preset", EQ_PRESETS[it] ?: EQ_OTHER[it], EQ_ORDER) },
                         bass?.takeIf { c?.bassBoost != false }?.let { Setting.Toggle("bass_boost", it.first) },
                         bass?.takeIf { c?.bassBoost != false && it.first }?.let { Setting.Level("bass_level", it.second, BASS_MIN, BASS_MAX) },
+                        // Only where the model has it: the scenario mode means other things elsewhere (Nothing's speakers).
+                        scenario?.takeIf { c?.leakageProtection == true }?.let { Setting.Toggle("leakage_protection", it == SCENARIO_LEAKAGE) },
                         personalised?.takeIf { c?.personalizedAnc != false }?.let { Setting.Toggle("personalised_anc", it) },
                         advancedEq?.takeIf { c?.advancedEq != false }?.let { Setting.Toggle("advanced_eq", it) },
                         dirac?.takeIf { c?.diracOpteo != false }?.let { Setting.Choice("dirac_eq", DIRAC_MODES[it] ?: "custom", DIRAC_MODES.values.toList()) },
@@ -526,6 +531,11 @@ public class NothingSession(private val hint: NothingModel? = null) : FitTest {
                         dual = on
                         readBacks += frame(NothingCommand.GET_DUAL_ENABLE)
                         frame(NothingCommand.SET_DUAL_ENABLE, if (on) 1 else 0)
+                    }
+                    "leakage_protection" -> {
+                        scenario = if (on) SCENARIO_LEAKAGE else SCENARIO_NONE
+                        readBacks += frame(NothingCommand.GET_SCENARIO_MODE)
+                        frame(NothingCommand.SET_SCENARIO_MODE, if (on) SCENARIO_LEAKAGE else SCENARIO_NONE)
                     }
                     "call_transparency" -> {
                         callTransparency = on
@@ -783,12 +793,17 @@ public class NothingSession(private val hint: NothingModel? = null) : FitTest {
         /** NtEarPowerTime's PowerTimeType: half an hour to four hours. */
         private val POWER_OFF_MINUTES = listOf(30, 60, 120, 180, 240)
 
+        // Nothing X's EqualizerLeakageGuard: 0 is off, 2 is leakage protection.
+        private const val SCENARIO_NONE = 0
+        private const val SCENARIO_LEAKAGE = 2
+
         private val DIRAC_MODES = linkedMapOf(0 to "dirac_opteo", 1 to "dirac_rock", 2 to "dirac_electronic", 3 to "dirac_pop", 4 to "dirac_vocals", 5 to "dirac_classical")
 
         /** Each write, and the read that shows its value again after the earbuds refused it. */
         private val WRITES: Map<Int, Pair<Int, IntArray>> = mapOf(
             NothingCommand.SET_AUTO_POWER_OFF_TIME to (NothingCommand.GET_AUTO_POWER_OFF_TIME to intArrayOf()),
             NothingCommand.SET_CALL_TRANSPARENCY to (NothingCommand.GET_CALL_TRANSPARENCY to intArrayOf()),
+            NothingCommand.SET_SCENARIO_MODE to (NothingCommand.GET_SCENARIO_MODE to intArrayOf()),
             NothingCommand.SET_ADVANCE_CUSTOM_EQ_MODE to (NothingCommand.GET_ADVANCE_CUSTOM_EQ_MODE to intArrayOf()),
             NothingCommand.SET_ADVANCE_CUSTOM_EQ_VALUE to (NothingCommand.GET_ADVANCE_CUSTOM_EQ_VALUE to intArrayOf(CURRENT_PROFILE, 0)),
             NothingCommand.SET_DIRAC_OPTEO_EQ to (NothingCommand.GET_DIRAC_OPTEO_EQ to intArrayOf()),

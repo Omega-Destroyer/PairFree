@@ -354,6 +354,11 @@
    "kind": "event"
   },
   {
+   "code": "E01C",
+   "name": "EVENT_STUDIO_MODE",
+   "kind": "event"
+  },
+  {
    "code": "C001",
    "name": "GET_PROTOCOL_VERSION",
    "kind": "get"
@@ -746,8 +751,63 @@
    "kind": "set"
   },
   {
+   "code": "F069",
+   "name": "SET_DETAIL_ENHANCEMENT",
+   "kind": "set"
+  },
+  {
+   "code": "F06C",
+   "name": "SET_THIRD_DRIVER_ADVANCE_CUSTOM_EQ_MODE",
+   "kind": "set"
+  },
+  {
+   "code": "F06D",
+   "name": "SET_THIRD_DRIVER_ADVANCE_CUSTOM_EQ_VALUE",
+   "kind": "set"
+  },
+  {
+   "code": "F075",
+   "name": "SET_SCENARIO_MODE",
+   "kind": "set"
+  },
+  {
+   "code": "F076",
+   "name": "SET_XX_MODE_C",
+   "kind": "set"
+  },
+  {
    "code": "C05F",
    "name": "GET_CALL_TRANSPARENCY",
+   "kind": "get"
+  },
+  {
+   "code": "C068",
+   "name": "GET_STUDIO_MODE",
+   "kind": "get"
+  },
+  {
+   "code": "C069",
+   "name": "GET_DETAIL_ENHANCEMENT",
+   "kind": "get"
+  },
+  {
+   "code": "C06C",
+   "name": "GET_THIRD_DRIVER_ADVANCE_CUSTOM_EQ_MODE",
+   "kind": "get"
+  },
+  {
+   "code": "C06D",
+   "name": "GET_THIRD_DRIVER_ADVANCE_CUSTOM_EQ_VALUE",
+   "kind": "get"
+  },
+  {
+   "code": "C071",
+   "name": "GET_SCENARIO_MODE",
+   "kind": "get"
+  },
+  {
+   "code": "C072",
+   "name": "GET_XX_MODE_C",
    "kind": "get"
   }
  ]

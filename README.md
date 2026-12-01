@@ -18,6 +18,7 @@ does what the Android app does for the same earbuds, in a window made for a mous
 |---|---|
 | **Android** 12 or later | [F-Droid](https://f-droid.org/packages/io.github.omegadestroyer.pairfree/) or the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest) (the same signed APK) |
 | **Windows** 10 or 11, 64-bit | `PairFree.exe` from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). Put it anywhere and run it. |
+| **Linux**, 64-bit, with GTK 4 and BlueZ | `PairFree-<version>-linux-x86_64.tar.gz` from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). Unpack it and run `./PairFree`, or `./install.sh`. See [PairFree for Linux](docs/LINUX.md). |
 
 Latest release: v0.23.0. Your earbuds must be paired in the phone's or PC's Bluetooth settings first. A few brands need a newer Android:
 AirPods need Android 17, or one of the few phones on Android 16 that already open their settings channel
@@ -77,8 +78,8 @@ battery and a menu for noise control and equalizer profiles. Settings live in on
 Windows gives programs no way to reach. See [PairFree for Windows](docs/WINDOWS.md).
 On Windows, the Bose QuietComfort Ultra Headphones (2nd Gen) can also be set over their USB-C cable, from the next release on.
 
-**Linux:** a version contributed by [@YoannDev90](https://github.com/YoannDev90) builds from source and is not released yet; see
-[PairFree for Linux](docs/LINUX.md).
+**Linux:** a version contributed by [@YoannDev90](https://github.com/YoannDev90) is released from 0.23.0, with the same screens, GTK 4 and BlueZ; see
+[PairFree for Linux](docs/LINUX.md) for what it covers and leaves out.
 
 ## Looks
 

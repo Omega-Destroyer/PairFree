@@ -1,7 +1,7 @@
 # PairFree for Linux
 
 PairFree for Linux is the same program as PairFree for Windows, drawn with GTK 4 in a window made for a mouse. It was asked for in
-[issue #59](https://github.com/Omega-Destroyer/PairFree/issues/59) and is not released yet: you build it from source. Its Bluetooth covers both kinds of
+[issue #59](https://github.com/Omega-Destroyer/PairFree/issues/59), was contributed by [@YoannDev90](https://github.com/YoannDev90) ([pull request #94](https://github.com/Omega-Destroyer/PairFree/pull/94)) and comes with 0.23.0. Its Bluetooth covers both kinds of
 channel earbuds use — the classic serial one and Bluetooth LE's command services — but a few models and features are not there yet. This page says which,
 so nothing is a surprise.
 
@@ -16,6 +16,14 @@ so nothing is a surprise.
   usually in the package `pulseaudio-utils`; it works with PipeWire too): a test turns the volume to the top and puts it back after, and without
   `pactl` PairFree does not start one.
 - `zenity` or `kdialog` to import and export equalizer profiles.
+
+## Getting it
+
+Download `PairFree-<version>-linux-x86_64.tar.gz` from the [releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest), unpack it and run
+`./PairFree` in the folder. `./install.sh` copies it to `~/.local` with an icon and a menu entry (no root needed). It is a 64-bit program built on Fedora
+and linked to GTK 4, BlueZ and Cairo, so those libraries must be installed (every mainstream desktop has them); nothing is installed system-wide. The
+file's SHA-256 is in the release notes. Nobody has tried a release build on real earbuds on every distribution: if it will not start, say which
+distribution and what it printed in a [new issue](https://github.com/Omega-Destroyer/PairFree/issues).
 
 ## Building it
 

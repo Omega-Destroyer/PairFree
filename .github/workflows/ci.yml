@@ -47,8 +47,8 @@ jobs:
       # AGP download the platform and build-tools named by the build itself.
       - name: Accept the Android SDK licences
         run: |
-          sdkmanager="$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools" -name sdkmanager -type f | sort | tail -n 1)"
-          yes | "$sdkmanager" --licenses > /dev/null
+          sdkmanager_path="$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools" -name sdkmanager -type f | sort | tail -n 1)"
+          yes | "$sdkmanager_path" --licenses > /dev/null
       - uses: gradle/actions/setup-gradle@v4
       - name: Protocol tests, app unit tests and lint
         working-directory: android
@@ -76,7 +76,8 @@ jobs:
         # allTests would also try to run the mingwX64 tests, which cannot run on Linux.
         # Kotlin/Native's clang needs the multiarch libc headers that pkg-config does not add.
         run: |
-          export CPATH="/usr/include/$(gcc -print-multiarch)"
+          CPATH="/usr/include/$(gcc -print-multiarch)"
+          export CPATH
           ./android/gradlew -p desktop :shell:linuxX64Test :ui:linuxX64Test :linux:linuxX64Test --no-configuration-cache --stacktrace
 
   windows:

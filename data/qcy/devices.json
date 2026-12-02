@@ -8651,6 +8651,9 @@
   },
   {
    "vendor_id": 18961,
+   "reports": [
+    "data/qcy/reports/T18_4A11_1.0.98.txt"
+   ],
    "name": "QCY T18",
    "names": [
     "QCY-T18",

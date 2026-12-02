@@ -126,6 +126,54 @@
       "brand": "all",
       "what": "KZ Bluetooth adapters (AZ09 and others, with the ZS10 Pro X): not a brand PairFree has.",
       "reported": "issue #105"
+    },
+    {
+      "id": "soundcore-select-4-go",
+      "brand": "soundcore",
+      "what": "Soundcore Select 4 Go (A31B1, a speaker): its state reply is saved (data/soundcore/reports/A31B1_3.4.0.txt); speakers are held back (owner, 2026-10-30), so no entry in the model table yet.",
+      "reported": "issue #132"
+    },
+    {
+      "id": "redmi-xiaomi-earbuds",
+      "brand": "all",
+      "what": "Xiaomi / Redmi Buds (Redmi Buds 4 Pro, 4 Active, 6 Pro): not a brand PairFree has; 'Redmi Buds' is in identify.json's not_ours list. The 4 Pro shows Airoha's RACE service.",
+      "reported": "issues #114 #116 #135"
+    },
+    {
+      "id": "boat-earbuds",
+      "brand": "all",
+      "what": "boAt Airdopes and Nirvana earbuds (Airdopes 800, Flex 454 ANC, Nirvana Space): not a brand PairFree has. Two show Airoha's RACE service.",
+      "reported": "issues #126 #144 #146"
+    },
+    {
+      "id": "mivi-hoco-acwo-onn-generic",
+      "brand": "all",
+      "what": "Mivi DuoPods D3, HOCO ES78, ACwO DwOTS 717 Pro and Muze, onn. True Wireless ENC, QS-T41, BW-CXR: not brands PairFree has; most show only the standard audio services, so probably no vendor app or protocol to read.",
+      "reported": "issues #117 #119 #129 #136 #137 #141 #143"
+    },
+    {
+      "id": "denon-perl-pro",
+      "brand": "all",
+      "what": "Denon PerL Pro: not a brand PairFree has; its services look like Qualcomm's.",
+      "reported": "issue #142"
+    },
+    {
+      "id": "phonak-hearing-aid",
+      "brand": "all",
+      "what": "Phonak hearing aid (R-Phonak): not earbuds; not a brand PairFree has.",
+      "reported": "issue #115"
+    },
+    {
+      "id": "beyerdynamic-amiron-300",
+      "brand": "beyerdynamic",
+      "what": "beyerdynamic AMIRON 300: the brand is being worked on (branch brand/beyerdynamic, not released).",
+      "reported": "issue #134"
+    },
+    {
+      "id": "linux-appimage-flatpak",
+      "brand": "all",
+      "what": "Other Linux packages: an AppImage and a Flatpak on Flathub, besides the release tarball.",
+      "reported": "issue #111"
     }
   ]
 }

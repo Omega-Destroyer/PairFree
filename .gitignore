@@ -57,3 +57,5 @@ Thumbs.db
 
 # Agent notes hold personal paths: kept on the owner machine only
 CLAUDE.md
+.claude/agents/
+docs/*/AGENTS.md

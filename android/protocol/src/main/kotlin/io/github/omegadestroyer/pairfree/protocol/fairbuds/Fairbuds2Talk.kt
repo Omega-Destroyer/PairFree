@@ -272,7 +272,7 @@ public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
         is SettingChange.Toggle -> {
             val value = if (change.on) 1 else 0
             when {
-                change.key == WIND && wind != null -> listOf(RacePacket.of(DETECTION, value), RacePacket.of(DETECTION, 2)).map(RacePacket::bytes)
+                change.key == WIND && wind != null -> listOf(RacePacket.of(DETECTION, 0, value), RacePacket.of(DETECTION, 2)).map(RacePacket::bytes)
                 change.key == ENVIRONMENT && environment != null -> listOf(RacePacket.of(DETECTION, 3, value), RacePacket.of(DETECTION, 3, 2)).map(RacePacket::bytes)
                 else -> null
             }

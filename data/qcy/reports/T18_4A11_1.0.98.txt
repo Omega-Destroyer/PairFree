@@ -1,0 +1,22 @@
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Bluetooth name:  QCY-T18
+Brand:           QCY
+Model:           QCY T18 (vendor id 4A11)
+Firmware:        1.0.98
+App:             PairFree 0.23.0
+OS:              Android 16 (API 36)
+Captured:        2026-12-02 06:00 UTC
+
+The last value of each item and characteristic PairFree read (item or name: value as hex):
+  battery: 32 64 ff
+  version: 01 00 62 01 00 62 c5 ec 06 00 38 51 43 43 33 30 35 30 00 00
+  09: 02
+  10: 00
+  16: 32
+  1B: 01
+  keys: 01 00 02 01 03 03 04 03 05 02 06 02 07 00 08 00 09 02 0a 03
+  eq: 01 00 00 00 00 00 00 00 00 00 00

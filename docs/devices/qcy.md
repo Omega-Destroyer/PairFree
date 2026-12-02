@@ -196,7 +196,7 @@ number, address or name. Say which settings worked and which did nothing.
 <tr><td>QCY T17</td><td><code>4971</code></td><td>JieLi</td><td>Earbuds</td><td>—</td><td>sleep mode</td><td>Not tested</td></tr>
 <tr><td>QCY T17</td><td><code>4972</code></td><td>JieLi</td><td>Earbuds</td><td>—</td><td>sleep mode</td><td>Not tested</td></tr>
 <tr><td>QCY T17S</td><td><code>4B13</code></td><td>Qualcomm</td><td>Earbuds</td><td>—</td><td>game mode, touch controls</td><td>Not tested</td></tr>
-<tr><td>QCY T18</td><td><code>4A11</code></td><td>Qualcomm</td><td>Earbuds</td><td>—</td><td>game mode, touch controls</td><td>Not tested</td></tr>
+<tr><td><a href="../../data/qcy/reports/T18_4A11_1.0.98.txt">QCY T18</a></td><td><code>4A11</code></td><td>Qualcomm</td><td>Earbuds</td><td>—</td><td>game mode, touch controls</td><td>Tested</td></tr>
 <tr><td>QCY T18</td><td><code>4B14</code></td><td>Qualcomm</td><td>Earbuds</td><td>—</td><td>—</td><td>Not tested</td></tr>
 <tr><td>QCY T19</td><td><code>4974</code></td><td>JieLi</td><td>Earbuds</td><td>—</td><td>sleep mode, game mode</td><td>Not tested</td></tr>
 <tr><td>QCY T1C</td><td><code>4973</code></td><td>JieLi</td><td>Earbuds</td><td>—</td><td>sleep mode</td><td>Not tested</td></tr>

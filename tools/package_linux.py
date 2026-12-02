@@ -2,11 +2,14 @@
 
     python tools/package_linux.py PairFree.kexe 0.23.0 OUT_DIR
 
-writes OUT_DIR/PairFree-0.23.0-linux-x86_64.tar.gz. The program is the release build of `:app:linkReleaseExecutableLinuxX64`. Needs Pillow for
+writes OUT_DIR/PairFree-0.23.0-linux-x86_64.tar.gz. Upload it with its signature, which the owner makes with the release key
+(`python tools/release_signing.py sign PairFree-0.23.0-linux-x86_64.tar.gz --private KEY`, writing the same name plus `.sig`): the installer
+refuses a release without it. The program is the release build of `:app:linkReleaseExecutableLinuxX64`. Needs Pillow for
 the icon, which is drawn from PairFree.ico (tools/gen_app_icon.py).
 """
 import io
 import pathlib
+import re
 import sys
 import tarfile
 
@@ -26,25 +29,22 @@ Categories=AudioVideo;Audio;Settings;
 Keywords=earbuds;headphones;bluetooth;equalizer;noise cancelling;
 """
 
-INSTALL = """#!/bin/sh
-# Puts PairFree in ~/.local (no root needed): the program, its icon and its menu entry. Run it from the folder you unpacked.
-set -e
-here=$(cd "$(dirname "$0")" && pwd)
-mkdir -p "$HOME/.local/bin" "$HOME/.local/share/applications" "$HOME/.local/share/icons/hicolor/256x256/apps"
-install -m 755 "$here/PairFree" "$HOME/.local/bin/PairFree"
-install -m 644 "$here/pairfree.png" "$HOME/.local/share/icons/hicolor/256x256/apps/pairfree.png"
-sed "s|^Exec=.*|Exec=$HOME/.local/bin/PairFree|" "$here/pairfree.desktop" > "$HOME/.local/share/applications/pairfree.desktop"
-echo "PairFree is installed. Find it in your applications menu, or run: $HOME/.local/bin/PairFree"
-"""
+# The installer that ships in the file, kept as its own script so it can be read and run on its own.
+INSTALL = pathlib.Path(__file__).with_name("install_linux.sh").read_text(encoding="utf-8")
 
 README = """PairFree {version} for Linux
 ============================
 
 Controls the settings of earbuds and headphones of many brands: noise control, the equalizer, touch controls and more.
-No account, no installer, and nothing leaves your computer.
+No account, and nothing leaves your computer.
 
 Run it:        ./PairFree
-Or install it: ./install.sh   (copies it to ~/.local, with a menu entry; no root needed)
+Or install it: ./install.sh   (checks the libraries it needs, then copies PairFree to ~/.local with a menu entry; no root needed,
+               except that missing libraries are installed through sudo, after asking, with apt-get, dnf or pacman)
+
+The installer is also a one-liner that fetches this release itself, from the upstream repository, and installs it only when the release's
+signature (PairFree-{version}-linux-x86_64.tar.gz.sig) verifies against PairFree's release key:
+curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v{version}/tools/install_linux.sh | sh
 
 It needs a desktop with GTK 4 and BlueZ (Bluetooth) running. Pair your earbuds in the system's Bluetooth settings first; PairFree works with the
 devices the system already knows. For the hearing and fit tests' tones it also uses paplay, pw-play or aplay, and pactl to set the volume;
@@ -94,7 +94,15 @@ def package(program: pathlib.Path, version: str, out: pathlib.Path) -> pathlib.P
 
 VERSION = ""
 
+def check_installer_version(version: str) -> None:
+    """The installer downloads the release it was written for: its RELEASE_VERSION must be the one being packed."""
+    found = re.search(r"^RELEASE_VERSION=(\S+)$", INSTALL, re.M)
+    if not found or found.group(1) != version:
+        raise SystemExit(f"tools/install_linux.sh has RELEASE_VERSION={found and found.group(1)}, not {version}: bump it (and the tag in the README and docs/LINUX.md) first")
+
+
 if __name__ == "__main__":
     if len(sys.argv) != 4:
         raise SystemExit(__doc__)
+    check_installer_version(sys.argv[2])
     print(package(pathlib.Path(sys.argv[1]), sys.argv[2], pathlib.Path(sys.argv[3])))

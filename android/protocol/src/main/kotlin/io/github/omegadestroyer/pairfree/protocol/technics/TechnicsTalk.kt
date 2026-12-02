@@ -49,6 +49,7 @@ internal object TechId {
     const val SWITCH_PLAYING = 85
     const val RINGTONE = 87
     const val LE_AUDIO = 89
+    const val SET_LE_AUDIO = 90
     const val SAFE_VOLUME = 92
     const val CASE_VERSION = 97
     const val SPATIAL = 99
@@ -404,7 +405,7 @@ public class TechnicsTalk(
 
     private fun rows(): TechnicsRows? = product?.let {
         val partner = !it.earbuds || (batteries[0] ?: -1) in 0..100 && (batteries[1] ?: -1) in 0..100
-        TechnicsRows(it, settings, partner && (!hasBit(4, 7) || settings[TechId.LE_AUDIO]?.u8(0) == 0))
+        TechnicsRows(it, settings, partner, partner && (!hasBit(4, 7) || settings[TechId.LE_AUDIO]?.u8(0) == 0))
     }
     override val groups: List<SettingGroup> get() {
         val saveRows = buildList {

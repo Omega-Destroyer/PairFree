@@ -12,6 +12,8 @@ Classic RFCOMM is resolved with SDP using `00000000-0000-0000-0099-aabbccddeeff`
 
 On Android 13 and later, Audio Connect's `BluetoothManager.isLEAudioConnection` checks whether the paired address belongs to the LE Audio profile's connected-device list. `DeviceManager` passes that result to the MMI. Generations 3–5 then select `GattLinkParam` for an active LE Audio connection and `SppLinkParam` otherwise. The stored LE Audio option and the live profile are separate. PairFree opens GATT directly for an LE-only bond or when Android reports the LE Audio profile connected. Otherwise it attempts Classic first, with GATT as its fallback. If a permitted scan is needed, it also looks for the corresponding `LE-` product name.
 
+`StageGetLeAudioSetting` reads command 89 (`0059`), with one mode byte after the response status. `StageSetLeAudioSetting` sends command 90 (`005A`) with one byte, `00` for off or `01` for on. The vendor stage expects a `5B` status response and sends no commit command. PairFree reads 89 to verify the stored mode after the write, or during initialization if the control link drops and recovers. The reconnect path reads the mode without resending the write.
+
 ```text
 05 type sizeLE[2] idLE[2] payload...
 size = 2 + payload length

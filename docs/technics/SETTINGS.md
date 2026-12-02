@@ -24,7 +24,7 @@ The command IDs in this table are **decimal**. Reads use empty payloads unless i
 | Spatial audio and head tracking | 99 / 100 | Two booleans carried together. |
 | A1000 volume balance | 110 / 111, 112 | Signed byte, −16 to +16. Command 112 commits an accepted change. |
 | Codec preference | 16 / 17 | Connection priority, sound quality, and LDAC where the APK lists it. An earbud model must report both batteries. If LE Audio is available, its reported setting must be off. Active codec is read at 18. |
-| LE Audio | 89 | Displays the current state. |
+| LE Audio | 89 / 90 | 0 off, 1 on. Changing mode requires confirmation and, for true wireless models, both earbuds reporting a battery level. |
 | Maximum volume limit | 92 / 93 | 25 to 100 percent, on firmware advertising the feature. |
 | ANC optimization | 56 / 57 | Offset codes 20–40 correspond to −6 to +4 dB in half-step increments. |
 | Case firmware | 240, subcommand 97 | ASCII version after the item status. |
@@ -54,7 +54,7 @@ Four assignments per context are ordered single, double, triple, hold. Contexts 
 - **ANC optimization.** PairFree temporarily sets ANC to full strength, executes the selected offset, restores the previous outside sound and reads both settings back. The control is available in manual ANC mode on models advertising optimization.
 - **Connected devices and announcements.** Command 73 lists current device names. Command 67 holds 39-byte prompt records with a six-byte address, 32-byte name, and label code. Command 70 writes the reported address and selected label. Addresses stay out of the screens and device reports. Command 71 previews guidance. A1000 records from 108 supply the selected device and its state for 109.
 - **Codec preference.** The confirmation describes a possible link interruption before command 17. PairFree's standard connection recovery reopens the control channel and reads the resulting preference.
-- **LE Audio and administration.** PairFree shows the stored LE Audio mode. Audio Connect's AZ100 path warns that changing it clears all stored pairings. The A1000 uses the separate `hasLeaGfpPairing` path. Its confirmation describes an audio interruption and reconnect, and its instructions ask the user to unpair and re-pair the selected phone. Firmware update, initialization and immediate power-off are excluded from the write allowlists. The JustMyVoice trial includes phone microphone recording and playback. Other vendor workflows include account services, location history and QR sharing. [AZ100E capture and transport notes](https://github.com/benk7557/technics-az100-windows-app/blob/fe4ce85/docs/PROTOCOL.md)
+- **LE Audio and administration.** PairFree confirms the mode change before sending it. Audio Connect's AZ100 path warns that changing it clears all stored pairings. The A1000 uses the separate `hasLeaGfpPairing` path. Its confirmation describes an audio interruption and reconnect, and its instructions ask the user to unpair and re-pair the selected device. Firmware update, initialization and immediate power-off are excluded from the write allowlists. The JustMyVoice trial includes phone microphone recording and playback. Other vendor workflows include account services, location history and QR sharing. [AZ100E capture and transport notes](https://github.com/benk7557/technics-az100-windows-app/blob/fe4ce85/docs/PROTOCOL.md)
 
 
 ## Fit-test calibration references

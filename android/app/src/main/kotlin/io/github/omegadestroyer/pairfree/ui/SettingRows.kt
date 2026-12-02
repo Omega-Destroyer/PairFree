@@ -139,15 +139,19 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
     confirmingChoice?.let { change ->
         val sound = change.key == "hw_eq_delete"
         val codec = change.key == "tech_codec_priority"
+        val leAudioWarning = TECH_LE_AUDIO_WARNINGS[change.key]
         ConfirmDialog(
             title = settingTitle(change.key),
-            body = if (codec) stringResource(R.string.setting_tech_codec_confirm)
-            else stringResource(if (sound) R.string.setting_hw_eq_delete_body else R.string.setting_sh_peer_delete_body, change.option),
-            confirm = if (codec) stringResource(R.string.setting_tech_apply)
+            body = when {
+                leAudioWarning != null -> stringResource(leAudioWarning)
+                codec -> stringResource(R.string.setting_tech_codec_confirm)
+                else -> stringResource(if (sound) R.string.setting_hw_eq_delete_body else R.string.setting_sh_peer_delete_body, change.option)
+            },
+            confirm = if (codec || leAudioWarning != null) stringResource(R.string.setting_tech_apply)
             else stringResource(if (sound) R.string.setting_hw_eq_delete_confirm else R.string.setting_sh_peer_delete_confirm),
             onConfirm = { onChange(change) },
             onDismiss = { confirmingChoice = null },
-            destructive = !codec,
+            destructive = !codec && change.key != "tech_le_audio_repair",
         )
     }
     picking?.let { choice ->
@@ -156,7 +160,11 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
             options = choice.options,
             selected = choice.value,
             label = { optionName(choice.key, it) },
-            onPick = { if (choice.key in CONFIRM_CHOICES) confirmingChoice = SettingChange.Choice(choice.key, it) else onChange(SettingChange.Choice(choice.key, it)) },
+            onPick = {
+                if (choice.key in TECH_LE_AUDIO_WARNINGS && it == choice.value) return@PickerDialog
+                val change = SettingChange.Choice(choice.key, it)
+                if (choice.key in CONFIRM_CHOICES) confirmingChoice = change else onChange(change)
+            },
             onDismiss = { picking = null },
         )
     }
@@ -258,7 +266,11 @@ private val TOUCH_SIDES = setOf("left", "right", "whole", "case", "dial")
 
 /** Actions the user confirms first: restarting and powering off the earbuds (EarFun's). */
 /** Choices whose pick the user confirms first: deleting a paired device from the earbuds' list. */
-private val CONFIRM_CHOICES = setOf("tech_codec_priority", "sh_peer_delete", "bose_peer_delete", "sc_peer_delete", "sc_dongle_remove", "hw_eq_delete")
+private val TECH_LE_AUDIO_WARNINGS = mapOf(
+    "tech_le_audio" to R.string.setting_tech_le_audio_clear,
+    "tech_le_audio_repair" to R.string.setting_tech_le_audio_repair,
+)
+private val CONFIRM_CHOICES = setOf("tech_codec_priority", "sh_peer_delete", "bose_peer_delete", "sc_peer_delete", "sc_dongle_remove", "hw_eq_delete") + TECH_LE_AUDIO_WARNINGS.keys
 
 private val DELL_LOCALIZED_INFORMATION = setOf("dell_case_charging", "dell_conversation_focus", "dell_eq_custom", "dell_eq_save_status")
 private fun needsConfirmation(key: String, active: Boolean) =
@@ -448,7 +460,7 @@ else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key
     "tech_tracking" -> stringResource(R.string.setting_tech_tracking)
     "tech_prompt_volume" -> stringResource(R.string.setting_tech_prompt_volume)
     "tech_prompt_mode" -> stringResource(R.string.setting_tech_prompt_mode)
-    "tech_le_audio" -> stringResource(R.string.setting_tech_le_audio)
+    "tech_le_audio", "tech_le_audio_repair" -> stringResource(R.string.setting_tech_le_audio)
     "tech_codec_priority" -> stringResource(R.string.setting_tech_codec_priority)
     "tech_balance" -> stringResource(R.string.setting_tech_balance)
     "tech_safe_volume" -> stringResource(R.string.setting_tech_safe_volume)

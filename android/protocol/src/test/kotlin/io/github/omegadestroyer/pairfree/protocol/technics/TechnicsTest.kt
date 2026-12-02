@@ -227,6 +227,48 @@ class TechnicsTest {
         for (protected in listOf(65, 66, 90)) assertFalse(talk.allowed(RacePacket.of(protected, 0)))
     }
 
+    @Test fun leAudioWritesRequireTheReportedModeAndBothEarbuds() {
+        val talk = connect(0xa1)
+        val change = SettingChange.Choice("tech_le_audio", "tech_on")
+        val off = RacePacket.of(90, 0)
+        val on = RacePacket.of(90, 1)
+        assertNull(talk.change(change))
+        assertFalse(talk.allowed(on))
+        talk.feed(reply(89, 0).bytes())
+        talk.feed(reply(JblRace.BATTERY, 0, 80).bytes())
+        assertEquals(Setting.Information(change.key, "tech_off"), talk.groups.flatMap { it.settings }.single { it.key == change.key })
+        assertNull(talk.change(change))
+        talk.feed(reply(JblRace.BATTERY, 1, 75).bytes())
+        assertEquals(Setting.Choice(change.key, "tech_off", listOf("tech_off", "tech_on")),
+            talk.groups.flatMap { it.settings }.single { it.key == change.key })
+        assertNull(talk.change(change.copy(option = "tech_off")))
+        assertNull(talk.change(change.copy(key = "tech_le_audio_repair")))
+        assertEquals(listOf(on), talk.change(change))
+        assertEquals(listOf(RacePacket.of(89)), talk.takeReadBacks())
+        assertFalse(talk.allowed(off))
+        assertTrue(talk.allowed(on))
+        assertFalse(talk.allowed(on))
+        talk.feed(reply(90).bytes())
+        assertNull(talk.change(change.copy(option = "tech_off")))
+        talk.feed(reply(89, 1).bytes())
+        assertEquals(listOf(off), talk.change(change.copy(option = "tech_off")))
+    }
+
+    @Test fun leAudioHeadphoneUsesTheRepairConfirmationAndChecksTheCapability() {
+        val talk = connect(0xc1)
+        val change = SettingChange.Choice("tech_le_audio_repair", "tech_off")
+        talk.feed(reply(89, 2).bytes())
+        assertNull(talk.change(change))
+        talk.feed(reply(89, 1).bytes())
+        assertEquals(listOf(RacePacket.of(90, 0)), talk.change(change))
+        assertNull(talk.change(change.copy(key = "tech_le_audio")))
+        val unsupported = TechnicsTalk(TechnicsModels.byId(0xc1)!!)
+        unsupported.feed(reply(0, 0xc1, 0, 1, 0xfc, 0x42, 1).bytes())
+        unsupported.feed(reply(89, 1).bytes())
+        assertFalse(unsupported.allowed(RacePacket.of(89)))
+        assertNull(unsupported.change(change))
+    }
+
     @Test fun registeredPeerControlsUseAnAddressOnlyFromTheCurrentRecord() {
         val talk = connect(0xc0)
         val address = techBytes(1, 2, 3, 4, 5, 6)

@@ -183,7 +183,7 @@ class SettingWords(private val strings: DesktopStrings) {
         "tech_tracking" -> t("setting_tech_tracking")
         "tech_prompt_volume" -> t("setting_tech_prompt_volume")
         "tech_prompt_mode" -> t("setting_tech_prompt_mode")
-        "tech_le_audio" -> t("setting_tech_le_audio")
+        "tech_le_audio", "tech_le_audio_repair" -> t("setting_tech_le_audio")
         "tech_codec_priority" -> t("setting_tech_codec_priority")
         "tech_balance" -> t("setting_tech_balance")
         "tech_safe_volume" -> t("setting_tech_safe_volume")

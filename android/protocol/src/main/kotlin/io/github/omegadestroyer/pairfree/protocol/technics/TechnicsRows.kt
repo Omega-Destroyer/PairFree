@@ -9,6 +9,7 @@ import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
 internal class TechnicsRows(
     private val product: TechnicsProduct,
     private val values: Map<Int, ByteArray>,
+    private val partnerPresent: Boolean,
     private val canChangeCodec: Boolean,
 ) {
     private data class Row(val setting: Setting, val tab: SettingTab, val write: (SettingChange) -> TechEdit?)
@@ -127,8 +128,18 @@ internal class TechnicsRows(
                 update(TechId.SAFE_VOLUME, techBytes(amount))
             })
         }
-        values[TechId.LE_AUDIO]?.u8(0)?.takeIf { it in 0..1 }?.let {
-            add(Row(Setting.Information("tech_le_audio", if (it == 1) "tech_on" else "tech_off"), device) { null })
+        values[TechId.LE_AUDIO]?.singleOrNull()?.toInt()?.takeIf { it in 0..1 }?.let { mode ->
+            val modes = listOf("tech_off", "tech_on")
+            val key = if (product.name == "EAH-A1000") "tech_le_audio_repair" else "tech_le_audio"
+            if (partnerPresent) {
+                add(Row(Setting.Choice(key, modes[mode], modes), device) { change ->
+                    val next = modes.indexOf((change as? SettingChange.Choice)?.option)
+                    if (next < 0 || next == mode) return@Row null
+                    TechEdit(RacePacket.of(TechId.SET_LE_AUDIO, next), RacePacket.of(TechId.LE_AUDIO))
+                })
+            } else {
+                add(Row(Setting.Information(key, modes[mode]), device) { null })
+            }
         }
         values[TechId.CASE_VERSION]?.decodeToString()?.trimEnd('\u0000')
             ?.takeIf { it.matches(Regex("[A-Za-z0-9 ._-]{1,32}")) }?.let {

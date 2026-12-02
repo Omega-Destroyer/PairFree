@@ -425,8 +425,7 @@
     {
       "id": 90,
       "name": "SET_LE_AUDIO",
-      "pairfree": "deferred",
-      "reason": "Transport change. The vendor dialog warns that this clears pairing information."
+      "pairfree": "implemented"
     },
     {
       "id": 91,

@@ -70,7 +70,11 @@ internal class SettingRows(
 ) {
     private val dellLocalizedInformation = setOf("dell_case_charging", "dell_conversation_focus", "dell_eq_custom", "dell_eq_save_status")
     private val confirmKeys = setOf("tech_eq_save", "restart", "power_off", "sh_personalized_reset", "hw_pair_new", "baseus_alarm_delete", "baseus_tip_reset", "dell_save_eq", "dell_create_eq")
-    private val confirmChoices = setOf("tech_codec_priority", "sh_peer_delete", "bose_peer_delete", "sc_peer_delete", "sc_dongle_remove", "hw_eq_delete")
+    private val leAudioWarnings = mapOf(
+        "tech_le_audio" to "setting_tech_le_audio_clear",
+        "tech_le_audio_repair" to "setting_tech_le_audio_repair",
+    )
+    private val confirmChoices = setOf("tech_codec_priority", "sh_peer_delete", "bose_peer_delete", "sc_peer_delete", "sc_dongle_remove", "hw_eq_delete") + leAudioWarnings.keys
     private val links = mapOf("find_hub" to "https://www.google.com/android/find", "sk_tile" to "https://www.tile.com/")
 
     fun panels(): List<Widget> {
@@ -159,7 +163,10 @@ internal class SettingRows(
             val option = setting.options[i]
             val send = { call.change(SettingChange.Choice(setting.key, option)) }
             val sound = setting.key == "hw_eq_delete"
-            if (setting.key == "tech_codec_priority") call.confirm(words.settingTitle(setting.key), s.text("setting_tech_codec_confirm"),
+            val leAudioWarning = leAudioWarnings[setting.key]
+            if (leAudioWarning != null) {
+                if (option != setting.value) call.confirm(words.settingTitle(setting.key), s.text(leAudioWarning), s.text("setting_tech_apply"), send)
+            } else if (setting.key == "tech_codec_priority") call.confirm(words.settingTitle(setting.key), s.text("setting_tech_codec_confirm"),
                 s.text("setting_tech_apply")) { send() }
             else if (setting.key in confirmChoices) call.confirm(words.settingTitle(setting.key), s.text(if (sound) "setting_hw_eq_delete_body" else "setting_sh_peer_delete_body", option),
                 s.text(if (sound) "setting_hw_eq_delete_confirm" else "setting_sh_peer_delete_confirm")) { send() } else send()

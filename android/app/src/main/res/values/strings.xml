@@ -2722,6 +2722,8 @@
     <string name="setting_tech_connect">Connect audio</string>
     <string name="setting_tech_disconnect">Disconnect audio</string>
     <string name="setting_tech_codec_confirm">Changing the Bluetooth audio setting may briefly disconnect the device. Continue?</string>
+    <string name="setting_tech_le_audio_clear">Changing LE Audio clears all Bluetooth pairings stored on the earbuds. Forget the earbuds in Bluetooth settings and pair them again on every device you use.</string>
+    <string name="setting_tech_le_audio_repair">Changing LE Audio briefly interrupts playback while the headphones reconnect. To use the new mode, forget the headphones in Bluetooth settings on the device you want to use, then pair them again.</string>
     <string name="setting_tech_apply">Apply</string>
     <string name="option_tech_prompt_connected">Connected</string>
     <string name="option_tech_prompt_tone">Tone</string>

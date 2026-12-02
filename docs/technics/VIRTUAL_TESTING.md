@@ -27,7 +27,9 @@ The Android 17 emulator paired with two BLE-only peers through Android Settings.
 | EAH-AZ100P | The Transparency selection sent command `000B` with payload `02 4B 32` and read the mode back. The 771-byte eight-band EQ preview was sent as two ATT writes of 512 and 259 bytes at MTU 517. |
 | EAH-A1000E | Saving custom EQ sent the 772-byte coefficient frame in two ATT writes of 512 and 260 bytes, bound the filter to the custom slot, and wrote the 175-byte UI record. PairFree read both records back across fragmented notifications and showed `Saved to device`. |
 
-Android routing tests also cover GATT selection when a dual-mode device has an active LE Audio profile, and a retry using a matching scan result after a direct GATT connection fails. Switching a physical headset into LE Audio and reconnecting its media and control profiles still requires hardware testing.
+Android routing tests also cover GATT selection when a dual-mode device has an active LE Audio profile, and a retry using a matching scan result after a direct GATT connection fails.
+
+The LE Audio mode control showed the appropriate pairing warning for each peer. Cancel sent no command. Apply on the AZ100P sent `005A 01` and a subsequent read showed On. Apply on the A1000E sent `005A 00`. The peer deliberately dropped GATT before acknowledging the write, and PairFree reconnected, read Off, and sent no second write. These peers retain their emulator bonds, so actual pairing changes and media handoff require hardware.
 
 The first A1000E reconnect after replacing the dev APK on the running emulator hit a status notification foreground-service timeout. Relaunching PairFree restored the GATT session and settings reads. The same build then connected to the AZ100P peer.
 

@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python tools
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tools -v
+
+  workflows:
+    name: Workflow lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run --rm -v "$PWD:/repo" --workdir /repo rhysd/actionlint:latest -color
+
+  android:
+    name: Android protocol and app
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      # AGP downloads the SDK platform and build-tools named by the build once
+      # the licences are accepted, so this follows compileSdk without pinning it here.
+      - run: yes | sdkmanager --licenses > /dev/null
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Protocol tests, app unit tests and lint
+        working-directory: android
+        # The build enables the configuration cache; leave it out here until the
+        # generated resources and the desktop pkg-config probes are cache-safe.
+        run: ./gradlew :protocol:test :app:testDebugUnitTest :app:lintDebug --no-configuration-cache --stacktrace
+
+  desktop:
+    name: Desktop tests (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: sudo apt-get update && sudo apt-get install -y pkg-config libgtk-4-dev libglib2.0-dev libcairo2-dev libbluetooth-dev
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ hashFiles('android/gradle/libs.versions.toml', 'desktop/**/*.gradle.kts') }}
+          restore-keys: konan-${{ runner.os }}-
+      - name: Shell and UI tests, Linux native test
+        # allTests would also try to run the mingwX64 tests, which cannot run on Linux.
+        run: ./android/gradlew -p desktop :shell:linuxX64Test :ui:linuxX64Test :linux:linuxX64Test --no-configuration-cache --stacktrace
+
+  windows:
+    name: Desktop tests (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Windows Bluetooth tests
+        run: .\android\gradlew.bat -p desktop :windows:mingwX64Test --no-configuration-cache --stacktrace

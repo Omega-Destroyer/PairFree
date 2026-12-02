@@ -136,6 +136,10 @@ public class BoseSession : FitTest {
     public fun receive(packet: BosePacket): Boolean {
         val p = packet.payload
         if (packet.function in REPORTED) _replies["${packet.block}.${BoseFunction.function(packet.function)} op ${packet.operator}"] = p.copyOf()
+        // Each mode's whole configuration, name zeroed (the user types it), so a report shows where its settings sit (issue #106).
+        if (packet.function == BoseFunction.AUDIO_MODES_MODE_CONFIG && packet.operator == BoseOperator.STATUS && p.size >= MODE_NAME_END) {
+            _replies["31.6 mode ${p.u8(0)} op ${packet.operator}"] = p.copyOf().also { it.fill(0, MODE_NAME_START, MODE_NAME_END) }
+        }
         val before = state to groups
         when (packet.operator) {
             BoseOperator.STATUS, BoseOperator.RESULT -> status(packet.function, p)

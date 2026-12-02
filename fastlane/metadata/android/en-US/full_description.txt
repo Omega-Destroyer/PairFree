@@ -6,7 +6,7 @@ Why PairFree:
 • Nothing leaves your phone unless you share it. No ads, analytics or crash reports
 • The same screens for every brand
 • Few permissions: Bluetooth for paired earbuds, and notifications for the optional status notification. For some LE-only models, finding nearby devices, asked only when you open one, never used for location
-• Small and quick: about 7 MB
+• Small and quick: about 8 MB
 • Needs Android 12 or later (the PC version: Windows 10 or 11, 64-bit)
 • Open source (GPL-3.0), every protocol documented and tested
 • Translations by pull request, right-to-left included

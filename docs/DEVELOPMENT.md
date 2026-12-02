@@ -11,6 +11,8 @@ how it works, run the tests or add to it. The protocol of each brand is in `docs
   at build time; never type them by hand.
 - **Windows:** `desktop/` is its own Gradle build over the same sources (Kotlin/Native): `gradlew.bat -p ..\desktop :app:linkReleaseExecutableMingwX64`.
   See [DESKTOP.md](DESKTOP.md).
+- **Linux:** the same desktop build: `./gradlew -p ../desktop :app:linkDebugExecutableLinuxX64`. It needs GTK 4, BlueZ and Cairo's
+  development files; see [LINUX.md](LINUX.md).
 
 ## What is in the repo
 
@@ -58,6 +60,8 @@ Each brand has its own folders, named after the brand: `docs/<brand>/`, `data/<b
 ```
 python -m unittest discover -s tools -v
 ```
+
+Some tools also need Pillow (the app icon and the Linux tarball): `pip install Pillow`.
 
 The Android protocol module runs the same test vectors. It needs JDK 17 or newer and
 the Android SDK; Android Studio brings both.

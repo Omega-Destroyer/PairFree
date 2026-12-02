@@ -26,7 +26,7 @@ Almost none of these brands makes a Windows app, so on a PC their earbuds are pl
 
 ## QCY models
 
-PairFree knows 194 QCY models. Models that have been tried on real earbuds: QCY H3 Pro, QCY MeloBuds Pro, QCY T13 ANC2.
+PairFree knows 194 QCY models. Models that have been tried on real earbuds: QCY H3 Pro, QCY MeloBuds Pro, QCY T13 ANC2, QCY T18.
 
 QCY support is read from QCY's own app. It has not been tried with PairFree yet.
 
@@ -179,7 +179,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>QCY T17</td><td><code>4971</code></td><td>JieLi</td><td>Earbuds</td><td>—</td><td>sleep mode</td><td>Not tested</td></tr>
 <tr><td>QCY T17</td><td><code>4972</code></td><td>JieLi</td><td>Earbuds</td><td>—</td><td>sleep mode</td><td>Not tested</td></tr>
 <tr><td>QCY T17S</td><td><code>4B13</code></td><td>Qualcomm</td><td>Earbuds</td><td>—</td><td>game mode, touch controls</td><td>Not tested</td></tr>
-<tr><td>QCY T18</td><td><code>4A11</code></td><td>Qualcomm</td><td>Earbuds</td><td>—</td><td>game mode, touch controls</td><td>Not tested</td></tr>
+<tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/qcy/reports/T18_4A11_1.0.98.txt">QCY T18</a></td><td><code>4A11</code></td><td>Qualcomm</td><td>Earbuds</td><td>—</td><td>game mode, touch controls</td><td>Tested</td></tr>
 <tr><td>QCY T18</td><td><code>4B14</code></td><td>Qualcomm</td><td>Earbuds</td><td>—</td><td>—</td><td>Not tested</td></tr>
 <tr><td>QCY T19</td><td><code>4974</code></td><td>JieLi</td><td>Earbuds</td><td>—</td><td>sleep mode, game mode</td><td>Not tested</td></tr>
 <tr><td>QCY T1C</td><td><code>4973</code></td><td>JieLi</td><td>Earbuds</td><td>—</td><td>sleep mode</td><td>Not tested</td></tr>

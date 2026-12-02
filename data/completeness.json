@@ -2741,7 +2741,7 @@
         "Bose QuietComfort Headphones (product 4075)"
       ],
       "status": "open",
-      "what": "Switching modes does nothing on a real QuietComfort Headphones (0.22.0, firmware 1.0.6), and PairFree showed a 'mode at start' setting that Bose's own app does not offer for them (user's screenshots of both apps). The two start-mode rows are hidden for product 4075 since 2026-12-01 (BoseSession.offersModeStartup, BoseTest). Switching is still open: PairFree's START 31.3 bytes match Bose's app (AudioModesCurrentModeStartPacket) and the report predates any switch attempt, so a new device report taken after trying one is needed.",
+      "what": "Switching modes does nothing on a real QuietComfort Headphones (0.22.0, firmware 1.0.6), and PairFree showed a 'mode at start' setting that Bose's own app does not offer for them (user's screenshots of both apps). The two start-mode rows are hidden for product 4075 since 2026-12-01 (BoseSession.offersModeStartup, BoseTest). Switching is still open: PairFree's START 31.3 bytes match Bose's app (AudioModesCurrentModeStartPacket) and the report predates any switch attempt, so a new device report taken after trying one is needed. The user replied 2026-12-02: no mode change at all, not even briefly; the noise cancelling level slider went back to 10 (they think the level belongs in the mode editor, as Bose edits it per mode, which PairFree's single slider does not).",
       "reported": "issue #106, 2026-12-01"
     },
     {
@@ -2753,6 +2753,133 @@
       "status": "open",
       "what": "Changing the noise mode makes the earbuds sound their mode chime twice, as if the change were sent twice (0.23.0 on Windows 11 on ARM).",
       "reported": "issue #107, 2026-12-01"
+    },
+    {
+      "id": "fairbuds-2-wind-reenable",
+      "brand": "fairbuds",
+      "models": [
+        "Fairbuds 2 (firmware v0.4.3)"
+      ],
+      "status": "built",
+      "what": "Wind detection can be switched off but not on again: the row stays off after the user taps it (user's device report, 0.23.0, Android 16). PairFree writes 0E17 with one byte (0 or 1) and reads it back with 0E17 02; the earbuds may need another payload to turn it on, or the reply to the write is read wrongly. Not yet traced in the vendor's app and SDK (Fairbuds2Talk.change and FairbudsTalkTest only prove the bytes agree with the notes).",
+      "reported": "issue #138, 2026-12-02"
+    },
+    {
+      "id": "nothing-headphone-a-spatial-modes",
+      "brand": "nothing",
+      "models": [
+        "Nothing Headphone (a)"
+      ],
+      "status": "open",
+      "what": "Nothing X shows two spatial audio modes on the Headphone (a), Concert and Cinema (user, 0.23.0); PairFree offers only the spatial audio switch. No head tracking on this model (the user checked Nothing X), so the existing switch is right. Whether the C04F/F052 payload carries the mode, and its values, is not yet read in Nothing X 3.10.5.",
+      "reported": "issue #97, 2026-12-02"
+    },
+    {
+      "id": "soundpeats-spatial-audio-mode",
+      "brand": "soundpeats",
+      "models": [
+        "SOUNDPEATS Clip1 (S7)",
+        "SOUNDPEATS POP Clip2 (S19)"
+      ],
+      "status": "open",
+      "what": "The SOUNDPEATS app's spatial audio / Dolby switch has a sub-menu to choose Music mode or Movie mode; PairFree shows the switch only. The command is in data/soundpeats/commands.json (spatial_audio_mode, set 03 59, one byte) and nothing uses it. The values and which models show the sub-menu still have to be read from SOUNDPEATS 2.5.3 and the two users' recordings (issues #98, #99, #101, #102).",
+      "reported": "issue #127, 2026-12-02"
+    },
+    {
+      "id": "soundpeats-classic-preset",
+      "brand": "soundpeats",
+      "models": [
+        "SOUNDPEATS Clip1 (S7)",
+        "SOUNDPEATS POP Clip2 (S19)"
+      ],
+      "status": "open",
+      "what": "The official app's first equalizer preset, 'PEATSAUDIO Classic' (the flat classic curve), is missing from the Sound tab: the presets PairFree lists for the two models start at 'Treble enhancement'. Check the app's preset list and the recordings, and offer it if the app sends it.",
+      "reported": "issue #127, 2026-12-02"
+    },
+    {
+      "id": "oneplus-realme-buds",
+      "brand": "oneplus",
+      "models": [
+        "realme Buds T200x, T310, T500 Pro, Air7 Pro, Air8, Wireless 3 Neo, Wireless 5 ANC"
+      ],
+      "status": "open",
+      "what": "realme earbuds carry the OPPO service 0000079a-d102-11e1-9b23-00025b00a5a5, so PairFree takes them for OnePlus and then says it cannot control them (ten reports in two days, issues #113, #120 to #124, #133, #139, #145). Whether realme Link (the app of realme's earbuds) speaks the HeyMelody protocol PairFree already has, and which models and features differ, has not been read: the realme Link APK is not in the Reference APKs folder and the agent cannot fetch it.",
+      "reported": "issues #113 #120 #121 #122 #123 #124 #133 #139 #145, 2026-12-01 and 2026-12-02"
+    },
+    {
+      "id": "sony-le-audio-connection-fails",
+      "brand": "sony",
+      "models": [
+        "WF-1000XM5"
+      ],
+      "status": "needs-report",
+      "what": "With LE Audio on, PairFree 0.18.1 could not open Sony's serial channel on a Galaxy S24 Ultra (Android 15): two attempts, 'read failed'. With Classic Audio it works. The channel drop on switching LE Audio is known (docs/sony/PROTOCOL.md, LE Audio); that the channel cannot be opened at all while it is on is new.",
+      "reported": "issue #128, 2026-12-02",
+      "needs": "A connection report from PairFree 0.23.0 with LE Audio on (the Copy connection report button), and whether Sony | Sound Connect itself connects on that phone in LE Audio mode.",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/docs/sony/PROTOCOL.md",
+          "what": "LE Audio: the switch (LEA type 12) and the expected channel drop on reconnecting; nothing on opening the channel while LE Audio is already on"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin",
+          "glob": "Sony.*\\.kt$",
+          "pattern": "LEA_SET_PARAM",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "qcy-c50i-scan-found-nothing",
+      "brand": "qcy",
+      "models": [
+        "QCY Crossky C50i (807A)"
+      ],
+      "status": "needs-report",
+      "what": "The 10 s scan for QCY's advert found nothing, so no channel was opened (connection report, 0.23.0, Galaxy Z Fold, Android 17). The model is in the table (jieli_custom).",
+      "reported": "issue #131, 2026-12-02",
+      "needs": "A second connection report with the earbuds just taken out of the case (and not connected to another phone), and whether QCY's own app finds them on the same phone.",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth/QcyFinder.kt",
+          "what": "the scan reports 'scan found nothing' when no QCY advert (company 0x521C) arrives in its time"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin",
+          "glob": "QcyFinder\\.kt$",
+          "pattern": "scan found nothing",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "skullcandy-crusher-evo-no-answer",
+      "brand": "skullcandy",
+      "models": [
+        "Crusher Evo (S6EVW)"
+      ],
+      "status": "needs-report",
+      "what": "No answer on the 0099 serial channel (two failures), then no answer over LE on the classic address and on the scanned one (connection report from PairFree 0.18.1, Xiaomi). The app's table lists the Crusher Evo twice, a Qualcomm BLE entry and an Airoha classic entry (crusherEvoRC); which one this pair is is not known.",
+      "reported": "issue #140, 2026-12-02",
+      "needs": "A connection report from PairFree 0.23.0 (0.18.1 is older than the Airoha and LE changes), the earbuds' firmware, and whether Skullcandy's app works with them.",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/data/skullcandy/devices.json",
+          "what": "two Crusher Evo entries, S6EVW: crusherEvo (Qualcomm, BLE) and crusherEvoRC (Airoha, Bluetooth Classic)"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin",
+          "glob": "(GattLink|EnvelopeGattLink)\\.kt$",
+          "pattern": "no answer over LE",
+          "expect": "some"
+        }
+      ]
     }
   ]
 }

@@ -142,7 +142,9 @@ class FairbudsTalkTest {
         val controls = talk.groups.flatMap { it.settings }
         assertTrue(Setting.Toggle("wind_detection", false) in controls)
         assertTrue(Setting.Toggle("fairbuds_environment", true) in controls)
-        assertArrayEquals(bytes("055A0300170E01"), talk.change(SettingChange.Toggle("wind_detection", true))!!.first())
+        // The SDK sends wind as selector 0 and the state (AncStageSetWindDetectionStatus, issue #138); the state alone turned it off but never on.
+        assertArrayEquals(bytes("055A0400170E0001"), talk.change(SettingChange.Toggle("wind_detection", true))!!.first())
+        assertArrayEquals(bytes("055A0400170E0000"), talk.change(SettingChange.Toggle("wind_detection", false))!!.first())
         assertArrayEquals(bytes("055A0400170E0300"), talk.change(SettingChange.Toggle("fairbuds_environment", false))!!.first())
     }
 

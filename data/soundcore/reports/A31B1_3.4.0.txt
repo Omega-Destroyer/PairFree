@@ -1,0 +1,19 @@
+Soundcore Select 4 Go (A31B1, a speaker): state reply, firmware 3.4.0
+=====================================================================
+
+Date:      2026-12-02
+Firmware:  3.4.0 (the user's Soundcore app; the reply carries it as text)
+Phone:     a user's Fairphone 6, Android 17 (API 37)
+App:       PairFree 0.18.1, "Record from the official app" and "Copy device report", posted as GitHub issue #132
+Method:    the device report's state request (01 01) and the recording, which holds the same reply repeated.
+           PairFree 0.18.1 did not match the model (A31B1 is not in data/soundcore/devices.json). The serial
+           number (16 ASCII characters after the firmware text, bytes 12 to 27) is replaced by "0" (30) here.
+           The recording also shows 0103 battery (one byte, 05), 0501 usage_statistics (66 bytes, left out)
+           and 0581 clear_usage_statistics, sent by the official app.
+
+State reply (01 01), 64 bytes:
+0a 05 00 00 01 01 02 33 2e 34 2e 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30 01 31 00 00 00 02 8d 00 14 8c 07 14 8b 07 14 86 06 14 81 06 14 76 05 14 74 05 14 7b 05 14 8d 07 14 ff ff ff
+
+Layout seen: 0a 05 header (command 01 01 at bytes 4 and 5), 02, firmware "3.4.0" (5 bytes), serial (16 bytes),
+then 01 31 00 00 00 02 8d 00 and 7 groups "14 xx 0y" that look like an equalizer curve, then ff ff ff. Nothing
+here is decoded; speakers are held back (owner, 2026-10-30), so the model is not in the table yet.

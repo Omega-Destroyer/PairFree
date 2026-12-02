@@ -114,7 +114,7 @@ MMI module replies have the LE module number before status.
 | `0901` module `0005` | Read ANC state. Module/status, filter, optional signed gain in hundredths of a dB, optional engine mode. |
 | `0901` module `0007` | Read transparency gain as signed LE16 hundredths of a dB. |
 | `0e06` | Set mode `00 0a filter mode [sync]`, disable `00 0b [sync]`, or set gain `00 0f gainLE16 [sync]`. |
-| `0e17` | Wind query `02`, reply `status 00 on`, write `00` or `01`. Environment query `03 02`, reply `status 03 on`, write `03 on`. |
+| `0e17` | Wind query `02`, reply `status 00 on`, write `00 on` (selector 0, then the state; `AncStageSetWindDetectionStatus`, `w5.j`: a lone `01` is not a write, issue #138). Environment query `03 02`, reply `status 03 on`, write `03 on`. |
 | `2c01` | Ring `01 00 side` with 0 left, 1 right or 2 both. Stop `00 00 02`. `getFindMyBuds` is an SDK cache read. |
 
 The MMI paths are in `m8.l0`, stages `com.airoha.libmmi.stage.b` through `f` and `k`, `f8.c`, `u5.b`, `w5.i`/`j`

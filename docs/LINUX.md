@@ -20,9 +20,24 @@ so nothing is a surprise.
 ## Getting it
 
 Download `PairFree-<version>-linux-x86_64.tar.gz` from the [releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest), unpack it and run
-`./PairFree` in the folder. `./install.sh` copies it to `~/.local` with an icon and a menu entry (no root needed). It is a 64-bit program built on Fedora
-and linked to GTK 4, BlueZ and Cairo, so those libraries must be installed (every mainstream desktop has them); nothing is installed system-wide. The
-file's SHA-256 is in the release notes. Nobody has tried a release build on real earbuds on every distribution: if it will not start, say which
+`./PairFree` in the folder. `./install.sh` checks the libraries the program needs and offers to install the missing ones with the distribution's own
+package manager (`apt-get` on Debian and Ubuntu, `dnf` or `yum` on Fedora and RHEL, `pacman` on Arch; any other distribution is told what is missing
+and left to install it itself), then copies PairFree to `~/.local` with an icon and a menu entry (no root needed). `./install.sh --check` only reports,
+`--system` installs into `/usr/local` instead, `--uninstall` removes it again.
+
+The same installer runs from the upstream repository without unpacking anything first:
+
+```
+curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/main/tools/install_linux.sh | sh
+```
+
+With no `PairFree` beside it, it downloads the latest release from GitHub itself (it needs `curl` or `wget` and `tar`, and checks the checksum GitHub
+publishes for the file when there is one), then does the same checks and the same installation. Options go after `sh -s --`, so `... | sh -s -- --check`
+only reports, `... | sh -s -- --uninstall` removes PairFree again, and `... | sh -s -- --system` installs into `/usr/local`.
+
+It is a 64-bit program built on Fedora and linked to GTK 4, BlueZ and
+Cairo, so those libraries must be installed (every mainstream desktop has them); nothing is installed system-wide unless you ask for it. The file's
+SHA-256 is in the release notes. Nobody has tried a release build on real earbuds on every distribution: if it will not start, say which
 distribution and what it printed in a [new issue](https://github.com/Omega-Destroyer/PairFree/issues).
 
 ## Building it

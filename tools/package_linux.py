@@ -26,16 +26,8 @@ Categories=AudioVideo;Audio;Settings;
 Keywords=earbuds;headphones;bluetooth;equalizer;noise cancelling;
 """
 
-INSTALL = """#!/bin/sh
-# Puts PairFree in ~/.local (no root needed): the program, its icon and its menu entry. Run it from the folder you unpacked.
-set -e
-here=$(cd "$(dirname "$0")" && pwd)
-mkdir -p "$HOME/.local/bin" "$HOME/.local/share/applications" "$HOME/.local/share/icons/hicolor/256x256/apps"
-install -m 755 "$here/PairFree" "$HOME/.local/bin/PairFree"
-install -m 644 "$here/pairfree.png" "$HOME/.local/share/icons/hicolor/256x256/apps/pairfree.png"
-sed "s|^Exec=.*|Exec=$HOME/.local/bin/PairFree|" "$here/pairfree.desktop" > "$HOME/.local/share/applications/pairfree.desktop"
-echo "PairFree is installed. Find it in your applications menu, or run: $HOME/.local/bin/PairFree"
-"""
+# The installer that ships in the file, kept as its own script so it can be read and run on its own.
+INSTALL = pathlib.Path(__file__).with_name("install_linux.sh").read_text(encoding="utf-8")
 
 README = """PairFree {version} for Linux
 ============================
@@ -44,7 +36,10 @@ Controls the settings of earbuds and headphones of many brands: noise control, t
 No account, no installer, and nothing leaves your computer.
 
 Run it:        ./PairFree
-Or install it: ./install.sh   (copies it to ~/.local, with a menu entry; no root needed)
+Or install it: ./install.sh   (checks the libraries it needs, then copies PairFree to ~/.local with a menu entry; no root needed)
+
+The installer is also a one-liner that fetches this release itself, from the upstream repository:
+curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/main/tools/install_linux.sh | sh
 
 It needs a desktop with GTK 4 and BlueZ (Bluetooth) running. Pair your earbuds in the system's Bluetooth settings first; PairFree works with the
 devices the system already knows. For the hearing and fit tests' tones it also uses paplay, pw-play or aplay, and pactl to set the volume;

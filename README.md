@@ -31,7 +31,7 @@ does what the Android app does for the same earbuds, in a window made for a mous
 |---|---|
 | **Android** 12 or later | [F-Droid](https://f-droid.org/packages/io.github.omegadestroyer.pairfree/) or the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest) (the same signed APK) |
 | **Windows** 10 or 11, 64-bit | `PairFree.exe` from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). Put it anywhere and run it. |
-| **Linux**, 64-bit, with GTK 4 and BlueZ | `PairFree-<version>-linux-x86_64.tar.gz` from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). Unpack it and run `./PairFree`, or `./install.sh`. See [PairFree for Linux](docs/LINUX.md). |
+| **Linux**, 64-bit, with GTK 4 and BlueZ | `PairFree-<version>-linux-x86_64.tar.gz` from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). Unpack it and run `./PairFree`, or `./install.sh`, which checks the libraries and adds a menu entry. See [PairFree for Linux](docs/LINUX.md). |
 
 Latest release: v0.23.0. Your earbuds must be paired in the phone's or computer's Bluetooth settings first. A few brands need a newer Android:
 AirPods need Android 17, or one of the few phones on Android 16 that already open their settings channel
@@ -95,8 +95,15 @@ On Windows, the Bose QuietComfort Ultra Headphones (2nd Gen) can also be set ove
 
 New in 0.23.0, contributed by [@YoannDev90](https://github.com/YoannDev90) ([pull request #94](https://github.com/Omega-Destroyer/PairFree/pull/94)): the same
 screens and the same earbuds' settings, drawn with GTK 4, on X11 and Wayland, with a tray icon on desktops that show one and the settings in one readable file
-under `~/.config/pairfree/`. Download `PairFree-<version>-linux-x86_64.tar.gz` from the releases, unpack it and run `./PairFree`, or run `./install.sh` for a menu entry
-(no root needed). It needs GTK 4 and BlueZ, which every mainstream desktop has, and the earbuds paired in the system's Bluetooth settings.
+under `~/.config/pairfree/`. Download `PairFree-<version>-linux-x86_64.tar.gz` from the releases, unpack it and run `./PairFree`, or run `./install.sh`, which
+checks the libraries it needs (apt, dnf and pacman are known) and installs PairFree to `~/.local` with a menu entry (no root needed). Or, in a terminal,
+the one-liner, which fetches that installer from this repository and, with it, the latest release, checking its checksum on the way:
+
+```
+curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/main/tools/install_linux.sh | sh
+```
+
+It needs GTK 4 and BlueZ, which every mainstream desktop has, and the earbuds paired in the system's Bluetooth settings.
 It talks to the earbuds over BlueZ, both the classic serial channel most brands use and Bluetooth LE command services.
 
 **Left out for now:** earbuds that can only be found by scanning for a Bluetooth LE advert (every QCY model among them), AirPods and the Beats on

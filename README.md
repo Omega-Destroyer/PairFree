@@ -96,11 +96,12 @@ On Windows, the Bose QuietComfort Ultra Headphones (2nd Gen) can also be set ove
 New in 0.23.0, contributed by [@YoannDev90](https://github.com/YoannDev90) ([pull request #94](https://github.com/Omega-Destroyer/PairFree/pull/94)): the same
 screens and the same earbuds' settings, drawn with GTK 4, on X11 and Wayland, with a tray icon on desktops that show one and the settings in one readable file
 under `~/.config/pairfree/`. Download `PairFree-<version>-linux-x86_64.tar.gz` from the releases, unpack it and run `./PairFree`, or run `./install.sh`, which
-checks the libraries it needs (apt, dnf and pacman are known) and installs PairFree to `~/.local` with a menu entry (no root needed). Or, in a terminal,
-the one-liner, which fetches that installer from this repository and, with it, the latest release, checking its checksum on the way:
+checks the libraries it needs (apt, dnf and pacman are known; missing ones are installed through `sudo` after asking) and installs PairFree to `~/.local` with a menu entry (no root needed for the files). Or, in a terminal,
+the one-liner, pinned to a release's tag, which fetches that installer from this repository and, with it, that release's tarball and its signature,
+and installs only when the signature verifies against PairFree's release key:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/main/tools/install_linux.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.23.0/tools/install_linux.sh | sh
 ```
 
 It needs GTK 4 and BlueZ, which every mainstream desktop has, and the earbuds paired in the system's Bluetooth settings.

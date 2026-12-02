@@ -23,17 +23,27 @@ Download `PairFree-<version>-linux-x86_64.tar.gz` from the [releases page](https
 `./PairFree` in the folder. `./install.sh` checks the libraries the program needs and offers to install the missing ones with the distribution's own
 package manager (`apt-get` on Debian and Ubuntu, `dnf` or `yum` on Fedora and RHEL, `pacman` on Arch; any other distribution is told what is missing
 and left to install it itself), then copies PairFree to `~/.local` with an icon and a menu entry (no root needed). `./install.sh --check` only reports,
-`--system` installs into `/usr/local` instead, `--uninstall` removes it again.
+`--system` installs into `/usr/local` instead (it uses `sudo` for the files only when the folders are not yours to write), `--uninstall` removes it again
+(the installer leaves a copy of itself as `pairfree-uninstall` beside the program, so `~/.local/bin/pairfree-uninstall --uninstall` works whatever the prefix).
+
+**The package step runs `sudo`.** When libraries are missing, the installer names the packages and asks first; if you say yes (or pass `--yes`) it runs
+`sudo apt-get install -y ...` (Debian, Ubuntu), `sudo dnf install -y ...` (or `yum`) or `sudo pacman -S --noconfirm --needed ...`, as root. Say no, or
+use `--no-deps`, and no package is touched; the command is printed so you can run it yourself.
 
 The same installer runs from the upstream repository without unpacking anything first:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/main/tools/install_linux.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.23.0/tools/install_linux.sh | sh
 ```
 
-With no `PairFree` beside it, it downloads the latest release from GitHub itself (it needs `curl` or `wget` and `tar`, and checks the checksum GitHub
-publishes for the file when there is one), then does the same checks and the same installation. Options go after `sh -s --`, so `... | sh -s -- --check`
-only reports, `... | sh -s -- --uninstall` removes PairFree again, and `... | sh -s -- --system` installs into `/usr/local`.
+The address names a release's tag, not `main`: the installer you run is the one that release was made with (change the version in it to install another
+release). With no `PairFree` beside it, it downloads that release's `PairFree-<version>-linux-x86_64.tar.gz` and its `.sig` from the GitHub release files
+(it needs `curl` or `wget`, `tar` and `openssl`), **checks the signature against PairFree's release key before it unpacks or installs anything**, and
+refuses, with a message, when the signature is missing, is not 64 bytes or does not match. It is the same key and the same signature file as the Windows
+program's update check (ECDSA with P-256 and SHA-256, 64 bytes, r then s), so every release now publishes the tarball's signature too, next to the EXE's
+`PairFree.exe.sig`. Then it does the same checks and the same installation. Options go after `sh -s --`, so `... | sh -s -- --check` reports on an unpacked release only
+(it never downloads), `... | sh -s -- --uninstall` removes PairFree again, and `... | sh -s -- --system` installs into `/usr/local`. To check a downloaded
+file by hand: `sh install.sh --verify PairFree-<version>-linux-x86_64.tar.gz` (reads the `.sig` beside it).
 
 It is a 64-bit program built on Fedora and linked to GTK 4, BlueZ and
 Cairo, so those libraries must be installed (every mainstream desktop has them); nothing is installed system-wide unless you ask for it. The file's
@@ -87,7 +97,8 @@ What is not there yet:
 ## Updates
 
 There is no update check on Linux yet, so PairFree does not ask about it on the first run, and **Check now** says it could not check. Get new
-versions from the [releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest) yourself. Like the other versions, the program otherwise
+versions from the [releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest) yourself. The installer's own network use is only the two release files named above, from GitHub, and only when it is run without an unpacked release.
+Like the other versions, the program otherwise
 contacts nothing: no account, no server, nothing about you or your earbuds leaves the computer.
 
 ## Checking a problem

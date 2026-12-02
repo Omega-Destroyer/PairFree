@@ -19,7 +19,8 @@
 # its signature from GitHub's release files, and installs nothing unless the signature verifies
 # against the release key of PairFree (the same key and the same signature format as the desktop
 # apps' update check: ECDSA P-256 with SHA-256, 64 bytes, r then s; docs/DESKTOP.md section 6).
-# It checks with openssl and refuses when the signature is missing or does not match.
+# It checks with openssl and refuses when the signature is missing or does not match. Without
+# openssl it offers to install the package (same prompt and --yes as for libraries); it never skips the check.
 #
 # Packages are installed with apt-get (Debian, Ubuntu), dnf or yum (Fedora, RHEL) or pacman (Arch),
 # through sudo after a prompt (or with --yes); any other distribution is told which libraries are
@@ -245,7 +246,10 @@ confirm() {
     if [ "$ASSUME_YES" = yes ]; then
         return 0
     fi
-    if [ -t 0 ]; then
+    if [ -n "${PAIRFREE_ANSWER:-}" ]; then
+        # The tests answer the prompt this way; it only answers, it never skips a check.
+        _answer=$PAIRFREE_ANSWER
+    elif [ -t 0 ]; then
         printf '%s [y/N] ' "$1"
         read -r _answer || _answer=
     elif [ -r /dev/tty ]; then
@@ -547,16 +551,47 @@ EOF
     openssl asn1parse -genconf "$1.conf" -noout -out "$1" >/dev/null 2>&1
 }
 
+ensure_openssl() {
+    # The signature check needs openssl and is never skipped: when it is missing, offer to install
+    # its package the way the missing libraries are installed; otherwise refuse with the command.
+    command -v openssl >/dev/null 2>&1 && return 0
+    [ -n "${PM:-}" ] || PM=$(detect_pm)
+    warn "openssl is needed to check the release's signature and is not installed."
+    if [ -z "$PM" ]; then
+        warn "no known package manager here. Install the package that provides openssl (usually called openssl), then run this again."
+        return 1
+    fi
+    _saved_pkgs=${PKGS:-}
+    PKGS=openssl
+    _line="sudo $(pm_command openssl)"
+    if [ "$(id -u)" -eq 0 ]; then
+        _line=$(pm_command openssl)
+    fi
+    if [ "$ASSUME_YES" != yes ] && [ -z "${PAIRFREE_ANSWER:-}" ] && [ ! -t 0 ] && ! (: </dev/tty) 2>/dev/null; then
+        warn "nothing was installed, and this is not a terminal to ask on. Run: $_line   (then run this again, or add --yes to let the installer do it)"
+        PKGS=$_saved_pkgs
+        return 1
+    fi
+    if confirm "Install openssl with $PM? This runs $_line"; then
+        install_missing_packages || true
+    else
+        warn "openssl was not installed. Run: $_line   (then run this again)"
+    fi
+    PKGS=$_saved_pkgs
+    if command -v openssl >/dev/null 2>&1; then
+        return 0
+    fi
+    warn "openssl is still not available, so the signature cannot be checked."
+    return 1
+}
+
 # Checks FILE against FILE.sig (what tools/release_signing.py writes: 64 bytes, r then s, ECDSA
 # P-256 over the SHA-256 of the file) and the release key. Returns 0 only when it verifies; says
-# why on stderr otherwise. Never skipped: without openssl it fails.
+# why on stderr otherwise. Never skipped: without openssl it offers to install it, else it fails.
 verify_signature() {
     _file=$1
     _sig=$2
-    command -v openssl >/dev/null 2>&1 || {
-        warn "openssl is needed to check the signature and is not installed."
-        return 1
-    }
+    ensure_openssl || return 1
     [ -f "$_sig" ] || {
         warn "the signature $_sig is missing."
         return 1
@@ -616,7 +651,7 @@ fetch_release() {
         die "PairFree is not here and neither curl nor wget is. Download PairFree-<version>-linux-x86_64.tar.gz from https://github.com/$UPSTREAM/releases and run the install.sh it holds."
     fi
     command -v tar >/dev/null 2>&1 || die "tar is needed to unpack the release."
-    command -v openssl >/dev/null 2>&1 || die "openssl is needed to check the release's signature, and it is not installed. Install it (the package is called openssl) and run this again."
+    ensure_openssl || die "the release's signature cannot be checked without openssl, so nothing was downloaded or installed."
     _asset=PairFree-$RELEASE_VERSION-linux-x86_64.tar.gz
     _base=https://github.com/$UPSTREAM/releases/download/v$RELEASE_VERSION
     note "PairFree is not next to this script; fetching release v$RELEASE_VERSION from https://github.com/$UPSTREAM/releases"

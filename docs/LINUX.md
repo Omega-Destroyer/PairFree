@@ -38,7 +38,7 @@ curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.23.0/to
 
 The address names a release's tag, not `main`: the installer you run is the one that release was made with (change the version in it to install another
 release). With no `PairFree` beside it, it downloads that release's `PairFree-<version>-linux-x86_64.tar.gz` and its `.sig` from the GitHub release files
-(it needs `curl` or `wget`, `tar` and `openssl`), **checks the signature against PairFree's release key before it unpacks or installs anything**, and
+(it needs `curl` or `wget`, `tar` and `openssl`; `openssl` is needed only for this download, almost every desktop has it, and when it is missing the installer offers to install its package with apt-get, dnf, yum or pacman, after your yes or with `--yes`, and otherwise prints the command and stops: the check is never skipped), **checks the signature against PairFree's release key before it unpacks or installs anything**, and
 refuses, with a message, when the signature is missing, is not 64 bytes or does not match. It is the same key and the same signature file as the Windows
 program's update check (ECDSA with P-256 and SHA-256, 64 bytes, r then s), so every release now publishes the tarball's signature too, next to the EXE's
 `PairFree.exe.sig`. Then it does the same checks and the same installation. Options go after `sh -s --`, so `... | sh -s -- --check` reports on an unpacked release only

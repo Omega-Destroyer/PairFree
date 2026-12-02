@@ -2765,6 +2765,16 @@
       "reported": "issue #100, owner decision 2026-12-02"
     },
     {
+      "id": "jabra-pr-buds-name",
+      "brand": "jabra",
+      "models": [
+        "Jabra Elite 8 Active Gen 2 (paired as PR Buds)"
+      ],
+      "status": "built",
+      "what": "A Jabra Elite 8 Active Gen 2 paired as 'PR Buds' (the firmware's own name: definition 11866_pelican_refresh, pelican refresh) was not found. Now a name alias in data/identify.json and JabraModels.fromName; IdentifyTest checks it. Not known: whether other Jabra models pair under their definition's short name (none reported).",
+      "reported": "issue #130, 2026-12-02"
+    },
+    {
       "id": "fairbuds-2-wind-reenable",
       "brand": "fairbuds",
       "models": [

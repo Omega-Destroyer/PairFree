@@ -984,6 +984,12 @@
     <string name="action_bass_boost">Bass boost on or off</string>
     <string name="action_treble_boost">Treble boost on or off</string>
     <string name="action_other">Other</string>
+    <!-- Device tab: the name this phone shows for the earbuds (issue #100). -->
+    <string name="rename_title">Name</string>
+    <string name="rename_hint">Name for these earbuds</string>
+    <string name="rename_confirm">Rename</string>
+    <string name="rename_note">Only this phone shows the new name, as in Android\'s Bluetooth settings; the earbuds keep their own. Android asks you to link PairFree to the earbuds the first time.</string>
+    <string name="rename_failed">Android did not accept the name. Link PairFree to the earbuds and try again.</string>
     <string name="status_title">Status notification</string>
     <string name="status_option_pairfree">PairFree</string>
     <string name="status_option_fast_pair">Fast Pair</string>

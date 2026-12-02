@@ -56,17 +56,19 @@ internal fun DeviceScreen(
     var confirmReset by remember { mutableStateOf(false) }
     var ldacDialog by remember { mutableStateOf(false) }
     var copied by remember { mutableStateOf(false) }
+    var shownName by remember(device.address) { mutableStateOf(device.shownName) }
     val context = LocalContext.current
     val c = Look.colors
 
     TabContent {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(device.shownName, style = Look.type.title)
+            Text(shownName, style = Look.type.title)
             state.firmware?.let {
                 Label(stringResource(R.string.firmware, it.version))
                 Label(it.text)
             }
         }
+        RenameSection(device, shownName) { shownName = it }
 
         val connection = listOf(
             Command.MULTIPOINT to R.string.two_devices,

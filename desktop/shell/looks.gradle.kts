@@ -5,7 +5,7 @@ import groovy.json.JsonSlurper
 
 abstract class GenerateDesktopLooks : DefaultTask() {
     @get:InputDirectory
-    @get:PathSensitive(PathSensitivity.NAME_ONLY)
+    @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val looksDir: DirectoryProperty
 
     @get:OutputDirectory

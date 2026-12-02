@@ -7,11 +7,11 @@ import org.w3c.dom.Element
 
 abstract class GenerateDeviceArt : DefaultTask() {
     @get:InputDirectory
-    @get:PathSensitive(PathSensitivity.NAME_ONLY)
+    @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val drawableDir: DirectoryProperty
 
     @get:InputFile
-    @get:PathSensitive(PathSensitivity.NAME_ONLY)
+    @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val indexFile: RegularFileProperty
 
     @get:OutputDirectory

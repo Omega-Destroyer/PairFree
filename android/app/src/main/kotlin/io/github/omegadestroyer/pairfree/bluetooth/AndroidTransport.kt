@@ -23,7 +23,11 @@ import java.util.UUID
  * runs the same finder. [context] opens LE connections; without one there is no LE.
  */
 @SuppressLint("MissingPermission") // only used while connecting, which needs the permission; the scan's is asked through mayScan
-class AndroidTransport(private val context: Context?, private val adapter: BluetoothAdapter?) : Transport {
+class AndroidTransport(
+    private val context: Context?,
+    private val adapter: BluetoothAdapter?,
+    private val audio: AudioLinks,
+) : Transport {
     private class Target(val device: BluetoothDevice) : LeTarget {
         override val address: String get() = device.address
     }
@@ -74,6 +78,7 @@ class AndroidTransport(private val context: Context?, private val adapter: Bluet
     override val opensAppleChannel: Boolean get() = AppleSupport.opensChannel()
 
     override fun isLeOnly(address: String): Boolean = remote(address).type == BluetoothDevice.DEVICE_TYPE_LE
+    override fun isLeAudioConnected(address: String): Boolean = audio.connectedOverLe(address)
 
     override fun hostName(): String? = try {
         adapter?.name

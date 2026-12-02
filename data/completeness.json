@@ -2559,7 +2559,7 @@
         "models advertising LE Audio"
       ],
       "status": "open",
-      "what": "LE Audio transport changes erase existing Bluetooth pairings in Audio Connect. PairFree reads the setting. A re-pair workflow remains open.",
+      "what": "The APK warns of a full pairing-list clear in the AZ100 path. A1000 has a separate reconnect and re-pair flow for the selected phone. PairFree reads the setting. The mode-change workflows remain open.",
       "reported": "Audio Connect 5.0.1 integration, 2026-12-01"
     },
     {

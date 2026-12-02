@@ -10,6 +10,8 @@ An independently published Windows implementation traces the AZ100E `00A1` over 
 
 Classic RFCOMM is resolved with SDP using `00000000-0000-0000-0099-aabbccddeeff`. PairFree can also try standard SPP or an Airoha GATT service at the paired address. A named LE sibling can be discovered when the platform supports scanning. The GATT service is `5052494D-2DAB-0341-6972-6F6861424C45`. The write and notify characteristics are `43484152-2DAB-3241-6972-6F6861424C45` and `43484152-2DAB-3141-6972-6F6861424C45`. These UUIDs are shared across brands. PairFree uses a model name to offer Technics, then verifies the exact catalogue family with command 0 before it reads settings or emits any write.
 
+On Android 13 and later, Audio Connect's `BluetoothManager.isLEAudioConnection` checks whether the paired address belongs to the LE Audio profile's connected-device list. `DeviceManager` passes that result to the MMI. Generations 3–5 then select `GattLinkParam` for an active LE Audio connection and `SppLinkParam` otherwise. The stored LE Audio option and the live profile are separate. PairFree opens GATT directly for an LE-only bond or when Android reports the LE Audio profile connected. Otherwise it attempts Classic first, with GATT as its fallback. If a permitted scan is needed, it also looks for the corresponding `LE-` product name.
+
 ```text
 05 type sizeLE[2] idLE[2] payload...
 size = 2 + payload length

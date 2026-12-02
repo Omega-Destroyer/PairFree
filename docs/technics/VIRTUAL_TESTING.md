@@ -18,6 +18,17 @@ The AZ100G peer ran the Device tab fit test. The trace showed start, measurement
 
 JVM fixtures also exercise the missing-relay failure, ANC restoration after a timeout, prompt commits and registered-device addressing.
 
-An AZ60M2 synthetic peer paired over Classic during a GATT fallback attempt. The emulator did not establish its LE connection, so GATT fragmentation was verified with fixtures rather than over the virtual radio.
+## GATT validation
+
+The Android 17 emulator paired with two BLE-only peers through Android Settings. PairFree discovered the Airoha service, wrote commands, and received notifications over Android's Bluetooth GATT stack. Both profiles reported their model, firmware, battery, and LE Audio setting through that connection.
+
+| Profile | Verified over GATT |
+| --- | --- |
+| EAH-AZ100P | The Transparency selection sent command `000B` with payload `02 4B 32` and read the mode back. The 771-byte eight-band EQ preview was sent as two ATT writes of 512 and 259 bytes at MTU 517. |
+| EAH-A1000E | Saving custom EQ sent the 772-byte coefficient frame in two ATT writes of 512 and 260 bytes, bound the filter to the custom slot, and wrote the 175-byte UI record. PairFree read both records back across fragmented notifications and showed `Saved to device`. |
+
+Android routing tests also cover GATT selection when a dual-mode device has an active LE Audio profile, and a retry using a matching scan result after a direct GATT connection fails. Switching a physical headset into LE Audio and reconnecting its media and control profiles still requires hardware testing.
+
+The first A1000E reconnect after replacing the dev APK on the running emulator hit a status notification foreground-service timeout. Relaunching PairFree restored the GATT session and settings reads. The same build then connected to the AZ100P peer.
 
 The stock vendor app installed and reached its terms screen. No behavioral comparison was made past that screen. A synthetic fixture tests PairFree's own path and cannot establish whether a production firmware presents or accepts the same values. Physical Technics testing is pending.

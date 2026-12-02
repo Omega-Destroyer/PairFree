@@ -45,17 +45,32 @@ class AudioLinks(private val context: Context, private val adapter: BluetoothAda
         }
     }
 
+    @SuppressLint("MissingPermission")
+    fun connectedOverLe(address: String): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return false
+        refreshProxies()
+        return try {
+            proxies[BluetoothProfile.LE_AUDIO]?.connectedDevices?.any { it.address.equals(address, ignoreCase = true) } == true
+        } catch (_: SecurityException) {
+            false
+        }
+    }
+
+    private fun refreshProxies() {
+        start()
+        for (profile in lost.toList()) {
+            if (lost.remove(profile) && adapter?.getProfileProxy(context, listener, profile) == true) waiting += profile
+        }
+    }
+
     /**
      * True when one of the profiles has the earbuds at [address] connected, false when none has, and null
      * while that is not known: before every proxy Android promised has arrived, or without the permission.
      */
     @SuppressLint("MissingPermission") // a missing permission is a SecurityException, answered as not known
     fun connected(address: String): Boolean? {
-        start()
         // A proxy Android took back is never given again unless asked for: without it the answer would stay unknown for good.
-        for (profile in lost.toList()) {
-            if (lost.remove(profile) && adapter?.getProfileProxy(context, listener, profile) == true) waiting += profile
-        }
+        refreshProxies()
         if (proxies.isEmpty() || waiting.isNotEmpty()) return null
         return try {
             proxies.values.any { proxy -> proxy.connectedDevices.any { it.address == address } }

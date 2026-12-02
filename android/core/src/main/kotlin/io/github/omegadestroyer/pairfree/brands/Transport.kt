@@ -119,6 +119,9 @@ interface Transport {
     /** True when the device paired at [address] is an LE-only device (JBL's Airoha models paired over LE Audio). */
     fun isLeOnly(address: String): Boolean
 
+    /** The OS currently has an LE Audio profile connection to the paired address. */
+    fun isLeAudioConnected(address: String): Boolean = false
+
     /** This phone's or computer's own Bluetooth name, or null where it may not be read. */
     fun hostName(): String?
 

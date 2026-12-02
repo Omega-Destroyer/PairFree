@@ -40,7 +40,7 @@ object TechnicsSpec : BrandSpec(Brand.TECHNICS) {
     override suspend fun open(env: OpenEnv, device: Paired, driver: BrandDriver): ControlLink {
         val transport = env.transport
         var serialFailure: IOException? = null
-        if (!transport.isLeOnly(device.address)) {
+        if (!transport.isLeOnly(device.address) && !transport.isLeAudioConnected(device.address)) {
             val serials = listOfNotNull(device.service, TechnicsModels.SPP, Wire.SPP_UUID).distinct()
             for (service in serials) {
                 try {
@@ -59,9 +59,10 @@ object TechnicsSpec : BrandSpec(Brand.TECHNICS) {
             return env.hold(RaceGattChannel(transport.gatt(transport.at(device.address), spec, env.linkLog))).apply { connect() }
         } catch (failure: IOException) {
             if (!transport.mayScan || transport.notPermitted(failure)) throw failure
-            val names = product(device)?.model?.names.orEmpty() + device.name
+            val names = (product(device)?.model?.names.orEmpty() + device.name).flatMap {
+                if (it.startsWith("LE-", ignoreCase = true)) listOf(it) else listOf(it, "LE-$it")
+            }.distinct()
             val target = transport.findNamedLe(names, device.address, env.linkLog) ?: throw failure
-            if (target.address == device.address) throw failure
             return env.hold(RaceGattChannel(transport.gatt(target, spec, env.linkLog))).apply { connect() }
         }
     }

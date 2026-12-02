@@ -78,10 +78,13 @@ class Hub(private val app: Application) {
     val prefs: SharedPreferences = app.getSharedPreferences("pairfree", Context.MODE_PRIVATE)
     val adapter: BluetoothAdapter? = app.getSystemService(BluetoothManager::class.java)?.adapter
 
+    /** The paired Bluetooth audio profiles, shared by the control connection and the notification. */
+    val audio = AudioLinks(app, adapter)
+
     /** Debug builds log every frame to Logcat under the tag `PairFree`; release builds log nothing. */
     val connection = EarbudsConnection(
         scope,
-        AndroidTransport(app, adapter),
+        AndroidTransport(app, adapter, audio),
         androidPlatform(),
         log = if (app.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) { line -> Log.d(LOG_TAG, line) } else null,
         assistantIsGoogle = ::assistantIsGoogle,
@@ -97,9 +100,6 @@ class Hub(private val app: Application) {
     } catch (_: SecurityException) {
         true
     }
-
-    /** Whether paired earbuds are connected to the phone for sound, for the status notification. */
-    val audio = AudioLinks(app, adapter)
 
     /** EQ profiles and the current EQ, kept on the phone; changes go out over [connection]. */
     val equalizer = Equalizer(PrefsTextStore(prefs), scope, { frames -> connection.sendEq(frames) }, { app.getString(R.string.eq_imported_name) })
@@ -146,6 +146,7 @@ class Hub(private val app: Application) {
     @SuppressLint("MissingPermission") // checked first
     fun pairedEarbuds(): List<Paired> {
         if (!hasPermission() || adapter?.isEnabled != true) return emptyList()
+        audio.start()
         return adapter.bondedDevices
             .mapNotNull { d ->
                 val name = d.name ?: d.address

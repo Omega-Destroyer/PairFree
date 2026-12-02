@@ -439,6 +439,87 @@ cp "$file" "$out"
         self.assertIn("could not be verified", done.stderr)
         self.assertFalse((self.box.dir / "p").exists())
 
+TOOLS = "sh sed head tr id mktemp sort grep awk uname cat rm mkdir cp tar dirname basename cut wc date od expr tee ls chmod mv sleep true false".split()
+
+
+@unittest.skipUnless(SH and HAS_OPENSSL, "needs sh and openssl")
+class OpensslOffer(unittest.TestCase):
+    """Without openssl the installer offers its package through the package manager (a stub), and still never skips the check."""
+
+    def setUp(self):
+        self.box = Sandbox(self)
+        self.key = self.box.dir / "test.pem"
+        release_signing.openssl("ecparam", "-name", "prime256v1", "-genkey", "-noout", "-out", str(self.key))
+        self.x, self.y = release_signing.public_coordinates(self.key)
+        self.file = self.box.dir / "PairFree-9.9.9-linux-x86_64.tar.gz"
+        self.file.write_bytes(b"the release")
+        self.file.with_name(self.file.name + ".sig").write_bytes(release_signing.sign_bytes(self.key, b"the release"))
+        # A PATH with the tools the installer uses and no openssl, which the stub package manager "installs".
+        self.shadow = self.box.dir / "shadow"
+        self.shadow.mkdir()
+        for name in TOOLS:
+            real = shutil.which(name)
+            if real:
+                (self.shadow / name).write_text(f'#!/bin/sh\nexec "{posix(real)}" "$@"\n', newline="\n")
+                (self.shadow / name).chmod(0o755)
+        self.log = self.box.dir / "pm.log"
+        real_ssl = posix(release_signing.find_openssl())
+        wrapper = self.shadow / "openssl"
+        self.box.stub("apt-get", f'echo "apt-get $*" >> "{posix(self.log)}"\n'
+                      f"printf '#!/bin/sh\nexec \"{real_ssl}\" \"$@\"\n' > \"{posix(wrapper)}\"\n"
+                      f'chmod 755 "{posix(wrapper)}"\n')
+        self.box.stub("sudo", f'echo "sudo $*" >> "{posix(self.log)}"\nexec "$@"\n')
+
+    def verify(self, *args, **extra):
+        env = self.box.env(PAIRFREE_PM="apt-get", PAIRFREE_TEST_KEY_X=self.x, PAIRFREE_TEST_KEY_Y=self.y, **extra)
+        env["PATH"] = os.pathsep.join([str(self.box.stubs), str(self.shadow)])
+        return subprocess.run([SH, posix(self.box.release / "install.sh"), *args, "--verify", posix(self.file)], capture_output=True, text=True, env=env,
+                              stdin=subprocess.DEVNULL, cwd=self.box.dir)
+
+    def installed(self) -> bool:
+        return self.log.exists() and "install -y openssl" in self.log.read_text()
+
+    def test_yes_to_the_prompt_installs_and_verifies(self):
+        done = self.verify(PAIRFREE_ANSWER="y")
+        self.assertEqual(0, done.returncode, done.stderr + done.stdout)
+        self.assertIn("openssl is needed", done.stderr)
+        self.assertTrue(self.installed())
+        self.assertIn("signature matches", done.stdout)
+
+    def test_no_refuses_without_installing(self):
+        done = self.verify(PAIRFREE_ANSWER="n")
+        self.assertEqual(1, done.returncode)
+        self.assertFalse(self.installed())
+        self.assertIn("install -y openssl", done.stderr)
+        self.assertNotIn("signature matches", done.stdout)
+
+    def test_not_a_terminal_without_yes_prints_the_command_and_stops(self):
+        done = self.verify()
+        self.assertEqual(1, done.returncode)
+        self.assertFalse(self.installed())
+        self.assertIn("install -y openssl", done.stderr)
+
+    def test_yes_option_installs_at_once(self):
+        done = self.verify("--yes")
+        self.assertEqual(0, done.returncode, done.stderr + done.stdout)
+        self.assertTrue(self.installed())
+        self.assertIn("signature matches", done.stdout)
+
+    def test_a_bad_signature_still_fails_after_installing(self):
+        self.file.write_bytes(b"changed")
+        done = self.verify("--yes")
+        self.assertEqual(1, done.returncode)
+        self.assertIn("does not match", done.stderr)
+
+    def test_no_package_manager_refuses(self):
+        env = self.box.env(PAIRFREE_OS_RELEASE=posix(self.box.dir / "none"), PAIRFREE_TEST_KEY_X=self.x, PAIRFREE_TEST_KEY_Y=self.y)
+        env["PATH"] = str(self.shadow)
+        done = subprocess.run([SH, posix(self.box.release / "install.sh"), "--yes", "--verify", posix(self.file)], capture_output=True, text=True, env=env,
+                              stdin=subprocess.DEVNULL, cwd=self.box.dir)
+        self.assertEqual(1, done.returncode)
+        self.assertIn("no known package manager", done.stderr)
+
+
 
 if __name__ == "__main__":
     unittest.main()

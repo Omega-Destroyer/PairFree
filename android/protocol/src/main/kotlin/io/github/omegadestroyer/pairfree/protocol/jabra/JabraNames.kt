@@ -10,6 +10,9 @@ import io.github.omegadestroyer.pairfree.protocol.Model
  */
 public fun JabraModels.fromName(name: String): JabraModel? {
     val n = name.trim().lowercase().replace(Regex("\\s+"), " ")
+    // A name that is the firmware's own, not the product's (issue #130: a Jabra Elite 8 Active Gen 2, definition `11866_pelican_refresh`, pairs as "PR Buds").
+    // Only names a report has shown go here.
+    if (n == "pr buds") return ALL.firstOrNull { it.name == "Jabra Elite 8 Active Gen 2" }
     // The longest product name the Bluetooth name starts with, as a whole word: "Jabra Elite Active 75t" is not "Jabra Elite 75t".
     return ALL.filter { m ->
         val p = m.name.lowercase()

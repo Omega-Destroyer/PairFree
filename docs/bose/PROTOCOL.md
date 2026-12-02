@@ -125,16 +125,28 @@ to 10 (most ambient sound). PairFree shows cancellation strength, with 10 as the
   byte (0 none) switches to it and answers RESULT with the index taken (some models answer
   PROCESSING first).
 - **31.1 get all:** START makes the device send every mode's configuration (31.6) as STATUS.
-- **31.6 mode configuration:** the index, the voice prompt (2 bytes: Quiet `00 01`, Aware
-  `00 02`, Bose's `AudioModesPrompt`), user slot, set up, favourite, the name (32 bytes, zero
-  padded), then the mode's settings (44, 47 or 48 bytes in all, by model).
-- **31.10 settings:** the noise cancelling level, auto CNC, spatial audio (0 off, 1 room,
-  2 head), wind block and ANC, a byte each; SETGET writes all five. On the QC Ultra
-  Headphones (2nd Gen), the Wind Block and ANC controls update their respective fields and
-  preserve the other bytes. The immersive audio control uses the same live configuration.
-
-PairFree offers the firmware's modes and the user slots that are set up, by their names, and
-switches with START 31.3. It does not change the modes themselves.
+- **31.6 mode configuration (STATUS)** is parsed by length, not by model (Bose 13.3.4, `AudioModesModeConfigResponse`): byte 0 index; 1-2 prompt
+  (None `00 00`, Quiet `00 01`, Aware `00 02`, Commute `00 07`, Music `00 0C`, Immersion `00 22`, Stereo `00 23`, Cinema `00 24`); 3 user slot; 4 user
+  configured; 5 favourite; 6-37 name (32 bytes, zero padded); 38-40 and 45 unused (the app's parser and every consumer of the response read nothing there); 41 flags (bit 0 level may change, 1 auto CNC, 2 spatial, 3 wind block,
+  4 ANC toggle); 42 noise cancelling level (wire 0 strongest, 10 most ambient); 43 auto CNC; 44 spatial (0 off, 1 room, 2 head), only from length 45;
+  46 wind block, from length 47; 47 ANC toggle, from length 48. A 4075 (firmware 1.0.6) sends 47 bytes (recorded by bosectl); bosectl recorded 48 on the
+  QC Ultra Headphones (2nd Gen). The app accepts any length from 44 on.
+- **31.6 SETGET** (the mode editor, and the level on models with modes) is not the status layout: `[index, prompt x2, name x32 (zero padded, 31 bytes at most),
+  level, auto CNC, (spatial, wind), (ANC)]`, the optional fields as that mode's last status carried them: 37 bytes after a 44-byte status, 39 after 45 or 47
+  (a `00` in the wind place after 45), 40 after 48. The reply is the mode's new 31.6 STATUS. bosectl recorded the 39-byte write working on a 4075 and a
+  40-byte one refused. PairFree writes it only to change the level of the current mode.
+- **Which path edits the level** (Bose app: `C3348Jp1:365`, `C3810Lk0:306-342`): a device that answers 31.2 never gets the 1.5 CNC slider; its level is the
+  mode's own (31.6 SETGET, enabled by flag bit 0). 31.10 is the "level out of modes" and exists only where it answers (the 4075 refuses it: error 4). So the
+  4075's level went back to 10 on 1.5 SETGET, which it refuses (bosectl). PairFree follows the app: the mode's level where 31.2 answers and 31.10 does
+  not (shown as strength 10 minus the wire step), else 31.10, else 1.5.
+- **Mode at start (31.4):** Bose's app has no screen for it and never writes it, so PairFree shows none. The persistence toggle (31.5) is a Settings row
+  wherever 31.5 answers.
+- **Switching:** START 31.3 `[index, 1]` from the app's list (the flag asks for the voice prompt; only its onboarding tour sends 0), with no get-all or other
+  step first. The reply is RESULT or STATUS with the index; bosectl recorded a PROCESSING first on a 4075 and the switch applied afterwards. The app lists
+  every mode whose prompt is not None (`00 00`), except Cinema (`00 24`); PairFree lists by name and set-up, which gave the same list for the reporter.
+- **Other reads:** 31.2 capabilities (byte 0 Bose-defined mode count, 1 user mode count, 5 bits: level, auto CNC, spatial, wind, favourites, ANC toggle),
+  31.7 user indices, 31.8 favourites, 31.11 supported name prompts. 31.9 (reset, `[index]`) deletes a user mode: never probe it; only from a confirmed
+  delete. PairFree sends none of 31.7, 31.4 or 31.9 writes: blocked: the app has no caller for 31.7 and 31.4 writes and 31.9 deletes a mode; checked: the app's block 31 packets and screens (`QP4`, `C19041rS4`).
 
 ## 8. Never sent
 

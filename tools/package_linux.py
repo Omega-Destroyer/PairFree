@@ -57,11 +57,11 @@ PairFree is free software under the GPL-3.0 (LICENSE).
 
 
 def icon_png() -> bytes:
-    image = Image.open(ICON)
-    image.size  # the largest frame
-    buffer = io.BytesIO()
-    image.convert("RGBA").resize((256, 256)).save(buffer, "PNG")
-    return buffer.getvalue()
+    with Image.open(ICON) as image:
+        image.size  # the largest frame
+        buffer = io.BytesIO()
+        image.convert("RGBA").resize((256, 256)).save(buffer, "PNG")
+        return buffer.getvalue()
 
 
 def add(tar: tarfile.TarFile, name: str, data: bytes, mode: int) -> None:

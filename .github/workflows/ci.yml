@@ -75,7 +75,11 @@ jobs:
           restore-keys: konan-${{ runner.os }}-
       - name: Shell and UI tests, Linux native test
         # allTests would also try to run the mingwX64 tests, which cannot run on Linux.
-        run: ./android/gradlew -p desktop :shell:linuxX64Test :ui:linuxX64Test :linux:linuxX64Test --no-configuration-cache --stacktrace
+        # Kotlin/Native's clang needs the multiarch libc headers that pkg-config does not add.
+        run: |
+          CPATH="/usr/include/$(gcc -print-multiarch)"
+          export CPATH
+          ./android/gradlew -p desktop :shell:linuxX64Test :ui:linuxX64Test :linux:linuxX64Test --no-configuration-cache --stacktrace
 
   windows:
     name: Desktop tests (Windows)

@@ -2769,13 +2769,37 @@
       "reported": "issue #107, 2026-12-01"
     },
     {
+      "id": "samsung-360-audio-playback",
+      "brand": "samsung",
+      "models": [
+        "Galaxy Buds2, Buds2 Pro, Buds3, Buds3 FE, Buds3 Pro, Buds4, Buds4 Pro (360 Audio with head tracking)"
+      ],
+      "status": "blocked",
+      "what": "Head-tracked 360 Audio playback. The on/off switch (message 124) is built where the model has it. Following the head needs the phone's audio path, which needs more than PairFree holds. Owner's decision, 2026-12-02: leave it out because it needs an extra permission.",
+      "reported": "issue #100, 2026-12-02",
+      "blocked": "owner's decision 2026-12-02: no extra permission (MODIFY_AUDIO_SETTINGS) for Samsung's undocumented audio parameters",
+      "read": [
+        {
+          "path": "docs/samsung/PROTOCOL.md",
+          "what": "section 15: the sensor stream (195/194) needs only BLUETOOTH_CONNECT; the phone side is Samsung-only (setParameters keys, Dolby, SoundAlive provider) or the system spatializer (MODIFY_DEFAULT_AUDIO_EFFECTS, signature or privileged)"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/samsung",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "so an app cannot make a phone's sound follow the head"
+        }
+      ]
+    },
+    {
       "id": "renaming-earbuds-all-brands",
       "brand": "samsung",
       "models": [
         "Samsung Galaxy Buds (issue #100); every brand whose app renames the earbuds"
       ],
       "status": "open",
-      "what": "Owner, 2026-12-02: renaming the earbuds is allowed (it was left out before, e.g. Bose devices' rename 0F 81, Fairbuds 2D, EarFun, Skullcandy's device name). Read each brand's app for its rename message and build a Device-tab row where the earbuds themselves hold the name. Samsung first (issue #100), read 2026-12-02 (docs/samsung/PROTOCOL.md section 15): Samsung's plugin renames the earbuds themselves only through a Samsung-only stack call and otherwise sets the phone alias (setAlias needs BLUETOOTH_CONNECT and the companion association PairFree already has); the earbuds' own name goes over a second RFCOMM service (SMEP) per GalaxyBudsClient, untried and needing the main channel closed. Not yet built: the Device-tab Rename row (alias route first, then SMEP on Buds2 and later) and the other brands' rename messages. Head tracking and 360 Audio rendering are the phone's audio path: the on/off switch (message 124) is built where the model has it; the head-tracked sound itself needs the phone to stream sensor data and process audio, which PairFree does not do.",
+      "what": "Owner, 2026-12-02: renaming the earbuds is allowed (it was left out before, e.g. Bose devices' rename 0F 81, Fairbuds 2D, EarFun, Skullcandy's device name). Read each brand's app for its rename message and build a Device-tab row where the earbuds themselves hold the name. Samsung first (issue #100), read 2026-12-02 (docs/samsung/PROTOCOL.md section 15): Samsung's plugin renames the earbuds themselves only through a Samsung-only stack call and otherwise sets the phone alias (setAlias needs BLUETOOTH_CONNECT and the companion association PairFree already has); the earbuds' own name goes over a second RFCOMM service (SMEP) per GalaxyBudsClient, untried and needing the main channel closed. Built 2026-12-02 (owner: the alias route): the Device tab's Name row for every brand (ui/RenameSection.kt, BluetoothDevice.setAlias, Android 12 and later, after the companion link); only this phone shows the name. Not built: the earbuds' own name (Samsung SMEP, other brands' rename messages), which waits on an owner decision and a tester. Head tracking and 360 Audio rendering are the phone's audio path: the on/off switch (message 124) is built where the model has it; the head-tracked sound itself needs the phone to stream sensor data and process audio, which PairFree does not do.",
       "reported": "issue #100, owner decision 2026-12-02"
     },
     {

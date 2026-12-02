@@ -68,6 +68,8 @@ brand's protocol doc. When it is reported, add the link; when the project fixes 
 |---|---|---|
 | Multipoint (1.10): bit 0 is on, bit 1 supported, bit 2 can be turned off. bosectl reads bit 1 as on. | Bose's app 13.3.4; `docs/bose/PROTOCOL.md` section 6 | No |
 | The button's action masks (1.9): Bose's app reads bit 0 in the last byte; bosectl reads them the other way round. | Bose's app 13.3.4; `docs/bose/PROTOCOL.md` section 6 | No |
+| Mode configuration (31.6), 48-byte status: the wind block is byte 46 (bosectl: 45, with 46 unknown); its 47-byte parser agrees with the app. | Bose's app 13.3.4, `AudioModesModeConfigResponse`; `docs/bose/PROTOCOL.md` section 7 | No |
+| Mode list: the app lists modes whose prompt is not None; bosectl treats a blank or "None" name as a free slot. The 31.3 switch carries the voice prompt flag 1 in the app's list; bosectl lets the caller choose (default 0). The level of a mode is a 31.6 SETGET, and 31.9 resets a mode: not in bosectl. | Bose's app 13.3.4; `docs/bose/PROTOCOL.md` section 7 | No |
 
 ## nada and nadamas (Nothing and CMF)
 

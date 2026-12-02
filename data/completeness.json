@@ -2741,8 +2741,22 @@
         "Bose QuietComfort Headphones (product 4075)"
       ],
       "status": "open",
-      "what": "Switching modes does nothing on a real QuietComfort Headphones (0.22.0, firmware 1.0.6), and PairFree showed a 'mode at start' setting that Bose's own app does not offer for them (user's screenshots of both apps). The two start-mode rows are hidden for product 4075 since 2026-12-01 (BoseSession.offersModeStartup, BoseTest). Switching is still open: PairFree's START 31.3 bytes match Bose's app (AudioModesCurrentModeStartPacket) and the report predates any switch attempt, so a new device report taken after trying one is needed. The user replied 2026-12-02: no mode change at all, not even briefly; the noise cancelling level slider went back to 10 (they think the level belongs in the mode editor, as Bose edits it per mode, which PairFree's single slider does not). Bose's write for it is AudioModesModeConfigSetGetPacket (index, prompt, name, level, auto, spatial, wind, anc); not built because the offsets of the read reply (44, 47 or 48 bytes) are not pinned. The device report now lists each mode's configuration with the name zeroed (31.6 mode N), and the 31.3 reply to a switch, so a new report settles both.",
-      "reported": "issue #106, 2026-12-01"
+      "what": "Switching modes does nothing on a real QuietComfort Headphones (0.22.0, firmware 1.0.6), and PairFree showed a 'mode at start' setting that Bose's own app does not offer for them (user's screenshots of both apps). The two start-mode rows are hidden for product 4075 since 2026-12-01 (BoseSession.offersModeStartup, BoseTest). Switching is still open: PairFree's START 31.3 bytes match Bose's app (AudioModesCurrentModeStartPacket) and the report predates any switch attempt, so a new device report taken after trying one is needed. The user replied 2026-12-02: no mode change at all, not even briefly; the noise cancelling level slider went back to 10 (they think the level belongs in the mode editor, as Bose edits it per mode, which PairFree's single slider does not). Bose's write for it is AudioModesModeConfigSetGetPacket (index, prompt, name, level, auto, spatial, wind, anc); BUILT 2026-12-02 from Bose's app (docs/bose/PROTOCOL.md section 7): the current mode's level is written as 31.6 SETGET on models that answer 31.2 and not 31.10 (the 4075), the start-mode row is gone for every model, and START 31.3 carries the voice prompt flag 1 as the app sends it. The device report now lists each mode's configuration with the name zeroed (31.6 mode N), and the 31.3 reply to a switch, so a new report settles both.",
+      "reported": "issue #106, 2026-12-01",
+      "needs": "A device report taken right after tapping a mode on the headphones (PairFree 0.24 or later lists each mode's 31.6 reply and the 31.3 reply to the switch: an op 4 error, an op 7 processing or nothing), or the connection report of that tap.",
+      "read": [
+        {
+          "path": "E:/Builds/research/decompiled/bose/sources/defpackage/C19041rS4.java",
+          "what": "the app switches with START 31.3 [index, 1] and nothing before it; PairFree now sends the same bytes, so no byte difference explains the failure"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin",
+          "glob": "BoseSession\\.kt$",
+          "pattern": "AUDIO_MODES_CURRENT_MODE, mode.index, 1"
+        }
+      ]
     },
     {
       "id": "pixel-buds-2-pro-noise-change-twice",

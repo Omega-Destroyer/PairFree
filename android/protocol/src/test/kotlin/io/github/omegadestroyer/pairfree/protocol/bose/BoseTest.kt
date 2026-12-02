@@ -110,12 +110,26 @@ class BoseTest {
     }
 
     @Test
-    fun theQuietComfortHeadphonesShowNoStartModeRows() {
-        // Issue #106: Bose's app has neither row on that model, though it answers both reads.
-        val s = ultra2()
-        val before = listOf("bose_default_mode", "bose_modes_persist").filter { setting(s, it) != null }
-        s.receive(status(BoseFunction.PRODUCT_INFO_PRODUCT_ID_VARIANTS, "407500"))
-        assertTrue(before.all { setting(s, it) == null } && listOf("bose_default_mode", "bose_modes_persist").none { setting(s, it) != null })
+    fun noModelShowsAStartModeRowAndModesWithTheirOwnLevelWriteItInTheMode() {
+        // Issue #106: Bose's app has no screen for the mode at start (31.4), on any model.
+        assertNull(setting(ultra2(), "bose_default_mode"))
+        // A QuietComfort Headphones (4075) answers 31.2 and sends each mode's 31.6 with 47 bytes; the level is the mode's own.
+        val s = BoseSession()
+        s.receive(status(BoseFunction.PRODUCT_INFO_PRODUCT_ID_VARIANTS, "407501"))
+        s.receive(status(BoseFunction.AUDIO_MODES_CAPABILITIES, "0804000000"))
+        s.receive(status(BoseFunction.AUDIO_MODES_CURRENT_MODE, "02"))
+        val name = "Mine".toByteArray().copyOf(32)
+        val reply = byteArrayOf(2, 0, 7, 1, 1, 0) + name + byteArrayOf(0, 0, 0, 0x09, 4, 0, 2, 0, 1)
+        assertEquals(47, reply.size)
+        s.receive(BosePacket(BoseFunction.AUDIO_MODES_MODE_CONFIG, BoseOperator.STATUS, reply))
+        assertEquals(Setting.Level("bose_anc_level", 6, 0, 10), setting(s, "bose_anc_level"))
+        assertNull(setting(s, "noise_level"))
+        val sent = s.change(SettingChange.Level("bose_anc_level", 9))!!.single()
+        assertEquals(BoseFunction.AUDIO_MODES_MODE_CONFIG, sent.function)
+        assertEquals(BoseOperator.SETGET, sent.operator)
+        // [index, prompt x2, name x32, level (wire 1 = strength 9), auto, spatial, wind]: 39 bytes, no ANC byte on 47.
+        assertEquals(byteArrayOf(2, 0, 7).toList() + name.toList() + byteArrayOf(1, 0, 2, 1).toList(), sent.payload.toList())
+        assertEquals(Setting.Level("bose_anc_level", 9, 0, 10), setting(s, "bose_anc_level"))
     }
 
     @Test
@@ -398,7 +412,7 @@ class BoseTest {
         val mode = setting(s, "audio_mode") as Setting.Choice
         assertEquals(listOf("Quiet", "Aware", "Home"), mode.options, "an empty user slot is left out")
         assertEquals("Aware", mode.value)
-        assertEquals(listOf(BosePacket.start(BoseFunction.AUDIO_MODES_CURRENT_MODE, 4, 0)), s.change(SettingChange.Choice("audio_mode", "Home")))
+        assertEquals(listOf(BosePacket.start(BoseFunction.AUDIO_MODES_CURRENT_MODE, 4, 1)), s.change(SettingChange.Choice("audio_mode", "Home")))
         assertEquals("Home", (setting(s, "audio_mode") as Setting.Choice).value)
         // The device answers the switch with the mode it took.
         s.receive(BosePacket(BoseFunction.AUDIO_MODES_CURRENT_MODE, BoseOperator.RESULT, byteArrayOf(0)))

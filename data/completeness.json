@@ -2755,6 +2755,16 @@
       "reported": "issue #107, 2026-12-01"
     },
     {
+      "id": "renaming-earbuds-all-brands",
+      "brand": "samsung",
+      "models": [
+        "Samsung Galaxy Buds (issue #100); every brand whose app renames the earbuds"
+      ],
+      "status": "open",
+      "what": "Owner, 2026-12-02: renaming the earbuds is allowed (it was left out before, e.g. Bose devices' rename 0F 81, Fairbuds 2D, EarFun, Skullcandy's device name). Read each brand's app for its rename message and build a Device-tab row where the earbuds themselves hold the name. Samsung first (issue #100): whether Samsung's plugin renames the earbuds or only the phone's Bluetooth alias is not yet read. Head tracking and 360 Audio rendering are the phone's audio path: the on/off switch (message 124) is built where the model has it; the head-tracked sound itself needs the phone to stream sensor data and process audio, which PairFree does not do.",
+      "reported": "issue #100, owner decision 2026-12-02"
+    },
+    {
       "id": "fairbuds-2-wind-reenable",
       "brand": "fairbuds",
       "models": [

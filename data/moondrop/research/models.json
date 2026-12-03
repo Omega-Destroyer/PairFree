@@ -1,0 +1,325 @@
+{
+  "vendor": "moondrop",
+  "coverage": "Local models, aliases and candidates, not the complete server catalogue. Kind and feature assignments labelled inferred must not become unconditional matches. Neutral edition labels are not radio names. Product IDs are typed by namespace; the one local USB descriptor pair is not a vendor catalogue ID.",
+  "models": [
+    {
+      "name": "MM3A",
+      "kind": "speaker",
+      "bluetooth_names": [
+        "MOONDROP MM3A",
+        "MM3A"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "BLE source control",
+        "BLE volume",
+        "BLE preset EQ",
+        "BLE parametric EQ",
+        "BLE microphone gain",
+        "USB/SPV path referenced"
+      ],
+      "evidence": [
+        "z30.f (BLE firmware-specific match)",
+        "p50.p (GAIA pre-gain override)",
+        "libapp.so @0x822a70 (deviceModel matching)"
+      ],
+      "status": "inferred",
+      "inference": "Name-specific BLE pre-gain handling proves the local app recognises MM3A. Speaker classification follows its speaker/source UI routing. Feature paths exist; physical capabilities and transport choice still need model data or a recording.",
+      "firmware_notes": [
+        "BLE firmware 1.2.4: force PEQ pre-gain to zero",
+        "Do not conflate BLE source control with GAIA or USB control."
+      ]
+    },
+    {
+      "name": "SPACE TRAVEL 2 Ultra",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [],
+      "chip": null,
+      "features": [],
+      "evidence": [
+        "libapp.so @0x85db1c..0x85dbf8",
+        "constant-pool string @0x601a8"
+      ],
+      "status": "inferred",
+      "inference": "Code removes non-alphanumeric characters and compares a normalised model string with spacetravel2ultra. Display spelling and kind inferred from model name; this is not an advertised-name filter."
+    },
+    {
+      "name": "GAMING MAESTRO / GM01",
+      "kind": "headphones",
+      "bluetooth_names": [],
+      "product_ids": [],
+      "chip": null,
+      "features": [],
+      "evidence": [
+        "libapp.so @0x83cd50..0x83ce80",
+        "constant pool @0x666d0 and @0x666d8"
+      ],
+      "status": "inferred",
+      "inference": "A deviceModel predicate recognises these two identifiers; gaming-headphone branch also reads USB/SPV ADC and DAC controls. Do not equate GM01 with a numeric product ID."
+    },
+    {
+      "name": "EDGE 2",
+      "kind": "headphones",
+      "bluetooth_names": [],
+      "product_ids": [
+        {
+          "namespace": "usb",
+          "vendor_id": "0x35d8",
+          "product_id": "0x0127",
+          "meaning": "Exact EDGE2 branch that suppresses dongle-link query; not a Bluetooth product ID or a complete retail identity rule",
+          "evidence": [
+            "r45.invoke; q95 getDongleStatus path"
+          ],
+          "status": "read"
+        }
+      ],
+      "chip": null,
+      "features": [],
+      "evidence": [
+        "r45.invoke",
+        "libapp.so constant pool @0x50460"
+      ],
+      "status": "inferred",
+      "inference": "USB product name is explicitly matched; Bluetooth filter and chip are not established by this match. The USB descriptor pair is explicitly scoped and must not be used as a Bluetooth match.",
+      "transport_ids": [
+        {
+          "transport": "USB",
+          "vid": "0x35d8",
+          "pid": "0x0127",
+          "product_name": "MOONDROP EDGE 2",
+          "evidence": [
+            "r45.invoke"
+          ],
+          "status": "read"
+        }
+      ]
+    },
+    {
+      "name": "ARIA3",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [],
+      "chip": null,
+      "features": [],
+      "evidence": [
+        "libapp.so constant pool @0x50458 (normalised name MOONDROPARIA3)"
+      ],
+      "status": "inferred",
+      "inference": "Local normalised model identifier; may be a wired USB/DSP product. Do not infer wireless support or a radio from the kind field."
+    },
+    {
+      "name": "PILL",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "MOONDROP PILL",
+        "MOONDROP Pill"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [],
+      "evidence": [
+        "libapp.so @0x8c5d1c..0x8c5ddc; pool @0x67410/0x67418"
+      ],
+      "status": "inferred",
+      "inference": "An exact local name list recognises this alias. Earbud classification follows the touch/ANC context; complete catalogue flags, chip, numeric IDs and actual advertised-name capture are absent. Bluetooth names here are app-recognised alias candidates, not recordings."
+    },
+    {
+      "name": "PANDAER Open Air Pill",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "PANDAER Open Air Pill"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [],
+      "evidence": [
+        "same list; pool @0x67420"
+      ],
+      "status": "inferred",
+      "inference": "An exact local name list recognises this alias. Earbud classification follows the touch/ANC context; complete catalogue flags, chip, numeric IDs and actual advertised-name capture are absent. Bluetooth names here are app-recognised alias candidates, not recordings."
+    },
+    {
+      "name": "LAPLACE-OBA-II",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "LAPLACE-OBA-Ⅱ"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [],
+      "evidence": [
+        "same list; pool @0x67448"
+      ],
+      "status": "inferred",
+      "inference": "An exact local name list recognises this alias. Earbud classification follows the touch/ANC context; complete catalogue flags, chip, numeric IDs and actual advertised-name capture are absent. Bluetooth names here are app-recognised alias candidates, not recordings."
+    },
+    {
+      "name": "U.C.T.S.",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Moondrop U.C.T.S."
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [],
+      "evidence": [
+        "same list; pool @0x67450"
+      ],
+      "status": "inferred",
+      "inference": "An exact local name list recognises this alias. Earbud classification follows the touch/ANC context; complete catalogue flags, chip, numeric IDs and actual advertised-name capture are absent. Bluetooth names here are app-recognised alias candidates, not recordings."
+    },
+    {
+      "name": "EVO 2",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "MOONDROP EVO 2"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [],
+      "evidence": [
+        "same list; pool @0x67458"
+      ],
+      "status": "inferred",
+      "inference": "An exact local name list recognises this alias. Earbud classification follows the touch/ANC context; complete catalogue flags, chip, numeric IDs and actual advertised-name capture are absent. Bluetooth names here are app-recognised alias candidates, not recordings."
+    },
+    {
+      "name": "FLASH",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "MOONDROP FLASH"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [],
+      "evidence": [
+        "same list; pool @0x67460"
+      ],
+      "status": "inferred",
+      "inference": "An exact local name list recognises this alias. Earbud classification follows the touch/ANC context; complete catalogue flags, chip, numeric IDs and actual advertised-name capture are absent. Bluetooth names here are app-recognised alias candidates, not recordings."
+    },
+    {
+      "name": "ZZZ-ANGELS-OWS",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "ZZZ-ANGELS-OWS"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [],
+      "evidence": [
+        "same list; pool @0x67468"
+      ],
+      "status": "inferred",
+      "inference": "An exact local name list recognises this alias. Earbud classification follows the touch/ANC context; complete catalogue flags, chip, numeric IDs and actual advertised-name capture are absent. Bluetooth names here are app-recognised alias candidates, not recordings."
+    },
+    {
+      "name": "PILL 2",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "MOONDROP PILL 2"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [],
+      "evidence": [
+        "same list; pool @0x67470"
+      ],
+      "status": "inferred",
+      "inference": "An exact local name list recognises this alias. Earbud classification follows the touch/ANC context; complete catalogue flags, chip, numeric IDs and actual advertised-name capture are absent. Bluetooth names here are app-recognised alias candidates, not recordings."
+    },
+    {
+      "name": "PILL character edition (alias slot 1)",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [],
+      "chip": null,
+      "features": [],
+      "evidence": [
+        "libapp.so constant pool @0x67428; name-list initialiser @0x8c5d1c"
+      ],
+      "status": "inferred",
+      "inference": "Distinct manufacturer-bundled character-edition alias. Human-name suffix is omitted under the submission privacy rule; this neutral label is not a matching string."
+    },
+    {
+      "name": "PILL character edition (alias slot 2)",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [],
+      "chip": null,
+      "features": [],
+      "evidence": [
+        "libapp.so constant pool @0x67430; name-list initialiser @0x8c5d1c"
+      ],
+      "status": "inferred",
+      "inference": "Distinct manufacturer-bundled character-edition alias. Human-name suffix is omitted under the submission privacy rule; this neutral label is not a matching string."
+    },
+    {
+      "name": "PILL character edition (alias slot 3)",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [],
+      "chip": null,
+      "features": [],
+      "evidence": [
+        "libapp.so constant pool @0x67438; name-list initialiser @0x8c5d1c"
+      ],
+      "status": "inferred",
+      "inference": "Distinct manufacturer-bundled character-edition alias. Human-name suffix is omitted under the submission privacy rule; this neutral label is not a matching string."
+    },
+    {
+      "name": "PILL character edition (alias slot 4)",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [],
+      "chip": null,
+      "features": [],
+      "evidence": [
+        "libapp.so constant pool @0x67440; name-list initialiser @0x8c5d1c"
+      ],
+      "status": "inferred",
+      "inference": "Distinct manufacturer-bundled character-edition alias. Human-name suffix is omitted under the submission privacy rule; this neutral label is not a matching string."
+    },
+    {
+      "name": "BOLERO",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [],
+      "chip": null,
+      "features": [],
+      "evidence": [
+        "libapp.so constant pool @0x64568"
+      ],
+      "status": "inferred",
+      "inference": "Name candidate only; not sufficient to prove current catalogue support, kind, chip or Bluetooth matching. Empty features are unknown, not unsupported."
+    },
+    {
+      "name": "Rays",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [],
+      "chip": null,
+      "features": [],
+      "evidence": [
+        "libapp.so constant pool @0x73058"
+      ],
+      "status": "inferred",
+      "inference": "Name candidate only; not sufficient to prove current catalogue support, kind, chip or Bluetooth matching. Empty features are unknown, not unsupported."
+    },
+    {
+      "name": "Marigold",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [],
+      "chip": null,
+      "features": [],
+      "evidence": [
+        "libapp.so constant pool @0x73068"
+      ],
+      "status": "inferred",
+      "inference": "Name candidate only; not sufficient to prove current catalogue support, kind, chip or Bluetooth matching. Empty features are unknown, not unsupported."
+    }
+  ]
+}

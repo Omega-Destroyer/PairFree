@@ -74,6 +74,20 @@ GESTURES = {1: "tap L", 2: "tap R", 3: "double L", 4: "double R",
 ACTIONS = {0: "none", 1: "vol+", 2: "vol-", 3: "play/pause", 4: "game mode",
            5: "prev", 6: "next", 7: "ANC", 8: "assistant"}
 
+# Commands that must not be sent by a stray --set. They are marked "Dangerous"
+# in data/soundpeats/commands.json; --force is the explicit way past this.
+DANGEROUS_SETS = {
+    0x0305: "factory reset",
+    0x0316: "reboot",
+}
+
+
+def set_refusal(command, force=False):
+    """What --set would do to the earbuds, or None when it may be sent."""
+    if force:
+        return None
+    return DANGEROUS_SETS.get(command)
+
 
 def build(command, payload=b"", vendor=VENDOR_MAIN):
     """FF 04 00 LEN VENDOR(2) COMMAND(2) PAYLOAD. No checksum."""
@@ -206,7 +220,17 @@ def main():
     ap.add_argument("--mac", help="earbud Bluetooth address")
     ap.add_argument("--channel", type=int, help="RFCOMM channel (found automatically if omitted)")
     ap.add_argument("--set", nargs=2, metavar=("CMD", "PAYLOAD"), help="send one SET, both in hex")
+    ap.add_argument("--force", action="store_true", help="send a dangerous SET (factory reset, reboot) too")
     a = ap.parse_args()
+
+    if a.set:
+        try:
+            cmd = int(a.set[0], 16)
+        except ValueError:
+            ap.error("--set CMD must be hex, e.g. 0311")
+        refusal = set_refusal(cmd, a.force)
+        if refusal:
+            ap.error(f"refusing {refusal} (0x{cmd:04X}); pass --force if you really mean it")
 
     if a.port:
         link = SerialLink(a.port)

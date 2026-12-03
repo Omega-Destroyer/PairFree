@@ -24,6 +24,7 @@ import io.github.omegadestroyer.pairfree.protocol.widget.Sub
 /** Nothing and CMF (docs/nothing/PROTOCOL.md). */
 object NothingSpec : BrandSpec(Brand.NOTHING) {
     override val officialApp = "Nothing X"
+    override val matchesWithoutAudioClass = true // a CMF Buds Pro 2 pairs with the class 0x0000 (issue #172)
 
     override fun eqNote(device: Paired): EqNote = EqNote.NOTHING
 

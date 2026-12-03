@@ -7,7 +7,6 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Application
 import android.bluetooth.BluetoothAdapter
-import android.bluetooth.BluetoothClass
 import android.bluetooth.BluetoothManager
 import android.content.Context
 import android.content.SharedPreferences
@@ -191,10 +190,8 @@ class Hub(private val app: Application) {
         // control (Sony's LE side, 1MORE's Tuya models, EarFun's on other chips) drop out there.
         val spec = Identify.maker(name, uuids)?.let { Brands[it] } ?: return null to "no brand recognised from its name or services"
         val major = d.bluetoothClass?.majorDeviceClass
-        val audio = major == BluetoothClass.Device.Major.AUDIO_VIDEO
-        val unspecified = major == null || major == BluetoothClass.Device.Major.UNCATEGORIZED
         val brand = spec.brand.name.lowercase()
-        if (!audio && !(unspecified && spec.matchesWithoutAudioClass)) return null to "taken for $brand, but Android does not class it as audio"
+        if (!spec.listedForClass(major)) return null to "taken for $brand, but Android does not class it as audio"
         val paired = spec.paired(d.address, name, uuids) ?: return null to "taken for $brand, but PairFree cannot control this one"
         return paired.copy(alias = d.alias?.takeIf { it.isNotBlank() && it != name }) to ""
     }

@@ -23,7 +23,7 @@
     "DELL": [],
     "FAIRBUDS": []
   },
-  "not_ours": ["Pixel Watch", "OnePlus Watch", "OnePlus Nord Watch", "OPPO Watch", "Redmi Buds", "Galaxy Watch", "SOUNDPEATS Watch", "Nothing Phone", "CMF Watch"],
+  "not_ours": ["Pixel Watch", "OnePlus Watch", "OnePlus Nord Watch", "OPPO Watch", "Redmi Buds", "Galaxy Watch", "SOUNDPEATS Watch", "Nothing Phone", "CMF Watch", "Knight Buds"],
   "names": [
     {"name": "Baseus Bowie MH1", "brand": "BASEUS", "model": "Baseus Bowie MH1"},
     {"name": "Bowie MH1", "brand": "BASEUS", "model": "Baseus Bowie MH1"},
@@ -109,6 +109,7 @@
     {"name": "Galaxy Buds+ (C3D4)", "brand": "SAMSUNG"},
     {"name": "WF-1000XM5", "brand": "SONY"},
     {"name": "WH-1000XM4", "brand": "SONY"},
+    {"name": "Knight Buds Pro 2", "uuids": ["00001101-0000-1000-8000-00805f9b34fb", "0000110b-0000-1000-8000-00805f9b34fb", "0000110e-0000-1000-8000-00805f9b34fb", "0000111e-0000-1000-8000-00805f9b34fb", "74ec2172-0bad-4d01-8f77-997b2be0722a", "fe010000-1234-5678-abcd-00805f9b34fb"], "brand": null, "note": "GitHub issue #160: Italiotech's AirPods Pro look-alike copies Apple's Beats service but does not answer Apple's L2CAP channel, so it is not Apple's"},
     {"name": "LE_WF-1000XM5", "brand": null, "note": "the LE Audio side of Sony earbuds, which PairFree does not open"},
     {"name": "Bose QC Earbuds II", "brand": "BOSE"},
     {"name": "Bose NC 700 HP", "brand": "BOSE"},

@@ -103,6 +103,8 @@ class AndroidTransport(private val context: Context?, private val adapter: Bluet
         uuids = GattLink.Uuids(UUID.fromString(spec.uuids.service), UUID.fromString(spec.uuids.notify), UUID.fromString(spec.uuids.write), spec.uuids.mtu),
         pairing = spec.pairing?.let { GattLink.Pairing(UUID.fromString(it.characteristic), UUID.fromString(it.encrypted)) },
         startupQuery = spec.startupQuery,
+        settle = spec.settle,
+        batteryLevel = spec.batteryLevel,
     )
 
     override fun envelopeGatt(target: LeTarget, service: String, log: (String) -> Unit): ControlLink =

@@ -2938,8 +2938,8 @@
       "models": [
         "Crusher Evo (S6EVW)"
       ],
-      "status": "open",
-      "what": "No answer on the 0099 serial channel (two failures), then no answer over LE on the classic address and on the scanned one (connection report from PairFree 0.18.1, Xiaomi). The app's table lists the Crusher Evo twice, a Qualcomm BLE entry and an Airoha classic entry (crusherEvoRC); which one this pair is is not known. Read 2026-12-03 (Skullcandy 5.0.6, issue #140): this pair is the Qualcomm BLE twin (0x02): it lists neither the 0099 Airoha service nor Skullcandy's AT/RPC services. The app drives the Crusher ANC, Crusher Evo and Crusher 540 Active with standard Qualcomm GAIA frames (vendor 000A, no start byte, no length) through SKDYCrusherService, not the C-Chip frames PairFree sends (those are for the Indy Fuel, Indy Evo and Push Ultra only). The app asks MTU 517, waits 2 s (bonded) after the MTU callback before discovering services, waits 1 s before the CCCD write (CCCD first, then setCharacteristicNotification), retries on status 133 and refreshes the GATT cache; PairFree discovers at once from onMtuChanged. The UUID 00000000-deca-fade-deca-deafdecacaff is not used anywhere in Skullcandy's app (all splits, native libraries and Dart strings searched). To build: the Crusher GAIA route (command ids 0294, 0A02, 0A04, 0214, 021A, 0A01, 0A03; battery by 180F/2A19; reply layouts still to be read from the closures in skdycrusherservice.dart) and a Skullcandy flavour of GattLink with the app's delays and retries.",
+      "status": "built",
+      "what": "No answer on the 0099 serial channel (two failures), then no answer over LE on the classic address and on the scanned one (connection report from PairFree 0.18.1, Xiaomi). The app's table lists the Crusher Evo twice, a Qualcomm BLE entry and an Airoha classic entry (crusherEvoRC); which one this pair is is not known. Read 2026-12-03 (Skullcandy 5.0.6, issue #140): this pair is the Qualcomm BLE twin (0x02): it lists neither the 0099 Airoha service nor Skullcandy's AT/RPC services. The app drives the Crusher ANC, Crusher Evo and Crusher 540 Active with standard Qualcomm GAIA frames (vendor 000A, no start byte, no length) through SKDYCrusherService, not the C-Chip frames PairFree sends (those are for the Indy Fuel, Indy Evo and Push Ultra only). The app asks MTU 517, waits 2 s (bonded) after the MTU callback before discovering services, waits 1 s before the CCCD write (CCCD first, then setCharacteristicNotification), retries on status 133 and refreshes the GATT cache; PairFree discovers at once from onMtuChanged. The UUID 00000000-deca-fade-deca-deafdecacaff is not used anywhere in Skullcandy's app (all splits, native libraries and Dart strings searched). To build: the Crusher GAIA route (command ids 0294, 0A02, 0A04, 0214, 021A, 0A01, 0A03; battery by 180F/2A19; reply layouts still to be read from the closures in skdycrusherservice.dart) and a Skullcandy flavour of GattLink with the app's delays and retries. BUILT 2026-12-03: GattLink follows the app's timing for Skullcandy's Qualcomm route (GattSpec.settle: MTU 517, 2 s or 0.8 s before discovery, 1 s before the descriptor write, status 133 retries, one cache refresh) and the three Crusher models speak GAIA (SkullcandyGaiaTalk: the Evo's and 540 Active's preset read and set, the battery from 2A19); the reply layout is inferred, no recording yet.",
       "reported": "issue #140, 2026-12-02",
       "needs": "A connection report from PairFree 0.23.0 (0.18.1 is older than the Airoha and LE changes), the earbuds' firmware, and whether Skullcandy's app works with them.",
       "read": [
@@ -2954,9 +2954,9 @@
       ],
       "evidence": [
         {
-          "root": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin",
-          "glob": "(GattLink|EnvelopeGattLink)\\.kt$",
-          "pattern": "no answer over LE",
+          "root": "android/protocol/src/main/kotlin",
+          "glob": "SkullcandyGaia\\.kt$",
+          "pattern": "object SkullcandyGaia",
           "expect": "some"
         }
       ]

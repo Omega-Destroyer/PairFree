@@ -53,6 +53,17 @@ class GattSpec(
     val rawPreamble: ByteArray? = null,
     val pairing: GattPairing? = null,
     val startupQuery: GattStartupQuery? = null,
+    /**
+     * Connect as Skullcandy's Qualcomm app does (issue #140): wait 2 s (0.8 s when the earbuds are not bonded) after the MTU answer before
+     * discovering services, 1 s before writing the notification descriptor, retry a status 133 disconnect up to three times and refresh
+     * Android's cache once when discovery finds no command service. Off for every other brand.
+     */
+    val settle: Boolean = false,
+    /**
+     * Also subscribe the standard Battery Level characteristic (180F/2A19) and read it once, delivering its one byte to the channel as a notification
+     * of its own (a frame is never one byte long on the Skullcandy GAIA channel that asks for it).
+     */
+    val batteryLevel: Boolean = false,
 )
 
 /** A GATT command channel, where each notification is one frame. */

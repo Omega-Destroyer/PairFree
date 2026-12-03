@@ -56,11 +56,13 @@ Each brand has its own folders, named after the brand: `docs/<brand>/`, `data/<b
 ## Running the tests
 
 ```
+python -m pip install -r requirements.txt
 python -m unittest discover -s tools -v
 ```
 
-The Android protocol module runs the same test vectors. It needs JDK 17 or newer and
-the Android SDK; Android Studio brings both.
+`requirements.txt` holds the one package the tools need (Pillow, for the icon and picture generators). CI (`.github/workflows/ci.yml`) runs the Python suite on Python 3.13, so an older Python may need an older Pillow.
+
+The Android protocol module runs the same test vectors. It needs the Android SDK, and Gradle runs on JDK 25 (`android/gradle/gradle-daemon-jvm.properties`; Gradle downloads it when it is missing). Android Studio brings both.
 
 ```
 cd android

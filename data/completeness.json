@@ -2740,7 +2740,7 @@
       "models": [
         "Bose QuietComfort Headphones (product 4075)"
       ],
-      "status": "open",
+      "status": "needs-report",
       "what": "Switching modes does nothing on a real QuietComfort Headphones (0.22.0, firmware 1.0.6), and PairFree showed a 'mode at start' setting that Bose's own app does not offer for them (user's screenshots of both apps). The two start-mode rows are hidden for product 4075 since 2026-12-01 (BoseSession.offersModeStartup, BoseTest). Switching is still open: PairFree's START 31.3 bytes match Bose's app (AudioModesCurrentModeStartPacket) and the report predates any switch attempt, so a new device report taken after trying one is needed. The user replied 2026-12-02: no mode change at all, not even briefly; the noise cancelling level slider went back to 10 (they think the level belongs in the mode editor, as Bose edits it per mode, which PairFree's single slider does not). Bose's write for it is AudioModesModeConfigSetGetPacket (index, prompt, name, level, auto, spatial, wind, anc); BUILT 2026-12-02 from Bose's app (docs/bose/PROTOCOL.md section 7): the current mode's level is written as 31.6 SETGET on models that answer 31.2 and not 31.10 (the 4075), the start-mode row is gone for every model, and START 31.3 carries the voice prompt flag 1 as the app sends it. The device report now lists each mode's configuration with the name zeroed (31.6 mode N), and the 31.3 reply to a switch, so a new report settles both.",
       "reported": "issue #106, 2026-12-01",
       "needs": "A device report taken right after tapping a mode on the headphones (PairFree 0.24 or later lists each mode's 31.6 reply and the 31.3 reply to the switch: an op 4 error, an op 7 processing or nothing), or the connection report of that tap.",
@@ -2754,7 +2754,8 @@
         {
           "root": "android/protocol/src/main/kotlin",
           "glob": "BoseSession\\.kt$",
-          "pattern": "AUDIO_MODES_CURRENT_MODE, mode.index, 1"
+          "pattern": "AUDIO_MODES_CURRENT_MODE, mode.index, 1",
+          "expect": "some"
         }
       ]
     },
@@ -2788,9 +2789,11 @@
         {
           "root": "docs/samsung",
           "glob": "PROTOCOL\\.md$",
-          "pattern": "so an app cannot make a phone's sound follow the head"
+          "pattern": "setParameters\\(\"g_effect_headtracking_fx",
+          "expect": "some"
         }
-      ]
+      ],
+      "rule": "permission the owner has not allowed"
     },
     {
       "id": "renaming-earbuds-all-brands",
@@ -2828,9 +2831,24 @@
       "models": [
         "Nothing Headphone (a)"
       ],
-      "status": "open",
+      "status": "needs-report",
       "what": "Nothing X shows two spatial audio modes on the Headphone (a), Concert and Cinema (user, 0.23.0); PairFree offers only the spatial audio switch. No head tracking on this model (the user checked Nothing X), so the existing switch is right. Whether the C04F/F052 payload carries the mode, and its values, is not yet read in Nothing X 3.10.5.",
-      "reported": "issue #97, 2026-12-02"
+      "reported": "issue #97, 2026-12-02",
+      "needs": "A recording from Nothing X (PairFree's Record from the official app) of switching the Headphone (a)'s spatial audio between Concert and Cinema: the C04F/F052 write carries the mode, and its bytes show the values.",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/docs/nothing/PROTOCOL.md",
+          "what": "section 6 and the Flutter note: the mode screens of 3.10.5 live in its Dart 3.13 layer, which blutter cannot read (libapp.so holds one combined snapshot, blutter's latest commit stops at that symbol); the Kotlin side of Nothing X only forwards the bytes, so the values are in the Dart code"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "data/nothing",
+          "glob": "commands\\.json$",
+          "pattern": "C04F",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "soundpeats-spatial-audio-mode",

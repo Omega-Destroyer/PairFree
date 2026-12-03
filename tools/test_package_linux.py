@@ -295,7 +295,8 @@ class InstallAndRemove(unittest.TestCase):
 
     def test_system_rerun_decides_on_writability(self):
         box = Sandbox(self)
-        box.stub("sudo", 'echo "$@" >> "$SUDO_LOG"\n"$@"\n')
+        # The stand-in for sudo is the same user, so it first opens the locked folder, as root's rights would.
+        box.stub("sudo", 'echo "$@" >> "$SUDO_LOG"\nchmod 755 "$LOCKED_DIR"\n"$@"\n')
         log = box.dir / "sudo.log"
         locked = box.dir / "locked"
         locked.mkdir()
@@ -303,7 +304,7 @@ class InstallAndRemove(unittest.TestCase):
         try:
             if os.access(locked, os.W_OK) or (hasattr(os, "geteuid") and os.geteuid() == 0):
                 self.skipTest("this system does not honour read-only folders (or root)")
-            done = box.run("--no-deps", "--prefix", posix(locked / "deeper" / "x"), SUDO_LOG=posix(log))
+            done = box.run("--no-deps", "--prefix", posix(locked / "deeper" / "x"), SUDO_LOG=posix(log), LOCKED_DIR=posix(locked))
             self.assertEqual(0, done.returncode, done.stderr)
             self.assertIn("through sudo", done.stdout)
             self.assertIn("mkdir", log.read_text())

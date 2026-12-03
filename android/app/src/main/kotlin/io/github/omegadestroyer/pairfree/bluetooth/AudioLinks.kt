@@ -65,6 +65,22 @@ class AudioLinks(private val context: Context, private val adapter: BluetoothAda
     }
 
     /**
+     * True when the LE Audio profile has the earbuds at [address] connected, false when it has not (or the system has no such profile), null while its proxy has not arrived.
+     * Sony's app takes the LE Audio route to its GATT service on exactly this (13.3.0 `q0.e0`, docs/sony/PROTOCOL.md).
+     */
+    @SuppressLint("MissingPermission")
+    fun leAudioConnected(address: String): Boolean? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return false
+        connected(address)
+        val proxy = proxies[BluetoothProfile.LE_AUDIO] ?: return if (waiting.contains(BluetoothProfile.LE_AUDIO)) null else false
+        return try {
+            proxy.connectedDevices.any { it.address == address }
+        } catch (_: SecurityException) {
+            null
+        }
+    }
+
+    /**
      * Where the phone's sound stands with the earbuds at [address]. Android can hold earbuds "connected" without playing
      * through them, or not connect them for sound at all while PairFree's own channel is open (earbuds another device is
      * using; issue #48). Anything this cannot tell for sure is [SoundLink.UNKNOWN], so the screen only speaks up when it knows.

@@ -971,6 +971,8 @@ else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key
     "sp_dolby" -> stringResource(R.string.setting_dolby)
     "sp_personal_volume" -> stringResource(R.string.setting_personalized_volume)
     "sp_panoramic_sound" -> stringResource(R.string.setting_panoramic_sound)
+    "sp_spatial_audio_mode" -> stringResource(R.string.setting_sp_spatial_audio_mode)
+    "sp_dolby_mode" -> stringResource(R.string.setting_sp_dolby_mode)
     "baseus_anc_scene" -> stringResource(R.string.setting_baseus_anc_scene)
     "baseus_double_press" -> stringResource(R.string.setting_baseus_double_press)
     "baseus_triple_press" -> stringResource(R.string.setting_baseus_triple_press)
@@ -1813,6 +1815,7 @@ internal fun Context.optionLabel(key: String, option: String): String = when {
             else -> R.string.action_other
         },
     )
+    key == "sp_spatial_audio_mode" || key == "sp_dolby_mode" -> getString(if (option == "movie") R.string.setting_panoramic_movie else R.string.setting_panoramic_music)
     key == "sp_panoramic_sound" -> getString(
         when (option) {
             "music" -> R.string.setting_panoramic_music

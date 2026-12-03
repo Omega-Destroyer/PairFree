@@ -36,6 +36,30 @@ class SoundpeatsSettingsTest {
         assertEquals(listOf(Setting.Toggle("sp_privacy_mode", false)), groups.getValue("other").settings)
     }
 
+    /** Music or Movie mode of the spatial audio and Dolby effects (issue #127): the third byte of the switch's reply, shown while the switch is on, written to 03 59 or 03 54. */
+    @Test
+    fun theEffectModesComeFromTheSwitchReplyAndAreWrittenToTheirOwnCommands() {
+        fun reply(command: Command, vararg payload: Int) = EarbudState().update(Frame.reply(command.get!! or Wire.REPLY_MASK, payload.joinToString("") { "%02x".format(it) }))
+        val on = reply(Command.SPATIAL_AUDIO, 0, 1, 2)
+        assertEquals(true, on.switch(Command.SPATIAL_AUDIO))
+        assertEquals(2, on.number(Command.SPATIAL_AUDIO_MODE))
+        assertEquals(
+            listOf(Setting.Toggle("sp_spatial_audio", true), Setting.Choice("sp_spatial_audio_mode", "movie", listOf("music", "movie"))),
+            SoundpeatsSettings.groups(on, null).single { it.key == "sound_effects" }.settings,
+        )
+        // on with no mode byte shows Music; off shows no mode row
+        assertEquals(1, reply(Command.DOLBY, 0, 1).number(Command.DOLBY_MODE))
+        val off = reply(Command.SPATIAL_AUDIO, 0, 0)
+        assertNull(off.number(Command.SPATIAL_AUDIO_MODE))
+        assertEquals(listOf(Setting.Toggle("sp_spatial_audio", false)), SoundpeatsSettings.groups(off, null).single { it.key == "sound_effects" }.settings)
+        // the writes are the app's: 03 59 and 03 54 with 1 or 2, read back through the switch's own GET
+        assertEquals(Command.SPATIAL_AUDIO_MODE to 1, SoundpeatsSettings.change(SettingChange.Choice("sp_spatial_audio_mode", "music")))
+        assertEquals(Command.DOLBY_MODE to 2, SoundpeatsSettings.change(SettingChange.Choice("sp_dolby_mode", "movie")))
+        assertEquals("ff0400010 00a035902".replace(" ", ""), Requests.set(Command.SPATIAL_AUDIO_MODE, 2).hex())
+        assertEquals(Command.SPATIAL_AUDIO, Requests.readBack(Command.SPATIAL_AUDIO_MODE))
+        assertEquals(Command.DOLBY, Requests.readBack(Command.DOLBY_MODE))
+    }
+
     @Test
     fun theCodecInUseShowsOnceReported() {
         fun shown(v: Int) = SoundpeatsSettings.groups(EarbudState(mapOf(Command.PHONE_CODEC to Value.Number(v))), null)

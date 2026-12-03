@@ -35,6 +35,19 @@ class EqLayoutTest {
         }
     }
 
+    /** The official app's first preset, "Classic" (issue #127), is the curve PairFree calls Stock: the classic bands and the base bands, no user gain. */
+    @Test
+    fun theClassicPresetIsTheStockCurve() {
+        var checked = 0
+        for (model in Models.ALL) {
+            val layout = model.eq ?: continue
+            val classic = layout.presets.firstOrNull { it.name == "Classic" } ?: continue
+            assertEquals(layout.payloads(List(layout.bands.size) { 0 }).map { it.hex() }, layout.payloads(classic).map { it.hex() }, model.code)
+            checked++
+        }
+        assertTrue(checked > 50, "$checked models have a Classic preset")
+    }
+
     @Test
     fun everySliderPositionIsExact() {
         // Gains travel as dB x 60, truncated. Base curve plus whole-dB steps must never lose a unit to rounding.

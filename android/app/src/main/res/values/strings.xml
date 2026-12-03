@@ -1046,6 +1046,8 @@
     <string name="setting_sp_spatial_audio">Spatial audio</string>
     <string name="setting_dolby">Dolby Audio</string>
     <string name="setting_panoramic_sound">Panoramic sound</string>
+    <string name="setting_sp_spatial_audio_mode">Spatial audio mode</string>
+    <string name="setting_sp_dolby_mode">Dolby mode</string>
     <string name="setting_baseus_anc_scene">Noise cancellation scene</string>
     <string name="setting_baseus_double_press">Double press</string>
     <string name="setting_baseus_triple_press">Triple press</string>

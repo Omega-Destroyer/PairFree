@@ -322,7 +322,8 @@
     {
       "id": "dolby",
       "feature_codes": [
-        "FSN35"
+        "FSN35",
+        "FSN21"
       ],
       "get": "0348",
       "set": "0349",
@@ -469,21 +470,29 @@
     {
       "id": "spatial_audio_mode",
       "set": "0359",
-      "kind": "raw",
-      "note": "One byte."
+      "kind": "enum",
+      "values": {
+        "1": "music",
+        "2": "movie"
+      },
+      "note": "One byte: 1 Music mode, 2 Movie mode (SOUNDPEATS 2.5.3 setSpaceMode, read 2026-12-03; PeatsAudio 1.9.45 agrees). No GET of its own: the mode is the third byte of the reply to the spatial audio GET (03 57: status, switch, mode). The app sends it only while the switch is on."
     },
     {
       "id": "dolby_mode",
       "set": "0354",
-      "kind": "raw",
-      "note": "One byte."
+      "kind": "enum",
+      "values": {
+        "1": "music",
+        "2": "movie"
+      },
+      "note": "One byte: 1 Music mode, 2 Movie mode (SOUNDPEATS 2.5.3 setDolbyMode, read 2026-12-03). No GET of its own: the mode is the third byte of the reply to the Dolby GET (03 48: status, switch, mode), which the app ignores when it is shorter than three bytes. Clip1 (S7) and Air6 Pro (S27) have Dolby; the POP Clip2 and the other S-codes listed in docs/soundpeats/PROTOCOL.md have Spatial Audio."
     },
     {
       "id": "dolby_supported_hint",
       "set": "0362",
       "kind": "raw",
       "probe": false,
-      "note": "One byte: 00 if the phone supports Dolby, 01 if not. The app sends it only to firmware code S7 (Clip1), after reading the device state."
+      "note": "One byte: 01 if the phone supports Dolby, 00 if not (both apps send 1 when supported: SOUNDPEATS 2.5.3 HomeViewModel and PeatsAudio 1.9.45; an earlier note here had it the other way round). The app sends it only to firmware code S7 (Clip1), after reading the device state."
     },
     {
       "id": "fit_test",

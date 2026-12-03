@@ -223,5 +223,21 @@ class Loopback(unittest.TestCase):
         self.assertEqual(probe.exchange(self.link(), 0x0310, wait=0.3), [])
 
 
+class SetSafety(unittest.TestCase):
+    """--set must not send the commands data/soundpeats/commands.json calls dangerous by accident."""
+
+    def test_factory_reset_is_refused(self):
+        self.assertEqual(probe.set_refusal(0x0305), "factory reset")
+
+    def test_reboot_is_refused(self):
+        self.assertEqual(probe.set_refusal(0x0316), "reboot")
+
+    def test_an_ordinary_set_is_allowed(self):
+        self.assertIsNone(probe.set_refusal(0x0311))
+
+    def test_force_allows_a_dangerous_set(self):
+        self.assertIsNone(probe.set_refusal(0x0305, force=True))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -4,7 +4,8 @@ Read-only probe for SoundPEATS earbuds (written for the H3).
 
 It opens the earbuds' Bluetooth serial (SPP / RFCOMM) channel, sends every
 known GET command from the PeatsAudio app, and prints what comes back.
-Nothing here changes a setting. Use --set only when you mean to.
+Nothing here changes a setting. Use --set only when you mean to; factory reset and
+reboot are refused unless --force is given as well.
 
 Pair the earbuds with the PC first, and close PeatsAudio on your phone so it
 is not holding the serial channel.
@@ -17,6 +18,7 @@ Usage
       python probe.py --mac AA:BB:CC:DD:EE:FF --channel 7
   Send one SET command (hex command, hex payload):
       python probe.py --mac ... --set 0311 02
+  Factory reset (0305) and reboot (0316) are refused unless you add --force.
 """
 import argparse
 import socket
@@ -228,6 +230,12 @@ def main():
             cmd = int(a.set[0], 16)
         except ValueError:
             ap.error("--set CMD must be hex, e.g. 0311")
+        if not 0 <= cmd <= 0xFFFF:
+            ap.error("--set CMD must fit in two bytes, e.g. 0311")
+        try:
+            bytes.fromhex(a.set[1])
+        except ValueError:
+            ap.error("--set PAYLOAD must be hex, e.g. 02")
         refusal = set_refusal(cmd, a.force)
         if refusal:
             ap.error(f"refusing {refusal} (0x{cmd:04X}); pass --force if you really mean it")

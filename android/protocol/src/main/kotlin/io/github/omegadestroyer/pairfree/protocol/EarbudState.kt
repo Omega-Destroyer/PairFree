@@ -29,7 +29,17 @@ public data class EarbudState(
         }
         val command = Replies.commandFor(frame) ?: return this
         val value = Replies.decode(command, frame.payload) ?: return this
-        return copy(values = values + (command to value))
+        var next = values + (command to value)
+        // The spatial audio and Dolby switches' replies carry the effect's mode as a third byte: [status, switch, mode] (SOUNDPEATS 2.5.3
+        // updateSpaceStatusFromPayload; Music 1, Movie 2). With the switch on and no mode byte the app shows Music.
+        val mode = when (command) { Command.SPATIAL_AUDIO -> Command.SPATIAL_AUDIO_MODE; Command.DOLBY -> Command.DOLBY_MODE; else -> null }
+        if (mode != null && (value as? Value.Switch)?.on == true) {
+            val p = frame.payload
+            val byte = if (p.size >= 3 && p[0].toInt() == 0) p[2].toInt() and 0xFF else null
+            val m = byte?.takeIf { it in 1..2 } ?: (values[mode] as? Value.Number)?.value ?: 1
+            next = next + (mode to Value.Number(m))
+        }
+        return copy(values = next)
     }
 
     public fun supports(command: Command): Boolean = command in values

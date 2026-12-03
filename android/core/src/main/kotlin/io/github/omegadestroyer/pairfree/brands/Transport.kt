@@ -64,6 +64,15 @@ class GattSpec(
      * of its own (a frame is never one byte long on the Skullcandy GAIA channel that asks for it).
      */
     val batteryLevel: Boolean = false,
+    /** Write without a response (Sony's HPC characteristic: the app always asks for that type). */
+    val writeNoResponse: Boolean = false,
+    /**
+     * A characteristic read once before subscribing whose first two bytes (big-endian) are how many bytes one write may hold; a frame longer than that goes out in
+     * chunks, one write at a time (Sony's `WRITABLE_VALUE_LENGTH`, 17 until read).
+     */
+    val lengthCharacteristic: String? = null,
+    /** Wait this long after the link comes up before asking for the MTU (Sony's app sleeps 1 s, then 50 ms). */
+    val mtuDelayMs: Long = 0,
 )
 
 /** A GATT command channel, where each notification is one frame. */
@@ -111,6 +120,9 @@ interface Transport {
 
     /** True when the device paired at [address] is an LE-only device (JBL's Airoha models paired over LE Audio). */
     fun isLeOnly(address: String): Boolean
+
+    /** True when the phone has the earbuds at [address] connected on the LE Audio profile, false when not, null when that cannot be told (also on systems without the profile). */
+    fun leAudioConnected(address: String): Boolean? = null
 
     /** This phone's or computer's own Bluetooth name, or null where it may not be read. */
     fun hostName(): String?

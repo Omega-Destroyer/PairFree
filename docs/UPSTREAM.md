@@ -137,3 +137,11 @@ OpenSCQ30 (commit bc77a29) stops reading the A3947's state after the low battery
 It calls the five bytes at offset 32 an unknown version; the app reads them as the charging case's firmware string, only from a long enough frame and a new enough firmware.
 It offers the low battery prompt on all firmware; 5.0.35 shows it only for 03.81 to 03.99 and 04.81 and up, and 3.3.0 does not have it.
 It leaves bytes 133 to 138, 140, 142 and 145 to 147 as unknown; the app names them (personal ANC test, device colour, side tone, wear detection, LDAC, two connections), as PairFree's table now skips them knowingly. Read in the Soundcore app, 2026-12-03.
+
+## Gadgetbridge and earshot's notes: Sony's GATT route while LE Audio is on
+
+Gadgetbridge (GPLv3, facts only) speaks to Sony earbuds over RFCOMM alone and has no GATT route; an outside research note (`earshot`, Sony headset protocols) says Sony's GATT needs "MTU handling and the READY_TO_START handshake". Sound Connect 13.3.0 (read 2026-12-03) shows a GATT route to `5b833e20-...` while LE Audio is on, with the MTU requested (517) and no READY_TO_START or DETERMINE_MTU step on the HPC service; see [Sony protocol](sony/PROTOCOL.md).
+
+## SOUNDPEATS: the Dolby support hint (`03 62`)
+
+PairFree's notes had `03 62` as 0 when the phone supports Dolby and 1 when not. SOUNDPEATS 2.5.3 (`HomeViewModel` through `GetIsDolbySupportedUseCase`) and PeatsAudio 1.9.45 both send 1 when supported; corrected 2026-12-03. No open-source project is involved.

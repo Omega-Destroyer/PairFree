@@ -2876,9 +2876,17 @@
         "SOUNDPEATS Clip1 (S7)",
         "SOUNDPEATS POP Clip2 (S19)"
       ],
-      "status": "open",
-      "what": "The SOUNDPEATS app's spatial audio / Dolby switch has a sub-menu to choose Music mode or Movie mode; PairFree shows the switch only. The command is in data/soundpeats/commands.json (spatial_audio_mode, set 03 59, one byte) and nothing uses it. The values and which models show the sub-menu still have to be read from SOUNDPEATS 2.5.3 and the two users' recordings (issues #98, #99, #101, #102).",
-      "reported": "issue #127, 2026-12-02"
+      "status": "built",
+      "what": "The SOUNDPEATS app's spatial audio / Dolby switch has a sub-menu to choose Music mode or Movie mode; PairFree shows the switch only. The command is in data/soundpeats/commands.json (spatial_audio_mode, set 03 59, one byte) and nothing uses it. The values and which models show the sub-menu still have to be read from SOUNDPEATS 2.5.3 and the two users' recordings (issues #98, #99, #101, #102). BUILT 2026-12-03: Music/Movie mode rows (03 59 spatial audio, 03 54 Dolby), the mode read from the third byte of the switch reply; the Clip1 and Air6 Pro have Dolby, the other S-codes spatial audio. The on-state reply is code only (no recording).",
+      "reported": "issue #127, 2026-12-02",
+      "evidence": [
+        {
+          "root": "data/soundpeats",
+          "glob": "commands\\.json$",
+          "pattern": "SOUNDPEATS 2.5.3 setSpaceMode",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "soundpeats-classic-preset",
@@ -2887,9 +2895,17 @@
         "SOUNDPEATS Clip1 (S7)",
         "SOUNDPEATS POP Clip2 (S19)"
       ],
-      "status": "open",
-      "what": "The official app's first equalizer preset, 'PEATSAUDIO Classic' (the flat classic curve), is missing from the Sound tab: the presets PairFree lists for the two models start at 'Treble enhancement'. Check the app's preset list and the recordings, and offer it if the app sends it.",
-      "reported": "issue #127, 2026-12-02"
+      "status": "built",
+      "what": "The official app's first equalizer preset, 'PEATSAUDIO Classic' (the flat classic curve), is missing from the Sound tab: the presets PairFree lists for the two models start at 'Treble enhancement'. Check the app's preset list and the recordings, and offer it if the app sends it. BUILT 2026-12-03: 'Classic' is the first preset of the 76 models whose server list has it (the Stock curve, byte for byte).",
+      "reported": "issue #127, 2026-12-02",
+      "evidence": [
+        {
+          "root": "data/soundpeats",
+          "glob": "devices\\.json$",
+          "pattern": "\"name\": \"Classic\"",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "oneplus-realme-buds",
@@ -2907,8 +2923,8 @@
       "models": [
         "WF-1000XM5"
       ],
-      "status": "needs-report",
-      "what": "With LE Audio on, PairFree 0.18.1 could not open Sony's serial channel on a Galaxy S24 Ultra (Android 15): two attempts, 'read failed'. With Classic Audio it works. The channel drop on switching LE Audio is known (docs/sony/PROTOCOL.md, LE Audio); that the channel cannot be opened at all while it is on is new.",
+      "status": "built",
+      "what": "With LE Audio on, PairFree 0.18.1 could not open Sony's serial channel on a Galaxy S24 Ultra (Android 15): two attempts, 'read failed'. With Classic Audio it works. The channel drop on switching LE Audio is known (docs/sony/PROTOCOL.md, LE Audio); that the channel cannot be opened at all while it is on is new. Read 2026-12-03 (Sound Connect 13.3.0): while LE Audio is connected the app uses Sony's GATT service 5b833e20 with the same frames, not the serial channel. BUILT: SonySpec.open takes the GATT route when the LE Audio proxy lists the earbuds (three tries, then the serial channel); not tried on earbuds: the XM5's GATT database has not been seen.",
       "reported": "issue #128, 2026-12-02",
       "needs": "A connection report from PairFree 0.23.0 with LE Audio on (the Copy connection report button), and whether Sony | Sound Connect itself connects on that phone in LE Audio mode.",
       "read": [
@@ -2919,9 +2935,9 @@
       ],
       "evidence": [
         {
-          "root": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin",
-          "glob": "Sony.*\\.kt$",
-          "pattern": "LEA_SET_PARAM",
+          "root": "android/core/src/main/kotlin",
+          "glob": "Sony\\.kt$",
+          "pattern": "GATT_TRIES",
           "expect": "some"
         }
       ]
@@ -2933,9 +2949,9 @@
         "QCY Crossky C50i (807A)"
       ],
       "status": "needs-report",
-      "what": "The 10 s scan for QCY's advert found nothing, so no channel was opened (connection report, 0.23.0, Galaxy Z Fold, Android 17). The model is in the table (jieli_custom).",
+      "what": "The 10 s scan for QCY's advert found nothing, so no channel was opened (connection report, 0.23.0, Galaxy Z Fold, Android 17). The model is in the table (jieli_custom). Read 2026-12-03 (QCY 4.0.7): QCY's app also controls every JieLi model over LE after an advert scan under company id 0x521C and never over SPP, so PairFree's route is the app's. Built: the scan lasts up to 20 s and the connection report lists what it saw (adverts under that company id, senders, sizes, vendor ids).",
       "reported": "issue #131, 2026-12-02",
-      "needs": "A second connection report with the earbuds just taken out of the case (and not connected to another phone), and whether QCY's own app finds them on the same phone.",
+      "needs": "A second connection report from 0.23.1 or later with the earbuds just out of the case, not connected to another phone and with QCY's app closed (its own LE link stops the advert); the new 'scan found nothing' line says whether any advert under QCY's company id was seen. Also whether QCY's own app finds the earbuds on that phone.",
       "read": [
         {
           "path": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth/QcyFinder.kt",
@@ -3101,6 +3117,31 @@
           "root": "x:/Coding/PairFree/PairFree/docs",
           "glob": "DESKTOP\\.md$",
           "pattern": "Windows",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "sony-gatt-connection-messages",
+      "brand": "sony",
+      "models": [
+        "WF-1000XM5, WF-1000XM6 and the other set-2 models with LE Audio"
+      ],
+      "status": "open",
+      "what": "Two messages of the earbuds about the connection are not parsed: LEA_NTFY_PARAM (table 1, 49 0E <type> <address>: which route, serial 0 or GATT 1, to reconnect over) and DISCONNECT_TANDEM_GATT_REQUEST (19 0A: drop the GATT link, do not reconnect at once). Sound Connect reconnects as they say; PairFree's GATT route only chooses by the LE Audio profile's state.",
+      "reported": "issue #128, read 2026-12-03",
+      "needs": "Nothing from the user: parse both in SonySession, and make the driver reconnect over the route the first names and close for the second (docs/sony/PROTOCOL.md, LE Audio).",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/docs/sony/PROTOCOL.md",
+          "what": "the LE Audio section: ij0.t parses 49 0E, V2DisconnectGattRequestRepository handles 19 0A, leaudio.connection.d reconnects (Sound Connect 13.3.0)"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/sony",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "DISCONNECT_TANDEM_GATT_REQUEST",
           "expect": "some"
         }
       ]

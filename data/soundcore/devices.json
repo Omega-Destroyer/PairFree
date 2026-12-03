@@ -2948,7 +2948,8 @@
         ["wearing_tone", 1],
         ["auto_power_off", 2],
         ["touch_lock", 1],
-        ["low_battery_prompt", 1]
+        ["low_battery_prompt", 1],
+        ["optional:skip", 1]
       ],
       "eq": {
         "write": "a3947",
@@ -2978,6 +2979,9 @@
       },
       "commands": {
         "gaming_mode": "1085"
+      },
+      "min_firmware": {
+        "low_battery_prompt": "04.81"
       },
       "buttons": {
         "groups": [

@@ -58,7 +58,10 @@ class JblRaceTest {
         assertEquals(JblModel.Family.AIROHA, buds3.family)
         assertEquals(JblModel.Noise.RACE, buds3.noise)
         assertFalse(buds3.gatt, "the Live Buds 3 are reached over Airoha's serial channel")
-        assertTrue(model("JBL Endurance Race 2").gatt)
+        // JBL's app opens the Airoha models of its u3.airoha classes over the serial channel, whatever the product list says (issue #171).
+        for (name in listOf("JBL Endurance Race 2", "JBL Wave Beam 2", "JBL Vibe Beam 2", "JBL Tune 775NC", "JBL Tune 777NC", "JBL Quantum910", "JBL Quantum910P", "JBL Quantum910X")) {
+            assertFalse(model(name).gatt, "$name is reached over Airoha's serial channel")
+        }
         assertEquals(model("JBL Quantum910"), JblModels.fromName("JBL Quantum910 Wireless"), "the name JBL's app shows")
         assertFalse(model("JBL Quantum910").racePush)
         assertEquals(Form.HEADPHONES, model("JBL Tune 775NC").form)

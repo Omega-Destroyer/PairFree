@@ -564,6 +564,22 @@ class SoundcoreModelSessionTest {
         assertEquals(SoundcorePacket.build(0x1085, byteArrayOf(1)).hex(), session.set(Command.GAME_MODE, 1)!!.hex())
     }
 
+    /** A Liberty 4 NC's own reply (data/soundcore/reports/A3947_04.88.txt, issue #164, serial zeroed): 159 bytes, one more than the layout names. */
+    @Test
+    fun liberty4NcReadsItsOwnReplyWithTheTrailingByte() {
+        val session = SoundcoreSession("A3947")
+        val body = "00 01 05 04 00 00 30 34 2e 38 38 30 34 2e 38 38 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 30 31 2e 32 39 0a 00 78 78 78 78 78 78 78 78 78 78 ff ff ff ff ff ff ff ff ff ff 01 01 79 75 74 78 89 92 93 96 3c 3c 79 75 74 78 89 92 93 96 3c 3c 65 0c 70 55 02 79 75 74 78 89 92 93 96 3c 3c 79 75 74 78 89 92 93 96 3c 3c 11 00 12 11 66 11 66 11 32 11 33 11 44 11 44 00 ff 00 ff 37 02 50 00 01 01 01 02 00 00 00 00 ff 01 04 64 01 00 00 01 00 00 01 00 00 5a 01 01 01 01 02 01 01 ff".replace(" ", "").hexBytes()
+        assertEquals(159, body.size)
+        assertTrue(session.receive(SoundcorePacket(SoundcoreCommand.STATE, body)))
+        val s = session.state
+        assertEquals("04.88", s.firmware?.version)
+        assertEquals(100, s.batteryLeft)
+        assertEquals(80, s.batteryRight)
+        assertEquals(80, s.batteryCase)
+        val rows = session.groups.flatMap { it.settings }.associateBy { it.key }
+        assertEquals(Setting.Toggle("sc_low_battery_prompt", true), rows["sc_low_battery_prompt"], "firmware 04.88 offers the low battery prompt")
+    }
+
     @Test
     fun headphonesHaveOneBattery() {
         val s = connected("A3005").state

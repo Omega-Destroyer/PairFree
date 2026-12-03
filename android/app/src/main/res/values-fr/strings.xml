@@ -1169,7 +1169,7 @@
     <string name="setting_bose_modes_persist">Se souvenir du dernier mode</string>
     <string name="setting_bose_modes_persist_note">Garde le mode utilisé quand le casque est éteint puis rallumé. Ce réglage est celui de Bose ; son effet exact sur le mode de démarrage n’est pas décrit.</string>
     <string name="setting_bose_latency">Retard audio</string>
-    <string name="setting_bose_latency_note">Durée pendant laquelle le son est retardé, en millisecondes, pour correspondre à la vidéo. Plus la valeur est faible, plus la réaction est rapide ; les écouteurs indiquent la plage disponible.</string>
+    <string name="setting_bose_latency_note">Durée pendant laquelle le son est retardé, en millisecondes, pour correspondre à la vidéo. Plus la valeur est faible, plus la réaction est rapide ; le casque indique la plage disponible.</string>
     <string name="setting_bose_volume">Volume du casque</string>
     <string name="setting_bose_volume_note">Le volume du casque lui-même, celui que ses propres boutons modifient.</string>
     <string name="setting_bose_on_head">Détection de port</string>

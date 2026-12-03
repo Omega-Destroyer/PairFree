@@ -2938,6 +2938,131 @@
           "expect": "some"
         }
       ]
+    },
+    {
+      "id": "soundcore-a3947-trailing-state-byte",
+      "brand": "soundcore",
+      "models": [
+        "Liberty 4 NC (A3947)"
+      ],
+      "status": "open",
+      "what": "The Liberty 4 NC's state reply on firmware 04.88 is 159 bytes; the table's layout reads 158. The last byte (FF) is not named, so what it holds (a setting added by newer firmware?) is not known.",
+      "reported": "issue #164, 2026-12-03",
+      "needs": "Nothing from the user: read the Soundcore app's A3947 state parser for a field after low_battery_prompt, then name it or list it as skipped.",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/data/soundcore/reports/A3947_04.88.txt",
+          "what": "the first reply recorded from a Liberty 4 NC: 159 bytes, the 158 named by the table decode sensibly, one trailing FF"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/data/soundcore",
+          "glob": "devices\\.json$",
+          "pattern": "A3947",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "nothing-cmf-buds-pro-2-misc-class",
+      "brand": "nothing",
+      "models": [
+        "CMF Buds Pro 2"
+      ],
+      "status": "open",
+      "what": "A CMF Buds Pro 2 paired on a Motorola (Android 16) is not listed: Android gives it the major class 0x0000 (miscellaneous) and PairFree's listing accepts only audio, or uncategorised for brands that allow it, so the earbuds are dropped with 'does not class it as audio'.",
+      "reported": "issue #172, 2026-12-03",
+      "needs": "Nothing from the user: accept the miscellaneous class like the uncategorised one for brands whose service UUIDs were matched (PairFreeApplication.listing), with a test.",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/PairFreeApplication.kt",
+          "what": "listing(): unspecified is null or UNCATEGORIZED only, so BluetoothClass.Device.Major.MISC (0x0000) fails the audio test"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin",
+          "glob": "PairFreeApplication\\.kt$",
+          "pattern": "does not class it as audio",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "jbl-vibe-beam-2-no-answer-over-le",
+      "brand": "jbl",
+      "models": [
+        "Vibe Beam 2"
+      ],
+      "status": "open",
+      "what": "No answer over LE on the classic address (10 s) and on the scanned address (the link comes up, MTU 273, four services, then silence); the pair also lists the 0099-AABBCCDDEEFF service (Airoha RACE) and SPP. Which transport JBL's app uses for the Vibe Beam 2 is to be read from the app's table.",
+      "reported": "issue #171, 2026-12-03",
+      "needs": "Nothing yet: read JBL's app for the Vibe Beam 2 (its transport and channel), compare with the Airoha RACE path PairFree has for JBL's Airoha models, and with the connection report's four GATT services.",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/data/jbl/devices.json",
+          "what": "the Vibe Beam 2 entry exists; which transport it names is to be read"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin",
+          "glob": "(GattLink|EnvelopeGattLink)\\.kt$",
+          "pattern": "no answer over LE",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "apple-clone-knight-buds-pro-2",
+      "brand": "apple",
+      "models": [
+        "Italiotech Knight Buds Pro 2 (an AirPods Pro look-alike)"
+      ],
+      "status": "open",
+      "what": "PairFree takes these earbuds for Apple because they carry the Beats service 74ec2172-0bad-4d01-8f77-997b2be0722a, then fails to open L2CAP PSM 0x1001 (hidden constructor 1 of 5, 2.2 s). They are most likely a clone that does not speak AAP.",
+      "reported": "issue #160, 2026-12-02 (PairFree 0.22.0, realme, Android 17)",
+      "needs": "Nothing from the user: decide how clones that copy only the service UUID are handled (an entry in names of data/identify.json that sends them to no brand, or a clearer failure message).",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/data/identify.json",
+          "what": "line 116: the Beats service alone selects Apple"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/data",
+          "glob": "identify\\.json$",
+          "pattern": "74ec2172",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "pixel-buds-2-pro-windows-connection-drops",
+      "brand": "pixel",
+      "models": [
+        "Pixel Buds 2 Pro"
+      ],
+      "status": "needs-report",
+      "what": "On Windows 11 on ARM the connection between PairFree and the Pixel Buds 2 Pro drops (the same earbuds are stable with a Pixel 9 Pro XL), and the mode chime sounded twice only on Windows (on Android once). Reported with the double chime in issue #107.",
+      "reported": "issue #107, comment 2026-12-02",
+      "needs": "PairFree's log from the Windows app (the folder next to PairFree.exe) from a session where it drops, and how long it stays up; whether the Windows Bluetooth radio is a built-in or a USB one.",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/docs/DESKTOP.md",
+          "what": "the Windows program's Bluetooth path; no part of it logs a drop by itself"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/docs",
+          "glob": "DESKTOP\\.md$",
+          "pattern": "Windows",
+          "expect": "some"
+        }
+      ]
     }
   ]
 }

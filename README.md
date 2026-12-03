@@ -132,7 +132,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | Brand | Models | Tried on real earbuds |
 |-------|--------|-----------------------|
 | [SOUNDPEATS](docs/devices/soundpeats.md) | 88 | Air5 Pro+, C30, Clip1, H3, POP Clip2, T3 Pro, TRUEFREE Clip C10 |
-| [Soundcore (Anker)](docs/devices/soundcore.md) | 83 | AeroClip, P30i, R50i NC, Q20I, Sleep A20, Space A40 |
+| [Soundcore (Anker)](docs/devices/soundcore.md) | 83 | AeroClip, Liberty 4 NC, P30i, R50i NC, Q20I, Sleep A20, Space A40 |
 | [Samsung Galaxy Buds](docs/devices/samsung.md) | 16 | — |
 | [Sony](docs/devices/sony.md) | 24 | WF-1000XM5, WF-1000XM6 |
 | [Bose](docs/devices/bose.md) | 22 | — |
@@ -152,7 +152,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Baseus](docs/devices/baseus.md) | 140 | — |
 | [Dell Audio](docs/devices/dell.md) | 9 | EB525 |
 | [Fairphone](docs/devices/fairbuds.md) | 5 | — |
-| **Total: 21 brands** | **1058** | **34 tried** |
+| **Total: 21 brands** | **1058** | **35 tried** |
 <!-- devices-summary:end -->
 
 ## Coming next

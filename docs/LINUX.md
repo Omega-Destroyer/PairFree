@@ -9,7 +9,7 @@ so nothing is a surprise.
 
 - A Linux desktop with BlueZ, which every mainstream distribution has. Pair the earbuds in the system's own Bluetooth settings first: PairFree works with
   the devices the system already knows, and pairs nothing itself.
-- GTK 4 and BlueZ's development files to build it, found with `pkg-config` under the names `gtk4`, `gio-2.0`, `cairo` and `bluez` — on Debian or Ubuntu
+- GTK 4 and BlueZ's development files to build it, found with `pkg-config` under the names `gtk4`, `gio-2.0`, `gio-unix-2.0`, `cairo` and `bluez` — on Debian or Ubuntu
   `sudo apt install pkg-config libgtk-4-dev libglib2.0-dev libcairo2-dev libbluetooth-dev`, on Fedora `pkgconf gtk4-devel glib2-devel cairo-devel bluez-libs-devel`.
 - Java 17 or newer to run the build. The Kotlin/Native toolchain is downloaded the first time you build.
 - For the hearing, seal and fit tests' tones: `paplay`, `pw-play` or `aplay`. The hearing and seal tests also need `pactl` (version 15 or newer,
@@ -66,6 +66,14 @@ Then run it from the repository root:
 ```
 
 `:app:linkReleaseExecutableLinuxX64` makes the optimised one, in `releaseExecutable/` beside it.
+
+The Linux tests need the same headers, plus the multiarch include folder on Debian and Ubuntu (Kotlin/Native's clang does not search it by itself):
+
+```
+CPATH=/usr/include/x86_64-linux-gnu:/usr/include ./gradlew -p ../desktop :linux:linuxX64Test
+```
+
+CI runs them in the `linux-native` job, on Ubuntu 22.04 with GTK 4 and BlueZ installed.
 
 ## What it does
 

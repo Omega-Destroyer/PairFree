@@ -2887,6 +2887,7 @@
       "names": [
         "Soundcore Liberty 4 NC"
       ],
+      "reports": ["data/soundcore/reports/A3947_04.88.txt"],
       "openscq30": {
         "module": "a3947",
         "features": [

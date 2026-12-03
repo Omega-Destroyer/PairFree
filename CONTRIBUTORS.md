@@ -63,6 +63,7 @@ The project's own readings come from its owner's SOUNDPEATS H3 and Air5 Pro+ and
 | [@Auserwithitches](https://github.com/Auserwithitches) | Showed that paired earbuds were listed by their factory names, not the names given in Android ([#95](https://github.com/Omega-Destroyer/PairFree/issues/95)) |
 | [@HurricAngel](https://github.com/HurricAngel) | A QCY T18 device report ([#125](https://github.com/Omega-Destroyer/PairFree/issues/125)), which settled that PairFree reads its settings |
 | [@QwertZ-26](https://github.com/QwertZ-26) | A Soundcore Select 4 Go recording ([#132](https://github.com/Omega-Destroyer/PairFree/issues/132)), the first state reply of that speaker |
+| [@Stimmenhotel](https://github.com/Stimmenhotel) | A Soundcore Liberty 4 NC (A3947) device report: the first reply recorded from that model ([#164](https://github.com/Omega-Destroyer/PairFree/issues/164)) |
 | [@kilou](https://github.com/kilou) | A Fairbuds 2 device report, which showed wind detection could not be switched back on ([#138](https://github.com/Omega-Destroyer/PairFree/issues/138)) |
 | [@DogancanYr](https://github.com/DogancanYr) | The request for Samsung's Gaming mode on phones that are not Samsung's ([#100](https://github.com/Omega-Destroyer/PairFree/issues/100)) |
 | [@markosionis](https://github.com/markosionis) | Two Sony models of which only one was listed ([#103](https://github.com/Omega-Destroyer/PairFree/issues/103)), behind the report of a paired device PairFree does not list |

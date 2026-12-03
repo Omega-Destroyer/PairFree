@@ -22,7 +22,7 @@ class SoundcoreTable(unittest.TestCase):
     def test_summary(self):
         s = gen.summary()
         self.assertEqual(len(self.devices), s["models"])
-        self.assertEqual(["AeroClip", "P30i, R50i NC", "Q20I", "Sleep A20", "Space A40"], s["tested"], "the models with a recording or a user's report")
+        self.assertEqual(["AeroClip", "Liberty 4 NC", "P30i, R50i NC", "Q20I", "Sleep A20", "Space A40"], s["tested"], "the models with a recording or a user's report")
 
     def test_a_recording_adds_what_openscq30_lacks(self):
         cells = self.cells("A6611")
@@ -51,7 +51,7 @@ class SoundcoreTable(unittest.TestCase):
     def test_status(self):
         headers = ["Model", "Number", "Status", "Battery"] + [c for c, _ in gen.COLUMNS]
         status = lambda code: dict(zip(headers, self.cells(code)))["Status"]
-        self.assertEqual("Checked", status("A3947"), "Liberty 4 NC: replies in OpenSCQ30's tests")
+        self.assertEqual("Tested", status("A3947"), "Liberty 4 NC: a user's device report (issue #164)")
         self.assertEqual("Checked", status("A3028"), "Life Q30: the Soundcore app's parser reads it the same way")
         self.assertEqual("Checked", status("A3927"), "Life A1: not in OpenSCQ30, read as the Soundcore app reads it")
         self.assertEqual("Not tested", status("A3031"), "no reply in OpenSCQ30's tests, not in the readable app")

@@ -695,6 +695,8 @@ Connection `BLE`: service `5052494D-2DAB-0341-6972-6F6861424C45`; PairFree write
 `43484152-2DAB-3241-6972-6F6861424C45` and takes notifications from `43484152-2DAB-3141-6972-6F6861424C45`, asking
 for a 517-byte MTU (`GattLinkParam`). The LE side is found as in section 3.
 
+**Which transport (read in 5.37.10 on 2026-12-03, issue #171).** The product list's `connectType` does not decide it for the Airoha models whose control class is in `com.harman.cmdctrl.imp.control.u3.airoha` (Vibe Beam 2, Wave Beam 2, Endurance Race 2, Tune 775NC and 777NC, Quantum 910, 910P and 910X): the app finds them through the phone's A2DP-connected list, `gi.c.t` sets `PROTOCOL_SPP` unconditionally, and `AirohaConnector` builds a serial link on `...0099-AABBCCDDEEFF` at the paired classic address with a secure RFCOMM socket; its LE scan handlers (`gn.f0.onFound`, `onFoundLEADevice`) return early for an Airoha device ("isAirohaDevice"), so it never opens GATT to them. `data/jbl/devices.json` therefore says `BT` for these eight models, though the product list says `BLE`; before 0.23.1 PairFree followed the list and tried GATT on the classic address and on a scanned one, which gave a Vibe Beam 2 no answer (issue #171). The LE service is kept for earbuds paired as LE-only (LE Audio, above). Not yet tried on these earbuds. The Tune 670NC and 770NC, which have an LE Audio class too, were not read for this and keep `BLE`.
+
 **Opening** (`AirohaConnector`, `AirohaDeviceConnector`, the control classes' `getAllCommands`):
 
 | Read | Frame | Answer |

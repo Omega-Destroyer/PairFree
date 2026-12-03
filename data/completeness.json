@@ -2945,8 +2945,8 @@
       "models": [
         "Liberty 4 NC (A3947)"
       ],
-      "status": "open",
-      "what": "The Liberty 4 NC's state reply on firmware 04.88 is 159 bytes; the table's layout reads 158. The last byte (FF) is not named, so what it holds (a setting added by newer firmware?) is not known.",
+      "status": "built",
+      "what": "The Liberty 4 NC's state reply on firmware 04.88 is 159 bytes; the table's layout reads 158. The last byte (FF) is not named, so what it holds (a setting added by newer firmware?) is not known. Read: the app never reads it (A3947AnalysisService 3.3.0 and 5.0.35); the table now lists it as an optional skip, and the low battery prompt is gated at firmware 04.81 as the app does.",
       "reported": "issue #164, 2026-12-03",
       "needs": "Nothing from the user: read the Soundcore app's A3947 state parser for a field after low_battery_prompt, then name it or list it as skipped.",
       "read": [
@@ -2995,8 +2995,8 @@
       "models": [
         "Vibe Beam 2"
       ],
-      "status": "open",
-      "what": "No answer over LE on the classic address (10 s) and on the scanned address (the link comes up, MTU 273, four services, then silence); the pair also lists the 0099-AABBCCDDEEFF service (Airoha RACE) and SPP. Which transport JBL's app uses for the Vibe Beam 2 is to be read from the app's table.",
+      "status": "built",
+      "what": "No answer over LE on the classic address (10 s) and on the scanned address (the link comes up, MTU 273, four services, then silence); the pair also lists the 0099-AABBCCDDEEFF service (Airoha RACE) and SPP. Which transport JBL's app uses for the Vibe Beam 2 is to be read from the app's table. Read in JBL 5.37.10: the app opens the Airoha models of u3.airoha over classic RFCOMM on 0099-AABBCCDDEEFF and never over LE (gi.c.t forces PROTOCOL_SPP; gn.f0.onFound returns for Airoha). data/jbl/devices.json now says BT for the eight models.",
       "reported": "issue #171, 2026-12-03",
       "needs": "Nothing yet: read JBL's app for the Vibe Beam 2 (its transport and channel), compare with the Airoha RACE path PairFree has for JBL's Airoha models, and with the connection report's four GATT services.",
       "read": [
@@ -3007,9 +3007,9 @@
       ],
       "evidence": [
         {
-          "root": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin",
-          "glob": "(GattLink|EnvelopeGattLink)\\.kt$",
-          "pattern": "no answer over LE",
+          "root": "x:/Coding/PairFree/PairFree/docs/jbl",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "issue #171",
           "expect": "some"
         }
       ]

@@ -2765,9 +2765,28 @@
       "models": [
         "Pixel Buds 2 Pro"
       ],
-      "status": "open",
+      "status": "needs-report",
       "what": "Changing the noise mode makes the earbuds sound their mode chime twice, as if the change were sent twice (0.23.0 on Windows 11 on ARM).",
-      "reported": "issue #107, 2026-12-01"
+      "reported": "issue #107, 2026-12-01",
+      "needs": "From the Windows app after changing the noise mode once: Device tab, Copy device report (it lists the last replies to each read and write), and whether the earbuds also chime twice when the mode is changed with their own touch control or from the tray menu. Also how long the connection stays up before it drops.",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/pixel/PixelSession.kt",
+          "what": "set(ANC_MODE) builds one write of anc_state (plus one read-back) per call; Pixel's Pacing has no resends (default 0), so the conversation cannot send a write twice by itself; the Windows click path (AppWindow WM_LBUTTONUP -> pointerUp -> Clickable.onClick) fires once per click. Nothing read explains a second write, so the second must come from the link (a reconnect) or from the earbuds."
+        },
+        {
+          "path": "x:/Coding/PairFree/PairFree/desktop/windows/src/mingwX64Main/kotlin/AppWindow.kt",
+          "what": "one onClick per pointerUp; the app keeps no log file, only the reports"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin",
+          "glob": "PixelSession\\.kt$",
+          "pattern": "write\\(\"anc_state\"",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "samsung-360-audio-playback",
@@ -3070,11 +3089,11 @@
       "status": "needs-report",
       "what": "On Windows 11 on ARM the connection between PairFree and the Pixel Buds 2 Pro drops (the same earbuds are stable with a Pixel 9 Pro XL), and the mode chime sounded twice only on Windows (on Android once). Reported with the double chime in issue #107.",
       "reported": "issue #107, comment 2026-12-02",
-      "needs": "PairFree's log from the Windows app (the folder next to PairFree.exe) from a session where it drops, and how long it stays up; whether the Windows Bluetooth radio is a built-in or a USB one.",
+      "needs": "Copy connection report and Copy device report from the Windows app right after a drop (the app keeps no log file; the reports are what it records), how long it stayed up, and whether the PC's Bluetooth radio is built in or a USB one.",
       "read": [
         {
           "path": "x:/Coding/PairFree/PairFree/docs/DESKTOP.md",
-          "what": "the Windows program's Bluetooth path; no part of it logs a drop by itself"
+          "what": "the Windows program's Bluetooth path; the app keeps no log file (only the connection and device reports), so the earlier request for a log next to PairFree.exe was wrong"
         }
       ],
       "evidence": [

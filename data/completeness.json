@@ -2970,7 +2970,7 @@
       "models": [
         "CMF Buds Pro 2"
       ],
-      "status": "open",
+      "status": "built",
       "what": "A CMF Buds Pro 2 paired on a Motorola (Android 16) is not listed: Android gives it the major class 0x0000 (miscellaneous) and PairFree's listing accepts only audio, or uncategorised for brands that allow it, so the earbuds are dropped with 'does not class it as audio'.",
       "reported": "issue #172, 2026-12-03",
       "needs": "Nothing from the user: accept the miscellaneous class like the uncategorised one for brands whose service UUIDs were matched (PairFreeApplication.listing), with a test.",
@@ -2982,9 +2982,9 @@
       ],
       "evidence": [
         {
-          "root": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin",
-          "glob": "PairFreeApplication\\.kt$",
-          "pattern": "does not class it as audio",
+          "root": "x:/Coding/PairFree/PairFree/android/core/src/main",
+          "glob": "BrandDriver\\.kt$",
+          "pattern": "listedForClass",
           "expect": "some"
         }
       ]
@@ -3020,7 +3020,7 @@
       "models": [
         "Italiotech Knight Buds Pro 2 (an AirPods Pro look-alike)"
       ],
-      "status": "open",
+      "status": "built",
       "what": "PairFree takes these earbuds for Apple because they carry the Beats service 74ec2172-0bad-4d01-8f77-997b2be0722a, then fails to open L2CAP PSM 0x1001 (hidden constructor 1 of 5, 2.2 s). They are most likely a clone that does not speak AAP.",
       "reported": "issue #160, 2026-12-02 (PairFree 0.22.0, realme, Android 17)",
       "needs": "Nothing from the user: decide how clones that copy only the service UUID are handled (an entry in names of data/identify.json that sends them to no brand, or a clearer failure message).",
@@ -3034,7 +3034,7 @@
         {
           "root": "x:/Coding/PairFree/PairFree/data",
           "glob": "identify\\.json$",
-          "pattern": "74ec2172",
+          "pattern": "Knight Buds",
           "expect": "some"
         }
       ]

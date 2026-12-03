@@ -1,0 +1,35 @@
+package io.github.omegadestroyer.pairfree
+
+import io.github.omegadestroyer.pairfree.brands.Brands
+import io.github.omegadestroyer.pairfree.brands.FairbudsSpec
+import io.github.omegadestroyer.pairfree.brands.NothingSpec
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
+
+/** Which of Android's device classes lets a recognised pair be listed (issue #172: a CMF Buds Pro 2 came with 0x0000). */
+class ListingClassTest {
+    private val audio = 0x0400
+    private val uncategorised = 0x1F00
+    private val misc = 0x0000
+    private val phone = 0x0200
+
+    @Test fun audioIsAlwaysListed() {
+        for (spec in Brands.ALL) assertTrue(spec.listedForClass(audio), spec.brand.name)
+    }
+
+    @Test fun nothingAcceptsAMissingUncategorisedOrMiscellaneousClass() {
+        for (c in listOf(null, uncategorised, misc)) assertTrue(NothingSpec.listedForClass(c), "class $c")
+        assertFalse(NothingSpec.listedForClass(phone))
+    }
+
+    @Test fun fairbudsKeepsAcceptingThem() {
+        for (c in listOf(null, uncategorised, misc)) assertTrue(FairbudsSpec.listedForClass(c), "class $c")
+    }
+
+    @Test fun aBrandWithoutTheFlagStillNeedsAudio() {
+        val spec = Brands.ALL.first { !it.matchesWithoutAudioClass }
+        assertFalse(spec.listedForClass(misc), spec.brand.name)
+        assertFalse(spec.listedForClass(null), spec.brand.name)
+    }
+}

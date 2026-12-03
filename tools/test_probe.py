@@ -238,6 +238,11 @@ class SetSafety(unittest.TestCase):
     def test_force_allows_a_dangerous_set(self):
         self.assertIsNone(probe.set_refusal(0x0305, force=True))
 
+    def test_the_guarded_commands_are_the_ones_commands_json_calls_dangerous(self):
+        table = json.loads((DATA / "commands.json").read_text(encoding="utf-8"))["commands"]
+        dangerous = {int(c["set"], 16) for c in table if c.get("set") and c.get("note", "").startswith("Dangerous")}
+        self.assertEqual(dangerous, set(probe.DANGEROUS_SETS))
+
 
 if __name__ == "__main__":
     unittest.main()

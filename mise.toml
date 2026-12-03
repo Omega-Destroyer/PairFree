@@ -51,7 +51,7 @@ run = "python tools/gen_site.py"
 description = "Check the system libraries and commands the Linux build and app need"
 run = '''
 missing=""
-for lib in gtk4 gio-2.0 cairo bluez; do
+for lib in gtk4 gio-2.0 gio-unix-2.0 cairo bluez; do
   pkg-config --exists "$lib" || missing="$missing $lib"
 done
 if [ -n "$missing" ]; then
@@ -60,7 +60,7 @@ if [ -n "$missing" ]; then
   echo "Fedora:        sudo dnf install pkgconf gtk4-devel glib2-devel cairo-devel bluez-libs-devel"
   exit 1
 fi
-echo "build libraries OK: gtk4 gio-2.0 cairo bluez"
+echo "build libraries OK: gtk4 gio-2.0 gio-unix-2.0 cairo bluez"
 command -v pactl >/dev/null || echo "warning: pactl missing - the hearing and seal tests need it (docs/LINUX.md)"
 { command -v paplay || command -v pw-play || command -v aplay; } >/dev/null 2>&1 || echo "warning: no paplay/pw-play/aplay - test tones unavailable (docs/LINUX.md)"
 { command -v zenity || command -v kdialog; } >/dev/null 2>&1 || echo "warning: no zenity/kdialog - equalizer profile import/export unavailable (docs/LINUX.md)"

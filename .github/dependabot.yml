@@ -1,7 +1,7 @@
 version: 2
 updates:
   # The desktop build reads android/gradle/libs.versions.toml, so this one entry covers both.
-  # Kotlin and the Android Gradle plugin change what the reproducible release build produces
+  # Kotlin, the Android Gradle plugin and the Gradle wrapper change what the reproducible release build produces
   # (F-Droid rebuilds it), so the owner updates those by hand.
   - package-ecosystem: gradle
     directory: /android
@@ -11,6 +11,9 @@ updates:
     ignore:
       - dependency-name: "org.jetbrains.kotlin*"
       - dependency-name: "com.android.tools.build*"
+      - dependency-name: "com.android.application"
+      - dependency-name: "com.android.library"
+      - dependency-name: "gradle-wrapper"
 
   - package-ecosystem: pip
     directory: /

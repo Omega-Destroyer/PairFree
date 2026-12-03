@@ -1,0 +1,71 @@
+# Tooling for PairFree (https://mise.jdx.dev). Install with `mise install`, prepare with
+# `mise setup`, then run the tasks with `mise run <task>` (or `mise <task>`).
+# System libraries (GTK 4, BlueZ, Cairo) are not installed from here: `mise doctor` checks
+# them and prints the apt/dnf line to run when one is missing (docs/LINUX.md).
+
+[tools]
+java = "27" # Gradle 9.8.1 + AGP 9.4.1 build with it (docs/DEVELOPMENT.md: JDK 17+)
+python = "3.14" # the tools/ suite and its tests (docs/DEVELOPMENT.md: Python 3.9+)
+android-sdk = "23.0" # provides ANDROID_HOME for the android/ build
+uv = "latest" # installs Pillow into the pinned Python
+
+[tasks.setup]
+description = "Check the system libraries, then install the Python dependencies"
+depends = ["doctor"]
+run = "uv pip install --system pillow==13.0.0"
+
+[tasks.test]
+description = "Run the Python tool and data tests (tools/test_*.py)"
+run = "python -m unittest discover -s tools -v"
+
+[tasks."test:android"]
+description = "Run the Android protocol tests against the shared test vectors"
+dir = "{{ config_root }}/android"
+run = "./gradlew :protocol:test"
+
+[tasks."android:apk"]
+description = "Build the Android debug APK"
+dir = "{{ config_root }}/android"
+run = "./gradlew assembleDebug"
+
+[tasks."desktop:build"]
+description = "Link the Linux debug executable (Kotlin/Native)"
+dir = "{{ config_root }}/android"
+run = "./gradlew -p ../desktop :app:linkDebugExecutableLinuxX64"
+
+[tasks."desktop:release"]
+description = "Link the optimised Linux executable"
+dir = "{{ config_root }}/android"
+run = "./gradlew -p ../desktop :app:linkReleaseExecutableLinuxX64"
+
+[tasks."desktop:run"]
+description = "Build the Linux debug executable and run it"
+depends = ["desktop:build"]
+run = "./desktop/app/build/bin/linuxX64/debugExecutable/PairFree.kexe"
+
+[tasks.site]
+description = "Regenerate the site pages and the README's brand links (tools/gen_site.py)"
+run = "python tools/gen_site.py"
+
+[tasks.doctor]
+description = "Check the system libraries and commands the Linux build and app need"
+run = '''
+missing=""
+for lib in gtk4 gio-2.0 cairo bluez; do
+  pkg-config --exists "$lib" || missing="$missing $lib"
+done
+if [ -n "$missing" ]; then
+  echo "missing pkg-config libraries:$missing"
+  echo "Debian/Ubuntu: sudo apt install pkg-config libgtk-4-dev libglib2.0-dev libcairo2-dev libbluetooth-dev"
+  echo "Fedora:        sudo dnf install pkgconf gtk4-devel glib2-devel cairo-devel bluez-libs-devel"
+  exit 1
+fi
+echo "build libraries OK: gtk4 gio-2.0 cairo bluez"
+command -v pactl >/dev/null || echo "warning: pactl missing - the hearing and seal tests need it (docs/LINUX.md)"
+{ command -v paplay || command -v pw-play || command -v aplay; } >/dev/null 2>&1 || echo "warning: no paplay/pw-play/aplay - test tones unavailable (docs/LINUX.md)"
+{ command -v zenity || command -v kdialog; } >/dev/null 2>&1 || echo "warning: no zenity/kdialog - equalizer profile import/export unavailable (docs/LINUX.md)"
+'''
+
+[tasks."release:check"]
+description = "Run the release gate (tools/release_gate.py)"
+run = "python tools/release_gate.py"

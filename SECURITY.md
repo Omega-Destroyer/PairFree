@@ -1,7 +1,8 @@
 # Security policy
 
-PairFree talks directly to Bluetooth devices and never to a server. A security
-problem here is therefore mostly one of the app, the desktop programs or the
+PairFree talks directly to Bluetooth devices. The Android app has no internet
+permission, and the desktop programs contact only GitHub, for the update check,
+and only if you allowed it. A security problem here is therefore mostly one of the app, the desktop programs or the
 tools: a crash or memory exhaustion from a malformed device reply, a report that
 leaks a device address or a person's name, a release artefact that can be
 replaced, or a permission the app should not need.
@@ -34,8 +35,9 @@ The latest release and `main` receive fixes. Older releases are not maintained.
 - Problems that need physical access to the phone or computer.
 - Bluetooth range denial of service, or a device that simply answers badly
   (PairFree must not crash; a reproducible crash is still worth reporting).
-- Reports that only contain a device address or a name: those are handled by the
-  report masking rules, and a report that still leaks one is in scope.
+- A device address or name that you yourself put in a report. A report or log
+  that PairFree creates and that still shows an unmasked address, serial number
+  or name is in scope.
 
 ## Secrets
 

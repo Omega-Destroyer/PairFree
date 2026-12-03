@@ -1,27 +1,26 @@
 # Tooling for PairFree (https://mise.jdx.dev). Install with `mise install`, prepare with
 # `mise setup`, then run the tasks with `mise run <task>` (or `mise <task>`).
-# System libraries (GTK 4, BlueZ, Cairo) are not installed from here: `mise doctor` checks
-# them and prints the apt/dnf line to run when one is missing (docs/LINUX.md).
+# System libraries (GTK 4, BlueZ, Cairo) are only needed for the Linux desktop build, and are not
+# installed from here: `mise doctor` (Linux only) checks them and prints the apt/dnf line to run
+# when one is missing (docs/LINUX.md).
 
 [tools]
-java = "27" # Gradle 9.8.1 + AGP 9.4.1 build with it (docs/DEVELOPMENT.md: JDK 17+)
-python = "3.14" # the tools/ suite and its tests (docs/DEVELOPMENT.md: Python 3.9+)
-android-sdk = "23.0" # provides ANDROID_HOME for the android/ build
-uv = "latest" # installs Pillow into the pinned Python
+java = "25" # the JDK the Gradle daemon asks for (android/gradle/gradle-daemon-jvm.properties)
+python = "3.13" # the tools/ suite and its tests (what CI runs; docs/DEVELOPMENT.md)
+# The Android SDK is not installed from here: set ANDROID_HOME to your own (Android Studio brings one).
 
 [tasks.setup]
-description = "Check the system libraries, then install the Python dependencies"
-depends = ["doctor"]
-run = "uv pip install --system pillow==13.0.0"
+description = "Install the Python dependencies (requirements.txt)"
+run = "python -m pip install -r requirements.txt"
 
 [tasks.test]
 description = "Run the Python tool and data tests (tools/test_*.py)"
 run = "python -m unittest discover -s tools -v"
 
 [tasks."test:android"]
-description = "Run the Android protocol tests against the shared test vectors"
+description = "Run the Android protocol and app tests and lint (the checks CI runs)"
 dir = "{{ config_root }}/android"
-run = "./gradlew :protocol:test"
+run = "./gradlew :protocol:test :app:testDebugUnitTest :app:lintDebug"
 
 [tasks."android:apk"]
 description = "Build the Android debug APK"
@@ -41,6 +40,7 @@ run = "./gradlew -p ../desktop :app:linkReleaseExecutableLinuxX64"
 [tasks."desktop:run"]
 description = "Build the Linux debug executable and run it"
 depends = ["desktop:build"]
+dir = "{{ config_root }}"
 run = "./desktop/app/build/bin/linuxX64/debugExecutable/PairFree.kexe"
 
 [tasks.site]
@@ -65,7 +65,3 @@ command -v pactl >/dev/null || echo "warning: pactl missing - the hearing and se
 { command -v paplay || command -v pw-play || command -v aplay; } >/dev/null 2>&1 || echo "warning: no paplay/pw-play/aplay - test tones unavailable (docs/LINUX.md)"
 { command -v zenity || command -v kdialog; } >/dev/null 2>&1 || echo "warning: no zenity/kdialog - equalizer profile import/export unavailable (docs/LINUX.md)"
 '''
-
-[tasks."release:check"]
-description = "Run the release gate (tools/release_gate.py)"
-run = "python tools/release_gate.py"

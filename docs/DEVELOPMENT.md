@@ -60,6 +60,8 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tools -v
 ```
 
+[mise](https://mise.jdx.dev) can install the pinned tools and run the common tasks from `mise.toml` (`mise install`, `mise setup`, `mise run test`); it is optional.
+
 `requirements.txt` holds the one package the tools need (Pillow, for the icon and picture generators). CI (`.github/workflows/ci.yml`) runs the Python suite on Python 3.13, so an older Python may need an older Pillow.
 
 The Android protocol module runs the same test vectors. It needs the Android SDK, and Gradle runs on JDK 25 (`android/gradle/gradle-daemon-jvm.properties`; Gradle downloads it when it is missing). Android Studio brings both.

@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -15,6 +16,7 @@ concurrency:
 jobs:
   python:
     name: Python tools
+    timeout-minutes: 20
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -29,20 +31,23 @@ jobs:
 
   workflows:
     name: Workflow lint
+    timeout-minutes: 20
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - run: docker run --rm -v "$PWD:/repo" --workdir /repo rhysd/actionlint:latest -color
+      - run: docker run --rm -v "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.7 -color
 
   android:
     name: Android protocol and app
+    timeout-minutes: 45
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - uses: gradle/actions/wrapper-validation@v4
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "25"
       # The runner image already has the Android SDK; accepting its licences lets
       # AGP download the platform and build-tools named by the build itself.
       - name: Accept the Android SDK licences
@@ -58,13 +63,14 @@ jobs:
 
   desktop:
     name: Desktop tests (Linux)
+    timeout-minutes: 45
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "25"
       - uses: gradle/actions/setup-gradle@v4
       - uses: actions/cache@v4
         with:
@@ -78,13 +84,14 @@ jobs:
 
   windows:
     name: Desktop tests (Windows)
+    timeout-minutes: 45
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "25"
       - uses: gradle/actions/setup-gradle@v4
       - name: Windows Bluetooth tests
         run: .\android\gradlew.bat -p desktop :windows:mingwX64Test --no-configuration-cache --stacktrace

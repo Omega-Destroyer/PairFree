@@ -355,7 +355,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
 
     /** The paired device at the address of [earbuds] in a recording; the address itself goes into no report. */
     private fun pairedFor(earbuds: VendorRecording.Earbuds): Paired? {
-        val address = earbuds.address?.reversedArray()?.joinToString(":") { "%02X".format(it) } ?: return null
+        val address = earbuds.address?.reversedArray()?.joinToString(":") { (it.toInt() and 0xFF).toString(16).padStart(2, '0').uppercase() } ?: return null
         return _paired.value.firstOrNull { it.address.equals(address, ignoreCase = true) }
     }
 

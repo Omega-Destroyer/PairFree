@@ -3,9 +3,8 @@
 This records the design decisions made so far. It covers the Android app first.
 iOS and Windows follow the same structure.
 
-Mockups for every screen live on a private design canvas held by the
-project owner. Before the repository goes public, export screenshots into
-`docs/design/` so this document stands on its own.
+Screenshots of the built app are in `docs/screenshots/`, and the looks are
+described below and in [LOOKS.md](LOOKS.md).
 
 ## Requirements
 

@@ -7,7 +7,6 @@
     "slug": "soundpeats",
     "table": "gen_models_table",
     "deviations": {
-      "gap_audit": "the audit could apply: SOUNDPEATS' generated Tables.kt holds the wire constants (Wire, Gaia, CapsuleWire) and the command list; it has not been added to GapAuditTest (checked 2026-12-04).",
       "gradle_task": "predates the check (2026-12-04); not investigated"
     }
   },
@@ -178,8 +177,6 @@
     "slug": "baseus",
     "table": "gen_baseus_table",
     "deviations": {
-      "gap_audit": "the audit does not fit as built: Baseus' generated table (BaseusTables.kt) is a model catalogue, and the opcode lists of the vendor's app are two hand-written sets in BaseusWire.kt (57 read, 47 write). Checked 2026-12-04: 26 of those opcodes are named by no session (read 1c 2a 2c 2f 35 4b 59 5a 5d 70 71 8a 9a; write 1a 2b 2d 2e 37 4c 5c 5e 5f 60 72 9b fe); docs/baseus/COMMANDS.md and TRANSPORT.md mention them; whether each one is explained there was not checked opcode by opcode. Auditing them needs the two sets as data (data/baseus/opcodes.json).",
-      "test_input": "predates the check (2026-12-04); not investigated",
       "commands_json": "predates the check (2026-12-04); not investigated"
     }
   },

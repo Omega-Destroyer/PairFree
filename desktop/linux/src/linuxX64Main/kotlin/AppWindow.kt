@@ -1,4 +1,4 @@
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class, kotlinx.coroutines.DelicateCoroutinesApi::class)
+@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
 
 package io.github.omegadestroyer.pairfree.linux
 
@@ -68,9 +68,10 @@ import kotlinx.cinterop.reinterpret
 import kotlinx.cinterop.staticCFunction
 import kotlinx.cinterop.toKString
 import platform.posix.getenv
-import kotlinx.coroutines.DelicateCoroutinesApi
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlin.concurrent.AtomicInt
 import kotlin.concurrent.AtomicReference
@@ -86,7 +87,7 @@ private object State {
     var settings: DesktopSettings? = null
     var settingsPath: String = ""
     var tray: LinuxTray? = null
-    var host: Host? = null
+    var host: LinuxHost? = null
 }
 
 private fun invalidate() {
@@ -254,6 +255,7 @@ fun runAppWindow(settings: DesktopSettings, settingsPath: String, create: (Host,
     g_application_run(gtkApp.reinterpret(), 0, null)
     // A hearing test still open turned the volume up: put it back.
     State.host?.tones?.end()
+    State.host?.close()
     pendingCreate = null
     g_object_unref(gtkApp)
 }
@@ -265,6 +267,8 @@ private var pendingCreate: ((Host, invalidate: () -> Unit) -> DesktopApp)? = nul
 private class LinuxHost(
     override val settingsPath: String,
 ) : Host {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
     val systemColors: () -> SystemColors = ::linuxSystemColors
 
     override fun openBluetoothSettings() {
@@ -298,10 +302,15 @@ private class LinuxHost(
         }
     }
 
-    override val tones: io.github.omegadestroyer.pairfree.ui.TonePlayer = LinuxTonePlayer { run -> runOnUi(run) }
+    override val tones: io.github.omegadestroyer.pairfree.ui.TonePlayer = LinuxTonePlayer(scope) { run -> runOnUi(run) }
 
     override fun background(work: () -> Unit) {
-        GlobalScope.launch(Dispatchers.Default) { work() }
+        scope.launch { work() }
+    }
+
+    /** Ends the work this host started; called when the window's application quits. */
+    fun close() {
+        scope.cancel()
     }
 
     override fun runOnUi(work: () -> Unit) = io.github.omegadestroyer.pairfree.linux.runOnUi(work)

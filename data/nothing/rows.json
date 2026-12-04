@@ -1,0 +1,89 @@
+{
+  "brand": "nothing",
+  "class": "Nothing",
+  "prefix": [
+    "nt_"
+  ],
+  "complete": true,
+  "titles": {
+    "nt_eq_band": "setting_nt_eq_band",
+    "nt_eq_hz": "setting_nt_eq_hz",
+    "nt_eq_q": "setting_nt_eq_q"
+  },
+  "notes": {
+    "nt_eq_band": "setting_nt_eq_band_note"
+  },
+  "groups": {
+    "nt_advanced_eq": "setting_advanced_eq"
+  },
+  "action_start": {
+    "nt_eq_reset": "setting_nt_eq_reset"
+  },
+  "options": {
+    "t_nt_eq_band": {
+      "#": [
+        "setting_nt_eq_band_number({o})"
+      ],
+      "*": [
+        "{o}"
+      ],
+      "00": [
+        "setting_nt_eq_band_number({n})"
+      ],
+      "01": [
+        "setting_nt_eq_band_number({n})"
+      ],
+      "02": [
+        "setting_nt_eq_band_number({n})"
+      ]
+    }
+  },
+  "option_keys": {
+    "nt_eq_band": "t_nt_eq_band"
+  },
+  "option_prefixes": {},
+  "title_prefixes": {
+    "nt_eq_gain_": "setting_nt_eq_gain({tail})"
+  },
+  "levels": {
+    "nt_eq_hz": {
+      "kind": "format",
+      "name": "hz"
+    },
+    "nt_eq_q": {
+      "kind": "tenths"
+    },
+    "nt_eq_gain_1": {
+      "kind": "half_db",
+      "name": "db"
+    },
+    "nt_eq_gain_2": {
+      "kind": "half_db",
+      "name": "db"
+    },
+    "nt_eq_gain_3": {
+      "kind": "half_db",
+      "name": "db"
+    },
+    "nt_eq_gain_4": {
+      "kind": "half_db",
+      "name": "db"
+    },
+    "nt_eq_gain_5": {
+      "kind": "half_db",
+      "name": "db"
+    },
+    "nt_eq_gain_6": {
+      "kind": "half_db",
+      "name": "db"
+    },
+    "nt_eq_gain_7": {
+      "kind": "half_db",
+      "name": "db"
+    },
+    "nt_eq_gain_8": {
+      "kind": "half_db",
+      "name": "db"
+    }
+  }
+}

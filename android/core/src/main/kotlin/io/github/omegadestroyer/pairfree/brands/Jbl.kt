@@ -33,7 +33,9 @@ import kotlinx.coroutines.ensureActive
 
 /** JBL (docs/jbl/PROTOCOL.md). */
 object JblSpec : BrandSpec(Brand.JBL) {
-    override val officialApp = "JBL Headphones"
+    override val officialApp = "JBL Headphones"
+
+    override val rows get() = io.github.omegadestroyer.pairfree.rows.JblRows.data
 
     /** JBL's LE models may need a scan to be found (docs/jbl/PROTOCOL.md section 3). */
     override val needsScan: Boolean get() = true

@@ -30,7 +30,9 @@ import kotlinx.coroutines.withTimeoutOrNull
 
 /** SOUNDPEATS (docs/soundpeats/PROTOCOL.md). Its QCY-built models go to [QcySpec]'s driver under SOUNDPEATS' name. */
 object SoundpeatsSpec : BrandSpec(Brand.SOUNDPEATS) {
-    override val officialApp = "PeatsAudio or SOUNDPEATS"
+    override val officialApp = "PeatsAudio or SOUNDPEATS"
+
+    override val rows get() = io.github.omegadestroyer.pairfree.rows.SoundpeatsRows.data
     override val controls: Controls get() = Controls.SOUNDPEATS
     override val hasFactoryReset: Boolean get() = true
 

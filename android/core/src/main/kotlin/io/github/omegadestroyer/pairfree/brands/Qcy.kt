@@ -29,7 +29,9 @@ import kotlinx.io.IOException
 
 /** QCY (docs/qcy/PROTOCOL.md), and SOUNDPEATS' QCY-built models, which come here from [SoundpeatsSpec] with `soldAs`. */
 object QcySpec : BrandSpec(Brand.QCY) {
-    override val officialApp = "QCY"
+    override val officialApp = "QCY"
+
+    override val rows get() = io.github.omegadestroyer.pairfree.rows.QcyRows.data
 
     /** QCY's earbuds are always found by a scan (docs/qcy/PROTOCOL.md section 2). */
     override val needsScan: Boolean get() = true

@@ -14,7 +14,9 @@ import io.github.omegadestroyer.pairfree.protocol.oneplus.OneplusWire
 
 /** OnePlus and OPPO, over HeyMelody's protocol (docs/oneplus/PROTOCOL.md). */
 object OneplusSpec : BrandSpec(Brand.ONEPLUS) {
-    override val officialApp = "HeyMelody"
+    override val officialApp = "HeyMelody"
+
+    override val rows get() = io.github.omegadestroyer.pairfree.rows.OneplusRows.data
 
     override fun eqNote(device: Paired): EqNote = EqNote.ONEPLUS
 

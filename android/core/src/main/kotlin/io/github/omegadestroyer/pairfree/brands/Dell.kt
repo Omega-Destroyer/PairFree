@@ -16,7 +16,9 @@ import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
 import kotlinx.io.IOException
 
 object DellSpec : BrandSpec(Brand.DELL) {
-    override val officialApp = "Dell Audio"
+    override val officialApp = "Dell Audio"
+
+    override val rows get() = io.github.omegadestroyer.pairfree.rows.DellRows.data
     override val offersRecording: Boolean get() = false
     override val mayHaveNoise: Boolean get() = true
 

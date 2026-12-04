@@ -1,0 +1,505 @@
+{
+  "brand": "soundcore",
+  "class": "Soundcore",
+  "prefix": [
+    "a3954_",
+    "a3959_",
+    "sc_"
+  ],
+  "complete": true,
+  "titles": {
+    "a3954_air_pressure": "setting_a3954_air_pressure",
+    "a3954_airplane_mode": "setting_audio_mode",
+    "a3954_ambient_mode": "noise_control",
+    "a3954_anc_strength": "setting_anc_level",
+    "a3954_auto_power_off": "auto_shutdown",
+    "a3954_auto_power_off_duration": "setting_power_off_timer",
+    "a3954_case_atmospheric": "setting_adaptive_audio",
+    "a3954_case_camera": "setting_group_other",
+    "a3954_case_find": "find_earbuds",
+    "a3954_case_language": "setting_ca_language",
+    "a3954_case_spatial": "setting_spatial_audio",
+    "a3954_easy_chat": "setting_speak_to_chat",
+    "a3954_easy_chat_wait": "setting_voice_detect_wait",
+    "a3954_spatial_mode": "setting_a3954_spatial_mode",
+    "a3954_transparency_strength": "setting_ambient_volume",
+    "a3954_volume_limit": "setting_hearing_protection",
+    "a3954_volume_limit_db": "setting_hearing_protection",
+    "a3954_wind_noise": "setting_wind_reduction",
+    "a3959_adaptive_level": "setting_a3959_adaptive_level",
+    "a3959_manual_strength": "setting_anc_level",
+    "a3959_nc_mode": "setting_a3959_nc_mode",
+    "a3959_scene": "setting_a3959_scene",
+    "a3959_wind_noise": "setting_wind_reduction",
+    "sc_a10_alarm": "setting_sc_a10_alarm",
+    "sc_a10_countdown": "setting_sc_a10_countdown",
+    "sc_a10_play_time": "setting_sc_a10_play_time",
+    "sc_a10_volume": "setting_sc_a10_volume",
+    "sc_adaptive_noise": "setting_sc_adaptive_noise",
+    "sc_ambient_sound_prompt": "setting_sc_ambient_sound_prompt",
+    "sc_anc_sensor": "setting_sc_anc_sensor",
+    "sc_auto_power_off": "setting_sc_auto_power_off",
+    "sc_bass_up": "setting_sc_bass_up",
+    "sc_battery_alert": "setting_sc_battery_alert",
+    "sc_blood_oxygen": "setting_sc_blood_oxygen",
+    "sc_calibrate_in_ear_result": "setting_sc_calibrate_in_ear_result",
+    "sc_calibrate_neck_result": "setting_sc_calibrate_neck_result",
+    "sc_calibrate_table_result": "setting_sc_calibrate_table_result",
+    "sc_calibrate_worn_result": "setting_sc_calibrate_worn_result",
+    "sc_call_mix": "setting_sc_call_mix",
+    "sc_call_noise": "setting_sc_call_noise",
+    "sc_case_biosync": "setting_sc_case_biosync",
+    "sc_case_charging_reminder": "setting_sc_case_charging_reminder",
+    "sc_case_data_sync": "setting_sc_case_data_sync",
+    "sc_case_firmware": "setting_sc_case_firmware",
+    "sc_case_low_battery": "setting_sc_case_low_battery",
+    "sc_case_noise_alert": "setting_sc_case_noise_alert",
+    "sc_case_notifications": "setting_sc_case_notifications",
+    "sc_case_sleep_check": "setting_sc_case_sleep_check",
+    "sc_case_sleep_report": "setting_sc_case_sleep_report",
+    "sc_case_sound": "setting_sc_case_sound",
+    "sc_connect_tone": "setting_sc_connect_tone",
+    "sc_dongle_connect": "setting_sc_dongle_connect",
+    "sc_dongle_low_power": "setting_sc_dongle_low_power",
+    "sc_dongle_remove": "setting_sc_dongle_remove",
+    "sc_dongle_type": "setting_sc_dongle_type",
+    "sc_easy_chat": "setting_sc_easy_chat",
+    "sc_hear_id": "setting_sc_hear_id",
+    "sc_heart_rate": "setting_sc_heart_rate",
+    "sc_heart_rate_value": "setting_sc_heart_rate_value",
+    "sc_in_ear_tone": "setting_sc_in_ear_tone",
+    "sc_life_nc_eq": "setting_sc_life_nc_eq",
+    "sc_light_colour": "setting_sc_light_colour",
+    "sc_light_mode": "setting_sc_light_mode",
+    "sc_low_battery_prompt": "setting_sc_low_battery_prompt",
+    "sc_manual_shutdown": "setting_sc_manual_shutdown",
+    "sc_max_volume": "setting_sc_max_volume",
+    "sc_max_volume_switch": "setting_sc_max_volume_switch",
+    "sc_mfb_hold": "setting_sc_mfb_hold",
+    "sc_microphone": "setting_sc_microphone",
+    "sc_mode_voice_prompt": "setting_sc_mode_voice_prompt",
+    "sc_nc_double_press": "setting_sc_nc_double_press",
+    "sc_neck_angle": "setting_sc_neck_angle",
+    "sc_neck_report": "setting_sc_neck_report",
+    "sc_neck_tilt_front": "setting_sc_neck_tilt_front",
+    "sc_neck_tilt_side": "setting_sc_neck_tilt_side",
+    "sc_open_surround": "setting_sc_open_surround",
+    "sc_open_surround_level": "setting_sc_open_surround_level",
+    "sc_pairing_mode": "setting_bose_pairing_mode",
+    "sc_peer_connect": "setting_bose_peer_connect",
+    "sc_peer_delete": "setting_sh_peer_delete",
+    "sc_peer_disconnect": "setting_bose_peer_disconnect",
+    "sc_personal_anc_result": "setting_sc_personal_anc_result",
+    "sc_power_off_tone": "setting_sc_power_off_tone",
+    "sc_press_sensitivity": "setting_sc_press_sensitivity",
+    "sc_sedentary": "setting_sc_sedentary",
+    "sc_side_tone": "setting_sc_side_tone",
+    "sc_sitting_posture": "setting_sc_sitting_posture",
+    "sc_smart_play": "setting_sc_smart_play",
+    "sc_sound_field": "setting_sc_sound_field",
+    "sc_sound_leak_compensation": "setting_sc_sound_leak_compensation",
+    "sc_spatial_audio": "setting_sc_spatial_audio",
+    "sc_steps": "setting_sc_steps",
+    "sc_super_hearing": "setting_sc_super_hearing",
+    "sc_super_volume": "setting_sc_super_volume",
+    "sc_surround_sound": "setting_sc_surround_sound",
+    "sc_vibration": "setting_sc_vibration",
+    "sc_voice_commands": "setting_sc_voice_commands",
+    "sc_voice_language": "setting_sc_voice_language",
+    "sc_voice_pickup": "setting_sc_voice_pickup",
+    "sc_voice_prompt": "setting_sc_mode_voice_prompt",
+    "sc_voice_tone": "setting_sc_voice_tone",
+    "sc_voice_wake": "setting_sc_voice_wake",
+    "sc_volume_balance": "setting_sc_volume_balance",
+    "sc_volume_limit": "setting_sc_volume_limit",
+    "sc_volume_limit_db": "setting_sc_volume_limit_db",
+    "sc_wearing_detection": "setting_sc_wearing_detection"
+  },
+  "notes": {
+    "sc_a10_alarm": "setting_sc_a10_alarm_note",
+    "sc_call_noise": "setting_sc_call_noise_note",
+    "sc_easy_chat": "setting_sc_easy_chat_note",
+    "sc_hear_id": "setting_sc_hear_id_note",
+    "sc_voice_wake": "setting_sc_voice_wake_note"
+  },
+  "groups": {
+    "sc_case": "setting_sc_case",
+    "sc_device": "setting_sc_device",
+    "sc_dongle": "setting_sc_dongle",
+    "sc_health": "setting_sc_health",
+    "sc_hear_id": "setting_sc_hear_id",
+    "sc_life_nc": "setting_eq_preset",
+    "sc_limit": "setting_hearing_protection",
+    "sc_neck": "setting_sc_neck",
+    "sc_peers": "setting_group_peers",
+    "sc_player": "setting_sc_player",
+    "sc_tests": "setting_sc_tests"
+  },
+  "action_start": {
+    "sc_a10_alarm_clear": "setting_sc_a10_alarm_clear",
+    "sc_a10_pause": "setting_sc_a10_pause",
+    "sc_a10_play": "setting_sc_a10_play",
+    "sc_calibrate_in_ear": "setting_sc_calibrate_in_ear",
+    "sc_calibrate_neck": "setting_sc_calibrate_neck",
+    "sc_calibrate_table": "setting_sc_calibrate_table",
+    "sc_calibrate_worn": "setting_sc_calibrate_worn",
+    "sc_dongle_disconnect": "setting_sc_dongle_disconnect",
+    "sc_hear_id_delete": "setting_sc_hear_id_delete",
+    "sc_neck_clear": "setting_sc_neck_clear",
+    "sc_neck_history": "setting_sc_neck_history",
+    "sc_personal_anc": "setting_sc_personal_anc",
+    "sc_personal_anc_reset": "setting_sc_personal_anc_reset"
+  },
+  "action_stop": {
+    "sc_calibrate_in_ear": "setting_sc_calibrating",
+    "sc_calibrate_neck": "setting_sc_calibrating",
+    "sc_calibrate_table": "setting_sc_calibrating",
+    "sc_calibrate_worn": "setting_sc_calibrating",
+    "sc_personal_anc": "setting_sc_personal_anc_cancel"
+  },
+  "options": {
+    "t_a3954_": {
+      "#": [
+        "{o}"
+      ],
+      "*": [
+        "{H}"
+      ],
+      "@any": [
+        "{any}"
+      ]
+    },
+    "t_a3954_ambient_mode": {
+      "*": [
+        "setting_a3954_airplane_mode"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "anc": [
+        "setting_anc"
+      ],
+      "normal": [
+        "anc_off"
+      ],
+      "transparency": [
+        "anc_transparency"
+      ]
+    },
+    "t_a3954_auto_power_off_duration": {
+      "#": [
+        "setting_power_off_timer_minutes({o})"
+      ],
+      "*": [
+        "{o}"
+      ],
+      "00": [
+        "setting_power_off_timer_minutes({n})"
+      ],
+      "01": [
+        "setting_power_off_timer_minutes({n})"
+      ],
+      "02": [
+        "setting_power_off_timer_minutes({n})"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "off": [
+        "action_off"
+      ]
+    },
+    "t_a3959_nc_mode": {
+      "*": [
+        "a3959_multi_scene"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "adaptive": [
+        "a3959_adaptive"
+      ],
+      "manual": [
+        "a3959_manual"
+      ]
+    },
+    "t_a3959_scene": {
+      "*": [
+        "a3959_indoor"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "outdoor": [
+        "a3959_outdoor"
+      ],
+      "transport": [
+        "a3959_transport"
+      ]
+    },
+    "t_sc_a10_countdown": {
+      "#": [
+        "shutdown_minutes({o})"
+      ],
+      "*": [
+        "action_off"
+      ],
+      "00": [
+        "shutdown_minutes({n})"
+      ],
+      "01": [
+        "shutdown_minutes({n})"
+      ],
+      "02": [
+        "shutdown_minutes({n})"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "keep": [
+        "setting_sc_keep_playing"
+      ]
+    },
+    "t_sc_calibrate_": {
+      "*": [
+        "setting_sc_failed"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "passed": [
+        "setting_sc_passed"
+      ]
+    },
+    "t_sc_dongle_type": {
+      "*": [
+        "setting_sc_dongle_other"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "oculus": [
+        "setting_sc_dongle_oculus"
+      ],
+      "pc": [
+        "setting_sc_dongle_pc"
+      ],
+      "phone": [
+        "setting_sc_dongle_phone"
+      ],
+      "playstation": [
+        "setting_sc_dongle_playstation"
+      ],
+      "switch": [
+        "setting_sc_dongle_switch"
+      ]
+    },
+    "t_sc_life_nc_eq": {
+      "*": [
+        "setting_sc_life_nc_original"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "sc_life_nc_bass": [
+        "setting_sc_life_nc_bass"
+      ],
+      "sc_life_nc_office": [
+        "setting_sc_life_nc_office"
+      ]
+    },
+    "t_sc_light_colour": {
+      "*": [
+        "setting_sc_colour_purple"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "blue": [
+        "setting_sc_colour_blue"
+      ],
+      "coral": [
+        "setting_sc_colour_coral"
+      ],
+      "pink": [
+        "setting_sc_colour_pink"
+      ],
+      "violet": [
+        "setting_sc_colour_violet"
+      ]
+    },
+    "t_sc_light_mode": {
+      "*": [
+        "setting_sc_light_saving"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "breathing": [
+        "setting_sc_light_breathing"
+      ],
+      "on": [
+        "setting_sc_light_on"
+      ]
+    },
+    "t_sc_mfb_hold": {
+      "*": [
+        "action_none"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "assistant": [
+        "setting_ca_assistant"
+      ],
+      "bass": [
+        "setting_sc_action_bass"
+      ],
+      "nap": [
+        "setting_sc_action_nap"
+      ]
+    },
+    "t_sc_neck_report": {
+      "*": [
+        "action_off"
+      ],
+      "@any": [
+        "{any}"
+      ]
+    },
+    "t_sc_press_sensitivity": {
+      "*": [
+        "setting_sc_press_firmest"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "firm": [
+        "setting_sc_press_firm"
+      ],
+      "high": [
+        "setting_sc_press_high"
+      ],
+      "low": [
+        "setting_sc_press_low"
+      ],
+      "medium": [
+        "setting_sc_press_medium"
+      ],
+      "normal": [
+        "setting_sc_press_normal"
+      ],
+      "soft": [
+        "setting_sc_press_soft"
+      ],
+      "softest": [
+        "setting_sc_press_softest"
+      ]
+    },
+    "t_sc_voice_language": {
+      "*": [
+        "setting_sc_language_english"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "chinese": [
+        "setting_sc_language_chinese"
+      ]
+    }
+  },
+  "option_keys": {
+    "a3954_": "t_a3954_",
+    "a3954_air_pressure": "t_a3954_",
+    "a3954_airplane_mode": "t_a3954_",
+    "a3954_ambient_mode": "t_a3954_ambient_mode",
+    "a3954_anc_strength": "t_a3954_",
+    "a3954_auto_power_off": "t_a3954_",
+    "a3954_auto_power_off_duration": "t_a3954_auto_power_off_duration",
+    "a3954_case_atmospheric": "t_a3954_",
+    "a3954_case_camera": "t_a3954_",
+    "a3954_case_find": "t_a3954_",
+    "a3954_case_language": "t_a3954_",
+    "a3954_case_spatial": "t_a3954_",
+    "a3954_easy_chat": "t_a3954_",
+    "a3954_easy_chat_wait": "t_a3954_",
+    "a3954_spatial_mode": "t_a3954_",
+    "a3954_transparency_strength": "t_a3954_",
+    "a3954_volume_limit": "t_a3954_",
+    "a3954_volume_limit_db": "t_a3954_",
+    "a3954_wind_noise": "t_a3954_",
+    "a3959_nc_mode": "t_a3959_nc_mode",
+    "a3959_scene": "t_a3959_scene",
+    "sc_a10_countdown": "t_sc_a10_countdown",
+    "sc_a10_play_time": "t_sc_a10_countdown",
+    "sc_calibrate_": "t_sc_calibrate_",
+    "sc_calibrate_in_ear": "t_sc_calibrate_",
+    "sc_calibrate_in_ear_result": "t_sc_calibrate_",
+    "sc_calibrate_neck": "t_sc_calibrate_",
+    "sc_calibrate_neck_result": "t_sc_calibrate_",
+    "sc_calibrate_table": "t_sc_calibrate_",
+    "sc_calibrate_table_result": "t_sc_calibrate_",
+    "sc_calibrate_worn": "t_sc_calibrate_",
+    "sc_calibrate_worn_result": "t_sc_calibrate_",
+    "sc_dongle_type": "t_sc_dongle_type",
+    "sc_life_nc_eq": "t_sc_life_nc_eq",
+    "sc_light_colour": "t_sc_light_colour",
+    "sc_light_mode": "t_sc_light_mode",
+    "sc_mfb_hold": "t_sc_mfb_hold",
+    "sc_nc_double_press": "t_sc_mfb_hold",
+    "sc_neck_report": "t_sc_neck_report",
+    "sc_personal_anc_result": "t_sc_calibrate_",
+    "sc_press_sensitivity": "t_sc_press_sensitivity",
+    "sc_voice_language": "t_sc_voice_language"
+  },
+  "option_prefixes": {},
+  "confirm": {
+    "choices": {
+      "sc_peer_delete": {
+        "body": "setting_sh_peer_delete_body({o})",
+        "confirm": "setting_sh_peer_delete_confirm"
+      },
+      "sc_dongle_remove": {
+        "body": "setting_sh_peer_delete_body({o})",
+        "confirm": "setting_sh_peer_delete_confirm"
+      }
+    },
+    "actions": {
+      "sc_neck_clear": {
+        "body": "setting_sc_neck_clear_body"
+      },
+      "sc_hear_id_delete": {
+        "body": "setting_sc_hear_id_delete_body"
+      }
+    }
+  },
+  "information_words": [
+    "sc_personal_anc_result"
+  ],
+  "information_word_prefixes": [
+    "sc_calibrate_"
+  ],
+  "behaviours": {
+    "find_phone": "find_tone"
+  },
+  "levels": {
+    "sc_volume_limit_db": {
+      "kind": "format",
+      "name": "db"
+    },
+    "a3954_volume_limit_db": {
+      "kind": "format",
+      "name": "db"
+    },
+    "sc_volume_balance": {
+      "kind": "balance",
+      "middle": "zero",
+      "names": [
+        "setting_balance_left",
+        "setting_balance_right",
+        "setting_balance_middle"
+      ],
+      "origin": true
+    }
+  }
+}

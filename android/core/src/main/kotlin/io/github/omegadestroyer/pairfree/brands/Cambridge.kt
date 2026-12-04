@@ -17,7 +17,9 @@ import io.github.omegadestroyer.pairfree.protocol.cambridge.CambridgeTalk
 
 /** Cambridge Audio's Melomania: the legacy models (Melomania 2.8.12) and the Melomania Connect ones (A100, M100, P100, X100; GAIA v3). All their settings are rows. */
 object CambridgeSpec : BrandSpec(Brand.CAMBRIDGE) {
-    override val officialApp = "Melomania by Cambridge Audio"
+    override val officialApp = "Melomania by Cambridge Audio"
+
+    override val rows get() = io.github.omegadestroyer.pairfree.rows.CambridgeRows.data
 
     override val offersRecording: Boolean get() = false
 

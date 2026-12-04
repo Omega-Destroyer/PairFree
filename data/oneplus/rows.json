@@ -1,0 +1,101 @@
+{
+  "brand": "oneplus",
+  "class": "Oneplus",
+  "prefix": [
+    "oneplus_",
+    "op_"
+  ],
+  "complete": true,
+  "titles": {
+    "op_custom_eq": "setting_op_custom_eq",
+    "op_eq_new": "setting_op_eq_new",
+    "op_eq_preset": "setting_op_eq_preset",
+    "op_head_motion": "setting_op_head_answer",
+    "op_noise_level": "setting_op_noise_level",
+    "op_peer_connect": "setting_op_peer_connect",
+    "op_peer_disconnect": "setting_op_peer_disconnect",
+    "op_prompt_volume": "setting_op_prompt_volume",
+    "op_spatial": "setting_op_spatial",
+    "op_sw_11": "setting_op_sw_11",
+    "op_sw_17": "setting_op_sw_17",
+    "op_sw_19": "setting_op_sw_19",
+    "op_sw_24": "setting_op_sw_24",
+    "op_sw_28": "setting_op_sw_28",
+    "op_sw_29": "setting_op_sw_29",
+    "op_sw_4": "setting_op_sw_4",
+    "op_sw_50": "setting_op_sw_50",
+    "op_sw_53": "setting_op_sw_53",
+    "op_sw_55": "setting_op_sw_55",
+    "op_sw_58": "setting_op_sw_58",
+    "op_sw_59": "setting_op_sw_59",
+    "op_sw_9": "setting_op_sw_9",
+    "op_tap_level": "setting_op_tap_level"
+  },
+  "groups": {
+    "oneplus_head_motion": "setting_group_head_motion",
+    "oneplus_peers": "setting_group_peers",
+    "oneplus_sound_switches": "setting_group_sound"
+  },
+  "action_start": {
+    "op_eq_new": "setting_op_eq_new"
+  },
+  "options": {
+    "t_op_head_motion": {
+      "*": [
+        "op_head_shake"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "nod": [
+        "op_head_nod"
+      ]
+    },
+    "t_op_noise_level": {
+      "*": [
+        "op_level_more"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "less_noise": [
+        "op_level_less"
+      ],
+      "light": [
+        "op_level_light"
+      ],
+      "moderate": [
+        "op_level_moderate"
+      ],
+      "smart": [
+        "op_level_smart"
+      ],
+      "standard_noise": [
+        "op_level_standard"
+      ],
+      "strong": [
+        "op_level_strong"
+      ]
+    },
+    "t_op_spatial": {
+      "*": [
+        "action_off"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "fixed": [
+        "op_spatial_fixed"
+      ],
+      "head_tracking": [
+        "op_spatial_head"
+      ]
+    }
+  },
+  "option_keys": {
+    "op_head_motion": "t_op_head_motion",
+    "op_noise_level": "t_op_noise_level",
+    "op_spatial": "t_op_spatial"
+  },
+  "option_prefixes": {}
+}

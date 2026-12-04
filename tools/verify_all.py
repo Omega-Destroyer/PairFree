@@ -34,7 +34,8 @@ def decode(raw: bytes) -> str:
 def summarize(text: str, limit: int = 8):
     """The outcome of a Gradle or unittest log: 'ok' or the first failing lines."""
     lines = [l.strip() for l in text.splitlines()]
-    if any(l.startswith("BUILD SUCCESSFUL") for l in lines):
+    build_failed = any(l.startswith("BUILD FAILED") for l in lines)
+    if any(l.startswith("BUILD SUCCESSFUL") for l in lines) and not build_failed:
         return True, []
     if re.search(r"^OK( \(|$)", text, re.M) and "FAILED" not in text and "Ran " in text:
         return True, []
@@ -43,7 +44,7 @@ def summarize(text: str, limit: int = 8):
     if "What went wrong:" in text:
         i = text.index("What went wrong:")
         wrong = [l.strip() for l in text[i:i + 600].splitlines()[1:4] if l.strip()]
-    return False, (failed + wrong)[:limit] or ["no BUILD SUCCESSFUL in the log"]
+    return False, (failed + wrong)[:limit] or (["BUILD FAILED"] if build_failed else ["no BUILD SUCCESSFUL in the log"])
 
 
 def run(name, command, cwd, root, env=None, timeout=3600):
@@ -90,6 +91,29 @@ def main(argv=None):
     if root.drive.upper() in ("X:", "") or str(root).startswith("\\\\"):
         print(f"{root} is on the NAS: Gradle 9 refuses to build there. Run this in a worktree or the mirror on a local drive.", file=sys.stderr)
         return 2
+    lock = root / "build-logs" / "verify_all.lock"
+    lock.parent.mkdir(exist_ok=True)
+    if lock.exists():
+        try:
+            pid = int(lock.read_text().strip())
+            alive = subprocess.run(["tasklist", "/FI", f"PID eq {pid}"], capture_output=True, text=True).stdout if os.name == "nt" else ""
+            running = str(pid) in alive if os.name == "nt" else Path(f"/proc/{pid}").exists()
+        except (ValueError, OSError):
+            running = False
+        if running:
+            print(f"another verify_all (process {pid}) is running on {root}; two runs write the same logs and build folders. Wait for it.", file=sys.stderr)
+            return 2
+    lock.write_text(str(os.getpid()))
+    try:
+        return _run_steps(args, root)
+    finally:
+        try:
+            lock.unlink()
+        except OSError:
+            pass
+
+
+def _run_steps(args, root):
     plan = steps(root)
     chosen = [s for s in plan if (not args.only or s in args.only.split(",")) and s not in (args.skip.split(",") if args.skip else [])]
     results = []

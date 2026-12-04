@@ -21,6 +21,12 @@ class VerifyAll(unittest.TestCase):
         self.assertTrue(any(line.startswith("e: ") for line in why))
         self.assertEqual((False, ["no BUILD SUCCESSFUL in the log"]), v.summarize("nothing useful\n"))
 
+    def test_a_log_with_any_failed_build_is_a_failure(self):
+        # Two runs writing one log once left a BUILD FAILED above a BUILD SUCCESSFUL, and it counted as ok.
+        ok, why = v.summarize("BUILD FAILED in 1m\n\nBUILD SUCCESSFUL in 2m\n")
+        self.assertFalse(ok)
+        self.assertTrue(any("BUILD FAILED" in line for line in why))
+
     def test_every_platform_has_a_step(self):
         plan = v.steps(v.ROOT)
         self.assertEqual({"python", "android", "windows", "linux"}, set(plan))

@@ -36,9 +36,14 @@ class LinuxTransportTest {
     }
 
     @Test
-    fun treatsTheClassicAddressAsTheLeTargetUntilScanningExists() {
+    fun treatsTheClassicAddressAsTheLeTarget() {
         val target = LinuxTransport().at("AA:BB:CC:DD:EE:FF")
 
         assertEquals("AA:BB:CC:DD:EE:FF", target.address)
+    }
+
+    @Test
+    fun canScanForLeAdverts() {
+        assertTrue(LinuxTransport().mayScan)
     }
 }

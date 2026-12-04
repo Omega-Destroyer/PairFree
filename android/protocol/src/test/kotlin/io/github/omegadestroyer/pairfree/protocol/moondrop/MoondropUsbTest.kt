@@ -145,4 +145,19 @@ class MoondropUsbTest {
         for (no in listOf("4b3600000057000000 0000 00", "4b26000000 5800 00000000", "4b260000", "4c2600000052 0000000000")) assertFalse(full.allowed(no.replace(" ", "").bytes()), no)
         assertNotNull(full.bandEq.eqReport)
     }
+
+    @Test
+    fun theSpvTouchPageHasFivePackedBytesAndKeepsTheOtherEarbudsNibble() {
+        val s = spv()
+        assertTrue(s.start().any { it.hex() == "4b8024010 2".replace(" ", "") })
+        // The answer may start with the selector.
+        s.feed("4b 80 24 06 02 12 33 00 44 75".bytes())
+        val left = s.groups.first { it.key == "touch_left" }.settings.map { it as Setting.Choice }
+        assertEquals("play_pause", left[0].value)
+        assertEquals("previous", (s.groups.first { it.key == "touch_right" }.settings[0] as Setting.Choice).value)
+        assertEquals(listOf("4b01240512 43 00 44 75".replace(" ", "")), s.change(SettingChange.Choice("moondrop_touch_left_double", "volume_up"))!!.map { it.hex() })
+        assertEquals(listOf("4b80240102"), s.takeReadBacks().map { it.hex() })
+        assertTrue(s.allowed("4b8024 01 02".bytes()))
+        assertFalse(s.allowed("4b8024 01 07".bytes()))
+    }
 }

@@ -60,7 +60,7 @@ class SettingWords(private val strings: DesktopStrings) {
             "touch_right" -> "setting_group_touch_right"
             "touch_case" -> "setting_group_touch_case"
             "touch_dial" -> "setting_group_touch_dial"
-            "touch_buttons", "touch_default" -> "touch_controls"
+            "touch_buttons", "touch_default", "legacy_touch" -> "touch_controls"
             "sh_fit" -> "setting_group_sh_fit"
             "sh_auracast" -> "setting_group_sh_auracast"
             "sh_sensors" -> "setting_group_sh_sensors"
@@ -147,6 +147,17 @@ class SettingWords(private val strings: DesktopStrings) {
     else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key.startsWith("jb_")) t(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: "unknown") else if (key.startsWith("jbl_av_band_")) t("setting_jbl_av_band", key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
         "dell_conversation_focus" -> t("noise_control")
         "moondrop_dac_gain" -> t("setting_moondrop_dac_gain")
+        "moondrop_legacy_pause_play" -> t("setting_moondrop_legacy_pause_play")
+        "moondrop_legacy_previous" -> t("setting_moondrop_legacy_previous")
+        "moondrop_legacy_next" -> t("setting_moondrop_legacy_next")
+        "moondrop_legacy_volume_up" -> t("setting_moondrop_legacy_volume_up")
+        "moondrop_legacy_volume_down" -> t("setting_moondrop_legacy_volume_down")
+        "moondrop_legacy_answer_hang_up" -> t("setting_moondrop_legacy_answer_hang_up")
+        "moondrop_legacy_reject_call" -> t("setting_moondrop_legacy_reject_call")
+        "moondrop_legacy_start_assistant" -> t("setting_moondrop_legacy_start_assistant")
+        "moondrop_legacy_cancel_assistant" -> t("setting_moondrop_legacy_cancel_assistant")
+        "moondrop_legacy_noise_cancelling_on" -> t("setting_moondrop_legacy_noise_cancelling_on")
+        "moondrop_legacy_noise_cancelling_off" -> t("setting_moondrop_legacy_noise_cancelling_off")
         "moondrop_dac_led" -> t("setting_moondrop_dac_led")
         "moondrop_prompt_tone" -> t("setting_moondrop_prompt_tone")
         "moondrop_prompt_volume" -> t("setting_moondrop_prompt_volume")
@@ -1442,6 +1453,11 @@ class SettingWords(private val strings: DesktopStrings) {
             "transparency_off_anc" -> "setting_moondrop_order_transparency_off_anc"
             else -> "unknown"
         })
+        key.startsWith("moondrop_legacy_") -> {
+            val ear = when (option.substringBefore('_')) { "left" -> "setting_moondrop_ear_left"; "right" -> "setting_moondrop_ear_right"; "both" -> "setting_moondrop_ear_both"; else -> null }
+            val gesture = when (option.substringAfter('_')) { "single" -> "setting_touch_single"; "double" -> "setting_touch_double"; "triple" -> "setting_touch_triple"; "hold1" -> "setting_moondrop_touch_hold1"; "hold3" -> "setting_moondrop_touch_hold3"; else -> null }
+            if (ear == null || gesture == null) t("action_none") else t(ear) + ": " + t(gesture)
+        }
         key.startsWith("moondrop_touch_") -> t(when (option) {
             "play_pause" -> "action_play_pause"
             "previous" -> "action_previous"

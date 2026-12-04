@@ -37,6 +37,8 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
     private var gainIndex: Int? = null
     private var touchNow: ByteArray? = null
     private var touchDefault: ByteArray? = null
+    private var legacyNow: ByteArray? = null
+    private var legacyDefault: ByteArray? = null
     private var ancMode: String? = null
     private var ancCycle: ByteArray? = null
     private var playing: Boolean? = null
@@ -156,6 +158,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             packet.feature == MoondropWire.FEATURE_EQ -> onEq(packet, p)
             packet.isReply && packet.feature == MoondropWire.FEATURE_AUDIO_STORAGE -> onStorage(packet.command, p)
             packet.isReply && packet.feature == touch?.feature -> onTouch(packet.command, p)
+            packet.isReply && packet.feature == MoondropWire.FEATURE_EARBUD && touch == null -> onLegacy(packet.command, p)
             else -> false
         }
     }
@@ -340,6 +343,60 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         return true
     }
 
+    /** The legacy touch (feature 1): eleven bytes, one per action, with the current read's one leading byte (docs: tables.legacy in data/moondrop/commands.json). */
+    private fun onLegacy(number: Int, p: ByteArray): Boolean {
+        if (p.size != LEGACY_ACTIONS_SIZE && p.size != LEGACY_ACTIONS_SIZE + 1) return false
+        when (number) {
+            command(MoondropCommands.LEGACY_DEFAULT).get -> legacyDefault = p
+            command(MoondropCommands.LEGACY).get -> legacyNow = p
+            else -> return false
+        }
+        return true
+    }
+
+    private fun legacySlot(array: ByteArray, action: Int): Int = array[action + array.size - LEGACY_ACTIONS_SIZE].toInt() and 0xFF
+
+    /** "left_single", "both_hold3"... for a slot's byte, or "none" when it names no ear and gesture. */
+    private fun legacyAssignment(byte: Int): String {
+        val ear = MoondropTables.LEGACY_EARS[byte and 0xF0] ?: return "none"
+        val gesture = MoondropTables.LEGACY_GESTURES[byte and 0x0F] ?: return "none"
+        return "${ear}_$gesture"
+    }
+
+    private fun legacyByte(option: String): Int? {
+        val (ear, gesture) = option.split("_").takeIf { it.size == 2 } ?: return null
+        val e = MoondropTables.LEGACY_EARS.entries.firstOrNull { it.value == ear }?.key ?: return null
+        val g = MoondropTables.LEGACY_GESTURES.entries.firstOrNull { it.value == gesture }?.key ?: return null
+        return e or g
+    }
+
+    private fun changeLegacy(change: SettingChange.Choice): List<ByteArray>? {
+        val now = legacyNow ?: return null
+        val action = MoondropTables.LEGACY_ACTIONS.indexOf(change.key.removePrefix(LEGACY_PREFIX)).takeIf { it >= 0 } ?: return null
+        val byte = legacyByte(change.option) ?: return null
+        val next = now.copyOf()
+        next[action + now.size - LEGACY_ACTIONS_SIZE] = byte.toByte()
+        return writeLegacy(next)
+    }
+
+    private fun writeLegacy(bytes: ByteArray): List<ByteArray> {
+        legacyNow = bytes
+        readBacks = listOf(request(MoondropCommands.LEGACY))
+        return listOf(request(MoondropCommands.LEGACY, *IntArray(bytes.size) { bytes[it].toInt() and 0xFF }, set = true))
+    }
+
+    private fun legacyGroups(): List<SettingGroup> {
+        val now = legacyNow ?: return emptyList()
+        if (touch != null) return emptyList()
+        val options = listOf("left", "right", "both").flatMap { ear -> listOf("single", "double", "triple", "hold1", "hold3").map { "${ear}_$it" } }
+        val rows = MoondropTables.LEGACY_ACTIONS.mapIndexed { i, name -> Setting.Choice(LEGACY_PREFIX + name, legacyAssignment(legacySlot(now, i)), options) }
+        return buildList {
+            add(SettingGroup("legacy_touch", SettingTab.CONTROLS, rows))
+            val default = legacyDefault
+            if (default != null && !default.contentEquals(now)) add(SettingGroup("touch_default", SettingTab.CONTROLS, listOf(Setting.Action(KEY_TOUCH_DEFAULT))))
+        }
+    }
+
     private fun onBasic(number: Int, p: ByteArray): Boolean {
         val c = MoondropCommands.ALL.firstOrNull { it.feature == MoondropWire.FEATURE_BASIC && it.get == number } ?: return false
         when (c.id) {
@@ -382,6 +439,10 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         touch?.let {
             add(request(it.defaultId))
             add(request(it.currentId))
+        }
+        if (touch == null && MoondropWire.FEATURE_EARBUD in features) {
+            add(request(MoondropCommands.LEGACY_DEFAULT))
+            add(request(MoondropCommands.LEGACY))
         }
         if (MoondropWire.FEATURE_AUDIO_STORAGE in features) {
             add(request(MoondropCommands.PLAYBACK_STATUS))
@@ -458,7 +519,8 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
 
     override fun change(change: SettingChange): List<ByteArray>? {
         val key = change.key
-        if (change is SettingChange.Press && key == KEY_TOUCH_DEFAULT) return touchDefault?.let { writeTouch(it) }
+        if (change is SettingChange.Press && key == KEY_TOUCH_DEFAULT) return if (touch == null) legacyDefault?.let { writeLegacy(it) } else touchDefault?.let { writeTouch(it) }
+        if (change is SettingChange.Choice && key.startsWith(LEGACY_PREFIX)) return changeLegacy(change)
         if (change is SettingChange.Choice && key.startsWith(TOUCH_PREFIX)) return changeTouch(change)
         if (key.startsWith(SLEEP_PREFIX)) return changeSleep(change)
         if (change is SettingChange.Press && key.startsWith(FIND_PREFIX)) return find(key.removePrefix(FIND_PREFIX))
@@ -625,6 +687,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             cycleGroup()?.let { add(it) }
             sleepGroup()?.let { add(it) }
             addAll(touchGroups())
+            addAll(legacyGroups())
             if (MoondropWire.FEATURE_FIND in features) add(SettingGroup("find", SettingTab.DEVICE, FIND_TARGETS.map { Setting.Action(FIND_PREFIX + it) } + Setting.Action(FIND_PREFIX + "stop")))
         }
 
@@ -633,6 +696,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         public const val KEY_DAC_GAIN: String = "moondrop_dac_gain"
         public const val KEY_TOUCH_DEFAULT: String = "moondrop_touch_default"
         public const val TOUCH_PREFIX: String = "moondrop_touch_"
+        public const val LEGACY_PREFIX: String = "moondrop_legacy_"
         public const val SETTING_PREFIX: String = "moondrop_"
         public const val FIND_PREFIX: String = "moondrop_find_"
         public const val CYCLE_PREFIX: String = "moondrop_anc_cycle_"
@@ -645,6 +709,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         public const val KEY_SLEEP_STOP: String = "moondrop_sleep_stop"
 
         private const val CYCLE_BYTES = 5
+        private const val LEGACY_ACTIONS_SIZE = 11
         private const val EQ_CHUNK = 7
         private const val EQ_GAIN_SCALE = 60.0
         private const val EQ_Q_SCALE = 4096.0

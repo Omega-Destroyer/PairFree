@@ -114,6 +114,16 @@ public class SonySession(tableSet: Int, public val model: SonyModel? = null) : S
     private var codec: String? = null
     private var leAudio: Boolean? = null        // LE Audio on or off (LEA type 12, "classic only / LE and classic")
     private var leMode: Int? = null             // the LE Audio connection mode: 0 high reliability, 1 low latency, 2 low latency with the EQ restricted
+    /** The route the earbuds named for the next connection: 0 the serial channel, 1 Sony's GATT service (LEA_NTFY_PARAM type 0E); null until they say. */
+    public var reconnectRoute: Int? = null
+        private set
+
+    /** True once the earbuds asked for the GATT link to be dropped (19 0A); [closeRequested] hands it to the conversation. */
+    public var dropRequested: Boolean = false
+        private set
+
+    override fun closeRequested(): Boolean = dropRequested
+
     private var alertsExpected = false          // a change of ours makes the earbuds ask to confirm a reconnection: PairFree confirms it
     private var maxVolume: Int? = null          // the volume limit's step, 0 to 4 (SafeListeningInquiredType.MAX_VOL_LV_LIMIT)
     private var optimizerType: Int? = null      // the optimizer the earbuds have, by its type; null without one
@@ -435,7 +445,13 @@ public class SonySession(tableSet: Int, public val model: SonyModel? = null) : S
             S2.POWER_RET_PARAM, S2.POWER_NTFY_PARAM -> if (!readControls(p)) readSwitch(1, p)
             S2.SAR_AUTO_PLAY_RET_PARAM, S2.SAR_AUTO_PLAY_NTFY_PARAM -> readSwitch(1, p)
             // LE Audio on (0) or off (1), then how the change was made (LEA type 12).
-            S2.LEA_RET_PARAM, S2.LEA_NTFY_PARAM -> if (p.size >= 3 && p.u8(1) == LEA_CLASSIC_ONLY_TYPE && p.u8(2) in 0..1) leAudio = p.u8(2) == ON_V2
+            S2.LEA_RET_PARAM, S2.LEA_NTFY_PARAM -> when {
+                p.size >= 3 && p.u8(1) == LEA_CLASSIC_ONLY_TYPE && p.u8(2) in 0..1 -> leAudio = p.u8(2) == ON_V2
+                // Which route to reconnect over: 0 the serial channel, 1 Sony's GATT service (49 0E, then the address as text).
+                p.u8(0) == S2.LEA_NTFY_PARAM && p.size >= 3 && p.u8(1) == LEA_RECONNECT_TYPE && p.u8(2) in 0..1 -> reconnectRoute = p.u8(2)
+            }
+            // The earbuds ask to drop the GATT link (DISCONNECT_TANDEM_GATT_REQUEST, 19 0A): the channel closes, and the driver waits before opening it again.
+            S2.COMMON_NTFY_PARAM -> if (p.size >= 2 && p.u8(1) == DISCONNECT_TANDEM_GATT_TYPE) dropRequested = true
             S2.ALERT_NTFY_PARAM -> confirmAlert(p)
             NCASM_RET_PARAM, NCASM_NTFY_PARAM -> SonyNoise.of(2, p)?.let { noise = it }
             AUDIO_RET_PARAM, AUDIO_NTFY_PARAM -> when {
@@ -934,6 +950,8 @@ public class SonySession(tableSet: Int, public val model: SonyModel? = null) : S
         private const val CODEC_TYPE_SET1 = 0
         private const val CODEC_TYPE_SET2 = 2
         private const val LEA_CLASSIC_ONLY_TYPE = 12
+        private const val LEA_RECONNECT_TYPE = 0x0E
+        private const val DISCONNECT_TANDEM_GATT_TYPE = 0x0A
         private const val LEA_MODE_TYPE = 2
         private val LE_MODES = linkedMapOf(0 to "le_high_reliability", 1 to "le_low_latency", 2 to "le_low_latency_eq")
         private const val S2_UPMIX_SERIES = 10

@@ -1,0 +1,407 @@
+[
+  {
+    "file": "base.apk",
+    "sha256": "0d83431be40daa3734e33e3f22856e3792f2862b9d047f60b7498d2a5e5217c6",
+    "bytes": 63462032,
+    "evidence": [
+      "supplied APK bytes"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "split_config.ar.apk",
+    "sha256": "04bdcf9b99bf30213255d8241d27db9a2168d82398e7717b6fa2094a68128926",
+    "bytes": 24786,
+    "evidence": [
+      "supplied APK bytes"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "split_config.arm64_v8a.apk",
+    "sha256": "93a9b645eca09bbc787a2280f0466f2ae6b82c3d5a6e718f5036280c4f880fd2",
+    "bytes": 49863798,
+    "evidence": [
+      "supplied APK bytes"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "split_config.ru.apk",
+    "sha256": "2501278b4f7094128dc4f6edccc2ef719a723eb219c192e30c9bd316a95f810d",
+    "bytes": 24786,
+    "evidence": [
+      "supplied APK bytes"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "split_config.tr.apk",
+    "sha256": "6858977a9127f91fa9041830699d45b0461e445f6395b561fdc63819384d2fd2",
+    "bytes": 24786,
+    "evidence": [
+      "supplied APK bytes"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "split_config.xxhdpi.apk",
+    "sha256": "ff7490eba5021374640e25a582049d50b1b07f1c71626836b3ecdff787e7f265",
+    "bytes": 48954,
+    "evidence": [
+      "supplied APK bytes"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libAMapSDK_MAP_v11_2_000.so",
+    "sha256": "3d9277714493f53592653dc4f9badd7e871ece619cda7a1f7ec410c61712e634",
+    "bytes": 24266800,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libapp.so",
+    "sha256": "742010244a1f630a20228e7eb5152c7689f7952b6f7ebf81032049107a493cd8",
+    "bytes": 18285528,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libapssdk.so",
+    "sha256": "a94c9e6c8750dd752c87f4ef97a1553e6980020b3b1a9dc6a775b7b695786a82",
+    "bytes": 858944,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libautoeq-lib.so",
+    "sha256": "d1bcd2c415521b1fb7e93300d2986b0116a8e6b1c50ff5ca0177875bee1faba7",
+    "bytes": 806800,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libavcodec.so",
+    "sha256": "93b0f0f19704b39ef13eaf54bb3b7408c760ea600acbd0e42cce10728e5e66be",
+    "bytes": 18848192,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libavdevice.so",
+    "sha256": "cf1307791832d6a2d826c8296630b165771234a732a9370d88bc84175fdb5d12",
+    "bytes": 760392,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libavfilter.so",
+    "sha256": "a24742e83e1f3494570ad6b64bf4f78193e062004e4a7342b4db94439ffdbf89",
+    "bytes": 8526672,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libavformat.so",
+    "sha256": "69ec03c3704ae580710ef0911756469b9ad458a538a61e11bb49a424fc65222a",
+    "bytes": 3430072,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libavutil.so",
+    "sha256": "4001d396bd522daa7a5955109d4fddf7de9dfab932fe074494a64a5b19eb5e49",
+    "bytes": 489296,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libbarhopper_v3.so",
+    "sha256": "ec09597e9eb3aee0eb55ae3366da0d4ba416f5aa35a1af0b3811f50ff46743a1",
+    "bytes": 4946720,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libc++_shared.so",
+    "sha256": "3edb4b72df708f9296f784ff13eb26feb08b1ad22d0dc3ad508bce9054905291",
+    "bytes": 1027408,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libcronet.155.0.8059.16.so",
+    "sha256": "a1e67b83633a7cd848d6e5b023c77a89c4536360ee9ddd1db58688fff43abe38",
+    "bytes": 7343000,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libcrypto-lib.so",
+    "sha256": "57d6094a06e20764d5296bdddda000ab3a6371f3974e578ab47900a27df88a7a",
+    "bytes": 753976,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libcxaudiodsplib_embca_jni.so",
+    "sha256": "c502a148d3a002c1835447a864e6b61d73fa50354f743a764f5265ce2f7b5e5a",
+    "bytes": 31240,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libCxAudioHidLib.so",
+    "sha256": "e3b58275c7421029be587218c35d8b997a9616a98c8e9795fc4c7db88d6e22cd",
+    "bytes": 231256,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libCxAudioHidLib_EMBCB_jni.so",
+    "sha256": "9838ad94ad736faec9caf3fb3442ee871eda30ede47b2b70e48ae78dc44961f9",
+    "bytes": 14496,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libdartjni.so",
+    "sha256": "8f9d5e3b336539440e7717e52ffc6e33ac996890d0ddf6df1fb8d203f688cd9c",
+    "bytes": 131944,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libdatastore_shared_counter.so",
+    "sha256": "178f89a2c6c9234ddf980dd4cd1f3616186a46b2b932aafa6707abd04c5fd76a",
+    "bytes": 7784,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libffmpegkit.so",
+    "sha256": "a63f31c4afd10e683b48442f537be2902e9c80497870caeefd6fd99bae6655fd",
+    "bytes": 464696,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libffmpegkit_abidetect.so",
+    "sha256": "65922ae6a8d8ee749fee0ec643cb92e8ea21e3bd9c785885742e73675c44ba90",
+    "bytes": 30784,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libflutter.so",
+    "sha256": "00aff867e54886f1cb4baeea4f0ba725aebe127c52e86051d678cd5be3e60f11",
+    "bytes": 11029264,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libfzx.so",
+    "sha256": "52b76a4c6600e4c4a24aca0165edb6cf8750e58ccba6815bd6d3850924275ee9",
+    "bytes": 1511152,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libimage_processing_util_jni.so",
+    "sha256": "0292b063fafccf734472cbb59588e756c2dbca907c72021ba6fbf126385508a2",
+    "bytes": 32528,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libjl_ota_auth.so",
+    "sha256": "611234b1ab9670ba6f7fc446f0e9bb03f6bdea1ccf3cd3125b1379d0b7739b5f",
+    "bytes": 14968,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libmitsukiai-vad.so",
+    "sha256": "963d6fc37a472d40d210ae1df4dba5636aaf7cf4ee0c03550b64e1e4b3db46c8",
+    "bytes": 18088,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libmoondrop_rust_test.so",
+    "sha256": "ffe132e0bb917d036009e9b7b51437d32dd47d331d60c33a568b9a77a83427a2",
+    "bytes": 309416,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libnative-anc-1568.so",
+    "sha256": "0a099d44d7a5483e5639f034ab8c8afc08c885646271c083faad8309f1a0e778",
+    "bytes": 624784,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libnative-anc-158x.so",
+    "sha256": "79b036f4feb70c17c183a6d2ff7e4003d54a4aa69bc76aa51bb15dfe2b58ab02",
+    "bytes": 469752,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libnative-anc.so",
+    "sha256": "5462ffe1efb5047483e5a39229629df74ea52b268415d73b317b77fb07041c98",
+    "bytes": 34168,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libnative-ha.so",
+    "sha256": "2ffa977d3800d58827051fc684f63b657161d906d132e009d5809289f678d568",
+    "bytes": 381776,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libnative-peq.so",
+    "sha256": "ffa603fecd3e496a12c5b1f541b56b2c83566801f19200db9ed92cc27bb0ee68",
+    "bytes": 293912,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libpcmmixer-lib.so",
+    "sha256": "71465f7165a8212077f803b279f50fef9f599e5691e6ad29787cbc52cd5eb65f",
+    "bytes": 92240,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libpdfium.so",
+    "sha256": "de19db1c0fb33579bca6ace903af7ccb9d03ad1d3f6c5202970d8d79d7538303",
+    "bytes": 6598376,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libpdfrx_pdfium_gate.so",
+    "sha256": "0a70cce72fc7fcc873a364c4a6810b29cd32f3e7381a7c411dfcb9b9c96cb41b",
+    "bytes": 5312,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libsurface_util_jni.so",
+    "sha256": "a5c9d1928ea92ec7a94dff8cf666e7739cd734198b9f0ae1d4e28ea3c86516ba",
+    "bytes": 4896,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libswresample.so",
+    "sha256": "637c0020c1d02934d6caf90c743fd8340e474363c2fbbc5c69ffba00dde06209",
+    "bytes": 204432,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libswscale.so",
+    "sha256": "329c8fb199d7bb6f432442fa551be69d597ef020c69278fc768c60d6ab248f7a",
+    "bytes": 303736,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libusb1.0.so",
+    "sha256": "5640c2e78b4daf12cfbd47ceac3b2b6e7af538361b56903cf06b417f9e5e450e",
+    "bytes": 75528,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  },
+  {
+    "file": "arm64/libutils-lib.so",
+    "sha256": "de120a6eaaa63ea0c56455fd4548ac660d155a88972eb0e8ffe2d0a190998628",
+    "bytes": 870912,
+    "evidence": [
+      "ELF extracted from split_config.arm64_v8a.apk; symbol inventory read locally"
+    ],
+    "status": "read"
+  }
+]

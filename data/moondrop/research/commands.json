@@ -1,0 +1,1495 @@
+{
+  "source": "MOONDROP 2.28.0c-261203ai static analysis. A null field needs further tracing. External recordings are each attributed and do not confer runtime verification in PairFree.",
+  "commands": [
+    {
+      "protocol": "ble_source_v1",
+      "id": "0x00",
+      "name": "GET_FW_VERSION",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "Three unsigned decimal version components",
+      "reply": "status:u8, major:u8, minor:u8, patch:u8",
+      "models": [
+        "MM3A for source, volume and EQ. Other models require feature evidence."
+      ],
+      "screen": "Device information",
+      "evidence": "z30.j, wz6.d case 5",
+      "status": "read"
+    },
+    {
+      "protocol": "ble_source_v1",
+      "id": "0x01",
+      "name": "GET_AUDIO_SOURCE",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "Source ID is one byte. Interpret against the capability reply and the model's UI.",
+      "reply": "status:u8, source:u8",
+      "models": [
+        "MM3A for source, volume and EQ. Other models require feature evidence."
+      ],
+      "screen": "Audio source",
+      "evidence": "z30.i, wz6.d case 1",
+      "status": "read"
+    },
+    {
+      "protocol": "ble_source_v1",
+      "id": "0x02",
+      "name": "SET_AUDIO_SOURCE",
+      "direction": "write",
+      "payload": "source:u8",
+      "values": "Android serializer accepts 0–255. Use the device's advertised source IDs.",
+      "reply": "status:u8, optional source:u8. The bridge falls back to the requested value when the device omits it.",
+      "models": [
+        "MM3A for source, volume and EQ. Other models require feature evidence."
+      ],
+      "screen": "Audio source",
+      "evidence": "z30.n, r30.invoke case 0, wz6.d case 2",
+      "status": "read"
+    },
+    {
+      "protocol": "ble_source_v1",
+      "id": "0x03",
+      "name": "GET_CAPABILITY",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "Each subsequent byte is a source ID. No bitmap or count prefix in the parser.",
+      "reply": "status:u8, source IDs:u8[]",
+      "models": [
+        "MM3A for source, volume and EQ. Other models require feature evidence."
+      ],
+      "screen": "Audio source",
+      "evidence": "k40.bleSourceGetCapability, d40.invoke case 7, wz6.d case 6",
+      "status": "read"
+    },
+    {
+      "protocol": "ble_source_v1",
+      "id": "0x04",
+      "name": "SET_POWER_OFF",
+      "direction": "write",
+      "payload": "Empty",
+      "values": "Power-off operation. Never send during research.",
+      "reply": "status:u8",
+      "models": [
+        "MM3A for source, volume and EQ. Other models require feature evidence."
+      ],
+      "screen": "Power off",
+      "evidence": "k40.bleSourceSetPowerOff, wz6.d case 4",
+      "status": "read"
+    },
+    {
+      "protocol": "ble_source_v1",
+      "id": "0x05",
+      "name": "GET_DEVICE_VOLUME",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "Volume is an integer on the device's 0–100 setting scale.",
+      "reply": "status:u8, volume:u8",
+      "models": [
+        "MM3A for source, volume and EQ. Other models require feature evidence."
+      ],
+      "screen": "Volume",
+      "evidence": "k40.bleSourceGetDeviceVolume, wz6.d case 7, d40.invoke case 2",
+      "status": "read"
+    },
+    {
+      "protocol": "ble_source_v1",
+      "id": "0x06",
+      "name": "SET_DEVICE_VOLUME",
+      "direction": "write",
+      "payload": "volume:u8",
+      "values": "0–100 inclusive",
+      "reply": "status:u8, optional volume:u8. The bridge falls back to the requested value when omitted.",
+      "models": [
+        "MM3A for source, volume and EQ. Other models require feature evidence."
+      ],
+      "screen": "Volume",
+      "evidence": "b40.invoke case 4, wz6.d case 3, r30.invoke",
+      "status": "read"
+    },
+    {
+      "protocol": "ble_source_v1",
+      "id": "0x07",
+      "name": "GET_PRESET_EQ",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "Reports the current preset, the number of presets, and the editable preset ID.",
+      "reply": "status:u8,current:u8,count:u8,editable:u8",
+      "models": [
+        "MM3A for source, volume and EQ. Other models require feature evidence."
+      ],
+      "screen": "Equalizer presets",
+      "evidence": "k40.bleSourceGetPresetEq, wz6.d case 8, d40.invoke case 5",
+      "status": "read"
+    },
+    {
+      "protocol": "ble_source_v1",
+      "id": "0x08",
+      "name": "SET_PRESET_EQ",
+      "direction": "write",
+      "payload": "preset:u8",
+      "values": "Serializer accepts 0–7 inclusive. Restrict choices to the device's count and model's labels.",
+      "reply": "status:u8. Separate notification 86 may follow.",
+      "models": [
+        "MM3A for source, volume and EQ. Other models require feature evidence."
+      ],
+      "screen": "Equalizer presets",
+      "evidence": "b40.invoke case 3, wz6.d case 9",
+      "status": "read"
+    },
+    {
+      "protocol": "ble_source_v1",
+      "id": "0x09",
+      "name": "GET_PEQ_CONFIG",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "Reported count, active preset, revision, preamp and dirty flag.",
+      "reply": "status:u8, activePreset:u8, pointCount:u8, revision:u16le, preGain:i16le, dirty:u8",
+      "models": [
+        "MM3A for source, volume and EQ. Other models require feature evidence."
+      ],
+      "screen": "Parametric EQ",
+      "evidence": "k40.bleSourceGetPeqConfig, f20, jd.invoke case 27, wz6.d case 10",
+      "status": "read"
+    },
+    {
+      "protocol": "ble_source_v1",
+      "id": "0x0A",
+      "name": "SET_PEQ_PREGAIN",
+      "direction": "write",
+      "payload": "07, preGain:i16le",
+      "values": "0.01 dB per unit, raw -12800 to 12799. MM3A firmware 1.2.4 receives zero in both gain bytes.",
+      "reply": "status:u8",
+      "models": [
+        "MM3A for source, volume and EQ. Other models require feature evidence."
+      ],
+      "screen": "Parametric EQ",
+      "evidence": "b40.invoke case 0, z30.f, wz6.d case 11",
+      "status": "read"
+    },
+    {
+      "protocol": "ble_source_v1",
+      "id": "0x0B",
+      "name": "GET_PEQ_POINT",
+      "direction": "read",
+      "payload": "index:u8",
+      "values": "0–31 inclusive. Respect the device's point count.",
+      "reply": "status:u8, index:u8, frequencyHz:u16le, gain:i16le, q:u16le, filter:u8",
+      "models": [
+        "MM3A for source, volume and EQ. Other models require feature evidence."
+      ],
+      "screen": "Parametric EQ",
+      "evidence": "b40.invoke case 2, wz6.d cases 12–13, k40.k",
+      "status": "read"
+    },
+    {
+      "protocol": "ble_source_v1",
+      "id": "0x0C",
+      "name": "SET_PEQ_POINT",
+      "direction": "write",
+      "payload": "index:u8, frequencyHz:u16le, gain:i16le, q:u16le, filter:u8",
+      "values": "Index 0–31, 20–20000 Hz, signed gain in 0.01 dB, unsigned Q×1000 (1–65535), filter ID 0–7.",
+      "reply": "Same shape as 0B reply",
+      "models": [
+        "MM3A for source, volume and EQ. Other models require feature evidence."
+      ],
+      "screen": "Parametric EQ",
+      "evidence": "k40.bleSourceSetPeqPoint, k40.k, qz6, wz6.d cases 12–13, h20",
+      "status": "read"
+    },
+    {
+      "protocol": "ble_source_v1",
+      "id": "0x0D",
+      "name": "COMMIT_PEQ",
+      "direction": "write",
+      "payload": "action:u8, expectedRevision:u16le",
+      "values": "Action must be 0–2. The UI mapping is tracked in settings. Revision comes from 09.",
+      "reply": "status:u8, revision:u16le, activePreset:u8, dirty:u8. Separate notification 87 may follow.",
+      "models": [
+        "MM3A for source, volume and EQ. Other models require feature evidence."
+      ],
+      "screen": "Parametric EQ",
+      "evidence": "k40.bleSourceCommitPeq, wz6.d case 14, d40.invoke case 10",
+      "status": "read"
+    },
+    {
+      "protocol": "ble_source_v1",
+      "id": "0x0E",
+      "name": "GET_MIC_GAIN",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "Current, min, max, and step in 0.1 dB.",
+      "reply": "status:u8, current:i16le, min:i16le, max:i16le, step:i16le",
+      "models": [
+        "MM3A for source, volume and EQ. Other models require feature evidence."
+      ],
+      "screen": "Microphone gain",
+      "evidence": "k40.bleSourceGetMicGain, k40.j, wz6.d cases 15–16",
+      "status": "read"
+    },
+    {
+      "protocol": "ble_source_v1",
+      "id": "0x0F",
+      "name": "SET_MIC_GAIN",
+      "direction": "write",
+      "payload": "gain:i16le",
+      "values": "0.1 dB per unit, serializer range -1280 to 1280. Use the device's bounds and step.",
+      "reply": "Same shape as 0E reply. Separate notification 88 may follow.",
+      "models": [
+        "MM3A for source, volume and EQ. Other models require feature evidence."
+      ],
+      "screen": "Microphone gain",
+      "evidence": "b40.invoke case 1, k40.j, wz6.d cases 15–16",
+      "status": "read"
+    },
+    {
+      "protocol": "ble_source_v1",
+      "id": "0x11",
+      "name": "GET_EARBUD_COLOR",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "Unsigned color ID. Meaning is model-specific.",
+      "reply": "status:u8,colorId:u8",
+      "models": [
+        "MM3A for source, volume and EQ. Other models require feature evidence."
+      ],
+      "screen": "Device information",
+      "evidence": "k40.bleSourceGetEarbudColor, d40.invoke case 4, wz6.d case 17",
+      "status": "read"
+    },
+    {
+      "protocol": "ble_source_v1",
+      "id": "0x13",
+      "name": "GET_EARBUD_LANGUAGE",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "Unsigned language ID.",
+      "reply": "status:u8,languageId:u8",
+      "models": [
+        "MM3A for source, volume and EQ. Other models require feature evidence."
+      ],
+      "screen": "Device information",
+      "evidence": "k40.bleSourceGetEarbudLanguage, wz6.d case 18",
+      "status": "read"
+    },
+    {
+      "protocol": "ble_source_v1",
+      "id": "0x15",
+      "name": "GET_EARBUD_SN_LEFT",
+      "direction": "read",
+      "payload": "Offset-based private identity request. Omit from implementation and reports.",
+      "values": "Private left serial in two ten-byte chunks. No sample identity included.",
+      "reply": "status:u8, total:u8=20, offset:u8=0 or 10, chunkLength:u8=10, data:10 bytes",
+      "models": [
+        "MM3A for source, volume and EQ. Other models require feature evidence."
+      ],
+      "screen": "Private device information",
+      "evidence": "k40.bleSourceGetLeftEarbudSn, wz6.d case 19",
+      "status": "read"
+    },
+    {
+      "protocol": "ble_source_v1",
+      "id": "0x17",
+      "name": "GET_EARBUD_SN_RIGHT",
+      "direction": "read",
+      "payload": "Offset-based private identity request. Omit from implementation and reports.",
+      "values": "Private right serial in two ten-byte chunks. No sample identity included.",
+      "reply": "Same shape as 15",
+      "models": [
+        "MM3A for source, volume and EQ. Other models require feature evidence."
+      ],
+      "screen": "Private device information",
+      "evidence": "k40.bleSourceGetRightEarbudSn, wz6.d case 20",
+      "status": "read"
+    },
+    {
+      "protocol": "ble_source_v1",
+      "id": "0x86",
+      "name": "PRESET_EQ_CHANGED",
+      "direction": "notification",
+      "payload": "status:u8, current:u8, previous:u8, reason:u8",
+      "values": "Preset IDs are unsigned. The reason byte is exposed by the bridge.",
+      "reply": "Unsolicited",
+      "models": [
+        "MM3A for source, volume and EQ. Other models require feature evidence."
+      ],
+      "screen": "Equalizer presets",
+      "evidence": "v20, wz6.c, z30.k",
+      "status": "read"
+    },
+    {
+      "protocol": "ble_source_v1",
+      "id": "0x87",
+      "name": "PEQ_COMMITTED",
+      "direction": "notification",
+      "payload": "status:u8, revision:u16le, activePreset:u8",
+      "values": "Reports the resulting revision and active preset.",
+      "reply": "Unsolicited",
+      "models": [
+        "MM3A for source, volume and EQ. Other models require feature evidence."
+      ],
+      "screen": "Parametric EQ",
+      "evidence": "v20, wz6.c, z30.k",
+      "status": "read"
+    },
+    {
+      "protocol": "ble_source_v1",
+      "id": "0x88",
+      "name": "MIC_GAIN_CHANGED",
+      "direction": "notification",
+      "payload": "status:u8, current:i16le, min:i16le, max:i16le, step:i16le",
+      "values": "0.1 dB per unit.",
+      "reply": "Unsolicited",
+      "models": [
+        "MM3A for source, volume and EQ. Other models require feature evidence."
+      ],
+      "screen": "Microphone gain",
+      "evidence": "v20, wz6.c, z30.k",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "00:01",
+      "name": "Get supported features",
+      "direction": "read",
+      "payload": "Empty",
+      "values": null,
+      "reply": "First page of advertised features. Continue only as indicated by the returned page.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Feature negotiation",
+      "evidence": "kz5 V3BasicPlugin, ff4",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "00:02",
+      "name": "Get supported features next",
+      "direction": "read",
+      "payload": "Empty",
+      "values": null,
+      "reply": "Subsequent feature page. Keep page boundaries distinct from feature IDs.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Feature negotiation",
+      "evidence": "kz5 V3BasicPlugin",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "00:05",
+      "name": "Get application version",
+      "direction": "read",
+      "payload": "Empty",
+      "values": null,
+      "reply": "Version reply handled by BASIC plugin. Keep distinct from the product's OTA version.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Firmware information",
+      "evidence": "kz5 V3BasicPlugin",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "00:07",
+      "name": "Register notification",
+      "direction": "write",
+      "payload": "feature:u8",
+      "values": null,
+      "reply": "Applies to the named feature. This changes reporting for the connection.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Notifications",
+      "evidence": "kz5, ac, AncV2Handler",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "00:08",
+      "name": "Unregister notification",
+      "direction": "write",
+      "payload": "feature:u8",
+      "values": null,
+      "reply": "Applies to the named feature.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Notifications",
+      "evidence": "kz5 V3BasicPlugin",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "08:03",
+      "name": "Get current audio curation mode",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "See settings.md for model-specific mappings.",
+      "reply": "One mode value, separate from the setter mask on recorded devices.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Noise control",
+      "evidence": "fz5.z, fz5.H, Mooncontroller 681c2bb adaptation",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "08:04",
+      "name": "Set current audio curation mode",
+      "direction": "write",
+      "payload": "mode:u8",
+      "values": "See settings.md for model-specific mappings.",
+      "reply": "Space Travel 2 and GA2 have model-specific mode mappings. See settings.md.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Noise control",
+      "evidence": "fz5 AudioCuration; Mooncontroller 681c2bb; MiuixMoondrop 7ef7b02",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "0D:00",
+      "name": "Get supported battery roles",
+      "direction": "read",
+      "payload": "Empty",
+      "values": null,
+      "reply": "Unsigned role IDs 0 single unit, 1 left, 2 right, 3 case.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Battery",
+      "evidence": "lz5.F, yz",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "0D:01",
+      "name": "Get battery levels",
+      "direction": "read",
+      "payload": "Optional requested role IDs, one byte each",
+      "values": null,
+      "reply": "Flat pairs role:u8, level:u8 in APK parser, also used by notification ID 01.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Battery",
+      "evidence": "lz5.E, lz5.z, yz; optional role payload corroborated by MiuixMoondrop",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "0E:01",
+      "name": "Read prompt configuration",
+      "direction": "read",
+      "payload": "Empty",
+      "values": null,
+      "reply": "enabled, volume, selection index. Model-specific prompt options.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Voice prompts",
+      "evidence": "z06 and zf1; MiuixMoondrop documented vendor-app logs",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "0E:02",
+      "name": "Write prompt configuration",
+      "direction": "write",
+      "payload": "enabled:u8, volume:u8, index:u8",
+      "values": null,
+      "reply": "0/1 enabled, 0–100 volume, index from model UI.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Voice prompts",
+      "evidence": "z06 and zf1; MiuixMoondrop documented vendor-app logs",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "0F:01",
+      "name": "Get gain index",
+      "direction": "read",
+      "payload": "Empty",
+      "values": null,
+      "reply": "Reply carries one byte. Space Travel 2 has 0 high, 1 mid, 2 low in the external hardware report.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Gain",
+      "evidence": "xz5.z, zf1.sendGetGainIndex; Mooncontroller 681c2bb",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "0F:02",
+      "name": "Set gain index",
+      "direction": "write",
+      "payload": "gainIndex:u8",
+      "values": null,
+      "reply": "Use model-specific index mapping.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Gain",
+      "evidence": "zf1.setGainIndex; Mooncontroller and MiuixMoondrop",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "10:05",
+      "name": "Get LHDC enabled",
+      "direction": "read",
+      "payload": "Empty",
+      "values": null,
+      "reply": "LHDC state. Expose only if supported.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Codecs",
+      "evidence": "oz5 and zf1; MiuixMoondrop protocol",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "10:06",
+      "name": "Set LHDC enabled",
+      "direction": "write",
+      "payload": "flag:u8",
+      "values": null,
+      "reply": "0 off, 1 on. The official app warns of a reconnect.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Codecs",
+      "evidence": "oz5 and zf1; AOT locale texts; MiuixMoondrop protocol",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "13:01",
+      "name": "Get LED state",
+      "direction": "read",
+      "payload": "Empty",
+      "values": null,
+      "reply": "One state field.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Indicator light",
+      "evidence": "zz5, zf1.sendGetLedState; MiuixMoondrop protocol",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "13:02",
+      "name": "Set LED state",
+      "direction": "write",
+      "payload": "flag:u8",
+      "values": null,
+      "reply": "0 off, 1 on.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Indicator light",
+      "evidence": "zz5, zf1.SetLedState; MiuixMoondrop protocol",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "14:01",
+      "name": "Get multipoint state",
+      "direction": "read",
+      "payload": "Empty",
+      "values": null,
+      "reply": "One state field.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Multipoint",
+      "evidence": "e06.z, zf1.GetOneBringTwoState",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "14:02",
+      "name": "Set multipoint state",
+      "direction": "write",
+      "payload": "flag:u8",
+      "values": null,
+      "reply": "0 off, 1 on.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Multipoint",
+      "evidence": "e06, zf1.SetOneBringTwoState; MiuixMoondrop protocol",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "14:03",
+      "name": "Get multipoint timeout",
+      "direction": "read",
+      "payload": "Empty",
+      "values": null,
+      "reply": "Unsigned timing field. MiuixMoondrop describes seconds.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Multipoint",
+      "evidence": "e06.z, zf1.sendGetOneBringTwoTimeout",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "14:04",
+      "name": "Set multipoint timeout",
+      "direction": "write",
+      "payload": "timeout:u8",
+      "values": null,
+      "reply": "MiuixMoondrop describes seconds. Check model range.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Multipoint",
+      "evidence": "e06, zf1.setOneBringTwoTimeout",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "14:05",
+      "name": "Get connected device list",
+      "direction": "read",
+      "payload": "Empty",
+      "values": null,
+      "reply": "First page. Peer names and addresses are private.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Multipoint",
+      "evidence": "e06.z, zf1.sendGetCurrentDevice; MiuixMoondrop",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "14:06",
+      "name": "Get connected device list next",
+      "direction": "read",
+      "payload": "Empty",
+      "values": null,
+      "reply": "Next page. Peer names and addresses are private.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Multipoint",
+      "evidence": "e06, zf1.sendGetCurrentDeviceNext; MiuixMoondrop",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "14:07",
+      "name": "Disconnect a selected peer",
+      "direction": "write",
+      "payload": "record selector:u8, peer address:6, peer name:utf8",
+      "values": null,
+      "reply": "Use current device record. No worked peer identifier.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Multipoint",
+      "evidence": "zf1.disconnectDevice; MiuixMoondrop documents serializer and byte test",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "18:01",
+      "name": "Power off",
+      "direction": "write",
+      "payload": "Empty per external protocol notes",
+      "values": null,
+      "reply": "Never send.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Administration",
+      "evidence": "ff4.POWER_CONTROL, zf1.setPowerOff; MiuixMoondrop protocol",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "20:01",
+      "name": "ANC V2 mode changed",
+      "direction": "notification",
+      "payload": "mode:u8",
+      "values": "See settings.md for model-specific mappings.",
+      "reply": "Unsolicited. This APK distinguishes notifications 01 and 02 from reads 03 and 29.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Noise control",
+      "evidence": "cz5.y",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "20:02",
+      "name": "ANC V2 switch configuration changed",
+      "direction": "notification",
+      "payload": "switch configuration",
+      "values": "See settings.md for model-specific mappings.",
+      "reply": "Unsolicited. Shape matches the five-byte read when all fields are present.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Noise control",
+      "evidence": "cz5.y, od.b",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "20:03",
+      "name": "Get ANC V2 current mode",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "See settings.md for model-specific mappings.",
+      "reply": "One unsigned model-dependent mode value.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Noise control",
+      "evidence": "cz5.z, od.getANCMode",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "20:04",
+      "name": "Set ANC V2 current mode",
+      "direction": "write",
+      "payload": "mode:u8",
+      "values": "See settings.md for model-specific mappings.",
+      "reply": "Passes an integer mode to the command builder. Reply acknowledges.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Noise control",
+      "evidence": "cz5.z, od.setANCMode",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "20:29",
+      "name": "Get ANC V2 switch configuration",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "See settings.md for model-specific mappings.",
+      "reply": "Enable, ANC, off, transparency, order, one byte each. Missing values are handled in the bridge.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Noise control",
+      "evidence": "cz5.z, od.b",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "20:2A",
+      "name": "Set ANC V2 switch configuration",
+      "direction": "write",
+      "payload": "enable:u8, ANC:u8, off:u8, transparency:u8, order:u8",
+      "values": "See settings.md for model-specific mappings.",
+      "reply": "The enabled mode cycle preserves per-position flags and order.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Noise control",
+      "evidence": "cz5.z, od.setANCAction, od.b; MiuixMoondrop protocol",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "05:00",
+      "name": "Get EQ state",
+      "direction": "read",
+      "payload": "Empty",
+      "values": null,
+      "reply": "0 unavailable, 1 present.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Equalizer",
+      "evidence": "nq1.getSyncEQState, c06.z, lm1",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "05:01",
+      "name": "Get available presets",
+      "direction": "read",
+      "payload": "Empty",
+      "values": null,
+      "reply": "Count byte, then that many preset IDs.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Equalizer",
+      "evidence": "nq1.getSyncEQState, c06.z case 1",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "05:02",
+      "name": "Get selected preset",
+      "direction": "read",
+      "payload": "Empty",
+      "values": null,
+      "reply": "One preset ID.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Equalizer",
+      "evidence": "nq1.getSyncEQState, c06.z case 2",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "05:03",
+      "name": "Set selected preset",
+      "direction": "write",
+      "payload": "preset:u8",
+      "values": null,
+      "reply": "Use an ID from 01.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Equalizer",
+      "evidence": "oj2 and c06",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "05:04",
+      "name": "Get user-band count",
+      "direction": "read",
+      "payload": "Empty",
+      "values": null,
+      "reply": "One band count.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Equalizer",
+      "evidence": "nq1.getSyncEQState, c06.z case 4",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "05:05",
+      "name": "Get user EQ band range",
+      "direction": "read",
+      "payload": "firstBand:u8, lastBand:u8",
+      "values": null,
+      "reply": "Echoed inclusive range, optionally two pre-gain bytes, then seven bytes per point.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Parametric EQ",
+      "evidence": "bk2.w, lr3.b, c06.z, qy",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "05:06",
+      "name": "Set user EQ band range",
+      "direction": "write",
+      "payload": "Bluetrum: firstBand:u8, lastBand:u8, preGain:i16be, then frequency:u16be, q:u16be, filter:u8, gain:i16be per band",
+      "values": null,
+      "reply": "Up to seven records per Bluetrum command. Q × 4096, gain and pre-gain × 60, truncated toward zero. Generic writer differs.",
+      "models": [
+        "Devices advertising this GAIA feature, subject to the product route."
+      ],
+      "screen": "Parametric EQ",
+      "evidence": "c06.G, c06.H, c06.z, kx4, qy, libutils-lib.so BytesUtils 0x6b620/0x6b7f8",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_audio_file_storage",
+      "id": "1D:01",
+      "name": "START_FILE_UPLOAD",
+      "direction": "write",
+      "payload": null,
+      "values": null,
+      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "models": [
+        "Products advertising AUDIO_FILE_STORAGE. Product assignment requires catalogue evidence."
+      ],
+      "screen": "Device-local playback and storage",
+      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_audio_file_storage",
+      "id": "1D:02",
+      "name": "UPLOAD_FILE_CHUNK",
+      "direction": "write",
+      "payload": null,
+      "values": null,
+      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "models": [
+        "Products advertising AUDIO_FILE_STORAGE. Product assignment requires catalogue evidence."
+      ],
+      "screen": "Device-local playback and storage",
+      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_audio_file_storage",
+      "id": "1D:03",
+      "name": "END_FILE_UPLOAD",
+      "direction": "write",
+      "payload": null,
+      "values": null,
+      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "models": [
+        "Products advertising AUDIO_FILE_STORAGE. Product assignment requires catalogue evidence."
+      ],
+      "screen": "Device-local playback and storage",
+      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_audio_file_storage",
+      "id": "1D:04",
+      "name": "GET_UPLOAD_STATE",
+      "direction": "read",
+      "payload": null,
+      "values": null,
+      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "models": [
+        "Products advertising AUDIO_FILE_STORAGE. Product assignment requires catalogue evidence."
+      ],
+      "screen": "Device-local playback and storage",
+      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_audio_file_storage",
+      "id": "1D:05",
+      "name": "ABORT_FILE_UPLOAD",
+      "direction": "write",
+      "payload": null,
+      "values": null,
+      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "models": [
+        "Products advertising AUDIO_FILE_STORAGE. Product assignment requires catalogue evidence."
+      ],
+      "screen": "Device-local playback and storage",
+      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_audio_file_storage",
+      "id": "1D:10",
+      "name": "GET_FILE_LIST",
+      "direction": "read",
+      "payload": null,
+      "values": null,
+      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "models": [
+        "Products advertising AUDIO_FILE_STORAGE. Product assignment requires catalogue evidence."
+      ],
+      "screen": "Device-local playback and storage",
+      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_audio_file_storage",
+      "id": "1D:11",
+      "name": "GET_FILE_INFO",
+      "direction": "read",
+      "payload": null,
+      "values": null,
+      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "models": [
+        "Products advertising AUDIO_FILE_STORAGE. Product assignment requires catalogue evidence."
+      ],
+      "screen": "Device-local playback and storage",
+      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_audio_file_storage",
+      "id": "1D:20",
+      "name": "DELETE_FILE",
+      "direction": "write",
+      "payload": null,
+      "values": null,
+      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "models": [
+        "Products advertising AUDIO_FILE_STORAGE. Product assignment requires catalogue evidence."
+      ],
+      "screen": "Device-local playback and storage",
+      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_audio_file_storage",
+      "id": "1D:21",
+      "name": "FORMAT_STORAGE",
+      "direction": "write",
+      "payload": null,
+      "values": null,
+      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "models": [
+        "Products advertising AUDIO_FILE_STORAGE. Product assignment requires catalogue evidence."
+      ],
+      "screen": "Device-local playback and storage",
+      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_audio_file_storage",
+      "id": "1D:30",
+      "name": "PLAY_FILE",
+      "direction": "write",
+      "payload": null,
+      "values": null,
+      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "models": [
+        "Products advertising AUDIO_FILE_STORAGE. Product assignment requires catalogue evidence."
+      ],
+      "screen": "Device-local playback and storage",
+      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_audio_file_storage",
+      "id": "1D:31",
+      "name": "STOP_PLAYBACK",
+      "direction": "write",
+      "payload": null,
+      "values": null,
+      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "models": [
+        "Products advertising AUDIO_FILE_STORAGE. Product assignment requires catalogue evidence."
+      ],
+      "screen": "Device-local playback and storage",
+      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_audio_file_storage",
+      "id": "1D:32",
+      "name": "GET_PLAYBACK_STATUS",
+      "direction": "read",
+      "payload": null,
+      "values": null,
+      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "models": [
+        "Products advertising AUDIO_FILE_STORAGE. Product assignment requires catalogue evidence."
+      ],
+      "screen": "Device-local playback and storage",
+      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_audio_file_storage",
+      "id": "1D:33",
+      "name": "NEXT_TRACK",
+      "direction": "write",
+      "payload": null,
+      "values": null,
+      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "models": [
+        "Products advertising AUDIO_FILE_STORAGE. Product assignment requires catalogue evidence."
+      ],
+      "screen": "Device-local playback and storage",
+      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_audio_file_storage",
+      "id": "1D:34",
+      "name": "PREVIOUS_TRACK",
+      "direction": "write",
+      "payload": null,
+      "values": null,
+      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "models": [
+        "Products advertising AUDIO_FILE_STORAGE. Product assignment requires catalogue evidence."
+      ],
+      "screen": "Device-local playback and storage",
+      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_audio_file_storage",
+      "id": "1D:35",
+      "name": "PAUSE_PLAYBACK",
+      "direction": "write",
+      "payload": null,
+      "values": null,
+      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "models": [
+        "Products advertising AUDIO_FILE_STORAGE. Product assignment requires catalogue evidence."
+      ],
+      "screen": "Device-local playback and storage",
+      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_audio_file_storage",
+      "id": "1D:36",
+      "name": "SET_PLAYBACK_POSITION",
+      "direction": "write",
+      "payload": null,
+      "values": null,
+      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "models": [
+        "Products advertising AUDIO_FILE_STORAGE. Product assignment requires catalogue evidence."
+      ],
+      "screen": "Device-local playback and storage",
+      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_audio_file_storage",
+      "id": "1D:37",
+      "name": "PLAYBACK_SWITCH",
+      "direction": "write",
+      "payload": null,
+      "values": null,
+      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "models": [
+        "Products advertising AUDIO_FILE_STORAGE. Product assignment requires catalogue evidence."
+      ],
+      "screen": "Device-local playback and storage",
+      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_audio_file_storage",
+      "id": "1D:38",
+      "name": "SET_VOLUME",
+      "direction": "write",
+      "payload": null,
+      "values": null,
+      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "models": [
+        "Products advertising AUDIO_FILE_STORAGE. Product assignment requires catalogue evidence."
+      ],
+      "screen": "Device-local playback and storage",
+      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_audio_file_storage",
+      "id": "1D:39",
+      "name": "GET_VOLUME",
+      "direction": "read",
+      "payload": null,
+      "values": null,
+      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "models": [
+        "Products advertising AUDIO_FILE_STORAGE. Product assignment requires catalogue evidence."
+      ],
+      "screen": "Device-local playback and storage",
+      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_audio_file_storage",
+      "id": "1D:40",
+      "name": "SET_FILE_LIST_ORDER",
+      "direction": "write",
+      "payload": null,
+      "values": null,
+      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "models": [
+        "Products advertising AUDIO_FILE_STORAGE. Product assignment requires catalogue evidence."
+      ],
+      "screen": "Device-local playback and storage",
+      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_audio_file_storage",
+      "id": "1D:41",
+      "name": "GET_FILE_LIST_ORDER",
+      "direction": "read",
+      "payload": null,
+      "values": null,
+      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "models": [
+        "Products advertising AUDIO_FILE_STORAGE. Product assignment requires catalogue evidence."
+      ],
+      "screen": "Device-local playback and storage",
+      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_audio_file_storage",
+      "id": "1D:42",
+      "name": "SET_PLAYBACK_TIME",
+      "direction": "write",
+      "payload": null,
+      "values": null,
+      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "models": [
+        "Products advertising AUDIO_FILE_STORAGE. Product assignment requires catalogue evidence."
+      ],
+      "screen": "Device-local playback and storage",
+      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_audio_file_storage",
+      "id": "1D:43",
+      "name": "GET_PLAYBACK_TIME",
+      "direction": "read",
+      "payload": null,
+      "values": null,
+      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "models": [
+        "Products advertising AUDIO_FILE_STORAGE. Product assignment requires catalogue evidence."
+      ],
+      "screen": "Device-local playback and storage",
+      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "status": "read"
+    }
+  ],
+  "gaia_features": [
+    {
+      "id": 0,
+      "name": "BASIC",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 1,
+      "name": "EARBUD",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 2,
+      "name": "ANC",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 3,
+      "name": "VOICE_UI",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 4,
+      "name": "DEBUG",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 5,
+      "name": "MUSIC_PROCESSING",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 6,
+      "name": "UPGRADE",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 7,
+      "name": "HANDSET_SERVICE",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 8,
+      "name": "AUDIO_CURATION",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 9,
+      "name": "EARBUD_FIT",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 10,
+      "name": "VOICE_PROCESSING",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 11,
+      "name": "GESTURE_CONFIGURATION",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 12,
+      "name": "STATISTICS",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 13,
+      "name": "BATTERY",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 14,
+      "name": "VOICE",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 15,
+      "name": "DAC_GAIN",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 16,
+      "name": "CODEC_TYPE",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 17,
+      "name": "LIGHT_SENSOR",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 18,
+      "name": "SPATIAL_AUDIO",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 19,
+      "name": "LED",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 20,
+      "name": "ONEBRINGTWO",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 21,
+      "name": "BT_ADDRESS",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 22,
+      "name": "TOUCHV2",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 23,
+      "name": "AUDIO_RESOURCE",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 24,
+      "name": "POWER_CONTROL",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 25,
+      "name": "POWER_TIMEOUT",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 26,
+      "name": "TOUCHV3",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 27,
+      "name": "DYBASS",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 29,
+      "name": "AUDIO_FILE_STORAGE",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 30,
+      "name": "LR_CHANNEL",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 31,
+      "name": "TOUCHV4",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 32,
+      "name": "ANC_V2",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 33,
+      "name": "ANC_V3",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 34,
+      "name": "FIND_EARBUD",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 35,
+      "name": "DUAL_MIC_ENC",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 36,
+      "name": "EQ_POST_GAIN",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 38,
+      "name": "AUTO_SLEEP",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    },
+    {
+      "id": 39,
+      "name": "SINGLE_BUTTON_CUSTOM",
+      "evidence": "Android ff4 feature enum",
+      "status": "read"
+    }
+  ]
+}

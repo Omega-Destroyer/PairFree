@@ -17,9 +17,11 @@ Each model shows only the settings it has:
 - Touch controls (Touch V2, V3 and V4), noise control with its wind switch, strength and button cycle, and the equalizer with presets and a gain for each band.
 - Wear detection, LED, dual-device connection, spatial audio, dual-mic ENC, channel swap, auto sleep, knock detection, battery saver, EQ post-gain, codec switches, find, and the white noise on the earbuds.
 
-## On Windows too
+## On Windows and Linux too
 
 Almost none of these brands makes a Windows app, so on a PC their earbuds are plain Bluetooth audio. PairFree for Windows is one small portable program (no installer) with the same settings as the Android app, in a window made for a mouse and with a tray icon for the battery and quick switches. It needs Windows 10 (version 1809) or 11, 64-bit, with the earbuds paired in Windows' Bluetooth settings. Moondrop is covered.
+
+PairFree for Linux is the same program, drawn with GTK 4 in a window made for a mouse, with the battery and quick switches in the system tray. It needs GTK 4 and BlueZ, with the earbuds paired in the system's Bluetooth settings, and covers the classic serial channel and Bluetooth LE command services. The models it cannot open yet are listed in [docs/LINUX.md](https://github.com/Omega-Destroyer/PairFree/blob/main/docs/LINUX.md): the ones that need a Bluetooth LE scan (QCY, Skullcandy's Qualcomm models) and Bose over USB-C.
 
 <p><img src="https://omega-destroyer.github.io/PairFree/screenshots/android-home.png" width="250" alt="PairFree on Android: Home"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/android-sound.png" width="250" alt="PairFree on Android: Sound"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/windows-home.png" width="420" alt="PairFree on Windows: Home"></p>
 
@@ -127,11 +129,11 @@ The same list is on [GitHub](https://github.com/Omega-Destroyer/PairFree/blob/ma
 - **One app for several brands.** The same screens for every brand, instead of one app per pair of earbuds.
 - **Open source.** GPL-3.0; the protocol is documented in the repository with tests, so anyone can check what the app sends to the earbuds.
 - **Small and quick:** about 8 MB on Android and 26 MB on Windows and Linux, and reproducible: the published APK can be rebuilt from the source.
-- **On Windows as well as Android,** where most of these brands have no app at all.
+- **On Windows and Linux as well as Android,** where most of these brands have no app at all.
 
 ## Get PairFree
 
-On Android, PairFree is on [F-Droid](https://f-droid.org/packages/io.github.omegadestroyer.pairfree/) and on the [GitHub releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest); it needs Android 12 or later. On Windows 10 or 11, download `PairFree.exe` from the same releases page and run it.
+On Android, PairFree is on [F-Droid](https://f-droid.org/packages/io.github.omegadestroyer.pairfree/) and on the [GitHub releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest); it needs Android 12 or later. On Windows 10 or 11, download `PairFree.exe` from the same releases page and run it. On Linux, download `PairFree-<version>-linux-x86_64.tar.gz` from the releases page, unpack it and run `./install.sh` or `./PairFree`.
 
 ## Other brands
 

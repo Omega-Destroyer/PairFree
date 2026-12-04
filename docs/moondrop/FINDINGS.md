@@ -14,9 +14,9 @@ The app uses **GAIA business commands** and a separate **9ECA BLE source-control
 | `config.mdpi.apk` | `6748e0fa99cc0e1c808f253d6c3ff3af60c717b725365e8aa63ae3955d3afaf4` |
 | XAPK `manifest.json` | `8d9c343875e037881e5f20e50b441db997e7ec41cf23c685cbcdf4091586e0ca` |
 
-- [PROTOCOL.md](PROTOCOL.md) covers GATT, GAIA, the two verified PEQ wire formats, worked frames and attachment paths found in the APK.
+- [PROTOCOL.md](PROTOCOL.md) covers GATT, GAIA, the two verified PEQ wire formats, Classic GAIA framing and negotiation, wireless microphone GATT, Comture USB messages and the Android/Flutter storage upload path.
 - [models.json](../../data/moondrop/research/models.json) contains all 89 public catalogue records, their chip labels and EQ metadata. It links 23 of the 27 previously documented names to catalogue UUIDs while retaining local APK and hardware evidence.
-- [commands.json](../../data/moondrop/research/commands.json) inventories 84 command or notification IDs and 38 GAIA feature IDs. Null payload definitions identify rows where the enumeration was recovered and the serializer is still open.
+- [commands.json](../../data/moondrop/research/commands.json) inventories 131 command or notification records and 38 GAIA feature IDs. Null payload definitions identify rows where the enumeration was recovered and the serializer is still open.
 - [settings.md](settings.md) follows the app controls with per-path behaviors, known model evidence and the limits of those mappings.
 - [OPEN.md](OPEN.md) identifies unresolved model matches and the settings that still need APK tracing or hardware captures.
 

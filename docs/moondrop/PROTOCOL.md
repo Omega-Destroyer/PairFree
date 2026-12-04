@@ -4,7 +4,7 @@ Hexadecimal numbers are used for command IDs. In the tables below `u8` means an 
 
 ## GAIA control
 
-The Android GAIA route selects BLE or Classic in `p50` from the product's transport setting. BLE service `00001100-d102-11e1-9b23-00025b00a5a5` has command `00001101`, response `00001102` and data `00001103` with the same suffix. Evidence is `qv4`, `cr0`, `er0` and `dr0`. The application uses the standard CCCD for notifications. Classic socket candidates in `zo4` and `fp4` include standard SPP `00001101-0000-1000-8000-00805f9b34fb` and `00001107-d102-11e1-9b23-00025b00a5a5`. On recorded Pudding hardware the GAIA business messages travel over standard SPP. Exact outer framing belongs to the selected transport, including raw business frames over BLE. The existing PairFree GAIA Classic formatter's assumptions need checking against the vendor's specific RFCOMM path.
+The Android GAIA route selects BLE or Classic in `p50` from the product's transport setting. BLE service `00001100-d102-11e1-9b23-00025b00a5a5` has command `00001101`, response `00001102` and data `00001103` with the same suffix. Evidence is `qv4`, `cr0`, `er0` and `dr0`. The application enables notifications through the standard CCCD. Classic socket candidates in `zo4` and `fp4` include standard SPP `00001101-0000-1000-8000-00805f9b34fb` and `00001107-d102-11e1-9b23-00025b00a5a5`. Recorded Pudding hardware uses standard SPP.
 
 | Offset in a raw BLE GAIA business message | Bytes | Meaning |
 | --- | ---: | --- |
@@ -13,6 +13,20 @@ The Android GAIA route selects BLE or Classic in `p50` from the product's transp
 | 4 | To end | The command's payload. BLE supplies the record boundary. |
 
 Types are 0 request, 1 notification, 2 response and 3 error. The builder and parser agree in `pz5`, and `h06` provides the type enumeration. The BASIC plugin reads the feature directory and can subscribe by feature. `commands.json` records the BASIC feature page reads and the capability-gated controls. Read the returned feature IDs before using a plugin. A chip family or BLE service UUID alone cannot distinguish Moondrop products.
+
+### Classic RFCOMM framing and setup
+
+Classic `p50 → fp4 → yx3` uses the `rf2.c` formatter selected by `ff2`. The writer `e94.u` adds `FF`, one transport-version byte, one flags byte and a payload-length field. The length counts the business command's payload only. The following four bytes are vendor and command word, both big-endian as on BLE. The stream reader `nf2.a` seeks `FF` and uses that length to recover frames across socket reads.
+
+| Flags | Length | App behavior |
+| --- | --- | --- |
+| `00` | One unsigned byte | Ordinary outbound frame. Before version 4 the formatter's maximum-payload calculation caps Classic at 254 bytes. |
+| `02` | Two bytes, big-endian | Used by the app writer for payloads over 255 bytes. The reader enables the length extension with version 4 or higher and flag bit 1. |
+| Bit 0 set | As indicated by bit 1 | The reader accounts for an extra checksum byte. The app writer clears bit 0, and the reader path shown here skips that byte. |
+
+The sender initializes and resets the transport version to 1 (`rf2`, `qf2` and `a01`). The BASIC plugin requests version 4 when its reported feature version is at least 2. `kz5.r/H` sends `00:0D` with parameter `07` and unsigned four-byte big-endian value 4. `kz5.z` reads the returned parameter and value, `qf2.e` updates the sender version, and the plugin then obtains packet-size and flow settings. This version byte is distinct from the GAIA business format. For comparison, PairFree's Sennheiser `Gaia3Packet` writer fixes the version to 3 and emits short lengths. Its default parser allows versions 3 and 4. A constructed Classic two-role battery read at transport version 4 is `FF 04 00 02 00 1D 1A 01 01 02`.
+
+`t01` attempts an insecure socket first and allows a secure attempt when already bonded. Each bonded attempt has a 6-second deadline, and the unbonded attempt has a 12-second deadline. The Android sender queues application traffic through `e94`, `ty1.h` and `mu4`. The firmware's returned capabilities and timing remain model-specific.
 
 ### Bluetrum EQ carried inside GAIA
 
@@ -70,5 +84,53 @@ The public list supplies independent product type and chip fields. For example, 
 - **Airoha**. `ua` uses the Airoha SDK for SPP (standard UUID), PEQ and firmware administration. `NativePeq` exposes point setup and coefficient retrieval in `libnative-peq.so`. The exports at `0x1bcc8` and `0x1c2a4` are distinct from AutoEQ's `normalizeSPLValues` export in `libautoeq-lib.so`. The Garden is the catalogue's single `airoha` entry. Tying its controls to the Airoha RACE command payloads remains open.
 - **JieLi**. `fy3`, `w50`, `h45` and `r50` expose the updater transport, including AE00/AE01/AE02 over LE and standard SPP. The Pudding settings evidence instead points to GAIA business packets on Classic SPP. Keep the two paths distinct.
 - **SPV, Synaptics/Conexant and other USB**. The app ships a separate USB control layer (`y95`, `uu5`, `nu5`, `q51`), including DAC gain, digital filters, EQ configuration and flash persistence. Its FFI/JNI paths include Conexant HID and DSP routines. This is a distinct set from Bluetooth settings.
-- **Wireless microphone**. `ib6` exposes its own permission, scan, GATT and raw exchange bridge through `ob6`. Product identity and command meanings are separate from earbuds.
-- **On-device playback**. GAIA feature `1D` has 23 operations that define file transfer, listing, playback and timer controls. `vp` and `gz5` match the Dart message table at pool `+0x50938`. It uses the GAIA business envelope. See [OPEN.md](OPEN.md) for the remaining per-operation payload work.
+- **Wireless microphone**. The RX has its own GATT service and appears in a distinct Flutter settings route. See the transport details below.
+- **On-device playback**. GAIA feature `1D` defines 23 operations for file transfer, listing, playback and timers. The transport and the Flutter upload start request are documented below.
+
+
+### On-device audio storage
+
+`zf1` accepts the operation ID and a caller-supplied byte array. `oz0` and `gz5` forward the payload through the GAIA feature and route replies back to Flutter. The native bridge's 65,535-byte argument guard is a per-message limit. The normal Flutter upload path starts with `1D:01`. At `0xa62d3c–0xa62eac` it UTF-8 encodes the requested filename, checks a 240-byte limit, and allocates the name length plus seven bytes.
+
+| Upload start offset | Size | Field |
+| --- | ---: | --- |
+| 0 | 2 | File index, unsigned little-endian |
+| 2 | 4 | File size in bytes, unsigned little-endian |
+| 6 | 1 | UTF-8 filename length in bytes |
+| 7 | Variable | UTF-8 filename |
+
+For file index 2 and 1024 bytes named `a.wav`, the constructed payload is `02 00 00 04 00 00 05 61 2E 77 61 76`. The filename only illustrates the encoding. For the extended start reply of at least 11 bytes, `0xa619c0` reads the session ID at offset 2 and the recommended chunk size at offset 4, both unsigned little-endian 16-bit integers. The app also has a short-response fallback.
+
+| Operation | Payload from byte 0 | Evidence |
+| --- | --- | --- |
+| `1D:02` upload chunk | File index u16le, session ID u16le, sequence u16le, byte offset u32le, chunk length u16le and then chunk data | Flutter `0xa61168–0xa61540` |
+| `1D:03` finish upload | File index u16le, session ID u16le and file CRC32 u32le | Flutter `0xa629b4–0xa62b94` |
+
+The upload loop waits for each chunk acknowledgement before advancing. It allows up to three attempts with a 500 ms delay before retries. It awaits the finish result and has a best-effort abort path. Evidence is Flutter `0x10cff74–0x10d052c` and `0x10d0974–0x10d0f98`. The remaining reply formats and media limits are tracked in [OPEN.md](OPEN.md).
+
+### Wireless microphone RX GATT
+
+| Suffix of `8af0b4d0-8d24-4b6b-8c14-47c81a40xxxx` | Role |
+| --- | --- |
+| `0000` | Service |
+| `0001` | Request characteristic, write with response |
+| `0002` | Response characteristic, indications |
+| `0003` | Event characteristic, notifications |
+| `0004` | Transport Information, read |
+
+`oe0` discovers all four characteristics. `ob6.d` requires transport information bytes `4D 57 02 00 FF 00` before entering the CCCD setup. `cp1` completes the response CCCD before subscribing to events and `ob6.e` requests an ATT MTU of 247. `vb6.a` accepts PDUs 2–255 bytes long. A PDU that fits MTU minus 3 is sent intact. Larger PDUs use a five-byte prefix `F0 <total PDU length:u8> 00 <zero-based index:u8> <fragment count:u8>` and up to MTU minus 8 data bytes per fragment. `ob6.f` reassembles each incoming characteristic separately and starts a 2-second expiry on the first fragment. These fields describe the RX transport. The microphone setting PDUs are still being traced.
+
+### Comture USB DAC controls
+
+`q51` and `pk6` supply seven-byte messages to the USB transmitter. This table covers that message layer. The transmitter handles model/interface details separately.
+
+| Control | Seven-byte request | Value |
+| --- | --- | --- |
+| Read filter, gain and LED | `C0 A5 A3 00 00 00 00` | Reply offsets 3, 4 and 5 respectively |
+| Read volume | `C0 A5 A2 00 00 00 00` | Reply offset 4. `FF` maps to UI zero, otherwise `100 − value`. |
+| Set filter | `C0 A5 01 value 00 00 00` | Filter index |
+| Set gain | `C0 A5 02 value 00 00 00` | Gain index |
+| Set volume | `C0 A5 04 value 00 00 00` | UI zero becomes `FF`, otherwise `100 − UI volume` |
+| Set LED | `C0 A5 06 value 00 00 00` | LED state |
+
+The getter path in `q51.d–g` sends the request, waits 100 ms, then reads the reply via `pv5.m`. The setters use `pv5.t`. Apply these observations to the Comture path where the selected product exposes the matching control.

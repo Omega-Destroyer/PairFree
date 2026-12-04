@@ -10,10 +10,12 @@ Each row is scoped to the transport that carries it. GAIA references are feature
 | Noise modes, Audio Curation | GAIA `08:03` / `08:04` | Separate read and write mappings. The external Space Travel 2 and Golden Ages 2 observations give writes 1 off, 2 ANC, 4 transparency and 3 anti-wind. The independently documented read route uses indices 0, 1, 2, 3 respectively. EDGE hardware covers only off, ANC and transparency in that order. `fz5` and attributed hardware evidence. |
 | Noise modes, ANC V2 | GAIA `20:03` / `20:04` | Scalar mode. Pudding's documented codes are 0 off, 4 ANC, 2 transparency, 3 anti-wind and 1 adaptive. Other models can assign these codes differently. `cz5`, `od`. |
 | ANC switching cycle | GAIA `20:29` / `20:2A` | Five fields in order: enable, ANC, off, transparency and order. An unknown value or omitted field can fall back in the vendor UI. Vendor mode and cycle notifications use operation 01 and 02. `od.b`, `cz5.y/z`. |
-| ANC V3 | GAIA feature `21` | The independent plugin `dz5` handles mode reads/writes, cycle configuration and anti-wind. Keep its enum separate from V2. Exact per-model screens are open. |
+| ANC V3 mode | GAIA `21:03` / `21:04`, notification `01` | One byte 0–4. Trace the model's V3 selector for display labels. `ie` and `dz5`. |
+| ANC V3 anti-wind and strength | `21:05` / `21:06`, notification `03` for anti-wind. `21:08` / `21:07` for strength. | Each is one byte, 0 or 1. The app rereads strength after the set acknowledgement. `ie` and `dz5`. |
+| ANC V3 cycle | `21:29` / `21:2A`, notification `02` | Five bytes in the order `STATE, ANC_ON, ANC_OFF, TP, ORDER`. First four are enable flags. Order codes 0–5 are on/off/transparency, off/on/transparency, transparency/on/off, on/transparency/off, off/transparency/on and transparency/off/on. Reader treats `FF` as disabled for flags and defaults to order 0. `fe`, `w0` and `y0`. |
 | Firmware | 9ECA `00`, GAIA `00:05` | 9ECA gives three unsigned version components. GAIA app version and updater version are separate sources. |
 | Gain | GAIA `0F:01` / `0F:02` | Space Travel 2 recorded gain codes are 0 high, 1 medium, 2 low. This is a device setting separate from EQ gain. `xz5`, `zf1` and external hardware report. |
-| Find earbuds | GAIA feature `22` | `findEarbuds` and `stopFindEarbuds` are distinct bridge entry points. Tone start/stop data, side selection, and feature assignment are open. |
+| Find earbuds | GAIA `22:01` and `22:02` | Start with one byte: 0 left, 1 right or 2 both. Stop has an empty payload. `zf1.c/Q` and `wz5`. |
 
 ## Equalizer
 
@@ -42,11 +44,19 @@ The app reads the connected product for preset IDs, active preset and band count
 
 ## Gestures and other settings
 
-- The touch UI has several layouts. `zf1` exposes current/default actions on V2, V3 and V4, a distinct single-button feature and V4 knock state. The V2 and V3 builders pack 4-bit actions. The V3 write uses seven packed bytes (`oj2` op 03). The V2 bridge constructs five packed bytes. The local Flutter touch screen contains per-name branches for the Pill editions, Pill 2, EVO 2, Flash and several names listed in models.json. Physical tap order, action dictionary, side, and per-model constraints still require tracing through the selector and the matching parser.
+| Gesture setting | Read defaults | Read current | Write |
+| --- | --- | --- | --- |
+| Touch V2 | `16:01` | `16:02` | `16:03`, five packed bytes |
+| Touch V3 | `1A:01` | `1A:02` | `1A:03`, seven packed bytes |
+| Touch V4 | `1F:03` | `1F:04` | `1F:05`, five packed bytes and action values 0–7 |
+| Touch V4 knock enabled | | `1F:01` | `1F:02`, state 0 or 1 |
+| Single-button action map | `27:01` | `27:02` | `27:03`, six full bytes, each 0–7 |
+
+The packed layouts put left in the high nibble and right in the low nibble. Bytes 0–4 are `single`, `double`, `triple`, `ones` and `threes` in bridge order. V3 adds `doubleTap` and `tripleTap` at offsets 5 and 6. The V3 reader pads a short reply with zeros. The Flutter selector controls how these slot names are labelled and which actions the model offers. `zf1`, `bm5`, `cm5`, `km5`, `nx4` and `oj2`.
 - Multipoint uses GAIA feature `14`, ops `01`–`07` for state, timeout, list pages and selected-device disconnect. Preserve the current device record when interpreting the disconnect selector. Avoid recording names or addresses.
 - Prompts use GAIA `0E:01` / `0E:02` with enabled, volume, index. Volume follows 0–100, with model-specific prompt options. Methods in `zf1` also expose a language query and separate prompt selection.
-- The app gates LHDC, LDAC and LC3 separately in `oz5` and the codec handlers. It displays a reconnect notice on codec changes. Firmware- and product-specific availability comes from the feature tables and command replies.
-- Other GAIA categories in the Android directory include wear detection, spatial audio, head tracking, indicator light, standby, power-off timer, dynamic bass, left/right reversal, dual-mic noise reduction, EQ post-gain, and auto sleep. `zf1` and the classes named in OPEN.md expose the bridge methods. Their payload coverage is recorded in commands.json where verified. Audio File Storage is an independent feature from the Android app's streaming player. Its 23 operation IDs include on-device white-noise playback and timers.
+- The app reads LC3, LDAC and LHDC with GAIA `10:01`, `10:02` and `10:05`. Their corresponding writes are `10:03`, `10:04` and `10:06` with 0 disabled or 1 enabled. The app displays a reconnect notice on codec changes. `oj2`, `jx4`, `nz5` and `oz5`.
+- Wear sensor uses `11:01/02`. Spatial audio and head tracking use `12:01/02` and `12:03/04`. Power-off and standby timers use `19:01/02` and `19:03/04`, with enable and timeout bytes. Automatic sleep uses `26:01/02`. Dual-mic ENC uses `23:01/02`. See [commands.json](../../data/moondrop/research/commands.json) for payloads and device gating. GAIA Audio File Storage uses feature `1D` and has its own upload and playback commands.
 
 ## MM3A speaker
 

@@ -917,18 +917,723 @@
       "status": "read"
     },
     {
+      "protocol": "gaia_v3_business",
+      "id": "00:0C",
+      "name": "Get protocol parameter",
+      "direction": "read",
+      "payload": "parameter:u8",
+      "values": "01 maximum TX, 02 optimum TX, 03 maximum RX, 04 optimum RX, 05 TX flow control, 06 RX flow control, 07 protocol version",
+      "reply": "parameter:u8, value:u32be on success",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Connection",
+      "evidence": "kz5.F/z, md4",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "00:0D",
+      "name": "Set protocol parameter",
+      "direction": "write",
+      "payload": "parameter:u8, value:u32be",
+      "values": "Writable parameters 01, 02, 05 and 07. BASIC plugin version >= 2 requests protocol version 4 at startup.",
+      "reply": "parameter:u8, value:u32be on success",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Connection",
+      "evidence": "kz5.H/r/z, md4, qf2.e",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "10:01",
+      "name": "Get LC3 enabled",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "01 enabled. Empty responses are ignored.",
+      "reply": "First byte is the state",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Codecs",
+      "evidence": "oj2.w (codec), nz5, oz5.z",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "10:02",
+      "name": "Get LDAC enabled",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "01 enabled. Empty responses are ignored.",
+      "reply": "First byte is the state",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Codecs",
+      "evidence": "oj2.w (codec), nz5, oz5.z",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "10:03",
+      "name": "Set LC3 enabled",
+      "direction": "write",
+      "payload": "flag:u8",
+      "values": "00 disabled, 01 enabled",
+      "reply": "GAIA acknowledgement or error",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Codecs",
+      "evidence": "zf1, jx4.w (codec), nz5, m06.B",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "10:04",
+      "name": "Set LDAC enabled",
+      "direction": "write",
+      "payload": "flag:u8",
+      "values": "00 disabled, 01 enabled",
+      "reply": "GAIA acknowledgement or error",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Codecs",
+      "evidence": "zf1, jx4.w (codec), nz5, m06.B",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "11:01",
+      "name": "Get wear sensor enabled",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "00 disabled, 01 enabled",
+      "reply": "state:u8",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Wear detection",
+      "evidence": "n06.z, oj2.w",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "11:02",
+      "name": "Set wear sensor enabled",
+      "direction": "write",
+      "payload": "state:u8",
+      "values": "00 disabled, 01 enabled",
+      "reply": "GAIA acknowledgement or error",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Wear detection",
+      "evidence": "zf1.M, jx4.w",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "12:01",
+      "name": "Get spatial audio state",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "State byte passed to Flutter",
+      "reply": "state:u8",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Spatial audio",
+      "evidence": "q06.z, oj2.w",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "12:02",
+      "name": "Set spatial audio state",
+      "direction": "write",
+      "payload": "state:u8",
+      "values": "State byte passed to Flutter",
+      "reply": "GAIA acknowledgement or error",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Spatial audio",
+      "evidence": "zf1.N, jx4.w, p06",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "12:03",
+      "name": "Get head tracking state",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "State byte passed to Flutter",
+      "reply": "state:u8",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Spatial audio",
+      "evidence": "q06.z, oj2.w",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "12:04",
+      "name": "Set head tracking state",
+      "direction": "write",
+      "payload": "state:u8",
+      "values": "State byte passed to Flutter",
+      "reply": "GAIA acknowledgement or error",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Spatial audio",
+      "evidence": "zf1.I, jx4.w, p06",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "16:01",
+      "name": "Get Touch V2 default actions",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "Offset 0 singleL/singleR, 1 doubleL/doubleR, 2 tripleL/tripleR, 3 onesL/onesR, 4 threesL/threesR. High nibble left, low nibble right.",
+      "reply": "5 bytes of packed action nibbles",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Gestures",
+      "evidence": "s06.z, em5, bm5",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "16:02",
+      "name": "Get Touch V2 current actions",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "Offset 0 singleL/singleR, 1 doubleL/doubleR, 2 tripleL/tripleR, 3 onesL/onesR, 4 threesL/threesR. High nibble left, low nibble right.",
+      "reply": "5 bytes of packed action nibbles",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Gestures",
+      "evidence": "s06.z, em5, bm5",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "16:03",
+      "name": "Set Touch V2 actions",
+      "direction": "write",
+      "payload": "5 bytes of packed action nibbles",
+      "values": "Offset 0 singleL/singleR, 1 doubleL/doubleR, 2 tripleL/tripleR, 3 onesL/onesR, 4 threesL/threesR. High nibble left, low nibble right.",
+      "reply": "GAIA acknowledgement or error",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Gestures",
+      "evidence": "s06.z, em5, bm5, zf1, nx4/oj2 for packed writes",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "19:01",
+      "name": "Get power-off timeout",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "The app clamps the outgoing timeout to 1–255. The reader defaults an absent timeout to 0.",
+      "reply": "enabled:u8, timeout:u8",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Power timers",
+      "evidence": "l06.E/z, oj2.w",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "19:02",
+      "name": "Set power-off timeout",
+      "direction": "write",
+      "payload": "enabled:u8, timeout:u8",
+      "values": "The app clamps the outgoing timeout to 1–255. The reader defaults an absent timeout to 0.",
+      "reply": "GAIA acknowledgement or error",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Power timers",
+      "evidence": "zf1.O and setPowerOffTimeout, oz0.w",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "19:03",
+      "name": "Get standby timeout",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "The app clamps the outgoing timeout to 1–255. The reader defaults an absent timeout to 0.",
+      "reply": "enabled:u8, timeout:u8",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Power timers",
+      "evidence": "l06.E/z, oj2.w",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "19:04",
+      "name": "Set standby timeout",
+      "direction": "write",
+      "payload": "enabled:u8, timeout:u8",
+      "values": "The app clamps the outgoing timeout to 1–255. The reader defaults an absent timeout to 0.",
+      "reply": "GAIA acknowledgement or error",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Power timers",
+      "evidence": "zf1.O and setPowerOffTimeout, oz0.w",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "1A:01",
+      "name": "Get Touch V3 default actions",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "Offset 0 singleL/singleR, 1 doubleL/doubleR, 2 tripleL/tripleR, 3 onesL/onesR, 4 threesL/threesR. High nibble left, low nibble right. Offset 5 doubleTapL/doubleTapR and 6 tripleTapL/tripleTapR. The reader zero-pads replies shorter than seven bytes.",
+      "reply": "7 bytes of packed action nibbles",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Gestures",
+      "evidence": "u06.z, cm5, km5.u",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "1A:02",
+      "name": "Get Touch V3 current actions",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "Offset 0 singleL/singleR, 1 doubleL/doubleR, 2 tripleL/tripleR, 3 onesL/onesR, 4 threesL/threesR. High nibble left, low nibble right. Offset 5 doubleTapL/doubleTapR and 6 tripleTapL/tripleTapR. The reader zero-pads replies shorter than seven bytes.",
+      "reply": "7 bytes of packed action nibbles",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Gestures",
+      "evidence": "u06.z, cm5, km5.u",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "1A:03",
+      "name": "Set Touch V3 actions",
+      "direction": "write",
+      "payload": "7 bytes of packed action nibbles",
+      "values": "Offset 0 singleL/singleR, 1 doubleL/doubleR, 2 tripleL/tripleR, 3 onesL/onesR, 4 threesL/threesR. High nibble left, low nibble right. Offset 5 doubleTapL/doubleTapR and 6 tripleTapL/tripleTapR. The reader zero-pads replies shorter than seven bytes.",
+      "reply": "GAIA acknowledgement or error",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Gestures",
+      "evidence": "u06.z, cm5, km5.u, zf1, nx4/oj2 for packed writes",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "1F:01",
+      "name": "Get Touch V4 knock enabled",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "00 disabled, 01 enabled",
+      "reply": "state:u8",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Gestures",
+      "evidence": "zf1.w, oj2.w, w06.z",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "1F:02",
+      "name": "Set Touch V4 knock enabled",
+      "direction": "write",
+      "payload": "state:u8",
+      "values": "00 disabled, 01 enabled",
+      "reply": "GAIA acknowledgement or error",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Gestures",
+      "evidence": "zf1 setKnockStateV4, ox4",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "1F:03",
+      "name": "Get Touch V4 default actions",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "Offset 0 singleL/singleR, 1 doubleL/doubleR, 2 tripleL/tripleR, 3 onesL/onesR, 4 threesL/threesR. High nibble left, low nibble right. The writer validates each action code as 0–7.",
+      "reply": "5 bytes of packed action nibbles",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Gestures",
+      "evidence": "w06.E/z, em5, bm5",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "1F:04",
+      "name": "Get Touch V4 current actions",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "Offset 0 singleL/singleR, 1 doubleL/doubleR, 2 tripleL/tripleR, 3 onesL/onesR, 4 threesL/threesR. High nibble left, low nibble right. The writer validates each action code as 0–7.",
+      "reply": "5 bytes of packed action nibbles",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Gestures",
+      "evidence": "w06.E/z, em5, bm5",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "1F:05",
+      "name": "Set Touch V4 actions",
+      "direction": "write",
+      "payload": "5 bytes of packed action nibbles",
+      "values": "Offset 0 singleL/singleR, 1 doubleL/doubleR, 2 tripleL/tripleR, 3 onesL/onesR, 4 threesL/threesR. High nibble left, low nibble right. The writer validates each action code as 0–7.",
+      "reply": "GAIA acknowledgement or error",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Gestures",
+      "evidence": "w06.E/z, em5, bm5, zf1, nx4/oj2 for packed writes",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "21:01",
+      "name": "ANC V3 mode changed",
+      "direction": "notification",
+      "payload": "mode:u8",
+      "values": "Codes 00–04 accepted. UI labels must be traced on the V3 path.",
+      "reply": null,
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Noise control",
+      "evidence": "dz5.y, fe, w0, y0",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "21:02",
+      "name": "ANC V3 cycle changed",
+      "direction": "notification",
+      "payload": "state:u8, ancOn:u8, ancOff:u8, transparency:u8, order:u8",
+      "values": "First four fields: 00 disabled, 01 enabled. Fifth field: 00 on/off/transparency, 01 off/on/transparency, 02 transparency/on/off, 03 on/transparency/off, 04 off/transparency/on, 05 transparency/off/on. Reader treats FF as disabled in the first four fields and default order in the fifth.",
+      "reply": null,
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Noise control",
+      "evidence": "dz5.y, fe, w0, y0",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "21:03",
+      "name": "Get ANC V3 mode",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "Codes 00–04 accepted. UI labels must be traced on the V3 path.",
+      "reply": "mode:u8",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Noise control",
+      "evidence": "ie, dz5.z, fe, w0, y0",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "21:03",
+      "name": "ANC V3 anti-wind changed",
+      "direction": "notification",
+      "payload": "enabled:u8",
+      "values": "00 disabled, 01 enabled",
+      "reply": null,
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Noise control",
+      "evidence": "dz5.y, fe, w0, y0",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "21:04",
+      "name": "Set ANC V3 mode",
+      "direction": "write",
+      "payload": "mode:u8",
+      "values": "Codes 00–04 accepted. UI labels must be traced on the V3 path.",
+      "reply": "GAIA acknowledgement or error",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Noise control",
+      "evidence": "ie, m06.B/C, dz5.z",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "21:05",
+      "name": "Get ANC V3 anti-wind",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "00 disabled, 01 enabled",
+      "reply": "enabled:u8",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Noise control",
+      "evidence": "ie, dz5.z, fe, w0, y0",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "21:06",
+      "name": "Set ANC V3 anti-wind",
+      "direction": "write",
+      "payload": "enabled:u8",
+      "values": "00 disabled, 01 enabled",
+      "reply": "GAIA acknowledgement or error",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Noise control",
+      "evidence": "ie, m06.B/C, dz5.z",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "21:07",
+      "name": "Set ANC V3 strength",
+      "direction": "write",
+      "payload": "strength:u8",
+      "values": "Codes 00 and 01 accepted. The plugin sends a strength read after the set acknowledgement.",
+      "reply": "GAIA acknowledgement or error",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Noise control",
+      "evidence": "ie, m06.B/C, dz5.z",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "21:08",
+      "name": "Get ANC V3 strength",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "Codes 00 and 01 accepted. The plugin sends a strength read after the set acknowledgement.",
+      "reply": "strength:u8",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Noise control",
+      "evidence": "ie, dz5.z, fe, w0, y0",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "21:29",
+      "name": "Get ANC V3 cycle",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "First four fields: 00 disabled, 01 enabled. Fifth field: 00 on/off/transparency, 01 off/on/transparency, 02 transparency/on/off, 03 on/transparency/off, 04 off/transparency/on, 05 transparency/off/on. Reader treats FF as disabled in the first four fields and default order in the fifth.",
+      "reply": "state:u8, ancOn:u8, ancOff:u8, transparency:u8, order:u8",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Noise control",
+      "evidence": "ie, dz5.z, fe, w0, y0",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "21:2A",
+      "name": "Set ANC V3 cycle",
+      "direction": "write",
+      "payload": "state:u8, ancOn:u8, ancOff:u8, transparency:u8, order:u8",
+      "values": "First four fields: 00 disabled, 01 enabled. Fifth field: 00 on/off/transparency, 01 off/on/transparency, 02 transparency/on/off, 03 on/transparency/off, 04 off/transparency/on, 05 transparency/off/on. Reader treats FF as disabled in the first four fields and default order in the fifth.",
+      "reply": "GAIA acknowledgement or error",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Noise control",
+      "evidence": "ie, m06.B/C, dz5.z",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "22:01",
+      "name": "Start find sound",
+      "direction": "write",
+      "payload": "target:u8",
+      "values": "00 left, 01 right, 02 both",
+      "reply": "The app does not parse a command-specific response",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Find earbuds",
+      "evidence": "zf1.c, wz5, m06.B",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "22:02",
+      "name": "Stop find sound",
+      "direction": "write",
+      "payload": "Empty",
+      "values": "Stop all find sound",
+      "reply": "The app does not parse a command-specific response",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Find earbuds",
+      "evidence": "zf1.Q, wz5, m06.A",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "23:01",
+      "name": "Get dual-mic ENC state",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "00 disabled, 01 enabled",
+      "reply": "state:u8",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Microphone",
+      "evidence": "zf1.n, qz5.z",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "23:02",
+      "name": "Set dual-mic ENC state",
+      "direction": "write",
+      "payload": "state:u8",
+      "values": "00 disabled, 01 enabled",
+      "reply": "GAIA acknowledgement or error",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Microphone",
+      "evidence": "zf1.F, qz5.F",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "26:01",
+      "name": "Get automatic sleep enabled",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "00 disabled, 01 enabled",
+      "reply": "state:u8",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Power timers",
+      "evidence": "zf1.d, iz5.z",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "26:02",
+      "name": "Set automatic sleep enabled",
+      "direction": "write",
+      "payload": "state:u8",
+      "values": "00 disabled, 01 enabled",
+      "reply": "Empty acknowledgement required",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Power timers",
+      "evidence": "zf1, iz5.F",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "27:01",
+      "name": "Get single-button default actions",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "Each value must be 0–7. App rejects any reply whose payload is not exactly six bytes.",
+      "reply": "Six full u8 action values",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Gestures",
+      "evidence": "zf1.r/G, o06.z, x05",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "27:02",
+      "name": "Get single-button current actions",
+      "direction": "read",
+      "payload": "Empty",
+      "values": "Each value must be 0–7. App rejects any reply whose payload is not exactly six bytes.",
+      "reply": "Six full u8 action values",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Gestures",
+      "evidence": "zf1.r/G, o06.z, x05",
+      "status": "read"
+    },
+    {
+      "protocol": "gaia_v3_business",
+      "id": "27:03",
+      "name": "Set single-button actions",
+      "direction": "write",
+      "payload": "Six full u8 action values",
+      "values": "Each value must be 0–7. App rejects any reply whose payload is not exactly six bytes.",
+      "reply": "Empty acknowledgement required",
+      "models": [
+        "Devices advertising the corresponding feature. Operation availability may vary by firmware."
+      ],
+      "screen": "Gestures",
+      "evidence": "zf1.r/G, o06.z, x05, zf1, nx4/oj2 for packed writes",
+      "status": "read"
+    },
+    {
       "protocol": "gaia_v3_audio_file_storage",
       "id": "1D:01",
       "name": "START_FILE_UPLOAD",
       "direction": "write",
-      "payload": null,
-      "values": null,
-      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "payload": "fileIndex:u16le, byteCount:u32le, nameByteCount:u8, name:utf8[nameByteCount]",
+      "values": "Flutter enforces a 240-byte UTF-8 filename limit for this start request.",
+      "reply": "For the extended reply of at least 11 bytes, session ID is u16le at offset 2 and the recommended chunk size is u16le at offset 4. The app has a separate short-reply fallback.",
       "models": [
         "Products whose GAIA feature directory advertises AUDIO_FILE_STORAGE."
       ],
       "screen": "Device-local playback and storage",
-      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "evidence": "Flutter 0xa62cb0–0xa63018 and 0x10cff74–0x10d022c, Android zf1/gz5, Flutter response readers 0xa6180c–0xa61abc",
       "status": "read"
     },
     {
@@ -936,14 +1641,14 @@
       "id": "1D:02",
       "name": "UPLOAD_FILE_CHUNK",
       "direction": "write",
-      "payload": null,
-      "values": null,
-      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "payload": "fileIndex:u16le, sessionId:u16le, sequence:u16le, fileOffset:u32le, byteCount:u16le, data:bytes[byteCount]",
+      "values": "The app waits for an acknowledgement before advancing. The chunk send loop allows up to three attempts with a 500 ms retry delay.",
+      "reply": "Chunk acknowledgement awaited. The reply's full status and validation layout remains open.",
       "models": [
         "Products whose GAIA feature directory advertises AUDIO_FILE_STORAGE."
       ],
       "screen": "Device-local playback and storage",
-      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "evidence": "Flutter 0x10d02e0–0x10d0330, 0x10d0974–0x10d0f98, closure 0xa61168 and builder 0xa61204–0xa61540",
       "status": "read"
     },
     {
@@ -951,14 +1656,14 @@
       "id": "1D:03",
       "name": "END_FILE_UPLOAD",
       "direction": "write",
-      "payload": null,
-      "values": null,
-      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "payload": "fileIndex:u16le, sessionId:u16le, crc32:u32le",
+      "values": "CRC32 is computed over the file before the final command.",
+      "reply": "Upload workflow awaits the result. Command-specific reply layout remains open.",
       "models": [
         "Products whose GAIA feature directory advertises AUDIO_FILE_STORAGE."
       ],
       "screen": "Device-local playback and storage",
-      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "evidence": "Flutter 0x10d0428–0x10d052c, closure 0xa629b4 and builder 0xa62a4c–0xa62b94",
       "status": "read"
     },
     {
@@ -1161,14 +1866,14 @@
       "id": "1D:37",
       "name": "PLAYBACK_SWITCH",
       "direction": "write",
-      "payload": null,
-      "values": null,
-      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "payload": "state:u8",
+      "values": "Flutter debug screen sends 00 or 01.",
+      "reply": "Forwarded as a GAIA response. Reply layout open.",
       "models": [
         "Products whose GAIA feature directory advertises AUDIO_FILE_STORAGE."
       ],
       "screen": "Device-local playback and storage",
-      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "evidence": "Flutter 0xa844b4–0xa8458c and 0x1099064–0x10990f0, Android zf1/gz5",
       "status": "read"
     },
     {
@@ -1236,14 +1941,14 @@
       "id": "1D:42",
       "name": "SET_PLAYBACK_TIME",
       "direction": "write",
-      "payload": null,
-      "values": null,
-      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "payload": "value:u8",
+      "values": "The app converts one argument to a one-byte payload. Range and timer units need tracing in the production screen.",
+      "reply": "Forwarded as a GAIA response. Reply layout open.",
       "models": [
         "Products whose GAIA feature directory advertises AUDIO_FILE_STORAGE."
       ],
       "screen": "Device-local playback and storage",
-      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "evidence": "Flutter 0xa8387c–0xa838d4 and 0x1090c28–0x1090cb4, Android zf1/gz5",
       "status": "read"
     },
     {
@@ -1251,14 +1956,14 @@
       "id": "1D:43",
       "name": "GET_PLAYBACK_TIME",
       "direction": "read",
-      "payload": null,
+      "payload": "Empty",
       "values": null,
-      "reply": "The native plugin separates response, notification and error. See OPEN.md for payload gaps.",
+      "reply": "Forwarded as a GAIA response. Reply layout open.",
       "models": [
         "Products whose GAIA feature directory advertises AUDIO_FILE_STORAGE."
       ],
       "screen": "Device-local playback and storage",
-      "evidence": "Android vp and gz5, Flutter AOT pool +0x50938",
+      "evidence": "Flutter 0xa837f4–0xa83828 and 0x109092c–0x1090960, Android zf1/gz5",
       "status": "read"
     }
   ],

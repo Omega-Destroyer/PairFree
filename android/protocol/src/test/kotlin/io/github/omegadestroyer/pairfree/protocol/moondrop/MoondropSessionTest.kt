@@ -472,4 +472,25 @@ class MoondropSessionTest {
         assertEquals(listOf("001d1c02003c03"), s.change(SettingChange.Level("moondrop_prompt_volume", 60))!!.map { it.hex() })
         assertEquals(listOf("001d1c01"), s.takeReadBacks().map { it.hex() })
     }
+
+    @Test
+    fun theWhiteNoiseListAndTheNowPlayingNameAreShown() {
+        val s = with(0x1d)
+        assertTrue(s.start().isEmpty().not())
+        s.feed("001d3b32 ff 00 0000 01".bytes())
+        s.feed(("001d3b10 00 02 0000 04 " + "7261696e" + " 0100 05 " + "6f6365616e").bytes())
+        s.feed(("001d3b10 04 " + "77696e64").bytes())
+        // A name playing: area, name length, name, position, state.
+        s.feed(("001d3b32 01 04 " + "7261696e" + " 0000 01").bytes())
+        val rows = s.groups.first { it.key == "sleep_sounds" }.settings
+        assertEquals("rain, ocean, wind", (rows.first { it.key == "moondrop_sleep_list" } as Setting.Information).value)
+        assertEquals("rain", (rows.first { it.key == "moondrop_sleep_now" } as Setting.Information).value)
+        // The two lists are asked for with area 0 and area 1; nothing else of the feature's file commands goes out.
+        val asked = MoondropSession(MoondropModels.ALL.first()).let { f ->
+            f.feed("000a8300 00 03 03 00".bytes()); f.takeOutbox()
+            f.feed("001d0101 00 1d 01".bytes())
+            f.takeOutbox().map { it.hex() }
+        }
+        assertTrue("001d3a1000" in asked && "001d3a1001" in asked, asked.toString())
+    }
 }

@@ -265,7 +265,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
 
     private fun touchGroups(): List<SettingGroup> {
         val now = touchNow ?: return emptyList()
-        val options = MoondropTables.TOUCH_V2_ACTIONS.toSortedMap().values.toList()
+        val options = MoondropTables.TOUCH_V2_ACTIONS.entries.sortedBy { it.key }.map { it.value }
         return buildList {
             for (side in listOf("left", "right")) {
                 val rows = MoondropTables.TOUCH_V2_GESTURES.mapIndexed { slot, gesture ->

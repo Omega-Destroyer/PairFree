@@ -1,7 +1,7 @@
 # Where PairFree differs from other open-source projects
 
 PairFree works each brand's protocol out from the brand's own app first, and from recordings of that app
-talking to real earbuds (CLAUDE.md, Sources). Open-source projects for the same brands are a check and fill
+talking to real earbuds (the project's rules on sources). Open-source projects for the same brands are a check and fill
 gaps. Where the vendor's app or a recording shows something an open-source project does differently, it is
 listed here, with the evidence, so it can be reported to that project as an issue or a pull request.
 

@@ -1,6 +1,6 @@
 """The release gate (owner, 2026-11-21): a release is refused while a brand it touches has an open item.
 
-Why it exists. "Release complete builds" was an instruction in CLAUDE.md and in memory for months, and releases still shipped with settings missing
+Why it exists. "Release complete builds" was an instruction in the project's notes and in memory for months, and releases still shipped with settings missing
 (the Momentum 5's equalizer, the Q30's two-device switch). The audits that existed (`gap_audit.py`, `doc_gaps.py`) only checked that a gap had a
 "blocked: ...; checked: ..." sentence, so a shallow check passed as well as a deep one. This gate checks more, and it runs from a hook
 (`.claude/settings.json`) before any `git tag`, `git push` of a tag or `gh release`, so it does not depend on anyone remembering.

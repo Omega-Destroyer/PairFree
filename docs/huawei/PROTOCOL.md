@@ -169,7 +169,7 @@ packet construction and settings parsers examined above are Java in the embedded
 was opened directly; there is no need to claim that a downloadable plugin blocks all protocol research.
 The outer app also has plugin discovery/download and cloud/account code. No vendor endpoint was
 requested. Any later attempt to obtain a newer plugin must first inspect its actual request and stop
-at signing, account, certificate or device-identifier requirements under CLAUDE.md's rules.
+at signing, account, certificate or device-identifier requirements under the project's rules ([CONTRIBUTING.md](../../CONTRIBUTING.md)).
 
 Newer-model evidence can already be developed from the public reference and recordings. A newer vendor
 plugin is additional research, not a prerequisite for documenting the readable older control stack.

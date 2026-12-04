@@ -2983,3 +2983,113 @@ tasks.register<GenerateDellModels>("generateDellModels") {
     productsJson = rootProject.layout.projectDirectory.file("../data/dell/devices.json")
     outputDir = layout.buildDirectory.dir("generated/dell")
 }
+
+/** Writes Moondrop's GAIA v3 commands, mode tables and models from data/moondrop/commands.json. */
+abstract class GenerateMoondropTables : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val commandsJson: RegularFileProperty
+
+    @get:Input
+    abstract val packageName: Property<String>
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        @Suppress("UNCHECKED_CAST")
+        val data = JsonSlurper().parse(commandsJson.get().asFile) as Map<String, Any?>
+        fun str(v: Any?) = "\"" + (v as String).replace("\\", "\\\\").replace("\"", "\\\"").replace("$", "\\$") + "\""
+        fun hex(v: Any?) = "0x" + (v as String).uppercase()
+        fun num(v: Any?) = (v as Number).toInt()
+        @Suppress("UNCHECKED_CAST")
+        val transport = data.getValue("transport") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val features = data.getValue("features") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val commands = data.getValue("commands") as List<Map<String, Any?>>
+        @Suppress("UNCHECKED_CAST")
+        val tables = data.getValue("tables") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val curation = tables.getValue("curation") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val dac = tables.getValue("dac_gain") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val models = data.getValue("models") as List<Map<String, Any?>>
+
+        val out = StringBuilder()
+        out.appendLine("// Generated from data/moondrop/commands.json by the generateMoondropTables task. Do not edit.")
+        out.appendLine("package ${packageName.get()}")
+        out.appendLine()
+        out.appendLine("/** The transports and the vendor ids (data/moondrop/commands.json). */")
+        out.appendLine("public object MoondropWire {")
+        for ((name, key) in listOf("GAIA_SERVICE" to "gaia_service", "GAIA_WRITE" to "gaia_write", "GAIA_NOTIFY" to "gaia_notify", "CLASSIC_UUID" to "classic_uuid", "CLASSIC_GAIA_UUID" to "classic_gaia_uuid")) {
+            out.appendLine("    public const val $name: String = ${str(transport[key])}")
+        }
+        out.appendLine("    public const val VENDOR: Int = ${hex(transport["vendor"])}")
+        out.appendLine("    public const val NEGOTIATION_VENDOR: Int = ${hex(transport["negotiation_vendor"])}")
+        out.appendLine("    public const val NEGOTIATION_WORD: Int = ${hex(transport["negotiation_word"])}")
+        out.appendLine("    public const val MTU: Int = ${num(transport["mtu"])}")
+        for ((k, v) in features) out.appendLine("    public const val FEATURE_${k.uppercase()}: Int = ${num(v)}")
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("/** One command: [get] is the read's command number (or the only one), [set] the write's, [notification] the number the earbuds notify the change with. */")
+        out.appendLine("public class MoondropCommand(public val id: String, public val feature: Int, public val get: Int, public val set: Int?, public val notification: Int?)")
+        out.appendLine()
+        out.appendLine("public object MoondropCommands {")
+        out.appendLine("    public val ALL: List<MoondropCommand> = listOf(")
+        for (c in commands) {
+            val f = num(features.getValue(c["feature"] as String))
+            out.appendLine("        MoondropCommand(${str(c["id"])}, $f, ${num(c["command"])}, ${c["set"]?.let { num(it).toString() } ?: "null"}, ${c["notification"]?.let { num(it).toString() } ?: "null"}),")
+        }
+        out.appendLine("    )")
+        for (c in commands) out.appendLine("    public const val ${(c["id"] as String).uppercase()}: String = ${str(c["id"])}")
+        out.appendLine("}")
+        out.appendLine()
+        @Suppress("UNCHECKED_CAST")
+        val write = curation.getValue("write") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val read = curation.getValue("read") as Map<String, Any?>
+        out.appendLine("/** The mode and gain tables (data/moondrop/commands.json, tables). */")
+        out.appendLine("public object MoondropTables {")
+        out.appendLine("    /** The byte a write of each Audio Curation mode carries. */")
+        out.appendLine("    public val CURATION_WRITE: Map<String, Int> = mapOf(${write.entries.joinToString(", ") { "${str(it.key)} to ${num(it.value)}" }})")
+        out.appendLine("    /** The mode a read or a change notification's byte stands for. */")
+        out.appendLine("    public val CURATION_READ: Map<Int, String> = mapOf(${read.entries.joinToString(", ") { "${it.key} to ${str(it.value)}" }})")
+        out.appendLine("    /** DAC gain index to level, by the model's table. */")
+        out.appendLine("    public val DAC_GAIN: Map<String, Map<Int, String>> = mapOf(")
+        for ((k, v) in dac) {
+            if (k.startsWith("_")) continue
+            @Suppress("UNCHECKED_CAST")
+            val t = v as Map<String, Any?>
+            out.appendLine("        ${str(k)} to mapOf(${t.entries.joinToString(", ") { "${it.key} to ${str(it.value)}" }}),")
+        }
+        out.appendLine("    )")
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("/** A Moondrop product PairFree knows. [curation] are the modes it offers, [dacGain] names its gain table, [ble] whether its control channel is Bluetooth LE. */")
+        out.appendLine("public class MoondropModel(public val name: String, public val names: List<String>, public val ble: Boolean, public val curation: List<String>, public val dacGain: String?)")
+        out.appendLine()
+        out.appendLine("public object MoondropModels {")
+        out.appendLine("    public val ALL: List<MoondropModel> = listOf(")
+        for (m in models) {
+            @Suppress("UNCHECKED_CAST")
+            val names = (m["bluetooth_names"] as List<String>).joinToString(", ", "listOf(", ")") { str(it) }
+            @Suppress("UNCHECKED_CAST")
+            val modes = (m["curation"] as List<String>).joinToString(", ", "listOf(", ")") { str(it) }
+            out.appendLine("        MoondropModel(${str(m["name"])}, $names, ${m["transport"] == "ble"}, $modes, ${m["dac_gain"]?.let { str(it) } ?: "null"}),")
+        }
+        out.appendLine("    )")
+        out.appendLine("}")
+        val dir = outputDir.get().asFile.resolve(packageName.get().replace('.', '/'))
+        dir.mkdirs()
+        dir.resolve("MoondropTables.kt").writeText(out.toString())
+    }
+}
+
+val generateMoondropTables = tasks.register<GenerateMoondropTables>("generateMoondropTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/moondrop/commands.json")
+    packageName = "io.github.omegadestroyer.pairfree.protocol.moondrop"
+    outputDir = layout.buildDirectory.dir("generated/moondrop")
+}

@@ -3065,6 +3065,19 @@ abstract class GenerateMoondropTables : DefaultTask() {
         out.appendLine("    public val TOUCH_V2_GESTURES: List<String> = listOf(${(touch.getValue("gestures") as List<*>).joinToString(", ") { str(it) }})")
         out.appendLine("    /** Touch V2's action byte to action. */")
         out.appendLine("    public val TOUCH_V2_ACTIONS: Map<Int, String> = mapOf(${touchActions.entries.joinToString(", ") { "${it.key} to ${str(it.value)}" }})")
+        @Suppress("UNCHECKED_CAST")
+        val anc = tables.getValue("anc") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val ancModes = anc.getValue("modes") as Map<String, Any?>
+        out.appendLine("    /** ANC V2 and V3 mode byte to mode. */")
+        out.appendLine("    public val ANC_MODES: Map<Int, String> = mapOf(${ancModes.entries.joinToString(", ") { "${it.key} to ${str(it.value)}" }})")
+        out.appendLine("    /** The button's cycle orders, by their number. */")
+        out.appendLine("    public val ANC_CYCLE_ORDERS: List<String> = listOf(${(anc.getValue("cycle_orders") as List<*>).joinToString(", ") { str(it) }})")
+        for (v in listOf("touch_v3", "touch_v4")) {
+            @Suppress("UNCHECKED_CAST")
+            val tv = tables.getValue(v) as Map<String, Any?>
+            out.appendLine("    public val ${v.uppercase()}_GESTURES: List<String> = listOf(${(tv.getValue("gestures") as List<*>).joinToString(", ") { str(it) }})")
+        }
         out.appendLine("    /** DAC gain index to level, by the model's table. */")
         out.appendLine("    public val DAC_GAIN: Map<String, Map<Int, String>> = mapOf(")
         for ((k, v) in dac) {
@@ -3072,6 +3085,25 @@ abstract class GenerateMoondropTables : DefaultTask() {
             @Suppress("UNCHECKED_CAST")
             val t = v as Map<String, Any?>
             out.appendLine("        ${str(k)} to mapOf(${t.entries.joinToString(", ") { "${it.key} to ${str(it.value)}" }}),")
+        }
+        out.appendLine("    )")
+        out.appendLine("}")
+        out.appendLine()
+        @Suppress("UNCHECKED_CAST")
+        val settings = data.getValue("settings") as List<Map<String, Any?>>
+        out.appendLine("/** One setting row built the same way for every product that lists its [feature]: one byte (a switch, a choice or a whole-number level) read with [get] and written with [set]. */")
+        out.appendLine("public class MoondropSetting(")
+        out.appendLine("    public val id: String, public val feature: Int, public val get: Int, public val set: Int, public val kind: String, public val tab: String, public val group: String,")
+        out.appendLine("    public val confirm: Boolean, public val invert: Boolean, public val notification: Int?, public val min: Int, public val max: Int, public val scale: Int,")
+        out.appendLine("    public val options: Map<Int, String>, public val readAfterSet: Boolean,")
+        out.appendLine(")")
+        out.appendLine()
+        out.appendLine("public object MoondropSettings {")
+        out.appendLine("    public val ALL: List<MoondropSetting> = listOf(")
+        for (r in settings) {
+            @Suppress("UNCHECKED_CAST")
+            val opts = (r["options"] as Map<String, Any?>?)?.entries?.joinToString(", ") { "${it.key} to ${str(it.value)}" } ?: ""
+            out.appendLine("        MoondropSetting(${str(r["id"])}, ${num(features.getValue(r["feature"] as String))}, ${num(r["get"])}, ${num(r["set"])}, ${str(r["kind"])}, ${str(r["tab"])}, ${str(r["group"])}, ${r["confirm"] == true}, ${r["invert"] == true}, ${r["notification"]?.let { num(it).toString() } ?: "null"}, ${num(r["min"] ?: 0)}, ${num(r["max"] ?: 1)}, ${num(r["scale"] ?: 1)}, mapOf($opts), ${r["read_after_set"] == true}),")
         }
         out.appendLine("    )")
         out.appendLine("}")

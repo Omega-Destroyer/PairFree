@@ -39,7 +39,9 @@ import kotlinx.coroutines.flow.Flow
 
 /** Soundcore (docs/soundcore/PROTOCOL.md). */
 object SoundcoreSpec : BrandSpec(Brand.SOUNDCORE) {
-    override val officialApp = "Soundcore"
+    override val officialApp = "Soundcore"
+
+    override val rows get() = io.github.omegadestroyer.pairfree.rows.SoundcoreRows.data
     override val controls: Controls get() = Controls.SOUNDCORE
 
     /** Soundcore earbuds PairFree knows by name and number only: ask for a report rather than show a guess. */

@@ -25,6 +25,8 @@ import kotlinx.io.IOException
 object SonySpec : BrandSpec(Brand.SONY) {
     override val officialApp = "Sony | Sound Connect"
 
+    override val rowFormat get() = SonyRowFormat
+
     override fun eqNote(device: Paired): EqNote = EqNote.SONY_NONE
 
     override fun paired(address: String, name: String, uuids: List<String>): Paired? =

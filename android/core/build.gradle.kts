@@ -25,4 +25,13 @@ dependencies {
     api(libs.coroutines.core)
     api(libs.kotlinx.io.core)
     api(libs.kotlinx.serialization.json)
+    testImplementation(platform(libs.junit.bom))
+    testImplementation(libs.junit.jupiter)
+    testRuntimeOnly(libs.junit.platform.launcher)
+}
+
+tasks.test {
+    useJUnitPlatform()
+    systemProperty("golden.dir", layout.projectDirectory.dir("src/test/resources/rows").asFile.absolutePath)
+    systemProperty("golden.write", providers.gradleProperty("goldenWrite").orElse("").get())
 }

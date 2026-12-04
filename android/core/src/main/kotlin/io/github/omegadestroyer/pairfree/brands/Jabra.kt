@@ -29,6 +29,8 @@ import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
 object JabraSpec : BrandSpec(Brand.JABRA) {
     override val officialApp = "Jabra Sound+"
 
+    override val rowFormat get() = JabraRowFormat
+
     override val offersRecording: Boolean get() = false
 
     /** The GAIA products list Qualcomm's GAIA service; Sound+ opens that where it is there and the serial port otherwise (docs/jabra/PROTOCOL.md). */

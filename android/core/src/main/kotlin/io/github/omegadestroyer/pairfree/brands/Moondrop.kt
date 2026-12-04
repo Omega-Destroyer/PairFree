@@ -29,6 +29,8 @@ import kotlinx.io.IOException
 object MoondropSpec : BrandSpec(Brand.MOONDROP) {
     override val officialApp = "Moondrop"
 
+    override val rows get() = io.github.omegadestroyer.pairfree.rows.MoondropRows.data
+
     override val offersRecording: Boolean get() = false
 
     override val mayHaveNoise: Boolean get() = true

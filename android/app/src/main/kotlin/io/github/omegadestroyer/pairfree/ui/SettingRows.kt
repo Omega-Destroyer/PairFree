@@ -318,7 +318,7 @@ private fun groupTitle(key: String): String = if (key.startsWith("baseus_gesture
         "touch_right" -> R.string.setting_group_touch_right
         "touch_case" -> R.string.setting_group_touch_case
         "touch_dial" -> R.string.setting_group_touch_dial
-        "touch_buttons", "touch_default" -> R.string.touch_controls
+        "touch_buttons", "touch_default", "legacy_touch" -> R.string.touch_controls
         "sh_fit" -> R.string.setting_group_sh_fit
         "sh_auracast" -> R.string.setting_group_sh_auracast
         "sh_sensors" -> R.string.setting_group_sh_sensors
@@ -409,6 +409,17 @@ else if (key.startsWith("baseus_anc_cycle_")) stringResource(when (key.substring
 else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key.startsWith("jb_")) stringResource(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: R.string.unknown) else if (key.startsWith("jbl_av_band_")) stringResource(R.string.setting_jbl_av_band, key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
     "dell_conversation_focus" -> stringResource(R.string.noise_control)
     "moondrop_dac_gain" -> stringResource(R.string.setting_moondrop_dac_gain)
+    "moondrop_legacy_pause_play" -> stringResource(R.string.setting_moondrop_legacy_pause_play)
+    "moondrop_legacy_previous" -> stringResource(R.string.setting_moondrop_legacy_previous)
+    "moondrop_legacy_next" -> stringResource(R.string.setting_moondrop_legacy_next)
+    "moondrop_legacy_volume_up" -> stringResource(R.string.setting_moondrop_legacy_volume_up)
+    "moondrop_legacy_volume_down" -> stringResource(R.string.setting_moondrop_legacy_volume_down)
+    "moondrop_legacy_answer_hang_up" -> stringResource(R.string.setting_moondrop_legacy_answer_hang_up)
+    "moondrop_legacy_reject_call" -> stringResource(R.string.setting_moondrop_legacy_reject_call)
+    "moondrop_legacy_start_assistant" -> stringResource(R.string.setting_moondrop_legacy_start_assistant)
+    "moondrop_legacy_cancel_assistant" -> stringResource(R.string.setting_moondrop_legacy_cancel_assistant)
+    "moondrop_legacy_noise_cancelling_on" -> stringResource(R.string.setting_moondrop_legacy_noise_cancelling_on)
+    "moondrop_legacy_noise_cancelling_off" -> stringResource(R.string.setting_moondrop_legacy_noise_cancelling_off)
     "moondrop_dac_led" -> stringResource(R.string.setting_moondrop_dac_led)
     "moondrop_prompt_tone" -> stringResource(R.string.setting_moondrop_prompt_tone)
     "moondrop_prompt_volume" -> stringResource(R.string.setting_moondrop_prompt_volume)
@@ -1712,6 +1723,11 @@ internal fun Context.optionLabel(key: String, option: String): String = when {
         "transparency_off_anc" -> R.string.setting_moondrop_order_transparency_off_anc
         else -> R.string.unknown
     })
+    key.startsWith("moondrop_legacy_") -> {
+        val ear = when (option.substringBefore('_')) { "left" -> R.string.setting_moondrop_ear_left; "right" -> R.string.setting_moondrop_ear_right; "both" -> R.string.setting_moondrop_ear_both; else -> null }
+        val gesture = when (option.substringAfter('_')) { "single" -> R.string.setting_touch_single; "double" -> R.string.setting_touch_double; "triple" -> R.string.setting_touch_triple; "hold1" -> R.string.setting_moondrop_touch_hold1; "hold3" -> R.string.setting_moondrop_touch_hold3; else -> null }
+        if (ear == null || gesture == null) getString(R.string.action_none) else getString(ear) + ": " + getString(gesture)
+    }
     key.startsWith("moondrop_touch_") -> getString(when (option) {
         "play_pause" -> R.string.action_play_pause
         "previous" -> R.string.action_previous

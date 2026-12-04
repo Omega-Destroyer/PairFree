@@ -3263,29 +3263,45 @@
     },
     {
       "brand": "moondrop",
-      "status": "open",
+      "status": "built",
       "reported": "brand build, 2026-12-04",
       "read": [],
       "evidence": [],
       "id": "moondrop-single-button-legacy-touch",
       "models": [
-        "Moondrop earbuds with the single button (0x27) or the legacy gesture assignments (feature 0x01)"
+        "Moondrop earbuds with the legacy touch (feature 0x01)"
       ],
-      "what": "Touch V2, V3 and V4 are built (the V3 and V4 screens use the V2 eight-action list: the touch screens at 0x965204, 0x9682d8 and 0x973b80 in libapp.so show its labels). The single button (feature 0x27: six bytes, each 0 to 7) has no gesture or position labels in the app's string pool, and the legacy assignments (feature 0x01: 11 action slots, gesture codes 0 to 5) have none for their gestures; neither is built.",
-      "needs": "Reading the Flutter screens that call the single-button and legacy setters for their position and gesture labels (the functions xref'd from setSingleButtonActions and the legacy assignment constructor, work/flutter-lite in the research folder); no user input."
+      "what": "Built: the legacy touch of the app's TouchV1 page, traced from the decompiled app (gg1.a, hx4, mm1, nm1): eleven actions, each with the ear and the gesture that triggers it, the restore-defaults button, and on SPV products the touch page's 0x24 command. The single button (feature 0x27) is a separate item (not-applicable).",
+      "needs": ""
     },
     {
       "brand": "moondrop",
-      "status": "open",
+      "status": "needs-report",
       "reported": "brand build, 2026-12-04",
-      "read": [],
-      "evidence": [],
+      "read": [
+        {
+          "path": "server_dump/moondrop/products-all-BT.json",
+          "what": "The catalogue's fields: uuid, name, chip, EQ bands and flags; no Bluetooth name."
+        },
+        {
+          "path": "server_dump/moondrop/product-e9004b3a-1657-4d25-a3b3-6e047ec27686.json",
+          "what": "A product-detail reply (Space Travel 2): resources, manuals and administrative data; no Bluetooth name."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/moondrop-2026-12-03/work/flutter-lite",
+          "glob": "^pp\\.txt$",
+          "pattern": "retrieveSkuViaSn",
+          "expect": "some"
+        }
+      ],
       "id": "moondrop-model-routes",
       "models": [
         "Moondrop earbuds other than the Space Travel 2"
       ],
-      "what": "The 45 catalogue products are recognised by the catalogue's product names, not by confirmed Bluetooth names, and each opens over LE, then the serial service, then a scan. Which transport and GAIA features each model has and their real names are known only from the first connection (a device report lists them). Noise control and gain tables exist only for the Space Travel 2 and Golden Ages 2 (Mooncontroller). The ANC V2 and V3 mode bytes are the Pudding's hardware table applied to the feature. MM3A (speaker, later), Nicole Reeyn (bluetrumusb) and the wireless microphone receiver are not built.",
-      "needs": "Device reports from users (the connect screen's Missing your earbuds? and the Device tab) give each model's name and feature list; the app's ANC screens and per-model tables can settle the mode tables before that."
+      "what": "The products' real Bluetooth names and routes: the public server data holds only product names (checked: the 89 catalogue rows and four product-detail replies; the app finds a connected product by its serial number, retrieveSkuViaSn, and by the user's choice, not by Bluetooth name), so the 45 catalogue names are the best guess. Each product opens over LE, then the serial service, then a scan, and its session is driven by the features it lists, so an unlisted name still works when it contains Moondrop.",
+      "needs": "A device report from the Device tab of any Moondrop product (its name and the GAIA features it lists), or the connect screen's Missing your earbuds? report."
     },
     {
       "brand": "moondrop",
@@ -3295,10 +3311,10 @@
       "evidence": [],
       "id": "moondrop-eq-other-routes",
       "models": [
-        "Moondrop products whose EQ page uses another route"
+        "Space Travel 2 Ultra"
       ],
-      "what": "The equalizer routes other than GAIA feature 5: the 9ECA point protocol (the source and speaker route; Mooncontroller reports both services on the Space Travel 2), the Space Travel 2 Ultra's branch at 0x85dbd8, the JieLi products' (Dots, MIRAGE, Pudding, Sparxie, XIANGXIANG; ten bands), and each model's preset names and band frequencies as the app's EQ screen shows them.",
-      "needs": "Reading the Flutter EQ page's route choice and the per-model tables in libapp.so; no user input."
+      "what": "The earbuds' equalizer is GAIA feature 5 (built, with the Airoha upload) and the SPV products' is built; the 9ECA route is the MM3A speaker's (settings.md: source BLE route), deferred by the owner. The one open point: the Space Travel 2 Ultra's EQ page lists an extra \"game\" entry (the function at 0x85dbd8 normalises the product name and returns [\"game\"] for spacetravel2ultra and [] for every other product); what that entry sends is not traced.",
+      "needs": "Following the list's consumer in libapp.so (work/flutter-lite); no user input."
     },
     {
       "brand": "moondrop",
@@ -3310,8 +3326,8 @@
       "models": [
         "Moondrop (GAIA models)"
       ],
-      "what": "GAIA reads or controls not built: the prompt tone language (0x0E, index labels per model), the audio resource (0x17, raw source index), head tracking (0x12 commands 3 and 4, raw index), the multipoint timeout (unit not in the app), the power-off and standby timers (setters never sent), the white noise file list, play by name, order and upload (0x1D; the list decoder is heuristic and the upload's audio format is unread), the advanced Audio Curation setters (the app has no builder), the fit test (notification only), statistics, the diagnostic log and the user and system information. Each is in docs/moondrop/settings.md with its layout.",
-      "needs": "Reading the app for the labels and formats named; the timers and diagnostics stay out by rule."
+      "what": "Built since: head tracking, and the prompt tone's switch and volume (the Voice Settings page's three-byte config). Not built: the prompt voice index (the page's voice list has no names in the string pool, so the index is kept as the earbuds report it), the audio resource (the GAIA setAudioResource channel method has no label for its values; the Input Source strings belong to the speaker screens), the white noise file list, play by name, order and upload (files are .mp3; the storage area values and the list format are unread; the app builds mixes on the phone), the multipoint timeout and the power-off and standby timers (setters never sent; no unit in the app), the advanced Audio Curation setters (the app has no builder), the fit test (notification only), statistics, the diagnostic log and the user and system information.",
+      "needs": "Reading the white noise screens' area values and list format in libapp.so; nothing else is open that reading can settle."
     },
     {
       "brand": "moondrop",
@@ -3323,8 +3339,42 @@
       "models": [
         "Moondrop USB DACs and wired IEMs (34 catalogue rows: SPV, Synopsys, Comture, Jiu, JieLi USB)"
       ],
-      "what": "USB products (34 catalogue rows, recognised by their USB product string when a vendor-defined HID collection of vendor 35D8 is present): built on Windows for the SPV chip label (14 products: battery, firmware, the switches, post-gain, ANC V3 with its button cycle, spatial audio, prompt tones) and the Jiu chip label (5 products: the five-band equalizer). Not built: the SPV parametric EQ (the app picks the short or the full write by backend flags that are not tied to a product), touch actions, single button and DAC gain stages; Synopsys (6 products: the coefficient designer of section 13 is ported and reproduces 26 of the 30 recorded vectors exactly, the other four one count away in a 24-bit word; the products' session and link are not built, because their reports are HID GET_REPORT and SET_REPORT transfers on interface 3 and not the streamed reports of SPV and Jiu); Comture (5: its reports are USB vendor control transfers, which Windows' audio driver does not hand to a program without WinUSB); the JieLi USB protocol (4; no layout in the research); the Linux HID link; and Android, which has no USB link and needs the owner's decision.",
-      "needs": "The Synopsys port and the SPV write-form choice are reading and code (no user input); Android USB and the Linux link are the owner's call; Comture needs a WinUSB driver on the user's side."
+      "what": "USB (34 catalogue rows), recognised by the USB product string on a vendor-defined HID collection of vendor 35D8, on Windows and Linux (hidraw). Built: SPV (14 products): battery, firmware, the switches, post-gain, ANC V3 with its button cycle, spatial audio, prompt tones, the touch page, and the parametric equalizer in the full native form (the short form needs the app's ARIA3 route, which no catalogue product has; the biquad maths is checked against the 15 recorded vectors); Jiu (5): the five-band equalizer. Not built: the Synopsys sessions (6 products; the coefficient designer is ported and reproduces 26 of the 30 recorded vectors, the others one count off in a 24-bit word; the products use HID GET_REPORT and SET_REPORT transfers on interface 3 and not streamed reports), Comture (5: its reports are USB vendor control transfers, which Windows' audio driver does not hand to a program without WinUSB; usbfs on Linux could), and the JieLi USB protocol (4; no layout in the research). Android USB is not wanted (owner, 2026-12-04).",
+      "needs": "The Synopsys link and sessions and the Comture control transfers are code from the research; JieLi USB needs reading the app."
+    },
+    {
+      "brand": "moondrop",
+      "reported": "owner's review, 2026-12-04",
+      "id": "moondrop-single-button-gaia-0x27",
+      "models": [
+        "Moondrop earbuds with GAIA feature 0x27"
+      ],
+      "status": "not-applicable",
+      "what": "The GAIA single button (feature 0x27, six action bytes) has bridge methods in the app's Java (getGaiaSingleButtonCurrentActions, setGaiaSingleButtonActions) but no screen calls them: the names are absent from the Flutter string pool, so there is no label or position to trace.",
+      "read": [
+        {
+          "path": "E:/Builds/research/moondrop-2026-12-03/work/flutter-lite/pp.txt",
+          "what": "Searched the Dart object pool for the three method names and for SingleButton: none occurs; the SPV touch page calls setSpvButtonActions instead."
+        },
+        {
+          "path": "E:/Builds/research/moondrop-2026-12-03/work/jadx/sources/defpackage/zf1.java",
+          "what": "The Java bridge defines the three methods (lines around 771, 796 and 832) and the plugin o06 for feature 0x27."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/moondrop-2026-12-03/work/flutter-lite",
+          "glob": "^pp\\.txt$",
+          "pattern": "GaiaSingleButton|setGaiaSingleButtonActions",
+          "expect": "none"
+        },
+        {
+          "root": "E:/Builds/research/moondrop-2026-12-03/work/jadx/sources/defpackage",
+          "glob": "^zf1\\.java$",
+          "pattern": "setGaiaSingleButtonActions",
+          "expect": "some"
+        }
+      ]
     }
   ]
 }

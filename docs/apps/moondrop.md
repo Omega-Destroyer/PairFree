@@ -82,40 +82,40 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>SPACE TRAVEL 2 ULTRA</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
 <tr><td>SUSANOO TWS</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
 <tr><td>ZZZ-ANGELS-OWS</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
-<tr><td>BLUE ROSE</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>CDSP</td><td>USB (Windows)</td><td>Five-band equalizer</td><td>Awaiting hardware test</td></tr>
-<tr><td>CHU2 DSP</td><td>USB (Windows)</td><td>Five-band equalizer</td><td>Awaiting hardware test</td></tr>
-<tr><td>DAWN PRO2</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>ddHiFi DSP IEM - Memory</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>Deco Audio System</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>DISCDREAM</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>DUSK-SP</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>E.S.combo</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>ECHO-B</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>Echo-BP</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>FreeDSP</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>FreeDSP Mini</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>FreeDSP Pro</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>INN Deco75-DH Audio</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>MAY</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP CDSP</td><td>USB (Windows)</td><td>Five-band equalizer</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP Click</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP DAWN 3.5</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP DAWN 4.4</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP DAWN PRO</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>Moondrop DHA15</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP Gaming Maestro</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP GM01 Pro</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP JIU</td><td>USB (Windows)</td><td>Five-band equalizer</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP Marigold</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP Moonriver2 Ti</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP Nicebuds DSP</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>Moondrop Old Fashioned</td><td>USB (Windows)</td><td>Five-band equalizer</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP Position</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP Rays</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP X AG Rays</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONRIVER 3</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>Starlight</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>BLUE ROSE</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>CDSP</td><td>USB (Windows, Linux)</td><td>Five-band equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>CHU2 DSP</td><td>USB (Windows, Linux)</td><td>Five-band equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>DAWN PRO2</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>ddHiFi DSP IEM - Memory</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>Deco Audio System</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>DISCDREAM</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>DUSK-SP</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>E.S.combo</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>ECHO-B</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>Echo-BP</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>FreeDSP</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>FreeDSP Mini</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>FreeDSP Pro</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>INN Deco75-DH Audio</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>MAY</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP CDSP</td><td>USB (Windows, Linux)</td><td>Five-band equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP Click</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP DAWN 3.5</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP DAWN 4.4</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP DAWN PRO</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>Moondrop DHA15</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP Gaming Maestro</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP GM01 Pro</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP JIU</td><td>USB (Windows, Linux)</td><td>Five-band equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP Marigold</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP Moonriver2 Ti</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP Nicebuds DSP</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>Moondrop Old Fashioned</td><td>USB (Windows, Linux)</td><td>Five-band equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP Position</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP Rays</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP X AG Rays</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONRIVER 3</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>Starlight</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
 </table>
 </div>
 

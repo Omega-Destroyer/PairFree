@@ -2849,14 +2849,34 @@ val generateHuaweiTables = tasks.register<GenerateHuaweiTables>("generateHuaweiT
 
 /** Baseus model routes, settings and filters from the APK catalogue and public preset data. */
 abstract class GenerateBaseusTables : DefaultTask() {
+    /** The opcodes the Baseus app's classifier knows, as constants a test can check are used (data/baseus/opcodes.json). */
+    private fun writeOpcodes() {
+        val ops = JsonSlurper().parse(opcodes.get().asFile) as Map<*, *>
+        val reads = (ops["reads"] as String).split(" ")
+        val writes = (ops["writes"] as String).split(" ")
+        val out = StringBuilder("// Generated from data/baseus/opcodes.json. Do not edit.\npackage io.github.omegadestroyer.pairfree.protocol.baseus\n\n")
+        out.appendLine("internal object BaseusOpcodes {")
+        for (op in reads) out.appendLine("    const val READ_${op.uppercase()}: Int = 0x$op")
+        for (op in writes) out.appendLine("    const val WRITE_${op.uppercase()}: Int = 0x$op")
+        out.appendLine("    val READS: Set<Int> = setOf(${reads.joinToString(", ") { "READ_${it.uppercase()}" }})")
+        out.appendLine("    val WRITES: Set<Int> = setOf(${writes.joinToString(", ") { "WRITE_${it.uppercase()}" }})")
+        out.appendLine("}")
+        val target = outputDir.get().asFile.resolve("io/github/omegadestroyer/pairfree/protocol/baseus/BaseusOpcodes.kt")
+        target.parentFile.mkdirs()
+        target.writeText(out.toString())
+    }
+
     @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
     abstract val catalogue: RegularFileProperty
     @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
     abstract val presets: RegularFileProperty
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
+    abstract val opcodes: RegularFileProperty
     @get:OutputDirectory abstract val outputDir: DirectoryProperty
 
     @TaskAction
     fun generate() {
+        writeOpcodes()
         val source = JsonSlurper().parse(catalogue.get().asFile) as Map<*, *>
         val eq = JsonSlurper().parse(presets.get().asFile) as Map<*, *>
         val presetProfiles = eq["profiles"] as List<*>
@@ -2935,6 +2955,7 @@ abstract class GenerateBaseusTables : DefaultTask() {
 }
 
 val generateBaseusTables = tasks.register<GenerateBaseusTables>("generateBaseusTables") {
+    opcodes = rootProject.layout.projectDirectory.file("../data/baseus/opcodes.json")
     catalogue = rootProject.layout.projectDirectory.file("../data/baseus/catalogue.json")
     presets = rootProject.layout.projectDirectory.file("../data/baseus/eq-presets.json")
     outputDir = layout.buildDirectory.dir("generated/baseus")

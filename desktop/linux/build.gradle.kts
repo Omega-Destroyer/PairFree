@@ -11,7 +11,7 @@ val buildsLinuxModule = gradle.startParameter.taskNames.any { task ->
 }
 val gioIncludeFlags = if (isLinuxHost && buildsLinuxModule) {
     providers.exec {
-        commandLine("pkg-config", "--cflags-only-I", "gio-2.0")
+        commandLine("pkg-config", "--cflags-only-I", "gio-2.0", "gio-unix-2.0")
         isIgnoreExitValue = true
     }.standardOutput.asText.get().trim().split(Regex("\\s+")).filter { it.startsWith("-I") }
 } else {

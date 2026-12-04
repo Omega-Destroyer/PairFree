@@ -43,7 +43,7 @@ Nothing here is a capture from a PairFree-tested device. No Bluetooth or USB ses
 | [settings.md](settings.md) | Screen and function map with the byte-level representation of each backend |
 | [OPEN.md](OPEN.md) | What is still missing and what was checked, the Never send list, differences from other projects, questions for recordings |
 
-The hand-off's `verification.json` and `input-hashes.json` are named in its text but were not part of pull request #183 (six files). The numbers above that depend on them are the contributor's; the 2026-12-03 check of the Airoha vector is the only one repeated here.
+The hand-off's `verification.json` (11 groups, 48 emulated vectors, all passing, offline ARM64 emulation only) and `input-hashes.json` (6 APK splits and the arm64 libraries, 45 rows) arrived in a second commit on pull request #183 on 2026-12-04 and are merged under `data/moondrop/research/`. The split and base hashes equal the second reading's; the numbers above that depend on them are the contributor's; the 2026-12-03 check of the Airoha vector was repeated independently here.
 
 ## Inputs and SHA-256
 

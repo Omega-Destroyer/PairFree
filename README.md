@@ -152,8 +152,8 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Baseus](docs/devices/baseus.md) | 140 | — |
 | [Dell Audio](docs/devices/dell.md) | 9 | EB525 |
 | [Fairphone](docs/devices/fairbuds.md) | 5 | — |
-| [Moondrop](docs/devices/moondrop.md) | 1 | — |
-| **Total: 22 brands** | **1059** | **35 tried** |
+| [Moondrop](docs/devices/moondrop.md) | 46 | — |
+| **Total: 22 brands** | **1104** | **35 tried** |
 <!-- devices-summary:end -->
 
 ## Coming next

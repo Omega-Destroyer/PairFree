@@ -15,41 +15,614 @@
     "basic": 0,
     "audio_curation": 8,
     "battery": 13,
-    "dac_gain": 15
+    "dac_gain": 15,
+    "touch_v2": 22
   },
   "commands": [
-    {"id": "gaia_version", "feature": "basic", "command": 0, "note": "GET_GAIA_VERSION"},
-    {"id": "features", "feature": "basic", "command": 1, "note": "GET_FEATURES: has-more u8, then (feature u8, version u8) pairs"},
-    {"id": "next_features", "feature": "basic", "command": 2, "note": "GET_NEXT_FEATURES, while the first byte of the last reply is 1"},
-    {"id": "variant_name", "feature": "basic", "command": 4, "note": "GET_VARIANT_NAME: UTF-8"},
-    {"id": "application_version", "feature": "basic", "command": 5, "note": "GET_APPLICATION_VERSION: UTF-8, the earbuds' firmware text"},
-    {"id": "register_notifications", "feature": "basic", "command": 7, "note": "REGISTER_FEATURE_NOTIFICATIONS: one feature id byte"},
-    {"id": "battery_components", "feature": "battery", "command": 0, "note": "GET_BATTERY_COMPONENTS: component ids (0 single, 1 left, 2 right, 3 case)"},
-    {"id": "battery_levels", "feature": "battery", "command": 1, "note": "GET_BATTERY_LEVELS: one component id per byte asked; reply (component, level) pairs", "notification": 1},
-    {"id": "curation_feature_state", "feature": "audio_curation", "command": 0, "note": "GET_AUDIO_CURATION_FEATURE_STATE: feature u8 (1 ANC), state u8", "notification": 0},
-    {"id": "curation_mode_count", "feature": "audio_curation", "command": 2, "note": "GET_AUDIO_CURATION_MODE_COUNT: count u8"},
-    {"id": "curation_mode", "feature": "audio_curation", "command": 3, "set": 4, "note": "GET/SET_AUDIO_CURATION_MODE: mode u8 (see tables.curation)", "notification": 1},
-    {"id": "dac_gain", "feature": "dac_gain", "command": 1, "set": 2, "note": "GET/SET_DAC_GAIN: a raw index, whose acoustic order is model-dependent (see tables.dac_gain)"}
+    {
+      "id": "gaia_version",
+      "feature": "basic",
+      "command": 0,
+      "note": "GET_GAIA_VERSION"
+    },
+    {
+      "id": "features",
+      "feature": "basic",
+      "command": 1,
+      "note": "GET_FEATURES: has-more u8, then (feature u8, version u8) pairs"
+    },
+    {
+      "id": "next_features",
+      "feature": "basic",
+      "command": 2,
+      "note": "GET_NEXT_FEATURES, while the first byte of the last reply is 1"
+    },
+    {
+      "id": "variant_name",
+      "feature": "basic",
+      "command": 4,
+      "note": "GET_VARIANT_NAME: UTF-8"
+    },
+    {
+      "id": "application_version",
+      "feature": "basic",
+      "command": 5,
+      "note": "GET_APPLICATION_VERSION: UTF-8, the earbuds' firmware text"
+    },
+    {
+      "id": "register_notifications",
+      "feature": "basic",
+      "command": 7,
+      "note": "REGISTER_FEATURE_NOTIFICATIONS: one feature id byte"
+    },
+    {
+      "id": "battery_components",
+      "feature": "battery",
+      "command": 0,
+      "note": "GET_BATTERY_COMPONENTS: component ids (0 single, 1 left, 2 right, 3 case)"
+    },
+    {
+      "id": "battery_levels",
+      "feature": "battery",
+      "command": 1,
+      "note": "GET_BATTERY_LEVELS: one component id per byte asked; reply (component, level) pairs",
+      "notification": 1
+    },
+    {
+      "id": "curation_feature_state",
+      "feature": "audio_curation",
+      "command": 0,
+      "note": "GET_AUDIO_CURATION_FEATURE_STATE: feature u8 (1 ANC), state u8",
+      "notification": 0
+    },
+    {
+      "id": "curation_mode_count",
+      "feature": "audio_curation",
+      "command": 2,
+      "note": "GET_AUDIO_CURATION_MODE_COUNT: count u8"
+    },
+    {
+      "id": "curation_mode",
+      "feature": "audio_curation",
+      "command": 3,
+      "set": 4,
+      "note": "GET/SET_AUDIO_CURATION_MODE: mode u8 (see tables.curation)",
+      "notification": 1
+    },
+    {
+      "id": "dac_gain",
+      "feature": "dac_gain",
+      "command": 1,
+      "set": 2,
+      "note": "GET/SET_DAC_GAIN: a raw index, whose acoustic order is model-dependent (see tables.dac_gain)"
+    },
+    {
+      "id": "touch_default",
+      "feature": "touch_v2",
+      "command": 1,
+      "note": "GET_DEFAULT_TOUCH (Touch V2, feature 0x16): five bytes, one per gesture, high nibble the left earbud's action and low nibble the right's"
+    },
+    {
+      "id": "touch",
+      "feature": "touch_v2",
+      "command": 2,
+      "set": 3,
+      "note": "GET_CURRENT_TOUCH / SET_TOUCH: the same five packed bytes (single, double, triple, hold 1 s, hold 3 s); the app's actions are 0 to 7 (see tables.touch_v2)"
+    }
   ],
   "tables": {
     "curation": {
       "_about": "Mooncontroller 681c2bb (hardware, Space Travel 2 and Golden Ages 2): a write uses 1 off, 2 ANC, 4 transparency, 3 anti-wind; a read and the change notification index the same four as 0 to 3. Moondrop's own parser names the values differently (1 static, 2 leakthrough, 3 adaptive, 4 adaptive leakthrough ANC); a recording of the app settles it (docs/moondrop/OPEN.md).",
-      "write": {"off": 1, "anc": 2, "transparency": 4, "anti_wind": 3},
-      "read": {"0": "off", "1": "anc", "2": "transparency", "3": "anti_wind"}
+      "write": {
+        "off": 1,
+        "anc": 2,
+        "transparency": 4,
+        "anti_wind": 3
+      },
+      "read": {
+        "0": "off",
+        "1": "anc",
+        "2": "transparency",
+        "3": "anti_wind"
+      }
     },
     "dac_gain": {
       "_about": "Space Travel 2 reversed (0 high, 1 medium, 2 low), Mooncontroller 681c2bb hardware-corrected.",
-      "space_travel_2": {"0": "high", "1": "medium", "2": "low"}
+      "space_travel_2": {
+        "0": "high",
+        "1": "medium",
+        "2": "low"
+      }
+    },
+    "touch_v2": {
+      "_about": "Touch V2 (feature 0x16): s06.z, bm5, zf1 setActionV2 and the Flutter action list at 0xaa7eb0 and 0xaa813c..0xaa8388 (docs/moondrop/settings.md); the English labels are the app's own: No function assigned, Play/Pause, Previous Song, Next Song, volume, Start Voice Assistant and Noise Reduction Switching. Gestures in the app's order: Single Tap, Double Tap, Triple Tap, Press and hold for 1 s, Press and hold for 3 s. Applies only to a product that lists feature 0x16; Touch V3 (0x1A), V4 (0x1F), the single button (0x27) and the legacy assignments (0x01) are not borrowed from it.",
+      "gestures": [
+        "single",
+        "double",
+        "triple",
+        "hold1",
+        "hold3"
+      ],
+      "actions": {
+        "0": "none",
+        "1": "play_pause",
+        "2": "previous",
+        "3": "next",
+        "4": "volume_up",
+        "5": "volume_down",
+        "6": "voice_assistant",
+        "7": "noise_control"
+      }
     }
   },
   "models": [
     {
       "name": "Space Travel 2",
-      "bluetooth_names": ["Space Travel 2"],
+      "bluetooth_names": [
+        "Space Travel 2"
+      ],
       "transport": "ble",
-      "curation": ["off", "anc", "transparency"],
+      "curation": [
+        "off",
+        "anc",
+        "transparency"
+      ],
       "dac_gain": "space_travel_2",
       "evidence": "Mooncontroller 681c2bb ADAPTATION.md and MiuixMoondrop 7ef7b02 hardware notes; the app's catalogue lists Space Travel 2 (Bluetrum, 5 EQ bands). Not tried by PairFree."
+    },
+    {
+      "name": "BIANCA:STIGMATA",
+      "bluetooth_names": [
+        "BIANCA:STIGMATA"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "H.I.D.E.404_Klukai",
+      "bluetooth_names": [
+        "H.I.D.E.404_Klukai"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "LAPLACE-OBA-Ⅱ",
+      "bluetooth_names": [
+        "LAPLACE-OBA-Ⅱ"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "Me 163 Komet MOCA",
+      "bluetooth_names": [
+        "Me 163 Komet MOCA"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "Moondrop Alice",
+      "bluetooth_names": [
+        "Moondrop Alice"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "qualcomm",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label qualcomm); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP Dots",
+      "bluetooth_names": [
+        "MOONDROP Dots"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "jieli",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label jieli); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP EDGE",
+      "bluetooth_names": [
+        "MOONDROP EDGE"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP EDGE 2",
+      "bluetooth_names": [
+        "MOONDROP EDGE 2"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP EVO 2",
+      "bluetooth_names": [
+        "MOONDROP EVO 2"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "Moondrop Golden Ages",
+      "bluetooth_names": [
+        "Moondrop Golden Ages"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "Moondrop Golden Ages 2",
+      "bluetooth_names": [
+        "Moondrop Golden Ages 2"
+      ],
+      "transport": "auto",
+      "curation": [
+        "off",
+        "anc",
+        "transparency"
+      ],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device. Audio Curation table: Mooncontroller 681c2bb (hardware report for Golden Ages 2)."
+    },
+    {
+      "name": "MOONDROP littlewhite",
+      "bluetooth_names": [
+        "MOONDROP littlewhite"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "qualcomm",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label qualcomm); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP MIRAGE",
+      "bluetooth_names": [
+        "MOONDROP MIRAGE"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "jieli",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label jieli); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP MOCA",
+      "bluetooth_names": [
+        "MOONDROP MOCA"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP MOON TRAVEL",
+      "bluetooth_names": [
+        "MOONDROP MOON TRAVEL"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "Moondrop Nekocake",
+      "bluetooth_names": [
+        "Moondrop Nekocake"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "Moondrop Nekocake Acht Acht Limited",
+      "bluetooth_names": [
+        "Moondrop Nekocake Acht Acht Limited"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "Moondrop Nekocake QBZ-191",
+      "bluetooth_names": [
+        "Moondrop Nekocake QBZ-191"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP PILL",
+      "bluetooth_names": [
+        "MOONDROP PILL"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP Pudding",
+      "bluetooth_names": [
+        "MOONDROP Pudding"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "jieli",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label jieli); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "Moondrop PUNISHING;GRAY RAVEN",
+      "bluetooth_names": [
+        "Moondrop PUNISHING;GRAY RAVEN"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "Moondrop SINGER HEADPHONE",
+      "bluetooth_names": [
+        "Moondrop SINGER HEADPHONE"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "Moondrop Space Travel",
+      "bluetooth_names": [
+        "Moondrop Space Travel"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "Moondrop Sparks",
+      "bluetooth_names": [
+        "Moondrop Sparks"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "qualcomm",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label qualcomm); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP Sparxie",
+      "bluetooth_names": [
+        "MOONDROP Sparxie"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "jieli",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label jieli); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "Moondrop SUSANOO TWS",
+      "bluetooth_names": [
+        "Moondrop SUSANOO TWS"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP The Garden",
+      "bluetooth_names": [
+        "MOONDROP The Garden"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "airoha",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label airoha); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "Moondrop U.C.T.S.",
+      "bluetooth_names": [
+        "Moondrop U.C.T.S."
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP Ultrasonic",
+      "bluetooth_names": [
+        "MOONDROP Ultrasonic"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP Voyager",
+      "bluetooth_names": [
+        "MOONDROP Voyager"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "qualcomm",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label qualcomm); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP x YASUNO KIYONO",
+      "bluetooth_names": [
+        "MOONDROP x YASUNO KIYONO"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP XIANGXIANG",
+      "bluetooth_names": [
+        "MOONDROP XIANGXIANG"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "jieli",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label jieli); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "PANDAER Open Air Pill",
+      "bluetooth_names": [
+        "PANDAER Open Air Pill"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "PANDAER Space Travel 2",
+      "bluetooth_names": [
+        "PANDAER Space Travel 2"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "Pill Gotoh Hitori",
+      "bluetooth_names": [
+        "Pill Gotoh Hitori"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "Pill Ijichi Nijika",
+      "bluetooth_names": [
+        "Pill Ijichi Nijika"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "Pill Kita Ikuyo",
+      "bluetooth_names": [
+        "Pill Kita Ikuyo"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "Pill Yamada Ryo",
+      "bluetooth_names": [
+        "Pill Yamada Ryo"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "PUNISHING:GRAY RAVEN",
+      "bluetooth_names": [
+        "PUNISHING:GRAY RAVEN"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "ROBIN'S EARPHONES",
+      "bluetooth_names": [
+        "ROBIN'S EARPHONES"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "SINGER HEADPHONE",
+      "bluetooth_names": [
+        "SINGER HEADPHONE"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "Space Force",
+      "bluetooth_names": [
+        "Space Force"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "SPACE TRAVEL 2 ULTRA",
+      "bluetooth_names": [
+        "SPACE TRAVEL 2 ULTRA"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "SUSANOO TWS",
+      "bluetooth_names": [
+        "SUSANOO TWS"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+    },
+    {
+      "name": "ZZZ-ANGELS-OWS",
+      "bluetooth_names": [
+        "ZZZ-ANGELS-OWS"
+      ],
+      "transport": "auto",
+      "curation": [],
+      "chip": "bluetrum",
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
     }
   ]
 }

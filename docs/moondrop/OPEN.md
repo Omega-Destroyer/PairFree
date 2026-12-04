@@ -29,7 +29,7 @@ The research establishes what the vendor's app serializes, parses and displays. 
 
 Each item is something the app's code can settle; none is blocked.
 
-- Which Flutter selectors label the Touch V2, V3 and V4 action IDs and which slots each screen enables, and the separate ANC V3 mode and strength selectors from the settings route to `ie`.
+- Settled 2026-12-04 for Touch V2 (the app's string pool holds the English labels Single Tap, Double Tap, Triple Tap, Press and hold for 1 s and 3 s; No function assigned, Play/Pause, Previous Song, Next Song, Start Voice Assistant, Noise Reduction Switching; PairFree builds it). Still open: which Flutter selectors label the Touch V3 and V4 action IDs and which slots each screen enables, and the separate ANC V3 mode and strength selectors from the settings route to `ie`.
 - The prompt language and index tables, the head-tracking UI states and the timeout display units on the matching product screens.
 - Where Pill 2 and Flash lead from the Flutter branches at `0x8314e8` and `0x8c5db8`, and what BOLERO at `0x992328` and MOONDROP X at `0xb361fc` and `0xb37fa4` select. The catalogue has no row for these four names.
 - The condition for Space Travel 2 Ultra at `0x85dbd8` and each model's EQ screen into the Bluetrum GAIA and 9ECA writers, which decides the EQ path the Space Travel generations use. Mooncontroller reports both services on the Space Travel 2.

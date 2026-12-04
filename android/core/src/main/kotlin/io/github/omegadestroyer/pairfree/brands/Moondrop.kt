@@ -16,9 +16,9 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.io.IOException
 
 /**
- * Moondrop's GAIA v3 earbuds from the vendor's Moondrop app 2.28.0c-261203ai (docs/moondrop/PROTOCOL.md): so far the Space Travel 2 over Bluetooth LE, with its
- * battery, noise control and DAC gain. Not tried on any earbuds. The rest of the app's controls are in the research (data/moondrop/research) and
- * build one session at a time.
+ * Moondrop's GAIA v3 earbuds and headphones from the vendor's Moondrop app 2.28.0c-261203ai (docs/moondrop/PROTOCOL.md): the 45 Bluetooth audio products of the
+ * app's catalogue, over Bluetooth LE or the serial service, with the controls each earbud lists (battery, Audio Curation noise control and DAC gain where a table
+ * is known, Touch V2). Not tried on any earbuds. The rest of the app's controls are in the research (data/moondrop/research) and build one session at a time.
  */
 object MoondropSpec : BrandSpec(Brand.MOONDROP) {
     override val officialApp = "Moondrop"
@@ -32,8 +32,17 @@ object MoondropSpec : BrandSpec(Brand.MOONDROP) {
 
     private fun product(device: Paired): MoondropModel? = MoondropModels.ALL.firstOrNull { it.name == device.model } ?: MoondropModels.fromName(device.name)
 
-    override fun paired(address: String, name: String, uuids: List<String>): Paired? =
-        MoondropModels.fromName(name)?.let { Paired(address, name, brand, null, it.name) }
+    /**
+     * A product of the app's catalogue by its name, or any device whose name holds "Moondrop" (the session works from the features the earbuds list, so an
+     * unlisted one still gets what they answer). The serial service is the one the earbuds list, the standard one else (docs/moondrop/PROTOCOL.md section 3).
+     */
+    override fun paired(address: String, name: String, uuids: List<String>): Paired? {
+        val known = MoondropModels.fromName(name)
+        if (known == null && !name.contains("moondrop", ignoreCase = true)) return null
+        val list = uuids.map { it.lowercase() }
+        val service = if (MoondropWire.CLASSIC_UUID.lowercase() in list) MoondropWire.CLASSIC_UUID else if (MoondropWire.CLASSIC_GAIA_UUID.lowercase() in list) MoondropWire.CLASSIC_GAIA_UUID else MoondropWire.CLASSIC_UUID
+        return Paired(address, name, brand, service, known?.name)
+    }
 
     override fun model(device: Paired, state: EarbudState): Model? = product(device)?.let { MoondropModels.model(it.name) }
 
@@ -55,6 +64,24 @@ object MoondropSpec : BrandSpec(Brand.MOONDROP) {
             env.note("failed: ${ConnectionReport.describe(e)}")
         }
         currentCoroutineContext().ensureActive()
+        // A product not known to be Bluetooth LE only may also answer on the serial service: the app tries the standard one, then Moondrop's GAIA serial service.
+        if (product(device)?.ble != true) {
+            val uuid = device.service ?: MoondropWire.CLASSIC_UUID
+            try {
+                env.note("Moondrop serial channel $uuid")
+                val classic = env.hold(transport.serial(device.address, uuid, env.linkLog))
+                try {
+                    classic.connect()
+                    return classic
+                } catch (e: IOException) {
+                    classic.close()
+                    throw e
+                }
+            } catch (e: IOException) {
+                env.note("failed: ${ConnectionReport.describe(e)}")
+            }
+            currentCoroutineContext().ensureActive()
+        }
         if (!transport.mayScan) throw ScanNotAllowed()
         val names = (product(device)?.names.orEmpty() + device.name).distinct()
         val found = transport.findNamedLe(names, device.address, env.linkLog) ?: throw NotFound()
@@ -65,7 +92,7 @@ object MoondropSpec : BrandSpec(Brand.MOONDROP) {
 
 /** A Moondrop product: [MoondropSession] over GATT, one command at a time. */
 private class MoondropDriver(host: DriverHost, private val product: MoondropModel?) : TalkDriver<ByteArray, MoondropSession>(host) {
-    override fun talk(opened: ControlLink): MoondropSession = MoondropSession(product, ble = true)
+    override fun talk(opened: ControlLink): MoondropSession = MoondropSession(product, ble = opened is GattChannel)
 
     override fun report(info: ReportInfo): String? {
         val session = talk ?: return null

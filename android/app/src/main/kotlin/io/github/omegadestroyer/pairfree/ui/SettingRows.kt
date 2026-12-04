@@ -406,6 +406,16 @@ else if (key.startsWith("baseus_anc_cycle_")) stringResource(when (key.substring
 else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key.startsWith("jb_")) stringResource(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: R.string.unknown) else if (key.startsWith("jbl_av_band_")) stringResource(R.string.setting_jbl_av_band, key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
     "dell_conversation_focus" -> stringResource(R.string.noise_control)
     "moondrop_dac_gain" -> stringResource(R.string.setting_moondrop_dac_gain)
+    "moondrop_touch_left_single" -> stringResource(R.string.setting_touch_single)
+    "moondrop_touch_left_double" -> stringResource(R.string.setting_touch_double)
+    "moondrop_touch_left_triple" -> stringResource(R.string.setting_touch_triple)
+    "moondrop_touch_left_hold1" -> stringResource(R.string.setting_moondrop_touch_hold1)
+    "moondrop_touch_left_hold3" -> stringResource(R.string.setting_moondrop_touch_hold3)
+    "moondrop_touch_right_single" -> stringResource(R.string.setting_touch_single)
+    "moondrop_touch_right_double" -> stringResource(R.string.setting_touch_double)
+    "moondrop_touch_right_triple" -> stringResource(R.string.setting_touch_triple)
+    "moondrop_touch_right_hold1" -> stringResource(R.string.setting_moondrop_touch_hold1)
+    "moondrop_touch_right_hold3" -> stringResource(R.string.setting_moondrop_touch_hold3)
     "dell_case_charging" -> stringResource(R.string.setting_dell_case_charging)
     "dell_case_firmware" -> stringResource(R.string.setting_dell_case_firmware)
     "dell_connected" -> stringResource(R.string.setting_dell_connected)
@@ -1656,6 +1666,16 @@ internal fun Context.optionLabel(key: String, option: String): String = when {
     })
     key == "sk_led_mode" -> getString(when (option) { "off" -> R.string.action_off; "breathing" -> R.string.setting_sk_led_breathing; "solid" -> R.string.setting_sk_led_solid; else -> R.string.setting_sk_led_random })
     key == "sk_led_color" -> getString(when (option) { "red" -> R.string.setting_sk_color_red; "orange" -> R.string.setting_sk_color_orange; "yellow" -> R.string.setting_sk_color_yellow; "green" -> R.string.setting_sk_color_green; "cyan" -> R.string.setting_sk_color_cyan; "blue" -> R.string.setting_sk_color_blue; "purple" -> R.string.setting_sk_color_purple; "pink" -> R.string.setting_sk_color_pink; else -> R.string.setting_sk_color_white })
+    key.startsWith("moondrop_touch_") -> getString(when (option) {
+        "play_pause" -> R.string.action_play_pause
+        "previous" -> R.string.action_previous
+        "next" -> R.string.action_next
+        "volume_up" -> R.string.action_volume_up
+        "volume_down" -> R.string.action_volume_down
+        "voice_assistant" -> R.string.action_voice_assistant
+        "noise_control" -> R.string.action_anc_cycle
+        else -> R.string.action_none
+    })
     key == "moondrop_dac_gain" -> getString(when (option) { "high" -> R.string.setting_level_high; "medium" -> R.string.setting_level_medium; else -> R.string.setting_level_low })
     key == "sk_crusher_mode" -> getString(when (option) { "high" -> R.string.setting_level_high; "medium" -> R.string.setting_level_medium; else -> R.string.setting_level_low })
     key == "sk_spatial" -> getString(when (option) { "off" -> R.string.action_off; "fixed_to_head" -> R.string.setting_sk_spatial_head; else -> R.string.setting_sk_spatial_room })
@@ -2332,7 +2352,7 @@ private fun actionStart(key: String): Int = when (key) {
     "nc_optimizer" -> R.string.setting_nc_optimizer_start
     "restart" -> R.string.setting_restart
     "power_off" -> R.string.setting_power_off
-    "sh_touch_default" -> R.string.setting_sh_touch_default
+    "sh_touch_default", "moondrop_touch_default" -> R.string.setting_sh_touch_default
     "sh_personalized_reset" -> R.string.setting_sh_personalized_reset
     "sh_find_left" -> R.string.setting_sh_find_left
     "sh_find_right" -> R.string.setting_sh_find_right

@@ -1,5 +1,5 @@
 {
-  "_about": "The command ids of the Fairbuds app (5.3.0) and the firmware images it bundles, as docs/fairbuds/PROTOCOL.md lists them, by protocol family: `qxw` (the original Fairbuds, one-byte commands in `51 58 57 command`), `gaia` (the Fairbuds XL, Qualcomm GAIA v2 two-byte commands) and `race` (the Fairbuds 2, Airoha RACE). GapAuditTest checks that each id is used in its family's session file (families.files) or explained in data/unused_ids.json. Left out: the Fairbuds 2's PEQ transfer (0900, 0E2B, 0E03, 0D00, 0D01 and the NV records), which the shared Airoha PEQ implementation (airoha/AirohaPeq.kt, docs/jbl/PROTOCOL.md) owns.",
+  "_about": "The command ids of the Fairbuds app (5.3.0) and the firmware images it bundles, as docs/fairbuds/PROTOCOL.md lists them, by protocol family: `qxw` (the original Fairbuds, one-byte commands in `51 58 57 command`), `gaia` (the Fairbuds XL, Qualcomm GAIA v2 two-byte commands) and `race` (the Fairbuds 2, Airoha RACE). GapAuditTest checks that each id is used in its family's session file (families.files) or explained in data/unused_ids.json. The `peq` family is the Fairbuds 2's custom equalizer transfer (docs/fairbuds/PROTOCOL.md, Airoha PEQ), searched in the shared Airoha implementation it uses (jbl/JblAirohaEq.kt, airoha/AirohaPeq.kt) and in its session.",
   "object": "FairbudsCommands",
   "package": "io.github.omegadestroyer.pairfree.protocol.fairbuds",
   "families": {
@@ -15,6 +15,18 @@
     },
     "race": {
       "files": [
+        "Fairbuds2Talk"
+      ]
+    },
+    "peq": {
+      "dirs": [
+        "jbl",
+        "airoha",
+        "fairbuds"
+      ],
+      "files": [
+        "JblAirohaEq",
+        "AirohaPeq",
         "Fairbuds2Talk"
       ]
     }
@@ -199,6 +211,48 @@
       "id": "2C01",
       "name": "ring",
       "what": "Fairbuds 2: ring a side or both, and stop"
+    },
+    {
+      "family": "peq",
+      "id": "0900",
+      "name": "mmi_set",
+      "what": "Fairbuds 2: selects a preset group"
+    },
+    {
+      "family": "peq",
+      "id": "0A00",
+      "name": "nv_read",
+      "what": "Fairbuds 2: NV read (the chip name, the audio path and subset records)"
+    },
+    {
+      "family": "peq",
+      "id": "1002",
+      "name": "nv_chip",
+      "what": "Fairbuds 2: NV key that identifies the chip"
+    },
+    {
+      "family": "peq",
+      "id": "1001",
+      "name": "nv_nvdm",
+      "what": "Fairbuds 2: NV key that identifies the 1568's NVDM variant"
+    },
+    {
+      "family": "peq",
+      "id": "0E2B",
+      "name": "sync_ui",
+      "what": "Fairbuds 2: sync before a custom curve"
+    },
+    {
+      "family": "peq",
+      "id": "0E03",
+      "name": "realtime",
+      "what": "Fairbuds 2: the realtime coefficients of a custom curve"
+    },
+    {
+      "family": "peq",
+      "id": "0D01",
+      "name": "relay",
+      "what": "Fairbuds 2: relays the save to the partner earbud"
     }
   ]
 }

@@ -1,7 +1,19 @@
 {
-  "_about": "The command ids of the Dell Audio app (1.2.0) and the Airoha SDK it carries, as docs/dell/PROTOCOL.md lists them (Reads and controls in PairFree; Other controls and remaining packet work). RACE ids are the two-byte command of `05 type len id payload`. GapAuditTest checks that each id is sent or read by Dell's own code (its hex literal, or a shared constant of the Airoha RACE table, JblRace, with that value) or explained in data/unused_ids.json. Left out: the PEQ's NV key bases (E401/E402/E410, F233/F234/F260, EF00), which the shared Airoha PEQ implementation (airoha/AirohaPeq.kt, docs/jbl/PROTOCOL.md) owns.",
+  "_about": "The command ids of the Dell Audio app (1.2.0) and the Airoha SDK it carries, as docs/dell/PROTOCOL.md lists them (Reads and controls in PairFree; Other controls and remaining packet work). RACE ids are the two-byte command of `05 type len id payload`. GapAuditTest checks that each id is sent or read by Dell's own code (its hex literal, or a shared constant of the Airoha RACE table, JblRace, with that value) or explained in data/unused_ids.json. The `peq` family is the equalizer's NV records and save status (docs/dell/PROTOCOL.md, Playback EQ), which Dell's equalizer code (DellEq, DellEqSave, DellNvJob) writes, with the shared Airoha PEQ implementation it builds its records on (jbl/JblAirohaEq.kt).",
   "object": "DellCommands",
   "package": "io.github.omegadestroyer.pairfree.protocol.dell",
+  "families": {
+    "peq": {
+      "dirs": [
+        "dell",
+        "jbl"
+      ],
+      "files": [
+        "Dell",
+        "JblAirohaEq"
+      ]
+    }
+  },
   "commands": [
     {
       "family": "race",
@@ -254,6 +266,54 @@
       "id": "E1E0",
       "name": "anc_record",
       "what": "NV key of the 12-byte ANC record the SDK persists"
+    },
+    {
+      "family": "peq",
+      "id": "09FD",
+      "name": "save_status",
+      "what": "Reply-driven PEQ save status"
+    },
+    {
+      "family": "peq",
+      "id": "F233",
+      "name": "audio_path",
+      "what": "NV base of the audio path and subset records (older chip families)"
+    },
+    {
+      "family": "peq",
+      "id": "F234",
+      "name": "group_base",
+      "what": "NV base of the group records (older chip families)"
+    },
+    {
+      "family": "peq",
+      "id": "F260",
+      "name": "coef_base",
+      "what": "NV base of the coefficient records (older chip families)"
+    },
+    {
+      "family": "peq",
+      "id": "E401",
+      "name": "audio_path_v3",
+      "what": "NV base of the audio path and subset records (newer chip families)"
+    },
+    {
+      "family": "peq",
+      "id": "E402",
+      "name": "group_base_v3",
+      "what": "NV base of the group records (newer chip families)"
+    },
+    {
+      "family": "peq",
+      "id": "E410",
+      "name": "coef_base_v3",
+      "what": "NV base of the coefficient records (newer chip families)"
+    },
+    {
+      "family": "peq",
+      "id": "EF00",
+      "name": "custom_record",
+      "what": "Custom record gain read: EF00 plus the slot"
     }
   ]
 }

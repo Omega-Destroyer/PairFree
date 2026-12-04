@@ -107,18 +107,25 @@ class GapAuditTest {
         return out
     }
 
-    /** The files a family of ids is searched in, when data/<brand>/commands.json says (Fairbuds: one session file per protocol family); null for all the brand's code. */
-    private fun familyFiles(b: Brand, family: String): List<String>? {
+    /**
+     * Where a family of ids is searched, when data/<brand>/commands.json says: the file-name prefixes (`files`) in the brand's own folder or in the folders named by `dirs`
+     * (Fairbuds: one session file per protocol family, and the shared Airoha equalizer code for the `peq` family); null for all the brand's code.
+     */
+    private fun familyPlace(b: Brand, family: String): Pair<List<String>, List<String>>? {
         val file = repoFile("data/${b.key}/commands.json")
         if (!file.exists()) return null
         val families = Json.parseToJsonElement(file.readText()).jsonObject["families"] as? JsonObject ?: return null
-        return (families[family.lowercase()] as? JsonObject)?.get("files")?.let { arr -> (arr as kotlinx.serialization.json.JsonArray).map { it.jsonPrimitive.content } }
+        val spec = families[family.lowercase()] as? JsonObject ?: return null
+        fun list(key: String) = (spec[key] as? kotlinx.serialization.json.JsonArray)?.map { it.jsonPrimitive.content }
+        return (list("files") ?: return null) to (list("dirs") ?: listOf(b.protocolDir))
     }
 
     private fun codeFor(b: Brand, family: String, all: String): String {
-        val names = familyFiles(b, family) ?: return all
-        val dir = repoFile("android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/${b.protocolDir}")
-        return dir.walkTopDown().filter { f -> f.extension == "kt" && names.any { f.name.startsWith(it) } }.joinToString("\n") { it.readText() }
+        val (names, dirs) = familyPlace(b, family) ?: return all
+        return dirs.joinToString("\n") { dir ->
+            repoFile("android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/$dir").walkTopDown()
+                .filter { f -> f.extension == "kt" && names.any { f.name.startsWith(it) } }.joinToString("\n") { it.readText() }
+        }
     }
 
     /**

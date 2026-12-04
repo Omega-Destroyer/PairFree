@@ -3,7 +3,7 @@
 A failure names every missing wiring point of every brand at once. `python tools/new_brand.py` makes the mechanical ones.
 
 The older brands predate some of these checks. Where one of them lacks a wiring point, the brand's entry in data/brands.json lists the check's code under
-`deviations`: the test accepts exactly those and fails when a brand has a gap it does not list, and when a listed deviation has been fixed (remove it then).
+`deviations` (code to reason): the test accepts exactly those and fails when a brand has a gap it does not list, and when a listed deviation has been fixed (remove it then).
 A new brand lists none.
 """
 import json
@@ -98,13 +98,16 @@ class BrandWiring(unittest.TestCase):
         problems = []
         for d, b in self.brands.items():
             found = gaps(d, b, files)
-            allowed = set(b.get("deviations", []))
+            allowed = set(b.get("deviations", {}))
             for code in sorted(found - allowed):
                 problems.append(f"{d}: {CODES[code]} [{code}]")
             for code in sorted(allowed - found):
                 problems.append(f"{d}: deviation {code} is listed in data/brands.json but the brand has no such gap now: remove it")
             for code in sorted(allowed - set(CODES)):
                 problems.append(f"{d}: unknown deviation {code}")
+            for code, reason in b.get("deviations", {}).items():
+                if len(reason) < 20:
+                    problems.append(f"{d}: deviation {code} needs its reason (what was checked, and what is open)")
         self.assertEqual([], problems, "wire the brand in (python tools/new_brand.py does the mechanical edits)")
 
     def test_the_registry_lists_every_brand(self):

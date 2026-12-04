@@ -148,6 +148,8 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
     /** With the list complete: register the notifications of the features PairFree uses, then read them. */
     private fun afterFeatures(): List<ByteArray> = buildList {
         for (feature in listOf(MoondropWire.FEATURE_BATTERY, MoondropWire.FEATURE_AUDIO_CURATION)) if (feature in features) add(request(MoondropCommands.REGISTER_NOTIFICATIONS, feature))
+        add(request(MoondropCommands.GAIA_VERSION))
+        add(request(MoondropCommands.VARIANT_NAME))
         add(request(MoondropCommands.APPLICATION_VERSION))
         if (MoondropWire.FEATURE_BATTERY in features) add(request(MoondropCommands.BATTERY_COMPONENTS))
         if (MoondropWire.FEATURE_AUDIO_CURATION in features) {
@@ -225,7 +227,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         get() = buildList {
             val table = gainTable()
             val index = gainIndex
-            if (table != null && index != null) add(SettingGroup("moondrop_sound", SettingTab.SOUND, listOf(Setting.Choice(KEY_DAC_GAIN, table[index], GAIN_ORDER.filter { it in table.values }))))
+            if (table != null && index != null) add(SettingGroup("sound", SettingTab.SOUND, listOf(Setting.Choice(KEY_DAC_GAIN, table[index], GAIN_ORDER.filter { it in table.values }))))
         }
 
     public companion object {

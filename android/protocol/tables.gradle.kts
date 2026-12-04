@@ -3072,6 +3072,12 @@ abstract class GenerateMoondropTables : DefaultTask() {
         out.appendLine("public class MoondropModel(public val name: String, public val names: List<String>, public val ble: Boolean, public val curation: List<String>, public val dacGain: String?)")
         out.appendLine()
         out.appendLine("public object MoondropModels {")
+        out.appendLine("    /** The product whose Bluetooth name is [name] (the case and surrounding space do not count), or null. */")
+        out.appendLine("    public fun fromName(name: String): MoondropModel? = ALL.firstOrNull { m -> m.names.any { it.equals(name.trim(), ignoreCase = true) } }")
+        out.appendLine()
+        out.appendLine("    /** The shared model record the screens use. */")
+        out.appendLine("    public fun model(name: String): io.github.omegadestroyer.pairfree.protocol.Model? = fromName(name)?.let { io.github.omegadestroyer.pairfree.protocol.Model(it.name, listOf(it.name), \"Moondrop\", fitKeepsAnc = true) }")
+        out.appendLine()
         out.appendLine("    public val ALL: List<MoondropModel> = listOf(")
         for (m in models) {
             @Suppress("UNCHECKED_CAST")

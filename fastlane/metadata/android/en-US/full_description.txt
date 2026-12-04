@@ -34,6 +34,7 @@ Supported brands (models; tried on):
 • Baseus: 140, none tried yet
 • Dell: 9 headsets, earbuds and a speakerphone; tried on the EB525
 • Fairphone: Fairbuds, Fairbuds 2 and XL, none tried yet
+• Moondrop: Space Travel 2, none tried yet
 
 Each is built from the brand's own app, checked against open-source projects and device reports.
 
@@ -56,4 +57,4 @@ Close the brand's own app before using PairFree: only one app can control the ea
 
 Thanks to everyone who sent device reports: CONTRIBUTORS.md on GitHub.
 
-PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing, Google, QCY, 1MORE, EarFun, Cambridge Audio, OnePlus, OPPO, Sennheiser, Jabra, Skullcandy, Huawei, Baseus, Dell or Fairphone.
+PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing, Google, QCY, 1MORE, EarFun, Cambridge Audio, OnePlus, OPPO, Sennheiser, Jabra, Skullcandy, Huawei, Baseus, Dell, Fairphone or Moondrop.

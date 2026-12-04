@@ -2553,6 +2553,10 @@
     <string name="setting_dell_connected">Connected devices</string>
     <string name="setting_dell_settings">Dell settings</string>
     <string name="setting_moondrop_dac_gain">DAC gain</string>
+    <string name="setting_moondrop_dac_led">DAC LED</string>
+    <string name="setting_moondrop_prompt_tone">Prompt tones</string>
+    <string name="setting_moondrop_prompt_volume">Prompt tone volume</string>
+    <string name="setting_moondrop_head_tracking">Head tracking</string>
     <string name="setting_moondrop_sleep_playing">White noise</string>
     <string name="setting_moondrop_sleep_volume">White noise volume</string>
     <string name="setting_moondrop_sleep_minutes">White noise timer (minutes)</string>

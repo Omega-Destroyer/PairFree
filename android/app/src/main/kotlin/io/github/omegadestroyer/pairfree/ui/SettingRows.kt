@@ -409,6 +409,10 @@ else if (key.startsWith("baseus_anc_cycle_")) stringResource(when (key.substring
 else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key.startsWith("jb_")) stringResource(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: R.string.unknown) else if (key.startsWith("jbl_av_band_")) stringResource(R.string.setting_jbl_av_band, key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
     "dell_conversation_focus" -> stringResource(R.string.noise_control)
     "moondrop_dac_gain" -> stringResource(R.string.setting_moondrop_dac_gain)
+    "moondrop_dac_led" -> stringResource(R.string.setting_moondrop_dac_led)
+    "moondrop_prompt_tone" -> stringResource(R.string.setting_moondrop_prompt_tone)
+    "moondrop_prompt_volume" -> stringResource(R.string.setting_moondrop_prompt_volume)
+    "moondrop_head_tracking" -> stringResource(R.string.setting_moondrop_head_tracking)
     "moondrop_sleep_playing" -> stringResource(R.string.setting_moondrop_sleep_playing)
     "moondrop_sleep_volume" -> stringResource(R.string.setting_moondrop_sleep_volume)
     "moondrop_sleep_minutes" -> stringResource(R.string.setting_moondrop_sleep_minutes)

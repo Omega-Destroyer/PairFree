@@ -3057,6 +3057,14 @@ abstract class GenerateMoondropTables : DefaultTask() {
         out.appendLine("    public val CURATION_WRITE: Map<String, Int> = mapOf(${write.entries.joinToString(", ") { "${str(it.key)} to ${num(it.value)}" }})")
         out.appendLine("    /** The mode a read or a change notification's byte stands for. */")
         out.appendLine("    public val CURATION_READ: Map<Int, String> = mapOf(${read.entries.joinToString(", ") { "${it.key} to ${str(it.value)}" }})")
+        @Suppress("UNCHECKED_CAST")
+        val touch = tables.getValue("touch_v2") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val touchActions = touch.getValue("actions") as Map<String, Any?>
+        out.appendLine("    /** Touch V2's gestures, in the order of its five bytes. */")
+        out.appendLine("    public val TOUCH_V2_GESTURES: List<String> = listOf(${(touch.getValue("gestures") as List<*>).joinToString(", ") { str(it) }})")
+        out.appendLine("    /** Touch V2's action byte to action. */")
+        out.appendLine("    public val TOUCH_V2_ACTIONS: Map<Int, String> = mapOf(${touchActions.entries.joinToString(", ") { "${it.key} to ${str(it.value)}" }})")
         out.appendLine("    /** DAC gain index to level, by the model's table. */")
         out.appendLine("    public val DAC_GAIN: Map<String, Map<Int, String>> = mapOf(")
         for ((k, v) in dac) {

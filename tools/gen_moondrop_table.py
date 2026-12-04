@@ -21,11 +21,13 @@ def summary():
 def table():
     rows = []
     for row in models():
-        controls = ["Battery", "noise control (" + ", ".join(row["curation"]) + ")"]
+        controls = ["Battery", "touch controls where the earbuds list them"]
+        if row["curation"]:
+            controls.append("noise control (" + ", ".join(row["curation"]) + ")")
         if row.get("dac_gain"):
             controls.append("DAC gain")
         status = "Hardware tested" if row.get("tested") else "Awaiting hardware test"
-        cells = (row["name"], "Bluetooth LE" if row["transport"] == "ble" else "Bluetooth Classic", ", ".join(controls), status)
+        cells = (row["name"], "Bluetooth LE" if row["transport"] == "ble" else "Bluetooth LE or serial, tried in turn", ", ".join(controls), status)
         rows.append("<tr>" + "".join(f"<td>{escape(cell)}</td>" for cell in cells) + "</tr>")
     headers = "<tr><th>Model</th><th>Control link</th><th>PairFree controls</th><th>Status</th></tr>"
     return "\n".join([START, "<table>", headers, *rows, "</table>", END])

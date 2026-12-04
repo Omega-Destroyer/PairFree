@@ -150,4 +150,39 @@ class MoondropSessionTest {
         val fed = s.feed("001d1b81 02".bytes())
         assertFalse(fed.changed)
     }
+
+    @Test
+    fun touchV2ReadsFivePackedBytesAndWritesTheWholeSet() {
+        val s = MoondropSession(model)
+        s.feed("000a8300 00 03 03 00".bytes())
+        s.takeOutbox()
+        s.feed("001d0101 00 00 02 16 01".bytes())
+        val out = s.takeOutbox().map { it.hex() }
+        assertTrue("001d2c01" in out && "001d2c02" in out, out.toString())
+        // Default: left play/pause, right previous on the first gesture; the earbuds' current set differs.
+        s.feed("001d2d01 12 33 00 44 77".bytes())
+        s.feed("001d2d02 12 33 00 44 75".bytes())
+        val left = s.groups.first { it.key == "touch_left" }.settings
+        val right = s.groups.first { it.key == "touch_right" }.settings
+        assertEquals(listOf("single", "double", "triple", "hold1", "hold3"), left.map { it.key.removePrefix("moondrop_touch_left_") })
+        assertEquals("play_pause", (left[0] as Setting.Choice).value)
+        assertEquals("previous", (right[0] as Setting.Choice).value)
+        assertEquals("volume_down", (right[4] as Setting.Choice).value)
+        assertEquals(8, (left[0] as Setting.Choice).options.size)
+        // The current set is not the default, so the restore row shows.
+        assertTrue(s.groups.any { it.key == "touch_default" })
+        // Changing the left earbud's double tap to volume up writes all five bytes and keeps the right earbud's nibble.
+        assertEquals(listOf("001d2c03 12 43 00 44 75".replace(" ", "")), s.change(SettingChange.Choice("moondrop_touch_left_double", "volume_up"))!!.map { it.hex() })
+        assertEquals(listOf("001d2c02"), s.takeReadBacks().map { it.hex() })
+        assertEquals("volume_up", (s.groups.first { it.key == "touch_left" }.settings[1] as Setting.Choice).value)
+        // The right earbud's hold 3 s to none leaves the left nibble.
+        assertEquals(listOf("001d2c03 12 43 00 44 70".replace(" ", "")), s.change(SettingChange.Choice("moondrop_touch_right_hold3", "none"))!!.map { it.hex() })
+        // Restoring the defaults writes the default bytes.
+        assertEquals(listOf("001d2c03 12 33 00 44 77".replace(" ", "")), s.change(SettingChange.Press(MoondropSession.KEY_TOUCH_DEFAULT))!!.map { it.hex() })
+        assertFalse(s.groups.any { it.key == "touch_default" })
+        // A reply of the wrong size is ignored, an unknown gesture or action refused.
+        assertNull(s.change(SettingChange.Choice("moondrop_touch_left_swipe", "none")))
+        assertNull(s.change(SettingChange.Choice("moondrop_touch_left_single", "dance")))
+        for (ok in listOf("001d2c01", "001d2c02", "001d2c03 12 33 00 44 77")) assertTrue(s.allowed(ok.bytes()), ok)
+    }
 }

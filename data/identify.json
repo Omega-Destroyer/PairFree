@@ -27,6 +27,8 @@
   "not_ours": ["Pixel Watch", "OnePlus Watch", "OnePlus Nord Watch", "OPPO Watch", "Redmi Buds", "Galaxy Watch", "SOUNDPEATS Watch", "Nothing Phone", "CMF Watch", "Knight Buds"],
   "names": [
     {"name": "Space Travel 2", "brand": "MOONDROP", "model": "Space Travel 2"},
+    {"name": "MOONDROP Pudding", "brand": "MOONDROP", "model": "MOONDROP Pudding"},
+    {"name": "Moondrop Golden Ages 2", "brand": "MOONDROP", "model": "Moondrop Golden Ages 2"},
     {"name": "Baseus Bowie MH1", "brand": "BASEUS", "model": "Baseus Bowie MH1"},
     {"name": "Bowie MH1", "brand": "BASEUS", "model": "Baseus Bowie MH1"},
     {"name": "Bowie MC2 NC", "brand": "BASEUS", "model": "Baseus Bowie MC2 NC"},

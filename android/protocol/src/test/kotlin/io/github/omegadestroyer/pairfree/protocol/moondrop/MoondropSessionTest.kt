@@ -397,4 +397,32 @@ class MoondropSessionTest {
         assertTrue(s.allowed("001d0a08 2ce4".bytes()))
         assertTrue(s.allowed("001d0a07 0000".bytes()))
     }
+
+    @Test
+    fun theWhiteNoiseOnTheEarbudsHasItsSwitchSoundsVolumeAndTimer() {
+        val s = with(0x1d)
+        assertTrue(s.groups.isEmpty())
+        s.feed("001d3b32 ff 00 0000 01".bytes())
+        s.feed("001d3b39 32".bytes())
+        s.feed("001d3b43 1e".bytes())
+        val rows = s.groups.first { it.key == "sleep_sounds" }.settings
+        assertEquals(listOf("moondrop_sleep_playing", "moondrop_sleep_volume", "moondrop_sleep_minutes", "moondrop_sleep_previous", "moondrop_sleep_next", "moondrop_sleep_stop"), rows.map { it.key })
+        assertTrue((rows[0] as Setting.Toggle).on)
+        assertEquals(50, (rows[1] as Setting.Level).value)
+        assertEquals(30, (rows[2] as Setting.Level).value)
+        assertEquals(listOf("001d3a3700"), s.change(SettingChange.Toggle("moondrop_sleep_playing", false))!!.map { it.hex() })
+        assertEquals(listOf("001d3a32"), s.takeReadBacks().map { it.hex() })
+        assertEquals(listOf("001d3a33"), s.change(SettingChange.Press("moondrop_sleep_next"))!!.map { it.hex() })
+        assertEquals(listOf("001d3a34"), s.change(SettingChange.Press("moondrop_sleep_previous"))!!.map { it.hex() })
+        assertEquals(listOf("001d3a31"), s.change(SettingChange.Press("moondrop_sleep_stop"))!!.map { it.hex() })
+        assertEquals(listOf("001d3a3846"), s.change(SettingChange.Level("moondrop_sleep_volume", 70))!!.map { it.hex() })
+        assertEquals(listOf("001d3a4219"), s.change(SettingChange.Level("moondrop_sleep_minutes", 25))!!.map { it.hex() })
+        // The switch's reply carries the switch and the play state; a status with a name puts the state after the name and position.
+        s.feed("001d3b37 01 01".bytes())
+        assertTrue((s.groups.first { it.key == "sleep_sounds" }.settings[0] as Setting.Toggle).on)
+        s.feed("001d3b32 00 02 4142 0000 02".bytes())
+        assertFalse((s.groups.first { it.key == "sleep_sounds" }.settings[0] as Setting.Toggle).on)
+        // Never sent: delete, format, the file upload.
+        for (no in listOf("001d3a20 00", "001d3a21", "001d3a01 00", "001d3a02 00", "001d3a03 00")) assertFalse(s.allowed(no.bytes()), no)
+    }
 }

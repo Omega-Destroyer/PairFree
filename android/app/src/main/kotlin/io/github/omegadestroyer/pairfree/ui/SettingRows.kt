@@ -297,6 +297,7 @@ private fun groupTitle(key: String): String = if (key.startsWith("baseus_gesture
         "noise_adaptive" -> R.string.setting_group_noise_adaptive
         "find" -> R.string.find_earbuds
         "noise_button" -> R.string.setting_moondrop_group_noise_button
+        "sleep_sounds" -> R.string.setting_moondrop_group_sleep
         "psap" -> R.string.setting_group_psap
         "personifi" -> R.string.setting_group_personifi
         "le_audio" -> R.string.setting_group_le_audio
@@ -408,6 +409,9 @@ else if (key.startsWith("baseus_anc_cycle_")) stringResource(when (key.substring
 else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key.startsWith("jb_")) stringResource(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: R.string.unknown) else if (key.startsWith("jbl_av_band_")) stringResource(R.string.setting_jbl_av_band, key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
     "dell_conversation_focus" -> stringResource(R.string.noise_control)
     "moondrop_dac_gain" -> stringResource(R.string.setting_moondrop_dac_gain)
+    "moondrop_sleep_playing" -> stringResource(R.string.setting_moondrop_sleep_playing)
+    "moondrop_sleep_volume" -> stringResource(R.string.setting_moondrop_sleep_volume)
+    "moondrop_sleep_minutes" -> stringResource(R.string.setting_moondrop_sleep_minutes)
     "moondrop_in_ear" -> stringResource(R.string.setting_moondrop_in_ear)
     "moondrop_led" -> stringResource(R.string.setting_moondrop_led)
     "moondrop_multipoint" -> stringResource(R.string.setting_moondrop_multipoint)
@@ -2392,6 +2396,9 @@ private fun actionStart(key: String): Int = when (key) {
     "power_off" -> R.string.setting_power_off
     "sh_touch_default", "moondrop_touch_default" -> R.string.setting_sh_touch_default
     "moondrop_find_left" -> R.string.setting_sh_find_left
+    "moondrop_sleep_next" -> R.string.setting_moondrop_sleep_next
+    "moondrop_sleep_previous" -> R.string.setting_moondrop_sleep_previous
+    "moondrop_sleep_stop" -> R.string.setting_moondrop_sleep_stop
     "moondrop_find_right" -> R.string.setting_sh_find_right
     "moondrop_find_both" -> R.string.setting_moondrop_find_both
     "moondrop_find_stop" -> R.string.setting_find_stop

@@ -39,6 +39,7 @@ class SettingWords(private val strings: DesktopStrings) {
             "noise_adaptive" -> "setting_group_noise_adaptive"
             "find" -> "find_earbuds"
             "noise_button" -> "setting_moondrop_group_noise_button"
+            "sleep_sounds" -> "setting_moondrop_group_sleep"
             "psap" -> "setting_group_psap"
             "personifi" -> "setting_group_personifi"
             "le_audio" -> "setting_group_le_audio"
@@ -146,6 +147,9 @@ class SettingWords(private val strings: DesktopStrings) {
     else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key.startsWith("jb_")) t(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: "unknown") else if (key.startsWith("jbl_av_band_")) t("setting_jbl_av_band", key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
         "dell_conversation_focus" -> t("noise_control")
         "moondrop_dac_gain" -> t("setting_moondrop_dac_gain")
+        "moondrop_sleep_playing" -> t("setting_moondrop_sleep_playing")
+        "moondrop_sleep_volume" -> t("setting_moondrop_sleep_volume")
+        "moondrop_sleep_minutes" -> t("setting_moondrop_sleep_minutes")
         "moondrop_in_ear" -> t("setting_moondrop_in_ear")
         "moondrop_led" -> t("setting_moondrop_led")
         "moondrop_multipoint" -> t("setting_moondrop_multipoint")
@@ -2121,6 +2125,9 @@ class SettingWords(private val strings: DesktopStrings) {
         "power_off" -> "setting_power_off"
         "sh_touch_default", "moondrop_touch_default" -> "setting_sh_touch_default"
         "moondrop_find_left" -> "setting_sh_find_left"
+        "moondrop_sleep_next" -> "setting_moondrop_sleep_next"
+        "moondrop_sleep_previous" -> "setting_moondrop_sleep_previous"
+        "moondrop_sleep_stop" -> "setting_moondrop_sleep_stop"
         "moondrop_find_right" -> "setting_sh_find_right"
         "moondrop_find_both" -> "setting_moondrop_find_both"
         "moondrop_find_stop" -> "setting_find_stop"

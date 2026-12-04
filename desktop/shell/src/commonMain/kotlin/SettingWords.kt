@@ -147,6 +147,8 @@ class SettingWords(private val strings: DesktopStrings) {
     else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key.startsWith("jb_")) t(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: "unknown") else if (key.startsWith("jbl_av_band_")) t("setting_jbl_av_band", key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
         "dell_conversation_focus" -> t("noise_control")
         "moondrop_dac_gain" -> t("setting_moondrop_dac_gain")
+        "moondrop_sleep_list" -> t("setting_moondrop_sleep_list")
+        "moondrop_sleep_now" -> t("setting_moondrop_sleep_now")
         "moondrop_legacy_pause_play" -> t("setting_moondrop_legacy_pause_play")
         "moondrop_legacy_previous" -> t("setting_moondrop_legacy_previous")
         "moondrop_legacy_next" -> t("setting_moondrop_legacy_next")

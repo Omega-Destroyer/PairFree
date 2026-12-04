@@ -302,6 +302,12 @@
       "command": 1,
       "set": 2,
       "note": "GET/SET of the voice (prompt tone) config of the app's Voice Settings page: the version-two reply and write are three bytes, enabled 0/1, volume, voice index (the app's qx4.w writes them in that order); a reply of fewer than three bytes is the older index-only form and is not used"
+    },
+    {
+      "id": "playback_list",
+      "feature": "audio_storage",
+      "command": 16,
+      "note": "GET_FILE_LIST: area u8 (0 or 1, the app's own labels 'list area 0/1'); the reply lists the files of that area"
     }
   ],
   "tables": {

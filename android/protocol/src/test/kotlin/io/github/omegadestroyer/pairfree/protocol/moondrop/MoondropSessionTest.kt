@@ -457,4 +457,19 @@ class MoondropSessionTest {
         v2.feed("001d0302 01 11 00 22 00 00 00 00 00 00 00 00".bytes())
         assertTrue(v2.groups.none { it.key == "legacy_touch" })
     }
+
+    @Test
+    fun thePromptToneIsEnabledVolumeAndIndexKeepingTheIndex() {
+        val s = with(0x0e)
+        // The older reply of two bytes is not the version-two config.
+        s.feed("001d1d01 01 02".bytes())
+        assertTrue(s.groups.isEmpty())
+        s.feed("001d1d01 01 32 03".bytes())
+        val rows = s.groups.first { it.key == "other" }.settings
+        assertTrue((rows[0] as Setting.Toggle).on)
+        assertEquals(50, (rows[1] as Setting.Level).value)
+        assertEquals(listOf("001c1c0200 32 03".replace("001c1c", "001d1c").replace(" ", "")), s.change(SettingChange.Toggle("moondrop_prompt_tone", false))!!.map { it.hex() })
+        assertEquals(listOf("001d1c02003c03"), s.change(SettingChange.Level("moondrop_prompt_volume", 60))!!.map { it.hex() })
+        assertEquals(listOf("001d1c01"), s.takeReadBacks().map { it.hex() })
+    }
 }

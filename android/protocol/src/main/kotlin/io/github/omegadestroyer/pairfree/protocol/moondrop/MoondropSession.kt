@@ -38,6 +38,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
     private var touchNow: ByteArray? = null
     private var touchDefault: ByteArray? = null
     private var legacyNow: ByteArray? = null
+    private var voice: ByteArray? = null
     private var legacyDefault: ByteArray? = null
     private var ancMode: String? = null
     private var ancCycle: ByteArray? = null
@@ -159,6 +160,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             packet.isReply && packet.feature == MoondropWire.FEATURE_AUDIO_STORAGE -> onStorage(packet.command, p)
             packet.isReply && packet.feature == touch?.feature -> onTouch(packet.command, p)
             packet.isReply && packet.feature == MoondropWire.FEATURE_EARBUD && touch == null -> onLegacy(packet.command, p)
+            packet.isReply && packet.feature == MoondropWire.FEATURE_VOICE && packet.command == command(MoondropCommands.PROMPT_VOICE).get -> if (p.size >= VOICE_BYTES) { voice = p.copyOf(VOICE_BYTES); true } else false
             else -> false
         }
     }
@@ -440,6 +442,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             add(request(it.defaultId))
             add(request(it.currentId))
         }
+        if (MoondropWire.FEATURE_VOICE in features) add(request(MoondropCommands.PROMPT_VOICE))
         if (touch == null && MoondropWire.FEATURE_EARBUD in features) {
             add(request(MoondropCommands.LEGACY_DEFAULT))
             add(request(MoondropCommands.LEGACY))
@@ -523,6 +526,18 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         if (change is SettingChange.Choice && key.startsWith(LEGACY_PREFIX)) return changeLegacy(change)
         if (change is SettingChange.Choice && key.startsWith(TOUCH_PREFIX)) return changeTouch(change)
         if (key.startsWith(SLEEP_PREFIX)) return changeSleep(change)
+        if (key == KEY_PROMPT || key == KEY_PROMPT_VOLUME) {
+            val now = voice ?: return null
+            val next = now.copyOf()
+            when {
+                key == KEY_PROMPT && change is SettingChange.Toggle -> next[0] = if (change.on) 1 else 0
+                key == KEY_PROMPT_VOLUME && change is SettingChange.Level -> next[1] = change.value.coerceIn(0, 100).toByte()
+                else -> return null
+            }
+            voice = next
+            readBacks = listOf(request(MoondropCommands.PROMPT_VOICE))
+            return listOf(request(MoondropCommands.PROMPT_VOICE, *IntArray(VOICE_BYTES) { next[it].toInt() and 0xFF }, set = true))
+        }
         if (change is SettingChange.Press && key.startsWith(FIND_PREFIX)) return find(key.removePrefix(FIND_PREFIX))
         if (key.startsWith(CYCLE_PREFIX)) return changeCycle(change)
         MoondropSettings.ALL.firstOrNull { SETTING_PREFIX + it.id == key }?.let { return changeSetting(it, change) }
@@ -686,6 +701,9 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             for ((where, rows) in byGroup) add(SettingGroup(where.second, SettingTab.valueOf(where.first), rows))
             cycleGroup()?.let { add(it) }
             sleepGroup()?.let { add(it) }
+            voice?.let { v ->
+                add(SettingGroup("other", SettingTab.DEVICE, listOf(Setting.Toggle(KEY_PROMPT, (v[0].toInt() and 0xFF) == 1), Setting.Level(KEY_PROMPT_VOLUME, (v[1].toInt() and 0xFF).coerceAtMost(100), 0, 100))))
+            }
             addAll(touchGroups())
             addAll(legacyGroups())
             if (MoondropWire.FEATURE_FIND in features) add(SettingGroup("find", SettingTab.DEVICE, FIND_TARGETS.map { Setting.Action(FIND_PREFIX + it) } + Setting.Action(FIND_PREFIX + "stop")))
@@ -700,6 +718,8 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         public const val SETTING_PREFIX: String = "moondrop_"
         public const val FIND_PREFIX: String = "moondrop_find_"
         public const val CYCLE_PREFIX: String = "moondrop_anc_cycle_"
+        public const val KEY_PROMPT: String = "moondrop_prompt_tone"
+        public const val KEY_PROMPT_VOLUME: String = "moondrop_prompt_volume"
         public const val SLEEP_PREFIX: String = "moondrop_sleep_"
         public const val KEY_SLEEP_PLAYING: String = "moondrop_sleep_playing"
         public const val KEY_SLEEP_VOLUME: String = "moondrop_sleep_volume"
@@ -709,6 +729,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         public const val KEY_SLEEP_STOP: String = "moondrop_sleep_stop"
 
         private const val CYCLE_BYTES = 5
+        private const val VOICE_BYTES = 3
         private const val LEGACY_ACTIONS_SIZE = 11
         private const val EQ_CHUNK = 7
         private const val EQ_GAIN_SCALE = 60.0

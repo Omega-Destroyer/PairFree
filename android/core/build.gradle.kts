@@ -25,4 +25,23 @@ dependencies {
     api(libs.coroutines.core)
     api(libs.kotlinx.io.core)
     api(libs.kotlinx.serialization.json)
+    testImplementation(platform(libs.junit.bom))
+    testImplementation(libs.junit.jupiter)
+    testRuntimeOnly(libs.junit.platform.launcher)
+}
+
+// Phase 0 of the settings-rows cleanup (docs/ROWS_CLEANUP.md): the desktop's generated copy of the Android words lookups runs here, on the JVM, to write and
+// check the golden snapshot. Removed with the legacy tables in phase 3.
+val legacyWords = tasks.register<Copy>("legacyWords") {
+    from(rootProject.layout.projectDirectory.dir("../desktop/shell/src/commonMain/kotlin")) {
+        include("SettingWords.kt", "BrandRows.kt", "JabraLabels.kt")
+    }
+    into(layout.buildDirectory.dir("legacy-words"))
+}
+kotlin.sourceSets.test { kotlin.srcDir(legacyWords) }
+
+tasks.test {
+    useJUnitPlatform()
+    systemProperty("golden.dir", layout.projectDirectory.dir("src/test/resources/rows").asFile.absolutePath)
+    systemProperty("golden.write", providers.gradleProperty("goldenWrite").orElse("").get())
 }

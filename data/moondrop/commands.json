@@ -1,0 +1,55 @@
+{
+  "_about": "Moondrop's GAIA v3 commands PairFree sends and reads (docs/moondrop/PROTOCOL.md sections 3, 5 and 8; the full record of the app is data/moondrop/research/commands.json). A command word is feature << 9 | type << 7 | command; a reply has type 2, a notification type 1. Only what the first session uses is here; the others stay in the research file until a session builds them. Never sent: anything not listed (firmware, storage writes, the cross-update notification, the unresolved setters). No command here was captured from earbuds: the layouts are read from Moondrop's app 2.28.0c-261203ai, and the mode and gain tables of the Space Travel 2 are Mooncontroller's hardware reports (docs/moondrop/PROTOCOL.md section 19).",
+  "transport": {
+    "gaia_service": "00001100-d102-11e1-9b23-00025b00a5a5",
+    "gaia_write": "00001101-d102-11e1-9b23-00025b00a5a5",
+    "gaia_notify": "00001102-d102-11e1-9b23-00025b00a5a5",
+    "classic_uuid": "00001101-0000-1000-8000-00805f9b34fb",
+    "classic_gaia_uuid": "00001107-d102-11e1-9b23-00025b00a5a5",
+    "vendor": "001D",
+    "negotiation_vendor": "000A",
+    "negotiation_word": "0300",
+    "mtu": 247
+  },
+  "features": {
+    "basic": 0,
+    "audio_curation": 8,
+    "battery": 13,
+    "dac_gain": 15
+  },
+  "commands": [
+    {"id": "gaia_version", "feature": "basic", "command": 0, "note": "GET_GAIA_VERSION"},
+    {"id": "features", "feature": "basic", "command": 1, "note": "GET_FEATURES: has-more u8, then (feature u8, version u8) pairs"},
+    {"id": "next_features", "feature": "basic", "command": 2, "note": "GET_NEXT_FEATURES, while the first byte of the last reply is 1"},
+    {"id": "variant_name", "feature": "basic", "command": 4, "note": "GET_VARIANT_NAME: UTF-8"},
+    {"id": "application_version", "feature": "basic", "command": 5, "note": "GET_APPLICATION_VERSION: UTF-8, the earbuds' firmware text"},
+    {"id": "register_notifications", "feature": "basic", "command": 7, "note": "REGISTER_FEATURE_NOTIFICATIONS: one feature id byte"},
+    {"id": "battery_components", "feature": "battery", "command": 0, "note": "GET_BATTERY_COMPONENTS: component ids (0 single, 1 left, 2 right, 3 case)"},
+    {"id": "battery_levels", "feature": "battery", "command": 1, "note": "GET_BATTERY_LEVELS: one component id per byte asked; reply (component, level) pairs", "notification": 1},
+    {"id": "curation_feature_state", "feature": "audio_curation", "command": 0, "note": "GET_AUDIO_CURATION_FEATURE_STATE: feature u8 (1 ANC), state u8", "notification": 0},
+    {"id": "curation_mode_count", "feature": "audio_curation", "command": 2, "note": "GET_AUDIO_CURATION_MODE_COUNT: count u8"},
+    {"id": "curation_mode", "feature": "audio_curation", "command": 3, "set": 4, "note": "GET/SET_AUDIO_CURATION_MODE: mode u8 (see tables.curation)", "notification": 1},
+    {"id": "dac_gain", "feature": "dac_gain", "command": 1, "set": 2, "note": "GET/SET_DAC_GAIN: a raw index, whose acoustic order is model-dependent (see tables.dac_gain)"}
+  ],
+  "tables": {
+    "curation": {
+      "_about": "Mooncontroller 681c2bb (hardware, Space Travel 2 and Golden Ages 2): a write uses 1 off, 2 ANC, 4 transparency, 3 anti-wind; a read and the change notification index the same four as 0 to 3. Moondrop's own parser names the values differently (1 static, 2 leakthrough, 3 adaptive, 4 adaptive leakthrough ANC); a recording of the app settles it (docs/moondrop/OPEN.md).",
+      "write": {"off": 1, "anc": 2, "transparency": 4, "anti_wind": 3},
+      "read": {"0": "off", "1": "anc", "2": "transparency", "3": "anti_wind"}
+    },
+    "dac_gain": {
+      "_about": "Space Travel 2 reversed (0 high, 1 medium, 2 low), Mooncontroller 681c2bb hardware-corrected.",
+      "space_travel_2": {"0": "high", "1": "medium", "2": "low"}
+    }
+  },
+  "models": [
+    {
+      "name": "Space Travel 2",
+      "bluetooth_names": ["Space Travel 2"],
+      "transport": "ble",
+      "curation": ["off", "anc", "transparency"],
+      "dac_gain": "space_travel_2",
+      "evidence": "Mooncontroller 681c2bb ADAPTATION.md and MiuixMoondrop 7ef7b02 hardware notes; the app's catalogue lists Space Travel 2 (Bluetrum, 5 EQ bands). Not tried by PairFree."
+    }
+  ]
+}

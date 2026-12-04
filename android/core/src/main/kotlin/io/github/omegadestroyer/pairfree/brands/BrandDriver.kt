@@ -499,7 +499,7 @@ object Brands {
     val ALL: List<BrandSpec> by lazy {
         listOf(
             SoundpeatsSpec, SoundcoreSpec, SamsungSpec, SonySpec, BoseSpec, JblSpec, AppleSpec, NothingSpec, PixelSpec,
-            QcySpec, OneMoreSpec, EarfunSpec, CambridgeSpec, OneplusSpec, SennheiserSpec, JabraSpec, SkullcandySpec, HuaweiSpec, BaseusSpec, DellSpec, FairbudsSpec,
+            QcySpec, OneMoreSpec, EarfunSpec, CambridgeSpec, OneplusSpec, SennheiserSpec, JabraSpec, SkullcandySpec, HuaweiSpec, BaseusSpec, DellSpec, FairbudsSpec, MoondropSpec,
         )
     }
 

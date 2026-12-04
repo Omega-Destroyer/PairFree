@@ -1,8 +1,8 @@
 """Writes the desktop apps' words for gestures, actions, languages and shutdown times from the Android app's own Labels.kt.
 
-Same method as tools/gen_setting_words.py: android/app/.../ui/Labels.kt names the entry of the strings file for each touch gesture,
+The method (the setting rows' words no longer use it: they are data, docs/ROWS_CLEANUP.md): android/app/.../ui/Labels.kt names the entry of the strings file for each touch gesture,
 action, prompt language and timer; every `R.string.name` becomes the key "name" and `stringResource` becomes `t(...)`.
-tools/test_setting_words.py fails while the generated file is out of date.
+tools/test_label_words.py fails while the generated file is out of date.
 
     python tools/gen_label_words.py
 """

@@ -17,13 +17,17 @@ import java.io.File
  * `python tools/gap_audit.py` lists them.
  */
 class GapAuditTest {
-    private class Brand(val key: String, val generated: String, val objects: List<String>, val protocolDir: String, val appNames: List<String>, val hexLiterals: Boolean = false)
+    private class Brand(val key: String, val generated: String, val objects: List<String>, val protocolDir: String, val appNames: List<String>, val hexLiterals: Boolean = false, val aliases: List<Pair<String, String>> = emptyList())
 
     private val brands = listOf(
         // SOUNDPEATS' generated table is the top-level Tables.kt: its wire constants and the GAIA and Capsule ones (its Command list is an enum, below). The Capsule models run through QCY's session, so its folder is the one searched besides the top-level files.
         Brand("soundpeats", "tables", listOf("Wire", "Gaia", "CapsuleWire", "CustomKeys", "CustomEqBands"), "qcy", listOf("Soundpeats")),
         // Baseus' opcodes are the app's two lists (data/baseus/opcodes.json); its sessions write them as hex literals or name them in constants of their own, so an opcode is used when either appears.
         Brand("baseus", "baseus", listOf("BaseusOpcodes"), "baseus", listOf("Baseus"), hexLiterals = true),
+        // Dell's and Fairbuds' apps have no table of their own: the ids are the docs' tables (data/<brand>/commands.json). An id is used when the brand's code writes its hex
+        // literal, or names a constant of the shared Airoha RACE table (JblRace) with that value; Fairbuds' families are searched in their own session file.
+        Brand("dell", "dellCommands", listOf("DellCommands"), "dell", listOf("Dell"), hexLiterals = true, aliases = listOf("jbl" to "JblRace")),
+        Brand("fairbuds", "fairbudsCommands", listOf("FairbudsCommands"), "fairbuds", listOf("Fairbuds"), hexLiterals = true, aliases = listOf("jbl" to "JblRace")),
         Brand("sony", "sony", listOf("SonyFunction"), "sony", listOf("Sony")),
         Brand("bose", "bose", listOf("BoseFunction"), "bose", listOf("Bose")),
         Brand("nothing", "nothing", listOf("NothingCommand"), "nothing", listOf("Nothing")),
@@ -81,13 +85,55 @@ class GapAuditTest {
         return parts.joinToString("\n") { it.readText() }
     }
 
-    /** The id's name appears in the hand-written code or, for a brand whose ids are opcodes, so does the opcode as a hex literal (`READ_1C` as `0x1c`). */
+    /** The numbers written as hex literals in [text] (`0x0e06`, `0x1C`). */
+    private fun hexValues(text: String): Set<Long> =
+        Regex("""\b0[xX]([0-9a-fA-F_]+)""").findAll(text).mapNotNull { it.groupValues[1].replace("_", "").toLongOrNull(16) }.toSet()
+
+    /** The value of every constant of the generated object [obj] in `build/generated/[dir]` (the shared RACE table's names, say). */
+    private fun constantValues(dir: String, obj: String): Map<String, Long> {
+        val out = mutableMapOf<String, Long>()
+        for (file in repoFile("android/protocol/build/generated/$dir").walkTopDown().filter { it.extension == "kt" }) {
+            val lines = file.readLines()
+            val start = lines.indexOfFirst { Regex("""^(?:public |internal )?object $obj\b""").containsMatchIn(it) }
+            if (start < 0) continue
+            for (line in lines.drop(start + 1)) {
+                if (line.startsWith("}")) break
+                Regex("""const val (\w+): Int = (0[xX][0-9a-fA-F]+|\d+)""").find(line)?.let {
+                    val v = it.groupValues[2]
+                    out[it.groupValues[1]] = if (v.startsWith("0x") || v.startsWith("0X")) v.substring(2).toLong(16) else v.toLong()
+                }
+            }
+        }
+        return out
+    }
+
+    /** The files a family of ids is searched in, when data/<brand>/commands.json says (Fairbuds: one session file per protocol family); null for all the brand's code. */
+    private fun familyFiles(b: Brand, family: String): List<String>? {
+        val file = repoFile("data/${b.key}/commands.json")
+        if (!file.exists()) return null
+        val families = Json.parseToJsonElement(file.readText()).jsonObject["families"] as? JsonObject ?: return null
+        return (families[family.lowercase()] as? JsonObject)?.get("files")?.let { arr -> (arr as kotlinx.serialization.json.JsonArray).map { it.jsonPrimitive.content } }
+    }
+
+    private fun codeFor(b: Brand, family: String, all: String): String {
+        val names = familyFiles(b, family) ?: return all
+        val dir = repoFile("android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/${b.protocolDir}")
+        return dir.walkTopDown().filter { f -> f.extension == "kt" && names.any { f.name.startsWith(it) } }.joinToString("\n") { it.readText() }
+    }
+
+    /**
+     * The id's name appears in the hand-written code or, for a brand whose ids are numbers from its vendor's tables (opcodes, command ids), so does the number as a hex
+     * literal (`READ_1C` as `0x1c`) or as the value of a shared constant the code names (`JblRace.BATTERY` for `RACE_0CD6`), in the family's own files where it has them.
+     */
     private fun used(b: Brand, id: String, text: String): Boolean {
         val name = id.substringAfterLast('.')
         if (Regex("""\b${Regex.escape(name)}\b""").containsMatchIn(text)) return true
         if (!b.hexLiterals) return false
-        val hex = name.substringAfterLast('_')
-        return Regex("""\b0x$hex\b""", RegexOption.IGNORE_CASE).containsMatchIn(text)
+        val family = name.substringBefore('_')
+        val code = codeFor(b, family, text)
+        val value = name.substringAfterLast('_').toLongOrNull(16) ?: return false
+        if (value in hexValues(code)) return true
+        return b.aliases.any { (dir, obj) -> constantValues(dir, obj).any { (constant, v) -> v == value && Regex("""\b$obj\.$constant\b""").containsMatchIn(code) } }
     }
 
     @Test

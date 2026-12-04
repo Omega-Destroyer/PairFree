@@ -142,6 +142,10 @@ waits for the RACE reply after all chunks have been sent. It closes the GATT str
 this sequence so that a later command cannot follow an incomplete RACE frame. This path also handles long
 peer relay packets. Incoming RACE bytes are reassembled from the encoded length across notifications.
 
+## Command ids and the gap audit
+
+`data/fairbuds/commands.json` lists the command ids of the three tables above by family (`qxw`, `gaia`, `race`). `GapAuditTest` checks that each family's session file writes each id or that `data/unused_ids.json` explains it: `24` (factory reset) and `2D` (rename) of the original Fairbuds' firmware are never sent.
+
 ## What the firmware handles beyond the app
 
 Read from the firmware images the app bundles (owner, 2026-11-30), outside the repository. The app has no control for any of these.

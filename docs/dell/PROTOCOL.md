@@ -120,6 +120,10 @@ For EB525, `p104w1.L.x0` selects DUAL. `F0.g` prefixes the nested RACE frame wit
 - WL727 Conversation Focus: the app only shows a banner while the headset reports it; its `0045` builder writes the three ordinary modes (checked: the banner strings, the builder at `0x4b6dbc`, the user guide).
 - EB525 charging of each earbud: the app has none. Its device record declares `isCharging`, `isRightCharging` and `isCaseCharging` (offsets `0x97`, `0xfb`, `0xff`); `isRightCharging` is never given a value, and the EB525 arm of the `0090` handler (`0x7a6128`) sets `isCharging` to false, stores the case's charging from bit 0 of the third byte, and uses bits 1 and 5 of the second only to raise a battery notification. The `0CC7` decoder (`0x472224`) drops the high bit of all three battery bytes, and the Java plugin passes no charging state (checked: every store and load of the three offsets in `libapp.so`, both handlers, the plugin's `G3` classes).
 
+## Command ids and the gap audit
+
+`data/dell/commands.json` lists the command ids of the tables above. `GapAuditTest` checks that Dell's code writes each one (as a hex literal, or by a constant of the shared Airoha RACE table with that value) or that `data/unused_ids.json` explains it: `0E40` and `0E41` (Adaptive Equalizer and Voice Clarity, no control in the app) and `0CC9` (the EB525 case's clock, an open item in `data/completeness.json`).
+
 ## Validation
 
 All nine models have catalogue and recognition fixtures. Protocol tests use synthetic frames to exercise split packets, left/right role changes, malformed response rejection, bit preservation, sidetone selectors, gesture context, custom ANC, case firmware and charging, Find sound, and PEQ group selection and save readback. These fixtures are from the builders and decoders, with synthetic values. No Dell hardware has been used. See the [per-model coverage and gaps](MODELS.md).

@@ -1,0 +1,204 @@
+{
+  "_about": "The command ids of the Fairbuds app (5.3.0) and the firmware images it bundles, as docs/fairbuds/PROTOCOL.md lists them, by protocol family: `qxw` (the original Fairbuds, one-byte commands in `51 58 57 command`), `gaia` (the Fairbuds XL, Qualcomm GAIA v2 two-byte commands) and `race` (the Fairbuds 2, Airoha RACE). GapAuditTest checks that each id is used in its family's session file (families.files) or explained in data/unused_ids.json. Left out: the Fairbuds 2's PEQ transfer (0900, 0E2B, 0E03, 0D00, 0D01 and the NV records), which the shared Airoha PEQ implementation (airoha/AirohaPeq.kt, docs/jbl/PROTOCOL.md) owns.",
+  "object": "FairbudsCommands",
+  "package": "io.github.omegadestroyer.pairfree.protocol.fairbuds",
+  "families": {
+    "qxw": {
+      "files": [
+        "FairbudsTwsTalk"
+      ]
+    },
+    "gaia": {
+      "files": [
+        "FairbudsXlTalk"
+      ]
+    },
+    "race": {
+      "files": [
+        "Fairbuds2Talk"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "family": "qxw",
+      "id": "27",
+      "name": "info",
+      "what": "General info request: battery, name, the active preset and the custom bands"
+    },
+    {
+      "family": "qxw",
+      "id": "28",
+      "name": "info_push",
+      "what": "The earbuds push the same TLVs unasked"
+    },
+    {
+      "family": "qxw",
+      "id": "10",
+      "name": "preset",
+      "what": "Select a preset"
+    },
+    {
+      "family": "qxw",
+      "id": "20",
+      "name": "custom_eq",
+      "what": "Write the custom equalizer rows (five rows, eight on firmware 6.5)"
+    },
+    {
+      "family": "qxw",
+      "id": "26",
+      "name": "wear_detection",
+      "what": "Firmware 6.5: the proximity sensor on or off"
+    },
+    {
+      "family": "qxw",
+      "id": "2A",
+      "name": "find",
+      "what": "Firmware 6.5: the repeating warning tone"
+    },
+    {
+      "family": "qxw",
+      "id": "2C",
+      "name": "noise_mode",
+      "what": "Firmware 6.5: noise control, 0 off, 1 transparency, 2 noise cancelling"
+    },
+    {
+      "family": "qxw",
+      "id": "24",
+      "name": "factory_reset",
+      "what": "Firmware 6.5: factory reset from BLE"
+    },
+    {
+      "family": "qxw",
+      "id": "2D",
+      "name": "rename",
+      "what": "Firmware 6.5: rename the earbuds"
+    },
+    {
+      "family": "qxw",
+      "id": "8E",
+      "name": "version_query",
+      "what": "The optional version query `8e 42 45 53 54` (reply 8F)"
+    },
+    {
+      "family": "gaia",
+      "id": "0304",
+      "name": "firmware_build",
+      "what": "XL: firmware build, which tells the preset generation"
+    },
+    {
+      "family": "gaia",
+      "id": "0302",
+      "name": "battery",
+      "what": "XL: headphone battery in millivolts"
+    },
+    {
+      "family": "gaia",
+      "id": "0294",
+      "name": "preset_read",
+      "what": "XL: read the selected preset"
+    },
+    {
+      "family": "gaia",
+      "id": "0214",
+      "name": "preset_write",
+      "what": "XL: select a preset"
+    },
+    {
+      "family": "gaia",
+      "id": "0220",
+      "name": "user_eq",
+      "what": "XL: enable the user equalizer"
+    },
+    {
+      "family": "gaia",
+      "id": "029A",
+      "name": "parameter_read",
+      "what": "XL: read an equalizer parameter"
+    },
+    {
+      "family": "gaia",
+      "id": "021A",
+      "name": "parameter_write",
+      "what": "XL: write an equalizer parameter"
+    },
+    {
+      "family": "gaia",
+      "id": "0287",
+      "name": "led_get",
+      "what": "XL firmware: LED control (Qualcomm's number)"
+    },
+    {
+      "family": "gaia",
+      "id": "0207",
+      "name": "led_set",
+      "what": "XL firmware: LED control write"
+    },
+    {
+      "family": "gaia",
+      "id": "028A",
+      "name": "voice_prompt_get",
+      "what": "XL firmware: voice prompt control"
+    },
+    {
+      "family": "gaia",
+      "id": "020A",
+      "name": "voice_prompt_set",
+      "what": "XL firmware: voice prompt control write"
+    },
+    {
+      "family": "race",
+      "id": "0CD4",
+      "name": "agent_side",
+      "what": "Fairbuds 2: which physical side the agent earbud is"
+    },
+    {
+      "family": "race",
+      "id": "0CD6",
+      "name": "battery",
+      "what": "Fairbuds 2: battery of the agent (00) or the partner (01)"
+    },
+    {
+      "family": "race",
+      "id": "0015",
+      "name": "case_battery",
+      "what": "Fairbuds 2: case battery"
+    },
+    {
+      "family": "race",
+      "id": "1C07",
+      "name": "firmware",
+      "what": "Fairbuds 2: firmware text"
+    },
+    {
+      "family": "race",
+      "id": "0E30",
+      "name": "capabilities",
+      "what": "Fairbuds 2: capability flags (flag 7 enables the ANC sync byte)"
+    },
+    {
+      "family": "race",
+      "id": "0901",
+      "name": "mmi_get",
+      "what": "Fairbuds 2: ANC state (module 0005) and transparency gain (module 0007)"
+    },
+    {
+      "family": "race",
+      "id": "0E06",
+      "name": "anc_write",
+      "what": "Fairbuds 2: ANC mode, disable and gain"
+    },
+    {
+      "family": "race",
+      "id": "0E17",
+      "name": "wind_environment",
+      "what": "Fairbuds 2: wind detection and environment toggles"
+    },
+    {
+      "family": "race",
+      "id": "2C01",
+      "name": "ring",
+      "what": "Fairbuds 2: ring a side or both, and stop"
+    }
+  ]
+}

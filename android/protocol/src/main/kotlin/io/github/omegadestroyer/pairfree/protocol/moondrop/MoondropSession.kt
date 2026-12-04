@@ -35,6 +35,8 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
     private var batteryComponents: List<Int> = emptyList()
     private var curationMode: String? = null
     private var gainIndex: Int? = null
+    private var touchNow: ByteArray? = null
+    private var touchDefault: ByteArray? = null
 
     /** The GAIA family the negotiation reported, or null before the answer; 3 is the one that has the plugins. */
     public var family: Int? = null
@@ -118,8 +120,20 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             packet.feature == MoondropWire.FEATURE_BATTERY -> onBattery(packet, p)
             packet.feature == MoondropWire.FEATURE_AUDIO_CURATION -> onCuration(packet, p)
             packet.isReply && packet.feature == MoondropWire.FEATURE_DAC_GAIN && packet.command == command(MoondropCommands.DAC_GAIN).get -> p.firstOrNull()?.let { gainIndex = it.toInt() and 0xFF; true } ?: false
+            packet.isReply && packet.feature == MoondropWire.FEATURE_TOUCH_V2 -> onTouch(packet.command, p)
             else -> false
         }
+    }
+
+    /** Touch V2: five bytes, one per gesture; the high nibble is the left earbud's action and the low nibble the right's. */
+    private fun onTouch(number: Int, p: ByteArray): Boolean {
+        if (p.size != TOUCH_BYTES) return false
+        when (number) {
+            command(MoondropCommands.TOUCH_DEFAULT).get -> touchDefault = p
+            command(MoondropCommands.TOUCH).get -> touchNow = p
+            else -> return false
+        }
+        return true
     }
 
     private fun onBasic(number: Int, p: ByteArray): Boolean {
@@ -158,6 +172,10 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             add(request(MoondropCommands.CURATION_MODE))
         }
         if (MoondropWire.FEATURE_DAC_GAIN in features) add(request(MoondropCommands.DAC_GAIN))
+        if (MoondropWire.FEATURE_TOUCH_V2 in features) {
+            add(request(MoondropCommands.TOUCH_DEFAULT))
+            add(request(MoondropCommands.TOUCH))
+        }
     }
 
     private fun onBattery(packet: MoondropPacket, p: ByteArray): Boolean {
@@ -213,12 +231,53 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
     }
 
     override fun change(change: SettingChange): List<ByteArray>? {
+        if (change is SettingChange.Press && change.key == KEY_TOUCH_DEFAULT) return touchDefault?.let { writeTouch(it) }
+        if (change is SettingChange.Choice && change.key.startsWith(TOUCH_PREFIX)) return changeTouch(change)
         if (change !is SettingChange.Choice || change.key != KEY_DAC_GAIN) return null
         val table = gainTable() ?: return null
         val index = table.entries.firstOrNull { it.value == change.option }?.key ?: return null
         gainIndex = index
         readBacks = listOf(request(MoondropCommands.DAC_GAIN))
         return listOf(request(MoondropCommands.DAC_GAIN, index, set = true))
+    }
+
+    private fun changeTouch(change: SettingChange.Choice): List<ByteArray>? {
+        val now = touchNow ?: return null
+        val (side, gesture) = change.key.removePrefix(TOUCH_PREFIX).split("_").takeIf { it.size == 2 } ?: return null
+        val slot = MoondropTables.TOUCH_V2_GESTURES.indexOf(gesture).takeIf { it >= 0 } ?: return null
+        val action = MoondropTables.TOUCH_V2_ACTIONS.entries.firstOrNull { it.value == change.option }?.key ?: return null
+        val byte = now[slot].toInt() and 0xFF
+        val next = now.copyOf()
+        next[slot] = when (side) {
+            "left" -> (action shl 4) or (byte and 0x0F)
+            "right" -> (byte and 0xF0) or action
+            else -> return null
+        }.toByte()
+        return writeTouch(next)
+    }
+
+    /** Writes all five bytes (the app always sends the whole set) and reads them back. */
+    private fun writeTouch(bytes: ByteArray): List<ByteArray> {
+        touchNow = bytes
+        readBacks = listOf(request(MoondropCommands.TOUCH))
+        return listOf(request(MoondropCommands.TOUCH, *IntArray(bytes.size) { bytes[it].toInt() and 0xFF }, set = true))
+    }
+
+    private fun touchGroups(): List<SettingGroup> {
+        val now = touchNow ?: return emptyList()
+        val options = MoondropTables.TOUCH_V2_ACTIONS.toSortedMap().values.toList()
+        return buildList {
+            for (side in listOf("left", "right")) {
+                val rows = MoondropTables.TOUCH_V2_GESTURES.mapIndexed { slot, gesture ->
+                    val byte = now[slot].toInt() and 0xFF
+                    val action = if (side == "left") byte shr 4 else byte and 0x0F
+                    Setting.Choice("$TOUCH_PREFIX${side}_$gesture", MoondropTables.TOUCH_V2_ACTIONS[action], options)
+                }
+                add(SettingGroup("touch_$side", SettingTab.CONTROLS, rows))
+            }
+            val default = touchDefault
+            if (default != null && !default.contentEquals(now)) add(SettingGroup("touch_default", SettingTab.CONTROLS, listOf(Setting.Action(KEY_TOUCH_DEFAULT))))
+        }
     }
 
     private fun gainTable(): Map<Int, String>? = model?.dacGain?.let { MoondropTables.DAC_GAIN[it] }
@@ -228,11 +287,16 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             val table = gainTable()
             val index = gainIndex
             if (table != null && index != null) add(SettingGroup("sound", SettingTab.SOUND, listOf(Setting.Choice(KEY_DAC_GAIN, table[index], GAIN_ORDER.filter { it in table.values }))))
+            addAll(touchGroups())
         }
 
     public companion object {
         /** The settings' keys, for the screens' words (`setting_<key>` in strings.xml). */
         public const val KEY_DAC_GAIN: String = "moondrop_dac_gain"
+        public const val KEY_TOUCH_DEFAULT: String = "moondrop_touch_default"
+        public const val TOUCH_PREFIX: String = "moondrop_touch_"
+
+        private const val TOUCH_BYTES = 5
 
         private const val REPLY_MS = 3_000L
         private const val GAP_MS = 20L

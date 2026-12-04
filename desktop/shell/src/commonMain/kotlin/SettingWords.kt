@@ -145,6 +145,16 @@ class SettingWords(private val strings: DesktopStrings) {
     else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key.startsWith("jb_")) t(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: "unknown") else if (key.startsWith("jbl_av_band_")) t("setting_jbl_av_band", key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
         "dell_conversation_focus" -> t("noise_control")
         "moondrop_dac_gain" -> t("setting_moondrop_dac_gain")
+        "moondrop_touch_left_single" -> t("setting_touch_single")
+        "moondrop_touch_left_double" -> t("setting_touch_double")
+        "moondrop_touch_left_triple" -> t("setting_touch_triple")
+        "moondrop_touch_left_hold1" -> t("setting_moondrop_touch_hold1")
+        "moondrop_touch_left_hold3" -> t("setting_moondrop_touch_hold3")
+        "moondrop_touch_right_single" -> t("setting_touch_single")
+        "moondrop_touch_right_double" -> t("setting_touch_double")
+        "moondrop_touch_right_triple" -> t("setting_touch_triple")
+        "moondrop_touch_right_hold1" -> t("setting_moondrop_touch_hold1")
+        "moondrop_touch_right_hold3" -> t("setting_moondrop_touch_hold3")
         "dell_case_charging" -> t("setting_dell_case_charging")
         "dell_case_firmware" -> t("setting_dell_case_firmware")
         "dell_connected" -> t("setting_dell_connected")
@@ -1387,6 +1397,16 @@ class SettingWords(private val strings: DesktopStrings) {
         })
         key == "sk_led_mode" -> t(when (option) { "off" -> "action_off"; "breathing" -> "setting_sk_led_breathing"; "solid" -> "setting_sk_led_solid"; else -> "setting_sk_led_random" })
         key == "sk_led_color" -> t(when (option) { "red" -> "setting_sk_color_red"; "orange" -> "setting_sk_color_orange"; "yellow" -> "setting_sk_color_yellow"; "green" -> "setting_sk_color_green"; "cyan" -> "setting_sk_color_cyan"; "blue" -> "setting_sk_color_blue"; "purple" -> "setting_sk_color_purple"; "pink" -> "setting_sk_color_pink"; else -> "setting_sk_color_white" })
+        key.startsWith("moondrop_touch_") -> t(when (option) {
+            "play_pause" -> "action_play_pause"
+            "previous" -> "action_previous"
+            "next" -> "action_next"
+            "volume_up" -> "action_volume_up"
+            "volume_down" -> "action_volume_down"
+            "voice_assistant" -> "action_voice_assistant"
+            "noise_control" -> "action_anc_cycle"
+            else -> "action_none"
+        })
         key == "moondrop_dac_gain" -> t(when (option) { "high" -> "setting_level_high"; "medium" -> "setting_level_medium"; else -> "setting_level_low" })
         key == "sk_crusher_mode" -> t(when (option) { "high" -> "setting_level_high"; "medium" -> "setting_level_medium"; else -> "setting_level_low" })
         key == "sk_spatial" -> t(when (option) { "off" -> "action_off"; "fixed_to_head" -> "setting_sk_spatial_head"; else -> "setting_sk_spatial_room" })
@@ -2062,7 +2082,7 @@ class SettingWords(private val strings: DesktopStrings) {
         "nc_optimizer" -> "setting_nc_optimizer_start"
         "restart" -> "setting_restart"
         "power_off" -> "setting_power_off"
-        "sh_touch_default" -> "setting_sh_touch_default"
+        "sh_touch_default", "moondrop_touch_default" -> "setting_sh_touch_default"
         "sh_personalized_reset" -> "setting_sh_personalized_reset"
         "sh_find_left" -> "setting_sh_find_left"
         "sh_find_right" -> "setting_sh_find_right"

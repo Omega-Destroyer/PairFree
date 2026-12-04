@@ -3260,6 +3260,45 @@
       "needs": "Reading the Flutter EQ page's route choice for this model in libapp.so; then BandEq with the app's flat curve.",
       "read": [],
       "evidence": []
+    },
+    {
+      "brand": "moondrop",
+      "status": "open",
+      "reported": "brand build, 2026-12-04",
+      "read": [],
+      "evidence": [],
+      "id": "moondrop-touch-v3-v4-single-legacy",
+      "models": [
+        "Moondrop earbuds with Touch V3 (0x1A), Touch V4 (0x1F), the single button (0x27) or the legacy assignments (0x01)"
+      ],
+      "what": "Only Touch V2 (feature 0x16) is built, with the app's own action list. Touch V3 has seven slots with two extra whose physical gestures the app's labels do not separate (doubleTap and tripleTap against doubleClick and tripleClick), Touch V4 has five, the single button six unlabelled positions, and the legacy feature 01 eleven actions with gesture codes. Their layouts are in data/moondrop/research; the per-version action tables, slot order and per-model enabling are what is left to read in the app.",
+      "needs": "Reading the Flutter touch screens' functions in libapp.so (work/flutter-lite in the research folder): which action list and which gesture labels each version uses, and which slots a model enables. No user input."
+    },
+    {
+      "brand": "moondrop",
+      "status": "open",
+      "reported": "brand build, 2026-12-04",
+      "read": [],
+      "evidence": [],
+      "id": "moondrop-model-routes",
+      "models": [
+        "Moondrop earbuds other than the Space Travel 2"
+      ],
+      "what": "The 45 catalogue products are recognised by the catalogue's product names, not by confirmed Bluetooth names, and each opens over LE, then the serial service, then a scan. Which transport and which GAIA features each model has, and their real Bluetooth names, are not known; noise control and gain are offered only on the Space Travel 2 and Golden Ages 2 (a table each from Mooncontroller). Pudding's Classic GAIA ANC V2 codes, the Airoha and JieLi products' other routes, MM3A (speaker, later) and Nicole Reeyn (bluetrumusb) are not built.",
+      "needs": "Device reports from users (the connect screen's Missing your earbuds? and the Device tab) give each model's name and feature list; the app's ANC screens and per-model tables can settle the mode tables before that."
+    },
+    {
+      "brand": "moondrop",
+      "status": "open",
+      "reported": "brand build, 2026-12-04",
+      "read": [],
+      "evidence": [],
+      "id": "moondrop-other-gaia-features",
+      "models": [
+        "Moondrop (GAIA models)"
+      ],
+      "what": "Read in the app but not built: in-ear detection (11), multipoint (14), knock detection and dynamic bass (1B, 1F), EQ post-gain (24), the ANC levels, wind noise and auto transparency of Audio Curation, the white-noise storage (1D), the hearing test, LDAC/LHDC and codec controls, find earbuds.",
+      "needs": "Nothing from users: each is a session of its own from docs/moondrop/settings.md."
     }
   ]
 }

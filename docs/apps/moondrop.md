@@ -1,11 +1,11 @@
 ---
 layout: page
 title: "Open-source Moondrop app alternative"
-description: "PairFree is a free, open-source Android and Windows app that controls Moondrop's Space Travel 2 earbuds without the Moondrop app: no account, no internet access."
+description: "PairFree is a free, open-source Android and Windows app that controls Moondrop's earbuds and headphones (the Space Travel 2, Golden Ages, Pill, Pudding and the rest of the app's Bluetooth range) without the Moondrop app: no account, no internet access."
 permalink: /open-source-moondrop-app/
 ---
 
-PairFree is a free, open-source Android and Windows app that controls Moondrop's Space Travel 2 earbuds without the Moondrop app: no account, no internet access.
+PairFree is a free, open-source Android and Windows app that controls Moondrop's earbuds and headphones (the Space Travel 2, Golden Ages, Pill, Pudding and the rest of the app's Bluetooth range) without the Moondrop app: no account, no internet access.
 
 PairFree does not need Moondrop to run, but only one app can hold the control connection to the earbuds at a time, so close Moondrop first.
 
@@ -14,8 +14,8 @@ PairFree does not need Moondrop to run, but only one app can hold the control co
 Each model shows only the settings it has:
 
 - Battery for each earbud and the case.
-- Noise control: off, noise cancelling and transparency.
-- The DAC gain.
+- Touch controls: five gestures for each earbud with the app's actions, on the products that have them.
+- Noise control (off, noise cancelling, transparency) on the Space Travel 2 and Golden Ages 2, and the Space Travel 2's DAC gain.
 
 ## On Windows too
 
@@ -25,9 +25,9 @@ Almost none of these brands makes a Windows app, so on a PC their earbuds are pl
 
 ## Moondrop models
 
-PairFree knows 1 Moondrop models. No model of this brand has been tried on real earbuds with PairFree yet; support comes from the brand's own app and reports.
+PairFree knows 46 Moondrop models. No model of this brand has been tried on real earbuds with PairFree yet; support comes from the brand's own app and reports.
 
-Moondrop support is read from the Moondrop app 2.28.0c-261203ai and from the Mooncontroller project's hardware reports. It has not been tried with PairFree on any product yet; the rest of the app's products and controls are researched and built one at a time.
+Moondrop support is read from the Moondrop app 2.28.0c-261203ai and from the Mooncontroller project's hardware reports. It has not been tried with PairFree on any product yet; the equalizer and the app's other controls are researched and built one at a time.
 
 If your model is not marked as tried, a device report from you adds it: see [how to help](https://github.com/Omega-Destroyer/PairFree#help-add-your-model).
 
@@ -36,7 +36,52 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <div style="overflow-x:auto">
 <table>
 <tr><th>Model</th><th>Control link</th><th>PairFree controls</th><th>Status</th></tr>
-<tr><td>Space Travel 2</td><td>Bluetooth LE</td><td>Battery, noise control (off, anc, transparency), DAC gain</td><td>Awaiting hardware test</td></tr>
+<tr><td>Space Travel 2</td><td>Bluetooth LE</td><td>Battery, touch controls where the earbuds list them, noise control (off, anc, transparency), DAC gain</td><td>Awaiting hardware test</td></tr>
+<tr><td>BIANCA:STIGMATA</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>H.I.D.E.404_Klukai</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>LAPLACE-OBA-Ⅱ</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>Me 163 Komet MOCA</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>Moondrop Alice</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP Dots</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP EDGE</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP EDGE 2</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP EVO 2</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>Moondrop Golden Ages</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>Moondrop Golden Ages 2</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them, noise control (off, anc, transparency)</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP littlewhite</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP MIRAGE</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP MOCA</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP MOON TRAVEL</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>Moondrop Nekocake</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>Moondrop Nekocake Acht Acht Limited</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>Moondrop Nekocake QBZ-191</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP PILL</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP Pudding</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>Moondrop PUNISHING;GRAY RAVEN</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>Moondrop SINGER HEADPHONE</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>Moondrop Space Travel</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>Moondrop Sparks</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP Sparxie</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>Moondrop SUSANOO TWS</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP The Garden</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>Moondrop U.C.T.S.</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP Ultrasonic</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP Voyager</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP x YASUNO KIYONO</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP XIANGXIANG</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>PANDAER Open Air Pill</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>PANDAER Space Travel 2</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>Pill Gotoh Hitori</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>Pill Ijichi Nijika</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>Pill Kita Ikuyo</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>Pill Yamada Ryo</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>PUNISHING:GRAY RAVEN</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>ROBIN&#x27;S EARPHONES</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>SINGER HEADPHONE</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>Space Force</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>SPACE TRAVEL 2 ULTRA</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>SUSANOO TWS</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>ZZZ-ANGELS-OWS</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
 </table>
 </div>
 

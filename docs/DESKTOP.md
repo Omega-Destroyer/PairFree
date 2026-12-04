@@ -163,7 +163,7 @@ key exists in the main file, and a string that names the phone or Android must h
   when the signature verifies against the same release key (public half embedded in the script; `openssl`, same 64-byte ECDSA P-256 / SHA-256 file as the EXE's).
   Every release signs the tarball with `tools/release_signing.py sign` as it signs the EXE, and uploads both `.sig` files.
 - Swap: download `PairFree.exe.new`, rename the running EXE to `.old`, move the new one in, restart, delete `.old`. `PairFree.toml` is never touched.
-- CLAUDE.md's hard rule is reworded: "the *Android* app never requests the internet permission; the desktop apps contact GitHub's release API only".
+- The project's hard rule is reworded: "the *Android* app never requests the internet permission; the desktop apps contact GitHub's release API only".
 - No Authenticode certificate (owner): the EXE shows Windows' SmartScreen warning on first run, and `docs/WINDOWS.md` says how to get past it.
 - 64-bit only (owner): Windows 10 1809 or later and Windows 11, x64; ARM PCs run it emulated.
 
@@ -214,7 +214,7 @@ Built and tried on a real SoundPEATS H3 under Windows 11:
 3. **Windows, serial brands**: every screen for the brands on classic serial channels, tried on the H3, Air5 Pro+ and Space A40; EQ, profiles,
    controls, device report, hearing and fit tests.
 4. **Windows, Bluetooth LE brands** (JBL, QCY, Sennheiser LE).
-5. **Updater**, release pipeline, docs (README, site, `docs/DESIGN.md`, `CLAUDE.md`, a `docs/WINDOWS.md` for users), first Windows release.
+5. **Updater**, release pipeline, docs (README, site, `docs/DESIGN.md`, a `docs/WINDOWS.md` for users), first Windows release.
 6. **macOS**: backends in `desktop/macos`, built on a Mac runner (needs the owner's go-ahead to push the workflow), tested by users.
 
 ## Verification

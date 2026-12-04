@@ -1,4 +1,4 @@
-"""The app's versionCode must follow from its versionName (CLAUDE.md, Versions)."""
+"""The app's versionCode must follow from its versionName (the project's version rule)."""
 import re
 import unittest
 from pathlib import Path
@@ -18,7 +18,7 @@ class Version(unittest.TestCase):
         text = GRADLE.read_text(encoding="utf-8")
         name = re.search(r'versionName = "([\d.]+)"', text).group(1)
         shell = (GRADLE.parent.parent.parent / "desktop" / "shell" / "src" / "commonMain" / "kotlin" / "AppVersion.kt").read_text(encoding="utf-8")
-        self.assertIn(f'APP_VERSION = "{name}"', shell, "one version for every platform (CLAUDE.md, Versions)")
+        self.assertIn(f'APP_VERSION = "{name}"', shell, "one version for every platform (the project's version rule)")
 
     def test_readme_names_the_released_version(self):
         text = GRADLE.read_text(encoding="utf-8")

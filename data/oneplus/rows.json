@@ -5,6 +5,7 @@
     "oneplus_",
     "op_"
   ],
+  "complete": true,
   "titles": {
     "op_custom_eq": "setting_op_custom_eq",
     "op_eq_new": "setting_op_eq_new",
@@ -37,5 +38,64 @@
   },
   "action_start": {
     "op_eq_new": "setting_op_eq_new"
-  }
+  },
+  "options": {
+    "t_op_head_motion": {
+      "*": [
+        "op_head_shake"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "nod": [
+        "op_head_nod"
+      ]
+    },
+    "t_op_noise_level": {
+      "*": [
+        "op_level_more"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "less_noise": [
+        "op_level_less"
+      ],
+      "light": [
+        "op_level_light"
+      ],
+      "moderate": [
+        "op_level_moderate"
+      ],
+      "smart": [
+        "op_level_smart"
+      ],
+      "standard_noise": [
+        "op_level_standard"
+      ],
+      "strong": [
+        "op_level_strong"
+      ]
+    },
+    "t_op_spatial": {
+      "*": [
+        "action_off"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "fixed": [
+        "op_spatial_fixed"
+      ],
+      "head_tracking": [
+        "op_spatial_head"
+      ]
+    }
+  },
+  "option_keys": {
+    "op_head_motion": "t_op_head_motion",
+    "op_noise_level": "t_op_noise_level",
+    "op_spatial": "t_op_spatial"
+  },
+  "option_prefixes": {}
 }

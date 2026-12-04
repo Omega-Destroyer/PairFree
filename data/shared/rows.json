@@ -174,7 +174,72 @@
     "volume_swipe": "setting_volume_swipe",
     "volume_swipe_length": "setting_volume_swipe_length",
     "wind_detection": "setting_wind_detection",
-    "wind_reduction": "setting_wind_reduction"
+    "wind_reduction": "setting_wind_reduction",
+    "assign_left": "setting_sony_assign_side(@left)",
+    "assign_right": "setting_sony_assign_side(@right)",
+    "cycle_adaptive": "setting_cycle_mode(@scene_adaptive)",
+    "cycle_anc": "setting_cycle_mode(@setting_anc)",
+    "cycle_off": "setting_cycle_mode(@action_off)",
+    "cycle_transparency": "setting_cycle_mode(@anc_transparency)",
+    "find_mute_left": "setting_find_mute(@left)",
+    "find_mute_right": "setting_find_mute(@right)",
+    "hold_cycle_left": "setting_hold_cycle_side(@left)",
+    "hold_cycle_right": "setting_hold_cycle_side(@right)",
+    "hold_left": "setting_hold_side(@left)",
+    "hold_right": "setting_hold_side(@right)",
+    "touch_double_call_case": "setting_dial_double_call",
+    "touch_double_call_dial": "setting_dial_double_call",
+    "touch_double_call_left": "setting_touch_double_call",
+    "touch_double_call_right": "setting_touch_double_call",
+    "touch_double_call_whole": "setting_touch_double_call",
+    "touch_double_case": "setting_dial_double",
+    "touch_double_dial": "setting_dial_double",
+    "touch_double_left": "setting_touch_double",
+    "touch_double_right": "setting_touch_double",
+    "touch_double_whole": "setting_touch_double",
+    "touch_hold_case": "setting_dial_hold",
+    "touch_hold_dial": "setting_dial_hold",
+    "touch_hold_left": "setting_touch_hold",
+    "touch_hold_right": "setting_touch_hold",
+    "touch_hold_whole": "setting_touch_hold",
+    "touch_single_case": "setting_dial_press",
+    "touch_single_dial": "setting_dial_press",
+    "touch_single_left": "setting_touch_single",
+    "touch_single_right": "setting_touch_single",
+    "touch_single_whole": "setting_touch_single",
+    "touch_triple_call_case": "setting_dial_triple_call",
+    "touch_triple_call_dial": "setting_dial_triple_call",
+    "touch_triple_call_left": "setting_touch_triple_call",
+    "touch_triple_call_right": "setting_touch_triple_call",
+    "touch_triple_call_whole": "setting_touch_triple_call",
+    "touch_triple_case": "setting_dial_triple",
+    "touch_triple_dial": "setting_dial_triple",
+    "touch_triple_left": "setting_touch_triple",
+    "touch_triple_right": "setting_touch_triple",
+    "touch_triple_whole": "setting_touch_triple",
+    "touch_turn_case": "setting_dial_turn",
+    "touch_turn_dial": "setting_dial_turn",
+    "touch_double_hold_left": "setting_touch_double_hold",
+    "touch_double_hold_right": "setting_touch_double_hold",
+    "touch_double_hold_whole": "setting_touch_double_hold",
+    "touch_hold_button_left": "setting_button_hold",
+    "touch_hold_button_right": "setting_button_hold",
+    "touch_hold_button_whole": "setting_button_hold",
+    "touch_hold_call_left": "setting_touch_hold_call",
+    "touch_hold_call_right": "setting_touch_hold_call",
+    "touch_hold_call_whole": "setting_touch_hold_call",
+    "touch_hold_roller_left": "setting_roller_hold",
+    "touch_hold_roller_right": "setting_roller_hold",
+    "touch_hold_roller_whole": "setting_roller_hold",
+    "touch_single_button_left": "setting_button_press",
+    "touch_single_button_right": "setting_button_press",
+    "touch_single_button_whole": "setting_button_press",
+    "touch_single_roller_left": "setting_roller_press",
+    "touch_single_roller_right": "setting_roller_press",
+    "touch_single_roller_whole": "setting_roller_press",
+    "touch_single_slider_left": "setting_slider",
+    "touch_single_slider_right": "setting_slider",
+    "touch_single_slider_whole": "setting_slider"
   },
   "notes": {
     "adaptive": "setting_adaptive_audio_note",
@@ -311,5 +376,1054 @@
     "find": "setting_find_stop",
     "find_phone": "setting_find_stop",
     "nc_optimizer": "setting_nc_optimizer_stop"
+  },
+  "options": {
+    "t_anc_level": {
+      "*": [
+        "setting_anc_level_low"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "high": [
+        "setting_anc_level_high"
+      ]
+    },
+    "t_anc_scene": {
+      "*": [
+        "scene_wind"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "adaptive": [
+        "scene_adaptive"
+      ],
+      "commuting": [
+        "setting_scene_commuting"
+      ],
+      "indoor": [
+        "scene_indoor"
+      ],
+      "noisy": [
+        "setting_scene_noisy"
+      ]
+    },
+    "t_anr": {
+      "*": [
+        "setting_level_high"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "low": [
+        "setting_level_low"
+      ],
+      "medium": [
+        "setting_level_medium"
+      ],
+      "off": [
+        "setting_level_off"
+      ],
+      "wind": [
+        "setting_anr_wind"
+      ]
+    },
+    "t_assign_": {
+      "*": [
+        "setting_sony_other_function"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "alexa": [
+        "setting_sony_alexa"
+      ],
+      "google_assistant": [
+        "setting_sony_google_assistant"
+      ],
+      "listening_mode_quick_access": [
+        "setting_sony_quick_access"
+      ],
+      "noise_control": [
+        "action_anc_cycle"
+      ],
+      "noise_control_listening_mode": [
+        "setting_sony_noise_control_listening_mode"
+      ],
+      "noise_control_mic": [
+        "setting_sony_noise_control_mic"
+      ],
+      "noise_control_quick_access": [
+        "setting_sony_quick_access"
+      ],
+      "none": [
+        "setting_sony_no_function"
+      ],
+      "playback": [
+        "setting_sony_playback"
+      ],
+      "playback_limited": [
+        "setting_sony_playback"
+      ],
+      "quick_access": [
+        "setting_sony_quick_access"
+      ],
+      "track": [
+        "setting_sony_track"
+      ],
+      "voice_assistant": [
+        "action_voice_assistant"
+      ],
+      "volume": [
+        "setting_hold_volume"
+      ]
+    },
+    "t_auto_off": {
+      "#": [
+        "shutdown_minutes({o})"
+      ],
+      "*": [
+        "shutdown_never"
+      ],
+      "00": [
+        "shutdown_minutes({n})"
+      ],
+      "01": [
+        "shutdown_minutes({n})"
+      ],
+      "02": [
+        "shutdown_minutes({n})"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "when_taken_off": [
+        "shutdown_when_taken_off"
+      ]
+    },
+    "t_bgm_effect": {
+      "*": [
+        "action_off"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "large": [
+        "setting_bgm_large"
+      ],
+      "medium": [
+        "setting_bgm_medium"
+      ],
+      "small": [
+        "setting_bgm_small"
+      ]
+    },
+    "t_call_press_once": {
+      "*": [
+        "setting_call_mute"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "hang_up": [
+        "setting_call_hang_up"
+      ]
+    },
+    "t_codec": {
+      "*": [
+        "setting_codec_standard"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "ldac": [
+        "=LDAC"
+      ],
+      "lhdc": [
+        "=LHDC"
+      ]
+    },
+    "t_codec_in_use": {
+      "*": [
+        "{o}"
+      ],
+      "other": [
+        "option_codec_other"
+      ]
+    },
+    "t_connection_mode": {
+      "*": [
+        "setting_connection_standard"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "game": [
+        "action_game_mode"
+      ],
+      "ldac": [
+        "=LDAC"
+      ]
+    },
+    "t_connection_priority": {
+      "*": [
+        "setting_sony_stable"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "low_latency": [
+        "setting_sony_low_latency"
+      ],
+      "sound_quality": [
+        "setting_sony_sound_quality"
+      ]
+    },
+    "t_dirac_eq": {
+      "*": [
+        "setting_dirac_opteo"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "custom": [
+        "setting_dirac_custom"
+      ],
+      "dirac_classical": [
+        "setting_dirac_classical"
+      ],
+      "dirac_electronic": [
+        "setting_dirac_electronic"
+      ],
+      "dirac_pop": [
+        "setting_dirac_pop"
+      ],
+      "dirac_rock": [
+        "setting_dirac_rock"
+      ],
+      "dirac_vocals": [
+        "setting_dirac_vocals"
+      ]
+    },
+    "t_ear_return": {
+      "*": [
+        "setting_level_high"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "low": [
+        "setting_level_low"
+      ],
+      "medium": [
+        "setting_level_medium"
+      ],
+      "off": [
+        "setting_level_off"
+      ]
+    },
+    "t_eq_preset": {
+      "*": [
+        "setting_eq_balanced"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "bass": [
+        "setting_eq_more_bass"
+      ],
+      "custom": [
+        "setting_eq_custom"
+      ],
+      "dirac": [
+        "setting_eq_dirac"
+      ],
+      "treble": [
+        "setting_eq_more_treble"
+      ],
+      "voice": [
+        "setting_eq_voice"
+      ]
+    },
+    "t_hold_": {
+      "*": [
+        "setting_hold_custom"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "ambient_sound": [
+        "setting_ambient_sound"
+      ],
+      "anc": [
+        "setting_anc"
+      ],
+      "bixby": [
+        "setting_hold_bixby"
+      ],
+      "check_notifications": [
+        "setting_hold_check_notifications"
+      ],
+      "digital_assistant": [
+        "setting_hold_digital_assistant"
+      ],
+      "live_translate": [
+        "setting_hold_live_translate"
+      ],
+      "next": [
+        "action_next"
+      ],
+      "noise_control": [
+        "action_anc_cycle"
+      ],
+      "play_pause": [
+        "action_play_pause"
+      ],
+      "previous": [
+        "action_previous"
+      ],
+      "quick_ambient_sound": [
+        "setting_hold_quick_ambient"
+      ],
+      "set_in_google_app": [
+        "setting_hold_google_app"
+      ],
+      "spotify": [
+        "setting_hold_spotify"
+      ],
+      "voice_assistant": [
+        "action_voice_assistant"
+      ],
+      "volume": [
+        "setting_hold_volume"
+      ]
+    },
+    "t_hold_cycle": {
+      "*": [
+        "setting_cycle_ambient_off"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "anc_ambient": [
+        "setting_cycle_anc_ambient"
+      ],
+      "anc_off": [
+        "setting_cycle_anc_off"
+      ]
+    },
+    "t_hold_duration": {
+      "*": [
+        "setting_option_default"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "longer": [
+        "setting_option_longer"
+      ],
+      "longest": [
+        "setting_option_longest"
+      ],
+      "shorter": [
+        "setting_option_shorter"
+      ],
+      "shortest": [
+        "setting_option_shortest"
+      ],
+      "slower": [
+        "setting_option_slower"
+      ],
+      "slowest": [
+        "setting_option_slowest"
+      ]
+    },
+    "t_le_audio_mode": {
+      "*": [
+        "setting_le_high_reliability"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "le_low_latency": [
+        "setting_le_low_latency"
+      ],
+      "le_low_latency_eq": [
+        "setting_le_low_latency_eq"
+      ]
+    },
+    "t_light_colour": {
+      "*": [
+        "action_off"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "breathe": [
+        "setting_light_breathe"
+      ],
+      "green": [
+        "setting_light_green"
+      ],
+      "ice_blue": [
+        "setting_light_ice_blue"
+      ],
+      "monochrome": [
+        "setting_light_monochrome"
+      ],
+      "red": [
+        "setting_light_red"
+      ],
+      "rgb": [
+        "setting_light_rgb"
+      ],
+      "white": [
+        "setting_light_white"
+      ],
+      "yellow": [
+        "setting_light_yellow"
+      ]
+    },
+    "t_microphone": {
+      "*": [
+        "setting_microphone_automatic"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "left": [
+        "setting_microphone_left"
+      ],
+      "right": [
+        "setting_microphone_right"
+      ]
+    },
+    "t_noise_strength": {
+      "*": [
+        "setting_level_low"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "adaptive": [
+        "scene_adaptive"
+      ],
+      "high": [
+        "setting_level_high"
+      ],
+      "mid": [
+        "setting_level_mid"
+      ],
+      "wind": [
+        "scene_wind"
+      ]
+    },
+    "t_power_off_time": {
+      "#": [
+        "shutdown_minutes({o})"
+      ],
+      "*": [
+        "{o}"
+      ],
+      "00": [
+        "shutdown_minutes({n})"
+      ],
+      "01": [
+        "shutdown_minutes({n})"
+      ],
+      "02": [
+        "shutdown_minutes({n})"
+      ],
+      "@any": [
+        "{any}"
+      ]
+    },
+    "t_power_off_timer": {
+      "#": [
+        "setting_power_off_timer_minutes({o})"
+      ],
+      "*": [
+        "action_off"
+      ],
+      "00": [
+        "setting_power_off_timer_minutes({n})"
+      ],
+      "01": [
+        "setting_power_off_timer_minutes({n})"
+      ],
+      "02": [
+        "setting_power_off_timer_minutes({n})"
+      ],
+      "@any": [
+        "{any}"
+      ]
+    },
+    "t_sleep_default_listening_mode": {
+      "*": [
+        "setting_sleep_mode_bluetooth"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "local": [
+        "setting_sleep_mode_local"
+      ]
+    },
+    "t_sleep_timer": {
+      "#": [
+        "shutdown_minutes({o})"
+      ],
+      "*": [
+        "action_off"
+      ],
+      "00": [
+        "shutdown_minutes({n})"
+      ],
+      "01": [
+        "shutdown_minutes({n})"
+      ],
+      "02": [
+        "shutdown_minutes({n})"
+      ],
+      "@any": [
+        "{any}"
+      ]
+    },
+    "t_smart_playback": {
+      "*": [
+        "setting_level_off"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "pause": [
+        "setting_playback_pause"
+      ],
+      "pause_play": [
+        "setting_playback_pause_play"
+      ]
+    },
+    "t_sound_effect": {
+      "*": [
+        "action_off"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "custom": [
+        "setting_effect_custom"
+      ],
+      "flat": [
+        "setting_effect_flat"
+      ],
+      "live": [
+        "setting_effect_live"
+      ],
+      "ult": [
+        "setting_effect_ult"
+      ],
+      "ult_1": [
+        "setting_ult_1"
+      ],
+      "ult_2": [
+        "setting_ult_2"
+      ]
+    },
+    "t_sound_mode": {
+      "*": [
+        "setting_sound_mode_music"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "sleep_mode": [
+        "setting_sound_mode_sleep"
+      ]
+    },
+    "t_spatial_audio_mode": {
+      "*": [
+        "action_off"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "head": [
+        "setting_bose_spatial_head"
+      ],
+      "room": [
+        "setting_bose_spatial_room"
+      ]
+    },
+    "t_touch_double_call_case": {
+      "*": [
+        "action_other"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "adjust_volume": [
+        "action_volume_control"
+      ],
+      "anc_off": [
+        "setting_cycle_anc_off"
+      ],
+      "answer_call": [
+        "action_answer_call"
+      ],
+      "answer_hang_up": [
+        "action_answer_hang_up"
+      ],
+      "answer_mute": [
+        "action_answer_mute"
+      ],
+      "bass_boost": [
+        "action_bass_boost"
+      ],
+      "call_repeat": [
+        "action_call_repeat"
+      ],
+      "decline_call": [
+        "action_decline_call"
+      ],
+      "eq_preset": [
+        "action_eq_preset"
+      ],
+      "game_mode": [
+        "action_game_mode"
+      ],
+      "hang_up": [
+        "action_hang_up"
+      ],
+      "high": [
+        "setting_level_high"
+      ],
+      "low": [
+        "setting_level_low"
+      ],
+      "mic_mute": [
+        "action_mic_mute"
+      ],
+      "multipoint": [
+        "setting_multipoint"
+      ],
+      "next": [
+        "action_next"
+      ],
+      "noise_control": [
+        "action_anc_cycle"
+      ],
+      "none": [
+        "action_none"
+      ],
+      "play_pause": [
+        "action_play_pause"
+      ],
+      "power_off": [
+        "setting_power_off"
+      ],
+      "previous": [
+        "action_previous"
+      ],
+      "previous_next": [
+        "action_previous_next"
+      ],
+      "privacy_mode": [
+        "action_privacy_mode"
+      ],
+      "reject_call": [
+        "action_decline_call"
+      ],
+      "sh_anc": [
+        "setting_anc"
+      ],
+      "sh_anc_transparency": [
+        "setting_sh_anc_transparency"
+      ],
+      "sh_lock": [
+        "setting_sh_touch_lock"
+      ],
+      "sh_open_ear_tip": [
+        "setting_sh_open_eartip"
+      ],
+      "sh_sound_mode": [
+        "setting_sh_sound_mode"
+      ],
+      "sh_transparency": [
+        "anc_transparency"
+      ],
+      "spatial_audio": [
+        "action_spatial_audio"
+      ],
+      "switch_calls": [
+        "action_switch_calls"
+      ],
+      "switch_device": [
+        "setting_op_switch_device"
+      ],
+      "switch_song": [
+        "action_previous_next"
+      ],
+      "take_picture": [
+        "action_take_picture"
+      ],
+      "treble_boost": [
+        "action_treble_boost"
+      ],
+      "voice_assistant": [
+        "action_voice_assistant"
+      ],
+      "volume": [
+        "action_volume"
+      ],
+      "volume_control": [
+        "action_volume_control"
+      ],
+      "volume_down": [
+        "action_volume_down"
+      ],
+      "volume_up": [
+        "action_volume_up"
+      ],
+      "wind": [
+        "scene_wind"
+      ]
+    },
+    "t_transparency_mode": {
+      "*": [
+        "setting_transparency_normal"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "pass_through": [
+        "setting_transparency_pass_through"
+      ],
+      "voice": [
+        "setting_transparency_voice"
+      ]
+    },
+    "t_ult_mode": {
+      "*": [
+        "action_off"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "ult_1": [
+        "setting_ult_1"
+      ],
+      "ult_2": [
+        "setting_ult_2"
+      ]
+    },
+    "t_upmix_series": {
+      "*": [
+        "action_off"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "upmix_cinema": [
+        "setting_upmix_option_cinema"
+      ],
+      "upmix_game": [
+        "setting_upmix_option_game"
+      ],
+      "upmix_music": [
+        "setting_upmix_option_music"
+      ]
+    },
+    "t_voice_detect_wait": {
+      "#": [
+        "setting_seconds({o})"
+      ],
+      "*": [
+        "setting_seconds(0)"
+      ],
+      "00": [
+        "setting_seconds({n})"
+      ],
+      "01": [
+        "setting_seconds({n})"
+      ],
+      "02": [
+        "setting_seconds({n})"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "bose_button_0": [
+        "setting_seconds({tail})"
+      ]
+    }
+  },
+  "option_keys": {
+    "anc_level": "t_anc_level",
+    "anc_scene": "t_anc_scene",
+    "anr": "t_anr",
+    "auto_off": "t_auto_off",
+    "bgm_effect": "t_bgm_effect",
+    "call_press_once": "t_call_press_once",
+    "codec": "t_codec",
+    "codec_in_use": "t_codec_in_use",
+    "connection_mode": "t_connection_mode",
+    "connection_priority": "t_connection_priority",
+    "dirac_eq": "t_dirac_eq",
+    "ear_return": "t_ear_return",
+    "eq_preset": "t_eq_preset",
+    "hold_": "t_hold_",
+    "hold_actions": "t_hold_",
+    "hold_assistant": "t_hold_",
+    "hold_button": "t_hold_",
+    "hold_call": "t_hold_",
+    "hold_call_left": "t_hold_",
+    "hold_call_right": "t_hold_",
+    "hold_cycle": "t_hold_cycle",
+    "hold_cycle_left": "t_hold_cycle",
+    "hold_cycle_right": "t_hold_cycle",
+    "hold_duration": "t_hold_duration",
+    "hold_extra": "t_hold_",
+    "hold_left": "t_hold_",
+    "hold_reject": "t_hold_",
+    "hold_right": "t_hold_",
+    "hold_roller": "t_hold_",
+    "hold_toggle": "t_hold_",
+    "hold_up": "t_hold_",
+    "le_audio_mode": "t_le_audio_mode",
+    "light_colour": "t_light_colour",
+    "light_mode": "t_light_colour",
+    "microphone": "t_microphone",
+    "noise_strength": "t_noise_strength",
+    "power_off_time": "t_power_off_time",
+    "power_off_timer": "t_power_off_timer",
+    "press_speed": "t_hold_duration",
+    "sidetone_level": "t_anr",
+    "sleep_default_listening_mode": "t_sleep_default_listening_mode",
+    "sleep_listening_mode": "t_sleep_default_listening_mode",
+    "sleep_timer": "t_sleep_timer",
+    "smart_playback": "t_smart_playback",
+    "sound_effect": "t_sound_effect",
+    "sound_mode": "t_sound_mode",
+    "spatial_audio_mode": "t_spatial_audio_mode",
+    "touch_double_call_case": "t_touch_double_call_case",
+    "touch_double_call_dial": "t_touch_double_call_case",
+    "touch_double_call_left": "t_touch_double_call_case",
+    "touch_double_call_right": "t_touch_double_call_case",
+    "touch_double_call_whole": "t_touch_double_call_case",
+    "touch_double_case": "t_touch_double_call_case",
+    "touch_double_dial": "t_touch_double_call_case",
+    "touch_double_left": "t_touch_double_call_case",
+    "touch_double_right": "t_touch_double_call_case",
+    "touch_double_whole": "t_touch_double_call_case",
+    "touch_hold_case": "t_touch_double_call_case",
+    "touch_hold_dial": "t_touch_double_call_case",
+    "touch_hold_left": "t_touch_double_call_case",
+    "touch_hold_right": "t_touch_double_call_case",
+    "touch_hold_whole": "t_touch_double_call_case",
+    "touch_single_case": "t_touch_double_call_case",
+    "touch_single_dial": "t_touch_double_call_case",
+    "touch_single_left": "t_touch_double_call_case",
+    "touch_single_right": "t_touch_double_call_case",
+    "touch_single_whole": "t_touch_double_call_case",
+    "touch_triple_call_case": "t_touch_double_call_case",
+    "touch_triple_call_dial": "t_touch_double_call_case",
+    "touch_triple_call_left": "t_touch_double_call_case",
+    "touch_triple_call_right": "t_touch_double_call_case",
+    "touch_triple_call_whole": "t_touch_double_call_case",
+    "touch_triple_case": "t_touch_double_call_case",
+    "touch_triple_dial": "t_touch_double_call_case",
+    "touch_triple_left": "t_touch_double_call_case",
+    "touch_triple_right": "t_touch_double_call_case",
+    "touch_triple_whole": "t_touch_double_call_case",
+    "touch_turn_case": "t_touch_double_call_case",
+    "touch_turn_dial": "t_touch_double_call_case",
+    "transparency_mode": "t_transparency_mode",
+    "ult_mode": "t_ult_mode",
+    "upmix_series": "t_upmix_series",
+    "voice_detect_wait": "t_voice_detect_wait",
+    "volume_limit": "t_ear_return",
+    "volume_swipe_length": "t_hold_duration"
+  },
+  "option_prefixes": {
+    "assign_": "t_assign_"
+  },
+  "option_any": {
+    "hw_adaptive_awareness": [
+      "setting_hw_adaptive_awareness"
+    ],
+    "hw_anc_aware": [
+      "setting_hw_anc_aware"
+    ],
+    "hw_answer_call": [
+      "setting_hw_answer_call"
+    ],
+    "hw_assistant": [
+      "setting_hw_assistant"
+    ],
+    "hw_change_track": [
+      "setting_hw_change_track"
+    ],
+    "hw_change_volume": [
+      "setting_hw_change_volume"
+    ],
+    "hw_cozy": [
+      "setting_hw_cozy"
+    ],
+    "hw_cycle_noise": [
+      "setting_hw_cycle_noise"
+    ],
+    "hw_dual_engine": [
+      "setting_hw_dual_engine"
+    ],
+    "hw_dynamic": [
+      "setting_hw_dynamic"
+    ],
+    "hw_face_translate": [
+      "setting_hw_face_translate"
+    ],
+    "hw_game_mode": [
+      "setting_hw_game_mode"
+    ],
+    "hw_general": [
+      "setting_hw_general"
+    ],
+    "hw_gesture_off": [
+      "setting_hw_gesture_off"
+    ],
+    "hw_next_track": [
+      "setting_hw_next_track"
+    ],
+    "hw_off_anc": [
+      "setting_hw_off_anc"
+    ],
+    "hw_off_anc_aware": [
+      "setting_hw_off_anc_aware"
+    ],
+    "hw_off_aware": [
+      "setting_hw_off_aware"
+    ],
+    "hw_pair_glasses": [
+      "setting_hw_pair_glasses"
+    ],
+    "hw_play_pause": [
+      "setting_hw_play_pause"
+    ],
+    "hw_previous_track": [
+      "setting_hw_previous_track"
+    ],
+    "hw_reject_call": [
+      "setting_hw_reject_call"
+    ],
+    "hw_sensitivity_high": [
+      "setting_hw_sensitivity_high"
+    ],
+    "hw_sensitivity_low": [
+      "setting_hw_sensitivity_low"
+    ],
+    "hw_sensitivity_medium": [
+      "setting_hw_sensitivity_medium"
+    ],
+    "hw_sleep_15": [
+      "setting_hw_sleep_15"
+    ],
+    "hw_sleep_30": [
+      "setting_hw_sleep_30"
+    ],
+    "hw_sleep_60": [
+      "setting_hw_sleep_60"
+    ],
+    "hw_sleep_90": [
+      "setting_hw_sleep_90"
+    ],
+    "hw_sleep_always": [
+      "setting_hw_sleep_always"
+    ],
+    "hw_sleep_elsewhere": [
+      "setting_hw_sleep_elsewhere"
+    ],
+    "hw_switch_device": [
+      "setting_hw_switch_device"
+    ],
+    "hw_ultra": [
+      "setting_hw_ultra"
+    ],
+    "hw_voice_boost": [
+      "setting_hw_voice_boost"
+    ],
+    "hw_voice_memo": [
+      "setting_hw_voice_memo"
+    ],
+    "hw_volume_down": [
+      "setting_hw_volume_down"
+    ],
+    "hw_volume_up": [
+      "setting_hw_volume_up"
+    ]
+  },
+  "confirm": {
+    "actions": {
+      "restart": {
+        "body": "setting_restart_body"
+      },
+      "power_off": {
+        "body": "setting_power_off_body"
+      }
+    }
+  },
+  "information_words": [
+    "codec_in_use"
+  ],
+  "levels": {
+    "balance": {
+      "kind": "balance",
+      "middle": "half",
+      "names": [
+        "setting_balance_left",
+        "setting_balance_right",
+        "setting_balance_middle"
+      ],
+      "origin": true
+    },
+    "clear_bass": {
+      "kind": "signed",
+      "origin": true
+    },
+    "eq_bass": {
+      "kind": "signed",
+      "origin": true
+    },
+    "eq_low_mid": {
+      "kind": "signed",
+      "origin": true
+    },
+    "eq_mid": {
+      "kind": "signed",
+      "origin": true
+    },
+    "eq_high_mid": {
+      "kind": "signed",
+      "origin": true
+    },
+    "eq_treble": {
+      "kind": "signed",
+      "origin": true
+    },
+    "ambient_custom_tone": {
+      "kind": "tone5",
+      "middle": "half",
+      "names": [
+        "setting_tone_softer",
+        "setting_tone_soft",
+        "setting_tone_neutral",
+        "setting_tone_clear",
+        "setting_tone_clearer"
+      ]
+    }
+  },
+  "level_prefixes": {
+    "eq_": {
+      "origin": true
+    }
   }
 }

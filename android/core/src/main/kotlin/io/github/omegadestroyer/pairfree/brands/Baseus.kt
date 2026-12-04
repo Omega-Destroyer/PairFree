@@ -26,6 +26,8 @@ object BaseusSpec : BrandSpec(Brand.BASEUS) {
     override val officialApp = "Baseus"
 
     override val rows get() = io.github.omegadestroyer.pairfree.rows.BaseusRows.data
+
+    override val rowFormat get() = BaseusRowFormat
     override val offersRecording = false
     override val mayHaveNoise = true
 

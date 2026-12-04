@@ -21,5 +21,23 @@ object SoundpeatsRows {
             "sp_spatial_audio_mode" to "setting_sp_spatial_audio_mode",
             "sp_volume_balance" to "setting_balance",
         ),
+        options = mapOf(
+            "t_sp_dolby_mode" to mapOf(
+                "*" to listOf("setting_panoramic_music"),
+                "@any" to listOf("{any}"),
+                "movie" to listOf("setting_panoramic_movie"),
+            ),
+            "t_sp_panoramic_sound" to mapOf(
+                "*" to listOf("setting_panoramic_normal"),
+                "@any" to listOf("{any}"),
+                "movie" to listOf("setting_panoramic_movie"),
+                "music" to listOf("setting_panoramic_music"),
+            ),
+        ),
+        optionKeys = mapOf(
+            "sp_dolby_mode" to "t_sp_dolby_mode",
+            "sp_panoramic_sound" to "t_sp_panoramic_sound",
+            "sp_spatial_audio_mode" to "t_sp_dolby_mode",
+        ),
     )
 }

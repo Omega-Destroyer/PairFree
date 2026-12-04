@@ -4,6 +4,7 @@
   "prefix": [
     "dell_"
   ],
+  "complete": true,
   "titles": {
     "dell_adaptive_anc": "setting_dell_adaptive_anc",
     "dell_answer_call": "setting_dell_answer_call",
@@ -55,5 +56,116 @@
   },
   "action_stop": {
     "dell_find_sound": "setting_dell_find_sound_stop"
-  }
+  },
+  "options": {
+    "t_dell_auto_off": {
+      "#": [
+        "setting_dell_auto_off_time({o})"
+      ],
+      "*": [
+        "{o}"
+      ],
+      "0": [
+        "action_off"
+      ],
+      "00": [
+        "setting_dell_auto_off_time({n})"
+      ],
+      "01": [
+        "setting_dell_auto_off_time({n})"
+      ],
+      "02": [
+        "setting_dell_auto_off_time({n})"
+      ]
+    },
+    "t_dell_case_charging": {
+      "*": [
+        "setting_dell_charge_idle"
+      ],
+      "charging": [
+        "setting_dell_charging"
+      ]
+    },
+    "t_dell_conversation_focus": {
+      "*": [
+        "setting_dell_conversation_focus"
+      ]
+    },
+    "t_dell_eq_custom": {
+      "*": [
+        "setting_dell_eq_preview_note"
+      ]
+    },
+    "t_dell_eq_save_status": {
+      "*": [
+        "setting_dell_eq_save_failed"
+      ],
+      "saved": [
+        "setting_dell_eq_saved"
+      ],
+      "saving": [
+        "setting_dell_eq_saving"
+      ]
+    },
+    "t_dell_gesture_": {
+      "*": [
+        "action_none"
+      ],
+      "answer": [
+        "setting_dell_touch_answer"
+      ],
+      "cycle_noise": [
+        "setting_dell_touch_cycle"
+      ],
+      "mic_toggle": [
+        "setting_dell_touch_mic_toggle"
+      ],
+      "next": [
+        "action_next"
+      ],
+      "play_pause": [
+        "action_play_pause"
+      ],
+      "previous": [
+        "action_previous"
+      ],
+      "reject_end": [
+        "setting_dell_touch_reject_end"
+      ]
+    }
+  },
+  "option_keys": {
+    "dell_auto_off": "t_dell_auto_off",
+    "dell_case_charging": "t_dell_case_charging",
+    "dell_conversation_focus": "t_dell_conversation_focus",
+    "dell_eq_custom": "t_dell_eq_custom",
+    "dell_eq_save_status": "t_dell_eq_save_status"
+  },
+  "option_prefixes": {
+    "dell_gesture_": "t_dell_gesture_"
+  },
+  "confirm": {
+    "actions": {
+      "dell_save_eq": {
+        "body": "setting_dell_save_eq_warning"
+      },
+      "dell_create_eq": {
+        "body": "setting_dell_create_eq_confirm"
+      },
+      "dell_find_sound": {
+        "body": "setting_dell_find_sound_warning",
+        "only_when_inactive": true
+      }
+    },
+    "harmless": [
+      "dell_create_eq",
+      "dell_find_sound"
+    ]
+  },
+  "information_words": [
+    "dell_case_charging",
+    "dell_conversation_focus",
+    "dell_eq_custom",
+    "dell_eq_save_status"
+  ]
 }

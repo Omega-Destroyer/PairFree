@@ -4,6 +4,7 @@
   "prefix": [
     "sk_"
   ],
+  "complete": true,
   "titles": {
     "sk_adaptive_anc": "setting_sk_adaptive_anc",
     "sk_anc_level": "setting_sk_anc_level",
@@ -59,5 +60,152 @@
     "sk_tile": "setting_sk_tile_open",
     "sk_voice_off": "setting_sk_voice_off",
     "sk_voice_on": "setting_sk_voice_on"
+  },
+  "options": {
+    "t_sk_button_": {
+      "*": [
+        "setting_sk_action_voice_assistant"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "cycle_eq": [
+        "setting_sk_action_cycle_eq"
+      ],
+      "head_tracking": [
+        "setting_sk_action_head_tracking"
+      ],
+      "none": [
+        "setting_sk_action_none"
+      ],
+      "play_pause": [
+        "setting_sk_action_play_pause"
+      ],
+      "spatial": [
+        "setting_sk_action_spatial"
+      ],
+      "spotify": [
+        "setting_sk_action_spotify"
+      ],
+      "stay_aware": [
+        "setting_sk_action_stay_aware"
+      ],
+      "take_photo": [
+        "setting_sk_action_take_photo"
+      ],
+      "track_back": [
+        "setting_sk_action_track_back"
+      ],
+      "track_forward": [
+        "setting_sk_action_track_forward"
+      ],
+      "volume_down": [
+        "setting_sk_action_volume_down"
+      ],
+      "volume_up": [
+        "setting_sk_action_volume_up"
+      ]
+    },
+    "t_sk_crusher_mode": {
+      "*": [
+        "setting_level_low"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "high": [
+        "setting_level_high"
+      ],
+      "medium": [
+        "setting_level_medium"
+      ]
+    },
+    "t_sk_led_color": {
+      "*": [
+        "setting_sk_color_white"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "blue": [
+        "setting_sk_color_blue"
+      ],
+      "cyan": [
+        "setting_sk_color_cyan"
+      ],
+      "green": [
+        "setting_sk_color_green"
+      ],
+      "orange": [
+        "setting_sk_color_orange"
+      ],
+      "pink": [
+        "setting_sk_color_pink"
+      ],
+      "purple": [
+        "setting_sk_color_purple"
+      ],
+      "red": [
+        "setting_sk_color_red"
+      ],
+      "yellow": [
+        "setting_sk_color_yellow"
+      ]
+    },
+    "t_sk_led_mode": {
+      "*": [
+        "setting_sk_led_random"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "breathing": [
+        "setting_sk_led_breathing"
+      ],
+      "off": [
+        "action_off"
+      ],
+      "solid": [
+        "setting_sk_led_solid"
+      ]
+    },
+    "t_sk_spatial": {
+      "*": [
+        "setting_sk_spatial_room"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "fixed_to_head": [
+        "setting_sk_spatial_head"
+      ],
+      "off": [
+        "action_off"
+      ]
+    }
+  },
+  "option_keys": {
+    "sk_button_": "t_sk_button_",
+    "sk_button_double": "t_sk_button_",
+    "sk_button_hold": "t_sk_button_",
+    "sk_button_single": "t_sk_button_",
+    "sk_button_triple": "t_sk_button_",
+    "sk_crusher_mode": "t_sk_crusher_mode",
+    "sk_led_color": "t_sk_led_color",
+    "sk_led_mode": "t_sk_led_mode",
+    "sk_rbutton_": "t_sk_button_",
+    "sk_rbutton_left_double": "t_sk_button_",
+    "sk_rbutton_left_hold": "t_sk_button_",
+    "sk_rbutton_left_single": "t_sk_button_",
+    "sk_rbutton_left_triple": "t_sk_button_",
+    "sk_rbutton_right_double": "t_sk_button_",
+    "sk_rbutton_right_hold": "t_sk_button_",
+    "sk_rbutton_right_single": "t_sk_button_",
+    "sk_rbutton_right_triple": "t_sk_button_",
+    "sk_spatial": "t_sk_spatial"
+  },
+  "option_prefixes": {},
+  "links": {
+    "sk_tile": "https://play.google.com/store/apps/details?id=com.thetileapp.tile"
   }
 }

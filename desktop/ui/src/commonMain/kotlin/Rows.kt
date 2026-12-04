@@ -69,14 +69,9 @@ internal class SettingRows(
     private val state: RowState,
     private val call: RowCallbacks,
 ) {
-    private val dellLocalizedInformation = setOf("dell_case_charging", "dell_conversation_focus", "dell_eq_custom", "dell_eq_save_status")
-    private val confirmKeys = setOf("restart", "power_off", "sh_personalized_reset", "hw_pair_new", "baseus_alarm_delete", "baseus_tip_reset", "dell_save_eq", "dell_create_eq")
-    private val confirmChoices = setOf("sh_peer_delete", "bose_peer_delete", "sc_peer_delete", "sc_dongle_remove", "hw_eq_delete")
-    private val links = mapOf("find_hub" to "https://www.google.com/android/find", "sk_tile" to "https://www.tile.com/")
-
     fun panels(): List<Widget> {
         // Where the phone makes the find sound (Soundcore's Space A40 and others), only Android plays it for now.
-        val mine = groups.filter { it.tab == tab && it.settings.none { s -> s.key == "find_phone" } }
+        val mine = groups.filter { it.tab == tab && it.settings.none { s -> Rows.words.behaviour(s.key) == "find_tone" } }
         val out = mutableListOf<Widget>()
         var i = 0
         while (i < mine.size) {
@@ -120,10 +115,10 @@ internal class SettingRows(
             Split(titleWithNote(setting.key), Label(setting.value.ifEmpty { s.text("unknown") }, theme.body, theme.accent, Align.END), 140f),
             "row_${setting.key}",
         ) {
-            val alarmTime = setting.key == "baseus_alarm_time"
+            val dialog = Rows.words.textDialog(setting.key)
             val title = words.settingTitle(setting.key)
-            val hint = if (alarmTime) s.text("setting_baseus_alarm_time_hint") else title
-            val confirm = s.text(if (alarmTime) "setting_baseus_alarm_save" else "setting_sh_auracast_code_send")
+            val hint = dialog?.hint?.let { s.text(it) } ?: title
+            val confirm = s.text(dialog?.confirm ?: "setting_sh_auracast_code_send")
             call.askText(title, hint, setting.maxLength, confirm) { call.change(SettingChange.Choice(setting.key, it)) }
         }
         is Setting.Level -> level(setting)
@@ -136,8 +131,8 @@ internal class SettingRows(
     }
 
     private fun information(setting: Setting.Information): String = when {
-        setting.key.startsWith("sh_wear") || setting.key.startsWith("sh_fit_") || setting.key == "codec_in_use" || setting.key in dellLocalizedInformation || Rows.words.informationInWords(setting.key) -> words.optionLabel(setting.key, setting.value)
-        setting.key == "sh_auracast_source" -> words.optionLabel(setting.key, setting.value.substringBefore(':')) + ": " + setting.value.substringAfter(':')
+        Rows.words.informationInWords(setting.key) -> words.optionLabel(setting.key, setting.value)
+        Rows.words.behaviour(setting.key) == "information_pair" -> words.optionLabel(setting.key, setting.value.substringBefore(':')) + ": " + setting.value.substringAfter(':')
         else -> setting.value
     }
 
@@ -145,7 +140,7 @@ internal class SettingRows(
         val current = setting.value?.let { words.optionLabel(setting.key, it) } ?: s.text("unknown")
         val names = setting.options.map { words.optionLabel(setting.key, it) }
         // A few short choices are all shown at once as one segmented control; a long list opens under its row.
-        if (setting.options.size in 2..4 && names.all { it.length <= 18 } && setting.key !in confirmChoices && !Rows.words.confirmsChoice(setting.key)) {
+        if (setting.options.size in 2..4 && names.all { it.length <= 18 } && !Rows.words.confirmsChoice(setting.key)) {
             return Column(
                 listOf(
                     titleWithNote(setting.key),
@@ -159,9 +154,8 @@ internal class SettingRows(
         return choiceRow(state, setting.key, titleWithNote(setting.key), current, names, setting.options.indexOf(setting.value).takeIf { it >= 0 }, theme, call.changed) { i ->
             val option = setting.options[i]
             val send = { call.change(SettingChange.Choice(setting.key, option)) }
-            val sound = setting.key == "hw_eq_delete"
-            if (setting.key in confirmChoices || Rows.words.confirmsChoice(setting.key)) call.confirm(words.settingTitle(setting.key), Rows.words.choiceConfirmBody(setting.key)?.let { words.rowText(it) } ?: s.text(if (sound) "setting_hw_eq_delete_body" else "setting_sh_peer_delete_body", option),
-                Rows.words.choiceConfirmLabel(setting.key)?.let { words.rowText(it) } ?: s.text(if (sound) "setting_hw_eq_delete_confirm" else "setting_sh_peer_delete_confirm")) { send() } else send()
+            if (Rows.words.confirmsChoice(setting.key)) call.confirm(words.settingTitle(setting.key), Rows.words.choiceConfirmBody(setting.key, option)?.let { words.rowText(it) } ?: option,
+                Rows.words.choiceConfirmLabel(setting.key)?.let { words.rowText(it) } ?: s.text("setting_sh_peer_delete_confirm")) { send() } else send()
         }
     }
 
@@ -197,24 +191,13 @@ internal class SettingRows(
 
     private fun action(setting: Setting.Action): Widget {
         val key = setting.key
-        val text = if (key.startsWith("baseus_alarm_edit_")) words.settingTitle(key)
-        else if (setting.active) words.actionStopText(key) else words.actionStartText(key)
+        val text = if (setting.active) words.actionStopText(key) else words.actionStartText(key)
         return Button(text, "act_$key", primary = setting.active) {
-            val link = Rows.words.link(key) ?: links[key]
+            val link = Rows.words.link(key)
             when {
                 link != null -> call.openUrl(link)
-                key in confirmKeys || key.startsWith("baseus_peer_forget_") || (key == "dell_find_sound" || key == "fairbuds_find") && !setting.active || Rows.words.confirmsAction(key, setting.active) -> {
-                    val body = Rows.words.actionConfirmBody(key)?.let { words.rowText(it) } ?: s.text(if (key.startsWith("baseus_peer_forget_")) "setting_baseus_peer_forget_body" else when (key) {
-                        "power_off" -> "setting_power_off_body"
-                        "baseus_alarm_delete" -> "setting_baseus_alarm_delete_body"
-                        "sh_personalized_reset" -> "setting_sh_personalized_reset_body"
-                        "hw_pair_new" -> "setting_hw_pair_new_body"
-                        "dell_find_sound" -> "setting_dell_find_sound_warning"
-                        "fairbuds_find" -> "setting_fairbuds_find_warning"
-                        "dell_save_eq" -> "setting_dell_save_eq_warning"
-                        "dell_create_eq" -> "setting_dell_create_eq_confirm"
-                        else -> "setting_restart_body"
-                    })
+                Rows.words.confirmsAction(key, setting.active) -> {
+                    val body = Rows.words.actionConfirmBody(key)?.let { words.rowText(it) } ?: s.text("setting_restart_body")
                     call.confirm(words.actionStartText(key), body, words.actionStartText(key)) { call.change(SettingChange.Press(key)) }
                 }
                 else -> call.change(SettingChange.Press(key))

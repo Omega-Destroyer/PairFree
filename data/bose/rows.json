@@ -4,6 +4,7 @@
   "prefix": [
     "bose_"
   ],
+  "complete": true,
   "titles": {
     "bose_alert_haptics": "setting_bose_alert_haptics",
     "bose_alert_ringtone": "setting_bose_alert_ringtone",
@@ -37,7 +38,9 @@
     "bose_touch_controls": "touch_controls",
     "bose_volume": "setting_bose_volume",
     "bose_volume_control": "setting_bose_volume_control",
-    "bose_wind_block": "setting_bose_wind_block"
+    "bose_wind_block": "setting_bose_wind_block",
+    "bose_button_3": "setting_bose_button_shortcut_side(@right)",
+    "bose_button_4": "setting_bose_button_shortcut_side(@left)"
   },
   "notes": {
     "bose_anc_level": "setting_bose_anc_level_note",
@@ -49,5 +52,106 @@
     "bose_teams_button": "setting_bose_teams_button_note",
     "bose_volume": "setting_bose_volume_note",
     "bose_volume_control": "setting_bose_volume_control_note"
+  },
+  "options": {
+    "t_bose_button_": {
+      "*": [
+        "setting_bose_action_other"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "battery_level": [
+        "setting_bose_action_battery"
+      ],
+      "cnc_down": [
+        "setting_bose_action_cnc_down"
+      ],
+      "cnc_up": [
+        "setting_bose_action_cnc_up"
+      ],
+      "conversation_mode": [
+        "setting_bose_action_conversation"
+      ],
+      "disabled": [
+        "action_none"
+      ],
+      "modes_carousel": [
+        "action_change_mode"
+      ],
+      "noise_cycle": [
+        "action_anc_cycle"
+      ],
+      "play_pause": [
+        "action_play_pause"
+      ],
+      "spatial_audio": [
+        "setting_bose_spatial_audio"
+      ],
+      "switch_device": [
+        "setting_bose_action_switch_device"
+      ],
+      "track_back": [
+        "action_previous"
+      ],
+      "track_forward": [
+        "action_next"
+      ],
+      "voice_assistant": [
+        "action_voice_assistant"
+      ],
+      "volume_presets": [
+        "setting_bose_action_volume_presets"
+      ],
+      "wind_mode": [
+        "setting_bose_action_wind"
+      ]
+    },
+    "t_bose_teams_button": {
+      "*": [
+        "setting_bose_teams_combination"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "bose_teams_dedicated": [
+        "setting_bose_teams_dedicated"
+      ]
+    },
+    "t_bose_volume_control": {
+      "*": [
+        "action_off"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "bose_volume_buttons": [
+        "setting_bose_volume_buttons"
+      ],
+      "bose_volume_motion": [
+        "setting_bose_volume_motion"
+      ],
+      "bose_volume_touch": [
+        "setting_bose_volume_touch"
+      ]
+    }
+  },
+  "option_keys": {
+    "bose_teams_button": "t_bose_teams_button",
+    "bose_volume_control": "t_bose_volume_control"
+  },
+  "option_prefixes": {
+    "bose_button_": "t_bose_button_"
+  },
+  "title_prefixes": {
+    "bose_button_": "setting_bose_button_shortcut"
+  },
+  "confirm": {
+    "choices": {
+      "bose_peer_delete": {
+        "body": "setting_sh_peer_delete_body({o})",
+        "confirm": "setting_sh_peer_delete_confirm"
+      }
+    }
   }
 }

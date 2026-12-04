@@ -4,6 +4,7 @@
   "prefix": [
     "sp_"
   ],
+  "complete": true,
   "titles": {
     "sp_anc_env_adaptive": "setting_anc_env_adaptive",
     "sp_dolby": "setting_dolby",
@@ -20,5 +21,38 @@
     "sp_spatial_audio": "setting_sp_spatial_audio",
     "sp_spatial_audio_mode": "setting_sp_spatial_audio_mode",
     "sp_volume_balance": "setting_balance"
-  }
+  },
+  "options": {
+    "t_sp_dolby_mode": {
+      "*": [
+        "setting_panoramic_music"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "movie": [
+        "setting_panoramic_movie"
+      ]
+    },
+    "t_sp_panoramic_sound": {
+      "*": [
+        "setting_panoramic_normal"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "movie": [
+        "setting_panoramic_movie"
+      ],
+      "music": [
+        "setting_panoramic_music"
+      ]
+    }
+  },
+  "option_keys": {
+    "sp_dolby_mode": "t_sp_dolby_mode",
+    "sp_panoramic_sound": "t_sp_panoramic_sound",
+    "sp_spatial_audio_mode": "t_sp_dolby_mode"
+  },
+  "option_prefixes": {}
 }

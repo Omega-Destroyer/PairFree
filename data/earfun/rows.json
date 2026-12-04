@@ -4,6 +4,7 @@
   "prefix": [
     "ef_"
   ],
+  "complete": true,
   "titles": {
     "ef_ambient_mode": "setting_transparency_mode",
     "ef_anc_level": "setting_anc_scene_level",
@@ -23,7 +24,48 @@
     "ef_touch_lock": "setting_ef_touch_lock",
     "ef_touch_lock_left": "setting_ef_touch_lock",
     "ef_touch_lock_right": "setting_ef_touch_lock",
-    "ef_voice_language": "setting_ef_voice_language"
+    "ef_voice_language": "setting_ef_voice_language",
+    "ef_aptx": "=aptX",
+    "ef_aptx_adaptive": "=aptX Adaptive",
+    "ef_aptx_lossless": "=aptX Lossless",
+    "ef_button_": "setting_ef_button(@setting_ef_button_nc,@setting_ef_press)",
+    "ef_button_left_double": "setting_ef_button(@setting_ef_button_nc,@setting_ef_press_double)",
+    "ef_button_left_hold": "setting_ef_button(@setting_ef_button_nc,@setting_ef_press_hold)",
+    "ef_button_left_single": "setting_ef_button(@setting_ef_button_nc,@setting_ef_press)",
+    "ef_button_left_triple": "setting_ef_button(@setting_ef_button_nc,@setting_ef_press)",
+    "ef_button_right_double": "setting_ef_button(@setting_ef_button_nc,@setting_ef_press_double)",
+    "ef_button_right_hold": "setting_ef_button(@setting_ef_button_nc,@setting_ef_press_hold)",
+    "ef_button_right_single": "setting_ef_button(@setting_ef_button_nc,@setting_ef_press)",
+    "ef_button_right_triple": "setting_ef_button(@setting_ef_button_nc,@setting_ef_press)",
+    "ef_cycle_left_adaptive": "setting_ef_cycle_row(@setting_ef_cycle_left,@setting_ef_cycle_adaptive)",
+    "ef_cycle_left_ambient": "setting_ef_cycle_row(@setting_ef_cycle_left,@setting_ef_cycle_ambient)",
+    "ef_cycle_left_anc": "setting_ef_cycle_row(@setting_ef_cycle_left,@setting_ef_cycle_anc)",
+    "ef_cycle_left_off": "setting_ef_cycle_row(@setting_ef_cycle_left,@action_off)",
+    "ef_cycle_left_wind": "setting_ef_cycle_row(@setting_ef_cycle_left,@setting_ef_cycle_wind)",
+    "ef_cycle_right_adaptive": "setting_ef_cycle_row(@setting_ef_cycle_right,@setting_ef_cycle_adaptive)",
+    "ef_cycle_right_ambient": "setting_ef_cycle_row(@setting_ef_cycle_right,@setting_ef_cycle_ambient)",
+    "ef_cycle_right_anc": "setting_ef_cycle_row(@setting_ef_cycle_right,@setting_ef_cycle_anc)",
+    "ef_cycle_right_off": "setting_ef_cycle_row(@setting_ef_cycle_right,@action_off)",
+    "ef_cycle_right_wind": "setting_ef_cycle_row(@setting_ef_cycle_right,@setting_ef_cycle_wind)",
+    "ef_ldac": "=LDAC",
+    "ef_button_minus_double": "setting_ef_button(@setting_ef_button_minus,@setting_ef_press_double)",
+    "ef_button_minus_hold": "setting_ef_button(@setting_ef_button_minus,@setting_ef_press_hold)",
+    "ef_button_minus_hold_call": "setting_ef_button(@setting_ef_button_minus,@setting_ef_hold_call)",
+    "ef_button_minus_single": "setting_ef_button(@setting_ef_button_minus,@setting_ef_press)",
+    "ef_button_minus_single_call": "setting_ef_button(@setting_ef_button_minus,@setting_ef_press_call)",
+    "ef_button_minus_triple": "setting_ef_button(@setting_ef_button_minus,@setting_ef_press)",
+    "ef_button_nc_double": "setting_ef_button(@setting_ef_button_nc,@setting_ef_press_double)",
+    "ef_button_nc_hold": "setting_ef_button(@setting_ef_button_nc,@setting_ef_press_hold)",
+    "ef_button_nc_hold_call": "setting_ef_button(@setting_ef_button_nc,@setting_ef_hold_call)",
+    "ef_button_nc_single": "setting_ef_button(@setting_ef_button_nc,@setting_ef_press)",
+    "ef_button_nc_single_call": "setting_ef_button(@setting_ef_button_nc,@setting_ef_press_call)",
+    "ef_button_nc_triple": "setting_ef_button(@setting_ef_button_nc,@setting_ef_press)",
+    "ef_button_plus_double": "setting_ef_button(@setting_ef_button_plus,@setting_ef_press_double)",
+    "ef_button_plus_hold": "setting_ef_button(@setting_ef_button_plus,@setting_ef_press_hold)",
+    "ef_button_plus_hold_call": "setting_ef_button(@setting_ef_button_plus,@setting_ef_hold_call)",
+    "ef_button_plus_single": "setting_ef_button(@setting_ef_button_plus,@setting_ef_press)",
+    "ef_button_plus_single_call": "setting_ef_button(@setting_ef_button_plus,@setting_ef_press_call)",
+    "ef_button_plus_triple": "setting_ef_button(@setting_ef_button_plus,@setting_ef_press)"
   },
   "notes": {
     "ef_codec_in_use": "setting_ef_codec_in_use_note",
@@ -50,5 +92,267 @@
     "ef_buttons": "setting_group_buttons",
     "ef_cycle": "setting_group_ef_cycle",
     "ef_quality": "setting_group_sound_quality"
+  },
+  "options": {
+    "t_ef_ambient_mode": {
+      "*": [
+        "setting_transparency_normal"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "natural": [
+        "setting_ef_ambient_natural"
+      ],
+      "total": [
+        "setting_ef_ambient_full"
+      ]
+    },
+    "t_ef_anc_level": {
+      "*": [
+        "setting_ef_standard"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "adaptive": [
+        "scene_adaptive"
+      ],
+      "anc1": [
+        "setting_ef_anc_number({tail})"
+      ],
+      "anc2": [
+        "setting_ef_anc_number({tail})"
+      ],
+      "balance": [
+        "setting_ef_balanced"
+      ],
+      "ear_adaptive": [
+        "setting_ef_ear_adaptive"
+      ],
+      "level1": [
+        "scene_level({tail})"
+      ],
+      "level2": [
+        "scene_level({tail})"
+      ],
+      "level3": [
+        "scene_level({tail})"
+      ],
+      "level4": [
+        "scene_level({tail})"
+      ],
+      "manual": [
+        "setting_ef_manual"
+      ],
+      "wind": [
+        "scene_wind"
+      ]
+    },
+    "t_ef_button_": {
+      "*": [
+        "action_other"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "adjust_volume": [
+        "action_volume_control"
+      ],
+      "anc_off": [
+        "setting_cycle_anc_off"
+      ],
+      "answer_call": [
+        "action_answer_call"
+      ],
+      "answer_hang_up": [
+        "action_answer_hang_up"
+      ],
+      "answer_mute": [
+        "action_answer_mute"
+      ],
+      "bass_boost": [
+        "action_bass_boost"
+      ],
+      "call_repeat": [
+        "action_call_repeat"
+      ],
+      "decline_call": [
+        "action_decline_call"
+      ],
+      "eq_preset": [
+        "action_eq_preset"
+      ],
+      "game_mode": [
+        "action_game_mode"
+      ],
+      "hang_up": [
+        "action_hang_up"
+      ],
+      "high": [
+        "setting_level_high"
+      ],
+      "low": [
+        "setting_level_low"
+      ],
+      "mic_mute": [
+        "action_mic_mute"
+      ],
+      "multipoint": [
+        "setting_multipoint"
+      ],
+      "next": [
+        "action_next"
+      ],
+      "noise_control": [
+        "action_anc_cycle"
+      ],
+      "none": [
+        "action_none"
+      ],
+      "play_pause": [
+        "action_play_pause"
+      ],
+      "power_off": [
+        "setting_power_off"
+      ],
+      "previous": [
+        "action_previous"
+      ],
+      "previous_next": [
+        "action_previous_next"
+      ],
+      "privacy_mode": [
+        "action_privacy_mode"
+      ],
+      "reject_call": [
+        "action_decline_call"
+      ],
+      "sh_anc": [
+        "setting_anc"
+      ],
+      "sh_anc_transparency": [
+        "setting_sh_anc_transparency"
+      ],
+      "sh_lock": [
+        "setting_sh_touch_lock"
+      ],
+      "sh_open_ear_tip": [
+        "setting_sh_open_eartip"
+      ],
+      "sh_sound_mode": [
+        "setting_sh_sound_mode"
+      ],
+      "sh_transparency": [
+        "anc_transparency"
+      ],
+      "spatial_audio": [
+        "action_spatial_audio"
+      ],
+      "switch_calls": [
+        "action_switch_calls"
+      ],
+      "switch_device": [
+        "setting_op_switch_device"
+      ],
+      "switch_song": [
+        "action_previous_next"
+      ],
+      "take_picture": [
+        "action_take_picture"
+      ],
+      "treble_boost": [
+        "action_treble_boost"
+      ],
+      "voice_assistant": [
+        "action_voice_assistant"
+      ],
+      "volume": [
+        "action_volume"
+      ],
+      "volume_control": [
+        "action_volume_control"
+      ],
+      "volume_down": [
+        "action_volume_down"
+      ],
+      "volume_up": [
+        "action_volume_up"
+      ],
+      "wind": [
+        "scene_wind"
+      ]
+    },
+    "t_ef_hearing_protection": {
+      "#": [
+        "setting_ef_db({o})"
+      ],
+      "*": [
+        "action_off"
+      ],
+      "00": [
+        "setting_ef_db({n})"
+      ],
+      "01": [
+        "setting_ef_db({n})"
+      ],
+      "02": [
+        "setting_ef_db({n})"
+      ],
+      "@any": [
+        "{any}"
+      ]
+    },
+    "t_ef_prompt_volume": {
+      "#": [
+        "setting_percent({o})"
+      ],
+      "*": [
+        "setting_percent(0)"
+      ],
+      "00": [
+        "setting_percent({n})"
+      ],
+      "01": [
+        "setting_percent({n})"
+      ],
+      "02": [
+        "setting_percent({n})"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "bose_button_0": [
+        "setting_percent({tail})"
+      ]
+    },
+    "t_ef_voice_language": {
+      "*": [
+        "language_en"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "chinese": [
+        "language_zh"
+      ],
+      "german": [
+        "language_de"
+      ],
+      "japanese": [
+        "language_ja"
+      ]
+    }
+  },
+  "option_keys": {
+    "ef_ambient_mode": "t_ef_ambient_mode",
+    "ef_anc_level": "t_ef_anc_level",
+    "ef_anc_mode": "t_ef_anc_level",
+    "ef_hearing_protection": "t_ef_hearing_protection",
+    "ef_prompt_volume": "t_ef_prompt_volume",
+    "ef_voice_language": "t_ef_voice_language"
+  },
+  "option_prefixes": {
+    "ef_button_": "t_ef_button_"
   }
 }

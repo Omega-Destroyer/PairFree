@@ -18,5 +18,23 @@ object FairbudsRows {
             "fairbuds_find" to "setting_find_stop",
             "fairbuds_find_both" to "setting_find_stop",
         ),
+        options = mapOf(
+            "t_fairbuds_noise" to mapOf(
+                "*" to listOf("action_off"),
+                "anc" to listOf("anc_cancelling"),
+                "transparency" to listOf("anc_transparency"),
+            ),
+            "t_fairbuds_wear" to mapOf(
+                "*" to listOf("action_off"),
+            ),
+        ),
+        optionKeys = mapOf(
+            "fairbuds_noise" to "t_fairbuds_noise",
+            "fairbuds_wear" to "t_fairbuds_wear",
+        ),
+        actionConfirms = mapOf(
+            "fairbuds_find" to ActionConfirm("setting_fairbuds_find_warning", true),
+        ),
+        harmless = setOf("fairbuds_find"),
     )
 }

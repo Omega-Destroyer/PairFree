@@ -61,9 +61,13 @@ On 9ECA the point frequency is u16le Hz, the gain is i16le in hundredths of a dB
 - 9ECA get source `A5 01 01 00`. A constructed response `A5 01 01 02 00 02` means success and source ID 2. The label comes from this product's table.
 - GAIA battery read over the BLE command characteristic `00 1D 1A 01 01 02` requests left and right. The constructed reply `00 1D 1B 01 01 50 02 4B` reports left 80 and right 75.
 
+## Product routing
+
+The public list supplies independent product type and chip fields. For example, MM3A and Nicole Reeyn are `BT` with chip label `bluetrumusb`. MOONDROP Nicebuds DSP is `USB` with chip label `jieli`. Flutter contains distinct panel routes, including `/bluetrumusb`, `/jieliusb`, `/airoha`, `/jieli`, `/synopsys`, `/spv`, `/bluetrum` and `/qualcomm` at `0x74ff20–0x750244`, plus `/jiu` and `/comture` in the object pool. `/bluetrum10` is also present, while the retrieved rows use `bluetrum` for both five- and ten-band EQ metadata. These are app routes and product labels. Select protocol operations from the model's control path and runtime feature discovery. The full list is in [models.json](../../data/moondrop/research/models.json).
+
 ## Other routes in the APK
 
-- **Airoha**. `ua` uses the Airoha SDK for SPP (standard UUID), PEQ and firmware administration. `NativePeq` exposes point setup and coefficient retrieval in `libnative-peq.so`. The exports at `0x1bcc8` and `0x1c2a4` are distinct from AutoEQ's `normalizeSPLValues` export in `libautoeq-lib.so`. The model and UI still need to be tied to each Airoha RACE command.
+- **Airoha**. `ua` uses the Airoha SDK for SPP (standard UUID), PEQ and firmware administration. `NativePeq` exposes point setup and coefficient retrieval in `libnative-peq.so`. The exports at `0x1bcc8` and `0x1c2a4` are distinct from AutoEQ's `normalizeSPLValues` export in `libautoeq-lib.so`. The Garden is the catalogue's single `airoha` entry. Tying its controls to the Airoha RACE command payloads remains open.
 - **JieLi**. `fy3`, `w50`, `h45` and `r50` expose the updater transport, including AE00/AE01/AE02 over LE and standard SPP. The Pudding settings evidence instead points to GAIA business packets on Classic SPP. Keep the two paths distinct.
 - **SPV, Synaptics/Conexant and other USB**. The app ships a separate USB control layer (`y95`, `uu5`, `nu5`, `q51`), including DAC gain, digital filters, EQ configuration and flash persistence. Its FFI/JNI paths include Conexant HID and DSP routines. This is a distinct set from Bluetooth settings.
 - **Wireless microphone**. `ib6` exposes its own permission, scan, GATT and raw exchange bridge through `ob6`. Product identity and command meanings are separate from earbuds.

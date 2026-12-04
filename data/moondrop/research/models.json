@@ -1,5 +1,36 @@
 {
-  "catalogue": "Models backed by an app reference or explicitly attributed external compatibility evidence. The app obtains its authoritative catalogue dynamically. Null and empty fields represent missing evidence.",
+  "catalogue": {
+    "request": "GET https://cdn-service.moondroplab.tech/api/v1/products/all?ProductType={BT|USB}",
+    "retrieved": "2026-12-03",
+    "vendor_app": "2.28.0c-261203ai",
+    "responses": {
+      "BT": {
+        "rows": 55,
+        "response_sha256": "2d5c71d1bd129abdec1a5fa8a798ae2132163e0ff3ab5dcbf5cb9537d1179402"
+      },
+      "USB": {
+        "rows": 34,
+        "response_sha256": "3999a8b5fd5d249ff2ab915a416c07376bd9a4ef9d9e44a0d1fc626c06f62c11"
+      }
+    },
+    "notes": [
+      "Each entry represents one catalogue UUID. Official display and model strings may differ. Bluetooth names and printed product IDs remain separate in models.",
+      "Rows in models and unclassified_names preserve the earlier APK and hardware evidence. catalogue_uuids associates a row with the matching catalogue records without carrying feature evidence between editions.",
+      "flags contains the true values for the listed boolean fields. Omitted ranges, filter types and languages were empty or null. Empty dongleUpgradeTypes lists are omitted.",
+      "eqBands is the catalogue value. A connected device's protocol, control availability, EQ slot count and accepted values require separate evidence."
+    ],
+    "boolean_fields": [
+      "istws",
+      "isSpeaker",
+      "isGamingHeadphone",
+      "isDacAmp",
+      "isTotalGainSupported",
+      "isPreGainSupported",
+      "isDongleUpgradable",
+      "retrieveSkuViaSn",
+      "hasotaconfig"
+    ]
+  },
   "models": [
     {
       "name": "Space Travel",
@@ -11,7 +42,10 @@
       "chip": null,
       "features": [],
       "evidence": "MiuixMoondrop 7ef7b02 model notes, Mooncontroller 681c2bb lists first generation as unverified",
-      "status": "inferred"
+      "status": "inferred",
+      "catalogue_uuids": [
+        "0374dd80-f3d1-4e49-86b5-0051a995dcdd"
+      ]
     },
     {
       "name": "Space Travel 2",
@@ -25,7 +59,11 @@
         "Battery on GAIA, Audio Curation ANC, gain index, 9ECA source-control service"
       ],
       "evidence": "Mooncontroller 681c2bb ADAPTATION.md and MiuixMoondrop 7ef7b02 hardware notes, Android ff4 and p40 confirm the two protocol families",
-      "status": "recorded"
+      "status": "recorded",
+      "catalogue_uuids": [
+        "e9004b3a-1657-4d25-a3b3-6e047ec27686",
+        "01ae893f-2ad1-47e4-a6de-8c63d52e1042"
+      ]
     },
     {
       "name": "Space Travel 2 Ultra",
@@ -37,7 +75,11 @@
         "Model-normalized branch in Bluetooth EQ page"
       ],
       "evidence": "Flutter AOT 0x85dbd8 and pool +0x601a8, Mooncontroller 681c2bb open model list",
-      "status": "read"
+      "status": "read",
+      "catalogue_uuids": [
+        "e56b6195-54a2-47a8-a6a9-409c049befef",
+        "35855606-dc03-4dd8-bdf3-89b10b0b259a"
+      ]
     },
     {
       "name": "Pudding",
@@ -53,7 +95,10 @@
         "Battery, ANC V2, gain, LED"
       ],
       "evidence": "Flutter AOT references pudding at pool +0x690d0, Mooncontroller 681c2bb and MiuixMoondrop 7ef7b02 hardware notes",
-      "status": "recorded"
+      "status": "recorded",
+      "catalogue_uuids": [
+        "291a21ef-bca1-4cf1-baf8-151c457bf082"
+      ]
     },
     {
       "name": "Golden Ages 2",
@@ -67,7 +112,10 @@
         "Audio Curation ANC, gain"
       ],
       "evidence": "Mooncontroller 681c2bb GA2 hardware notes and MiuixMoondrop 7ef7b02 ADAPTATION.md",
-      "status": "recorded"
+      "status": "recorded",
+      "catalogue_uuids": [
+        "510aa26a-7745-469c-8940-10835a0d10a3"
+      ]
     },
     {
       "name": "Golden Ages (1979)",
@@ -79,7 +127,10 @@
       "chip": null,
       "features": [],
       "evidence": "Mooncontroller 681c2bb theoretical matrix, MiuixMoondrop 7ef7b02 README",
-      "status": "inferred"
+      "status": "inferred",
+      "catalogue_uuids": [
+        "a70f9004-53c9-46bd-bd2a-5f3075006a2a"
+      ]
     },
     {
       "name": "Edge",
@@ -93,7 +144,10 @@
         "Battery, Audio Curation ANC"
       ],
       "evidence": "MiuixMoondrop 7ef7b02 cites physical EDGE work by MegaSuite/moondrop-link-desktop",
-      "status": "recorded"
+      "status": "recorded",
+      "catalogue_uuids": [
+        "196a50a7-08ea-4b88-a672-325d5f874a77"
+      ]
     },
     {
       "name": "Edge 2",
@@ -107,7 +161,10 @@
         "Model branch in PEQ workflow"
       ],
       "evidence": "Flutter AOT pool +0x50460 contains normalized alias MOONDROPEDGE2, MiuixMoondrop 7ef7b02 hypothetical table",
-      "status": "read"
+      "status": "read",
+      "catalogue_uuids": [
+        "6acdf4b2-1a95-4072-8505-02e6c4d1c929"
+      ]
     },
     {
       "name": "Pill",
@@ -122,7 +179,12 @@
         "Explicit model branch in touch screen"
       ],
       "evidence": "Flutter AOT 0x8c5d40–0x8c5d88 and pool +0x67410 to +0x67440, Mooncontroller 681c2bb",
-      "status": "read"
+      "status": "read",
+      "catalogue_uuids": [
+        "20f874df-7f71-4446-880c-95bbc39995d4",
+        "7afb7e3c-99c6-45be-b0a8-6adb8603643a",
+        "3795b453-41f8-4f7b-aaa8-2709481a2f91"
+      ]
     },
     {
       "name": "Pill 2",
@@ -136,7 +198,8 @@
         "Explicit model branch in touch screen"
       ],
       "evidence": "Flutter AOT 0x8314e8, 0x8c5dd0 and pool +0x67470",
-      "status": "read"
+      "status": "read",
+      "catalogue_uuids": []
     },
     {
       "name": "Nekocake",
@@ -148,7 +211,10 @@
       "chip": "Bluetrum BT8922E (external hypothesis)",
       "features": [],
       "evidence": "Mooncontroller 681c2bb theoretical matrix and MiuixMoondrop 7ef7b02",
-      "status": "inferred"
+      "status": "inferred",
+      "catalogue_uuids": [
+        "179cb29f-80c5-43aa-a6e4-52b05f1aad7a"
+      ]
     },
     {
       "name": "Robin",
@@ -160,7 +226,13 @@
       "chip": "Bluetrum BT8952F (external hypothesis)",
       "features": [],
       "evidence": "Mooncontroller 681c2bb theoretical matrix; MiuixMoondrop 7ef7b02 cites a device report for two ANC modes",
-      "status": "inferred"
+      "status": "inferred",
+      "catalogue_uuids": [
+        "d2546c0d-5338-4df2-a88d-d93eb3e74b87",
+        "ee424e56-cd97-42e7-aa7c-ab461d2d10c6",
+        "2e69a0de-e47a-4f41-b8a1-8f88905ebc32",
+        "041e28d4-00a4-4683-a8b1-581b7df34e08"
+      ]
     },
     {
       "name": "Ultrasonic",
@@ -172,7 +244,10 @@
       "chip": "Bluetrum BT8952F (external hypothesis)",
       "features": [],
       "evidence": "Mooncontroller 681c2bb theoretical matrix and MiuixMoondrop 7ef7b02",
-      "status": "inferred"
+      "status": "inferred",
+      "catalogue_uuids": [
+        "b1e81a50-f27e-4bcf-b879-8c3249447f62"
+      ]
     },
     {
       "name": "Alice",
@@ -184,7 +259,10 @@
       "chip": "Qualcomm QCC5151 (external report)",
       "features": [],
       "evidence": "Mooncontroller 681c2bb theoretical matrix, MiuixMoondrop 7ef7b02",
-      "status": "inferred"
+      "status": "inferred",
+      "catalogue_uuids": [
+        "cc3fece7-fd2f-4ddb-b030-86ca205247bd"
+      ]
     },
     {
       "name": "Sparks",
@@ -196,7 +274,10 @@
       "chip": "Qualcomm QCC3040 (external report)",
       "features": [],
       "evidence": "Mooncontroller 681c2bb theoretical matrix, MiuixMoondrop 7ef7b02",
-      "status": "inferred"
+      "status": "inferred",
+      "catalogue_uuids": [
+        "cffb6269-ee1b-4e5a-9ffa-e5387a0aaa3a"
+      ]
     },
     {
       "name": "Voyager",
@@ -208,7 +289,10 @@
       "chip": "Qualcomm QCC5144 (external report)",
       "features": [],
       "evidence": "Mooncontroller 681c2bb theoretical matrix lists a neckband, MiuixMoondrop 7ef7b02",
-      "status": "inferred"
+      "status": "inferred",
+      "catalogue_uuids": [
+        "cbab45d3-5d17-4f25-a66a-7f3198f1a8b7"
+      ]
     },
     {
       "name": "EVO 2",
@@ -222,7 +306,11 @@
         "Explicit model branch in touch screen"
       ],
       "evidence": "Flutter AOT 0x8c5dac and object pool +0x67458. Bluetooth ear-hook adapter follows the earbud device route.",
-      "status": "read"
+      "status": "read",
+      "catalogue_uuids": [
+        "978a9b67-8314-4481-8ab6-e6160aba0e94",
+        "b3c589a2-9310-499f-ae70-f7e96582f604"
+      ]
     },
     {
       "name": "Flash",
@@ -236,7 +324,8 @@
         "Explicit model branch in touch screen"
       ],
       "evidence": "Flutter AOT 0x8c5db8 and object pool +0x67460",
-      "status": "read"
+      "status": "read",
+      "catalogue_uuids": []
     },
     {
       "name": "MM3A",
@@ -253,48 +342,1446 @@
         "Audio input switching, volume, EQ presets, parametric EQ, firmware read, power-off command"
       ],
       "evidence": "Android z30.f, p40 and Flutter AOT 0xa50928, 0xa59cf4, 0x110b084. Manufacturer manual mirror identifies MD-SP-007.",
-      "status": "read"
+      "status": "read",
+      "catalogue_uuids": [
+        "7898e618-1559-4bf4-8edc-79924a796906"
+      ]
     }
   ],
   "unclassified_names": [
     {
       "name": "MOONDROP BOLERO",
       "evidence": "Flutter AOT 0x992328, pool +0x64568",
-      "status": "read"
+      "status": "read",
+      "catalogue_uuids": []
     },
     {
       "name": "MOONDROP Rays",
       "evidence": "Flutter pool +0x73058, shared map sorted by accessory model",
-      "status": "read"
+      "status": "read",
+      "catalogue_uuids": [
+        "23d46ee2-3926-4c84-8b40-2fc6f08e12f0"
+      ]
     },
     {
       "name": "MOONDROP Marigold",
       "evidence": "Flutter AOT 0x8c5c34, pool +0x73068",
-      "status": "read"
+      "status": "read",
+      "catalogue_uuids": [
+        "395619a3-3442-419a-a598-94f9f1d4ef4b"
+      ]
     },
     {
-      "name": "Unclassified USB-branch name",
+      "name": "Nicole Reeyn",
       "evidence": "Flutter AOT 0x889ac0, pool +0x8b188, near USB model resolution",
-      "status": "read"
+      "status": "read",
+      "catalogue_uuids": [
+        "6240f5e1-b84e-4171-88de-b6de24883034"
+      ]
     },
     {
       "name": "Moondrop U.C.T.S.",
       "evidence": "Flutter AOT touch branch 0x8c5da0, pool +0x67450",
-      "status": "read"
+      "status": "read",
+      "catalogue_uuids": [
+        "134196ff-652b-4671-8de2-9d7e8a7fc6e8"
+      ]
     },
     {
       "name": "LAPLACE-OBA-II",
       "evidence": "Flutter touch branch at pool +0x67448 uses Roman numeral II",
-      "status": "read"
+      "status": "read",
+      "catalogue_uuids": [
+        "0767fc45-888d-4e99-b81d-c0566a42b4a2"
+      ]
     },
     {
       "name": "ZZZ-ANGELS-OWS",
       "evidence": "Flutter AOT touch branch 0x8c5dc4, pool +0x67468",
-      "status": "read"
+      "status": "read",
+      "catalogue_uuids": [
+        "d0c111d3-de13-42cb-ade0-fb615358eb9c"
+      ]
     },
     {
       "name": "MOONDROP X",
       "evidence": "Flutter AOT 0xb361fc and 0xb37fa4, pool +0x725a0",
+      "status": "read",
+      "catalogue_uuids": []
+    }
+  ],
+  "catalogue_entries": [
+    {
+      "uuid": "134f2d7c-93d2-44e2-ba04-de6157c48860",
+      "model": "BIANCA:STIGMATA",
+      "name": "BIANCA:STIGMATA",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "44f498b3-a54f-4f47-bcc1-a6faa53c6129",
+      "model": "H.I.D.E.404_Klukai",
+      "name": "H.I.D.E.404_Klukai",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "0767fc45-888d-4e99-b81d-c0566a42b4a2",
+      "model": "LAPLACE-OBA-Ⅱ",
+      "name": "LAPLACE-OBA-Ⅱ",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "287fbd9a-76fd-4574-b1fc-75f2c2a56af8",
+      "model": "Me 163 Komet MOCA",
+      "name": "Me 163 Komet MOCA",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "cc3fece7-fd2f-4ddb-b030-86ca205247bd",
+      "model": "Moondrop Alice",
+      "name": "Moondrop Alice",
+      "type": "BT",
+      "chipType": "qualcomm",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "40f974ad-f5be-4174-817d-bed662d24a80",
+      "model": "MOONDROP Dots",
+      "name": "MOONDROP Dots",
+      "type": "BT",
+      "chipType": "jieli",
+      "eqBands": 10,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "qRange": [
+        0.3,
+        10.0
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "196a50a7-08ea-4b88-a672-325d5f874a77",
+      "model": "MOONDROP EDGE",
+      "name": "MOONDROP EDGE",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "6acdf4b2-1a95-4072-8505-02e6c4d1c929",
+      "model": "MOONDROP EDGE 2",
+      "name": "MOONDROP EDGE 2",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "978a9b67-8314-4481-8ab6-e6160aba0e94",
+      "model": "MOONDROP EVO 2",
+      "name": "MOONDROP EVO 2",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 10,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "b3c589a2-9310-499f-ae70-f7e96582f604",
+      "model": "Moondrop EVO 2",
+      "name": "Moondrop EVO 2",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 10,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "a70f9004-53c9-46bd-bd2a-5f3075006a2a",
+      "model": "Moondrop Golden Ages",
+      "name": "Moondrop Golden Ages",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "510aa26a-7745-469c-8940-10835a0d10a3",
+      "model": "Moondrop Golden Ages 2",
+      "name": "Moondrop Golden Ages 2",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "8eedc494-04fc-44dc-926d-579eaa7ff73f",
+      "model": "MOONDROP littlewhite",
+      "name": "MOONDROP littlewhite",
+      "type": "BT",
+      "chipType": "qualcomm",
+      "eqBands": 5,
+      "flags": [
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "e9aa2b61-74d5-451f-995d-254d3a9e6666",
+      "model": "MOONDROP MIRAGE",
+      "name": "MOONDROP MIRAGE",
+      "type": "BT",
+      "chipType": "jieli",
+      "eqBands": 10,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "qRange": [
+        0.3,
+        10.0
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "7898e618-1559-4bf4-8edc-79924a796906",
+      "model": "MOONDROP MM3A",
+      "name": "MOONDROP MM3A",
+      "type": "BT",
+      "chipType": "bluetrumusb",
+      "eqBands": 8,
+      "flags": [
+        "isSpeaker",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "b539b5c8-4cb4-4765-865a-1467117c0e11",
+      "model": "MOONDROP MOCA",
+      "name": "MOONDROP MOCA",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "96f5a091-b245-4939-aeee-50bbf5f840fb",
+      "model": "MOONDROP MOON TRAVEL",
+      "name": "MOONDROP MOON TRAVEL",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "179cb29f-80c5-43aa-a6e4-52b05f1aad7a",
+      "model": "Moondrop Nekocake",
+      "name": "Moondrop Nekocake",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "830368b9-a50c-4f27-bb9e-8965635135a2",
+      "model": "Moondrop Nekocake Acht Acht Limited",
+      "name": "Moondrop Nekocake Acht Acht Limited",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "eea56fc4-9717-485d-b4bf-f183a95c57f3",
+      "model": "Moondrop Nekocake QBZ-191",
+      "name": "Moondrop Nekocake QBZ-191",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "7afb7e3c-99c6-45be-b0a8-6adb8603643a",
+      "model": "MOONDROP PILL",
+      "name": "PILL",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "languageType": "ja-JP",
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "20f874df-7f71-4446-880c-95bbc39995d4",
+      "model": "MOONDROP Pill",
+      "name": "MOONDROP Pill",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "languageType": "zh-CN",
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "291a21ef-bca1-4cf1-baf8-151c457bf082",
+      "model": "MOONDROP Pudding",
+      "name": "MOONDROP Pudding",
+      "type": "BT",
+      "chipType": "jieli",
+      "eqBands": 10,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "qRange": [
+        0.3,
+        10.0
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "f28b8e0a-5f74-4f48-9e05-a9c651563b1a",
+      "model": "Moondrop PUNISHING;GRAY RAVEN",
+      "name": "Moondrop PUNISHING;GRAY RAVEN IOS",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "688aebdd-2a08-4bd6-b917-e13df9d63532",
+      "model": "Moondrop SINGER HEADPHONE",
+      "name": "Moondrop SINGER HEADPHONE IOS",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "0374dd80-f3d1-4e49-86b5-0051a995dcdd",
+      "model": "Moondrop Space Travel",
+      "name": "Moondrop Space Travel",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "cffb6269-ee1b-4e5a-9ffa-e5387a0aaa3a",
+      "model": "Moondrop Sparks",
+      "name": "Moondrop Sparks",
+      "type": "BT",
+      "chipType": "qualcomm",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "a782dd02-1af8-4d8f-a87c-11ffc7569997",
+      "model": "MOONDROP Sparxie",
+      "name": "MOONDROP Sparxie",
+      "type": "BT",
+      "chipType": "jieli",
+      "eqBands": 10,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "52e9ba82-4b08-43fb-a827-013633b294b6",
+      "model": "Moondrop SUSANOO TWS",
+      "name": "Moondrop SUSANOO TWS IOS",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "2bd187a1-bae1-4f66-bd7e-895d3c8e3f15",
+      "model": "MOONDROP The Garden",
+      "name": "MOONDROP The Garden",
+      "type": "BT",
+      "chipType": "airoha",
+      "eqBands": 10,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "134196ff-652b-4671-8de2-9d7e8a7fc6e8",
+      "model": "Moondrop U.C.T.S.",
+      "name": "Moondrop U.C.T.S.",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "b1e81a50-f27e-4bcf-b879-8c3249447f62",
+      "model": "MOONDROP Ultrasonic",
+      "name": "MOONDROP Ultrasonic",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "cbab45d3-5d17-4f25-a66a-7f3198f1a8b7",
+      "model": "MOONDROP Voyager",
+      "name": "MOONDROP Voyager",
+      "type": "BT",
+      "chipType": "qualcomm",
+      "eqBands": 5,
+      "flags": [
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "2ee9d517-fbf8-4dee-b41b-ffcaa23401c0",
+      "model": "MOONDROP x YASUNO KIYONO",
+      "name": "MOONDROP x YASUNO KIYONO",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "eb30cc8a-fd98-4aa2-a80d-c0b023e327b3",
+      "model": "MOONDROP XIANGXIANG",
+      "name": "MOONDROP XIANGXIANG",
+      "type": "BT",
+      "chipType": "jieli",
+      "eqBands": 10,
+      "flags": [
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "gainRange": [
+        -12.0,
+        5.0
+      ],
+      "qRange": [
+        0.3,
+        10.0
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "6240f5e1-b84e-4171-88de-b6de24883034",
+      "model": "Nicole Reeyn",
+      "name": "Nicole Reeyn",
+      "type": "BT",
+      "chipType": "bluetrumusb",
+      "eqBands": 5,
+      "flags": [
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "3795b453-41f8-4f7b-aaa8-2709481a2f91",
+      "model": "PANDAER Open Air Pill",
+      "name": "PANDAER Open Air Pill",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "b7a71fef-9c42-4e47-a8d5-b5007f0f6cbc",
+      "model": "PANDAER Space Travel 2",
+      "name": "PANDAER Space Travel 2",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "fb36c2bb-845d-4e0a-9b83-193b046bc6cb",
+      "model": "Pill Gotoh Hitori",
+      "name": "Pill Gotoh Hitori",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "91e6febd-d61b-4849-9c0f-5d4e9627700d",
+      "model": "Pill Ijichi Nijika",
+      "name": "Pill Ijichi Nijika",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "42b775b3-2781-47f2-95b1-86ef7de4f9bd",
+      "model": "Pill Kita Ikuyo",
+      "name": "Pill Kita Ikuyo",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "655903e7-046f-49d8-be63-bbadb3ea7881",
+      "model": "Pill Yamada Ryo",
+      "name": "Pill Yamada Ryo",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "isTotalGainSupported",
+        "isPreGainSupported",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "gainRange": [
+        -12.0,
+        3.0
+      ],
+      "qRange": [
+        0.2,
+        10.0
+      ],
+      "supportedFilterTypes": [
+        "Peaking",
+        "HighShelf",
+        "LowShelf",
+        "LowPass",
+        "HighPass"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "61591e02-3292-44d8-9bf7-b1689bbc9d03",
+      "model": "PUNISHING:GRAY RAVEN",
+      "name": "PUNISHING:GRAY RAVEN",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "ee424e56-cd97-42e7-aa7c-ab461d2d10c6",
+      "model": "ROBIN'S EARPHONES",
+      "name": "ROBIN'S EARPHONES",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "languageType": "ja-JP",
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "2e69a0de-e47a-4f41-b8a1-8f88905ebc32",
+      "model": "ROBIN'S Earphones",
+      "name": "ROBIN'S Earphones",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "languageType": "en-US",
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "d2546c0d-5338-4df2-a88d-d93eb3e74b87",
+      "model": "Robin's Earphones",
+      "name": "Robin's Earphones",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "languageType": "zh-CN",
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "041e28d4-00a4-4683-a8b1-581b7df34e08",
+      "model": "Robin's earphones",
+      "name": "Robin's earphones",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "languageType": "ko-KR",
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "3d8a7c9e-1118-42b9-a9a7-db685a50e965",
+      "model": "SINGER HEADPHONE",
+      "name": "SINGER HEADPHONE",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "29cb4cbe-ebb3-4f8f-b0c3-bcc57dbd55b2",
+      "model": "Space Force",
+      "name": "Space Force",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "01ae893f-2ad1-47e4-a6de-8c63d52e1042",
+      "model": "SPACE TRAVEL 2",
+      "name": "SPACE TRAVEL 2",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "languageType": "ja-JP",
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "e9004b3a-1657-4d25-a3b3-6e047ec27686",
+      "model": "Space Travel 2",
+      "name": "Space Travel 2",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "languageType": "zh-CN",
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "35855606-dc03-4dd8-bdf3-89b10b0b259a",
+      "model": "SPACE TRAVEL 2 ULTRA",
+      "name": "SPACE TRAVEL 2 ULTRA",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "languageType": "ja-JP",
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "e56b6195-54a2-47a8-a6a9-409c049befef",
+      "model": "Space Travel 2 Ultra",
+      "name": "Space Travel 2 Ultra",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "languageType": "en-US",
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "8890dd99-7cec-43fc-8947-c3673edd2eb3",
+      "model": "SUSANOO TWS",
+      "name": "SUSANOO TWS",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "d0c111d3-de13-42cb-ade0-fb615358eb9c",
+      "model": "ZZZ-ANGELS-OWS",
+      "name": "ZZZ-ANGELS-OWS",
+      "type": "BT",
+      "chipType": "bluetrum",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=BT",
+      "status": "read"
+    },
+    {
+      "uuid": "5ff8dd10-30ab-4edb-869d-826c67321889",
+      "model": "BLUE ROSE",
+      "name": "BLUE ROSE",
+      "type": "USB",
+      "chipType": "spv",
+      "eqBands": 8,
+      "flags": [
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "gainRange": [
+        -15.0,
+        12.0
+      ],
+      "qRange": [
+        0.1,
+        10.0
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "6d772875-0afb-4d5a-8da4-8d9969bbba45",
+      "model": "CDSP",
+      "name": "CDSP",
+      "type": "USB",
+      "chipType": "jiu",
+      "eqBands": 5,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "6772a0d5-3f1c-4567-967a-210e61be2308",
+      "model": "CHU2 DSP",
+      "name": "CHU2 DSP",
+      "type": "USB",
+      "chipType": "jiu",
+      "eqBands": 5,
+      "flags": [
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "069eed07-c968-427e-9243-32663ad6eb25",
+      "model": "DAWN PRO2",
+      "name": "DAWN PRO2",
+      "type": "USB",
+      "chipType": "spv",
+      "eqBands": 8,
+      "flags": [
+        "isDacAmp",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "6a891a77-5a54-4c71-9c6a-af6fdb65ecb0",
+      "model": "ddHiFi DSP IEM - Memory",
+      "name": "ddHiFi DSP IEM - Memory",
+      "type": "USB",
+      "chipType": "spv",
+      "eqBands": 8,
+      "flags": [
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "175b4b8f-2853-4bfe-8c91-5c6c5430d020",
+      "model": "Deco Audio System",
+      "name": "Deco Audio System",
+      "type": "USB",
+      "chipType": "spv",
+      "eqBands": 8,
+      "flags": [
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "748d467b-c024-4a0f-ad08-6a21df2cef05",
+      "model": "DISCDREAM",
+      "name": "DISCDREAM",
+      "type": "USB",
+      "chipType": "comture",
+      "eqBands": 5,
+      "flags": [
+        "retrieveSkuViaSn"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "504c0449-8d79-4439-8825-6944474f66ab",
+      "model": "DUSK-SP",
+      "name": "DUSK-SP",
+      "type": "USB",
+      "chipType": "synopsys",
+      "eqBands": 9,
+      "flags": [
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "7ba57e23-b6e5-4ffb-9398-da8639eaddad",
+      "model": "E.S.combo",
+      "name": "E.S.combo",
+      "type": "USB",
+      "chipType": "spv",
+      "eqBands": 8,
+      "flags": [
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "f92054d7-b36e-492f-8d3b-db2b935c3279",
+      "model": "ECHO-B",
+      "name": "ECHO-B",
+      "type": "USB",
+      "chipType": "synopsys",
+      "eqBands": 9,
+      "flags": [
+        "isDacAmp",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "6c12817e-eb67-4b62-9a91-170e6bd138e1",
+      "model": "Echo-BP",
+      "name": "Echo-BP",
+      "type": "USB",
+      "chipType": "jieliusb",
+      "eqBands": 32,
+      "flags": [
+        "isDacAmp",
+        "isTotalGainSupported",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "e39f79d7-3cb1-40c5-987c-982243e19673",
+      "model": "FreeDSP",
+      "name": "FreeDSP",
+      "type": "USB",
+      "chipType": "synopsys",
+      "eqBands": 9,
+      "flags": [
+        "isDacAmp",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "666c7b9f-46fc-42a7-83ff-dd1c9f2c5f8b",
+      "model": "FreeDSP Mini",
+      "name": "FreeDSP Mini",
+      "type": "USB",
+      "chipType": "spv",
+      "eqBands": 8,
+      "flags": [
+        "isDacAmp",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "3a3ebcb5-7605-4d1f-9e27-3fd3d8a3af0e",
+      "model": "FreeDSP Pro",
+      "name": "FreeDSP Pro",
+      "type": "USB",
+      "chipType": "spv",
+      "eqBands": 8,
+      "flags": [
+        "isDacAmp",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "b30e3988-a9f9-432c-b41d-9d413ecb86d4",
+      "model": "INN Deco75-DH Audio",
+      "name": "INN Deco75-DH Audio",
+      "type": "USB",
+      "chipType": "spv",
+      "eqBands": 8,
+      "flags": [
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "43f9ae52-3056-4007-9132-4e580d67a828",
+      "model": "MAY",
+      "name": "MAY",
+      "type": "USB",
+      "chipType": "synopsys",
+      "eqBands": 9,
+      "flags": [
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "3079fc71-46c4-412e-bc58-8c4887989bf1",
+      "model": "MOONDROP CDSP",
+      "name": "MOONDROP CDSP",
+      "type": "USB",
+      "chipType": "jiu",
+      "eqBands": 5,
+      "flags": [
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "fa25a8eb-e843-448a-9518-649bcc5b39ee",
+      "model": "MOONDROP Click",
+      "name": "MOONDROP Click",
+      "type": "USB",
+      "chipType": "synopsys",
+      "eqBands": 5,
+      "flags": [
+        "isDacAmp",
+        "retrieveSkuViaSn"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "9d2df209-b630-4f67-9fc5-2739ab28ac3f",
+      "model": "MOONDROP DAWN 3.5",
+      "name": "MOONDROP DAWN 3.5",
+      "type": "USB",
+      "chipType": "comture",
+      "eqBands": 5,
+      "flags": [
+        "isDacAmp",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "d5e2c741-b352-4ecc-8d7e-525a82a22ad5",
+      "model": "MOONDROP DAWN 4.4",
+      "name": "MOONDROP DAWN 4.4",
+      "type": "USB",
+      "chipType": "comture",
+      "eqBands": 5,
+      "flags": [
+        "isDacAmp",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "01550043-45b9-4b49-85e9-08e2938ff2b1",
+      "model": "MOONDROP DAWN PRO",
+      "name": "MOONDROP DAWN PRO",
+      "type": "USB",
+      "chipType": "comture",
+      "eqBands": 5,
+      "flags": [
+        "isDacAmp",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "9f1fd925-4122-477d-a142-9ae6f931773e",
+      "model": "Moondrop DHA15",
+      "name": "Moondrop DHA15",
+      "type": "USB",
+      "chipType": "spv",
+      "eqBands": 8,
+      "flags": [
+        "isTotalGainSupported",
+        "isPreGainSupported",
+        "retrieveSkuViaSn"
+      ],
+      "supportedFilterTypes": [
+        "Peaking",
+        "HighShelf",
+        "LowShelf",
+        "HighPass",
+        "LowPass"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "76ebb497-cab3-4665-b217-f7788dec8ea9",
+      "model": "MOONDROP Gaming Maestro",
+      "name": "MOONDROP Gaming Maestro",
+      "type": "USB",
+      "chipType": "jieliusb",
+      "eqBands": 10,
+      "flags": [
+        "istws",
+        "isGamingHeadphone",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "d46e6223-c3d9-4992-bb66-f752cca65b16",
+      "model": "MOONDROP GM01 Pro",
+      "name": "MOONDROP GM01 Pro",
+      "type": "USB",
+      "chipType": "jieliusb",
+      "eqBands": 10,
+      "flags": [
+        "isGamingHeadphone",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "8b31bedb-6d5d-4c8d-aff4-13aca4186843",
+      "model": "MOONDROP JIU",
+      "name": "MOONDROP JIU",
+      "type": "USB",
+      "chipType": "jiu",
+      "eqBands": 5,
+      "flags": [
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "395619a3-3442-419a-a598-94f9f1d4ef4b",
+      "model": "MOONDROP Marigold",
+      "name": "MOONDROP Marigold",
+      "type": "USB",
+      "chipType": "spv",
+      "eqBands": 8,
+      "flags": [
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "37d0f031-f977-4c12-81f7-77e978066b2b",
+      "model": "MOONDROP Moonriver2 Ti",
+      "name": "MOONDROP Moonriver2 Ti",
+      "type": "USB",
+      "chipType": "comture",
+      "eqBands": 5,
+      "flags": [
+        "isDacAmp",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "02792810-d474-4372-ae71-bac2efff2c65",
+      "model": "MOONDROP Nicebuds DSP",
+      "name": "MOONDROP Nicebuds DSP",
+      "type": "USB",
+      "chipType": "jieli",
+      "eqBands": 10,
+      "flags": [
+        "istws",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "97778394-2d4b-49da-bd45-416213b2baff",
+      "model": "Moondrop Old Fashioned",
+      "name": "Moondrop Old Fashioned",
+      "type": "USB",
+      "chipType": "jiu",
+      "eqBands": 5,
+      "flags": [
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "1cfb341f-692f-476e-bbfe-8bdbabc185c3",
+      "model": "MOONDROP Position",
+      "name": "MOONDROP Position",
+      "type": "USB",
+      "chipType": "spv",
+      "eqBands": 8,
+      "flags": [
+        "isGamingHeadphone",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "23d46ee2-3926-4c84-8b40-2fc6f08e12f0",
+      "model": "MOONDROP Rays",
+      "name": "MOONDROP Rays",
+      "type": "USB",
+      "chipType": "spv",
+      "eqBands": 8,
+      "flags": [
+        "isGamingHeadphone",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "c0a224c7-b6e1-4245-9f30-7f5233e082a5",
+      "model": "MOONDROP X AG Rays",
+      "name": "MOONDROP X AG Rays",
+      "type": "USB",
+      "chipType": "spv",
+      "eqBands": 8,
+      "flags": [
+        "isGamingHeadphone",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "22a34fac-c91d-465a-ad5c-1898c773fff6",
+      "model": "MOONRIVER 3",
+      "name": "MOONRIVER 3",
+      "type": "USB",
+      "chipType": "spv",
+      "eqBands": 8,
+      "flags": [
+        "istws",
+        "isDacAmp",
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
+      "status": "read"
+    },
+    {
+      "uuid": "c3df7be3-6410-4f7c-958b-b02385d3ddcd",
+      "model": "Starlight",
+      "name": "Starlight",
+      "type": "USB",
+      "chipType": "synopsys",
+      "eqBands": 9,
+      "flags": [
+        "retrieveSkuViaSn",
+        "hasotaconfig"
+      ],
+      "evidence": "Public Moondrop app catalogue, ProductType=USB",
       "status": "read"
     }
   ]

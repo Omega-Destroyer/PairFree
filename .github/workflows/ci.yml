@@ -29,6 +29,29 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tools -v
 
+  research:
+    name: Vendor research package
+    if: github.event_name == 'pull_request'
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Check each research package the pull request touches
+        run: |
+          brands=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" | sed -n 's#^data/\([^/]*\)/research/.*##p;s#^docs/\([^/]*\)/FINDINGS.md##p' | sort -u)
+          status=0
+          for brand in $brands; do
+            echo "::group::$brand"
+            python tools/check_research.py --brand "$brand" --legacy --prompt || status=1
+            echo "::endgroup::"
+          done
+          exit $status
+
   workflows:
     name: Workflow lint
     timeout-minutes: 20

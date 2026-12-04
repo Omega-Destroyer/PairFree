@@ -48,16 +48,19 @@ The app is the source of truth. Do not stop at the first screen. Do not say some
 2. **Find the transport.** Classic Bluetooth serial (RFCOMM) or Bluetooth LE (GATT); the service, characteristic and write/notify UUIDs; whether it is a known family; how a frame is built (header, length, command, payload, checksum, byte order); the pacing between messages; how the app opens the channel and what it sends first.
 3. **Find the model table.** Every model the app supports, **earbuds, headphones and speakers alike**, with its names as a phone shows them, product or model ids, chip family and features. Look for per-model feature flags, capability masks and config files in assets. List a model even if you cannot yet say what it does.
 4. **Find every command and setting.** Start from each screen and follow the calls down to the bytes. For each: the screen and label, the command id, its direction (read, write, notification), the exact payload layout (offsets, widths, value meanings, ranges, units), how the reply is parsed, and which models or firmware have it. Cover at least: battery, noise control modes, equalizer (presets and custom bands with frequency, gain and Q), touch and button controls, in-ear detection, multipoint, game or low-latency mode, voice prompts, timers, find my earbuds, firmware version, codecs, hearing test or personal sound, and anything else the app offers. For speakers also: volume, stereo pairing and party or multi-speaker linking, input source, lights and sound modes, alarms and timers, and anything else the app offers them. Treat speakers with the same rigour as the earbuds; do not skip them because PairFree has none.
-5. **Account for every id.** Every command, function or item in the app's tables ends up described, or listed with the reason it was not.
-6. **Verify.** Confirm a byte layout against a second place in the code (the builder and the parser), a test vector in the app, or by running the code (an emulator run for native encoders). Record which.
+5. **Account for every id.** Every command, function or item in the app's tables ends up described, or listed with the reason it was not (`unused_reason` in `commands.json`).
+6. **Read the labels, not only the bytes.** A control whose layout is known but whose meaning is not is unfinished, and "labels need a UI table" is a task, not a blocker: the screen's own strings and tables are in the app. For every touch, button, gesture, mode, level or list control record in `controls.json`: every slot or gesture and its place in the payload with the app's own English label; the full action or value table (`raw -> label`) per feature version (a new version is not assumed to share an old one's table); the order the UI lists them; which models or versions have each; the defaults; units for numbers; the ear or side layout; and any rule that makes one setting depend on another. Follow the screen's code from the visible option to the command that is sent; Flutter apps keep their texts in a string pool next to the screen's functions, Java apps in resources and the screen's classes. Say which function showed each. Only a label the app does not hold may be left for a recording, written as `blocked: <reason>; checked: <what you opened and what it showed>`.
+7. **Find how the app identifies a product.** For each product: the Bluetooth names, service UUIDs, USB vendor and product ids and product string, serial or SKU lookup, or server table the app uses to tell it apart and to choose its protocol, and every name the app holds. If it comes from a server, say which request and what the reply holds (without contacting it). Write it in `routing.json`.
+8. **Record test vectors.** Every worked example, and every output of a native encoder or checksum you ran, goes into `vectors.json` as hexadecimal with its inputs, so PairFree's tests can load it.
+9. **Verify.** Confirm a byte layout against a second place in the code (the builder and the parser), a test vector in the app, or by running the code (an emulator run for native encoders). Record which.
 
 ## Step 3: other projects only check or fill gaps
 
 Only after the app, and only for what the app cannot give (a packed app, a server-side table, a model the app no longer lists), you may consult open-source projects for the same vendor or chip. Check each licence: from GPL or AGPL projects take facts, never code. Name every project you use. **Where the app and an open-source project disagree, the app wins**; write the difference and its evidence under "Differences from other projects" in `OPEN.md`.
 
-## Step 4: the files to produce in `submission/`
+## Step 4: the files to produce in `submission/` (package v1)
 
-Plain text; `<vendor>` is lowercase.
+Plain text; `<vendor>` is lowercase. Nine files.
 
 | File | Contents |
 |---|---|
@@ -66,6 +69,9 @@ Plain text; `<vendor>` is lowercase.
 | `models.json` | One entry per model: `name`, `kind` (`earbuds`, `headphones` or `speaker`), `bluetooth_names`, `product_ids`, `chip`, `features` (list), `evidence`, `status`. |
 | `commands.json` | One entry per command or message: `id`, `name`, `direction`, `payload` (layout), `values`, `reply`, `models`, `screen`, `evidence`, `status`. |
 | `settings.md` | Every setting by app screen: label, how it is read and written (command ids), value meanings, ranges, which models have it. |
+| `controls.json` | One entry per control the app offers: `id`, `screen`, `label` (the app's own English text), `kind` (`toggle`, `choice`, `level`, `action`, `gesture_map`, `text`, `info`, `eq`, `list`), `read` and `write` (command ids of `commands.json`), `layout`, `values` (`raw -> label`, for toggle and choice), `min`, `max` and `unit` (level), `slots` (each with its `label`, in payload order) and `actions` (`raw -> label`, per feature version) for a `gesture_map`, `models` (or `"all"`), `defaults`, `evidence`, `status`. |
+| `routing.json` | `identification` (a paragraph: how the app finds its product among the paired or connected devices) and `products`: `name`, `kind`, `transport` (list of `classic`, `ble`, `usb-hid`, `usb-control`, `speaker-ble`, `wifi`), `protocol`, `features`, `eq_route`, `identify` (`via`: `name`, `service`, `sku`, `server`, `usb-product-string`, `usb-id`, `manual` or `none`; with the names, UUIDs or ids), `evidence`, `status`. |
+| `vectors.json` | `vectors`: `name`, `input` (the values it was built from), `bytes` (hex), `evidence`, `status`. Hand-built frames and native-encoder outputs. |
 | `OPEN.md` | Everything unfinished, each as `blocked: <reason>; checked: <what you opened and what it showed>`; the "Never send" list; "Differences from other projects"; and the questions only a recording or a person with the earbuds can settle (say exactly what to record or ask). |
 
 Every entry has:
@@ -82,6 +88,14 @@ In `submission/`, find and fix:
 - pasted code (Java or Kotlin keywords, `import java`, `import android`, smali, disassembly listings);
 - any APK, `.so`, `.dex`, image or other file copied from the app, and any file over 1 MB;
 - table rows without `evidence` or `status`, and `OPEN.md` entries without `checked:`.
+
+Then run PairFree's own checker on your package and fix everything it reports until it prints no error:
+
+```
+python PairFree/tools/check_research.py submission/
+```
+
+It checks the files above, that every control has labels and value tables, that every product has a route and a way it is identified, that vectors are hexadecimal, and that nothing forbidden is in the package. A warning is a place where whoever builds from your files will have to read the app again; clear those too.
 
 Re-read `FINDINGS.md` once as a stranger: could someone build the support from these files without opening the app?
 

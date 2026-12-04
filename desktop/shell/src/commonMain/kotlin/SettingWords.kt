@@ -38,6 +38,8 @@ class SettingWords(private val strings: DesktopStrings) {
             "sound_effects" -> "setting_group_sound_effects"
             "noise_adaptive" -> "setting_group_noise_adaptive"
             "find" -> "find_earbuds"
+            "noise_button" -> "setting_moondrop_group_noise_button"
+            "sleep_sounds" -> "setting_moondrop_group_sleep"
             "psap" -> "setting_group_psap"
             "personifi" -> "setting_group_personifi"
             "le_audio" -> "setting_group_le_audio"
@@ -145,6 +147,34 @@ class SettingWords(private val strings: DesktopStrings) {
     else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key.startsWith("jb_")) t(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: "unknown") else if (key.startsWith("jbl_av_band_")) t("setting_jbl_av_band", key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
         "dell_conversation_focus" -> t("noise_control")
         "moondrop_dac_gain" -> t("setting_moondrop_dac_gain")
+        "moondrop_sleep_playing" -> t("setting_moondrop_sleep_playing")
+        "moondrop_sleep_volume" -> t("setting_moondrop_sleep_volume")
+        "moondrop_sleep_minutes" -> t("setting_moondrop_sleep_minutes")
+        "moondrop_in_ear" -> t("setting_moondrop_in_ear")
+        "moondrop_led" -> t("setting_moondrop_led")
+        "moondrop_multipoint" -> t("setting_moondrop_multipoint")
+        "moondrop_spatial_audio" -> t("setting_moondrop_spatial_audio")
+        "moondrop_dual_mic_enc" -> t("setting_moondrop_dual_mic_enc")
+        "moondrop_lr_reverse" -> t("setting_moondrop_lr_reverse")
+        "moondrop_auto_sleep" -> t("setting_moondrop_auto_sleep")
+        "moondrop_knock" -> t("setting_moondrop_knock")
+        "moondrop_wind" -> t("setting_moondrop_wind")
+        "moondrop_battery_saver" -> t("setting_moondrop_battery_saver")
+        "moondrop_post_gain_enable" -> t("setting_moondrop_post_gain_enable")
+        "moondrop_post_gain" -> t("setting_moondrop_post_gain")
+        "moondrop_lc3" -> t("setting_moondrop_lc3")
+        "moondrop_ldac" -> t("setting_moondrop_ldac")
+        "moondrop_lhdc" -> t("setting_moondrop_lhdc")
+        "moondrop_anc_strength" -> t("setting_moondrop_anc_strength")
+        "moondrop_anc_cycle_enabled" -> t("setting_moondrop_cycle_enabled")
+        "moondrop_anc_cycle_anc" -> t("setting_moondrop_cycle_anc")
+        "moondrop_anc_cycle_off" -> t("setting_moondrop_cycle_off")
+        "moondrop_anc_cycle_transparency" -> t("setting_moondrop_cycle_transparency")
+        "moondrop_anc_cycle_order" -> t("setting_moondrop_cycle_order")
+        "moondrop_touch_left_double2" -> t("setting_moondrop_touch_double2")
+        "moondrop_touch_left_triple2" -> t("setting_moondrop_touch_triple2")
+        "moondrop_touch_right_double2" -> t("setting_moondrop_touch_double2")
+        "moondrop_touch_right_triple2" -> t("setting_moondrop_touch_triple2")
         "moondrop_touch_left_single" -> t("setting_touch_single")
         "moondrop_touch_left_double" -> t("setting_touch_double")
         "moondrop_touch_left_triple" -> t("setting_touch_triple")
@@ -1397,6 +1427,17 @@ class SettingWords(private val strings: DesktopStrings) {
         })
         key == "sk_led_mode" -> t(when (option) { "off" -> "action_off"; "breathing" -> "setting_sk_led_breathing"; "solid" -> "setting_sk_led_solid"; else -> "setting_sk_led_random" })
         key == "sk_led_color" -> t(when (option) { "red" -> "setting_sk_color_red"; "orange" -> "setting_sk_color_orange"; "yellow" -> "setting_sk_color_yellow"; "green" -> "setting_sk_color_green"; "cyan" -> "setting_sk_color_cyan"; "blue" -> "setting_sk_color_blue"; "purple" -> "setting_sk_color_purple"; "pink" -> "setting_sk_color_pink"; else -> "setting_sk_color_white" })
+        key == "moondrop_anc_strength" -> t(if (option == "deep_sea") "setting_moondrop_strength_deep_sea" else "setting_moondrop_strength_comfort")
+        key == "moondrop_lc3" || key == "moondrop_ldac" || key == "moondrop_lhdc" -> t(if (option == "on") "on" else "action_off")
+        key == "moondrop_anc_cycle_order" -> t(when (option) {
+            "anc_off_transparency" -> "setting_moondrop_order_anc_off_transparency"
+            "off_anc_transparency" -> "setting_moondrop_order_off_anc_transparency"
+            "transparency_anc_off" -> "setting_moondrop_order_transparency_anc_off"
+            "anc_transparency_off" -> "setting_moondrop_order_anc_transparency_off"
+            "off_transparency_anc" -> "setting_moondrop_order_off_transparency_anc"
+            "transparency_off_anc" -> "setting_moondrop_order_transparency_off_anc"
+            else -> "unknown"
+        })
         key.startsWith("moondrop_touch_") -> t(when (option) {
             "play_pause" -> "action_play_pause"
             "previous" -> "action_previous"
@@ -2083,6 +2124,13 @@ class SettingWords(private val strings: DesktopStrings) {
         "restart" -> "setting_restart"
         "power_off" -> "setting_power_off"
         "sh_touch_default", "moondrop_touch_default" -> "setting_sh_touch_default"
+        "moondrop_find_left" -> "setting_sh_find_left"
+        "moondrop_sleep_next" -> "setting_moondrop_sleep_next"
+        "moondrop_sleep_previous" -> "setting_moondrop_sleep_previous"
+        "moondrop_sleep_stop" -> "setting_moondrop_sleep_stop"
+        "moondrop_find_right" -> "setting_sh_find_right"
+        "moondrop_find_both" -> "setting_moondrop_find_both"
+        "moondrop_find_stop" -> "setting_find_stop"
         "sh_personalized_reset" -> "setting_sh_personalized_reset"
         "sh_find_left" -> "setting_sh_find_left"
         "sh_find_right" -> "setting_sh_find_right"

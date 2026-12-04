@@ -247,8 +247,8 @@ BRANDS = [
         lead="PairFree is a free, open-source Android and Windows app that controls Moondrop's earbuds and headphones (the Space Travel 2, Golden Ages, Pill, Pudding and the rest of the app's Bluetooth range) without the Moondrop app: no account, no internet access.",
         does=[
             "Battery for each earbud and the case.",
-            "Touch controls: five gestures for each earbud with the app's actions, on the products that have them.",
-            "Noise control (off, noise cancelling, transparency) on the Space Travel 2 and Golden Ages 2, and the Space Travel 2's DAC gain.",
+            "Touch controls (Touch V2, V3 and V4), noise control with its wind switch, strength and button cycle, and the equalizer with presets and a gain for each band.",
+            "Wear detection, LED, dual-device connection, spatial audio, dual-mic ENC, channel swap, auto sleep, knock detection, battery saver, EQ post-gain, codec switches, find, and the white noise on the earbuds.",
         ],
         notes="Moondrop support is read from the Moondrop app 2.28.0c-261203ai and from the Mooncontroller project's hardware reports. It has not been tried with PairFree on any product yet; the equalizer and the app's other controls are researched and built one at a time.",
     ),

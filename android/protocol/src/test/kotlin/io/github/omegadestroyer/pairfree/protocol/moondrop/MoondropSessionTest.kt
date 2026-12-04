@@ -185,4 +185,244 @@ class MoondropSessionTest {
         assertNull(s.change(SettingChange.Choice("moondrop_touch_left_single", "dance")))
         for (ok in listOf("001d2c01", "001d2c02", "001d2c03 12 33 00 44 77")) assertTrue(s.allowed(ok.bytes()), ok)
     }
+
+    /** A session after the negotiation and a feature list of [ids] (each at version 1) whose reads have not been answered yet. */
+    private fun with(vararg ids: Int, product: MoondropModel? = null): MoondropSession {
+        val s = MoondropSession(product)
+        s.feed("000a8300 00 03 03 00".bytes())
+        s.takeOutbox()
+        s.feed(("001d0101 00" + ids.joinToString("") { "%02x01".format(it) }).bytes())
+        s.takeOutbox()
+        return s
+    }
+
+    private fun toggleRow(s: MoondropSession, key: String) = s.groups.flatMap { it.settings }.first { it.key == key } as Setting.Toggle
+
+    @Test
+    fun aSwitchSettingShowsWhenItsReadIsAnsweredAndWritesOneByte() {
+        val s = with(0x11, 0x13)
+        assertTrue(s.groups.isEmpty())
+        s.feed("001d2301 01".bytes())
+        assertTrue(toggleRow(s, "moondrop_in_ear").on)
+        assertEquals(listOf("001d220200"), s.change(SettingChange.Toggle("moondrop_in_ear", false))!!.map { it.hex() })
+        assertEquals(listOf("001d2201"), s.takeReadBacks().map { it.hex() })
+        assertFalse(toggleRow(s, "moondrop_in_ear").on)
+        // The same row for a feature the earbuds do not list is refused; so is a wrong kind of change.
+        assertNull(with(0x13).change(SettingChange.Toggle("moondrop_in_ear", true)))
+        assertNull(s.change(SettingChange.Choice("moondrop_in_ear", "on")))
+    }
+
+    @Test
+    fun theBatterySaverIsTheInverseOfDynamicBass() {
+        val s = with(0x1b)
+        s.feed("001d3701 00".bytes())
+        assertTrue(toggleRow(s, "moondrop_battery_saver").on)
+        assertEquals(listOf("001d360200"), s.change(SettingChange.Toggle("moondrop_battery_saver", true))!!.map { it.hex() })
+        assertEquals(listOf("001d360201"), s.change(SettingChange.Toggle("moondrop_battery_saver", false))!!.map { it.hex() })
+        // The change notification updates it.
+        s.feed("001d3681 00".bytes())
+        assertTrue(toggleRow(s, "moondrop_battery_saver").on)
+    }
+
+    @Test
+    fun ancV3ReadsAndWritesTheModeTheWindSwitchTheStrengthAndTheButtonsCycle() {
+        val s = with(0x21)
+        s.feed("001d4303 04".bytes())
+        assertEquals(Value.Number(Command.ANC_MODE.labels.entries.first { it.value == "anc" }.key), s.state.values[Command.ANC_MODE])
+        assertEquals(listOf(0, 1, 2, 3), s.state.noiseModeValues)
+        val off = Command.ANC_MODE.labels.entries.first { it.value == "off" }.key
+        val transparency = Command.ANC_MODE.labels.entries.first { it.value == "transparency" }.key
+        assertEquals(listOf("001d420400"), s.set(Command.ANC_MODE, off)!!.map { it.hex() })
+        assertEquals(listOf("001d4203"), s.takeReadBacks().map { it.hex() })
+        assertEquals(listOf("001d420402"), s.set(Command.ANC_MODE, transparency)!!.map { it.hex() })
+        s.feed("001d4305 01".bytes())
+        assertTrue(toggleRow(s, "moondrop_wind").on)
+        assertEquals(listOf("001d420600"), s.change(SettingChange.Toggle("moondrop_wind", false))!!.map { it.hex() })
+        s.feed("001d4308 01".bytes())
+        val strength = s.groups.flatMap { it.settings }.first { it.key == "moondrop_anc_strength" } as Setting.Choice
+        assertEquals("deep_sea", strength.value)
+        assertEquals(listOf("001d420700"), s.change(SettingChange.Choice("moondrop_anc_strength", "comfort"))!!.map { it.hex() })
+        assertEquals(listOf("001d4208"), s.takeReadBacks().map { it.hex() })
+        // The button's cycle: five bytes, ENABLED, ACON, ACOFF, TP, ORDER.
+        s.feed("001d4329 01 01 01 01 03".bytes())
+        val cycle = s.groups.first { it.key == "noise_button" }.settings
+        assertEquals(5, cycle.size)
+        assertEquals("anc_transparency_off", (cycle[4] as Setting.Choice).value)
+        assertEquals(listOf("001d422a0101000103"), s.change(SettingChange.Toggle("moondrop_anc_cycle_off", false))!!.map { it.hex() })
+        assertEquals(listOf("001d422a0101000104"), s.change(SettingChange.Choice("moondrop_anc_cycle_order", "off_transparency_anc"))!!.map { it.hex() })
+        assertNull(s.change(SettingChange.Toggle("moondrop_anc_cycle_order", true)))
+    }
+
+    @Test
+    fun ancV2UsesItsOwnFeatureAndTheSameModeBytes() {
+        val s = with(0x20)
+        s.feed("001d4103 02".bytes())
+        assertEquals(Value.Number(Command.ANC_MODE.labels.entries.first { it.value == "transparency" }.key), s.state.values[Command.ANC_MODE])
+        val anc = Command.ANC_MODE.labels.entries.first { it.value == "anc" }.key
+        assertEquals(listOf("001d400404"), s.set(Command.ANC_MODE, anc)!!.map { it.hex() })
+        // The V2 cycle is read for the report and no row is built from it.
+        s.feed("001d4129 01 01 01 01 00".bytes())
+        assertTrue(s.groups.none { it.key == "noise_button" })
+    }
+
+    @Test
+    fun theAudibleFindWritesATargetAndStopsWithAnEmptyBody() {
+        val s = with(0x22)
+        val find = s.groups.first { it.key == "find" }.settings.map { it.key }
+        assertEquals(listOf("moondrop_find_left", "moondrop_find_right", "moondrop_find_both", "moondrop_find_stop"), find)
+        assertEquals(listOf("001d440100"), s.change(SettingChange.Press("moondrop_find_left"))!!.map { it.hex() })
+        assertEquals(listOf("001d440102"), s.change(SettingChange.Press("moondrop_find_both"))!!.map { it.hex() })
+        assertEquals(listOf("001d4402"), s.change(SettingChange.Press("moondrop_find_stop"))!!.map { it.hex() })
+        assertNull(with(0x11).change(SettingChange.Press("moondrop_find_left")))
+    }
+
+    @Test
+    fun touchV3HasSevenSlotsAndTouchV4FiveWithTheSameActions() {
+        val v3 = with(0x1a)
+        v3.feed("001d3501 11 22 33 44 55 66 77".bytes())
+        v3.feed("001d3502 12 22 33 44 55 66 77".bytes())
+        val left = v3.groups.first { it.key == "touch_left" }.settings
+        assertEquals(listOf("single", "double", "triple", "hold1", "hold3", "double2", "triple2"), left.map { it.key.removePrefix("moondrop_touch_left_") })
+        assertEquals(listOf("001d3403 12 22 33 44 55 66 70".replace(" ", "")), v3.change(SettingChange.Choice("moondrop_touch_right_triple2", "none"))!!.map { it.hex() })
+        val v4 = with(0x1f)
+        v4.feed("001d3f04 12 33 00 44 75".bytes())
+        assertEquals(5, v4.groups.first { it.key == "touch_right" }.settings.size)
+        assertEquals(listOf("001d3e0512330044 75".replace(" ", "")), v4.change(SettingChange.Choice("moondrop_touch_left_single", "play_pause"))!!.map { it.hex() })
+        // Knock detection shares feature 0x1F and is a switch of its own.
+        v4.feed("001d3f01 01".bytes())
+        assertTrue(toggleRow(v4, "moondrop_knock").on)
+    }
+
+    @Test
+    fun thePostGainLevelIsInWholeDecibelsOfTenthsAndFollowsItsSwitch() {
+        val s = with(0x24)
+        s.feed("001d4901 32".bytes())
+        s.feed("001d4903 00".bytes())
+        val level = s.groups.flatMap { it.settings }.first { it.key == "moondrop_post_gain" } as Setting.Level
+        assertEquals(5, level.value)
+        assertFalse(level.enabled)
+        assertEquals(listOf("001d480250"), s.change(SettingChange.Level("moondrop_post_gain", 8))!!.map { it.hex() })
+        assertEquals(listOf("001d480296"), s.change(SettingChange.Level("moondrop_post_gain", 99))!!.map { it.hex() })
+    }
+
+    @Test
+    fun aCodecIsAChoiceTheScreenConfirms() {
+        val s = with(0x10)
+        s.feed("001d2102 01".bytes())
+        val ldac = s.groups.flatMap { it.settings }.first { it.key == "moondrop_ldac" } as Setting.Choice
+        assertEquals("on", ldac.value)
+        assertEquals(listOf("001d200400"), s.change(SettingChange.Choice("moondrop_ldac", "off"))!!.map { it.hex() })
+        assertTrue(s.allowed("001d2004 00".bytes()))
+    }
+
+    @Test
+    fun everyCatalogueProductIsAModelAndTheSpeakerIsNot() {
+        assertTrue(MoondropModels.ALL.size >= 40)
+        assertEquals("Moondrop Alice", MoondropModels.fromName("moondrop alice")!!.name)
+        assertNull(MoondropModels.fromName("MOONDROP MM3A"))
+        // The Audio Curation table is a model's own: only the Space Travel 2 and the Golden Ages 2 have one.
+        assertEquals(listOf("Moondrop Golden Ages 2", "Space Travel 2"), MoondropModels.ALL.filter { it.curation.isNotEmpty() }.map { it.name }.sorted())
+        // Never sent: the power-off timers, the firmware feature, the storage feature.
+        val s = MoondropSession(null)
+        for (no in listOf("001d3201", "001d3203", "001d0c01", "001d3a01 00", "001d0c02")) assertFalse(s.allowed(no.bytes()), no)
+    }
+
+    @Test
+    fun theEqualizerKeepsEachBandsFrequencyQAndFilterAndChangesOnlyTheGain() {
+        val s = with(0x05)
+        s.feed("001d0b00 01".bytes())
+        s.feed("001d0b01 03 01 02 03".bytes())
+        s.feed("001d0b02 02".bytes())
+        assertFalse(s.bandEq.available)
+        s.feed("001d0b04 02".bytes())
+        assertEquals(listOf("001d0a050001"), s.takeOutbox().map { it.hex() })
+        // Two bands with a pre-gain of 16: 100 Hz Q 1.0 filter 13 gain +1 dB, and 1000 Hz Q 0.5 filter 13 gain -1 dB.
+        s.feed("001d0b05 00 01 0010 0064 1000 0d 003c 03e8 0800 0d ffc4".bytes())
+        assertTrue(s.bandEq.available)
+        assertEquals(listOf(100, 1000), s.bandEq.eqBandsHz)
+        assertEquals(listOf("Preset 1", "Preset 2", "Preset 3"), s.bandEq.eqPresetNames)
+        assertEquals("Preset 2", s.bandEq.eqReport!!.preset)
+        assertEquals(listOf(1, -1), s.bandEq.eqReport!!.gains)
+        // +3 dB and -2 dB: the same frequencies, Qs, filters and pre-gain, new gains (180 and -120), then the reads.
+        val frames = s.bandEq.eqCustomFrames(listOf(3, -2))!!.map { it.hex() }
+        assertEquals(
+            listOf("001d0a06 00 01 0010 0064 1000 0d 00b4 03e8 0800 0d ff88".replace(" ", ""), "001d0a02", "001d0a050001"),
+            frames,
+        )
+        assertNull(s.bandEq.eqCustomFrames(listOf(1)))
+        // A preset: select it, then read the selection and the bands.
+        assertEquals(listOf("001d0a0301", "001d0a02", "001d0a050001"), s.bandEq.eqPresetFrames("Preset 1")!!.map { it.hex() })
+        assertNull(s.bandEq.eqPresetFrames("Loud"))
+        // Seven bands go out in chunks of at most seven records; a selection notification and a band notification re-read the bands.
+        s.feed("001d0a81 03".bytes())
+        assertEquals(listOf("001d0a050001"), s.takeOutbox().map { it.hex() })
+        s.feed("001d0a8200".bytes().let { "001d0a82 01 01".bytes() })
+        assertEquals(listOf("001d0a050101"), s.takeOutbox().map { it.hex() })
+        // A reply that is not a whole number of records is ignored.
+        s.feed("001d0b05 00 01 0010 0064".bytes())
+        assertEquals(listOf(100, 1000), s.bandEq.eqBandsHz)
+    }
+
+    @Test
+    fun moreThanSevenBandsAreWrittenInChunks() {
+        val s = with(0x05)
+        s.feed("001d0b00 01".bytes())
+        val record = "0064 1000 0d 0000"
+        s.feed(("001d0b05 00 08" + " " + record.repeat(9).replace(" ", "")).bytes().let { ("001d0b05 00 08 " + (record.replace(" ", "")).repeat(9)).bytes() })
+        assertEquals(9, s.bandEq.eqBandsHz.size)
+        val frames = s.bandEq.eqCustomFrames(List(9) { 0 })!!
+        assertEquals(listOf(0, 7), listOf(frames[0][4].toInt(), frames[1][4].toInt()))
+        assertEquals(6, frames[0][5].toInt())
+        assertEquals(8, frames[1][5].toInt())
+    }
+
+    @Test
+    fun theAirohaProductSendsTheCoefficientContainerThenTheBandsForItsScreen() {
+        val garden = MoondropModels.fromName("MOONDROP The Garden")!!
+        assertEquals("airoha", garden.eqBackend)
+        val s = with(0x05, product = garden)
+        s.feed("001d0b00 01".bytes())
+        s.feed("001d0b05 00 00 0000 03e8 1000 0d 0000".bytes())
+        val frames = s.bandEq.eqCustomFrames(listOf(3))!!
+        assertEquals("001d0a082ce4", frames.first().hex())
+        val chunks = frames.drop(1).takeWhile { it.hex().startsWith("001d0a06") }
+        assertTrue(chunks.isNotEmpty() && chunks.all { it.size == 4 + 64 })
+        assertEquals(chunks.indices.toList(), chunks.map { it[4].toInt() })
+        // The element of 48 kHz inside the container is the documented one-band vector: id 2, 13 words.
+        val container = chunks.flatMap { it.drop(5) }
+        assertTrue(container.joinToString("") { "%02x".format(it) }.contains("0200" + "0d00" + "0100" + "906b00220" + "89d"))
+        assertEquals("001d0a07 0000 0000 03e8 1000 0d 00b4".replace(" ", ""), frames[1 + chunks.size].hex())
+        assertEquals(listOf("001d0a02", "001d0a050000"), frames.drop(2 + chunks.size).map { it.hex() })
+        // The Garden's other commands are allowed: prepare and the bands' data.
+        assertTrue(s.allowed("001d0a08 2ce4".bytes()))
+        assertTrue(s.allowed("001d0a07 0000".bytes()))
+    }
+
+    @Test
+    fun theWhiteNoiseOnTheEarbudsHasItsSwitchSoundsVolumeAndTimer() {
+        val s = with(0x1d)
+        assertTrue(s.groups.isEmpty())
+        s.feed("001d3b32 ff 00 0000 01".bytes())
+        s.feed("001d3b39 32".bytes())
+        s.feed("001d3b43 1e".bytes())
+        val rows = s.groups.first { it.key == "sleep_sounds" }.settings
+        assertEquals(listOf("moondrop_sleep_playing", "moondrop_sleep_volume", "moondrop_sleep_minutes", "moondrop_sleep_previous", "moondrop_sleep_next", "moondrop_sleep_stop"), rows.map { it.key })
+        assertTrue((rows[0] as Setting.Toggle).on)
+        assertEquals(50, (rows[1] as Setting.Level).value)
+        assertEquals(30, (rows[2] as Setting.Level).value)
+        assertEquals(listOf("001d3a3700"), s.change(SettingChange.Toggle("moondrop_sleep_playing", false))!!.map { it.hex() })
+        assertEquals(listOf("001d3a32"), s.takeReadBacks().map { it.hex() })
+        assertEquals(listOf("001d3a33"), s.change(SettingChange.Press("moondrop_sleep_next"))!!.map { it.hex() })
+        assertEquals(listOf("001d3a34"), s.change(SettingChange.Press("moondrop_sleep_previous"))!!.map { it.hex() })
+        assertEquals(listOf("001d3a31"), s.change(SettingChange.Press("moondrop_sleep_stop"))!!.map { it.hex() })
+        assertEquals(listOf("001d3a3846"), s.change(SettingChange.Level("moondrop_sleep_volume", 70))!!.map { it.hex() })
+        assertEquals(listOf("001d3a4219"), s.change(SettingChange.Level("moondrop_sleep_minutes", 25))!!.map { it.hex() })
+        // The switch's reply carries the switch and the play state; a status with a name puts the state after the name and position.
+        s.feed("001d3b37 01 01".bytes())
+        assertTrue((s.groups.first { it.key == "sleep_sounds" }.settings[0] as Setting.Toggle).on)
+        s.feed("001d3b32 00 02 4142 0000 02".bytes())
+        assertFalse((s.groups.first { it.key == "sleep_sounds" }.settings[0] as Setting.Toggle).on)
+        // Never sent: delete, format, the file upload.
+        for (no in listOf("001d3a20 00", "001d3a21", "001d3a01 00", "001d3a02 00", "001d3a03 00")) assertFalse(s.allowed(no.bytes()), no)
+    }
 }

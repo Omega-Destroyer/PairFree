@@ -1,4 +1,216 @@
 {
+  "soundpeats": {
+    "maker": "SOUNDPEATS",
+    "name": "SOUNDPEATS",
+    "class": "Soundpeats",
+    "page": "docs/devices/soundpeats.md",
+    "slug": "soundpeats",
+    "table": "gen_models_table",
+    "deviations": [
+      "gap_audit",
+      "gradle_task"
+    ]
+  },
+  "soundcore": {
+    "maker": "SOUNDCORE",
+    "name": "Soundcore",
+    "class": "Soundcore",
+    "page": "docs/devices/soundcore.md",
+    "slug": "soundcore",
+    "table": "gen_soundcore_table"
+  },
+  "samsung": {
+    "maker": "SAMSUNG",
+    "name": "Samsung Galaxy Buds",
+    "class": "Samsung",
+    "page": "docs/devices/samsung.md",
+    "slug": "galaxy-buds",
+    "table": "gen_samsung_table",
+    "deviations": [
+      "commands_json"
+    ]
+  },
+  "sony": {
+    "maker": "SONY",
+    "name": "Sony",
+    "class": "Sony",
+    "page": "docs/devices/sony.md",
+    "slug": "sony",
+    "table": "gen_sony_table"
+  },
+  "bose": {
+    "maker": "BOSE",
+    "name": "Bose",
+    "class": "Bose",
+    "page": "docs/devices/bose.md",
+    "slug": "bose",
+    "table": "gen_bose_table"
+  },
+  "jbl": {
+    "maker": "JBL",
+    "name": "JBL",
+    "class": "Jbl",
+    "page": "docs/devices/jbl.md",
+    "slug": "jbl",
+    "table": "gen_jbl_table"
+  },
+  "apple": {
+    "maker": "APPLE",
+    "name": "AirPods and Beats",
+    "class": "Apple",
+    "page": "docs/devices/apple.md",
+    "slug": "airpods-beats",
+    "table": "gen_apple_table",
+    "deviations": [
+      "identify_test"
+    ]
+  },
+  "nothing": {
+    "maker": "NOTHING",
+    "name": "Nothing and CMF",
+    "class": "Nothing",
+    "page": "docs/devices/nothing.md",
+    "slug": "nothing",
+    "table": "gen_nothing_table"
+  },
+  "pixel": {
+    "maker": "PIXEL",
+    "name": "Google Pixel Buds",
+    "class": "Pixel",
+    "page": "docs/devices/pixel.md",
+    "slug": "pixel-buds",
+    "table": "gen_pixel_table"
+  },
+  "qcy": {
+    "maker": "QCY",
+    "name": "QCY",
+    "class": "Qcy",
+    "page": "docs/devices/qcy.md",
+    "slug": "qcy",
+    "table": "gen_qcy_table"
+  },
+  "1more": {
+    "maker": "ONEMORE",
+    "name": "1MORE",
+    "class": "OneMore",
+    "page": "docs/devices/1more.md",
+    "slug": "1more",
+    "table": "gen_1more_table",
+    "id": "onemore"
+  },
+  "earfun": {
+    "maker": "EARFUN",
+    "name": "EarFun",
+    "class": "Earfun",
+    "page": "docs/devices/earfun.md",
+    "slug": "earfun",
+    "table": "gen_earfun_table",
+    "deviations": [
+      "registry_item"
+    ]
+  },
+  "cambridge": {
+    "maker": "CAMBRIDGE",
+    "name": "Cambridge Audio",
+    "class": "Cambridge",
+    "page": "docs/devices/cambridge.md",
+    "slug": "cambridge",
+    "table": "gen_cambridge_table",
+    "deviations": [
+      "registry_item"
+    ]
+  },
+  "oneplus": {
+    "maker": "ONEPLUS",
+    "name": "OnePlus and OPPO",
+    "class": "Oneplus",
+    "page": "docs/devices/oneplus.md",
+    "slug": "oneplus",
+    "table": "gen_oneplus_table",
+    "deviations": [
+      "identify_test"
+    ]
+  },
+  "sennheiser": {
+    "maker": "SENNHEISER",
+    "name": "Sennheiser",
+    "class": "Sennheiser",
+    "page": "docs/devices/sennheiser.md",
+    "slug": "sennheiser",
+    "table": "gen_sennheiser_table"
+  },
+  "jabra": {
+    "maker": "JABRA",
+    "name": "Jabra",
+    "class": "Jabra",
+    "page": "docs/devices/jabra.md",
+    "slug": "jabra",
+    "table": "gen_jabra_table"
+  },
+  "skullcandy": {
+    "maker": "SKULLCANDY",
+    "name": "Skullcandy",
+    "class": "Skullcandy",
+    "page": "docs/devices/skullcandy.md",
+    "slug": "skullcandy",
+    "table": "gen_skullcandy_table",
+    "deviations": [
+      "test_input"
+    ]
+  },
+  "huawei": {
+    "maker": "HUAWEI",
+    "name": "Huawei and Honor",
+    "class": "Huawei",
+    "page": "docs/devices/huawei.md",
+    "slug": "huawei",
+    "table": "gen_huawei_table",
+    "deviations": [
+      "identify_test",
+      "test_input"
+    ]
+  },
+  "baseus": {
+    "maker": "BASEUS",
+    "name": "Baseus",
+    "class": "Baseus",
+    "page": "docs/devices/baseus.md",
+    "slug": "baseus",
+    "table": "gen_baseus_table",
+    "deviations": [
+      "gap_audit",
+      "test_input",
+      "commands_json"
+    ]
+  },
+  "dell": {
+    "maker": "DELL",
+    "name": "Dell Audio",
+    "class": "Dell",
+    "page": "docs/devices/dell.md",
+    "slug": "dell",
+    "table": "gen_dell_table",
+    "deviations": [
+      "gap_audit",
+      "identify_test",
+      "test_input",
+      "commands_json"
+    ]
+  },
+  "fairbuds": {
+    "maker": "FAIRBUDS",
+    "name": "Fairphone",
+    "class": "Fairbuds",
+    "page": "docs/devices/fairbuds.md",
+    "slug": "fairbuds",
+    "table": "gen_fairbuds_table",
+    "deviations": [
+      "gap_audit",
+      "gradle_task",
+      "test_input",
+      "commands_json"
+    ]
+  },
   "moondrop": {
     "maker": "MOONDROP",
     "name": "Moondrop",

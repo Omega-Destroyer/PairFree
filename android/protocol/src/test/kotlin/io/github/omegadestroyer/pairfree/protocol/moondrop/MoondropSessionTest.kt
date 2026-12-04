@@ -326,4 +326,75 @@ class MoondropSessionTest {
         val s = MoondropSession(null)
         for (no in listOf("001d3201", "001d3203", "001d0c01", "001d3a01 00", "001d0c02")) assertFalse(s.allowed(no.bytes()), no)
     }
+
+    @Test
+    fun theEqualizerKeepsEachBandsFrequencyQAndFilterAndChangesOnlyTheGain() {
+        val s = with(0x05)
+        s.feed("001d0b00 01".bytes())
+        s.feed("001d0b01 03 01 02 03".bytes())
+        s.feed("001d0b02 02".bytes())
+        assertFalse(s.bandEq.available)
+        s.feed("001d0b04 02".bytes())
+        assertEquals(listOf("001d0a050001"), s.takeOutbox().map { it.hex() })
+        // Two bands with a pre-gain of 16: 100 Hz Q 1.0 filter 13 gain +1 dB, and 1000 Hz Q 0.5 filter 13 gain -1 dB.
+        s.feed("001d0b05 00 01 0010 0064 1000 0d 003c 03e8 0800 0d ffc4".bytes())
+        assertTrue(s.bandEq.available)
+        assertEquals(listOf(100, 1000), s.bandEq.eqBandsHz)
+        assertEquals(listOf("Preset 1", "Preset 2", "Preset 3"), s.bandEq.eqPresetNames)
+        assertEquals("Preset 2", s.bandEq.eqReport!!.preset)
+        assertEquals(listOf(1, -1), s.bandEq.eqReport!!.gains)
+        // +3 dB and -2 dB: the same frequencies, Qs, filters and pre-gain, new gains (180 and -120), then the reads.
+        val frames = s.bandEq.eqCustomFrames(listOf(3, -2))!!.map { it.hex() }
+        assertEquals(
+            listOf("001d0a06 00 01 0010 0064 1000 0d 00b4 03e8 0800 0d ff88".replace(" ", ""), "001d0a02", "001d0a050001"),
+            frames,
+        )
+        assertNull(s.bandEq.eqCustomFrames(listOf(1)))
+        // A preset: select it, then read the selection and the bands.
+        assertEquals(listOf("001d0a0301", "001d0a02", "001d0a050001"), s.bandEq.eqPresetFrames("Preset 1")!!.map { it.hex() })
+        assertNull(s.bandEq.eqPresetFrames("Loud"))
+        // Seven bands go out in chunks of at most seven records; a selection notification and a band notification re-read the bands.
+        s.feed("001d0a81 03".bytes())
+        assertEquals(listOf("001d0a050001"), s.takeOutbox().map { it.hex() })
+        s.feed("001d0a8200".bytes().let { "001d0a82 01 01".bytes() })
+        assertEquals(listOf("001d0a050101"), s.takeOutbox().map { it.hex() })
+        // A reply that is not a whole number of records is ignored.
+        s.feed("001d0b05 00 01 0010 0064".bytes())
+        assertEquals(listOf(100, 1000), s.bandEq.eqBandsHz)
+    }
+
+    @Test
+    fun moreThanSevenBandsAreWrittenInChunks() {
+        val s = with(0x05)
+        s.feed("001d0b00 01".bytes())
+        val record = "0064 1000 0d 0000"
+        s.feed(("001d0b05 00 08" + " " + record.repeat(9).replace(" ", "")).bytes().let { ("001d0b05 00 08 " + (record.replace(" ", "")).repeat(9)).bytes() })
+        assertEquals(9, s.bandEq.eqBandsHz.size)
+        val frames = s.bandEq.eqCustomFrames(List(9) { 0 })!!
+        assertEquals(listOf(0, 7), listOf(frames[0][4].toInt(), frames[1][4].toInt()))
+        assertEquals(6, frames[0][5].toInt())
+        assertEquals(8, frames[1][5].toInt())
+    }
+
+    @Test
+    fun theAirohaProductSendsTheCoefficientContainerThenTheBandsForItsScreen() {
+        val garden = MoondropModels.fromName("MOONDROP The Garden")!!
+        assertEquals("airoha", garden.eqBackend)
+        val s = with(0x05, product = garden)
+        s.feed("001d0b00 01".bytes())
+        s.feed("001d0b05 00 00 0000 03e8 1000 0d 0000".bytes())
+        val frames = s.bandEq.eqCustomFrames(listOf(3))!!
+        assertEquals("001d0a082ce4", frames.first().hex())
+        val chunks = frames.drop(1).takeWhile { it.hex().startsWith("001d0a06") }
+        assertTrue(chunks.isNotEmpty() && chunks.all { it.size == 4 + 64 })
+        assertEquals(chunks.indices.toList(), chunks.map { it[4].toInt() })
+        // The element of 48 kHz inside the container is the documented one-band vector: id 2, 13 words.
+        val container = chunks.flatMap { it.drop(5) }
+        assertTrue(container.joinToString("") { "%02x".format(it) }.contains("0200" + "0d00" + "0100" + "906b00220" + "89d"))
+        assertEquals("001d0a07 0000 0000 03e8 1000 0d 00b4".replace(" ", ""), frames[1 + chunks.size].hex())
+        assertEquals(listOf("001d0a02", "001d0a050000"), frames.drop(2 + chunks.size).map { it.hex() })
+        // The Garden's other commands are allowed: prepare and the bands' data.
+        assertTrue(s.allowed("001d0a08 2ce4".bytes()))
+        assertTrue(s.allowed("001d0a07 0000".bytes()))
+    }
 }

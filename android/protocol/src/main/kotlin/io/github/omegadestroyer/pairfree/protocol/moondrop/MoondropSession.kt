@@ -41,6 +41,23 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
     private var ancCycle: ByteArray? = null
     private val raw = mutableMapOf<String, Int>()
 
+    /** One equalizer band as the earbuds hold it: frequency in Hz, Q times 4096, the filter byte and the gain times 60 dB (docs/moondrop/PROTOCOL.md section 4). */
+    internal class RawBand(val freq: Int, val q: Int, val filter: Int, val gain: Int)
+
+    internal var eqBands: List<RawBand> = emptyList()
+        private set
+    internal var eqPresetIds: List<Int> = emptyList()
+        private set
+    internal var eqSelected: Int? = null
+        private set
+    internal var eqPreGain: Int = 0
+        private set
+    internal var eqPresent: Boolean? = null
+        private set
+
+    /** The equalizer the earbuds report, once they have said it is there ([MoondropEq.available]). */
+    public val bandEq: MoondropEq by lazy { MoondropEq(this) }
+
     /** The GAIA family the negotiation reported, or null before the answer; 3 is the one that has the plugins. */
     public var family: Int? = null
         private set
@@ -133,10 +150,110 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             packet.feature == MoondropWire.FEATURE_AUDIO_CURATION -> onCuration(packet, p)
             packet.isReply && packet.feature == MoondropWire.FEATURE_DAC_GAIN && packet.command == command(MoondropCommands.DAC_GAIN).get -> p.firstOrNull()?.let { gainIndex = it.toInt() and 0xFF; true } ?: false
             packet.feature == MoondropWire.FEATURE_ANC_V2 || packet.feature == MoondropWire.FEATURE_ANC_V3 -> onAnc(packet, p)
+            packet.feature == MoondropWire.FEATURE_EQ -> onEq(packet, p)
             packet.isReply && packet.feature == touch?.feature -> onTouch(packet.command, p)
             else -> false
         }
     }
+
+    /** The GAIA equalizer (feature 5): present, the preset ids and the selected one, and the bands, whole or as notified. */
+    private fun onEq(packet: MoondropPacket, p: ByteArray): Boolean {
+        val n = packet.command
+        fun id(name: String) = command(name)
+        if (p.isEmpty() && n != id(MoondropCommands.EQ_PRESETS).get) return false
+        if (packet.isNotification) {
+            when (n) {
+                id(MoondropCommands.EQ_PRESENT).notification -> eqPresent = p[0].toInt() == 1
+                id(MoondropCommands.EQ_SELECTED).notification -> {
+                    eqSelected = p[0].toInt() and 0xFF
+                    if (eqBands.isNotEmpty()) outbox = outbox + request(MoondropCommands.EQ_BANDS, 0, eqBands.size - 1)
+                }
+                id(MoondropCommands.EQ_BANDS).notification -> {
+                    val indices = p.drop(1).take(p[0].toInt() and 0xFF).map { it.toInt() and 0xFF }
+                    if (indices.isNotEmpty()) outbox = outbox + request(MoondropCommands.EQ_BANDS, indices.min(), indices.max())
+                    return false
+                }
+                else -> return false
+            }
+            return true
+        }
+        when (n) {
+            id(MoondropCommands.EQ_PRESENT).get -> eqPresent = p[0].toInt() == 1
+            id(MoondropCommands.EQ_PRESETS).get -> eqPresetIds = p.drop(1).take(p[0].toInt() and 0xFF).map { it.toInt() and 0xFF }
+            id(MoondropCommands.EQ_SELECTED).get -> eqSelected = p[0].toInt() and 0xFF
+            id(MoondropCommands.EQ_BAND_COUNT).get -> {
+                val count = p[0].toInt() and 0xFF
+                if (count > 0) outbox = outbox + request(MoondropCommands.EQ_BANDS, 0, count - 1)
+                return false
+            }
+            id(MoondropCommands.EQ_BANDS).get -> return eqBandsFrom(p)
+            else -> return false
+        }
+        return true
+    }
+
+    /** A band reply: start and end, then an optional BE16 pre-gain (when the length says so), then seven-byte records. */
+    private fun eqBandsFrom(p: ByteArray): Boolean {
+        if (p.size < 2) return false
+        val start = p[0].toInt() and 0xFF
+        val end = p[1].toInt() and 0xFF
+        val count = end - start + 1
+        if (count <= 0) return false
+        val head = when (p.size) {
+            2 + 7 * count -> 2
+            4 + 7 * count -> 4
+            else -> return false
+        }
+        if (head == 4) eqPreGain = (((p[2].toInt() shl 8) or (p[3].toInt() and 0xFF)).toShort()).toInt()
+        val bands = eqBands.toMutableList()
+        while (bands.size < end + 1) bands += RawBand(0, 0, 0, 0)
+        for (i in 0 until count) {
+            val o = head + 7 * i
+            fun u16(at: Int) = ((p[at].toInt() and 0xFF) shl 8) or (p[at + 1].toInt() and 0xFF)
+            bands[start + i] = RawBand(u16(o), u16(o + 2), p[o + 4].toInt() and 0xFF, ((p[o + 5].toInt() shl 8) or (p[o + 6].toInt() and 0xFF)).toShort().toInt())
+        }
+        eqBands = bands
+        return true
+    }
+
+    /**
+     * The frames of a custom curve of [gains] (whole dB, one per band): the bands as the earbuds reported them with only their gains changed, in chunks of seven records
+     * (the Bluetrum builder's limit), each with the start and end indices and the pre-gain the earbuds reported; then the reads that confirm them.
+     */
+    internal fun eqWrite(gains: List<Double>): List<ByteArray>? {
+        if (eqBands.isEmpty() || gains.size != eqBands.size) return null
+        val bands = eqBands.mapIndexed { i, b -> RawBand(b.freq, b.q, b.filter, Math_round60(gains[i])) }
+        val frames = mutableListOf<ByteArray>()
+        if (model?.eqBackend == "airoha") {
+            // The Airoha products take a container of coefficients for four sample rates, then the bands for their screen (MoondropAiroha).
+            val airoha = bands.map { MoondropAiroha.Band(it.freq.toDouble(), it.q / EQ_Q_SCALE, it.gain / EQ_GAIN_SCALE, it.filter) }
+            frames += request(MoondropCommands.EQ_AIROHA_PREPARE, AIROHA_PREPARE_0, AIROHA_PREPARE_1)
+            for (chunk in MoondropAiroha.chunks(MoondropAiroha.container(airoha))) frames += MoondropPacket.request(MoondropWire.FEATURE_EQ, command(MoondropCommands.EQ_BANDS).set!!, chunk).raw()
+            frames += MoondropPacket.request(MoondropWire.FEATURE_EQ, command(MoondropCommands.EQ_AIROHA_UI).get, MoondropAiroha.uiData(airoha, eqPreGain / EQ_GAIN_SCALE)).raw()
+            frames += request(MoondropCommands.EQ_SELECTED)
+            frames += request(MoondropCommands.EQ_BANDS, 0, bands.size - 1)
+            eqBands = bands
+            return frames
+        }
+        for (start in bands.indices step EQ_CHUNK) {
+            val end = minOf(start + EQ_CHUNK, bands.size) - 1
+            val body = mutableListOf(start, end, (eqPreGain shr 8) and 0xFF, eqPreGain and 0xFF)
+            for (i in start..end) {
+                val b = bands[i]
+                body += listOf((b.freq shr 8) and 0xFF, b.freq and 0xFF, (b.q shr 8) and 0xFF, b.q and 0xFF, b.filter, (b.gain shr 8) and 0xFF, b.gain and 0xFF)
+            }
+            frames += request(MoondropCommands.EQ_BANDS, *body.toIntArray(), set = true)
+        }
+        frames += request(MoondropCommands.EQ_SELECTED)
+        frames += request(MoondropCommands.EQ_BANDS, 0, bands.size - 1)
+        eqBands = bands
+        return frames
+    }
+
+    /** The frames that select preset [id], and the reads of what it holds. */
+    internal fun eqSelect(id: Int): List<ByteArray> = listOf(request(MoondropCommands.EQ_SELECTED, id, set = true), request(MoondropCommands.EQ_SELECTED), request(MoondropCommands.EQ_BANDS, 0, maxOf(eqBands.size, 1) - 1))
+
+    private fun Math_round60(db: Double): Int = kotlin.math.round(db * EQ_GAIN_SCALE).toInt().coerceIn(-32768, 32767)
 
     /** ANC V2 and V3: the mode (read, or a change notification) and the five bytes of the button's cycle. */
     private fun onAnc(packet: MoondropPacket, p: ByteArray): Boolean {
@@ -221,7 +338,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
 
     /** With the list complete: register the notifications of the features PairFree uses, then read every control the earbuds have. */
     private fun afterFeatures(): List<ByteArray> = buildList {
-        val registered = listOf(MoondropWire.FEATURE_BATTERY, MoondropWire.FEATURE_AUDIO_CURATION, MoondropWire.FEATURE_ANC_V2, MoondropWire.FEATURE_ANC_V3, MoondropWire.FEATURE_MULTIPOINT, MoondropWire.FEATURE_DYNAMIC_BASS)
+        val registered = listOf(MoondropWire.FEATURE_BATTERY, MoondropWire.FEATURE_AUDIO_CURATION, MoondropWire.FEATURE_ANC_V2, MoondropWire.FEATURE_ANC_V3, MoondropWire.FEATURE_MULTIPOINT, MoondropWire.FEATURE_DYNAMIC_BASS, MoondropWire.FEATURE_EQ)
         for (feature in registered) if (feature in features) add(request(MoondropCommands.REGISTER_NOTIFICATIONS, feature))
         add(request(MoondropCommands.GAIA_VERSION))
         add(request(MoondropCommands.VARIANT_NAME))
@@ -238,6 +355,12 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         touch?.let {
             add(request(it.defaultId))
             add(request(it.currentId))
+        }
+        if (MoondropWire.FEATURE_EQ in features) {
+            add(request(MoondropCommands.EQ_PRESENT))
+            add(request(MoondropCommands.EQ_PRESETS))
+            add(request(MoondropCommands.EQ_SELECTED))
+            add(request(MoondropCommands.EQ_BAND_COUNT))
         }
         for (s in MoondropSettings.ALL) if (s.feature in features) add(feature(s.feature, s.get))
     }
@@ -442,6 +565,11 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         public const val CYCLE_PREFIX: String = "moondrop_anc_cycle_"
 
         private const val CYCLE_BYTES = 5
+        private const val EQ_CHUNK = 7
+        private const val EQ_GAIN_SCALE = 60.0
+        private const val EQ_Q_SCALE = 4096.0
+        private const val AIROHA_PREPARE_0 = 0x2C
+        private const val AIROHA_PREPARE_1 = 0xE4
         private const val ORDER_SLOT = 4
         private val CYCLE_SLOTS = listOf("enabled", "anc", "off", "transparency", "order")
         private val FIND_TARGETS = listOf("left", "right", "both")

@@ -8,10 +8,9 @@ internal fun ba(opcode: Int, vararg payload: Int): ByteArray = pa(0xba, opcode, 
 internal fun String.hexBytes(): ByteArray = ByteArray(length / 2) { substring(it * 2, it * 2 + 2).toInt(16).toByte() }
 
 internal object BaseusWire {
-    private val reads = "01 02 12 19 1c 21 23 25 27 2a 2c 2f 30 33 35 36 38 3a 3b 3e 3f 40 42 44 46 48 49 4b 4e 51 53 55 57 59 5a 5b 5d 6a 6c 70 71 74 78 7a 7c 7e 80 8a 8b 8c 8e 91 93 96 9a a1 a3"
-        .split(' ').map { it.toInt(16) }.toSet()
-    private val writes = "10 1a 22 24 26 2b 2d 2e 31 34 37 39 3c 3d 43 45 47 4a 4c 4f 50 52 54 56 58 5c 5e 5f 60 63 6b 6d 72 75 79 7b 7d 7f 8d 8f 92 94 97 9b a2 a4 fe"
-        .split(' ').map { it.toInt(16) }.toSet()
+    /** The request categories of the app's classifier: opcodes it reads (01) and writes (03), from data/baseus/opcodes.json. */
+    private val reads = BaseusOpcodes.READS
+    private val writes = BaseusOpcodes.WRITES
 
     fun crc(bytes: ByteArray, end: Int = bytes.size): Int {
         var crc = 0xffff

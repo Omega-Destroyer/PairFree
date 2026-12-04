@@ -6,10 +6,10 @@
     "page": "docs/devices/soundpeats.md",
     "slug": "soundpeats",
     "table": "gen_models_table",
-    "deviations": [
-      "gap_audit",
-      "gradle_task"
-    ]
+    "deviations": {
+      "gap_audit": "the audit could apply: SOUNDPEATS' generated Tables.kt holds the wire constants (Wire, Gaia, CapsuleWire) and the command list; it has not been added to GapAuditTest (checked 2026-12-04).",
+      "gradle_task": "predates the check (2026-12-04); not investigated"
+    }
   },
   "soundcore": {
     "maker": "SOUNDCORE",
@@ -26,9 +26,9 @@
     "page": "docs/devices/samsung.md",
     "slug": "galaxy-buds",
     "table": "gen_samsung_table",
-    "deviations": [
-      "commands_json"
-    ]
+    "deviations": {
+      "commands_json": "predates the check (2026-12-04); not investigated"
+    }
   },
   "sony": {
     "maker": "SONY",
@@ -61,9 +61,9 @@
     "page": "docs/devices/apple.md",
     "slug": "airpods-beats",
     "table": "gen_apple_table",
-    "deviations": [
-      "identify_test"
-    ]
+    "deviations": {
+      "identify_test": "predates the check (2026-12-04); not investigated"
+    }
   },
   "nothing": {
     "maker": "NOTHING",
@@ -105,9 +105,9 @@
     "page": "docs/devices/earfun.md",
     "slug": "earfun",
     "table": "gen_earfun_table",
-    "deviations": [
-      "registry_item"
-    ]
+    "deviations": {
+      "registry_item": "predates the check (2026-12-04); not investigated"
+    }
   },
   "cambridge": {
     "maker": "CAMBRIDGE",
@@ -116,9 +116,9 @@
     "page": "docs/devices/cambridge.md",
     "slug": "cambridge",
     "table": "gen_cambridge_table",
-    "deviations": [
-      "registry_item"
-    ]
+    "deviations": {
+      "registry_item": "predates the check (2026-12-04); not investigated"
+    }
   },
   "oneplus": {
     "maker": "ONEPLUS",
@@ -127,9 +127,9 @@
     "page": "docs/devices/oneplus.md",
     "slug": "oneplus",
     "table": "gen_oneplus_table",
-    "deviations": [
-      "identify_test"
-    ]
+    "deviations": {
+      "identify_test": "predates the check (2026-12-04); not investigated"
+    }
   },
   "sennheiser": {
     "maker": "SENNHEISER",
@@ -154,9 +154,9 @@
     "page": "docs/devices/skullcandy.md",
     "slug": "skullcandy",
     "table": "gen_skullcandy_table",
-    "deviations": [
-      "test_input"
-    ]
+    "deviations": {
+      "test_input": "predates the check (2026-12-04); not investigated"
+    }
   },
   "huawei": {
     "maker": "HUAWEI",
@@ -165,10 +165,10 @@
     "page": "docs/devices/huawei.md",
     "slug": "huawei",
     "table": "gen_huawei_table",
-    "deviations": [
-      "identify_test",
-      "test_input"
-    ]
+    "deviations": {
+      "identify_test": "predates the check (2026-12-04); not investigated",
+      "test_input": "predates the check (2026-12-04); not investigated"
+    }
   },
   "baseus": {
     "maker": "BASEUS",
@@ -177,11 +177,11 @@
     "page": "docs/devices/baseus.md",
     "slug": "baseus",
     "table": "gen_baseus_table",
-    "deviations": [
-      "gap_audit",
-      "test_input",
-      "commands_json"
-    ]
+    "deviations": {
+      "gap_audit": "the audit does not fit as built: Baseus' generated table (BaseusTables.kt) is a model catalogue, and the opcode lists of the vendor's app are two hand-written sets in BaseusWire.kt (57 read, 47 write). Checked 2026-12-04: 26 of those opcodes are named by no session (read 1c 2a 2c 2f 35 4b 59 5a 5d 70 71 8a 9a; write 1a 2b 2d 2e 37 4c 5c 5e 5f 60 72 9b fe); docs/baseus/COMMANDS.md and TRANSPORT.md mention them; whether each one is explained there was not checked opcode by opcode. Auditing them needs the two sets as data (data/baseus/opcodes.json).",
+      "test_input": "predates the check (2026-12-04); not investigated",
+      "commands_json": "predates the check (2026-12-04); not investigated"
+    }
   },
   "dell": {
     "maker": "DELL",
@@ -190,12 +190,12 @@
     "page": "docs/devices/dell.md",
     "slug": "dell",
     "table": "gen_dell_table",
-    "deviations": [
-      "gap_audit",
-      "identify_test",
-      "test_input",
-      "commands_json"
-    ]
+    "deviations": {
+      "gap_audit": "the audit does not fit as built: Dell's generated table (DellCatalog.kt) is a model catalogue of 9 products; there is no table of feature ids, the commands are inline in DellTalk.kt and the Dell*.kt files (16 const val in DellTalk). Checked 2026-12-04; not compared with the vendor app's full list.",
+      "identify_test": "predates the check (2026-12-04); not investigated",
+      "test_input": "predates the check (2026-12-04); not investigated",
+      "commands_json": "predates the check (2026-12-04); not investigated"
+    }
   },
   "fairbuds": {
     "maker": "FAIRBUDS",
@@ -204,12 +204,12 @@
     "page": "docs/devices/fairbuds.md",
     "slug": "fairbuds",
     "table": "gen_fairbuds_table",
-    "deviations": [
-      "gap_audit",
-      "gradle_task",
-      "test_input",
-      "commands_json"
-    ]
+    "deviations": {
+      "gap_audit": "the audit does not fit as built: Fairbuds has no generated table of ids (its models come from data/fairbuds/devices.json) and its ids are constants inside the three sessions (Fairbuds2Talk 19, FairbudsTwsTalk 22, FairbudsXlTalk 24 const val). Checked 2026-12-04; not compared with the vendor app's full list.",
+      "gradle_task": "predates the check (2026-12-04); not investigated",
+      "test_input": "predates the check (2026-12-04); not investigated",
+      "commands_json": "predates the check (2026-12-04); not investigated"
+    }
   },
   "moondrop": {
     "maker": "MOONDROP",

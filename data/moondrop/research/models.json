@@ -1,0 +1,301 @@
+{
+  "catalogue": "Models backed by an app reference or explicitly attributed external compatibility evidence. The app obtains its authoritative catalogue dynamically. Null and empty fields represent missing evidence.",
+  "models": [
+    {
+      "name": "Space Travel",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Space Travel"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [],
+      "evidence": "MiuixMoondrop 7ef7b02 model notes, Mooncontroller 681c2bb lists first generation as unverified",
+      "status": "inferred"
+    },
+    {
+      "name": "Space Travel 2",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Space Travel 2"
+      ],
+      "product_ids": [],
+      "chip": "Bluetrum BT8932F (external report)",
+      "features": [
+        "Battery on GAIA, Audio Curation ANC, gain index, 9ECA source-control service"
+      ],
+      "evidence": "Mooncontroller 681c2bb ADAPTATION.md and MiuixMoondrop 7ef7b02 hardware notes, Android ff4 and p40 confirm the two protocol families",
+      "status": "recorded"
+    },
+    {
+      "name": "Space Travel 2 Ultra",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "Model-normalized branch in Bluetooth EQ page"
+      ],
+      "evidence": "Flutter AOT 0x85dbd8 and pool +0x601a8, Mooncontroller 681c2bb open model list",
+      "status": "read"
+    },
+    {
+      "name": "Pudding",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "MOONDROP Pudding"
+      ],
+      "product_ids": [
+        "MD-TWS-056"
+      ],
+      "chip": "JieLi path reported externally",
+      "features": [
+        "Battery, ANC V2, gain, LED"
+      ],
+      "evidence": "Flutter AOT references pudding at pool +0x690d0, Mooncontroller 681c2bb and MiuixMoondrop 7ef7b02 hardware notes",
+      "status": "recorded"
+    },
+    {
+      "name": "Golden Ages 2",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Golden Ages 2"
+      ],
+      "product_ids": [],
+      "chip": "TWS-01 (external report)",
+      "features": [
+        "Audio Curation ANC, gain"
+      ],
+      "evidence": "Mooncontroller 681c2bb GA2 hardware notes and MiuixMoondrop 7ef7b02 ADAPTATION.md",
+      "status": "recorded"
+    },
+    {
+      "name": "Golden Ages (1979)",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Golden Ages"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [],
+      "evidence": "Mooncontroller 681c2bb theoretical matrix, MiuixMoondrop 7ef7b02 README",
+      "status": "inferred"
+    },
+    {
+      "name": "Edge",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "EDGE"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "Battery, Audio Curation ANC"
+      ],
+      "evidence": "MiuixMoondrop 7ef7b02 cites physical EDGE work by MegaSuite/moondrop-link-desktop",
+      "status": "recorded"
+    },
+    {
+      "name": "Edge 2",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "MOONDROP EDGE2"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "Model branch in PEQ workflow"
+      ],
+      "evidence": "Flutter AOT pool +0x50460 contains normalized alias MOONDROPEDGE2, MiuixMoondrop 7ef7b02 hypothetical table",
+      "status": "read"
+    },
+    {
+      "name": "Pill",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "MOONDROP PILL",
+        "PANDAER Open Air Pill"
+      ],
+      "product_ids": [],
+      "chip": "Bluetrum BT8932F (external hypothesis)",
+      "features": [
+        "Explicit model branch in touch screen"
+      ],
+      "evidence": "Flutter AOT 0x8c5d40–0x8c5d88 and pool +0x67410 to +0x67440, Mooncontroller 681c2bb",
+      "status": "read"
+    },
+    {
+      "name": "Pill 2",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "MOONDROP PILL 2"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "Explicit model branch in touch screen"
+      ],
+      "evidence": "Flutter AOT 0x8314e8, 0x8c5dd0 and pool +0x67470",
+      "status": "read"
+    },
+    {
+      "name": "Nekocake",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "NEKOCAKE"
+      ],
+      "product_ids": [],
+      "chip": "Bluetrum BT8922E (external hypothesis)",
+      "features": [],
+      "evidence": "Mooncontroller 681c2bb theoretical matrix and MiuixMoondrop 7ef7b02",
+      "status": "inferred"
+    },
+    {
+      "name": "Robin",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "ROBIN"
+      ],
+      "product_ids": [],
+      "chip": "Bluetrum BT8952F (external hypothesis)",
+      "features": [],
+      "evidence": "Mooncontroller 681c2bb theoretical matrix; MiuixMoondrop 7ef7b02 cites a device report for two ANC modes",
+      "status": "inferred"
+    },
+    {
+      "name": "Ultrasonic",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "ULTRASONIC"
+      ],
+      "product_ids": [],
+      "chip": "Bluetrum BT8952F (external hypothesis)",
+      "features": [],
+      "evidence": "Mooncontroller 681c2bb theoretical matrix and MiuixMoondrop 7ef7b02",
+      "status": "inferred"
+    },
+    {
+      "name": "Alice",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "ALICE"
+      ],
+      "product_ids": [],
+      "chip": "Qualcomm QCC5151 (external report)",
+      "features": [],
+      "evidence": "Mooncontroller 681c2bb theoretical matrix, MiuixMoondrop 7ef7b02",
+      "status": "inferred"
+    },
+    {
+      "name": "Sparks",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "SPARKS"
+      ],
+      "product_ids": [],
+      "chip": "Qualcomm QCC3040 (external report)",
+      "features": [],
+      "evidence": "Mooncontroller 681c2bb theoretical matrix, MiuixMoondrop 7ef7b02",
+      "status": "inferred"
+    },
+    {
+      "name": "Voyager",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "VOYAGER"
+      ],
+      "product_ids": [],
+      "chip": "Qualcomm QCC5144 (external report)",
+      "features": [],
+      "evidence": "Mooncontroller 681c2bb theoretical matrix lists a neckband, MiuixMoondrop 7ef7b02",
+      "status": "inferred"
+    },
+    {
+      "name": "EVO 2",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "MOONDROP EVO 2"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "Explicit model branch in touch screen"
+      ],
+      "evidence": "Flutter AOT 0x8c5dac and object pool +0x67458. Bluetooth ear-hook adapter follows the earbud device route.",
+      "status": "read"
+    },
+    {
+      "name": "Flash",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "MOONDROP FLASH"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "Explicit model branch in touch screen"
+      ],
+      "evidence": "Flutter AOT 0x8c5db8 and object pool +0x67460",
+      "status": "read"
+    },
+    {
+      "name": "MM3A",
+      "kind": "speaker",
+      "bluetooth_names": [
+        "MOONDROP MM3A",
+        "MM3A"
+      ],
+      "product_ids": [
+        "MD-SP-007 (printed model)"
+      ],
+      "chip": null,
+      "features": [
+        "Audio input switching, volume, EQ presets, parametric EQ, firmware read, power-off command"
+      ],
+      "evidence": "Android z30.f, p40 and Flutter AOT 0xa50928, 0xa59cf4, 0x110b084. Manufacturer manual mirror identifies MD-SP-007.",
+      "status": "read"
+    }
+  ],
+  "unclassified_names": [
+    {
+      "name": "MOONDROP BOLERO",
+      "evidence": "Flutter AOT 0x992328, pool +0x64568",
+      "status": "read"
+    },
+    {
+      "name": "MOONDROP Rays",
+      "evidence": "Flutter pool +0x73058, shared map sorted by accessory model",
+      "status": "read"
+    },
+    {
+      "name": "MOONDROP Marigold",
+      "evidence": "Flutter AOT 0x8c5c34, pool +0x73068",
+      "status": "read"
+    },
+    {
+      "name": "Unclassified USB-branch name",
+      "evidence": "Flutter AOT 0x889ac0, pool +0x8b188, near USB model resolution",
+      "status": "read"
+    },
+    {
+      "name": "Moondrop U.C.T.S.",
+      "evidence": "Flutter AOT touch branch 0x8c5da0, pool +0x67450",
+      "status": "read"
+    },
+    {
+      "name": "LAPLACE-OBA-II",
+      "evidence": "Flutter touch branch at pool +0x67448 uses Roman numeral II",
+      "status": "read"
+    },
+    {
+      "name": "ZZZ-ANGELS-OWS",
+      "evidence": "Flutter AOT touch branch 0x8c5dc4, pool +0x67468",
+      "status": "read"
+    },
+    {
+      "name": "MOONDROP X",
+      "evidence": "Flutter AOT 0xb361fc and 0xb37fa4, pool +0x725a0",
+      "status": "read"
+    }
+  ]
+}

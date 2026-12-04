@@ -13,7 +13,7 @@ class SettingWords(private val strings: DesktopStrings) {
 
     private val TOUCH_SIDES = setOf("left", "right", "whole", "case", "dial")
 
-    fun groupTitle(key: String): String = if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else t(
+    fun groupTitle(key: String): String = BrandRows.group(key)?.let { t(it) } ?: if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else t(
         if (key.startsWith("jb_")) JabraLabels.GROUP[key.removePrefix("jb_")] ?: "setting_group_other" else when (key) {
             "dell_settings" -> "setting_dell_settings"
             "noise" -> "setting_group_noise"
@@ -38,8 +38,6 @@ class SettingWords(private val strings: DesktopStrings) {
             "sound_effects" -> "setting_group_sound_effects"
             "noise_adaptive" -> "setting_group_noise_adaptive"
             "find" -> "find_earbuds"
-            "noise_button" -> "setting_moondrop_group_noise_button"
-            "sleep_sounds" -> "setting_moondrop_group_sleep"
             "psap" -> "setting_group_psap"
             "personifi" -> "setting_group_personifi"
             "le_audio" -> "setting_group_le_audio"
@@ -135,7 +133,7 @@ class SettingWords(private val strings: DesktopStrings) {
         return t("setting_ef_cycle_row", t(side), t(mode))
     }
 
-    fun settingTitle(key: String): String = if (key.startsWith("baseus_alarm_switch_")) key.substringAfterLast('_')
+    fun settingTitle(key: String): String = BrandRows.title(key)?.let { t(it) } ?: if (key.startsWith("baseus_alarm_switch_")) key.substringAfterLast('_')
     else if (key.startsWith("baseus_alarm_edit_")) t("setting_baseus_alarm_edit", key.substringAfterLast('_'))
     else if (key.startsWith("baseus_peer_link_")) t("setting_baseus_peer_connection")
     else if (key.startsWith("baseus_shutter_")) t("setting_baseus_shutter")
@@ -146,62 +144,6 @@ class SettingWords(private val strings: DesktopStrings) {
     })
     else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key.startsWith("jb_")) t(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: "unknown") else if (key.startsWith("jbl_av_band_")) t("setting_jbl_av_band", key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
         "dell_conversation_focus" -> t("noise_control")
-        "moondrop_dac_gain" -> t("setting_moondrop_dac_gain")
-        "moondrop_sleep_list" -> t("setting_moondrop_sleep_list")
-        "moondrop_sleep_now" -> t("setting_moondrop_sleep_now")
-        "moondrop_legacy_pause_play" -> t("setting_moondrop_legacy_pause_play")
-        "moondrop_legacy_previous" -> t("setting_moondrop_legacy_previous")
-        "moondrop_legacy_next" -> t("setting_moondrop_legacy_next")
-        "moondrop_legacy_volume_up" -> t("setting_moondrop_legacy_volume_up")
-        "moondrop_legacy_volume_down" -> t("setting_moondrop_legacy_volume_down")
-        "moondrop_legacy_answer_hang_up" -> t("setting_moondrop_legacy_answer_hang_up")
-        "moondrop_legacy_reject_call" -> t("setting_moondrop_legacy_reject_call")
-        "moondrop_legacy_start_assistant" -> t("setting_moondrop_legacy_start_assistant")
-        "moondrop_legacy_cancel_assistant" -> t("setting_moondrop_legacy_cancel_assistant")
-        "moondrop_legacy_noise_cancelling_on" -> t("setting_moondrop_legacy_noise_cancelling_on")
-        "moondrop_legacy_noise_cancelling_off" -> t("setting_moondrop_legacy_noise_cancelling_off")
-        "moondrop_dac_led" -> t("setting_moondrop_dac_led")
-        "moondrop_prompt_tone" -> t("setting_moondrop_prompt_tone")
-        "moondrop_prompt_volume" -> t("setting_moondrop_prompt_volume")
-        "moondrop_head_tracking" -> t("setting_moondrop_head_tracking")
-        "moondrop_sleep_playing" -> t("setting_moondrop_sleep_playing")
-        "moondrop_sleep_volume" -> t("setting_moondrop_sleep_volume")
-        "moondrop_sleep_minutes" -> t("setting_moondrop_sleep_minutes")
-        "moondrop_in_ear" -> t("setting_moondrop_in_ear")
-        "moondrop_led" -> t("setting_moondrop_led")
-        "moondrop_multipoint" -> t("setting_moondrop_multipoint")
-        "moondrop_spatial_audio" -> t("setting_moondrop_spatial_audio")
-        "moondrop_dual_mic_enc" -> t("setting_moondrop_dual_mic_enc")
-        "moondrop_lr_reverse" -> t("setting_moondrop_lr_reverse")
-        "moondrop_auto_sleep" -> t("setting_moondrop_auto_sleep")
-        "moondrop_knock" -> t("setting_moondrop_knock")
-        "moondrop_wind" -> t("setting_moondrop_wind")
-        "moondrop_battery_saver" -> t("setting_moondrop_battery_saver")
-        "moondrop_post_gain_enable" -> t("setting_moondrop_post_gain_enable")
-        "moondrop_post_gain" -> t("setting_moondrop_post_gain")
-        "moondrop_lc3" -> t("setting_moondrop_lc3")
-        "moondrop_ldac" -> t("setting_moondrop_ldac")
-        "moondrop_lhdc" -> t("setting_moondrop_lhdc")
-        "moondrop_anc_strength" -> t("setting_moondrop_anc_strength")
-        "moondrop_anc_cycle_enabled" -> t("setting_moondrop_cycle_enabled")
-        "moondrop_anc_cycle_anc" -> t("setting_moondrop_cycle_anc")
-        "moondrop_anc_cycle_off" -> t("setting_moondrop_cycle_off")
-        "moondrop_anc_cycle_transparency" -> t("setting_moondrop_cycle_transparency")
-        "moondrop_anc_cycle_order" -> t("setting_moondrop_cycle_order")
-        "moondrop_touch_left_double2" -> t("setting_moondrop_touch_double2")
-        "moondrop_touch_left_triple2" -> t("setting_moondrop_touch_triple2")
-        "moondrop_touch_right_double2" -> t("setting_moondrop_touch_double2")
-        "moondrop_touch_right_triple2" -> t("setting_moondrop_touch_triple2")
-        "moondrop_touch_left_single" -> t("setting_touch_single")
-        "moondrop_touch_left_double" -> t("setting_touch_double")
-        "moondrop_touch_left_triple" -> t("setting_touch_triple")
-        "moondrop_touch_left_hold1" -> t("setting_moondrop_touch_hold1")
-        "moondrop_touch_left_hold3" -> t("setting_moondrop_touch_hold3")
-        "moondrop_touch_right_single" -> t("setting_touch_single")
-        "moondrop_touch_right_double" -> t("setting_touch_double")
-        "moondrop_touch_right_triple" -> t("setting_touch_triple")
-        "moondrop_touch_right_hold1" -> t("setting_moondrop_touch_hold1")
-        "moondrop_touch_right_hold3" -> t("setting_moondrop_touch_hold3")
         "dell_case_charging" -> t("setting_dell_case_charging")
         "dell_case_firmware" -> t("setting_dell_case_firmware")
         "dell_connected" -> t("setting_dell_connected")
@@ -1107,7 +1049,7 @@ class SettingWords(private val strings: DesktopStrings) {
         return t("setting_ef_button", t(button), t(gesture))
     }
 
-    fun settingNote(key: String): String? = when (key) {
+    fun settingNote(key: String): String? = BrandRows.note(key)?.let { t(it) } ?: when (key) {
         "sc_easy_chat" -> t("setting_sc_easy_chat_note")
         "sc_voice_wake" -> t("setting_sc_voice_wake_note")
         "sc_hear_id" -> t("setting_sc_hear_id_note")
@@ -1293,7 +1235,7 @@ class SettingWords(private val strings: DesktopStrings) {
     }
 
     /** The screens' words for a brand row's [option]. */
-    fun optionLabel(key: String, option: String): String = when {
+    fun optionLabel(key: String, option: String): String = BrandRows.option(key, option)?.joinToString(": ") { t(it) } ?: when {
         key == "fairbuds_noise" -> t(when (option) {
             "anc" -> "anc_cancelling"
             "transparency" -> "anc_transparency"
@@ -1444,33 +1386,6 @@ class SettingWords(private val strings: DesktopStrings) {
         })
         key == "sk_led_mode" -> t(when (option) { "off" -> "action_off"; "breathing" -> "setting_sk_led_breathing"; "solid" -> "setting_sk_led_solid"; else -> "setting_sk_led_random" })
         key == "sk_led_color" -> t(when (option) { "red" -> "setting_sk_color_red"; "orange" -> "setting_sk_color_orange"; "yellow" -> "setting_sk_color_yellow"; "green" -> "setting_sk_color_green"; "cyan" -> "setting_sk_color_cyan"; "blue" -> "setting_sk_color_blue"; "purple" -> "setting_sk_color_purple"; "pink" -> "setting_sk_color_pink"; else -> "setting_sk_color_white" })
-        key == "moondrop_anc_strength" -> t(if (option == "deep_sea") "setting_moondrop_strength_deep_sea" else "setting_moondrop_strength_comfort")
-        key == "moondrop_lc3" || key == "moondrop_ldac" || key == "moondrop_lhdc" -> t(if (option == "on") "on" else "action_off")
-        key == "moondrop_anc_cycle_order" -> t(when (option) {
-            "anc_off_transparency" -> "setting_moondrop_order_anc_off_transparency"
-            "off_anc_transparency" -> "setting_moondrop_order_off_anc_transparency"
-            "transparency_anc_off" -> "setting_moondrop_order_transparency_anc_off"
-            "anc_transparency_off" -> "setting_moondrop_order_anc_transparency_off"
-            "off_transparency_anc" -> "setting_moondrop_order_off_transparency_anc"
-            "transparency_off_anc" -> "setting_moondrop_order_transparency_off_anc"
-            else -> "unknown"
-        })
-        key.startsWith("moondrop_legacy_") -> {
-            val ear = when (option.substringBefore('_')) { "left" -> "setting_moondrop_ear_left"; "right" -> "setting_moondrop_ear_right"; "both" -> "setting_moondrop_ear_both"; else -> null }
-            val gesture = when (option.substringAfter('_')) { "single" -> "setting_touch_single"; "double" -> "setting_touch_double"; "triple" -> "setting_touch_triple"; "hold1" -> "setting_moondrop_touch_hold1"; "hold3" -> "setting_moondrop_touch_hold3"; else -> null }
-            if (ear == null || gesture == null) t("action_none") else t(ear) + ": " + t(gesture)
-        }
-        key.startsWith("moondrop_touch_") -> t(when (option) {
-            "play_pause" -> "action_play_pause"
-            "previous" -> "action_previous"
-            "next" -> "action_next"
-            "volume_up" -> "action_volume_up"
-            "volume_down" -> "action_volume_down"
-            "voice_assistant" -> "action_voice_assistant"
-            "noise_control" -> "action_anc_cycle"
-            else -> "action_none"
-        })
-        key == "moondrop_dac_gain" -> t(when (option) { "high" -> "setting_level_high"; "medium" -> "setting_level_medium"; else -> "setting_level_low" })
         key == "sk_crusher_mode" -> t(when (option) { "high" -> "setting_level_high"; "medium" -> "setting_level_medium"; else -> "setting_level_low" })
         key == "sk_spatial" -> t(when (option) { "off" -> "action_off"; "fixed_to_head" -> "setting_sk_spatial_head"; else -> "setting_sk_spatial_room" })
         key == "sk_language" -> option
@@ -2123,7 +2038,7 @@ class SettingWords(private val strings: DesktopStrings) {
         return if (hz >= 1000) "${hz / 1000} kHz" else "$hz Hz"
     }
 
-    fun actionStart(key: String): String = when (key) {
+    fun actionStart(key: String): String = BrandRows.actionStart(key) ?: when (key) {
         "dell_save_eq" -> "setting_dell_save_eq"
         "dell_create_eq" -> "setting_dell_create_eq"
         "dell_find_sound" -> "setting_dell_find_sound_start"
@@ -2145,14 +2060,7 @@ class SettingWords(private val strings: DesktopStrings) {
         "nc_optimizer" -> "setting_nc_optimizer_start"
         "restart" -> "setting_restart"
         "power_off" -> "setting_power_off"
-        "sh_touch_default", "moondrop_touch_default" -> "setting_sh_touch_default"
-        "moondrop_find_left" -> "setting_sh_find_left"
-        "moondrop_sleep_next" -> "setting_moondrop_sleep_next"
-        "moondrop_sleep_previous" -> "setting_moondrop_sleep_previous"
-        "moondrop_sleep_stop" -> "setting_moondrop_sleep_stop"
-        "moondrop_find_right" -> "setting_sh_find_right"
-        "moondrop_find_both" -> "setting_moondrop_find_both"
-        "moondrop_find_stop" -> "setting_find_stop"
+        "sh_touch_default" -> "setting_sh_touch_default"
         "sh_personalized_reset" -> "setting_sh_personalized_reset"
         "sh_find_left" -> "setting_sh_find_left"
         "sh_find_right" -> "setting_sh_find_right"
@@ -2183,7 +2091,7 @@ class SettingWords(private val strings: DesktopStrings) {
         else -> if (key.startsWith("baseus_peer_forget_")) "setting_baseus_peer_forget" else "setting_action_start"
     }
 
-    fun actionStop(key: String): String = when (key) {
+    fun actionStop(key: String): String = BrandRows.actionStop(key) ?: when (key) {
         "dell_find_sound" -> "setting_dell_find_sound_stop"
         "baseus_pair_device" -> "setting_baseus_pair_stop"
         "baseus_alarm_preview" -> "setting_baseus_alarm_preview_stop"

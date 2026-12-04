@@ -39,6 +39,9 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
     private var touchDefault: ByteArray? = null
     private var ancMode: String? = null
     private var ancCycle: ByteArray? = null
+    private var playing: Boolean? = null
+    private var volume: Int? = null
+    private var minutes: Int? = null
     private val raw = mutableMapOf<String, Int>()
 
     /** One equalizer band as the earbuds hold it: frequency in Hz, Q times 4096, the filter byte and the gain times 60 dB (docs/moondrop/PROTOCOL.md section 4). */
@@ -151,9 +154,33 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             packet.isReply && packet.feature == MoondropWire.FEATURE_DAC_GAIN && packet.command == command(MoondropCommands.DAC_GAIN).get -> p.firstOrNull()?.let { gainIndex = it.toInt() and 0xFF; true } ?: false
             packet.feature == MoondropWire.FEATURE_ANC_V2 || packet.feature == MoondropWire.FEATURE_ANC_V3 -> onAnc(packet, p)
             packet.feature == MoondropWire.FEATURE_EQ -> onEq(packet, p)
+            packet.isReply && packet.feature == MoondropWire.FEATURE_AUDIO_STORAGE -> onStorage(packet.command, p)
             packet.isReply && packet.feature == touch?.feature -> onTouch(packet.command, p)
             else -> false
         }
+    }
+
+    /** The on-device white noise (feature 29): the play state, the volume and the timer. */
+    private fun onStorage(number: Int, p: ByteArray): Boolean {
+        fun id(name: String) = command(name)
+        when (number) {
+            id(MoondropCommands.PLAYBACK_STATUS).get -> {
+                // area, name length, name, position (LE16 seconds), play state.
+                if (p.size < 2) return false
+                val at = 2 + (p[1].toInt() and 0xFF) + 2
+                if (p.size <= at) return false
+                playing = (p[at].toInt() and 0xFF) == 1
+            }
+            id(MoondropCommands.PLAYBACK_SWITCH).get -> {
+                if (p.size < 2) return false
+                playing = (p[1].toInt() and 0xFF) == 1
+            }
+            id(MoondropCommands.PLAYBACK_STOP).get -> playing = false
+            id(MoondropCommands.PLAYBACK_VOLUME).get -> if (p.size == 1) volume = (p[0].toInt() and 0xFF).coerceAtMost(100) else return false
+            id(MoondropCommands.PLAYBACK_TIME).get -> if (p.isNotEmpty()) minutes = p[0].toInt() and 0xFF else return false
+            else -> return false
+        }
+        return true
     }
 
     /** The GAIA equalizer (feature 5): present, the preset ids and the selected one, and the bands, whole or as notified. */
@@ -356,6 +383,11 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             add(request(it.defaultId))
             add(request(it.currentId))
         }
+        if (MoondropWire.FEATURE_AUDIO_STORAGE in features) {
+            add(request(MoondropCommands.PLAYBACK_STATUS))
+            add(request(MoondropCommands.PLAYBACK_VOLUME))
+            add(request(MoondropCommands.PLAYBACK_TIME))
+        }
         if (MoondropWire.FEATURE_EQ in features) {
             add(request(MoondropCommands.EQ_PRESENT))
             add(request(MoondropCommands.EQ_PRESETS))
@@ -428,6 +460,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         val key = change.key
         if (change is SettingChange.Press && key == KEY_TOUCH_DEFAULT) return touchDefault?.let { writeTouch(it) }
         if (change is SettingChange.Choice && key.startsWith(TOUCH_PREFIX)) return changeTouch(change)
+        if (key.startsWith(SLEEP_PREFIX)) return changeSleep(change)
         if (change is SettingChange.Press && key.startsWith(FIND_PREFIX)) return find(key.removePrefix(FIND_PREFIX))
         if (key.startsWith(CYCLE_PREFIX)) return changeCycle(change)
         MoondropSettings.ALL.firstOrNull { SETTING_PREFIX + it.id == key }?.let { return changeSetting(it, change) }
@@ -450,6 +483,45 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         raw[s.id] = value
         readBacks = listOf(feature(s.feature, s.get))
         return listOf(feature(s.feature, s.set, value))
+    }
+
+    /** White noise: the switch, the next and previous sound, stop, the volume (0 to 100) and the timer in minutes. */
+    private fun changeSleep(change: SettingChange): List<ByteArray>? {
+        if (MoondropWire.FEATURE_AUDIO_STORAGE !in features) return null
+        return when {
+            change is SettingChange.Toggle && change.key == KEY_SLEEP_PLAYING -> {
+                playing = change.on
+                readBacks = listOf(request(MoondropCommands.PLAYBACK_STATUS))
+                listOf(request(MoondropCommands.PLAYBACK_SWITCH, if (change.on) 1 else 0))
+            }
+            change is SettingChange.Press && change.key == KEY_SLEEP_NEXT -> listOf(request(MoondropCommands.PLAYBACK_NEXT))
+            change is SettingChange.Press && change.key == KEY_SLEEP_PREVIOUS -> listOf(request(MoondropCommands.PLAYBACK_PREVIOUS))
+            change is SettingChange.Press && change.key == KEY_SLEEP_STOP -> listOf(request(MoondropCommands.PLAYBACK_STOP))
+            change is SettingChange.Level && change.key == KEY_SLEEP_VOLUME -> {
+                volume = change.value.coerceIn(0, 100)
+                listOf(request(MoondropCommands.PLAYBACK_VOLUME, volume!!, set = true))
+            }
+            change is SettingChange.Level && change.key == KEY_SLEEP_MINUTES -> {
+                minutes = change.value.coerceIn(0, 255)
+                listOf(request(MoondropCommands.PLAYBACK_TIME, minutes!!, set = true))
+            }
+            else -> null
+        }
+    }
+
+    private fun sleepGroup(): SettingGroup? {
+        if (MoondropWire.FEATURE_AUDIO_STORAGE !in features) return null
+        val rows = buildList<Setting> {
+            playing?.let { add(Setting.Toggle(KEY_SLEEP_PLAYING, it)) }
+            volume?.let { add(Setting.Level(KEY_SLEEP_VOLUME, it, 0, 100)) }
+            minutes?.let { add(Setting.Level(KEY_SLEEP_MINUTES, it, 0, 255)) }
+            if (playing != null) {
+                add(Setting.Action(KEY_SLEEP_PREVIOUS))
+                add(Setting.Action(KEY_SLEEP_NEXT))
+                add(Setting.Action(KEY_SLEEP_STOP))
+            }
+        }
+        return rows.takeIf { it.isNotEmpty() }?.let { SettingGroup("sleep_sounds", SettingTab.DEVICE, it) }
     }
 
     /** The audible find (feature 34): a target byte starts it, an empty body stops it. */
@@ -551,6 +623,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             for (s in MoondropSettings.ALL) if (s.feature in features) row(s)?.let { byGroup.getOrPut(s.tab to s.group) { mutableListOf() }.add(it) }
             for ((where, rows) in byGroup) add(SettingGroup(where.second, SettingTab.valueOf(where.first), rows))
             cycleGroup()?.let { add(it) }
+            sleepGroup()?.let { add(it) }
             addAll(touchGroups())
             if (MoondropWire.FEATURE_FIND in features) add(SettingGroup("find", SettingTab.DEVICE, FIND_TARGETS.map { Setting.Action(FIND_PREFIX + it) } + Setting.Action(FIND_PREFIX + "stop")))
         }
@@ -563,6 +636,13 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         public const val SETTING_PREFIX: String = "moondrop_"
         public const val FIND_PREFIX: String = "moondrop_find_"
         public const val CYCLE_PREFIX: String = "moondrop_anc_cycle_"
+        public const val SLEEP_PREFIX: String = "moondrop_sleep_"
+        public const val KEY_SLEEP_PLAYING: String = "moondrop_sleep_playing"
+        public const val KEY_SLEEP_VOLUME: String = "moondrop_sleep_volume"
+        public const val KEY_SLEEP_MINUTES: String = "moondrop_sleep_minutes"
+        public const val KEY_SLEEP_NEXT: String = "moondrop_sleep_next"
+        public const val KEY_SLEEP_PREVIOUS: String = "moondrop_sleep_previous"
+        public const val KEY_SLEEP_STOP: String = "moondrop_sleep_stop"
 
         private const val CYCLE_BYTES = 5
         private const val EQ_CHUNK = 7

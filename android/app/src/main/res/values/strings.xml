@@ -2553,6 +2553,13 @@
     <string name="setting_dell_connected">Connected devices</string>
     <string name="setting_dell_settings">Dell settings</string>
     <string name="setting_moondrop_dac_gain">DAC gain</string>
+    <string name="setting_moondrop_sleep_playing">White noise</string>
+    <string name="setting_moondrop_sleep_volume">White noise volume</string>
+    <string name="setting_moondrop_sleep_minutes">White noise timer (minutes)</string>
+    <string name="setting_moondrop_sleep_next">Next sound</string>
+    <string name="setting_moondrop_sleep_previous">Previous sound</string>
+    <string name="setting_moondrop_sleep_stop">Stop</string>
+    <string name="setting_moondrop_group_sleep">White noise on the earbuds</string>
     <string name="setting_moondrop_in_ear">Wear detection</string>
     <string name="setting_moondrop_led">LED indicator</string>
     <string name="setting_moondrop_multipoint">Dual-device connection</string>

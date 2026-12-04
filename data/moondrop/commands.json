@@ -32,7 +32,8 @@
     "dual_mic": 35,
     "post_gain": 36,
     "auto_sleep": 38,
-    "eq": 5
+    "eq": 5,
+    "audio_storage": 29
   },
   "commands": [
     {
@@ -235,6 +236,50 @@
       "feature": "eq",
       "command": 8,
       "note": "PREPARE_AIROHA_EQ: payload 2C E4 (the app's k1 case 8), sent before the container"
+    },
+    {
+      "id": "playback_status",
+      "feature": "audio_storage",
+      "command": 50,
+      "note": "GET_PLAYBACK_STATUS: area u8, name length u8, name, position LE16 seconds, play state u8 (0 stopped, 1 playing, 2 paused)"
+    },
+    {
+      "id": "playback_switch",
+      "feature": "audio_storage",
+      "command": 55,
+      "note": "PLAYBACK_SWITCH: switch u8 0/1; the reply is the switch state and the play state"
+    },
+    {
+      "id": "playback_stop",
+      "feature": "audio_storage",
+      "command": 49,
+      "note": "STOP_PLAYBACK: no body; the reply is the play state"
+    },
+    {
+      "id": "playback_next",
+      "feature": "audio_storage",
+      "command": 51,
+      "note": "NEXT_TRACK: no body"
+    },
+    {
+      "id": "playback_previous",
+      "feature": "audio_storage",
+      "command": 52,
+      "note": "PREVIOUS_TRACK: no body"
+    },
+    {
+      "id": "playback_volume",
+      "feature": "audio_storage",
+      "command": 57,
+      "note": "GET_VOLUME (the reply is raw in the app, one byte read here) / SET_VOLUME 0 to 100",
+      "set": 56
+    },
+    {
+      "id": "playback_time",
+      "feature": "audio_storage",
+      "command": 67,
+      "note": "GET/SET_PLAYBACK_TIME: minutes u8",
+      "set": 66
     }
   ],
   "tables": {

@@ -1,34 +1,80 @@
-# Open points in the MOONDROP research
+# Open evidence, exclusions and recording questions
 
-The APK establishes what the vendor client serializes, parses and displays. The connected hardware supplies its advertised services, feature directory and firmware-specific responses. [PROTOCOL.md](PROTOCOL.md) and [settings.md](settings.md) record the APK findings.
+The research establishes what the vendor's app serializes, parses and displays. A connected device supplies its advertised services, its feature directory and its firmware-specific replies; no recording from a Moondrop product was available to either reading. Parser-only records in [commands.json](../../data/moondrop/research/commands.json) have no send recipe. The native libraries were read and the relevant encoders run offline; native code and complexity are not given as blockers anywhere below.
 
-## Continue from the APK
+## Settled by the merge
 
-- **Touch and ANC labels by product**. The Android bridge establishes the field order and byte layout for Touch V2, V3, V4 and single-button actions. The Flutter selectors still need tracing to associate action IDs with their display labels and determine which slots each screen enables. Trace the separate ANC V3 mode and strength selectors from the Flutter settings route to `ie`. The V3 command IDs, cycle choices and encoded ranges are documented.
-- **Other panel details**. The Android codec, wear sensor, spatial audio, head tracking, timeout, find, dual-mic ENC and automatic-sleep operations are in [commands.json](../../data/moondrop/research/commands.json). Still trace the prompt language/index tables, head-tracking UI states, timeout display units and any overrides on the matching product screens.
-- **Local model references**. Follow Pill 2 and Flash from the Flutter branches at `0x8314e8` and `0x8c5db8` into the connection and controls screens. Trace BOLERO at `0x992328` and MOONDROP X at `0xb361fc` and `0xb37fa4` to identify what those names select. The public BT/USB catalogue provided no established match for these four names. Nicole Reeyn now has a catalogue match with chip label `bluetrumusb`. See [models.json](../../data/moondrop/research/models.json).
-- **Space Travel generations**. Trace the normalized Ultra condition at `0x85dbd8` and each model's EQ screen into the Bluetrum GAIA and 9ECA writers. The existence of both paths and the external Space Travel 2 service observation leave the vendor's exact page selection to be established.
-- **MM3A panel behavior**. The APK supplies command IDs, startup order, PEQ payloads and the accepted commit action range. The PEQ debug panel groups the action under submit/discard (`0xaaccc4`). Trace the production editor to label the individual action values and check whether it queries the new revision after an edit.
-- **Airoha and USB**. Comture DAC commands are documented at their USB message boundary. Trace `pv5` to the underlying endpoint for each Comture model, then correlate `ua` and the Airoha PEQ exports with The Garden's controls. The BT/USB catalogue chip labels provide the corresponding starting points for the remaining USB paths.
-- **Wireless microphone commands and identity**. The APK supplies the GATT endpoint roles, handshake and fragment header. Trace the Flutter wireless microphone API and UI to identify product labels and map the gain, pairing, broadcast and output settings to their PDUs. The public catalogue has no dedicated microphone classification.
-- **File storage**. The upload start, chunk and finish payloads are documented. Continue through the Flutter response decoders, file list parser and production playback page to capture the short start reply, full acknowledgement formats, media preparation, timer units and model gating.
+- The public catalogue is in [models.json](../../data/moondrop/research/models.json) (89 rows). The app requests it with no sign-in (`/api/v1/products/all`, `ProductType` `BT` and `USB`); the answer carries chip labels, EQ band counts, gain and Q ranges, filter lists, language codes and flags.
+- `/api/v2/protocolv2/getNewest` is the privacy policy and user agreement (HTML, version 1.1.0), not a device protocol table. `/api/v2/headphone-models/list` is 31 rows of uuid and title for wired products. Neither holds device data. Checked: both fetched on 2026-12-03 and read in full (`other_public_requests` in models.json).
+- The BLE EQ commit action values (0 applyAndSave, 1 applyVolatile, 2 discardStaging) are named in the app's enum objects.
+- The Airoha custom EQ travels over GAIA feature 5, not RACE (PROTOCOL.md section 4).
 
-## Validate on a connected device
+## Missing evidence
 
-- **Actual route and supported features**. Read advertised services, the BASIC feature directory and applicable read-only current/default settings on the exact model and firmware. This determines which of the APK's controls are available, including storage. For Classic, confirm the SDP record selected and how the firmware answers the app's version and size negotiation.
-- **Model-specific limits and persistence**. Confirm the advertised source IDs and accepted EQ band counts. Hardware behavior such as persistence across reconnect, maximum accepted file size or duration, and support for a specific playback format remains hardware-dependent unless the firmware publishes it through a capability reply.
+- blocked: the catalogue does not say which control route and feature set a given product uses, nor its Bluetooth name, preset coefficients, gesture assignments or per-firmware command table; checked: the 89 list rows and four sampled product-detail replies (Space Travel 2, Pudding, MM3A, DHA15) hold catalogue display fields, manuals, resource folders and administrative metadata, and the parser at `0x5ebcb0` reads model, name, type, `istws`, `isSpeaker`, `isGamingHeadphone`, `isDacAmp`, `eqBands`, `gainRange`, `qRange` and `languageType`. The route is chosen at run time by the GAIA feature directory (`bw1.z`, `nf4.f`), the A5 capability and configuration reads (`wz6.d`) and the USB descriptors (`pv5`), so only a connected device or a recording of one settles it. evidence: models.json; status: read.
+- blocked: model and firmware applicability and real hardware acceptance need an owner-supplied recording or a tested device; checked: the GAIA feature and version enumeration (`bw1`, `nf4`), the A5 capability reads and the descriptor-based USB routing. `models.json` lists 20 local names and 89 catalogue rows with explicit inference, not tested matches. No recording or device was supplied or contacted. evidence: models.json evidence pointers; status: read.
+- blocked: fields the app keeps without a meaning need a labelled recording or the owner's screenshots; checked: `kz5.G` validates only TWS 1 to 3; `e06` keeps the multipoint timeout as a raw byte with no unit; `o06`, `x05` and `wi4` accept six single-button actions with no stock Flutter gesture-label call site; TouchV3's last two labels (DoubleTap, TripleTap) do not say whether they are physical triggers or the double and triple slots; curation categories 0, 1 and 255 (`eu3`) have no descriptive names in the compiled app. The transport bytes are documented where they exist and the missing meanings are not invented. evidence: kz5; e06; o06; x05; zf1; wi4; `libapp.so` at `0x965600`; status: read.
+- blocked: SDK declarations with no stock request builder cannot become writable support without another permitted input or a recording; checked: all 38 `ff4` features, plugin dispatches and generic forwarders. The legacy ANC, voice, gesture and statistics paths hold parser-only or failure-only identifiers; `fz5` names curation setters but `oz0`'s generic path implements only mode 4 and switch 42; BASIC slots 6, 8, 11 and 16 have no operation in `kz5`. Null payloads and `ignored_dispatch_slots` in commands.json mark them. evidence: fz5.E; oz0.w; bz5; sz5; bw1; yz5; kz5; status: read.
+- blocked: bit-for-bit equivalence with Android's libm and full device behaviour need real-app reference output or a recording; checked: the ARM64 `BytesUtils`, Q8.8, SPV IIR, Airoha PEQ and Synopsys EQ core functions ran offline with host mathematical imports, and the independent equations match 15 SPV, 18 Airoha and 30 Synopsys outputs exactly. The Synopsys JNI inverse truncates coefficient ints to 16 bits, and the core inverse tests do not bypass that. evidence: the contributor's `verification.json` (named in its hand-off, absent from pull request #183) and the native entry points in PROTOCOL.md; status: emulated.
+- blocked: a complete privacy-safe radio-name table for every product is not in the app; checked: the local name-list initialiser at `0x8c5d1c` and the model predicates. Four character-edition names are kept as neutral alias slots in `apk_local_entries` and must never be used as discovery strings; the catalogue holds those four editions under their own names. Other model-only or normalised names are not turned into advertised names. evidence: models.json; status: read.
+- blocked: speaker linking, party and stereo groups, RGB effects and alarms need a named-model screen or capture; checked: `r20` and `v20` source-BLE identifiers, the `k40` and `wz6` handlers, all `ff4` plugins and the USB controls. The local A5 route has volume, source, microphone, EQ and power plus metadata and no named link, party, light or alarm message; white-noise playback has its own minute timer, which is not a proven speaker alarm. evidence: r20; v20; k40; wz6; vp; product parser; status: inferred.
 
-## Analysis tooling
+## Differences between the readings that the app does not settle
 
-The matching Dart VM loaded the APK snapshot. Blutter recovered object-pool metadata and a function index. The full annotated pass terminated early, so the remaining Flutter call paths can be examined with targeted ARM64 disassembly alongside DEX. This method resolved the storage upload start layout and supports further tracing.
+- **Audio Curation mode values.** The app's parser names the mode types 1 static ANC, 2 leakthrough ANC, 3 adaptive ANC, 4 adaptive leakthrough ANC (`fz5`). Mooncontroller reports from Space Travel 2 and Golden Ages 2 hardware that writes use 1 off, 2 ANC, 4 transparency, 3 anti-wind, with reads indexing the same four as 0, 1, 2, 3; MiuixMoondrop reports only off, ANC and transparency for EDGE. A recording of the official app on one of these models, switching modes with reads before and after, settles which table a model uses. The `critical` note on the `08:03` record keeps one more app discrepancy in this feature as the app has it.
+- **ANC V2 on Pudding.** MiuixMoondrop gives 0 off, 4 ANC, 2 transparency, 3 anti-wind, 1 adaptive for Pudding on Classic SPP. The app reads and writes the V2 mode as one byte (`cz5`, `od`) and the records give no names for its values.
+- **DAC gain index.** Mooncontroller reports 0 high, 1 medium, 2 low on Space Travel 2; the app keeps the value as a raw index (`xz5`).
+
+## Still to read in the app
+
+Each item is something the app's code can settle; none is blocked.
+
+- Which Flutter selectors label the Touch V2, V3 and V4 action IDs and which slots each screen enables, and the separate ANC V3 mode and strength selectors from the settings route to `ie`.
+- The prompt language and index tables, the head-tracking UI states and the timeout display units on the matching product screens.
+- Where Pill 2 and Flash lead from the Flutter branches at `0x8314e8` and `0x8c5db8`, and what BOLERO at `0x992328` and MOONDROP X at `0xb361fc` and `0xb37fa4` select. The catalogue has no row for these four names.
+- The condition for Space Travel 2 Ultra at `0x85dbd8` and each model's EQ screen into the Bluetrum GAIA and 9ECA writers, which decides the EQ path the Space Travel generations use. Mooncontroller reports both services on the Space Travel 2.
+- The production MM3A editor: how it labels the commit action values and whether it queries the new revision after an edit (the debug panel groups the action under submit and discard at `0xaaccc4`).
+- The wireless microphone: the Flutter API and screen that map gain, pairing, broadcast and output to PDUs inside the transport described in PROTOCOL.md section 18, and the product labels (the catalogue has no microphone class).
+- Storage replies: the response decoders, the file list parser, media preparation, timer units and model gating beyond what PROTOCOL.md section 14 records.
 
 ## Never send
 
-Firmware transfer, firmware apply, updater-specific writes, reboot, factory reset, immediate power-off, storage format, production and calibration operations with unknown effects. The documented power-off IDs are inventory only. Serial, peer lists and other private identity fields should stay out of final reports. Never send experimental traffic directly to a device from this research handoff.
+Nothing was transmitted during this research. The exclusions name hazardous operation classes; their request bodies are deliberately left out. Normal EQ persistence is documented separately and is not firmware upload or reset.
+
+| Exclusion | Identified scope | Evidence | Status |
+| --- | --- | --- | --- |
+| Immediate power off | A5 BLE `04`; GAIA feature `18` command `01`; SPV `2F` | r20; k40; sh1; j06; wi4 | read |
+| Timed power and standby changes | GAIA feature `19` setters `02` and `04`; SPV `2E` setter | l06; oz0.w; q95; wi4 | read |
+| Codec switches with a restart warning | GAIA feature `10` setters `04` LDAC and `06` LHDC; `03` LC3 conservatively (an LC3 restart warning is not proven) | oz5; jx4.w; Flutter restart warning | inferred |
+| SPV factory reset, EQ reset and pairing clear | SPV `17` factory, `05` EQ reset, `36` clear dongle and headset pairing | wi4; q95; y95 | read |
+| Generic gesture reset | GAIA feature `0B` command `06` | yz5.E | read |
+| Bluetooth identity change | GAIA feature `15` command `02` | mz5; oz0.w | read |
+| Destructive audio-file operations | GAIA feature `1D` commands `20` delete and `21` format | vp; gz5; oz0.w | read |
+| Synopsys getter with a default-setting side effect | Freeman3 `getEQParam` on first connection calls `setDefaultAvailable` and writes default live EQs; not a harmless read | FreemanCnxtUsbDevice | read |
+| The GAIA upgrade family and its automatic follow-ups | Feature `06` commands and notifications; the BASIC cross-update-required notification must not start an upgrade | x06; kz5.y; wj3 | read |
+| Airoha, Bluetrum and JieLi firmware routes | All prepare, start, apply, cancel and release FOTA or OTA calls, including version helpers that initialise the updater | ua; s60; c23; j23 | read |
+| USB update, bootloader and ISP routes | SPV `FF` enter update, `startSpvUpgrade`, Bluetrum HID upgrade, JieLi USB OTA, KTMicro ISP, native firmware symbols | uv5; uu5; j23; t63 | read |
+| Unknown runtime reboot, reset, power or update commands | Any class selected by metadata the app does not carry; no numerical guesses | updater and debug handlers | inferred |
+
+The SDKs carry many firmware internals; they are accounted for by operation family and bridge entry point, and no update encoder is described.
 
 ## Differences from other projects
 
-- The APK's 9ECA client requires write characteristic suffix `0001` and notification suffix `0003`. External protocol descriptions also list suffixes `0002`, `0004` and `0005`. Those may exist on particular firmware, but this app's `x30` discovery and `z30.k` receive path establish exactly which two it uses.
-- External GAIA examples show more than one battery reply variant. This APK's `lz5.E` consumes a flat stream of role and level pairs. It does not strip a count there. For hardware that sends a prefixed count, confirm the variant before adding a parser branch.
-- The Bluetrum GAIA and 9ECA PEQ encodings use different scales, endian order and segmentation. The vendor app has both. Its per-model product route establishes which one a specific settings screen uses.
-- Mooncontroller, GPL-3.0, commit `681c2bb`, supplies the Space Travel 2 and Golden Ages 2 hardware observations and cites PuddingPods for Pudding. MiuixMoondrop, GPL-3.0, commit `7ef7b02`, supplies secondary notes and corroboration, including its reference to MegaSuite's EDGE device work. The handoff uses their protocol and hardware observations. [Mooncontroller](https://github.com/guwen777/Mooncontroller/tree/681c2bb) [MiuixMoondrop](https://github.com/huime180/MiuixMoondrop/tree/7ef7b02)
+Recorded in [docs/UPSTREAM.md](../UPSTREAM.md) with the evidence. In short:
+
+- The app's 9ECA client needs write characteristic `0001` and notification characteristic `0003` (`x30`, `z30.k`); outside descriptions also list `0002`, `0004` and `0005`.
+- The app's battery parser (`lz5.E`) reads a flat run of role and level pairs and strips no count; an outside example shows a count prefix. Confirm the variant on the device before adding a parser branch.
+- Shared chip or library names (Airoha, Qualcomm, JieLi) do not mean a shared PairFree protocol: Moondrop's Airoha EQ is GAIA, its GAIA namespace is vendor `001D` with its own byte order and scales, and its A5 source-control service is a family of its own.
+
+## Questions for a recording
+
+Only existing or independently supplied captures are asked for. Remove addresses, serial-like values, account details and personalised names. Never ask for a reset, reboot, power or update action.
+
+| Question | Evidence that would settle it |
+| --- | --- |
+| Which product uses which route and features? | App version, firmware, the product and a service-discovery or feature-enumeration log with UUIDs, directions and timestamps |
+| What do the curation mode values mean on each model? | The official app switching modes, with the read before and after each change |
+| Ambiguous controls and units: the six single-button slots, TWS state, multipoint timeout, TouchV3 physical gestures, raw source labels | Screenshots and one labelled, reversible selection with its before and after reads |
+| Which storage reply variant does a firmware use? | LIST, INFO and status replies with file names replaced by neutral placeholders of equal length, and no audio |
+| Does the EQ persist, and what do unsolicited reports look like? | An ordinary save, volatile and discard sequence with revisions, and a battery or link notification capture |
+| Speaker-only functions | Screens of a named model showing whether linking, party, stereo, lights or alarms are offered, and a trace if one exists |

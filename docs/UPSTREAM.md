@@ -145,3 +145,13 @@ Gadgetbridge (GPLv3, facts only) speaks to Sony earbuds over RFCOMM alone and ha
 ## SOUNDPEATS: the Dolby support hint (`03 62`)
 
 PairFree's notes had `03 62` as 0 when the phone supports Dolby and 1 when not. SOUNDPEATS 2.5.3 (`HomeViewModel` through `GetIsDolbySupportedUseCase`) and PeatsAudio 1.9.45 both send 1 when supported; corrected 2026-12-03. No open-source project is involved.
+
+## Mooncontroller and MiuixMoondrop (Moondrop)
+
+[github.com/guwen777/Mooncontroller](https://github.com/guwen777/Mooncontroller) (commit `681c2bb`) and [github.com/huime180/MiuixMoondrop](https://github.com/huime180/MiuixMoondrop) (commit `7ef7b02`), both GPL-3.0 (facts only). They report hardware observations for Space Travel 2, Golden Ages 2, EDGE and Pudding, which `docs/moondrop/PROTOCOL.md` section 19 uses with attribution. Where the Moondrop app 2.28.0c-261203ai differs from them:
+
+| What | PairFree's evidence | Reported |
+|---|---|---|
+| 9ECA characteristics: MiuixMoondrop's protocol notes list write `0001`, reply `0002`, notify `0003`, capability `0004` and firmware `0005`. The app's client discovers and uses only `0001` (write) and `0003` (device notifications and command replies); command replies arrive on `0003`, matched by command ID. `0002`, `0004` and `0005` may exist on particular firmware. | `x30` (discovery), `z30.k` (receive path) and `docs/moondrop/PROTOCOL.md` section 2 | No |
+| GAIA battery reply: an outside example shows a count before the role and level pairs. The app's `lz5.E` reads a flat run of role and level pairs and strips no count. | `lz5.E`, `docs/moondrop/PROTOCOL.md` section 5 | No |
+| Audio Curation modes: the app's parser names mode types 1 static ANC, 2 leakthrough ANC, 3 adaptive ANC, 4 adaptive leakthrough ANC; Mooncontroller's Space Travel 2 and Golden Ages 2 tables write 1 off, 2 ANC, 4 transparency, 3 anti-wind. Which table a model uses is not settled without a recording of the official app. | `fz5`, `docs/moondrop/OPEN.md` | No |

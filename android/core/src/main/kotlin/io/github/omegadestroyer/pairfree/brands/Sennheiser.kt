@@ -33,7 +33,9 @@ import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
  * over the serial port (CX 350BT, HD 250BT to HD 458BT, IE 80S BT). Not tried on any of them.
  */
 object SennheiserSpec : BrandSpec(Brand.SENNHEISER) {
-    override val officialApp = "Sennheiser Smart Control"
+    override val officialApp = "Sennheiser Smart Control"
+
+    override val rows get() = io.github.omegadestroyer.pairfree.rows.SennheiserRows.data
 
     override val offersRecording: Boolean get() = false
 

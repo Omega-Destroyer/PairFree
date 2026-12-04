@@ -1,0 +1,59 @@
+{
+  "brand": "dell",
+  "class": "Dell",
+  "prefix": [
+    "dell_"
+  ],
+  "titles": {
+    "dell_adaptive_anc": "setting_dell_adaptive_anc",
+    "dell_answer_call": "setting_dell_answer_call",
+    "dell_auto_off": "setting_dell_auto_off",
+    "dell_busy_light": "setting_dell_busy_light",
+    "dell_case_charging": "setting_dell_case_charging",
+    "dell_case_firmware": "setting_dell_case_firmware",
+    "dell_connected": "setting_dell_connected",
+    "dell_conversation_focus": "noise_control",
+    "dell_earbud_answer": "setting_dell_earbud_answer",
+    "dell_eq_custom": "setting_dell_eq_custom",
+    "dell_eq_save_slot": "setting_dell_eq_save_slot",
+    "dell_eq_save_status": "setting_dell_eq_save_status",
+    "dell_gesture_left_double": "setting_dell_touch_left_double",
+    "dell_gesture_left_double_call": "setting_dell_touch_left_double_call",
+    "dell_gesture_left_hold": "setting_dell_touch_left_hold",
+    "dell_gesture_left_hold_call": "setting_dell_touch_left_hold_call",
+    "dell_gesture_left_tap": "setting_dell_touch_left_tap",
+    "dell_gesture_left_tap_call": "setting_dell_touch_left_tap_call",
+    "dell_gesture_left_triple": "setting_dell_touch_left_triple",
+    "dell_gesture_left_triple_call": "setting_dell_touch_left_triple_call",
+    "dell_gesture_right_double": "setting_dell_touch_right_double",
+    "dell_gesture_right_double_call": "setting_dell_touch_right_double_call",
+    "dell_gesture_right_hold": "setting_dell_touch_right_hold",
+    "dell_gesture_right_hold_call": "setting_dell_touch_right_hold_call",
+    "dell_gesture_right_tap": "setting_dell_touch_right_tap",
+    "dell_gesture_right_tap_call": "setting_dell_touch_right_tap_call",
+    "dell_gesture_right_triple": "setting_dell_touch_right_triple",
+    "dell_gesture_right_triple_call": "setting_dell_touch_right_triple_call",
+    "dell_incoming_audio": "setting_dell_incoming_audio",
+    "dell_mic_noise": "setting_dell_mic_noise",
+    "dell_quick_pause": "setting_dell_quick_pause",
+    "dell_quick_pause_sensitivity": "setting_dell_quick_pause_sensitivity",
+    "dell_sidetone": "setting_dell_sidetone",
+    "dell_sidetone_level": "setting_dell_sidetone_level",
+    "dell_transparency_level": "setting_dell_transparency_level",
+    "dell_wear_detection": "setting_dell_wear_detection",
+    "dell_wear_mute": "setting_dell_wear_mute",
+    "dell_wear_pause": "setting_dell_wear_pause",
+    "dell_wear_sensitivity": "setting_dell_wear_sensitivity"
+  },
+  "groups": {
+    "dell_settings": "setting_dell_settings"
+  },
+  "action_start": {
+    "dell_create_eq": "setting_dell_create_eq",
+    "dell_find_sound": "setting_dell_find_sound_start",
+    "dell_save_eq": "setting_dell_save_eq"
+  },
+  "action_stop": {
+    "dell_find_sound": "setting_dell_find_sound_stop"
+  }
+}

@@ -23,7 +23,9 @@ import kotlinx.io.IOException
 import kotlin.time.Instant
 
 object BaseusSpec : BrandSpec(Brand.BASEUS) {
-    override val officialApp = "Baseus"
+    override val officialApp = "Baseus"
+
+    override val rows get() = io.github.omegadestroyer.pairfree.rows.BaseusRows.data
     override val offersRecording = false
     override val mayHaveNoise = true
 

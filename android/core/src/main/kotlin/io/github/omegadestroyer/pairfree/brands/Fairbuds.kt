@@ -20,7 +20,9 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.io.IOException
 
 object FairbudsSpec : BrandSpec(Brand.FAIRBUDS) {
-    override val officialApp = "Fairbuds"
+    override val officialApp = "Fairbuds"
+
+    override val rows get() = io.github.omegadestroyer.pairfree.rows.FairbudsRows.data
     override val offersRecording = false
     override val mayHaveNoise = true
     override val matchesWithoutAudioClass = true

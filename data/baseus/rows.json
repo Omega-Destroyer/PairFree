@@ -1,0 +1,80 @@
+{
+  "brand": "baseus",
+  "class": "Baseus",
+  "prefix": [
+    "baseus_"
+  ],
+  "titles": {
+    "baseus_alarm_count": "setting_baseus_alarm_count",
+    "baseus_alarm_enabled": "setting_baseus_alarm_enabled",
+    "baseus_alarm_friday": "setting_baseus_alarm_friday",
+    "baseus_alarm_monday": "setting_baseus_alarm_monday",
+    "baseus_alarm_saturday": "setting_baseus_alarm_saturday",
+    "baseus_alarm_snooze": "setting_baseus_alarm_snooze",
+    "baseus_alarm_sound": "setting_baseus_alarm_sound",
+    "baseus_alarm_sunday": "setting_baseus_alarm_sunday",
+    "baseus_alarm_thursday": "setting_baseus_alarm_thursday",
+    "baseus_alarm_time": "setting_baseus_alarm_time",
+    "baseus_alarm_tuesday": "setting_baseus_alarm_tuesday",
+    "baseus_alarm_volume": "setting_baseus_alarm_volume",
+    "baseus_alarm_wednesday": "setting_baseus_alarm_wednesday",
+    "baseus_anc_scene": "setting_baseus_anc_scene",
+    "baseus_anc_test_state": "setting_baseus_anc_test_state",
+    "baseus_auto_power_off_minutes": "setting_baseus_auto_power_off_minutes",
+    "baseus_auto_sides": "setting_baseus_auto_sides",
+    "baseus_break_reminder": "setting_baseus_break_reminder",
+    "baseus_desktop_mode": "setting_baseus_desktop_mode",
+    "baseus_double_press": "setting_baseus_double_press",
+    "baseus_dynamic_bass": "setting_baseus_dynamic_bass",
+    "baseus_dynamic_sound": "setting_baseus_dynamic_sound",
+    "baseus_enhanced_battery": "setting_baseus_enhanced_battery",
+    "baseus_hold": "setting_baseus_hold",
+    "baseus_lamp_brightness": "setting_baseus_lamp_brightness",
+    "baseus_lamp_color": "setting_baseus_lamp_color",
+    "baseus_lamp_flash": "setting_baseus_lamp_flash",
+    "baseus_lamp_mode": "setting_light_mode",
+    "baseus_lamp_preset": "setting_baseus_lamp_preset",
+    "baseus_low_frequency": "setting_baseus_low_frequency",
+    "baseus_peer_connected": "setting_baseus_peer_connected",
+    "baseus_peer_count": "setting_baseus_peer_count",
+    "baseus_peer_saved": "setting_baseus_peer_saved",
+    "baseus_personal_anc": "setting_baseus_personal_anc",
+    "baseus_quick_call": "setting_baseus_quick_call",
+    "baseus_quick_call_number": "setting_baseus_quick_call_number",
+    "baseus_quiet_end": "setting_baseus_quiet_end",
+    "baseus_quiet_hours": "setting_baseus_quiet_hours",
+    "baseus_quiet_start": "setting_baseus_quiet_start",
+    "baseus_rapid_mode": "setting_baseus_rapid_mode",
+    "baseus_sleep_mode": "setting_sleep_mode",
+    "baseus_sleep_volume": "setting_baseus_sleep_volume",
+    "baseus_sound_fit": "setting_baseus_sound_fit",
+    "baseus_spatial_mode": "setting_spatial_audio",
+    "baseus_tip_time": "setting_baseus_tip_time",
+    "baseus_transparency_mode": "setting_baseus_transparency_mode",
+    "baseus_triple_press": "setting_baseus_triple_press",
+    "baseus_volume_limit": "setting_hearing_protection"
+  },
+  "group_notes": {
+    "baseus_peers": "setting_baseus_pair_note"
+  },
+  "groups": {
+    "baseus_alarm_editor": "setting_baseus_alarm_editor",
+    "baseus_alarms": "setting_baseus_alarms",
+    "baseus_lamp": "setting_baseus_lighting",
+    "baseus_peers": "setting_baseus_peers"
+  },
+  "action_start": {
+    "baseus_alarm_cancel": "cancel",
+    "baseus_alarm_delete": "setting_baseus_alarm_delete",
+    "baseus_alarm_new": "setting_baseus_alarm_new",
+    "baseus_alarm_preview": "setting_baseus_alarm_preview",
+    "baseus_alarm_save": "setting_baseus_alarm_save",
+    "baseus_anc_test": "setting_baseus_anc_test",
+    "baseus_pair_device": "setting_baseus_pair_device",
+    "baseus_tip_reset": "setting_baseus_tip_reset"
+  },
+  "action_stop": {
+    "baseus_alarm_preview": "setting_baseus_alarm_preview_stop",
+    "baseus_pair_device": "setting_baseus_pair_stop"
+  }
+}

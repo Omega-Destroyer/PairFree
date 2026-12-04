@@ -1,0 +1,24 @@
+{
+  "brand": "soundpeats",
+  "class": "Soundpeats",
+  "prefix": [
+    "sp_"
+  ],
+  "titles": {
+    "sp_anc_env_adaptive": "setting_anc_env_adaptive",
+    "sp_dolby": "setting_dolby",
+    "sp_dolby_mode": "setting_sp_dolby_mode",
+    "sp_dynamic_bass": "setting_dynamic_bass",
+    "sp_dynamic_eq": "setting_sp_dynamic_eq",
+    "sp_fall_detection": "setting_fall_detection",
+    "sp_hearing_protection": "setting_hearing_protection",
+    "sp_light_effect": "setting_light_effect",
+    "sp_movie_mode": "setting_movie_mode",
+    "sp_panoramic_sound": "setting_panoramic_sound",
+    "sp_personal_volume": "setting_personalized_volume",
+    "sp_privacy_mode": "setting_privacy_mode",
+    "sp_spatial_audio": "setting_sp_spatial_audio",
+    "sp_spatial_audio_mode": "setting_sp_spatial_audio_mode",
+    "sp_volume_balance": "setting_balance"
+  }
+}

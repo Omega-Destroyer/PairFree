@@ -34,7 +34,7 @@ dependencies {
 // check the golden snapshot. Removed with the legacy tables in phase 3.
 val legacyWords = tasks.register<Copy>("legacyWords") {
     from(rootProject.layout.projectDirectory.dir("../desktop/shell/src/commonMain/kotlin")) {
-        include("SettingWords.kt", "BrandRows.kt", "JabraLabels.kt")
+        include("SettingWords.kt", "JabraLabels.kt")
     }
     into(layout.buildDirectory.dir("legacy-words"))
 }

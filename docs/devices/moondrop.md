@@ -2,7 +2,7 @@
 
 PairFree reads Moondrop's own app (2.28.0c-261203ai) and recognizes the 45 Bluetooth earbuds and headphones and the 34 USB products in the app's public catalogue, by their catalogue names, and any other Bluetooth device whose name holds "Moondrop". Their control link is Moondrop's GAIA v3 over Bluetooth LE or the serial service (the Space Travel 2 is LE only); the app shows the controls each product lists when it connects. The research covers the rest of the app (the wired and USB DACs, the speaker, the equalizer and the other controls) and is kept in [docs/moondrop](../moondrop/FINDINGS.md); each is built as a session of its own.
 
-What PairFree shows, where the earbuds report it (it asks each product for the GAIA features it lists and builds a row for each it has): the battery of each earbud and the case; the touch controls of Touch V2, V3 and V4 (a gesture row for each earbud with the app's actions, and a restore-defaults button); noise control on ANC V2 and V3 products (off, noise cancelling, transparency, adaptive, with the wind switch, the strength and the button's cycle), and on the Space Travel 2 and Golden Ages 2 their Audio Curation mode, with the Space Travel 2's DAC gain; the equalizer (the earbuds' presets and bands, gain per band) on the products that have one, and the Airoha upload for The Garden; wear detection, the LED, dual-device connection, spatial audio, dual-mic ENC, swapping the channels, auto sleep, knock detection, the battery saver, EQ post-gain, the LC3, LDAC and LHDC switches (asked to confirm: they restart the earbuds), find, and the white noise on the earbuds (switch, next and previous sound, volume, timer). On Windows the USB products are recognised by their USB product string: the SPV products (14) get battery, firmware, the switches, EQ post-gain, ANC V3 with its button cycle, spatial audio and prompt tones, and the Jiu products (5) their five-band equalizer. The single button, the legacy gesture assignments, the other USB protocols (Synopsys, Comture, JieLi), Android USB and the app's other settings are not built yet; see the [open points](../moondrop/OPEN.md).
+What PairFree shows, where the earbuds report it (it asks each product for the GAIA features it lists and builds a row for each it has): the battery of each earbud and the case; the touch controls of Touch V2, V3 and V4 (a gesture row for each earbud with the app's actions, and a restore-defaults button) and of older earbuds' legacy touch (each of eleven actions with the ear and gesture that triggers it); noise control on ANC V2 and V3 products (off, noise cancelling, transparency, adaptive, with the wind switch, the strength and the button's cycle), and on the Space Travel 2 and Golden Ages 2 their Audio Curation mode, with the Space Travel 2's DAC gain; the equalizer (the earbuds' presets and bands, gain per band) on the products that have one, and the Airoha upload for The Garden; wear detection, the LED, dual-device connection, spatial audio, dual-mic ENC, swapping the channels, auto sleep, knock detection, the battery saver, EQ post-gain, the LC3, LDAC and LHDC switches (asked to confirm: they restart the earbuds), find, and the white noise on the earbuds (switch, next and previous sound, volume, timer). On Windows and Linux the USB products are recognised by their USB product string: the SPV products (14) get battery, firmware, the switches, EQ post-gain, ANC V3 with its button cycle, spatial audio, prompt tones, the touch page and the parametric equalizer, and the Jiu products (5) their five-band equalizer. The legacy touch of older earbuds is built. The other USB protocols (Synopsys, Comture, JieLi) and the app's remaining settings are not built yet; see the [open points](../moondrop/OPEN.md).
 
 No Moondrop product has been tried with PairFree, and the catalogue names are the app's product names, not confirmed Bluetooth names: if yours is not recognised, the connect screen's "Missing your earbuds?" sends a report. The noise control and gain tables are the hardware reports of the Mooncontroller project, which disagree with how Moondrop's app names the same values (the app's parser calls them static, leakthrough, adaptive and adaptive leakthrough noise cancelling); a recording of the official app settles it, and a product with ANC V2 or V3 gets the Pudding's mode bytes, which a recording of the official app would confirm. If you have a Moondrop product, please send a device report (Device tab) and, if you can, a [recording from the official app](../DESIGN.md). Not covered: firmware update and anything on the app's never-send list.
 
@@ -57,40 +57,40 @@ Research for the app was started by [@Drifty1803](https://github.com/Drifty1803)
 <tr><td>SPACE TRAVEL 2 ULTRA</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
 <tr><td>SUSANOO TWS</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
 <tr><td>ZZZ-ANGELS-OWS</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
-<tr><td>BLUE ROSE</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>CDSP</td><td>USB (Windows)</td><td>Five-band equalizer</td><td>Awaiting hardware test</td></tr>
-<tr><td>CHU2 DSP</td><td>USB (Windows)</td><td>Five-band equalizer</td><td>Awaiting hardware test</td></tr>
-<tr><td>DAWN PRO2</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>ddHiFi DSP IEM - Memory</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>Deco Audio System</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>DISCDREAM</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>DUSK-SP</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>E.S.combo</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>ECHO-B</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>Echo-BP</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>FreeDSP</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>FreeDSP Mini</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>FreeDSP Pro</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>INN Deco75-DH Audio</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>MAY</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP CDSP</td><td>USB (Windows)</td><td>Five-band equalizer</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP Click</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP DAWN 3.5</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP DAWN 4.4</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP DAWN PRO</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>Moondrop DHA15</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP Gaming Maestro</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP GM01 Pro</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP JIU</td><td>USB (Windows)</td><td>Five-band equalizer</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP Marigold</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP Moonriver2 Ti</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP Nicebuds DSP</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
-<tr><td>Moondrop Old Fashioned</td><td>USB (Windows)</td><td>Five-band equalizer</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP Position</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP Rays</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP X AG Rays</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONRIVER 3</td><td>USB (Windows)</td><td>Battery, switches, ANC V3, prompt tones and post-gain</td><td>Awaiting hardware test</td></tr>
-<tr><td>Starlight</td><td>USB (Windows)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>BLUE ROSE</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>CDSP</td><td>USB (Windows, Linux)</td><td>Five-band equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>CHU2 DSP</td><td>USB (Windows, Linux)</td><td>Five-band equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>DAWN PRO2</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>ddHiFi DSP IEM - Memory</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>Deco Audio System</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>DISCDREAM</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>DUSK-SP</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>E.S.combo</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>ECHO-B</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>Echo-BP</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>FreeDSP</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>FreeDSP Mini</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>FreeDSP Pro</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>INN Deco75-DH Audio</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>MAY</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP CDSP</td><td>USB (Windows, Linux)</td><td>Five-band equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP Click</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP DAWN 3.5</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP DAWN 4.4</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP DAWN PRO</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>Moondrop DHA15</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP Gaming Maestro</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP GM01 Pro</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP JIU</td><td>USB (Windows, Linux)</td><td>Five-band equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP Marigold</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP Moonriver2 Ti</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP Nicebuds DSP</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
+<tr><td>Moondrop Old Fashioned</td><td>USB (Windows, Linux)</td><td>Five-band equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP Position</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP Rays</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP X AG Rays</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONRIVER 3</td><td>USB (Windows, Linux)</td><td>Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer</td><td>Awaiting hardware test</td></tr>
+<tr><td>Starlight</td><td>USB (Windows, Linux)</td><td>Not built yet</td><td>Awaiting hardware test</td></tr>
 </table>
 <!-- moondrop-table:end -->
 

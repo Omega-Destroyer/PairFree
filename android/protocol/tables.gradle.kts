@@ -3078,6 +3078,16 @@ abstract class GenerateMoondropTables : DefaultTask() {
             val tv = tables.getValue(v) as Map<String, Any?>
             out.appendLine("    public val ${v.uppercase()}_GESTURES: List<String> = listOf(${(tv.getValue("gestures") as List<*>).joinToString(", ") { str(it) }})")
         }
+        @Suppress("UNCHECKED_CAST")
+        val legacy = tables.getValue("legacy") as Map<String, Any?>
+        out.appendLine("    /** The legacy touch's eleven actions in the order of its array, and the ear and gesture bytes. */")
+        out.appendLine("    public val LEGACY_ACTIONS: List<String> = listOf(${(legacy.getValue("actions") as List<*>).joinToString(", ") { str(it) }})")
+        @Suppress("UNCHECKED_CAST")
+        val legacyEars = legacy.getValue("ears") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val legacyGestures = legacy.getValue("gestures") as Map<String, Any?>
+        out.appendLine("    public val LEGACY_EARS: Map<Int, String> = mapOf(${legacyEars.entries.joinToString(", ") { "${it.key} to ${str(it.value)}" }})")
+        out.appendLine("    public val LEGACY_GESTURES: Map<Int, String> = mapOf(${legacyGestures.entries.joinToString(", ") { "${it.key} to ${str(it.value)}" }})")
         out.appendLine("    /** DAC gain index to level, by the model's table. */")
         out.appendLine("    public val DAC_GAIN: Map<String, Map<Int, String>> = mapOf(")
         for ((k, v) in dac) {
@@ -3136,7 +3146,7 @@ abstract class GenerateMoondropTables : DefaultTask() {
         out.appendLine("}")
         out.appendLine()
         out.appendLine("/** A Moondrop product PairFree knows. [curation] are the modes it offers, [dacGain] names its gain table, [ble] whether its control channel is Bluetooth LE. */")
-        out.appendLine("public class MoondropModel(public val name: String, public val names: List<String>, public val ble: Boolean, public val curation: List<String>, public val dacGain: String?, public val eqBackend: String, public val chip: String, public val usb: Boolean)")
+        out.appendLine("public class MoondropModel(public val name: String, public val names: List<String>, public val ble: Boolean, public val curation: List<String>, public val dacGain: String?, public val eqBackend: String, public val chip: String, public val usb: Boolean, public val eqBands: Int)")
         out.appendLine()
         out.appendLine("public object MoondropModels {")
         out.appendLine("    /** The product whose Bluetooth name is [name] (the case and surrounding space do not count), or null. */")
@@ -3151,7 +3161,7 @@ abstract class GenerateMoondropTables : DefaultTask() {
             val names = (m["bluetooth_names"] as List<String>).joinToString(", ", "listOf(", ")") { str(it) }
             @Suppress("UNCHECKED_CAST")
             val modes = (m["curation"] as List<String>).joinToString(", ", "listOf(", ")") { str(it) }
-            out.appendLine("        MoondropModel(${str(m["name"])}, $names, ${m["transport"] == "ble"}, $modes, ${m["dac_gain"]?.let { str(it) } ?: "null"}, ${str(m["eq_backend"] ?: "gaia")}, ${str(m["chip"] ?: "")}, ${m["transport"] == "usb"}),")
+            out.appendLine("        MoondropModel(${str(m["name"])}, $names, ${m["transport"] == "ble"}, $modes, ${m["dac_gain"]?.let { str(it) } ?: "null"}, ${str(m["eq_backend"] ?: "gaia")}, ${str(m["chip"] ?: "")}, ${m["transport"] == "usb"}, ${(m["eq_bands"] as Number?)?.toInt() ?: 0}),")
         }
         out.appendLine("    )")
         out.appendLine("}")

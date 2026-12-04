@@ -27,6 +27,20 @@ public class MoondropSpvSession(public val model: MoondropModel?) : SessionTalk<
     private var cycle: ByteArray? = null
     private var spatial: ByteArray? = null
     private var prompt: ByteArray? = null
+    private var touch: ByteArray? = null
+
+    /** One band as the product reports it: frequency, Q, the gain in dB and the filter (1 low shelf, 2 peaking, 3 high shelf, 4 low pass, 5 high pass). */
+    internal class Band(val hz: Int, val q: Double, val gainDb: Double, val filter: Int)
+
+    private val bandCount: Int = model?.eqBands?.coerceIn(0, MAX_BANDS) ?: 0
+    private val bands = arrayOfNulls<Band>(bandCount)
+
+    internal val eqBandList: List<Band> get() = bands.filterNotNull()
+
+    internal val eqComplete: Boolean get() = bandCount > 0 && bands.all { it != null }
+
+    /** The equalizer the product reports, once every band was read ([MoondropSpvEq.available]). */
+    public val bandEq: MoondropSpvEq by lazy { MoondropSpvEq(this) }
     private var readBacks = emptyList<ByteArray>()
     private val replies = mutableMapOf<Int, ByteArray>()
 
@@ -48,6 +62,8 @@ public class MoondropSpvSession(public val model: MoondropModel?) : SessionTalk<
         add(query(MoondropSpvCommands.ANC_V3_CYCLE))
         add(query(MoondropSpvCommands.SPATIAL))
         add(query(MoondropSpvCommands.PROMPT_TONE))
+        add(report(MoondropUsb.SPV_QUERY, MoondropSpvCommands.TOUCH, SELECTOR_CURRENT))
+        for (band in 0 until bandCount) add(report(MoondropUsb.SPV_QUERY, MoondropSpvCommands.PEQ, 0, band))
     }
 
     private val readable: Set<Int> = buildSet {
@@ -58,9 +74,11 @@ public class MoondropSpvSession(public val model: MoondropModel?) : SessionTalk<
         add(MoondropSpvCommands.ANC_V3_CYCLE)
         add(MoondropSpvCommands.SPATIAL)
         add(MoondropSpvCommands.PROMPT_TONE)
+        add(MoondropSpvCommands.TOUCH)
+        add(MoondropSpvCommands.PEQ)
     }
 
-    private val writable: Set<Int> = readable - setOf(MoondropSpvCommands.BATTERY, MoondropSpvCommands.FIRMWARE)
+    private val writable: Set<Int> = readable - setOf(MoondropSpvCommands.BATTERY, MoondropSpvCommands.FIRMWARE) + setOf(MoondropSpvCommands.PEQ_APPLY, MoondropSpvCommands.EQ_SAVE)
 
     /** A query of anything read here, or a write of anything written here; nothing else goes out. */
     override fun allowed(message: ByteArray): Boolean {
@@ -69,7 +87,11 @@ public class MoondropSpvSession(public val model: MoondropModel?) : SessionTalk<
         val length = message[3].toInt() and 0xFF
         if (message.size != 4 + length) return false
         return when (message[1].toInt() and 0xFF) {
-            MoondropUsb.SPV_QUERY -> length == 0 && command in readable
+            MoondropUsb.SPV_QUERY -> when (command) {
+                MoondropSpvCommands.TOUCH -> length == 1 && (message[4].toInt() == SELECTOR_CURRENT || message[4].toInt() == 1)
+                MoondropSpvCommands.PEQ -> length == 2 && message[4].toInt() == 0 && (message[5].toInt() and 0xFF) < MAX_BANDS
+                else -> length == 0 && command in readable
+            }
             MoondropUsb.SPV_WRITE -> command in writable
             else -> false
         }
@@ -95,6 +117,7 @@ public class MoondropSpvSession(public val model: MoondropModel?) : SessionTalk<
 
     override fun feed(bytes: ByteArray): Fed {
         val b = normalise(bytes) ?: return Fed(false)
+        if ((b[2].toInt() and 0xFF) == MoondropSpvCommands.PEQ) return Fed(onBand(b), listOf(MoondropSpvCommands.PEQ))
         var changed = false
         guarded {
             log?.invoke("recv ${b.hexLine()}")
@@ -106,6 +129,62 @@ public class MoondropSpvSession(public val model: MoondropModel?) : SessionTalk<
             changed = onReply(command, body)
         }
         return Fed(changed, listOf(b[2].toInt() and 0xFF))
+    }
+
+    /** A band's reply: the record at report offset 28 (frequency, Q, gain, filter) when it is plausible, else the one at 8 (the app's reader tries them in that order). */
+    private fun onBand(b: ByteArray): Boolean {
+        if (b.size < 6) return false
+        val band = b[5].toInt() and 0xFF
+        if (band >= bandCount) return false
+        fun u16(at: Int) = (b[at].toInt() and 0xFF) or ((b[at + 1].toInt() and 0xFF) shl 8)
+        fun q88(at: Int) = ((u16(at) shl 16) shr 16) / 256.0
+        for (at in intArrayOf(28, 8)) {
+            if (b.size <= at + 6) continue
+            val hz = u16(at)
+            val q = q88(at + 2)
+            val filter = b[at + 6].toInt() and 0xFF
+            if (hz in 20..20_000 && q > 0 && filter in 1..5) {
+                bands[band] = Band(hz, q, q88(at + 4), filter)
+                return true
+            }
+        }
+        return false
+    }
+
+    private fun q88(value: Double): Int = kotlin.math.floor(value * 256 + 0.5).toInt() and 0xFFFF
+
+    /**
+     * The frames for new gains: each band with its frequency, Q and filter as the product reported them, in the full form (20 coefficient bytes at 8, the band at 28 to
+     * 34, 07 at 36), then the apply and the save.
+     */
+    internal fun eqWrite(gains: List<Double>): List<ByteArray>? {
+        if (!eqComplete || gains.size != bandCount) return null
+        val frames = mutableListOf<ByteArray>()
+        for (i in 0 until bandCount) {
+            val b = bands[i]!!
+            val gain = gains[i]
+            val report = ByteArray(37)
+            report[0] = MoondropUsb.REPORT_ID.toByte()
+            report[1] = MoondropUsb.SPV_WRITE.toByte()
+            report[2] = MoondropSpvCommands.PEQ.toByte()
+            report[3] = 33
+            report[5] = i.toByte()
+            MoondropSpvIir.bytes(b.hz.toDouble(), b.q, gain, b.filter).copyInto(report, 8)
+            report[28] = (b.hz and 0xFF).toByte()
+            report[29] = ((b.hz shr 8) and 0xFF).toByte()
+            val q = q88(b.q)
+            val g = q88(gain)
+            report[30] = (q and 0xFF).toByte(); report[31] = ((q shr 8) and 0xFF).toByte()
+            report[32] = (g and 0xFF).toByte(); report[33] = ((g shr 8) and 0xFF).toByte()
+            report[34] = b.filter.toByte()
+            report[36] = 7
+            frames += report
+            bands[i] = Band(b.hz, b.q, ((g shl 16) shr 16) / 256.0, b.filter)
+        }
+        val mask = if (bandCount >= 8) 0xFF else (1 shl bandCount) - 1
+        frames += write(MoondropSpvCommands.PEQ_APPLY, 0, 0, mask, mask)
+        frames += write(MoondropSpvCommands.EQ_SAVE)
+        return frames
     }
 
     private fun onReply(command: Int, body: ByteArray): Boolean {
@@ -130,6 +209,12 @@ public class MoondropSpvSession(public val model: MoondropModel?) : SessionTalk<
             MoondropSpvCommands.ANC_V3_CYCLE -> if (body.size >= CYCLE_BYTES) cycle = body.copyOf(CYCLE_BYTES) else return false
             MoondropSpvCommands.SPATIAL -> if (body.size >= 2) spatial = body else return false
             MoondropSpvCommands.PROMPT_TONE -> if (body.size >= 2) prompt = if (body.size >= 3) body else body + 0 else return false
+            // Five packed bytes; a six-byte answer starting with the selector (1 or 2) has it skipped.
+            MoondropSpvCommands.TOUCH -> {
+                val b = if (body.size >= 6 && (body[0].toInt() == 1 || body[0].toInt() == SELECTOR_CURRENT)) body.copyOfRange(1, body.size) else body
+                if (b.size != TOUCH_BYTES) return false
+                touch = b
+            }
             else -> {
                 val s = MoondropSpvSettings.ALL.firstOrNull { it.command == command } ?: return false
                 raw[s.id] = body[0].toInt() and 0xFF
@@ -176,6 +261,7 @@ public class MoondropSpvSession(public val model: MoondropModel?) : SessionTalk<
             return listOf(write(s.command, value))
         }
         if (key.startsWith(MoondropSession.CYCLE_PREFIX)) return changeCycle(change)
+        if (change is SettingChange.Choice && key.startsWith(MoondropSession.TOUCH_PREFIX)) return changeTouch(change)
         val sp = spatial
         if (key == KEY_SPATIAL && change is SettingChange.Toggle && sp != null) {
             val next = sp.copyOf().also { it[0] = if (change.on) 1 else 0 }
@@ -199,6 +285,23 @@ public class MoondropSpvSession(public val model: MoondropModel?) : SessionTalk<
     }
 
     private fun ByteArray.toIntArray(count: Int): IntArray = IntArray(count) { if (it < size) this[it].toInt() and 0xFF else 0 }
+
+    private fun changeTouch(change: SettingChange.Choice): List<ByteArray>? {
+        val now = touch ?: return null
+        val (side, gesture) = change.key.removePrefix(MoondropSession.TOUCH_PREFIX).split("_").takeIf { it.size == 2 } ?: return null
+        val slot = MoondropTables.TOUCH_V2_GESTURES.indexOf(gesture).takeIf { it >= 0 } ?: return null
+        val action = MoondropTables.TOUCH_V2_ACTIONS.entries.firstOrNull { it.value == change.option }?.key ?: return null
+        val byte = now[slot].toInt() and 0xFF
+        val next = now.copyOf()
+        next[slot] = when (side) {
+            "left" -> (action shl 4) or (byte and 0x0F)
+            "right" -> (byte and 0xF0) or action
+            else -> return null
+        }.toByte()
+        touch = next
+        readBacks = listOf(report(MoondropUsb.SPV_QUERY, MoondropSpvCommands.TOUCH, SELECTOR_CURRENT))
+        return listOf(write(MoondropSpvCommands.TOUCH, *next.toIntArray(TOUCH_BYTES)))
+    }
 
     private fun changeCycle(change: SettingChange): List<ByteArray>? {
         val now = cycle ?: return null
@@ -232,6 +335,16 @@ public class MoondropSpvSession(public val model: MoondropModel?) : SessionTalk<
                 put(SettingTab.DEVICE, "other", Setting.Level(KEY_PROMPT_VOLUME, (it[1].toInt() and 0xFF).coerceAtMost(100), 0, 100))
             }
             for ((where, rows) in byGroup) add(SettingGroup(where.second, SettingTab.valueOf(where.first), rows))
+            touch?.let { t ->
+                val options = MoondropTables.TOUCH_V2_ACTIONS.entries.sortedBy { it.key }.map { it.value }
+                for (side in listOf("left", "right")) {
+                    val rows = MoondropTables.TOUCH_V2_GESTURES.mapIndexed { slot, gesture ->
+                        val b = t[slot].toInt() and 0xFF
+                        Setting.Choice("${MoondropSession.TOUCH_PREFIX}${side}_$gesture", MoondropTables.TOUCH_V2_ACTIONS[if (side == "left") b shr 4 else b and 0x0F], options)
+                    }
+                    add(SettingGroup("touch_$side", SettingTab.CONTROLS, rows))
+                }
+            }
             cycle?.let { c ->
                 val rows = buildList<Setting> {
                     for (slot in 0 until ORDER_SLOT) add(Setting.Toggle(MoondropSession.CYCLE_PREFIX + CYCLE_SLOTS[slot], (c[slot].toInt() and 0xFF) == 1))
@@ -249,6 +362,9 @@ public class MoondropSpvSession(public val model: MoondropModel?) : SessionTalk<
         private const val REPLY_MS = 500L
         private const val GAP_MS = 30L
         private const val CYCLE_BYTES = 5
+        private const val MAX_BANDS = 32
+        private const val TOUCH_BYTES = 5
+        private const val SELECTOR_CURRENT = 2
         private const val ORDER_SLOT = 4
         private val CYCLE_SLOTS = listOf("enabled", "anc", "off", "transparency", "order")
         private val FF_PREFIXED = setOf(0x30, 0x32, 0x33, 0x34)

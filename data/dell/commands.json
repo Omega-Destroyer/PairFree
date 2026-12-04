@@ -1,0 +1,259 @@
+{
+  "_about": "The command ids of the Dell Audio app (1.2.0) and the Airoha SDK it carries, as docs/dell/PROTOCOL.md lists them (Reads and controls in PairFree; Other controls and remaining packet work). RACE ids are the two-byte command of `05 type len id payload`. GapAuditTest checks that each id is sent or read by Dell's own code (its hex literal, or a shared constant of the Airoha RACE table, JblRace, with that value) or explained in data/unused_ids.json. Left out: the PEQ's NV key bases (E401/E402/E410, F233/F234/F260, EF00), which the shared Airoha PEQ implementation (airoha/AirohaPeq.kt, docs/jbl/PROTOCOL.md) owns.",
+  "object": "DellCommands",
+  "package": "io.github.omegadestroyer.pairfree.protocol.dell",
+  "commands": [
+    {
+      "family": "race",
+      "id": "0CD6",
+      "name": "battery",
+      "what": "Battery of the agent (role 00) or the partner (01); indications 101 to 103 report agent, partner and case"
+    },
+    {
+      "family": "race",
+      "id": "0CD4",
+      "name": "agent_side",
+      "what": "Which physical side the agent earbud is"
+    },
+    {
+      "family": "race",
+      "id": "0CC7",
+      "name": "eb525_battery",
+      "what": "EB525: both earbuds' and the case's battery"
+    },
+    {
+      "family": "race",
+      "id": "0CC8",
+      "name": "case_version",
+      "what": "EB525: case firmware version (00 05)"
+    },
+    {
+      "family": "race",
+      "id": "1C07",
+      "name": "firmware",
+      "what": "Firmware text of a role"
+    },
+    {
+      "family": "race",
+      "id": "0901",
+      "name": "mmi_get",
+      "what": "MMI read: ANC filter, module 07 gain, the running equalizer group"
+    },
+    {
+      "family": "race",
+      "id": "0900",
+      "name": "mmi_set",
+      "what": "MMI write: selects an equalizer group"
+    },
+    {
+      "family": "race",
+      "id": "0E06",
+      "name": "anc_runtime",
+      "what": "Runtime ANC and transparency mode and gain on AB158x-family chips"
+    },
+    {
+      "family": "race",
+      "id": "0A03",
+      "name": "nv_record_length",
+      "what": "Precedes each write of the 12-byte ANC record at NV key E1E0"
+    },
+    {
+      "family": "race",
+      "id": "0A00",
+      "name": "nv_read",
+      "what": "NV read: the PEQ chip and audio path"
+    },
+    {
+      "family": "race",
+      "id": "0A01",
+      "name": "nv_write",
+      "what": "NV write: the PEQ coefficient record"
+    },
+    {
+      "family": "race",
+      "id": "0046",
+      "name": "custom_anc_read",
+      "what": "Dell custom ANC and transparency: status, flags, transparency byte (EB525, WL527, WL727)"
+    },
+    {
+      "family": "race",
+      "id": "0045",
+      "name": "custom_anc_write",
+      "what": "Dell custom ANC and transparency write"
+    },
+    {
+      "family": "race",
+      "id": "0EFF",
+      "name": "ai_mic_read",
+      "what": "AI microphone noise cancellation"
+    },
+    {
+      "family": "race",
+      "id": "0E0D",
+      "name": "ai_mic_write",
+      "what": "AI microphone noise cancellation write"
+    },
+    {
+      "family": "race",
+      "id": "0044",
+      "name": "incoming_nr_read",
+      "what": "Incoming call noise reduction"
+    },
+    {
+      "family": "race",
+      "id": "0043",
+      "name": "incoming_nr_write",
+      "what": "Incoming call noise reduction write"
+    },
+    {
+      "family": "race",
+      "id": "0023",
+      "name": "busy_light_read",
+      "what": "Busy light"
+    },
+    {
+      "family": "race",
+      "id": "0022",
+      "name": "busy_light_write",
+      "what": "Busy light write"
+    },
+    {
+      "family": "race",
+      "id": "0025",
+      "name": "voice_guidance_read",
+      "what": "Voice guidance"
+    },
+    {
+      "family": "race",
+      "id": "0024",
+      "name": "voice_guidance_write",
+      "what": "Voice guidance write"
+    },
+    {
+      "family": "race",
+      "id": "0029",
+      "name": "answer_boom_read",
+      "what": "Answer by lowering the boom microphone"
+    },
+    {
+      "family": "race",
+      "id": "0028",
+      "name": "answer_boom_write",
+      "what": "Answer by lowering the boom microphone write"
+    },
+    {
+      "family": "race",
+      "id": "0021",
+      "name": "wear_read",
+      "what": "Wear detection and its actions (a 16-bit word)"
+    },
+    {
+      "family": "race",
+      "id": "0020",
+      "name": "wear_write",
+      "what": "Wear detection write"
+    },
+    {
+      "family": "race",
+      "id": "2C83",
+      "name": "sidetone_read",
+      "what": "Sidetone enable (07 00) and volume (06 00)"
+    },
+    {
+      "family": "race",
+      "id": "2C82",
+      "name": "sidetone_write",
+      "what": "Sidetone write"
+    },
+    {
+      "family": "race",
+      "id": "002B",
+      "name": "auto_off_read",
+      "what": "Auto power off"
+    },
+    {
+      "family": "race",
+      "id": "002A",
+      "name": "auto_off_write",
+      "what": "Auto power off write"
+    },
+    {
+      "family": "race",
+      "id": "002D",
+      "name": "press_read",
+      "what": "EB525 press controls: the current records"
+    },
+    {
+      "family": "race",
+      "id": "002C",
+      "name": "press_write",
+      "what": "EB525 press controls write"
+    },
+    {
+      "family": "race",
+      "id": "0CC5",
+      "name": "hosts_le",
+      "what": "Connected devices over LE"
+    },
+    {
+      "family": "race",
+      "id": "0CC6",
+      "name": "hosts_classic",
+      "what": "Connected devices over Classic"
+    },
+    {
+      "family": "race",
+      "id": "0E03",
+      "name": "peq_realtime",
+      "what": "Applies the five-band coefficients for the session"
+    },
+    {
+      "family": "race",
+      "id": "0D00",
+      "name": "relay_destination",
+      "what": "Relay destination query"
+    },
+    {
+      "family": "race",
+      "id": "0D01",
+      "name": "relay",
+      "what": "Relays a RACE frame to the partner"
+    },
+    {
+      "family": "race",
+      "id": "002E",
+      "name": "find_sound",
+      "what": "Find sound (00 01 starts, 00 00 stops)"
+    },
+    {
+      "family": "race",
+      "id": "0090",
+      "name": "notification",
+      "what": "Event: the headset reports a change (charging, case, wear)"
+    },
+    {
+      "family": "race",
+      "id": "0CC9",
+      "name": "clock",
+      "what": "The app writes the phone's clock (eight bytes) when it connects"
+    },
+    {
+      "family": "race",
+      "id": "0E40",
+      "name": "adaptive_eq",
+      "what": "Adaptive Equalizer and Voice Clarity dispatcher arm (0E40 and 0E41); product flags only"
+    },
+    {
+      "family": "race",
+      "id": "0E41",
+      "name": "voice_clarity",
+      "what": "Adaptive Equalizer and Voice Clarity dispatcher arm (0E40 and 0E41); product flags only"
+    },
+    {
+      "family": "nv",
+      "id": "E1E0",
+      "name": "anc_record",
+      "what": "NV key of the 12-byte ANC record the SDK persists"
+    }
+  ]
+}

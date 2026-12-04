@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import io.github.omegadestroyer.pairfree.rows.Signed
 import io.github.omegadestroyer.pairfree.rows.Word
 import java.util.concurrent.ConcurrentHashMap
 
@@ -17,9 +18,10 @@ private val ids = ConcurrentHashMap<String, Int>()
 private fun Context.stringId(name: String): Int = ids.getOrPut(name) { resources.getIdentifier(name, "string", packageName) }
 
 internal fun Context.rowText(word: Word): String {
+    if (word.name.isEmpty()) return word.args.first().let { if (it is Signed) signed(it.text) else it.toString() }
     val id = stringId(word.name)
     if (id == 0) return word.name
-    val args = word.args.map { if (it is Word) rowText(it) else it }.toTypedArray()
+    val args = word.args.map { when (it) { is Word -> rowText(it); is Signed -> signed(it.text); else -> it } }.toTypedArray()
     return if (args.isEmpty()) getString(id) else getString(id, *args)
 }
 

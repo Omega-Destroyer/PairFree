@@ -115,5 +115,12 @@ object HuaweiRows {
             "hw_ring_left" to "setting_find_stop",
             "hw_ring_right" to "setting_find_stop",
         ),
+        choiceConfirms = mapOf(
+            "hw_eq_delete" to ChoiceConfirm("setting_hw_eq_delete_body({o})", "setting_hw_eq_delete_confirm"),
+        ),
+        actionConfirms = mapOf(
+            "hw_pair_new" to ActionConfirm("setting_hw_pair_new_body", false),
+        ),
+        informationWords = setOf("hw_sleep_state"),
     )
 }

@@ -1,19 +1,17 @@
 package io.github.omegadestroyer.pairfree.rows
 
-import io.github.omegadestroyer.pairfree.shell.DesktopStrings
-import io.github.omegadestroyer.pairfree.shell.SettingWords
 import java.io.File
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
 /**
  * The golden snapshot of the settings rows' words (docs/ROWS_CLEANUP.md, phase 0): for every candidate key and option of `rows/keys.txt` and `rows/options.txt`,
- * what the legacy lookup says (the Android app's tables, as the desktop's generated copy runs them), kept where it is not "no words known". The migration of
- * the tables into data/<brand>/rows.json must leave this file as it is. Write it with `-PgoldenWrite=1`.
+ * what the lookup says, kept where it is not "no words known". It was written from the Android app's own tables before they moved into data/<brand>/rows.json,
+ * and must stay as it is, except for a reviewed change. Write it with `-PgoldenWrite=1`.
  */
-class LegacyWordsGoldenTest {
+class RowWordsGoldenTest {
     private val dir = File(System.getProperty("golden.dir"))
-    private val words = SettingWords(DesktopStrings())
+    private val words = EchoWords()
 
     /** A lookup that throws for a candidate that is no real key (a prefix rule parsing a number, say) says nothing for it. */
     private fun <T> safe(default: T, call: () -> T): T = try { call() } catch (e: RuntimeException) { default }
@@ -93,6 +91,8 @@ class LegacyWordsGoldenTest {
         val golden = file.readLines().filter { it.isNotEmpty() }
         val missing = golden.toSet() - now.toSet()
         val extra = now.toSet() - golden.toSet()
+        val diff = File(System.getProperty("golden.dir"), "../../../../build/golden-diff.txt")
+        diff.writeText("MISSING (golden has, lookups lack)\n" + missing.sorted().joinToString("\n") + "\nEXTRA (lookups say, golden lacks)\n" + extra.sorted().joinToString("\n"))
         assertEquals(emptyList<String>(), missing.take(20), "lines of the golden file the lookups no longer say (${missing.size})")
         assertEquals(emptyList<String>(), extra.take(20), "lines the lookups say that the golden file lacks (${extra.size})")
     }
@@ -102,4 +102,21 @@ class LegacyWordsGoldenTest {
         val LEVEL_VALUES = listOf(-12, -6, -1, 0, 1, 2, 3, 5, 8, 10, 15, 20, 30, 45, 60, 90, 100)
         val LEVEL_MAXES = listOf(1, 2, 4, 5, 10, 12, 24, 100)
     }
+}
+
+/** The lookups the screens make, with the name of the string chosen (and its arguments) as the text, so the snapshot says which entry names each word. */
+private class EchoWords {
+    private fun text(word: Word): String =
+        if (word.name.isEmpty()) word.args.first().let { if (it is Signed) it.text else it.toString() }
+        else if (word.args.isEmpty()) word.name
+        else word.name + "(" + word.args.joinToString(",") { if (it is Word) text(it) else if (it is Signed) it.text else it.toString() } + ")"
+
+    fun groupTitle(key: String) = text(Rows.words.group(key) ?: Word("setting_group_other"))
+    fun groupNote(key: String) = Rows.words.groupNote(key)?.let { text(it) }
+    fun settingTitle(key: String) = Rows.words.title(key)?.let { text(it) } ?: key
+    fun settingNote(key: String) = Rows.words.note(key)?.let { text(it) }
+    fun optionLabel(key: String, option: String) = Rows.words.option(key, option)?.joinToString(": ") { text(it) } ?: option
+    fun levelName(key: String, value: Int, max: Int) = Rows.words.level(key, value, max)?.let { text(it) } ?: value.toString()
+    fun actionStartText(key: String) = text(Rows.words.actionStart(key) ?: Word("setting_action_start"))
+    fun actionStopText(key: String) = text(Rows.words.actionStop(key) ?: Word("setting_action_stop"))
 }

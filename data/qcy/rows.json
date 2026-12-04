@@ -4,6 +4,7 @@
   "prefix": [
     "qcy_"
   ],
+  "complete": true,
   "titles": {
     "qcy_music_mode": "setting_qcy_music_mode",
     "qcy_touch_sensitivity": "setting_qcy_touch_sensitivity"
@@ -11,5 +12,40 @@
   "notes": {
     "qcy_music_mode": "setting_qcy_music_mode_note",
     "qcy_touch_sensitivity": "setting_qcy_touch_sensitivity_note"
-  }
+  },
+  "options": {
+    "t_qcy_music_mode": {
+      "*": [
+        "setting_qcy_mode_music"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "gaming": [
+        "action_game_mode"
+      ],
+      "movie": [
+        "setting_qcy_mode_movie"
+      ]
+    },
+    "t_qcy_touch_sensitivity": {
+      "*": [
+        "setting_qcy_sensitivity_normal"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "high": [
+        "setting_level_high"
+      ],
+      "medium": [
+        "setting_level_medium"
+      ]
+    }
+  },
+  "option_keys": {
+    "qcy_music_mode": "t_qcy_music_mode",
+    "qcy_touch_sensitivity": "t_qcy_touch_sensitivity"
+  },
+  "option_prefixes": {}
 }

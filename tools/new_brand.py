@@ -16,6 +16,7 @@ The skeletons say `SCAFFOLD` where the integrator writes the brand's own code; t
 import argparse
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -125,6 +126,9 @@ import {pkg}.protocol.{d}.{c}Session
 object {c}Spec : BrandSpec(Brand.{maker}) {{
     override val officialApp = "{app}"
 
+    /** The words and confirmations of the brand's rows: data/{d}/rows.json, made into Kotlin by tools/gen_brand_rows.py (docs/ROWS_CLEANUP.md). */
+    override val rows get() = io.github.omegadestroyer.pairfree.rows.{c}Rows.data
+
     override val offersRecording: Boolean get() = false
 
     private fun product(device: Paired): {c}Model? = {c}Models.ALL.firstOrNull {{ it.name == device.model }} ?: {c}Models.fromName(device.name)
@@ -148,7 +152,9 @@ private class {c}Driver(host: DriverHost, private val product: {c}Model?) : Talk
 COMMANDS = {"_about": "SCAFFOLD: the curated table NAME's code is generated from (tools/new_brand.py): the app's features and commands, the models and the wire constants. See data/moondrop/commands.json.",
             "wire": {}, "features": {}, "commands": [], "models": []}
 
-ROWS = {"brand": None, "strings": {}, "titles": {}, "groups": {}, "options": {}, "option_keys": {}, "option_prefixes": {}, "action_start": {}, "action_stop": {}, "confirm": {"choices": {}, "actions": {}, "harmless": []}}
+ROWS = {"brand": None, "class": None, "prefix": [], "strings": {}, "titles": {}, "title_prefixes": {}, "notes": {}, "groups": {}, "group_notes": {}, "options": {}, "option_keys": {}, "option_prefixes": {},
+        "action_start": {}, "action_stop": {}, "levels": {}, "links": {}, "information_words": [], "behaviours": {}, "text_dialogs": {},
+        "confirm": {"choices": {}, "actions": {}, "harmless": []}}
 
 TABLE_PY = '''"""Generate the {name} device page's table from data/{d}/commands.json."""
 import json
@@ -376,7 +382,10 @@ val generate{c}Tables = tasks.register<GenerateBrandTables>("generate{c}Tables")
     create(ROOT / f"data/{d}/commands.json", json.dumps(cj, indent=2) + "\n")
     rows = dict(ROWS)
     rows["brand"] = d
+    rows["class"] = c
+    rows["prefix"] = [f"{d}_"]
     create(ROOT / f"data/{d}/rows.json", json.dumps(rows, indent=2) + "\n")
+    subprocess.run([sys.executable, str(ROOT / "tools/gen_brand_rows.py")], check=True)  # the brand's Kotlin file the spec above reads
 
     # The registry list the wiring test checks, and the brand's build item.
     brands = json.loads((ROOT / "data/brands.json").read_text(encoding="utf-8")) if (ROOT / "data/brands.json").exists() else {}

@@ -9,6 +9,9 @@ object NothingRows {
             "nt_eq_hz" to "setting_nt_eq_hz",
             "nt_eq_q" to "setting_nt_eq_q",
         ),
+        titlePrefixes = mapOf(
+            "nt_eq_gain_" to "setting_nt_eq_gain({tail})",
+        ),
         notes = mapOf(
             "nt_eq_band" to "setting_nt_eq_band_note",
         ),
@@ -17,6 +20,30 @@ object NothingRows {
         ),
         actionStart = mapOf(
             "nt_eq_reset" to "setting_nt_eq_reset",
+        ),
+        options = mapOf(
+            "t_nt_eq_band" to mapOf(
+                "#" to listOf("setting_nt_eq_band_number({o})"),
+                "*" to listOf("{o}"),
+                "00" to listOf("setting_nt_eq_band_number({n})"),
+                "01" to listOf("setting_nt_eq_band_number({n})"),
+                "02" to listOf("setting_nt_eq_band_number({n})"),
+            ),
+        ),
+        optionKeys = mapOf(
+            "nt_eq_band" to "t_nt_eq_band",
+        ),
+        levels = mapOf(
+            "nt_eq_gain_1" to LevelSpec(kind = "half_db", name = "db"),
+            "nt_eq_gain_2" to LevelSpec(kind = "half_db", name = "db"),
+            "nt_eq_gain_3" to LevelSpec(kind = "half_db", name = "db"),
+            "nt_eq_gain_4" to LevelSpec(kind = "half_db", name = "db"),
+            "nt_eq_gain_5" to LevelSpec(kind = "half_db", name = "db"),
+            "nt_eq_gain_6" to LevelSpec(kind = "half_db", name = "db"),
+            "nt_eq_gain_7" to LevelSpec(kind = "half_db", name = "db"),
+            "nt_eq_gain_8" to LevelSpec(kind = "half_db", name = "db"),
+            "nt_eq_hz" to LevelSpec(kind = "format", name = "hz"),
+            "nt_eq_q" to LevelSpec(kind = "tenths"),
         ),
     )
 }

@@ -61,7 +61,23 @@ def main():
     keys |= {f"baseus_gesture_{b}_{p}" for b in ("left", "right", "case", "both") for p in ("single", "double", "triple", "hold")}
     keys |= {f"jbl_p5_{pl}_{g}" for pl in ("left", "right", "case") for g in ("single", "double", "triple", "hold")}
     keys |= {f"ef_button_{b}_{g}" for b in ("left", "right") for g in ("single", "double", "triple", "hold")}
+    gestures = ("single", "double", "triple", "hold", "double_hold", "double_call", "triple_call", "hold_call", "single_button", "hold_button", "single_roller", "hold_roller", "single_slider", "turn")
+    keys |= {f"touch_{g}_{s}" for g in gestures for s in ("left", "right", "whole", "case", "dial")}
+    keys |= {f"jbl_p5_{pl}_{g}" for pl in ("left", "right", "multiFunctionalButton", "ancButton", "touchPanel")
+             for g in ("tap", "doubleTap", "tripleTap", "tapAndHold", "press", "doublePress", "triplePress", "pressAndHold")}
+    keys |= {f"ef_button_{b}_{g}" for b in ("plus", "minus", "nc") for g in ("single", "double", "hold", "single_call", "hold_call", "triple")}
+    keys |= {f"baseus_gesture_{b}_{p}" for b in range(0, 6) for p in range(0, 4)}
+    keys |= {f"baseus_anc_cycle_{k}_{v}" for k in range(0, 4) for v in range(0, 4)}
+    keys |= {f"bose_button_{n}" for n in range(0, 9)}
+    keys |= {f"sony_gs_{t}" for t in ("TOUCH_PANEL_SETTING", "FACETAP_SETTING", "SELECTABLE_FACETAP_SETTING", "SIDETONE_SETTING", "TWS_ONE_SIDE_USE_NCASM_SETTING", "TAP_SENSITIVITY_SETTING", "VOICE_GUIDANCE_SETTING", "OTHER_SETTING")}
     keys |= {"sony_gs_raw:Some title", "sony_gs_NC_OPTIMIZER", "sony_gs_Wind_noise", "bose_button_left", "ult_button_bass", "ult_button_treble"}
+    rows_options = set()
+    for path in (ROOT / "data").glob("*/rows.json"):
+        rows = json.loads(path.read_text(encoding="utf-8"))
+        for entries in rows.get("options", {}).values():
+            rows_options |= {o for o in entries if o not in ("*", "#", "@any")}
+        rows_options |= set(rows.get("option_any", {}))
+    table |= rows_options
     options = {t for t in protocol | table if len(t) <= 32} | {str(n) for n in range(-30, 131)}
     options |= {str(n) for n in (150, 180, 200, 240, 300, 360, 400, 480, 600, 900, 1200, 1800, 3600, 7200)}
     options -= {""}

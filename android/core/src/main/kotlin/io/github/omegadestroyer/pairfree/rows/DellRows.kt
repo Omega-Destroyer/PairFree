@@ -56,5 +56,57 @@ object DellRows {
         actionStop = mapOf(
             "dell_find_sound" to "setting_dell_find_sound_stop",
         ),
+        options = mapOf(
+            "t_dell_auto_off" to mapOf(
+                "#" to listOf("setting_dell_auto_off_time({o})"),
+                "*" to listOf("{o}"),
+                "0" to listOf("action_off"),
+                "00" to listOf("setting_dell_auto_off_time({n})"),
+                "01" to listOf("setting_dell_auto_off_time({n})"),
+                "02" to listOf("setting_dell_auto_off_time({n})"),
+            ),
+            "t_dell_case_charging" to mapOf(
+                "*" to listOf("setting_dell_charge_idle"),
+                "charging" to listOf("setting_dell_charging"),
+            ),
+            "t_dell_conversation_focus" to mapOf(
+                "*" to listOf("setting_dell_conversation_focus"),
+            ),
+            "t_dell_eq_custom" to mapOf(
+                "*" to listOf("setting_dell_eq_preview_note"),
+            ),
+            "t_dell_eq_save_status" to mapOf(
+                "*" to listOf("setting_dell_eq_save_failed"),
+                "saved" to listOf("setting_dell_eq_saved"),
+                "saving" to listOf("setting_dell_eq_saving"),
+            ),
+            "t_dell_gesture_" to mapOf(
+                "*" to listOf("action_none"),
+                "answer" to listOf("setting_dell_touch_answer"),
+                "cycle_noise" to listOf("setting_dell_touch_cycle"),
+                "mic_toggle" to listOf("setting_dell_touch_mic_toggle"),
+                "next" to listOf("action_next"),
+                "play_pause" to listOf("action_play_pause"),
+                "previous" to listOf("action_previous"),
+                "reject_end" to listOf("setting_dell_touch_reject_end"),
+            ),
+        ),
+        optionKeys = mapOf(
+            "dell_auto_off" to "t_dell_auto_off",
+            "dell_case_charging" to "t_dell_case_charging",
+            "dell_conversation_focus" to "t_dell_conversation_focus",
+            "dell_eq_custom" to "t_dell_eq_custom",
+            "dell_eq_save_status" to "t_dell_eq_save_status",
+        ),
+        optionPrefixes = mapOf(
+            "dell_gesture_" to "t_dell_gesture_",
+        ),
+        actionConfirms = mapOf(
+            "dell_create_eq" to ActionConfirm("setting_dell_create_eq_confirm", false),
+            "dell_find_sound" to ActionConfirm("setting_dell_find_sound_warning", true),
+            "dell_save_eq" to ActionConfirm("setting_dell_save_eq_warning", false),
+        ),
+        harmless = setOf("dell_create_eq", "dell_find_sound"),
+        informationWords = setOf("dell_case_charging", "dell_conversation_focus", "dell_eq_custom", "dell_eq_save_status"),
     )
 }

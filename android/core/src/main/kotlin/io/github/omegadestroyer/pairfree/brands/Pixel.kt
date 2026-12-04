@@ -20,7 +20,9 @@ import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
 
 /** Google's Pixel Buds (docs/pixel/PROTOCOL.md). */
 object PixelSpec : BrandSpec(Brand.PIXEL) {
-    override val officialApp = "Pixel Buds"
+    override val officialApp = "Pixel Buds"
+
+    override val rows get() = io.github.omegadestroyer.pairfree.rows.PixelRows.data
 
     override fun eqNote(device: Paired): EqNote = EqNote.PIXEL
 

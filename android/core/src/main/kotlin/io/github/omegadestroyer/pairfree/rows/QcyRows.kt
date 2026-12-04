@@ -12,5 +12,23 @@ object QcyRows {
             "qcy_music_mode" to "setting_qcy_music_mode_note",
             "qcy_touch_sensitivity" to "setting_qcy_touch_sensitivity_note",
         ),
+        options = mapOf(
+            "t_qcy_music_mode" to mapOf(
+                "*" to listOf("setting_qcy_mode_music"),
+                "@any" to listOf("{any}"),
+                "gaming" to listOf("action_game_mode"),
+                "movie" to listOf("setting_qcy_mode_movie"),
+            ),
+            "t_qcy_touch_sensitivity" to mapOf(
+                "*" to listOf("setting_qcy_sensitivity_normal"),
+                "@any" to listOf("{any}"),
+                "high" to listOf("setting_level_high"),
+                "medium" to listOf("setting_level_medium"),
+            ),
+        ),
+        optionKeys = mapOf(
+            "qcy_music_mode" to "t_qcy_music_mode",
+            "qcy_touch_sensitivity" to "t_qcy_touch_sensitivity",
+        ),
     )
 }

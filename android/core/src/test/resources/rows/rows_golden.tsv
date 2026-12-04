@@ -47,8 +47,6 @@ O	a3954_ambient_mode	normal	anc_off
 O	a3954_ambient_mode	transparency	anc_transparency
 T	a3954_anc_strength	setting_anc_level
 OD	a3954_anc_strength	{H}
-T	a3954_auto_power_off	auto_shutdown
-OD	a3954_auto_power_off	{H}
 T	a3954_auto_power_off_duration	setting_power_off_timer
 OD	a3954_auto_power_off_duration	setting_power_off_timer_minutes({o})
 O	a3954_auto_power_off_duration	00	setting_power_off_timer_minutes(0)
@@ -288,21 +286,6 @@ O	anr	low	setting_level_low
 O	anr	medium	setting_level_medium
 O	anr	off	setting_level_off
 O	anr	wind	setting_anr_wind
-OD	assign_	setting_sony_other_function
-O	assign_	alexa	setting_sony_alexa
-O	assign_	google_assistant	setting_sony_google_assistant
-O	assign_	listening_mode_quick_access	setting_sony_quick_access
-O	assign_	noise_control	action_anc_cycle
-O	assign_	noise_control_listening_mode	setting_sony_noise_control_listening_mode
-O	assign_	noise_control_mic	setting_sony_noise_control_mic
-O	assign_	noise_control_quick_access	setting_sony_quick_access
-O	assign_	none	setting_sony_no_function
-O	assign_	playback	setting_sony_playback
-O	assign_	playback_limited	setting_sony_playback
-O	assign_	quick_access	setting_sony_quick_access
-O	assign_	track	setting_sony_track
-O	assign_	voice_assistant	action_voice_assistant
-O	assign_	volume	setting_hold_volume
 T	assign_c	setting_sony_assign_c
 OD	assign_c	setting_sony_other_function
 O	assign_c	alexa	setting_sony_alexa
@@ -586,7 +569,6 @@ T	auto_volume_optimizer	setting_auto_volume_optimizer
 N	auto_volume_optimizer	setting_auto_volume_optimizer_note
 G	av_device	setting_group_av_device
 G	av_sound	setting_group_av_sound
-T	baby_cry	setting_baby_cry
 T	balance	setting_balance
 L	balance	-12/1	setting_balance_left(12)
 L	balance	-6/1	setting_balance_left(6)
@@ -728,26 +710,49 @@ AS	baseus_alarm_cancel	cancel
 T	baseus_alarm_count	setting_baseus_alarm_count
 AS	baseus_alarm_delete	setting_baseus_alarm_delete
 T	baseus_alarm_edit_	setting_baseus_alarm_edit()
+AS	baseus_alarm_edit_	setting_baseus_alarm_edit()
+AP	baseus_alarm_edit_	setting_baseus_alarm_edit()
 T	baseus_alarm_edit_0	setting_baseus_alarm_edit(0)
+AS	baseus_alarm_edit_0	setting_baseus_alarm_edit(0)
+AP	baseus_alarm_edit_0	setting_baseus_alarm_edit(0)
 T	baseus_alarm_edit_1	setting_baseus_alarm_edit(1)
+AS	baseus_alarm_edit_1	setting_baseus_alarm_edit(1)
+AP	baseus_alarm_edit_1	setting_baseus_alarm_edit(1)
 T	baseus_alarm_edit_10	setting_baseus_alarm_edit(10)
+AS	baseus_alarm_edit_10	setting_baseus_alarm_edit(10)
+AP	baseus_alarm_edit_10	setting_baseus_alarm_edit(10)
 T	baseus_alarm_edit_11	setting_baseus_alarm_edit(11)
+AS	baseus_alarm_edit_11	setting_baseus_alarm_edit(11)
+AP	baseus_alarm_edit_11	setting_baseus_alarm_edit(11)
 T	baseus_alarm_edit_2	setting_baseus_alarm_edit(2)
+AS	baseus_alarm_edit_2	setting_baseus_alarm_edit(2)
+AP	baseus_alarm_edit_2	setting_baseus_alarm_edit(2)
 T	baseus_alarm_edit_3	setting_baseus_alarm_edit(3)
+AS	baseus_alarm_edit_3	setting_baseus_alarm_edit(3)
+AP	baseus_alarm_edit_3	setting_baseus_alarm_edit(3)
 T	baseus_alarm_edit_4	setting_baseus_alarm_edit(4)
+AS	baseus_alarm_edit_4	setting_baseus_alarm_edit(4)
+AP	baseus_alarm_edit_4	setting_baseus_alarm_edit(4)
 T	baseus_alarm_edit_5	setting_baseus_alarm_edit(5)
+AS	baseus_alarm_edit_5	setting_baseus_alarm_edit(5)
+AP	baseus_alarm_edit_5	setting_baseus_alarm_edit(5)
 T	baseus_alarm_edit_6	setting_baseus_alarm_edit(6)
+AS	baseus_alarm_edit_6	setting_baseus_alarm_edit(6)
+AP	baseus_alarm_edit_6	setting_baseus_alarm_edit(6)
 T	baseus_alarm_edit_7	setting_baseus_alarm_edit(7)
+AS	baseus_alarm_edit_7	setting_baseus_alarm_edit(7)
+AP	baseus_alarm_edit_7	setting_baseus_alarm_edit(7)
 T	baseus_alarm_edit_8	setting_baseus_alarm_edit(8)
+AS	baseus_alarm_edit_8	setting_baseus_alarm_edit(8)
+AP	baseus_alarm_edit_8	setting_baseus_alarm_edit(8)
 T	baseus_alarm_edit_9	setting_baseus_alarm_edit(9)
+AS	baseus_alarm_edit_9	setting_baseus_alarm_edit(9)
+AP	baseus_alarm_edit_9	setting_baseus_alarm_edit(9)
 G	baseus_alarm_editor	setting_baseus_alarm_editor
 T	baseus_alarm_enabled	setting_baseus_alarm_enabled
-T	baseus_alarm_friday	setting_baseus_alarm_friday
-T	baseus_alarm_monday	setting_baseus_alarm_monday
 AS	baseus_alarm_new	setting_baseus_alarm_new
 AS	baseus_alarm_preview	setting_baseus_alarm_preview
 AP	baseus_alarm_preview	setting_baseus_alarm_preview_stop
-T	baseus_alarm_saturday	setting_baseus_alarm_saturday
 AS	baseus_alarm_save	setting_baseus_alarm_save
 T	baseus_alarm_snooze	setting_baseus_alarm_snooze
 OD	baseus_alarm_snooze	jb_fixed_min({o})
@@ -835,7 +840,6 @@ O	baseus_alarm_sound	hw_voice_boost	hw_voice_boost
 O	baseus_alarm_sound	hw_voice_memo	hw_voice_memo
 O	baseus_alarm_sound	hw_volume_down	hw_volume_down
 O	baseus_alarm_sound	hw_volume_up	hw_volume_up
-T	baseus_alarm_sunday	setting_baseus_alarm_sunday
 T	baseus_alarm_switch_	
 T	baseus_alarm_switch_0	0
 T	baseus_alarm_switch_1	1
@@ -849,19 +853,32 @@ T	baseus_alarm_switch_6	6
 T	baseus_alarm_switch_7	7
 T	baseus_alarm_switch_8	8
 T	baseus_alarm_switch_9	9
-T	baseus_alarm_thursday	setting_baseus_alarm_thursday
 T	baseus_alarm_time	setting_baseus_alarm_time
-T	baseus_alarm_tuesday	setting_baseus_alarm_tuesday
 T	baseus_alarm_volume	setting_baseus_alarm_volume
-T	baseus_alarm_wednesday	setting_baseus_alarm_wednesday
 G	baseus_alarms	setting_baseus_alarms
 T	baseus_anc_cycle_	anc_transparency
 T	baseus_anc_cycle_0	action_off
+T	baseus_anc_cycle_0_0	action_off
+T	baseus_anc_cycle_0_1	anc_cancelling
+T	baseus_anc_cycle_0_2	anc_transparency
+T	baseus_anc_cycle_0_3	anc_transparency
 T	baseus_anc_cycle_1	anc_cancelling
 T	baseus_anc_cycle_10	anc_transparency
 T	baseus_anc_cycle_11	anc_transparency
+T	baseus_anc_cycle_1_0	action_off
+T	baseus_anc_cycle_1_1	anc_cancelling
+T	baseus_anc_cycle_1_2	anc_transparency
+T	baseus_anc_cycle_1_3	anc_transparency
 T	baseus_anc_cycle_2	anc_transparency
+T	baseus_anc_cycle_2_0	action_off
+T	baseus_anc_cycle_2_1	anc_cancelling
+T	baseus_anc_cycle_2_2	anc_transparency
+T	baseus_anc_cycle_2_3	anc_transparency
 T	baseus_anc_cycle_3	anc_transparency
+T	baseus_anc_cycle_3_0	action_off
+T	baseus_anc_cycle_3_1	anc_cancelling
+T	baseus_anc_cycle_3_2	anc_transparency
+T	baseus_anc_cycle_3_3	anc_transparency
 T	baseus_anc_cycle_4	anc_transparency
 T	baseus_anc_cycle_5	anc_transparency
 T	baseus_anc_cycle_6	anc_transparency
@@ -914,6 +931,438 @@ O	baseus_gesture_	sleep_mode	setting_sleep_mode
 O	baseus_gesture_	spatial_audio	action_spatial_audio
 O	baseus_gesture_	volume_down	action_volume_down
 O	baseus_gesture_	volume_up	action_volume_up
+T	baseus_gesture_0_0	setting_ef_button(left,setting_baseus_double_press)
+G	baseus_gesture_0_0	setting_ef_button(left,setting_baseus_double_press)
+OD	baseus_gesture_0_0	unknown
+O	baseus_gesture_0_0	assistant	action_voice_assistant
+O	baseus_gesture_0_0	bass_boost	action_bass_boost
+O	baseus_gesture_0_0	gaming	action_game_mode
+O	baseus_gesture_0_0	lighting	setting_baseus_lighting
+O	baseus_gesture_0_0	low_latency	setting_sh_low_latency
+O	baseus_gesture_0_0	next_track	action_next
+O	baseus_gesture_0_0	noise_control	action_anc_cycle
+O	baseus_gesture_0_0	none	action_none
+O	baseus_gesture_0_0	play_pause	action_play_pause
+O	baseus_gesture_0_0	previous_track	action_previous
+O	baseus_gesture_0_0	rapid_mode	setting_baseus_rapid_mode
+O	baseus_gesture_0_0	sleep_mode	setting_sleep_mode
+O	baseus_gesture_0_0	spatial_audio	action_spatial_audio
+O	baseus_gesture_0_0	volume_down	action_volume_down
+O	baseus_gesture_0_0	volume_up	action_volume_up
+T	baseus_gesture_0_1	setting_ef_button(left,setting_baseus_triple_press)
+G	baseus_gesture_0_1	setting_ef_button(left,setting_baseus_triple_press)
+OD	baseus_gesture_0_1	unknown
+O	baseus_gesture_0_1	assistant	action_voice_assistant
+O	baseus_gesture_0_1	bass_boost	action_bass_boost
+O	baseus_gesture_0_1	gaming	action_game_mode
+O	baseus_gesture_0_1	lighting	setting_baseus_lighting
+O	baseus_gesture_0_1	low_latency	setting_sh_low_latency
+O	baseus_gesture_0_1	next_track	action_next
+O	baseus_gesture_0_1	noise_control	action_anc_cycle
+O	baseus_gesture_0_1	none	action_none
+O	baseus_gesture_0_1	play_pause	action_play_pause
+O	baseus_gesture_0_1	previous_track	action_previous
+O	baseus_gesture_0_1	rapid_mode	setting_baseus_rapid_mode
+O	baseus_gesture_0_1	sleep_mode	setting_sleep_mode
+O	baseus_gesture_0_1	spatial_audio	action_spatial_audio
+O	baseus_gesture_0_1	volume_down	action_volume_down
+O	baseus_gesture_0_1	volume_up	action_volume_up
+T	baseus_gesture_0_2	setting_ef_button(left,setting_baseus_hold)
+G	baseus_gesture_0_2	setting_ef_button(left,setting_baseus_hold)
+OD	baseus_gesture_0_2	unknown
+O	baseus_gesture_0_2	assistant	action_voice_assistant
+O	baseus_gesture_0_2	bass_boost	action_bass_boost
+O	baseus_gesture_0_2	gaming	action_game_mode
+O	baseus_gesture_0_2	lighting	setting_baseus_lighting
+O	baseus_gesture_0_2	low_latency	setting_sh_low_latency
+O	baseus_gesture_0_2	next_track	action_next
+O	baseus_gesture_0_2	noise_control	action_anc_cycle
+O	baseus_gesture_0_2	none	action_none
+O	baseus_gesture_0_2	play_pause	action_play_pause
+O	baseus_gesture_0_2	previous_track	action_previous
+O	baseus_gesture_0_2	rapid_mode	setting_baseus_rapid_mode
+O	baseus_gesture_0_2	sleep_mode	setting_sleep_mode
+O	baseus_gesture_0_2	spatial_audio	action_spatial_audio
+O	baseus_gesture_0_2	volume_down	action_volume_down
+O	baseus_gesture_0_2	volume_up	action_volume_up
+T	baseus_gesture_0_3	setting_ef_button(left,gesture_tap)
+G	baseus_gesture_0_3	setting_ef_button(left,gesture_tap)
+OD	baseus_gesture_0_3	unknown
+O	baseus_gesture_0_3	assistant	action_voice_assistant
+O	baseus_gesture_0_3	bass_boost	action_bass_boost
+O	baseus_gesture_0_3	gaming	action_game_mode
+O	baseus_gesture_0_3	lighting	setting_baseus_lighting
+O	baseus_gesture_0_3	low_latency	setting_sh_low_latency
+O	baseus_gesture_0_3	next_track	action_next
+O	baseus_gesture_0_3	noise_control	action_anc_cycle
+O	baseus_gesture_0_3	none	action_none
+O	baseus_gesture_0_3	play_pause	action_play_pause
+O	baseus_gesture_0_3	previous_track	action_previous
+O	baseus_gesture_0_3	rapid_mode	setting_baseus_rapid_mode
+O	baseus_gesture_0_3	sleep_mode	setting_sleep_mode
+O	baseus_gesture_0_3	spatial_audio	action_spatial_audio
+O	baseus_gesture_0_3	volume_down	action_volume_down
+O	baseus_gesture_0_3	volume_up	action_volume_up
+T	baseus_gesture_1_0	setting_ef_button(right,setting_baseus_double_press)
+G	baseus_gesture_1_0	setting_ef_button(right,setting_baseus_double_press)
+OD	baseus_gesture_1_0	unknown
+O	baseus_gesture_1_0	assistant	action_voice_assistant
+O	baseus_gesture_1_0	bass_boost	action_bass_boost
+O	baseus_gesture_1_0	gaming	action_game_mode
+O	baseus_gesture_1_0	lighting	setting_baseus_lighting
+O	baseus_gesture_1_0	low_latency	setting_sh_low_latency
+O	baseus_gesture_1_0	next_track	action_next
+O	baseus_gesture_1_0	noise_control	action_anc_cycle
+O	baseus_gesture_1_0	none	action_none
+O	baseus_gesture_1_0	play_pause	action_play_pause
+O	baseus_gesture_1_0	previous_track	action_previous
+O	baseus_gesture_1_0	rapid_mode	setting_baseus_rapid_mode
+O	baseus_gesture_1_0	sleep_mode	setting_sleep_mode
+O	baseus_gesture_1_0	spatial_audio	action_spatial_audio
+O	baseus_gesture_1_0	volume_down	action_volume_down
+O	baseus_gesture_1_0	volume_up	action_volume_up
+T	baseus_gesture_1_1	setting_ef_button(right,setting_baseus_triple_press)
+G	baseus_gesture_1_1	setting_ef_button(right,setting_baseus_triple_press)
+OD	baseus_gesture_1_1	unknown
+O	baseus_gesture_1_1	assistant	action_voice_assistant
+O	baseus_gesture_1_1	bass_boost	action_bass_boost
+O	baseus_gesture_1_1	gaming	action_game_mode
+O	baseus_gesture_1_1	lighting	setting_baseus_lighting
+O	baseus_gesture_1_1	low_latency	setting_sh_low_latency
+O	baseus_gesture_1_1	next_track	action_next
+O	baseus_gesture_1_1	noise_control	action_anc_cycle
+O	baseus_gesture_1_1	none	action_none
+O	baseus_gesture_1_1	play_pause	action_play_pause
+O	baseus_gesture_1_1	previous_track	action_previous
+O	baseus_gesture_1_1	rapid_mode	setting_baseus_rapid_mode
+O	baseus_gesture_1_1	sleep_mode	setting_sleep_mode
+O	baseus_gesture_1_1	spatial_audio	action_spatial_audio
+O	baseus_gesture_1_1	volume_down	action_volume_down
+O	baseus_gesture_1_1	volume_up	action_volume_up
+T	baseus_gesture_1_2	setting_ef_button(right,setting_baseus_hold)
+G	baseus_gesture_1_2	setting_ef_button(right,setting_baseus_hold)
+OD	baseus_gesture_1_2	unknown
+O	baseus_gesture_1_2	assistant	action_voice_assistant
+O	baseus_gesture_1_2	bass_boost	action_bass_boost
+O	baseus_gesture_1_2	gaming	action_game_mode
+O	baseus_gesture_1_2	lighting	setting_baseus_lighting
+O	baseus_gesture_1_2	low_latency	setting_sh_low_latency
+O	baseus_gesture_1_2	next_track	action_next
+O	baseus_gesture_1_2	noise_control	action_anc_cycle
+O	baseus_gesture_1_2	none	action_none
+O	baseus_gesture_1_2	play_pause	action_play_pause
+O	baseus_gesture_1_2	previous_track	action_previous
+O	baseus_gesture_1_2	rapid_mode	setting_baseus_rapid_mode
+O	baseus_gesture_1_2	sleep_mode	setting_sleep_mode
+O	baseus_gesture_1_2	spatial_audio	action_spatial_audio
+O	baseus_gesture_1_2	volume_down	action_volume_down
+O	baseus_gesture_1_2	volume_up	action_volume_up
+T	baseus_gesture_1_3	setting_ef_button(right,gesture_tap)
+G	baseus_gesture_1_3	setting_ef_button(right,gesture_tap)
+OD	baseus_gesture_1_3	unknown
+O	baseus_gesture_1_3	assistant	action_voice_assistant
+O	baseus_gesture_1_3	bass_boost	action_bass_boost
+O	baseus_gesture_1_3	gaming	action_game_mode
+O	baseus_gesture_1_3	lighting	setting_baseus_lighting
+O	baseus_gesture_1_3	low_latency	setting_sh_low_latency
+O	baseus_gesture_1_3	next_track	action_next
+O	baseus_gesture_1_3	noise_control	action_anc_cycle
+O	baseus_gesture_1_3	none	action_none
+O	baseus_gesture_1_3	play_pause	action_play_pause
+O	baseus_gesture_1_3	previous_track	action_previous
+O	baseus_gesture_1_3	rapid_mode	setting_baseus_rapid_mode
+O	baseus_gesture_1_3	sleep_mode	setting_sleep_mode
+O	baseus_gesture_1_3	spatial_audio	action_spatial_audio
+O	baseus_gesture_1_3	volume_down	action_volume_down
+O	baseus_gesture_1_3	volume_up	action_volume_up
+T	baseus_gesture_2_0	setting_baseus_double_press
+G	baseus_gesture_2_0	setting_baseus_double_press
+OD	baseus_gesture_2_0	unknown
+O	baseus_gesture_2_0	assistant	action_voice_assistant
+O	baseus_gesture_2_0	bass_boost	action_bass_boost
+O	baseus_gesture_2_0	gaming	action_game_mode
+O	baseus_gesture_2_0	lighting	setting_baseus_lighting
+O	baseus_gesture_2_0	low_latency	setting_sh_low_latency
+O	baseus_gesture_2_0	next_track	action_next
+O	baseus_gesture_2_0	noise_control	action_anc_cycle
+O	baseus_gesture_2_0	none	action_none
+O	baseus_gesture_2_0	play_pause	action_play_pause
+O	baseus_gesture_2_0	previous_track	action_previous
+O	baseus_gesture_2_0	rapid_mode	setting_baseus_rapid_mode
+O	baseus_gesture_2_0	sleep_mode	setting_sleep_mode
+O	baseus_gesture_2_0	spatial_audio	action_spatial_audio
+O	baseus_gesture_2_0	volume_down	action_volume_down
+O	baseus_gesture_2_0	volume_up	action_volume_up
+T	baseus_gesture_2_1	setting_baseus_triple_press
+G	baseus_gesture_2_1	setting_baseus_triple_press
+OD	baseus_gesture_2_1	unknown
+O	baseus_gesture_2_1	assistant	action_voice_assistant
+O	baseus_gesture_2_1	bass_boost	action_bass_boost
+O	baseus_gesture_2_1	gaming	action_game_mode
+O	baseus_gesture_2_1	lighting	setting_baseus_lighting
+O	baseus_gesture_2_1	low_latency	setting_sh_low_latency
+O	baseus_gesture_2_1	next_track	action_next
+O	baseus_gesture_2_1	noise_control	action_anc_cycle
+O	baseus_gesture_2_1	none	action_none
+O	baseus_gesture_2_1	play_pause	action_play_pause
+O	baseus_gesture_2_1	previous_track	action_previous
+O	baseus_gesture_2_1	rapid_mode	setting_baseus_rapid_mode
+O	baseus_gesture_2_1	sleep_mode	setting_sleep_mode
+O	baseus_gesture_2_1	spatial_audio	action_spatial_audio
+O	baseus_gesture_2_1	volume_down	action_volume_down
+O	baseus_gesture_2_1	volume_up	action_volume_up
+T	baseus_gesture_2_2	setting_baseus_hold
+G	baseus_gesture_2_2	setting_baseus_hold
+OD	baseus_gesture_2_2	unknown
+O	baseus_gesture_2_2	assistant	action_voice_assistant
+O	baseus_gesture_2_2	bass_boost	action_bass_boost
+O	baseus_gesture_2_2	gaming	action_game_mode
+O	baseus_gesture_2_2	lighting	setting_baseus_lighting
+O	baseus_gesture_2_2	low_latency	setting_sh_low_latency
+O	baseus_gesture_2_2	next_track	action_next
+O	baseus_gesture_2_2	noise_control	action_anc_cycle
+O	baseus_gesture_2_2	none	action_none
+O	baseus_gesture_2_2	play_pause	action_play_pause
+O	baseus_gesture_2_2	previous_track	action_previous
+O	baseus_gesture_2_2	rapid_mode	setting_baseus_rapid_mode
+O	baseus_gesture_2_2	sleep_mode	setting_sleep_mode
+O	baseus_gesture_2_2	spatial_audio	action_spatial_audio
+O	baseus_gesture_2_2	volume_down	action_volume_down
+O	baseus_gesture_2_2	volume_up	action_volume_up
+T	baseus_gesture_2_3	gesture_tap
+G	baseus_gesture_2_3	gesture_tap
+OD	baseus_gesture_2_3	unknown
+O	baseus_gesture_2_3	assistant	action_voice_assistant
+O	baseus_gesture_2_3	bass_boost	action_bass_boost
+O	baseus_gesture_2_3	gaming	action_game_mode
+O	baseus_gesture_2_3	lighting	setting_baseus_lighting
+O	baseus_gesture_2_3	low_latency	setting_sh_low_latency
+O	baseus_gesture_2_3	next_track	action_next
+O	baseus_gesture_2_3	noise_control	action_anc_cycle
+O	baseus_gesture_2_3	none	action_none
+O	baseus_gesture_2_3	play_pause	action_play_pause
+O	baseus_gesture_2_3	previous_track	action_previous
+O	baseus_gesture_2_3	rapid_mode	setting_baseus_rapid_mode
+O	baseus_gesture_2_3	sleep_mode	setting_sleep_mode
+O	baseus_gesture_2_3	spatial_audio	action_spatial_audio
+O	baseus_gesture_2_3	volume_down	action_volume_down
+O	baseus_gesture_2_3	volume_up	action_volume_up
+T	baseus_gesture_3_0	setting_ef_button(setting_baseus_power_button,setting_baseus_double_press)
+G	baseus_gesture_3_0	setting_ef_button(setting_baseus_power_button,setting_baseus_double_press)
+OD	baseus_gesture_3_0	unknown
+O	baseus_gesture_3_0	assistant	action_voice_assistant
+O	baseus_gesture_3_0	bass_boost	action_bass_boost
+O	baseus_gesture_3_0	gaming	action_game_mode
+O	baseus_gesture_3_0	lighting	setting_baseus_lighting
+O	baseus_gesture_3_0	low_latency	setting_sh_low_latency
+O	baseus_gesture_3_0	next_track	action_next
+O	baseus_gesture_3_0	noise_control	action_anc_cycle
+O	baseus_gesture_3_0	none	action_none
+O	baseus_gesture_3_0	play_pause	action_play_pause
+O	baseus_gesture_3_0	previous_track	action_previous
+O	baseus_gesture_3_0	rapid_mode	setting_baseus_rapid_mode
+O	baseus_gesture_3_0	sleep_mode	setting_sleep_mode
+O	baseus_gesture_3_0	spatial_audio	action_spatial_audio
+O	baseus_gesture_3_0	volume_down	action_volume_down
+O	baseus_gesture_3_0	volume_up	action_volume_up
+T	baseus_gesture_3_1	setting_ef_button(setting_baseus_power_button,setting_baseus_triple_press)
+G	baseus_gesture_3_1	setting_ef_button(setting_baseus_power_button,setting_baseus_triple_press)
+OD	baseus_gesture_3_1	unknown
+O	baseus_gesture_3_1	assistant	action_voice_assistant
+O	baseus_gesture_3_1	bass_boost	action_bass_boost
+O	baseus_gesture_3_1	gaming	action_game_mode
+O	baseus_gesture_3_1	lighting	setting_baseus_lighting
+O	baseus_gesture_3_1	low_latency	setting_sh_low_latency
+O	baseus_gesture_3_1	next_track	action_next
+O	baseus_gesture_3_1	noise_control	action_anc_cycle
+O	baseus_gesture_3_1	none	action_none
+O	baseus_gesture_3_1	play_pause	action_play_pause
+O	baseus_gesture_3_1	previous_track	action_previous
+O	baseus_gesture_3_1	rapid_mode	setting_baseus_rapid_mode
+O	baseus_gesture_3_1	sleep_mode	setting_sleep_mode
+O	baseus_gesture_3_1	spatial_audio	action_spatial_audio
+O	baseus_gesture_3_1	volume_down	action_volume_down
+O	baseus_gesture_3_1	volume_up	action_volume_up
+T	baseus_gesture_3_2	setting_ef_button(setting_baseus_power_button,setting_baseus_hold)
+G	baseus_gesture_3_2	setting_ef_button(setting_baseus_power_button,setting_baseus_hold)
+OD	baseus_gesture_3_2	unknown
+O	baseus_gesture_3_2	assistant	action_voice_assistant
+O	baseus_gesture_3_2	bass_boost	action_bass_boost
+O	baseus_gesture_3_2	gaming	action_game_mode
+O	baseus_gesture_3_2	lighting	setting_baseus_lighting
+O	baseus_gesture_3_2	low_latency	setting_sh_low_latency
+O	baseus_gesture_3_2	next_track	action_next
+O	baseus_gesture_3_2	noise_control	action_anc_cycle
+O	baseus_gesture_3_2	none	action_none
+O	baseus_gesture_3_2	play_pause	action_play_pause
+O	baseus_gesture_3_2	previous_track	action_previous
+O	baseus_gesture_3_2	rapid_mode	setting_baseus_rapid_mode
+O	baseus_gesture_3_2	sleep_mode	setting_sleep_mode
+O	baseus_gesture_3_2	spatial_audio	action_spatial_audio
+O	baseus_gesture_3_2	volume_down	action_volume_down
+O	baseus_gesture_3_2	volume_up	action_volume_up
+T	baseus_gesture_3_3	setting_ef_button(setting_baseus_power_button,gesture_tap)
+G	baseus_gesture_3_3	setting_ef_button(setting_baseus_power_button,gesture_tap)
+OD	baseus_gesture_3_3	unknown
+O	baseus_gesture_3_3	assistant	action_voice_assistant
+O	baseus_gesture_3_3	bass_boost	action_bass_boost
+O	baseus_gesture_3_3	gaming	action_game_mode
+O	baseus_gesture_3_3	lighting	setting_baseus_lighting
+O	baseus_gesture_3_3	low_latency	setting_sh_low_latency
+O	baseus_gesture_3_3	next_track	action_next
+O	baseus_gesture_3_3	noise_control	action_anc_cycle
+O	baseus_gesture_3_3	none	action_none
+O	baseus_gesture_3_3	play_pause	action_play_pause
+O	baseus_gesture_3_3	previous_track	action_previous
+O	baseus_gesture_3_3	rapid_mode	setting_baseus_rapid_mode
+O	baseus_gesture_3_3	sleep_mode	setting_sleep_mode
+O	baseus_gesture_3_3	spatial_audio	action_spatial_audio
+O	baseus_gesture_3_3	volume_down	action_volume_down
+O	baseus_gesture_3_3	volume_up	action_volume_up
+T	baseus_gesture_4_0	setting_ef_button(setting_baseus_volume_button,setting_baseus_double_press)
+G	baseus_gesture_4_0	setting_ef_button(setting_baseus_volume_button,setting_baseus_double_press)
+OD	baseus_gesture_4_0	unknown
+O	baseus_gesture_4_0	assistant	action_voice_assistant
+O	baseus_gesture_4_0	bass_boost	action_bass_boost
+O	baseus_gesture_4_0	gaming	action_game_mode
+O	baseus_gesture_4_0	lighting	setting_baseus_lighting
+O	baseus_gesture_4_0	low_latency	setting_sh_low_latency
+O	baseus_gesture_4_0	next_track	action_next
+O	baseus_gesture_4_0	noise_control	action_anc_cycle
+O	baseus_gesture_4_0	none	action_none
+O	baseus_gesture_4_0	play_pause	action_play_pause
+O	baseus_gesture_4_0	previous_track	action_previous
+O	baseus_gesture_4_0	rapid_mode	setting_baseus_rapid_mode
+O	baseus_gesture_4_0	sleep_mode	setting_sleep_mode
+O	baseus_gesture_4_0	spatial_audio	action_spatial_audio
+O	baseus_gesture_4_0	volume_down	action_volume_down
+O	baseus_gesture_4_0	volume_up	action_volume_up
+T	baseus_gesture_4_1	setting_ef_button(setting_baseus_volume_button,setting_baseus_triple_press)
+G	baseus_gesture_4_1	setting_ef_button(setting_baseus_volume_button,setting_baseus_triple_press)
+OD	baseus_gesture_4_1	unknown
+O	baseus_gesture_4_1	assistant	action_voice_assistant
+O	baseus_gesture_4_1	bass_boost	action_bass_boost
+O	baseus_gesture_4_1	gaming	action_game_mode
+O	baseus_gesture_4_1	lighting	setting_baseus_lighting
+O	baseus_gesture_4_1	low_latency	setting_sh_low_latency
+O	baseus_gesture_4_1	next_track	action_next
+O	baseus_gesture_4_1	noise_control	action_anc_cycle
+O	baseus_gesture_4_1	none	action_none
+O	baseus_gesture_4_1	play_pause	action_play_pause
+O	baseus_gesture_4_1	previous_track	action_previous
+O	baseus_gesture_4_1	rapid_mode	setting_baseus_rapid_mode
+O	baseus_gesture_4_1	sleep_mode	setting_sleep_mode
+O	baseus_gesture_4_1	spatial_audio	action_spatial_audio
+O	baseus_gesture_4_1	volume_down	action_volume_down
+O	baseus_gesture_4_1	volume_up	action_volume_up
+T	baseus_gesture_4_2	setting_ef_button(setting_baseus_volume_button,setting_baseus_hold)
+G	baseus_gesture_4_2	setting_ef_button(setting_baseus_volume_button,setting_baseus_hold)
+OD	baseus_gesture_4_2	unknown
+O	baseus_gesture_4_2	assistant	action_voice_assistant
+O	baseus_gesture_4_2	bass_boost	action_bass_boost
+O	baseus_gesture_4_2	gaming	action_game_mode
+O	baseus_gesture_4_2	lighting	setting_baseus_lighting
+O	baseus_gesture_4_2	low_latency	setting_sh_low_latency
+O	baseus_gesture_4_2	next_track	action_next
+O	baseus_gesture_4_2	noise_control	action_anc_cycle
+O	baseus_gesture_4_2	none	action_none
+O	baseus_gesture_4_2	play_pause	action_play_pause
+O	baseus_gesture_4_2	previous_track	action_previous
+O	baseus_gesture_4_2	rapid_mode	setting_baseus_rapid_mode
+O	baseus_gesture_4_2	sleep_mode	setting_sleep_mode
+O	baseus_gesture_4_2	spatial_audio	action_spatial_audio
+O	baseus_gesture_4_2	volume_down	action_volume_down
+O	baseus_gesture_4_2	volume_up	action_volume_up
+T	baseus_gesture_4_3	setting_ef_button(setting_baseus_volume_button,gesture_tap)
+G	baseus_gesture_4_3	setting_ef_button(setting_baseus_volume_button,gesture_tap)
+OD	baseus_gesture_4_3	unknown
+O	baseus_gesture_4_3	assistant	action_voice_assistant
+O	baseus_gesture_4_3	bass_boost	action_bass_boost
+O	baseus_gesture_4_3	gaming	action_game_mode
+O	baseus_gesture_4_3	lighting	setting_baseus_lighting
+O	baseus_gesture_4_3	low_latency	setting_sh_low_latency
+O	baseus_gesture_4_3	next_track	action_next
+O	baseus_gesture_4_3	noise_control	action_anc_cycle
+O	baseus_gesture_4_3	none	action_none
+O	baseus_gesture_4_3	play_pause	action_play_pause
+O	baseus_gesture_4_3	previous_track	action_previous
+O	baseus_gesture_4_3	rapid_mode	setting_baseus_rapid_mode
+O	baseus_gesture_4_3	sleep_mode	setting_sleep_mode
+O	baseus_gesture_4_3	spatial_audio	action_spatial_audio
+O	baseus_gesture_4_3	volume_down	action_volume_down
+O	baseus_gesture_4_3	volume_up	action_volume_up
+T	baseus_gesture_5_0	setting_ef_button(setting_ef_button_nc,setting_baseus_double_press)
+G	baseus_gesture_5_0	setting_ef_button(setting_ef_button_nc,setting_baseus_double_press)
+OD	baseus_gesture_5_0	unknown
+O	baseus_gesture_5_0	assistant	action_voice_assistant
+O	baseus_gesture_5_0	bass_boost	action_bass_boost
+O	baseus_gesture_5_0	gaming	action_game_mode
+O	baseus_gesture_5_0	lighting	setting_baseus_lighting
+O	baseus_gesture_5_0	low_latency	setting_sh_low_latency
+O	baseus_gesture_5_0	next_track	action_next
+O	baseus_gesture_5_0	noise_control	action_anc_cycle
+O	baseus_gesture_5_0	none	action_none
+O	baseus_gesture_5_0	play_pause	action_play_pause
+O	baseus_gesture_5_0	previous_track	action_previous
+O	baseus_gesture_5_0	rapid_mode	setting_baseus_rapid_mode
+O	baseus_gesture_5_0	sleep_mode	setting_sleep_mode
+O	baseus_gesture_5_0	spatial_audio	action_spatial_audio
+O	baseus_gesture_5_0	volume_down	action_volume_down
+O	baseus_gesture_5_0	volume_up	action_volume_up
+T	baseus_gesture_5_1	setting_ef_button(setting_ef_button_nc,setting_baseus_triple_press)
+G	baseus_gesture_5_1	setting_ef_button(setting_ef_button_nc,setting_baseus_triple_press)
+OD	baseus_gesture_5_1	unknown
+O	baseus_gesture_5_1	assistant	action_voice_assistant
+O	baseus_gesture_5_1	bass_boost	action_bass_boost
+O	baseus_gesture_5_1	gaming	action_game_mode
+O	baseus_gesture_5_1	lighting	setting_baseus_lighting
+O	baseus_gesture_5_1	low_latency	setting_sh_low_latency
+O	baseus_gesture_5_1	next_track	action_next
+O	baseus_gesture_5_1	noise_control	action_anc_cycle
+O	baseus_gesture_5_1	none	action_none
+O	baseus_gesture_5_1	play_pause	action_play_pause
+O	baseus_gesture_5_1	previous_track	action_previous
+O	baseus_gesture_5_1	rapid_mode	setting_baseus_rapid_mode
+O	baseus_gesture_5_1	sleep_mode	setting_sleep_mode
+O	baseus_gesture_5_1	spatial_audio	action_spatial_audio
+O	baseus_gesture_5_1	volume_down	action_volume_down
+O	baseus_gesture_5_1	volume_up	action_volume_up
+T	baseus_gesture_5_2	setting_ef_button(setting_ef_button_nc,setting_baseus_hold)
+G	baseus_gesture_5_2	setting_ef_button(setting_ef_button_nc,setting_baseus_hold)
+OD	baseus_gesture_5_2	unknown
+O	baseus_gesture_5_2	assistant	action_voice_assistant
+O	baseus_gesture_5_2	bass_boost	action_bass_boost
+O	baseus_gesture_5_2	gaming	action_game_mode
+O	baseus_gesture_5_2	lighting	setting_baseus_lighting
+O	baseus_gesture_5_2	low_latency	setting_sh_low_latency
+O	baseus_gesture_5_2	next_track	action_next
+O	baseus_gesture_5_2	noise_control	action_anc_cycle
+O	baseus_gesture_5_2	none	action_none
+O	baseus_gesture_5_2	play_pause	action_play_pause
+O	baseus_gesture_5_2	previous_track	action_previous
+O	baseus_gesture_5_2	rapid_mode	setting_baseus_rapid_mode
+O	baseus_gesture_5_2	sleep_mode	setting_sleep_mode
+O	baseus_gesture_5_2	spatial_audio	action_spatial_audio
+O	baseus_gesture_5_2	volume_down	action_volume_down
+O	baseus_gesture_5_2	volume_up	action_volume_up
+T	baseus_gesture_5_3	setting_ef_button(setting_ef_button_nc,gesture_tap)
+G	baseus_gesture_5_3	setting_ef_button(setting_ef_button_nc,gesture_tap)
+OD	baseus_gesture_5_3	unknown
+O	baseus_gesture_5_3	assistant	action_voice_assistant
+O	baseus_gesture_5_3	bass_boost	action_bass_boost
+O	baseus_gesture_5_3	gaming	action_game_mode
+O	baseus_gesture_5_3	lighting	setting_baseus_lighting
+O	baseus_gesture_5_3	low_latency	setting_sh_low_latency
+O	baseus_gesture_5_3	next_track	action_next
+O	baseus_gesture_5_3	noise_control	action_anc_cycle
+O	baseus_gesture_5_3	none	action_none
+O	baseus_gesture_5_3	play_pause	action_play_pause
+O	baseus_gesture_5_3	previous_track	action_previous
+O	baseus_gesture_5_3	rapid_mode	setting_baseus_rapid_mode
+O	baseus_gesture_5_3	sleep_mode	setting_sleep_mode
+O	baseus_gesture_5_3	spatial_audio	action_spatial_audio
+O	baseus_gesture_5_3	volume_down	action_volume_down
+O	baseus_gesture_5_3	volume_up	action_volume_up
 T	baseus_gesture_both_double	gesture_tap
 G	baseus_gesture_both_double	gesture_tap
 OD	baseus_gesture_both_double	unknown
@@ -1527,40 +1976,23 @@ O	bose_button_0	track_forward	action_next
 O	bose_button_0	voice_assistant	action_voice_assistant
 O	bose_button_0	volume_presets	setting_bose_action_volume_presets
 O	bose_button_0	wind_mode	setting_bose_action_wind
-T	bose_button_128	setting_bose_button_shortcut
-OD	bose_button_128	setting_bose_action_other
-O	bose_button_128	battery_level	setting_bose_action_battery
-O	bose_button_128	cnc_down	setting_bose_action_cnc_down
-O	bose_button_128	cnc_up	setting_bose_action_cnc_up
-O	bose_button_128	conversation_mode	setting_bose_action_conversation
-O	bose_button_128	disabled	action_none
-O	bose_button_128	modes_carousel	action_change_mode
-O	bose_button_128	noise_cycle	action_anc_cycle
-O	bose_button_128	play_pause	action_play_pause
-O	bose_button_128	spatial_audio	setting_bose_spatial_audio
-O	bose_button_128	switch_device	setting_bose_action_switch_device
-O	bose_button_128	track_back	action_previous
-O	bose_button_128	track_forward	action_next
-O	bose_button_128	voice_assistant	action_voice_assistant
-O	bose_button_128	volume_presets	setting_bose_action_volume_presets
-O	bose_button_128	wind_mode	setting_bose_action_wind
-T	bose_button_16	setting_bose_button_action
-OD	bose_button_16	setting_bose_action_other
-O	bose_button_16	battery_level	setting_bose_action_battery
-O	bose_button_16	cnc_down	setting_bose_action_cnc_down
-O	bose_button_16	cnc_up	setting_bose_action_cnc_up
-O	bose_button_16	conversation_mode	setting_bose_action_conversation
-O	bose_button_16	disabled	action_none
-O	bose_button_16	modes_carousel	action_change_mode
-O	bose_button_16	noise_cycle	action_anc_cycle
-O	bose_button_16	play_pause	action_play_pause
-O	bose_button_16	spatial_audio	setting_bose_spatial_audio
-O	bose_button_16	switch_device	setting_bose_action_switch_device
-O	bose_button_16	track_back	action_previous
-O	bose_button_16	track_forward	action_next
-O	bose_button_16	voice_assistant	action_voice_assistant
-O	bose_button_16	volume_presets	setting_bose_action_volume_presets
-O	bose_button_16	wind_mode	setting_bose_action_wind
+T	bose_button_1	setting_bose_button_shortcut
+OD	bose_button_1	setting_bose_action_other
+O	bose_button_1	battery_level	setting_bose_action_battery
+O	bose_button_1	cnc_down	setting_bose_action_cnc_down
+O	bose_button_1	cnc_up	setting_bose_action_cnc_up
+O	bose_button_1	conversation_mode	setting_bose_action_conversation
+O	bose_button_1	disabled	action_none
+O	bose_button_1	modes_carousel	action_change_mode
+O	bose_button_1	noise_cycle	action_anc_cycle
+O	bose_button_1	play_pause	action_play_pause
+O	bose_button_1	spatial_audio	setting_bose_spatial_audio
+O	bose_button_1	switch_device	setting_bose_action_switch_device
+O	bose_button_1	track_back	action_previous
+O	bose_button_1	track_forward	action_next
+O	bose_button_1	voice_assistant	action_voice_assistant
+O	bose_button_1	volume_presets	setting_bose_action_volume_presets
+O	bose_button_1	wind_mode	setting_bose_action_wind
 T	bose_button_2	setting_bose_button_assistant
 OD	bose_button_2	setting_bose_action_other
 O	bose_button_2	battery_level	setting_bose_action_battery
@@ -1612,6 +2044,74 @@ O	bose_button_4	track_forward	action_next
 O	bose_button_4	voice_assistant	action_voice_assistant
 O	bose_button_4	volume_presets	setting_bose_action_volume_presets
 O	bose_button_4	wind_mode	setting_bose_action_wind
+T	bose_button_5	setting_bose_button_shortcut
+OD	bose_button_5	setting_bose_action_other
+O	bose_button_5	battery_level	setting_bose_action_battery
+O	bose_button_5	cnc_down	setting_bose_action_cnc_down
+O	bose_button_5	cnc_up	setting_bose_action_cnc_up
+O	bose_button_5	conversation_mode	setting_bose_action_conversation
+O	bose_button_5	disabled	action_none
+O	bose_button_5	modes_carousel	action_change_mode
+O	bose_button_5	noise_cycle	action_anc_cycle
+O	bose_button_5	play_pause	action_play_pause
+O	bose_button_5	spatial_audio	setting_bose_spatial_audio
+O	bose_button_5	switch_device	setting_bose_action_switch_device
+O	bose_button_5	track_back	action_previous
+O	bose_button_5	track_forward	action_next
+O	bose_button_5	voice_assistant	action_voice_assistant
+O	bose_button_5	volume_presets	setting_bose_action_volume_presets
+O	bose_button_5	wind_mode	setting_bose_action_wind
+T	bose_button_6	setting_bose_button_shortcut
+OD	bose_button_6	setting_bose_action_other
+O	bose_button_6	battery_level	setting_bose_action_battery
+O	bose_button_6	cnc_down	setting_bose_action_cnc_down
+O	bose_button_6	cnc_up	setting_bose_action_cnc_up
+O	bose_button_6	conversation_mode	setting_bose_action_conversation
+O	bose_button_6	disabled	action_none
+O	bose_button_6	modes_carousel	action_change_mode
+O	bose_button_6	noise_cycle	action_anc_cycle
+O	bose_button_6	play_pause	action_play_pause
+O	bose_button_6	spatial_audio	setting_bose_spatial_audio
+O	bose_button_6	switch_device	setting_bose_action_switch_device
+O	bose_button_6	track_back	action_previous
+O	bose_button_6	track_forward	action_next
+O	bose_button_6	voice_assistant	action_voice_assistant
+O	bose_button_6	volume_presets	setting_bose_action_volume_presets
+O	bose_button_6	wind_mode	setting_bose_action_wind
+T	bose_button_7	setting_bose_button_shortcut
+OD	bose_button_7	setting_bose_action_other
+O	bose_button_7	battery_level	setting_bose_action_battery
+O	bose_button_7	cnc_down	setting_bose_action_cnc_down
+O	bose_button_7	cnc_up	setting_bose_action_cnc_up
+O	bose_button_7	conversation_mode	setting_bose_action_conversation
+O	bose_button_7	disabled	action_none
+O	bose_button_7	modes_carousel	action_change_mode
+O	bose_button_7	noise_cycle	action_anc_cycle
+O	bose_button_7	play_pause	action_play_pause
+O	bose_button_7	spatial_audio	setting_bose_spatial_audio
+O	bose_button_7	switch_device	setting_bose_action_switch_device
+O	bose_button_7	track_back	action_previous
+O	bose_button_7	track_forward	action_next
+O	bose_button_7	voice_assistant	action_voice_assistant
+O	bose_button_7	volume_presets	setting_bose_action_volume_presets
+O	bose_button_7	wind_mode	setting_bose_action_wind
+T	bose_button_8	setting_bose_button_shortcut
+OD	bose_button_8	setting_bose_action_other
+O	bose_button_8	battery_level	setting_bose_action_battery
+O	bose_button_8	cnc_down	setting_bose_action_cnc_down
+O	bose_button_8	cnc_up	setting_bose_action_cnc_up
+O	bose_button_8	conversation_mode	setting_bose_action_conversation
+O	bose_button_8	disabled	action_none
+O	bose_button_8	modes_carousel	action_change_mode
+O	bose_button_8	noise_cycle	action_anc_cycle
+O	bose_button_8	play_pause	action_play_pause
+O	bose_button_8	spatial_audio	setting_bose_spatial_audio
+O	bose_button_8	switch_device	setting_bose_action_switch_device
+O	bose_button_8	track_back	action_previous
+O	bose_button_8	track_forward	action_next
+O	bose_button_8	voice_assistant	action_voice_assistant
+O	bose_button_8	volume_presets	setting_bose_action_volume_presets
+O	bose_button_8	wind_mode	setting_bose_action_wind
 T	bose_button_left	setting_bose_button_shortcut
 OD	bose_button_left	setting_bose_action_other
 O	bose_button_left	battery_level	setting_bose_action_battery
@@ -1631,8 +2131,6 @@ O	bose_button_left	volume_presets	setting_bose_action_volume_presets
 O	bose_button_left	wind_mode	setting_bose_action_wind
 T	bose_cnc_persistence	setting_bose_cnc_persistence
 T	bose_conversation_mode	setting_bose_conversation_mode
-T	bose_default_mode	setting_bose_default_mode
-N	bose_default_mode	setting_bose_default_mode_note
 T	bose_disable_touch	setting_bose_disable_touch
 T	bose_flip_to_off	setting_bose_flip_to_off
 T	bose_head_gesture	setting_bose_head_gesture
@@ -1680,13 +2178,6 @@ T	ca_band_4	setting_ca_band(4)
 T	ca_band_5	setting_ca_band_treble
 G	ca_case	setting_ca_case_group
 GN	ca_case	setting_ca_case_note
-OD	ca_case_	action_off
-T	ca_case_pairing	setting_ca_case_pairing
-OD	ca_case_pairing	action_off
-T	ca_case_power	setting_ca_case_power
-OD	ca_case_power	action_off
-T	ca_case_reset	setting_ca_case_reset
-OD	ca_case_reset	action_off
 T	ca_codec	setting_ca_codec
 OD	ca_codec	AAC + aptX
 O	ca_codec	aac	AAC
@@ -1718,22 +2209,6 @@ G	ca_eq	setting_ca_eq
 GN	ca_eq	setting_ca_eq_note
 T	ca_find_alert	setting_ca_find_alert
 T	ca_gaming	setting_ca_gaming
-T	ca_gesture_accept_call	setting_ca_accept_call
-T	ca_gesture_ambient_modes	setting_ca_ambient_modes_control
-T	ca_gesture_anc	setting_ca_anc_control
-T	ca_gesture_assistant	setting_ca_assistant
-T	ca_gesture_end_call	setting_ca_end_call
-T	ca_gesture_gaming	setting_ca_gaming_control
-T	ca_gesture_mic_mute	setting_ca_mic_mute
-T	ca_gesture_next	setting_ca_next
-T	ca_gesture_pairing_mode	setting_ca_pairing_mode_control
-T	ca_gesture_play_pause	setting_ca_play_pause
-T	ca_gesture_previous	setting_ca_previous
-T	ca_gesture_reject_call	setting_ca_reject_call
-T	ca_gesture_transparency	setting_ca_transparency_control
-T	ca_gesture_volume_down	setting_ca_volume_down
-T	ca_gesture_volume_up	setting_ca_volume_up
-T	ca_gesture_wear_detect	setting_ca_wear_detect_control
 T	ca_language	setting_ca_language
 OD	ca_language	language_en
 O	ca_language	celebrity	setting_ca_celebrity
@@ -1784,78 +2259,6 @@ O	ca_tp_	play_pause	setting_ca_play_pause
 O	ca_tp_	previous	setting_ca_previous
 O	ca_tp_	volume_down	setting_ca_volume_down
 O	ca_tp_	volume_up	setting_ca_volume_up
-T	ca_tp_double_tap_left	setting_ca_tp_double_tap_left
-OD	ca_tp_double_tap_left	action_none
-O	ca_tp_double_tap_left	anc_mode	setting_ca_ambient_modes_control
-O	ca_tp_double_tap_left	assistant	setting_ca_assistant
-O	ca_tp_double_tap_left	next	setting_ca_next
-O	ca_tp_double_tap_left	play_pause	setting_ca_play_pause
-O	ca_tp_double_tap_left	previous	setting_ca_previous
-O	ca_tp_double_tap_left	volume_down	setting_ca_volume_down
-O	ca_tp_double_tap_left	volume_up	setting_ca_volume_up
-T	ca_tp_double_tap_right	setting_ca_tp_double_tap_right
-OD	ca_tp_double_tap_right	action_none
-O	ca_tp_double_tap_right	anc_mode	setting_ca_ambient_modes_control
-O	ca_tp_double_tap_right	assistant	setting_ca_assistant
-O	ca_tp_double_tap_right	next	setting_ca_next
-O	ca_tp_double_tap_right	play_pause	setting_ca_play_pause
-O	ca_tp_double_tap_right	previous	setting_ca_previous
-O	ca_tp_double_tap_right	volume_down	setting_ca_volume_down
-O	ca_tp_double_tap_right	volume_up	setting_ca_volume_up
-T	ca_tp_long_press_left	setting_ca_tp_long_press_left
-OD	ca_tp_long_press_left	action_none
-O	ca_tp_long_press_left	anc_mode	setting_ca_ambient_modes_control
-O	ca_tp_long_press_left	assistant	setting_ca_assistant
-O	ca_tp_long_press_left	next	setting_ca_next
-O	ca_tp_long_press_left	play_pause	setting_ca_play_pause
-O	ca_tp_long_press_left	previous	setting_ca_previous
-O	ca_tp_long_press_left	volume_down	setting_ca_volume_down
-O	ca_tp_long_press_left	volume_up	setting_ca_volume_up
-T	ca_tp_long_press_right	setting_ca_tp_long_press_right
-OD	ca_tp_long_press_right	action_none
-O	ca_tp_long_press_right	anc_mode	setting_ca_ambient_modes_control
-O	ca_tp_long_press_right	assistant	setting_ca_assistant
-O	ca_tp_long_press_right	next	setting_ca_next
-O	ca_tp_long_press_right	play_pause	setting_ca_play_pause
-O	ca_tp_long_press_right	previous	setting_ca_previous
-O	ca_tp_long_press_right	volume_down	setting_ca_volume_down
-O	ca_tp_long_press_right	volume_up	setting_ca_volume_up
-T	ca_tp_tap_left	setting_ca_tp_tap_left
-OD	ca_tp_tap_left	action_none
-O	ca_tp_tap_left	anc_mode	setting_ca_ambient_modes_control
-O	ca_tp_tap_left	assistant	setting_ca_assistant
-O	ca_tp_tap_left	next	setting_ca_next
-O	ca_tp_tap_left	play_pause	setting_ca_play_pause
-O	ca_tp_tap_left	previous	setting_ca_previous
-O	ca_tp_tap_left	volume_down	setting_ca_volume_down
-O	ca_tp_tap_left	volume_up	setting_ca_volume_up
-T	ca_tp_tap_right	setting_ca_tp_tap_right
-OD	ca_tp_tap_right	action_none
-O	ca_tp_tap_right	anc_mode	setting_ca_ambient_modes_control
-O	ca_tp_tap_right	assistant	setting_ca_assistant
-O	ca_tp_tap_right	next	setting_ca_next
-O	ca_tp_tap_right	play_pause	setting_ca_play_pause
-O	ca_tp_tap_right	previous	setting_ca_previous
-O	ca_tp_tap_right	volume_down	setting_ca_volume_down
-O	ca_tp_tap_right	volume_up	setting_ca_volume_up
-T	ca_tp_triple_tap_left	setting_ca_tp_triple_tap_left
-OD	ca_tp_triple_tap_left	action_none
-O	ca_tp_triple_tap_left	anc_mode	setting_ca_ambient_modes_control
-O	ca_tp_triple_tap_left	assistant	setting_ca_assistant
-O	ca_tp_triple_tap_left	next	setting_ca_next
-O	ca_tp_triple_tap_left	play_pause	setting_ca_play_pause
-O	ca_tp_triple_tap_left	previous	setting_ca_previous
-O	ca_tp_triple_tap_left	volume_down	setting_ca_volume_down
-O	ca_tp_triple_tap_left	volume_up	setting_ca_volume_up
-T	ca_tp_triple_tap_right	setting_ca_tp_triple_tap_right
-OD	ca_tp_triple_tap_right	action_none
-O	ca_tp_triple_tap_right	anc_mode	setting_ca_ambient_modes_control
-O	ca_tp_triple_tap_right	assistant	setting_ca_assistant
-O	ca_tp_triple_tap_right	next	setting_ca_next
-O	ca_tp_triple_tap_right	play_pause	setting_ca_play_pause
-O	ca_tp_triple_tap_right	previous	setting_ca_previous
-O	ca_tp_triple_tap_right	volume_down	setting_ca_volume_down
-O	ca_tp_triple_tap_right	volume_up	setting_ca_volume_up
 T	call_mute	setting_tap_mute
 T	call_path	setting_call_path
 N	call_path	setting_call_path_note
@@ -2077,158 +2480,6 @@ O	dell_eq_save_status	saved	setting_dell_eq_saved
 O	dell_eq_save_status	saving	setting_dell_eq_saving
 AS	dell_find_sound	setting_dell_find_sound_start
 AP	dell_find_sound	setting_dell_find_sound_stop
-OD	dell_gesture_	action_none
-O	dell_gesture_	answer	setting_dell_touch_answer
-O	dell_gesture_	cycle_noise	setting_dell_touch_cycle
-O	dell_gesture_	mic_toggle	setting_dell_touch_mic_toggle
-O	dell_gesture_	next	action_next
-O	dell_gesture_	play_pause	action_play_pause
-O	dell_gesture_	previous	action_previous
-O	dell_gesture_	reject_end	setting_dell_touch_reject_end
-T	dell_gesture_left_double	setting_dell_touch_left_double
-OD	dell_gesture_left_double	action_none
-O	dell_gesture_left_double	answer	setting_dell_touch_answer
-O	dell_gesture_left_double	cycle_noise	setting_dell_touch_cycle
-O	dell_gesture_left_double	mic_toggle	setting_dell_touch_mic_toggle
-O	dell_gesture_left_double	next	action_next
-O	dell_gesture_left_double	play_pause	action_play_pause
-O	dell_gesture_left_double	previous	action_previous
-O	dell_gesture_left_double	reject_end	setting_dell_touch_reject_end
-T	dell_gesture_left_double_call	setting_dell_touch_left_double_call
-OD	dell_gesture_left_double_call	action_none
-O	dell_gesture_left_double_call	answer	setting_dell_touch_answer
-O	dell_gesture_left_double_call	cycle_noise	setting_dell_touch_cycle
-O	dell_gesture_left_double_call	mic_toggle	setting_dell_touch_mic_toggle
-O	dell_gesture_left_double_call	next	action_next
-O	dell_gesture_left_double_call	play_pause	action_play_pause
-O	dell_gesture_left_double_call	previous	action_previous
-O	dell_gesture_left_double_call	reject_end	setting_dell_touch_reject_end
-T	dell_gesture_left_hold	setting_dell_touch_left_hold
-OD	dell_gesture_left_hold	action_none
-O	dell_gesture_left_hold	answer	setting_dell_touch_answer
-O	dell_gesture_left_hold	cycle_noise	setting_dell_touch_cycle
-O	dell_gesture_left_hold	mic_toggle	setting_dell_touch_mic_toggle
-O	dell_gesture_left_hold	next	action_next
-O	dell_gesture_left_hold	play_pause	action_play_pause
-O	dell_gesture_left_hold	previous	action_previous
-O	dell_gesture_left_hold	reject_end	setting_dell_touch_reject_end
-T	dell_gesture_left_hold_call	setting_dell_touch_left_hold_call
-OD	dell_gesture_left_hold_call	action_none
-O	dell_gesture_left_hold_call	answer	setting_dell_touch_answer
-O	dell_gesture_left_hold_call	cycle_noise	setting_dell_touch_cycle
-O	dell_gesture_left_hold_call	mic_toggle	setting_dell_touch_mic_toggle
-O	dell_gesture_left_hold_call	next	action_next
-O	dell_gesture_left_hold_call	play_pause	action_play_pause
-O	dell_gesture_left_hold_call	previous	action_previous
-O	dell_gesture_left_hold_call	reject_end	setting_dell_touch_reject_end
-T	dell_gesture_left_tap	setting_dell_touch_left_tap
-OD	dell_gesture_left_tap	action_none
-O	dell_gesture_left_tap	answer	setting_dell_touch_answer
-O	dell_gesture_left_tap	cycle_noise	setting_dell_touch_cycle
-O	dell_gesture_left_tap	mic_toggle	setting_dell_touch_mic_toggle
-O	dell_gesture_left_tap	next	action_next
-O	dell_gesture_left_tap	play_pause	action_play_pause
-O	dell_gesture_left_tap	previous	action_previous
-O	dell_gesture_left_tap	reject_end	setting_dell_touch_reject_end
-T	dell_gesture_left_tap_call	setting_dell_touch_left_tap_call
-OD	dell_gesture_left_tap_call	action_none
-O	dell_gesture_left_tap_call	answer	setting_dell_touch_answer
-O	dell_gesture_left_tap_call	cycle_noise	setting_dell_touch_cycle
-O	dell_gesture_left_tap_call	mic_toggle	setting_dell_touch_mic_toggle
-O	dell_gesture_left_tap_call	next	action_next
-O	dell_gesture_left_tap_call	play_pause	action_play_pause
-O	dell_gesture_left_tap_call	previous	action_previous
-O	dell_gesture_left_tap_call	reject_end	setting_dell_touch_reject_end
-T	dell_gesture_left_triple	setting_dell_touch_left_triple
-OD	dell_gesture_left_triple	action_none
-O	dell_gesture_left_triple	answer	setting_dell_touch_answer
-O	dell_gesture_left_triple	cycle_noise	setting_dell_touch_cycle
-O	dell_gesture_left_triple	mic_toggle	setting_dell_touch_mic_toggle
-O	dell_gesture_left_triple	next	action_next
-O	dell_gesture_left_triple	play_pause	action_play_pause
-O	dell_gesture_left_triple	previous	action_previous
-O	dell_gesture_left_triple	reject_end	setting_dell_touch_reject_end
-T	dell_gesture_left_triple_call	setting_dell_touch_left_triple_call
-OD	dell_gesture_left_triple_call	action_none
-O	dell_gesture_left_triple_call	answer	setting_dell_touch_answer
-O	dell_gesture_left_triple_call	cycle_noise	setting_dell_touch_cycle
-O	dell_gesture_left_triple_call	mic_toggle	setting_dell_touch_mic_toggle
-O	dell_gesture_left_triple_call	next	action_next
-O	dell_gesture_left_triple_call	play_pause	action_play_pause
-O	dell_gesture_left_triple_call	previous	action_previous
-O	dell_gesture_left_triple_call	reject_end	setting_dell_touch_reject_end
-T	dell_gesture_right_double	setting_dell_touch_right_double
-OD	dell_gesture_right_double	action_none
-O	dell_gesture_right_double	answer	setting_dell_touch_answer
-O	dell_gesture_right_double	cycle_noise	setting_dell_touch_cycle
-O	dell_gesture_right_double	mic_toggle	setting_dell_touch_mic_toggle
-O	dell_gesture_right_double	next	action_next
-O	dell_gesture_right_double	play_pause	action_play_pause
-O	dell_gesture_right_double	previous	action_previous
-O	dell_gesture_right_double	reject_end	setting_dell_touch_reject_end
-T	dell_gesture_right_double_call	setting_dell_touch_right_double_call
-OD	dell_gesture_right_double_call	action_none
-O	dell_gesture_right_double_call	answer	setting_dell_touch_answer
-O	dell_gesture_right_double_call	cycle_noise	setting_dell_touch_cycle
-O	dell_gesture_right_double_call	mic_toggle	setting_dell_touch_mic_toggle
-O	dell_gesture_right_double_call	next	action_next
-O	dell_gesture_right_double_call	play_pause	action_play_pause
-O	dell_gesture_right_double_call	previous	action_previous
-O	dell_gesture_right_double_call	reject_end	setting_dell_touch_reject_end
-T	dell_gesture_right_hold	setting_dell_touch_right_hold
-OD	dell_gesture_right_hold	action_none
-O	dell_gesture_right_hold	answer	setting_dell_touch_answer
-O	dell_gesture_right_hold	cycle_noise	setting_dell_touch_cycle
-O	dell_gesture_right_hold	mic_toggle	setting_dell_touch_mic_toggle
-O	dell_gesture_right_hold	next	action_next
-O	dell_gesture_right_hold	play_pause	action_play_pause
-O	dell_gesture_right_hold	previous	action_previous
-O	dell_gesture_right_hold	reject_end	setting_dell_touch_reject_end
-T	dell_gesture_right_hold_call	setting_dell_touch_right_hold_call
-OD	dell_gesture_right_hold_call	action_none
-O	dell_gesture_right_hold_call	answer	setting_dell_touch_answer
-O	dell_gesture_right_hold_call	cycle_noise	setting_dell_touch_cycle
-O	dell_gesture_right_hold_call	mic_toggle	setting_dell_touch_mic_toggle
-O	dell_gesture_right_hold_call	next	action_next
-O	dell_gesture_right_hold_call	play_pause	action_play_pause
-O	dell_gesture_right_hold_call	previous	action_previous
-O	dell_gesture_right_hold_call	reject_end	setting_dell_touch_reject_end
-T	dell_gesture_right_tap	setting_dell_touch_right_tap
-OD	dell_gesture_right_tap	action_none
-O	dell_gesture_right_tap	answer	setting_dell_touch_answer
-O	dell_gesture_right_tap	cycle_noise	setting_dell_touch_cycle
-O	dell_gesture_right_tap	mic_toggle	setting_dell_touch_mic_toggle
-O	dell_gesture_right_tap	next	action_next
-O	dell_gesture_right_tap	play_pause	action_play_pause
-O	dell_gesture_right_tap	previous	action_previous
-O	dell_gesture_right_tap	reject_end	setting_dell_touch_reject_end
-T	dell_gesture_right_tap_call	setting_dell_touch_right_tap_call
-OD	dell_gesture_right_tap_call	action_none
-O	dell_gesture_right_tap_call	answer	setting_dell_touch_answer
-O	dell_gesture_right_tap_call	cycle_noise	setting_dell_touch_cycle
-O	dell_gesture_right_tap_call	mic_toggle	setting_dell_touch_mic_toggle
-O	dell_gesture_right_tap_call	next	action_next
-O	dell_gesture_right_tap_call	play_pause	action_play_pause
-O	dell_gesture_right_tap_call	previous	action_previous
-O	dell_gesture_right_tap_call	reject_end	setting_dell_touch_reject_end
-T	dell_gesture_right_triple	setting_dell_touch_right_triple
-OD	dell_gesture_right_triple	action_none
-O	dell_gesture_right_triple	answer	setting_dell_touch_answer
-O	dell_gesture_right_triple	cycle_noise	setting_dell_touch_cycle
-O	dell_gesture_right_triple	mic_toggle	setting_dell_touch_mic_toggle
-O	dell_gesture_right_triple	next	action_next
-O	dell_gesture_right_triple	play_pause	action_play_pause
-O	dell_gesture_right_triple	previous	action_previous
-O	dell_gesture_right_triple	reject_end	setting_dell_touch_reject_end
-T	dell_gesture_right_triple_call	setting_dell_touch_right_triple_call
-OD	dell_gesture_right_triple_call	action_none
-O	dell_gesture_right_triple_call	answer	setting_dell_touch_answer
-O	dell_gesture_right_triple_call	cycle_noise	setting_dell_touch_cycle
-O	dell_gesture_right_triple_call	mic_toggle	setting_dell_touch_mic_toggle
-O	dell_gesture_right_triple_call	next	action_next
-O	dell_gesture_right_triple_call	play_pause	action_play_pause
-O	dell_gesture_right_triple_call	previous	action_previous
-O	dell_gesture_right_triple_call	reject_end	setting_dell_touch_reject_end
 T	dell_incoming_audio	setting_dell_incoming_audio
 T	dell_mic_noise	setting_dell_mic_noise
 T	dell_quick_pause	setting_dell_quick_pause
@@ -2252,7 +2503,6 @@ O	dirac_eq	dirac_electronic	setting_dirac_electronic
 O	dirac_eq	dirac_pop	setting_dirac_pop
 O	dirac_eq	dirac_rock	setting_dirac_rock
 O	dirac_eq	dirac_vocals	setting_dirac_vocals
-T	dog_bark	setting_dog_bark
 T	dsee	setting_dsee
 N	dsee	setting_dsee_note
 T	dual_connection	setting_dual_connection
@@ -2521,6 +2771,798 @@ O	ef_button_left_triple	volume_control	action_volume_control
 O	ef_button_left_triple	volume_down	action_volume_down
 O	ef_button_left_triple	volume_up	action_volume_up
 O	ef_button_left_triple	wind	scene_wind
+T	ef_button_minus_double	setting_ef_button(setting_ef_button_minus,setting_ef_press_double)
+OD	ef_button_minus_double	action_other
+O	ef_button_minus_double	adjust_volume	action_volume_control
+O	ef_button_minus_double	anc_off	setting_cycle_anc_off
+O	ef_button_minus_double	answer_call	action_answer_call
+O	ef_button_minus_double	answer_hang_up	action_answer_hang_up
+O	ef_button_minus_double	answer_mute	action_answer_mute
+O	ef_button_minus_double	bass_boost	action_bass_boost
+O	ef_button_minus_double	call_repeat	action_call_repeat
+O	ef_button_minus_double	decline_call	action_decline_call
+O	ef_button_minus_double	eq_preset	action_eq_preset
+O	ef_button_minus_double	game_mode	action_game_mode
+O	ef_button_minus_double	hang_up	action_hang_up
+O	ef_button_minus_double	high	setting_level_high
+O	ef_button_minus_double	low	setting_level_low
+O	ef_button_minus_double	mic_mute	action_mic_mute
+O	ef_button_minus_double	multipoint	setting_multipoint
+O	ef_button_minus_double	next	action_next
+O	ef_button_minus_double	noise_control	action_anc_cycle
+O	ef_button_minus_double	none	action_none
+O	ef_button_minus_double	play_pause	action_play_pause
+O	ef_button_minus_double	power_off	setting_power_off
+O	ef_button_minus_double	previous	action_previous
+O	ef_button_minus_double	previous_next	action_previous_next
+O	ef_button_minus_double	privacy_mode	action_privacy_mode
+O	ef_button_minus_double	reject_call	action_decline_call
+O	ef_button_minus_double	sh_anc	setting_anc
+O	ef_button_minus_double	sh_anc_transparency	setting_sh_anc_transparency
+O	ef_button_minus_double	sh_lock	setting_sh_touch_lock
+O	ef_button_minus_double	sh_open_ear_tip	setting_sh_open_eartip
+O	ef_button_minus_double	sh_sound_mode	setting_sh_sound_mode
+O	ef_button_minus_double	sh_transparency	anc_transparency
+O	ef_button_minus_double	spatial_audio	action_spatial_audio
+O	ef_button_minus_double	switch_calls	action_switch_calls
+O	ef_button_minus_double	switch_device	setting_op_switch_device
+O	ef_button_minus_double	switch_song	action_previous_next
+O	ef_button_minus_double	take_picture	action_take_picture
+O	ef_button_minus_double	treble_boost	action_treble_boost
+O	ef_button_minus_double	voice_assistant	action_voice_assistant
+O	ef_button_minus_double	volume	action_volume
+O	ef_button_minus_double	volume_control	action_volume_control
+O	ef_button_minus_double	volume_down	action_volume_down
+O	ef_button_minus_double	volume_up	action_volume_up
+O	ef_button_minus_double	wind	scene_wind
+T	ef_button_minus_hold	setting_ef_button(setting_ef_button_minus,setting_ef_press_hold)
+OD	ef_button_minus_hold	action_other
+O	ef_button_minus_hold	adjust_volume	action_volume_control
+O	ef_button_minus_hold	anc_off	setting_cycle_anc_off
+O	ef_button_minus_hold	answer_call	action_answer_call
+O	ef_button_minus_hold	answer_hang_up	action_answer_hang_up
+O	ef_button_minus_hold	answer_mute	action_answer_mute
+O	ef_button_minus_hold	bass_boost	action_bass_boost
+O	ef_button_minus_hold	call_repeat	action_call_repeat
+O	ef_button_minus_hold	decline_call	action_decline_call
+O	ef_button_minus_hold	eq_preset	action_eq_preset
+O	ef_button_minus_hold	game_mode	action_game_mode
+O	ef_button_minus_hold	hang_up	action_hang_up
+O	ef_button_minus_hold	high	setting_level_high
+O	ef_button_minus_hold	low	setting_level_low
+O	ef_button_minus_hold	mic_mute	action_mic_mute
+O	ef_button_minus_hold	multipoint	setting_multipoint
+O	ef_button_minus_hold	next	action_next
+O	ef_button_minus_hold	noise_control	action_anc_cycle
+O	ef_button_minus_hold	none	action_none
+O	ef_button_minus_hold	play_pause	action_play_pause
+O	ef_button_minus_hold	power_off	setting_power_off
+O	ef_button_minus_hold	previous	action_previous
+O	ef_button_minus_hold	previous_next	action_previous_next
+O	ef_button_minus_hold	privacy_mode	action_privacy_mode
+O	ef_button_minus_hold	reject_call	action_decline_call
+O	ef_button_minus_hold	sh_anc	setting_anc
+O	ef_button_minus_hold	sh_anc_transparency	setting_sh_anc_transparency
+O	ef_button_minus_hold	sh_lock	setting_sh_touch_lock
+O	ef_button_minus_hold	sh_open_ear_tip	setting_sh_open_eartip
+O	ef_button_minus_hold	sh_sound_mode	setting_sh_sound_mode
+O	ef_button_minus_hold	sh_transparency	anc_transparency
+O	ef_button_minus_hold	spatial_audio	action_spatial_audio
+O	ef_button_minus_hold	switch_calls	action_switch_calls
+O	ef_button_minus_hold	switch_device	setting_op_switch_device
+O	ef_button_minus_hold	switch_song	action_previous_next
+O	ef_button_minus_hold	take_picture	action_take_picture
+O	ef_button_minus_hold	treble_boost	action_treble_boost
+O	ef_button_minus_hold	voice_assistant	action_voice_assistant
+O	ef_button_minus_hold	volume	action_volume
+O	ef_button_minus_hold	volume_control	action_volume_control
+O	ef_button_minus_hold	volume_down	action_volume_down
+O	ef_button_minus_hold	volume_up	action_volume_up
+O	ef_button_minus_hold	wind	scene_wind
+T	ef_button_minus_hold_call	setting_ef_button(setting_ef_button_minus,setting_ef_hold_call)
+OD	ef_button_minus_hold_call	action_other
+O	ef_button_minus_hold_call	adjust_volume	action_volume_control
+O	ef_button_minus_hold_call	anc_off	setting_cycle_anc_off
+O	ef_button_minus_hold_call	answer_call	action_answer_call
+O	ef_button_minus_hold_call	answer_hang_up	action_answer_hang_up
+O	ef_button_minus_hold_call	answer_mute	action_answer_mute
+O	ef_button_minus_hold_call	bass_boost	action_bass_boost
+O	ef_button_minus_hold_call	call_repeat	action_call_repeat
+O	ef_button_minus_hold_call	decline_call	action_decline_call
+O	ef_button_minus_hold_call	eq_preset	action_eq_preset
+O	ef_button_minus_hold_call	game_mode	action_game_mode
+O	ef_button_minus_hold_call	hang_up	action_hang_up
+O	ef_button_minus_hold_call	high	setting_level_high
+O	ef_button_minus_hold_call	low	setting_level_low
+O	ef_button_minus_hold_call	mic_mute	action_mic_mute
+O	ef_button_minus_hold_call	multipoint	setting_multipoint
+O	ef_button_minus_hold_call	next	action_next
+O	ef_button_minus_hold_call	noise_control	action_anc_cycle
+O	ef_button_minus_hold_call	none	action_none
+O	ef_button_minus_hold_call	play_pause	action_play_pause
+O	ef_button_minus_hold_call	power_off	setting_power_off
+O	ef_button_minus_hold_call	previous	action_previous
+O	ef_button_minus_hold_call	previous_next	action_previous_next
+O	ef_button_minus_hold_call	privacy_mode	action_privacy_mode
+O	ef_button_minus_hold_call	reject_call	action_decline_call
+O	ef_button_minus_hold_call	sh_anc	setting_anc
+O	ef_button_minus_hold_call	sh_anc_transparency	setting_sh_anc_transparency
+O	ef_button_minus_hold_call	sh_lock	setting_sh_touch_lock
+O	ef_button_minus_hold_call	sh_open_ear_tip	setting_sh_open_eartip
+O	ef_button_minus_hold_call	sh_sound_mode	setting_sh_sound_mode
+O	ef_button_minus_hold_call	sh_transparency	anc_transparency
+O	ef_button_minus_hold_call	spatial_audio	action_spatial_audio
+O	ef_button_minus_hold_call	switch_calls	action_switch_calls
+O	ef_button_minus_hold_call	switch_device	setting_op_switch_device
+O	ef_button_minus_hold_call	switch_song	action_previous_next
+O	ef_button_minus_hold_call	take_picture	action_take_picture
+O	ef_button_minus_hold_call	treble_boost	action_treble_boost
+O	ef_button_minus_hold_call	voice_assistant	action_voice_assistant
+O	ef_button_minus_hold_call	volume	action_volume
+O	ef_button_minus_hold_call	volume_control	action_volume_control
+O	ef_button_minus_hold_call	volume_down	action_volume_down
+O	ef_button_minus_hold_call	volume_up	action_volume_up
+O	ef_button_minus_hold_call	wind	scene_wind
+T	ef_button_minus_single	setting_ef_button(setting_ef_button_minus,setting_ef_press)
+OD	ef_button_minus_single	action_other
+O	ef_button_minus_single	adjust_volume	action_volume_control
+O	ef_button_minus_single	anc_off	setting_cycle_anc_off
+O	ef_button_minus_single	answer_call	action_answer_call
+O	ef_button_minus_single	answer_hang_up	action_answer_hang_up
+O	ef_button_minus_single	answer_mute	action_answer_mute
+O	ef_button_minus_single	bass_boost	action_bass_boost
+O	ef_button_minus_single	call_repeat	action_call_repeat
+O	ef_button_minus_single	decline_call	action_decline_call
+O	ef_button_minus_single	eq_preset	action_eq_preset
+O	ef_button_minus_single	game_mode	action_game_mode
+O	ef_button_minus_single	hang_up	action_hang_up
+O	ef_button_minus_single	high	setting_level_high
+O	ef_button_minus_single	low	setting_level_low
+O	ef_button_minus_single	mic_mute	action_mic_mute
+O	ef_button_minus_single	multipoint	setting_multipoint
+O	ef_button_minus_single	next	action_next
+O	ef_button_minus_single	noise_control	action_anc_cycle
+O	ef_button_minus_single	none	action_none
+O	ef_button_minus_single	play_pause	action_play_pause
+O	ef_button_minus_single	power_off	setting_power_off
+O	ef_button_minus_single	previous	action_previous
+O	ef_button_minus_single	previous_next	action_previous_next
+O	ef_button_minus_single	privacy_mode	action_privacy_mode
+O	ef_button_minus_single	reject_call	action_decline_call
+O	ef_button_minus_single	sh_anc	setting_anc
+O	ef_button_minus_single	sh_anc_transparency	setting_sh_anc_transparency
+O	ef_button_minus_single	sh_lock	setting_sh_touch_lock
+O	ef_button_minus_single	sh_open_ear_tip	setting_sh_open_eartip
+O	ef_button_minus_single	sh_sound_mode	setting_sh_sound_mode
+O	ef_button_minus_single	sh_transparency	anc_transparency
+O	ef_button_minus_single	spatial_audio	action_spatial_audio
+O	ef_button_minus_single	switch_calls	action_switch_calls
+O	ef_button_minus_single	switch_device	setting_op_switch_device
+O	ef_button_minus_single	switch_song	action_previous_next
+O	ef_button_minus_single	take_picture	action_take_picture
+O	ef_button_minus_single	treble_boost	action_treble_boost
+O	ef_button_minus_single	voice_assistant	action_voice_assistant
+O	ef_button_minus_single	volume	action_volume
+O	ef_button_minus_single	volume_control	action_volume_control
+O	ef_button_minus_single	volume_down	action_volume_down
+O	ef_button_minus_single	volume_up	action_volume_up
+O	ef_button_minus_single	wind	scene_wind
+T	ef_button_minus_single_call	setting_ef_button(setting_ef_button_minus,setting_ef_press_call)
+OD	ef_button_minus_single_call	action_other
+O	ef_button_minus_single_call	adjust_volume	action_volume_control
+O	ef_button_minus_single_call	anc_off	setting_cycle_anc_off
+O	ef_button_minus_single_call	answer_call	action_answer_call
+O	ef_button_minus_single_call	answer_hang_up	action_answer_hang_up
+O	ef_button_minus_single_call	answer_mute	action_answer_mute
+O	ef_button_minus_single_call	bass_boost	action_bass_boost
+O	ef_button_minus_single_call	call_repeat	action_call_repeat
+O	ef_button_minus_single_call	decline_call	action_decline_call
+O	ef_button_minus_single_call	eq_preset	action_eq_preset
+O	ef_button_minus_single_call	game_mode	action_game_mode
+O	ef_button_minus_single_call	hang_up	action_hang_up
+O	ef_button_minus_single_call	high	setting_level_high
+O	ef_button_minus_single_call	low	setting_level_low
+O	ef_button_minus_single_call	mic_mute	action_mic_mute
+O	ef_button_minus_single_call	multipoint	setting_multipoint
+O	ef_button_minus_single_call	next	action_next
+O	ef_button_minus_single_call	noise_control	action_anc_cycle
+O	ef_button_minus_single_call	none	action_none
+O	ef_button_minus_single_call	play_pause	action_play_pause
+O	ef_button_minus_single_call	power_off	setting_power_off
+O	ef_button_minus_single_call	previous	action_previous
+O	ef_button_minus_single_call	previous_next	action_previous_next
+O	ef_button_minus_single_call	privacy_mode	action_privacy_mode
+O	ef_button_minus_single_call	reject_call	action_decline_call
+O	ef_button_minus_single_call	sh_anc	setting_anc
+O	ef_button_minus_single_call	sh_anc_transparency	setting_sh_anc_transparency
+O	ef_button_minus_single_call	sh_lock	setting_sh_touch_lock
+O	ef_button_minus_single_call	sh_open_ear_tip	setting_sh_open_eartip
+O	ef_button_minus_single_call	sh_sound_mode	setting_sh_sound_mode
+O	ef_button_minus_single_call	sh_transparency	anc_transparency
+O	ef_button_minus_single_call	spatial_audio	action_spatial_audio
+O	ef_button_minus_single_call	switch_calls	action_switch_calls
+O	ef_button_minus_single_call	switch_device	setting_op_switch_device
+O	ef_button_minus_single_call	switch_song	action_previous_next
+O	ef_button_minus_single_call	take_picture	action_take_picture
+O	ef_button_minus_single_call	treble_boost	action_treble_boost
+O	ef_button_minus_single_call	voice_assistant	action_voice_assistant
+O	ef_button_minus_single_call	volume	action_volume
+O	ef_button_minus_single_call	volume_control	action_volume_control
+O	ef_button_minus_single_call	volume_down	action_volume_down
+O	ef_button_minus_single_call	volume_up	action_volume_up
+O	ef_button_minus_single_call	wind	scene_wind
+T	ef_button_minus_triple	setting_ef_button(setting_ef_button_minus,setting_ef_press)
+OD	ef_button_minus_triple	action_other
+O	ef_button_minus_triple	adjust_volume	action_volume_control
+O	ef_button_minus_triple	anc_off	setting_cycle_anc_off
+O	ef_button_minus_triple	answer_call	action_answer_call
+O	ef_button_minus_triple	answer_hang_up	action_answer_hang_up
+O	ef_button_minus_triple	answer_mute	action_answer_mute
+O	ef_button_minus_triple	bass_boost	action_bass_boost
+O	ef_button_minus_triple	call_repeat	action_call_repeat
+O	ef_button_minus_triple	decline_call	action_decline_call
+O	ef_button_minus_triple	eq_preset	action_eq_preset
+O	ef_button_minus_triple	game_mode	action_game_mode
+O	ef_button_minus_triple	hang_up	action_hang_up
+O	ef_button_minus_triple	high	setting_level_high
+O	ef_button_minus_triple	low	setting_level_low
+O	ef_button_minus_triple	mic_mute	action_mic_mute
+O	ef_button_minus_triple	multipoint	setting_multipoint
+O	ef_button_minus_triple	next	action_next
+O	ef_button_minus_triple	noise_control	action_anc_cycle
+O	ef_button_minus_triple	none	action_none
+O	ef_button_minus_triple	play_pause	action_play_pause
+O	ef_button_minus_triple	power_off	setting_power_off
+O	ef_button_minus_triple	previous	action_previous
+O	ef_button_minus_triple	previous_next	action_previous_next
+O	ef_button_minus_triple	privacy_mode	action_privacy_mode
+O	ef_button_minus_triple	reject_call	action_decline_call
+O	ef_button_minus_triple	sh_anc	setting_anc
+O	ef_button_minus_triple	sh_anc_transparency	setting_sh_anc_transparency
+O	ef_button_minus_triple	sh_lock	setting_sh_touch_lock
+O	ef_button_minus_triple	sh_open_ear_tip	setting_sh_open_eartip
+O	ef_button_minus_triple	sh_sound_mode	setting_sh_sound_mode
+O	ef_button_minus_triple	sh_transparency	anc_transparency
+O	ef_button_minus_triple	spatial_audio	action_spatial_audio
+O	ef_button_minus_triple	switch_calls	action_switch_calls
+O	ef_button_minus_triple	switch_device	setting_op_switch_device
+O	ef_button_minus_triple	switch_song	action_previous_next
+O	ef_button_minus_triple	take_picture	action_take_picture
+O	ef_button_minus_triple	treble_boost	action_treble_boost
+O	ef_button_minus_triple	voice_assistant	action_voice_assistant
+O	ef_button_minus_triple	volume	action_volume
+O	ef_button_minus_triple	volume_control	action_volume_control
+O	ef_button_minus_triple	volume_down	action_volume_down
+O	ef_button_minus_triple	volume_up	action_volume_up
+O	ef_button_minus_triple	wind	scene_wind
+T	ef_button_nc_double	setting_ef_button(setting_ef_button_nc,setting_ef_press_double)
+OD	ef_button_nc_double	action_other
+O	ef_button_nc_double	adjust_volume	action_volume_control
+O	ef_button_nc_double	anc_off	setting_cycle_anc_off
+O	ef_button_nc_double	answer_call	action_answer_call
+O	ef_button_nc_double	answer_hang_up	action_answer_hang_up
+O	ef_button_nc_double	answer_mute	action_answer_mute
+O	ef_button_nc_double	bass_boost	action_bass_boost
+O	ef_button_nc_double	call_repeat	action_call_repeat
+O	ef_button_nc_double	decline_call	action_decline_call
+O	ef_button_nc_double	eq_preset	action_eq_preset
+O	ef_button_nc_double	game_mode	action_game_mode
+O	ef_button_nc_double	hang_up	action_hang_up
+O	ef_button_nc_double	high	setting_level_high
+O	ef_button_nc_double	low	setting_level_low
+O	ef_button_nc_double	mic_mute	action_mic_mute
+O	ef_button_nc_double	multipoint	setting_multipoint
+O	ef_button_nc_double	next	action_next
+O	ef_button_nc_double	noise_control	action_anc_cycle
+O	ef_button_nc_double	none	action_none
+O	ef_button_nc_double	play_pause	action_play_pause
+O	ef_button_nc_double	power_off	setting_power_off
+O	ef_button_nc_double	previous	action_previous
+O	ef_button_nc_double	previous_next	action_previous_next
+O	ef_button_nc_double	privacy_mode	action_privacy_mode
+O	ef_button_nc_double	reject_call	action_decline_call
+O	ef_button_nc_double	sh_anc	setting_anc
+O	ef_button_nc_double	sh_anc_transparency	setting_sh_anc_transparency
+O	ef_button_nc_double	sh_lock	setting_sh_touch_lock
+O	ef_button_nc_double	sh_open_ear_tip	setting_sh_open_eartip
+O	ef_button_nc_double	sh_sound_mode	setting_sh_sound_mode
+O	ef_button_nc_double	sh_transparency	anc_transparency
+O	ef_button_nc_double	spatial_audio	action_spatial_audio
+O	ef_button_nc_double	switch_calls	action_switch_calls
+O	ef_button_nc_double	switch_device	setting_op_switch_device
+O	ef_button_nc_double	switch_song	action_previous_next
+O	ef_button_nc_double	take_picture	action_take_picture
+O	ef_button_nc_double	treble_boost	action_treble_boost
+O	ef_button_nc_double	voice_assistant	action_voice_assistant
+O	ef_button_nc_double	volume	action_volume
+O	ef_button_nc_double	volume_control	action_volume_control
+O	ef_button_nc_double	volume_down	action_volume_down
+O	ef_button_nc_double	volume_up	action_volume_up
+O	ef_button_nc_double	wind	scene_wind
+T	ef_button_nc_hold	setting_ef_button(setting_ef_button_nc,setting_ef_press_hold)
+OD	ef_button_nc_hold	action_other
+O	ef_button_nc_hold	adjust_volume	action_volume_control
+O	ef_button_nc_hold	anc_off	setting_cycle_anc_off
+O	ef_button_nc_hold	answer_call	action_answer_call
+O	ef_button_nc_hold	answer_hang_up	action_answer_hang_up
+O	ef_button_nc_hold	answer_mute	action_answer_mute
+O	ef_button_nc_hold	bass_boost	action_bass_boost
+O	ef_button_nc_hold	call_repeat	action_call_repeat
+O	ef_button_nc_hold	decline_call	action_decline_call
+O	ef_button_nc_hold	eq_preset	action_eq_preset
+O	ef_button_nc_hold	game_mode	action_game_mode
+O	ef_button_nc_hold	hang_up	action_hang_up
+O	ef_button_nc_hold	high	setting_level_high
+O	ef_button_nc_hold	low	setting_level_low
+O	ef_button_nc_hold	mic_mute	action_mic_mute
+O	ef_button_nc_hold	multipoint	setting_multipoint
+O	ef_button_nc_hold	next	action_next
+O	ef_button_nc_hold	noise_control	action_anc_cycle
+O	ef_button_nc_hold	none	action_none
+O	ef_button_nc_hold	play_pause	action_play_pause
+O	ef_button_nc_hold	power_off	setting_power_off
+O	ef_button_nc_hold	previous	action_previous
+O	ef_button_nc_hold	previous_next	action_previous_next
+O	ef_button_nc_hold	privacy_mode	action_privacy_mode
+O	ef_button_nc_hold	reject_call	action_decline_call
+O	ef_button_nc_hold	sh_anc	setting_anc
+O	ef_button_nc_hold	sh_anc_transparency	setting_sh_anc_transparency
+O	ef_button_nc_hold	sh_lock	setting_sh_touch_lock
+O	ef_button_nc_hold	sh_open_ear_tip	setting_sh_open_eartip
+O	ef_button_nc_hold	sh_sound_mode	setting_sh_sound_mode
+O	ef_button_nc_hold	sh_transparency	anc_transparency
+O	ef_button_nc_hold	spatial_audio	action_spatial_audio
+O	ef_button_nc_hold	switch_calls	action_switch_calls
+O	ef_button_nc_hold	switch_device	setting_op_switch_device
+O	ef_button_nc_hold	switch_song	action_previous_next
+O	ef_button_nc_hold	take_picture	action_take_picture
+O	ef_button_nc_hold	treble_boost	action_treble_boost
+O	ef_button_nc_hold	voice_assistant	action_voice_assistant
+O	ef_button_nc_hold	volume	action_volume
+O	ef_button_nc_hold	volume_control	action_volume_control
+O	ef_button_nc_hold	volume_down	action_volume_down
+O	ef_button_nc_hold	volume_up	action_volume_up
+O	ef_button_nc_hold	wind	scene_wind
+T	ef_button_nc_hold_call	setting_ef_button(setting_ef_button_nc,setting_ef_hold_call)
+OD	ef_button_nc_hold_call	action_other
+O	ef_button_nc_hold_call	adjust_volume	action_volume_control
+O	ef_button_nc_hold_call	anc_off	setting_cycle_anc_off
+O	ef_button_nc_hold_call	answer_call	action_answer_call
+O	ef_button_nc_hold_call	answer_hang_up	action_answer_hang_up
+O	ef_button_nc_hold_call	answer_mute	action_answer_mute
+O	ef_button_nc_hold_call	bass_boost	action_bass_boost
+O	ef_button_nc_hold_call	call_repeat	action_call_repeat
+O	ef_button_nc_hold_call	decline_call	action_decline_call
+O	ef_button_nc_hold_call	eq_preset	action_eq_preset
+O	ef_button_nc_hold_call	game_mode	action_game_mode
+O	ef_button_nc_hold_call	hang_up	action_hang_up
+O	ef_button_nc_hold_call	high	setting_level_high
+O	ef_button_nc_hold_call	low	setting_level_low
+O	ef_button_nc_hold_call	mic_mute	action_mic_mute
+O	ef_button_nc_hold_call	multipoint	setting_multipoint
+O	ef_button_nc_hold_call	next	action_next
+O	ef_button_nc_hold_call	noise_control	action_anc_cycle
+O	ef_button_nc_hold_call	none	action_none
+O	ef_button_nc_hold_call	play_pause	action_play_pause
+O	ef_button_nc_hold_call	power_off	setting_power_off
+O	ef_button_nc_hold_call	previous	action_previous
+O	ef_button_nc_hold_call	previous_next	action_previous_next
+O	ef_button_nc_hold_call	privacy_mode	action_privacy_mode
+O	ef_button_nc_hold_call	reject_call	action_decline_call
+O	ef_button_nc_hold_call	sh_anc	setting_anc
+O	ef_button_nc_hold_call	sh_anc_transparency	setting_sh_anc_transparency
+O	ef_button_nc_hold_call	sh_lock	setting_sh_touch_lock
+O	ef_button_nc_hold_call	sh_open_ear_tip	setting_sh_open_eartip
+O	ef_button_nc_hold_call	sh_sound_mode	setting_sh_sound_mode
+O	ef_button_nc_hold_call	sh_transparency	anc_transparency
+O	ef_button_nc_hold_call	spatial_audio	action_spatial_audio
+O	ef_button_nc_hold_call	switch_calls	action_switch_calls
+O	ef_button_nc_hold_call	switch_device	setting_op_switch_device
+O	ef_button_nc_hold_call	switch_song	action_previous_next
+O	ef_button_nc_hold_call	take_picture	action_take_picture
+O	ef_button_nc_hold_call	treble_boost	action_treble_boost
+O	ef_button_nc_hold_call	voice_assistant	action_voice_assistant
+O	ef_button_nc_hold_call	volume	action_volume
+O	ef_button_nc_hold_call	volume_control	action_volume_control
+O	ef_button_nc_hold_call	volume_down	action_volume_down
+O	ef_button_nc_hold_call	volume_up	action_volume_up
+O	ef_button_nc_hold_call	wind	scene_wind
+T	ef_button_nc_single	setting_ef_button(setting_ef_button_nc,setting_ef_press)
+OD	ef_button_nc_single	action_other
+O	ef_button_nc_single	adjust_volume	action_volume_control
+O	ef_button_nc_single	anc_off	setting_cycle_anc_off
+O	ef_button_nc_single	answer_call	action_answer_call
+O	ef_button_nc_single	answer_hang_up	action_answer_hang_up
+O	ef_button_nc_single	answer_mute	action_answer_mute
+O	ef_button_nc_single	bass_boost	action_bass_boost
+O	ef_button_nc_single	call_repeat	action_call_repeat
+O	ef_button_nc_single	decline_call	action_decline_call
+O	ef_button_nc_single	eq_preset	action_eq_preset
+O	ef_button_nc_single	game_mode	action_game_mode
+O	ef_button_nc_single	hang_up	action_hang_up
+O	ef_button_nc_single	high	setting_level_high
+O	ef_button_nc_single	low	setting_level_low
+O	ef_button_nc_single	mic_mute	action_mic_mute
+O	ef_button_nc_single	multipoint	setting_multipoint
+O	ef_button_nc_single	next	action_next
+O	ef_button_nc_single	noise_control	action_anc_cycle
+O	ef_button_nc_single	none	action_none
+O	ef_button_nc_single	play_pause	action_play_pause
+O	ef_button_nc_single	power_off	setting_power_off
+O	ef_button_nc_single	previous	action_previous
+O	ef_button_nc_single	previous_next	action_previous_next
+O	ef_button_nc_single	privacy_mode	action_privacy_mode
+O	ef_button_nc_single	reject_call	action_decline_call
+O	ef_button_nc_single	sh_anc	setting_anc
+O	ef_button_nc_single	sh_anc_transparency	setting_sh_anc_transparency
+O	ef_button_nc_single	sh_lock	setting_sh_touch_lock
+O	ef_button_nc_single	sh_open_ear_tip	setting_sh_open_eartip
+O	ef_button_nc_single	sh_sound_mode	setting_sh_sound_mode
+O	ef_button_nc_single	sh_transparency	anc_transparency
+O	ef_button_nc_single	spatial_audio	action_spatial_audio
+O	ef_button_nc_single	switch_calls	action_switch_calls
+O	ef_button_nc_single	switch_device	setting_op_switch_device
+O	ef_button_nc_single	switch_song	action_previous_next
+O	ef_button_nc_single	take_picture	action_take_picture
+O	ef_button_nc_single	treble_boost	action_treble_boost
+O	ef_button_nc_single	voice_assistant	action_voice_assistant
+O	ef_button_nc_single	volume	action_volume
+O	ef_button_nc_single	volume_control	action_volume_control
+O	ef_button_nc_single	volume_down	action_volume_down
+O	ef_button_nc_single	volume_up	action_volume_up
+O	ef_button_nc_single	wind	scene_wind
+T	ef_button_nc_single_call	setting_ef_button(setting_ef_button_nc,setting_ef_press_call)
+OD	ef_button_nc_single_call	action_other
+O	ef_button_nc_single_call	adjust_volume	action_volume_control
+O	ef_button_nc_single_call	anc_off	setting_cycle_anc_off
+O	ef_button_nc_single_call	answer_call	action_answer_call
+O	ef_button_nc_single_call	answer_hang_up	action_answer_hang_up
+O	ef_button_nc_single_call	answer_mute	action_answer_mute
+O	ef_button_nc_single_call	bass_boost	action_bass_boost
+O	ef_button_nc_single_call	call_repeat	action_call_repeat
+O	ef_button_nc_single_call	decline_call	action_decline_call
+O	ef_button_nc_single_call	eq_preset	action_eq_preset
+O	ef_button_nc_single_call	game_mode	action_game_mode
+O	ef_button_nc_single_call	hang_up	action_hang_up
+O	ef_button_nc_single_call	high	setting_level_high
+O	ef_button_nc_single_call	low	setting_level_low
+O	ef_button_nc_single_call	mic_mute	action_mic_mute
+O	ef_button_nc_single_call	multipoint	setting_multipoint
+O	ef_button_nc_single_call	next	action_next
+O	ef_button_nc_single_call	noise_control	action_anc_cycle
+O	ef_button_nc_single_call	none	action_none
+O	ef_button_nc_single_call	play_pause	action_play_pause
+O	ef_button_nc_single_call	power_off	setting_power_off
+O	ef_button_nc_single_call	previous	action_previous
+O	ef_button_nc_single_call	previous_next	action_previous_next
+O	ef_button_nc_single_call	privacy_mode	action_privacy_mode
+O	ef_button_nc_single_call	reject_call	action_decline_call
+O	ef_button_nc_single_call	sh_anc	setting_anc
+O	ef_button_nc_single_call	sh_anc_transparency	setting_sh_anc_transparency
+O	ef_button_nc_single_call	sh_lock	setting_sh_touch_lock
+O	ef_button_nc_single_call	sh_open_ear_tip	setting_sh_open_eartip
+O	ef_button_nc_single_call	sh_sound_mode	setting_sh_sound_mode
+O	ef_button_nc_single_call	sh_transparency	anc_transparency
+O	ef_button_nc_single_call	spatial_audio	action_spatial_audio
+O	ef_button_nc_single_call	switch_calls	action_switch_calls
+O	ef_button_nc_single_call	switch_device	setting_op_switch_device
+O	ef_button_nc_single_call	switch_song	action_previous_next
+O	ef_button_nc_single_call	take_picture	action_take_picture
+O	ef_button_nc_single_call	treble_boost	action_treble_boost
+O	ef_button_nc_single_call	voice_assistant	action_voice_assistant
+O	ef_button_nc_single_call	volume	action_volume
+O	ef_button_nc_single_call	volume_control	action_volume_control
+O	ef_button_nc_single_call	volume_down	action_volume_down
+O	ef_button_nc_single_call	volume_up	action_volume_up
+O	ef_button_nc_single_call	wind	scene_wind
+T	ef_button_nc_triple	setting_ef_button(setting_ef_button_nc,setting_ef_press)
+OD	ef_button_nc_triple	action_other
+O	ef_button_nc_triple	adjust_volume	action_volume_control
+O	ef_button_nc_triple	anc_off	setting_cycle_anc_off
+O	ef_button_nc_triple	answer_call	action_answer_call
+O	ef_button_nc_triple	answer_hang_up	action_answer_hang_up
+O	ef_button_nc_triple	answer_mute	action_answer_mute
+O	ef_button_nc_triple	bass_boost	action_bass_boost
+O	ef_button_nc_triple	call_repeat	action_call_repeat
+O	ef_button_nc_triple	decline_call	action_decline_call
+O	ef_button_nc_triple	eq_preset	action_eq_preset
+O	ef_button_nc_triple	game_mode	action_game_mode
+O	ef_button_nc_triple	hang_up	action_hang_up
+O	ef_button_nc_triple	high	setting_level_high
+O	ef_button_nc_triple	low	setting_level_low
+O	ef_button_nc_triple	mic_mute	action_mic_mute
+O	ef_button_nc_triple	multipoint	setting_multipoint
+O	ef_button_nc_triple	next	action_next
+O	ef_button_nc_triple	noise_control	action_anc_cycle
+O	ef_button_nc_triple	none	action_none
+O	ef_button_nc_triple	play_pause	action_play_pause
+O	ef_button_nc_triple	power_off	setting_power_off
+O	ef_button_nc_triple	previous	action_previous
+O	ef_button_nc_triple	previous_next	action_previous_next
+O	ef_button_nc_triple	privacy_mode	action_privacy_mode
+O	ef_button_nc_triple	reject_call	action_decline_call
+O	ef_button_nc_triple	sh_anc	setting_anc
+O	ef_button_nc_triple	sh_anc_transparency	setting_sh_anc_transparency
+O	ef_button_nc_triple	sh_lock	setting_sh_touch_lock
+O	ef_button_nc_triple	sh_open_ear_tip	setting_sh_open_eartip
+O	ef_button_nc_triple	sh_sound_mode	setting_sh_sound_mode
+O	ef_button_nc_triple	sh_transparency	anc_transparency
+O	ef_button_nc_triple	spatial_audio	action_spatial_audio
+O	ef_button_nc_triple	switch_calls	action_switch_calls
+O	ef_button_nc_triple	switch_device	setting_op_switch_device
+O	ef_button_nc_triple	switch_song	action_previous_next
+O	ef_button_nc_triple	take_picture	action_take_picture
+O	ef_button_nc_triple	treble_boost	action_treble_boost
+O	ef_button_nc_triple	voice_assistant	action_voice_assistant
+O	ef_button_nc_triple	volume	action_volume
+O	ef_button_nc_triple	volume_control	action_volume_control
+O	ef_button_nc_triple	volume_down	action_volume_down
+O	ef_button_nc_triple	volume_up	action_volume_up
+O	ef_button_nc_triple	wind	scene_wind
+T	ef_button_plus_double	setting_ef_button(setting_ef_button_plus,setting_ef_press_double)
+OD	ef_button_plus_double	action_other
+O	ef_button_plus_double	adjust_volume	action_volume_control
+O	ef_button_plus_double	anc_off	setting_cycle_anc_off
+O	ef_button_plus_double	answer_call	action_answer_call
+O	ef_button_plus_double	answer_hang_up	action_answer_hang_up
+O	ef_button_plus_double	answer_mute	action_answer_mute
+O	ef_button_plus_double	bass_boost	action_bass_boost
+O	ef_button_plus_double	call_repeat	action_call_repeat
+O	ef_button_plus_double	decline_call	action_decline_call
+O	ef_button_plus_double	eq_preset	action_eq_preset
+O	ef_button_plus_double	game_mode	action_game_mode
+O	ef_button_plus_double	hang_up	action_hang_up
+O	ef_button_plus_double	high	setting_level_high
+O	ef_button_plus_double	low	setting_level_low
+O	ef_button_plus_double	mic_mute	action_mic_mute
+O	ef_button_plus_double	multipoint	setting_multipoint
+O	ef_button_plus_double	next	action_next
+O	ef_button_plus_double	noise_control	action_anc_cycle
+O	ef_button_plus_double	none	action_none
+O	ef_button_plus_double	play_pause	action_play_pause
+O	ef_button_plus_double	power_off	setting_power_off
+O	ef_button_plus_double	previous	action_previous
+O	ef_button_plus_double	previous_next	action_previous_next
+O	ef_button_plus_double	privacy_mode	action_privacy_mode
+O	ef_button_plus_double	reject_call	action_decline_call
+O	ef_button_plus_double	sh_anc	setting_anc
+O	ef_button_plus_double	sh_anc_transparency	setting_sh_anc_transparency
+O	ef_button_plus_double	sh_lock	setting_sh_touch_lock
+O	ef_button_plus_double	sh_open_ear_tip	setting_sh_open_eartip
+O	ef_button_plus_double	sh_sound_mode	setting_sh_sound_mode
+O	ef_button_plus_double	sh_transparency	anc_transparency
+O	ef_button_plus_double	spatial_audio	action_spatial_audio
+O	ef_button_plus_double	switch_calls	action_switch_calls
+O	ef_button_plus_double	switch_device	setting_op_switch_device
+O	ef_button_plus_double	switch_song	action_previous_next
+O	ef_button_plus_double	take_picture	action_take_picture
+O	ef_button_plus_double	treble_boost	action_treble_boost
+O	ef_button_plus_double	voice_assistant	action_voice_assistant
+O	ef_button_plus_double	volume	action_volume
+O	ef_button_plus_double	volume_control	action_volume_control
+O	ef_button_plus_double	volume_down	action_volume_down
+O	ef_button_plus_double	volume_up	action_volume_up
+O	ef_button_plus_double	wind	scene_wind
+T	ef_button_plus_hold	setting_ef_button(setting_ef_button_plus,setting_ef_press_hold)
+OD	ef_button_plus_hold	action_other
+O	ef_button_plus_hold	adjust_volume	action_volume_control
+O	ef_button_plus_hold	anc_off	setting_cycle_anc_off
+O	ef_button_plus_hold	answer_call	action_answer_call
+O	ef_button_plus_hold	answer_hang_up	action_answer_hang_up
+O	ef_button_plus_hold	answer_mute	action_answer_mute
+O	ef_button_plus_hold	bass_boost	action_bass_boost
+O	ef_button_plus_hold	call_repeat	action_call_repeat
+O	ef_button_plus_hold	decline_call	action_decline_call
+O	ef_button_plus_hold	eq_preset	action_eq_preset
+O	ef_button_plus_hold	game_mode	action_game_mode
+O	ef_button_plus_hold	hang_up	action_hang_up
+O	ef_button_plus_hold	high	setting_level_high
+O	ef_button_plus_hold	low	setting_level_low
+O	ef_button_plus_hold	mic_mute	action_mic_mute
+O	ef_button_plus_hold	multipoint	setting_multipoint
+O	ef_button_plus_hold	next	action_next
+O	ef_button_plus_hold	noise_control	action_anc_cycle
+O	ef_button_plus_hold	none	action_none
+O	ef_button_plus_hold	play_pause	action_play_pause
+O	ef_button_plus_hold	power_off	setting_power_off
+O	ef_button_plus_hold	previous	action_previous
+O	ef_button_plus_hold	previous_next	action_previous_next
+O	ef_button_plus_hold	privacy_mode	action_privacy_mode
+O	ef_button_plus_hold	reject_call	action_decline_call
+O	ef_button_plus_hold	sh_anc	setting_anc
+O	ef_button_plus_hold	sh_anc_transparency	setting_sh_anc_transparency
+O	ef_button_plus_hold	sh_lock	setting_sh_touch_lock
+O	ef_button_plus_hold	sh_open_ear_tip	setting_sh_open_eartip
+O	ef_button_plus_hold	sh_sound_mode	setting_sh_sound_mode
+O	ef_button_plus_hold	sh_transparency	anc_transparency
+O	ef_button_plus_hold	spatial_audio	action_spatial_audio
+O	ef_button_plus_hold	switch_calls	action_switch_calls
+O	ef_button_plus_hold	switch_device	setting_op_switch_device
+O	ef_button_plus_hold	switch_song	action_previous_next
+O	ef_button_plus_hold	take_picture	action_take_picture
+O	ef_button_plus_hold	treble_boost	action_treble_boost
+O	ef_button_plus_hold	voice_assistant	action_voice_assistant
+O	ef_button_plus_hold	volume	action_volume
+O	ef_button_plus_hold	volume_control	action_volume_control
+O	ef_button_plus_hold	volume_down	action_volume_down
+O	ef_button_plus_hold	volume_up	action_volume_up
+O	ef_button_plus_hold	wind	scene_wind
+T	ef_button_plus_hold_call	setting_ef_button(setting_ef_button_plus,setting_ef_hold_call)
+OD	ef_button_plus_hold_call	action_other
+O	ef_button_plus_hold_call	adjust_volume	action_volume_control
+O	ef_button_plus_hold_call	anc_off	setting_cycle_anc_off
+O	ef_button_plus_hold_call	answer_call	action_answer_call
+O	ef_button_plus_hold_call	answer_hang_up	action_answer_hang_up
+O	ef_button_plus_hold_call	answer_mute	action_answer_mute
+O	ef_button_plus_hold_call	bass_boost	action_bass_boost
+O	ef_button_plus_hold_call	call_repeat	action_call_repeat
+O	ef_button_plus_hold_call	decline_call	action_decline_call
+O	ef_button_plus_hold_call	eq_preset	action_eq_preset
+O	ef_button_plus_hold_call	game_mode	action_game_mode
+O	ef_button_plus_hold_call	hang_up	action_hang_up
+O	ef_button_plus_hold_call	high	setting_level_high
+O	ef_button_plus_hold_call	low	setting_level_low
+O	ef_button_plus_hold_call	mic_mute	action_mic_mute
+O	ef_button_plus_hold_call	multipoint	setting_multipoint
+O	ef_button_plus_hold_call	next	action_next
+O	ef_button_plus_hold_call	noise_control	action_anc_cycle
+O	ef_button_plus_hold_call	none	action_none
+O	ef_button_plus_hold_call	play_pause	action_play_pause
+O	ef_button_plus_hold_call	power_off	setting_power_off
+O	ef_button_plus_hold_call	previous	action_previous
+O	ef_button_plus_hold_call	previous_next	action_previous_next
+O	ef_button_plus_hold_call	privacy_mode	action_privacy_mode
+O	ef_button_plus_hold_call	reject_call	action_decline_call
+O	ef_button_plus_hold_call	sh_anc	setting_anc
+O	ef_button_plus_hold_call	sh_anc_transparency	setting_sh_anc_transparency
+O	ef_button_plus_hold_call	sh_lock	setting_sh_touch_lock
+O	ef_button_plus_hold_call	sh_open_ear_tip	setting_sh_open_eartip
+O	ef_button_plus_hold_call	sh_sound_mode	setting_sh_sound_mode
+O	ef_button_plus_hold_call	sh_transparency	anc_transparency
+O	ef_button_plus_hold_call	spatial_audio	action_spatial_audio
+O	ef_button_plus_hold_call	switch_calls	action_switch_calls
+O	ef_button_plus_hold_call	switch_device	setting_op_switch_device
+O	ef_button_plus_hold_call	switch_song	action_previous_next
+O	ef_button_plus_hold_call	take_picture	action_take_picture
+O	ef_button_plus_hold_call	treble_boost	action_treble_boost
+O	ef_button_plus_hold_call	voice_assistant	action_voice_assistant
+O	ef_button_plus_hold_call	volume	action_volume
+O	ef_button_plus_hold_call	volume_control	action_volume_control
+O	ef_button_plus_hold_call	volume_down	action_volume_down
+O	ef_button_plus_hold_call	volume_up	action_volume_up
+O	ef_button_plus_hold_call	wind	scene_wind
+T	ef_button_plus_single	setting_ef_button(setting_ef_button_plus,setting_ef_press)
+OD	ef_button_plus_single	action_other
+O	ef_button_plus_single	adjust_volume	action_volume_control
+O	ef_button_plus_single	anc_off	setting_cycle_anc_off
+O	ef_button_plus_single	answer_call	action_answer_call
+O	ef_button_plus_single	answer_hang_up	action_answer_hang_up
+O	ef_button_plus_single	answer_mute	action_answer_mute
+O	ef_button_plus_single	bass_boost	action_bass_boost
+O	ef_button_plus_single	call_repeat	action_call_repeat
+O	ef_button_plus_single	decline_call	action_decline_call
+O	ef_button_plus_single	eq_preset	action_eq_preset
+O	ef_button_plus_single	game_mode	action_game_mode
+O	ef_button_plus_single	hang_up	action_hang_up
+O	ef_button_plus_single	high	setting_level_high
+O	ef_button_plus_single	low	setting_level_low
+O	ef_button_plus_single	mic_mute	action_mic_mute
+O	ef_button_plus_single	multipoint	setting_multipoint
+O	ef_button_plus_single	next	action_next
+O	ef_button_plus_single	noise_control	action_anc_cycle
+O	ef_button_plus_single	none	action_none
+O	ef_button_plus_single	play_pause	action_play_pause
+O	ef_button_plus_single	power_off	setting_power_off
+O	ef_button_plus_single	previous	action_previous
+O	ef_button_plus_single	previous_next	action_previous_next
+O	ef_button_plus_single	privacy_mode	action_privacy_mode
+O	ef_button_plus_single	reject_call	action_decline_call
+O	ef_button_plus_single	sh_anc	setting_anc
+O	ef_button_plus_single	sh_anc_transparency	setting_sh_anc_transparency
+O	ef_button_plus_single	sh_lock	setting_sh_touch_lock
+O	ef_button_plus_single	sh_open_ear_tip	setting_sh_open_eartip
+O	ef_button_plus_single	sh_sound_mode	setting_sh_sound_mode
+O	ef_button_plus_single	sh_transparency	anc_transparency
+O	ef_button_plus_single	spatial_audio	action_spatial_audio
+O	ef_button_plus_single	switch_calls	action_switch_calls
+O	ef_button_plus_single	switch_device	setting_op_switch_device
+O	ef_button_plus_single	switch_song	action_previous_next
+O	ef_button_plus_single	take_picture	action_take_picture
+O	ef_button_plus_single	treble_boost	action_treble_boost
+O	ef_button_plus_single	voice_assistant	action_voice_assistant
+O	ef_button_plus_single	volume	action_volume
+O	ef_button_plus_single	volume_control	action_volume_control
+O	ef_button_plus_single	volume_down	action_volume_down
+O	ef_button_plus_single	volume_up	action_volume_up
+O	ef_button_plus_single	wind	scene_wind
+T	ef_button_plus_single_call	setting_ef_button(setting_ef_button_plus,setting_ef_press_call)
+OD	ef_button_plus_single_call	action_other
+O	ef_button_plus_single_call	adjust_volume	action_volume_control
+O	ef_button_plus_single_call	anc_off	setting_cycle_anc_off
+O	ef_button_plus_single_call	answer_call	action_answer_call
+O	ef_button_plus_single_call	answer_hang_up	action_answer_hang_up
+O	ef_button_plus_single_call	answer_mute	action_answer_mute
+O	ef_button_plus_single_call	bass_boost	action_bass_boost
+O	ef_button_plus_single_call	call_repeat	action_call_repeat
+O	ef_button_plus_single_call	decline_call	action_decline_call
+O	ef_button_plus_single_call	eq_preset	action_eq_preset
+O	ef_button_plus_single_call	game_mode	action_game_mode
+O	ef_button_plus_single_call	hang_up	action_hang_up
+O	ef_button_plus_single_call	high	setting_level_high
+O	ef_button_plus_single_call	low	setting_level_low
+O	ef_button_plus_single_call	mic_mute	action_mic_mute
+O	ef_button_plus_single_call	multipoint	setting_multipoint
+O	ef_button_plus_single_call	next	action_next
+O	ef_button_plus_single_call	noise_control	action_anc_cycle
+O	ef_button_plus_single_call	none	action_none
+O	ef_button_plus_single_call	play_pause	action_play_pause
+O	ef_button_plus_single_call	power_off	setting_power_off
+O	ef_button_plus_single_call	previous	action_previous
+O	ef_button_plus_single_call	previous_next	action_previous_next
+O	ef_button_plus_single_call	privacy_mode	action_privacy_mode
+O	ef_button_plus_single_call	reject_call	action_decline_call
+O	ef_button_plus_single_call	sh_anc	setting_anc
+O	ef_button_plus_single_call	sh_anc_transparency	setting_sh_anc_transparency
+O	ef_button_plus_single_call	sh_lock	setting_sh_touch_lock
+O	ef_button_plus_single_call	sh_open_ear_tip	setting_sh_open_eartip
+O	ef_button_plus_single_call	sh_sound_mode	setting_sh_sound_mode
+O	ef_button_plus_single_call	sh_transparency	anc_transparency
+O	ef_button_plus_single_call	spatial_audio	action_spatial_audio
+O	ef_button_plus_single_call	switch_calls	action_switch_calls
+O	ef_button_plus_single_call	switch_device	setting_op_switch_device
+O	ef_button_plus_single_call	switch_song	action_previous_next
+O	ef_button_plus_single_call	take_picture	action_take_picture
+O	ef_button_plus_single_call	treble_boost	action_treble_boost
+O	ef_button_plus_single_call	voice_assistant	action_voice_assistant
+O	ef_button_plus_single_call	volume	action_volume
+O	ef_button_plus_single_call	volume_control	action_volume_control
+O	ef_button_plus_single_call	volume_down	action_volume_down
+O	ef_button_plus_single_call	volume_up	action_volume_up
+O	ef_button_plus_single_call	wind	scene_wind
+T	ef_button_plus_triple	setting_ef_button(setting_ef_button_plus,setting_ef_press)
+OD	ef_button_plus_triple	action_other
+O	ef_button_plus_triple	adjust_volume	action_volume_control
+O	ef_button_plus_triple	anc_off	setting_cycle_anc_off
+O	ef_button_plus_triple	answer_call	action_answer_call
+O	ef_button_plus_triple	answer_hang_up	action_answer_hang_up
+O	ef_button_plus_triple	answer_mute	action_answer_mute
+O	ef_button_plus_triple	bass_boost	action_bass_boost
+O	ef_button_plus_triple	call_repeat	action_call_repeat
+O	ef_button_plus_triple	decline_call	action_decline_call
+O	ef_button_plus_triple	eq_preset	action_eq_preset
+O	ef_button_plus_triple	game_mode	action_game_mode
+O	ef_button_plus_triple	hang_up	action_hang_up
+O	ef_button_plus_triple	high	setting_level_high
+O	ef_button_plus_triple	low	setting_level_low
+O	ef_button_plus_triple	mic_mute	action_mic_mute
+O	ef_button_plus_triple	multipoint	setting_multipoint
+O	ef_button_plus_triple	next	action_next
+O	ef_button_plus_triple	noise_control	action_anc_cycle
+O	ef_button_plus_triple	none	action_none
+O	ef_button_plus_triple	play_pause	action_play_pause
+O	ef_button_plus_triple	power_off	setting_power_off
+O	ef_button_plus_triple	previous	action_previous
+O	ef_button_plus_triple	previous_next	action_previous_next
+O	ef_button_plus_triple	privacy_mode	action_privacy_mode
+O	ef_button_plus_triple	reject_call	action_decline_call
+O	ef_button_plus_triple	sh_anc	setting_anc
+O	ef_button_plus_triple	sh_anc_transparency	setting_sh_anc_transparency
+O	ef_button_plus_triple	sh_lock	setting_sh_touch_lock
+O	ef_button_plus_triple	sh_open_ear_tip	setting_sh_open_eartip
+O	ef_button_plus_triple	sh_sound_mode	setting_sh_sound_mode
+O	ef_button_plus_triple	sh_transparency	anc_transparency
+O	ef_button_plus_triple	spatial_audio	action_spatial_audio
+O	ef_button_plus_triple	switch_calls	action_switch_calls
+O	ef_button_plus_triple	switch_device	setting_op_switch_device
+O	ef_button_plus_triple	switch_song	action_previous_next
+O	ef_button_plus_triple	take_picture	action_take_picture
+O	ef_button_plus_triple	treble_boost	action_treble_boost
+O	ef_button_plus_triple	voice_assistant	action_voice_assistant
+O	ef_button_plus_triple	volume	action_volume
+O	ef_button_plus_triple	volume_control	action_volume_control
+O	ef_button_plus_triple	volume_down	action_volume_down
+O	ef_button_plus_triple	volume_up	action_volume_up
+O	ef_button_plus_triple	wind	scene_wind
 T	ef_button_right_double	setting_ef_button(setting_ef_button_nc,setting_ef_press_double)
 OD	ef_button_right_double	action_other
 O	ef_button_right_double	adjust_volume	action_volume_control
@@ -2712,24 +3754,6 @@ T	ef_cycle_right_ambient	setting_ef_cycle_row(setting_ef_cycle_right,setting_ef_
 T	ef_cycle_right_anc	setting_ef_cycle_row(setting_ef_cycle_right,setting_ef_cycle_anc)
 T	ef_cycle_right_off	setting_ef_cycle_row(setting_ef_cycle_right,action_off)
 T	ef_cycle_right_wind	setting_ef_cycle_row(setting_ef_cycle_right,setting_ef_cycle_wind)
-T	ef_extra_ambient_voice	setting_ef_extra_ambient_voice
-N	ef_extra_ambient_voice	setting_ef_extra_ambient_voice_note
-T	ef_extra_balance	setting_ef_extra_balance
-N	ef_extra_balance	setting_ef_extra_balance_note
-T	ef_extra_bass	setting_ef_extra_bass
-N	ef_extra_bass	setting_ef_extra_bass_note
-T	ef_extra_call_env	setting_ef_extra_call_env
-N	ef_extra_call_env	setting_ef_extra_call_env_note
-T	ef_extra_dac	setting_ef_extra_dac
-N	ef_extra_dac	setting_ef_extra_dac_note
-T	ef_extra_game_eq	setting_ef_extra_game_eq
-N	ef_extra_game_eq	setting_ef_extra_game_eq_note
-T	ef_extra_manner	setting_ef_extra_manner
-N	ef_extra_manner	setting_ef_extra_manner_note
-T	ef_extra_usb_charge	setting_ef_extra_usb_charge
-N	ef_extra_usb_charge	setting_ef_extra_usb_charge_note
-T	ef_extra_voice_tip	setting_ef_extra_voice_tip
-N	ef_extra_voice_tip	setting_ef_extra_voice_tip_note
 T	ef_hearing_protection	setting_hearing_protection
 N	ef_hearing_protection	setting_ef_hearing_protection_note
 OD	ef_hearing_protection	action_off
@@ -3970,8 +4994,6 @@ T	hw_cycle_left	setting_hw_cycle_left
 T	hw_cycle_right	setting_hw_cycle_right
 T	hw_cycles_left	setting_hw_cycles_left
 T	hw_cycles_right	setting_hw_cycles_right
-T	hw_double_left	setting_hw_double_left
-T	hw_double_right	setting_hw_double_right
 T	hw_drop	setting_hw_drop
 T	hw_ear_tip	setting_hw_ear_tip
 T	hw_eq_delete	setting_hw_eq_delete
@@ -4011,8 +5033,6 @@ T	hw_pickup_surroundings	setting_hw_pickup_surroundings
 T	hw_pickup_voices	setting_hw_pickup_voices
 G	hw_pinch	setting_hw_pinch
 T	hw_pinch_answer	setting_hw_pinch_answer
-T	hw_pinch_hold_left	setting_hw_pinch_hold_left
-T	hw_pinch_hold_right	setting_hw_pinch_hold_right
 T	hw_pinch_next	setting_hw_pinch_next
 T	hw_pinch_play	setting_hw_pinch_play
 T	hw_pinch_previous	setting_hw_pinch_previous
@@ -4054,8 +5074,6 @@ T	hw_swipe_side_right	setting_hw_swipe_side_right
 T	hw_tips_foam	setting_hw_tips_foam
 T	hw_tips_silicone	setting_hw_tips_silicone
 T	hw_touch_enabled	setting_hw_touch_enabled
-T	hw_triple_left	setting_hw_triple_left
-T	hw_triple_right	setting_hw_triple_right
 G	hw_voice	setting_hw_voice
 T	hw_voice_control	setting_hw_voice_control
 T	hw_voice_wake	setting_hw_voice_wake
@@ -4068,7 +5086,6 @@ T	jb_headset	unknown
 G	jb_headset	jb_group_headset
 T	jb_noise	unknown
 G	jb_noise	jb_group_noise
-O	jbl_	off	action_off
 T	jbl_aa_level	setting_jbl_aa_level
 O	jbl_aa_level	off	action_off
 T	jbl_adaptive_anc	setting_jbl_adaptive_anc
@@ -4470,6 +5487,126 @@ O	jbl_p5_	talkThruOnOff	setting_jbl_fn_talk_thru
 O	jbl_p5_	voiceAwareOnOff	setting_jbl_fn_voice_aware
 O	jbl_p5_	volumeDown	setting_jbl_fn_volume_down
 O	jbl_p5_	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_ancButton_doublePress	setting_jbl_place_gesture(setting_jbl_place_anc_button,setting_jbl_gesture_double_press)
+OD	jbl_p5_ancButton_doublePress	action_other
+O	jbl_p5_ancButton_doublePress	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_ancButton_doublePress	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_ancButton_doublePress	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_ancButton_doublePress	nextTrack	setting_jbl_fn_next
+O	jbl_p5_ancButton_doublePress	none	action_none
+O	jbl_p5_ancButton_doublePress	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_ancButton_doublePress	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_ancButton_doublePress	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_ancButton_doublePress	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_ancButton_doublePress	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_ancButton_doublePress	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_ancButton_doublePress	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_ancButton_doublePress	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_ancButton_doubleTap	setting_jbl_place_gesture(setting_jbl_place_anc_button,setting_jbl_gesture_double_tap)
+OD	jbl_p5_ancButton_doubleTap	action_other
+O	jbl_p5_ancButton_doubleTap	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_ancButton_doubleTap	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_ancButton_doubleTap	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_ancButton_doubleTap	nextTrack	setting_jbl_fn_next
+O	jbl_p5_ancButton_doubleTap	none	action_none
+O	jbl_p5_ancButton_doubleTap	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_ancButton_doubleTap	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_ancButton_doubleTap	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_ancButton_doubleTap	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_ancButton_doubleTap	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_ancButton_doubleTap	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_ancButton_doubleTap	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_ancButton_doubleTap	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_ancButton_press	setting_jbl_place_gesture(setting_jbl_place_anc_button,setting_jbl_gesture_press)
+OD	jbl_p5_ancButton_press	action_other
+O	jbl_p5_ancButton_press	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_ancButton_press	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_ancButton_press	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_ancButton_press	nextTrack	setting_jbl_fn_next
+O	jbl_p5_ancButton_press	none	action_none
+O	jbl_p5_ancButton_press	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_ancButton_press	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_ancButton_press	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_ancButton_press	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_ancButton_press	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_ancButton_press	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_ancButton_press	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_ancButton_press	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_ancButton_pressAndHold	setting_jbl_place_gesture(setting_jbl_place_anc_button,setting_jbl_gesture_press_hold)
+OD	jbl_p5_ancButton_pressAndHold	action_other
+O	jbl_p5_ancButton_pressAndHold	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_ancButton_pressAndHold	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_ancButton_pressAndHold	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_ancButton_pressAndHold	nextTrack	setting_jbl_fn_next
+O	jbl_p5_ancButton_pressAndHold	none	action_none
+O	jbl_p5_ancButton_pressAndHold	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_ancButton_pressAndHold	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_ancButton_pressAndHold	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_ancButton_pressAndHold	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_ancButton_pressAndHold	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_ancButton_pressAndHold	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_ancButton_pressAndHold	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_ancButton_pressAndHold	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_ancButton_tap	setting_jbl_place_gesture(setting_jbl_place_anc_button,setting_jbl_gesture_tap)
+OD	jbl_p5_ancButton_tap	action_other
+O	jbl_p5_ancButton_tap	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_ancButton_tap	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_ancButton_tap	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_ancButton_tap	nextTrack	setting_jbl_fn_next
+O	jbl_p5_ancButton_tap	none	action_none
+O	jbl_p5_ancButton_tap	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_ancButton_tap	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_ancButton_tap	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_ancButton_tap	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_ancButton_tap	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_ancButton_tap	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_ancButton_tap	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_ancButton_tap	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_ancButton_tapAndHold	setting_jbl_place_gesture(setting_jbl_place_anc_button,setting_jbl_gesture_tap_hold)
+OD	jbl_p5_ancButton_tapAndHold	action_other
+O	jbl_p5_ancButton_tapAndHold	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_ancButton_tapAndHold	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_ancButton_tapAndHold	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_ancButton_tapAndHold	nextTrack	setting_jbl_fn_next
+O	jbl_p5_ancButton_tapAndHold	none	action_none
+O	jbl_p5_ancButton_tapAndHold	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_ancButton_tapAndHold	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_ancButton_tapAndHold	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_ancButton_tapAndHold	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_ancButton_tapAndHold	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_ancButton_tapAndHold	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_ancButton_tapAndHold	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_ancButton_tapAndHold	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_ancButton_triplePress	setting_jbl_place_gesture(setting_jbl_place_anc_button,setting_jbl_gesture_triple_press)
+OD	jbl_p5_ancButton_triplePress	action_other
+O	jbl_p5_ancButton_triplePress	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_ancButton_triplePress	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_ancButton_triplePress	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_ancButton_triplePress	nextTrack	setting_jbl_fn_next
+O	jbl_p5_ancButton_triplePress	none	action_none
+O	jbl_p5_ancButton_triplePress	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_ancButton_triplePress	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_ancButton_triplePress	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_ancButton_triplePress	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_ancButton_triplePress	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_ancButton_triplePress	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_ancButton_triplePress	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_ancButton_triplePress	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_ancButton_tripleTap	setting_jbl_place_gesture(setting_jbl_place_anc_button,setting_jbl_gesture_triple_tap)
+OD	jbl_p5_ancButton_tripleTap	action_other
+O	jbl_p5_ancButton_tripleTap	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_ancButton_tripleTap	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_ancButton_tripleTap	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_ancButton_tripleTap	nextTrack	setting_jbl_fn_next
+O	jbl_p5_ancButton_tripleTap	none	action_none
+O	jbl_p5_ancButton_tripleTap	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_ancButton_tripleTap	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_ancButton_tripleTap	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_ancButton_tripleTap	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_ancButton_tripleTap	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_ancButton_tripleTap	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_ancButton_tripleTap	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_ancButton_tripleTap	volumeUp	setting_jbl_fn_volume_up
 OD	jbl_p5_case_double	action_other
 O	jbl_p5_case_double	activateNativeVoiceAssistant	setting_jbl_fn_assistant
 O	jbl_p5_case_double	ambientSound	setting_jbl_fn_noise
@@ -4540,6 +5677,36 @@ O	jbl_p5_left_double	talkThruOnOff	setting_jbl_fn_talk_thru
 O	jbl_p5_left_double	voiceAwareOnOff	setting_jbl_fn_voice_aware
 O	jbl_p5_left_double	volumeDown	setting_jbl_fn_volume_down
 O	jbl_p5_left_double	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_left_doublePress	setting_jbl_place_gesture(setting_jbl_place_left,setting_jbl_gesture_double_press)
+OD	jbl_p5_left_doublePress	action_other
+O	jbl_p5_left_doublePress	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_left_doublePress	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_left_doublePress	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_left_doublePress	nextTrack	setting_jbl_fn_next
+O	jbl_p5_left_doublePress	none	action_none
+O	jbl_p5_left_doublePress	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_left_doublePress	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_left_doublePress	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_left_doublePress	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_left_doublePress	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_left_doublePress	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_left_doublePress	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_left_doublePress	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_left_doubleTap	setting_jbl_place_gesture(setting_jbl_place_left,setting_jbl_gesture_double_tap)
+OD	jbl_p5_left_doubleTap	action_other
+O	jbl_p5_left_doubleTap	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_left_doubleTap	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_left_doubleTap	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_left_doubleTap	nextTrack	setting_jbl_fn_next
+O	jbl_p5_left_doubleTap	none	action_none
+O	jbl_p5_left_doubleTap	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_left_doubleTap	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_left_doubleTap	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_left_doubleTap	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_left_doubleTap	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_left_doubleTap	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_left_doubleTap	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_left_doubleTap	volumeUp	setting_jbl_fn_volume_up
 OD	jbl_p5_left_hold	action_other
 O	jbl_p5_left_hold	activateNativeVoiceAssistant	setting_jbl_fn_assistant
 O	jbl_p5_left_hold	ambientSound	setting_jbl_fn_noise
@@ -4554,6 +5721,36 @@ O	jbl_p5_left_hold	talkThruOnOff	setting_jbl_fn_talk_thru
 O	jbl_p5_left_hold	voiceAwareOnOff	setting_jbl_fn_voice_aware
 O	jbl_p5_left_hold	volumeDown	setting_jbl_fn_volume_down
 O	jbl_p5_left_hold	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_left_press	setting_jbl_place_gesture(setting_jbl_place_left,setting_jbl_gesture_press)
+OD	jbl_p5_left_press	action_other
+O	jbl_p5_left_press	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_left_press	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_left_press	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_left_press	nextTrack	setting_jbl_fn_next
+O	jbl_p5_left_press	none	action_none
+O	jbl_p5_left_press	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_left_press	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_left_press	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_left_press	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_left_press	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_left_press	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_left_press	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_left_press	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_left_pressAndHold	setting_jbl_place_gesture(setting_jbl_place_left,setting_jbl_gesture_press_hold)
+OD	jbl_p5_left_pressAndHold	action_other
+O	jbl_p5_left_pressAndHold	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_left_pressAndHold	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_left_pressAndHold	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_left_pressAndHold	nextTrack	setting_jbl_fn_next
+O	jbl_p5_left_pressAndHold	none	action_none
+O	jbl_p5_left_pressAndHold	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_left_pressAndHold	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_left_pressAndHold	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_left_pressAndHold	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_left_pressAndHold	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_left_pressAndHold	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_left_pressAndHold	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_left_pressAndHold	volumeUp	setting_jbl_fn_volume_up
 OD	jbl_p5_left_single	action_other
 O	jbl_p5_left_single	activateNativeVoiceAssistant	setting_jbl_fn_assistant
 O	jbl_p5_left_single	ambientSound	setting_jbl_fn_noise
@@ -4568,6 +5765,36 @@ O	jbl_p5_left_single	talkThruOnOff	setting_jbl_fn_talk_thru
 O	jbl_p5_left_single	voiceAwareOnOff	setting_jbl_fn_voice_aware
 O	jbl_p5_left_single	volumeDown	setting_jbl_fn_volume_down
 O	jbl_p5_left_single	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_left_tap	setting_jbl_place_gesture(setting_jbl_place_left,setting_jbl_gesture_tap)
+OD	jbl_p5_left_tap	action_other
+O	jbl_p5_left_tap	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_left_tap	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_left_tap	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_left_tap	nextTrack	setting_jbl_fn_next
+O	jbl_p5_left_tap	none	action_none
+O	jbl_p5_left_tap	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_left_tap	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_left_tap	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_left_tap	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_left_tap	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_left_tap	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_left_tap	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_left_tap	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_left_tapAndHold	setting_jbl_place_gesture(setting_jbl_place_left,setting_jbl_gesture_tap_hold)
+OD	jbl_p5_left_tapAndHold	action_other
+O	jbl_p5_left_tapAndHold	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_left_tapAndHold	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_left_tapAndHold	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_left_tapAndHold	nextTrack	setting_jbl_fn_next
+O	jbl_p5_left_tapAndHold	none	action_none
+O	jbl_p5_left_tapAndHold	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_left_tapAndHold	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_left_tapAndHold	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_left_tapAndHold	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_left_tapAndHold	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_left_tapAndHold	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_left_tapAndHold	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_left_tapAndHold	volumeUp	setting_jbl_fn_volume_up
 OD	jbl_p5_left_triple	action_other
 O	jbl_p5_left_triple	activateNativeVoiceAssistant	setting_jbl_fn_assistant
 O	jbl_p5_left_triple	ambientSound	setting_jbl_fn_noise
@@ -4582,6 +5809,156 @@ O	jbl_p5_left_triple	talkThruOnOff	setting_jbl_fn_talk_thru
 O	jbl_p5_left_triple	voiceAwareOnOff	setting_jbl_fn_voice_aware
 O	jbl_p5_left_triple	volumeDown	setting_jbl_fn_volume_down
 O	jbl_p5_left_triple	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_left_triplePress	setting_jbl_place_gesture(setting_jbl_place_left,setting_jbl_gesture_triple_press)
+OD	jbl_p5_left_triplePress	action_other
+O	jbl_p5_left_triplePress	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_left_triplePress	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_left_triplePress	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_left_triplePress	nextTrack	setting_jbl_fn_next
+O	jbl_p5_left_triplePress	none	action_none
+O	jbl_p5_left_triplePress	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_left_triplePress	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_left_triplePress	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_left_triplePress	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_left_triplePress	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_left_triplePress	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_left_triplePress	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_left_triplePress	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_left_tripleTap	setting_jbl_place_gesture(setting_jbl_place_left,setting_jbl_gesture_triple_tap)
+OD	jbl_p5_left_tripleTap	action_other
+O	jbl_p5_left_tripleTap	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_left_tripleTap	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_left_tripleTap	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_left_tripleTap	nextTrack	setting_jbl_fn_next
+O	jbl_p5_left_tripleTap	none	action_none
+O	jbl_p5_left_tripleTap	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_left_tripleTap	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_left_tripleTap	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_left_tripleTap	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_left_tripleTap	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_left_tripleTap	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_left_tripleTap	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_left_tripleTap	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_multiFunctionalButton_doublePress	setting_jbl_place_gesture(setting_jbl_place_button,setting_jbl_gesture_double_press)
+OD	jbl_p5_multiFunctionalButton_doublePress	action_other
+O	jbl_p5_multiFunctionalButton_doublePress	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_multiFunctionalButton_doublePress	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_multiFunctionalButton_doublePress	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_multiFunctionalButton_doublePress	nextTrack	setting_jbl_fn_next
+O	jbl_p5_multiFunctionalButton_doublePress	none	action_none
+O	jbl_p5_multiFunctionalButton_doublePress	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_multiFunctionalButton_doublePress	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_multiFunctionalButton_doublePress	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_multiFunctionalButton_doublePress	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_multiFunctionalButton_doublePress	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_multiFunctionalButton_doublePress	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_multiFunctionalButton_doublePress	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_multiFunctionalButton_doublePress	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_multiFunctionalButton_doubleTap	setting_jbl_place_gesture(setting_jbl_place_button,setting_jbl_gesture_double_tap)
+OD	jbl_p5_multiFunctionalButton_doubleTap	action_other
+O	jbl_p5_multiFunctionalButton_doubleTap	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_multiFunctionalButton_doubleTap	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_multiFunctionalButton_doubleTap	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_multiFunctionalButton_doubleTap	nextTrack	setting_jbl_fn_next
+O	jbl_p5_multiFunctionalButton_doubleTap	none	action_none
+O	jbl_p5_multiFunctionalButton_doubleTap	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_multiFunctionalButton_doubleTap	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_multiFunctionalButton_doubleTap	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_multiFunctionalButton_doubleTap	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_multiFunctionalButton_doubleTap	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_multiFunctionalButton_doubleTap	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_multiFunctionalButton_doubleTap	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_multiFunctionalButton_doubleTap	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_multiFunctionalButton_press	setting_jbl_place_gesture(setting_jbl_place_button,setting_jbl_gesture_press)
+OD	jbl_p5_multiFunctionalButton_press	action_other
+O	jbl_p5_multiFunctionalButton_press	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_multiFunctionalButton_press	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_multiFunctionalButton_press	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_multiFunctionalButton_press	nextTrack	setting_jbl_fn_next
+O	jbl_p5_multiFunctionalButton_press	none	action_none
+O	jbl_p5_multiFunctionalButton_press	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_multiFunctionalButton_press	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_multiFunctionalButton_press	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_multiFunctionalButton_press	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_multiFunctionalButton_press	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_multiFunctionalButton_press	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_multiFunctionalButton_press	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_multiFunctionalButton_press	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_multiFunctionalButton_pressAndHold	setting_jbl_place_gesture(setting_jbl_place_button,setting_jbl_gesture_press_hold)
+OD	jbl_p5_multiFunctionalButton_pressAndHold	action_other
+O	jbl_p5_multiFunctionalButton_pressAndHold	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_multiFunctionalButton_pressAndHold	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_multiFunctionalButton_pressAndHold	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_multiFunctionalButton_pressAndHold	nextTrack	setting_jbl_fn_next
+O	jbl_p5_multiFunctionalButton_pressAndHold	none	action_none
+O	jbl_p5_multiFunctionalButton_pressAndHold	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_multiFunctionalButton_pressAndHold	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_multiFunctionalButton_pressAndHold	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_multiFunctionalButton_pressAndHold	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_multiFunctionalButton_pressAndHold	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_multiFunctionalButton_pressAndHold	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_multiFunctionalButton_pressAndHold	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_multiFunctionalButton_pressAndHold	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_multiFunctionalButton_tap	setting_jbl_place_gesture(setting_jbl_place_button,setting_jbl_gesture_tap)
+OD	jbl_p5_multiFunctionalButton_tap	action_other
+O	jbl_p5_multiFunctionalButton_tap	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_multiFunctionalButton_tap	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_multiFunctionalButton_tap	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_multiFunctionalButton_tap	nextTrack	setting_jbl_fn_next
+O	jbl_p5_multiFunctionalButton_tap	none	action_none
+O	jbl_p5_multiFunctionalButton_tap	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_multiFunctionalButton_tap	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_multiFunctionalButton_tap	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_multiFunctionalButton_tap	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_multiFunctionalButton_tap	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_multiFunctionalButton_tap	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_multiFunctionalButton_tap	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_multiFunctionalButton_tap	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_multiFunctionalButton_tapAndHold	setting_jbl_place_gesture(setting_jbl_place_button,setting_jbl_gesture_tap_hold)
+OD	jbl_p5_multiFunctionalButton_tapAndHold	action_other
+O	jbl_p5_multiFunctionalButton_tapAndHold	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_multiFunctionalButton_tapAndHold	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_multiFunctionalButton_tapAndHold	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_multiFunctionalButton_tapAndHold	nextTrack	setting_jbl_fn_next
+O	jbl_p5_multiFunctionalButton_tapAndHold	none	action_none
+O	jbl_p5_multiFunctionalButton_tapAndHold	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_multiFunctionalButton_tapAndHold	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_multiFunctionalButton_tapAndHold	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_multiFunctionalButton_tapAndHold	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_multiFunctionalButton_tapAndHold	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_multiFunctionalButton_tapAndHold	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_multiFunctionalButton_tapAndHold	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_multiFunctionalButton_tapAndHold	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_multiFunctionalButton_triplePress	setting_jbl_place_gesture(setting_jbl_place_button,setting_jbl_gesture_triple_press)
+OD	jbl_p5_multiFunctionalButton_triplePress	action_other
+O	jbl_p5_multiFunctionalButton_triplePress	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_multiFunctionalButton_triplePress	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_multiFunctionalButton_triplePress	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_multiFunctionalButton_triplePress	nextTrack	setting_jbl_fn_next
+O	jbl_p5_multiFunctionalButton_triplePress	none	action_none
+O	jbl_p5_multiFunctionalButton_triplePress	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_multiFunctionalButton_triplePress	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_multiFunctionalButton_triplePress	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_multiFunctionalButton_triplePress	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_multiFunctionalButton_triplePress	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_multiFunctionalButton_triplePress	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_multiFunctionalButton_triplePress	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_multiFunctionalButton_triplePress	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_multiFunctionalButton_tripleTap	setting_jbl_place_gesture(setting_jbl_place_button,setting_jbl_gesture_triple_tap)
+OD	jbl_p5_multiFunctionalButton_tripleTap	action_other
+O	jbl_p5_multiFunctionalButton_tripleTap	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_multiFunctionalButton_tripleTap	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_multiFunctionalButton_tripleTap	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_multiFunctionalButton_tripleTap	nextTrack	setting_jbl_fn_next
+O	jbl_p5_multiFunctionalButton_tripleTap	none	action_none
+O	jbl_p5_multiFunctionalButton_tripleTap	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_multiFunctionalButton_tripleTap	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_multiFunctionalButton_tripleTap	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_multiFunctionalButton_tripleTap	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_multiFunctionalButton_tripleTap	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_multiFunctionalButton_tripleTap	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_multiFunctionalButton_tripleTap	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_multiFunctionalButton_tripleTap	volumeUp	setting_jbl_fn_volume_up
 OD	jbl_p5_right_double	action_other
 O	jbl_p5_right_double	activateNativeVoiceAssistant	setting_jbl_fn_assistant
 O	jbl_p5_right_double	ambientSound	setting_jbl_fn_noise
@@ -4596,6 +5973,36 @@ O	jbl_p5_right_double	talkThruOnOff	setting_jbl_fn_talk_thru
 O	jbl_p5_right_double	voiceAwareOnOff	setting_jbl_fn_voice_aware
 O	jbl_p5_right_double	volumeDown	setting_jbl_fn_volume_down
 O	jbl_p5_right_double	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_right_doublePress	setting_jbl_place_gesture(setting_jbl_place_right,setting_jbl_gesture_double_press)
+OD	jbl_p5_right_doublePress	action_other
+O	jbl_p5_right_doublePress	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_right_doublePress	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_right_doublePress	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_right_doublePress	nextTrack	setting_jbl_fn_next
+O	jbl_p5_right_doublePress	none	action_none
+O	jbl_p5_right_doublePress	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_right_doublePress	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_right_doublePress	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_right_doublePress	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_right_doublePress	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_right_doublePress	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_right_doublePress	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_right_doublePress	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_right_doubleTap	setting_jbl_place_gesture(setting_jbl_place_right,setting_jbl_gesture_double_tap)
+OD	jbl_p5_right_doubleTap	action_other
+O	jbl_p5_right_doubleTap	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_right_doubleTap	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_right_doubleTap	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_right_doubleTap	nextTrack	setting_jbl_fn_next
+O	jbl_p5_right_doubleTap	none	action_none
+O	jbl_p5_right_doubleTap	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_right_doubleTap	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_right_doubleTap	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_right_doubleTap	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_right_doubleTap	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_right_doubleTap	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_right_doubleTap	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_right_doubleTap	volumeUp	setting_jbl_fn_volume_up
 OD	jbl_p5_right_hold	action_other
 O	jbl_p5_right_hold	activateNativeVoiceAssistant	setting_jbl_fn_assistant
 O	jbl_p5_right_hold	ambientSound	setting_jbl_fn_noise
@@ -4610,6 +6017,36 @@ O	jbl_p5_right_hold	talkThruOnOff	setting_jbl_fn_talk_thru
 O	jbl_p5_right_hold	voiceAwareOnOff	setting_jbl_fn_voice_aware
 O	jbl_p5_right_hold	volumeDown	setting_jbl_fn_volume_down
 O	jbl_p5_right_hold	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_right_press	setting_jbl_place_gesture(setting_jbl_place_right,setting_jbl_gesture_press)
+OD	jbl_p5_right_press	action_other
+O	jbl_p5_right_press	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_right_press	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_right_press	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_right_press	nextTrack	setting_jbl_fn_next
+O	jbl_p5_right_press	none	action_none
+O	jbl_p5_right_press	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_right_press	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_right_press	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_right_press	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_right_press	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_right_press	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_right_press	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_right_press	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_right_pressAndHold	setting_jbl_place_gesture(setting_jbl_place_right,setting_jbl_gesture_press_hold)
+OD	jbl_p5_right_pressAndHold	action_other
+O	jbl_p5_right_pressAndHold	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_right_pressAndHold	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_right_pressAndHold	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_right_pressAndHold	nextTrack	setting_jbl_fn_next
+O	jbl_p5_right_pressAndHold	none	action_none
+O	jbl_p5_right_pressAndHold	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_right_pressAndHold	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_right_pressAndHold	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_right_pressAndHold	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_right_pressAndHold	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_right_pressAndHold	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_right_pressAndHold	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_right_pressAndHold	volumeUp	setting_jbl_fn_volume_up
 OD	jbl_p5_right_single	action_other
 O	jbl_p5_right_single	activateNativeVoiceAssistant	setting_jbl_fn_assistant
 O	jbl_p5_right_single	ambientSound	setting_jbl_fn_noise
@@ -4624,6 +6061,36 @@ O	jbl_p5_right_single	talkThruOnOff	setting_jbl_fn_talk_thru
 O	jbl_p5_right_single	voiceAwareOnOff	setting_jbl_fn_voice_aware
 O	jbl_p5_right_single	volumeDown	setting_jbl_fn_volume_down
 O	jbl_p5_right_single	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_right_tap	setting_jbl_place_gesture(setting_jbl_place_right,setting_jbl_gesture_tap)
+OD	jbl_p5_right_tap	action_other
+O	jbl_p5_right_tap	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_right_tap	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_right_tap	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_right_tap	nextTrack	setting_jbl_fn_next
+O	jbl_p5_right_tap	none	action_none
+O	jbl_p5_right_tap	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_right_tap	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_right_tap	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_right_tap	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_right_tap	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_right_tap	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_right_tap	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_right_tap	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_right_tapAndHold	setting_jbl_place_gesture(setting_jbl_place_right,setting_jbl_gesture_tap_hold)
+OD	jbl_p5_right_tapAndHold	action_other
+O	jbl_p5_right_tapAndHold	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_right_tapAndHold	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_right_tapAndHold	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_right_tapAndHold	nextTrack	setting_jbl_fn_next
+O	jbl_p5_right_tapAndHold	none	action_none
+O	jbl_p5_right_tapAndHold	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_right_tapAndHold	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_right_tapAndHold	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_right_tapAndHold	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_right_tapAndHold	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_right_tapAndHold	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_right_tapAndHold	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_right_tapAndHold	volumeUp	setting_jbl_fn_volume_up
 OD	jbl_p5_right_triple	action_other
 O	jbl_p5_right_triple	activateNativeVoiceAssistant	setting_jbl_fn_assistant
 O	jbl_p5_right_triple	ambientSound	setting_jbl_fn_noise
@@ -4638,6 +6105,156 @@ O	jbl_p5_right_triple	talkThruOnOff	setting_jbl_fn_talk_thru
 O	jbl_p5_right_triple	voiceAwareOnOff	setting_jbl_fn_voice_aware
 O	jbl_p5_right_triple	volumeDown	setting_jbl_fn_volume_down
 O	jbl_p5_right_triple	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_right_triplePress	setting_jbl_place_gesture(setting_jbl_place_right,setting_jbl_gesture_triple_press)
+OD	jbl_p5_right_triplePress	action_other
+O	jbl_p5_right_triplePress	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_right_triplePress	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_right_triplePress	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_right_triplePress	nextTrack	setting_jbl_fn_next
+O	jbl_p5_right_triplePress	none	action_none
+O	jbl_p5_right_triplePress	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_right_triplePress	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_right_triplePress	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_right_triplePress	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_right_triplePress	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_right_triplePress	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_right_triplePress	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_right_triplePress	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_right_tripleTap	setting_jbl_place_gesture(setting_jbl_place_right,setting_jbl_gesture_triple_tap)
+OD	jbl_p5_right_tripleTap	action_other
+O	jbl_p5_right_tripleTap	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_right_tripleTap	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_right_tripleTap	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_right_tripleTap	nextTrack	setting_jbl_fn_next
+O	jbl_p5_right_tripleTap	none	action_none
+O	jbl_p5_right_tripleTap	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_right_tripleTap	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_right_tripleTap	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_right_tripleTap	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_right_tripleTap	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_right_tripleTap	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_right_tripleTap	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_right_tripleTap	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_touchPanel_doublePress	setting_jbl_place_gesture(setting_jbl_place_touch_panel,setting_jbl_gesture_double_press)
+OD	jbl_p5_touchPanel_doublePress	action_other
+O	jbl_p5_touchPanel_doublePress	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_touchPanel_doublePress	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_touchPanel_doublePress	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_touchPanel_doublePress	nextTrack	setting_jbl_fn_next
+O	jbl_p5_touchPanel_doublePress	none	action_none
+O	jbl_p5_touchPanel_doublePress	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_touchPanel_doublePress	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_touchPanel_doublePress	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_touchPanel_doublePress	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_touchPanel_doublePress	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_touchPanel_doublePress	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_touchPanel_doublePress	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_touchPanel_doublePress	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_touchPanel_doubleTap	setting_jbl_place_gesture(setting_jbl_place_touch_panel,setting_jbl_gesture_double_tap)
+OD	jbl_p5_touchPanel_doubleTap	action_other
+O	jbl_p5_touchPanel_doubleTap	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_touchPanel_doubleTap	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_touchPanel_doubleTap	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_touchPanel_doubleTap	nextTrack	setting_jbl_fn_next
+O	jbl_p5_touchPanel_doubleTap	none	action_none
+O	jbl_p5_touchPanel_doubleTap	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_touchPanel_doubleTap	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_touchPanel_doubleTap	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_touchPanel_doubleTap	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_touchPanel_doubleTap	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_touchPanel_doubleTap	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_touchPanel_doubleTap	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_touchPanel_doubleTap	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_touchPanel_press	setting_jbl_place_gesture(setting_jbl_place_touch_panel,setting_jbl_gesture_press)
+OD	jbl_p5_touchPanel_press	action_other
+O	jbl_p5_touchPanel_press	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_touchPanel_press	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_touchPanel_press	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_touchPanel_press	nextTrack	setting_jbl_fn_next
+O	jbl_p5_touchPanel_press	none	action_none
+O	jbl_p5_touchPanel_press	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_touchPanel_press	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_touchPanel_press	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_touchPanel_press	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_touchPanel_press	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_touchPanel_press	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_touchPanel_press	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_touchPanel_press	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_touchPanel_pressAndHold	setting_jbl_place_gesture(setting_jbl_place_touch_panel,setting_jbl_gesture_press_hold)
+OD	jbl_p5_touchPanel_pressAndHold	action_other
+O	jbl_p5_touchPanel_pressAndHold	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_touchPanel_pressAndHold	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_touchPanel_pressAndHold	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_touchPanel_pressAndHold	nextTrack	setting_jbl_fn_next
+O	jbl_p5_touchPanel_pressAndHold	none	action_none
+O	jbl_p5_touchPanel_pressAndHold	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_touchPanel_pressAndHold	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_touchPanel_pressAndHold	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_touchPanel_pressAndHold	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_touchPanel_pressAndHold	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_touchPanel_pressAndHold	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_touchPanel_pressAndHold	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_touchPanel_pressAndHold	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_touchPanel_tap	setting_jbl_place_gesture(setting_jbl_place_touch_panel,setting_jbl_gesture_tap)
+OD	jbl_p5_touchPanel_tap	action_other
+O	jbl_p5_touchPanel_tap	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_touchPanel_tap	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_touchPanel_tap	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_touchPanel_tap	nextTrack	setting_jbl_fn_next
+O	jbl_p5_touchPanel_tap	none	action_none
+O	jbl_p5_touchPanel_tap	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_touchPanel_tap	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_touchPanel_tap	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_touchPanel_tap	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_touchPanel_tap	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_touchPanel_tap	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_touchPanel_tap	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_touchPanel_tap	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_touchPanel_tapAndHold	setting_jbl_place_gesture(setting_jbl_place_touch_panel,setting_jbl_gesture_tap_hold)
+OD	jbl_p5_touchPanel_tapAndHold	action_other
+O	jbl_p5_touchPanel_tapAndHold	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_touchPanel_tapAndHold	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_touchPanel_tapAndHold	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_touchPanel_tapAndHold	nextTrack	setting_jbl_fn_next
+O	jbl_p5_touchPanel_tapAndHold	none	action_none
+O	jbl_p5_touchPanel_tapAndHold	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_touchPanel_tapAndHold	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_touchPanel_tapAndHold	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_touchPanel_tapAndHold	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_touchPanel_tapAndHold	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_touchPanel_tapAndHold	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_touchPanel_tapAndHold	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_touchPanel_tapAndHold	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_touchPanel_triplePress	setting_jbl_place_gesture(setting_jbl_place_touch_panel,setting_jbl_gesture_triple_press)
+OD	jbl_p5_touchPanel_triplePress	action_other
+O	jbl_p5_touchPanel_triplePress	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_touchPanel_triplePress	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_touchPanel_triplePress	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_touchPanel_triplePress	nextTrack	setting_jbl_fn_next
+O	jbl_p5_touchPanel_triplePress	none	action_none
+O	jbl_p5_touchPanel_triplePress	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_touchPanel_triplePress	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_touchPanel_triplePress	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_touchPanel_triplePress	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_touchPanel_triplePress	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_touchPanel_triplePress	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_touchPanel_triplePress	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_touchPanel_triplePress	volumeUp	setting_jbl_fn_volume_up
+T	jbl_p5_touchPanel_tripleTap	setting_jbl_place_gesture(setting_jbl_place_touch_panel,setting_jbl_gesture_triple_tap)
+OD	jbl_p5_touchPanel_tripleTap	action_other
+O	jbl_p5_touchPanel_tripleTap	activateNativeVoiceAssistant	setting_jbl_fn_assistant
+O	jbl_p5_touchPanel_tripleTap	ambientSound	setting_jbl_fn_noise
+O	jbl_p5_touchPanel_tripleTap	eQOnOff	setting_jbl_fn_eq
+O	jbl_p5_touchPanel_tripleTap	nextTrack	setting_jbl_fn_next
+O	jbl_p5_touchPanel_tripleTap	none	action_none
+O	jbl_p5_touchPanel_tripleTap	playPause	setting_jbl_fn_play_pause
+O	jbl_p5_touchPanel_tripleTap	previousTrack	setting_jbl_fn_previous
+O	jbl_p5_touchPanel_tripleTap	spatialSoundControl	setting_jbl_fn_spatial
+O	jbl_p5_touchPanel_tripleTap	spatialSoundOnOff	setting_jbl_fn_spatial
+O	jbl_p5_touchPanel_tripleTap	talkThruOnOff	setting_jbl_fn_talk_thru
+O	jbl_p5_touchPanel_tripleTap	voiceAwareOnOff	setting_jbl_fn_voice_aware
+O	jbl_p5_touchPanel_tripleTap	volumeDown	setting_jbl_fn_volume_down
+O	jbl_p5_touchPanel_tripleTap	volumeUp	setting_jbl_fn_volume_up
 T	jbl_personifi	setting_jbl_personifi
 N	jbl_personifi	setting_jbl_personifi_note
 O	jbl_personifi	off	action_off
@@ -5106,9 +6723,22 @@ T	moondrop_dac_gain	setting_moondrop_dac_gain
 O	moondrop_dac_gain	high	setting_level_high
 O	moondrop_dac_gain	low	setting_level_low
 O	moondrop_dac_gain	medium	setting_level_medium
+O	moondrop_legacy_	both_double	setting_moondrop_ear_both: setting_touch_double
+O	moondrop_legacy_	both_hold1	setting_moondrop_ear_both: setting_moondrop_touch_hold1
 O	moondrop_legacy_	both_hold3	setting_moondrop_ear_both: setting_moondrop_touch_hold3
+O	moondrop_legacy_	both_single	setting_moondrop_ear_both: setting_touch_single
+O	moondrop_legacy_	both_triple	setting_moondrop_ear_both: setting_touch_triple
+O	moondrop_legacy_	left_double	setting_moondrop_ear_left: setting_touch_double
+O	moondrop_legacy_	left_hold1	setting_moondrop_ear_left: setting_moondrop_touch_hold1
+O	moondrop_legacy_	left_hold3	setting_moondrop_ear_left: setting_moondrop_touch_hold3
 O	moondrop_legacy_	left_single	setting_moondrop_ear_left: setting_touch_single
+O	moondrop_legacy_	left_triple	setting_moondrop_ear_left: setting_touch_triple
 O	moondrop_legacy_	none	action_none
+O	moondrop_legacy_	right_double	setting_moondrop_ear_right: setting_touch_double
+O	moondrop_legacy_	right_hold1	setting_moondrop_ear_right: setting_moondrop_touch_hold1
+O	moondrop_legacy_	right_hold3	setting_moondrop_ear_right: setting_moondrop_touch_hold3
+O	moondrop_legacy_	right_single	setting_moondrop_ear_right: setting_touch_single
+O	moondrop_legacy_	right_triple	setting_moondrop_ear_right: setting_touch_triple
 T	moondrop_prompt_tone	setting_moondrop_prompt_tone
 T	moondrop_prompt_volume	setting_moondrop_prompt_volume
 T	moondrop_sleep_list	setting_moondrop_sleep_list
@@ -5200,6 +6830,7 @@ O	nt_eq_band	hw_voice_boost	hw_voice_boost
 O	nt_eq_band	hw_voice_memo	hw_voice_memo
 O	nt_eq_band	hw_volume_down	hw_volume_down
 O	nt_eq_band	hw_volume_up	hw_volume_up
+T	nt_eq_gain_0	setting_nt_eq_gain(0)
 T	nt_eq_gain_1	setting_nt_eq_gain(1)
 L	nt_eq_gain_1	-12/1	db(-6)
 L	nt_eq_gain_1	-6/1	db(-3)
@@ -5337,6 +6968,8 @@ L	nt_eq_gain_1	45/100	db(+22.5)
 L	nt_eq_gain_1	60/100	db(+30)
 L	nt_eq_gain_1	90/100	db(+45)
 L	nt_eq_gain_1	100/100	db(+50)
+T	nt_eq_gain_10	setting_nt_eq_gain(10)
+T	nt_eq_gain_11	setting_nt_eq_gain(11)
 T	nt_eq_gain_2	setting_nt_eq_gain(2)
 L	nt_eq_gain_2	-12/1	db(-6)
 L	nt_eq_gain_2	-6/1	db(-3)
@@ -6296,6 +7929,7 @@ L	nt_eq_gain_8	45/100	db(+22.5)
 L	nt_eq_gain_8	60/100	db(+30)
 L	nt_eq_gain_8	90/100	db(+45)
 L	nt_eq_gain_8	100/100	db(+50)
+T	nt_eq_gain_9	setting_nt_eq_gain(9)
 T	nt_eq_hz	setting_nt_eq_hz
 L	nt_eq_hz	-12/1	hz(-12)
 L	nt_eq_hz	-6/1	hz(-6)
@@ -6596,19 +8230,6 @@ T	op_spatial	setting_op_spatial
 OD	op_spatial	action_off
 O	op_spatial	fixed	op_spatial_fixed
 O	op_spatial	head_tracking	op_spatial_head
-T	op_sw_11	setting_op_sw_11
-T	op_sw_17	setting_op_sw_17
-T	op_sw_19	setting_op_sw_19
-T	op_sw_24	setting_op_sw_24
-T	op_sw_28	setting_op_sw_28
-T	op_sw_29	setting_op_sw_29
-T	op_sw_4	setting_op_sw_4
-T	op_sw_50	setting_op_sw_50
-T	op_sw_53	setting_op_sw_53
-T	op_sw_55	setting_op_sw_55
-T	op_sw_58	setting_op_sw_58
-T	op_sw_59	setting_op_sw_59
-T	op_sw_9	setting_op_sw_9
 T	op_tap_level	setting_op_tap_level
 T	pause_taken_off	setting_pause_taken_off
 T	personalised_anc	setting_personalised_anc
@@ -6823,16 +8444,6 @@ O	press_speed	slower	setting_option_slower
 O	press_speed	slowest	setting_option_slowest
 T	prompt_volume	setting_ef_prompt_volume
 G	psap	setting_group_psap
-T	qcy_music_mode	setting_qcy_music_mode
-N	qcy_music_mode	setting_qcy_music_mode_note
-OD	qcy_music_mode	setting_qcy_mode_music
-O	qcy_music_mode	gaming	action_game_mode
-O	qcy_music_mode	movie	setting_qcy_mode_movie
-T	qcy_touch_sensitivity	setting_qcy_touch_sensitivity
-N	qcy_touch_sensitivity	setting_qcy_touch_sensitivity_note
-OD	qcy_touch_sensitivity	setting_qcy_sensitivity_normal
-O	qcy_touch_sensitivity	high	setting_level_high
-O	qcy_touch_sensitivity	medium	setting_level_medium
 T	relieve_pressure	setting_relieve_pressure
 N	relieve_pressure	setting_relieve_pressure_note
 T	restart	setting_restart
@@ -7889,51 +9500,7 @@ T	sh_nautilus_anc_state	setting_sh_nautilus_anc_state
 OD	sh_nautilus_anc_state	setting_sh_adaptive_anc
 O	sh_nautilus_anc_state	off	action_off
 O	sh_nautilus_anc_state	on	setting_anc
-T	sh_nautilus_boost	setting_sh_nautilus_boost
-OD	sh_nautilus_boost	setting_sh_nautilus_voice
-O	sh_nautilus_boost	far	setting_sh_nautilus_far
-O	sh_nautilus_boost	high	setting_level_high
-O	sh_nautilus_boost	low	setting_level_low
-O	sh_nautilus_boost	medium	setting_level_medium
-O	sh_nautilus_boost	near	setting_sh_nautilus_near
-O	sh_nautilus_boost	off	action_off
-O	sh_nautilus_boost	on	setting_sh_nautilus_on
-O	sh_nautilus_boost	rumble	setting_sh_nautilus_rumble
-O	sh_nautilus_boost	thump	setting_sh_nautilus_thump
-T	sh_nautilus_dlc	setting_sh_nautilus_dlc
-OD	sh_nautilus_dlc	setting_sh_nautilus_voice
-O	sh_nautilus_dlc	far	setting_sh_nautilus_far
-O	sh_nautilus_dlc	high	setting_level_high
-O	sh_nautilus_dlc	low	setting_level_low
-O	sh_nautilus_dlc	medium	setting_level_medium
-O	sh_nautilus_dlc	near	setting_sh_nautilus_near
-O	sh_nautilus_dlc	off	action_off
-O	sh_nautilus_dlc	on	setting_sh_nautilus_on
-O	sh_nautilus_dlc	rumble	setting_sh_nautilus_rumble
-O	sh_nautilus_dlc	thump	setting_sh_nautilus_thump
 T	sh_nautilus_preset	setting_sh_nautilus_preset
-T	sh_nautilus_reverb	setting_sh_nautilus_reverb
-OD	sh_nautilus_reverb	setting_sh_nautilus_voice
-O	sh_nautilus_reverb	far	setting_sh_nautilus_far
-O	sh_nautilus_reverb	high	setting_level_high
-O	sh_nautilus_reverb	low	setting_level_low
-O	sh_nautilus_reverb	medium	setting_level_medium
-O	sh_nautilus_reverb	near	setting_sh_nautilus_near
-O	sh_nautilus_reverb	off	action_off
-O	sh_nautilus_reverb	on	setting_sh_nautilus_on
-O	sh_nautilus_reverb	rumble	setting_sh_nautilus_rumble
-O	sh_nautilus_reverb	thump	setting_sh_nautilus_thump
-T	sh_nautilus_spatial	setting_sh_nautilus_spatial
-OD	sh_nautilus_spatial	setting_sh_nautilus_voice
-O	sh_nautilus_spatial	far	setting_sh_nautilus_far
-O	sh_nautilus_spatial	high	setting_level_high
-O	sh_nautilus_spatial	low	setting_level_low
-O	sh_nautilus_spatial	medium	setting_level_medium
-O	sh_nautilus_spatial	near	setting_sh_nautilus_near
-O	sh_nautilus_spatial	off	action_off
-O	sh_nautilus_spatial	on	setting_sh_nautilus_on
-O	sh_nautilus_spatial	rumble	setting_sh_nautilus_rumble
-O	sh_nautilus_spatial	thump	setting_sh_nautilus_thump
 T	sh_on_head	setting_sh_on_head
 T	sh_open_eartip	setting_sh_open_eartip
 T	sh_pause_transparent	setting_sh_pause_transparent
@@ -7992,7 +9559,6 @@ O	sidetone_level	low	setting_level_low
 O	sidetone_level	medium	setting_level_medium
 O	sidetone_level	off	setting_level_off
 O	sidetone_level	wind	setting_anr_wind
-T	siren	setting_siren
 T	siren_detect	setting_siren_detect
 T	sk_adaptive_anc	setting_sk_adaptive_anc
 T	sk_anc_level	setting_sk_anc_level
@@ -8011,62 +9577,6 @@ O	sk_button_	track_back	setting_sk_action_track_back
 O	sk_button_	track_forward	setting_sk_action_track_forward
 O	sk_button_	volume_down	setting_sk_action_volume_down
 O	sk_button_	volume_up	setting_sk_action_volume_up
-T	sk_button_double	setting_sk_button_double
-OD	sk_button_double	setting_sk_action_voice_assistant
-O	sk_button_double	cycle_eq	setting_sk_action_cycle_eq
-O	sk_button_double	head_tracking	setting_sk_action_head_tracking
-O	sk_button_double	none	setting_sk_action_none
-O	sk_button_double	play_pause	setting_sk_action_play_pause
-O	sk_button_double	spatial	setting_sk_action_spatial
-O	sk_button_double	spotify	setting_sk_action_spotify
-O	sk_button_double	stay_aware	setting_sk_action_stay_aware
-O	sk_button_double	take_photo	setting_sk_action_take_photo
-O	sk_button_double	track_back	setting_sk_action_track_back
-O	sk_button_double	track_forward	setting_sk_action_track_forward
-O	sk_button_double	volume_down	setting_sk_action_volume_down
-O	sk_button_double	volume_up	setting_sk_action_volume_up
-T	sk_button_hold	setting_sk_button_hold
-OD	sk_button_hold	setting_sk_action_voice_assistant
-O	sk_button_hold	cycle_eq	setting_sk_action_cycle_eq
-O	sk_button_hold	head_tracking	setting_sk_action_head_tracking
-O	sk_button_hold	none	setting_sk_action_none
-O	sk_button_hold	play_pause	setting_sk_action_play_pause
-O	sk_button_hold	spatial	setting_sk_action_spatial
-O	sk_button_hold	spotify	setting_sk_action_spotify
-O	sk_button_hold	stay_aware	setting_sk_action_stay_aware
-O	sk_button_hold	take_photo	setting_sk_action_take_photo
-O	sk_button_hold	track_back	setting_sk_action_track_back
-O	sk_button_hold	track_forward	setting_sk_action_track_forward
-O	sk_button_hold	volume_down	setting_sk_action_volume_down
-O	sk_button_hold	volume_up	setting_sk_action_volume_up
-T	sk_button_single	setting_sk_button_single
-OD	sk_button_single	setting_sk_action_voice_assistant
-O	sk_button_single	cycle_eq	setting_sk_action_cycle_eq
-O	sk_button_single	head_tracking	setting_sk_action_head_tracking
-O	sk_button_single	none	setting_sk_action_none
-O	sk_button_single	play_pause	setting_sk_action_play_pause
-O	sk_button_single	spatial	setting_sk_action_spatial
-O	sk_button_single	spotify	setting_sk_action_spotify
-O	sk_button_single	stay_aware	setting_sk_action_stay_aware
-O	sk_button_single	take_photo	setting_sk_action_take_photo
-O	sk_button_single	track_back	setting_sk_action_track_back
-O	sk_button_single	track_forward	setting_sk_action_track_forward
-O	sk_button_single	volume_down	setting_sk_action_volume_down
-O	sk_button_single	volume_up	setting_sk_action_volume_up
-T	sk_button_triple	setting_sk_button_triple
-OD	sk_button_triple	setting_sk_action_voice_assistant
-O	sk_button_triple	cycle_eq	setting_sk_action_cycle_eq
-O	sk_button_triple	head_tracking	setting_sk_action_head_tracking
-O	sk_button_triple	none	setting_sk_action_none
-O	sk_button_triple	play_pause	setting_sk_action_play_pause
-O	sk_button_triple	spatial	setting_sk_action_spatial
-O	sk_button_triple	spotify	setting_sk_action_spotify
-O	sk_button_triple	stay_aware	setting_sk_action_stay_aware
-O	sk_button_triple	take_photo	setting_sk_action_take_photo
-O	sk_button_triple	track_back	setting_sk_action_track_back
-O	sk_button_triple	track_forward	setting_sk_action_track_forward
-O	sk_button_triple	volume_down	setting_sk_action_volume_down
-O	sk_button_triple	volume_up	setting_sk_action_volume_up
 G	sk_buttons	setting_group_buttons
 T	sk_chat_mix	setting_sk_chat_mix
 T	sk_crusher_active	setting_sk_crusher_active
@@ -8109,118 +9619,6 @@ O	sk_rbutton_	track_back	setting_sk_action_track_back
 O	sk_rbutton_	track_forward	setting_sk_action_track_forward
 O	sk_rbutton_	volume_down	setting_sk_action_volume_down
 O	sk_rbutton_	volume_up	setting_sk_action_volume_up
-T	sk_rbutton_left_double	setting_sk_rbutton_left_double
-OD	sk_rbutton_left_double	setting_sk_action_voice_assistant
-O	sk_rbutton_left_double	cycle_eq	setting_sk_action_cycle_eq
-O	sk_rbutton_left_double	head_tracking	setting_sk_action_head_tracking
-O	sk_rbutton_left_double	none	setting_sk_action_none
-O	sk_rbutton_left_double	play_pause	setting_sk_action_play_pause
-O	sk_rbutton_left_double	spatial	setting_sk_action_spatial
-O	sk_rbutton_left_double	spotify	setting_sk_action_spotify
-O	sk_rbutton_left_double	stay_aware	setting_sk_action_stay_aware
-O	sk_rbutton_left_double	take_photo	setting_sk_action_take_photo
-O	sk_rbutton_left_double	track_back	setting_sk_action_track_back
-O	sk_rbutton_left_double	track_forward	setting_sk_action_track_forward
-O	sk_rbutton_left_double	volume_down	setting_sk_action_volume_down
-O	sk_rbutton_left_double	volume_up	setting_sk_action_volume_up
-T	sk_rbutton_left_hold	setting_sk_rbutton_left_hold
-OD	sk_rbutton_left_hold	setting_sk_action_voice_assistant
-O	sk_rbutton_left_hold	cycle_eq	setting_sk_action_cycle_eq
-O	sk_rbutton_left_hold	head_tracking	setting_sk_action_head_tracking
-O	sk_rbutton_left_hold	none	setting_sk_action_none
-O	sk_rbutton_left_hold	play_pause	setting_sk_action_play_pause
-O	sk_rbutton_left_hold	spatial	setting_sk_action_spatial
-O	sk_rbutton_left_hold	spotify	setting_sk_action_spotify
-O	sk_rbutton_left_hold	stay_aware	setting_sk_action_stay_aware
-O	sk_rbutton_left_hold	take_photo	setting_sk_action_take_photo
-O	sk_rbutton_left_hold	track_back	setting_sk_action_track_back
-O	sk_rbutton_left_hold	track_forward	setting_sk_action_track_forward
-O	sk_rbutton_left_hold	volume_down	setting_sk_action_volume_down
-O	sk_rbutton_left_hold	volume_up	setting_sk_action_volume_up
-T	sk_rbutton_left_single	setting_sk_rbutton_left_single
-OD	sk_rbutton_left_single	setting_sk_action_voice_assistant
-O	sk_rbutton_left_single	cycle_eq	setting_sk_action_cycle_eq
-O	sk_rbutton_left_single	head_tracking	setting_sk_action_head_tracking
-O	sk_rbutton_left_single	none	setting_sk_action_none
-O	sk_rbutton_left_single	play_pause	setting_sk_action_play_pause
-O	sk_rbutton_left_single	spatial	setting_sk_action_spatial
-O	sk_rbutton_left_single	spotify	setting_sk_action_spotify
-O	sk_rbutton_left_single	stay_aware	setting_sk_action_stay_aware
-O	sk_rbutton_left_single	take_photo	setting_sk_action_take_photo
-O	sk_rbutton_left_single	track_back	setting_sk_action_track_back
-O	sk_rbutton_left_single	track_forward	setting_sk_action_track_forward
-O	sk_rbutton_left_single	volume_down	setting_sk_action_volume_down
-O	sk_rbutton_left_single	volume_up	setting_sk_action_volume_up
-T	sk_rbutton_left_triple	setting_sk_rbutton_left_triple
-OD	sk_rbutton_left_triple	setting_sk_action_voice_assistant
-O	sk_rbutton_left_triple	cycle_eq	setting_sk_action_cycle_eq
-O	sk_rbutton_left_triple	head_tracking	setting_sk_action_head_tracking
-O	sk_rbutton_left_triple	none	setting_sk_action_none
-O	sk_rbutton_left_triple	play_pause	setting_sk_action_play_pause
-O	sk_rbutton_left_triple	spatial	setting_sk_action_spatial
-O	sk_rbutton_left_triple	spotify	setting_sk_action_spotify
-O	sk_rbutton_left_triple	stay_aware	setting_sk_action_stay_aware
-O	sk_rbutton_left_triple	take_photo	setting_sk_action_take_photo
-O	sk_rbutton_left_triple	track_back	setting_sk_action_track_back
-O	sk_rbutton_left_triple	track_forward	setting_sk_action_track_forward
-O	sk_rbutton_left_triple	volume_down	setting_sk_action_volume_down
-O	sk_rbutton_left_triple	volume_up	setting_sk_action_volume_up
-T	sk_rbutton_right_double	setting_sk_rbutton_right_double
-OD	sk_rbutton_right_double	setting_sk_action_voice_assistant
-O	sk_rbutton_right_double	cycle_eq	setting_sk_action_cycle_eq
-O	sk_rbutton_right_double	head_tracking	setting_sk_action_head_tracking
-O	sk_rbutton_right_double	none	setting_sk_action_none
-O	sk_rbutton_right_double	play_pause	setting_sk_action_play_pause
-O	sk_rbutton_right_double	spatial	setting_sk_action_spatial
-O	sk_rbutton_right_double	spotify	setting_sk_action_spotify
-O	sk_rbutton_right_double	stay_aware	setting_sk_action_stay_aware
-O	sk_rbutton_right_double	take_photo	setting_sk_action_take_photo
-O	sk_rbutton_right_double	track_back	setting_sk_action_track_back
-O	sk_rbutton_right_double	track_forward	setting_sk_action_track_forward
-O	sk_rbutton_right_double	volume_down	setting_sk_action_volume_down
-O	sk_rbutton_right_double	volume_up	setting_sk_action_volume_up
-T	sk_rbutton_right_hold	setting_sk_rbutton_right_hold
-OD	sk_rbutton_right_hold	setting_sk_action_voice_assistant
-O	sk_rbutton_right_hold	cycle_eq	setting_sk_action_cycle_eq
-O	sk_rbutton_right_hold	head_tracking	setting_sk_action_head_tracking
-O	sk_rbutton_right_hold	none	setting_sk_action_none
-O	sk_rbutton_right_hold	play_pause	setting_sk_action_play_pause
-O	sk_rbutton_right_hold	spatial	setting_sk_action_spatial
-O	sk_rbutton_right_hold	spotify	setting_sk_action_spotify
-O	sk_rbutton_right_hold	stay_aware	setting_sk_action_stay_aware
-O	sk_rbutton_right_hold	take_photo	setting_sk_action_take_photo
-O	sk_rbutton_right_hold	track_back	setting_sk_action_track_back
-O	sk_rbutton_right_hold	track_forward	setting_sk_action_track_forward
-O	sk_rbutton_right_hold	volume_down	setting_sk_action_volume_down
-O	sk_rbutton_right_hold	volume_up	setting_sk_action_volume_up
-T	sk_rbutton_right_single	setting_sk_rbutton_right_single
-OD	sk_rbutton_right_single	setting_sk_action_voice_assistant
-O	sk_rbutton_right_single	cycle_eq	setting_sk_action_cycle_eq
-O	sk_rbutton_right_single	head_tracking	setting_sk_action_head_tracking
-O	sk_rbutton_right_single	none	setting_sk_action_none
-O	sk_rbutton_right_single	play_pause	setting_sk_action_play_pause
-O	sk_rbutton_right_single	spatial	setting_sk_action_spatial
-O	sk_rbutton_right_single	spotify	setting_sk_action_spotify
-O	sk_rbutton_right_single	stay_aware	setting_sk_action_stay_aware
-O	sk_rbutton_right_single	take_photo	setting_sk_action_take_photo
-O	sk_rbutton_right_single	track_back	setting_sk_action_track_back
-O	sk_rbutton_right_single	track_forward	setting_sk_action_track_forward
-O	sk_rbutton_right_single	volume_down	setting_sk_action_volume_down
-O	sk_rbutton_right_single	volume_up	setting_sk_action_volume_up
-T	sk_rbutton_right_triple	setting_sk_rbutton_right_triple
-OD	sk_rbutton_right_triple	setting_sk_action_voice_assistant
-O	sk_rbutton_right_triple	cycle_eq	setting_sk_action_cycle_eq
-O	sk_rbutton_right_triple	head_tracking	setting_sk_action_head_tracking
-O	sk_rbutton_right_triple	none	setting_sk_action_none
-O	sk_rbutton_right_triple	play_pause	setting_sk_action_play_pause
-O	sk_rbutton_right_triple	spatial	setting_sk_action_spatial
-O	sk_rbutton_right_triple	spotify	setting_sk_action_spotify
-O	sk_rbutton_right_triple	stay_aware	setting_sk_action_stay_aware
-O	sk_rbutton_right_triple	take_photo	setting_sk_action_take_photo
-O	sk_rbutton_right_triple	track_back	setting_sk_action_track_back
-O	sk_rbutton_right_triple	track_forward	setting_sk_action_track_forward
-O	sk_rbutton_right_triple	volume_down	setting_sk_action_volume_down
-O	sk_rbutton_right_triple	volume_up	setting_sk_action_volume_up
 T	sk_reduced_prompts	setting_sk_reduced_prompts
 T	sk_sidetone	setting_sk_sidetone
 T	sk_sidetone_level	setting_sk_sidetone_level
@@ -8452,7 +9850,15 @@ OD	smart_playback	setting_level_off
 O	smart_playback	pause	setting_playback_pause
 O	smart_playback	pause_play	setting_playback_pause_play
 T	sony_gs_	
+T	sony_gs_FACETAP_SETTING	setting_wide_area_tap
 T	sony_gs_NC_OPTIMIZER	Nc optimizer
+T	sony_gs_OTHER_SETTING	Other
+T	sony_gs_SELECTABLE_FACETAP_SETTING	setting_wide_area_tap
+T	sony_gs_SIDETONE_SETTING	setting_sidetone
+T	sony_gs_TAP_SENSITIVITY_SETTING	setting_tap_sensitivity
+T	sony_gs_TOUCH_PANEL_SETTING	setting_touch_panel
+T	sony_gs_TWS_ONE_SIDE_USE_NCASM_SETTING	setting_noise_one_earbud
+T	sony_gs_VOICE_GUIDANCE_SETTING	setting_voice_guidance
 T	sony_gs_Wind_noise	Wind noise
 T	sony_gs_raw:Some title	Some title
 G	sound	setting_group_sound
@@ -8470,28 +9876,10 @@ T	sound_mode	setting_sound_mode
 N	sound_mode	setting_sound_mode_note
 OD	sound_mode	setting_sound_mode_music
 O	sound_mode	sleep_mode	setting_sound_mode_sleep
-T	sp_anc_env_adaptive	setting_anc_env_adaptive
-T	sp_dolby	setting_dolby
-T	sp_dolby_mode	setting_sp_dolby_mode
-OD	sp_dolby_mode	setting_panoramic_music
-O	sp_dolby_mode	movie	setting_panoramic_movie
-T	sp_dynamic_bass	setting_dynamic_bass
-T	sp_dynamic_eq	setting_sp_dynamic_eq
-T	sp_fall_detection	setting_fall_detection
-T	sp_hearing_protection	setting_hearing_protection
-T	sp_light_effect	setting_light_effect
-T	sp_movie_mode	setting_movie_mode
 T	sp_panoramic_sound	setting_panoramic_sound
 OD	sp_panoramic_sound	setting_panoramic_normal
 O	sp_panoramic_sound	movie	setting_panoramic_movie
 O	sp_panoramic_sound	music	setting_panoramic_music
-T	sp_personal_volume	setting_personalized_volume
-T	sp_privacy_mode	setting_privacy_mode
-T	sp_spatial_audio	setting_sp_spatial_audio
-T	sp_spatial_audio_mode	setting_sp_spatial_audio_mode
-OD	sp_spatial_audio_mode	setting_panoramic_music
-O	sp_spatial_audio_mode	movie	setting_panoramic_movie
-T	sp_volume_balance	setting_balance
 T	spatial_audio	setting_spatial_audio
 N	spatial_audio	setting_spatial_audio_note
 T	spatial_audio_mode	setting_bose_spatial_audio
@@ -8506,11 +9894,8 @@ T	talk_thru	setting_talk_thru
 N	talk_thru	setting_talk_thru_note
 G	touch	setting_group_touch
 G	touch_buttons	touch_controls
-G	touch_case	setting_group_touch_case
 N	touch_controls	touch_controls_note
 G	touch_default	touch_controls
-G	touch_dial	setting_group_touch_dial
-GN	touch_dial	setting_group_touch_dial_note
 T	touch_double	setting_touch_double
 T	touch_double_call	setting_touch_double_call
 T	touch_double_call_case	setting_dial_double_call
@@ -8821,6 +10206,9 @@ O	touch_double_dial	volume_control	action_volume_control
 O	touch_double_dial	volume_down	action_volume_down
 O	touch_double_dial	volume_up	action_volume_up
 O	touch_double_dial	wind	scene_wind
+T	touch_double_hold_left	setting_touch_double_hold
+T	touch_double_hold_right	setting_touch_double_hold
+T	touch_double_hold_whole	setting_touch_double_hold
 T	touch_double_left	setting_touch_double
 OD	touch_double_left	action_other
 O	touch_double_left	adjust_volume	action_volume_control
@@ -8954,7 +10342,13 @@ O	touch_double_whole	volume_down	action_volume_down
 O	touch_double_whole	volume_up	action_volume_up
 O	touch_double_whole	wind	scene_wind
 T	touch_hold	setting_touch_hold
+T	touch_hold_button_left	setting_button_hold
+T	touch_hold_button_right	setting_button_hold
+T	touch_hold_button_whole	setting_button_hold
 T	touch_hold_call	setting_touch_hold_call
+T	touch_hold_call_left	setting_touch_hold_call
+T	touch_hold_call_right	setting_touch_hold_call
+T	touch_hold_call_whole	setting_touch_hold_call
 T	touch_hold_case	setting_dial_hold
 OD	touch_hold_case	action_other
 O	touch_hold_case	adjust_volume	action_volume_control
@@ -9131,6 +10525,9 @@ O	touch_hold_right	volume_control	action_volume_control
 O	touch_hold_right	volume_down	action_volume_down
 O	touch_hold_right	volume_up	action_volume_up
 O	touch_hold_right	wind	scene_wind
+T	touch_hold_roller_left	setting_roller_hold
+T	touch_hold_roller_right	setting_roller_hold
+T	touch_hold_roller_whole	setting_roller_hold
 T	touch_hold_whole	setting_touch_hold
 OD	touch_hold_whole	action_other
 O	touch_hold_whole	adjust_volume	action_volume_control
@@ -9182,6 +10579,9 @@ N	touch_panel_backlight_off	setting_touch_panel_backlight_off_note
 G	touch_right	setting_group_touch_right
 G	touch_sensitivity	setting_group_touch_sensitivity
 T	touch_single	setting_touch_single
+T	touch_single_button_left	setting_button_press
+T	touch_single_button_right	setting_button_press
+T	touch_single_button_whole	setting_button_press
 T	touch_single_case	setting_dial_press
 OD	touch_single_case	action_other
 O	touch_single_case	adjust_volume	action_volume_control
@@ -9358,6 +10758,12 @@ O	touch_single_right	volume_control	action_volume_control
 O	touch_single_right	volume_down	action_volume_down
 O	touch_single_right	volume_up	action_volume_up
 O	touch_single_right	wind	scene_wind
+T	touch_single_roller_left	setting_roller_press
+T	touch_single_roller_right	setting_roller_press
+T	touch_single_roller_whole	setting_roller_press
+T	touch_single_slider_left	setting_slider
+T	touch_single_slider_right	setting_slider
+T	touch_single_slider_whole	setting_slider
 T	touch_single_whole	setting_touch_single
 OD	touch_single_whole	action_other
 O	touch_single_whole	adjust_volume	action_volume_control

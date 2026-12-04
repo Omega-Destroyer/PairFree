@@ -4,6 +4,7 @@
   "prefix": [
     "baseus_"
   ],
+  "complete": true,
   "titles": {
     "baseus_alarm_count": "setting_baseus_alarm_count",
     "baseus_alarm_enabled": "setting_baseus_alarm_enabled",
@@ -76,5 +77,307 @@
   "action_stop": {
     "baseus_alarm_preview": "setting_baseus_alarm_preview_stop",
     "baseus_pair_device": "setting_baseus_pair_stop"
+  },
+  "options": {
+    "t_baseus_alarm_snooze": {
+      "#": [
+        "jb_fixed_min({o})"
+      ],
+      "*": [
+        "{o}"
+      ],
+      "0": [
+        "action_off"
+      ],
+      "00": [
+        "jb_fixed_min({n})"
+      ],
+      "01": [
+        "jb_fixed_min({n})"
+      ],
+      "02": [
+        "jb_fixed_min({n})"
+      ]
+    },
+    "t_baseus_alarm_sound": {
+      "#": [
+        "setting_baseus_alarm_sound_id({o})"
+      ],
+      "*": [
+        "{o}"
+      ],
+      "0": [
+        "setting_baseus_alarm_sound_default"
+      ],
+      "00": [
+        "setting_baseus_alarm_sound_id({n})"
+      ],
+      "01": [
+        "setting_baseus_alarm_sound_id({n})"
+      ],
+      "02": [
+        "setting_baseus_alarm_sound_id({n})"
+      ]
+    },
+    "t_baseus_anc_scene": {
+      "*": [
+        "setting_effect_custom"
+      ],
+      "adaptive": [
+        "scene_adaptive"
+      ],
+      "commute": [
+        "setting_baseus_scene_commute"
+      ],
+      "deep": [
+        "setting_baseus_scene_deep"
+      ],
+      "indoor": [
+        "setting_baseus_scene_indoor"
+      ],
+      "mild": [
+        "setting_baseus_scene_mild"
+      ],
+      "normal": [
+        "setting_baseus_scene_normal"
+      ],
+      "outdoor": [
+        "setting_baseus_scene_outdoor"
+      ],
+      "travel": [
+        "setting_baseus_scene_travel"
+      ]
+    },
+    "t_baseus_double_press": {
+      "*": [
+        "unknown"
+      ],
+      "bass_boost": [
+        "action_bass_boost"
+      ],
+      "low_latency": [
+        "setting_sh_low_latency"
+      ],
+      "spatial_audio": [
+        "action_spatial_audio"
+      ],
+      "voice_assistant": [
+        "action_voice_assistant"
+      ]
+    },
+    "t_baseus_dynamic_sound": {
+      "*": [
+        "action_off"
+      ],
+      "bass": [
+        "setting_baseus_dynamic_bass"
+      ],
+      "dynamic": [
+        "setting_baseus_dynamic_mode"
+      ]
+    },
+    "t_baseus_gesture_": {
+      "*": [
+        "unknown"
+      ],
+      "assistant": [
+        "action_voice_assistant"
+      ],
+      "bass_boost": [
+        "action_bass_boost"
+      ],
+      "gaming": [
+        "action_game_mode"
+      ],
+      "lighting": [
+        "setting_baseus_lighting"
+      ],
+      "low_latency": [
+        "setting_sh_low_latency"
+      ],
+      "next_track": [
+        "action_next"
+      ],
+      "noise_control": [
+        "action_anc_cycle"
+      ],
+      "none": [
+        "action_none"
+      ],
+      "play_pause": [
+        "action_play_pause"
+      ],
+      "previous_track": [
+        "action_previous"
+      ],
+      "rapid_mode": [
+        "setting_baseus_rapid_mode"
+      ],
+      "sleep_mode": [
+        "setting_sleep_mode"
+      ],
+      "spatial_audio": [
+        "action_spatial_audio"
+      ],
+      "volume_down": [
+        "action_volume_down"
+      ],
+      "volume_up": [
+        "action_volume_up"
+      ]
+    },
+    "t_baseus_lamp_color": {
+      "#": [
+        "setting_baseus_lamp_color_id({n+1})"
+      ],
+      "*": [
+        "{o}"
+      ]
+    },
+    "t_baseus_lamp_flash": {
+      "*": [
+        "setting_sk_led_solid"
+      ],
+      "1": [
+        "setting_sk_led_breathing"
+      ]
+    },
+    "t_baseus_lamp_mode": {
+      "*": [
+        "setting_baseus_lamp_smart"
+      ],
+      "custom": [
+        "setting_effect_custom"
+      ],
+      "default": [
+        "setting_option_default"
+      ],
+      "off": [
+        "action_off"
+      ]
+    },
+    "t_baseus_lamp_preset": {
+      "*": [
+        "setting_baseus_lamp_orange_solid"
+      ],
+      "0": [
+        "setting_baseus_lamp_blue_breathing"
+      ],
+      "1": [
+        "setting_baseus_lamp_blue_solid"
+      ],
+      "2": [
+        "setting_baseus_lamp_orange_breathing"
+      ]
+    },
+    "t_baseus_shutter_": {
+      "*": [
+        "setting_baseus_shutter_delayed"
+      ],
+      "0": [
+        "setting_baseus_shutter_immediate"
+      ]
+    },
+    "t_baseus_sleep_volume": {
+      "*": [
+        "op_level_standard"
+      ],
+      "enhanced": [
+        "setting_baseus_volume_enhanced"
+      ]
+    },
+    "t_baseus_sound_fit": {
+      "*": [
+        "action_off"
+      ]
+    },
+    "t_baseus_spatial_mode": {
+      "*": [
+        "action_off"
+      ],
+      "cinema": [
+        "setting_upmix_option_cinema"
+      ],
+      "gaming": [
+        "action_game_mode"
+      ],
+      "music": [
+        "setting_sound_mode_music"
+      ]
+    },
+    "t_baseus_transparency_mode": {
+      "*": [
+        "setting_baseus_transparency_full"
+      ],
+      "voice": [
+        "setting_baseus_transparency_voice"
+      ]
+    },
+    "t_baseus_volume_limit": {
+      "*": [
+        "jb_fixed_db({o})"
+      ],
+      "0": [
+        "action_off"
+      ]
+    }
+  },
+  "option_keys": {
+    "baseus_alarm_snooze": "t_baseus_alarm_snooze",
+    "baseus_alarm_sound": "t_baseus_alarm_sound",
+    "baseus_anc_scene": "t_baseus_anc_scene",
+    "baseus_double_press": "t_baseus_double_press",
+    "baseus_dynamic_sound": "t_baseus_dynamic_sound",
+    "baseus_hold": "t_baseus_double_press",
+    "baseus_lamp_color": "t_baseus_lamp_color",
+    "baseus_lamp_flash": "t_baseus_lamp_flash",
+    "baseus_lamp_mode": "t_baseus_lamp_mode",
+    "baseus_lamp_preset": "t_baseus_lamp_preset",
+    "baseus_shutter_": "t_baseus_shutter_",
+    "baseus_sleep_volume": "t_baseus_sleep_volume",
+    "baseus_sound_fit": "t_baseus_sound_fit",
+    "baseus_spatial_mode": "t_baseus_spatial_mode",
+    "baseus_transparency_mode": "t_baseus_transparency_mode",
+    "baseus_triple_press": "t_baseus_double_press",
+    "baseus_volume_limit": "t_baseus_volume_limit"
+  },
+  "option_prefixes": {
+    "baseus_gesture_": "t_baseus_gesture_"
+  },
+  "title_prefixes": {
+    "baseus_alarm_switch_": "{last}",
+    "baseus_alarm_edit_": "setting_baseus_alarm_edit({last})",
+    "baseus_peer_link_": "setting_baseus_peer_connection",
+    "baseus_shutter_": "setting_baseus_shutter",
+    "baseus_anc_cycle_": "{last:0=action_off;1=anc_cancelling;*=anc_transparency}"
+  },
+  "action_start_prefixes": {
+    "baseus_peer_forget_": "setting_baseus_peer_forget",
+    "baseus_alarm_edit_": "{title}"
+  },
+  "text_dialogs": {
+    "baseus_alarm_time": {
+      "hint": "setting_baseus_alarm_time_hint",
+      "confirm": "setting_baseus_alarm_save",
+      "initial_value": true
+    }
+  },
+  "confirm": {
+    "actions": {
+      "baseus_alarm_delete": {
+        "body": "setting_baseus_alarm_delete_body"
+      },
+      "baseus_tip_reset": {
+        "body": "setting_baseus_tip_reset_body"
+      }
+    },
+    "action_prefixes": {
+      "baseus_peer_forget_": {
+        "body": "setting_baseus_peer_forget_body"
+      }
+    }
+  },
+  "action_stop_prefixes": {
+    "baseus_alarm_edit_": "{title}"
   }
 }

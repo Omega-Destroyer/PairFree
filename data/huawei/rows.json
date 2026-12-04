@@ -4,6 +4,7 @@
   "prefix": [
     "hw_"
   ],
+  "complete": true,
   "titles": {
     "hw_adaptive_sensitivity": "setting_hw_adaptive_sensitivity",
     "hw_adaptive_volume": "setting_hw_adaptive_volume",
@@ -114,5 +115,21 @@
   "action_stop": {
     "hw_ring_left": "setting_find_stop",
     "hw_ring_right": "setting_find_stop"
-  }
+  },
+  "confirm": {
+    "choices": {
+      "hw_eq_delete": {
+        "body": "setting_hw_eq_delete_body({o})",
+        "confirm": "setting_hw_eq_delete_confirm"
+      }
+    },
+    "actions": {
+      "hw_pair_new": {
+        "body": "setting_hw_pair_new_body"
+      }
+    }
+  },
+  "information_words": [
+    "hw_sleep_state"
+  ]
 }

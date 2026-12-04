@@ -15,6 +15,8 @@ object BoseRows {
             "bose_button_128" to "setting_bose_button_shortcut",
             "bose_button_16" to "setting_bose_button_action",
             "bose_button_2" to "setting_bose_button_assistant",
+            "bose_button_3" to "setting_bose_button_shortcut_side(@right)",
+            "bose_button_4" to "setting_bose_button_shortcut_side(@left)",
             "bose_cnc_persistence" to "setting_bose_cnc_persistence",
             "bose_conversation_mode" to "setting_bose_conversation_mode",
             "bose_default_mode" to "setting_bose_default_mode",
@@ -39,6 +41,9 @@ object BoseRows {
             "bose_volume_control" to "setting_bose_volume_control",
             "bose_wind_block" to "setting_bose_wind_block",
         ),
+        titlePrefixes = mapOf(
+            "bose_button_" to "setting_bose_button_shortcut",
+        ),
         notes = mapOf(
             "bose_anc_level" to "setting_bose_anc_level_note",
             "bose_default_mode" to "setting_bose_default_mode_note",
@@ -49,6 +54,49 @@ object BoseRows {
             "bose_teams_button" to "setting_bose_teams_button_note",
             "bose_volume" to "setting_bose_volume_note",
             "bose_volume_control" to "setting_bose_volume_control_note",
+        ),
+        options = mapOf(
+            "t_bose_button_" to mapOf(
+                "*" to listOf("setting_bose_action_other"),
+                "@any" to listOf("{any}"),
+                "battery_level" to listOf("setting_bose_action_battery"),
+                "cnc_down" to listOf("setting_bose_action_cnc_down"),
+                "cnc_up" to listOf("setting_bose_action_cnc_up"),
+                "conversation_mode" to listOf("setting_bose_action_conversation"),
+                "disabled" to listOf("action_none"),
+                "modes_carousel" to listOf("action_change_mode"),
+                "noise_cycle" to listOf("action_anc_cycle"),
+                "play_pause" to listOf("action_play_pause"),
+                "spatial_audio" to listOf("setting_bose_spatial_audio"),
+                "switch_device" to listOf("setting_bose_action_switch_device"),
+                "track_back" to listOf("action_previous"),
+                "track_forward" to listOf("action_next"),
+                "voice_assistant" to listOf("action_voice_assistant"),
+                "volume_presets" to listOf("setting_bose_action_volume_presets"),
+                "wind_mode" to listOf("setting_bose_action_wind"),
+            ),
+            "t_bose_teams_button" to mapOf(
+                "*" to listOf("setting_bose_teams_combination"),
+                "@any" to listOf("{any}"),
+                "bose_teams_dedicated" to listOf("setting_bose_teams_dedicated"),
+            ),
+            "t_bose_volume_control" to mapOf(
+                "*" to listOf("action_off"),
+                "@any" to listOf("{any}"),
+                "bose_volume_buttons" to listOf("setting_bose_volume_buttons"),
+                "bose_volume_motion" to listOf("setting_bose_volume_motion"),
+                "bose_volume_touch" to listOf("setting_bose_volume_touch"),
+            ),
+        ),
+        optionKeys = mapOf(
+            "bose_teams_button" to "t_bose_teams_button",
+            "bose_volume_control" to "t_bose_volume_control",
+        ),
+        optionPrefixes = mapOf(
+            "bose_button_" to "t_bose_button_",
+        ),
+        choiceConfirms = mapOf(
+            "bose_peer_delete" to ChoiceConfirm("setting_sh_peer_delete_body({o})", "setting_sh_peer_delete_confirm"),
         ),
     )
 }

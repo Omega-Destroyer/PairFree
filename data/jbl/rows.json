@@ -4,6 +4,7 @@
   "prefix": [
     "jbl_"
   ],
+  "complete": true,
   "titles": {
     "jbl_aa_level": "setting_jbl_aa_level",
     "jbl_adaptive_anc": "setting_jbl_adaptive_anc",
@@ -88,7 +89,47 @@
     "jbl_touch_right": "touch_controls",
     "jbl_ui4_button": "setting_jbl_place_button",
     "jbl_ui4_panel": "setting_jbl_place_touch_panel",
-    "jbl_voice_aware": "setting_jbl_voice_aware"
+    "jbl_voice_aware": "setting_jbl_voice_aware",
+    "jbl_p5_ancButton_doublePress": "setting_jbl_place_gesture(@setting_jbl_place_anc_button,@setting_jbl_gesture_double_press)",
+    "jbl_p5_ancButton_doubleTap": "setting_jbl_place_gesture(@setting_jbl_place_anc_button,@setting_jbl_gesture_double_tap)",
+    "jbl_p5_ancButton_press": "setting_jbl_place_gesture(@setting_jbl_place_anc_button,@setting_jbl_gesture_press)",
+    "jbl_p5_ancButton_pressAndHold": "setting_jbl_place_gesture(@setting_jbl_place_anc_button,@setting_jbl_gesture_press_hold)",
+    "jbl_p5_ancButton_tap": "setting_jbl_place_gesture(@setting_jbl_place_anc_button,@setting_jbl_gesture_tap)",
+    "jbl_p5_ancButton_tapAndHold": "setting_jbl_place_gesture(@setting_jbl_place_anc_button,@setting_jbl_gesture_tap_hold)",
+    "jbl_p5_ancButton_triplePress": "setting_jbl_place_gesture(@setting_jbl_place_anc_button,@setting_jbl_gesture_triple_press)",
+    "jbl_p5_ancButton_tripleTap": "setting_jbl_place_gesture(@setting_jbl_place_anc_button,@setting_jbl_gesture_triple_tap)",
+    "jbl_p5_left_doublePress": "setting_jbl_place_gesture(@setting_jbl_place_left,@setting_jbl_gesture_double_press)",
+    "jbl_p5_left_doubleTap": "setting_jbl_place_gesture(@setting_jbl_place_left,@setting_jbl_gesture_double_tap)",
+    "jbl_p5_left_press": "setting_jbl_place_gesture(@setting_jbl_place_left,@setting_jbl_gesture_press)",
+    "jbl_p5_left_pressAndHold": "setting_jbl_place_gesture(@setting_jbl_place_left,@setting_jbl_gesture_press_hold)",
+    "jbl_p5_left_tap": "setting_jbl_place_gesture(@setting_jbl_place_left,@setting_jbl_gesture_tap)",
+    "jbl_p5_left_tapAndHold": "setting_jbl_place_gesture(@setting_jbl_place_left,@setting_jbl_gesture_tap_hold)",
+    "jbl_p5_left_triplePress": "setting_jbl_place_gesture(@setting_jbl_place_left,@setting_jbl_gesture_triple_press)",
+    "jbl_p5_left_tripleTap": "setting_jbl_place_gesture(@setting_jbl_place_left,@setting_jbl_gesture_triple_tap)",
+    "jbl_p5_multiFunctionalButton_doublePress": "setting_jbl_place_gesture(@setting_jbl_place_button,@setting_jbl_gesture_double_press)",
+    "jbl_p5_multiFunctionalButton_doubleTap": "setting_jbl_place_gesture(@setting_jbl_place_button,@setting_jbl_gesture_double_tap)",
+    "jbl_p5_multiFunctionalButton_press": "setting_jbl_place_gesture(@setting_jbl_place_button,@setting_jbl_gesture_press)",
+    "jbl_p5_multiFunctionalButton_pressAndHold": "setting_jbl_place_gesture(@setting_jbl_place_button,@setting_jbl_gesture_press_hold)",
+    "jbl_p5_multiFunctionalButton_tap": "setting_jbl_place_gesture(@setting_jbl_place_button,@setting_jbl_gesture_tap)",
+    "jbl_p5_multiFunctionalButton_tapAndHold": "setting_jbl_place_gesture(@setting_jbl_place_button,@setting_jbl_gesture_tap_hold)",
+    "jbl_p5_multiFunctionalButton_triplePress": "setting_jbl_place_gesture(@setting_jbl_place_button,@setting_jbl_gesture_triple_press)",
+    "jbl_p5_multiFunctionalButton_tripleTap": "setting_jbl_place_gesture(@setting_jbl_place_button,@setting_jbl_gesture_triple_tap)",
+    "jbl_p5_right_doublePress": "setting_jbl_place_gesture(@setting_jbl_place_right,@setting_jbl_gesture_double_press)",
+    "jbl_p5_right_doubleTap": "setting_jbl_place_gesture(@setting_jbl_place_right,@setting_jbl_gesture_double_tap)",
+    "jbl_p5_right_press": "setting_jbl_place_gesture(@setting_jbl_place_right,@setting_jbl_gesture_press)",
+    "jbl_p5_right_pressAndHold": "setting_jbl_place_gesture(@setting_jbl_place_right,@setting_jbl_gesture_press_hold)",
+    "jbl_p5_right_tap": "setting_jbl_place_gesture(@setting_jbl_place_right,@setting_jbl_gesture_tap)",
+    "jbl_p5_right_tapAndHold": "setting_jbl_place_gesture(@setting_jbl_place_right,@setting_jbl_gesture_tap_hold)",
+    "jbl_p5_right_triplePress": "setting_jbl_place_gesture(@setting_jbl_place_right,@setting_jbl_gesture_triple_press)",
+    "jbl_p5_right_tripleTap": "setting_jbl_place_gesture(@setting_jbl_place_right,@setting_jbl_gesture_triple_tap)",
+    "jbl_p5_touchPanel_doublePress": "setting_jbl_place_gesture(@setting_jbl_place_touch_panel,@setting_jbl_gesture_double_press)",
+    "jbl_p5_touchPanel_doubleTap": "setting_jbl_place_gesture(@setting_jbl_place_touch_panel,@setting_jbl_gesture_double_tap)",
+    "jbl_p5_touchPanel_press": "setting_jbl_place_gesture(@setting_jbl_place_touch_panel,@setting_jbl_gesture_press)",
+    "jbl_p5_touchPanel_pressAndHold": "setting_jbl_place_gesture(@setting_jbl_place_touch_panel,@setting_jbl_gesture_press_hold)",
+    "jbl_p5_touchPanel_tap": "setting_jbl_place_gesture(@setting_jbl_place_touch_panel,@setting_jbl_gesture_tap)",
+    "jbl_p5_touchPanel_tapAndHold": "setting_jbl_place_gesture(@setting_jbl_place_touch_panel,@setting_jbl_gesture_tap_hold)",
+    "jbl_p5_touchPanel_triplePress": "setting_jbl_place_gesture(@setting_jbl_place_touch_panel,@setting_jbl_gesture_triple_press)",
+    "jbl_p5_touchPanel_tripleTap": "setting_jbl_place_gesture(@setting_jbl_place_touch_panel,@setting_jbl_gesture_triple_tap)"
   },
   "notes": {
     "jbl_adaptive_anc": "setting_jbl_adaptive_anc_note",
@@ -123,5 +164,529 @@
     "jbl_canal_test": "setting_jbl_testing",
     "jbl_noise_check": "setting_jbl_testing",
     "jbl_seal_check": "setting_jbl_testing"
+  },
+  "options": {
+    "t_jbl_": {
+      "*": [
+        "{o}"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "off": [
+        "action_off"
+      ]
+    },
+    "t_jbl_av_ambient": {
+      "*": [
+        "action_off"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "bass": [
+        "setting_jbl_av_bass"
+      ],
+      "high": [
+        "setting_jbl_av_high"
+      ],
+      "jazz": [
+        "setting_jbl_av_jazz"
+      ],
+      "low": [
+        "setting_jbl_av_low"
+      ],
+      "medium": [
+        "setting_jbl_av_medium"
+      ],
+      "user": [
+        "setting_jbl_av_user"
+      ],
+      "vocal": [
+        "setting_jbl_av_vocal"
+      ]
+    },
+    "t_jbl_call_effect": {
+      "*": [
+        "{o}"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "bass": [
+        "setting_eq_more_bass"
+      ],
+      "off": [
+        "action_off"
+      ],
+      "standard": [
+        "setting_jbl_natural"
+      ],
+      "treble": [
+        "setting_eq_more_treble"
+      ]
+    },
+    "t_jbl_canal_result": {
+      "*": [
+        "setting_jbl_canal_failed"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "done": [
+        "setting_jbl_canal_done"
+      ],
+      "off": [
+        "action_off"
+      ]
+    },
+    "t_jbl_case_language": {
+      "*": [
+        "{o}"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "chinese_simplified": [
+        "setting_jbl_lang_chinese_simplified"
+      ],
+      "dutch": [
+        "setting_jbl_lang_dutch"
+      ],
+      "english": [
+        "setting_jbl_lang_english"
+      ],
+      "french": [
+        "setting_jbl_lang_french"
+      ],
+      "german": [
+        "setting_jbl_lang_german"
+      ],
+      "italian": [
+        "setting_jbl_lang_italian"
+      ],
+      "japanese": [
+        "setting_jbl_lang_japanese"
+      ],
+      "korean": [
+        "setting_jbl_lang_korean"
+      ],
+      "off": [
+        "action_off"
+      ],
+      "portuguese": [
+        "setting_jbl_lang_portuguese"
+      ],
+      "russian": [
+        "setting_jbl_lang_russian"
+      ],
+      "spanish": [
+        "setting_jbl_lang_spanish"
+      ],
+      "thai": [
+        "setting_jbl_lang_thai"
+      ],
+      "vietnamese": [
+        "setting_jbl_lang_vietnamese"
+      ]
+    },
+    "t_jbl_case_wake_tap": {
+      "*": [
+        "setting_jbl_tap_triple"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "double_tap": [
+        "setting_jbl_tap_double"
+      ],
+      "off": [
+        "action_off"
+      ],
+      "single_tap": [
+        "setting_jbl_tap_single"
+      ]
+    },
+    "t_jbl_dial_1": {
+      "*": [
+        "action_none"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "active_mode": [
+        "setting_jbl_btn_active"
+      ],
+      "ambient_sound": [
+        "setting_jbl_btn_ambient"
+      ],
+      "game_chat": [
+        "setting_jbl_btn_game_chat"
+      ],
+      "led": [
+        "setting_jbl_btn_led"
+      ],
+      "mic_mute": [
+        "setting_jbl_btn_mic_mute"
+      ],
+      "off": [
+        "action_off"
+      ],
+      "talk_thru": [
+        "setting_jbl_fn_talk_thru"
+      ],
+      "voice_assistant": [
+        "setting_jbl_btn_assistant"
+      ],
+      "volume": [
+        "setting_jbl_btn_volume"
+      ]
+    },
+    "t_jbl_ear_tips": {
+      "*": [
+        "setting_jbl_tips_sealing"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "off": [
+        "action_off"
+      ],
+      "open": [
+        "setting_jbl_tips_open"
+      ]
+    },
+    "t_jbl_noise_left": {
+      "*": [
+        "setting_jbl_noisy"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "off": [
+        "action_off"
+      ],
+      "quiet": [
+        "setting_jbl_quiet"
+      ]
+    },
+    "t_jbl_p5_": {
+      "*": [
+        "action_other"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "activateNativeVoiceAssistant": [
+        "setting_jbl_fn_assistant"
+      ],
+      "ambientSound": [
+        "setting_jbl_fn_noise"
+      ],
+      "eQOnOff": [
+        "setting_jbl_fn_eq"
+      ],
+      "nextTrack": [
+        "setting_jbl_fn_next"
+      ],
+      "none": [
+        "action_none"
+      ],
+      "playPause": [
+        "setting_jbl_fn_play_pause"
+      ],
+      "previousTrack": [
+        "setting_jbl_fn_previous"
+      ],
+      "spatialSoundControl": [
+        "setting_jbl_fn_spatial"
+      ],
+      "spatialSoundOnOff": [
+        "setting_jbl_fn_spatial"
+      ],
+      "talkThruOnOff": [
+        "setting_jbl_fn_talk_thru"
+      ],
+      "voiceAwareOnOff": [
+        "setting_jbl_fn_voice_aware"
+      ],
+      "volumeDown": [
+        "setting_jbl_fn_volume_down"
+      ],
+      "volumeUp": [
+        "setting_jbl_fn_volume_up"
+      ]
+    },
+    "t_jbl_psap_voice": {
+      "*": [
+        "action_off"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "high": [
+        "setting_level_high"
+      ],
+      "medium": [
+        "setting_level_medium"
+      ]
+    },
+    "t_jbl_seal_left": {
+      "*": [
+        "setting_jbl_not_sealed"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "off": [
+        "action_off"
+      ],
+      "sealed": [
+        "setting_jbl_sealed"
+      ]
+    },
+    "t_jbl_smart_audio_video": {
+      "*": [
+        "action_off"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "audio": [
+        "setting_jbl_audio"
+      ],
+      "video": [
+        "setting_jbl_video"
+      ]
+    },
+    "t_jbl_spatial": {
+      "*": [
+        "setting_jbl_movie"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "game": [
+        "setting_jbl_game"
+      ],
+      "music": [
+        "setting_jbl_music"
+      ],
+      "off": [
+        "action_off"
+      ]
+    },
+    "t_jbl_speak_to_chat": {
+      "#": [
+        "setting_jbl_after_seconds({o})"
+      ],
+      "*": [
+        "setting_jbl_after_seconds(0)"
+      ],
+      "00": [
+        "setting_jbl_after_seconds({n})"
+      ],
+      "01": [
+        "setting_jbl_after_seconds({n})"
+      ],
+      "02": [
+        "setting_jbl_after_seconds({n})"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "bose_button_0": [
+        "setting_jbl_after_seconds({tail})"
+      ],
+      "off": [
+        "action_off"
+      ]
+    },
+    "t_jbl_touch_left": {
+      "*": [
+        "action_other"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "ambient": [
+        "setting_jbl_touch_ambient"
+      ],
+      "none": [
+        "action_none"
+      ],
+      "off": [
+        "action_off"
+      ],
+      "playback": [
+        "setting_jbl_touch_playback"
+      ],
+      "voice_assistant": [
+        "setting_jbl_touch_assistant"
+      ],
+      "volume": [
+        "setting_jbl_touch_volume"
+      ]
+    },
+    "t_jbl_voice_aware": {
+      "*": [
+        "setting_level_high"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "low": [
+        "setting_level_low"
+      ],
+      "mid": [
+        "setting_level_mid"
+      ],
+      "off": [
+        "action_off"
+      ]
+    }
+  },
+  "option_keys": {
+    "jbl_": "t_jbl_",
+    "jbl_aa_level": "t_jbl_",
+    "jbl_adaptive_anc": "t_jbl_",
+    "jbl_anc_level": "t_jbl_",
+    "jbl_audio_limiter": "t_jbl_",
+    "jbl_auracast_add": "t_jbl_",
+    "jbl_auracast_code": "t_jbl_",
+    "jbl_auracast_scan": "t_jbl_",
+    "jbl_auracast_source": "t_jbl_",
+    "jbl_auracast_stop": "t_jbl_",
+    "jbl_auracast_subgroup": "t_jbl_",
+    "jbl_auto_compensation": "t_jbl_",
+    "jbl_av_ambient": "t_jbl_av_ambient",
+    "jbl_av_anc": "t_jbl_",
+    "jbl_av_auto_off": "t_jbl_",
+    "jbl_av_band_": "t_jbl_",
+    "jbl_av_band_0": "t_jbl_",
+    "jbl_av_band_1": "t_jbl_",
+    "jbl_av_band_10": "t_jbl_",
+    "jbl_av_band_11": "t_jbl_",
+    "jbl_av_band_2": "t_jbl_",
+    "jbl_av_band_3": "t_jbl_",
+    "jbl_av_band_4": "t_jbl_",
+    "jbl_av_band_5": "t_jbl_",
+    "jbl_av_band_6": "t_jbl_",
+    "jbl_av_band_7": "t_jbl_",
+    "jbl_av_band_8": "t_jbl_",
+    "jbl_av_band_9": "t_jbl_",
+    "jbl_av_eq": "t_jbl_av_ambient",
+    "jbl_av_prompts": "t_jbl_",
+    "jbl_av_raw_left": "t_jbl_",
+    "jbl_av_raw_right": "t_jbl_",
+    "jbl_av_smart_button": "t_jbl_",
+    "jbl_call_effect": "t_jbl_call_effect",
+    "jbl_canal_result": "t_jbl_canal_result",
+    "jbl_canal_test": "t_jbl_",
+    "jbl_case_24h": "t_jbl_",
+    "jbl_case_brightness": "t_jbl_",
+    "jbl_case_find": "t_jbl_",
+    "jbl_case_language": "t_jbl_case_language",
+    "jbl_case_latest": "t_jbl_",
+    "jbl_case_notifications": "t_jbl_",
+    "jbl_case_page_ambient": "t_jbl_",
+    "jbl_case_page_auto_pause": "t_jbl_",
+    "jbl_case_page_brightness": "t_jbl_",
+    "jbl_case_page_equalizer": "t_jbl_",
+    "jbl_case_page_find": "t_jbl_",
+    "jbl_case_page_flashlight": "t_jbl_",
+    "jbl_case_page_in_case": "t_jbl_",
+    "jbl_case_page_language": "t_jbl_",
+    "jbl_case_page_low_eq": "t_jbl_",
+    "jbl_case_page_music": "t_jbl_",
+    "jbl_case_page_notification": "t_jbl_",
+    "jbl_case_page_silent_now": "t_jbl_",
+    "jbl_case_page_spatial": "t_jbl_",
+    "jbl_case_page_speak_to_chat": "t_jbl_",
+    "jbl_case_page_time24": "t_jbl_",
+    "jbl_case_page_timer": "t_jbl_",
+    "jbl_case_page_voice_aware": "t_jbl_",
+    "jbl_case_page_volume": "t_jbl_",
+    "jbl_case_page_wallpaper": "t_jbl_",
+    "jbl_case_preview": "t_jbl_",
+    "jbl_case_saver": "t_jbl_",
+    "jbl_case_saver_remove": "t_jbl_",
+    "jbl_case_screen_time": "t_jbl_",
+    "jbl_case_unlock": "t_jbl_",
+    "jbl_case_version": "t_jbl_",
+    "jbl_case_wake": "t_jbl_",
+    "jbl_case_wake_tap": "t_jbl_case_wake_tap",
+    "jbl_dial_1": "t_jbl_dial_1",
+    "jbl_dial_2": "t_jbl_dial_1",
+    "jbl_ear_canal_comp": "t_jbl_",
+    "jbl_ear_tips": "t_jbl_ear_tips",
+    "jbl_fit_noise": "t_jbl_",
+    "jbl_function_button": "t_jbl_dial_1",
+    "jbl_hi_res": "t_jbl_",
+    "jbl_le_audio": "t_jbl_",
+    "jbl_leakage_comp": "t_jbl_",
+    "jbl_low_volume_eq": "t_jbl_",
+    "jbl_mic_button": "t_jbl_dial_1",
+    "jbl_noise_check": "t_jbl_",
+    "jbl_noise_left": "t_jbl_noise_left",
+    "jbl_noise_right": "t_jbl_noise_left",
+    "jbl_personifi": "t_jbl_",
+    "jbl_psap": "t_jbl_",
+    "jbl_psap_balance": "t_jbl_",
+    "jbl_psap_gain": "t_jbl_",
+    "jbl_psap_noise": "t_jbl_",
+    "jbl_psap_voice": "t_jbl_psap_voice",
+    "jbl_safe_sound": "t_jbl_",
+    "jbl_seal_check": "t_jbl_",
+    "jbl_seal_left": "t_jbl_seal_left",
+    "jbl_seal_right": "t_jbl_seal_left",
+    "jbl_sens_left": "t_jbl_",
+    "jbl_sens_right": "t_jbl_",
+    "jbl_smart_audio_video": "t_jbl_smart_audio_video",
+    "jbl_spatial": "t_jbl_spatial",
+    "jbl_speak_to_chat": "t_jbl_speak_to_chat",
+    "jbl_touch_left": "t_jbl_touch_left",
+    "jbl_touch_panel": "t_jbl_dial_1",
+    "jbl_touch_right": "t_jbl_touch_left",
+    "jbl_ui4_button": "t_jbl_touch_left",
+    "jbl_ui4_panel": "t_jbl_touch_left",
+    "jbl_voice_aware": "t_jbl_voice_aware"
+  },
+  "option_prefixes": {
+    "jbl_p5_": "t_jbl_p5_"
+  },
+  "title_prefixes": {
+    "jbl_av_band_": "setting_jbl_av_band({tail+1})"
+  },
+  "confirm": {
+    "actions": {
+      "jbl_case_saver_remove": {
+        "body": "setting_jbl_case_saver_remove_body"
+      }
+    }
+  },
+  "information_words": [
+    "jbl_canal_result",
+    "jbl_noise_left",
+    "jbl_noise_right",
+    "jbl_seal_left",
+    "jbl_seal_right"
+  ],
+  "levels": {
+    "jbl_case_screen_time": {
+      "kind": "scaled",
+      "scale": 5,
+      "zero": "setting_jbl_case_never",
+      "name": "setting_jbl_case_seconds"
+    },
+    "jbl_psap_balance": {
+      "kind": "balance",
+      "middle": "half",
+      "names": [
+        "setting_balance_left",
+        "setting_balance_right",
+        "setting_balance_middle"
+      ]
+    }
   }
 }

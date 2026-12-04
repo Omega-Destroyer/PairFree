@@ -37,5 +37,33 @@ object OneplusRows {
         actionStart = mapOf(
             "op_eq_new" to "setting_op_eq_new",
         ),
+        options = mapOf(
+            "t_op_head_motion" to mapOf(
+                "*" to listOf("op_head_shake"),
+                "@any" to listOf("{any}"),
+                "nod" to listOf("op_head_nod"),
+            ),
+            "t_op_noise_level" to mapOf(
+                "*" to listOf("op_level_more"),
+                "@any" to listOf("{any}"),
+                "less_noise" to listOf("op_level_less"),
+                "light" to listOf("op_level_light"),
+                "moderate" to listOf("op_level_moderate"),
+                "smart" to listOf("op_level_smart"),
+                "standard_noise" to listOf("op_level_standard"),
+                "strong" to listOf("op_level_strong"),
+            ),
+            "t_op_spatial" to mapOf(
+                "*" to listOf("action_off"),
+                "@any" to listOf("{any}"),
+                "fixed" to listOf("op_spatial_fixed"),
+                "head_tracking" to listOf("op_spatial_head"),
+            ),
+        ),
+        optionKeys = mapOf(
+            "op_head_motion" to "t_op_head_motion",
+            "op_noise_level" to "t_op_noise_level",
+            "op_spatial" to "t_op_spatial",
+        ),
     )
 }

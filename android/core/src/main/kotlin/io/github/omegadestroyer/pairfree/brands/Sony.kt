@@ -96,8 +96,8 @@ object SonySpec : BrandSpec(Brand.SONY) {
     /** How long to wait after the earbuds ask for the GATT link to go; the app's own wait was not read, so this is PairFree's. */
     private const val DROP_WAIT_MS = 5_000L
 
-    /** The session of each earbuds' last channel, for what it learned about the next one. */
-    private val lastSessions = java.util.concurrent.ConcurrentHashMap<String, SonySession>()
+    /** The session of each earbuds' last channel, for what it learned about the next one (touched when a channel opens, one at a time per earbuds). */
+    private val lastSessions = HashMap<String, SonySession>()
 
     internal fun remember(address: String, session: SonySession) {
         lastSessions[address] = session

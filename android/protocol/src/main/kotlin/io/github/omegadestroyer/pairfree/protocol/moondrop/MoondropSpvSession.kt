@@ -27,6 +27,7 @@ public class MoondropSpvSession(public val model: MoondropModel?) : SessionTalk<
     private var cycle: ByteArray? = null
     private var spatial: ByteArray? = null
     private var prompt: ByteArray? = null
+    private var touch: ByteArray? = null
     private var readBacks = emptyList<ByteArray>()
     private val replies = mutableMapOf<Int, ByteArray>()
 
@@ -48,6 +49,7 @@ public class MoondropSpvSession(public val model: MoondropModel?) : SessionTalk<
         add(query(MoondropSpvCommands.ANC_V3_CYCLE))
         add(query(MoondropSpvCommands.SPATIAL))
         add(query(MoondropSpvCommands.PROMPT_TONE))
+        add(report(MoondropUsb.SPV_QUERY, MoondropSpvCommands.TOUCH, SELECTOR_CURRENT))
     }
 
     private val readable: Set<Int> = buildSet {
@@ -58,6 +60,7 @@ public class MoondropSpvSession(public val model: MoondropModel?) : SessionTalk<
         add(MoondropSpvCommands.ANC_V3_CYCLE)
         add(MoondropSpvCommands.SPATIAL)
         add(MoondropSpvCommands.PROMPT_TONE)
+        add(MoondropSpvCommands.TOUCH)
     }
 
     private val writable: Set<Int> = readable - setOf(MoondropSpvCommands.BATTERY, MoondropSpvCommands.FIRMWARE)
@@ -69,7 +72,7 @@ public class MoondropSpvSession(public val model: MoondropModel?) : SessionTalk<
         val length = message[3].toInt() and 0xFF
         if (message.size != 4 + length) return false
         return when (message[1].toInt() and 0xFF) {
-            MoondropUsb.SPV_QUERY -> length == 0 && command in readable
+            MoondropUsb.SPV_QUERY -> (if (command == MoondropSpvCommands.TOUCH) length == 1 && (message[4].toInt() == SELECTOR_CURRENT || message[4].toInt() == 1) else length == 0) && command in readable
             MoondropUsb.SPV_WRITE -> command in writable
             else -> false
         }
@@ -130,6 +133,12 @@ public class MoondropSpvSession(public val model: MoondropModel?) : SessionTalk<
             MoondropSpvCommands.ANC_V3_CYCLE -> if (body.size >= CYCLE_BYTES) cycle = body.copyOf(CYCLE_BYTES) else return false
             MoondropSpvCommands.SPATIAL -> if (body.size >= 2) spatial = body else return false
             MoondropSpvCommands.PROMPT_TONE -> if (body.size >= 2) prompt = if (body.size >= 3) body else body + 0 else return false
+            // Five packed bytes; a six-byte answer starting with the selector (1 or 2) has it skipped.
+            MoondropSpvCommands.TOUCH -> {
+                val b = if (body.size >= 6 && (body[0].toInt() == 1 || body[0].toInt() == SELECTOR_CURRENT)) body.copyOfRange(1, body.size) else body
+                if (b.size != TOUCH_BYTES) return false
+                touch = b
+            }
             else -> {
                 val s = MoondropSpvSettings.ALL.firstOrNull { it.command == command } ?: return false
                 raw[s.id] = body[0].toInt() and 0xFF
@@ -176,6 +185,7 @@ public class MoondropSpvSession(public val model: MoondropModel?) : SessionTalk<
             return listOf(write(s.command, value))
         }
         if (key.startsWith(MoondropSession.CYCLE_PREFIX)) return changeCycle(change)
+        if (change is SettingChange.Choice && key.startsWith(MoondropSession.TOUCH_PREFIX)) return changeTouch(change)
         val sp = spatial
         if (key == KEY_SPATIAL && change is SettingChange.Toggle && sp != null) {
             val next = sp.copyOf().also { it[0] = if (change.on) 1 else 0 }
@@ -199,6 +209,23 @@ public class MoondropSpvSession(public val model: MoondropModel?) : SessionTalk<
     }
 
     private fun ByteArray.toIntArray(count: Int): IntArray = IntArray(count) { if (it < size) this[it].toInt() and 0xFF else 0 }
+
+    private fun changeTouch(change: SettingChange.Choice): List<ByteArray>? {
+        val now = touch ?: return null
+        val (side, gesture) = change.key.removePrefix(MoondropSession.TOUCH_PREFIX).split("_").takeIf { it.size == 2 } ?: return null
+        val slot = MoondropTables.TOUCH_V2_GESTURES.indexOf(gesture).takeIf { it >= 0 } ?: return null
+        val action = MoondropTables.TOUCH_V2_ACTIONS.entries.firstOrNull { it.value == change.option }?.key ?: return null
+        val byte = now[slot].toInt() and 0xFF
+        val next = now.copyOf()
+        next[slot] = when (side) {
+            "left" -> (action shl 4) or (byte and 0x0F)
+            "right" -> (byte and 0xF0) or action
+            else -> return null
+        }.toByte()
+        touch = next
+        readBacks = listOf(report(MoondropUsb.SPV_QUERY, MoondropSpvCommands.TOUCH, SELECTOR_CURRENT))
+        return listOf(write(MoondropSpvCommands.TOUCH, *next.toIntArray(TOUCH_BYTES)))
+    }
 
     private fun changeCycle(change: SettingChange): List<ByteArray>? {
         val now = cycle ?: return null
@@ -232,6 +259,16 @@ public class MoondropSpvSession(public val model: MoondropModel?) : SessionTalk<
                 put(SettingTab.DEVICE, "other", Setting.Level(KEY_PROMPT_VOLUME, (it[1].toInt() and 0xFF).coerceAtMost(100), 0, 100))
             }
             for ((where, rows) in byGroup) add(SettingGroup(where.second, SettingTab.valueOf(where.first), rows))
+            touch?.let { t ->
+                val options = MoondropTables.TOUCH_V2_ACTIONS.entries.sortedBy { it.key }.map { it.value }
+                for (side in listOf("left", "right")) {
+                    val rows = MoondropTables.TOUCH_V2_GESTURES.mapIndexed { slot, gesture ->
+                        val b = t[slot].toInt() and 0xFF
+                        Setting.Choice("${MoondropSession.TOUCH_PREFIX}${side}_$gesture", MoondropTables.TOUCH_V2_ACTIONS[if (side == "left") b shr 4 else b and 0x0F], options)
+                    }
+                    add(SettingGroup("touch_$side", SettingTab.CONTROLS, rows))
+                }
+            }
             cycle?.let { c ->
                 val rows = buildList<Setting> {
                     for (slot in 0 until ORDER_SLOT) add(Setting.Toggle(MoondropSession.CYCLE_PREFIX + CYCLE_SLOTS[slot], (c[slot].toInt() and 0xFF) == 1))
@@ -249,6 +286,8 @@ public class MoondropSpvSession(public val model: MoondropModel?) : SessionTalk<
         private const val REPLY_MS = 500L
         private const val GAP_MS = 30L
         private const val CYCLE_BYTES = 5
+        private const val TOUCH_BYTES = 5
+        private const val SELECTOR_CURRENT = 2
         private const val ORDER_SLOT = 4
         private val CYCLE_SLOTS = listOf("enabled", "anc", "off", "transparency", "order")
         private val FF_PREFIXED = setOf(0x30, 0x32, 0x33, 0x34)

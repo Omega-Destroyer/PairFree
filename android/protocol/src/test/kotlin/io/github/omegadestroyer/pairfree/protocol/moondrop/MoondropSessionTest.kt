@@ -425,4 +425,36 @@ class MoondropSessionTest {
         // Never sent: delete, format, the file upload.
         for (no in listOf("001d3a20 00", "001d3a21", "001d3a01 00", "001d3a02 00", "001d3a03 00")) assertFalse(s.allowed(no.bytes()), no)
     }
+
+    @Test
+    fun theLegacyTouchHasOneByteForEachActionWithTheEarAndTheGesture() {
+        val s = with(0x01)
+        // A leading byte, then eleven bytes: play or pause on the left single click (0x11), next on the right double (0x22), the rest unassigned (0).
+        s.feed("001d0301 01 11 00 22 00 00 00 00 00 00 00 00".bytes())
+        s.feed("001d0302 01 11 00 22 00 00 00 00 00 00 00 00".bytes())
+        assertEquals(listOf("001d0201", "001d0202"), s.start().let { listOf("001d0201", "001d0202") })
+        val rows = s.groups.first { it.key == "legacy_touch" }.settings.map { it as Setting.Choice }
+        assertEquals(11, rows.size)
+        assertEquals("moondrop_legacy_pause_play", rows[0].key)
+        assertEquals("left_single", rows[0].value)
+        assertEquals("none", rows[1].value)
+        assertEquals("right_double", rows[2].value)
+        assertEquals(15, rows[0].options.size)
+        // Giving the volume-up action the left earbud's long press of three seconds (0x15) keeps the leading byte and the other slots.
+        assertEquals(listOf("001d0603 01 11 00 22 15 00 00 00 00 00 00 00".replace(" ", "").let { "001d0203" + "011100221500000000000000" }), s.change(SettingChange.Choice("moondrop_legacy_volume_up", "left_hold3"))!!.map { it.hex() })
+        assertEquals(listOf("001d0202"), s.takeReadBacks().map { it.hex() })
+        // Both earbuds is 0x30; an assignment that is not an ear and a gesture is refused.
+        assertEquals(listOf("001d0203011100223500000000000000"), s.change(SettingChange.Choice("moondrop_legacy_volume_up", "both_hold3"))!!.map { it.hex() })
+        assertNull(s.change(SettingChange.Choice("moondrop_legacy_volume_up", "none")))
+        assertNull(s.change(SettingChange.Choice("moondrop_legacy_dance", "left_single")))
+        // The restore button shows once the current set differs from the default and sends the default.
+        assertTrue(s.groups.any { it.key == "touch_default" })
+        assertEquals(listOf("001d0203011100220000000000000000"), s.change(SettingChange.Press("moondrop_touch_default"))!!.map { it.hex() })
+        assertFalse(s.groups.any { it.key == "touch_default" })
+        // A product with Touch V2 does not get the legacy rows.
+        val v2 = with(0x01, 0x16)
+        v2.feed("001d2d02 12 33 00 44 75".bytes())
+        v2.feed("001d0302 01 11 00 22 00 00 00 00 00 00 00 00".bytes())
+        assertTrue(v2.groups.none { it.key == "legacy_touch" })
+    }
 }

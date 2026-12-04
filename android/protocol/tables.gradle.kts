@@ -3078,6 +3078,16 @@ abstract class GenerateMoondropTables : DefaultTask() {
             val tv = tables.getValue(v) as Map<String, Any?>
             out.appendLine("    public val ${v.uppercase()}_GESTURES: List<String> = listOf(${(tv.getValue("gestures") as List<*>).joinToString(", ") { str(it) }})")
         }
+        @Suppress("UNCHECKED_CAST")
+        val legacy = tables.getValue("legacy") as Map<String, Any?>
+        out.appendLine("    /** The legacy touch's eleven actions in the order of its array, and the ear and gesture bytes. */")
+        out.appendLine("    public val LEGACY_ACTIONS: List<String> = listOf(${(legacy.getValue("actions") as List<*>).joinToString(", ") { str(it) }})")
+        @Suppress("UNCHECKED_CAST")
+        val legacyEars = legacy.getValue("ears") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val legacyGestures = legacy.getValue("gestures") as Map<String, Any?>
+        out.appendLine("    public val LEGACY_EARS: Map<Int, String> = mapOf(${legacyEars.entries.joinToString(", ") { "${it.key} to ${str(it.value)}" }})")
+        out.appendLine("    public val LEGACY_GESTURES: Map<Int, String> = mapOf(${legacyGestures.entries.joinToString(", ") { "${it.key} to ${str(it.value)}" }})")
         out.appendLine("    /** DAC gain index to level, by the model's table. */")
         out.appendLine("    public val DAC_GAIN: Map<String, Map<Int, String>> = mapOf(")
         for ((k, v) in dac) {

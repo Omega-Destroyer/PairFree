@@ -1,0 +1,10 @@
+{
+  "moondrop": {
+    "maker": "MOONDROP",
+    "name": "Moondrop",
+    "class": "Moondrop",
+    "page": "docs/devices/moondrop.md",
+    "slug": "moondrop",
+    "table": "gen_moondrop_table"
+  }
+}

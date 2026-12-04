@@ -1,0 +1,12 @@
+# mine
+[app]
+look = "studio-light"   # light
+close = exit
+minimize_to_tray = true
+language = "system"
+nonsense line
+[window]
+x = 5
+y = 6
+width = 700
+height = 600

@@ -1,0 +1,200 @@
+{
+  "brand": "moondrop",
+  "complete": true,
+  "titles": {
+    "moondrop_anc_cycle_anc": "setting_moondrop_cycle_anc",
+    "moondrop_anc_cycle_enabled": "setting_moondrop_cycle_enabled",
+    "moondrop_anc_cycle_off": "setting_moondrop_cycle_off",
+    "moondrop_anc_cycle_order": "setting_moondrop_cycle_order",
+    "moondrop_anc_cycle_transparency": "setting_moondrop_cycle_transparency",
+    "moondrop_anc_strength": "setting_moondrop_anc_strength",
+    "moondrop_auto_sleep": "setting_moondrop_auto_sleep",
+    "moondrop_battery_saver": "setting_moondrop_battery_saver",
+    "moondrop_dac_gain": "setting_moondrop_dac_gain",
+    "moondrop_dac_led": "setting_moondrop_dac_led",
+    "moondrop_dual_mic_enc": "setting_moondrop_dual_mic_enc",
+    "moondrop_head_tracking": "setting_moondrop_head_tracking",
+    "moondrop_in_ear": "setting_moondrop_in_ear",
+    "moondrop_knock": "setting_moondrop_knock",
+    "moondrop_lc3": "setting_moondrop_lc3",
+    "moondrop_ldac": "setting_moondrop_ldac",
+    "moondrop_led": "setting_moondrop_led",
+    "moondrop_legacy_answer_hang_up": "setting_moondrop_legacy_answer_hang_up",
+    "moondrop_legacy_cancel_assistant": "setting_moondrop_legacy_cancel_assistant",
+    "moondrop_legacy_next": "setting_moondrop_legacy_next",
+    "moondrop_legacy_noise_cancelling_off": "setting_moondrop_legacy_noise_cancelling_off",
+    "moondrop_legacy_noise_cancelling_on": "setting_moondrop_legacy_noise_cancelling_on",
+    "moondrop_legacy_pause_play": "setting_moondrop_legacy_pause_play",
+    "moondrop_legacy_previous": "setting_moondrop_legacy_previous",
+    "moondrop_legacy_reject_call": "setting_moondrop_legacy_reject_call",
+    "moondrop_legacy_start_assistant": "setting_moondrop_legacy_start_assistant",
+    "moondrop_legacy_volume_down": "setting_moondrop_legacy_volume_down",
+    "moondrop_legacy_volume_up": "setting_moondrop_legacy_volume_up",
+    "moondrop_lhdc": "setting_moondrop_lhdc",
+    "moondrop_lr_reverse": "setting_moondrop_lr_reverse",
+    "moondrop_multipoint": "setting_moondrop_multipoint",
+    "moondrop_post_gain": "setting_moondrop_post_gain",
+    "moondrop_post_gain_enable": "setting_moondrop_post_gain_enable",
+    "moondrop_prompt_tone": "setting_moondrop_prompt_tone",
+    "moondrop_prompt_volume": "setting_moondrop_prompt_volume",
+    "moondrop_sleep_list": "setting_moondrop_sleep_list",
+    "moondrop_sleep_minutes": "setting_moondrop_sleep_minutes",
+    "moondrop_sleep_now": "setting_moondrop_sleep_now",
+    "moondrop_sleep_playing": "setting_moondrop_sleep_playing",
+    "moondrop_sleep_volume": "setting_moondrop_sleep_volume",
+    "moondrop_spatial_audio": "setting_moondrop_spatial_audio",
+    "moondrop_touch_left_double": "setting_touch_double",
+    "moondrop_touch_left_double2": "setting_moondrop_touch_double2",
+    "moondrop_touch_left_hold1": "setting_moondrop_touch_hold1",
+    "moondrop_touch_left_hold3": "setting_moondrop_touch_hold3",
+    "moondrop_touch_left_single": "setting_touch_single",
+    "moondrop_touch_left_triple": "setting_touch_triple",
+    "moondrop_touch_left_triple2": "setting_moondrop_touch_triple2",
+    "moondrop_touch_right_double": "setting_touch_double",
+    "moondrop_touch_right_double2": "setting_moondrop_touch_double2",
+    "moondrop_touch_right_hold1": "setting_moondrop_touch_hold1",
+    "moondrop_touch_right_hold3": "setting_moondrop_touch_hold3",
+    "moondrop_touch_right_single": "setting_touch_single",
+    "moondrop_touch_right_triple": "setting_touch_triple",
+    "moondrop_touch_right_triple2": "setting_moondrop_touch_triple2",
+    "moondrop_wind": "setting_moondrop_wind"
+  },
+  "groups": {
+    "noise_button": "setting_moondrop_group_noise_button",
+    "sleep_sounds": "setting_moondrop_group_sleep"
+  },
+  "options": {
+    "on_off": {
+      "off": "action_off",
+      "on": "on"
+    },
+    "strength": {
+      "comfort": "setting_moondrop_strength_comfort",
+      "deep_sea": "setting_moondrop_strength_deep_sea"
+    },
+    "cycle_order": {
+      "anc_off_transparency": "setting_moondrop_order_anc_off_transparency",
+      "off_anc_transparency": "setting_moondrop_order_off_anc_transparency",
+      "transparency_anc_off": "setting_moondrop_order_transparency_anc_off",
+      "anc_transparency_off": "setting_moondrop_order_anc_transparency_off",
+      "off_transparency_anc": "setting_moondrop_order_off_transparency_anc",
+      "transparency_off_anc": "setting_moondrop_order_transparency_off_anc"
+    },
+    "touch_actions": {
+      "none": "action_none",
+      "play_pause": "action_play_pause",
+      "previous": "action_previous",
+      "next": "action_next",
+      "volume_up": "action_volume_up",
+      "volume_down": "action_volume_down",
+      "voice_assistant": "action_voice_assistant",
+      "noise_control": "action_anc_cycle"
+    },
+    "legacy": {
+      "none": "action_none",
+      "left_single": [
+        "setting_moondrop_ear_left",
+        "setting_touch_single"
+      ],
+      "left_double": [
+        "setting_moondrop_ear_left",
+        "setting_touch_double"
+      ],
+      "left_triple": [
+        "setting_moondrop_ear_left",
+        "setting_touch_triple"
+      ],
+      "left_hold1": [
+        "setting_moondrop_ear_left",
+        "setting_moondrop_touch_hold1"
+      ],
+      "left_hold3": [
+        "setting_moondrop_ear_left",
+        "setting_moondrop_touch_hold3"
+      ],
+      "right_single": [
+        "setting_moondrop_ear_right",
+        "setting_touch_single"
+      ],
+      "right_double": [
+        "setting_moondrop_ear_right",
+        "setting_touch_double"
+      ],
+      "right_triple": [
+        "setting_moondrop_ear_right",
+        "setting_touch_triple"
+      ],
+      "right_hold1": [
+        "setting_moondrop_ear_right",
+        "setting_moondrop_touch_hold1"
+      ],
+      "right_hold3": [
+        "setting_moondrop_ear_right",
+        "setting_moondrop_touch_hold3"
+      ],
+      "both_single": [
+        "setting_moondrop_ear_both",
+        "setting_touch_single"
+      ],
+      "both_double": [
+        "setting_moondrop_ear_both",
+        "setting_touch_double"
+      ],
+      "both_triple": [
+        "setting_moondrop_ear_both",
+        "setting_touch_triple"
+      ],
+      "both_hold1": [
+        "setting_moondrop_ear_both",
+        "setting_moondrop_touch_hold1"
+      ],
+      "both_hold3": [
+        "setting_moondrop_ear_both",
+        "setting_moondrop_touch_hold3"
+      ]
+    },
+    "dac_gain": {
+      "high": "setting_level_high",
+      "medium": "setting_level_medium",
+      "low": "setting_level_low"
+    }
+  },
+  "option_keys": {
+    "moondrop_lc3": "on_off",
+    "moondrop_ldac": "on_off",
+    "moondrop_lhdc": "on_off",
+    "moondrop_anc_strength": "strength",
+    "moondrop_anc_cycle_order": "cycle_order",
+    "moondrop_dac_gain": "dac_gain"
+  },
+  "option_prefixes": {
+    "moondrop_touch_": "touch_actions",
+    "moondrop_legacy_": "legacy"
+  },
+  "action_start": {
+    "moondrop_find_both": "setting_moondrop_find_both",
+    "moondrop_find_left": "setting_sh_find_left",
+    "moondrop_find_right": "setting_sh_find_right",
+    "moondrop_find_stop": "setting_find_stop",
+    "moondrop_sleep_next": "setting_moondrop_sleep_next",
+    "moondrop_sleep_previous": "setting_moondrop_sleep_previous",
+    "moondrop_sleep_stop": "setting_moondrop_sleep_stop",
+    "moondrop_touch_default": "setting_sh_touch_default"
+  },
+  "confirm": {
+    "choices": {
+      "moondrop_lc3": {
+        "body": "setting_moondrop_codec_body",
+        "confirm": "setting_moondrop_codec_confirm"
+      },
+      "moondrop_ldac": {
+        "body": "setting_moondrop_codec_body",
+        "confirm": "setting_moondrop_codec_confirm"
+      },
+      "moondrop_lhdc": {
+        "body": "setting_moondrop_codec_body",
+        "confirm": "setting_moondrop_codec_confirm"
+      }
+    }
+  }
+}

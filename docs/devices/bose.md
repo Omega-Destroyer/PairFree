@@ -4,6 +4,15 @@ PairFree is growing into one app for earbuds of several brands, with the same sc
 each. The QC Ultra Headphones (2nd Gen) were tested with PairFree over USB-C on Windows.
 Device reports from people who own Bose devices help confirm Bluetooth and other model support.
 
+## Over USB-C
+
+On Windows only, the QC Ultra Headphones (2nd Gen) can be controlled over a USB-C **data**
+cable, with Bluetooth off and without pairing them. Turn the headphones on, connect the cable,
+and choose the **(USB)** entry in PairFree's sidebar. PairFree finds the headphones through
+Windows' built-in HID driver (USB `05a7:4082`), not through Bluetooth; a charge-only cable does
+not show the entry. The settings are the same BMAP ones as over Bluetooth. On Android and
+Linux, control is over Bluetooth only for now.
+
 PairFree lists Bose headphones and earbuds among your paired devices when the phone shows one
 of Bose's services for them, or when "Bose" is in the name. Each one reports its product when
 PairFree connects and answers only for the settings it has, so a Bose model missing from the

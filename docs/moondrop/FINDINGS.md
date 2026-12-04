@@ -15,9 +15,23 @@ The app uses **GAIA business commands** and a separate **9ECA BLE source-control
 | XAPK `manifest.json` | `8d9c343875e037881e5f20e50b441db997e7ec41cf23c685cbcdf4091586e0ca` |
 
 - [PROTOCOL.md](PROTOCOL.md) covers GATT, GAIA, the two verified PEQ wire formats, worked frames and attachment paths found in the APK.
-- [models.json](../../data/moondrop/research/models.json) records 19 named models, including the MM3A speaker, and eight additional local names whose classification or route needs confirmation. Each entry identifies app or external evidence.
+- [models.json](../../data/moondrop/research/models.json) contains all 89 public catalogue records, their chip labels and EQ metadata. It links 23 of the 27 previously documented names to catalogue UUIDs while retaining local APK and hardware evidence.
 - [commands.json](../../data/moondrop/research/commands.json) inventories 84 command or notification IDs and 38 GAIA feature IDs. Null payload definitions identify rows where the enumeration was recovered and the serializer is still open.
 - [settings.md](settings.md) follows the app controls with per-path behaviors, known model evidence and the limits of those mappings.
-- [OPEN.md](OPEN.md) identifies the catalogue request, unresolved settings and the hardware captures that would settle specific questions.
+- [OPEN.md](OPEN.md) identifies unresolved model matches and the settings that still need APK tracing or hardware captures.
 
-Methods were ZIP and manifest inspection across all five splits, JADX for the two DEX files, ELF exports and Capstone for the native entry points, and Blutter's single-snapshot support plus targeted ARM64 inspection for Flutter. The ARM64 binary's exact Dart version is `3.15.0-118.1.beta`. Blutter recovered the object pool and function index in metadata-only mode. Targeted disassembly tied relevant constants to their call sites. The APK's product catalogue is fetched at runtime, so this is an initial model inventory. Hardware observations are attributed to their sources. No Bluetooth session or vendor-server request was made. [Blutter single-snapshot patch](https://github.com/worawit/blutter/pull/213)
+Methods were ZIP and manifest inspection across all five splits, JADX for the two DEX files, ELF exports and Capstone for the native entry points, and Blutter's single-snapshot support plus targeted ARM64 inspection for Flutter. The ARM64 binary's exact Dart version is `3.15.0-118.1.beta`. Blutter recovered the object pool and function index in metadata-only mode. Targeted disassembly tied relevant constants to their call sites. Hardware observations are attributed to their sources. This work did not open a Bluetooth session. [Blutter single-snapshot patch](https://github.com/worawit/blutter/pull/213)
+
+
+## Public product catalogue
+
+On 2026-12-03 the vendor returned HTTP 200 and API code 0 to both anonymous app catalogue requests. The Flutter catalogue sync supplies `BT` at `0xff2dcc` and `USB` at `0xff2df4`. Its worker at `0xff34f0` calls the list loader, which builds `ProductType` at `0xfe9d94` and passes the URL to the GET wrapper via `0xfe9e5c`.
+
+| `ProductType` | Unique catalogue UUIDs | `chipType` counts |
+| --- | ---: | --- |
+| `BT` | 55 | `bluetrum` 43, `jieli` 5, `qualcomm` 4, `bluetrumusb` 2, `airoha` 1 |
+| `USB` | 34 | `spv` 14, `synopsys` 6, `jiu` 5, `comture` 5, `jieliusb` 3, `jieli` 1 |
+
+Each response uses `data` for the product rows. The 89 UUIDs are distinct. Case and locale variants remain separate, including Space Travel 2, Space Travel 2 Ultra, Pill and Robin's Earphones. The server's `model`, displayed `name` and `uuid` are separate fields. The data keeps the exact chip labels, EQ band counts, published gain and Q ranges, filter lists, locale and flags. The app's Dart product parser reads these fields, including `eqBands` at `0x88e41c` and `chipType` at `0x88e87c`.
+
+Public product detail GETs without a SKU returned the same relevant fields for Space Travel 2, Pudding, MM3A and DHA15. The additional fields concerned catalogue display, manuals, resource directories and administrative metadata. The list and the four sampled detail records lack Bluetooth names distinguished from model labels, GAIA feature directories, gesture assignments, preset coefficients and firmware-specific command tables. The raw replies are local under the ignored `server_dump/moondrop/` directory. The list response hashes are in [models.json](../../data/moondrop/research/models.json).

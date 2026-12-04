@@ -25,6 +25,21 @@ Each row is scoped to the transport that carries it. GAIA references are feature
 | 9ECA edit and commit | `09`, `0B` / `0A`, `0C`, `0D` and notification `87` | Read preset, count and revision. Offsets are in commands.json. PEQ filter numbers `00`–`07` mean peaking, low shelf, high shelf, low pass, high pass, band pass, notch and all pass. Commit passes an action and the reported revision. Confirm the action meaning and pre-gain applicability for the model. |
 | 9ECA microphone gain | `0E` / `0F`, notification `88` | Current, min, max and step are signed little-endian tenths of a dB. Use limits from the reply. Read or write availability depends on the model. |
 
+### What the catalogue adds
+
+| Catalogue entry | `eqBands` | Additional EQ metadata |
+| --- | ---: | --- |
+| Space Travel 2 and Ultra editions | 5 | Band count only |
+| Pudding | 10 | Q 0.3–10 |
+| XIANGXIANG | 10 | Gain −12 to 5 dB, Q 0.3–10 |
+| Pill Yamada Ryo | 5 | Gain −12 to 3 dB, Q 0.2–10, total gain and pre-gain, five filter types |
+| MM3A | 8 | Band count only |
+| BLUE ROSE | 8 | Gain −15 to 12 dB, Q 0.1–10 |
+| DHA15 | 8 | Total gain and pre-gain, five filter types |
+| Echo-BP | 32 | Total gain |
+
+The app reads the connected product for preset IDs, active preset and band count on GAIA or 9ECA. The catalogue supplies no preset coefficients or filter ID numbers. Its five-type lists name peaking, high shelf, low shelf, high pass and low pass. Pill Yamada Ryo explicitly publishes gain controls while the other listed Pill editions leave those fields false. Validate optional controls on the particular edition.
+
 ## Gestures and other settings
 
 - The touch UI has several layouts. `zf1` exposes current/default actions on V2, V3 and V4, a distinct single-button feature and V4 knock state. The V2 and V3 builders pack 4-bit actions. The V3 write uses seven packed bytes (`oj2` op 03). The V2 bridge constructs five packed bytes. The local Flutter touch screen contains per-name branches for the Pill editions, Pill 2, EVO 2, Flash and several names listed in models.json. Physical tap order, action dictionary, side, and per-model constraints still require tracing through the selector and the matching parser.
@@ -42,6 +57,6 @@ The app's speaker screen uses 9ECA capability, source and volume reads plus sett
 - **Space Travel 2**. Treat GATT `1100` GAIA and GATT `9ECA` as two separate adapters even when both are offered by the same device. The third-party device capture establishes Audio Curation and gain. The APK supplies a Bluetrum GAIA PEQ builder with chunking and a separate 9ECA point protocol. Capture the official EQ page on this precise model before selecting an EQ path in PairFree.
 - **Space Travel and Space Travel 2 Ultra**. Maintain distinct identities. First-generation behavior from community projects cannot be inherited from the second. The Ultra has a normalized model branch in the Bluetooth EQ code at `0x85dbd8`.
 - **Pudding and Golden Ages 2**. Pudding's Classic GAIA transport and ANC V2 codes come from external device work. Golden Ages 2 uses the recorded Audio Curation mode table. Use the model-specific variants without sharing mode tables across devices.
-- **Other entries**. A named branch establishes that the app makes a distinction. The remote product row still supplies the official transport and availability matrix.
+- **Other entries**. Use [models.json](../../data/moondrop/research/models.json) to match the vendor's product UUID, model string and chip label. The `languageType` field distinguishes several case-sensitive catalogue records. Gesture assignments, ANC variants, codec availability and storage support still depend on the matching app route and hardware responses.
 
 [Mooncontroller hardware and compatibility notes](https://github.com/guwen777/Mooncontroller/blob/681c2bb/ADAPTATION.md) [MiuixMoondrop protocol and traces](https://github.com/huime180/MiuixMoondrop/blob/7ef7b02/PROTOCOL.md)

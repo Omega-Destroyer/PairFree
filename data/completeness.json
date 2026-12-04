@@ -2260,7 +2260,7 @@
         "models with the AI screens"
       ],
       "status": "blocked",
-      "what": "AI chat, translation and recording (`BA 2A` to `2E`, `5D`, `6E`, `6F`): they record from the microphone, a permission the owner has not allowed.",
+      "what": "AI chat, translation and recording (`BA 2A` to `2E`, `2F`, `5D`, `6E`, `6F`, and the platform selector `BA FE`): they record from the microphone, a permission the owner has not allowed.",
       "rule": "permission the owner has not allowed",
       "read": [
         {

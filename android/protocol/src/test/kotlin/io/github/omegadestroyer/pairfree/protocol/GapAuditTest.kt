@@ -17,9 +17,13 @@ import java.io.File
  * `python tools/gap_audit.py` lists them.
  */
 class GapAuditTest {
-    private class Brand(val key: String, val generated: String, val objects: List<String>, val protocolDir: String, val appNames: List<String>)
+    private class Brand(val key: String, val generated: String, val objects: List<String>, val protocolDir: String, val appNames: List<String>, val hexLiterals: Boolean = false)
 
     private val brands = listOf(
+        // SOUNDPEATS' generated table is the top-level Tables.kt: its wire constants and the GAIA and Capsule ones (its Command list is an enum, below). The Capsule models run through QCY's session, so its folder is the one searched besides the top-level files.
+        Brand("soundpeats", "tables", listOf("Wire", "Gaia", "CapsuleWire", "CustomKeys", "CustomEqBands"), "qcy", listOf("Soundpeats")),
+        // Baseus' opcodes are the app's two lists (data/baseus/opcodes.json); its sessions write them as hex literals or name them in constants of their own, so an opcode is used when either appears.
+        Brand("baseus", "baseus", listOf("BaseusOpcodes"), "baseus", listOf("Baseus"), hexLiterals = true),
         Brand("sony", "sony", listOf("SonyFunction"), "sony", listOf("Sony")),
         Brand("bose", "bose", listOf("BoseFunction"), "bose", listOf("Bose")),
         Brand("nothing", "nothing", listOf("NothingCommand"), "nothing", listOf("Nothing")),
@@ -67,18 +71,30 @@ class GapAuditTest {
         val parts = mutableListOf<File>()
         parts += repoFile("android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/${b.protocolDir}").walkTopDown().filter { it.extension == "kt" }
         val app = "android/app/src/main/kotlin/io/github/omegadestroyer/pairfree"
-        parts += repoFile("$app/brands").walkTopDown().filter { f -> f.extension == "kt" && b.appNames.any { f.name.startsWith(it) } }
-        parts += repoFile("$app/eq").walkTopDown().filter { it.extension == "kt" }
+        val core = "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree"
+        // The brands' specs and drivers and the shared equalizer moved from the app to the core module; the screens (ui) and the rows' data are searched too.
+        parts += repoFile("$core/brands").walkTopDown().filter { f -> f.extension == "kt" && b.appNames.any { f.name.startsWith(it) } }
+        parts += repoFile("$core/rows").walkTopDown().filter { it.extension == "kt" }
+        parts += repoFile("$core/eq").walkTopDown().filter { it.extension == "kt" }
         parts += repoFile("$app/ui").walkTopDown().filter { it.extension == "kt" }
         parts += repoFile("android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol").listFiles { f -> f.extension == "kt" }.orEmpty()
         return parts.joinToString("\n") { it.readText() }
+    }
+
+    /** The id's name appears in the hand-written code or, for a brand whose ids are opcodes, so does the opcode as a hex literal (`READ_1C` as `0x1c`). */
+    private fun used(b: Brand, id: String, text: String): Boolean {
+        val name = id.substringAfterLast('.')
+        if (Regex("""\b${Regex.escape(name)}\b""").containsMatchIn(text)) return true
+        if (!b.hexLiterals) return false
+        val hex = name.substringAfterLast('_')
+        return Regex("""\b0x$hex\b""", RegexOption.IGNORE_CASE).containsMatchIn(text)
     }
 
     @Test
     fun everyFeatureIdIsUsedOrExplained() {
         for (b in brands) {
             val text = handWritten(b)
-            val unused = constants(b).filter { id -> !Regex("""\b${Regex.escape(id.substringAfterLast('.'))}\b""").containsMatchIn(text) }.toSet()
+            val unused = constants(b).filter { id -> !used(b, id, text) }.toSet()
             val entries = (listed[b.key] as? JsonObject)?.keys.orEmpty()
             val missing = unused - entries
             val stale = entries - unused

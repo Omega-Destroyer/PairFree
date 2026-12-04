@@ -264,8 +264,12 @@ Not sent, each in the registry (`data/completeness.json`) with what was read:
 - `70` to `72`: a broadcast switch the app drives around its firmware update.
 - `1A` to `1C`: firmware update.
 - `4D`, `4F`, `5A`, `5C`, `5F`: the Mimi sound profile, which needs sign-in.
-- `2A` to `2E`, `5D`, `6E`, `6F`: AI chat, translation and recording, which use the phone's microphone.
+- `2A` to `2E`, `2F`, `5D`, `6E`, `6F`: AI chat, translation and recording, which use the phone's microphone. `BA FE 01` and `BA FE 00` select the AI platform (the app's `PLATFORM_BASE` and `PLATFORM_XIMA`), `2F` is the AI call's code (`AI_CODE_2F`).
 - `9A`, `9B`: the app ignores the reply.
+- `8A`: the device identification code (an IMEI-and-code text) the app reads to identify the product to its own server; PairFree contacts no server.
+- `5E`: `BA 5E 01/00` tells the headphones whether the app has the panoramic sound demo video; no setting (the panoramic sound itself is `42` and `43`, built).
+
+`data/baseus/opcodes.json` holds the app's two opcode lists, and `GapAuditTest` checks that every opcode in it is sent by a session or explained in `data/unused_ids.json`.
 - `35`: the older noise pop-up's strength read; PairFree takes the strength from `33`.
 - `03` to `17` apart from `10`: other Baseus products (mice, styluses, a pet fountain, trackers), or pairing.
 

@@ -62,3 +62,6 @@ docs/*/AGENTS.md
 
 # The owner's local reminder of the mirror-build command
 Sync.txt
+
+# Logs of tools/verify_all.py
+build-logs/

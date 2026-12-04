@@ -1,0 +1,7 @@
+# PairFree's settings. You may edit this file while PairFree is closed; PairFree writes it whole, so comments are not kept.
+# [app]: language (a tag such as en or pt-BR, or system), look (studio, studio-light, sketchbook, system),
+# close (tray, exit; asked the first time), minimize_to_tray (true: the minimise button goes to the tray, false: to the taskbar), start_minimized, check_for_updates.
+# [store]: texts PairFree keeps for its equalizer; delete a line to forget it.
+
+[app]
+look = 'studio'

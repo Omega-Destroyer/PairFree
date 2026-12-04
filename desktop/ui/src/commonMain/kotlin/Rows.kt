@@ -4,6 +4,7 @@ import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
+import io.github.omegadestroyer.pairfree.shell.BrandRows
 import io.github.omegadestroyer.pairfree.shell.DesktopStrings
 import io.github.omegadestroyer.pairfree.shell.SettingWords
 
@@ -144,7 +145,7 @@ internal class SettingRows(
         val current = setting.value?.let { words.optionLabel(setting.key, it) } ?: s.text("unknown")
         val names = setting.options.map { words.optionLabel(setting.key, it) }
         // A few short choices are all shown at once as one segmented control; a long list opens under its row.
-        if (setting.options.size in 2..4 && names.all { it.length <= 18 } && setting.key !in confirmChoices) {
+        if (setting.options.size in 2..4 && names.all { it.length <= 18 } && setting.key !in confirmChoices && !BrandRows.confirmsChoice(setting.key)) {
             return Column(
                 listOf(
                     titleWithNote(setting.key),
@@ -159,8 +160,8 @@ internal class SettingRows(
             val option = setting.options[i]
             val send = { call.change(SettingChange.Choice(setting.key, option)) }
             val sound = setting.key == "hw_eq_delete"
-            if (setting.key in confirmChoices) call.confirm(words.settingTitle(setting.key), s.text(if (sound) "setting_hw_eq_delete_body" else "setting_sh_peer_delete_body", option),
-                s.text(if (sound) "setting_hw_eq_delete_confirm" else "setting_sh_peer_delete_confirm")) { send() } else send()
+            if (setting.key in confirmChoices || BrandRows.confirmsChoice(setting.key)) call.confirm(words.settingTitle(setting.key), BrandRows.choiceConfirmBody(setting.key)?.let { s.text(it) } ?: s.text(if (sound) "setting_hw_eq_delete_body" else "setting_sh_peer_delete_body", option),
+                BrandRows.choiceConfirmLabel(setting.key)?.let { s.text(it) } ?: s.text(if (sound) "setting_hw_eq_delete_confirm" else "setting_sh_peer_delete_confirm")) { send() } else send()
         }
     }
 
@@ -202,8 +203,8 @@ internal class SettingRows(
             val link = links[key]
             when {
                 link != null -> call.openUrl(link)
-                key in confirmKeys || key.startsWith("baseus_peer_forget_") || (key == "dell_find_sound" || key == "fairbuds_find") && !setting.active -> {
-                    val body = if (key.startsWith("baseus_peer_forget_")) "setting_baseus_peer_forget_body" else when (key) {
+                key in confirmKeys || key.startsWith("baseus_peer_forget_") || (key == "dell_find_sound" || key == "fairbuds_find") && !setting.active || BrandRows.confirmsAction(key, setting.active) -> {
+                    val body = BrandRows.actionConfirmBody(key) ?: if (key.startsWith("baseus_peer_forget_")) "setting_baseus_peer_forget_body" else when (key) {
                         "power_off" -> "setting_power_off_body"
                         "baseus_alarm_delete" -> "setting_baseus_alarm_delete_body"
                         "sh_personalized_reset" -> "setting_sh_personalized_reset_body"

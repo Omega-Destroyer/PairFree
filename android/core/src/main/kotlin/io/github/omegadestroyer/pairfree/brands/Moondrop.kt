@@ -3,6 +3,8 @@ package io.github.omegadestroyer.pairfree.brands
 import io.github.omegadestroyer.pairfree.bluetooth.Brand
 import io.github.omegadestroyer.pairfree.bluetooth.ControlLink
 import io.github.omegadestroyer.pairfree.bluetooth.Paired
+import io.github.omegadestroyer.pairfree.eq.BandEqTarget
+import io.github.omegadestroyer.pairfree.eq.EqSource
 import io.github.omegadestroyer.pairfree.protocol.ConnectionReport
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Model
@@ -26,6 +28,9 @@ object MoondropSpec : BrandSpec(Brand.MOONDROP) {
     override val offersRecording: Boolean get() = false
 
     override val mayHaveNoise: Boolean get() = true
+
+    /** The Sound tab shows a Moondrop equalizer once the earbuds say it is there (feature 5). */
+    override fun mayHaveEq(device: Paired): Boolean = true
 
     /** The earbuds' control channel is Bluetooth LE: when it does not answer on the classic address, a scan finds the device. */
     override fun needsScan(device: Paired): Boolean = true
@@ -93,6 +98,20 @@ object MoondropSpec : BrandSpec(Brand.MOONDROP) {
 /** A Moondrop product: [MoondropSession] over GATT, one command at a time. */
 private class MoondropDriver(host: DriverHost, private val product: MoondropModel?) : TalkDriver<ByteArray, MoondropSession>(host) {
     override fun talk(opened: ControlLink): MoondropSession = MoondropSession(product, ble = opened is GattChannel)
+
+    /** The Sound tab opens over the bands the earbuds report once they have said their equalizer is there. */
+    override fun eqSource(device: Paired, model: Model?): EqSource? {
+        val eq = talk?.bandEq?.takeIf { it.available } ?: return null
+        val target = BandEqTarget(eq)
+        return EqSource(eq.eqPresetNames to eq.eqBandsHz, target.layout, target) { existing -> eq.eqReport?.let { target.reportedAs(it, existing) } }
+    }
+
+    /** The equalizer goes out through the talk's queue, one message after another. */
+    override fun sendEq(frames: List<ByteArray>) {
+        val talk = talk ?: return
+        if (!host.connected) return
+        if (send(talk, frames)) publish(talk)
+    }
 
     override fun report(info: ReportInfo): String? {
         val session = talk ?: return null

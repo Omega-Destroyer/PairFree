@@ -12,15 +12,15 @@ import io.github.omegadestroyer.pairfree.protocol.SettingTab
 import io.github.omegadestroyer.pairfree.protocol.Value
 
 /**
- * A Moondrop earbud spoken to the way the vendor's app speaks to it over GAIA v3 (docs/moondrop/PROTOCOL.md sections 3 and 8): first the v1/v2-style
- * negotiation (`000A:0300`), whose answer says which GAIA family the earbuds are (only family 3 gets the feature plugins); then the BASIC feature list,
- * followed by the notification registration and the reads of the features PairFree uses (battery, Audio Curation, DAC gain). One message is awaited at a
- * time. On Bluetooth LE a message goes out as it is; on the serial channel it gets Moondrop's envelope at transport version 1, which the app uses until
- * the earbuds agree to 4 (that agreement is not sent yet: version 1 is valid).
+ * A Moondrop earbud or headphone spoken to the way the vendor's app speaks to it over GAIA v3 (docs/moondrop/PROTOCOL.md sections 3 and 8): first the v1/v2-style
+ * negotiation (`000A:0300`), whose answer says which GAIA family the earbuds are (only family 3 gets the feature plugins); then the BASIC feature list, the
+ * notification registration and the reads of every feature the earbuds list that PairFree has a control for. Nothing is assumed from the model: a row shows
+ * once its read has been answered. One message is awaited at a time. On Bluetooth LE a message goes out as it is; on the serial channel it gets Moondrop's
+ * envelope at transport version 1, which the app uses until the earbuds agree to 4 (that agreement is not sent yet: version 1 is valid).
  *
- * The Audio Curation and gain tables are the model's (data/moondrop/commands.json, tables): the Space Travel 2's come from Mooncontroller's hardware
- * reports and no recording of the app has confirmed them. Never sent: anything that is not in the table, which leaves out firmware, storage writes and
- * every setter the app does not build; [allowed] is a closed list.
+ * Tables that are a model's own (the Audio Curation modes and the DAC gain order of the Space Travel 2 and Golden Ages 2, from Mooncontroller's hardware
+ * reports) come from [model]; the ANC V2 and V3 mode bytes are the Pudding's hardware reports. Never sent: anything that is not in the table, which leaves out
+ * firmware, storage writes, the power-off timers and every setter the app does not build; [allowed] is a closed list.
  */
 public class MoondropSession(public val model: MoondropModel?, private val ble: Boolean = true) : SessionTalk<ByteArray>() {
     private var current: EarbudState = EarbudState()
@@ -37,12 +37,35 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
     private var gainIndex: Int? = null
     private var touchNow: ByteArray? = null
     private var touchDefault: ByteArray? = null
+    private var ancMode: String? = null
+    private var ancCycle: ByteArray? = null
+    private var playing: Boolean? = null
+    private var volume: Int? = null
+    private var minutes: Int? = null
+    private val raw = mutableMapOf<String, Int>()
+
+    /** One equalizer band as the earbuds hold it: frequency in Hz, Q times 4096, the filter byte and the gain times 60 dB (docs/moondrop/PROTOCOL.md section 4). */
+    internal class RawBand(val freq: Int, val q: Int, val filter: Int, val gain: Int)
+
+    internal var eqBands: List<RawBand> = emptyList()
+        private set
+    internal var eqPresetIds: List<Int> = emptyList()
+        private set
+    internal var eqSelected: Int? = null
+        private set
+    internal var eqPreGain: Int = 0
+        private set
+    internal var eqPresent: Boolean? = null
+        private set
+
+    /** The equalizer the earbuds report, once they have said it is there ([MoondropEq.available]). */
+    public val bandEq: MoondropEq by lazy { MoondropEq(this) }
 
     /** The GAIA family the negotiation reported, or null before the answer; 3 is the one that has the plugins. */
     public var family: Int? = null
         private set
 
-    /** What the earbuds last answered to each command, by id (hex), for the device report. */
+    /** What the earbuds last answered to each command, by feature and command, for the device report. */
     public val answered: Map<String, ByteArray> get() = replies
 
     /** The GAIA features the earbuds listed, with their versions. */
@@ -56,6 +79,8 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         return MoondropPacket.request(c.feature, number, ByteArray(payload.size) { payload[it].toByte() }).raw()
     }
 
+    private fun feature(feature: Int, command: Int, vararg payload: Int): ByteArray = MoondropPacket.request(feature, command, ByteArray(payload.size) { payload[it].toByte() }).raw()
+
     private fun negotiation(): ByteArray = MoondropPacket(MoondropWire.NEGOTIATION_VENDOR, MoondropWire.NEGOTIATION_WORD).raw()
 
     override fun start(): List<ByteArray> = listOf(negotiation())
@@ -64,12 +89,13 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
 
     private fun batteryRead(): ByteArray = request(MoondropCommands.BATTERY_LEVELS, *batteryComponents.toIntArray())
 
-    /** Only the commands of data/moondrop/commands.json go out: the negotiation, the reads and the writes of its commands, and the notification registration. */
+    /** Only the commands of data/moondrop/commands.json go out: the negotiation, the reads and the writes of its commands and settings, and the notification registration. */
     override fun allowed(message: ByteArray): Boolean {
         val packet = single(message) ?: return false
         if (packet.vendor == MoondropWire.NEGOTIATION_VENDOR) return packet.word == MoondropWire.NEGOTIATION_WORD && packet.payload.isEmpty()
         if (packet.vendor != MoondropWire.VENDOR || packet.type != MoondropPacket.TYPE_COMMAND) return false
-        return MoondropCommands.ALL.any { it.feature == packet.feature && (it.get == packet.command || it.set == packet.command) }
+        return MoondropCommands.ALL.any { it.feature == packet.feature && (it.get == packet.command || it.set == packet.command) } ||
+            MoondropSettings.ALL.any { it.feature == packet.feature && (it.get == packet.command || it.set == packet.command) }
     }
 
     private fun single(message: ByteArray): MoondropPacket? = MoondropReader(classic = false).feed(message).singleOrNull()
@@ -115,22 +141,200 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
     private fun onPacket(packet: MoondropPacket): Boolean {
         val p = packet.payload
         if (packet.isReply) replies["${packet.feature}:${packet.command}"] = p
+        // A setting any product with the feature has, by its read or its change notification.
+        MoondropSettings.ALL.firstOrNull { it.feature == packet.feature && ((packet.isReply && it.get == packet.command) || (packet.isNotification && it.notification == packet.command)) }?.let { s ->
+            if (p.isEmpty()) return false
+            raw[s.id] = p[0].toInt() and 0xFF
+            return true
+        }
         return when {
             packet.isReply && packet.feature == MoondropWire.FEATURE_BASIC -> onBasic(packet.command, p)
             packet.feature == MoondropWire.FEATURE_BATTERY -> onBattery(packet, p)
             packet.feature == MoondropWire.FEATURE_AUDIO_CURATION -> onCuration(packet, p)
             packet.isReply && packet.feature == MoondropWire.FEATURE_DAC_GAIN && packet.command == command(MoondropCommands.DAC_GAIN).get -> p.firstOrNull()?.let { gainIndex = it.toInt() and 0xFF; true } ?: false
-            packet.isReply && packet.feature == MoondropWire.FEATURE_TOUCH_V2 -> onTouch(packet.command, p)
+            packet.feature == MoondropWire.FEATURE_ANC_V2 || packet.feature == MoondropWire.FEATURE_ANC_V3 -> onAnc(packet, p)
+            packet.feature == MoondropWire.FEATURE_EQ -> onEq(packet, p)
+            packet.isReply && packet.feature == MoondropWire.FEATURE_AUDIO_STORAGE -> onStorage(packet.command, p)
+            packet.isReply && packet.feature == touch?.feature -> onTouch(packet.command, p)
             else -> false
         }
     }
 
-    /** Touch V2: five bytes, one per gesture; the high nibble is the left earbud's action and the low nibble the right's. */
-    private fun onTouch(number: Int, p: ByteArray): Boolean {
-        if (p.size != TOUCH_BYTES) return false
+    /** The on-device white noise (feature 29): the play state, the volume and the timer. */
+    private fun onStorage(number: Int, p: ByteArray): Boolean {
+        fun id(name: String) = command(name)
         when (number) {
-            command(MoondropCommands.TOUCH_DEFAULT).get -> touchDefault = p
-            command(MoondropCommands.TOUCH).get -> touchNow = p
+            id(MoondropCommands.PLAYBACK_STATUS).get -> {
+                // area, name length, name, position (LE16 seconds), play state.
+                if (p.size < 2) return false
+                val at = 2 + (p[1].toInt() and 0xFF) + 2
+                if (p.size <= at) return false
+                playing = (p[at].toInt() and 0xFF) == 1
+            }
+            id(MoondropCommands.PLAYBACK_SWITCH).get -> {
+                if (p.size < 2) return false
+                playing = (p[1].toInt() and 0xFF) == 1
+            }
+            id(MoondropCommands.PLAYBACK_STOP).get -> playing = false
+            id(MoondropCommands.PLAYBACK_VOLUME).get -> if (p.size == 1) volume = (p[0].toInt() and 0xFF).coerceAtMost(100) else return false
+            id(MoondropCommands.PLAYBACK_TIME).get -> if (p.isNotEmpty()) minutes = p[0].toInt() and 0xFF else return false
+            else -> return false
+        }
+        return true
+    }
+
+    /** The GAIA equalizer (feature 5): present, the preset ids and the selected one, and the bands, whole or as notified. */
+    private fun onEq(packet: MoondropPacket, p: ByteArray): Boolean {
+        val n = packet.command
+        fun id(name: String) = command(name)
+        if (p.isEmpty() && n != id(MoondropCommands.EQ_PRESETS).get) return false
+        if (packet.isNotification) {
+            when (n) {
+                id(MoondropCommands.EQ_PRESENT).notification -> eqPresent = p[0].toInt() == 1
+                id(MoondropCommands.EQ_SELECTED).notification -> {
+                    eqSelected = p[0].toInt() and 0xFF
+                    if (eqBands.isNotEmpty()) outbox = outbox + request(MoondropCommands.EQ_BANDS, 0, eqBands.size - 1)
+                }
+                id(MoondropCommands.EQ_BANDS).notification -> {
+                    val indices = p.drop(1).take(p[0].toInt() and 0xFF).map { it.toInt() and 0xFF }
+                    if (indices.isNotEmpty()) outbox = outbox + request(MoondropCommands.EQ_BANDS, indices.min(), indices.max())
+                    return false
+                }
+                else -> return false
+            }
+            return true
+        }
+        when (n) {
+            id(MoondropCommands.EQ_PRESENT).get -> eqPresent = p[0].toInt() == 1
+            id(MoondropCommands.EQ_PRESETS).get -> eqPresetIds = p.drop(1).take(p[0].toInt() and 0xFF).map { it.toInt() and 0xFF }
+            id(MoondropCommands.EQ_SELECTED).get -> eqSelected = p[0].toInt() and 0xFF
+            id(MoondropCommands.EQ_BAND_COUNT).get -> {
+                val count = p[0].toInt() and 0xFF
+                if (count > 0) outbox = outbox + request(MoondropCommands.EQ_BANDS, 0, count - 1)
+                return false
+            }
+            id(MoondropCommands.EQ_BANDS).get -> return eqBandsFrom(p)
+            else -> return false
+        }
+        return true
+    }
+
+    /** A band reply: start and end, then an optional BE16 pre-gain (when the length says so), then seven-byte records. */
+    private fun eqBandsFrom(p: ByteArray): Boolean {
+        if (p.size < 2) return false
+        val start = p[0].toInt() and 0xFF
+        val end = p[1].toInt() and 0xFF
+        val count = end - start + 1
+        if (count <= 0) return false
+        val head = when (p.size) {
+            2 + 7 * count -> 2
+            4 + 7 * count -> 4
+            else -> return false
+        }
+        if (head == 4) eqPreGain = (((p[2].toInt() shl 8) or (p[3].toInt() and 0xFF)).toShort()).toInt()
+        val bands = eqBands.toMutableList()
+        while (bands.size < end + 1) bands += RawBand(0, 0, 0, 0)
+        for (i in 0 until count) {
+            val o = head + 7 * i
+            fun u16(at: Int) = ((p[at].toInt() and 0xFF) shl 8) or (p[at + 1].toInt() and 0xFF)
+            bands[start + i] = RawBand(u16(o), u16(o + 2), p[o + 4].toInt() and 0xFF, ((p[o + 5].toInt() shl 8) or (p[o + 6].toInt() and 0xFF)).toShort().toInt())
+        }
+        eqBands = bands
+        return true
+    }
+
+    /**
+     * The frames of a custom curve of [gains] (whole dB, one per band): the bands as the earbuds reported them with only their gains changed, in chunks of seven records
+     * (the Bluetrum builder's limit), each with the start and end indices and the pre-gain the earbuds reported; then the reads that confirm them.
+     */
+    internal fun eqWrite(gains: List<Double>): List<ByteArray>? {
+        if (eqBands.isEmpty() || gains.size != eqBands.size) return null
+        val bands = eqBands.mapIndexed { i, b -> RawBand(b.freq, b.q, b.filter, Math_round60(gains[i])) }
+        val frames = mutableListOf<ByteArray>()
+        if (model?.eqBackend == "airoha") {
+            // The Airoha products take a container of coefficients for four sample rates, then the bands for their screen (MoondropAiroha).
+            val airoha = bands.map { MoondropAiroha.Band(it.freq.toDouble(), it.q / EQ_Q_SCALE, it.gain / EQ_GAIN_SCALE, it.filter) }
+            frames += request(MoondropCommands.EQ_AIROHA_PREPARE, AIROHA_PREPARE_0, AIROHA_PREPARE_1)
+            for (chunk in MoondropAiroha.chunks(MoondropAiroha.container(airoha))) frames += MoondropPacket.request(MoondropWire.FEATURE_EQ, command(MoondropCommands.EQ_BANDS).set!!, chunk).raw()
+            frames += MoondropPacket.request(MoondropWire.FEATURE_EQ, command(MoondropCommands.EQ_AIROHA_UI).get, MoondropAiroha.uiData(airoha, eqPreGain / EQ_GAIN_SCALE)).raw()
+            frames += request(MoondropCommands.EQ_SELECTED)
+            frames += request(MoondropCommands.EQ_BANDS, 0, bands.size - 1)
+            eqBands = bands
+            return frames
+        }
+        for (start in bands.indices step EQ_CHUNK) {
+            val end = minOf(start + EQ_CHUNK, bands.size) - 1
+            val body = mutableListOf(start, end, (eqPreGain shr 8) and 0xFF, eqPreGain and 0xFF)
+            for (i in start..end) {
+                val b = bands[i]
+                body += listOf((b.freq shr 8) and 0xFF, b.freq and 0xFF, (b.q shr 8) and 0xFF, b.q and 0xFF, b.filter, (b.gain shr 8) and 0xFF, b.gain and 0xFF)
+            }
+            frames += request(MoondropCommands.EQ_BANDS, *body.toIntArray(), set = true)
+        }
+        frames += request(MoondropCommands.EQ_SELECTED)
+        frames += request(MoondropCommands.EQ_BANDS, 0, bands.size - 1)
+        eqBands = bands
+        return frames
+    }
+
+    /** The frames that select preset [id], and the reads of what it holds. */
+    internal fun eqSelect(id: Int): List<ByteArray> = listOf(request(MoondropCommands.EQ_SELECTED, id, set = true), request(MoondropCommands.EQ_SELECTED), request(MoondropCommands.EQ_BANDS, 0, maxOf(eqBands.size, 1) - 1))
+
+    private fun Math_round60(db: Double): Int = kotlin.math.round(db * EQ_GAIN_SCALE).toInt().coerceIn(-32768, 32767)
+
+    /** ANC V2 and V3: the mode (read, or a change notification) and the five bytes of the button's cycle. */
+    private fun onAnc(packet: MoondropPacket, p: ByteArray): Boolean {
+        val mode = command(ancModeId() ?: return false)
+        val cycle = command(ancCycleId() ?: return false)
+        if (packet.command == mode.get || (packet.isNotification && packet.command == mode.notification)) {
+            if (p.isEmpty()) return false
+            val name = MoondropTables.ANC_MODES[p[0].toInt() and 0xFF] ?: return false
+            ancMode = name
+            val value = Command.ANC_MODE.labels.entries.firstOrNull { it.value == name }?.key ?: return false
+            current = current.copy(
+                values = current.values + (Command.ANC_MODE to Value.Number(value)),
+                noiseModeValues = MoondropTables.ANC_MODES.values.mapNotNull { n -> Command.ANC_MODE.labels.entries.firstOrNull { it.value == n }?.key }.sorted(),
+            )
+            return true
+        }
+        if (packet.feature == MoondropWire.FEATURE_ANC_V3 && (packet.command == cycle.get || (packet.isNotification && packet.command == cycle.notification)) && p.size == CYCLE_BYTES) {
+            ancCycle = p
+            return true
+        }
+        return false
+    }
+
+    private fun ancFeature(): Int? = listOf(MoondropWire.FEATURE_ANC_V3, MoondropWire.FEATURE_ANC_V2).firstOrNull { it in features }
+
+    private fun ancModeId(): String? = when (ancFeature()) {
+        MoondropWire.FEATURE_ANC_V3 -> MoondropCommands.ANC_V3_MODE
+        MoondropWire.FEATURE_ANC_V2 -> MoondropCommands.ANC_V2_MODE
+        else -> null
+    }
+
+    private fun ancCycleId(): String? = when (ancFeature()) {
+        MoondropWire.FEATURE_ANC_V3 -> MoondropCommands.ANC_V3_CYCLE
+        MoondropWire.FEATURE_ANC_V2 -> MoondropCommands.ANC_V2_CYCLE
+        else -> null
+    }
+
+    /** The touch layout the earbuds list: the newest of V3, V4 and V2 (a product has one). */
+    private class Touch(val feature: Int, val defaultId: String, val currentId: String, val gestures: List<String>)
+
+    private val touch: Touch?
+        get() = listOf(
+            Touch(MoondropWire.FEATURE_TOUCH_V3, MoondropCommands.TOUCH_V3_DEFAULT, MoondropCommands.TOUCH_V3, MoondropTables.TOUCH_V3_GESTURES),
+            Touch(MoondropWire.FEATURE_TOUCH_V4, MoondropCommands.TOUCH_V4_DEFAULT, MoondropCommands.TOUCH_V4, MoondropTables.TOUCH_V4_GESTURES),
+            Touch(MoondropWire.FEATURE_TOUCH_V2, MoondropCommands.TOUCH_DEFAULT, MoondropCommands.TOUCH, MoondropTables.TOUCH_V2_GESTURES),
+        ).firstOrNull { it.feature in features }
+
+    /** Touch: one byte per gesture; the high nibble is the left earbud's action and the low nibble the right's. */
+    private fun onTouch(number: Int, p: ByteArray): Boolean {
+        val t = touch ?: return false
+        if (p.size != t.gestures.size) return false
+        when (number) {
+            command(t.defaultId).get -> touchDefault = p
+            command(t.currentId).get -> touchNow = p
             else -> return false
         }
         return true
@@ -159,9 +363,10 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         return false
     }
 
-    /** With the list complete: register the notifications of the features PairFree uses, then read them. */
+    /** With the list complete: register the notifications of the features PairFree uses, then read every control the earbuds have. */
     private fun afterFeatures(): List<ByteArray> = buildList {
-        for (feature in listOf(MoondropWire.FEATURE_BATTERY, MoondropWire.FEATURE_AUDIO_CURATION)) if (feature in features) add(request(MoondropCommands.REGISTER_NOTIFICATIONS, feature))
+        val registered = listOf(MoondropWire.FEATURE_BATTERY, MoondropWire.FEATURE_AUDIO_CURATION, MoondropWire.FEATURE_ANC_V2, MoondropWire.FEATURE_ANC_V3, MoondropWire.FEATURE_MULTIPOINT, MoondropWire.FEATURE_DYNAMIC_BASS, MoondropWire.FEATURE_EQ)
+        for (feature in registered) if (feature in features) add(request(MoondropCommands.REGISTER_NOTIFICATIONS, feature))
         add(request(MoondropCommands.GAIA_VERSION))
         add(request(MoondropCommands.VARIANT_NAME))
         add(request(MoondropCommands.APPLICATION_VERSION))
@@ -172,10 +377,24 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             add(request(MoondropCommands.CURATION_MODE))
         }
         if (MoondropWire.FEATURE_DAC_GAIN in features) add(request(MoondropCommands.DAC_GAIN))
-        if (MoondropWire.FEATURE_TOUCH_V2 in features) {
-            add(request(MoondropCommands.TOUCH_DEFAULT))
-            add(request(MoondropCommands.TOUCH))
+        ancModeId()?.let { add(request(it)) }
+        ancCycleId()?.let { add(request(it)) }
+        touch?.let {
+            add(request(it.defaultId))
+            add(request(it.currentId))
         }
+        if (MoondropWire.FEATURE_AUDIO_STORAGE in features) {
+            add(request(MoondropCommands.PLAYBACK_STATUS))
+            add(request(MoondropCommands.PLAYBACK_VOLUME))
+            add(request(MoondropCommands.PLAYBACK_TIME))
+        }
+        if (MoondropWire.FEATURE_EQ in features) {
+            add(request(MoondropCommands.EQ_PRESENT))
+            add(request(MoondropCommands.EQ_PRESETS))
+            add(request(MoondropCommands.EQ_SELECTED))
+            add(request(MoondropCommands.EQ_BAND_COUNT))
+        }
+        for (s in MoondropSettings.ALL) if (s.feature in features) add(feature(s.feature, s.get))
     }
 
     private fun onBattery(packet: MoondropPacket, p: ByteArray): Boolean {
@@ -222,18 +441,30 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
     override fun set(command: Command, value: Int): List<ByteArray>? {
         if (command != Command.ANC_MODE) return null
         val name = Command.ANC_MODE.labels[value] ?: return null
-        if (model == null || name !in model.curation) return null
-        val byte = MoondropTables.CURATION_WRITE[name] ?: return null
-        curationMode = name
+        if (model != null && name in model.curation && MoondropWire.FEATURE_AUDIO_CURATION in features) {
+            val byte = MoondropTables.CURATION_WRITE[name] ?: return null
+            curationMode = name
+            current = current.copy(values = current.values + (Command.ANC_MODE to Value.Number(value)))
+            readBacks = listOf(request(MoondropCommands.CURATION_MODE))
+            return listOf(request(MoondropCommands.CURATION_MODE, byte, set = true))
+        }
+        val id = ancModeId() ?: return null
+        val byte = MoondropTables.ANC_MODES.entries.firstOrNull { it.value == name }?.key ?: return null
+        ancMode = name
         current = current.copy(values = current.values + (Command.ANC_MODE to Value.Number(value)))
-        readBacks = listOf(request(MoondropCommands.CURATION_MODE))
-        return listOf(request(MoondropCommands.CURATION_MODE, byte, set = true))
+        readBacks = listOf(request(id))
+        return listOf(request(id, byte, set = true))
     }
 
     override fun change(change: SettingChange): List<ByteArray>? {
-        if (change is SettingChange.Press && change.key == KEY_TOUCH_DEFAULT) return touchDefault?.let { writeTouch(it) }
-        if (change is SettingChange.Choice && change.key.startsWith(TOUCH_PREFIX)) return changeTouch(change)
-        if (change !is SettingChange.Choice || change.key != KEY_DAC_GAIN) return null
+        val key = change.key
+        if (change is SettingChange.Press && key == KEY_TOUCH_DEFAULT) return touchDefault?.let { writeTouch(it) }
+        if (change is SettingChange.Choice && key.startsWith(TOUCH_PREFIX)) return changeTouch(change)
+        if (key.startsWith(SLEEP_PREFIX)) return changeSleep(change)
+        if (change is SettingChange.Press && key.startsWith(FIND_PREFIX)) return find(key.removePrefix(FIND_PREFIX))
+        if (key.startsWith(CYCLE_PREFIX)) return changeCycle(change)
+        MoondropSettings.ALL.firstOrNull { SETTING_PREFIX + it.id == key }?.let { return changeSetting(it, change) }
+        if (change !is SettingChange.Choice || key != KEY_DAC_GAIN) return null
         val table = gainTable() ?: return null
         val index = table.entries.firstOrNull { it.value == change.option }?.key ?: return null
         gainIndex = index
@@ -241,10 +472,87 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         return listOf(request(MoondropCommands.DAC_GAIN, index, set = true))
     }
 
+    private fun changeSetting(s: MoondropSetting, change: SettingChange): List<ByteArray>? {
+        if (s.feature !in features) return null
+        val value = when {
+            s.kind == "toggle" && change is SettingChange.Toggle -> if (change.on != s.invert) 1 else 0
+            s.kind == "level" && change is SettingChange.Level -> change.value.coerceIn(s.min, s.max) * s.scale
+            s.kind == "choice" && change is SettingChange.Choice -> s.options.entries.firstOrNull { it.value == change.option }?.key ?: return null
+            else -> return null
+        }
+        raw[s.id] = value
+        readBacks = listOf(feature(s.feature, s.get))
+        return listOf(feature(s.feature, s.set, value))
+    }
+
+    /** White noise: the switch, the next and previous sound, stop, the volume (0 to 100) and the timer in minutes. */
+    private fun changeSleep(change: SettingChange): List<ByteArray>? {
+        if (MoondropWire.FEATURE_AUDIO_STORAGE !in features) return null
+        return when {
+            change is SettingChange.Toggle && change.key == KEY_SLEEP_PLAYING -> {
+                playing = change.on
+                readBacks = listOf(request(MoondropCommands.PLAYBACK_STATUS))
+                listOf(request(MoondropCommands.PLAYBACK_SWITCH, if (change.on) 1 else 0))
+            }
+            change is SettingChange.Press && change.key == KEY_SLEEP_NEXT -> listOf(request(MoondropCommands.PLAYBACK_NEXT))
+            change is SettingChange.Press && change.key == KEY_SLEEP_PREVIOUS -> listOf(request(MoondropCommands.PLAYBACK_PREVIOUS))
+            change is SettingChange.Press && change.key == KEY_SLEEP_STOP -> listOf(request(MoondropCommands.PLAYBACK_STOP))
+            change is SettingChange.Level && change.key == KEY_SLEEP_VOLUME -> {
+                volume = change.value.coerceIn(0, 100)
+                listOf(request(MoondropCommands.PLAYBACK_VOLUME, volume!!, set = true))
+            }
+            change is SettingChange.Level && change.key == KEY_SLEEP_MINUTES -> {
+                minutes = change.value.coerceIn(0, 255)
+                listOf(request(MoondropCommands.PLAYBACK_TIME, minutes!!, set = true))
+            }
+            else -> null
+        }
+    }
+
+    private fun sleepGroup(): SettingGroup? {
+        if (MoondropWire.FEATURE_AUDIO_STORAGE !in features) return null
+        val rows = buildList<Setting> {
+            playing?.let { add(Setting.Toggle(KEY_SLEEP_PLAYING, it)) }
+            volume?.let { add(Setting.Level(KEY_SLEEP_VOLUME, it, 0, 100)) }
+            minutes?.let { add(Setting.Level(KEY_SLEEP_MINUTES, it, 0, 255)) }
+            if (playing != null) {
+                add(Setting.Action(KEY_SLEEP_PREVIOUS))
+                add(Setting.Action(KEY_SLEEP_NEXT))
+                add(Setting.Action(KEY_SLEEP_STOP))
+            }
+        }
+        return rows.takeIf { it.isNotEmpty() }?.let { SettingGroup("sleep_sounds", SettingTab.DEVICE, it) }
+    }
+
+    /** The audible find (feature 34): a target byte starts it, an empty body stops it. */
+    private fun find(what: String): List<ByteArray>? {
+        if (MoondropWire.FEATURE_FIND !in features) return null
+        if (what == "stop") return listOf(request(MoondropCommands.FIND, set = true))
+        val target = FIND_TARGETS.indexOf(what).takeIf { it >= 0 } ?: return null
+        return listOf(request(MoondropCommands.FIND, target))
+    }
+
+    /** The button's cycle: five bytes (ENABLED, ACON, ACOFF, TP, ORDER) written whole. */
+    private fun changeCycle(change: SettingChange): List<ByteArray>? {
+        val now = ancCycle ?: return null
+        val slot = CYCLE_SLOTS.indexOf(change.key.removePrefix(CYCLE_PREFIX)).takeIf { it >= 0 } ?: return null
+        val next = now.copyOf()
+        next[slot] = when {
+            change is SettingChange.Toggle && slot < ORDER_SLOT -> if (change.on) 1 else 0
+            change is SettingChange.Choice && slot == ORDER_SLOT -> MoondropTables.ANC_CYCLE_ORDERS.indexOf(change.option).takeIf { it >= 0 } ?: return null
+            else -> return null
+        }.toByte()
+        ancCycle = next
+        val id = ancCycleId() ?: return null
+        readBacks = listOf(request(id))
+        return listOf(request(id, *IntArray(next.size) { next[it].toInt() and 0xFF }, set = true))
+    }
+
     private fun changeTouch(change: SettingChange.Choice): List<ByteArray>? {
+        val t = touch ?: return null
         val now = touchNow ?: return null
         val (side, gesture) = change.key.removePrefix(TOUCH_PREFIX).split("_").takeIf { it.size == 2 } ?: return null
-        val slot = MoondropTables.TOUCH_V2_GESTURES.indexOf(gesture).takeIf { it >= 0 } ?: return null
+        val slot = t.gestures.indexOf(gesture).takeIf { it >= 0 } ?: return null
         val action = MoondropTables.TOUCH_V2_ACTIONS.entries.firstOrNull { it.value == change.option }?.key ?: return null
         val byte = now[slot].toInt() and 0xFF
         val next = now.copyOf()
@@ -256,19 +564,22 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         return writeTouch(next)
     }
 
-    /** Writes all five bytes (the app always sends the whole set) and reads them back. */
+    /** Writes every byte (the app always sends the whole set) and reads them back. */
     private fun writeTouch(bytes: ByteArray): List<ByteArray> {
+        val t = touch ?: return emptyList()
         touchNow = bytes
-        readBacks = listOf(request(MoondropCommands.TOUCH))
-        return listOf(request(MoondropCommands.TOUCH, *IntArray(bytes.size) { bytes[it].toInt() and 0xFF }, set = true))
+        readBacks = listOf(request(t.currentId))
+        return listOf(request(t.currentId, *IntArray(bytes.size) { bytes[it].toInt() and 0xFF }, set = true))
     }
 
     private fun touchGroups(): List<SettingGroup> {
+        val t = touch ?: return emptyList()
         val now = touchNow ?: return emptyList()
+        if (now.size != t.gestures.size) return emptyList()
         val options = MoondropTables.TOUCH_V2_ACTIONS.entries.sortedBy { it.key }.map { it.value }
         return buildList {
             for (side in listOf("left", "right")) {
-                val rows = MoondropTables.TOUCH_V2_GESTURES.mapIndexed { slot, gesture ->
+                val rows = t.gestures.mapIndexed { slot, gesture ->
                     val byte = now[slot].toInt() and 0xFF
                     val action = if (side == "left") byte shr 4 else byte and 0x0F
                     Setting.Choice("$TOUCH_PREFIX${side}_$gesture", MoondropTables.TOUCH_V2_ACTIONS[action], options)
@@ -282,12 +593,39 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
 
     private fun gainTable(): Map<Int, String>? = model?.dacGain?.let { MoondropTables.DAC_GAIN[it] }
 
+    /** One row of the table, from the last value the earbuds gave; null before they have answered. */
+    private fun row(s: MoondropSetting): Setting? {
+        val v = raw[s.id] ?: return null
+        val key = SETTING_PREFIX + s.id
+        return when (s.kind) {
+            "toggle" -> Setting.Toggle(key, (v != 0) != s.invert)
+            "level" -> Setting.Level(key, (v / s.scale).coerceIn(s.min, s.max), s.min, s.max, enabled = raw["post_gain_enable"]?.let { it != 0 } ?: true)
+            "choice" -> Setting.Choice(key, s.options[v], s.options.values.toList())
+            else -> null
+        }
+    }
+
+    private fun cycleGroup(): SettingGroup? {
+        val c = ancCycle ?: return null
+        val rows = buildList<Setting> {
+            for (slot in 0 until ORDER_SLOT) add(Setting.Toggle(CYCLE_PREFIX + CYCLE_SLOTS[slot], c[slot].toInt() != 0))
+            add(Setting.Choice(CYCLE_PREFIX + CYCLE_SLOTS[ORDER_SLOT], MoondropTables.ANC_CYCLE_ORDERS.getOrNull(c[ORDER_SLOT].toInt() and 0xFF), MoondropTables.ANC_CYCLE_ORDERS))
+        }
+        return SettingGroup("noise_button", SettingTab.HOME, rows)
+    }
+
     override val groups: List<SettingGroup>
         get() = buildList {
             val table = gainTable()
             val index = gainIndex
-            if (table != null && index != null) add(SettingGroup("sound", SettingTab.SOUND, listOf(Setting.Choice(KEY_DAC_GAIN, table[index], GAIN_ORDER.filter { it in table.values }))))
+            val byGroup = linkedMapOf<Pair<String, String>, MutableList<Setting>>()
+            if (table != null && index != null) byGroup.getOrPut(SettingTab.SOUND.name to "sound") { mutableListOf() }.add(Setting.Choice(KEY_DAC_GAIN, table[index], GAIN_ORDER.filter { it in table.values }))
+            for (s in MoondropSettings.ALL) if (s.feature in features) row(s)?.let { byGroup.getOrPut(s.tab to s.group) { mutableListOf() }.add(it) }
+            for ((where, rows) in byGroup) add(SettingGroup(where.second, SettingTab.valueOf(where.first), rows))
+            cycleGroup()?.let { add(it) }
+            sleepGroup()?.let { add(it) }
             addAll(touchGroups())
+            if (MoondropWire.FEATURE_FIND in features) add(SettingGroup("find", SettingTab.DEVICE, FIND_TARGETS.map { Setting.Action(FIND_PREFIX + it) } + Setting.Action(FIND_PREFIX + "stop")))
         }
 
     public companion object {
@@ -295,8 +633,26 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         public const val KEY_DAC_GAIN: String = "moondrop_dac_gain"
         public const val KEY_TOUCH_DEFAULT: String = "moondrop_touch_default"
         public const val TOUCH_PREFIX: String = "moondrop_touch_"
+        public const val SETTING_PREFIX: String = "moondrop_"
+        public const val FIND_PREFIX: String = "moondrop_find_"
+        public const val CYCLE_PREFIX: String = "moondrop_anc_cycle_"
+        public const val SLEEP_PREFIX: String = "moondrop_sleep_"
+        public const val KEY_SLEEP_PLAYING: String = "moondrop_sleep_playing"
+        public const val KEY_SLEEP_VOLUME: String = "moondrop_sleep_volume"
+        public const val KEY_SLEEP_MINUTES: String = "moondrop_sleep_minutes"
+        public const val KEY_SLEEP_NEXT: String = "moondrop_sleep_next"
+        public const val KEY_SLEEP_PREVIOUS: String = "moondrop_sleep_previous"
+        public const val KEY_SLEEP_STOP: String = "moondrop_sleep_stop"
 
-        private const val TOUCH_BYTES = 5
+        private const val CYCLE_BYTES = 5
+        private const val EQ_CHUNK = 7
+        private const val EQ_GAIN_SCALE = 60.0
+        private const val EQ_Q_SCALE = 4096.0
+        private const val AIROHA_PREPARE_0 = 0x2C
+        private const val AIROHA_PREPARE_1 = 0xE4
+        private const val ORDER_SLOT = 4
+        private val CYCLE_SLOTS = listOf("enabled", "anc", "off", "transparency", "order")
+        private val FIND_TARGETS = listOf("left", "right", "both")
 
         private const val REPLY_MS = 3_000L
         private const val GAP_MS = 20L

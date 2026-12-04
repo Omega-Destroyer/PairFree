@@ -14,8 +14,8 @@ PairFree does not need Moondrop to run, but only one app can hold the control co
 Each model shows only the settings it has:
 
 - Battery for each earbud and the case.
-- Touch controls: five gestures for each earbud with the app's actions, on the products that have them.
-- Noise control (off, noise cancelling, transparency) on the Space Travel 2 and Golden Ages 2, and the Space Travel 2's DAC gain.
+- Touch controls (Touch V2, V3 and V4), noise control with its wind switch, strength and button cycle, and the equalizer with presets and a gain for each band.
+- Wear detection, LED, dual-device connection, spatial audio, dual-mic ENC, channel swap, auto sleep, knock detection, battery saver, EQ post-gain, codec switches, find, and the white noise on the earbuds.
 
 ## On Windows too
 

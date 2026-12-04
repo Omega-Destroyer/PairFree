@@ -3216,7 +3216,7 @@
         "Space Travel 2 and the other Moondrop earbuds, headphones and the MM3A speaker"
       ],
       "status": "open",
-      "what": "Moondrop is a PairFree brand since 2026-12-04 for one product: the Space Travel 2 over Bluetooth LE (GAIA v3, brands/Moondrop.kt, protocol/moondrop/MoondropSession): negotiation, feature list, battery, noise control and DAC gain, with the mode and gain tables from Mooncontroller's hardware reports (not tried, not confirmed by a recording of the app). Still to build from the research (docs/moondrop/OPEN.md, data/moondrop/research): the equalizer, the touch and gesture controls and the other settings of the Space Travel 2, every other Moondrop earbud and headphone (the Classic GAIA route, Pudding, Golden Ages 2), the MM3A speaker's 9ECA route, the USB DACs, and the brand's entry in the release gate's brand list (owner's file).",
+      "what": "Moondrop is a PairFree brand since 2026-12-04 for all 45 Bluetooth audio products of the app's catalogue (by catalogue name, any \"Moondrop\" name, LE then serial then scan), driven by the GAIA features each product lists: battery, Audio Curation noise control and DAC gain (Space Travel 2 and Golden Ages 2 tables from Mooncontroller's hardware reports), ANC V2 and V3 (modes, wind, strength, the button's cycle), the GAIA equalizer (feature 5) and the Airoha coefficient upload, Touch V2, V3 and V4, wear detection, LED, dual-device connection, spatial audio, dual-mic ENC, channel swap, auto sleep, knock detection, battery saver, post-gain, the LC3, LDAC and LHDC switches (confirmed first), find, and the on-device white noise controls. Still open: see moondrop-usb-dacs, moondrop-single-button-legacy-touch, moondrop-eq-other-routes, moondrop-gaia-remaining and moondrop-model-routes; the brand's entry in the release gate's list is the owner's file.",
       "reported": "pull request #183 and the owner's own research, 2026-12-03",
       "needs": "Nothing from users to continue: build the next session from docs/moondrop/PROTOCOL.md and settings.md. A recording of the official app on a Space Travel 2 would settle the Audio Curation table.",
       "read": [],
@@ -3254,8 +3254,8 @@
       "models": [
         "Space Travel 2"
       ],
-      "status": "open",
-      "what": "The Space Travel 2's equalizer is not built: the app has a Bluetrum GAIA PEQ builder (feature 05 ops 05/06, chunked) and a separate 9ECA point protocol, and which one the model's own EQ page uses is open (docs/moondrop/OPEN.md).",
+      "status": "built",
+      "what": "Built: the GAIA equalizer (feature 5: presets, bands read and written with each band's frequency, Q and filter kept and only the gain changed, seven records per chunk) and the Airoha coefficient upload (The Garden), with the Airoha equations checked against 18 outputs of the app's native library. The screen marks it unconfirmed until a user's report.",
       "reported": "brand build, 2026-12-04",
       "needs": "Reading the Flutter EQ page's route choice for this model in libapp.so; then BandEq with the app's flat curve.",
       "read": [],
@@ -3267,12 +3267,12 @@
       "reported": "brand build, 2026-12-04",
       "read": [],
       "evidence": [],
-      "id": "moondrop-touch-v3-v4-single-legacy",
+      "id": "moondrop-single-button-legacy-touch",
       "models": [
-        "Moondrop earbuds with Touch V3 (0x1A), Touch V4 (0x1F), the single button (0x27) or the legacy assignments (0x01)"
+        "Moondrop earbuds with the single button (0x27) or the legacy gesture assignments (feature 0x01)"
       ],
-      "what": "Only Touch V2 (feature 0x16) is built, with the app's own action list. Touch V3 has seven slots with two extra whose physical gestures the app's labels do not separate (doubleTap and tripleTap against doubleClick and tripleClick), Touch V4 has five, the single button six unlabelled positions, and the legacy feature 01 eleven actions with gesture codes. Their layouts are in data/moondrop/research; the per-version action tables, slot order and per-model enabling are what is left to read in the app.",
-      "needs": "Reading the Flutter touch screens' functions in libapp.so (work/flutter-lite in the research folder): which action list and which gesture labels each version uses, and which slots a model enables. No user input."
+      "what": "Touch V2, V3 and V4 are built (the V3 and V4 screens use the V2 eight-action list: the touch screens at 0x965204, 0x9682d8 and 0x973b80 in libapp.so show its labels). The single button (feature 0x27: six bytes, each 0 to 7) has no gesture or position labels in the app's string pool, and the legacy assignments (feature 0x01: 11 action slots, gesture codes 0 to 5) have none for their gestures; neither is built.",
+      "needs": "Reading the Flutter screens that call the single-button and legacy setters for their position and gesture labels (the functions xref'd from setSingleButtonActions and the legacy assignment constructor, work/flutter-lite in the research folder); no user input."
     },
     {
       "brand": "moondrop",
@@ -3284,7 +3284,7 @@
       "models": [
         "Moondrop earbuds other than the Space Travel 2"
       ],
-      "what": "The 45 catalogue products are recognised by the catalogue's product names, not by confirmed Bluetooth names, and each opens over LE, then the serial service, then a scan. Which transport and which GAIA features each model has, and their real Bluetooth names, are not known; noise control and gain are offered only on the Space Travel 2 and Golden Ages 2 (a table each from Mooncontroller). Pudding's Classic GAIA ANC V2 codes, the Airoha and JieLi products' other routes, MM3A (speaker, later) and Nicole Reeyn (bluetrumusb) are not built.",
+      "what": "The 45 catalogue products are recognised by the catalogue's product names, not by confirmed Bluetooth names, and each opens over LE, then the serial service, then a scan. Which transport and GAIA features each model has and their real names are known only from the first connection (a device report lists them). Noise control and gain tables exist only for the Space Travel 2 and Golden Ages 2 (Mooncontroller). The ANC V2 and V3 mode bytes are the Pudding's hardware table applied to the feature. MM3A (speaker, later), Nicole Reeyn (bluetrumusb) and the wireless microphone receiver are not built.",
       "needs": "Device reports from users (the connect screen's Missing your earbuds? and the Device tab) give each model's name and feature list; the app's ANC screens and per-model tables can settle the mode tables before that."
     },
     {
@@ -3293,12 +3293,38 @@
       "reported": "brand build, 2026-12-04",
       "read": [],
       "evidence": [],
-      "id": "moondrop-other-gaia-features",
+      "id": "moondrop-eq-other-routes",
+      "models": [
+        "Moondrop products whose EQ page uses another route"
+      ],
+      "what": "The equalizer routes other than GAIA feature 5: the 9ECA point protocol (the source and speaker route; Mooncontroller reports both services on the Space Travel 2), the Space Travel 2 Ultra's branch at 0x85dbd8, the JieLi products' (Dots, MIRAGE, Pudding, Sparxie, XIANGXIANG; ten bands), and each model's preset names and band frequencies as the app's EQ screen shows them.",
+      "needs": "Reading the Flutter EQ page's route choice and the per-model tables in libapp.so; no user input."
+    },
+    {
+      "brand": "moondrop",
+      "status": "open",
+      "reported": "brand build, 2026-12-04",
+      "read": [],
+      "evidence": [],
+      "id": "moondrop-gaia-remaining",
       "models": [
         "Moondrop (GAIA models)"
       ],
-      "what": "Read in the app but not built: in-ear detection (11), multipoint (14), knock detection and dynamic bass (1B, 1F), EQ post-gain (24), the ANC levels, wind noise and auto transparency of Audio Curation, the white-noise storage (1D), the hearing test, LDAC/LHDC and codec controls, find earbuds.",
-      "needs": "Nothing from users: each is a session of its own from docs/moondrop/settings.md."
+      "what": "GAIA reads or controls not built: the prompt tone language (0x0E, index labels per model), the audio resource (0x17, raw source index), head tracking (0x12 commands 3 and 4, raw index), the multipoint timeout (unit not in the app), the power-off and standby timers (setters never sent), the white noise file list, play by name, order and upload (0x1D; the list decoder is heuristic and the upload's audio format is unread), the advanced Audio Curation setters (the app has no builder), the fit test (notification only), statistics, the diagnostic log and the user and system information. Each is in docs/moondrop/settings.md with its layout.",
+      "needs": "Reading the app for the labels and formats named; the timers and diagnostics stay out by rule."
+    },
+    {
+      "brand": "moondrop",
+      "status": "open",
+      "reported": "brand build, 2026-12-04",
+      "read": [],
+      "evidence": [],
+      "id": "moondrop-usb-dacs",
+      "models": [
+        "Moondrop USB DACs and wired IEMs (34 catalogue rows: SPV, Synopsys, Comture, Jiu, JieLi USB)"
+      ],
+      "what": "The USB control protocols (docs/moondrop/PROTOCOL.md sections 6, 9, 10 and 11: SPV's 0x4B report, Synopsys' 13-word live EQ, Comture's A2 and A3 reports, Jiu's five-band registers) are documented but not built: PairFree has no USB transport on Android and its only Windows USB link is Bose's HID, and the products' USB vendor and product ids are not in the research (the one Moondrop id found is VID 35D8 with PIDs 1496 to 149C for the SDK name Freeman3).",
+      "needs": "The ids from the app's device lists, a Windows HID link generalised from BoseUsbLink, and for Android a USB host link, which is the owner's decision."
     }
   ]
 }

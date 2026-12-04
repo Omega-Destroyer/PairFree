@@ -16,7 +16,24 @@
     "audio_curation": 8,
     "battery": 13,
     "dac_gain": 15,
-    "touch_v2": 22
+    "touch_v2": 22,
+    "codec": 16,
+    "in_ear": 17,
+    "spatial": 18,
+    "led": 19,
+    "multipoint": 20,
+    "touch_v3": 26,
+    "dynamic_bass": 27,
+    "lr_reverse": 30,
+    "touch_v4": 31,
+    "anc_v2": 32,
+    "anc_v3": 33,
+    "find": 34,
+    "dual_mic": 35,
+    "post_gain": 36,
+    "auto_sleep": 38,
+    "eq": 5,
+    "audio_storage": 29
   },
   "commands": [
     {
@@ -108,6 +125,161 @@
       "command": 2,
       "set": 3,
       "note": "GET_CURRENT_TOUCH / SET_TOUCH: the same five packed bytes (single, double, triple, hold 1 s, hold 3 s); the app's actions are 0 to 7 (see tables.touch_v2)"
+    },
+    {
+      "id": "anc_v2_mode",
+      "feature": "anc_v2",
+      "command": 3,
+      "note": "ANC V2 mode (feature 0x20): one byte, see tables.anc",
+      "set": 4,
+      "notification": 1
+    },
+    {
+      "id": "anc_v3_mode",
+      "feature": "anc_v3",
+      "command": 3,
+      "note": "ANC V3 mode (feature 0x21): one byte 0 to 4",
+      "set": 4,
+      "notification": 1
+    },
+    {
+      "id": "anc_v2_cycle",
+      "feature": "anc_v2",
+      "command": 41,
+      "note": "Modes the button cycles (five bytes: ENABLED, ACON, ACOFF, TP, ORDER)",
+      "set": 42
+    },
+    {
+      "id": "anc_v3_cycle",
+      "feature": "anc_v3",
+      "command": 41,
+      "note": "Modes the button cycles (five bytes: ENABLED, ACON, ACOFF, TP, ORDER)",
+      "set": 42,
+      "notification": 2
+    },
+    {
+      "id": "find",
+      "feature": "find",
+      "command": 1,
+      "note": "FIND_EARBUD target byte (0 left, 1 right, 2 both); STOP_FIND_EARBUD has no body",
+      "set": 2
+    },
+    {
+      "id": "touch_v3_default",
+      "feature": "touch_v3",
+      "command": 1,
+      "note": "GET_DEFAULT_TOUCH (Touch V3, feature 0x1A): seven packed bytes"
+    },
+    {
+      "id": "touch_v3",
+      "feature": "touch_v3",
+      "command": 2,
+      "note": "GET_CURRENT_TOUCH / SET_TOUCH: seven packed bytes (singleL/R, doubleL/R, tripleL/R, onesL/R, threesL/R, doubleTapL/R, tripleTapL/R)",
+      "set": 3
+    },
+    {
+      "id": "touch_v4_default",
+      "feature": "touch_v4",
+      "command": 3,
+      "note": "GET_DEFAULT_TOUCH (Touch V4, feature 0x1F): five packed bytes"
+    },
+    {
+      "id": "touch_v4",
+      "feature": "touch_v4",
+      "command": 4,
+      "note": "GET_CURRENT_TOUCH / SET_TOUCH: five packed bytes, actions 0 to 7",
+      "set": 5
+    },
+    {
+      "id": "eq_present",
+      "feature": "eq",
+      "command": 0,
+      "note": "GET_EQ_PRESENT: 0 absent, 1 present",
+      "notification": 0
+    },
+    {
+      "id": "eq_presets",
+      "feature": "eq",
+      "command": 1,
+      "note": "GET_EQ_PRESETS: count, then that many preset ids"
+    },
+    {
+      "id": "eq_selected",
+      "feature": "eq",
+      "command": 2,
+      "note": "GET/SET_SELECTED_EQ: the preset id",
+      "set": 3,
+      "notification": 1
+    },
+    {
+      "id": "eq_band_count",
+      "feature": "eq",
+      "command": 4,
+      "note": "GET_EQ_BAND_COUNT"
+    },
+    {
+      "id": "eq_bands",
+      "feature": "eq",
+      "command": 5,
+      "note": "GET_EQ_BANDS (start, end; reply start, end, then optionally a BE16 pre-gain, then seven-byte records: frequency BE16 Hz, Q BE16 x4096, filter byte, gain BE16 signed x60 dB) and the Bluetrum chunk write (start, end, BE16 pre-gain, at most seven records)",
+      "set": 6,
+      "notification": 2
+    },
+    {
+      "id": "eq_airoha_ui",
+      "feature": "eq",
+      "command": 7,
+      "note": "SET_AIROHA_EQ_UI_DATA: start, end, BE16 pre-gain times 60 and the seven-byte band records (the app's ix4.w, sent after the container)"
+    },
+    {
+      "id": "eq_airoha_prepare",
+      "feature": "eq",
+      "command": 8,
+      "note": "PREPARE_AIROHA_EQ: payload 2C E4 (the app's k1 case 8), sent before the container"
+    },
+    {
+      "id": "playback_status",
+      "feature": "audio_storage",
+      "command": 50,
+      "note": "GET_PLAYBACK_STATUS: area u8, name length u8, name, position LE16 seconds, play state u8 (0 stopped, 1 playing, 2 paused)"
+    },
+    {
+      "id": "playback_switch",
+      "feature": "audio_storage",
+      "command": 55,
+      "note": "PLAYBACK_SWITCH: switch u8 0/1; the reply is the switch state and the play state"
+    },
+    {
+      "id": "playback_stop",
+      "feature": "audio_storage",
+      "command": 49,
+      "note": "STOP_PLAYBACK: no body; the reply is the play state"
+    },
+    {
+      "id": "playback_next",
+      "feature": "audio_storage",
+      "command": 51,
+      "note": "NEXT_TRACK: no body"
+    },
+    {
+      "id": "playback_previous",
+      "feature": "audio_storage",
+      "command": 52,
+      "note": "PREVIOUS_TRACK: no body"
+    },
+    {
+      "id": "playback_volume",
+      "feature": "audio_storage",
+      "command": 57,
+      "note": "GET_VOLUME (the reply is raw in the app, one byte read here) / SET_VOLUME 0 to 100",
+      "set": 56
+    },
+    {
+      "id": "playback_time",
+      "feature": "audio_storage",
+      "command": 67,
+      "note": "GET/SET_PLAYBACK_TIME: minutes u8",
+      "set": 66
     }
   ],
   "tables": {
@@ -153,6 +325,45 @@
         "6": "voice_assistant",
         "7": "noise_control"
       }
+    },
+    "anc": {
+      "_about": "ANC V2 (feature 0x20) mode bytes as MiuixMoondrop 7ef7b02 reports them for the Pudding (hardware): 0 off, 4 ANC, 2 transparency, 3 anti-wind, 1 adaptive. ANC V3 (feature 0x21) validates the same range 0 to 4 and the app's V2 and V3 mode lists carry the same four names, so the table is applied to both; a recording of the official app would confirm it for V3. 3 (anti-wind) is not offered as a mode: V3 has its own wind switch.",
+      "modes": {
+        "0": "off",
+        "4": "anc",
+        "2": "transparency",
+        "1": "adaptive"
+      },
+      "cycle_orders": [
+        "anc_off_transparency",
+        "off_anc_transparency",
+        "transparency_anc_off",
+        "anc_transparency_off",
+        "off_transparency_anc",
+        "transparency_off_anc"
+      ]
+    },
+    "touch_v3": {
+      "_about": "Touch V3 (feature 0x1A) slots in the byte order of the app's own screen: singleL/R, doubleL/R, tripleL/R, onesL/R, threesL/R, then doubleTapL/R and tripleTapL/R, which the app labels with the same English words as the first double and triple slots (its keys doubleClick and doubleTap read the same in English). The action list is the one the same screen shows: No function assigned, Play/Pause, Previous Song, Next Song, Volume+, Volume-, Voice Assistant and Noise Reduction Switching (the V2 list).",
+      "gestures": [
+        "single",
+        "double",
+        "triple",
+        "hold1",
+        "hold3",
+        "double2",
+        "triple2"
+      ]
+    },
+    "touch_v4": {
+      "_about": "Touch V4 (feature 0x1F, commands 3 to 5): five packed bytes in the V2 gesture order; the setter accepts actions 0 to 7 and the action list is the V2 one.",
+      "gestures": [
+        "single",
+        "double",
+        "triple",
+        "hold1",
+        "hold3"
+      ]
     }
   },
   "models": [
@@ -168,7 +379,8 @@
         "transparency"
       ],
       "dac_gain": "space_travel_2",
-      "evidence": "Mooncontroller 681c2bb ADAPTATION.md and MiuixMoondrop 7ef7b02 hardware notes; the app's catalogue lists Space Travel 2 (Bluetrum, 5 EQ bands). Not tried by PairFree."
+      "evidence": "Mooncontroller 681c2bb ADAPTATION.md and MiuixMoondrop 7ef7b02 hardware notes; the app's catalogue lists Space Travel 2 (Bluetrum, 5 EQ bands). Not tried by PairFree.",
+      "eq_backend": "gaia"
     },
     {
       "name": "BIANCA:STIGMATA",
@@ -178,7 +390,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "H.I.D.E.404_Klukai",
@@ -188,7 +401,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "LAPLACE-OBA-Ⅱ",
@@ -198,7 +412,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "Me 163 Komet MOCA",
@@ -208,7 +423,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "Moondrop Alice",
@@ -218,7 +434,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "qualcomm",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label qualcomm); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label qualcomm); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "MOONDROP Dots",
@@ -228,7 +445,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "jieli",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label jieli); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label jieli); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "MOONDROP EDGE",
@@ -238,7 +456,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "MOONDROP EDGE 2",
@@ -248,7 +467,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "MOONDROP EVO 2",
@@ -258,7 +478,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "Moondrop Golden Ages",
@@ -268,7 +489,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "Moondrop Golden Ages 2",
@@ -282,7 +504,8 @@
         "transparency"
       ],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device. Audio Curation table: Mooncontroller 681c2bb (hardware report for Golden Ages 2)."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device. Audio Curation table: Mooncontroller 681c2bb (hardware report for Golden Ages 2).",
+      "eq_backend": "gaia"
     },
     {
       "name": "MOONDROP littlewhite",
@@ -292,7 +515,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "qualcomm",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label qualcomm); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label qualcomm); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "MOONDROP MIRAGE",
@@ -302,7 +526,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "jieli",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label jieli); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label jieli); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "MOONDROP MOCA",
@@ -312,7 +537,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "MOONDROP MOON TRAVEL",
@@ -322,7 +548,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "Moondrop Nekocake",
@@ -332,7 +559,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "Moondrop Nekocake Acht Acht Limited",
@@ -342,7 +570,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "Moondrop Nekocake QBZ-191",
@@ -352,7 +581,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "MOONDROP PILL",
@@ -362,7 +592,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "MOONDROP Pudding",
@@ -372,7 +603,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "jieli",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label jieli); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label jieli); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "Moondrop PUNISHING;GRAY RAVEN",
@@ -382,7 +614,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "Moondrop SINGER HEADPHONE",
@@ -392,7 +625,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "Moondrop Space Travel",
@@ -402,7 +636,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "Moondrop Sparks",
@@ -412,7 +647,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "qualcomm",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label qualcomm); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label qualcomm); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "MOONDROP Sparxie",
@@ -422,7 +658,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "jieli",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label jieli); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label jieli); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "Moondrop SUSANOO TWS",
@@ -432,7 +669,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "MOONDROP The Garden",
@@ -442,7 +680,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "airoha",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label airoha); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label airoha); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "airoha"
     },
     {
       "name": "Moondrop U.C.T.S.",
@@ -452,7 +691,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "MOONDROP Ultrasonic",
@@ -462,7 +702,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "MOONDROP Voyager",
@@ -472,7 +713,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "qualcomm",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label qualcomm); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label qualcomm); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "MOONDROP x YASUNO KIYONO",
@@ -482,7 +724,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "MOONDROP XIANGXIANG",
@@ -492,7 +735,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "jieli",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label jieli); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label jieli); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "PANDAER Open Air Pill",
@@ -502,7 +746,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "PANDAER Space Travel 2",
@@ -512,7 +757,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "Pill Gotoh Hitori",
@@ -522,7 +768,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "Pill Ijichi Nijika",
@@ -532,7 +779,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "Pill Kita Ikuyo",
@@ -542,7 +790,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "Pill Yamada Ryo",
@@ -552,7 +801,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "PUNISHING:GRAY RAVEN",
@@ -562,7 +812,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "ROBIN'S EARPHONES",
@@ -572,7 +823,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "SINGER HEADPHONE",
@@ -582,7 +834,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "Space Force",
@@ -592,7 +845,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "SPACE TRAVEL 2 ULTRA",
@@ -602,7 +856,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "SUSANOO TWS",
@@ -612,7 +867,8 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
     },
     {
       "name": "ZZZ-ANGELS-OWS",
@@ -622,7 +878,197 @@
       "transport": "auto",
       "curation": [],
       "chip": "bluetrum",
-      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
+      "eq_backend": "gaia"
+    }
+  ],
+  "settings": [
+    {
+      "id": "in_ear",
+      "feature": "in_ear",
+      "get": 1,
+      "set": 2,
+      "kind": "toggle",
+      "tab": "DEVICE",
+      "group": "other",
+      "note": "In-ear detection: GET_WEAR_SENSOR 0/1 (feature 0x11, the app's LIGHT_SENSOR; not the earbud position)"
+    },
+    {
+      "id": "led",
+      "feature": "led",
+      "get": 1,
+      "set": 2,
+      "kind": "toggle",
+      "tab": "DEVICE",
+      "group": "other",
+      "note": "Indicator LED: 0/1"
+    },
+    {
+      "id": "multipoint",
+      "feature": "multipoint",
+      "get": 1,
+      "set": 2,
+      "kind": "toggle",
+      "tab": "DEVICE",
+      "group": "other",
+      "note": "Dual-device connection: 0/1",
+      "notification": 1
+    },
+    {
+      "id": "spatial_audio",
+      "feature": "spatial",
+      "get": 1,
+      "set": 2,
+      "kind": "toggle",
+      "tab": "SOUND",
+      "group": "sound",
+      "note": "Spatial audio: 0/1"
+    },
+    {
+      "id": "dual_mic_enc",
+      "feature": "dual_mic",
+      "get": 1,
+      "set": 2,
+      "kind": "toggle",
+      "tab": "DEVICE",
+      "group": "other",
+      "note": "Dual-mic ENC: 0/1"
+    },
+    {
+      "id": "lr_reverse",
+      "feature": "lr_reverse",
+      "get": 1,
+      "set": 2,
+      "kind": "toggle",
+      "tab": "SOUND",
+      "group": "sound",
+      "note": "Swap left and right channels: 0/1"
+    },
+    {
+      "id": "auto_sleep",
+      "feature": "auto_sleep",
+      "get": 1,
+      "set": 2,
+      "kind": "toggle",
+      "tab": "DEVICE",
+      "group": "other",
+      "note": "Automatic sleep: 0/1 (the set carries a one-byte body)"
+    },
+    {
+      "id": "knock",
+      "feature": "touch_v4",
+      "get": 1,
+      "set": 2,
+      "kind": "toggle",
+      "tab": "CONTROLS",
+      "group": "touch_default",
+      "note": "Knock detection: 0/1 (shares feature 0x1F with Touch V4)"
+    },
+    {
+      "id": "wind",
+      "feature": "anc_v3",
+      "get": 5,
+      "set": 6,
+      "kind": "toggle",
+      "tab": "HOME",
+      "group": "noise",
+      "note": "Wind noise reduction in ANC mode: 0/1",
+      "notification": 3
+    },
+    {
+      "id": "battery_saver",
+      "feature": "dynamic_bass",
+      "get": 1,
+      "set": 2,
+      "kind": "toggle",
+      "tab": "SOUND",
+      "group": "sound",
+      "note": "Battery saver: the app's switch turns Dynamic Bass Boost off ('Turns off Dynamic Bass Boost to reduce power use and extend battery life'); on the wire GET_DYNAMIC_BASS is 1 while dynamic bass is on, so the switch shows the inverse",
+      "invert": true,
+      "notification": 1
+    },
+    {
+      "id": "post_gain_enable",
+      "feature": "post_gain",
+      "get": 3,
+      "set": 4,
+      "kind": "toggle",
+      "tab": "SOUND",
+      "group": "sound",
+      "note": "EQ post-gain enable: 0/1"
+    },
+    {
+      "id": "lc3",
+      "feature": "codec",
+      "get": 1,
+      "set": 3,
+      "kind": "choice",
+      "tab": "DEVICE",
+      "group": "codec_in_use",
+      "note": "Codec switch: 0/1; the app warns that changing a codec restarts the earbuds, so the screen asks first",
+      "confirm": true,
+      "options": {
+        "0": "off",
+        "1": "on"
+      }
+    },
+    {
+      "id": "ldac",
+      "feature": "codec",
+      "get": 2,
+      "set": 4,
+      "kind": "choice",
+      "tab": "DEVICE",
+      "group": "codec_in_use",
+      "note": "Codec switch: 0/1; the app warns that changing a codec restarts the earbuds, so the screen asks first",
+      "confirm": true,
+      "options": {
+        "0": "off",
+        "1": "on"
+      }
+    },
+    {
+      "id": "lhdc",
+      "feature": "codec",
+      "get": 5,
+      "set": 6,
+      "kind": "choice",
+      "tab": "DEVICE",
+      "group": "codec_in_use",
+      "note": "Codec switch: 0/1; the app warns that changing a codec restarts the earbuds, so the screen asks first",
+      "confirm": true,
+      "options": {
+        "0": "off",
+        "1": "on"
+      }
+    },
+    {
+      "id": "post_gain",
+      "feature": "post_gain",
+      "get": 1,
+      "set": 2,
+      "kind": "level",
+      "min": 0,
+      "max": 15,
+      "scale": 10,
+      "tab": "SOUND",
+      "group": "sound",
+      "note": "EQ post-gain level: 0 to 150 raw in 0.1 dB, whole dB in the app's UI (Flutter rounds *10)"
+    },
+    {
+      "id": "anc_strength",
+      "feature": "anc_v3",
+      "get": 8,
+      "set": 7,
+      "kind": "choice",
+      "options": {
+        "0": "comfort",
+        "1": "deep_sea"
+      },
+      "tab": "HOME",
+      "group": "noise",
+      "note": "ANC strength 0/1 (the app's keys anc_strength_weak and anc_strength_strong with the labels Comfort ANC and Deep Sea ANC); the pairing weak=0 is the app's natural order, not read from a function",
+      "read_after_set": true
     }
   ]
 }

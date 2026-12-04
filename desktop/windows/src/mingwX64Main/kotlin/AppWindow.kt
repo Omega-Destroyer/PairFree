@@ -1,4 +1,4 @@
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class, DelicateCoroutinesApi::class)
+@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
 
 package io.github.omegadestroyer.pairfree.windows
 
@@ -9,9 +9,10 @@ import io.github.omegadestroyer.pairfree.ui.Key
 import io.github.omegadestroyer.pairfree.ui.SystemColors
 import io.github.omegadestroyer.pairfree.ui.TrayItem
 import kotlinx.cinterop.CFunction
-import kotlinx.coroutines.DelicateCoroutinesApi
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.cinterop.COpaquePointer
 import kotlinx.cinterop.COpaquePointerVar
@@ -344,6 +345,7 @@ fun runAppWindow(settings: DesktopSettings, settingsPath: String, create: (io.gi
     State.settings = settings
     SetTimer(window, 1u, 50u, null)
     trayCall(NIM_ADD.convert())
+    val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val host = object : io.github.omegadestroyer.pairfree.ui.Host {
         override fun openBluetoothSettings() {
             ShellExecuteW(null, "open", "ms-settings:bluetooth", null, null, SW_SHOWNORMAL)
@@ -378,10 +380,10 @@ fun runAppWindow(settings: DesktopSettings, settingsPath: String, create: (io.gi
             CloseClipboard()
         }
 
-        override val tones = WaveOutPlayer { run -> runOnUi(run) }
+        override val tones = WaveOutPlayer(scope) { run -> runOnUi(run) }
 
         override fun background(work: () -> Unit) {
-            GlobalScope.launch(Dispatchers.Default) { work() }
+            scope.launch { work() }
         }
 
         override fun runOnUi(work: () -> Unit) = io.github.omegadestroyer.pairfree.windows.runOnUi(work)
@@ -411,6 +413,8 @@ fun runAppWindow(settings: DesktopSettings, settingsPath: String, create: (io.gi
         TranslateMessage(msg.ptr)
         DispatchMessageW(msg.ptr)
     }
+    host.tones.end()
+    scope.cancel()
     GdiplusShutdown(token.value)
     ReleaseMutex(mutex)
 }

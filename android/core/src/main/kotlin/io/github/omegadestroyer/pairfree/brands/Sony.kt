@@ -53,7 +53,14 @@ object SonySpec : BrandSpec(Brand.SONY) {
      */
     override suspend fun open(env: OpenEnv, device: Paired, driver: BrandDriver): ControlLink {
         val transport = env.transport
-        if (transport.hasLe && SonyModels.tableSetOf(device.service) == 2 && leAudioNow(transport, device.address)) {
+        // What the last channel of these earbuds was told: to drop the GATT link (wait before opening again) and which route to reconnect over.
+        val last = lastSessions.remove(device.address)
+        if (last?.dropRequested == true) {
+            env.note("the earbuds asked to drop the GATT link: waiting $DROP_WAIT_MS ms before opening again")
+            delay(DROP_WAIT_MS)
+        }
+        if (last?.reconnectRoute == 0) env.note("the earbuds named the serial channel for this connection")
+        if (last?.reconnectRoute != 0 && transport.hasLe && SonyModels.tableSetOf(device.service) == 2 && leAudioNow(transport, device.address)) {
             val spec = GattSpec(
                 GattUuids(SonyWire.GATT_SERVICE, SonyWire.GATT_NOTIFY, SonyWire.GATT_WRITE, 517),
                 writeNoResponse = true,
@@ -85,6 +92,16 @@ object SonySpec : BrandSpec(Brand.SONY) {
     }
 
     private const val GATT_TRIES = 3
+
+    /** How long to wait after the earbuds ask for the GATT link to go; the app's own wait was not read, so this is PairFree's. */
+    private const val DROP_WAIT_MS = 5_000L
+
+    /** The session of each earbuds' last channel, for what it learned about the next one. */
+    private val lastSessions = java.util.concurrent.ConcurrentHashMap<String, SonySession>()
+
+    internal fun remember(address: String, session: SonySession) {
+        lastSessions[address] = session
+    }
 }
 
 /** Sony earbuds and headphones ([SonySession], which is its own talk). */
@@ -92,7 +109,8 @@ class SonyDriver(host: DriverHost, private val device: Paired) : TalkDriver<Sony
     /** The session of the channel now or last open; for the device report. */
     val session: SonySession? get() = talk
 
-    override fun talk(opened: ControlLink): SonySession = SonySession(SonyModels.tableSetOf(device.service), SonyModels.of(device.model))
+    override fun talk(opened: ControlLink): SonySession =
+        SonySession(SonyModels.tableSetOf(device.service), SonyModels.of(device.model)).also { SonySpec.remember(device.address, it) }
 
     /**
      * Sony's earbuds notify every change of their EQ (EQEBB_NTFY_PARAM), and Sony's app updates its EQ on each one

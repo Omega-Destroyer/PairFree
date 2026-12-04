@@ -135,6 +135,10 @@ public class Conversation<M>(
                     if (result.changed) changed()
                     for (answer in result.answers) answered.trySend(answer)
                     send(talk.takeOutbox())
+                    if (talk.closeRequested()) {
+                        log?.invoke("the earbuds asked for the channel to be closed")
+                        wire.close()
+                    }
                 }
                 fed()
             }

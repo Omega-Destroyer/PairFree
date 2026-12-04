@@ -50,6 +50,9 @@ public interface Talk<M> {
     /** Takes what the earbuds sent, as each read of the channel gives it. */
     public fun feed(bytes: ByteArray): Fed
 
+    /** True when the earbuds asked for the channel to be closed (Sony's request to drop the GATT link); the conversation closes it and the driver opens it afresh. */
+    public fun closeRequested(): Boolean = false
+
     /** Messages the session wants sent after what it just received. */
     public fun takeOutbox(): List<M> = emptyList()
 

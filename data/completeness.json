@@ -3127,7 +3127,7 @@
       "models": [
         "WF-1000XM5, WF-1000XM6 and the other set-2 models with LE Audio"
       ],
-      "status": "open",
+      "status": "built",
       "what": "Two messages of the earbuds about the connection are not parsed: LEA_NTFY_PARAM (table 1, 49 0E <type> <address>: which route, serial 0 or GATT 1, to reconnect over) and DISCONNECT_TANDEM_GATT_REQUEST (19 0A: drop the GATT link, do not reconnect at once). Sound Connect reconnects as they say; PairFree's GATT route only chooses by the LE Audio profile's state.",
       "reported": "issue #128, read 2026-12-03",
       "needs": "Nothing from the user: parse both in SonySession, and make the driver reconnect over the route the first names and close for the second (docs/sony/PROTOCOL.md, LE Audio).",

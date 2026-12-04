@@ -5,13 +5,20 @@ package io.github.omegadestroyer.pairfree.linux
 import io.github.omegadestroyer.pairfree.linux.gtk.g_object_get
 import io.github.omegadestroyer.pairfree.linux.gtk.gtk_settings_get_default
 import io.github.omegadestroyer.pairfree.ui.SystemColors
+import kotlinx.cinterop.ByteVar
+import kotlinx.cinterop.IntVar
 import kotlinx.cinterop.alloc
+import kotlinx.cinterop.allocArray
 import kotlinx.cinterop.memScoped
 import kotlinx.cinterop.ptr
+import kotlinx.cinterop.set
+import kotlinx.cinterop.toKString
 import kotlinx.cinterop.value
-import kotlinx.cinterop.IntVar
+import kotlinx.io.files.Path
+import kotlinx.io.files.SystemFileSystem
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
+import platform.posix.readlink
 
 private var darkAsked: TimeMark? = null
 private var dark = true
@@ -36,7 +43,28 @@ private fun gtkPrefersDark(): Boolean = memScoped {
     preferDark.value != 0
 }
 
-/** Removes leftover files from a previous update attempt. No-op on Linux until self-update is wired. */
+/** Removes what a Linux update left beside the program: the copy it replaced and the download it did not use. */
 fun afterUpdateCleanUp(restarted: Boolean) {
-    // TODO: Linux self-update cleanup
+    val exe = programPath() ?: return
+    cleanUpBeside(exe)
+}
+
+/** The program's own file path, from /proc/self/exe; null when the system does not expose it. */
+internal fun programPath(): String? = memScoped {
+    val buffer = allocArray<ByteVar>(4096)
+    val length = readlink("/proc/self/exe", buffer, 4095u)
+    if (length <= 0) return@memScoped null
+    buffer[length.toInt()] = 0
+    buffer.toKString()
+}
+
+/** Removes the temporary files a self-update leaves beside [executable]. */
+internal fun cleanUpBeside(executable: String) {
+    for (suffix in listOf(".old", ".new", ".tmp")) {
+        try {
+            SystemFileSystem.delete(Path("$executable$suffix"), mustExist = false)
+        } catch (_: Exception) {
+            // A leftover we cannot remove must not stop the program from starting.
+        }
+    }
 }

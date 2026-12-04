@@ -1,0 +1,53 @@
+{
+  "brand": "bose",
+  "class": "Bose",
+  "prefix": [
+    "bose_"
+  ],
+  "titles": {
+    "bose_alert_haptics": "setting_bose_alert_haptics",
+    "bose_alert_ringtone": "setting_bose_alert_ringtone",
+    "bose_anc": "setting_bose_anc",
+    "bose_anc_level": "setting_noise_level",
+    "bose_auto_aware": "setting_bose_auto_aware",
+    "bose_auto_volume": "setting_bose_auto_volume",
+    "bose_button_0": "setting_bose_button_noise",
+    "bose_button_128": "setting_bose_button_shortcut",
+    "bose_button_16": "setting_bose_button_action",
+    "bose_button_2": "setting_bose_button_assistant",
+    "bose_cnc_persistence": "setting_bose_cnc_persistence",
+    "bose_conversation_mode": "setting_bose_conversation_mode",
+    "bose_default_mode": "setting_bose_default_mode",
+    "bose_disable_touch": "setting_bose_disable_touch",
+    "bose_flip_to_off": "setting_bose_flip_to_off",
+    "bose_head_gesture": "setting_bose_head_gesture",
+    "bose_latency": "setting_bose_latency",
+    "bose_le_audio": "setting_bose_le_audio",
+    "bose_modes_persist": "setting_bose_modes_persist",
+    "bose_motion_auto_off": "setting_bose_motion_auto_off",
+    "bose_on_head": "setting_bose_on_head",
+    "bose_on_head_answer": "setting_bose_on_head_answer",
+    "bose_on_head_play": "setting_bose_on_head_play",
+    "bose_on_head_transparency": "setting_bose_on_head_transparency",
+    "bose_pairing_mode": "setting_bose_pairing_mode",
+    "bose_peer_connect": "setting_bose_peer_connect",
+    "bose_peer_delete": "setting_sh_peer_delete",
+    "bose_peer_disconnect": "setting_bose_peer_disconnect",
+    "bose_teams_button": "setting_bose_teams_button",
+    "bose_touch_controls": "touch_controls",
+    "bose_volume": "setting_bose_volume",
+    "bose_volume_control": "setting_bose_volume_control",
+    "bose_wind_block": "setting_bose_wind_block"
+  },
+  "notes": {
+    "bose_anc_level": "setting_bose_anc_level_note",
+    "bose_default_mode": "setting_bose_default_mode_note",
+    "bose_latency": "setting_bose_latency_note",
+    "bose_le_audio": "setting_bose_le_audio_note",
+    "bose_modes_persist": "setting_bose_modes_persist_note",
+    "bose_on_head": "setting_bose_on_head_note",
+    "bose_teams_button": "setting_bose_teams_button_note",
+    "bose_volume": "setting_bose_volume_note",
+    "bose_volume_control": "setting_bose_volume_control_note"
+  }
+}

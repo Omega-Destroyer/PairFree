@@ -389,6 +389,9 @@ abstract class BrandSpec(val brand: Brand) {
     /** The model's table entry, as far as the name or the earbuds' answers so far say. */
     abstract fun model(device: Paired, state: EarbudState): Model?
 
+    /** The words and confirmations of this brand's setting rows (data/<brand>/rows.json, written into the brand's rows file by tools/gen_brand_rows.py); null when the screens' own tables still hold them. */
+    open val rows: io.github.omegadestroyer.pairfree.rows.RowData? get() = null
+
     /** The rows the screens show: by default the ones the driver reported. */
     open fun groups(state: EarbudState, model: Model?, reported: List<SettingGroup>): List<SettingGroup> = reported
 

@@ -18,7 +18,9 @@ import io.github.omegadestroyer.pairfree.protocol.widget.Sub
 
 /** EarFun (docs/earfun/PROTOCOL.md). */
 object EarfunSpec : BrandSpec(Brand.EARFUN) {
-    override val officialApp = "EarFun Audio"
+    override val officialApp = "EarFun Audio"
+
+    override val rows get() = io.github.omegadestroyer.pairfree.rows.EarfunRows.data
 
     override fun eqNote(device: Paired): EqNote = EqNote.EARFUN
 

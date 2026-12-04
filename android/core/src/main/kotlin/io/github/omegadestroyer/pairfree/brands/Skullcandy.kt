@@ -48,7 +48,9 @@ import kotlinx.io.IOException
  * The others are found but have no session yet.
  */
 object SkullcandySpec : BrandSpec(Brand.SKULLCANDY) {
-    override val officialApp = "Skullcandy"
+    override val officialApp = "Skullcandy"
+
+    override val rows get() = io.github.omegadestroyer.pairfree.rows.SkullcandyRows.data
 
     override val offersRecording: Boolean get() = false
 

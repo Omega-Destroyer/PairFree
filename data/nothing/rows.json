@@ -1,0 +1,21 @@
+{
+  "brand": "nothing",
+  "class": "Nothing",
+  "prefix": [
+    "nt_"
+  ],
+  "titles": {
+    "nt_eq_band": "setting_nt_eq_band",
+    "nt_eq_hz": "setting_nt_eq_hz",
+    "nt_eq_q": "setting_nt_eq_q"
+  },
+  "notes": {
+    "nt_eq_band": "setting_nt_eq_band_note"
+  },
+  "groups": {
+    "nt_advanced_eq": "setting_advanced_eq"
+  },
+  "action_start": {
+    "nt_eq_reset": "setting_nt_eq_reset"
+  }
+}

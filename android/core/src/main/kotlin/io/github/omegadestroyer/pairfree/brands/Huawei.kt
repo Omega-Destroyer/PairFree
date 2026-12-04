@@ -19,7 +19,9 @@ import kotlin.time.Clock
 
 /** Huawei AI Life and the Honor models in its Smart Audio plugin. */
 object HuaweiSpec : BrandSpec(Brand.HUAWEI) {
-    override val officialApp = "HUAWEI AI Life"
+    override val officialApp = "HUAWEI AI Life"
+
+    override val rows get() = io.github.omegadestroyer.pairfree.rows.HuaweiRows.data
 
     override fun paired(address: String, name: String, uuids: List<String>): Paired? =
         (HuaweiModels.fromName(name) ?: HuaweiModels.unknown(name))?.let {

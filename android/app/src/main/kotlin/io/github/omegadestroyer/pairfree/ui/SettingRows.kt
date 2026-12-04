@@ -28,6 +28,7 @@ import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
+import io.github.omegadestroyer.pairfree.rows.Rows
 import io.github.omegadestroyer.pairfree.ui.theme.Look
 import kotlinx.coroutines.delay
 
@@ -77,9 +78,9 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
                     val needsConfirmation = setting.key in CONFIRM_KEYS || setting.key == "dell_find_sound" && !setting.active
                     AppButton(
                         if (setting.key.startsWith("baseus_alarm_edit_")) settingTitle(setting.key)
-                        else stringResource(if (setting.active) actionStop(setting.key) else actionStart(setting.key)),
+                        else if (setting.active) actionStopText(setting.key) else actionStartText(setting.key),
                         {
-                            val link = LINKS[setting.key]
+                            val link = Rows.words.link(setting.key) ?: LINKS[setting.key]
                             when {
                                 link != null -> try {
                                     context.startActivity(Intent(Intent.ACTION_VIEW, link.toUri()))
@@ -92,7 +93,7 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
                         },
                         Modifier.fillMaxWidth(),
                         primary = setting.active,
-                        destructive = needsConfirmation(setting.key, setting.active) && setting.key !in HARMLESS_CONFIRMS && !BrandRows.harmless(setting.key),
+                        destructive = needsConfirmation(setting.key, setting.active) && setting.key !in HARMLESS_CONFIRMS && !Rows.words.harmless(setting.key),
                     )
                     }
                     is Setting.Information -> Row(
@@ -103,7 +104,7 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
                         Text(settingTitle(setting.key), Modifier.weight(1f))
                         Text(
                             when {
-                                setting.key.startsWith("sh_wear") || setting.key.startsWith("sh_fit_") || setting.key.startsWith("sc_calibrate_") || setting.key == "sc_personal_anc_result" || setting.key == "hw_sleep_state" || setting.key in DELL_LOCALIZED_INFORMATION || setting.key == "codec_in_use" || setting.key == "jbl_canal_result" || setting.key == "jbl_seal_left" || setting.key == "jbl_seal_right" || setting.key == "jbl_noise_left" || setting.key == "jbl_noise_right" -> optionName(setting.key, setting.value)
+                                setting.key.startsWith("sh_wear") || setting.key.startsWith("sh_fit_") || setting.key.startsWith("sc_calibrate_") || setting.key == "sc_personal_anc_result" || setting.key == "hw_sleep_state" || setting.key in DELL_LOCALIZED_INFORMATION || setting.key == "codec_in_use" || setting.key == "jbl_canal_result" || setting.key == "jbl_seal_left" || setting.key == "jbl_seal_right" || setting.key == "jbl_noise_left" || setting.key == "jbl_noise_right" || Rows.words.informationInWords(setting.key) -> optionName(setting.key, setting.value)
                                 setting.key == "sh_auracast_source" -> optionName(setting.key, setting.value.substringBefore(':')) + ": " + setting.value.substringAfter(':')
                                 else -> setting.value
                             },
@@ -117,12 +118,12 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
     }
     confirming?.let { key ->
         ConfirmDialog(
-            title = stringResource(actionStart(key)),
-            body = BrandRows.actionConfirmBody(key)?.let { stringResource(it) } ?: stringResource(if (key.startsWith("baseus_peer_forget_")) R.string.setting_baseus_peer_forget_body else when (key) { "dell_find_sound" -> R.string.setting_dell_find_sound_warning; "fairbuds_find" -> R.string.setting_fairbuds_find_warning; "dell_save_eq" -> R.string.setting_dell_save_eq_warning; "dell_create_eq" -> R.string.setting_dell_create_eq_confirm; "power_off" -> R.string.setting_power_off_body; "baseus_tip_reset" -> R.string.setting_baseus_tip_reset_body; "sh_personalized_reset" -> R.string.setting_sh_personalized_reset_body; "jbl_case_saver_remove" -> R.string.setting_jbl_case_saver_remove_body; "sc_neck_clear" -> R.string.setting_sc_neck_clear_body; "sc_hear_id_delete" -> R.string.setting_sc_hear_id_delete_body; "hw_pair_new" -> R.string.setting_hw_pair_new_body; else -> R.string.setting_restart_body }),
-            confirm = stringResource(actionStart(key)),
+            title = actionStartText(key),
+            body = Rows.words.actionConfirmBody(key)?.let { rowText(it) } ?: stringResource(if (key.startsWith("baseus_peer_forget_")) R.string.setting_baseus_peer_forget_body else when (key) { "dell_find_sound" -> R.string.setting_dell_find_sound_warning; "fairbuds_find" -> R.string.setting_fairbuds_find_warning; "dell_save_eq" -> R.string.setting_dell_save_eq_warning; "dell_create_eq" -> R.string.setting_dell_create_eq_confirm; "power_off" -> R.string.setting_power_off_body; "baseus_tip_reset" -> R.string.setting_baseus_tip_reset_body; "sh_personalized_reset" -> R.string.setting_sh_personalized_reset_body; "jbl_case_saver_remove" -> R.string.setting_jbl_case_saver_remove_body; "sc_neck_clear" -> R.string.setting_sc_neck_clear_body; "sc_hear_id_delete" -> R.string.setting_sc_hear_id_delete_body; "hw_pair_new" -> R.string.setting_hw_pair_new_body; else -> R.string.setting_restart_body }),
+            confirm = actionStartText(key),
             onConfirm = { onChange(SettingChange.Press(key)) },
             onDismiss = { confirming = null },
-            destructive = key !in HARMLESS_CONFIRMS && !BrandRows.harmless(key),
+            destructive = key !in HARMLESS_CONFIRMS && !Rows.words.harmless(key),
         )
     }
     typing?.let { text ->
@@ -140,8 +141,8 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
         val sound = change.key == "hw_eq_delete"
         ConfirmDialog(
             title = settingTitle(change.key),
-            body = BrandRows.choiceConfirmBody(change.key)?.let { stringResource(it) } ?: stringResource(if (sound) R.string.setting_hw_eq_delete_body else R.string.setting_sh_peer_delete_body, change.option),
-            confirm = BrandRows.choiceConfirmLabel(change.key)?.let { stringResource(it) } ?: stringResource(if (sound) R.string.setting_hw_eq_delete_confirm else R.string.setting_sh_peer_delete_confirm),
+            body = Rows.words.choiceConfirmBody(change.key)?.let { rowText(it) } ?: stringResource(if (sound) R.string.setting_hw_eq_delete_body else R.string.setting_sh_peer_delete_body, change.option),
+            confirm = Rows.words.choiceConfirmLabel(change.key)?.let { rowText(it) } ?: stringResource(if (sound) R.string.setting_hw_eq_delete_confirm else R.string.setting_sh_peer_delete_confirm),
             onConfirm = { onChange(change) },
             onDismiss = { confirmingChoice = null },
             destructive = true,
@@ -153,7 +154,7 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
             options = choice.options,
             selected = choice.value,
             label = { optionName(choice.key, it) },
-            onPick = { if (choice.key in CONFIRM_CHOICES || BrandRows.confirmsChoice(choice.key)) confirmingChoice = SettingChange.Choice(choice.key, it) else onChange(SettingChange.Choice(choice.key, it)) },
+            onPick = { if (choice.key in CONFIRM_CHOICES || Rows.words.confirmsChoice(choice.key)) confirmingChoice = SettingChange.Choice(choice.key, it) else onChange(SettingChange.Choice(choice.key, it)) },
             onDismiss = { picking = null },
         )
     }
@@ -259,7 +260,7 @@ private val CONFIRM_CHOICES = setOf("sh_peer_delete", "bose_peer_delete", "sc_pe
 
 private val DELL_LOCALIZED_INFORMATION = setOf("dell_case_charging", "dell_conversation_focus", "dell_eq_custom", "dell_eq_save_status")
 private fun needsConfirmation(key: String, active: Boolean) =
-    key in CONFIRM_KEYS || key.startsWith("baseus_peer_forget_") || (key == "dell_find_sound" || key == "fairbuds_find") && !active || BrandRows.confirmsAction(key, active)
+    key in CONFIRM_KEYS || key.startsWith("baseus_peer_forget_") || (key == "dell_find_sound" || key == "fairbuds_find") && !active || Rows.words.confirmsAction(key, active)
 
 /** Confirmed actions that change nothing the user could lose. */
 private val HARMLESS_CONFIRMS = setOf("dell_create_eq", "dell_find_sound", "fairbuds_find")
@@ -270,101 +271,14 @@ private val CONFIRM_KEYS = setOf("restart", "power_off", "sh_personalized_reset"
 private val LINKS = mapOf("find_hub" to "https://www.google.com/android/find", "sk_tile" to "https://play.google.com/store/apps/details?id=com.thetileapp.tile")
 
 @Composable
-private fun groupTitle(key: String): String = BrandRows.group(key)?.let { stringResource(it) } ?: if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else stringResource(
+private fun groupTitle(key: String): String = Rows.words.group(key)?.let { rowText(it) } ?: if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else stringResource(
     if (key.startsWith("jb_")) JabraLabels.GROUP[key.removePrefix("jb_")] ?: R.string.setting_group_other else when (key) {
-        "dell_settings" -> R.string.setting_dell_settings
-        "noise" -> R.string.setting_group_noise
-        "nt_advanced_eq" -> R.string.setting_advanced_eq
-        "codec_in_use" -> R.string.setting_group_codec
-        "ef_cycle" -> R.string.setting_group_ef_cycle
-        "sound" -> R.string.setting_group_sound
-        "hw_pinch" -> R.string.setting_hw_pinch
-        "hw_find" -> R.string.setting_group_find_hub
-        "hw_voice" -> R.string.setting_hw_voice
-        "hw_battery_health" -> R.string.setting_group_hw_battery_health
-        "hw_scenario" -> R.string.setting_group_hw_scenario
-        "touch" -> R.string.setting_group_touch
-        "ambient_customize" -> R.string.setting_group_ambient_customize
-        "calls" -> R.string.setting_group_calls
-        "baseus_lamp" -> R.string.setting_baseus_lighting
-        "baseus_peers" -> R.string.setting_baseus_peers
-        "baseus_alarms" -> R.string.setting_baseus_alarms
-        "baseus_alarm_editor" -> R.string.setting_baseus_alarm_editor
-        "connection" -> R.string.connection
-        "other" -> R.string.setting_group_other
-        "sound_effects" -> R.string.setting_group_sound_effects
-        "noise_adaptive" -> R.string.setting_group_noise_adaptive
-        "find" -> R.string.find_earbuds
-        "psap" -> R.string.setting_group_psap
-        "personifi" -> R.string.setting_group_personifi
-        "le_audio" -> R.string.setting_group_le_audio
-        "noise_levels" -> R.string.setting_group_noise_levels
-        "av_sound" -> R.string.setting_group_av_sound
-        "av_device" -> R.string.setting_group_av_device
-        "function_buttons" -> R.string.setting_group_function_buttons
-        "dials" -> R.string.setting_group_dials
-        "touch_sensitivity" -> R.string.setting_group_touch_sensitivity
-        "auracast" -> R.string.setting_group_auracast
-        "case" -> R.string.setting_group_case
-        "case_pages" -> R.string.setting_group_case_pages
-        "fit" -> R.string.setting_group_fit
-        "find_hub" -> R.string.setting_group_find_hub
-        "sk_tile" -> R.string.setting_group_sk_tile
-        "light" -> R.string.setting_group_light
-        "touch_left" -> R.string.setting_group_touch_left
-        "touch_right" -> R.string.setting_group_touch_right
-        "touch_case" -> R.string.setting_group_touch_case
-        "touch_dial" -> R.string.setting_group_touch_dial
-        "touch_buttons", "touch_default", "legacy_touch" -> R.string.touch_controls
-        "sh_fit" -> R.string.setting_group_sh_fit
-        "sh_auracast" -> R.string.setting_group_sh_auracast
-        "sh_sensors" -> R.string.setting_group_sh_sensors
-        "sleep" -> R.string.setting_group_sleep
-        "sleep_sound" -> R.string.setting_group_sleep_sound
-        "attention" -> R.string.setting_group_attention
-        "ef_quality" -> R.string.setting_group_sound_quality
-        "power" -> R.string.setting_group_power
-        "ef_buttons", "sk_buttons" -> R.string.setting_group_buttons
-        "sk_voice" -> R.string.setting_sk_voice_group
-        "ca_eq" -> R.string.setting_ca_eq
-        "ca_sound" -> R.string.setting_ca_sound
-        "ca_case" -> R.string.setting_ca_case_group
-        "sc_device" -> R.string.setting_sc_device
-        "sc_neck" -> R.string.setting_sc_neck
-        "sc_player" -> R.string.setting_sc_player
-        "sc_health" -> R.string.setting_sc_health
-        "sc_dongle" -> R.string.setting_sc_dongle
-        "sc_tests" -> R.string.setting_sc_tests
-        "sc_limit" -> R.string.setting_hearing_protection
-        "sc_hear_id" -> R.string.setting_sc_hear_id
-        "sc_life_nc" -> R.string.setting_eq_preset
-        "sc_case" -> R.string.setting_sc_case
-        "ca_touch" -> R.string.setting_ca_touch_actions
-        "ca_connection" -> R.string.connection
-        "oneplus_sound_switches" -> R.string.setting_group_sound
-        "oneplus_head_motion" -> R.string.setting_group_head_motion
-        "oneplus_peers", "sc_peers", "hw_peers" -> R.string.setting_group_peers
-        "hw_saved_sounds" -> R.string.setting_hw_saved_sounds
         else -> R.string.setting_group_other
     },
 )
 
 @Composable
-private fun groupNote(key: String): String? = when (key) {
-    "baseus_peers" -> stringResource(R.string.setting_baseus_pair_note)
-    "ef_cycle" -> stringResource(R.string.setting_group_ef_cycle_note)
-    "find" -> stringResource(R.string.setting_find_note)
-    "find_phone" -> stringResource(R.string.setting_find_phone_note)
-    "sh_fit" -> stringResource(R.string.setting_sh_fit_note)
-    "sh_auracast" -> stringResource(R.string.setting_sh_auracast_note)
-    "find_hub" -> stringResource(R.string.setting_find_hub_note)
-    "sk_tile" -> stringResource(R.string.setting_sk_tile_note)
-    "touch_dial" -> stringResource(R.string.setting_group_touch_dial_note)
-    "ef_quality" -> stringResource(R.string.setting_ef_quality_note)
-    "ca_eq" -> stringResource(R.string.setting_ca_eq_note)
-    "ca_connection" -> stringResource(R.string.setting_ca_codec_note)
-    "ca_case" -> stringResource(R.string.setting_ca_case_note)
-    "ca_sound" -> stringResource(R.string.setting_ca_balance_note)
+private fun groupNote(key: String): String? = Rows.words.groupNote(key)?.let { rowText(it) } ?: when (key) {
     else -> null
 }
 
@@ -394,7 +308,7 @@ private fun efCycleTitle(key: String): String {
 }
 
 @Composable
-private fun settingTitle(key: String): String = BrandRows.title(key)?.let { stringResource(it) } ?: if (key.startsWith("baseus_alarm_switch_")) key.substringAfterLast('_')
+private fun settingTitle(key: String): String = Rows.words.title(key)?.let { rowText(it) } ?: if (key.startsWith("baseus_alarm_switch_")) key.substringAfterLast('_')
 else if (key.startsWith("baseus_alarm_edit_")) stringResource(R.string.setting_baseus_alarm_edit, key.substringAfterLast('_'))
 else if (key.startsWith("baseus_peer_link_")) stringResource(R.string.setting_baseus_peer_connection)
 else if (key.startsWith("baseus_shutter_")) stringResource(R.string.setting_baseus_shutter)
@@ -404,203 +318,6 @@ else if (key.startsWith("baseus_anc_cycle_")) stringResource(when (key.substring
     else -> R.string.anc_transparency
 })
 else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key.startsWith("jb_")) stringResource(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: R.string.unknown) else if (key.startsWith("jbl_av_band_")) stringResource(R.string.setting_jbl_av_band, key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
-    "dell_conversation_focus" -> stringResource(R.string.noise_control)
-    "dell_case_charging" -> stringResource(R.string.setting_dell_case_charging)
-    "dell_case_firmware" -> stringResource(R.string.setting_dell_case_firmware)
-    "dell_connected" -> stringResource(R.string.setting_dell_connected)
-    "dell_busy_light" -> stringResource(R.string.setting_dell_busy_light)
-    "dell_answer_call" -> stringResource(R.string.setting_dell_answer_call)
-    "dell_mic_noise" -> stringResource(R.string.setting_dell_mic_noise)
-    "dell_incoming_audio" -> stringResource(R.string.setting_dell_incoming_audio)
-    "dell_wear_detection" -> stringResource(R.string.setting_dell_wear_detection)
-    "dell_sidetone" -> stringResource(R.string.setting_dell_sidetone)
-    "dell_sidetone_level" -> stringResource(R.string.setting_dell_sidetone_level)
-    "dell_quick_pause" -> stringResource(R.string.setting_dell_quick_pause)
-    "dell_quick_pause_sensitivity" -> stringResource(R.string.setting_dell_quick_pause_sensitivity)
-    "dell_wear_pause" -> stringResource(R.string.setting_dell_wear_pause)
-    "dell_wear_mute" -> stringResource(R.string.setting_dell_wear_mute)
-    "dell_wear_sensitivity" -> stringResource(R.string.setting_dell_wear_sensitivity)
-    "dell_earbud_answer" -> stringResource(R.string.setting_dell_earbud_answer)
-    "dell_auto_off" -> stringResource(R.string.setting_dell_auto_off)
-    "dell_adaptive_anc" -> stringResource(R.string.setting_dell_adaptive_anc)
-    "dell_transparency_level" -> stringResource(R.string.setting_dell_transparency_level)
-    "dell_eq_save_slot" -> stringResource(R.string.setting_dell_eq_save_slot)
-    "dell_eq_save_status" -> stringResource(R.string.setting_dell_eq_save_status)
-    "dell_eq_custom" -> stringResource(R.string.setting_dell_eq_custom)
-    "dell_gesture_left_tap" -> stringResource(R.string.setting_dell_touch_left_tap)
-    "dell_gesture_left_double" -> stringResource(R.string.setting_dell_touch_left_double)
-    "dell_gesture_left_triple" -> stringResource(R.string.setting_dell_touch_left_triple)
-    "dell_gesture_left_hold" -> stringResource(R.string.setting_dell_touch_left_hold)
-    "dell_gesture_right_tap" -> stringResource(R.string.setting_dell_touch_right_tap)
-    "dell_gesture_right_double" -> stringResource(R.string.setting_dell_touch_right_double)
-    "dell_gesture_right_triple" -> stringResource(R.string.setting_dell_touch_right_triple)
-    "dell_gesture_right_hold" -> stringResource(R.string.setting_dell_touch_right_hold)
-    "dell_gesture_left_tap_call" -> stringResource(R.string.setting_dell_touch_left_tap_call)
-    "dell_gesture_left_double_call" -> stringResource(R.string.setting_dell_touch_left_double_call)
-    "dell_gesture_left_triple_call" -> stringResource(R.string.setting_dell_touch_left_triple_call)
-    "dell_gesture_left_hold_call" -> stringResource(R.string.setting_dell_touch_left_hold_call)
-    "dell_gesture_right_tap_call" -> stringResource(R.string.setting_dell_touch_right_tap_call)
-    "dell_gesture_right_double_call" -> stringResource(R.string.setting_dell_touch_right_double_call)
-    "dell_gesture_right_triple_call" -> stringResource(R.string.setting_dell_touch_right_triple_call)
-    "dell_gesture_right_hold_call" -> stringResource(R.string.setting_dell_touch_right_hold_call)
-    "sk_transparency_level" -> stringResource(R.string.setting_sk_transparency_level)
-    "sk_anc_level" -> stringResource(R.string.setting_sk_anc_level)
-    "sk_gaming_mode" -> stringResource(R.string.setting_sk_gaming_mode)
-    "sk_wear_detect" -> stringResource(R.string.setting_sk_wear_detect)
-    "sk_sidetone" -> stringResource(R.string.setting_sk_sidetone)
-    "sk_touch_control" -> stringResource(R.string.setting_sk_touch_control)
-    "sk_anc_profile" -> stringResource(R.string.setting_sk_anc_profile)
-    "sk_transparency_profile" -> stringResource(R.string.setting_sk_transparency_profile)
-    "sk_sidetone_level" -> stringResource(R.string.setting_sk_sidetone_level)
-    "sk_chat_mix" -> stringResource(R.string.setting_sk_chat_mix)
-    "sk_mic_gain" -> stringResource(R.string.setting_sk_mic_gain)
-    "sk_adaptive_anc" -> stringResource(R.string.setting_sk_adaptive_anc)
-    "sk_wear_transparency" -> stringResource(R.string.setting_sk_wear_transparency)
-    "sk_crusher_active" -> stringResource(R.string.setting_sk_crusher_active)
-    "sk_crusher_intensity" -> stringResource(R.string.setting_sk_crusher_intensity)
-    "sk_thx_spatial" -> stringResource(R.string.setting_sk_thx_spatial)
-    "sk_thx_head" -> stringResource(R.string.setting_sk_thx_head)
-    "sk_thx_intensity" -> stringResource(R.string.setting_sk_thx_intensity)
-    "sk_led_mode" -> stringResource(R.string.setting_sk_led_mode)
-    "sk_led_brightness" -> stringResource(R.string.setting_sk_led_brightness)
-    "sk_led_color" -> stringResource(R.string.setting_sk_led_color)
-    "sk_personal_sound" -> stringResource(R.string.setting_sk_personal_sound)
-    "sk_personal_intensity" -> stringResource(R.string.setting_sk_personal_intensity)
-    "sk_crusher_mode" -> stringResource(R.string.setting_sk_crusher_mode)
-    "sk_spatial" -> stringResource(R.string.setting_sk_spatial)
-    "sk_reduced_prompts" -> stringResource(R.string.setting_sk_reduced_prompts)
-    "sk_battery_prompt" -> stringResource(R.string.setting_sk_battery_prompt)
-    "sk_language" -> stringResource(R.string.setting_sk_language)
-    "sk_rbutton_left_single" -> stringResource(R.string.setting_sk_rbutton_left_single)
-    "sk_rbutton_left_double" -> stringResource(R.string.setting_sk_rbutton_left_double)
-    "sk_rbutton_left_triple" -> stringResource(R.string.setting_sk_rbutton_left_triple)
-    "sk_rbutton_left_hold" -> stringResource(R.string.setting_sk_rbutton_left_hold)
-    "sk_rbutton_right_single" -> stringResource(R.string.setting_sk_rbutton_right_single)
-    "sk_rbutton_right_double" -> stringResource(R.string.setting_sk_rbutton_right_double)
-    "sk_rbutton_right_triple" -> stringResource(R.string.setting_sk_rbutton_right_triple)
-    "sk_rbutton_right_hold" -> stringResource(R.string.setting_sk_rbutton_right_hold)
-    "sk_voice_language" -> stringResource(R.string.setting_sk_voice_language)
-    "sk_button_single" -> stringResource(R.string.setting_sk_button_single)
-    "sk_button_double" -> stringResource(R.string.setting_sk_button_double)
-    "sk_button_triple" -> stringResource(R.string.setting_sk_button_triple)
-    "sk_button_hold" -> stringResource(R.string.setting_sk_button_hold)
-    "op_eq_preset" -> stringResource(R.string.setting_op_eq_preset)
-    "op_noise_level" -> stringResource(R.string.setting_op_noise_level)
-    "op_custom_eq" -> stringResource(R.string.setting_op_custom_eq)
-    "op_spatial" -> stringResource(R.string.setting_op_spatial)
-    "op_sw_4" -> stringResource(R.string.setting_op_sw_4)
-    "op_sw_9" -> stringResource(R.string.setting_op_sw_9)
-    "op_sw_11" -> stringResource(R.string.setting_op_sw_11)
-    "op_sw_17" -> stringResource(R.string.setting_op_sw_17)
-    "op_sw_19" -> stringResource(R.string.setting_op_sw_19)
-    "op_sw_24" -> stringResource(R.string.setting_op_sw_24)
-    "op_sw_28" -> stringResource(R.string.setting_op_sw_28)
-    "op_sw_29" -> stringResource(R.string.setting_op_sw_29)
-    "op_sw_50" -> stringResource(R.string.setting_op_sw_50)
-    "op_sw_53" -> stringResource(R.string.setting_op_sw_53)
-    "op_sw_55" -> stringResource(R.string.setting_op_sw_55)
-    "op_sw_58" -> stringResource(R.string.setting_op_sw_58)
-    "op_sw_59" -> stringResource(R.string.setting_op_sw_59)
-    "op_prompt_volume" -> stringResource(R.string.setting_op_prompt_volume)
-    "op_tap_level" -> stringResource(R.string.setting_op_tap_level)
-    "op_head_motion" -> stringResource(R.string.setting_op_head_answer)
-    "op_peer_connect" -> stringResource(R.string.setting_op_peer_connect)
-    "op_peer_disconnect" -> stringResource(R.string.setting_op_peer_disconnect)
-    "op_eq_new" -> stringResource(R.string.setting_op_eq_new)
-    "ca_noise" -> stringResource(R.string.setting_ca_noise)
-    "sc_wearing_detection" -> stringResource(R.string.setting_sc_wearing_detection)
-    "sc_smart_play" -> stringResource(R.string.setting_sc_smart_play)
-    "sc_adaptive_noise" -> stringResource(R.string.setting_sc_adaptive_noise)
-    "sc_super_hearing" -> stringResource(R.string.setting_sc_super_hearing)
-    "sc_call_mix" -> stringResource(R.string.setting_sc_call_mix)
-    "sc_microphone" -> stringResource(R.string.setting_sc_microphone)
-    "sc_press_sensitivity" -> stringResource(R.string.setting_sc_press_sensitivity)
-    "sc_side_tone" -> stringResource(R.string.setting_sc_side_tone)
-    "sc_vibration" -> stringResource(R.string.setting_sc_vibration)
-    "sc_max_volume_switch" -> stringResource(R.string.setting_sc_max_volume_switch)
-    "sc_max_volume" -> stringResource(R.string.setting_sc_max_volume)
-    "sc_hear_id" -> stringResource(R.string.setting_sc_hear_id)
-    "sc_life_nc_eq" -> stringResource(R.string.setting_sc_life_nc_eq)
-    "sc_case_firmware" -> stringResource(R.string.setting_sc_case_firmware)
-    "sc_case_notifications" -> stringResource(R.string.setting_sc_case_notifications)
-    "sc_case_low_battery" -> stringResource(R.string.setting_sc_case_low_battery)
-    "sc_case_charging_reminder" -> stringResource(R.string.setting_sc_case_charging_reminder)
-    "sc_case_data_sync" -> stringResource(R.string.setting_sc_case_data_sync)
-    "sc_case_sleep_report" -> stringResource(R.string.setting_sc_case_sleep_report)
-    "sc_case_noise_alert" -> stringResource(R.string.setting_sc_case_noise_alert)
-    "sc_case_biosync" -> stringResource(R.string.setting_sc_case_biosync)
-    "sc_case_sleep_check" -> stringResource(R.string.setting_sc_case_sleep_check)
-    "sc_case_sound" -> stringResource(R.string.setting_sc_case_sound)
-    "sc_a10_alarm" -> stringResource(R.string.setting_sc_a10_alarm)
-    "sc_calibrate_in_ear_result" -> stringResource(R.string.setting_sc_calibrate_in_ear_result)
-    "sc_calibrate_neck_result" -> stringResource(R.string.setting_sc_calibrate_neck_result)
-    "sc_neck_report" -> stringResource(R.string.setting_sc_neck_report)
-    "sc_neck_tilt_front" -> stringResource(R.string.setting_sc_neck_tilt_front)
-    "sc_neck_tilt_side" -> stringResource(R.string.setting_sc_neck_tilt_side)
-    "sc_neck_angle" -> stringResource(R.string.setting_sc_neck_angle)
-    "sc_anc_sensor" -> stringResource(R.string.setting_sc_anc_sensor)
-    "sc_voice_wake" -> stringResource(R.string.setting_sc_voice_wake)
-    "sc_a10_volume" -> stringResource(R.string.setting_sc_a10_volume)
-    "sc_a10_play_time" -> stringResource(R.string.setting_sc_a10_play_time)
-    "sc_a10_countdown" -> stringResource(R.string.setting_sc_a10_countdown)
-    "sc_heart_rate" -> stringResource(R.string.setting_sc_heart_rate)
-    "sc_heart_rate_value" -> stringResource(R.string.setting_sc_heart_rate_value)
-    "sc_blood_oxygen" -> stringResource(R.string.setting_sc_blood_oxygen)
-    "sc_steps" -> stringResource(R.string.setting_sc_steps)
-    "sc_sedentary" -> stringResource(R.string.setting_sc_sedentary)
-    "sc_sitting_posture" -> stringResource(R.string.setting_sc_sitting_posture)
-    "sc_dongle_connect" -> stringResource(R.string.setting_sc_dongle_connect)
-    "sc_dongle_remove" -> stringResource(R.string.setting_sc_dongle_remove)
-    "sc_dongle_type" -> stringResource(R.string.setting_sc_dongle_type)
-    "sc_dongle_low_power" -> stringResource(R.string.setting_sc_dongle_low_power)
-    "sc_calibrate_table_result" -> stringResource(R.string.setting_sc_calibrate_table_result)
-    "sc_calibrate_worn_result" -> stringResource(R.string.setting_sc_calibrate_worn_result)
-    "sc_personal_anc_result" -> stringResource(R.string.setting_sc_personal_anc_result)
-    "sc_voice_language" -> stringResource(R.string.setting_sc_voice_language)
-    "sc_open_surround" -> stringResource(R.string.setting_sc_open_surround)
-    "sc_open_surround_level" -> stringResource(R.string.setting_sc_open_surround_level)
-    "sc_voice_commands" -> stringResource(R.string.setting_sc_voice_commands)
-    "sc_super_volume" -> stringResource(R.string.setting_sc_super_volume)
-    "sc_manual_shutdown" -> stringResource(R.string.setting_sc_manual_shutdown)
-    "sc_light_mode" -> stringResource(R.string.setting_sc_light_mode)
-    "sc_light_colour" -> stringResource(R.string.setting_sc_light_colour)
-    "sc_volume_limit" -> stringResource(R.string.setting_sc_volume_limit)
-    "sc_volume_limit_db" -> stringResource(R.string.setting_sc_volume_limit_db)
-    "sc_mode_voice_prompt", "sc_voice_prompt" -> stringResource(R.string.setting_sc_mode_voice_prompt)
-    "sc_voice_tone" -> stringResource(R.string.setting_sc_voice_tone)
-    "sc_battery_alert" -> stringResource(R.string.setting_sc_battery_alert)
-    "sc_nc_double_press" -> stringResource(R.string.setting_sc_nc_double_press)
-    "sc_mfb_hold" -> stringResource(R.string.setting_sc_mfb_hold)
-    "sc_volume_balance" -> stringResource(R.string.setting_sc_volume_balance)
-    "sc_power_off_tone" -> stringResource(R.string.setting_sc_power_off_tone)
-    "sc_connect_tone" -> stringResource(R.string.setting_sc_connect_tone)
-    "sc_easy_chat" -> stringResource(R.string.setting_sc_easy_chat)
-    "sc_sound_field" -> stringResource(R.string.setting_sc_sound_field)
-    "sc_call_noise" -> stringResource(R.string.setting_sc_call_noise)
-    "sc_voice_pickup" -> stringResource(R.string.setting_sc_voice_pickup)
-    "sc_in_ear_tone" -> stringResource(R.string.setting_sc_in_ear_tone)
-    "sc_bass_up" -> stringResource(R.string.setting_sc_bass_up)
-    "sc_spatial_audio" -> stringResource(R.string.setting_sc_spatial_audio)
-    "sc_low_battery_prompt" -> stringResource(R.string.setting_sc_low_battery_prompt)
-    "sc_ambient_sound_prompt" -> stringResource(R.string.setting_sc_ambient_sound_prompt)
-    "sc_sound_leak_compensation" -> stringResource(R.string.setting_sc_sound_leak_compensation)
-    "sc_auto_power_off" -> stringResource(R.string.setting_sc_auto_power_off)
-    "ca_balance" -> stringResource(R.string.setting_ca_balance)
-    "ca_peer_connect" -> stringResource(R.string.setting_ca_peer_connect)
-    "ca_peer_disconnect" -> stringResource(R.string.setting_ca_peer_disconnect)
-    "ca_tp_tap_left" -> stringResource(R.string.setting_ca_tp_tap_left)
-    "ca_tp_tap_right" -> stringResource(R.string.setting_ca_tp_tap_right)
-    "ca_tp_double_tap_left" -> stringResource(R.string.setting_ca_tp_double_tap_left)
-    "ca_tp_double_tap_right" -> stringResource(R.string.setting_ca_tp_double_tap_right)
-    "ca_tp_triple_tap_left" -> stringResource(R.string.setting_ca_tp_triple_tap_left)
-    "ca_tp_triple_tap_right" -> stringResource(R.string.setting_ca_tp_triple_tap_right)
-    "ca_tp_long_press_left" -> stringResource(R.string.setting_ca_tp_long_press_left)
-    "ca_tp_long_press_right" -> stringResource(R.string.setting_ca_tp_long_press_right)
-    "ca_gesture_pairing_mode" -> stringResource(R.string.setting_ca_pairing_mode_control)
-    "ca_gesture_wear_detect" -> stringResource(R.string.setting_ca_wear_detect_control)
-    "ca_case_power" -> stringResource(R.string.setting_ca_case_power)
-    "ca_case_pairing" -> stringResource(R.string.setting_ca_case_pairing)
-    "ca_case_reset" -> stringResource(R.string.setting_ca_case_reset)
     "ca_codec_sbc" -> "SBC"
     "ca_codec_aac" -> "AAC"
     "ca_codec_aptx" -> "aptX"
@@ -611,562 +328,27 @@ else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key
     "ca_codec_ldac" -> "LDAC"
     "ca_codec_lhdc" -> "LHDC"
     "ca_codec_lc3" -> "LC3"
-    "ca_toggle_normal" -> stringResource(R.string.setting_ca_toggle_normal)
-    "ca_toggle_anc" -> stringResource(R.string.setting_ca_toggle_anc)
-    "ca_toggle_transparency" -> stringResource(R.string.setting_ca_toggle_transparency)
-    "ca_gaming" -> stringResource(R.string.setting_ca_gaming)
-    "ca_mono" -> stringResource(R.string.setting_ca_mono)
-    "ca_sleep" -> stringResource(R.string.setting_ca_sleep)
-    "ca_loudness" -> stringResource(R.string.setting_ca_loudness)
-    "ca_side_tone" -> stringResource(R.string.setting_ca_side_tone)
-    "ca_spatial" -> stringResource(R.string.setting_ca_spatial)
-    "ca_proximity" -> stringResource(R.string.setting_ca_proximity)
-    "ca_find_alert" -> stringResource(R.string.setting_ca_find_alert)
-    "ca_auto_off" -> stringResource(R.string.setting_ca_auto_off)
-    "ca_gesture_play_pause" -> stringResource(R.string.setting_ca_play_pause)
-    "ca_gesture_next" -> stringResource(R.string.setting_ca_next)
-    "ca_gesture_previous" -> stringResource(R.string.setting_ca_previous)
-    "ca_gesture_mic_mute" -> stringResource(R.string.setting_ca_mic_mute)
-    "ca_gesture_volume_up" -> stringResource(R.string.setting_ca_volume_up)
-    "ca_gesture_volume_down" -> stringResource(R.string.setting_ca_volume_down)
-    "ca_gesture_accept_call" -> stringResource(R.string.setting_ca_accept_call)
-    "ca_gesture_reject_call" -> stringResource(R.string.setting_ca_reject_call)
-    "ca_gesture_end_call" -> stringResource(R.string.setting_ca_end_call)
-    "ca_gesture_assistant" -> stringResource(R.string.setting_ca_assistant)
-    "ca_gesture_transparency" -> stringResource(R.string.setting_ca_transparency_control)
-    "ca_gesture_anc" -> stringResource(R.string.setting_ca_anc_control)
-    "ca_gesture_ambient_modes" -> stringResource(R.string.setting_ca_ambient_modes_control)
-    "ca_gesture_gaming" -> stringResource(R.string.setting_ca_gaming_control)
-    "ca_ambient" -> stringResource(R.string.setting_ambient_sound)
-    "ca_ambient_level" -> stringResource(R.string.setting_ca_ambient_level)
-    "ca_preset" -> stringResource(R.string.setting_ca_preset)
-    "ca_codec" -> stringResource(R.string.setting_ca_codec)
-    "ca_language" -> stringResource(R.string.setting_ca_language)
     // The Melomania app labels its five sliders' ends and middle Bass, Mid-Range and Treble.
-    "ca_band_1" -> stringResource(R.string.setting_ca_band_bass)
     "ca_band_2" -> stringResource(R.string.setting_ca_band, 2)
-    "ca_band_3" -> stringResource(R.string.setting_ca_band_mid)
     "ca_band_4" -> stringResource(R.string.setting_ca_band, 4)
-    "ca_band_5" -> stringResource(R.string.setting_ca_band_treble)
-    "ca_control_play_pause" -> stringResource(R.string.setting_ca_play_pause)
-    "ca_control_next" -> stringResource(R.string.setting_ca_next)
-    "ca_control_previous" -> stringResource(R.string.setting_ca_previous)
-    "ca_control_volume_up" -> stringResource(R.string.setting_ca_volume_up)
-    "ca_control_volume_down" -> stringResource(R.string.setting_ca_volume_down)
-    "ca_control_accept_call" -> stringResource(R.string.setting_ca_accept_call)
-    "ca_control_reject_call" -> stringResource(R.string.setting_ca_reject_call)
-    "ca_control_end_call" -> stringResource(R.string.setting_ca_end_call)
-    "ca_control_assistant" -> stringResource(R.string.setting_ca_assistant)
-    "ca_control_ambient" -> stringResource(R.string.setting_ca_ambient_control)
-    "ambient_sound" -> stringResource(R.string.setting_ambient_sound)
-    "anc" -> stringResource(R.string.setting_anc)
-    "ambient_aware" -> stringResource(R.string.setting_ambient_aware)
-    "talk_thru" -> stringResource(R.string.setting_talk_thru)
-    "adaptive" -> stringResource(R.string.setting_adaptive_audio)
-    "adaptive_level" -> stringResource(R.string.setting_adaptive_level)
-    "conversation_awareness" -> stringResource(R.string.setting_conversation_awareness)
-    "personalized_volume" -> stringResource(R.string.setting_personalized_volume)
-    "press_speed" -> stringResource(R.string.setting_press_speed)
-    "hold_duration" -> stringResource(R.string.setting_hold_duration)
-    "volume_swipe" -> stringResource(R.string.setting_volume_swipe)
-    "volume_swipe_length" -> stringResource(R.string.setting_volume_swipe_length)
-    "ear_detection" -> stringResource(R.string.setting_ear_detection)
-    "allow_off" -> stringResource(R.string.setting_allow_off)
-    "microphone" -> stringResource(R.string.setting_microphone)
-    "sleep_detection" -> stringResource(R.string.setting_sleep_detection)
-    "in_case_tone" -> stringResource(R.string.setting_in_case_tone)
-    "crown_reversed" -> stringResource(R.string.setting_crown_reversed)
-    "chime_volume" -> stringResource(R.string.setting_chime_volume)
-    "call_press_once" -> stringResource(R.string.setting_call_press_once)
     "cycle_off" -> stringResource(R.string.setting_cycle_mode, stringResource(R.string.action_off))
     "cycle_anc" -> stringResource(R.string.setting_cycle_mode, stringResource(R.string.setting_anc))
     "cycle_transparency" -> stringResource(R.string.setting_cycle_mode, stringResource(R.string.anc_transparency))
     "cycle_adaptive" -> stringResource(R.string.setting_cycle_mode, stringResource(R.string.scene_adaptive))
-    "auto_off" -> stringResource(R.string.auto_shutdown)
-    "sleep_timer" -> stringResource(R.string.setting_sleep_timer)
-    "sleep_noise_canceling" -> stringResource(R.string.setting_sleep_noise_canceling)
-    "sleep_listening_mode" -> stringResource(R.string.setting_sleep_listening_mode)
-    "sleep_default_listening_mode" -> stringResource(R.string.setting_sleep_default_listening_mode)
-    "sleep_noise_canceling_prompt" -> stringResource(R.string.setting_sleep_noise_canceling_prompt)
-    "sleep_listening_mode_prompt" -> stringResource(R.string.setting_sleep_listening_mode_prompt)
-    "sleep_auto_power_off_prompt" -> stringResource(R.string.setting_sleep_auto_power_off_prompt)
-    "sleep_calls_during_bluetooth" -> stringResource(R.string.setting_sleep_calls_during_bluetooth)
-    "power_off_timer" -> stringResource(R.string.setting_power_off_timer)
-    "light_mode" -> stringResource(R.string.setting_light_mode)
-    "light_colour" -> stringResource(R.string.setting_light_colour)
-    "relieve_pressure" -> stringResource(R.string.setting_relieve_pressure)
-    "ambient_volume" -> stringResource(R.string.setting_ambient_volume)
-    "voice_focus" -> stringResource(R.string.setting_voice_focus)
-    "extra_loud" -> stringResource(R.string.setting_extra_loud)
-    "anc_level" -> stringResource(R.string.setting_anc_level)
-    "noise_one_earbud" -> stringResource(R.string.setting_noise_one_earbud)
-    "voice_detect" -> stringResource(R.string.setting_voice_detect)
-    "voice_detect_wait" -> stringResource(R.string.setting_voice_detect_wait)
-    "balance" -> stringResource(R.string.setting_balance)
-    "ambient_custom" -> stringResource(R.string.setting_ambient_custom)
-    "ambient_custom_left" -> stringResource(R.string.setting_ambient_custom_left)
-    "ambient_custom_right" -> stringResource(R.string.setting_ambient_custom_right)
-    "ambient_custom_tone" -> stringResource(R.string.setting_ambient_custom_tone)
-    "touch_controls" -> stringResource(R.string.touch_controls)
-    "touch_lock" -> stringResource(R.string.setting_touch_lock)
-    "touch_single" -> stringResource(R.string.setting_touch_single)
-    "touch_double" -> stringResource(R.string.setting_touch_double)
-    "touch_triple" -> stringResource(R.string.setting_touch_triple)
-    "touch_hold" -> stringResource(R.string.setting_touch_hold)
-    "touch_double_call" -> stringResource(R.string.setting_touch_double_call)
-    "touch_hold_call" -> stringResource(R.string.setting_touch_hold_call)
     "hold_left" -> stringResource(R.string.setting_hold_side, stringResource(R.string.left))
     "hold_right" -> stringResource(R.string.setting_hold_side, stringResource(R.string.right))
-    "hold_cycle" -> stringResource(R.string.setting_hold_cycle)
     "hold_cycle_left" -> stringResource(R.string.setting_hold_cycle_side, stringResource(R.string.left))
     "hold_cycle_right" -> stringResource(R.string.setting_hold_cycle_side, stringResource(R.string.right))
-    "edge_double_tap" -> stringResource(R.string.setting_edge_double_tap)
-    "extra_clear_call" -> stringResource(R.string.setting_extra_clear_call)
-    "sidetone" -> stringResource(R.string.setting_sidetone)
-    "call_path" -> stringResource(R.string.setting_call_path)
-    "seamless_connection" -> stringResource(R.string.setting_seamless_connection)
-    "voice_wakeup" -> stringResource(R.string.setting_voice_wakeup)
-    "auto_pause" -> stringResource(R.string.setting_auto_pause)
-    "siren_detect" -> stringResource(R.string.setting_siren_detect)
-    "adaptive_volume" -> stringResource(R.string.setting_adaptive_volume)
-    "conversation_boost" -> stringResource(R.string.setting_conversation_boost)
-    "wind_reduction" -> stringResource(R.string.setting_wind_reduction)
-    "speak_to_chat" -> stringResource(R.string.setting_speak_to_chat)
-    "clear_bass" -> stringResource(R.string.setting_clear_bass)
-    "dsee" -> stringResource(R.string.setting_dsee)
-    "pause_taken_off" -> stringResource(R.string.setting_pause_taken_off)
-    "bose_conversation_mode" -> stringResource(R.string.setting_bose_conversation_mode)
-    "bose_default_mode" -> stringResource(R.string.setting_bose_default_mode)
-    "bose_modes_persist" -> stringResource(R.string.setting_bose_modes_persist)
-    "bose_latency" -> stringResource(R.string.setting_bose_latency)
-    "bose_volume" -> stringResource(R.string.setting_bose_volume)
-    "bose_on_head" -> stringResource(R.string.setting_bose_on_head)
-    "bose_on_head_play" -> stringResource(R.string.setting_bose_on_head_play)
-    "bose_on_head_answer" -> stringResource(R.string.setting_bose_on_head_answer)
-    "bose_on_head_transparency" -> stringResource(R.string.setting_bose_on_head_transparency)
-    "bose_le_audio" -> stringResource(R.string.setting_bose_le_audio)
-    "bose_volume_control" -> stringResource(R.string.setting_bose_volume_control)
-    "bose_teams_button" -> stringResource(R.string.setting_bose_teams_button)
-    "bose_auto_aware" -> stringResource(R.string.setting_bose_auto_aware)
-    "bose_head_gesture" -> stringResource(R.string.setting_bose_head_gesture)
-    "bose_flip_to_off" -> stringResource(R.string.setting_bose_flip_to_off)
-    "bose_motion_auto_off" -> stringResource(R.string.setting_bose_motion_auto_off)
-    "bose_disable_touch" -> stringResource(R.string.setting_bose_disable_touch)
-    "bose_touch_controls" -> stringResource(R.string.touch_controls)
-    "bose_auto_volume" -> stringResource(R.string.setting_bose_auto_volume)
-    "bose_cnc_persistence" -> stringResource(R.string.setting_bose_cnc_persistence)
-    "bose_anc" -> stringResource(R.string.setting_bose_anc)
-    "bose_wind_block" -> stringResource(R.string.setting_bose_wind_block)
-    "bose_alert_ringtone" -> stringResource(R.string.setting_bose_alert_ringtone)
-    "bose_alert_haptics" -> stringResource(R.string.setting_bose_alert_haptics)
-    "voice_guidance" -> stringResource(R.string.setting_voice_guidance)
-    "connection_priority" -> stringResource(R.string.setting_sony_connection_priority)
     "assign_left" -> stringResource(R.string.setting_sony_assign_side, stringResource(R.string.left))
     "assign_right" -> stringResource(R.string.setting_sony_assign_side, stringResource(R.string.right))
-    "assign_custom" -> stringResource(R.string.setting_sony_assign_custom)
-    "assign_c" -> stringResource(R.string.setting_sony_assign_c)
-    "assign_nc_amb" -> stringResource(R.string.setting_sony_assign_nc_amb)
-    "spatial_audio_mode" -> stringResource(R.string.setting_bose_spatial_audio)
-    "bose_button_0" -> stringResource(R.string.setting_bose_button_noise)
-    "bose_button_2" -> stringResource(R.string.setting_bose_button_assistant)
     "bose_button_3" -> stringResource(R.string.setting_bose_button_shortcut_side, stringResource(R.string.right))
     "bose_button_4" -> stringResource(R.string.setting_bose_button_shortcut_side, stringResource(R.string.left))
-    "bose_button_16" -> stringResource(R.string.setting_bose_button_action)
-    "bose_button_128" -> stringResource(R.string.setting_bose_button_shortcut)
-    "audio_mode" -> stringResource(R.string.setting_audio_mode)
-    "anr" -> stringResource(R.string.setting_anr)
-    "noise_level", "bose_anc_level" -> stringResource(R.string.setting_noise_level)
-    "eq_bass" -> stringResource(R.string.setting_eq_bass)
-    "eq_low_mid" -> stringResource(R.string.setting_eq_low_mid)
-    "eq_mid" -> stringResource(R.string.setting_eq_mid)
-    "eq_high_mid" -> stringResource(R.string.setting_eq_high_mid)
-    "eq_treble" -> stringResource(R.string.setting_eq_treble)
-    "hw_pinch_answer" -> stringResource(R.string.setting_hw_pinch_answer)
-    "hw_pinch_reject" -> stringResource(R.string.setting_hw_pinch_reject)
-    "hw_pinch_play" -> stringResource(R.string.setting_hw_pinch_play)
-    "hw_pinch_next" -> stringResource(R.string.setting_hw_pinch_next)
-    "hw_pinch_previous" -> stringResource(R.string.setting_hw_pinch_previous)
-    "hw_pinch_hold_left" -> stringResource(R.string.setting_hw_pinch_hold_left)
-    "hw_pinch_hold_right" -> stringResource(R.string.setting_hw_pinch_hold_right)
-    "hw_glasses_double_left" -> stringResource(R.string.setting_hw_glasses_double_left)
-    "hw_glasses_double_right" -> stringResource(R.string.setting_hw_glasses_double_right)
-    "hw_touch_enabled" -> stringResource(R.string.setting_hw_touch_enabled)
-    "hw_glasses_press" -> stringResource(R.string.setting_hw_glasses_press)
-    "hw_glasses_hold" -> stringResource(R.string.setting_hw_glasses_hold)
-    "hw_swipe_left" -> stringResource(R.string.setting_hw_swipe_left)
-    "hw_swipe_right" -> stringResource(R.string.setting_hw_swipe_right)
-    "hw_greeting" -> stringResource(R.string.setting_hw_greeting)
-    "hw_saving" -> stringResource(R.string.setting_hw_saving)
-    "hw_glasses_wear" -> stringResource(R.string.setting_hw_glasses_wear)
-    "hw_nod" -> stringResource(R.string.setting_hw_nod)
-    "hw_shake" -> stringResource(R.string.setting_hw_shake)
-    "hw_awareness_level" -> stringResource(R.string.setting_hw_awareness_level)
-    "hw_ring_left" -> stringResource(R.string.setting_hw_ring_left)
-    "hw_ring_right" -> stringResource(R.string.setting_hw_ring_right)
-    "hw_language" -> stringResource(R.string.setting_hw_language)
-    "hw_double_left" -> stringResource(R.string.setting_hw_double_left)
-    "hw_double_right" -> stringResource(R.string.setting_hw_double_right)
-    "hw_triple_left" -> stringResource(R.string.setting_hw_triple_left)
-    "hw_triple_right" -> stringResource(R.string.setting_hw_triple_right)
-    "hw_hold_left" -> stringResource(R.string.setting_hw_hold_left)
-    "hw_hold_right" -> stringResource(R.string.setting_hw_hold_right)
-    "hw_hold_call" -> stringResource(R.string.setting_hw_hold_call)
-    "hw_hold" -> stringResource(R.string.setting_hw_hold)
-    "hw_cycle_left" -> stringResource(R.string.setting_hw_cycle_left)
-    "hw_cycle_right" -> stringResource(R.string.setting_hw_cycle_right)
-    "hw_power_tap" -> stringResource(R.string.setting_hw_power_tap)
-    "hw_swipe" -> stringResource(R.string.setting_hw_swipe)
-    "hw_auto_pause" -> stringResource(R.string.setting_hw_auto_pause)
-    "hw_low_latency" -> stringResource(R.string.setting_hw_low_latency)
-    "hw_anc_adjust" -> stringResource(R.string.setting_hw_anc_adjust)
-    "hw_quality" -> stringResource(R.string.setting_hw_quality)
-    "hw_single_anc" -> stringResource(R.string.setting_hw_single_anc)
-    "hw_adaptive_volume" -> stringResource(R.string.setting_hw_adaptive_volume)
-    "hw_conversation" -> stringResource(R.string.setting_hw_conversation)
-    "hw_head_control" -> stringResource(R.string.setting_hw_head_control)
-    "hw_case_sound" -> stringResource(R.string.setting_hw_case_sound)
-    "hw_noisy_volume" -> stringResource(R.string.setting_hw_noisy_volume)
-    "hw_voice_control" -> stringResource(R.string.setting_hw_voice_control)
-    "hw_spatial" -> stringResource(R.string.setting_hw_spatial)
-    "hw_spatial_off" -> stringResource(R.string.setting_hw_spatial_off)
-    "hw_spatial_fixed" -> stringResource(R.string.setting_hw_spatial_fixed)
-    "hw_spatial_tracking" -> stringResource(R.string.setting_hw_spatial_tracking)
-    "hw_spatial_scene" -> stringResource(R.string.setting_hw_spatial_scene)
-    "hw_scene_default" -> stringResource(R.string.setting_hw_scene_default)
-    "hw_scene_theater" -> stringResource(R.string.setting_hw_scene_theater)
-    "hw_scene_cinema" -> stringResource(R.string.setting_hw_scene_cinema)
-    "hw_scene_hall" -> stringResource(R.string.setting_hw_scene_hall)
-    "hw_wind_noise" -> stringResource(R.string.setting_hw_wind_noise)
-    "hw_rest" -> stringResource(R.string.setting_hw_rest)
-    "hw_hd_call" -> stringResource(R.string.setting_hw_hd_call)
-    "hw_pickup" -> stringResource(R.string.setting_hw_pickup)
-    "hw_pickup_voices" -> stringResource(R.string.setting_hw_pickup_voices)
-    "hw_pickup_surroundings" -> stringResource(R.string.setting_hw_pickup_surroundings)
-    "hw_ear_tip" -> stringResource(R.string.setting_hw_ear_tip)
-    "hw_tips_silicone" -> stringResource(R.string.setting_hw_tips_silicone)
-    "hw_tips_foam" -> stringResource(R.string.setting_hw_tips_foam)
-    "hw_drop" -> stringResource(R.string.setting_hw_drop)
-    "hw_swipe_side_left" -> stringResource(R.string.setting_hw_swipe_side_left)
-    "hw_swipe_side_right" -> stringResource(R.string.setting_hw_swipe_side_right)
-    "hw_voice_wake" -> stringResource(R.string.setting_hw_voice_wake)
-    "hw_auto_lr" -> stringResource(R.string.setting_hw_auto_lr)
-    "hw_smart_charge" -> stringResource(R.string.setting_hw_smart_charge)
-    "hw_light_call" -> stringResource(R.string.setting_hw_light_call)
-    "hw_light_media" -> stringResource(R.string.setting_hw_light_media)
-    "hw_cycles_left" -> stringResource(R.string.setting_hw_cycles_left)
-    "hw_cycles_right" -> stringResource(R.string.setting_hw_cycles_right)
-    "hw_adaptive_sensitivity" -> stringResource(R.string.setting_hw_adaptive_sensitivity)
-    "hw_pair_new" -> stringResource(R.string.setting_hw_pair_new)
-    "hw_scene_detection" -> stringResource(R.string.setting_hw_scene_detection)
-    "hw_game" -> stringResource(R.string.setting_hw_game)
-    "hw_game_lock" -> stringResource(R.string.setting_hw_game_lock)
-    "hw_game_latency" -> stringResource(R.string.setting_hw_game_latency)
-    "hw_game_sound" -> stringResource(R.string.setting_hw_game_sound)
-    "hw_sleep" -> stringResource(R.string.setting_hw_sleep)
-    "hw_sleep_timer" -> stringResource(R.string.setting_hw_sleep_timer)
-    "hw_sleep_mute" -> stringResource(R.string.setting_hw_sleep_mute)
-    "hw_sleep_state" -> stringResource(R.string.setting_hw_sleep_state)
-    "multipoint" -> stringResource(R.string.setting_multipoint)
-    "bose_peer_connect", "sc_peer_connect", "hw_peer_connect" -> stringResource(R.string.setting_bose_peer_connect)
-    "bose_peer_disconnect", "sc_peer_disconnect", "hw_peer_disconnect" -> stringResource(R.string.setting_bose_peer_disconnect)
-    "hw_peer_preferred" -> stringResource(R.string.setting_hw_peer_preferred)
-    "hw_eq_delete" -> stringResource(R.string.setting_hw_eq_delete)
-    "hw_peer_auto_on" -> stringResource(R.string.setting_hw_peer_auto_on)
-    "hw_peer_auto_off" -> stringResource(R.string.setting_hw_peer_auto_off)
-    "bose_peer_delete", "sc_peer_delete" -> stringResource(R.string.setting_sh_peer_delete)
-    "bose_pairing_mode", "sc_pairing_mode" -> stringResource(R.string.setting_bose_pairing_mode)
-    "auto_answer" -> stringResource(R.string.setting_auto_answer)
-    "voice_prompts" -> stringResource(R.string.setting_voice_prompts)
-    "jbl_smart_audio_video" -> stringResource(R.string.setting_jbl_smart_audio_video)
-    "jbl_voice_aware" -> stringResource(R.string.setting_jbl_voice_aware)
-    "jbl_safe_sound" -> stringResource(R.string.setting_jbl_safe_sound)
-    "jbl_psap" -> stringResource(R.string.setting_jbl_psap)
-    "jbl_personifi" -> stringResource(R.string.setting_jbl_personifi)
-    "jbl_le_audio" -> stringResource(R.string.setting_jbl_le_audio)
-    "jbl_case_find" -> stringResource(R.string.setting_jbl_case_find)
-    "jbl_anc_level" -> stringResource(R.string.setting_jbl_anc_level)
-    "jbl_av_anc" -> stringResource(R.string.setting_jbl_av_anc)
-    "jbl_av_ambient" -> stringResource(R.string.setting_jbl_av_ambient)
-    "jbl_av_raw_left" -> stringResource(R.string.setting_jbl_av_raw_left)
-    "jbl_av_raw_right" -> stringResource(R.string.setting_jbl_av_raw_right)
-    "jbl_av_eq" -> stringResource(R.string.setting_jbl_av_eq)
-    "jbl_av_auto_off" -> stringResource(R.string.setting_jbl_av_auto_off)
-    "jbl_av_prompts" -> stringResource(R.string.setting_jbl_av_prompts)
-    "jbl_av_smart_button" -> stringResource(R.string.setting_jbl_av_smart_button)
-    "jbl_function_button" -> stringResource(R.string.setting_jbl_function_button)
-    "jbl_sens_left" -> stringResource(R.string.setting_jbl_sens_left)
-    "jbl_sens_right" -> stringResource(R.string.setting_jbl_sens_right)
-    "jbl_touch_panel" -> stringResource(R.string.setting_jbl_touch_panel)
-    "jbl_dial_1" -> stringResource(R.string.setting_jbl_dial_1)
-    "jbl_dial_2" -> stringResource(R.string.setting_jbl_dial_2)
-    "jbl_mic_button" -> stringResource(R.string.setting_jbl_mic_button)
-    "jbl_leakage_comp" -> stringResource(R.string.setting_jbl_leakage_comp)
-    "jbl_ear_canal_comp" -> stringResource(R.string.setting_jbl_ear_canal_comp)
-    "jbl_aa_level" -> stringResource(R.string.setting_jbl_aa_level)
-    "jbl_case_unlock" -> stringResource(R.string.setting_jbl_case_unlock)
-    "jbl_case_saver" -> stringResource(R.string.setting_jbl_case_saver)
-    "jbl_psap_balance" -> stringResource(R.string.setting_jbl_psap_balance)
-    "jbl_psap_gain" -> stringResource(R.string.setting_jbl_psap_gain)
-    "jbl_case_brightness" -> stringResource(R.string.setting_jbl_case_brightness)
-    "jbl_case_notifications" -> stringResource(R.string.setting_jbl_case_notifications)
-    "jbl_case_preview" -> stringResource(R.string.setting_jbl_case_preview)
-    "jbl_case_screen_time" -> stringResource(R.string.setting_jbl_case_screen_time)
-    "jbl_case_language" -> stringResource(R.string.setting_jbl_case_language)
-    "jbl_case_wake" -> stringResource(R.string.setting_jbl_case_wake)
-    "jbl_case_wake_tap" -> stringResource(R.string.setting_jbl_case_wake_tap)
-    "jbl_case_version" -> stringResource(R.string.setting_jbl_case_version)
-    "jbl_case_latest" -> stringResource(R.string.setting_jbl_case_latest)
-    "jbl_fit_noise" -> stringResource(R.string.setting_jbl_fit_noise)
-    "jbl_canal_result" -> stringResource(R.string.setting_jbl_canal_result)
-    "jbl_ear_tips" -> stringResource(R.string.setting_jbl_ear_tips)
-    "jbl_seal_left" -> stringResource(R.string.setting_jbl_seal_left)
-    "jbl_psap_noise" -> stringResource(R.string.setting_jbl_psap_noise)
-    "jbl_psap_voice" -> stringResource(R.string.setting_jbl_psap_voice)
-    "jbl_case_24h" -> stringResource(R.string.setting_jbl_case_24h)
-    "jbl_noise_left" -> stringResource(R.string.setting_jbl_noise_left)
-    "jbl_noise_right" -> stringResource(R.string.setting_jbl_noise_right)
-    "jbl_auracast_add" -> stringResource(R.string.setting_jbl_auracast_add)
-    "jbl_auracast_code" -> stringResource(R.string.setting_jbl_auracast_code)
-    "jbl_auracast_source" -> stringResource(R.string.setting_jbl_auracast_source)
-    "jbl_auracast_subgroup" -> stringResource(R.string.setting_jbl_auracast_subgroup)
-    "jbl_seal_right" -> stringResource(R.string.setting_jbl_seal_right)
-    "jbl_case_page_ambient" -> stringResource(R.string.setting_jbl_case_page_ambient)
-    "jbl_case_page_equalizer" -> stringResource(R.string.setting_jbl_case_page_equalizer)
-    "jbl_case_page_speak_to_chat" -> stringResource(R.string.setting_jbl_case_page_speak_to_chat)
-    "jbl_case_page_spatial" -> stringResource(R.string.setting_jbl_case_page_spatial)
-    "jbl_case_page_low_eq" -> stringResource(R.string.setting_jbl_case_page_low_eq)
-    "jbl_case_page_voice_aware" -> stringResource(R.string.setting_jbl_case_page_voice_aware)
-    "jbl_case_page_auto_pause" -> stringResource(R.string.setting_jbl_case_page_auto_pause)
-    "jbl_case_page_silent_now" -> stringResource(R.string.setting_jbl_case_page_silent_now)
-    "jbl_case_page_in_case" -> stringResource(R.string.setting_jbl_case_page_in_case)
-    "jbl_case_page_timer" -> stringResource(R.string.setting_jbl_case_page_timer)
-    "jbl_case_page_wallpaper" -> stringResource(R.string.setting_jbl_case_page_wallpaper)
-    "jbl_case_page_notification" -> stringResource(R.string.setting_jbl_case_page_notification)
-    "jbl_case_page_find" -> stringResource(R.string.setting_jbl_case_page_find)
-    "jbl_case_page_flashlight" -> stringResource(R.string.setting_jbl_case_page_flashlight)
-    "jbl_case_page_music" -> stringResource(R.string.setting_jbl_case_page_music)
-    "jbl_case_page_volume" -> stringResource(R.string.setting_jbl_case_page_volume)
-    "jbl_case_page_brightness" -> stringResource(R.string.setting_jbl_case_page_brightness)
-    "jbl_case_page_language" -> stringResource(R.string.setting_jbl_case_page_language)
-    "jbl_case_page_time24" -> stringResource(R.string.setting_jbl_case_page_time24)
-    "jbl_spatial" -> stringResource(R.string.setting_jbl_spatial)
-    "jbl_call_effect" -> stringResource(R.string.setting_jbl_call_effect)
-    "jbl_audio_limiter" -> stringResource(R.string.setting_jbl_audio_limiter)
-    "jbl_speak_to_chat" -> stringResource(R.string.setting_jbl_speak_to_chat)
-    "jbl_hi_res" -> stringResource(R.string.setting_jbl_hi_res)
-    "jbl_touch_left", "jbl_touch_right" -> stringResource(R.string.touch_controls)
-    "jbl_ui4_button" -> stringResource(R.string.setting_jbl_place_button)
-    "jbl_ui4_panel" -> stringResource(R.string.setting_jbl_place_touch_panel)
-    "jbl_adaptive_anc" -> stringResource(R.string.setting_jbl_adaptive_anc)
-    "jbl_low_volume_eq" -> stringResource(R.string.setting_jbl_low_volume_eq)
-    "jbl_auto_compensation" -> stringResource(R.string.setting_jbl_auto_compensation)
-    "sidetone_level" -> stringResource(R.string.setting_sidetone)
     "find_mute_left" -> stringResource(R.string.setting_find_mute, stringResource(R.string.left))
     "find_mute_right" -> stringResource(R.string.setting_find_mute, stringResource(R.string.right))
     // SOUNDPEATS (SoundpeatsSettings)
-    "sp_dynamic_eq" -> stringResource(R.string.setting_sp_dynamic_eq)
-    "sp_dynamic_bass" -> stringResource(R.string.setting_dynamic_bass)
-    "sp_movie_mode" -> stringResource(R.string.setting_movie_mode)
-    "sp_spatial_audio" -> stringResource(R.string.setting_sp_spatial_audio)
-    "sp_dolby" -> stringResource(R.string.setting_dolby)
-    "sp_personal_volume" -> stringResource(R.string.setting_personalized_volume)
-    "sp_panoramic_sound" -> stringResource(R.string.setting_panoramic_sound)
-    "sp_spatial_audio_mode" -> stringResource(R.string.setting_sp_spatial_audio_mode)
-    "sp_dolby_mode" -> stringResource(R.string.setting_sp_dolby_mode)
-    "baseus_anc_scene" -> stringResource(R.string.setting_baseus_anc_scene)
-    "baseus_double_press" -> stringResource(R.string.setting_baseus_double_press)
-    "baseus_triple_press" -> stringResource(R.string.setting_baseus_triple_press)
-    "baseus_hold" -> stringResource(R.string.setting_baseus_hold)
-    "baseus_sleep_mode" -> stringResource(R.string.setting_sleep_mode)
-    "baseus_desktop_mode" -> stringResource(R.string.setting_baseus_desktop_mode)
-    "baseus_low_frequency" -> stringResource(R.string.setting_baseus_low_frequency)
-    "baseus_enhanced_battery" -> stringResource(R.string.setting_baseus_enhanced_battery)
-    "baseus_alarm_time" -> stringResource(R.string.setting_baseus_alarm_time)
-    "baseus_alarm_enabled" -> stringResource(R.string.setting_baseus_alarm_enabled)
-    "baseus_alarm_volume" -> stringResource(R.string.setting_baseus_alarm_volume)
-    "baseus_alarm_snooze" -> stringResource(R.string.setting_baseus_alarm_snooze)
-    "baseus_alarm_sound" -> stringResource(R.string.setting_baseus_alarm_sound)
-    "baseus_alarm_monday" -> stringResource(R.string.setting_baseus_alarm_monday)
-    "baseus_alarm_tuesday" -> stringResource(R.string.setting_baseus_alarm_tuesday)
-    "baseus_alarm_wednesday" -> stringResource(R.string.setting_baseus_alarm_wednesday)
-    "baseus_alarm_thursday" -> stringResource(R.string.setting_baseus_alarm_thursday)
-    "baseus_alarm_friday" -> stringResource(R.string.setting_baseus_alarm_friday)
-    "baseus_alarm_saturday" -> stringResource(R.string.setting_baseus_alarm_saturday)
-    "baseus_alarm_sunday" -> stringResource(R.string.setting_baseus_alarm_sunday)
-    "baseus_dynamic_sound" -> stringResource(R.string.setting_baseus_dynamic_sound)
-    "baseus_dynamic_bass" -> stringResource(R.string.setting_baseus_dynamic_bass)
-    "baseus_lamp_mode" -> stringResource(R.string.setting_light_mode)
-    "baseus_lamp_flash" -> stringResource(R.string.setting_baseus_lamp_flash)
-    "baseus_lamp_preset" -> stringResource(R.string.setting_baseus_lamp_preset)
-    "baseus_lamp_color" -> stringResource(R.string.setting_baseus_lamp_color)
-    "baseus_lamp_brightness" -> stringResource(R.string.setting_baseus_lamp_brightness)
-    "baseus_peer_connected" -> stringResource(R.string.setting_baseus_peer_connected)
-    "baseus_peer_saved" -> stringResource(R.string.setting_baseus_peer_saved)
-    "baseus_peer_count" -> stringResource(R.string.setting_baseus_peer_count)
-    "baseus_alarm_count" -> stringResource(R.string.setting_baseus_alarm_count)
-    "baseus_auto_power_off_minutes" -> stringResource(R.string.setting_baseus_auto_power_off_minutes)
-    "baseus_sound_fit" -> stringResource(R.string.setting_baseus_sound_fit)
-    "baseus_sleep_volume" -> stringResource(R.string.setting_baseus_sleep_volume)
-    "baseus_volume_limit" -> stringResource(R.string.setting_hearing_protection)
-    "baseus_spatial_mode" -> stringResource(R.string.setting_spatial_audio)
-    "sp_volume_balance" -> stringResource(R.string.setting_balance)
-    "sp_hearing_protection" -> stringResource(R.string.setting_hearing_protection)
-    "sp_anc_env_adaptive" -> stringResource(R.string.setting_anc_env_adaptive)
-    "sp_privacy_mode" -> stringResource(R.string.setting_privacy_mode)
-    "sp_fall_detection" -> stringResource(R.string.setting_fall_detection)
-    "sp_light_effect" -> stringResource(R.string.setting_light_effect)
-    "noise_strength" -> stringResource(R.string.setting_noise_strength)
-    "ult_mode" -> stringResource(R.string.setting_ult_mode)
-    "ebb" -> stringResource(R.string.setting_ebb)
-    "sound_effect" -> stringResource(R.string.setting_sound_effect)
-    "eq_preset" -> stringResource(R.string.setting_eq_preset)
-    "bass_boost" -> stringResource(R.string.setting_bass_boost)
-    "bass_level" -> stringResource(R.string.setting_bass_level)
-    "spatial_audio" -> stringResource(R.string.setting_spatial_audio)
-    "a3954_spatial_mode" -> stringResource(R.string.setting_a3954_spatial_mode)
-    "sh_anti_wind" -> stringResource(R.string.setting_wind_reduction)
-    "sh_adaptive_anc" -> stringResource(R.string.setting_sh_adaptive_anc)
-    "sh_pause_transparent" -> stringResource(R.string.setting_sh_pause_transparent)
-    "sh_auto_call" -> stringResource(R.string.setting_auto_answer)
-    "sh_comfort_call" -> stringResource(R.string.setting_sh_comfort_call)
-    "sh_on_head" -> stringResource(R.string.setting_sh_on_head)
-    "sh_smart_pause" -> stringResource(R.string.setting_sh_smart_pause)
-    "sh_low_latency" -> stringResource(R.string.setting_sh_low_latency)
-    "sh_touch_lock" -> stringResource(R.string.setting_sh_touch_lock)
-    "sh_eco_mode" -> stringResource(R.string.setting_sh_eco_mode)
-    "sh_battery_protection" -> stringResource(R.string.setting_sh_battery_protection)
-    "sh_prompts" -> stringResource(R.string.setting_sh_prompts)
-    "sh_codec" -> stringResource(R.string.setting_sh_codec)
-    "sh_bass_boost" -> stringResource(R.string.setting_sh_bass_boost)
-    "sh_sidetone" -> stringResource(R.string.setting_sh_sidetone)
-    "sh_touch_area" -> stringResource(R.string.setting_sh_touch_area)
-    "sh_auto_off" -> stringResource(R.string.setting_sh_auto_off)
-    "sh_bt_compat" -> stringResource(R.string.setting_sh_bt_compat)
-    "sh_transparency_slider" -> stringResource(R.string.setting_sh_transparency_slider)
-    "sh_transparency_level" -> stringResource(R.string.setting_sh_transparency_level)
-    "sh_tap_sensitivity" -> stringResource(R.string.setting_sh_tap_sensitivity)
-    "baseus_rapid_mode" -> stringResource(R.string.setting_baseus_rapid_mode)
-    "baseus_auto_sides" -> stringResource(R.string.setting_baseus_auto_sides)
-    "baseus_transparency_mode" -> stringResource(R.string.setting_baseus_transparency_mode)
-    "baseus_personal_anc" -> stringResource(R.string.setting_baseus_personal_anc)
-    "baseus_break_reminder" -> stringResource(R.string.setting_baseus_break_reminder)
-    "baseus_quiet_hours" -> stringResource(R.string.setting_baseus_quiet_hours)
-    "baseus_quiet_start" -> stringResource(R.string.setting_baseus_quiet_start)
-    "baseus_quiet_end" -> stringResource(R.string.setting_baseus_quiet_end)
-    "baseus_quick_call" -> stringResource(R.string.setting_baseus_quick_call)
-    "baseus_quick_call_number" -> stringResource(R.string.setting_baseus_quick_call_number)
-    "baseus_anc_test_state" -> stringResource(R.string.setting_baseus_anc_test_state)
-    "baseus_tip_time" -> stringResource(R.string.setting_baseus_tip_time)
-    "sh_open_eartip" -> stringResource(R.string.setting_sh_open_eartip)
-    "sh_lossless" -> stringResource(R.string.setting_sh_lossless)
-    "sh_sample_rate" -> stringResource(R.string.setting_sh_sample_rate)
-    "sh_prompt_language" -> stringResource(R.string.setting_sh_prompt_language)
-    "sh_wear" -> stringResource(R.string.setting_sh_wear)
-    "sh_wear_left" -> stringResource(R.string.setting_sh_wear_left)
-    "sh_wear_right" -> stringResource(R.string.setting_sh_wear_right)
-    "sh_podcast" -> stringResource(R.string.setting_sh_podcast)
-    "sh_high_end" -> stringResource(R.string.setting_sh_high_end)
-    "sh_nautilus_anc_level" -> stringResource(R.string.setting_sh_nautilus_anc_level)
-    "sh_assistant" -> stringResource(R.string.setting_sh_assistant)
-    "sh_nautilus_boost" -> stringResource(R.string.setting_sh_nautilus_boost)
-    "sh_nautilus_spatial" -> stringResource(R.string.setting_sh_nautilus_spatial)
-    "sh_nautilus_reverb" -> stringResource(R.string.setting_sh_nautilus_reverb)
-    "sh_nautilus_dlc" -> stringResource(R.string.setting_sh_nautilus_dlc)
-    "sh_nautilus_anc" -> stringResource(R.string.setting_sh_nautilus_anc)
-    "sh_nautilus_ambient" -> stringResource(R.string.setting_sh_nautilus_ambient)
-    "sh_nautilus_anc_state" -> stringResource(R.string.setting_sh_nautilus_anc_state)
-    "sh_nautilus_anc_middle" -> stringResource(R.string.setting_sh_nautilus_anc_middle)
-    "sh_nautilus_preset" -> stringResource(R.string.setting_sh_nautilus_preset)
-    "sh_call_enhancement" -> stringResource(R.string.setting_sh_call_enhancement)
-    "sh_multi_function" -> stringResource(R.string.setting_sh_multi_function)
-    "sh_personalized" -> stringResource(R.string.setting_sh_personalized)
-    "sh_fit_test" -> stringResource(R.string.setting_sh_fit_test)
-    "sh_fit_left" -> stringResource(R.string.setting_sh_fit_left)
-    "sh_fit_right" -> stringResource(R.string.setting_sh_fit_right)
-    "sh_peer_connect" -> stringResource(R.string.setting_sh_peer_connect)
-    "sh_peer_disconnect" -> stringResource(R.string.setting_sh_peer_disconnect)
-    "sh_peer_delete" -> stringResource(R.string.setting_sh_peer_delete)
-    "sh_auracast_code" -> stringResource(R.string.setting_sh_auracast_code_title)
-    "sh_sensors" -> stringResource(R.string.setting_sh_sensors)
-    "sh_heart_rate" -> stringResource(R.string.setting_sh_heart_rate)
-    "sh_body_temperature" -> stringResource(R.string.setting_sh_body_temperature)
-    "sh_auracast_add" -> stringResource(R.string.setting_sh_auracast_add)
-    "sh_auracast_remove" -> stringResource(R.string.setting_sh_auracast_remove)
-    "sh_auracast_source" -> stringResource(R.string.setting_sh_auracast_source)
-    "a3959_nc_mode" -> stringResource(R.string.setting_a3959_nc_mode)
-    "a3959_manual_strength" -> stringResource(R.string.setting_anc_level)
-    "a3959_adaptive_level" -> stringResource(R.string.setting_a3959_adaptive_level)
-    "a3959_scene" -> stringResource(R.string.setting_a3959_scene)
-    "a3959_wind_noise" -> stringResource(R.string.setting_wind_reduction)
-    "sc_surround_sound" -> stringResource(R.string.setting_sc_surround_sound)
-    "a3954_easy_chat" -> stringResource(R.string.setting_speak_to_chat)
-    "a3954_easy_chat_wait" -> stringResource(R.string.setting_voice_detect_wait)
-    "a3954_airplane_mode" -> stringResource(R.string.setting_audio_mode)
-    "a3954_ambient_mode" -> stringResource(R.string.noise_control)
-    "a3954_anc_strength" -> stringResource(R.string.setting_anc_level)
-    "a3954_transparency_strength" -> stringResource(R.string.setting_ambient_volume)
-    "a3954_wind_noise" -> stringResource(R.string.setting_wind_reduction)
-    "a3954_case_atmospheric" -> stringResource(R.string.setting_adaptive_audio)
-    "a3954_case_camera" -> stringResource(R.string.setting_group_other)
-    "a3954_case_find" -> stringResource(R.string.find_earbuds)
-    "a3954_case_spatial" -> stringResource(R.string.setting_spatial_audio)
-    "a3954_case_language" -> stringResource(R.string.setting_ca_language)
-    "a3954_air_pressure" -> stringResource(R.string.setting_a3954_air_pressure)
-    "a3954_auto_power_off_duration" -> stringResource(R.string.setting_power_off_timer)
-    "a3954_auto_power_off" -> stringResource(R.string.auto_shutdown)
-    "a3954_volume_limit" -> stringResource(R.string.setting_hearing_protection)
-    "a3954_volume_limit_db" -> stringResource(R.string.setting_hearing_protection)
-    "head_tracking" -> stringResource(R.string.setting_head_tracking)
-    "audio_360" -> stringResource(R.string.setting_audio_360)
-    "adjust_sound_fit" -> stringResource(R.string.setting_adjust_sound_fit)
-    "samsung_game_mode" -> stringResource(R.string.setting_samsung_game_mode)
-    "voice_boost" -> stringResource(R.string.setting_voice_boost)
-    "volume_normalization" -> stringResource(R.string.setting_volume_normalization)
-    "loud_noise_reduction" -> stringResource(R.string.setting_loud_noise_reduction)
-    "neck_stretch" -> stringResource(R.string.setting_neck_stretch)
-    "codec" -> stringResource(R.string.setting_codec)
-    "custom_eq" -> stringResource(R.string.setting_custom_eq)
     // Google Pixel Buds (PixelSession)
-    "adaptive_noise" -> stringResource(R.string.setting_adaptive_noise)
-    "volume_eq" -> stringResource(R.string.setting_volume_eq)
-    "conversation_detection" -> stringResource(R.string.setting_conversation_detection)
-    "mono" -> stringResource(R.string.setting_mono)
-    "volume_notifications" -> stringResource(R.string.setting_volume_notifications)
-    "case_sounds" -> stringResource(R.string.setting_case_sounds)
-    "bud_return_sound" -> stringResource(R.string.setting_bud_return_sound)
-    "head_gestures" -> stringResource(R.string.setting_head_gestures)
-    "call_mute" -> stringResource(R.string.setting_tap_mute)
-    "translate_anc" -> stringResource(R.string.setting_translate_anc)
-    "adaptive_sound" -> stringResource(R.string.setting_adaptive_sound)
-    "shared_mode" -> stringResource(R.string.setting_shared_mode)
-    "loudness_compensation" -> stringResource(R.string.setting_loudness_compensation)
-    "attention_alerts" -> stringResource(R.string.setting_attention_alerts)
-    "baby_cry" -> stringResource(R.string.setting_baby_cry)
-    "dog_bark" -> stringResource(R.string.setting_dog_bark)
-    "siren" -> stringResource(R.string.setting_siren)
-    "anc_scene" -> stringResource(R.string.setting_anc_scene)
-    "anc_scene_level" -> stringResource(R.string.setting_anc_scene_level)
-    "transparency_strength" -> stringResource(R.string.setting_transparency_strength)
-    "dynamic_eq" -> stringResource(R.string.setting_dynamic_eq)
-    "sleep_mode" -> stringResource(R.string.setting_sleep_mode)
-    "wind_detection" -> stringResource(R.string.setting_wind_detection)
-    "fairbuds_environment" -> stringResource(R.string.setting_fairbuds_environment)
-    "fairbuds_noise" -> stringResource(R.string.noise_control)
-    "fairbuds_wear" -> stringResource(R.string.setting_fairbuds_wear)
-    "fairbuds_led" -> stringResource(R.string.setting_fairbuds_led)
-    "led" -> stringResource(R.string.setting_led)
-    "transparency_mode" -> stringResource(R.string.setting_transparency_mode)
-    "connection_mode" -> stringResource(R.string.setting_connection_mode)
-    "smart_playback" -> stringResource(R.string.setting_smart_playback)
-    "voice_command" -> stringResource(R.string.setting_voice_command)
-    "ear_return" -> stringResource(R.string.setting_ear_return)
-    "volume_limit" -> stringResource(R.string.setting_volume_limit)
     // Sony (SonySession, set 2)
-    "power_saving" -> stringResource(R.string.setting_power_saving)
     in EF_CYCLE_KEYS -> efCycleTitle(key)
-    "call_transparency" -> stringResource(R.string.setting_call_transparency)
-    "leakage_protection" -> stringResource(R.string.setting_leakage_protection)
-    "advanced_eq" -> stringResource(R.string.setting_advanced_eq)
     "nt_eq_gain_1" -> stringResource(R.string.setting_nt_eq_gain, 1)
     "nt_eq_gain_2" -> stringResource(R.string.setting_nt_eq_gain, 2)
     "nt_eq_gain_3" -> stringResource(R.string.setting_nt_eq_gain, 3)
@@ -1175,65 +357,11 @@ else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key
     "nt_eq_gain_6" -> stringResource(R.string.setting_nt_eq_gain, 6)
     "nt_eq_gain_7" -> stringResource(R.string.setting_nt_eq_gain, 7)
     "nt_eq_gain_8" -> stringResource(R.string.setting_nt_eq_gain, 8)
-    "nt_eq_band" -> stringResource(R.string.setting_nt_eq_band)
-    "nt_eq_hz" -> stringResource(R.string.setting_nt_eq_hz)
-    "nt_eq_q" -> stringResource(R.string.setting_nt_eq_q)
-    "power_off_time" -> stringResource(R.string.setting_power_off_time)
-    "dirac_eq" -> stringResource(R.string.setting_dirac_eq)
-    "le_audio" -> stringResource(R.string.setting_le_audio)
-    "le_audio_mode" -> stringResource(R.string.setting_le_audio_mode)
-    "upmix_series" -> stringResource(R.string.setting_upmix_series)
-    "vibrator" -> stringResource(R.string.setting_vibrator)
-    "lr_balance_correction" -> stringResource(R.string.setting_lr_balance_correction)
-    "battery_safe_mode" -> stringResource(R.string.setting_battery_safe_mode)
-    "dual_connection" -> stringResource(R.string.setting_dual_connection)
-    "personalised_anc" -> stringResource(R.string.setting_personalised_anc)
-    "qcy_music_mode" -> stringResource(R.string.setting_qcy_music_mode)
-    "qcy_touch_sensitivity" -> stringResource(R.string.setting_qcy_touch_sensitivity)
-    "auto_standby" -> stringResource(R.string.setting_auto_standby)
-    "caring_charge_threshold" -> stringResource(R.string.setting_caring_charge_threshold)
-    "caring_charge" -> stringResource(R.string.setting_caring_charge)
-    "stamina" -> stringResource(R.string.setting_stamina)
-    "touch_panel_backlight_off" -> stringResource(R.string.setting_touch_panel_backlight_off)
-    "auto_play" -> stringResource(R.string.setting_auto_play)
-    "auto_volume_optimizer" -> stringResource(R.string.setting_auto_volume_optimizer)
-    "auto_volume_limited" -> stringResource(R.string.setting_auto_volume_limited)
-    "max_volume_limit" -> stringResource(R.string.setting_max_volume_limit)
-    "ef_extra_bass" -> stringResource(R.string.setting_ef_extra_bass)
-    "ef_extra_manner" -> stringResource(R.string.setting_ef_extra_manner)
-    "ef_extra_game_eq" -> stringResource(R.string.setting_ef_extra_game_eq)
-    "ef_extra_dac" -> stringResource(R.string.setting_ef_extra_dac)
-    "ef_extra_balance" -> stringResource(R.string.setting_ef_extra_balance)
-    "ef_extra_usb_charge" -> stringResource(R.string.setting_ef_extra_usb_charge)
-    "ef_extra_ambient_voice" -> stringResource(R.string.setting_ef_extra_ambient_voice)
-    "ef_extra_call_env" -> stringResource(R.string.setting_ef_extra_call_env)
-    "ef_extra_voice_tip" -> stringResource(R.string.setting_ef_extra_voice_tip)
-    "ef_codec_in_use" -> stringResource(R.string.setting_ef_codec_in_use)
-    "codec_in_use" -> stringResource(R.string.setting_ef_codec_in_use)
-    "sound_mode" -> stringResource(R.string.setting_sound_mode)
-    "voice_enhancement" -> stringResource(R.string.setting_voice_enhancement)
-    "sound_leakage_reduction" -> stringResource(R.string.setting_sound_leakage_reduction)
-    "voice_contents" -> stringResource(R.string.setting_voice_contents)
-    "upmix_cinema" -> stringResource(R.string.setting_upmix_cinema)
-    "battery_voice" -> stringResource(R.string.setting_battery_voice)
-    "power_sound" -> stringResource(R.string.setting_power_sound)
-    "ult_beep" -> stringResource(R.string.setting_ult_beep)
-    "bgm_effect" -> stringResource(R.string.setting_bgm_effect)
-    "voice_guidance_volume" -> stringResource(R.string.setting_voice_guidance_volume)
     // EarFun (EarfunSession)
-    "ef_anc_mode" -> stringResource(R.string.setting_ef_anc_mode)
-    "ef_anc_level" -> stringResource(R.string.setting_anc_scene_level)
-    "ef_ambient_mode" -> stringResource(R.string.setting_transparency_mode)
-    "ef_prompt_volume", "prompt_volume" -> stringResource(R.string.setting_ef_prompt_volume)
-    "ef_hearing_protection" -> stringResource(R.string.setting_hearing_protection)
-    "ef_touch_lock", "ef_touch_lock_left", "ef_touch_lock_right" -> stringResource(R.string.setting_ef_touch_lock)
     "ef_ldac" -> "LDAC"
     "ef_aptx" -> "aptX"
     "ef_aptx_adaptive" -> "aptX Adaptive"
     "ef_aptx_lossless" -> "aptX Lossless"
-    "ef_voice_language" -> stringResource(R.string.setting_ef_voice_language)
-    "restart" -> stringResource(R.string.setting_restart)
-    "power_off" -> stringResource(R.string.setting_power_off)
     else -> eqBandTitle(key) ?: jblP5Title(key) ?: sonyGeneralTitle(key) ?: buttonTitle(key) ?: touchTitle(key) ?: ultButtonTitle(key) ?: if (key.startsWith("bose_button_")) stringResource(R.string.setting_bose_button_shortcut) else key
 }
 
@@ -1314,128 +442,7 @@ private fun buttonTitle(key: String): String? {
 }
 
 @Composable
-private fun settingNote(key: String): String? = BrandRows.note(key)?.let { stringResource(it) } ?: when (key) {
-    "sc_easy_chat" -> stringResource(R.string.setting_sc_easy_chat_note)
-    "sc_voice_wake" -> stringResource(R.string.setting_sc_voice_wake_note)
-    "sc_hear_id" -> stringResource(R.string.setting_sc_hear_id_note)
-    "sc_a10_alarm" -> stringResource(R.string.setting_sc_a10_alarm_note)
-    "sc_call_noise" -> stringResource(R.string.setting_sc_call_noise_note)
-    "bose_default_mode" -> stringResource(R.string.setting_bose_default_mode_note)
-    "bose_modes_persist" -> stringResource(R.string.setting_bose_modes_persist_note)
-    "bose_latency" -> stringResource(R.string.setting_bose_latency_note)
-    "bose_volume" -> stringResource(R.string.setting_bose_volume_note)
-    "bose_on_head" -> stringResource(R.string.setting_bose_on_head_note)
-    "bose_le_audio" -> stringResource(R.string.setting_bose_le_audio_note)
-    "bose_volume_control" -> stringResource(R.string.setting_bose_volume_control_note)
-    "bose_teams_button" -> stringResource(R.string.setting_bose_teams_button_note)
-    "call_transparency" -> stringResource(R.string.setting_call_transparency_note)
-    "leakage_protection" -> stringResource(R.string.setting_leakage_protection_note)
-    "advanced_eq" -> stringResource(R.string.setting_advanced_eq_note)
-    "nt_eq_band" -> stringResource(R.string.setting_nt_eq_band_note)
-    "power_off_time" -> stringResource(R.string.setting_power_off_time_note)
-    "dirac_eq" -> stringResource(R.string.setting_dirac_eq_note)
-    "le_audio" -> stringResource(R.string.setting_le_audio_note)
-    "le_audio_mode" -> stringResource(R.string.setting_le_audio_mode_note)
-    "upmix_series" -> stringResource(R.string.setting_upmix_series_note)
-    "vibrator" -> stringResource(R.string.setting_vibrator_note)
-    "lr_balance_correction" -> stringResource(R.string.setting_lr_balance_correction_note)
-    "battery_safe_mode" -> stringResource(R.string.setting_battery_safe_mode_note)
-    "caring_charge" -> stringResource(R.string.setting_caring_charge_note)
-    "caring_charge_threshold" -> stringResource(R.string.setting_caring_charge_threshold_note)
-    "stamina" -> stringResource(R.string.setting_stamina_note)
-    "touch_panel_backlight_off" -> stringResource(R.string.setting_touch_panel_backlight_off_note)
-    "auto_play" -> stringResource(R.string.setting_auto_play_note)
-    "auto_standby" -> stringResource(R.string.setting_auto_standby_note)
-    "auto_volume_optimizer" -> stringResource(R.string.setting_auto_volume_optimizer_note)
-    "auto_volume_limited" -> stringResource(R.string.setting_auto_volume_limited_note)
-    "max_volume_limit" -> stringResource(R.string.setting_max_volume_limit_note)
-    "ef_extra_bass" -> stringResource(R.string.setting_ef_extra_bass_note)
-    "ef_extra_manner" -> stringResource(R.string.setting_ef_extra_manner_note)
-    "ef_extra_game_eq" -> stringResource(R.string.setting_ef_extra_game_eq_note)
-    "ef_extra_dac" -> stringResource(R.string.setting_ef_extra_dac_note)
-    "ef_extra_balance" -> stringResource(R.string.setting_ef_extra_balance_note)
-    "ef_extra_usb_charge" -> stringResource(R.string.setting_ef_extra_usb_charge_note)
-    "ef_extra_ambient_voice" -> stringResource(R.string.setting_ef_extra_ambient_voice_note)
-    "ef_extra_call_env" -> stringResource(R.string.setting_ef_extra_call_env_note)
-    "ef_extra_voice_tip" -> stringResource(R.string.setting_ef_extra_voice_tip_note)
-    "ef_codec_in_use" -> stringResource(R.string.setting_ef_codec_in_use_note)
-    "codec_in_use" -> stringResource(R.string.setting_ef_codec_in_use_note)
-    "sound_mode" -> stringResource(R.string.setting_sound_mode_note)
-    "voice_enhancement" -> stringResource(R.string.setting_voice_enhancement_note)
-    "qcy_music_mode" -> stringResource(R.string.setting_qcy_music_mode_note)
-    "qcy_touch_sensitivity" -> stringResource(R.string.setting_qcy_touch_sensitivity_note)
-    "dual_connection" -> stringResource(R.string.setting_dual_connection_note)
-    "personalised_anc" -> stringResource(R.string.setting_personalised_anc_note)
-    "relieve_pressure" -> stringResource(R.string.setting_relieve_pressure_note)
-    "voice_focus" -> stringResource(R.string.setting_voice_focus_note)
-    "extra_loud" -> stringResource(R.string.setting_extra_loud_note)
-    "noise_one_earbud" -> stringResource(R.string.setting_noise_one_earbud_note)
-    "voice_detect" -> stringResource(R.string.setting_voice_detect_note)
-    "touch_controls" -> stringResource(R.string.touch_controls_note)
-    "edge_double_tap" -> stringResource(R.string.setting_edge_double_tap_note)
-    "sidetone" -> stringResource(R.string.setting_sidetone_note)
-    "call_path" -> stringResource(R.string.setting_call_path_note)
-    "seamless_connection" -> stringResource(R.string.setting_seamless_connection_note)
-    "wind_reduction" -> stringResource(R.string.setting_wind_reduction_note)
-    "speak_to_chat" -> stringResource(R.string.setting_speak_to_chat_note)
-    "dsee" -> stringResource(R.string.setting_dsee_note)
-    "connection_priority" -> stringResource(R.string.setting_sony_connection_priority_note)
-    "noise_level" -> stringResource(R.string.setting_noise_level_note)
-    "bose_anc_level" -> stringResource(R.string.setting_bose_anc_level_note)
-    "talk_thru" -> stringResource(R.string.setting_talk_thru_note)
-    "adaptive" -> stringResource(R.string.setting_adaptive_audio_note)
-    "adaptive_level" -> stringResource(R.string.setting_adaptive_level_note)
-    "conversation_awareness" -> stringResource(R.string.setting_conversation_awareness_note)
-    "personalized_volume" -> stringResource(R.string.setting_personalized_volume_note)
-    "allow_off" -> stringResource(R.string.setting_allow_off_note)
-    "spatial_audio" -> stringResource(R.string.setting_spatial_audio_note)
-    "sleep_timer" -> stringResource(R.string.setting_sleep_timer_note)
-    "sleep_listening_mode" -> stringResource(R.string.setting_sleep_listening_mode_note)
-    "jbl_smart_audio_video" -> stringResource(R.string.setting_jbl_smart_audio_video_note)
-    "jbl_voice_aware" -> stringResource(R.string.setting_jbl_voice_aware_note)
-    "jbl_safe_sound" -> stringResource(R.string.setting_jbl_safe_sound_note)
-    "jbl_psap" -> stringResource(R.string.setting_jbl_psap_note)
-    "jbl_personifi" -> stringResource(R.string.setting_jbl_personifi_note)
-    "jbl_le_audio" -> stringResource(R.string.setting_jbl_le_audio_note)
-    "jbl_case_find" -> stringResource(R.string.setting_jbl_case_find_note)
-    "jbl_case_unlock" -> stringResource(R.string.setting_jbl_case_unlock_note)
-    "jbl_case_wake" -> stringResource(R.string.setting_jbl_case_wake_note)
-    "jbl_ear_tips" -> stringResource(R.string.setting_jbl_ear_tips_note)
-    "jbl_speak_to_chat" -> stringResource(R.string.setting_jbl_speak_to_chat_note)
-    "jbl_touch_left", "jbl_touch_right", "jbl_ui4_button", "jbl_ui4_panel" -> stringResource(R.string.setting_jbl_touch_note)
-    "jbl_adaptive_anc" -> stringResource(R.string.setting_jbl_adaptive_anc_note)
-    "jbl_low_volume_eq" -> stringResource(R.string.setting_jbl_low_volume_eq_note)
-    "jbl_auto_compensation" -> stringResource(R.string.setting_jbl_auto_compensation_note)
-    "sleep_detection" -> stringResource(R.string.setting_sleep_detection_note)
-    "call_press_once" -> stringResource(R.string.setting_call_press_once_note)
-    "adjust_sound_fit" -> stringResource(R.string.setting_adjust_sound_fit_note)
-    "samsung_game_mode" -> stringResource(R.string.setting_samsung_game_mode_note)
-    "voice_boost" -> stringResource(R.string.setting_voice_boost_note)
-    "volume_normalization" -> stringResource(R.string.setting_volume_normalization_note)
-    "loud_noise_reduction" -> stringResource(R.string.setting_loud_noise_reduction_note)
-    "neck_stretch" -> stringResource(R.string.setting_neck_stretch_note)
-    "codec" -> stringResource(R.string.setting_codec_note)
-    "custom_eq" -> stringResource(R.string.setting_custom_eq_note)
-    "adaptive_noise" -> stringResource(R.string.setting_adaptive_noise_note)
-    "volume_eq" -> stringResource(R.string.setting_volume_eq_note)
-    "conversation_detection" -> stringResource(R.string.setting_conversation_detection_note)
-    "volume_notifications" -> stringResource(R.string.setting_volume_notifications_note)
-    "case_sounds" -> stringResource(R.string.setting_case_sounds_note)
-    "bud_return_sound" -> stringResource(R.string.setting_bud_return_sound_note)
-    "head_gestures" -> stringResource(R.string.setting_head_gestures_note)
-    "translate_anc" -> stringResource(R.string.setting_translate_anc_note)
-    "adaptive_sound" -> stringResource(R.string.setting_adaptive_sound_note)
-    "shared_mode" -> stringResource(R.string.setting_shared_mode_note)
-    "loudness_compensation" -> stringResource(R.string.setting_loudness_compensation_note)
-    "attention_alerts" -> stringResource(R.string.setting_attention_alerts_note)
-    "sleep_mode" -> stringResource(R.string.setting_sleep_mode_note)
-    "connection_mode" -> stringResource(R.string.setting_connection_mode_note)
-    "ear_return" -> stringResource(R.string.setting_ear_return_note)
-    "power_off_timer" -> stringResource(R.string.setting_power_off_timer_note)
-    "ef_hearing_protection" -> stringResource(R.string.setting_ef_hearing_protection_note)
-    "ef_touch_lock", "ef_touch_lock_left", "ef_touch_lock_right" -> stringResource(R.string.setting_ef_touch_lock_note)
-    "ef_voice_language" -> stringResource(R.string.setting_ef_voice_language_note)
-    "power_off" -> stringResource(R.string.setting_power_off_note)
+private fun settingNote(key: String): String? = Rows.words.note(key)?.let { rowText(it) } ?: when (key) {
     else -> null
 }
 
@@ -1504,7 +511,7 @@ private fun baseusGestureTitle(key: String): String {
 }
 
 /** The screens' words for a brand row's [option], as a [Context] function so the home screen widget says the same. */
-internal fun Context.optionLabel(key: String, option: String): String = BrandRows.option(key, option)?.joinToString(": ") { getString(it) } ?: when {
+internal fun Context.optionLabel(key: String, option: String): String = Rows.words.option(key, option)?.joinToString(": ") { rowText(it) } ?: when {
     key == "fairbuds_noise" -> getString(when (option) {
         "anc" -> R.string.anc_cancelling
         "transparency" -> R.string.anc_transparency
@@ -2308,71 +1315,17 @@ private fun eqBandTitle(key: String): String? {
     return if (hz >= 1000) "${hz / 1000} kHz" else "$hz Hz"
 }
 
-private fun actionStart(key: String): Int = BrandRows.actionStart(key) ?: when (key) {
-    "dell_save_eq" -> R.string.setting_dell_save_eq
-    "dell_create_eq" -> R.string.setting_dell_create_eq
-    "dell_find_sound" -> R.string.setting_dell_find_sound_start
-    "baseus_pair_device" -> R.string.setting_baseus_pair_device
-    "baseus_tip_reset" -> R.string.setting_baseus_tip_reset
-    "baseus_anc_test" -> R.string.setting_baseus_anc_test
-    "baseus_alarm_preview" -> R.string.setting_baseus_alarm_preview
-    "baseus_alarm_new" -> R.string.setting_baseus_alarm_new
-    "baseus_alarm_save" -> R.string.setting_baseus_alarm_save
-    "baseus_alarm_delete" -> R.string.setting_baseus_alarm_delete
-    "baseus_alarm_cancel" -> R.string.cancel
-    "hw_ring_left", "hw_ring_right" -> R.string.setting_find_start
-    "hw_pair_new" -> R.string.setting_hw_pair_new_start
-    "op_eq_new" -> R.string.setting_op_eq_new
-    "find", "find_phone" -> R.string.setting_find_start
-    "nt_eq_reset" -> R.string.setting_nt_eq_reset
-    "find_hub" -> R.string.setting_find_hub_open
-    "sk_tile" -> R.string.setting_sk_tile_open
-    "nc_optimizer" -> R.string.setting_nc_optimizer_start
-    "restart" -> R.string.setting_restart
-    "power_off" -> R.string.setting_power_off
-    "sh_touch_default" -> R.string.setting_sh_touch_default
-    "sh_personalized_reset" -> R.string.setting_sh_personalized_reset
-    "sh_find_left" -> R.string.setting_sh_find_left
-    "sh_find_right" -> R.string.setting_sh_find_right
-    "fairbuds_find_both", "fairbuds_find" -> R.string.setting_fairbuds_find_both
-    "sh_fit_test" -> R.string.setting_sh_fit_start
-    "sc_calibrate_table" -> R.string.setting_sc_calibrate_table
-    "sc_calibrate_worn" -> R.string.setting_sc_calibrate_worn
-    "sc_personal_anc" -> R.string.setting_sc_personal_anc
-    "sc_personal_anc_reset" -> R.string.setting_sc_personal_anc_reset
-    "sc_calibrate_in_ear" -> R.string.setting_sc_calibrate_in_ear
-    "sc_calibrate_neck" -> R.string.setting_sc_calibrate_neck
-    "sc_neck_history" -> R.string.setting_sc_neck_history
-    "sc_neck_clear" -> R.string.setting_sc_neck_clear
-    "sc_hear_id_delete" -> R.string.setting_sc_hear_id_delete
-    "sc_a10_play" -> R.string.setting_sc_a10_play
-    "sc_a10_pause" -> R.string.setting_sc_a10_pause
-    "sc_a10_alarm_clear" -> R.string.setting_sc_a10_alarm_clear
-    "sc_dongle_disconnect" -> R.string.setting_sc_dongle_disconnect
-    "jbl_seal_check" -> R.string.setting_jbl_seal_check
-    "jbl_case_saver_remove" -> R.string.setting_jbl_case_saver_remove
-    "jbl_auracast_scan" -> R.string.setting_jbl_auracast_scan
-    "jbl_auracast_stop" -> R.string.setting_jbl_auracast_stop
-    "jbl_noise_check" -> R.string.setting_jbl_noise_check
-    "jbl_canal_test" -> R.string.setting_jbl_canal_test
-    "sh_auracast_scan" -> R.string.setting_sh_auracast_scan
-    "sk_voice_on" -> R.string.setting_sk_voice_on
-    "sk_voice_off" -> R.string.setting_sk_voice_off
+/** The button's words: the brand's own (data/<brand>/rows.json), else this file's table below. */
+@Composable
+private fun actionStartText(key: String): String = Rows.words.actionStart(key)?.let { rowText(it) } ?: stringResource(actionStart(key))
+
+@Composable
+private fun actionStopText(key: String): String = Rows.words.actionStop(key)?.let { rowText(it) } ?: stringResource(actionStop(key))
+
+private fun actionStart(key: String): Int = when (key) {
     else -> if (key.startsWith("baseus_peer_forget_")) R.string.setting_baseus_peer_forget else R.string.setting_action_start
 }
 
-private fun actionStop(key: String): Int = BrandRows.actionStop(key) ?: when (key) {
-    "dell_find_sound" -> R.string.setting_dell_find_sound_stop
-    "baseus_pair_device" -> R.string.setting_baseus_pair_stop
-    "baseus_alarm_preview" -> R.string.setting_baseus_alarm_preview_stop
-    "hw_ring_left", "hw_ring_right" -> R.string.setting_find_stop
-    "find", "find_phone" -> R.string.setting_find_stop
-    "nc_optimizer" -> R.string.setting_nc_optimizer_stop
-    "sh_find_left", "sh_find_right", "fairbuds_find_both", "fairbuds_find" -> R.string.setting_find_stop
-    "sh_fit_test" -> R.string.setting_sh_fit_cancel
-    "sc_calibrate_table", "sc_calibrate_worn", "sc_calibrate_in_ear", "sc_calibrate_neck" -> R.string.setting_sc_calibrating
-    "sc_personal_anc" -> R.string.setting_sc_personal_anc_cancel
-    "jbl_seal_check", "jbl_noise_check", "jbl_canal_test" -> R.string.setting_jbl_testing
-    "jbl_auracast_scan" -> R.string.setting_jbl_auracast_scanning
+private fun actionStop(key: String): Int = when (key) {
     else -> R.string.setting_action_stop
 }

@@ -1,0 +1,21 @@
+{
+  "brand": "fairbuds",
+  "class": "Fairbuds",
+  "prefix": [
+    "fairbuds_"
+  ],
+  "titles": {
+    "fairbuds_environment": "setting_fairbuds_environment",
+    "fairbuds_led": "setting_fairbuds_led",
+    "fairbuds_noise": "noise_control",
+    "fairbuds_wear": "setting_fairbuds_wear"
+  },
+  "action_start": {
+    "fairbuds_find": "setting_fairbuds_find_both",
+    "fairbuds_find_both": "setting_fairbuds_find_both"
+  },
+  "action_stop": {
+    "fairbuds_find": "setting_find_stop",
+    "fairbuds_find_both": "setting_find_stop"
+  }
+}

@@ -36,9 +36,9 @@ class LegacyWordsGoldenTest {
             val group = safe("setting_group_other") { words.groupTitle(key) }
             if (group != "setting_group_other") out += "G\t$key\t$group"
             safe<String?>(null) { words.groupNote(key) }?.let { out += "GN\t$key\t$it" }
-            val start = safe("setting_action_start") { words.actionStart(key) }
+            val start = safe("setting_action_start") { words.actionStartText(key) }
             if (start != "setting_action_start") out += "AS\t$key\t$start"
-            val stop = safe("setting_action_stop") { words.actionStop(key) }
+            val stop = safe("setting_action_stop") { words.actionStopText(key) }
             if (stop != "setting_action_stop") out += "AP\t$key\t$stop"
             for (max in LEVEL_MAXES) for (value in LEVEL_VALUES) {
                 val level = safe(value.toString()) { words.levelName(key, value, max) }

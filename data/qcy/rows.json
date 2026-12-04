@@ -1,0 +1,15 @@
+{
+  "brand": "qcy",
+  "class": "Qcy",
+  "prefix": [
+    "qcy_"
+  ],
+  "titles": {
+    "qcy_music_mode": "setting_qcy_music_mode",
+    "qcy_touch_sensitivity": "setting_qcy_touch_sensitivity"
+  },
+  "notes": {
+    "qcy_music_mode": "setting_qcy_music_mode_note",
+    "qcy_touch_sensitivity": "setting_qcy_touch_sensitivity_note"
+  }
+}

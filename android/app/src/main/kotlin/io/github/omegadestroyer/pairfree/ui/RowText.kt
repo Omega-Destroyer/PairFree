@@ -1,0 +1,30 @@
+package io.github.omegadestroyer.pairfree.ui
+
+import android.content.Context
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import io.github.omegadestroyer.pairfree.rows.Word
+import java.util.concurrent.ConcurrentHashMap
+
+/**
+ * The text of a [Word] the rows' lookups (`Rows.words`, in android/core) chose: the entry of strings.xml it names, in the app's language, with its
+ * arguments. The core knows names only; this is the Android half, finding each name's resource (the names are kept from shrinking by res/raw/keep.xml).
+ * A name no resource has shows as itself, so a missing word is seen at once and never crashes a screen.
+ */
+private val ids = ConcurrentHashMap<String, Int>()
+
+private fun Context.stringId(name: String): Int = ids.getOrPut(name) { resources.getIdentifier(name, "string", packageName) }
+
+internal fun Context.rowText(word: Word): String {
+    val id = stringId(word.name)
+    if (id == 0) return word.name
+    val args = word.args.map { if (it is Word) rowText(it) else it }.toTypedArray()
+    return if (args.isEmpty()) getString(id) else getString(id, *args)
+}
+
+@Composable
+internal fun rowText(word: Word): String {
+    LocalConfiguration.current // a change of language recomposes, as stringResource does
+    return LocalContext.current.rowText(word)
+}

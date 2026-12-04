@@ -1,0 +1,54 @@
+{
+  "brand": "earfun",
+  "class": "Earfun",
+  "prefix": [
+    "ef_"
+  ],
+  "titles": {
+    "ef_ambient_mode": "setting_transparency_mode",
+    "ef_anc_level": "setting_anc_scene_level",
+    "ef_anc_mode": "setting_ef_anc_mode",
+    "ef_codec_in_use": "setting_ef_codec_in_use",
+    "ef_extra_ambient_voice": "setting_ef_extra_ambient_voice",
+    "ef_extra_balance": "setting_ef_extra_balance",
+    "ef_extra_bass": "setting_ef_extra_bass",
+    "ef_extra_call_env": "setting_ef_extra_call_env",
+    "ef_extra_dac": "setting_ef_extra_dac",
+    "ef_extra_game_eq": "setting_ef_extra_game_eq",
+    "ef_extra_manner": "setting_ef_extra_manner",
+    "ef_extra_usb_charge": "setting_ef_extra_usb_charge",
+    "ef_extra_voice_tip": "setting_ef_extra_voice_tip",
+    "ef_hearing_protection": "setting_hearing_protection",
+    "ef_prompt_volume": "setting_ef_prompt_volume",
+    "ef_touch_lock": "setting_ef_touch_lock",
+    "ef_touch_lock_left": "setting_ef_touch_lock",
+    "ef_touch_lock_right": "setting_ef_touch_lock",
+    "ef_voice_language": "setting_ef_voice_language"
+  },
+  "notes": {
+    "ef_codec_in_use": "setting_ef_codec_in_use_note",
+    "ef_extra_ambient_voice": "setting_ef_extra_ambient_voice_note",
+    "ef_extra_balance": "setting_ef_extra_balance_note",
+    "ef_extra_bass": "setting_ef_extra_bass_note",
+    "ef_extra_call_env": "setting_ef_extra_call_env_note",
+    "ef_extra_dac": "setting_ef_extra_dac_note",
+    "ef_extra_game_eq": "setting_ef_extra_game_eq_note",
+    "ef_extra_manner": "setting_ef_extra_manner_note",
+    "ef_extra_usb_charge": "setting_ef_extra_usb_charge_note",
+    "ef_extra_voice_tip": "setting_ef_extra_voice_tip_note",
+    "ef_hearing_protection": "setting_ef_hearing_protection_note",
+    "ef_touch_lock": "setting_ef_touch_lock_note",
+    "ef_touch_lock_left": "setting_ef_touch_lock_note",
+    "ef_touch_lock_right": "setting_ef_touch_lock_note",
+    "ef_voice_language": "setting_ef_voice_language_note"
+  },
+  "group_notes": {
+    "ef_cycle": "setting_group_ef_cycle_note",
+    "ef_quality": "setting_ef_quality_note"
+  },
+  "groups": {
+    "ef_buttons": "setting_group_buttons",
+    "ef_cycle": "setting_group_ef_cycle",
+    "ef_quality": "setting_group_sound_quality"
+  }
+}

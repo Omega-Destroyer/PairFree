@@ -15,7 +15,9 @@ import io.github.omegadestroyer.pairfree.protocol.bose.BoseTalk
 
 /** Bose (docs/bose/PROTOCOL.md). It has no shared noise mode: its settings are all rows. */
 object BoseSpec : BrandSpec(Brand.BOSE) {
-    override val officialApp = "Bose"
+    override val officialApp = "Bose"
+
+    override val rows get() = io.github.omegadestroyer.pairfree.rows.BoseRows.data
 
     override fun eqNote(device: Paired): EqNote = EqNote.BOSE
 

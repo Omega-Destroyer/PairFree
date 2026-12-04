@@ -3323,8 +3323,8 @@
       "models": [
         "Moondrop USB DACs and wired IEMs (34 catalogue rows: SPV, Synopsys, Comture, Jiu, JieLi USB)"
       ],
-      "what": "The USB control protocols (docs/moondrop/PROTOCOL.md sections 6, 9, 10 and 11: SPV's 0x4B report, Synopsys' 13-word live EQ, Comture's A2 and A3 reports, Jiu's five-band registers) are documented but not built: PairFree has no USB transport on Android and its only Windows USB link is Bose's HID, and the products' USB vendor and product ids are not in the research (the one Moondrop id found is VID 35D8 with PIDs 1496 to 149C for the SDK name Freeman3).",
-      "needs": "The ids from the app's device lists, a Windows HID link generalised from BoseUsbLink, and for Android a USB host link, which is the owner's decision."
+      "what": "USB products (34 catalogue rows, recognised by their USB product string when a vendor-defined HID collection of vendor 35D8 is present): built on Windows for the SPV chip label (14 products: battery, firmware, the switches, post-gain, ANC V3 with its button cycle, spatial audio, prompt tones) and the Jiu chip label (5 products: the five-band equalizer). Not built: the SPV parametric EQ (the app picks the short or the full write by backend flags that are not tied to a product), touch actions, single button and DAC gain stages; Synopsys (6 products; the coefficient designer of section 13 needs a Float32-exact port, with 30 recorded vectors to test it); Comture (5: its reports are USB vendor control transfers, which Windows' audio driver does not hand to a program without WinUSB); the JieLi USB protocol (4; no layout in the research); the Linux HID link; and Android, which has no USB link and needs the owner's decision.",
+      "needs": "The Synopsys port and the SPV write-form choice are reading and code (no user input); Android USB and the Linux link are the owner's call; Comture needs a WinUSB driver on the user's side."
     }
   ]
 }

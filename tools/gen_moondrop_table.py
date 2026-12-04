@@ -21,6 +21,11 @@ def summary():
 def table():
     rows = []
     for row in models():
+        if row["transport"] == "usb":
+            built = {"spv": "Battery, switches, ANC V3, prompt tones and post-gain", "jiu": "Five-band equalizer"}.get(row["chip"], "Not built yet")
+            cells = (row["name"], "USB (Windows)", built, "Awaiting hardware test")
+            rows.append("<tr>" + "".join(f"<td>{escape(cell)}</td>" for cell in cells) + "</tr>")
+            continue
         controls = ["Battery", "touch controls where the earbuds list them"]
         if row["curation"]:
             controls.append("noise control (" + ", ".join(row["curation"]) + ")")

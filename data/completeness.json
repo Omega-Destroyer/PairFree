@@ -3208,6 +3208,32 @@
           "expect": "some"
         }
       ]
+    },
+    {
+      "id": "moondrop-brand-build",
+      "brand": "moondrop",
+      "models": [
+        "Space Travel 2 and the other Moondrop earbuds, headphones and the MM3A speaker"
+      ],
+      "status": "open",
+      "what": "Moondrop is not a PairFree brand yet (wishlist moondrop-brand, issues #104 and #108). The research is merged on brand/moondrop: the GAIA (vendor 001D), 9ECA, USB and storage tables, the equalizer encoders, the public catalogue of 89 rows and the other projects' hardware observations (docs/moondrop, data/moondrop/research). Building needs the BrandSpec, driver and Talk, the Identify words and data/identify.json, the generated tables from the research JSON, the device page, the strings, and the brand's entry in the release gate's brand list (owner's file).",
+      "reported": "pull request #183 and the owner's own research, 2026-12-03",
+      "needs": "Nothing from users to start: build from docs/moondrop/PROTOCOL.md and settings.md, choosing each model's route from its runtime feature directory; then ask for device reports.",
+      "read": [],
+      "evidence": []
+    },
+    {
+      "id": "moondrop-app-reading-open-points",
+      "brand": "moondrop",
+      "models": [
+        "Moondrop (all)"
+      ],
+      "status": "open",
+      "what": "Points the app's code can still settle (docs/moondrop/OPEN.md, Still to read in the app): the Flutter labels of the Touch V2, V3 and V4 action IDs and the ANC V3 selectors; prompt language tables, head-tracking states and timeout units; what Pill 2, Flash, BOLERO and MOONDROP X select; the Space Travel 2 Ultra branch at 0x85dbd8 and which EQ route each Space Travel generation uses; the production MM3A editor's commit labels; the wireless microphone's setting PDUs; the storage reply decoders and list parser.",
+      "reported": "research merge, 2026-12-03",
+      "needs": "Reading the app (libapp.so at the addresses in OPEN.md, with the object pool in the research folder); no user input.",
+      "read": [],
+      "evidence": []
     }
   ]
 }

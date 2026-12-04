@@ -145,10 +145,10 @@ private class {c}Driver(host: DriverHost, private val product: {c}Model?) : Talk
 }}
 '''
 
-COMMANDS = {{"_about": "SCAFFOLD: the curated table {name}'s code is generated from (tools/new_brand.py): the app's features and commands, the models and the wire constants. See data/moondrop/commands.json.",
-             "wire": {{}}, "features": {{}}, "commands": [], "models": []}}
+COMMANDS = {"_about": "SCAFFOLD: the curated table NAME's code is generated from (tools/new_brand.py): the app's features and commands, the models and the wire constants. See data/moondrop/commands.json.",
+            "wire": {}, "features": {}, "commands": [], "models": []}
 
-ROWS = {{"brand": None, "strings": {{}}, "titles": {{}}, "groups": {{}}, "options": {{}}, "option_keys": {{}}, "option_prefixes": {{}}, "action_start": {{}}, "action_stop": {{}}, "confirm": {{"choices": {{}}, "actions": {{}}, "harmless": []}}}}
+ROWS = {"brand": None, "strings": {}, "titles": {}, "groups": {}, "options": {}, "option_keys": {}, "option_prefixes": {}, "action_start": {}, "action_stop": {}, "confirm": {"choices": {}, "actions": {}, "harmless": []}}
 
 TABLE_PY = '''"""Generate the {name} device page's table from data/{d}/commands.json."""
 import json

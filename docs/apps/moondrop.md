@@ -1,0 +1,85 @@
+---
+layout: page
+title: "Open-source Moondrop app alternative"
+description: "PairFree is a free, open-source Android and Windows app that controls Moondrop's Space Travel 2 earbuds without the Moondrop app: no account, no internet access."
+permalink: /open-source-moondrop-app/
+---
+
+PairFree is a free, open-source Android and Windows app that controls Moondrop's Space Travel 2 earbuds without the Moondrop app: no account, no internet access.
+
+PairFree does not need Moondrop to run, but only one app can hold the control connection to the earbuds at a time, so close Moondrop first.
+
+## What you can control
+
+Each model shows only the settings it has:
+
+- Battery for each earbud and the case.
+- Noise control: off, noise cancelling and transparency.
+- The DAC gain.
+
+## On Windows too
+
+Almost none of these brands makes a Windows app, so on a PC their earbuds are plain Bluetooth audio. PairFree for Windows is one small portable program (no installer) with the same settings as the Android app, in a window made for a mouse and with a tray icon for the battery and quick switches. It needs Windows 10 (version 1809) or 11, 64-bit, with the earbuds paired in Windows' Bluetooth settings. Moondrop is covered.
+
+<p><img src="https://omega-destroyer.github.io/PairFree/screenshots/android-home.png" width="250" alt="PairFree on Android: Home"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/android-sound.png" width="250" alt="PairFree on Android: Sound"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/windows-home.png" width="420" alt="PairFree on Windows: Home"></p>
+
+## Moondrop models
+
+PairFree knows 1 Moondrop models. No model of this brand has been tried on real earbuds with PairFree yet; support comes from the brand's own app and reports.
+
+Moondrop support is read from the Moondrop app 2.28.0c-261203ai and from the Mooncontroller project's hardware reports. It has not been tried with PairFree on any product yet; the rest of the app's products and controls are researched and built one at a time.
+
+If your model is not marked as tried, a device report from you adds it: see [how to help](https://github.com/Omega-Destroyer/PairFree#help-add-your-model).
+
+## What works on each Moondrop model
+
+<div style="overflow-x:auto">
+<table>
+<tr><th>Model</th><th>Control link</th><th>PairFree controls</th><th>Status</th></tr>
+<tr><td>Space Travel 2</td><td>Bluetooth LE</td><td>Battery, noise control (off, anc, transparency), DAC gain</td><td>Awaiting hardware test</td></tr>
+</table>
+</div>
+
+The same list is on [GitHub](https://github.com/Omega-Destroyer/PairFree/blob/main/docs/devices/moondrop.md).
+
+## Why use PairFree
+
+- **No account and no internet.** The app has no internet permission, so it cannot go online.
+- **One app for several brands.** The same screens for every brand, instead of one app per pair of earbuds.
+- **Open source.** GPL-3.0; the protocol is documented in the repository with tests, so anyone can check what the app sends to the earbuds.
+- **Small and quick:** about 8 MB on Android and 26 MB on Windows and Linux, and reproducible: the published APK can be rebuilt from the source.
+- **On Windows as well as Android,** where most of these brands have no app at all.
+
+## Get PairFree
+
+On Android, PairFree is on [F-Droid](https://f-droid.org/packages/io.github.omegadestroyer.pairfree/) and on the [GitHub releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest); it needs Android 12 or later. On Windows 10 or 11, download `PairFree.exe` from the same releases page and run it.
+
+## Other brands
+
+PairFree controls earbuds of other brands too:
+
+- [SOUNDPEATS](https://omega-destroyer.github.io/PairFree/open-source-soundpeats-app/)
+- [Soundcore](https://omega-destroyer.github.io/PairFree/open-source-soundcore-app/)
+- [Bose](https://omega-destroyer.github.io/PairFree/open-source-bose-app/)
+- [JBL](https://omega-destroyer.github.io/PairFree/open-source-jbl-app/)
+- [Sony](https://omega-destroyer.github.io/PairFree/open-source-sony-app/)
+- [Samsung Galaxy Buds](https://omega-destroyer.github.io/PairFree/open-source-galaxy-buds-app/)
+- [AirPods and Beats](https://omega-destroyer.github.io/PairFree/open-source-airpods-beats-app/)
+- [Nothing and CMF](https://omega-destroyer.github.io/PairFree/open-source-nothing-app/)
+- [Google Pixel Buds](https://omega-destroyer.github.io/PairFree/open-source-pixel-buds-app/)
+- [QCY](https://omega-destroyer.github.io/PairFree/open-source-qcy-app/)
+- [1MORE](https://omega-destroyer.github.io/PairFree/open-source-1more-app/)
+- [EarFun](https://omega-destroyer.github.io/PairFree/open-source-earfun-app/)
+- [Cambridge Audio](https://omega-destroyer.github.io/PairFree/open-source-cambridge-app/)
+- [Sennheiser](https://omega-destroyer.github.io/PairFree/open-source-sennheiser-app/)
+- [Jabra](https://omega-destroyer.github.io/PairFree/open-source-jabra-app/)
+- [Skullcandy](https://omega-destroyer.github.io/PairFree/open-source-skullcandy-app/)
+- [Baseus](https://omega-destroyer.github.io/PairFree/open-source-baseus-app/)
+- [Dell Audio](https://omega-destroyer.github.io/PairFree/open-source-dell-app/)
+- [Fairphone](https://omega-destroyer.github.io/PairFree/open-source-fairbuds-app/)
+- [Huawei and Honor](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
+- [OnePlus and OPPO](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
+
+---
+
+PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing, Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus or OPPO; the names are used to say which earbuds it works with.

@@ -144,6 +144,7 @@ class SettingWords(private val strings: DesktopStrings) {
     })
     else if (key.startsWith("baseus_gesture_")) baseusGestureTitle(key) else if (key.startsWith("jb_")) t(JabraLabels.TITLE[key.removePrefix("jb_")] ?: JabraLabels.FIXED_TITLE[key] ?: "unknown") else if (key.startsWith("jbl_av_band_")) t("setting_jbl_av_band", key.removePrefix("jbl_av_band_").toInt() + 1) else when (key) {
         "dell_conversation_focus" -> t("noise_control")
+        "moondrop_dac_gain" -> t("setting_moondrop_dac_gain")
         "dell_case_charging" -> t("setting_dell_case_charging")
         "dell_case_firmware" -> t("setting_dell_case_firmware")
         "dell_connected" -> t("setting_dell_connected")
@@ -1386,6 +1387,7 @@ class SettingWords(private val strings: DesktopStrings) {
         })
         key == "sk_led_mode" -> t(when (option) { "off" -> "action_off"; "breathing" -> "setting_sk_led_breathing"; "solid" -> "setting_sk_led_solid"; else -> "setting_sk_led_random" })
         key == "sk_led_color" -> t(when (option) { "red" -> "setting_sk_color_red"; "orange" -> "setting_sk_color_orange"; "yellow" -> "setting_sk_color_yellow"; "green" -> "setting_sk_color_green"; "cyan" -> "setting_sk_color_cyan"; "blue" -> "setting_sk_color_blue"; "purple" -> "setting_sk_color_purple"; "pink" -> "setting_sk_color_pink"; else -> "setting_sk_color_white" })
+        key == "moondrop_dac_gain" -> t(when (option) { "high" -> "setting_level_high"; "medium" -> "setting_level_medium"; else -> "setting_level_low" })
         key == "sk_crusher_mode" -> t(when (option) { "high" -> "setting_level_high"; "medium" -> "setting_level_medium"; else -> "setting_level_low" })
         key == "sk_spatial" -> t(when (option) { "off" -> "action_off"; "fixed_to_head" -> "setting_sk_spatial_head"; else -> "setting_sk_spatial_room" })
         key == "sk_language" -> option

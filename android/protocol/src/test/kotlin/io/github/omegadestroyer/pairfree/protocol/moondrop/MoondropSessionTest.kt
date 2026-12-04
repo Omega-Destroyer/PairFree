@@ -61,7 +61,7 @@ class MoondropSessionTest {
         assertEquals(listOf("001d0002"), s.takeOutbox().map { it.hex() })
         s.feed("001d0102 00 0d 03 0f 01".bytes())
         val out = s.takeOutbox().map { it.hex() }
-        assertEquals(listOf("001d00070d", "001d000708", "001d0005", "001d1a00", "001d1000", "001d1002", "001d1003", "001d1e01"), out)
+        assertEquals(listOf("001d00070d", "001d000708", "001d0000", "001d0004", "001d0005", "001d1a00", "001d1000", "001d1002", "001d1003", "001d1e01"), out)
         assertEquals(mapOf(0 to 2, 8 to 5, 13 to 3, 15 to 1), s.featureVersions)
     }
 

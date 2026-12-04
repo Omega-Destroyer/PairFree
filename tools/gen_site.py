@@ -242,6 +242,17 @@ BRANDS = [
         notes="Fairphone support is read from the Fairbuds app 5.3.0 and the firmware it carries. It has not been tried with PairFree on any product yet.",
     ),
     dict(
+        slug="moondrop", page="moondrop", name="Moondrop", app="Moondrop",
+        title="Open-source Moondrop app alternative",
+        lead="PairFree is a free, open-source Android and Windows app that controls Moondrop's Space Travel 2 earbuds without the Moondrop app: no account, no internet access.",
+        does=[
+            "Battery for each earbud and the case.",
+            "Noise control: off, noise cancelling and transparency.",
+            "The DAC gain.",
+        ],
+        notes="Moondrop support is read from the Moondrop app 2.28.0c-261203ai and from the Mooncontroller project's hardware reports. It has not been tried with PairFree on any product yet; the rest of the app's products and controls are researched and built one at a time.",
+    ),
+    dict(
         slug="huawei", page="huawei", name="Huawei and Honor", app="HUAWEI Audio Connect (formerly AI Life)",
         title="Open-source HUAWEI AI Life alternative for FreeBuds",
         lead="PairFree is a free, open-source Android and Windows app that controls Huawei FreeBuds, FreeClip, FreeLace, Eyewear and Honor earbuds without HUAWEI AI Life: no account, no internet access.",

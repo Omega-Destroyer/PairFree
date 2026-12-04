@@ -1,0 +1,85 @@
+package io.github.omegadestroyer.pairfree.brands
+
+import io.github.omegadestroyer.pairfree.bluetooth.Brand
+import io.github.omegadestroyer.pairfree.bluetooth.ControlLink
+import io.github.omegadestroyer.pairfree.bluetooth.Paired
+import io.github.omegadestroyer.pairfree.protocol.ConnectionReport
+import io.github.omegadestroyer.pairfree.protocol.EarbudState
+import io.github.omegadestroyer.pairfree.protocol.Model
+import io.github.omegadestroyer.pairfree.protocol.moondrop.MoondropModel
+import io.github.omegadestroyer.pairfree.protocol.moondrop.MoondropModels
+import io.github.omegadestroyer.pairfree.protocol.moondrop.MoondropSession
+import io.github.omegadestroyer.pairfree.protocol.moondrop.MoondropWire
+import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.io.IOException
+
+/**
+ * Moondrop's GAIA v3 earbuds from the vendor's Moondrop app 2.28.0c-261203ai (docs/moondrop/PROTOCOL.md): so far the Space Travel 2 over Bluetooth LE, with its
+ * battery, noise control and DAC gain. Not tried on any earbuds. The rest of the app's controls are in the research (data/moondrop/research) and
+ * build one session at a time.
+ */
+object MoondropSpec : BrandSpec(Brand.MOONDROP) {
+    override val officialApp = "Moondrop"
+
+    override val offersRecording: Boolean get() = false
+
+    override val mayHaveNoise: Boolean get() = true
+
+    /** The earbuds' control channel is Bluetooth LE: when it does not answer on the classic address, a scan finds the device. */
+    override fun needsScan(device: Paired): Boolean = true
+
+    private fun product(device: Paired): MoondropModel? = MoondropModels.ALL.firstOrNull { it.name == device.model } ?: MoondropModels.fromName(device.name)
+
+    override fun paired(address: String, name: String, uuids: List<String>): Paired? =
+        MoondropModels.fromName(name)?.let { Paired(address, name, brand, null, it.name) }
+
+    override fun model(device: Paired, state: EarbudState): Model? = product(device)?.let { MoondropModels.model(it.name) }
+
+    /** The modes a product offers are in its table; the screens show them as soon as the earbuds answer. */
+    override fun noiseOffline(device: Paired): List<NoiseChoice>? = if (product(device)?.curation?.isNotEmpty() == true) null else emptyList()
+
+    override fun driver(device: Paired, host: DriverHost): BrandDriver = MoondropDriver(host, product(device))
+
+    override suspend fun open(env: OpenEnv, device: Paired, driver: BrandDriver): ControlLink {
+        val transport = env.transport
+        if (!transport.hasLe) throw IOException("Bluetooth LE is unavailable on this system")
+        val spec = GattSpec(GattUuids(MoondropWire.GAIA_SERVICE, MoondropWire.GAIA_NOTIFY, MoondropWire.GAIA_WRITE, MoondropWire.MTU), writeNoResponse = true)
+        fun gatt(target: LeTarget) = env.hold(transport.gatt(target, spec, env.linkLog))
+        try {
+            env.note("Moondrop GAIA over LE on the classic address")
+            return gatt(transport.at(device.address)).apply { connect() }
+        } catch (e: IOException) {
+            env.log?.invoke("LE on the classic address: ${e.message}")
+            env.note("failed: ${ConnectionReport.describe(e)}")
+        }
+        currentCoroutineContext().ensureActive()
+        if (!transport.mayScan) throw ScanNotAllowed()
+        val names = (product(device)?.names.orEmpty() + device.name).distinct()
+        val found = transport.findNamedLe(names, device.address, env.linkLog) ?: throw NotFound()
+        env.note("Moondrop GAIA over LE on the address the scan found")
+        return gatt(found).apply { connect() }
+    }
+}
+
+/** A Moondrop product: [MoondropSession] over GATT, one command at a time. */
+private class MoondropDriver(host: DriverHost, private val product: MoondropModel?) : TalkDriver<ByteArray, MoondropSession>(host) {
+    override fun talk(opened: ControlLink): MoondropSession = MoondropSession(product, ble = true)
+
+    override fun report(info: ReportInfo): String? {
+        val session = talk ?: return null
+        return buildString {
+            reportHead(info)
+            appendLine("Brand:           Moondrop")
+            appendLine("Model:           ${product?.name ?: "not in PairFree's table"}")
+            appendLine("GAIA family:     ${session.family ?: "unknown"}")
+            appendLine("Firmware:        ${session.state.firmware?.version ?: "unknown"}")
+            appendLine("Features:        ${session.featureVersions.entries.joinToString { "${it.key}:v${it.value}" }}")
+            reportApp(info)
+            appendLine()
+            appendLine("The last answer to each command PairFree read (feature:command: payload as hex):")
+            for ((id, bytes) in session.answered) appendLine("  $id: ${bytes.joinToString("") { (it.toInt() and 0xFF).toString(16).padStart(2, '0') }}")
+        }
+    }
+}

@@ -380,7 +380,8 @@
       ],
       "dac_gain": "space_travel_2",
       "evidence": "Mooncontroller 681c2bb ADAPTATION.md and MiuixMoondrop 7ef7b02 hardware notes; the app's catalogue lists Space Travel 2 (Bluetrum, 5 EQ bands). Not tried by PairFree.",
-      "eq_backend": "gaia"
+      "eq_backend": "gaia",
+      "chip": "bluetrum"
     },
     {
       "name": "BIANCA:STIGMATA",
@@ -880,6 +881,414 @@
       "chip": "bluetrum",
       "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
       "eq_backend": "gaia"
+    },
+    {
+      "name": "BLUE ROSE",
+      "bluetooth_names": [
+        "BLUE ROSE"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "spv",
+      "eq_backend": "none",
+      "eq_bands": 8,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label spv); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "CDSP",
+      "bluetooth_names": [
+        "CDSP"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "jiu",
+      "eq_backend": "none",
+      "eq_bands": 5,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label jiu); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "CHU2 DSP",
+      "bluetooth_names": [
+        "CHU2 DSP"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "jiu",
+      "eq_backend": "none",
+      "eq_bands": 5,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label jiu); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "DAWN PRO2",
+      "bluetooth_names": [
+        "DAWN PRO2"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "spv",
+      "eq_backend": "none",
+      "eq_bands": 8,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label spv); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "ddHiFi DSP IEM - Memory",
+      "bluetooth_names": [
+        "ddHiFi DSP IEM - Memory"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "spv",
+      "eq_backend": "none",
+      "eq_bands": 8,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label spv); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "Deco Audio System",
+      "bluetooth_names": [
+        "Deco Audio System"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "spv",
+      "eq_backend": "none",
+      "eq_bands": 8,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label spv); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "DISCDREAM",
+      "bluetooth_names": [
+        "DISCDREAM"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "comture",
+      "eq_backend": "none",
+      "eq_bands": 5,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label comture); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "DUSK-SP",
+      "bluetooth_names": [
+        "DUSK-SP"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "synopsys",
+      "eq_backend": "none",
+      "eq_bands": 9,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label synopsys); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "E.S.combo",
+      "bluetooth_names": [
+        "E.S.combo"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "spv",
+      "eq_backend": "none",
+      "eq_bands": 8,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label spv); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "ECHO-B",
+      "bluetooth_names": [
+        "ECHO-B"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "synopsys",
+      "eq_backend": "none",
+      "eq_bands": 9,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label synopsys); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "Echo-BP",
+      "bluetooth_names": [
+        "Echo-BP"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "jieliusb",
+      "eq_backend": "none",
+      "eq_bands": 32,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label jieliusb); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "FreeDSP",
+      "bluetooth_names": [
+        "FreeDSP"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "synopsys",
+      "eq_backend": "none",
+      "eq_bands": 9,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label synopsys); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "FreeDSP Mini",
+      "bluetooth_names": [
+        "FreeDSP Mini"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "spv",
+      "eq_backend": "none",
+      "eq_bands": 8,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label spv); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "FreeDSP Pro",
+      "bluetooth_names": [
+        "FreeDSP Pro"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "spv",
+      "eq_backend": "none",
+      "eq_bands": 8,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label spv); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "INN Deco75-DH Audio",
+      "bluetooth_names": [
+        "INN Deco75-DH Audio"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "spv",
+      "eq_backend": "none",
+      "eq_bands": 8,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label spv); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "MAY",
+      "bluetooth_names": [
+        "MAY"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "synopsys",
+      "eq_backend": "none",
+      "eq_bands": 9,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label synopsys); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP CDSP",
+      "bluetooth_names": [
+        "MOONDROP CDSP"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "jiu",
+      "eq_backend": "none",
+      "eq_bands": 5,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label jiu); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP Click",
+      "bluetooth_names": [
+        "MOONDROP Click"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "synopsys",
+      "eq_backend": "none",
+      "eq_bands": 5,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label synopsys); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP DAWN 3.5",
+      "bluetooth_names": [
+        "MOONDROP DAWN 3.5"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "comture",
+      "eq_backend": "none",
+      "eq_bands": 5,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label comture); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP DAWN 4.4",
+      "bluetooth_names": [
+        "MOONDROP DAWN 4.4"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "comture",
+      "eq_backend": "none",
+      "eq_bands": 5,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label comture); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP DAWN PRO",
+      "bluetooth_names": [
+        "MOONDROP DAWN PRO"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "comture",
+      "eq_backend": "none",
+      "eq_bands": 5,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label comture); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "Moondrop DHA15",
+      "bluetooth_names": [
+        "Moondrop DHA15"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "spv",
+      "eq_backend": "none",
+      "eq_bands": 8,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label spv); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP Gaming Maestro",
+      "bluetooth_names": [
+        "MOONDROP Gaming Maestro"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "jieliusb",
+      "eq_backend": "none",
+      "eq_bands": 10,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label jieliusb); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP GM01 Pro",
+      "bluetooth_names": [
+        "MOONDROP GM01 Pro"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "jieliusb",
+      "eq_backend": "none",
+      "eq_bands": 10,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label jieliusb); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP JIU",
+      "bluetooth_names": [
+        "MOONDROP JIU"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "jiu",
+      "eq_backend": "none",
+      "eq_bands": 5,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label jiu); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP Marigold",
+      "bluetooth_names": [
+        "MOONDROP Marigold"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "spv",
+      "eq_backend": "none",
+      "eq_bands": 8,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label spv); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP Moonriver2 Ti",
+      "bluetooth_names": [
+        "MOONDROP Moonriver2 Ti"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "comture",
+      "eq_backend": "none",
+      "eq_bands": 5,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label comture); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP Nicebuds DSP",
+      "bluetooth_names": [
+        "MOONDROP Nicebuds DSP"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "jieli",
+      "eq_backend": "none",
+      "eq_bands": 10,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label jieli); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "Moondrop Old Fashioned",
+      "bluetooth_names": [
+        "Moondrop Old Fashioned"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "jiu",
+      "eq_backend": "none",
+      "eq_bands": 5,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label jiu); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP Position",
+      "bluetooth_names": [
+        "MOONDROP Position"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "spv",
+      "eq_backend": "none",
+      "eq_bands": 8,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label spv); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP Rays",
+      "bluetooth_names": [
+        "MOONDROP Rays"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "spv",
+      "eq_backend": "none",
+      "eq_bands": 8,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label spv); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "MOONDROP X AG Rays",
+      "bluetooth_names": [
+        "MOONDROP X AG Rays"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "spv",
+      "eq_backend": "none",
+      "eq_bands": 8,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label spv); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "MOONRIVER 3",
+      "bluetooth_names": [
+        "MOONRIVER 3"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "spv",
+      "eq_backend": "none",
+      "eq_bands": 8,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label spv); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+    },
+    {
+      "name": "Starlight",
+      "bluetooth_names": [
+        "Starlight"
+      ],
+      "transport": "usb",
+      "curation": [],
+      "chip": "synopsys",
+      "eq_backend": "none",
+      "eq_bands": 9,
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label synopsys); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
     }
   ],
   "settings": [
@@ -1069,6 +1478,145 @@
       "group": "noise",
       "note": "ANC strength 0/1 (the app's keys anc_strength_weak and anc_strength_strong with the labels Comfort ANC and Deep Sea ANC); the pairing weak=0 is the app's natural order, not read from a function",
       "read_after_set": true
+    },
+    {
+      "id": "head_tracking",
+      "feature": "spatial",
+      "get": 3,
+      "set": 4,
+      "kind": "toggle",
+      "tab": "SOUND",
+      "group": "sound",
+      "note": "Head tracking: the app's screen sets head tracking state 0 or 1 (setHeadTrackingState0 and setHeadTrackingState1 beside setSpatialAudioStateFalse and True in the spatial audio test, libapp.so 0xaaa31c and 0xaaa380)"
+    }
+  ],
+  "usb": {
+    "vendor": "35D8",
+    "spv_report_id": "4B",
+    "_about": "Moondrop's USB vendor id (the app's checks use 0x35D8 for the EDGE 2 and the Freeman3 SDK list); the HID report id of the SPV and Jiu protocols is 0x4B. docs/moondrop/PROTOCOL.md sections 6, 9 and 10.",
+    "spv_query": "80",
+    "spv_write": "01",
+    "jiu_read": "52",
+    "jiu_write": "57",
+    "jiu_save": "53",
+    "jiu_first_register": "26"
+  },
+  "spv_settings": [
+    {
+      "id": "dac_led",
+      "get": 24,
+      "set": 24,
+      "kind": "toggle",
+      "tab": "DEVICE",
+      "group": "other",
+      "note": "DAC LED: 0/1 (the reply is enabled when not 0)"
+    },
+    {
+      "id": "led",
+      "get": 40,
+      "set": 40,
+      "kind": "toggle",
+      "tab": "DEVICE",
+      "group": "other",
+      "note": "Status LED: 1 is on"
+    },
+    {
+      "id": "in_ear",
+      "get": 41,
+      "set": 41,
+      "kind": "toggle",
+      "tab": "DEVICE",
+      "group": "other",
+      "note": "In-ear detection: 1 is on"
+    },
+    {
+      "id": "lr_reverse",
+      "get": 48,
+      "set": 48,
+      "kind": "toggle",
+      "tab": "SOUND",
+      "group": "sound",
+      "note": "Swap left and right: 0/1"
+    },
+    {
+      "id": "wind",
+      "get": 50,
+      "set": 50,
+      "kind": "toggle",
+      "tab": "HOME",
+      "group": "noise",
+      "note": "ANC V3 wind: 0/1"
+    },
+    {
+      "id": "dual_mic_enc",
+      "get": 52,
+      "set": 52,
+      "kind": "toggle",
+      "tab": "DEVICE",
+      "group": "other",
+      "note": "Dual-mic ENC: 0/1"
+    },
+    {
+      "id": "post_gain_enable",
+      "get": 56,
+      "set": 56,
+      "kind": "toggle",
+      "tab": "SOUND",
+      "group": "sound",
+      "note": "EQ post-gain enable: 0/1"
+    },
+    {
+      "id": "auto_sleep",
+      "get": 57,
+      "set": 57,
+      "kind": "toggle",
+      "tab": "DEVICE",
+      "group": "other",
+      "note": "Automatic sleep: 0/1"
+    },
+    {
+      "id": "post_gain",
+      "get": 55,
+      "set": 55,
+      "kind": "level",
+      "min": 0,
+      "max": 15,
+      "scale": 10,
+      "tab": "SOUND",
+      "group": "sound",
+      "note": "EQ post-gain: 0 to 150 raw in 0.1 dB, whole dB in the UI"
+    }
+  ],
+  "spv_commands": [
+    {
+      "id": "battery",
+      "command": 39,
+      "note": "GET_BATTERY: two LE32 percentages when 0..100 with zero upper bytes, else enabled/level pairs"
+    },
+    {
+      "id": "firmware",
+      "command": 12,
+      "note": "GET_FIRMWARE: ASCII"
+    },
+    {
+      "id": "anc_v3_mode",
+      "command": 51,
+      "note": "GET/SET_ANC_V3_MODE: one byte 0..4 (the reply may carry a leading FF)"
+    },
+    {
+      "id": "anc_v3_cycle",
+      "command": 53,
+      "note": "GET/SET_ANC_V3_SWITCH_CONFIG: state, ancOn, ancOff, tp, order (0/1/FF; order 0..5/FF)"
+    },
+    {
+      "id": "spatial",
+      "command": 42,
+      "note": "GET/SET_SPATIAL_AUDIO_AND_TRACKING: enabled, tracking (0..2; both are written together)"
+    },
+    {
+      "id": "prompt_tone",
+      "command": 43,
+      "note": "GET/SET_PROMPT_TONE: enabled, volume 0..100, conf 0..255"
     }
   ]
 }

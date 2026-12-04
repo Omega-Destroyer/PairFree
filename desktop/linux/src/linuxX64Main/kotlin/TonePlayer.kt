@@ -1,4 +1,4 @@
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class, kotlinx.coroutines.DelicateCoroutinesApi::class)
+@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
 
 package io.github.omegadestroyer.pairfree.linux
 
@@ -17,9 +17,7 @@ import kotlinx.cinterop.memScoped
 import kotlinx.cinterop.ptr
 import kotlinx.cinterop.usePinned
 import kotlinx.cinterop.value
-import kotlinx.coroutines.DelicateCoroutinesApi
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import platform.posix.EINTR
@@ -42,7 +40,10 @@ import kotlin.math.sin
  * mean something only at a known volume, which `pactl` (PulseAudio, and PipeWire through its Pulse side) sets and puts back;
  * without it [canSetLevel] is false and the screens do not start a test.
  */
-internal class LinuxTonePlayer(private val runOnUi: (() -> Unit) -> Unit) : TonePlayer {
+internal class LinuxTonePlayer(
+    private val scope: CoroutineScope,
+    private val runOnUi: (() -> Unit) -> Unit,
+) : TonePlayer {
     private val generation = AtomicInt(0)
 
     /** The output a test turned up, as it was before. */
@@ -82,7 +83,7 @@ internal class LinuxTonePlayer(private val runOnUi: (() -> Unit) -> Unit) : Tone
         stop()
         val mine = generation.value
         val command = playerCommand() ?: return
-        GlobalScope.launch(Dispatchers.Default) {
+        scope.launch {
             val pcm = render(hz, levelDb, seconds, side)
             var played = true
             while (generation.value == mine) {

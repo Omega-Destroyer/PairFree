@@ -325,6 +325,11 @@ class NeedsNewerAndroid : IOException("needs Android 17")
  * Everything the app knows about one brand apart from talking to its earbuds: how to tell its earbuds among the paired
  * devices, which model they are, how their channel opens, and what the screens and the widget say about the brand.
  */
+/** Android's major device classes (`BluetoothClass.Device.Major`), as the numbers the platform gives. */
+private const val AUDIO_VIDEO_CLASS = 0x0400
+private const val UNCATEGORIZED_CLASS = 0x1F00
+private const val MISC_CLASS = 0x0000
+
 abstract class BrandSpec(val brand: Brand) {
     /** The brand's own app, which holds the control channel while it is open. A name, so not translated; empty when there is none. */
     abstract val officialApp: String
@@ -337,6 +342,14 @@ abstract class BrandSpec(val brand: Brand) {
 
     /** Some devices omit the classic Audio/Video class, such as earbuds paired over LE. */
     open val matchesWithoutAudioClass: Boolean get() = false
+
+    /**
+     * Whether a paired device of this brand is listed given Android's major device class (null when it gives none): audio/video
+     * always, and for brands with [matchesWithoutAudioClass] also a missing, uncategorised (0x1F00) or miscellaneous (0x0000)
+     * class (issue #172: a CMF Buds Pro 2 came with 0x0000 and was dropped).
+     */
+    fun listedForClass(major: Int?): Boolean =
+        major == AUDIO_VIDEO_CLASS || (matchesWithoutAudioClass && (major == null || major == UNCATEGORIZED_CLASS || major == MISC_CLASS))
 
     /** What the Controls tab shows: by default the driver's rows. */
     open val controls: Controls get() = Controls.ROWS

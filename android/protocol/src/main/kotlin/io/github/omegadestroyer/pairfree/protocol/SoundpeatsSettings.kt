@@ -20,7 +20,7 @@ public object SoundpeatsSettings {
 
     private val ALL: Set<Command> = (
         SOUND_SWITCHES + DEVICE_SWITCHES +
-            listOf(Command.PANORAMIC_SOUND, Command.VOLUME_BALANCE, Command.HEARING_PROTECTION, Command.ANC_ENV_ADAPTIVE)
+            listOf(Command.PANORAMIC_SOUND, Command.VOLUME_BALANCE, Command.HEARING_PROTECTION, Command.ANC_ENV_ADAPTIVE, Command.SPATIAL_AUDIO_MODE, Command.DOLBY_MODE)
         ).toSet()
 
     /** A row's key: the command's id, marked as SOUNDPEATS' so it never meets another brand's row of the same name. */
@@ -32,6 +32,12 @@ public object SoundpeatsSettings {
             for (c in SOUND_SWITCHES) {
                 val on = state.switch(c) ?: continue
                 add(Setting.Toggle(key(c), on, enabled = on || !state.blockedByLdac(c, model)))
+                // Music or Movie mode, shown while the effect is on, as the app does (the mode is sent only then).
+                val modeCommand = when (c) { Command.SPATIAL_AUDIO -> Command.SPATIAL_AUDIO_MODE; Command.DOLBY -> Command.DOLBY_MODE; else -> null }
+                if (on && modeCommand != null) {
+                    val labels = modeCommand.labels
+                    add(Setting.Choice(key(modeCommand), labels[state.number(modeCommand) ?: 1], labels.sortedValues()))
+                }
             }
             state.number(Command.PANORAMIC_SOUND)?.let { v ->
                 val labels = Command.PANORAMIC_SOUND.labels

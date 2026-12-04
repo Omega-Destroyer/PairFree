@@ -227,10 +227,6 @@
   },
   {
    "file": "docs/soundpeats/PROTOCOL.md",
-   "line": "| Dolby support hint | | `03 62` | 0 if the phone supports Dolby, 1 if not. PeatsAudio 1.9.45 sends it only to `S7` (Clip1); SOUNDPEATS 2.5.3 was seen sending `03 62 00` to an H3 (`S5`) in an emulator run (`VIRTUAL_TESTING.md`), so the restriction does not hold for 2.5.3. PairFree does not send it. |"
-  },
-  {
-   "file": "docs/soundpeats/PROTOCOL.md",
    "line": "| Factory reset | | `03 05` | no payload. Do not send casually. |"
   },
   {

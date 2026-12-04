@@ -710,6 +710,8 @@ class SettingWords(private val strings: DesktopStrings) {
         "sp_dolby" -> t("setting_dolby")
         "sp_personal_volume" -> t("setting_personalized_volume")
         "sp_panoramic_sound" -> t("setting_panoramic_sound")
+        "sp_spatial_audio_mode" -> t("setting_sp_spatial_audio_mode")
+        "sp_dolby_mode" -> t("setting_sp_dolby_mode")
         "baseus_anc_scene" -> t("setting_baseus_anc_scene")
         "baseus_double_press" -> t("setting_baseus_double_press")
         "baseus_triple_press" -> t("setting_baseus_triple_press")
@@ -1544,6 +1546,7 @@ class SettingWords(private val strings: DesktopStrings) {
                 else -> "action_other"
             },
         )
+        key == "sp_spatial_audio_mode" || key == "sp_dolby_mode" -> t(if (option == "movie") "setting_panoramic_movie" else "setting_panoramic_music")
         key == "sp_panoramic_sound" -> t(
             when (option) {
                 "music" -> "setting_panoramic_music"

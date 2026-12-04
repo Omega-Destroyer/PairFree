@@ -21,6 +21,7 @@ import io.github.omegadestroyer.pairfree.protocol.skullcandy.BesMessage
 import io.github.omegadestroyer.pairfree.protocol.skullcandy.BragiRpc
 import io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyRpcBandEq
 import io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyRpcTalk
+import io.github.omegadestroyer.pairfree.protocol.skullcandy.usesGaia
 import io.github.omegadestroyer.pairfree.protocol.skullcandy.usesQualcomm
 import io.github.omegadestroyer.pairfree.protocol.skullcandy.usesRail
 import io.github.omegadestroyer.pairfree.protocol.skullcandy.usesRpc
@@ -61,6 +62,7 @@ object SkullcandySpec : BrandSpec(Brand.SKULLCANDY) {
             when {
                 p?.usesBes == true -> SkullcandyBesDriver(host, device)
                 p?.usesRpc == true -> SkullcandyRpcDriver(host, device)
+                p?.usesGaia == true -> SkullcandyGaiaDriver(host, device)
                 p?.usesQualcomm == true -> SkullcandyQualcommDriver(host, device)
                 // a name a classic Airoha product and a Qualcomm LE one share: whichever channel opens
                 p != null && SkullcandyModels.leFromName(device.model ?: device.name) != null -> SkullcandyEitherDriver(host, device)

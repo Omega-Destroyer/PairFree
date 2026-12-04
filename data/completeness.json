@@ -2740,10 +2740,10 @@
       "models": [
         "Bose QuietComfort Headphones (product 4075)"
       ],
-      "status": "open",
+      "status": "needs-report",
       "what": "Switching modes does nothing on a real QuietComfort Headphones (0.22.0, firmware 1.0.6), and PairFree showed a 'mode at start' setting that Bose's own app does not offer for them (user's screenshots of both apps). The two start-mode rows are hidden for product 4075 since 2026-12-01 (BoseSession.offersModeStartup, BoseTest). Switching is still open: PairFree's START 31.3 bytes match Bose's app (AudioModesCurrentModeStartPacket) and the report predates any switch attempt, so a new device report taken after trying one is needed. The user replied 2026-12-02: no mode change at all, not even briefly; the noise cancelling level slider went back to 10 (they think the level belongs in the mode editor, as Bose edits it per mode, which PairFree's single slider does not). Bose's write for it is AudioModesModeConfigSetGetPacket (index, prompt, name, level, auto, spatial, wind, anc); BUILT 2026-12-02 from Bose's app (docs/bose/PROTOCOL.md section 7): the current mode's level is written as 31.6 SETGET on models that answer 31.2 and not 31.10 (the 4075), the start-mode row is gone for every model, and START 31.3 carries the voice prompt flag 1 as the app sends it. The device report now lists each mode's configuration with the name zeroed (31.6 mode N), and the 31.3 reply to a switch, so a new report settles both.",
       "reported": "issue #106, 2026-12-01",
-      "needs": "A device report taken right after tapping a mode on the headphones (PairFree 0.24 or later lists each mode's 31.6 reply and the 31.3 reply to the switch: an op 4 error, an op 7 processing or nothing), or the connection report of that tap.",
+      "needs": "A device report taken right after tapping a mode on the headphones (PairFree 0.23.1 or later lists each mode's 31.6 reply and the 31.3 reply to the switch: an op 4 error, an op 7 processing or nothing), or the connection report of that tap.",
       "read": [
         {
           "path": "E:/Builds/research/decompiled/bose/sources/defpackage/C19041rS4.java",
@@ -2754,7 +2754,8 @@
         {
           "root": "android/protocol/src/main/kotlin",
           "glob": "BoseSession\\.kt$",
-          "pattern": "AUDIO_MODES_CURRENT_MODE, mode.index, 1"
+          "pattern": "AUDIO_MODES_CURRENT_MODE, mode.index, 1",
+          "expect": "some"
         }
       ]
     },
@@ -2764,9 +2765,28 @@
       "models": [
         "Pixel Buds 2 Pro"
       ],
-      "status": "open",
+      "status": "needs-report",
       "what": "Changing the noise mode makes the earbuds sound their mode chime twice, as if the change were sent twice (0.23.0 on Windows 11 on ARM).",
-      "reported": "issue #107, 2026-12-01"
+      "reported": "issue #107, 2026-12-01",
+      "needs": "From the Windows app after changing the noise mode once: Device tab, Copy device report (it lists the last replies to each read and write), and whether the earbuds also chime twice when the mode is changed with their own touch control or from the tray menu. Also how long the connection stays up before it drops.",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/pixel/PixelSession.kt",
+          "what": "set(ANC_MODE) builds one write of anc_state (plus one read-back) per call; Pixel's Pacing has no resends (default 0), so the conversation cannot send a write twice by itself; the Windows click path (AppWindow WM_LBUTTONUP -> pointerUp -> Clickable.onClick) fires once per click. Nothing read explains a second write, so the second must come from the link (a reconnect) or from the earbuds."
+        },
+        {
+          "path": "x:/Coding/PairFree/PairFree/desktop/windows/src/mingwX64Main/kotlin/AppWindow.kt",
+          "what": "one onClick per pointerUp; the app keeps no log file, only the reports"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin",
+          "glob": "PixelSession\\.kt$",
+          "pattern": "write\\(\"anc_state\"",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "samsung-360-audio-playback",
@@ -2788,9 +2808,11 @@
         {
           "root": "docs/samsung",
           "glob": "PROTOCOL\\.md$",
-          "pattern": "so an app cannot make a phone's sound follow the head"
+          "pattern": "setParameters\\(\"g_effect_headtracking_fx",
+          "expect": "some"
         }
-      ]
+      ],
+      "rule": "permission the owner has not allowed"
     },
     {
       "id": "renaming-earbuds-all-brands",
@@ -2828,9 +2850,24 @@
       "models": [
         "Nothing Headphone (a)"
       ],
-      "status": "open",
+      "status": "needs-report",
       "what": "Nothing X shows two spatial audio modes on the Headphone (a), Concert and Cinema (user, 0.23.0); PairFree offers only the spatial audio switch. No head tracking on this model (the user checked Nothing X), so the existing switch is right. Whether the C04F/F052 payload carries the mode, and its values, is not yet read in Nothing X 3.10.5.",
-      "reported": "issue #97, 2026-12-02"
+      "reported": "issue #97, 2026-12-02",
+      "needs": "A recording from Nothing X (PairFree's Record from the official app) of switching the Headphone (a)'s spatial audio between Concert and Cinema: the C04F/F052 write carries the mode, and its bytes show the values.",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/docs/nothing/PROTOCOL.md",
+          "what": "section 6 and the Flutter note: the mode screens of 3.10.5 live in its Dart 3.13 layer, which blutter cannot read (libapp.so holds one combined snapshot, blutter's latest commit stops at that symbol); the Kotlin side of Nothing X only forwards the bytes, so the values are in the Dart code"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "data/nothing",
+          "glob": "commands\\.json$",
+          "pattern": "C04F",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "soundpeats-spatial-audio-mode",
@@ -2839,9 +2876,17 @@
         "SOUNDPEATS Clip1 (S7)",
         "SOUNDPEATS POP Clip2 (S19)"
       ],
-      "status": "open",
-      "what": "The SOUNDPEATS app's spatial audio / Dolby switch has a sub-menu to choose Music mode or Movie mode; PairFree shows the switch only. The command is in data/soundpeats/commands.json (spatial_audio_mode, set 03 59, one byte) and nothing uses it. The values and which models show the sub-menu still have to be read from SOUNDPEATS 2.5.3 and the two users' recordings (issues #98, #99, #101, #102).",
-      "reported": "issue #127, 2026-12-02"
+      "status": "built",
+      "what": "The SOUNDPEATS app's spatial audio / Dolby switch has a sub-menu to choose Music mode or Movie mode; PairFree shows the switch only. The command is in data/soundpeats/commands.json (spatial_audio_mode, set 03 59, one byte) and nothing uses it. The values and which models show the sub-menu still have to be read from SOUNDPEATS 2.5.3 and the two users' recordings (issues #98, #99, #101, #102). BUILT 2026-12-03: Music/Movie mode rows (03 59 spatial audio, 03 54 Dolby), the mode read from the third byte of the switch reply; the Clip1 and Air6 Pro have Dolby, the other S-codes spatial audio. The on-state reply is code only (no recording).",
+      "reported": "issue #127, 2026-12-02",
+      "evidence": [
+        {
+          "root": "data/soundpeats",
+          "glob": "commands\\.json$",
+          "pattern": "SOUNDPEATS 2.5.3 setSpaceMode",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "soundpeats-classic-preset",
@@ -2850,9 +2895,17 @@
         "SOUNDPEATS Clip1 (S7)",
         "SOUNDPEATS POP Clip2 (S19)"
       ],
-      "status": "open",
-      "what": "The official app's first equalizer preset, 'PEATSAUDIO Classic' (the flat classic curve), is missing from the Sound tab: the presets PairFree lists for the two models start at 'Treble enhancement'. Check the app's preset list and the recordings, and offer it if the app sends it.",
-      "reported": "issue #127, 2026-12-02"
+      "status": "built",
+      "what": "The official app's first equalizer preset, 'PEATSAUDIO Classic' (the flat classic curve), is missing from the Sound tab: the presets PairFree lists for the two models start at 'Treble enhancement'. Check the app's preset list and the recordings, and offer it if the app sends it. BUILT 2026-12-03: 'Classic' is the first preset of the 76 models whose server list has it (the Stock curve, byte for byte).",
+      "reported": "issue #127, 2026-12-02",
+      "evidence": [
+        {
+          "root": "data/soundpeats",
+          "glob": "devices\\.json$",
+          "pattern": "\"name\": \"Classic\"",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "oneplus-realme-buds",
@@ -2870,8 +2923,8 @@
       "models": [
         "WF-1000XM5"
       ],
-      "status": "needs-report",
-      "what": "With LE Audio on, PairFree 0.18.1 could not open Sony's serial channel on a Galaxy S24 Ultra (Android 15): two attempts, 'read failed'. With Classic Audio it works. The channel drop on switching LE Audio is known (docs/sony/PROTOCOL.md, LE Audio); that the channel cannot be opened at all while it is on is new.",
+      "status": "built",
+      "what": "With LE Audio on, PairFree 0.18.1 could not open Sony's serial channel on a Galaxy S24 Ultra (Android 15): two attempts, 'read failed'. With Classic Audio it works. The channel drop on switching LE Audio is known (docs/sony/PROTOCOL.md, LE Audio); that the channel cannot be opened at all while it is on is new. Read 2026-12-03 (Sound Connect 13.3.0): while LE Audio is connected the app uses Sony's GATT service 5b833e20 with the same frames, not the serial channel. BUILT: SonySpec.open takes the GATT route when the LE Audio proxy lists the earbuds (three tries, then the serial channel); not tried on earbuds: the XM5's GATT database has not been seen.",
       "reported": "issue #128, 2026-12-02",
       "needs": "A connection report from PairFree 0.23.0 with LE Audio on (the Copy connection report button), and whether Sony | Sound Connect itself connects on that phone in LE Audio mode.",
       "read": [
@@ -2882,9 +2935,9 @@
       ],
       "evidence": [
         {
-          "root": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin",
-          "glob": "Sony.*\\.kt$",
-          "pattern": "LEA_SET_PARAM",
+          "root": "android/core/src/main/kotlin",
+          "glob": "Sony\\.kt$",
+          "pattern": "GATT_TRIES",
           "expect": "some"
         }
       ]
@@ -2896,9 +2949,9 @@
         "QCY Crossky C50i (807A)"
       ],
       "status": "needs-report",
-      "what": "The 10 s scan for QCY's advert found nothing, so no channel was opened (connection report, 0.23.0, Galaxy Z Fold, Android 17). The model is in the table (jieli_custom).",
+      "what": "The 10 s scan for QCY's advert found nothing, so no channel was opened (connection report, 0.23.0, Galaxy Z Fold, Android 17). The model is in the table (jieli_custom). Read 2026-12-03 (QCY 4.0.7): QCY's app also controls every JieLi model over LE after an advert scan under company id 0x521C and never over SPP, so PairFree's route is the app's. Built: the scan lasts up to 20 s and the connection report lists what it saw (adverts under that company id, senders, sizes, vendor ids).",
       "reported": "issue #131, 2026-12-02",
-      "needs": "A second connection report with the earbuds just taken out of the case (and not connected to another phone), and whether QCY's own app finds them on the same phone.",
+      "needs": "A second connection report from 0.23.1 or later with the earbuds just out of the case, not connected to another phone and with QCY's app closed (its own LE link stops the advert); the new 'scan found nothing' line says whether any advert under QCY's company id was seen. Also whether QCY's own app finds the earbuds on that phone.",
       "read": [
         {
           "path": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth/QcyFinder.kt",
@@ -2920,21 +2973,238 @@
       "models": [
         "Crusher Evo (S6EVW)"
       ],
-      "status": "needs-report",
-      "what": "No answer on the 0099 serial channel (two failures), then no answer over LE on the classic address and on the scanned one (connection report from PairFree 0.18.1, Xiaomi). The app's table lists the Crusher Evo twice, a Qualcomm BLE entry and an Airoha classic entry (crusherEvoRC); which one this pair is is not known.",
+      "status": "built",
+      "what": "No answer on the 0099 serial channel (two failures), then no answer over LE on the classic address and on the scanned one (connection report from PairFree 0.18.1, Xiaomi). The app's table lists the Crusher Evo twice, a Qualcomm BLE entry and an Airoha classic entry (crusherEvoRC); which one this pair is is not known. Read 2026-12-03 (Skullcandy 5.0.6, issue #140): this pair is the Qualcomm BLE twin (0x02): it lists neither the 0099 Airoha service nor Skullcandy's AT/RPC services. The app drives the Crusher ANC, Crusher Evo and Crusher 540 Active with standard Qualcomm GAIA frames (vendor 000A, no start byte, no length) through SKDYCrusherService, not the C-Chip frames PairFree sends (those are for the Indy Fuel, Indy Evo and Push Ultra only). The app asks MTU 517, waits 2 s (bonded) after the MTU callback before discovering services, waits 1 s before the CCCD write (CCCD first, then setCharacteristicNotification), retries on status 133 and refreshes the GATT cache; PairFree discovers at once from onMtuChanged. The UUID 00000000-deca-fade-deca-deafdecacaff is not used anywhere in Skullcandy's app (all splits, native libraries and Dart strings searched). To build: the Crusher GAIA route (command ids 0294, 0A02, 0A04, 0214, 021A, 0A01, 0A03; battery by 180F/2A19; reply layouts still to be read from the closures in skdycrusherservice.dart) and a Skullcandy flavour of GattLink with the app's delays and retries. BUILT 2026-12-03: GattLink follows the app's timing for Skullcandy's Qualcomm route (GattSpec.settle: MTU 517, 2 s or 0.8 s before discovery, 1 s before the descriptor write, status 133 retries, one cache refresh) and the three Crusher models speak GAIA (SkullcandyGaiaTalk: the Evo's and 540 Active's preset read and set, the battery from 2A19); the reply layout is inferred, no recording yet.",
       "reported": "issue #140, 2026-12-02",
       "needs": "A connection report from PairFree 0.23.0 (0.18.1 is older than the Airoha and LE changes), the earbuds' firmware, and whether Skullcandy's app works with them.",
       "read": [
         {
           "path": "x:/Coding/PairFree/PairFree/data/skullcandy/devices.json",
           "what": "two Crusher Evo entries, S6EVW: crusherEvo (Qualcomm, BLE) and crusherEvoRC (Airoha, Bluetooth Classic)"
+        },
+        {
+          "path": "E:/Builds/research/skullcandy-blutter",
+          "what": "SKDYProductServiceLinker.getService maps crusherANC, crusherEvo and crusher540Active to SKDYCrusherService (GAIA), indyFuel, indyEvo and pushUltra to SKDYEarbudService (C-Chip); SKDYCrusherService.connect and the Kotlin plugin app.skullcandy.z4 and da give the connect order and delays"
         }
       ],
       "evidence": [
         {
-          "root": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin",
-          "glob": "(GattLink|EnvelopeGattLink)\\.kt$",
-          "pattern": "no answer over LE",
+          "root": "android/protocol/src/main/kotlin",
+          "glob": "SkullcandyGaia\\.kt$",
+          "pattern": "object SkullcandyGaia",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "soundcore-a3947-trailing-state-byte",
+      "brand": "soundcore",
+      "models": [
+        "Liberty 4 NC (A3947)"
+      ],
+      "status": "built",
+      "what": "The Liberty 4 NC's state reply on firmware 04.88 is 159 bytes; the table's layout reads 158. The last byte (FF) is not named, so what it holds (a setting added by newer firmware?) is not known. Read: the app never reads it (A3947AnalysisService 3.3.0 and 5.0.35); the table now lists it as an optional skip, and the low battery prompt is gated at firmware 04.81 as the app does.",
+      "reported": "issue #164, 2026-12-03",
+      "needs": "Nothing from the user: read the Soundcore app's A3947 state parser for a field after low_battery_prompt, then name it or list it as skipped.",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/data/soundcore/reports/A3947_04.88.txt",
+          "what": "the first reply recorded from a Liberty 4 NC: 159 bytes, the 158 named by the table decode sensibly, one trailing FF"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/data/soundcore",
+          "glob": "devices\\.json$",
+          "pattern": "A3947",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "nothing-cmf-buds-pro-2-misc-class",
+      "brand": "nothing",
+      "models": [
+        "CMF Buds Pro 2"
+      ],
+      "status": "built",
+      "what": "A CMF Buds Pro 2 paired on a Motorola (Android 16) is not listed: Android gives it the major class 0x0000 (miscellaneous) and PairFree's listing accepts only audio, or uncategorised for brands that allow it, so the earbuds are dropped with 'does not class it as audio'.",
+      "reported": "issue #172, 2026-12-03",
+      "needs": "Nothing from the user: accept the miscellaneous class like the uncategorised one for brands whose service UUIDs were matched (PairFreeApplication.listing), with a test.",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/PairFreeApplication.kt",
+          "what": "listing(): unspecified is null or UNCATEGORIZED only, so BluetoothClass.Device.Major.MISC (0x0000) fails the audio test"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/android/core/src/main",
+          "glob": "BrandDriver\\.kt$",
+          "pattern": "listedForClass",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "jbl-vibe-beam-2-no-answer-over-le",
+      "brand": "jbl",
+      "models": [
+        "Vibe Beam 2"
+      ],
+      "status": "built",
+      "what": "No answer over LE on the classic address (10 s) and on the scanned address (the link comes up, MTU 273, four services, then silence); the pair also lists the 0099-AABBCCDDEEFF service (Airoha RACE) and SPP. Which transport JBL's app uses for the Vibe Beam 2 is to be read from the app's table. Read in JBL 5.37.10: the app opens the Airoha models of u3.airoha over classic RFCOMM on 0099-AABBCCDDEEFF and never over LE (gi.c.t forces PROTOCOL_SPP; gn.f0.onFound returns for Airoha). data/jbl/devices.json now says BT for the eight models.",
+      "reported": "issue #171, 2026-12-03",
+      "needs": "Nothing yet: read JBL's app for the Vibe Beam 2 (its transport and channel), compare with the Airoha RACE path PairFree has for JBL's Airoha models, and with the connection report's four GATT services.",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/data/jbl/devices.json",
+          "what": "the Vibe Beam 2 entry exists; which transport it names is to be read"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/docs/jbl",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "issue #171",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "apple-clone-knight-buds-pro-2",
+      "brand": "apple",
+      "models": [
+        "Italiotech Knight Buds Pro 2 (an AirPods Pro look-alike)"
+      ],
+      "status": "built",
+      "what": "PairFree takes these earbuds for Apple because they carry the Beats service 74ec2172-0bad-4d01-8f77-997b2be0722a, then fails to open L2CAP PSM 0x1001 (hidden constructor 1 of 5, 2.2 s). They are most likely a clone that does not speak AAP.",
+      "reported": "issue #160, 2026-12-02 (PairFree 0.22.0, realme, Android 17)",
+      "needs": "Nothing from the user: decide how clones that copy only the service UUID are handled (an entry in names of data/identify.json that sends them to no brand, or a clearer failure message).",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/data/identify.json",
+          "what": "line 116: the Beats service alone selects Apple"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/data",
+          "glob": "identify\\.json$",
+          "pattern": "Knight Buds",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "pixel-buds-2-pro-windows-connection-drops",
+      "brand": "pixel",
+      "models": [
+        "Pixel Buds 2 Pro"
+      ],
+      "status": "needs-report",
+      "what": "On Windows 11 on ARM the connection between PairFree and the Pixel Buds 2 Pro drops (the same earbuds are stable with a Pixel 9 Pro XL), and the mode chime sounded twice only on Windows (on Android once). Reported with the double chime in issue #107.",
+      "reported": "issue #107, comment 2026-12-02",
+      "needs": "Copy connection report and Copy device report from the Windows app right after a drop (the app keeps no log file; the reports are what it records), how long it stayed up, and whether the PC's Bluetooth radio is built in or a USB one.",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/docs/DESKTOP.md",
+          "what": "the Windows program's Bluetooth path; the app keeps no log file (only the connection and device reports), so the earlier request for a log next to PairFree.exe was wrong"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/docs",
+          "glob": "DESKTOP\\.md$",
+          "pattern": "Windows",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "sony-gatt-connection-messages",
+      "brand": "sony",
+      "models": [
+        "WF-1000XM5, WF-1000XM6 and the other set-2 models with LE Audio"
+      ],
+      "status": "built",
+      "what": "Two messages of the earbuds about the connection are not parsed: LEA_NTFY_PARAM (table 1, 49 0E <type> <address>: which route, serial 0 or GATT 1, to reconnect over) and DISCONNECT_TANDEM_GATT_REQUEST (19 0A: drop the GATT link, do not reconnect at once). Sound Connect reconnects as they say; PairFree's GATT route only chooses by the LE Audio profile's state.",
+      "reported": "issue #128, read 2026-12-03",
+      "needs": "Nothing from the user: parse both in SonySession, and make the driver reconnect over the route the first names and close for the second (docs/sony/PROTOCOL.md, LE Audio).",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/docs/sony/PROTOCOL.md",
+          "what": "the LE Audio section: ij0.t parses 49 0E, V2DisconnectGattRequestRepository handles 19 0A, leaudio.connection.d reconnects (Sound Connect 13.3.0)"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/sony",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "DISCONNECT_TANDEM_GATT_REQUEST",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "soundcore-r50i-could-not-open",
+      "brand": "soundcore",
+      "models": [
+        "Soundcore R50i (A3949)"
+      ],
+      "status": "needs-report",
+      "what": "PairFree 0.23.0 found the R50i as A3949 and tried the standard serial port (the earbuds list no vendor service); all three socket attempts ended 'read failed, socket might closed or timeout, read ret: -1' (connection report, Galaxy A04e, Android 14).",
+      "reported": "issue #189, 2026-12-04",
+      "needs": "Whether the Soundcore app connects to these earbuds on the same phone; the model name and firmware the Soundcore app shows (R50i, R50i NC and R50i VI are different models with different channels); a second connection report with the Soundcore app force-stopped and the earbuds in the ears, connected to this phone only.",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/docs/soundcore/PROTOCOL.md",
+          "what": "section 1: the service is the vendor service when the earbuds list one, else the serial port; OpenSCQ30 takes no vendor service for the A3949, and the report lists only the standard services"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/docs/soundcore",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "A3949",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "nothing-headphone-a-second-spatial-mode",
+      "brand": "nothing",
+      "models": [
+        "Nothing Headphone (a)"
+      ],
+      "status": "open",
+      "what": "Nothing X offers two spatial audio modes on the Headphone (a), Concert and Cinema; PairFree offers one. The user confirmed there is no head tracking on this model.",
+      "reported": "issue #97, 2026-12-02",
+      "needs": "Nothing from the user: read how Nothing X 3.10.5 sends and reads the second mode for this product and build it (docs/nothing/PROTOCOL.md, spatial audio).",
+      "read": [],
+      "evidence": []
+    },
+    {
+      "id": "qcy-t18-eq-no-audible-effect",
+      "brand": "qcy",
+      "models": [
+        "QCY T18 (4A11)"
+      ],
+      "status": "needs-report",
+      "what": "A user's T18 (1.0.98) takes the touch key changes at once, but they heard no effect from the Sound tab's equalizer (issue #125); the report's eq reply is 11 bytes of zeros. The write may be right and the change small, or the model may need another message.",
+      "reported": "issue #125, 2026-12-04",
+      "needs": "A listening test with an extreme curve (bass all the way up, treble down) while music plays, and what QCY's own app offers on the T18's equalizer (presets only, or custom bands); a recording of QCY's app changing it would settle the message.",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/data/qcy/devices.json",
+          "what": "the T18 entry and its saved report (T18_4A11_1.0.98.txt): the eq reply is 01 00 followed by nine zeros"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/data/qcy",
+          "glob": "devices\\.json$",
+          "pattern": "T18_4A11_1\\.0\\.98",
           "expect": "some"
         }
       ]

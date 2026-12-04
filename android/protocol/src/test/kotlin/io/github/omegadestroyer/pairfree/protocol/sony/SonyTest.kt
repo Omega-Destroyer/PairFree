@@ -281,6 +281,25 @@ class SonySessionTest {
     }
 
     @Test
+    fun theEarbudsNameTheRouteToReconnectOverAndAskToDropTheGattLink() {
+        // LEA_NTFY_PARAM type 0E: 0 the serial channel, 1 Sony's GATT service, then the address as 17 ASCII characters (docs/sony/PROTOCOL.md, LE Audio).
+        val s = set2(SonyFunction.Set2.CLASSIC_ONLY_LE_CLASSIC_SETTING)
+        assertNull(s.reconnectRoute)
+        val address = "AA:BB:CC:DD:EE:FF".encodeToByteArray().map { it.toInt() }.toIntArray()
+        s.receive(message(0x49, 0x0E, 0x01, *address))
+        assertEquals(1, s.reconnectRoute)
+        s.receive(message(0x49, 0x0E, 0x00, *address))
+        assertEquals(0, s.reconnectRoute)
+        // The switch notification of type 12 still reads as before.
+        s.receive(message(0x49, 0x0C, 0x01, 0x00))
+        assertEquals(0, s.reconnectRoute)
+        // COMMON_NTFY_PARAM 0A: DISCONNECT_TANDEM_GATT_REQUEST; the conversation is told to close the channel.
+        assertFalse(s.closeRequested())
+        s.receive(message(0x19, 0x0A))
+        assertTrue(s.dropRequested && s.closeRequested())
+    }
+
+    @Test
     fun vibrationPowerSavingAndTheUpmixOption() {
         // Set 1: system type 1 (vibration) and 2 (power saving), the setting type 0, then 1 for on.
         val one = set1(SonyFunction.Set1.VIBRATOR, SonyFunction.Set1.POWER_SAVING_MODE)

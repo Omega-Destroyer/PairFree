@@ -63,6 +63,14 @@ The project's own readings come from its owner's SOUNDPEATS H3 and Air5 Pro+ and
 | [@Auserwithitches](https://github.com/Auserwithitches) | Showed that paired earbuds were listed by their factory names, not the names given in Android ([#95](https://github.com/Omega-Destroyer/PairFree/issues/95)) |
 | [@HurricAngel](https://github.com/HurricAngel) | A QCY T18 device report ([#125](https://github.com/Omega-Destroyer/PairFree/issues/125)), which settled that PairFree reads its settings |
 | [@QwertZ-26](https://github.com/QwertZ-26) | A Soundcore Select 4 Go recording ([#132](https://github.com/Omega-Destroyer/PairFree/issues/132)), the first state reply of that speaker |
+| [@Stimmenhotel](https://github.com/Stimmenhotel) | A Soundcore Liberty 4 NC (A3947) device report: the first reply recorded from that model ([#164](https://github.com/Omega-Destroyer/PairFree/issues/164)) |
+| [@lirannl](https://github.com/lirannl) | A Sony WF-1000XM5 connection report with LE Audio on, which led to Sony's GATT route ([#128](https://github.com/Omega-Destroyer/PairFree/issues/128)) |
+| [@hanaoverride](https://github.com/hanaoverride) | A QCY Crossky C50i connection report, which led to the scan diagnostics ([#131](https://github.com/Omega-Destroyer/PairFree/issues/131)) |
+| [@andikoch97](https://github.com/andikoch97) | A Jabra Elite 8 Active Gen 2 report that paired as "PR Buds" ([#130](https://github.com/Omega-Destroyer/PairFree/issues/130)) |
+| [@TheStone-64](https://github.com/TheStone-64) | A Skullcandy Crusher Evo connection report, which led to the GAIA route and the app's connect timing ([#140](https://github.com/Omega-Destroyer/PairFree/issues/140)) |
+| [@Goyal-Armaan](https://github.com/Goyal-Armaan) | A JBL Vibe Beam 2 connection report, which showed JBL's app uses the serial channel for its Airoha models ([#171](https://github.com/Omega-Destroyer/PairFree/issues/171)) |
+| [@Tiggerpool](https://github.com/Tiggerpool) | A CMF Buds Pro 2 report, which showed Android's miscellaneous device class ([#172](https://github.com/Omega-Destroyer/PairFree/issues/172)) |
+| [@awaissohail219](https://github.com/awaissohail219) | An AirPods Pro lookalike's connection report, taken for Apple's ([#160](https://github.com/Omega-Destroyer/PairFree/issues/160)) |
 | [@kilou](https://github.com/kilou) | A Fairbuds 2 device report, which showed wind detection could not be switched back on ([#138](https://github.com/Omega-Destroyer/PairFree/issues/138)) |
 | [@DogancanYr](https://github.com/DogancanYr) | The request for Samsung's Gaming mode on phones that are not Samsung's ([#100](https://github.com/Omega-Destroyer/PairFree/issues/100)) |
 | [@markosionis](https://github.com/markosionis) | Two Sony models of which only one was listed ([#103](https://github.com/Omega-Destroyer/PairFree/issues/103)), behind the report of a paired device PairFree does not list |

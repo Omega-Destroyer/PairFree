@@ -46,6 +46,16 @@ class GattLink(
     /** Sennheiser's Bluetooth LE bonding (docs/sennheiser/PROTOCOL.md section 6), for a device that is not bonded yet: null for every other brand. */
     private val pairing: Pairing? = null,
     private val startupQuery: GattStartupQuery? = null,
+    /** Skullcandy's Qualcomm app's timing and retries ([io.github.omegadestroyer.pairfree.brands.GattSpec.settle]). */
+    private val settle: Boolean = false,
+    /** Also subscribe and read the standard Battery Level characteristic ([io.github.omegadestroyer.pairfree.brands.GattSpec.batteryLevel]). */
+    private val batteryLevel: Boolean = false,
+    /** Write without a response ([io.github.omegadestroyer.pairfree.brands.GattSpec.writeNoResponse]). */
+    private val writeNoResponse: Boolean = false,
+    /** The characteristic that says how long one write may be ([io.github.omegadestroyer.pairfree.brands.GattSpec.lengthCharacteristic]). */
+    private val lengthCharacteristic: UUID? = null,
+    /** How long to wait after the link comes up before asking for the MTU. */
+    private val mtuDelayMs: Long = 0,
 ) : GattChannel {
     /** The characteristic Sennheiser's pairing steps are written to, and the encrypted one whose read provokes the bond. */
     class Pairing(val characteristic: UUID, val encrypted: UUID)
@@ -57,6 +67,10 @@ class GattLink(
     private var write: BluetoothGattCharacteristic? = null
     private var raw: BluetoothGattCharacteristic? = null
     private var metadata: BluetoothGattCharacteristic? = null
+    private var level: BluetoothGattCharacteristic? = null
+
+    /** The bytes one write may hold, once read from [lengthCharacteristic]; 17 until then (Sony's default), and unused without that characteristic. */
+    @Volatile private var chunk = DEFAULT_CHUNK
     private val ready = CompletableDeferred<Unit>()
     private val incoming = Channel<ByteArray>(Channel.UNLIMITED)
     private val written = Channel<Int>(Channel.CONFLATED)
@@ -68,7 +82,7 @@ class GattLink(
         private set
 
     /** Where the opening sequence is: through the raw characteristic's extra steps, or the main subscription. */
-    private enum class Phase { RAW_SUBSCRIBE, RAW_WRITE, NOTIFY_SUBSCRIBE, METADATA_SUBSCRIBE, METADATA_WRITE, PAIR_RESET, PAIR_USER, PAIR_WAIT }
+    private enum class Phase { RAW_SUBSCRIBE, RAW_WRITE, LENGTH_READ, NOTIFY_SUBSCRIBE, BATTERY_SUBSCRIBE, BATTERY_READ, METADATA_SUBSCRIBE, METADATA_WRITE, PAIR_RESET, PAIR_USER, PAIR_WAIT }
     private var commandService: android.bluetooth.BluetoothGattService? = null
     private val main = android.os.Handler(android.os.Looper.getMainLooper())
     private var phase = Phase.NOTIFY_SUBSCRIBE
@@ -77,10 +91,48 @@ class GattLink(
     @Volatile private var discovering = false
     private var mtuSilent: Runnable? = null
 
+    /** How many status 133 disconnects were retried, and whether the cache was refreshed for a discovery that found no command service. */
+    private var retries = 0
+    private var refreshed = false
+
     @Suppress("MissingPermission")
     private fun discover(gatt: BluetoothGatt): Boolean {
-        if (!discovering) discovering = gatt.discoverServices()
+        if (!discovering) {
+            if (settle) {
+                // The app waits 2 s on a bonded device, 0.8 s otherwise, before it discovers (z4, the plugin's `s4`); discovering at once never answered on a Crusher Evo.
+                discovering = true
+                val wait = if (device.bondState == BluetoothDevice.BOND_BONDED) SETTLE_BONDED_MS else SETTLE_MS
+                main.postDelayed({ if (!closed && !gatt.discoverServices()) fail("could not discover services") }, wait)
+            } else {
+                discovering = gatt.discoverServices()
+            }
+        }
         return discovering
+    }
+
+    @Suppress("MissingPermission")
+    private fun askMtu(gatt: BluetoothGatt) {
+        if (!gatt.requestMtu(uuids.mtu)) {
+            log?.invoke("gatt: mtu request refused")
+            discover(gatt)
+        } else {
+            // Where Android never answers the request, go on with the least MTU instead of waiting out the whole connection.
+            val silent = Runnable {
+                if (!closed && !discovering) {
+                    log?.invoke("gatt: no mtu answer, discovering services")
+                    discover(gatt)
+                }
+            }
+            mtuSilent = silent
+            main.postDelayed(silent, MTU_MS)
+        }
+    }
+
+    /** Android's own GATT cache of the device, refreshed by reflection as the app's `resetGATT` does; false when this system has no such call. */
+    private fun refreshCache(gatt: BluetoothGatt): Boolean = try {
+        gatt.javaClass.getMethod("refresh").invoke(gatt) as? Boolean ?: false
+    } catch (_: Throwable) {
+        false
     }
 
     private val callback = object : BluetoothGattCallback() {
@@ -90,20 +142,30 @@ class GattLink(
                 newState == BluetoothProfile.STATE_CONNECTED && status == BluetoothGatt.GATT_SUCCESS -> {
                     // Logged so that a connection report tells a link that never came up from one that came up and went quiet (issue #96).
                     log?.invoke("gatt: link up")
-                    if (!gatt.requestMtu(uuids.mtu)) {
-                        log?.invoke("gatt: mtu request refused")
-                        discover(gatt)
+                    if (mtuDelayMs > 0) {
+                        // Sony's app sleeps before it asks for the MTU.
+                        discovering = true
+                        main.postDelayed({
+                            if (closed) return@postDelayed
+                            discovering = false
+                            askMtu(gatt)
+                        }, mtuDelayMs)
                     } else {
-                        // Where Android never answers the request, go on with the least MTU instead of waiting out the whole connection.
-                        val silent = Runnable {
-                            if (!closed && !discovering) {
-                                log?.invoke("gatt: no mtu answer, discovering services")
-                                discover(gatt)
-                            }
-                        }
-                        mtuSilent = silent
-                        main.postDelayed(silent, MTU_MS)
+                        askMtu(gatt)
                     }
+                }
+                // The app retries a status 133 (Android's generic connection failure) up to three times before it gives up.
+                settle && status == GATT_ERROR_133 && retries < SETTLE_RETRIES && !closed -> {
+                    retries++
+                    log?.invoke("gatt: status 133, retry $retries")
+                    discovering = false
+                    gatt.close()
+                    main.postDelayed({
+                        if (!closed) {
+                            this@GattLink.gatt = device.connectGatt(context, false, this, BluetoothDevice.TRANSPORT_LE)
+                                ?: return@postDelayed fail("connectGatt failed")
+                        }
+                    }, SETTLE_MS)
                 }
                 newState == BluetoothProfile.STATE_DISCONNECTED || status != BluetoothGatt.GATT_SUCCESS -> fail("disconnected (status $status)")
             }
@@ -133,14 +195,47 @@ class GattLink(
             val notify = service?.getCharacteristic(uuids.notify)
             val w = service?.getCharacteristic(uuids.write)
             if (status != BluetoothGatt.GATT_SUCCESS || notify == null || w == null) {
+                // The app refreshes the cache and discovers again once; a stale cache of an earlier firmware hides the service.
+                if (settle && !refreshed) {
+                    refreshed = true
+                    log?.invoke("gatt: no command service, refreshing the cache and discovering again")
+                    if (refreshCache(gatt)) {
+                        main.postDelayed({ if (!closed && !gatt.discoverServices()) fail("could not discover services") }, SETTLE_MS)
+                        return
+                    }
+                }
                 fail("no command service (status $status)")
                 return
             }
             write = w
             raw = service.getCharacteristic(RAW)
+            level = if (batteryLevel) gatt.getService(BATTERY_SERVICE)?.getCharacteristic(BATTERY_LEVEL) else null
             metadata = startupQuery?.let {
                 gatt.getService(UUID.fromString(it.service))?.getCharacteristic(UUID.fromString(it.characteristic))
             }
+            // Sony reads how long a write may be before it subscribes.
+            val lengthChar = lengthCharacteristic?.let { service.getCharacteristic(it) }
+            if (lengthChar != null) {
+                phase = Phase.LENGTH_READ
+                if (gatt.readCharacteristic(lengthChar)) return
+                log?.invoke("gatt: write length could not be read, using $chunk")
+            }
+            startSubscribing(gatt)
+        }
+
+        @Suppress("MissingPermission")
+        private fun lengthRead(gatt: BluetoothGatt, value: ByteArray, status: Int) {
+            // two bytes, big-endian: how many bytes one write may hold (Sony's WRITABLE_VALUE_LENGTH); anything else leaves the default
+            if (status == BluetoothGatt.GATT_SUCCESS && value.size >= 2) {
+                val n = ((value[0].toInt() and 0xFF) shl 8) or (value[1].toInt() and 0xFF)
+                if (n in 1..MAX_CHUNK) chunk = n
+            }
+            log?.invoke("gatt: writes of up to $chunk bytes (status $status)")
+            startSubscribing(gatt)
+        }
+
+        @Suppress("MissingPermission")
+        private fun startSubscribing(gatt: BluetoothGatt) {
             // Modes 1 and 3 subscribe the raw characteristic first, as JBL's app does; without it, go straight to notify.
             if (rawNotify && raw != null) {
                 phase = Phase.RAW_SUBSCRIBE
@@ -157,7 +252,14 @@ class GattLink(
             when (phase) {
                 // The raw steps are best-effort: carry on even if they are refused, so the main channel still opens.
                 Phase.RAW_SUBSCRIBE -> if (rawPreamble != null && raw != null && writeRaw(gatt)) phase = Phase.RAW_WRITE else subscribeNotify(gatt)
-                Phase.NOTIFY_SUBSCRIBE -> if (status == BluetoothGatt.GATT_SUCCESS) subscribeMetadata(gatt) else fail("subscribe refused (status $status)")
+                Phase.NOTIFY_SUBSCRIBE -> if (status == BluetoothGatt.GATT_SUCCESS) afterNotify(gatt) else fail("subscribe refused (status $status)")
+                // The battery steps are best-effort, like the raw ones: a refusal leaves the main channel as it is.
+                Phase.BATTERY_SUBSCRIBE -> {
+                    phase = Phase.BATTERY_READ
+                    val c = level
+                    if (c == null || !gatt.readCharacteristic(c)) subscribeMetadata(gatt)
+                }
+                Phase.BATTERY_READ, Phase.LENGTH_READ -> Unit
                 Phase.METADATA_SUBSCRIBE -> {
                     val c = metadata
                     val frame = startupQuery?.request
@@ -202,6 +304,27 @@ class GattLink(
             }
         }
 
+        // The one read of the battery level: its byte goes to the channel like a notification, then the opening goes on.
+        override fun onCharacteristicRead(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic, value: ByteArray, status: Int) {
+            if (phase == Phase.LENGTH_READ && characteristic.uuid == lengthCharacteristic) return lengthRead(gatt, value, status)
+            if (phase != Phase.BATTERY_READ || characteristic.uuid != BATTERY_LEVEL) return
+            if (status == BluetoothGatt.GATT_SUCCESS) incoming.trySend(value.copyOf())
+            subscribeMetadata(gatt)
+        }
+
+        @Deprecated("Deprecated in Java")
+        override fun onCharacteristicRead(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic, status: Int) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return
+            if (phase == Phase.LENGTH_READ && characteristic.uuid == lengthCharacteristic) {
+                @Suppress("DEPRECATION")
+                return lengthRead(gatt, characteristic.value ?: ByteArray(0), status)
+            }
+            if (phase != Phase.BATTERY_READ || characteristic.uuid != BATTERY_LEVEL) return
+            @Suppress("DEPRECATION")
+            if (status == BluetoothGatt.GATT_SUCCESS) characteristic.value?.let { incoming.trySend(it.copyOf()) }
+            subscribeMetadata(gatt)
+        }
+
         override fun onCharacteristicChanged(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic, value: ByteArray) {
             if (receives(characteristic.uuid)) incoming.trySend(value.copyOf())
         }
@@ -215,7 +338,22 @@ class GattLink(
         }
     }
 
-    private fun receives(uuid: UUID): Boolean = uuid == uuids.notify || uuid == RAW || uuid == metadata?.uuid
+    private fun receives(uuid: UUID): Boolean = uuid == uuids.notify || uuid == RAW || uuid == metadata?.uuid || (level != null && uuid == BATTERY_LEVEL)
+
+    /** After the main subscription: the battery level (the app waits 0.6 s between its subscriptions), then the metadata steps. */
+    @Suppress("MissingPermission")
+    private fun afterNotify(gatt: BluetoothGatt) {
+        val c = level
+        if (c == null) return subscribeMetadata(gatt)
+        phase = Phase.BATTERY_SUBSCRIBE
+        val go = Runnable {
+            if (!closed && !subscribe(gatt, c)) {
+                log?.invoke("gatt: battery level could not subscribe")
+                subscribeMetadata(gatt)
+            }
+        }
+        if (settle) main.postDelayed(go, SETTLE_NOTIFY_MS) else go.run()
+    }
 
     @Suppress("MissingPermission")
     private fun subscribeMetadata(gatt: BluetoothGatt) {
@@ -235,6 +373,11 @@ class GattLink(
     private fun subscribeNotify(gatt: BluetoothGatt) {
         phase = Phase.NOTIFY_SUBSCRIBE
         val notify = commandService?.getCharacteristic(uuids.notify)
+        if (settle) {
+            // The app waits 1 s before it writes the descriptor.
+            main.postDelayed({ if (!closed && (notify == null || !subscribe(gatt, notify))) fail("could not subscribe") }, SETTLE_SUBSCRIBE_MS)
+            return
+        }
         if (notify == null || !subscribe(gatt, notify)) fail("could not subscribe")
     }
 
@@ -317,21 +460,31 @@ class GattLink(
     override suspend fun send(frame: ByteArray): Unit = writeLock.withLock {
         val g = gatt ?: throw IOException("not connected")
         val w = write ?: throw IOException("not connected")
-        while (written.tryReceive().isSuccess) Unit
-        if (!writeWithResponse(g, w, frame)) throw IOException("write refused")
-        val status = withTimeoutOrNull(WRITE_MS) { written.receive() } ?: throw IOException("write not acknowledged")
-        if (status != BluetoothGatt.GATT_SUCCESS) throw IOException("write failed (status $status)")
+        // With a length characteristic a frame goes out in pieces of that length, one write at a time and in order (Sony's app).
+        val pieces = if (lengthCharacteristic != null && frame.size > chunk) frame.toList().chunked(chunk).map { it.toByteArray() } else listOf(frame)
+        for (piece in pieces) {
+            while (written.tryReceive().isSuccess) Unit
+            if (!writeWithResponse(g, w, piece)) throw IOException("write refused")
+            val status = withTimeoutOrNull(WRITE_MS) { written.receive() } ?: throw IOException("write not acknowledged")
+            if (status != BluetoothGatt.GATT_SUCCESS) throw IOException("write failed (status $status)")
+        }
         log?.invoke("send ${frame.joinToString("") { "%02x".format(it) }}")
         Unit
     }
 
     @Suppress("MissingPermission")
-    private fun writeWithResponse(g: BluetoothGatt, w: BluetoothGattCharacteristic, frame: ByteArray): Boolean =
+    private fun writeWithResponse(g: BluetoothGatt, w: BluetoothGattCharacteristic, frame: ByteArray): Boolean {
+        val type = if (writeNoResponse) BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE else BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT
+        return writeAs(g, w, frame, type)
+    }
+
+    @Suppress("MissingPermission")
+    private fun writeAs(g: BluetoothGatt, w: BluetoothGattCharacteristic, frame: ByteArray, type: Int): Boolean =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            g.writeCharacteristic(w, frame, BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT) == BluetoothStatusCodes.SUCCESS
+            g.writeCharacteristic(w, frame, type) == BluetoothStatusCodes.SUCCESS
         } else {
             @Suppress("DEPRECATION")
-            w.writeType = BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT
+            w.writeType = type
             @Suppress("DEPRECATION")
             w.setValue(frame) && g.writeCharacteristic(w)
         }
@@ -370,6 +523,8 @@ class GattLink(
         private val FIRST: UUID = UUID.fromString("00000000-0000-0000-0000-000000000000")
         val RAW: UUID = UUID.fromString("65786365-6c70-6f69-6e74-2e636f6d0003")
         private val CCCD: UUID = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb")
+        private val BATTERY_SERVICE: UUID = UUID.fromString("0000180f-0000-1000-8000-00805f9b34fb")
+        private val BATTERY_LEVEL: UUID = UUID.fromString("00002a19-0000-1000-8000-00805f9b34fb")
 
         /** How long an LE connection may take before PairFree gives up on it. */
         const val CONNECT_MS = 10_000L
@@ -381,6 +536,17 @@ class GattLink(
         private const val PAIRING_RESET = 0
         private const val PAIRING_USER_ACTION = 1
         private const val BOND_MS = 60_000L
+
+        /** Skullcandy's app: the wait before discovery (bonded, not bonded), before the descriptor write, and the status 133 retries. */
+        private const val SETTLE_BONDED_MS = 2_000L
+        private const val SETTLE_MS = 800L
+        private const val SETTLE_SUBSCRIBE_MS = 1_000L
+        private const val SETTLE_NOTIFY_MS = 600L
+        private const val SETTLE_RETRIES = 3
+        private const val GATT_ERROR_133 = 133
+
+        private const val DEFAULT_CHUNK = 17
+        private const val MAX_CHUNK = 512
 
         private const val WRITE_MS = 3_000L
         private const val MIN_MTU = 23

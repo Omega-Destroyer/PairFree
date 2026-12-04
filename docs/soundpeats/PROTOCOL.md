@@ -101,10 +101,10 @@ model it has to be probed.
 | Dynamic EQ               | `03 31` | `03 32` | 0 off, 1 on                                                |
 | Dynamic bass             | `03 3C` | `03 3D` | 0 off, 1 on                                                |
 | Movie mode               | `03 27` | `03 28` | 0 off, 1 on                                                |
-| Spatial audio            | `03 57` | `03 58` | 0 off, 1 on; mode via `03 59` (1 byte)                     |
+| Spatial audio            | `03 57` | `03 58` | 0 off, 1 on; mode via `03 59`: 1 Music, 2 Movie (below)    |
 | Panoramic sound          | `03 29` | `03 30` | 0 normal, 1 music, 2 movie                                 |
-| Dolby                    | `03 48` | `03 49` | 0 off, 1 on; mode via `03 54` (1 byte)                     |
-| Dolby support hint       |         | `03 62` | 0 if the phone supports Dolby, 1 if not. PeatsAudio 1.9.45 sends it only to `S7` (Clip1); SOUNDPEATS 2.5.3 was seen sending `03 62 00` to an H3 (`S5`) in an emulator run (`VIRTUAL_TESTING.md`), so the restriction does not hold for 2.5.3. PairFree does not send it. |
+| Dolby                    | `03 48` | `03 49` | 0 off, 1 on; mode via `03 54`: 1 Music, 2 Movie (below)    |
+| Dolby support hint       |         | `03 62` | 1 if the phone supports Dolby, 0 if not (corrected 2026-12-03: both apps send 1 when supported, and the recorded `03 62 00` came from an emulator without Dolby). PeatsAudio 1.9.45 sends it only to `S7` (Clip1); SOUNDPEATS 2.5.3 was seen sending `03 62 00` to an H3 (`S5`) in an emulator run (`VIRTUAL_TESTING.md`), so the restriction does not hold for 2.5.3. PairFree does not send it: blocked: the byte answers a check on the phone (`GetIsDolbySupportedUseCase`), which PairFree cannot answer for the earbuds and a wrong answer could hide or show Dolby wrongly; checked: both apps send it from `HomeViewModel` at start with that answer, and the one recording has `03 62 00` from an emulator. |
 | Adaptive volume          | `03 46` | `03 47` | 0 off, 1 on                                                |
 | Personalized volume      | `03 40` | `03 41` | reply bytes 1, 3, 5 carry the three values                 |
 | Left / right ear volume  | `03 42` / `03 43` | `03 44` / `03 45` | 0 to 100 (marked deprecated in the app)  |
@@ -1014,3 +1014,13 @@ same (owner, 2026-11-04). Nothing new goes to the earbuds: the result is an EQ s
   keeps a profile as gains on the model's own bands, so on the C10 it puts the result on the eight sliders with the same
   merge instead; sending the test's own frequencies there is open.
 
+
+## Music and Movie mode of spatial audio and Dolby, and the Classic preset (read 2026-12-03, issue #127)
+
+Read in SOUNDPEATS 2.5.3 (`DolbyKt.SpaceAudioComponent` and `DolbyAudioComponent`, `DefaultBluetoothRepositoryImpl.setSpaceMode` and `setDolbyMode`, `HomeViewModel`) and PeatsAudio 1.9.45 (`MoreFeatureScreenKt.DolbySoundEffectCard`, `DefaultSppDeviceModel`):
+- The sub-menu is two buttons shown while the switch is on: Music mode sends byte 1, Movie mode byte 2, to `03 59` (spatial audio, feature `FSN13`, switch `03 58`) or `03 54` (Dolby Sound, feature `FSN21` on 2.5.3's server and `FSN35` in 1.9.45, switch `03 49`). The switch and the mode are separate writes, and the app sends the mode only while the switch is on. Frames: `FF 04 00 01 00 0A 03 59 01` (Music) and `... 03 59 02` (Movie).
+- There is no GET of the mode: it is the third byte of the reply to the switch's GET, `[status, switch, mode]` (`03 57` and `03 48`; the Dolby handler ignores a reply shorter than three bytes, and the app shows Music when the byte is missing). Both apps read it the same way; no recording holds the on-state reply (the recorder keeps only reads, and the recorded replies are off-state), so a recording with the effect on would confirm the layout.
+- Models by the owner's fetched feature lists (82 files in `server_dump/soundpeats/v2`): spatial audio with the sub-menu on S14 Air6 HS, S19 POP Clip2, S21 Cove Pro, S25 Capsule3 Pro, S29 GoFree 2s, S33 POP Clip2 AI and S36 Air6 Lite; Dolby Sound on S7 Clip1 and S27 Air6 Pro. So the Clip1 has Dolby, not spatial audio, and PairFree shows the mode row on whichever of the two switches the earbuds answer. S26, S31, S32 and S34 are not in the server's lists, so which they have is not known (checked: the dump holds no file for them).
+- With LDAC on the app blocks spatial audio and Dolby on the Jieli, BES and Bluetrum/FOTA models (`GetLdacConflictFeaturesUseCase`); PairFree's existing LDAC rule applies.
+- The app also switches the effects off when a non-Classic equalizer is applied, and re-applies Classic when one is switched on (`DefaultEqualizerRepository.checkAndDisableEqConflictFeatures`, `CheckEqConflictResetUseCase`). PairFree keeps the effects and the equalizer independent: blocked: whether to mirror the exclusion is a decision the owner has reserved; checked: the two classes above and the app's hint text, and no recording shows what the earbuds do with both on.
+- The first equalizer preset, "Classic" ("SOUNDPEATS Classic" in PeatsAudio, "Classic" in 2.5.3's server list), is an ordinary `0E 02` curve write, with no command of its own. It is byte for byte what PairFree sent as the Stock curve (the classic bands plus the base bands at 0.1 dB, checked against both recordings with PeatsAudio's frames for S7 and S19); since 0.23.1 it is also listed as a preset, `Classic`, for the 76 models whose server list has it.

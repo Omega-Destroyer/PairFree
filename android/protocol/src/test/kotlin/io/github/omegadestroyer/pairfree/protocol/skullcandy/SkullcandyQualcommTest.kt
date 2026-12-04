@@ -56,9 +56,8 @@ class SkullcandyQualcommTest {
         assertTrue(indy.start().all { indy.allowed(it) })
         val ultra = talk("Push Ultra")
         assertEquals(listOf("F8 FF 09 04", "F8 FF 0A 04", "F8 FF 08 04"), ultra.start().map { hex(it) })
-        val crusher = talk("Crusher ANC")
-        assertEquals(2, crusher.start().size)
-        assertFalse(crusher.hasEq)
+        // the three Crusher models are GAIA, not C-Chip (SkullcandyGaiaTest)
+        assertFalse(SkullcandyModels.leFromName("Crusher ANC")!!.usesCChip)
     }
 
     @Test

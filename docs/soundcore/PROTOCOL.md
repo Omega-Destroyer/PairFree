@@ -874,3 +874,11 @@ From the Soundcore app 5.0.35's command services; none tried. Presets are writte
 | Life NC | `02 01` asks the preset, `02 81 [n]` sets it: 0 original, 1 bass boost, 2 office (3.3.0) | by number |
 
 The Sleep A30 and the Sleep Earbuds 4 pair have no equalizer screen in the app.
+
+## Liberty 4 NC (A3947): the state reply's length and the low battery prompt (2026-12-03, issue #164)
+
+The first reply recorded from a Liberty 4 NC (`data/soundcore/reports/A3947_04.88.txt`, firmware 04.88) is 159 bytes; the layout names 158. The Soundcore app never reads the last byte (read: A3947AnalysisService in 3.3.0 ends at offset 156, in 5.0.35 at 157, both ignore the tail; the byte is FF here and in OpenSCQ30's own 159-byte test vector), so the table ends in `optional:skip 1` and nothing uses it; what it holds is not known (blocked: no source names it; checked: both parsers, both dispatchers, the A3947 command services and the telemetry path, which only hex-dumps the reply).
+
+The low battery prompt (offset 157, `10 82`) is only in 5.0.35: its `A3947PromptVoiceVM.hasLowBatteryFun()` is true for firmware 03.81 to 03.99 and 04.81 and up (read from bytecode). PairFree gates it with `min_firmware` 04.81; firmware 03.81 to 03.99 gets the switch only if it exists: checked: the app's view model, its parsers and OpenSCQ30 were read and none says an A3947 with that firmware exists, so the gate starts at 04.81.
+
+The five bytes at offset 32 are the charging case's firmware string, which the app reads only from a frame of at least 169 bytes with a firmware of 04.20 or newer (03.20 or newer when the hundreds digit is odd); on older firmware the reply is five bytes shorter and PairFree's fixed skip would misread it (inferred; no recording).

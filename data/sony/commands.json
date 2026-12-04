@@ -1,6 +1,6 @@
 {
   "_about": "Sony's MDR command tables, read from com.sony.songpal.mdr 13.3.0 (Sony | Sound Connect) on 2026-10-14 outside the repo (none of its code is in it). The app has two table sets: set 1 (its v1 package) on the service 96CC203E-5068-46ad-B32D-E316F5E069BA and set 2 (its v2 package) on 956C7B26-D49A-4BA8-B03F-B17D393CB6E2. Each set has table 1, sent as data type 0x0C, and table 2, sent as 0x0E. number is the payload's first byte; never_send marks firmware update, test and log commands. docs/sony/PROTOCOL.md explains them.",
-  "services": {"set1": "96CC203E-5068-46ad-B32D-E316F5E069BA", "set2": "956C7B26-D49A-4BA8-B03F-B17D393CB6E2"},
+  "services": {"set1": "96CC203E-5068-46ad-B32D-E316F5E069BA", "set2": "956C7B26-D49A-4BA8-B03F-B17D393CB6E2", "gatt_service": "5b833e20-6bc7-4802-8e9a-723ceca4bd8f", "gatt_write": "5b833c60-6bc7-4802-8e9a-723ceca4bd8f", "gatt_notify": "5b833c61-6bc7-4802-8e9a-723ceca4bd8f", "gatt_length": "5b833c91-6bc7-4802-8e9a-723ceca4bd8f"},
   "data_types": {"ack": 1, "table1": 12, "table2": 14},
   "tables": {
     "set1_table1": {

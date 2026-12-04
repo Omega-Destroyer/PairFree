@@ -15,6 +15,11 @@ import io.github.omegadestroyer.pairfree.protocol.sony.SonyModels
 import io.github.omegadestroyer.pairfree.protocol.sony.SonyOut
 import io.github.omegadestroyer.pairfree.protocol.sony.SonySession
 import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
+import io.github.omegadestroyer.pairfree.protocol.sony.SonyWire
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
+import kotlinx.io.IOException
 
 /** Sony (docs/sony/PROTOCOL.md). */
 object SonySpec : BrandSpec(Brand.SONY) {
@@ -40,6 +45,63 @@ object SonySpec : BrandSpec(Brand.SONY) {
     override val mayHaveNoise: Boolean get() = true
 
     override fun mayHaveEq(device: Paired): Boolean = true
+
+    /**
+     * Sony's app (Sound Connect 13.3.0, read 2026-12-03, issue #128) opens the serial channel while the phone's A2DP profile has the earbuds, and while its LE Audio profile
+     * has them (set 2) Sony's own GATT service instead, with the same frames (docs/sony/PROTOCOL.md): three tries 2 s apart, and the serial channel when LE Audio is not
+     * connected or the service is not there. PairFree does the same, and also falls back to the serial channel when the GATT tries fail (its own addition: the app has none).
+     */
+    override suspend fun open(env: OpenEnv, device: Paired, driver: BrandDriver): ControlLink {
+        val transport = env.transport
+        // What the last channel of these earbuds was told: to drop the GATT link (wait before opening again) and which route to reconnect over.
+        val last = lastSessions.remove(device.address)
+        if (last?.dropRequested == true) {
+            env.note("the earbuds asked to drop the GATT link: waiting $DROP_WAIT_MS ms before opening again")
+            delay(DROP_WAIT_MS)
+        }
+        if (last?.reconnectRoute == 0) env.note("the earbuds named the serial channel for this connection")
+        if (last?.reconnectRoute != 0 && transport.hasLe && SonyModels.tableSetOf(device.service) == 2 && leAudioNow(transport, device.address)) {
+            val spec = GattSpec(
+                GattUuids(SonyWire.GATT_SERVICE, SonyWire.GATT_NOTIFY, SonyWire.GATT_WRITE, 517),
+                writeNoResponse = true,
+                lengthCharacteristic = SonyWire.GATT_LENGTH,
+                mtuDelayMs = 1_050,
+            )
+            for (attempt in 1..GATT_TRIES) {
+                currentCoroutineContext().ensureActive()
+                try {
+                    env.note("LE Audio is on: Sony's GATT service, try $attempt of $GATT_TRIES")
+                    return env.hold(transport.gatt(transport.at(device.address), spec, env.linkLog)).apply { connect() }
+                } catch (e: IOException) {
+                    env.note("failed: ${io.github.omegadestroyer.pairfree.protocol.ConnectionReport.describe(e)}")
+                    if (attempt < GATT_TRIES) delay(2_000)
+                }
+            }
+            env.note("no answer over GATT; trying the serial channel")
+        }
+        return super.open(env, device, driver)
+    }
+
+    /** Whether the LE Audio profile has the earbuds; the phone's profile proxy may take a moment to arrive, so it is asked for up to 2 s. */
+    private suspend fun leAudioNow(transport: Transport, address: String): Boolean {
+        repeat(8) {
+            transport.leAudioConnected(address)?.let { return it }
+            delay(250)
+        }
+        return false
+    }
+
+    private const val GATT_TRIES = 3
+
+    /** How long to wait after the earbuds ask for the GATT link to go; the app's own wait was not read, so this is PairFree's. */
+    private const val DROP_WAIT_MS = 5_000L
+
+    /** The session of each earbuds' last channel, for what it learned about the next one (touched when a channel opens, one at a time per earbuds). */
+    private val lastSessions = HashMap<String, SonySession>()
+
+    internal fun remember(address: String, session: SonySession) {
+        lastSessions[address] = session
+    }
 }
 
 /** Sony earbuds and headphones ([SonySession], which is its own talk). */
@@ -47,7 +109,8 @@ class SonyDriver(host: DriverHost, private val device: Paired) : TalkDriver<Sony
     /** The session of the channel now or last open; for the device report. */
     val session: SonySession? get() = talk
 
-    override fun talk(opened: ControlLink): SonySession = SonySession(SonyModels.tableSetOf(device.service), SonyModels.of(device.model))
+    override fun talk(opened: ControlLink): SonySession =
+        SonySession(SonyModels.tableSetOf(device.service), SonyModels.of(device.model)).also { SonySpec.remember(device.address, it) }
 
     /**
      * Sony's earbuds notify every change of their EQ (EQEBB_NTFY_PARAM), and Sony's app updates its EQ on each one

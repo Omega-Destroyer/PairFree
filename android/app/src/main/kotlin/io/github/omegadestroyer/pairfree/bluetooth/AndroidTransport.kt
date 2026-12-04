@@ -75,6 +75,10 @@ class AndroidTransport(private val context: Context?, private val adapter: Bluet
 
     override fun isLeOnly(address: String): Boolean = remote(address).type == BluetoothDevice.DEVICE_TYPE_LE
 
+    private val links: AudioLinks? by lazy { context?.let { AudioLinks(it, adapter) } }
+
+    override fun leAudioConnected(address: String): Boolean? = links?.leAudioConnected(address)
+
     override fun hostName(): String? = try {
         adapter?.name
     } catch (_: SecurityException) {
@@ -103,6 +107,11 @@ class AndroidTransport(private val context: Context?, private val adapter: Bluet
         uuids = GattLink.Uuids(UUID.fromString(spec.uuids.service), UUID.fromString(spec.uuids.notify), UUID.fromString(spec.uuids.write), spec.uuids.mtu),
         pairing = spec.pairing?.let { GattLink.Pairing(UUID.fromString(it.characteristic), UUID.fromString(it.encrypted)) },
         startupQuery = spec.startupQuery,
+        settle = spec.settle,
+        batteryLevel = spec.batteryLevel,
+        writeNoResponse = spec.writeNoResponse,
+        lengthCharacteristic = spec.lengthCharacteristic?.let { UUID.fromString(it) },
+        mtuDelayMs = spec.mtuDelayMs,
     )
 
     override fun envelopeGatt(target: LeTarget, service: String, log: (String) -> Unit): ControlLink =

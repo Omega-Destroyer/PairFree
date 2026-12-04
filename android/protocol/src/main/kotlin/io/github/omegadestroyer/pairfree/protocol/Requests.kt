@@ -45,6 +45,9 @@ public object Requests {
      */
     public fun readBack(command: Command): Command? = when {
         command == Command.RESET_CUSTOM_KEYS -> Command.CUSTOM_KEYS
+        // The effect modes have no GET: the switch's reply carries the mode as its third byte.
+        command == Command.SPATIAL_AUDIO_MODE -> Command.SPATIAL_AUDIO
+        command == Command.DOLBY_MODE -> Command.DOLBY
         command.get != null -> command
         else -> null
     }

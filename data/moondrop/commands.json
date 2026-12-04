@@ -34,7 +34,8 @@
     "auto_sleep": 38,
     "eq": 5,
     "audio_storage": 29,
-    "earbud": 1
+    "earbud": 1,
+    "voice": 14
   },
   "commands": [
     {
@@ -294,6 +295,13 @@
       "command": 2,
       "set": 3,
       "note": "GET_CURRENT_EARBUD_ACTIONS / SET_LEGACY_EARBUD_ACTIONS: a leading byte, then eleven bytes, one per action in the order of tables.legacy.actions; each byte is the ear (0x10 left, 0x20 right, 0x30 both) plus the gesture (1 to 5)"
+    },
+    {
+      "id": "prompt_voice",
+      "feature": "voice",
+      "command": 1,
+      "set": 2,
+      "note": "GET/SET of the voice (prompt tone) config of the app's Voice Settings page: the version-two reply and write are three bytes, enabled 0/1, volume, voice index (the app's qx4.w writes them in that order); a reply of fewer than three bytes is the older index-only form and is not used"
     }
   ],
   "tables": {
@@ -1664,6 +1672,21 @@
       "id": "touch",
       "command": 36,
       "note": "GET_TOUCH_ACTIONS (selector 1 default, 2 current; the reply may carry a leading selector byte) / SET_TOUCH_ACTIONS: five packed bytes, high nibble left and low nibble right, in the order single, double, triple, one second, three seconds"
+    },
+    {
+      "id": "peq",
+      "command": 9,
+      "note": "GET_PEQ_BAND (body 00, band) / SET_PEQ_BAND: the full native form puts 20 coefficient bytes at report offset 8, then frequency, Q (Q8.8), gain (Q8.8) and filter at 28, 30, 32 and 34 and the marker 07 at 36"
+    },
+    {
+      "id": "peq_apply",
+      "command": 10,
+      "note": "APPLY_PEQ_REGISTERS: 00, 00, left mask, right mask (all bits of the bands, FF from eight bands)"
+    },
+    {
+      "id": "eq_save",
+      "command": 1,
+      "note": "SAVE_EQ_TO_FLASH: the normal persistence of the equalizer, no body"
     }
   ]
 }

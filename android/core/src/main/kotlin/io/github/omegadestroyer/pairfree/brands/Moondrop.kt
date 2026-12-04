@@ -118,7 +118,7 @@ private class MoondropDriver(host: DriverHost, private val product: MoondropMode
 
     /** The Sound tab opens over the bands the earbuds report once they have said their equalizer is there. */
     override fun eqSource(device: Paired, model: Model?): EqSource? {
-        val eq: BandEq = ((talk as? MoondropSession)?.bandEq?.takeIf { it.available }) ?: ((talk as? MoondropJiuSession)?.bandEq?.takeIf { it.available }) ?: return null
+        val eq: BandEq = ((talk as? MoondropSession)?.bandEq?.takeIf { it.available }) ?: ((talk as? MoondropJiuSession)?.bandEq?.takeIf { it.available }) ?: ((talk as? MoondropSpvSession)?.bandEq?.takeIf { it.available }) ?: return null
         val target = BandEqTarget(eq)
         return EqSource(eq.eqPresetNames to eq.eqBandsHz, target.layout, target) { existing -> eq.eqReport?.let { target.reportedAs(it, existing) } }
     }

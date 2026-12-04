@@ -105,8 +105,10 @@ class MoondropUsbTest {
     @Test
     fun theResetsThePowerCommandsAndTheUpdateModeAreNeverSent() {
         val s = spv()
-        for (no in listOf("4b0105 00", "4b0117 00", "4b012f 00", "4b012e 04 00 00 00 00", "4b0136 00", "4b01ff 00", "4b8005 00", "4b0101 00", "4b0160 00", "4b0109 0400", "4c802700", "4b802700 00")) assertFalse(s.allowed(no.bytes()), no)
+        for (no in listOf("4b0105 00", "4b0117 00", "4b012f 00", "4b012e 04 00 00 00 00", "4b0136 00", "4b01ff 00", "4b8005 00", "4b0160 00", "4b0109 0400", "4c802700", "4b802700 00")) assertFalse(s.allowed(no.bytes()), no)
         assertTrue(s.allowed("4b0128 0101".bytes()))
+        // The equalizer's own persistence is the one write of the old list that is sent.
+        assertTrue(s.allowed("4b010100".bytes()))
     }
 
     private fun jiu(): MoondropJiuSession {
@@ -159,5 +161,45 @@ class MoondropUsbTest {
         assertEquals(listOf("4b80240102"), s.takeReadBacks().map { it.hex() })
         assertTrue(s.allowed("4b8024 01 02".bytes()))
         assertFalse(s.allowed("4b8024 01 07".bytes()))
+    }
+
+    private fun band(index: Int, hz: Int, q256: Int, gain256: Int, filter: Int): ByteArray {
+        val r = ByteArray(37)
+        r[0] = 0x4b; r[1] = 0x80.toByte(); r[2] = 9; r[3] = 33; r[5] = index.toByte(); r[36] = 7
+        r[28] = hz.toByte(); r[29] = (hz shr 8).toByte(); r[30] = q256.toByte(); r[31] = (q256 shr 8).toByte()
+        r[32] = gain256.toByte(); r[33] = (gain256 shr 8).toByte(); r[34] = filter.toByte()
+        return r
+    }
+
+    @Test
+    fun theSpvEqualizerKeepsEachBandsFrequencyQAndFilterAndWritesTheFullForm() {
+        val s = spv()
+        val reads = s.start().map { it.hex() }.filter { it.startsWith("4b800902") }
+        assertEquals(List(8) { "4b80090200%02x".format(it) }, reads)
+        assertFalse(s.bandEq.available)
+        for (i in 0 until 8) s.feed(band(i, 100 * (i + 1), 256, if (i == 0) 768 else 0, if (i == 0) 1 else 2))
+        assertTrue(s.bandEq.available)
+        assertEquals(listOf(100, 200, 300, 400, 500, 600, 700, 800), s.bandEq.eqBandsHz)
+        assertEquals(3, s.bandEq.eqReport!!.gains!![0])
+        val frames = s.bandEq.eqCustomFrames(listOf(2, 0, 0, 0, 0, 0, 0, -3))!!
+        assertEquals(10, frames.size)
+        val first = frames[0]
+        assertEquals(37, first.size)
+        assertEquals("4b010921", first.copyOfRange(0, 4).hex())
+        assertEquals(1, first[34].toInt())
+        assertEquals(7, first[36].toInt())
+        // The frequency, Q (Q8.8) and gain (+2 dB is 512) at 28, 30 and 32, and the coefficients of that low shelf at 8.
+        assertEquals("6400" + "0001" + "0002", first.copyOfRange(28, 34).hex())
+        assertEquals(MoondropSpvIir.bytes(100.0, 1.0, 2.0, 1).hex(), first.copyOfRange(8, 28).hex())
+        assertEquals("4b010a04" + "0000" + "ffff", frames[8].hex())
+        assertEquals("4b010100", frames[9].hex())
+        // The last band's gain of -3 dB is Q8.8 0xFD00; the earbuds' band stays a peaking filter.
+        assertEquals("2003" + "0001" + "00fd", frames[7].copyOfRange(28, 34).hex())
+        for (f in frames) assertTrue(s.allowed(f), f.hex())
+        assertNull(s.bandEq.eqCustomFrames(listOf(1)))
+        // A reply that is not a plausible band is ignored.
+        val bad = spv()
+        bad.feed(band(0, 5, 256, 0, 2))
+        assertFalse(bad.bandEq.available)
     }
 }

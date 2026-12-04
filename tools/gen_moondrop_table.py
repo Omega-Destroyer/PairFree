@@ -22,8 +22,8 @@ def table():
     rows = []
     for row in models():
         if row["transport"] == "usb":
-            built = {"spv": "Battery, switches, ANC V3, prompt tones and post-gain", "jiu": "Five-band equalizer"}.get(row["chip"], "Not built yet")
-            cells = (row["name"], "USB (Windows)", built, "Awaiting hardware test")
+            built = {"spv": "Battery, switches, ANC V3, touch, prompt tones, post-gain and equalizer", "jiu": "Five-band equalizer"}.get(row["chip"], "Not built yet")
+            cells = (row["name"], "USB (Windows, Linux)", built, "Awaiting hardware test")
             rows.append("<tr>" + "".join(f"<td>{escape(cell)}</td>" for cell in cells) + "</tr>")
             continue
         controls = ["Battery", "touch controls where the earbuds list them"]

@@ -3197,3 +3197,45 @@ val generateMoondropTables = tasks.register<GenerateMoondropTables>("generateMoo
     packageName = "io.github.omegadestroyer.pairfree.protocol.moondrop"
     outputDir = layout.buildDirectory.dir("generated/moondrop")
 }
+
+/**
+ * The command ids a brand's vendor app uses, from data/<brand>/commands.json: one constant per id (`<FAMILY>_<ID>`), so GapAuditTest can check each is sent or explained.
+ * A brand whose app has no table of its own (Dell, Fairbuds: the docs' tables, docs/ADDING_A_VENDOR.md) lists its ids there.
+ */
+abstract class GenerateCommandIds : DefaultTask() {
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
+    abstract val commands: RegularFileProperty
+    @get:OutputDirectory abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        val data = JsonSlurper().parse(commands.get().asFile) as Map<*, *>
+        val pkg = data["package"] as String
+        val obj = data["object"] as String
+        val seen = mutableSetOf<String>()
+        val out = StringBuilder("// Generated from ${commands.get().asFile.parentFile.name}/commands.json. Do not edit.\npackage $pkg\n\ninternal object $obj {\n")
+        for (row in data["commands"] as List<*>) {
+            val c = row as Map<*, *>
+            val family = (c["family"] as String).uppercase()
+            val id = c["id"] as String
+            require(id.matches(Regex("[0-9A-Fa-f]{2,8}"))) { "id $id" }
+            val name = "${family}_${id.uppercase()}"
+            require(seen.add(name)) { "twice: $name" }
+            out.appendLine("    const val $name: Int = 0x$id")
+        }
+        out.appendLine("}")
+        val target = outputDir.get().asFile.resolve("$obj.kt")
+        target.parentFile.mkdirs()
+        target.writeText(out.toString())
+    }
+}
+
+val generateDellCommandTables = tasks.register<GenerateCommandIds>("generateDellCommandTables") {
+    commands = rootProject.layout.projectDirectory.file("../data/dell/commands.json")
+    outputDir = layout.buildDirectory.dir("generated/dellCommands")
+}
+
+val generateFairbudsCommandTables = tasks.register<GenerateCommandIds>("generateFairbudsCommandTables") {
+    commands = rootProject.layout.projectDirectory.file("../data/fairbuds/commands.json")
+    outputDir = layout.buildDirectory.dir("generated/fairbudsCommands")
+}

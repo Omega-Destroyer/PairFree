@@ -27,6 +27,8 @@ val dataDir: Directory = rootProject.layout.projectDirectory.dir("../data/soundp
 
 kotlin.sourceSets.main {
     kotlin.srcDir(tasks.named("generateDellModels"))
+    kotlin.srcDir(tasks.named("generateDellCommandTables"))
+    kotlin.srcDir(tasks.named("generateFairbudsCommandTables"))
     kotlin.srcDir(tasks.named("generateHuaweiTables"))
     kotlin.srcDir(tasks.named("generateBaseusTables"))
     kotlin.srcDir(tasks.named("generateCambridgeTables"))
@@ -83,6 +85,8 @@ tasks.test {
     inputs.dir(rootProject.layout.projectDirectory.dir("../data/1more")).withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.dir(rootProject.layout.projectDirectory.dir("../data/earfun")).withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.dir(rootProject.layout.projectDirectory.dir("../data/baseus")).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir(rootProject.layout.projectDirectory.dir("../data/dell")).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir(rootProject.layout.projectDirectory.dir("../data/fairbuds")).withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.file(rootProject.layout.projectDirectory.file("../tools/probe.py")).withPathSensitivity(PathSensitivity.RELATIVE)
     systemProperty("pairfree.data", dataDir.asFile.absolutePath)
 }

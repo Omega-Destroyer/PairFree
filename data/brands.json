@@ -188,10 +188,7 @@
     "slug": "dell",
     "table": "gen_dell_table",
     "deviations": {
-      "gap_audit": "the audit does not fit as built: Dell's generated table (DellCatalog.kt) is a model catalogue of 9 products; there is no table of feature ids, the commands are inline in DellTalk.kt and the Dell*.kt files (16 const val in DellTalk). Checked 2026-12-04; not compared with the vendor app's full list.",
-      "identify_test": "predates the check (2026-12-04); not investigated",
-      "test_input": "predates the check (2026-12-04); not investigated",
-      "commands_json": "predates the check (2026-12-04); not investigated"
+      "identify_test": "predates the check (2026-12-04); not investigated"
     }
   },
   "fairbuds": {
@@ -202,10 +199,7 @@
     "slug": "fairbuds",
     "table": "gen_fairbuds_table",
     "deviations": {
-      "gap_audit": "the audit does not fit as built: Fairbuds has no generated table of ids (its models come from data/fairbuds/devices.json) and its ids are constants inside the three sessions (Fairbuds2Talk 19, FairbudsTwsTalk 22, FairbudsXlTalk 24 const val). Checked 2026-12-04; not compared with the vendor app's full list.",
-      "gradle_task": "predates the check (2026-12-04); not investigated",
-      "test_input": "predates the check (2026-12-04); not investigated",
-      "commands_json": "predates the check (2026-12-04); not investigated"
+      "gradle_task": "predates the check (2026-12-04); not investigated"
     }
   },
   "moondrop": {

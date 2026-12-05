@@ -20,7 +20,7 @@ BRANDS = [
     dict(
         slug="soundpeats", page="soundpeats", name="SOUNDPEATS", app="PeatsAudio (the SOUNDPEATS app)",
         title="Open-source SOUNDPEATS app (a PeatsAudio alternative)",
-        lead="PairFree is a free, open-source Android and Windows app for SOUNDPEATS earbuds. It does what PeatsAudio, the official app, does, without an account or internet access.",
+        lead="PairFree is a free, open-source Android, Windows and Linux app for SOUNDPEATS earbuds. It does what PeatsAudio, the official app, does, without an account or internet access.",
         does=[
             "Battery for each earbud and the case.",
             "Noise control: off, noise cancelling and transparency, with their scenes and levels where the model has them.",
@@ -33,7 +33,7 @@ BRANDS = [
     dict(
         slug="soundcore", page="soundcore", name="Soundcore", app="the Soundcore app",
         title="Open-source Soundcore app (for Anker Soundcore earbuds)",
-        lead="PairFree is a free, open-source Android and Windows app that controls Soundcore (Anker) earbuds and headphones without the Soundcore app: no account, no internet access.",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Soundcore (Anker) earbuds and headphones without the Soundcore app: no account, no internet access.",
         does=[
             "Battery for each earbud and the case, and noise control (sound modes).",
             "The equalizer: Soundcore's presets and your own curves, on every model that has an equalizer.",
@@ -45,7 +45,7 @@ BRANDS = [
     dict(
         slug="bose", page="bose", name="Bose", app="the Bose Music app",
         title="Open-source Bose app (a Bose Music alternative)",
-        lead="PairFree is a free, open-source Android and Windows app that controls Bose headphones and earbuds without the Bose Music app. It never signs in to Bose and never contacts Bose's servers.",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Bose headphones and earbuds without the Bose Music app. It never signs in to Bose and never contacts Bose's servers.",
         does=[
             "Battery for each earbud and the case, or for the headphones.",
             "Listening modes (Quiet, Aware and the modes you set up in Bose's app) and the noise cancelling level.",
@@ -57,7 +57,7 @@ BRANDS = [
     dict(
         slug="jbl", page="jbl", name="JBL", app="the JBL Headphones app",
         title="Open-source JBL Headphones app alternative",
-        lead="PairFree is a free, open-source Android and Windows app that controls JBL earbuds and headphones without the JBL Headphones app: no account, no internet access.",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls JBL earbuds and headphones without the JBL Headphones app: no account, no internet access.",
         does=[
             "Battery, and noise control: noise cancelling, Ambient Aware and TalkThru, with adaptive noise cancelling where the model has it.",
             "The equalizer for every model, with JBL's presets and a curve of your own on ten bands.",
@@ -69,7 +69,7 @@ BRANDS = [
     dict(
         slug="sony", page="sony", name="Sony", app="the Sony | Sound Connect app",
         title="Open-source Sony headphones app (a Sound Connect alternative)",
-        lead="PairFree is a free, open-source Android and Windows app that controls Sony earbuds and headphones without Sony | Sound Connect: no account, no internet access.",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Sony earbuds and headphones without Sony | Sound Connect: no account, no internet access.",
         does=[
             "Battery, and noise control: noise cancelling and ambient sound, with the ambient level, voice focus and speak-to-chat.",
             "The equalizer, with the model's presets and, where it allows one, a curve of your own; Clear Bass and DSEE upscaling.",
@@ -81,7 +81,7 @@ BRANDS = [
     dict(
         slug="galaxy-buds", page="samsung", name="Samsung Galaxy Buds", app="Galaxy Wearable",
         title="Open-source Galaxy Buds app (without Galaxy Wearable)",
-        lead="PairFree is a free, open-source Android and Windows app that controls Samsung Galaxy Buds without Galaxy Wearable, and on any Android phone: no account, no internet access.",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Samsung Galaxy Buds without Galaxy Wearable, and on any Android phone: no account, no internet access.",
         does=[
             "Battery and noise control (noise cancelling and ambient sound).",
             "The equalizer: Samsung's presets on every model, and a nine-band custom curve on the Buds3 and later.",
@@ -104,7 +104,7 @@ BRANDS = [
     dict(
         slug="nothing", page="nothing", name="Nothing and CMF", app="the Nothing X app",
         title="Open-source Nothing X app alternative (Nothing Ear and CMF Buds)",
-        lead="PairFree is a free, open-source Android and Windows app that controls Nothing and CMF earbuds and headphones without the Nothing X app: no account, no internet access.",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Nothing and CMF earbuds and headphones without the Nothing X app: no account, no internet access.",
         does=[
             "Battery, noise control (off, noise cancelling and transparency) and the noise cancelling strength.",
             "The equalizer: presets and a curve of your own; bass boost, spatial audio and head tracking on the headphones.",
@@ -116,7 +116,7 @@ BRANDS = [
     dict(
         slug="pixel-buds", page="pixel", name="Google Pixel Buds", app="the Pixel Buds app",
         title="Open-source Pixel Buds app (for Android phones that are not Pixels)",
-        lead="PairFree is a free, open-source Android and Windows app for Google Pixel Buds: no account, no internet access, and it does not need a Pixel phone.",
+        lead="PairFree is a free, open-source Android, Windows and Linux app for Google Pixel Buds: no account, no internet access, and it does not need a Pixel phone.",
         does=[
             "Battery for each earbud and the case.",
             "Noise control on the Pixel Buds Pro, Pro 2 and 2a, and adaptive noise control on the Pro 2.",
@@ -140,7 +140,7 @@ BRANDS = [
     dict(
         slug="1more", page="1more", name="1MORE", app="1MORE's own app",
         title="Open-source 1MORE app alternative",
-        lead="PairFree is a free, open-source Android and Windows app that controls 1MORE earbuds and headphones without 1MORE's app: no account, no internet access.",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls 1MORE earbuds and headphones without 1MORE's app: no account, no internet access.",
         does=[
             "Battery for each earbud and the case, and noise control: the kind of noise cancelling and of transparency.",
             "The equalizer: the model's preset sounds and, on models with one, a curve of your own; spatial audio.",
@@ -152,7 +152,7 @@ BRANDS = [
     dict(
         slug="earfun", page="earfun", name="EarFun", app="the EarFun Audio app",
         title="Open-source EarFun app alternative (EarFun Audio)",
-        lead="PairFree is a free, open-source Android and Windows app that controls EarFun earbuds and headphones without the EarFun Audio app: no account, no internet access.",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls EarFun earbuds and headphones without the EarFun Audio app: no account, no internet access.",
         does=[
             "Battery for each earbud and the case, and noise control: the kind of noise cancelling and of ambient sound.",
             "The equalizer: EarFun's presets and a curve of your own.",
@@ -164,7 +164,7 @@ BRANDS = [
     dict(
         slug="cambridge", page="cambridge", name="Cambridge Audio", app="the Melomania app",
         title="Open-source Cambridge Audio Melomania app alternative",
-        lead="PairFree is a free, open-source Android and Windows app that controls Cambridge Audio's Melomania 1+ and Melomania Touch earbuds without the Melomania app: no account, no internet access.",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Cambridge Audio's Melomania 1+ and Melomania Touch earbuds without the Melomania app: no account, no internet access.",
         does=[
             "Battery for each earbud, and on the Touch ambient sound and its level.",
             "The equalizer: six presets and five gain bands from -6 to +6 dB.",
@@ -175,7 +175,7 @@ BRANDS = [
     dict(
         slug="sennheiser", page="sennheiser", name="Sennheiser", app="Sennheiser Smart Control",
         title="Open-source Sennheiser Smart Control alternative",
-        lead="PairFree is a free, open-source Android and Windows app that controls Sennheiser's Momentum, Accentum and CX earbuds and headphones that speak GAIA v3 without Smart Control: no account, no internet access.",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Sennheiser's Momentum, Accentum and CX earbuds and headphones that speak GAIA v3 without Smart Control: no account, no internet access.",
         does=[
             "Battery for each earbud and the case.",
             "Noise control (off, noise cancelling, transparency), anti-wind and adaptive noise cancelling.",
@@ -186,7 +186,7 @@ BRANDS = [
     dict(
         slug="jabra", page="jabra", name="Jabra", app="Jabra Sound+",
         title="Open-source Jabra Sound+ alternative",
-        lead="PairFree is a free, open-source Android and Windows app that controls Jabra's Elite and Evolve2 earbuds and headphones that speak Jabra's own protocol without Sound+: no account, no internet access.",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Jabra's Elite and Evolve2 earbuds and headphones that speak Jabra's own protocol without Sound+: no account, no internet access.",
         does=[
             "Battery for each earbud and the case.",
             "Noise control (off, noise cancelling, HearThrough) with its levels, and the modes the button cycles through.",
@@ -197,7 +197,7 @@ BRANDS = [
     dict(
         slug="skullcandy", page="skullcandy", name="Skullcandy", app="the Skullcandy app",
         title="Open-source Skullcandy app alternative",
-        lead="PairFree is a free, open-source Android and Windows app that controls Skullcandy earbuds and headphones without the Skullcandy app: no account, no internet access.",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Skullcandy earbuds and headphones without the Skullcandy app: no account, no internet access.",
         does=[
             "Battery for each earbud and the case, and noise control (off, noise cancelling, transparency) with its strength where the model has it.",
             "The equalizer: the earbuds' own presets and your own curve, on the models that have one, shown as the earbuds hold it.",
@@ -209,7 +209,7 @@ BRANDS = [
     dict(
         slug="baseus", page="baseus", name="Baseus", app="the Baseus app",
         title="Open-source Baseus app alternative",
-        lead="PairFree is a free, open-source app for adjusting supported Baseus audio devices over Bluetooth on Android and Windows, without an account.",
+        lead="PairFree is a free, open-source app for adjusting supported Baseus audio devices over Bluetooth on Android, Windows and Linux, without an account.",
         does=[
             "Battery, noise modes and cancellation strength.",
             "Eight-band custom EQ, presets, spatial audio and bass boost.",
@@ -220,7 +220,7 @@ BRANDS = [
     dict(
         slug="dell", page="dell", name="Dell Audio", app="Dell Audio",
         title="Open-source Dell Audio app alternative",
-        lead="PairFree is a free, open-source Android and Windows app that controls Dell headsets, earbuds and speakerphone without the Dell Audio app: no account, no internet access.",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Dell headsets, earbuds and speakerphone without the Dell Audio app: no account, no internet access.",
         does=[
             "Battery, noise control and transparency levels, on the models that have them.",
             "The equalizer: the headset's presets and your own curve with each band's frequency and Q, saved to the device.",
@@ -232,7 +232,7 @@ BRANDS = [
     dict(
         slug="fairbuds", page="fairbuds", name="Fairphone", app="Fairbuds",
         title="Open-source Fairbuds app alternative",
-        lead="PairFree is a free, open-source Android and Windows app that controls Fairphone's Fairbuds, Fairbuds 2 and Fairbuds XL without the Fairbuds app: no account, no internet access.",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Fairphone's Fairbuds, Fairbuds 2 and Fairbuds XL without the Fairbuds app: no account, no internet access.",
         does=[
             "Battery, and on the Fairbuds 2 noise control with its levels.",
             "The equalizer: the earbuds' presets and your own curve, with each band's frequency and Q on the Fairbuds 2 and XL.",
@@ -255,7 +255,7 @@ BRANDS = [
     dict(
         slug="huawei", page="huawei", name="Huawei and Honor", app="HUAWEI Audio Connect (formerly AI Life)",
         title="Open-source HUAWEI AI Life alternative for FreeBuds",
-        lead="PairFree is a free, open-source Android and Windows app that controls Huawei FreeBuds, FreeClip, FreeLace, Eyewear and Honor earbuds without HUAWEI AI Life: no account, no internet access.",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Huawei FreeBuds, FreeClip, FreeLace, Eyewear and Honor earbuds without HUAWEI AI Life: no account, no internet access.",
         does=[
             "Battery for each earbud and the case, and noise control with its levels where the model has it.",
             "The equalizer: the earbuds' own sounds, your own curves where the model keeps them, and the saved ones.",
@@ -267,7 +267,7 @@ BRANDS = [
     dict(
         slug="oneplus", page="oneplus", name="OnePlus and OPPO", app="HeyMelody",
         title="Open-source HeyMelody alternative for OnePlus and OPPO earbuds",
-        lead="PairFree is a free, open-source Android and Windows app that controls OnePlus and OPPO earbuds without HeyMelody: no account, no internet access.",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls OnePlus and OPPO earbuds without HeyMelody: no account, no internet access.",
         does=[
             "Battery for each earbud and the case.",
             "Noise control: off, noise cancelling and transparency, on the models that have them.",
@@ -282,7 +282,7 @@ QUESTIONS = [
         "Is there an open-source app for my earbuds?",
         "Yes, for the brands above. PairFree is one open-source app (GPL-3.0) that talks directly to the earbuds over Bluetooth, "
         "so one app can replace the Soundcore, Bose Music, JBL Headphones, Sony Sound Connect, Galaxy Wearable, Nothing X, PeatsAudio, "
-        "QCY, 1MORE, EarFun, Melomania, Sennheiser Smart Control, Jabra Sound+, Skullcandy, HUAWEI AI Life and HeyMelody apps, on Android and on Windows.",
+        "QCY, 1MORE, EarFun, Melomania, Sennheiser Smart Control, Jabra Sound+, Skullcandy, HUAWEI AI Life and HeyMelody apps, on Android, on Windows and on Linux.",
     ),
     (
         "Does it work without an account or internet?",
@@ -300,18 +300,20 @@ QUESTIONS = [
         "Not at the same time: only one app can hold the control connection to a pair of earbuds. Close the brand's own app first.",
     ),
     (
-        "Is there a Windows app for my earbuds?",
-        "Almost none of these brands makes one, and PairFree for Windows is a small portable program that fills the gap: noise cancelling, the equalizer, "
-        "touch controls and the rest, from a window with a tray icon. It needs Windows 10 (1809) or 11, 64-bit, and every brand is there except AirPods "
-        "and the Beats on Apple's chips, which Windows gives programs no way to reach.",
+        "Is there a Windows or Linux app for my earbuds?",
+        "Almost none of these brands makes one, and PairFree for Windows and Linux fills the gap: noise cancelling, the equalizer, "
+        "touch controls and the rest, from a window with a tray icon. The Windows program needs Windows 10 (1809) or 11, 64-bit. The Linux "
+        "program needs GTK 4 and BlueZ. Every brand is there except AirPods and the Beats on Apple's chips, which neither system gives "
+        "programs a way to reach; on Linux, the models that need a Bluetooth LE scan and Bose over USB-C are not there yet.",
     ),
     (
         "Which phones and PCs does it need?",
-        "Android 12 or later, or Windows 10 (version 1809) or 11. AirPods need Android 17, or one of the few phones on Android 16 that already open their settings channel.",
+        "Android 12 or later, Windows 10 (version 1809) or 11, or a Linux desktop with GTK 4 and BlueZ. AirPods need Android 17, or one of the few phones on Android 16 that already open their settings channel.",
     ),
     (
         "Where do I get it?",
-        "The Android app is on F-Droid and on the GitHub releases page (the same APK, signed with the same key). The Windows program, PairFree.exe, is on the GitHub releases page.",
+        "The Android app is on F-Droid and on the GitHub releases page (the same APK, signed with the same key). The Windows program, PairFree.exe, "
+        "and the Linux tarball, PairFree-<version>-linux-x86_64.tar.gz, are on the GitHub releases page.",
     ),
 ]
 
@@ -351,6 +353,18 @@ WINDOWS_BLURB = (
 
 WINDOWS_NOT_APPLE = "AirPods and the Beats on Apple's chips are not on Windows: Windows gives programs no way to open their settings channel."
 
+LINUX_BLURB = (
+    "PairFree for Linux is the same program, drawn with GTK 4 in a window made for a mouse, with the battery and quick switches in the "
+    "system tray. It needs GTK 4 and BlueZ, with the earbuds paired in the system's Bluetooth settings, and covers the classic serial "
+    "channel and Bluetooth LE command services. The models it cannot open yet are listed in [docs/LINUX.md]"
+    f"({REPO}/blob/main/docs/LINUX.md): the ones that need a Bluetooth LE scan (QCY, Skullcandy's Qualcomm models) and Bose over USB-C."
+)
+
+LINUX_NOT_APPLE = "AirPods and the Beats on Apple's chips are not on Linux either: PairFree has no Linux implementation of their settings channel."
+
+LINUX_QCY = "QCY earbuds cannot be opened on Linux yet: their protocol needs a Bluetooth LE scan that the Linux build does not do."
+LINUX_SKULLCANDY = "Skullcandy's Qualcomm models cannot be opened on Linux yet: they need a Bluetooth LE scan that the Linux build does not do."
+
 
 def url(slug):
     return f"{SITE}/open-source-{slug}-app/"
@@ -368,6 +382,11 @@ def brand_page(b, models, tried):
     )
     other = "\n".join(f"- [{o['name']}]({url(o['slug'])})" for o in BRANDS if o is not b)
     windows = WINDOWS_BLURB + (" " + WINDOWS_NOT_APPLE if b["slug"] == "airpods-beats" else f" {b['name']} is covered.")
+    linux = LINUX_BLURB + {
+        "airpods-beats": " " + LINUX_NOT_APPLE,
+        "qcy": " " + LINUX_QCY,
+        "skullcandy": " " + LINUX_SKULLCANDY,
+    }.get(b["slug"], "")
     pics = shots(("android-home", 250, "PairFree on Android: Home"), ("android-sound", 250, "PairFree on Android: Sound"),
                  ("windows-home", 420, "PairFree on Windows: Home"))
     table = features_table(b["page"])
@@ -386,9 +405,11 @@ Each model shows only the settings it has:
 
 {bullets}
 
-## On Windows too
+## On Windows and Linux too
 
 {windows}
+
+{linux}
 
 {pics}
 
@@ -412,11 +433,11 @@ The same list is on [GitHub]({REPO}/blob/main/docs/devices/{b['page']}.md).
 - **One app for several brands.** The same screens for every brand, instead of one app per pair of earbuds.
 - **Open source.** GPL-3.0; the protocol is documented in the repository with tests, so anyone can check what the app sends to the earbuds.
 - **Small and quick:** about 8 MB on Android and 26 MB on Windows and Linux, and reproducible: the published APK can be rebuilt from the source.
-- **On Windows as well as Android,** where most of these brands have no app at all.
+- **On Windows and Linux as well as Android,** where most of these brands have no app at all.
 
 ## Get PairFree
 
-On Android, PairFree is on [F-Droid](https://f-droid.org/packages/io.github.omegadestroyer.pairfree/) and on the [GitHub releases page]({REPO}/releases/latest); it needs Android 12 or later. On Windows 10 or 11, download `PairFree.exe` from the same releases page and run it.
+On Android, PairFree is on [F-Droid](https://f-droid.org/packages/io.github.omegadestroyer.pairfree/) and on the [GitHub releases page]({REPO}/releases/latest); it needs Android 12 or later. On Windows 10 or 11, download `PairFree.exe` from the same releases page and run it. On Linux, download `PairFree-<version>-linux-x86_64.tar.gz` from the releases page, unpack it and run `./install.sh` or `./PairFree`.
 
 ## Other brands
 
@@ -438,18 +459,22 @@ def home(rows):
     faq = "\n\n".join(f"### {q}\n\n{a}" for q, a in QUESTIONS)
     return f"""---
 layout: page
-title: "PairFree: open-source earbud and headphone app for Android and Windows"
-description: "A free, open-source app for Android and Windows that controls earbuds and headphones of many brands: Soundcore, Bose, JBL, Sony, Galaxy Buds, AirPods, Nothing, Pixel Buds, SOUNDPEATS, QCY, Jabra, Sennheiser, Skullcandy and more. No account, no internet."
+title: "PairFree: open-source earbud app for Android, Windows and Linux"
+description: "A free, open-source app for Android, Windows and Linux that controls earbuds and headphones of many brands: Soundcore, Bose, JBL, Sony, Galaxy Buds, AirPods, Nothing, Pixel Buds, SOUNDPEATS, QCY, Jabra, Sennheiser, Skullcandy and more. No account, no internet."
 permalink: /
 ---
 
-PairFree is a free, open-source app for **Android and Windows** that replaces the brand-specific apps for wireless earbuds and headphones with one light, fast one. It talks to your earbuds directly over Bluetooth to set noise cancelling, the equalizer, touch controls and more. It has no account, no internet access and no ads.
+PairFree is a free, open-source app for **Android, Windows and Linux** that replaces the brand-specific apps for wireless earbuds and headphones with one light, fast one. It talks to your earbuds directly over Bluetooth to set noise cancelling, the equalizer, touch controls and more. It has no account, no internet access and no ads.
 
-## Now on Windows
+## Now on Windows and Linux
 
 {WINDOWS_BLURB} {WINDOWS_NOT_APPLE}
 
 {shots(("windows-home", 420, "PairFree on Windows: Home"), ("windows-sound", 420, "PairFree on Windows: Sound"))}
+
+## On Linux
+
+{LINUX_BLURB} {LINUX_NOT_APPLE}
 
 ## On Android
 
@@ -477,7 +502,7 @@ Each model shows only what it has: the battery of each earbud and the case, nois
 
 ## Get PairFree
 
-On Android, PairFree is on [F-Droid](https://f-droid.org/packages/io.github.omegadestroyer.pairfree/) and on the [GitHub releases page]({REPO}/releases/latest). On Windows 10 or 11, download `PairFree.exe` from the same page and run it. The source is at [github.com/Omega-Destroyer/PairFree]({REPO}).
+On Android, PairFree is on [F-Droid](https://f-droid.org/packages/io.github.omegadestroyer.pairfree/) and on the [GitHub releases page]({REPO}/releases/latest). On Windows 10 or 11, download `PairFree.exe` from the same page and run it. On Linux, download `PairFree-<version>-linux-x86_64.tar.gz`, unpack it and run `./install.sh` or `./PairFree`. The source is at [github.com/Omega-Destroyer/PairFree]({REPO}).
 
 ## Questions
 

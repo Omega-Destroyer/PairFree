@@ -220,7 +220,7 @@ public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
             }
             DETECTION -> {
                 // Whatever the earbuds answer to the wind and environment reads and writes, for the device report (issue #138).
-                detectionLog.addLast("%02x %02x ".format(packet.type, packet.status) + data.joinToString(" ") { "%02x".format(it.u8()) })
+                detectionLog.addLast((listOf(packet.type, packet.status) + data.map { it.u8() }).joinToString(" ") { it.toString(16).padStart(2, '0') })
                 if (detectionLog.size > DETECTION_LOG) detectionLog.removeFirst()
                 if (packet.status == 0 && data.size >= 2 && data[1].u8() in 0..1) {
                     when (data[0].u8()) {

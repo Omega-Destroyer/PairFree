@@ -12,7 +12,7 @@
 #   ./install.sh --yes        do not ask before installing the missing libraries
 #   ./install.sh --help       this text
 #
-#   curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.23.1/tools/install_linux.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.24.0/tools/install_linux.sh | sh
 #
 # The same installer, fetched from the upstream repository at the tag of a release: with no PairFree
 # next to it (piped from curl, or the installer on its own) it downloads that release's tarball and
@@ -32,7 +32,7 @@ PROG=PairFree
 UPSTREAM=Omega-Destroyer/PairFree
 # The release this installer downloads when PairFree is not next to it (tools/test_package_linux.py
 # keeps it equal to the app's version and to the tag in the one-liners of the README and docs/LINUX.md).
-RELEASE_VERSION=0.23.1
+RELEASE_VERSION=0.24.0
 # The release key's public half (UpdateKeyData.kt in desktop/shell carries the same two numbers; a test
 # keeps them equal). PAIRFREE_TEST_KEY_X and PAIRFREE_TEST_KEY_Y replace it: for the tests' own key
 # pair only, never set them to install anything.
@@ -116,7 +116,7 @@ Without PairFree beside it, the installer downloads that release's PairFree-<ver
 and its .sig from GitHub's release files and installs nothing unless the signature verifies against
 PairFree's release key. The one-liner, pinned to a release:
 
-  curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.23.1/tools/install_linux.sh | sh
+  curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.24.0/tools/install_linux.sh | sh
 EOF
 }
 

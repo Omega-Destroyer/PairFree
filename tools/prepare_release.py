@@ -5,7 +5,7 @@
 What it does, on the working tree and nowhere else:
   - raises the version by the rule of CLAUDE.md (a new vendor: minor + 1 and patch 0; more models or a fix: patch + 1) in android/app/build.gradle.kts
     (versionName and versionCode = x * 1,000,000 + y * 1,000 + z), desktop/shell AppVersion.kt, README.md ("Latest release: vX.Y.Z" and the install script URL)
-    and docs/LINUX.md; tools/test_version.py and tools/test_package_linux.py then agree;
+    docs/LINUX.md and RELEASE_VERSION in tools/install_linux.sh; tools/test_version.py and tools/test_package_linux.py then agree;
   - writes a release-notes draft and reply drafts that name the exact version into the drafts folder (default E:\\Builds\\releases) and reflows them;
   - runs the release gate and lists what it says, and prints the items only the owner can do.
 It never tags, pushes, builds the release, uploads or posts: the owner does those (the gate's hook blocks tags and releases from the agent anyway).
@@ -101,6 +101,7 @@ def main(argv=None):
     rewrite(APP_VERSION, [(f'APP_VERSION = "{o}"', f'APP_VERSION = "{n}"')], a.dry_run)
     rewrite(ROOT / "README.md", [(f"Latest release: v{o}", f"Latest release: v{n}"), (f"/PairFree/v{o}/tools/install_linux.sh", f"/PairFree/v{n}/tools/install_linux.sh")], a.dry_run)
     rewrite(ROOT / "docs/LINUX.md", [(f"/PairFree/v{o}/tools/install_linux.sh", f"/PairFree/v{n}/tools/install_linux.sh")], a.dry_run)
+    rewrite(ROOT / "tools/install_linux.sh", [(f"RELEASE_VERSION={o}", f"RELEASE_VERSION={n}"), (f"/PairFree/v{o}/tools/install_linux.sh", f"/PairFree/v{n}/tools/install_linux.sh")], a.dry_run)
     notes, replies = drafts(a.brand, new, [int(i) for i in a.issues.split(",") if i.strip()], a.pr)
     if not a.dry_run:
         a.drafts.mkdir(parents=True, exist_ok=True)

@@ -810,6 +810,10 @@
     <string name="setting_op_eq_new">Add a custom equalizer</string>
     <string name="setting_op_switch_device">Switch device</string>
     <string name="setting_op_spatial">Spatial audio</string>
+    <string name="setting_op_codec">Audio codec</string>
+    <string name="setting_op_codec_note">Takes effect only when your phone or tablet supports the chosen codec and has it turned on. LDAC uses more battery and may sound choppy in some situations.</string>
+    <string name="setting_op_codec_body">Changing the codec restarts the earbuds, and they reconnect to your phone on their own. Continue?</string>
+    <string name="setting_op_codec_confirm">Apply</string>
     <string name="op_spatial_fixed">Fixed</string>
     <string name="op_spatial_head">Head tracking</string>
     <string name="setting_op_noise_level">Noise cancelling level</string>

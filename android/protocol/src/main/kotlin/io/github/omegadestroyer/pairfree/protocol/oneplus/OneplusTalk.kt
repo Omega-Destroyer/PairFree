@@ -25,5 +25,5 @@ public class OneplusTalk(model: OneplusModel?) : SessionTalk<ByteArray>() {
     override fun bytes(message: ByteArray): ByteArray = message
     override fun set(command: Command, value: Int): List<ByteArray>? = session.set(command, value)
     override fun change(change: SettingChange): List<ByteArray>? = session.change(change)
-    override fun feed(bytes: ByteArray): Fed = Fed(session.receive(bytes))
+    override fun feed(bytes: ByteArray): Fed = session.receive(bytes).let { Fed(it, now = session.takeOutbox()) }
 }

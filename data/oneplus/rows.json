@@ -7,6 +7,7 @@
   ],
   "complete": true,
   "titles": {
+    "op_codec": "setting_op_codec",
     "op_custom_eq": "setting_op_custom_eq",
     "op_eq_new": "setting_op_eq_new",
     "op_eq_preset": "setting_op_eq_preset",
@@ -32,7 +33,11 @@
     "op_sw_9": "setting_op_sw_9",
     "op_tap_level": "setting_op_tap_level"
   },
+  "notes": {
+    "op_codec": "setting_op_codec_note"
+  },
   "groups": {
+    "oneplus_codec": "setting_group_codec",
     "oneplus_head_motion": "setting_group_head_motion",
     "oneplus_peers": "setting_group_peers",
     "oneplus_sound_switches": "setting_group_sound"
@@ -108,9 +113,27 @@
       "head_tracking": [
         "op_spatial_head"
       ]
+    },
+    "t_op_codec": {
+      "sbc": "=SBC",
+      "aac": "=AAC",
+      "ldac": "=LDAC",
+      "aptx": "=aptX",
+      "aptx_hd": "=aptX HD",
+      "aptx_adaptive": "=aptX Adaptive",
+      "lhdc": "=LHDC"
+    }
+  },
+  "confirm": {
+    "choices": {
+      "op_codec": {
+        "body": "setting_op_codec_body",
+        "confirm": "setting_op_codec_confirm"
+      }
     }
   },
   "option_keys": {
+    "op_codec": "t_op_codec",
     "op_head_motion": "t_op_head_motion",
     "op_noise_level": "t_op_noise_level",
     "op_noise_mode": "t_op_noise_mode",

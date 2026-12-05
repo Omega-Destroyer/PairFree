@@ -70,4 +70,7 @@ fun main(args: Array<String>) {
         }
         app
     }
+    if (io.github.omegadestroyer.pairfree.linux.takeRestartAfterUpdate()) {
+        io.github.omegadestroyer.pairfree.linux.restartUpdatedProgram()
+    }
 }

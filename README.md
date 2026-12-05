@@ -41,7 +41,7 @@ AirPods need Android 17, or one of the few phones on Android 16 that already ope
 
 - **No account, no internet.** Nothing to sign up for. The Android app does not even have the internet permission.
 - **Nothing leaves your phone or computer** unless you share it yourself, such as a device report or an equalizer profile. No ads, no analytics, no
-  crash reports. (The Windows program asks once whether it may look for updates on GitHub, and does nothing else online; Linux has no update check.)
+  crash reports. (The Windows and Linux programs ask once whether they may look for updates on GitHub, and do nothing else online.)
 - **One app instead of a drawer full of them.** Every brand gets the same screens.
 - **Light and quick.** About 8 MB on Android and 26 MB on Windows and Linux (7 MB to download on Linux), with no login and no server to wait for.
 - **Open source** (GPL-3.0), with every protocol documented and tested, and reproducible Android builds.
@@ -108,7 +108,7 @@ It needs GTK 4 and BlueZ, which every mainstream desktop has, and the earbuds pa
 It talks to the earbuds over BlueZ, both the classic serial channel most brands use and Bluetooth LE command services.
 
 **Left out for now:** earbuds that can only be found by scanning for a Bluetooth LE advert (every QCY model among them), AirPods and the Beats on
-Apple's chips, Bose over USB-C, and an update check. Stock GNOME shows no tray icons without an extension, and without a tray, closing the window ends
+Apple's chips, and Bose over USB-C. Stock GNOME shows no tray icons without an extension, and without a tray, closing the window ends
 PairFree. A JBL Endurance Peak 4 has been tried on real earbuds with an earlier build; the release builds were checked to start on Ubuntu 24.04, Debian 13 and
 Fedora 44. [PairFree for Linux](docs/LINUX.md) has the details.
 

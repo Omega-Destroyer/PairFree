@@ -114,6 +114,27 @@ class OneplusSessionTest {
     }
 
     @Test
+    fun theAdaptiveModeIsAChoiceAmongTheModelsTopModes() {
+        // The Buds 4 list an auto mode (protocol index 11), which HeyMelody names Adaptive: the shared three positions cannot select it (issue #199).
+        val s = OneplusSession(OneplusModels.byId("065414"))
+        s.start()
+        s.receive(reply(0x010C, 0, 1, 1, 0x02))
+        val row = s.groups.flatMap { it.settings }.first { it.key == OneplusSession.MODE_KEY } as Setting.Choice
+        assertEquals(listOf("noise_cancelling", "auto", "transparency", "off"), row.options)
+        assertEquals("noise_cancelling", row.value)
+        // Index 11 is bit 3 of the second byte of the bitmap.
+        val frame = parsed(s.change(SettingChange.Choice(OneplusSession.MODE_KEY, "auto"))!!.single())
+        assertEquals("0404", "%04x".format(frame.command))
+        assertEquals("01010008", frame.payload.joinToString("") { "%02x".format(it) })
+        assertEquals("auto", (s.groups.flatMap { it.settings }.first { it.key == OneplusSession.MODE_KEY } as Setting.Choice).value)
+        // A model with no auto mode keeps the shared control only.
+        val plain = budsPro2()
+        plain.start()
+        plain.receive(reply(0x010C, 0, 1, 1, 0x02))
+        assertTrue(plain.groups.flatMap { it.settings }.none { it.key == OneplusSession.MODE_KEY } || OneplusModels.byId("062014")!!.noise.any { it.type == "auto" })
+    }
+
+    @Test
     fun touchControlsAreReadAsKeyRecordsAndWrittenAsTheAppDid() {
         val s = budsPro2()
         val start = s.start().map { parsed(it) }

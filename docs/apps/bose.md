@@ -26,7 +26,7 @@ Almost none of these brands makes a Windows app, so on a PC their earbuds are pl
 
 ## Bose models
 
-PairFree knows 22 Bose models. No model of this brand has been tried on real earbuds with PairFree yet; support comes from the brand's own app and reports.
+PairFree knows 22 Bose models. Models that have been tried on real earbuds: QC Ultra 2 HP, QuietComfort Headphones.
 
 Bose support is built from Bose's own app and checked against an open-source project that was used with seven Bose models. It has not been tried on Bose headphones with PairFree yet.
 
@@ -37,7 +37,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <div style="overflow-x:auto">
 22 models, by the names and product ids Bose's own app gives them. Each device reports its product id when PairFree connects and answers only for the settings it has, so a Bose model missing here works the same way.
 
-<b>Tested</b> (0): tried with PairFree. <b>bosectl</b> (8): <a href="https://github.com/aaronsb/bosectl">bosectl</a> (commit <code>70570b2</code>) was tried on it, with the messages PairFree sends; its notes do not say which QC35 it was, so both are marked. <b>Not tested</b>: from Bose's app alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
+<b>Tested</b> (2): tried with PairFree. <b>bosectl</b> (6): <a href="https://github.com/aaronsb/bosectl">bosectl</a> (commit <code>70570b2</code>) was tried on it, with the messages PairFree sends; its notes do not say which QC35 it was, so both are marked. <b>Not tested</b>: from Bose's app alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
 
 <table>
 <tr><th>Model</th><th>Product</th><th>Type</th><th>Status</th></tr>
@@ -45,9 +45,9 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>QuietComfort 35 Series 2</td><td><code>4020</code></td><td>Headphones</td><td>bosectl</td></tr>
 <tr><td>NC 700 Headphones</td><td><code>4024</code></td><td>Headphones</td><td>Not tested</td></tr>
 <tr><td>QC 45</td><td><code>4039</code></td><td>Headphones</td><td>bosectl</td></tr>
-<tr><td>QuietComfort Headphones</td><td><code>4075</code></td><td>Headphones</td><td>bosectl</td></tr>
+<tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/bose/reports/4075_1.0.6.txt">QuietComfort Headphones</a></td><td><code>4075</code></td><td>Headphones</td><td>Tested</td></tr>
 <tr><td>QC Ultra Headphones</td><td><code>4066</code></td><td>Headphones</td><td>Not tested</td></tr>
-<tr><td>QC Ultra 2 HP</td><td><code>4082</code></td><td>Headphones</td><td>bosectl</td></tr>
+<tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/bose/reports/4082_10.12.14_usb.txt">QC Ultra 2 HP</a></td><td><code>4082</code></td><td>Headphones</td><td>Tested</td></tr>
 <tr><td>QC 2 HP</td><td><code>4083</code></td><td>Headphones</td><td>Not tested</td></tr>
 <tr><td>SoundSport Free</td><td><code>4018</code></td><td>Earbuds</td><td>Not tested</td></tr>
 <tr><td>Sport Earbuds</td><td><code>402D</code></td><td>Earbuds</td><td>Not tested</td></tr>

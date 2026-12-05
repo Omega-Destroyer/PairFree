@@ -55757,7 +55757,8 @@
       "reports": [
         "data/soundpeats/reports/S7_0.0.26.txt",
         "data/soundpeats/reports/S7_0.0.26_recording_peatsaudio.txt",
-        "data/soundpeats/reports/S7_0.0.26_recording.txt"
+        "data/soundpeats/reports/S7_0.0.26_recording.txt",
+        "data/soundpeats/reports/S7_0.0.26_recording_dolby_on.txt"
       ],
       "notes": "A user's device report and recordings of PeatsAudio and SOUNDPEATS (GitHub issues #99 and #102). PeatsAudio's presets are the table's byte for byte; its Classic curve, which is also its flat one, sends 0.1 dB on the adjustable bands, so those are the base here.",
       "eq_merge": "append_after_classic",
@@ -64778,7 +64779,8 @@
       "reports": [
         "data/soundpeats/reports/S19_0.2.9.txt",
         "data/soundpeats/reports/S19_0.2.9_recording_peatsaudio.txt",
-        "data/soundpeats/reports/S19_0.2.9_recording.txt"
+        "data/soundpeats/reports/S19_0.2.9_recording.txt",
+        "data/soundpeats/reports/S19_0.2.9_recording_spatial_on.txt"
       ],
       "notes": "A user's device report and recordings of PeatsAudio and SOUNDPEATS (GitHub issues #98 and #101). PeatsAudio's presets are the table's byte for byte; its Classic curve, which is also its flat one, sends 0.1 dB on the adjustable bands, so those are the base here.",
       "eq_merge": "append_after_classic",

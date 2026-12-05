@@ -9553,7 +9553,8 @@ T	shared_mode	setting_shared_mode
 N	shared_mode	setting_shared_mode_note
 T	sidetone	setting_sidetone
 N	sidetone	setting_sidetone_note
-T	sidetone_level	setting_sidetone
+T	sidetone_level	setting_bose_self_voice
+N	sidetone_level	setting_sidetone_note
 OD	sidetone_level	setting_level_high
 O	sidetone_level	low	setting_level_low
 O	sidetone_level	medium	setting_level_medium

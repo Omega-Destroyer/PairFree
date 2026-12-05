@@ -12,6 +12,7 @@
     "op_eq_preset": "setting_op_eq_preset",
     "op_head_motion": "setting_op_head_answer",
     "op_noise_level": "setting_op_noise_level",
+    "op_noise_mode": "noise_control",
     "op_peer_connect": "setting_op_peer_connect",
     "op_peer_disconnect": "setting_op_peer_disconnect",
     "op_prompt_volume": "setting_op_prompt_volume",
@@ -77,6 +78,23 @@
         "op_level_strong"
       ]
     },
+    "t_op_noise_mode": {
+      "off": [
+        "action_off"
+      ],
+      "noise_cancelling": [
+        "anc_cancelling"
+      ],
+      "auto": [
+        "scene_adaptive"
+      ],
+      "transparency": [
+        "anc_transparency"
+      ],
+      "*": [
+        "{H}"
+      ]
+    },
     "t_op_spatial": {
       "*": [
         "action_off"
@@ -95,6 +113,7 @@
   "option_keys": {
     "op_head_motion": "t_op_head_motion",
     "op_noise_level": "t_op_noise_level",
+    "op_noise_mode": "t_op_noise_mode",
     "op_spatial": "t_op_spatial"
   },
   "option_prefixes": {}

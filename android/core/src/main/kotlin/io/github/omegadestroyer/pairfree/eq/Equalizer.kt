@@ -137,12 +137,18 @@ data class EqState(
      * for a preset, its gain minus the base curve's at the same band.
      */
     val curve: List<Double>
-        get() = preset?.let(layout::ownBands)?.takeIf { it.size == layout.bands.size }
-            ?.mapIndexed { i, b -> b.gainDb - layout.bands[i].gainDb }
-            ?: setting.gains
+        get() {
+            val own = presetBands ?: return setting.gains
+            // A preset with as many bands as the user's curve is compared band by band; one with other bands (the Clip1's presets carry 8 of its 10) at the same pitch.
+            return if (own.size == layout.bands.size) own.mapIndexed { i, b -> b.gainDb - layout.bands[i].gainDb }
+            else own.map { b -> b.gainDb - (layout.bands.firstOrNull { it.hz == b.hz } ?: layout.bands.firstOrNull())?.gainDb.let { it ?: 0.0 } }
+        }
 
-    /** The bands of [curve], leaving out the layout's fixed bands. A preset may move some bands. */
-    val curveBands: List<EqBand> get() = preset?.let(layout::ownBands)?.takeIf { it.size == layout.bands.size } ?: bands
+    /** The bands of [curve], leaving out the layout's fixed bands. A preset may move some bands, or hold fewer than the user's curve (issue #127: its graph stayed flat). */
+    val curveBands: List<EqBand> get() = presetBands ?: bands
+
+    /** The preset's own bands, after the layout's fixed ones; null when no preset is on or it has none of its own. */
+    private val presetBands: List<EqBand>? get() = preset?.let(layout::ownBands)?.takeIf { it.isNotEmpty() }
 
     /** The user's curve's bands, where the user put them. */
     val bands: List<EqBand> get() = layout.tuned(setting.tune).bands

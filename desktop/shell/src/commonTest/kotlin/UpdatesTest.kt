@@ -24,6 +24,17 @@ class UpdatesTest {
     }
 
     @Test
+    fun linuxReleaseFindsTheTarballAndItsSignature() {
+        val release = Updates.parseLatest(
+            """{"tag_name":"v0.24.0","assets":[
+              {"name":"PairFree-0.24.0-linux-x86_64.tar.gz","browser_download_url":"https://example/tar"},
+              {"name":"PairFree-0.24.0-linux-x86_64.tar.gz.sig","browser_download_url":"https://example/sig"}]}"""
+        ) { Updates.linuxProgramName(it) }!!
+        assertEquals("https://example/tar", release.programUrl)
+        assertEquals("https://example/sig", release.signatureUrl)
+    }
+
+    @Test
     fun aReleaseWithoutTheProgramStillReadsAndAnswerThatIsNoReleaseDoesNot() {
         assertNull(Updates.parseLatest("""{"tag_name":"v0.15.0","assets":[]}""")!!.programUrl)
         assertNull(Updates.parseLatest("""{"message":"Not Found"}"""))

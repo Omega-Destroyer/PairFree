@@ -330,4 +330,37 @@ class OneplusSessionTest {
         assertEquals(io.github.omegadestroyer.pairfree.protocol.FitResult(io.github.omegadestroyer.pairfree.protocol.FitResult.Fit.GOOD, io.github.omegadestroyer.pairfree.protocol.FitResult.Fit.NOT_FIT), s.state.fit)
         assertEquals(null, OneplusSession(OneplusModels.ALL.first { !it.fitTest }).startFitTest())
     }
+
+    @Test
+    fun theCodecChoiceIsReadWhenTheCapabilitiesListItAndWrittenAsHeyMelodyDoes() {
+        // The catalog's highAudio models (Enco X2, Air3 Pro, Free3) have HeyMelody's codec screen; no other model does.
+        assertEquals(listOf("063C10", "065C10", "066010"), OneplusModels.ALL.filter { it.codecChoice }.map { it.id }.sorted())
+        val s = OneplusSession(OneplusModels.byId("063C10"))
+        assertEquals(emptyList<ByteArray>(), s.takeOutbox())
+        // Capabilities with bit 17 (0114) and bit 37 (0123, 041A): the two reads follow at once, once.
+        s.receive(reply(0x0100, 0, 0, 0, 0x02, 0, 0x20, 0, 0, 0, 0))
+        val reads = s.takeOutbox().map { parsed(it) }
+        assertEquals(listOf(0x0114, 0x0123), reads.map { it.command })
+        assertTrue(reads.all { s.allowed(OneplusPacket(it.command, it.sequence, it.payload).bytes()) })
+        s.receive(reply(0x0100, 0, 0, 0, 0x02, 0, 0x20, 0, 0, 0, 0))
+        assertEquals(emptyList<ByteArray>(), s.takeOutbox())
+        assertTrue(s.groups.none { it.key == "oneplus_codec" })
+        // 0x87 = codecs 1, 2, 3 and 8; LHDC 7 is dropped when 8 is there, the order is HeyMelody's (8, 7, 3, 6, 5, 4, 2, 1).
+        s.receive(reply(0x0123, 0, 0x87, 0x00))
+        s.receive(reply(0x0114, 0, 2))
+        val row = s.groups.first { it.key == "oneplus_codec" }.settings.single() as Setting.Choice
+        assertEquals(OneplusSession.CODEC_KEY, row.key)
+        assertEquals("aac", row.value)
+        assertEquals(listOf("lhdc", "ldac", "aac", "sbc"), row.options)
+        // 041A: the codec, the high-resolution switch (kept only for LDAC and LHDC 5) and 0.
+        s.receive(reply(0x010D, 0, 1, 24, 1))
+        assertEquals(0x041A to "030100", s.change(SettingChange.Choice(OneplusSession.CODEC_KEY, "ldac"))!!.single().let { parsed(it).command to hex(parsed(it).payload) })
+        assertEquals(0x041A to "020000", s.change(SettingChange.Choice(OneplusSession.CODEC_KEY, "aac"))!!.single().let { parsed(it).command to hex(parsed(it).payload) })
+        assertEquals(0x041A to "080100", s.change(SettingChange.Choice(OneplusSession.CODEC_KEY, "lhdc"))!!.single().let { parsed(it).command to hex(parsed(it).payload) })
+        assertEquals(null, s.change(SettingChange.Choice(OneplusSession.CODEC_KEY, "aptx")))
+        // A model without the screen asks for nothing.
+        val other = budsPro2()
+        other.receive(reply(0x0100, 0, 0, 0, 0x02, 0, 0x20, 0, 0, 0, 0))
+        assertEquals(emptyList<ByteArray>(), other.takeOutbox())
+    }
 }

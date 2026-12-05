@@ -44,6 +44,8 @@ public data class OneplusModel(
     val tapLevel: Boolean = false,
     /** True when the model has the ear tip fit test (`fitDetection` in the catalog). */
     val fitTest: Boolean = false,
+    /** True when HeyMelody shows its codec screen for the model (`highAudio` in the catalog): the chosen codec and the high-resolution switch together (`0114`, `0123`, `041A`). */
+    val codecChoice: Boolean = false,
 )
 
 public object OneplusModels {

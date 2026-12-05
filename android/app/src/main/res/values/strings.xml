@@ -1018,6 +1018,15 @@
     <string name="status_connected">Connected</string>
     <string name="status_noise_button">Noise: %1$s</string>
     <string name="status_noise_description">Noise control: %1$s. Tap for the next mode.</string>
+    <string name="tile_noise">Noise control</string>
+    <string name="tile_noise_connect">Open PairFree</string>
+    <string name="tile_noise_connect_description">No earbuds are connected. Tap to open PairFree.</string>
+    <string name="tile_noise_none">No noise control</string>
+    <string name="tile_noise_none_description">These earbuds do not report noise control. Tap to open PairFree.</string>
+    <string name="tile_noise_off">Noise: Off</string>
+    <string name="tile_noise_cancelling">Noise: Cancelling</string>
+    <string name="tile_noise_transparency">Noise: Transparency</string>
+    <string name="tile_noise_description">Noise control. Tap for the next mode.</string>
     <string name="status_game_is_on">Game mode: on</string>
     <string name="status_toggle_on">%1$s: on</string>
     <string name="status_toggle_off">%1$s: off</string>

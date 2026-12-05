@@ -33,7 +33,7 @@ use `--no-deps`, and no package is touched; the command is printed so you can ru
 The same installer runs from the upstream repository without unpacking anything first:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.23.1/tools/install_linux.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.24.0/tools/install_linux.sh | sh
 ```
 
 The address names a release's tag, not `main`: the installer you run is the one that release was made with (change the version in it to install another

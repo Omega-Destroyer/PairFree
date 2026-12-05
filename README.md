@@ -33,7 +33,7 @@ does what the Android app does for the same earbuds, in a window made for a mous
 | **Windows** 10 or 11, 64-bit | `PairFree.exe` from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). Put it anywhere and run it. |
 | **Linux**, 64-bit, with GTK 4 and BlueZ | `PairFree-<version>-linux-x86_64.tar.gz` from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). Unpack it and run `./PairFree`, or `./install.sh`, which checks the libraries and adds a menu entry. See [PairFree for Linux](docs/LINUX.md). |
 
-Latest release: v0.23.1. Your earbuds must be paired in the phone's or computer's Bluetooth settings first. A few brands need a newer Android:
+Latest release: v0.24.0. Your earbuds must be paired in the phone's or computer's Bluetooth settings first. A few brands need a newer Android:
 AirPods need Android 17, or one of the few phones on Android 16 that already open their settings channel
 ([AirPods and Beats](docs/devices/apple.md)); they are not on Windows or Linux.
 
@@ -101,7 +101,7 @@ the one-liner, pinned to a release's tag, which fetches that installer from this
 and installs only when the signature verifies against PairFree's release key:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.23.1/tools/install_linux.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.24.0/tools/install_linux.sh | sh
 ```
 
 It needs GTK 4 and BlueZ, which every mainstream desktop has, and the earbuds paired in the system's Bluetooth settings.

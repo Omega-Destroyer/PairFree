@@ -62,6 +62,7 @@ class WidgetService : Service() {
         when (intent?.action) {
             ACTION_TAP -> taps.trySend(Tap(intent.getIntExtra(EXTRA_WIDGET, -1), intent.getIntExtra(EXTRA_SLOT, -1), intent.getStringExtra(EXTRA_ADDRESS).orEmpty()))
             ACTION_SYNC -> taps.trySend(Tap(-1, SYNC, intent.getStringExtra(EXTRA_ADDRESS).orEmpty()))
+            ACTION_CYCLE_NOISE -> taps.trySend(Tap(-1, CYCLE_NOISE, intent.getStringExtra(EXTRA_ADDRESS).orEmpty()))
         }
         if (!worker) {
             worker = true
@@ -95,6 +96,11 @@ class WidgetService : Service() {
         if (!hub.hasPermission()) return
         val device = hub.pairedEarbuds().firstOrNull { it.address == tap.address } ?: return
         if (tap.slot == SYNC) return sync(device)
+        if (tap.slot == CYCLE_NOISE) {
+            val choices = bareNoiseChoices(device)
+            if (choices.size >= 2) change(device, WidgetSlot.NoiseCycle(choices))
+            return PairFreeWidget.requestRefresh(this)
+        }
         val slot = WidgetStore.load(hub.prefs, tap.widgetId)?.devices?.get(tap.address)?.let(WidgetStore::padded)?.getOrNull(tap.slot) ?: return
         if (slot == WidgetSlot.Empty) return
         // Use for sound asks Android alone (the same request its Bluetooth settings make); it is for earbuds that are paired but not playing,
@@ -103,17 +109,27 @@ class WidgetService : Service() {
             hub.audio.useForSound(tap.address)
             return PairFreeWidget.requestRefresh(this)
         }
+        change(device, slot)
+        PairFreeWidget.requestRefresh(this)
+    }
+
+    /** The bare noise modes the model has, for the quick settings tile. */
+    private fun bareNoiseChoices(device: Paired): List<NoiseChoice> =
+        WidgetOptions.noiseChoices(this, device).filter { it.sub == null }
+            .ifEmpty { listOf(NoiseChoice("off"), NoiseChoice("anc"), NoiseChoice("transparency")) }
+
+    /** Opens the channel if needed and applies [slot], the same way a widget button and the tile do. */
+    private suspend fun change(device: Paired, slot: WidgetSlot) {
         val connection = hub.connection
-        val onIt = (connection.status.value as? LinkStatus.Connected)?.device?.address == tap.address
+        val onIt = (connection.status.value as? LinkStatus.Connected)?.device?.address == device.address
         // Earbuds that are not connected to the phone: nothing to change, and nothing to open a channel to.
-        if (!onIt && !connectedForSound(tap.address)) return PairFreeWidget.requestRefresh(this)
+        if (!onIt && !connectedForSound(device.address)) return
         hub.widget(holds = true)
         if (!onIt) {
             connection.connect(device)
-            val opened = withTimeoutOrNull(CONNECT_MS) {
-                connection.status.first { it is LinkStatus.Connected && it.device.address == tap.address }
-            }
-            if (opened == null) return
+            withTimeoutOrNull(CONNECT_MS) {
+                connection.status.first { it is LinkStatus.Connected && it.device.address == device.address }
+            } ?: return
         }
         when (slot) {
             is WidgetSlot.Noise -> setNoise(slot.choice)
@@ -130,7 +146,6 @@ class WidgetService : Service() {
             is WidgetSlot.Toggle -> flip(slot.key, device)
             WidgetSlot.Empty, WidgetSlot.UseForSound -> Unit
         }
-        PairFreeWidget.requestRefresh(this)
     }
 
     /**
@@ -270,6 +285,7 @@ class WidgetService : Service() {
         private const val NOTIFICATION_ID = 2
         private const val ACTION_TAP = "io.github.omegadestroyer.pairfree.widget.TAP"
         private const val ACTION_SYNC = "io.github.omegadestroyer.pairfree.widget.SYNC"
+        private const val ACTION_CYCLE_NOISE = "io.github.omegadestroyer.pairfree.widget.CYCLE_NOISE"
         private const val EXTRA_WIDGET = "widget"
         private const val EXTRA_SLOT = "slot"
         private const val EXTRA_ADDRESS = "address"
@@ -284,6 +300,7 @@ class WidgetService : Service() {
         private const val AUDIO_TRIES = 8
         private const val SYNC_AUDIO_TRIES = 36
         private const val SYNC = -2
+        private const val CYCLE_NOISE = -3
         private const val AUDIO_STEP_MS = 250L
         private const val EQ_TRIES = 20
         private const val EQ_STEP_MS = 500L
@@ -314,6 +331,16 @@ class WidgetService : Service() {
                 androidx.core.content.ContextCompat.startForegroundService(context, intent)
             } catch (_: IllegalStateException) {
                 // Not allowed from the background: the widget shows what it last knew until the next tap or visit.
+            }
+        }
+
+        /** Cycles the connected earbuds' noise mode for the quick settings tile (docs/DESIGN.md, Quick settings tile). */
+        fun cycleNoise(context: Context, address: String) {
+            val intent = Intent(context, WidgetService::class.java).setAction(ACTION_CYCLE_NOISE).putExtra(EXTRA_ADDRESS, address)
+            try {
+                androidx.core.content.ContextCompat.startForegroundService(context, intent)
+            } catch (_: IllegalStateException) {
+                // Not allowed from the background: the tile will try again on the next tap.
             }
         }
 

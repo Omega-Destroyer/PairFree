@@ -71,6 +71,14 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
     private var spatial: Int? = null
     private var finding = false
 
+    /** The codec HeyMelody's high-quality audio screen shows as chosen (`0114`: status, codec) and the codecs the earbuds offer (`0123`: status, a 16-bit mask, bit n for codec n + 1). */
+    private var codec: Int? = null
+    private var codecList: List<Int>? = null
+    private var codecAsked = false
+
+    /** Reads to send as soon as the earbuds' capability list says they have the codec choice (see [receive]'s caller: [takeOutbox]). */
+    private val outbox = mutableListOf<ByteArray>()
+
     /** The product id the earbuds reported, as hex, for the device report. */
     public var productId: String? = null
         private set
@@ -136,7 +144,7 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
         val d = p.payload
         if (d.firstOrNull()?.toInt() != 0) return
         when (p.id) {
-            OneplusCommand.CAPABILITIES -> capabilities = OneplusReads.capabilityBits(p)
+            OneplusCommand.CAPABILITIES -> { capabilities = OneplusReads.capabilityBits(p); askCodec() }
             OneplusCommand.BATTERY -> OneplusBattery.of(p)?.let(::battery)
             OneplusCommand.PRODUCT -> if (d.size >= PRODUCT_SIZE) productId = listOf(d[3], d[2], d[1]).joinToString("") { it.toHex2().uppercase() }
             OneplusCommand.TYPED_NOISE -> noise(d)
@@ -149,7 +157,44 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
             OneplusCommand.TAP_LEVEL -> if (d.size >= 2) tapLevel = d[1].toInt() and 0xFF
             OneplusCommand.HEAD_MOTION -> if (d.size >= 2) headAnswer = d[1].toInt() and 0xFF
             OneplusCommand.MULTI_CONNECT -> peers = parsePeers(d) ?: peers
+            OneplusCommand.CODEC -> if (d.size >= 2) codec = d[1].toInt() and 0xFF
+            OneplusCommand.CODEC_LIST -> codecList = parseCodecList(d)
         }
+    }
+
+    /**
+     * HeyMelody's high-quality audio screen (shown for a model whose catalog entry has `highAudio`, and when the earbuds list the command `0123`, capability
+     * bit 37) reads the chosen codec (`0114`, capability bit 17) and the codecs on offer (`0123`). They are asked once, when the capability list arrives.
+     */
+    private fun askCodec() {
+        if (codecAsked || model?.codecChoice != true) return
+        val bits = capabilities ?: return
+        if (CODEC_LIST_BIT !in bits) return
+        codecAsked = true
+        if (CODEC_BIT in bits) outbox += next(OneplusCommand.CODEC)
+        outbox += next(OneplusCommand.CODEC_LIST)
+    }
+
+    /** Reads the earbuds asked for as a result of what they answered, to be sent at once; empties the list. */
+    public fun takeOutbox(): List<ByteArray> = outbox.toList().also { outbox.clear() }
+
+    /**
+     * `status, mask (two bytes, low first)`: bit n set means codec n + 1 is on offer; with both LHDC kinds (7 and 8) offered only 8 is kept
+     * (HeyMelody's `handleReceiveCodecList`). A reply too short to hold the mask is an empty list.
+     */
+    private fun parseCodecList(d: ByteArray): List<Int> {
+        if (d.size < 3) return emptyList()
+        val mask = (d[1].toInt() and 0xFF) or ((d[2].toInt() and 0xFF) shl 8)
+        val list = (0 until CODEC_KINDS).filter { mask and (1 shl it) != 0 }.map { it + 1 }
+        return if (LHDC_OLD in list && LHDC_NEW in list) list - LHDC_OLD else list
+    }
+
+    /** The codec row: the earbuds' chosen codec among the offered ones, in the order HeyMelody lists them (8, 7, 3, 6, 5, 4, 2, 1). */
+    private fun codecRows(): List<Setting> {
+        val list = codecList?.takeIf { it.isNotEmpty() } ?: return emptyList()
+        val current = codec ?: return emptyList()
+        val shown = CODEC_ORDER.filter { it in list }.mapNotNull { CODEC_NAMES[it] }.distinct()
+        return listOf(Setting.Choice(CODEC_KEY, CODEC_NAMES[current], shown))
     }
 
     /** Device types 1, 2 and 3 are left, right and the case, as HeyMelody's screen showed them in the virtual run. */
@@ -372,6 +417,7 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
             touchRows("whole").takeIf { it.isNotEmpty() }?.let { SettingGroup("calls", SettingTab.CONTROLS, it) },
             customEqRows().takeIf { it.isNotEmpty() }?.let { SettingGroup("oneplus_custom_eq", SettingTab.SOUND, it) },
             spatialRow()?.let { SettingGroup("oneplus_spatial", SettingTab.SOUND, listOf(it)) },
+            codecRows().takeIf { it.isNotEmpty() }?.let { SettingGroup("oneplus_codec", SettingTab.SOUND, it) },
             if (model?.find == true && state.values.isNotEmpty()) SettingGroup("find", SettingTab.DEVICE, listOf(Setting.Action(FIND_KEY, finding))) else null,
             gameMode?.let { SettingGroup("oneplus_other", SettingTab.DEVICE, listOf(Setting.Toggle("game_mode", it))) },
             switchRows(SettingTab.SOUND).takeIf { it.isNotEmpty() }?.let { SettingGroup("oneplus_sound_switches", SettingTab.SOUND, it) },
@@ -548,6 +594,13 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
             spatial = type
             return listOf(next(OneplusCommand.SET_SPATIAL, type))
         }
+        if (change is SettingChange.Choice && change.key == CODEC_KEY && codec != null) {
+            // `041A`: the codec, the high-resolution switch (only kept for LDAC and LHDC 5, as HeyMelody writes it) and 0. The earbuds restart and reconnect.
+            val wire = CODEC_ORDER.firstOrNull { it in codecList.orEmpty() && CODEC_NAMES[it] == change.option } ?: return null
+            codec = wire
+            val hires = if ((wire == LDAC || wire == LHDC_NEW) && switchStates[HIRES_ID] == true) 1 else 0
+            return listOf(next(OneplusCommand.SET_CODEC, wire, hires, 0))
+        }
         if (change is SettingChange.Press && change.key == FIND_KEY && model?.find == true) {
             // The earbuds play a sound until it is stopped (`0400` with 1 or 0): the Device tab's find button toggles it.
             finding = !finding
@@ -627,6 +680,18 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
         public const val SPATIAL_KEY: String = "op_spatial"
         public const val FIND_KEY: String = "find"
 
+        /** The key of the codec choice (HeyMelody's high-quality audio screen), the codecs by their number, and the capability bits that list the reads. */
+        public const val CODEC_KEY: String = "op_codec"
+        private val CODEC_NAMES = mapOf(1 to "sbc", 2 to "aac", 3 to "ldac", 4 to "aptx", 5 to "aptx_hd", 6 to "aptx_adaptive", 7 to "lhdc", 8 to "lhdc")
+        private val CODEC_ORDER = listOf(8, 7, 3, 6, 5, 4, 2, 1)
+        private const val CODEC_KINDS = 8
+        private const val LDAC = 3
+        private const val LHDC_OLD = 7
+        private const val LHDC_NEW = 8
+        private const val HIRES_ID = 24
+        private const val CODEC_BIT = 17
+        private const val CODEC_LIST_BIT = 37
+
         /** Plain switches are rows `op_sw_<feature id>`; the other rows of this part have their own keys. */
         public const val SWITCH_PREFIX: String = "op_sw_"
         public const val PROMPT_KEY: String = "op_prompt_volume"
@@ -678,7 +743,7 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
             OneplusCommand.TYPED_NOISE, OneplusCommand.EQ_PRESET, OneplusCommand.SWITCHES,
             OneplusCommand.SET_NOISE, OneplusCommand.SET_EQ_PRESET, OneplusCommand.SET_SWITCH, OneplusCommand.KEYS, OneplusCommand.SET_KEYS, OneplusCommand.CUSTOM_EQ, OneplusCommand.SET_CUSTOM_EQ, OneplusCommand.SPATIAL, OneplusCommand.SET_SPATIAL, OneplusCommand.FIND,
             OneplusCommand.MULTI_CONNECT, OneplusCommand.VOLUME, OneplusCommand.TAP_LEVEL, OneplusCommand.HEAD_MOTION,
-            OneplusCommand.SET_EVENT, OneplusCommand.SET_EVENTS, OneplusCommand.SET_FIT, OneplusCommand.SET_HEARING_STATUS, OneplusCommand.SET_HEARING_DETECT, OneplusCommand.SET_MULTI_CONNECT, OneplusCommand.SET_VOLUME, OneplusCommand.SET_TAP_LEVEL, OneplusCommand.SET_HEAD_MOTION,
+            OneplusCommand.CODEC, OneplusCommand.CODEC_LIST, OneplusCommand.SET_CODEC, OneplusCommand.SET_EVENT, OneplusCommand.SET_EVENTS, OneplusCommand.SET_FIT, OneplusCommand.SET_HEARING_STATUS, OneplusCommand.SET_HEARING_DETECT, OneplusCommand.SET_MULTI_CONNECT, OneplusCommand.SET_VOLUME, OneplusCommand.SET_TAP_LEVEL, OneplusCommand.SET_HEAD_MOTION,
         )
     }
 }

@@ -3771,6 +3771,7 @@
     "wearDetection": 1,
     "multiDevicesConnect": 1,
     "highToneQuality": 1,
+    "highAudio": 1,
     "hearingEnhancement": 1,
     "supportPinch": 1,
     "heyFindDevice": 1
@@ -6621,6 +6622,7 @@
     "wearDetection": 1,
     "multiDevicesConnect": 1,
     "highToneQuality": 1,
+    "highAudio": 1,
     "hearingEnhancement": 1,
     "spatialTypes": [
      0,
@@ -6820,6 +6822,7 @@
     "wearDetection": 1,
     "multiDevicesConnect": 1,
     "highToneQuality": 1,
+    "highAudio": 1,
     "hearingEnhancement": 1,
     "spatialTypes": [
      0,

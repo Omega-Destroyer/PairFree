@@ -138,6 +138,7 @@ private class FairbudsDriver(host: DriverHost, private val product: FairbudsMode
             appendLine("Battery:         ${active.state.batteryLeft ?: "-"}/${active.state.batteryRight ?: "-"}/${active.state.batteryCase ?: "-"}")
             appendLine("EQ:              ${(active as? BandEq)?.eqReport ?: "unknown"}")
             appendLine("Settings read:   ${active.groups.flatMap { it.settings }.joinToString { it.key }}")
+            (active as? Fairbuds2Talk)?.detectionReplies?.takeIf { it.isNotEmpty() }?.let { appendLine("Wind/environment replies (type status data): ${it.joinToString("; ")}") }
             reportApp(info)
         }
     }

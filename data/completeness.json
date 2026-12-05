@@ -2740,24 +2740,9 @@
       "models": [
         "Bose QuietComfort Headphones (product 4075)"
       ],
-      "status": "needs-report",
-      "what": "Switching modes does nothing on a real QuietComfort Headphones (0.22.0, firmware 1.0.6), and PairFree showed a 'mode at start' setting that Bose's own app does not offer for them (user's screenshots of both apps). The two start-mode rows are hidden for product 4075 since 2026-12-01 (BoseSession.offersModeStartup, BoseTest). Switching is still open: PairFree's START 31.3 bytes match Bose's app (AudioModesCurrentModeStartPacket) and the report predates any switch attempt, so a new device report taken after trying one is needed. The user replied 2026-12-02: no mode change at all, not even briefly; the noise cancelling level slider went back to 10 (they think the level belongs in the mode editor, as Bose edits it per mode, which PairFree's single slider does not). Bose's write for it is AudioModesModeConfigSetGetPacket (index, prompt, name, level, auto, spatial, wind, anc); BUILT 2026-12-02 from Bose's app (docs/bose/PROTOCOL.md section 7): the current mode's level is written as 31.6 SETGET on models that answer 31.2 and not 31.10 (the 4075), the start-mode row is gone for every model, and START 31.3 carries the voice prompt flag 1 as the app sends it. The device report now lists each mode's configuration with the name zeroed (31.6 mode N), and the 31.3 reply to a switch, so a new report settles both.",
-      "reported": "issue #106, 2026-12-01",
-      "needs": "A device report taken right after tapping a mode on the headphones (PairFree 0.23.1 or later lists each mode's 31.6 reply and the 31.3 reply to the switch: an op 4 error, an op 7 processing or nothing), or the connection report of that tap.",
-      "read": [
-        {
-          "path": "E:/Builds/research/decompiled/bose/sources/defpackage/C19041rS4.java",
-          "what": "the app switches with START 31.3 [index, 1] and nothing before it; PairFree now sends the same bytes, so no byte difference explains the failure"
-        }
-      ],
-      "evidence": [
-        {
-          "root": "android/protocol/src/main/kotlin",
-          "glob": "BoseSession\\.kt$",
-          "pattern": "AUDIO_MODES_CURRENT_MODE, mode.index, 1",
-          "expect": "some"
-        }
-      ]
+      "status": "built",
+      "what": "Switching modes does nothing on a real QuietComfort Headphones (0.22.0, firmware 1.0.6), and PairFree showed a 'mode at start' setting that Bose's own app does not offer for them (user's screenshots of both apps). The two start-mode rows are hidden for product 4075 since 2026-12-01 (BoseSession.offersModeStartup, BoseTest). Switching is still open: PairFree's START 31.3 bytes match Bose's app (AudioModesCurrentModeStartPacket) and the report predates any switch attempt, so a new device report taken after trying one is needed. The user replied 2026-12-02: no mode change at all, not even briefly; the noise cancelling level slider went back to 10 (they think the level belongs in the mode editor, as Bose edits it per mode, which PairFree's single slider does not). Bose's write for it is AudioModesModeConfigSetGetPacket (index, prompt, name, level, auto, spatial, wind, anc); BUILT 2026-12-02 from Bose's app (docs/bose/PROTOCOL.md section 7): the current mode's level is written as 31.6 SETGET on models that answer 31.2 and not 31.10 (the 4075), the start-mode row is gone for every model, and START 31.3 carries the voice prompt flag 1 as the app sends it. The device report now lists each mode's configuration with the name zeroed (31.6 mode N), and the 31.3 reply to a switch, so a new report settles both. CONFIRMED 2026-12-04 (issue #106, PairFree 0.23.1): changing modes now works in the app, and the noise cancelling level changes on the modes that allow it; the device report (data/bose/reports/4075_1.0.6.txt) is saved. The sidetone row is named Self voice, as Bose's app names it.",
+      "reported": "issue #106, 2026-12-01"
     },
     {
       "id": "pixel-buds-2-pro-noise-change-twice",
@@ -2840,9 +2825,24 @@
       "models": [
         "Fairbuds 2 (firmware v0.4.3)"
       ],
-      "status": "built",
-      "what": "Wind detection can be switched off but not on again: the row stays off after the user taps it (user's device report, 0.23.0, Android 16). PairFree writes 0E17 with one byte (0 or 1) and reads it back with 0E17 02; the earbuds may need another payload to turn it on, or the reply to the write is read wrongly. Not yet traced in the vendor's app and SDK (Fairbuds2Talk.change and FairbudsTalkTest only prove the bytes agree with the notes).",
-      "reported": "issue #138, 2026-12-02"
+      "status": "needs-report",
+      "what": "Wind detection can be switched off but not on again: the row stays off after the user taps it (user's device report, 0.23.0, Android 16). PairFree writes 0E17 with one byte (0 or 1) and reads it back with 0E17 02; the earbuds may need another payload to turn it on, or the reply to the write is read wrongly. Not yet traced in the vendor's app and SDK (Fairbuds2Talk.change and FairbudsTalkTest only prove the bytes agree with the notes). NOT SETTLED 2026-12-04 (issue #138, 0.23.1): the user reports the toggle still does not turn wind detection on. The write is the app's own (AncStageSetWindDetectionStatus, RACE 0E17 with [0, on]), so the earbuds' reply decides: the device report now lists the last replies to the wind and environment reads and writes (type, status, data).",
+      "reported": "issue #138, 2026-12-02",
+      "needs": "A device report from PairFree after 0.23.1 (the next release) taken after tapping the wind detection toggle: its 'Wind/environment replies' line shows what the earbuds answer to the write and to the read that follows.",
+      "read": [
+        {
+          "path": "E:/Builds/research/fairbuds-2026-11-20/vendor/sources/w5/j.java",
+          "what": "the app's AncStageSetWindDetectionStatus sends command 3607 (0x0E17) with payload [0, on] and type 0x5A, which PairFree sends too"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin",
+          "glob": "Fairbuds2Talk\\.kt$",
+          "pattern": "RacePacket\\.of\\(DETECTION, 0, value\\)",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "nothing-headphone-a-spatial-modes",
@@ -2877,7 +2877,7 @@
         "SOUNDPEATS POP Clip2 (S19)"
       ],
       "status": "built",
-      "what": "The SOUNDPEATS app's spatial audio / Dolby switch has a sub-menu to choose Music mode or Movie mode; PairFree shows the switch only. The command is in data/soundpeats/commands.json (spatial_audio_mode, set 03 59, one byte) and nothing uses it. The values and which models show the sub-menu still have to be read from SOUNDPEATS 2.5.3 and the two users' recordings (issues #98, #99, #101, #102). BUILT 2026-12-03: Music/Movie mode rows (03 59 spatial audio, 03 54 Dolby), the mode read from the third byte of the switch reply; the Clip1 and Air6 Pro have Dolby, the other S-codes spatial audio. The on-state reply is code only (no recording).",
+      "what": "The SOUNDPEATS app's spatial audio / Dolby switch has a sub-menu to choose Music mode or Movie mode; PairFree shows the switch only. The command is in data/soundpeats/commands.json (spatial_audio_mode, set 03 59, one byte) and nothing uses it. The values and which models show the sub-menu still have to be read from SOUNDPEATS 2.5.3 and the two users' recordings (issues #98, #99, #101, #102). BUILT 2026-12-03: Music/Movie mode rows (03 59 spatial audio, 03 54 Dolby), the mode read from the third byte of the switch reply; the Clip1 and Air6 Pro have Dolby, the other S-codes spatial audio. The on-state reply is code only (no recording). CONFIRMED 2026-12-04 (issue #127): two recordings with the effect on show the reply as [status, switch, mode], mode 1 Music and 2 Movie (data/soundpeats/reports/S19_0.2.9_recording_spatial_on.txt and S7_0.0.26_recording_dolby_on.txt).",
       "reported": "issue #127, 2026-12-02",
       "evidence": [
         {
@@ -2949,9 +2949,9 @@
         "QCY Crossky C50i (807A)"
       ],
       "status": "needs-report",
-      "what": "The 10 s scan for QCY's advert found nothing, so no channel was opened (connection report, 0.23.0, Galaxy Z Fold, Android 17). The model is in the table (jieli_custom). Read 2026-12-03 (QCY 4.0.7): QCY's app also controls every JieLi model over LE after an advert scan under company id 0x521C and never over SPP, so PairFree's route is the app's. Built: the scan lasts up to 20 s and the connection report lists what it saw (adverts under that company id, senders, sizes, vendor ids).",
+      "what": "The 10 s scan for QCY's advert found nothing, so no channel was opened (connection report, 0.23.0, Galaxy Z Fold, Android 17). The model is in the table (jieli_custom). Read 2026-12-03 (QCY 4.0.7): QCY's app also controls every JieLi model over LE after an advert scan under company id 0x521C and never over SPP, so PairFree's route is the app's. Built: the scan lasts up to 20 s and the connection report lists what it saw (adverts under that company id, senders, sizes, vendor ids). UPDATE 2026-12-04 (0.23.1, a second report): the scan now finds the advert, under vendor id 36979 (0x9073) and not 0x521C, and the LE connection opens, but the earbuds have no 0000A001 control service ('gatt: no control service'). The user says the C50i does not work with the QCY app PairFree was read from (4.0.7) and needs a newer one, 'QCY Audio'. So the C50i speaks another protocol on another service, which only that app shows.",
       "reported": "issue #131, 2026-12-02",
-      "needs": "A second connection report from 0.23.1 or later with the earbuds just out of the case, not connected to another phone and with QCY's app closed (its own LE link stops the advert); the new 'scan found nothing' line says whether any advert under QCY's company id was seen. Also whether QCY's own app finds the earbuds on that phone.",
+      "needs": "The APK of the newer QCY app the C50i needs ('QCY Audio': its package name, version and where to get it), so its GATT service and messages can be read; PairFree's reports already show the advert and the missing service.",
       "read": [
         {
           "path": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth/QcyFinder.kt",
@@ -3385,6 +3385,89 @@
       "status": "open",
       "what": "The EB525 case's clock write: the app builds RACE 0CC9 with eight local clock bytes (two decimal year bytes and a trailing zero) when it connects (Flutter 0x473e44, docs/dell/PROTOCOL.md EB525 case telemetry). PairFree does not send it, and the builder was not read for what the case does with the time. Read it, then build it or write the blocker.",
       "reported": "gap audit of the Dell command ids, 2026-12-04"
+    },
+    {
+      "id": "bose-qc-headphones-follow-mode-changes",
+      "brand": "bose",
+      "models": [
+        "Bose QuietComfort Headphones (product 4075)"
+      ],
+      "status": "needs-report",
+      "what": "The app does not follow a mode changed on the headphones (user, issue #106, 2026-12-04, 0.23.1). BoseSession takes any 31.3 STATUS or RESULT as the current mode (status() sets currentMode), so either the headphones do not push it over this link or the push is not a 31.3 STATUS.",
+      "reported": "issue #106, 2026-12-04",
+      "needs": "A device report taken after changing the mode with the headphones' own button (wait ten seconds first): its '31.3' line shows whether the headphones sent the new mode, and the connection report line for it if the push arrives under another function.",
+      "read": [
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/bose/BoseSession.kt",
+          "what": "AUDIO_MODES_CURRENT_MODE sets currentMode from any STATUS or RESULT packet, and the report keeps the last message of the function: a pushed one would show there"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin",
+          "glob": "BoseSession\\.kt$",
+          "pattern": "AUDIO_MODES_CURRENT_MODE -> if \\(p\\.isNotEmpty\\(\\)\\) currentMode",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "bose-nc-level-modes-quiet-aware-wind",
+      "brand": "bose",
+      "models": [
+        "Bose QuietComfort Headphones (product 4075)"
+      ],
+      "status": "needs-report",
+      "what": "In Bose's app the noise cancelling level cannot be changed in the standard Quiet and Aware modes, nor in a mode with wind block on (user's screenshots, issue #106, 2026-12-04). PairFree shows the level slider where the mode's flag bit 0 (level may change) is set (BoseSession.modeLevel) and does not look at the wind flag; the pasted device report held only mode 0's 31.6 reply (19 bytes), so the flags of the other modes are not known.",
+      "reported": "issue #106, 2026-12-04",
+      "needs": "The complete device report from 0.23.1 (every mode's '31.6 mode N' line; the pasted one stopped after mode 0), and which modes show the slider in PairFree: with the flag bytes the rule can be checked against the app's.",
+      "read": [
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/bose/BoseSession.kt",
+          "what": "modeLevel() returns the mode's config only when flag bit 0 (MODE_CNC_MUTABLE) is set; wind block (config byte 46) is not consulted"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin",
+          "glob": "BoseSession\\.kt$",
+          "pattern": "MODE_CNC_MUTABLE != 0",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "soundpeats-preset-graph-flat-clip1",
+      "brand": "soundpeats",
+      "models": [
+        "SOUNDPEATS Clip1 (S7)"
+      ],
+      "status": "built",
+      "what": "Built 2026-12-04 (issue #127): the Sound tab's graph stayed flat for every preset on the Clip1 because its presets hold 8 bands of their own and the earbuds' curve 10, and EqState.curve fell back to the user's zero gains when the counts differed. A preset is now drawn at its own pitches against the base curve (EqualizerPresetCurveTest).",
+      "reported": "issue #127, 2026-12-04"
+    },
+    {
+      "id": "oneplus-adaptive-noise-mode",
+      "brand": "oneplus",
+      "models": [
+        "OnePlus Buds 4 (065414)",
+        "OnePlus Buds Pro 4",
+        "OPPO Enco Free4",
+        "OPPO Enco X3s"
+      ],
+      "status": "built",
+      "what": "Built 2026-12-04 (issue #199): the models whose catalog lists an auto noise mode (protocol index 11, which HeyMelody names Adaptive: melody_common_noise_reduction_action_auto) get a choice among their top modes, noise cancelling, Adaptive, transparency and off, in the Home tab's noise group; the shared three-position control cannot name it. Written as the app does, the noise bitmap with the mode's own index. Not tried on hardware beyond the reporter's Windows run.",
+      "reported": "issue #199, 2026-12-04"
+    },
+    {
+      "id": "qcy-melobuds-n65-listing",
+      "brand": "qcy",
+      "models": [
+        "QCY MeloBuds N65"
+      ],
+      "status": "built",
+      "what": "Built 2026-12-04 (issue #190): the N65 pairs with Android's uncategorised class 0x1F00, so a QCY name was not enough to list it; QCY now lists a recognised pair whatever the class (BrandSpec.matchesWithoutAudioClass, ListingClassTest). The model is not in QCY's table yet, so what it offers is for its connection report to show.",
+      "reported": "issue #190, 2026-12-04"
     }
   ]
 }

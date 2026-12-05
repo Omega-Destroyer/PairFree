@@ -31,10 +31,10 @@ class BoseTable(unittest.TestCase):
     def test_summary(self):
         s = gen.summary()
         self.assertEqual(len(self.data["devices"]), s["models"])
-        self.assertEqual([], s["tested"], "no Bose model tried with PairFree yet")
+        self.assertEqual(["QC Ultra 2 HP", "QuietComfort Headphones"], s["tested"], "the two with a saved device report: the Ultra 2 over USB-C (#82), the QuietComfort Headphones (#106)")
 
     def test_rows(self):
-        self.assertEqual({"Model": "QC Ultra 2 HP", "Product": "<code>4082</code>", "Type": "Headphones", "Status": "bosectl"},
+        self.assertEqual({"Model": '<a href="../../data/bose/reports/4082_10.12.14_usb.txt">QC Ultra 2 HP</a>', "Product": "<code>4082</code>", "Type": "Headphones", "Status": "Tested"},
                          self.row("4082"))
         self.assertEqual("Earbuds", self.row("4062")["Type"])
         self.assertEqual("Not tested", self.row("4024")["Status"], "the NC 700")

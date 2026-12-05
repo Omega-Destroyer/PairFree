@@ -135,7 +135,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Soundcore (Anker)](docs/devices/soundcore.md) | 83 | AeroClip, Liberty 4 NC, P30i, R50i NC, Q20I, Sleep A20, Space A40 |
 | [Samsung Galaxy Buds](docs/devices/samsung.md) | 16 | — |
 | [Sony](docs/devices/sony.md) | 24 | WF-1000XM5, WF-1000XM6 |
-| [Bose](docs/devices/bose.md) | 22 | — |
+| [Bose](docs/devices/bose.md) | 22 | QC Ultra 2 HP, QuietComfort Headphones |
 | [JBL](docs/devices/jbl.md) | 112 | Endurance Peak 4, Live Buds 3, Tour Pro 3 |
 | [AirPods and Beats](docs/devices/apple.md) | 30 | AirPods Max 2, AirPods Pro 2 (USB-C), AirPods Pro 3 |
 | [Nothing and CMF](docs/devices/nothing.md) | 25 | Nothing Ear, Nothing Ear (open), Nothing Headphone (a) |
@@ -153,7 +153,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Dell Audio](docs/devices/dell.md) | 9 | EB525 |
 | [Fairphone](docs/devices/fairbuds.md) | 5 | — |
 | [Moondrop](docs/devices/moondrop.md) | 80 | — |
-| **Total: 22 brands** | **1138** | **35 tried** |
+| **Total: 22 brands** | **1138** | **37 tried** |
 <!-- devices-summary:end -->
 
 ## Coming next

@@ -10,6 +10,7 @@ object OneplusRows {
             "op_eq_preset" to "setting_op_eq_preset",
             "op_head_motion" to "setting_op_head_answer",
             "op_noise_level" to "setting_op_noise_level",
+            "op_noise_mode" to "noise_control",
             "op_peer_connect" to "setting_op_peer_connect",
             "op_peer_disconnect" to "setting_op_peer_disconnect",
             "op_prompt_volume" to "setting_op_prompt_volume",
@@ -53,6 +54,13 @@ object OneplusRows {
                 "standard_noise" to listOf("op_level_standard"),
                 "strong" to listOf("op_level_strong"),
             ),
+            "t_op_noise_mode" to mapOf(
+                "*" to listOf("{H}"),
+                "auto" to listOf("scene_adaptive"),
+                "noise_cancelling" to listOf("anc_cancelling"),
+                "off" to listOf("action_off"),
+                "transparency" to listOf("anc_transparency"),
+            ),
             "t_op_spatial" to mapOf(
                 "*" to listOf("action_off"),
                 "@any" to listOf("{any}"),
@@ -63,6 +71,7 @@ object OneplusRows {
         optionKeys = mapOf(
             "op_head_motion" to "t_op_head_motion",
             "op_noise_level" to "t_op_noise_level",
+            "op_noise_mode" to "t_op_noise_mode",
             "op_spatial" to "t_op_spatial",
         ),
     )

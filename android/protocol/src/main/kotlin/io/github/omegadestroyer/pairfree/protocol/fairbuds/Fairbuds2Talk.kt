@@ -37,6 +37,10 @@ public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
     private var transparencyGain = 0
     private var syncAnc = false
     private var wind: Boolean? = null
+    private val detectionLog = ArrayDeque<String>()
+
+    /** The last replies to the wind and environment reads and writes, as `type status data`, for the device report (issue #138). */
+    public val detectionReplies: List<String> get() = detectionLog.toList()
     private var environment: Boolean? = null
     private var ring: Int? = null
     private var expectedRing: Int? = null
@@ -214,10 +218,15 @@ public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
                     TRANSPARENCY_GAIN -> if (data.size >= 2) transparencyGain = (data.s16() / 100.0).roundToInt()
                 }
             }
-            DETECTION -> if (packet.status == 0 && data.size >= 2 && data[1].u8() in 0..1) {
-                when (data[0].u8()) {
-                    0 -> wind = data[1].u8() == 1
-                    3 -> environment = data[1].u8() == 1
+            DETECTION -> {
+                // Whatever the earbuds answer to the wind and environment reads and writes, for the device report (issue #138).
+                detectionLog.addLast((listOf(packet.type, packet.status) + data.map { it.u8() }).joinToString(" ") { it.toString(16).padStart(2, '0') })
+                if (detectionLog.size > DETECTION_LOG) detectionLog.removeFirst()
+                if (packet.status == 0 && data.size >= 2 && data[1].u8() in 0..1) {
+                    when (data[0].u8()) {
+                        0 -> wind = data[1].u8() == 1
+                        3 -> environment = data[1].u8() == 1
+                    }
                 }
             }
             FIND_ME -> {
@@ -393,6 +402,7 @@ public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
         private const val CASE_BATTERY = 0x0015
         private const val CAPABILITIES = 0x0E30
         private const val DETECTION = 0x0E17
+        private const val DETECTION_LOG = 6
         private const val FIND_ME = 0x2C01
         private const val TRANSPARENCY_GAIN = 7
         private const val LEFT = 0

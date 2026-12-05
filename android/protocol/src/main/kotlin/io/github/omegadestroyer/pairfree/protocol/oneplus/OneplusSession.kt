@@ -366,7 +366,7 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
     /** The preset and the game mode as brand rows. */
     public val groups: List<SettingGroup>
         get() = listOfNotNull(
-            (listOfNotNull(strengthRow()) + cycleRows()).takeIf { it.isNotEmpty() }?.let { SettingGroup("noise", SettingTab.HOME, it) },
+            (listOfNotNull(modeRow(), strengthRow()) + cycleRows()).takeIf { it.isNotEmpty() }?.let { SettingGroup("noise", SettingTab.HOME, it) },
             touchRows("left").takeIf { it.isNotEmpty() }?.let { SettingGroup("touch_left", SettingTab.CONTROLS, it) },
             touchRows("right").takeIf { it.isNotEmpty() }?.let { SettingGroup("touch_right", SettingTab.CONTROLS, it) },
             touchRows("whole").takeIf { it.isNotEmpty() }?.let { SettingGroup("calls", SettingTab.CONTROLS, it) },
@@ -417,6 +417,18 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
         return CYCLE_MODES.mapNotNull { (key, type) ->
             model?.noise?.firstOrNull { it.type == type }?.let { Setting.Toggle(key, mask and (1 shl it.index) != 0) }
         }
+    }
+
+    /**
+     * The top noise modes of a model that has an Adaptive one (the `auto` mode, protocol index 11: HeyMelody's "Adaptive", "Automatically reduce noise based on your
+     * surroundings"), which the shared screens' three positions cannot name: a choice among every mode the model lists, in the catalog's order.
+     */
+    private fun modeRow(): Setting? {
+        val noise = model?.noise.orEmpty()
+        if (noise.none { it.type == "auto" }) return null
+        val index = noiseIndex ?: return null
+        val current = noise.firstOrNull { it.index == index || it.children.any { c -> c.index == index } }?.type
+        return Setting.Choice(MODE_KEY, current, noise.map { it.type })
     }
 
     /**
@@ -567,6 +579,12 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
         }
         if (change is SettingChange.Choice && change.key.startsWith("touch_")) return changeKey(change)
         when {
+            change is SettingChange.Choice && change.key == MODE_KEY && noiseIndex != null -> {
+                val mode = model?.noise?.firstOrNull { it.type == change.option } ?: return null
+                noiseIndex = mode.index
+                refresh()
+                return listOf(noiseWrite(mode.index))
+            }
             change is SettingChange.Choice && change.key == STRENGTH_KEY && noiseIndex != null -> {
                 val index = noiseIndex
                 val top = model?.noise?.firstOrNull { it.index == index || it.children.any { c -> c.index == index } } ?: return null
@@ -635,6 +653,7 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
 
         /** The key of the brand row that chooses among the on mode's sub-modes. */
         public const val STRENGTH_KEY: String = "op_noise_level"
+        public const val MODE_KEY: String = "op_noise_mode"
         private const val SEQUENCE_WRAP = 256
         private const val CYCLE_TYPE = 1
         private const val MIN_CYCLE = 2

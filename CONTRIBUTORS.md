@@ -62,7 +62,7 @@ The project's own readings come from its owner's SOUNDPEATS H3 and Air5 Pro+ and
 | [@YoannDev90](https://github.com/YoannDev90) | The Linux version: its Bluetooth, window, tray and Bluetooth LE side, by their own pull request ([#94](https://github.com/Omega-Destroyer/PairFree/pull/94)) |
 | [@Ao1Pointblank](https://github.com/Ao1Pointblank) | A report on the Peak 4 with the screenshot of a setting cut off, which fixed long values in every list of settings ([#96](https://github.com/Omega-Destroyer/PairFree/issues/96)) |
 | [@Auserwithitches](https://github.com/Auserwithitches) | Showed that paired earbuds were listed by their factory names, not the names given in Android ([#95](https://github.com/Omega-Destroyer/PairFree/issues/95)) |
-| [@HurricAngel](https://github.com/HurricAngel) | A QCY T18 device report ([#125](https://github.com/Omega-Destroyer/PairFree/issues/125)), which settled that PairFree reads its settings |
+| [@HurricAngel](https://github.com/HurricAngel) | A QCY T18 device report ([#125](https://github.com/Omega-Destroyer/PairFree/issues/125)), which settled that PairFree reads its settings, and screenshots and tests of its Controls and Sound tabs: the touch controls work |
 | [@QwertZ-26](https://github.com/QwertZ-26) | A Soundcore Select 4 Go recording ([#132](https://github.com/Omega-Destroyer/PairFree/issues/132)), the first state reply of that speaker |
 | [@Stimmenhotel](https://github.com/Stimmenhotel) | A Soundcore Liberty 4 NC (A3947) device report: the first reply recorded from that model ([#164](https://github.com/Omega-Destroyer/PairFree/issues/164)) |
 | [@lirannl](https://github.com/lirannl) | A Sony WF-1000XM5 connection report with LE Audio on, which led to Sony's GATT route ([#128](https://github.com/Omega-Destroyer/PairFree/issues/128)) |
@@ -95,6 +95,11 @@ A language is one file ([docs/TRANSLATING.md](docs/TRANSLATING.md)). Translators
 | [@fthbrs](https://github.com/fthbrs) | Turkish (`tr`) ([#88](https://github.com/Omega-Destroyer/PairFree/issues/88)) |
 | [@ulikoenig](https://github.com/ulikoenig) | German (`de`): the translation (pull request #112); its missing entries (the Jabra words, the equalizer's frequency and Q, the Baseus, Dell and later settings) were completed by a model translator and await a native review |
 | [@louim-lbs](https://github.com/louim-lbs) | Jabra Elite Active 75t | The first Jabra device report: PairFree read the settings its firmware lists ([#20](https://github.com/Omega-Destroyer/PairFree/issues/20)) |
+| [@ShinyaReverse](https://github.com/ShinyaReverse) | SOUNDPEATS POP Clip2 and Clip1: Music and Movie mode | Two recordings with spatial audio and Dolby switched on ([#127](https://github.com/Omega-Destroyer/PairFree/issues/127)), which confirmed the layout of the mode byte |
+| [@Stijn7683](https://github.com/Stijn7683) | Bose QuietComfort Headphones (4075) | Device reports and screenshots of both apps ([#106](https://github.com/Omega-Destroyer/PairFree/issues/106)): switching modes, the noise cancelling level per mode and the Self voice name |
+| [@isbool](https://github.com/isbool) | Bose QC Ultra Headphones (2nd Gen) over USB-C | A device report from PairFree over USB on Windows ([pull request #82](https://github.com/Omega-Destroyer/PairFree/pull/82)), which lists the model as tried |
+| [@VedanshMittal20](https://github.com/VedanshMittal20) | OnePlus Buds 4 | A device report and the finding that the Adaptive noise mode could not be chosen ([#199](https://github.com/Omega-Destroyer/PairFree/issues/199)) |
+| [@grosserknallkopf](https://github.com/grosserknallkopf) | QCY MeloBuds N65 | A report of a paired device it did not list (the earbuds pair with an uncategorised Bluetooth class, [#190](https://github.com/Omega-Destroyer/PairFree/issues/190)) |
 
 ## And the projects PairFree learns from
 

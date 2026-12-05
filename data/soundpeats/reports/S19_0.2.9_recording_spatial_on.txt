@@ -1,0 +1,83 @@
+PairFree recording from the official app
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues so this model's controls and
+equalizer can be added. It holds no names, addresses or other personal data.
+
+Model:     SOUNDPEATS POP Clip2, firmware S19_20260713_v0.2.9
+App:       PairFree 0.23.1
+Phone:     Android 16 (API 36), motorola moto g37
+
+---- What PeatsAudio read from SOUNDPEATS POP Clip2, firmware S19_20260713_v0.2.9 (from the Bluetooth log) ----
+firmware_version 0309  raw=53 31 39 5f 32 30 32 36 30 37 31 33 5f 76 30 2e 32 2e 39
+battery_left 0306  raw=00 64
+battery_right 0307  raw=00 64
+battery_case 0323  raw=00 e4
+anc_mode 0310  no reply
+anc_level 0324  no reply
+transparency_level 034C  no reply
+anc_env_adaptive 0364  no reply
+game_mode 030E  raw=00 00
+multipoint 0314  raw=00 01
+ldac 0338  raw=00 00
+le_audio 0335  no reply
+in_ear_detection 030C  no reply
+touch_disabled 0312  raw=00
+custom_keys 03AA  raw=01 02 02 01 03 04 04 03 05 08 06 08 07 05 08 06
+prompt_volume 0319  raw=00 28
+voice_language 0321  raw=00 00
+dynamic_eq 0331  raw=00 00
+dynamic_bass 033C  no reply
+movie_mode 0327  raw=00 00
+spatial_audio 0357  raw=00 01 01
+dolby 0348  no reply
+adaptive_volume 0346  raw=00 00
+light_effect 030A  no reply
+privacy_mode 036B  raw=00 00
+fall_detection 0355  no reply
+water_drain 0350  raw=00 00
+reset_state 0367  raw=00 00
+find_left 034A  raw=00 00
+find_right 034B  raw=00 00
+earbud_color 0326  no reply
+phone_codec 0377  raw=00 05
+
+---- What PairFree reads on connect from SOUNDPEATS POP Clip2, firmware S19_20260713_v0.2.9 ----
+firmware_version 0309  raw=53 31 39 5f 32 30 32 36 30 37 31 33 5f 76 30 2e 32 2e 39
+battery_left 0306  raw=00 64
+battery_right 0307  raw=00 64
+battery_case 0323  raw=00 e4
+anc_mode 0310  no reply
+anc_level 0324  no reply
+transparency_level 034C  no reply
+anc_env_adaptive 0364  no reply
+game_mode 030E  raw=00 00
+multipoint 0314  raw=00 01
+ldac 0338  raw=00 00
+le_audio 0335  no reply
+in_ear_detection 030C  no reply
+touch_disabled 0312  raw=00
+custom_keys 03AA  raw=01 02 02 01 03 04 04 03 05 08 06 08 07 05 08 06
+prompt_volume 0319  raw=00 28
+auto_shutdown 036E  raw=00 00
+voice_language 0321  raw=00 00
+dynamic_eq 0331  raw=00 01
+dynamic_bass 033C  no reply
+movie_mode 0327  raw=00 01
+spatial_audio 0357  raw=00 01 02
+panoramic_sound 0329  no reply
+dolby 0348  no reply
+adaptive_volume 0346  raw=00 00
+personal_volume 0340  no reply
+ear_volume_left 0342  no reply
+ear_volume_right 0343  no reply
+light_effect 030A  no reply
+privacy_mode 036B  raw=00 00
+fall_detection 0355  no reply
+water_drain 0350  raw=00 00
+reset_state 0367  raw=00 00
+find_left 034A  raw=00 00
+find_right 034B  raw=00 00
+earbud_color 0326  no reply
+hearing_protection 034E  no reply
+volume_balance 0375  no reply
+phone_codec 0377  raw=00 05

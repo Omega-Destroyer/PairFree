@@ -33,6 +33,9 @@ object QcySpec : BrandSpec(Brand.QCY) {
 
     override val rows get() = io.github.omegadestroyer.pairfree.rows.QcyRows.data
 
+    /** A MeloBuds N65 pairs with the uncategorised class 0x1F00 (issue #190): a QCY name is what recognises them. */
+    override val matchesWithoutAudioClass = true
+
     /** QCY's earbuds are always found by a scan (docs/qcy/PROTOCOL.md section 2). */
     override val needsScan: Boolean get() = true
 

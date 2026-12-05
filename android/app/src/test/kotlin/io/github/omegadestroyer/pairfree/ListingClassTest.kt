@@ -3,6 +3,7 @@ package io.github.omegadestroyer.pairfree
 import io.github.omegadestroyer.pairfree.brands.Brands
 import io.github.omegadestroyer.pairfree.brands.FairbudsSpec
 import io.github.omegadestroyer.pairfree.brands.NothingSpec
+import io.github.omegadestroyer.pairfree.brands.QcySpec
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -25,6 +26,12 @@ class ListingClassTest {
 
     @Test fun fairbudsKeepsAcceptingThem() {
         for (c in listOf(null, uncategorised, misc)) assertTrue(FairbudsSpec.listedForClass(c), "class $c")
+    }
+
+    @Test fun qcyAcceptsThemToo() {
+        // Issue #190: a QCY MeloBuds N65 pairs with 0x1F00.
+        for (c in listOf(null, uncategorised, misc)) assertTrue(QcySpec.listedForClass(c), "class $c")
+        assertFalse(QcySpec.listedForClass(phone))
     }
 
     @Test fun aBrandWithoutTheFlagStillNeedsAudio() {

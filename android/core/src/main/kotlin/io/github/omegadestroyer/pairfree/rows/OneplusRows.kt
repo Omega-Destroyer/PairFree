@@ -5,6 +5,7 @@ package io.github.omegadestroyer.pairfree.rows
 object OneplusRows {
     val data = RowData(
         titles = mapOf(
+            "op_codec" to "setting_op_codec",
             "op_custom_eq" to "setting_op_custom_eq",
             "op_eq_new" to "setting_op_eq_new",
             "op_eq_preset" to "setting_op_eq_preset",
@@ -30,7 +31,11 @@ object OneplusRows {
             "op_sw_9" to "setting_op_sw_9",
             "op_tap_level" to "setting_op_tap_level",
         ),
+        notes = mapOf(
+            "op_codec" to "setting_op_codec_note",
+        ),
         groups = mapOf(
+            "oneplus_codec" to "setting_group_codec",
             "oneplus_head_motion" to "setting_group_head_motion",
             "oneplus_peers" to "setting_group_peers",
             "oneplus_sound_switches" to "setting_group_sound",
@@ -39,6 +44,15 @@ object OneplusRows {
             "op_eq_new" to "setting_op_eq_new",
         ),
         options = mapOf(
+            "t_op_codec" to mapOf(
+                "aac" to listOf("=AAC"),
+                "aptx" to listOf("=aptX"),
+                "aptx_adaptive" to listOf("=aptX Adaptive"),
+                "aptx_hd" to listOf("=aptX HD"),
+                "ldac" to listOf("=LDAC"),
+                "lhdc" to listOf("=LHDC"),
+                "sbc" to listOf("=SBC"),
+            ),
             "t_op_head_motion" to mapOf(
                 "*" to listOf("op_head_shake"),
                 "@any" to listOf("{any}"),
@@ -69,10 +83,14 @@ object OneplusRows {
             ),
         ),
         optionKeys = mapOf(
+            "op_codec" to "t_op_codec",
             "op_head_motion" to "t_op_head_motion",
             "op_noise_level" to "t_op_noise_level",
             "op_noise_mode" to "t_op_noise_mode",
             "op_spatial" to "t_op_spatial",
+        ),
+        choiceConfirms = mapOf(
+            "op_codec" to ChoiceConfirm("setting_op_codec_body", "setting_op_codec_confirm"),
         ),
     )
 }

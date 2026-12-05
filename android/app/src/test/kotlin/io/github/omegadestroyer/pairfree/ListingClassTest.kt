@@ -4,6 +4,7 @@ import io.github.omegadestroyer.pairfree.brands.Brands
 import io.github.omegadestroyer.pairfree.brands.FairbudsSpec
 import io.github.omegadestroyer.pairfree.brands.NothingSpec
 import io.github.omegadestroyer.pairfree.brands.QcySpec
+import io.github.omegadestroyer.pairfree.brands.SonySpec
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -32,6 +33,12 @@ class ListingClassTest {
         // Issue #190: a QCY MeloBuds N65 pairs with 0x1F00.
         for (c in listOf(null, uncategorised, misc)) assertTrue(QcySpec.listedForClass(c), "class $c")
         assertFalse(QcySpec.listedForClass(phone))
+    }
+
+    @Test fun sonyAcceptsThemToo() {
+        // Issue #202: a WF-C500 pairs with 0x1F00 on a Xiaomi phone running Android 16.
+        for (c in listOf(null, uncategorised, misc)) assertTrue(SonySpec.listedForClass(c), "class $c")
+        assertFalse(SonySpec.listedForClass(phone))
     }
 
     @Test fun aBrandWithoutTheFlagStillNeedsAudio() {

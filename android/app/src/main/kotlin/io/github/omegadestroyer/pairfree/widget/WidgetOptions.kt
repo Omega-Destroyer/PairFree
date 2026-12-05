@@ -34,7 +34,7 @@ object WidgetOptions {
     fun of(context: Context, device: Paired): WidgetChoices {
         val hub = context.hub
         val cache = WidgetCache.load(hub.prefs, device.address)
-        val noise = noiseOffline(device) ?: cache?.takeIf { it.noise }?.let { fromCache(device, it) }
+        val noise = noiseChoices(context, device)
         val eq = eqOffline(device)?.let { (layout, target) ->
             val code = modelOf(device, EarbudState())?.code
             Equalizer.builtIns(layout, target) + code?.let { hub.equalizer.loadProfiles(it, layout) }.orEmpty()
@@ -67,6 +67,10 @@ object WidgetOptions {
             if (levels) cache.transparencyLevels.map { Sub.Level(Command.TRANSPARENCY_LEVEL, it) } else emptyList(),
         )
     }
+
+    /** The noise choices these earbuds have, from the brand's tables or what they last showed while connected. */
+    fun noiseChoices(context: Context, device: Paired): List<NoiseChoice> =
+        noiseOffline(device) ?: WidgetCache.load(context.hub.prefs, device.address)?.takeIf { it.noise }?.let { fromCache(device, it) }.orEmpty()
 
     /** The noise choices the brand's tables give ([io.github.omegadestroyer.pairfree.brands.BrandSpec.noiseOffline]), or null where only the earbuds' replies say. Empty: the model has none. */
     private fun noiseOffline(device: Paired): List<NoiseChoice>? = try {

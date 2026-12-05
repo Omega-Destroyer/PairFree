@@ -113,5 +113,18 @@
             android:name=".widget.WidgetService"
             android:exported="false"
             android:foregroundServiceType="connectedDevice" />
+
+        <!-- The quick settings tile (docs/DESIGN.md, Quick settings tile): Android binds it, so it is exported behind the
+             system's BIND_QUICK_SETTINGS_TILE permission. -->
+        <service
+            android:name=".tile.NoiseTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_status"
+            android:label="@string/tile_noise"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
     </application>
 </manifest>

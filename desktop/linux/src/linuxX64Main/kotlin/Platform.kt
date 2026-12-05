@@ -16,6 +16,7 @@ import kotlinx.cinterop.toKString
 import kotlinx.cinterop.value
 import kotlinx.io.files.Path
 import kotlinx.io.files.SystemFileSystem
+import kotlin.concurrent.AtomicInt
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 import platform.posix.readlink
@@ -56,6 +57,22 @@ internal fun programPath(): String? = memScoped {
     if (length <= 0) return@memScoped null
     buffer[length.toInt()] = 0
     buffer.toKString()
+}
+
+private val restartAfterUpdate = AtomicInt(0)
+
+/** Asks the program to start the newly installed copy once the window has closed. */
+internal fun requestRestartAfterUpdate() {
+    restartAfterUpdate.value = 1
+}
+
+/** True once after an update asked for a restart. */
+fun takeRestartAfterUpdate(): Boolean = restartAfterUpdate.compareAndSet(1, 0)
+
+/** Starts the program at [programPath] again, with the flag that tells it to clean up after the update. */
+fun restartUpdatedProgram(): Boolean {
+    val exe = programPath() ?: return false
+    return launchProgram(listOf(exe, "--restarted"))
 }
 
 /** Removes the temporary files a self-update leaves beside [executable]. */

@@ -315,11 +315,18 @@ private class LinuxHost(
 
     override fun runOnUi(work: () -> Unit) = io.github.omegadestroyer.pairfree.linux.runOnUi(work)
 
-    override val canInstallUpdates: Boolean get() = false
+    override val canInstallUpdates: Boolean get() = io.github.omegadestroyer.pairfree.shell.UpdateKey.present
 
-    override val canCheckUpdates: Boolean get() = false
+    override val canCheckUpdates: Boolean get() = true
 
-    override fun fetchLatestRelease(): io.github.omegadestroyer.pairfree.shell.ReleaseInfo? = null
+    override fun fetchLatestRelease(): io.github.omegadestroyer.pairfree.shell.ReleaseInfo? = SelfUpdate.fetchLatestRelease()
 
-    override fun installUpdate(release: io.github.omegadestroyer.pairfree.shell.ReleaseInfo): String? = "not supported"
+    override fun installUpdate(release: io.github.omegadestroyer.pairfree.shell.ReleaseInfo): String? {
+        val why = SelfUpdate.install(release)
+        if (why == null) {
+            requestRestartAfterUpdate()
+            runOnUi { State.gtkApp?.let { io.github.omegadestroyer.pairfree.linux.gtk.g_application_quit(it.reinterpret()) } }
+        }
+        return why
+    }
 }

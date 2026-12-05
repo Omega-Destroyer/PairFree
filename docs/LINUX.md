@@ -104,10 +104,18 @@ What is not there yet:
 
 ## Updates
 
-There is no update check on Linux yet, so PairFree does not ask about it on the first run, and **Check now** says it could not check. Get new
-versions from the [releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest) yourself. The installer's own network use is only the two release files named above, from GitHub, and only when it is run without an unpacked release.
-Like the other versions, the program otherwise
-contacts nothing: no account, no server, nothing about you or your earbuds leaves the computer.
+On the first run PairFree asks once whether it may look for updates on GitHub; **Check now** in About always asks again. It reads the latest
+release from `api.github.com`, downloads `PairFree-<version>-linux-x86_64.tar.gz` and its `.sig`, checks the signature against the release key
+carried in the program, and replaces only the program beside the running copy. Settings in `$XDG_CONFIG_HOME/pairfree/PairFree.toml` are not
+touched, and the program restarts itself.
+
+The swap needs write access to the program's folder. A copy in `/usr/bin` or `/usr/local/bin` owned by root cannot be replaced from the window;
+use the installer or get the new version from the [releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest) yourself. The check
+needs `curl` or `wget`, `tar` and `openssl`, the same tools the installer uses. If one is missing, PairFree says why and leaves the release page
+available.
+
+The installer's own network use is only the two release files named above, from GitHub, and only when it is run without an unpacked release.
+Like the other versions, the program otherwise contacts nothing: no account, no server, nothing about you or your earbuds leaves the computer.
 
 ## Checking a problem
 

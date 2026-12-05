@@ -209,3 +209,14 @@ date as the name, and the switch. The earbuds work out the enhancement from the 
 save form share mode 3 and differ in length, as HeyMelody builds them. The ear scan that comes first on models with `earScan` (`0415`) is optional in the app (it
 saves the data only when it has it) and is left out. Unit tests (`OneplusHearingTestTest`) and invented replies only; no OnePlus earbuds, and the earbuds' replies are
 not read.
+
+## 13. Codec choice (HeyMelody's high-quality audio screen), read and built 2026-12-05
+
+Read in HeyMelody 117.6.6 (`HighAudioItem`, `HighAudioPreferenceFragment`, `HighAudioViewModel`, `p283tb/g`, `p283tb/c`, `EarphoneRepository.setHighAudioCodecType`, `HeadsetCoreService.V0`, `PollCommandManager` replies):
+
+- The screen is listed for a model whose catalog entry has `highAudio` (Enco X2, Enco Air3 Pro, Enco Free3 in the bundled catalog) and when the earbuds list command `0123` (capability bit 37). Otherwise a model with `highToneQuality` 1 or 2 gets the plain high-quality switch (feature 24), which PairFree already has.
+- `0114` (capability bit 17): reply `status, codec`. `0123`: reply `status, mask` with a two-byte mask, low byte first, bit n set for codec n + 1 on offer; when both 7 and 8 (the two LHDC kinds) are offered, 7 is dropped. Codec numbers: 1 SBC, 2 AAC, 3 LDAC, 4 aptX, 5 aptX HD, 6 aptX Adaptive, 7 and 8 LHDC. The screen lists them in the order 8, 7, 3, 6, 5, 4, 2, 1.
+- `041A` writes `codec, hires, 0`: the third byte is the "all capability" value the screen always sends as 0, and the high-resolution byte is the switch's state only for codec 3 and 8, else 0. The reply `841A` carries a status byte; HeyMelody does not read anything back, and the earbuds restart and reconnect (its dialog says so).
+- PairFree reads `0114` and `0123` once, as soon as the capability list shows them, for the models above, and offers the choice on the Sound tab behind a confirmation. The high-resolution byte is taken from the switch row PairFree already has (feature 24).
+
+Not tried on earbuds; the replies in the tests are invented from the parsers above.

@@ -1905,10 +1905,10 @@
       "id": "oneplus-codec-choice",
       "brand": "oneplus",
       "models": [
-        "models with HeyMelody's high-quality audio screen"
+        "OPPO Enco X2, Enco Air3 Pro, Enco Free3 (the catalog models with highAudio)"
       ],
-      "status": "open",
-      "what": "HeyMelody's high-quality audio codec choice (read 0114, list 0123, set 041A; the earbuds restart). This is the chosen codec, not the one in use; PairFree offers neither.",
+      "status": "built",
+      "what": "Built 2026-12-05: HeyMelody's high-quality audio screen (read 0114, list 0123, set 041A) for the models whose catalog entry has highAudio, read in HighAudioItem, HighAudioPreferenceFragment, p283tb/g and c, HeadsetCoreService.V0 and PollCommandManager (docs/oneplus/PROTOCOL.md section 13): a Sound tab choice among the codecs the earbuds list, behind a restart confirmation, with the high-resolution byte taken from the switch row. Not tried on earbuds.",
       "reported": "found 2026-11-28 while looking for codec reads; listed as \"Not yet\" on the OnePlus page"
     },
     {
@@ -2913,9 +2913,28 @@
       "models": [
         "realme Buds T200x, T310, T500 Pro, Air7 Pro, Air8, Wireless 3 Neo, Wireless 5 ANC"
       ],
-      "status": "open",
+      "status": "needs-report",
       "what": "realme earbuds carry the OPPO service 0000079a-d102-11e1-9b23-00025b00a5a5, so PairFree takes them for OnePlus and then says it cannot control them (ten reports in two days, issues #113, #120 to #124, #133, #139, #145). Whether realme Link (the app of realme's earbuds) speaks the HeyMelody protocol PairFree already has, and which models and features differ, has not been read: the realme Link APK is not in the Reference APKs folder and the agent cannot fetch it.",
-      "reported": "issues #113 #120 #121 #122 #123 #124 #133 #139 #145, 2026-12-01 and 2026-12-02"
+      "reported": "issues #113 #120 #121 #122 #123 #124 #133 #139 #145, 2026-12-01 and 2026-12-02",
+      "needs": "The realme Link APK (the app of realme's earbuds) in the Reference APKs folder, or a recording from it of a realme Buds model (PairFree's Record from the official app, or a connection report from 0.24.0): its own model list, feature flags and screens say which of HeyMelody's commands the realme earbuds take.",
+      "read": [
+        {
+          "path": "E:/Builds/research/decompiled/oneplus/sources/com/oplus/melody/model/repository/earphone/K.java",
+          "what": "HeyMelody 117.6.6 knows a whitelist brand \"realme\" (with a supportSpp flag: realme earbuds that use the same serial link), and treats it differently only for the colour picture and the battery read-out (K.java fillDeviceInfoColor, C0922j updateHeadsetBattery, N.java default colour); the bundled catalog of 85 models holds only the brands oppo and OnePlus, and the realme entries come from a server whitelist, so no model list or feature flags of realme earbuds are in the app"
+        },
+        {
+          "path": "X:/Coding/PairFree/PairFree Reference APKs/One Plus",
+          "what": "the folder holds HeyMelody 117.6.6 only; no realme Link APK, and the agent cannot download one"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/decompiled/oneplus/sources/com/oplus/melody/model/repository/earphone",
+          "glob": "K\\.java$",
+          "pattern": "\"realme\"\\.equals",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "sony-le-audio-connection-fails",
@@ -3177,12 +3196,24 @@
       "models": [
         "Nothing Headphone (a)"
       ],
-      "status": "open",
-      "what": "Nothing X offers two spatial audio modes on the Headphone (a), Concert and Cinema; PairFree offers one. The user confirmed there is no head tracking on this model.",
+      "status": "needs-report",
+      "what": "Nothing X offers two spatial audio modes on the Headphone (a), Concert and Cinema; PairFree offers one. The user confirmed there is no head tracking on this model. This is the same finding as nothing-headphone-a-spatial-modes (issue #97): the second mode's values are in Nothing X's Dart code, which no tool here can read.",
       "reported": "issue #97, 2026-12-02",
-      "needs": "Nothing from the user: read how Nothing X 3.10.5 sends and reads the second mode for this product and build it (docs/nothing/PROTOCOL.md, spatial audio).",
-      "read": [],
-      "evidence": []
+      "needs": "A recording from Nothing X (PairFree's Record from the official app) of switching the Headphone (a)'s spatial audio between Concert and Cinema: the C04F/F052 write carries the mode, and its bytes show the values.",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/docs/nothing/PROTOCOL.md",
+          "what": "section 6 and the Flutter note: the mode screens of 3.10.5 live in its Dart 3.13 layer, which blutter cannot read (libapp.so holds one combined snapshot, blutter's latest commit stops at that symbol); the Kotlin side of Nothing X only forwards the bytes, so the values are in the Dart code"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "data/nothing",
+          "glob": "commands\\.json$",
+          "pattern": "C04F",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "qcy-t18-eq-no-audible-effect",

@@ -66,18 +66,21 @@ class RowWords(private val data: List<RowData>, private val formatters: List<Row
         val tail = subject.takeLastWhile { it.isDigit() }.toIntOrNull()
         val args = spec.substring(open + 1, spec.length - 1).split(',').map {
             when {
-                it == "{o}" -> subject.toIntOrNull() ?: subject
+                it == "{o}" -> number(subject)
                 it == "{n}" -> subject.toIntOrNull() ?: return null
                 it == "{n+1}" -> (subject.toIntOrNull() ?: return null) + 1
                 it == "{tail}" -> tail ?: return null
                 it == "{tail+1}" -> (tail ?: return null) + 1
-                it == "{last}" -> subject.substringAfterLast('_').let { l -> l.toIntOrNull() ?: l }
+                it == "{last}" -> number(subject.substringAfterLast('_'))
                 it.startsWith("@") -> Word(it.substring(1))
                 else -> it.toIntOrNull() ?: it
             }
         }
         return Word(spec.substring(0, open), args)
     }
+
+    /** A whole number written the usual way ("30", not "030") is passed as a number, so a string's `%d` takes it (issues #237 and #106); any other text stays text. */
+    private fun number(text: String): Any = text.toIntOrNull()?.takeIf { it.toString() == text } ?: text
 
     /** The value of a level in words where it has some (balance from the middle, a tone from soft to clear), or null when it is just the number. */
     fun level(key: String, value: Int, max: Int): Word? {

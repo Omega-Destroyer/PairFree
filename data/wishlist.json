@@ -29,7 +29,7 @@
       "id": "android-11-support",
       "brand": "all",
       "what": "Run on Android 11 (minSdk is 31): the Bluetooth permission model, dynamic colour and the notification code have Android 12 paths; a Redmi Note 10T on Android 11 cannot install it (F-Droid: not compatible; the APK: problem parsing the package). The owner decides whether it is worth the compatibility code.",
-      "reported": "issue #70"
+      "reported": "issue #70; issue #265 (Xiaomi Mi A3, Android 11: problem parsing the package)"
     },
     {
       "id": "altec-lansing-speakers",
@@ -41,7 +41,7 @@
       "id": "motorola-moto-buds",
       "brand": "motorola",
       "what": "Motorola Moto Buds (companion app com.motorola.motobuds): a new vendor. The issue holds a long protocol write-up from a user's reading of the app (RFCOMM service fc9d9fe0-4899-11ee-be56-0242ac120002 and BLE service fc9d9ff0-..., a PDU with a HEAD magic, CRC32 and an opcode registry); none of it is checked against the app or earbuds yet, and no Motorola APK is among the reference APKs.",
-      "reported": "issue #80"
+      "reported": "issue #80; issues #230 (moto buds+) and #256 (moto buds 2 plus): both list the service pair 18290100-4899-11ee-be56-0242ac120002 / fc9d9fe0-4899-11ee-be56-0242ac120002"
     },
     {
       "id": "android-codec-switch",
@@ -65,7 +65,7 @@
       "id": "epos-headsets",
       "brand": "all",
       "what": "EPOS headsets (EPOS C20).",
-      "reported": "issue #95"
+      "reported": "issue #95; issue #245 (EPOS C20 lists Sennheiser Communications service 1ddce62a-ecb1-4455-8153-0743c87aec9f, so PairFree says taken for sennheiser)"
     },
     {
       "id": "aukey-earbuds",
@@ -137,19 +137,19 @@
       "id": "redmi-xiaomi-earbuds",
       "brand": "all",
       "what": "Xiaomi / Redmi Buds (Redmi Buds 4 Pro, 4 Active, 6 Pro): not a brand PairFree has; 'Redmi Buds' is in identify.json's not_ours list. The 4 Pro shows Airoha's RACE service.",
-      "reported": "issues #114 #116 #135"
+      "reported": "issues #114 #116 #135; issues #203 #240 #242 #248 #264 #269 (Redmi Buds 6 Play, 6 Lite, 3 Lite, 4 Active; Redmi Buds 4 Pro #198 earlier)"
     },
     {
       "id": "boat-earbuds",
       "brand": "all",
       "what": "boAt Airdopes and Nirvana earbuds (Airdopes 800, Flex 454 ANC, Nirvana Space): not a brand PairFree has. Two show Airoha's RACE service.",
-      "reported": "issues #126 #144 #146"
+      "reported": "issues #126 #144 #146; issue #226 (Airdopes 800, lists Airoha 0099-AABBCCDDEEFF and Bluetrum-like services) and #204"
     },
     {
       "id": "mivi-hoco-acwo-onn-generic",
       "brand": "all",
       "what": "Mivi DuoPods D3, HOCO ES78, ACwO DwOTS 717 Pro and Muze, onn. True Wireless ENC, QS-T41, BW-CXR: not brands PairFree has; most show only the standard audio services, so probably no vendor app or protocol to read.",
-      "reported": "issues #117 #119 #129 #136 #137 #141 #143"
+      "reported": "issues #117 #119 #129 #136 #137 #141 #143; issue #268 (HOCO EQ10 Plus)"
     },
     {
       "id": "denon-perl-pro",
@@ -174,6 +174,72 @@
       "brand": "all",
       "what": "Other Linux packages: an AppImage and a Flatpak on Flathub, besides the release tarball.",
       "reported": "issue #111"
+    },
+    {
+      "id": "philips-tat5000",
+      "brand": "philips",
+      "what": "Philips TAT5000 earbuds (service df21fe2c-2515-4fdb-8886-f12c4d67927c, the Philips/TWS app family): no vendor app read.",
+      "reported": "issue #224"
+    },
+    {
+      "id": "marshall-minor-iv",
+      "brand": "marshall",
+      "what": "Marshall Minor IV earbuds (Airoha 0099-AABBCCDDEEFF and 5052494d-2dab-0341-6972-6f6861424c45): Marshall Bluetooth app not read.",
+      "reported": "issue #232"
+    },
+    {
+      "id": "razer-opus-x",
+      "brand": "razer",
+      "what": "Razer Opus X headphones (service 66666666-6666-6666-6666-666666666666): Razer Audio app not read.",
+      "reported": "issue #253"
+    },
+    {
+      "id": "shokz-openrun-pro-2",
+      "brand": "shokz",
+      "what": "Shokz OpenRun Pro 2 (service 66666666-6666-6666-6666-666666666666): Shokz app not read.",
+      "reported": "issue #217"
+    },
+    {
+      "id": "edifier-wh700nb-pro",
+      "brand": "edifier",
+      "what": "Edifier WH700NB Pro headphones (service edf00000-edfe-dfed-fedf-edfedfedfedf, Edifier Connect): app not read.",
+      "reported": "issue #243"
+    },
+    {
+      "id": "havit-life-nc01t",
+      "brand": "havit",
+      "what": "HAVIT Life NC01T earbuds: no vendor app read.",
+      "reported": "issue #238"
+    },
+    {
+      "id": "iqoo-vivo-tws-1e",
+      "brand": "vivo",
+      "what": "iQOO TWS 1e (vivo; services 00000837-d102-11e1-9b23-00025b00a5a5 family): vivo/iQOO app not read.",
+      "reported": "issue #227"
+    },
+    {
+      "id": "yandex-drops",
+      "brand": "yandex",
+      "what": "Yandex Drops earbuds (services 14bfa8af-f184-4487-ba10-c23450958a95, 664578b6-c390-42d8-956e-c1ae8b646436): Yandex app not read.",
+      "reported": "issue #249"
+    },
+    {
+      "id": "unnamed-tws-2026-12-06",
+      "brand": "all",
+      "what": "Pairs whose names say little and whose reports hold no vendor hint: Signature S680 Airbud (#207), G105 (#220), Ultima Atom 520 Pro (#233), Nirvana Ion (#236), SHKOD AirLits1 Pro (#257), TWS (#261), T13New (#266), R100 Pro (#267: lists Airoha 0099-AABBCCDDEEFF).",
+      "reported": "issues #207 #220 #233 #236 #257 #261 #266 #267"
+    },
+    {
+      "id": "soundcore-speakers-held-back",
+      "brand": "soundcore",
+      "what": "Soundcore Boom 2 (A3138) and Soundcore 3 (A3117): speakers; the Boom 2 reply is saved (data/soundcore/reports/A3138_unknown.txt); speakers are held back (owner, 2026-10-30). Registry: soundcore-speakers-boom-2-soundcore-3.",
+      "reported": "issues #218 #223"
+    },
+    {
+      "id": "ios-ipa",
+      "brand": "all",
+      "what": "An iOS (.ipa) version for sideloading users; the owner has no Apple device to test on (his reply of 2026-12-04); the user has an iPhone 15 Pro Max and a paid certificate.",
+      "reported": "issue #192"
     }
   ]
 }

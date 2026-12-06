@@ -34,6 +34,7 @@
     {"name": "Bowie MC2 NC", "brand": "BASEUS", "model": "Baseus Bowie MC2 NC"},
     {"name": "Bowie H1", "brand": "BASEUS", "model": "Bowie H1"},
     {"name": "Bowie P1", "brand": "BASEUS", "model": "Bowie P1"},
+    {"name": "Baseus Bowie EZ10", "brand": "BASEUS", "model": "Bowie EZ10", "note": "GitHub issue #228: the app lists it as Bowie EZ10, the earbuds say Baseus Bowie EZ10, and BaseusModels.fromName finds only the exact name, so PairFree said it could not control them"},
     {"name": "Sleep SK1", "brand": "BASEUS", "model": "Baseus Sleep SK1"},
     {"name": "Dell WL3024", "brand": "DELL"},
     {"name": "Dell WL5024", "brand": "DELL"},

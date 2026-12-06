@@ -66,12 +66,12 @@ class RowWords(private val data: List<RowData>, private val formatters: List<Row
         val tail = subject.takeLastWhile { it.isDigit() }.toIntOrNull()
         val args = spec.substring(open + 1, spec.length - 1).split(',').map {
             when {
-                it == "{o}" -> subject
+                it == "{o}" -> subject.toIntOrNull() ?: subject
                 it == "{n}" -> subject.toIntOrNull() ?: return null
                 it == "{n+1}" -> (subject.toIntOrNull() ?: return null) + 1
                 it == "{tail}" -> tail ?: return null
                 it == "{tail+1}" -> (tail ?: return null) + 1
-                it == "{last}" -> subject.substringAfterLast('_')
+                it == "{last}" -> subject.substringAfterLast('_').let { l -> l.toIntOrNull() ?: l }
                 it.startsWith("@") -> Word(it.substring(1))
                 else -> it.toIntOrNull() ?: it
             }

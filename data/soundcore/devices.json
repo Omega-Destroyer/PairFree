@@ -382,7 +382,10 @@
       "soundcore_app": {
         "version": "2.9.9",
         "parser": "A3951"
-      }
+      },
+      "reports": [
+        "data/soundcore/reports/A3029_03.50.txt"
+      ]
     },
     {
       "model": "A3030",

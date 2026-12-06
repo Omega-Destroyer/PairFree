@@ -132,15 +132,15 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | Brand | Models | Tried on real earbuds |
 |-------|--------|-----------------------|
 | [SOUNDPEATS](docs/devices/soundpeats.md) | 88 | Air5 Pro+, C30, Clip1, H3, POP Clip2, T3 Pro, TRUEFREE Clip C10 |
-| [Soundcore (Anker)](docs/devices/soundcore.md) | 83 | AeroClip, Liberty 4 NC, P30i, R50i NC, Q20I, Sleep A20, Space A40 |
-| [Samsung Galaxy Buds](docs/devices/samsung.md) | 16 | — |
-| [Sony](docs/devices/sony.md) | 24 | WF-1000XM5, WF-1000XM6 |
+| [Soundcore (Anker)](docs/devices/soundcore.md) | 83 | AeroClip, Liberty 4 NC, Life Tune, Tune, Life Tune XR, P30i, R50i NC, Q20I, Sleep A20, Space A40 |
+| [Samsung Galaxy Buds](docs/devices/samsung.md) | 16 | Buds3 Pro |
+| [Sony](docs/devices/sony.md) | 24 | WF-1000XM5, WF-1000XM6, WF-C500 |
 | [Bose](docs/devices/bose.md) | 22 | QC Ultra 2 HP, QuietComfort Headphones |
-| [JBL](docs/devices/jbl.md) | 112 | Endurance Peak 4, Live Buds 3, Tour Pro 3 |
+| [JBL](docs/devices/jbl.md) | 112 | Endurance Peak 4, Live Buds 3, TUNE BUDS, Tour Pro 3 |
 | [AirPods and Beats](docs/devices/apple.md) | 30 | AirPods Max 2, AirPods Pro 2 (USB-C), AirPods Pro 3 |
 | [Nothing and CMF](docs/devices/nothing.md) | 25 | Nothing Ear, Nothing Ear (open), Nothing Headphone (a) |
 | [Google Pixel Buds](docs/devices/pixel.md) | 5 | Pixel Buds Pro |
-| [QCY](docs/devices/qcy.md) | 194 | QCY H3 Pro, QCY MeloBuds Pro, QCY T13 ANC2, QCY T18 |
+| [QCY](docs/devices/qcy.md) | 194 | QCY H3 Pro, QCY MeloBuds N65, QCY MeloBuds Pro, QCY T13 ANC2, QCY T18 |
 | [1MORE](docs/devices/1more.md) | 48 | — |
 | [EarFun](docs/devices/earfun.md) | 26 | — |
 | [Cambridge Audio](docs/devices/cambridge.md) | 8 | — |
@@ -153,7 +153,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Dell Audio](docs/devices/dell.md) | 9 | EB525 |
 | [Fairphone](docs/devices/fairbuds.md) | 5 | — |
 | [Moondrop](docs/devices/moondrop.md) | 80 | — |
-| **Total: 22 brands** | **1138** | **37 tried** |
+| **Total: 22 brands** | **1138** | **42 tried** |
 <!-- devices-summary:end -->
 
 ## Coming next

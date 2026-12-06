@@ -1,0 +1,18 @@
+Fairphone Fairbuds 2: a user's device report
+Source:  GitHub issue #138, 2026-12-05, PairFree 0.24.0 on Android 16 (API 36), firmware v0.4.3.
+Note:    taken after tapping the wind detection toggle, which did not move; the 'Wind/environment replies' line is the earbuds' answers to the wind and environment reads and writes (type status data).
+
+Bluetooth name:  Fairbuds 2
+Brand:           Fairphone
+Model:           Fairbuds 2
+Variant:         FAIRBUDS_V2
+Firmware:        v0.4.3
+Battery:         100/100/90
+EQ:              BandEqReport(preset=Default, gains=null, gainsDb=null, tune=null)
+Settings read:   anc_level, wind_detection, sh_find_left, sh_find_right, fairbuds_find_both
+Wind/environment replies (type status data): 5d 00 00 00; 5b 03 02 00; 5b 03 02 00; 5d 00 00 00; 5d 00 00 00; 5b 03 02 00
+App:             PairFree 0.24.0
+OS:              Android 16 (API 36)
+Captured:        2026-12-05 08:01 UTC
+
+Let me know if you need any other info.

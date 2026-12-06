@@ -1,0 +1,24 @@
+JBL TUNE BUDS (product 20B9): a user's device report
+Source:  GitHub issue #229, 2026-12-05, PairFree 0.23.0 on Android 16 (API 36), a OnePlus phone. The same user's first post was the 'earbuds not listed' report (class 0x0000).
+Note:    the user writes that Find my earbuds / make the earbuds beep does not work.
+
+Bluetooth name:  JBL TUNE BUDS
+Brand:           JBL
+Model:           JBL TUNE BUDS (product 20B9, Bluetooth LE)
+Firmware:        6.1.0
+App:             PairFree 0.23.0
+OS:              Android 16 (API 36)
+Captured:        2026-12-05 16:47 UTC
+
+The last answer to each of PairFree's reads (command, with the status type or feature id:
+payload as hex; the device info's name and address are blanked):
+  12: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 b9 20 00 ff 00 00 00 00 00 00 06 01 00 ff ff ff ff ff ff 00 00
+  25: 01 ff 00 ff 50 00 46 ff ff 27 10 86 01
+  22.30: 30 00 00 00 00 df 01 00 00 00 00 00 00
+  91: 12 01 00 02 00 03 01
+  83: 00 01 2e 00 18 01 ff ff
+  93: 05 01
+  a8: 02 01 01 02 64
+  98: 02 02 01
+  a5: 02 01 00
+  77: 02 00 00 01 00 02 00 03 00 04 00 05 00 06 0d 07 04 08 00 09 0a 0a 05 0b 06 0c a1 0d 00 0e a1 0f 00

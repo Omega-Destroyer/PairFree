@@ -26,7 +26,7 @@ Almost none of these brands makes a Windows app, so on a PC their earbuds are pl
 
 ## Sony models
 
-PairFree knows 24 Sony models. Models that have been tried on real earbuds: WF-1000XM5, WF-1000XM6.
+PairFree knows 24 Sony models. Models that have been tried on real earbuds: WF-1000XM5, WF-1000XM6, WF-C500.
 
 Sony support is read from Sony's own app and checked against Gadgetbridge's Sony support. Each model says itself what it has when PairFree connects. It has not been tried on Sony earbuds or headphones yet; two ULT Field speakers have been read.
 
@@ -37,7 +37,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <div style="overflow-x:auto">
 24 models. Sony's earbuds and headphones say themselves what they have when PairFree connects, so every model gets what it lists, and a model missing here works the same once the phone shows Sony's service for it. <b>Table set</b> is the one the model answered with in <a href="https://codeberg.org/Freeyourgadget/Gadgetbridge">Gadgetbridge</a>'s notes (commit <code>53e478e</code>); PairFree reads it from the earbuds either way.
 
-<b>Tested</b> (2): tried with PairFree. <b>Not tested</b>: from Sony's app and Gadgetbridge alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
+<b>Tested</b> (3): tried with PairFree. <b>Not tested</b>: from Sony's app and Gadgetbridge alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
 
 <table>
 <tr><th>Model</th><th>Type</th><th>Table set</th><th>Status</th><th>Name from</th></tr>
@@ -53,7 +53,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/sony/reports/WF-1000XM5_6.1.0.txt">WF-1000XM5</a></td><td>Earbuds</td><td>2</td><td>Tested</td><td>Gadgetbridge</td></tr>
 <tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/sony/reports/WF-1000XM6_0.11.2.txt">WF-1000XM6</a></td><td>Earbuds</td><td>—</td><td>Tested</td><td>Sony's app</td></tr>
 <tr><td>WF-SP800N</td><td>Earbuds</td><td>1</td><td>Not tested</td><td>Gadgetbridge</td></tr>
-<tr><td>WF-C500</td><td>Earbuds</td><td>—</td><td>Not tested</td><td>Gadgetbridge</td></tr>
+<tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/sony/reports/WF-C500_1.0.4.txt">WF-C500</a></td><td>Earbuds</td><td>2</td><td>Tested</td><td>Gadgetbridge</td></tr>
 <tr><td>WF-C510</td><td>Earbuds</td><td>—</td><td>Not tested</td><td>Gadgetbridge</td></tr>
 <tr><td>WF-C700N</td><td>Earbuds</td><td>—</td><td>Not tested</td><td>Gadgetbridge</td></tr>
 <tr><td>WF-C710N</td><td>Earbuds</td><td>—</td><td>Not tested</td><td>Gadgetbridge</td></tr>

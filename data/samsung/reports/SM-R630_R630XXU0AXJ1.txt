@@ -1,0 +1,15 @@
+Samsung Galaxy Buds3 Pro (SM-R630): a user's device report
+Source:  GitHub issue #251, 2026-12-06, PairFree 0.24.0 on Android 16 (API 36).
+Note:    the user writes that the app crashes while the Home tab loads, and that clicking the headphones line on the Home tab in time moves to another tab and the app then works with all functions (no crash text was posted).
+
+Bluetooth name:  Galaxy Buds3 Pro (xxxx)
+Brand:           Samsung
+Model:           SM-R630 (Galaxy Buds3 Pro)
+Found by:        model id 341 in the service list
+Firmware:        R630XXU0AXJ1
+App:             PairFree 0.24.0
+OS:              Android 16 (API 36)
+Captured:        2026-12-06 13:10 UTC
+
+The earbuds' full state (message 97, revision 2, 58 bytes), as hex:
+02 08 62 63 01 00 33 56 00 04 cf 22 00 00 55 01 55 01 07 00 04 99 00 04 04 10 00 01 00 00 11 02 00 00 00 00 00 00 00 00 00 00 00 14 00 00 00 00 01 02 00 00 00 00 ff 01 01 00

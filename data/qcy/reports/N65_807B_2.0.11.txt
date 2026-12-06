@@ -1,0 +1,26 @@
+QCY MeloBuds N65: a user's device report
+Source:  GitHub issue #190, 2026-12-05, PairFree 0.24.0 on Android 14 (API 34), Bluetooth name QCY MeloBuds N65, vendor id 807B, firmware 2.0.11.
+
+Bluetooth name:  QCY MeloBuds N65
+Brand:           QCY
+Model:           QCY MeloBuds N65 (vendor id 807B)
+Firmware:        2.0.11
+App:             PairFree 0.24.0
+OS:              Android 14 (API 34)
+Captured:        2026-12-05 08:11 UTC
+
+
+The last value of each item and characteristic PairFree read (item or name: value as hex):
+  target 5: 20 11
+  version: 02 00 0b
+  battery: 64 64 19
+  1D: 08 08
+  17: 01 03 01
+  10: 02
+  24: 00
+  23: 01
+  27: 01
+  14: ff ff 00 00
+  2B: 01 01 02 01 03 0b 04 0b 05 02 06 03 07 00 08 00 09 06 0a 05 41 80 42 80 43 80 44 80 45 80 46 80 47 80 48 80 49 80 4a 80
+  22: ff e0 fc 14 00 e0 fc 50 00 02 a0 00 e0 fc 3c 00 02 ee 02 d4 fe 64 00 02 5e 01 38 ff 64 00 02 54 0b 20 03 50 00 02 40 1f 2c 01 2c 01 02 10 27 58 02 96 00 05 b0 36 00 00 46 00 02 ce 27 00 00 46 00 02 5f 54 20 03 46 00 02 28 00 00 00 46 00 07 50 46 00 00 46 00 08
+  4F: bb fb 34 03 dc 3c 03

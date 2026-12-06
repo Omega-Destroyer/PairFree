@@ -1,0 +1,16 @@
+Soundcore Life Tune (A3029): a user's device report
+Source:  GitHub issue #219, 2026-12-05, PairFree 0.24.0 on Android 14 (API 34). The serial number bytes are blanked by PairFree.
+Note:    the user adds: ANC sub-modes on Soundcore Life Tune (A3029): The devices.json note assumes the A3029 has no ANC sub-modes (based on the Life Q20's code path), and PairFree therefore shows no ANC controls. However, the Soundcore app definitely offered three sub-modes within noise cancelling on my unit (something like Transport/Outdoor/Indoor), in addition to the usual NC/Transparency/Normal trio. Since this assumption was never verified on real headphones, it may be worth re-checking whether the A3029 uses the same ANC command set as models with sub-modes. Happy to test a build.
+
+Bluetooth name:  Soundcore Tune
+Brand:           Soundcore
+Model:           A3029
+Service:         serial port
+Firmware:        03.50
+App:             PairFree 0.24.0
+OS:              Android 14 (API 34)
+Captured:        2026-12-05 08:34 UTC
+
+
+The earbuds' reply to the state request (01 01) (60 bytes, at least 60 bytes expected), as hex:
+05 00 00 00 78 78 78 78 78 78 78 78 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 30 33 2e 35 30 XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX

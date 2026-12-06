@@ -26,7 +26,7 @@ Almost none of these brands makes a Windows app, so on a PC their earbuds are pl
 
 ## QCY models
 
-PairFree knows 194 QCY models. Models that have been tried on real earbuds: QCY H3 Pro, QCY MeloBuds Pro, QCY T13 ANC2, QCY T18.
+PairFree knows 194 QCY models. Models that have been tried on real earbuds: QCY H3 Pro, QCY MeloBuds N65, QCY MeloBuds Pro, QCY T13 ANC2, QCY T18.
 
 QCY support is read from QCY's own app. It has not been tried with PairFree yet.
 
@@ -142,7 +142,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>QCY MeloBuds N50</td><td><code>477A</code></td><td>JieLi</td><td>Earbuds</td><td>ANC (5 scenes), transparency</td><td>sleep mode, game mode, two devices, balance, timed power off</td><td>Not tested</td></tr>
 <tr><td>QCY MeloBuds N60</td><td><code>5D42</code></td><td>WUQI</td><td>Earbuds</td><td>ANC (5 scenes), transparency (7 levels)</td><td>game mode, wind detection, sleep mode, LDAC, two devices, balance, timed power off, touch controls</td><td>Not tested</td></tr>
 <tr><td>QCY MeloBuds N60</td><td><code>5D47</code></td><td>WUQI</td><td>Earbuds</td><td>ANC (5 scenes), transparency (7 levels)</td><td>game mode, wind detection, sleep mode, LDAC, two devices, balance, timed power off, touch controls</td><td>Not tested</td></tr>
-<tr><td>QCY MeloBuds N65</td><td><code>807B</code></td><td>JieLi</td><td>Earbuds</td><td>ANC (5 scenes), transparency (7 levels)</td><td>sleep mode, two devices, LDAC, dynamic EQ, balance, timed power off</td><td>Not tested</td></tr>
+<tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/qcy/reports/N65_807B_2.0.11.txt">QCY MeloBuds N65</a></td><td><code>807B</code></td><td>JieLi</td><td>Earbuds</td><td>ANC (5 scenes), transparency (7 levels)</td><td>sleep mode, two devices, LDAC, dynamic EQ, balance, timed power off</td><td>Tested</td></tr>
 <tr><td>QCY MeloBuds N65</td><td><code>807E</code></td><td>JieLi</td><td>Earbuds</td><td>ANC (5 scenes), transparency (7 levels)</td><td>sleep mode, two devices, LDAC, dynamic EQ, balance, timed power off</td><td>Not tested</td></tr>
 <tr><td>QCY MeloBuds N70</td><td><code>5D40</code></td><td>WUQI</td><td>Earbuds</td><td>ANC (5 scenes), transparency (7 levels)</td><td>game mode, wind detection, sleep mode, LDAC, two devices, balance, timed power off, touch controls</td><td>Not tested</td></tr>
 <tr><td>QCY MeloBuds N70</td><td><code>5D45</code></td><td>WUQI</td><td>Earbuds</td><td>ANC (5 scenes), transparency (7 levels)</td><td>game mode, wind detection, sleep mode, LDAC, two devices, balance, timed power off, touch controls</td><td>Not tested</td></tr>

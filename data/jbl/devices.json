@@ -689,6 +689,7 @@
     },
     {
       "name": "JBL TUNE BUDS",
+      "reports": ["data/jbl/reports/20B9_6.1.0.txt"],
       "pids": ["20B9", "20BA"],
       "kind": "earbuds",
       "connect": "BLE",

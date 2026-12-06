@@ -1,0 +1,34 @@
+MOONDROP PILL: a user's device report
+Source:  GitHub issue #108, 2026-12-05, PairFree 0.24.0 on Android 17 (API 37), firmware 1.6.0, GAIA family 3.
+Note:    the first Moondrop earbuds to answer PairFree: every feature the report lists answered. The user writes that the Sound tab shows no button to help add the equalizer.
+
+Bluetooth name:  MOONDROP PILL
+Brand:           Moondrop
+Model:           MOONDROP PILL
+GAIA family:     3
+Firmware:        1.6.0
+Features:        5:v1, 1:v1, 6:v2, 0:v2, 15:v1, 20:v1, 21:v1, 13:v1, 14:v1
+App:             PairFree 0.24.0
+OS:              Android 17 (API 37)
+Captured:        2026-12-05 14:48 UTC
+
+The last answer to each command PairFree read (feature:command: payload as hex):
+  000a:8300: 00040301
+  0:1: 0005010101060200020f01140115010d010e01
+  0:7: 
+  0:0: 0301
+  0:4: 4d4f4f4e44524f502050494c4c
+  0:5: 312e362e30
+  13:0: 0102
+  15:1: 00
+  14:1: 012b00
+  1:1: 3213233030323530303535
+  1:2: 013413233030353230303535
+  5:0: 01
+  5:1: 0600010203043f
+  5:2: 3f
+  5:4: 05
+  20:1: 00
+  13:1: 01640264
+  5:5: 0004ff46002d6b330000b405dc8b3300ffbe1bbc30000000b41d700b4f0000001f400b4f000000
+  14:2: 00

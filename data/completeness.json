@@ -2825,10 +2825,10 @@
       "models": [
         "Fairbuds 2 (firmware v0.4.3)"
       ],
-      "status": "needs-report",
-      "what": "Wind detection can be switched off but not on again: the row stays off after the user taps it (user's device report, 0.23.0, Android 16). PairFree writes 0E17 with one byte (0 or 1) and reads it back with 0E17 02; the earbuds may need another payload to turn it on, or the reply to the write is read wrongly. Not yet traced in the vendor's app and SDK (Fairbuds2Talk.change and FairbudsTalkTest only prove the bytes agree with the notes). NOT SETTLED 2026-12-04 (issue #138, 0.23.1): the user reports the toggle still does not turn wind detection on. The write is the app's own (AncStageSetWindDetectionStatus, RACE 0E17 with [0, on]), so the earbuds' reply decides: the device report now lists the last replies to the wind and environment reads and writes (type, status, data).",
+      "status": "open",
+      "what": "Wind detection can be switched off but not on again: the row stays off after the user taps it (user's device report, 0.23.0, Android 16). PairFree writes 0E17 with one byte (0 or 1) and reads it back with 0E17 02; the earbuds may need another payload to turn it on, or the reply to the write is read wrongly. Not yet traced in the vendor's app and SDK (Fairbuds2Talk.change and FairbudsTalkTest only prove the bytes agree with the notes). NOT SETTLED 2026-12-04 (issue #138, 0.23.1): the user reports the toggle still does not turn wind detection on. The write is the app's own (AncStageSetWindDetectionStatus, RACE 0E17 with [0, on]), so the earbuds' reply decides: the device report now lists the last replies to the wind and environment reads and writes (type, status, data). UPDATE 2026-12-06 (issue #138, 0.24.0, report saved as data/fairbuds/reports/Fairbuds2_v0.4.3.txt): after tapping the toggle the replies are '5d 00 00 00' (three times) and '5b 03 02 00' (three times). Read so far: the log prints type, status, then data. PairFree's DETECTION handler only takes a reply with status 0 and at least two data bytes of which the second is 0 or 1, so the 5d replies (status 00, data 00 00... read as sub-command 0, value 0) show wind off and the 5b replies carry status 03, which PairFree ignores. What status 03 means for the read (0E17 02) and for the write is not read yet: the app's callers of 3607 are in b8/a.java, da/l.java, m8/l0.java, s0/k3.java, s0/x1.java, u5/b.java, w1/b.java, w3/a.java and w3/c.java (research dir). Now open: reading those settles it.",
       "reported": "issue #138, 2026-12-02",
-      "needs": "A device report from PairFree after 0.23.1 (the next release) taken after tapping the wind detection toggle: its 'Wind/environment replies' line shows what the earbuds answer to the write and to the read that follows.",
+      "needs": "Nothing from the user now: read the app classes named above for the meaning of status 03 and for the write that turns wind detection on.",
       "read": [
         {
           "path": "E:/Builds/research/fairbuds-2026-11-20/vendor/sources/w5/j.java",
@@ -2911,11 +2911,11 @@
       "id": "oneplus-realme-buds",
       "brand": "oneplus",
       "models": [
-        "realme Buds T200x, T310, T500 Pro, Air7 Pro, Air8, Wireless 3 Neo, Wireless 5 ANC"
+        "realme Buds T200x, T310, T500 Pro, Air7 Pro, Air8, Wireless 3 Neo, Wireless 5 ANC, T100, T300, Air7"
       ],
       "status": "needs-report",
       "what": "realme earbuds carry the OPPO service 0000079a-d102-11e1-9b23-00025b00a5a5, so PairFree takes them for OnePlus and then says it cannot control them (ten reports in two days, issues #113, #120 to #124, #133, #139, #145). Whether realme Link (the app of realme's earbuds) speaks the HeyMelody protocol PairFree already has, and which models and features differ, has not been read: the realme Link APK is not in the Reference APKs folder and the agent cannot fetch it.",
-      "reported": "issues #113 #120 #121 #122 #123 #124 #133 #139 #145, 2026-12-01 and 2026-12-02",
+      "reported": "issues #113 #120 #121 #122 #123 #124 #133 #139 #145, 2026-12-01 and 2026-12-02; 2026-12-05 and 2026-12-06: issues #235 (T310), #241 and #246 and #260 and #263 (Air7 Pro), #250 (T100), #252 (T300), #258 and #262 (Air7)",
       "needs": "The realme Link APK (the app of realme's earbuds) in the Reference APKs folder, or a recording from it of a realme Buds model (PairFree's Record from the official app, or a connection report from 0.24.0): its own model list, feature flags and screens say which of HeyMelody's commands the realme earbuds take.",
       "read": [
         {
@@ -3499,6 +3499,358 @@
       "status": "built",
       "what": "Built 2026-12-04 (issue #190): the N65 pairs with Android's uncategorised class 0x1F00, so a QCY name was not enough to list it; QCY now lists a recognised pair whatever the class (BrandSpec.matchesWithoutAudioClass, ListingClassTest). The model is not in QCY's table yet, so what it offers is for its connection report to show.",
       "reported": "issue #190, 2026-12-04"
+    },
+    {
+      "id": "app-rows-numeric-option-crash",
+      "brand": "all",
+      "models": [
+        "every earbud with a row that gives its choice as a number of minutes, seconds, dB, percent, a ringtone or an equalizer band number: Soundcore (auto power off), Bose, Sennheiser, Baseus, Dell, EarFun, JBL (speak to chat), Nothing (EQ band)"
+      ],
+      "status": "built",
+      "what": "Built 2026-12-06 (0.24.1): 0.24.0 crashes the Device tab (java.util.IllegalFormatConversionException: d != java.lang.String). RowWords.word (android/core/.../rows/RowWords.kt line 69) turns the spec argument {o} into the option as a String, and ui/RowText.kt hands it to Context.getString; the strings these specs name take %1$d (shutdown_minutes, setting_power_off_timer_minutes, setting_seconds, setting_jbl_after_seconds, setting_ef_db, setting_percent, setting_dell_auto_off_time, jb_fixed_min, setting_nt_eq_band_number, setting_baseus_alarm_sound_id), so any row whose option is a number crashes when the tab is drawn. The golden test RowWordsGoldenTest compares text through its own formatter, so it did not see the type. Since the rows cleanup (e2e9082d, 2026-12-04), released in 0.24.0. Fix: in RowWords.word read {o} (and {last}) as subject.toIntOrNull() ?: subject, and add a test that formats every Word with arguments from every option table against its strings.xml format (%d against a String must fail the test).",
+      "reported": "issues #237 (Soundcore P30i, 0.24.0) and #106 (Bose QuietComfort Headphones, 0.24.0), 2026-12-05 and 2026-12-06"
+    },
+    {
+      "id": "soundcore-a3029-anc-sub-modes",
+      "brand": "soundcore",
+      "models": [
+        "Soundcore Life Tune (A3029)",
+        "Life Tune XR",
+        "and the A3951 family models whose parser in the Soundcore app sets the sub-mode flags (A3027, A3028, A3030)"
+      ],
+      "status": "open",
+      "what": "The user's Soundcore app offers three sub-modes inside noise cancelling (transport, outdoor, indoor) on the Life Tune; PairFree shows none (devices.json and docs/soundcore/PROTOCOL.md section 10 say the A3951 family has no sub-modes, 'checked' only against the Life Q20's parser). The A3029's state reply holds the sound mode block of four bytes (here 00 00 01 00 at offset 35: mode, then the noise cancelling kind, the transparency kind and a fourth byte) and PairFree reads only the first byte (SoundcoreSession ancValue(s.ambientMode)). The app side: A3951ANC (Soundcore 5.0.35, fresh-run decompile) has mHasAncSubItem and mHasTransSubItem, set by Cmm2BtAnalysisRDService line 3287 (new A3951ANC(..., k0(), j0())) for the generic parser, while the Life Q20 (A3025AnalysisService) passes 0 for the noise cancelling kind and only the transparency byte. Not yet traced: which of j0() and k0() are true for A3029, and the write (SET_SOUND_MODES) with the sub-mode byte.",
+      "reported": "issue #219, 2026-12-05",
+      "needs": "Nothing from the user yet: read j0() and k0() of the generic parser for A3029 and the A3951 manager write, then build the rows and set the model notes right. The user offered to test a build."
+    },
+    {
+      "id": "sennheiser-accentum-open",
+      "brand": "sennheiser",
+      "models": [
+        "Sennheiser ACCENTUM Open"
+      ],
+      "status": "not-applicable",
+      "what": "Sennheiser's own apps have no control for the ACCENTUM Open: Smart Control Plus says 'With ACCENTUM Open there is no need for a companion app to use and operate all features of the headphones.' PairFree lists it as an unknown pair (issues #161, #234); there is nothing to control.",
+      "reported": "issues #161 and #234, 2026-12-03 and 2026-12-05",
+      "read": [
+        {
+          "path": "E:/Builds/research/sennheiser/scp-lib/libapp.strings.txt",
+          "what": "line 45403: the app's string for the ACCENTUM Open says no companion app is needed; no Accentum Open product entry exists in the product files of Smart Control (assets/app/*.json) or among the Plus app's models"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/sennheiser/scp-lib",
+          "glob": "^libapp\\.strings\\.txt$",
+          "pattern": "ACCENTUM Open\\*\\* there is no need for a companion app",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "baseus-name-with-brand-prefix",
+      "brand": "baseus",
+      "models": [
+        "Baseus Bowie EZ10 and the other 62 catalogue products whose id has no \"Baseus \" in front (Bowie E5, E5x, E10, E12, E13, M2, MA10, WM01, AeQur, AirGo, Eli, Storm 5 ...)"
+      ],
+      "status": "built",
+      "what": "Built 2026-12-06 (0.24.1, issue #228): BaseusModels.fromName also tries the name with the brand taken off or put in front. The earbuds' Bluetooth name carries the brand ('Baseus Bowie EZ10'), but data/baseus/devices.json holds the app's catalogue id ('Bowie EZ10') and BaseusModels.fromName finds only an exact name, so PairFree says 'taken for baseus, but PairFree cannot control this one' (issue #228, 0.23.0). Identify takes the brand from the word 'Baseus' correctly; the model lookup fails. 63 of the 140 products have no prefix in their id. Fix: BaseusModels.names should also hold 'baseus ' + name for those and match with a leading 'Baseus ' removed (keep the distinct()/singleOrNull rule); the new data/identify.json entry for Baseus Bowie EZ10 is the test that fails until then.",
+      "reported": "issue #228, 2026-12-05"
+    },
+    {
+      "id": "baseus-bowie-e18-not-in-app",
+      "brand": "baseus",
+      "models": [
+        "Baseus Bowie E18"
+      ],
+      "status": "needs-report",
+      "what": "The Bowie E18 is not in the Baseus app 2.18.0 catalogue PairFree was read from (data/baseus/catalogue.json, docs/baseus/MODELS.md list no E18), so it is one of the 'taken for baseus, but PairFree cannot control this one' pairs (issue #254, 0.23.0). A newer Baseus app may list it.",
+      "reported": "issue #254, 2026-12-06",
+      "needs": "The APK of the newer Baseus app that lists the Bowie E18 (package com.baseus.intelligent, its version and where to get it), or a recording from it with the E18 connected ('Record from the official app'); the E18's Bluetooth name is 'Baseus Bowie E18'.",
+      "read": [
+        {
+          "path": "X:/Coding/PairFree/PairFree/data/baseus/catalogue.json",
+          "what": "the 2.18.0 catalogue lists Bowie E3 2025, E10, E12, E13, E5, E5x, EZ10 and no E18"
+        },
+        {
+          "path": "X:/Coding/PairFree/PairFree/docs/baseus/MODELS.md",
+          "what": "the model table has no E18"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin",
+          "glob": "BaseusModels\\.kt$",
+          "pattern": "fun fromName",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "jbl-tune-670nc-770nc-serial-route",
+      "brand": "jbl",
+      "models": [
+        "JBL Tune 770NC (20B7, 20B8)",
+        "JBL Tune 670NC (20B5, 20B6)"
+      ],
+      "status": "open",
+      "what": "The Tune 770NC could not be opened: PairFree tried LE on the classic address (no answer after 10 s) and then scanned for LE (found nothing) and never tried the serial channel (connection report, 0.24.0, issue #247). devices.json still says connect BLE for these two models, as the product list does; the 0.23.1 fix for issue #171 moved eight Airoha models to BT after reading that the app opens Airoha's serial link for every control class in com.harman.cmdctrl.imp.control.u3.airoha, and the Tune 670NC and 770NC classes (Tune670ncControl, Tune770ncControl) are in that package, as the Tune 775NC and 777NC (which share Tune770ncControl) are. The 0.23.1 note says they 'keep BLE: checked: only the u3.airoha classes and the A2DP discovery path were opened'; the same read covers them. Fix: set connect BT for 20B5, 20B6, 20B7 and 20B8 (data/jbl/devices.json) and keep the LE route for LE-only pairs (LE Audio). CORRECTION 2026-12-06 (main session, read in the JBL app 5.37.10 decompile): the agent's claim that these two models use the u3.airoha classes is not shown. There are two classes of each name: com.harman.cmdctrl.imp.control.u3.airoha.Tune770ncControl (extends AirohaBasicControl; the 775NC and 777NC) and u3.lea.Tune670ncControl and Tune770ncControl (extend LeaAhBaseControl, which sets and requires DeviceProtocol.PROTOCOL_LEA, an LE Audio protocol, not Airoha's serial link). Which one the product ids 20B5 to 20B8 get is chosen from the product list by name and was not found; the report's own phone has them paired classic only. So do not switch these four to BT until that is read (the product list's control mapping and the LEA connect path in LeaAhBaseControl line 1417 onward).",
+      "reported": "issue #247, 2026-12-06",
+      "needs": "Nothing from the user: change the two entries, release; ask for a device report afterwards."
+    },
+    {
+      "id": "jbl-find-my-buds-aa23",
+      "brand": "jbl",
+      "models": [
+        "JBL TUNE BUDS (20B9, 20BA)",
+        "JBL Wave Flex, Wave Buds, Wave Beam",
+        "JBL Tour Pro 2",
+        "JBL Soundgear Sense",
+        "JBL Live Beam 3 and Live Flex 3 (family feature: to check)"
+      ],
+      "status": "open",
+      "what": "Find my earbuds does nothing on the TUNE BUDS (user's report, 0.23.0). PairFree sends command 0x36 (generateSetEarBeepingCmd: 11, 10, 01, 00) for the 'direct' family (JblExtras.beep). JBL's app does that only where its control class calls the device control's setFindMyBuds; TuneBudsControl.setFindMyBuds instead sends a BaseMessage FIND_ME_STATUS, which BesDeviceStatusControl case 22 turns into BeepingCmd: header AA, command 0x23, payload sub 00, left, right (1 beep, 0 stop, -1 leave); the read is AA 23 01 and the reply AA 23 02 left right (parse reads bytes 4 and 5). PairFree has no 0x23 command in data/jbl/commands.json. The same FIND_ME_STATUS send is in the app's WaveControl, TourPro2Control, SoundGearSenseControl, Tune520BTControl, Tune720BTControl, LiveBeam3Control and LiveFlex3Control (read by name only; their reads of 36 vs 23 not compared). Fix: a find_me_status command (AA 23) in commands.json, sent for these control classes instead of 36, with its read (AA 23 01) and reply; test with the TUNE BUDS owner.",
+      "reported": "issue #229 (second comment), 2026-12-05",
+      "needs": "Nothing from the user to build it; ask the TUNE BUDS owner to try it."
+    },
+    {
+      "id": "jbl-tune-buds-misc-class",
+      "brand": "jbl",
+      "models": [
+        "JBL TUNE BUDS (20B9)"
+      ],
+      "status": "open",
+      "what": "The TUNE BUDS pair with Android class 0x0000 (miscellaneous); JblSpec does not set matchesWithoutAudioClass, so the connect screen lists nothing ('taken for jbl, but Android does not class it as audio', issue #229, 0.23.0), as for the CMF Buds Pro 2 (#172, Nothing), Sony (#202) and QCY (#190), which have it. Fix: override val matchesWithoutAudioClass = true in the JBL spec (core/.../brands/Jbl.kt), with a ListingClassTest case. The user did reach a device report, so the channel itself opens.",
+      "reported": "issue #229, 2026-12-05",
+      "needs": "Nothing from the user: build it and release."
+    },
+    {
+      "id": "jbl-tune-510bt-not-in-app",
+      "brand": "jbl",
+      "models": [
+        "JBL Tune 510BT"
+      ],
+      "status": "not-applicable",
+      "what": "JBL's Headphones app has no control for the Tune 510BT (a basic Bluetooth headphone): its product list (jbl-products.txt, from the decompiled app 5.37.10) names no 510BT, and PairFree takes the name for JBL only through the word JBL. Nothing to control; the answer to the user is that this model is not supported by JBL's own app.",
+      "reported": "issue #270, 2026-12-06",
+      "read": [
+        {
+          "path": "E:/Builds/research/jbl-products.txt",
+          "what": "the 5.37.10 product list: Tune 520BT, 525BT, 527BT, 720BT and others, no Tune 510BT"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research",
+          "glob": "^jbl-products\\.txt$",
+          "pattern": "510BT",
+          "expect": "none"
+        },
+        {
+          "root": "E:/Builds/research",
+          "glob": "^jbl-products\\.txt$",
+          "pattern": "Tune 520BT",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "fairphone-earbuds-first-edition",
+      "brand": "fairbuds",
+      "models": [
+        "Fairphone Earbuds (first edition)"
+      ],
+      "status": "needs-report",
+      "what": "A pair named 'Fairphone Earbuds' that lists Airoha's service 0099-AABBCCDDEEFF and the standard serial and headset services is not recognised ('no brand recognised from its name or services', issues #221 and #95, 0.23.0). The Fairbuds app 5.3.0 PairFree was read from lists three device types by Bluetooth name (Fairbuds, Fairbuds 2, Fairbuds XL) and no 'Fairphone Earbuds' (FairbudsModel.fromName matches those three exactly); searching the app's sources for that name found nothing. Whether this is a Fairbuds 2 under another Bluetooth name or another product, and which app controls it, is not known.",
+      "reported": "issues #95 and #221, 2026-12-05",
+      "needs": "The name and package of the official app that controls these earbuds (the Play Store link), the model number on the box or in Android's Bluetooth settings, and ideally PairFree's 'Copy device report' (it will not appear until the pair is named); then a names entry or a new model can be written.",
+      "read": [
+        {
+          "path": "E:/Builds/research/fairbuds-2026-11-20/vendor/sources/com/fairphone/fairsound/core/model/DeviceType.java",
+          "what": "the app knows FAIRBUDS (\"Fairbuds\"), FAIRBUDS_XL and FAIRBUDS_2 only"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin",
+          "glob": "FairbudsModels\\.kt$",
+          "pattern": "fun fromName",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "moondrop-space-travel-2-silent",
+      "brand": "moondrop",
+      "models": [
+        "Moondrop Space Travel 2"
+      ],
+      "status": "open",
+      "what": "On 0.24.0 two users (issues #104 on Android 14 and #239 on a POCO X5 with HyperOS) see the earbuds 'connected' and 'Reading the earbuds' for ever: the device report has no GAIA family, firmware or feature, so no command was answered, and no connection report exists because nothing failed. MoondropSpec.open tries LE (GATT on the classic address) first, then the serial service, then a scan, and returns the first channel that connects; a GATT link that connects without the GAIA notifications answering would look exactly like this. Not yet read: what MoondropSession sends on open against the app's feature-directory read (bw1.z, nf4.f), and whether the Space Travel 2's route is LE or serial. The Pill (issue #108) answered on the same code, so the session works for a model whose route is right.",
+      "reported": "issues #104 and #239, 2026-12-05 and 2026-12-06",
+      "needs": "Nothing yet: make the device report of a connected but silent Moondrop say which channel opened (route and bytes received, as the 1MORE Q30 report does), read MoondropSession.start against the app, then ask the users for that report."
+    },
+    {
+      "id": "nothing-cmf-buds-2a-windows-silent",
+      "brand": "nothing",
+      "models": [
+        "CMF Buds 2a (Windows)"
+      ],
+      "status": "open",
+      "what": "On Windows 0.24.0 the CMF Buds 2a stay on 'Reading the earbuds' and the device report shows no answer to any read (issue #255). The model is in data/nothing/devices.json. Not read: the Windows RFCOMM path for Nothing's service (docs/WINDOWS.md, desktop/windows) and whether this model answers over classic serial at all; the user did not say whether the same earbuds work on Android.",
+      "reported": "issue #255, 2026-12-06",
+      "needs": "Whether PairFree on an Android phone reads the same earbuds, and the Windows build's connection report if it offers one."
+    },
+    {
+      "id": "samsung-buds3-pro-home-crash",
+      "brand": "samsung",
+      "models": [
+        "Galaxy Buds3 Pro (SM-R630)"
+      ],
+      "status": "needs-report",
+      "what": "The app crashes while the Home tab loads after connecting Buds3 Pro (0.24.0, issue #251); tapping the headphones line in time moves to another tab and the app then works. No crash text was posted. The same exception as #237 (numeric option into a %d word) is a candidate only if a Home-tab row of this model uses one of the numeric rows listed in app-rows-numeric-option-crash; not shown. SamsungStatus.parse keeps what it read when the reply is shorter than its layout (IndexOutOfBounds is caught), so a short rev 2 state alone does not explain it. The state in the report (message 97, revision 2, 58 bytes) is saved.",
+      "reported": "issue #251, 2026-12-06",
+      "needs": "The crash text from Android (adb logcat -b crash, or the stack Android shows) taken at the moment of the crash, or the Samsung model's Home tab rows.",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/samsung/SamsungStatus.kt",
+          "what": "parse catches IndexOutOfBoundsException and keeps the fields read"
+        },
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/samsung/SamsungSession.kt",
+          "what": "receive() applies message 97 through SamsungStatus.parse; the Home tab rows were not read"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin",
+          "glob": "SamsungStatus\\.kt$",
+          "pattern": "IndexOutOfBoundsException",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "qcy-n65-head-tracking-adaptive-sound",
+      "status": "open",
+      "what": "The QCY app shows head tracking / adaptive sound for the N65 (is it on, a switch); PairFree has no row for it. Not read yet: which item or command carries it in QCY's app 4.0.7 for this model (807B) and whether the N65's control panel lists it.",
+      "needs": "Nothing from the user.",
+      "brand": "qcy",
+      "models": [
+        "QCY MeloBuds N65 (807B, firmware 2.0.11)"
+      ],
+      "reported": "issue #190 (comment of 2026-12-05 and 2026-12-06)"
+    },
+    {
+      "id": "qcy-n65-nod-shake-calls",
+      "status": "open",
+      "what": "Answer a call by nodding and reject it by shaking the head (a setting of the QCY app on the N65); PairFree has no row. Not read yet in QCY's app.",
+      "needs": "Nothing from the user.",
+      "brand": "qcy",
+      "models": [
+        "QCY MeloBuds N65 (807B, firmware 2.0.11)"
+      ],
+      "reported": "issue #190 (comment of 2026-12-05 and 2026-12-06)"
+    },
+    {
+      "id": "qcy-n65-scenario-noise-matrix",
+      "status": "open",
+      "what": "The N65's scenario noise scheme in QCY's app: activity (walking, running, standing) by noise level (quiet, medium, loud), each with an action (transparency, a stronger ANC); PairFree offers none. devices.json holds the N65's adaptive/noisy/commuting/indoor/anti-wind scenes of noise cancelling (item 17) but not this matrix. Not read yet in QCY's app (item and layout).",
+      "needs": "Nothing from the user.",
+      "brand": "qcy",
+      "models": [
+        "QCY MeloBuds N65 (807B, firmware 2.0.11)"
+      ],
+      "reported": "issue #190 (comment of 2026-12-05 and 2026-12-06)"
+    },
+    {
+      "id": "qcy-n65-anc-strength-finer",
+      "status": "open",
+      "what": "The user says the app's noise cancelling level is adjustable much more finely than in PairFree on the N65. PairFree offers the scenes in devices.json (anc entries 010100 to 01ffff for 807E and the same family for 807B). Not read yet: the app's strength control and its item bytes for this model.",
+      "needs": "Nothing from the user.",
+      "brand": "qcy",
+      "models": [
+        "QCY MeloBuds N65 (807B, firmware 2.0.11)"
+      ],
+      "reported": "issue #190 (comment of 2026-12-05 and 2026-12-06)"
+    },
+    {
+      "id": "qcy-n65-adaptive-eq-not-kept",
+      "status": "open",
+      "what": "The user says the adaptive (dynamic) EQ shows off after the app restarts although they switched it on; their report holds item 27 = 01 (on, per data/qcy/commands.json '01 on, 02 off'), and QcySession reads it as on (on(item) = first byte 1) and shows toggle dynamic_eq in the Sound group. The N65 goes through QcyJieliSession (jieli_custom); not yet traced whether item 27 is requested after the channel opens or only written. Cause not known.",
+      "needs": "A second report taken while the app shows it off, if reading the session finds nothing.",
+      "brand": "qcy",
+      "models": [
+        "QCY MeloBuds N65 (807B, firmware 2.0.11)"
+      ],
+      "reported": "issue #190 (comment of 2026-12-05 and 2026-12-06)"
+    },
+    {
+      "id": "qcy-n65-fit-test-fixed-result",
+      "status": "open",
+      "what": "The ear tip fit test always says right good, left bad (devices.json: fit_test true for both N65 entries). Not read yet: how QcyFitSound reads item 11 for this model and what the N65's QCY app does (a different item or a result per earbud).",
+      "needs": "Nothing from the user.",
+      "brand": "qcy",
+      "models": [
+        "QCY MeloBuds N65 (807B, firmware 2.0.11)"
+      ],
+      "reported": "issue #190 (comment of 2026-12-05 and 2026-12-06)"
+    },
+    {
+      "id": "qcy-n65-find-earbuds",
+      "status": "open",
+      "what": "QCY's app can make the N65's earbuds beep (find my earbuds); PairFree has none. Not read yet: the item or command in QCY's app.",
+      "needs": "Nothing from the user.",
+      "brand": "qcy",
+      "models": [
+        "QCY MeloBuds N65 (807B, firmware 2.0.11)"
+      ],
+      "reported": "issue #190 (comment of 2026-12-05 and 2026-12-06)"
+    },
+    {
+      "id": "qcy-n65-ldac-multipoint-exclusive",
+      "status": "open",
+      "what": "PairFree shows the LDAC switch (item 23) and the two-devices switch (item 24) of the N65 as separate; the earbuds treat them as one either-or (LDAC on: no multipoint; LDAC off: up to three devices), as the user found. Only the Capsule model sets multipointSwapsLdac and zeroOff (Capsule.kt lines 46 and 47); the JSON-table models (devices.json) have no such field. Fix: a 'multipoint_swaps_ldac' (and the off value QCY's app writes) in devices.json for the N65 entries, read by the QCY model loader, after checking in QCY's app 4.0.7 that it is the same on this model.",
+      "needs": "Nothing from the user.",
+      "brand": "qcy",
+      "models": [
+        "QCY MeloBuds N65 (807B, firmware 2.0.11)"
+      ],
+      "reported": "issue #190 (comment of 2026-12-05 and 2026-12-06)"
+    },
+    {
+      "id": "soundcore-speakers-boom-2-soundcore-3",
+      "brand": "soundcore",
+      "models": [
+        "Soundcore Boom 2 (A3138)",
+        "Soundcore 3 (A3117)"
+      ],
+      "status": "open",
+      "what": "Both are speakers (held back, owner 2026-10-30), so PairFree lists them as report-only. The Boom 2's state reply is saved (data/soundcore/reports/A3138_unknown.txt, 146 bytes); the Soundcore 3 (A3117) answered nothing to the state request (issue #223): both are in the Soundcore app's product list; not read: their analysis services (A3138 has a manager under devicecmd/manager/product/a3138; A3117 is on the older protocol list). Kept open so the speaker work covers them.",
+      "reported": "issues #218 and #223, 2026-12-05",
+      "needs": "Nothing from the users now."
+    },
+    {
+      "id": "oneplus-buds-4-mode-not-live",
+      "brand": "oneplus",
+      "models": [
+        "OnePlus Buds 4 (Windows)"
+      ],
+      "status": "open",
+      "what": "After 0.24.0 the Adaptive noise mode can be chosen on the Buds 4, but the app does not follow it in real time (issue #199: the user says it works but 'doesn't update in the app real time'; the earlier report was from Windows 11). Not read yet: whether HeyMelody sends the earbuds' noise mode change as an unasked message that OneplusSession reads, and whether the user means a change made on the earbuds or by the app.",
+      "reported": "issue #199, 2026-12-05",
+      "needs": "A second line from the user: is it a change made by touching the earbuds or one made in PairFree, and on Android or Windows."
+    },
+    {
+      "id": "qcy-t18-hold-and-triple-tap-reset",
+      "brand": "qcy",
+      "models": [
+        "QCY T18"
+      ],
+      "status": "open",
+      "what": "On the T18 the touch and hold and the triple tap controls go back to the previous action whatever the user picks, while the single tap works (issue #125, 0.23.1 and later). QcySession.touchGroups shows a gesture row for each gesture the model's panel lists, writes it and reads the key table back; the earbuds may refuse the write or the table's key may be wrong. Not yet read: the T18's entry in data/qcy/devices.json (touch gestures and actions) against QCY's panel for it, and the write the app sends for hold and triple.",
+      "reported": "issue #125, 2026-12-05",
+      "needs": "Nothing from the user yet; read the T18 touch entry and QCY's app 4.0.7 for the T18's hold and triple writes."
     }
   ]
 }

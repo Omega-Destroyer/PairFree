@@ -22,7 +22,9 @@ internal fun Context.rowText(word: Word): String {
     val id = stringId(word.name)
     if (id == 0) return word.name
     val args = word.args.map { when (it) { is Word -> rowText(it); is Signed -> signed(it.text); else -> it } }.toTypedArray()
-    return if (args.isEmpty()) getString(id) else getString(id, *args)
+    if (args.isEmpty()) return getString(id)
+    // A format the arguments do not fit (a number's %d given text) shows the name and the arguments, and never crashes the screen.
+    return try { getString(id, *args) } catch (e: java.util.IllegalFormatException) { "${word.name} ${args.joinToString(" ")}" }
 }
 
 @Composable

@@ -42,5 +42,16 @@ public object BaseusModels {
             .groupBy({ it.first }, { it.second })
     }
 
-    public fun fromName(name: String): BaseusProduct? = names[name.trim().lowercase()]?.distinct()?.singleOrNull()
+    /**
+     * The product whose name the earbuds give: the app's catalogue name, or the same with the brand in front or taken off (the catalogue says "Bowie EZ10", the earbuds
+     * advertise "Baseus Bowie EZ10": issue #228). An exact name is tried first.
+     */
+    public fun fromName(name: String): BaseusProduct? {
+        val n = name.trim().lowercase()
+        for (candidate in listOf(n, n.removePrefix("baseus ").trim(), "baseus $n")) {
+            val found = names[candidate]?.distinct()?.singleOrNull()
+            if (found != null) return found
+        }
+        return null
+    }
 }

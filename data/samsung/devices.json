@@ -581,6 +581,7 @@
           "hot_command_language_update": 2
         }
       },
+      "reports": ["data/samsung/reports/SM-R630_R630XXU0AXJ1.txt"],
       "samsung_app": {
         "plugin": "com.samsung.accessory.paranmgr 8.5.26070351",
         "added_features": {

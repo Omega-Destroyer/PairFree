@@ -26,7 +26,7 @@ Almost none of these brands makes a Windows app, so on a PC their earbuds are pl
 
 ## Samsung Galaxy Buds models
 
-PairFree knows 16 Samsung Galaxy Buds models. No model of this brand has been tried on real earbuds with PairFree yet; support comes from the brand's own app and reports.
+PairFree knows 16 Samsung Galaxy Buds models. Models that have been tried on real earbuds: Buds3 Pro.
 
 Galaxy Buds support is built on GalaxyBudsClient (GPLv3) and Samsung's own plugin for the Buds4 family. It has not been tried on any Galaxy Buds yet: nobody on the project owns a pair.
 
@@ -37,7 +37,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <div style="overflow-x:auto">
 16 models. What each model has, and where each setting sits in its state, comes from <a href="https://github.com/timschneeb/GalaxyBudsClient">GalaxyBudsClient</a> (commit <code>754b6fd</code>, 2026-10-01), the open-source Galaxy Buds app by Tim Schneeberger. For the Buds4 family and three models GalaxyBudsClient does not have, it comes from Samsung's own Galaxy Buds plugin (budsunitemgr 9.0.10), which corrects GalaxyBudsClient where they differ.
 
-<b>Tested</b> (0): tried on the earbuds with PairFree. <b>Checked</b> (7): PairFree reads the state replies from the model that GalaxyBudsClient's tests hold. <b>Samsung's app</b>: read from Samsung's own plugin, with no reply from real earbuds yet. <b>Not tested</b>: read from GalaxyBudsClient's code alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
+<b>Tested</b> (1): tried on the earbuds with PairFree. <b>Checked</b> (7): PairFree reads the state replies from the model that GalaxyBudsClient's tests hold. <b>Samsung's app</b>: read from Samsung's own plugin, with no reply from real earbuds yet. <b>Not tested</b>: read from GalaxyBudsClient's code alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
 
 ✅ the model has it. — it does not, as far as GalaxyBudsClient knows. <i>rev. N+</i>: only with firmware whose state has revision N or later; the device report shows the revision. PairFree shows every column but the last two on the models that have them. <i>Hold switches between</i> says <i>Not yet</i> where PairFree shows the touch-and-hold action but not which modes it switches between.
 
@@ -52,7 +52,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>Buds FE</td><td>SM-R400N</td><td>Checked</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>—</td></tr>
 <tr><td>Buds Core</td><td>SM-R410</td><td>Not tested</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>—</td></tr>
 <tr><td>Buds3</td><td>SM-R530</td><td>Not tested</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets, custom</td><td>✅</td><td>Not yet</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
-<tr><td>Buds3 Pro</td><td>SM-R630</td><td>Not tested</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets, custom</td><td>✅</td><td>Not yet</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+<tr><td>Buds3 Pro</td><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/samsung/reports/SM-R630_R630XXU0AXJ1.txt">SM-R630</a></td><td>Tested</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets, custom</td><td>✅</td><td>Not yet</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
 <tr><td>Buds3 FE</td><td>SM-R420</td><td>Not tested</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets, custom</td><td>✅</td><td>Not yet</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>—</td></tr>
 <tr><td>Buds4</td><td>SM-R540</td><td>Samsung's app</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets, custom</td><td>✅</td><td>✅</td><td>—</td><td>—</td><td>—</td><td>✅</td><td>✅</td><td>—</td><td>—</td></tr>
 <tr><td>Buds4 Pro</td><td>SM-R640</td><td>Samsung's app</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets, custom</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>—</td></tr>

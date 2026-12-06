@@ -1,0 +1,49 @@
+Sony WF-C500: a user's device report
+Source:  GitHub issue #202, 2026-12-05, PairFree 0.24.0 on Android 16 (API 36).
+Note:    the user wrote 'Works now flawless with 0.24.0' after the fix for pairs without an audio class; firmware 1.0.4, table set 2.
+
+Bluetooth name:  WF-C500
+Brand:           Sony
+Model:           WF-C500
+Firmware:        1.0.4
+Table set:       2 (service 956C7B26-D49A-4BA8-B03F-B17D393CB6E2)
+App:             PairFree 0.24.0
+OS:              Android 16 (API 36)
+Captured:        2026-12-05 13:21 UTC
+
+Functions the earbuds list (data/sony/functions.json):
+  10 CONCIERGE_DATA
+  11 CONNECTION_STATUS
+  12 CODEC_INDICATOR
+  13 UPSCALING_INDICATOR
+  14 BLE_SETUP
+  21 LEFT_RIGHT_BATTERY_LEVEL_INDICATOR
+  23 POWER_OFF
+  27 TANDEM_KEEP_ALIVE
+  32 FW_UPDATE_MTK_TRANSFER_WITHOUT_DISCONNECTION
+  50 PRESET_EQ
+  90 FIXED_MESSAGE
+  92 FIXED_MESSAGE_WITH_LR_SELECTION
+  a1 PLAYBACK_CONTROLLER_WITH_CALL_VOLUME_ADJUSTMENT
+  c1 ACTION_LOG_NOTIFIER
+  e1 CONNECTION_MODE_SOUND_QUALITY_CONNECTION_QUALITY
+  e2 UPSCALING_AUTO_OFF
+
+The last message of each kind they sent (table, command, type: payload as hex):
+  1 01 00: 01 00 02 00 00 01 00 00
+  1 05 01: 05 01 07 57 46 2d 43 35 30 30
+  1 05 02: 05 02 05 31 2e 30 2e 34
+  1 07 00: 07 00 10 10 00 11 01 12 02 13 03 14 04 21 07 23 05 27 06 32 08 50 09 90 0a 92 0b a1 0c c1 0d e1 0e e2 0f
+  2 07 00: 07 00 01 41 10
+  1 13 02: 13 02 01
+  1 23 01: 23 01 00 02 64 00
+  1 51 00: 51 00 06 15 0c 00 00 10 00 11 00 12 00 13 00 14 00 15 00 16 00 17 00 a0 00 a1 00 a2 00
+  1 5b 00: 5b 00 06 10 00 01 01 01 90 01 03 e8 01 09 c4 01 18 9c 01 3e 80
+  1 57 00: 57 00 a0 06 11 0a 0a 0a 0a 0a
+  1 e7 01: e7 01 01
+  1 e7 00: e7 00 00
+  2 47 01: 47 01 01 03
+  1 59 00: 59 00 a0 06 11 0a 0a 0a 0a 0a
+  1 a9 20: a9 20 0d
+  1 a5 01: a5 01 00 02 00
+  1 15 02: 15 02 01

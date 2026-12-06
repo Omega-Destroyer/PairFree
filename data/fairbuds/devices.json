@@ -23,7 +23,8 @@
       "variant": "Second generation",
       "protocol": "Airoha RACE",
       "controls": "Left/right/case battery, firmware, presets, custom EQ with frequency and Q over RFCOMM and BLE, noise modes and gain, wind/environment detection, Find",
-      "virtual_test": true
+      "reports": ["data/fairbuds/reports/Fairbuds2_v0.4.3.txt"],
+   "virtual_test": true
     },
     {
       "id": "FAIRBUDS_XL_V1",

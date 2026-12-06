@@ -1,0 +1,15 @@
+Moondrop Space Travel 2: a user's device report with no answers
+Source:  GitHub issue #104, 2026-12-05, PairFree 0.24.0 on Android 14 (API 34); issue #239 (2026-12-06, a POCO X5, Android 14, same app version) says the same.
+Note:    the app shows connected and stays on 'Reading the earbuds'; no command was answered, so there is no GAIA family, firmware or feature list.
+
+Bluetooth name:  Space Travel 2
+Brand:           Moondrop
+Model:           Space Travel 2
+GAIA family:     unknown
+Firmware:        unknown
+Features:        
+App:             PairFree 0.24.0
+OS:              Android 14 (API 34)
+Captured:        2026-12-05 07:57 UTC
+
+The last answer to each command PairFree read (feature:command: payload as hex):

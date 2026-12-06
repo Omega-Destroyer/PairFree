@@ -1,0 +1,40 @@
+Sennheiser Momentum 5 Wireless: a user's device report
+Source:  GitHub issue #225, 2026-12-05, PairFree 0.23.0 on Android 17 (API 37), a Pixel 8 Pro with GrapheneOS, installed from F-Droid. Model number M5AEBT Black, firmware 6.21.1.
+Note:    every property PairFree reads answered; the user had not tried Sennheiser's own app. Unedited below (the user's own header lines, not PairFree's usual ones).
+
+Bluetooth name: MOMENTUM 5
+Brand: Sennheiser
+Model: Momentum 5 Wireless (model number M5AEBT Black)
+Firmware: 6.21.1
+App: PairFree 0.23.0
+OS: Android 17 (API 37)
+Captured: 2026-12-05 13:46 UTC
+
+The last answer to each property PairFree read (name: payload as hex):
+physical_state: 03
+battery_charging: 00 00
+battery_percent: 3c
+low_latency: 00
+prompt_mode: 02
+sidetone: 01
+codec: 05
+sample_rate: 00 00 ac 44
+audio_mode: 00 00
+transparency_status: 00
+anc_status: 01
+anc_mode: 01 01 03 00 02 00
+anc_level: 00
+firmware_version: 00 06 00 15 00 01
+model_id: 4d 35 41 45 42 54 20 42 6c 61 63 6b 00
+transparency_pause: 01
+on_head: 01
+smart_pause: 01
+auto_call: 01
+comfort_call: 01
+touch_lock: 00
+eco_mode: 00
+battery_protection: 00
+bt_compat: 01
+prompt_language: 00
+lossless: 00
+touch_area: 00

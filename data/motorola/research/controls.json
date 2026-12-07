@@ -1,0 +1,313 @@
+{
+  "controls": [
+    {
+      "id": "battery",
+      "screen": "Home",
+      "label": "Battery",
+      "kind": "info",
+      "read": [
+        "mipp:5",
+        "mipp:9"
+      ],
+      "write": [],
+      "layout": "Three battery bytes: left, right, case. The app also shows charging state from the battery state message.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "OP_GET_EARBUDS_BATTERY_LEVEL; BatteryState",
+      "status": "read"
+    },
+    {
+      "id": "firmware",
+      "screen": "About",
+      "label": "Firmware version",
+      "kind": "info",
+      "read": [
+        "mipp:0",
+        "mipp:4"
+      ],
+      "write": [],
+      "layout": "Profile version and hardware info.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "OP_GET_PROFILE_VERSION; OP_GET_HARDWARE_INFO",
+      "status": "read"
+    },
+    {
+      "id": "anc_mode",
+      "screen": "Noise Control",
+      "label": "Noise Control",
+      "kind": "choice",
+      "read": [
+        "mipp:512"
+      ],
+      "write": [
+        "mipp:513"
+      ],
+      "layout": "Two bytes: mode and type. Mode 1 Off, 2 Noise Cancellation, 3 Transparency. Type 1 None, 2 Smart, 3 Aware, 4 Quiet, 5 Adaptive transparency.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "NoiseConfig companion; OP_GET_CURRENT_ANC_MODE / SET_CURRENT_ANC_MODE",
+      "status": "inferred",
+      "values": {
+        "1": "Off",
+        "2": "Noise Cancellation",
+        "3": "Transparency"
+      }
+    },
+    {
+      "id": "anc_type",
+      "screen": "Noise Control",
+      "label": "Adaptive",
+      "kind": "choice",
+      "read": [
+        "mipp:512"
+      ],
+      "write": [
+        "mipp:513"
+      ],
+      "layout": "Second ANC byte: 1 None, 2 Smart, 3 Aware, 4 Quiet, 5 Adaptive transparency.",
+      "models": "models with adaptive anc",
+      "defaults": "",
+      "evidence": "NoiseConfig companion ANC_TYPE_*",
+      "status": "inferred",
+      "values": {
+        "1": "None",
+        "2": "Smart",
+        "3": "Aware",
+        "4": "Quiet",
+        "5": "Adaptive transparency"
+      }
+    },
+    {
+      "id": "equalizer",
+      "screen": "Equalizer",
+      "label": "Equalizer",
+      "kind": "choice",
+      "read": [
+        "mipp:768"
+      ],
+      "write": [
+        "mipp:771"
+      ],
+      "layout": "One EQ set number. Preset 0 Off, 1 Brilliant treble, 2 Bass boost, 3 Vocal boost, 4 Flat.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "EqualiserConfig companion PRE_SET_EQ_*; OP_SET_EQ_SET",
+      "status": "inferred",
+      "values": {
+        "0": "Off",
+        "1": "Brilliant treble",
+        "2": "Bass boost",
+        "3": "Vocal boost",
+        "4": "Flat"
+      }
+    },
+    {
+      "id": "in_ear_detection",
+      "screen": "In-ear Detection",
+      "label": "In-ear Detection",
+      "kind": "toggle",
+      "read": [
+        "mipp:1026"
+      ],
+      "write": [
+        "mipp:1027"
+      ],
+      "layout": "One byte: 0 off, 1 on.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "OP_GET_IN_EAR_DETECTION_STATE / SET_IN_EAR_DETECTION_STATE; strings in_ear_detection_name",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "dual_connection",
+      "screen": "Dual Connection",
+      "label": "Dual Connection",
+      "kind": "toggle",
+      "read": [
+        "mipp:1030"
+      ],
+      "write": [
+        "mipp:1031"
+      ],
+      "layout": "State byte plus device count.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "OP_GET_DUAL_CONNECTION_STATE / SET_DUAL_CONNECTION_STATE",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "game_mode",
+      "screen": "Game Mode",
+      "label": "Game Mode",
+      "kind": "toggle",
+      "read": [
+        "mipp:782"
+      ],
+      "write": [
+        "mipp:783"
+      ],
+      "layout": "One byte: 0 off, 1 on.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "OP_GET_GAME_MODE_STATE / SET_GAME_MODE_STATE",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "hi_res",
+      "screen": "Hi-Res",
+      "label": "Hi-Res Audio",
+      "kind": "toggle",
+      "read": [
+        "mipp:780"
+      ],
+      "write": [
+        "mipp:781"
+      ],
+      "layout": "One byte: 0 off, 1 on.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "OP_GET_HI_RES_MODE_STATE / SET_HI_RES_MODE_STATE; strings hi_res_confirmation",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "spatial_audio",
+      "screen": "Spatial Audio",
+      "label": "Spatial Audio",
+      "kind": "toggle",
+      "read": [
+        "mipp:778"
+      ],
+      "write": [
+        "mipp:779"
+      ],
+      "layout": "One byte: 0 off, 1 on.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "OP_GET_SPATIAL_AUDIO_STATE / SET_SPATIAL_AUDIO_STATE",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "volume_boost",
+      "screen": "Volume Boost",
+      "label": "Volume Boost",
+      "kind": "toggle",
+      "read": [
+        "mipp:787"
+      ],
+      "write": [
+        "mipp:788"
+      ],
+      "layout": "One byte: 0 off, 1 on.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "OP_GET_VOLUME_BOOST_STATE / SET_VOLUME_BOOST_STATE; strings volume_boost_name",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "auto_volume",
+      "screen": "Auto Volume",
+      "label": "Auto Volume",
+      "kind": "toggle",
+      "read": [
+        "mipp:790"
+      ],
+      "write": [
+        "mipp:791"
+      ],
+      "layout": "One byte: 0 off, 1 on.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "OP_GET_AUTO_VOLUME_STATE / SET_AUTO_VOLUME_STATE",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "bass_enhancement",
+      "screen": "Bass Enhancement",
+      "label": "Bass Enhancement",
+      "kind": "toggle",
+      "read": [
+        "mipp:796"
+      ],
+      "write": [
+        "mipp:797"
+      ],
+      "layout": "One byte: 0 off, 1 on.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "OP_GET_BASS_ENHANCEMENT_STATE / SET_BASS_ENHANCEMENT_STATE",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "conversation_awareness",
+      "screen": "Conversation Awareness",
+      "label": "Conversation awareness",
+      "kind": "toggle",
+      "read": [
+        "mipp:529"
+      ],
+      "write": [
+        "mipp:530"
+      ],
+      "layout": "One byte: 0 off, 1 on.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "OP_GET_CONVERSATION_AWARENESS_STATE / SET_CONVERSATION_AWARENESS_STATE",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "find",
+      "screen": "Find my earbuds",
+      "label": "Ring my earbuds",
+      "kind": "action",
+      "read": [],
+      "write": [
+        "mipp:1029"
+      ],
+      "layout": "Find command; the buds notify the ring state on opcode 1038.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "OP_FIND_MY_DEVICE; strings find_my_earbuds",
+      "status": "read",
+      "values": {
+        "1": "Ring"
+      }
+    }
+  ]
+}

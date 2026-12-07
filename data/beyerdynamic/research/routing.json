@@ -1,0 +1,179 @@
+{
+  "identification": "MIY opens the GAIA serial port 00001107-D102-11E1-9B23-00025B00A5A5 for models that speak GAIA v1, and the BHP feature 64 over GAIA v3 for Free BYRD and newer. Legacy models also expose the custom BLE characteristics 62645278-5478-5278-5265-616453657474 (read) and 62645278-5478-5772-6974-6553657474 (write).",
+  "products": [
+    {
+      "name": "Free BYRD",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "gaia3-bhp",
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "equalizer",
+        "custom_eq",
+        "multipoint",
+        "sidetone",
+        "enhancement",
+        "gaming",
+        "auto_pause",
+        "led_brightness"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "Free BYRD"
+        ],
+        "service": "00001107-D102-11E1-9B23-00025B00A5A5"
+      },
+      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes",
+      "status": "inferred"
+    },
+    {
+      "name": "Amiron wireless",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "gaia1",
+      "features": [
+        "battery",
+        "equalizer",
+        "sidetone",
+        "led_brightness",
+        "voice_prompts"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "Amiron wireless"
+        ],
+        "service": "00001107-D102-11E1-9B23-00025B00A5A5"
+      },
+      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes",
+      "status": "inferred"
+    },
+    {
+      "name": "Aventho wireless",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "gaia1",
+      "features": [
+        "battery",
+        "equalizer",
+        "sidetone",
+        "led_brightness",
+        "voice_prompts"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "Aventho wireless"
+        ],
+        "service": "00001107-D102-11E1-9B23-00025B00A5A5"
+      },
+      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes",
+      "status": "inferred"
+    },
+    {
+      "name": "Lagoon ANC",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "gaia1",
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "equalizer",
+        "sidetone",
+        "led_brightness",
+        "voice_prompts"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "Lagoon ANC"
+        ],
+        "service": "00001107-D102-11E1-9B23-00025B00A5A5"
+      },
+      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes",
+      "status": "inferred"
+    },
+    {
+      "name": "Blue BYRD (2nd generation)",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "gaia1",
+      "features": [
+        "battery",
+        "voice_prompts",
+        "led_brightness"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "Blue BYRD (2nd generation)"
+        ],
+        "service": "00001107-D102-11E1-9B23-00025B00A5A5"
+      },
+      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes",
+      "status": "inferred"
+    },
+    {
+      "name": "Blue BYRD ANC (2nd generation)",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "gaia1",
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "voice_prompts",
+        "led_brightness"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "Blue BYRD ANC (2nd generation)"
+        ],
+        "service": "00001107-D102-11E1-9B23-00025B00A5A5"
+      },
+      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes",
+      "status": "inferred"
+    },
+    {
+      "name": "Xelento wireless (2nd generation)",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "gaia1",
+      "features": [
+        "battery",
+        "equalizer",
+        "sidetone",
+        "led_brightness",
+        "voice_prompts"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "Xelento wireless (2nd generation)"
+        ],
+        "service": "00001107-D102-11E1-9B23-00025B00A5A5"
+      },
+      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes",
+      "status": "inferred"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "vectors": [
+    {
+      "name": "gaia1_get_api_version",
+      "input": "GAIA v1 command 0300, vendor 000A, no payload",
+      "bytes": "ff010000000a0300",
+      "evidence": "GaiaV1Message.toByteArray; GET_API_VERSION",
+      "status": "read"
+    },
+    {
+      "name": "gaia1_get_api_version_response",
+      "input": "response 8300, status 00, version 03",
+      "bytes": "ff010001000a830003",
+      "evidence": "GaiaV1Message.parse",
+      "status": "read"
+    },
+    {
+      "name": "gaia3_bhp_read_version_info",
+      "input": "feature 64, command 0, PDU command, vendor 001D, empty BeyerMessage",
+      "bytes": "ff030000001d8000",
+      "evidence": "GaiaV3Message.toByteArray; GaiaV3FeatureBHP.read_version_info",
+      "status": "read"
+    },
+    {
+      "name": "gaia3_bhp_read_settings",
+      "input": "feature 64, command 2, PDU command, vendor 001D, BeyerMessage command 2",
+      "bytes": "ff030002001d80020802",
+      "evidence": "GaiaV3FeatureBHP._bhp_exchange; BeyerMessage field 1",
+      "status": "read"
+    },
+    {
+      "name": "gaia3_bhp_read_status",
+      "input": "feature 64, command 21, PDU command, vendor 001D, BeyerMessage command 21",
+      "bytes": "ff030002001d80150815",
+      "evidence": "GaiaV3FeatureBHP.read_status",
+      "status": "read"
+    },
+    {
+      "name": "gaia3_bhp_response_header",
+      "input": "feature 64, command 21, PDU response, vendor 001D, no payload",
+      "bytes": "ff030000001d8115",
+      "evidence": "GaiaV3Message.toByteArray; PDU_TYPE_RESPONSE",
+      "status": "read"
+    }
+  ]
+}

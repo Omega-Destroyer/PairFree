@@ -1,0 +1,226 @@
+{
+  "controls": [
+    {
+      "id": "battery",
+      "screen": "Home",
+      "label": "Battery",
+      "kind": "info",
+      "read": [
+        "gaia3:64:21"
+      ],
+      "write": [],
+      "layout": "BHP READ_STATUS result: battery percentage and charging state.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "GaiaV3FeatureBHP.read_status; BHP status message",
+      "status": "read"
+    },
+    {
+      "id": "firmware",
+      "screen": "About",
+      "label": "Firmware version",
+      "kind": "info",
+      "read": [
+        "gaia3:64:0",
+        "gaia1:0300"
+      ],
+      "write": [],
+      "layout": "BHP READ_VERSION_INFO for new models; GAIA v1 GET_API_VERSION for legacy models.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "GaiaV3FeatureBHP.read_version_info; GaiaV1Message.GAIA_COMMAND_GET_API_VERSION",
+      "status": "read"
+    },
+    {
+      "id": "anc",
+      "screen": "Sound",
+      "label": "ANC",
+      "kind": "choice",
+      "read": [
+        "gaia3:64:2"
+      ],
+      "write": [
+        "gaia3:64:3"
+      ],
+      "layout": "BeyerSettings field 13, enum: 0 Off, 1 Transparency, 2 On.",
+      "models": "models with anc",
+      "defaults": "",
+      "evidence": "BhpProtos.BeyerSettings.AncModes; field 13",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "Transparent",
+        "2": "On"
+      }
+    },
+    {
+      "id": "equalizer",
+      "screen": "Sound",
+      "label": "Equalizer",
+      "kind": "choice",
+      "read": [
+        "gaia3:64:2"
+      ],
+      "write": [
+        "gaia3:64:3"
+      ],
+      "layout": "BeyerSettings field 10, enum: 0 Original, 1 Bass boost, 2 Warm, 3 Smooth treble, 4 V shape, 5 Speech, 6 HiFi.",
+      "models": "models with eq",
+      "defaults": "",
+      "evidence": "BhpProtos.BeyerSettings.UserEQBank; field 10; strings eq_preset_*",
+      "status": "read",
+      "values": {
+        "0": "Original",
+        "1": "Bass boost",
+        "2": "Warm",
+        "3": "Smooth treble",
+        "4": "V shape",
+        "5": "Speech",
+        "6": "HiFi"
+      }
+    },
+    {
+      "id": "custom_eq",
+      "screen": "Sound",
+      "label": "Configuration",
+      "kind": "eq",
+      "read": [
+        "gaia3:64:26"
+      ],
+      "write": [
+        "gaia3:64:27"
+      ],
+      "layout": "BHP READ_EQ/WRITE_EQ: custom gains and band data. The app edits the curve and writes it back.",
+      "models": "Free BYRD and newer",
+      "defaults": "",
+      "evidence": "Command.READ_EQ / WRITE_EQ; BhpProtos.BeyerCustomEq",
+      "status": "read"
+    },
+    {
+      "id": "multipoint",
+      "screen": "Settings",
+      "label": "Multipoint",
+      "kind": "choice",
+      "read": [
+        "gaia3:64:2"
+      ],
+      "write": [
+        "gaia3:64:3"
+      ],
+      "layout": "BeyerSettings field 21, enum: 0 Singlepoint, 1 Multipoint, 2 Barge-in.",
+      "models": "models with multipoint",
+      "defaults": "",
+      "evidence": "BhpProtos.BeyerSettings.MultipointMode; field 21",
+      "status": "read",
+      "values": {
+        "0": "Singlepoint",
+        "1": "Multipoint",
+        "2": "Barge-in"
+      }
+    },
+    {
+      "id": "sidetone",
+      "screen": "Settings",
+      "label": "Sidetone",
+      "kind": "toggle",
+      "read": [
+        "gaia3:64:2"
+      ],
+      "write": [
+        "gaia3:64:3"
+      ],
+      "layout": "BeyerSettings field 9, boolean.",
+      "models": "models with sidetone",
+      "defaults": "",
+      "evidence": "BhpProtos.BeyerSettings.SIDETONE_ENABLE_FIELD_NUMBER",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "enhancement",
+      "screen": "Settings",
+      "label": "Enhancement mode",
+      "kind": "toggle",
+      "read": [
+        "gaia3:64:2"
+      ],
+      "write": [
+        "gaia3:64:3"
+      ],
+      "layout": "BeyerSettings field 12, boolean.",
+      "models": "models with enhancement",
+      "defaults": "",
+      "evidence": "BhpProtos.BeyerSettings.ENHANCEMENT_MODE_ENABLE_FIELD_NUMBER; strings controls_enhancement",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "gaming",
+      "screen": "Settings",
+      "label": "Gaming mode",
+      "kind": "toggle",
+      "read": [
+        "gaia3:64:2"
+      ],
+      "write": [
+        "gaia3:64:3"
+      ],
+      "layout": "BeyerSettings field 14, boolean.",
+      "models": "models with gaming",
+      "defaults": "",
+      "evidence": "BhpProtos.BeyerSettings.GAMING_MODE_ENABLE_FIELD_NUMBER",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "auto_pause",
+      "screen": "Settings",
+      "label": "Auto pause",
+      "kind": "toggle",
+      "read": [
+        "gaia3:64:2"
+      ],
+      "write": [
+        "gaia3:64:3"
+      ],
+      "layout": "BeyerSettings field 22, boolean: true disables auto-pause out of ear.",
+      "models": "models with wear detection",
+      "defaults": "",
+      "evidence": "BhpProtos.BeyerSettings.AUTO_PAUSE_OUT_OF_EAR_DISABLE_FIELD_NUMBER",
+      "status": "read",
+      "values": {
+        "0": "Auto-pause on",
+        "1": "Auto-pause off"
+      }
+    },
+    {
+      "id": "led_brightness",
+      "screen": "Settings",
+      "label": "LED brightness",
+      "kind": "level",
+      "read": [
+        "gaia3:64:2"
+      ],
+      "write": [
+        "gaia3:64:3"
+      ],
+      "layout": "BeyerSettings field 3, enum LEVEL_0 to LEVEL_9.",
+      "models": "models with led",
+      "defaults": "",
+      "evidence": "BhpProtos.BeyerSettings.LedDimming; field 3",
+      "status": "read",
+      "min": 0,
+      "max": 9,
+      "unit": "level"
+    }
+  ]
+}

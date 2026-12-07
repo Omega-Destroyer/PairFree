@@ -149,6 +149,42 @@ class FairbudsTalkTest {
     }
 
     @Test
+    fun secondWindWriteIsSentAndItsResponseShowsTheState() {
+        // Issue #138: the write 00 01 was refused by allowed() and never sent, and the lone 02 read got status 03.
+        // Airoha's SDK reads wind as 00 02 (AncStageGetWindDetectionStatus) and environment as 03 02.
+        val talk = Fairbuds2Talk()
+        val start = talk.start()
+        assertTrue(start.any { it.contentEquals(bytes("055A0400170E0002")) })
+        assertTrue(start.any { it.contentEquals(bytes("055A0400170E0302")) })
+        assertTrue(start.all(talk::allowed))
+        assertFalse(talk.allowed(bytes("055A0300170E02")))
+        // The unasked indication of the report: status 0, wind selector 0, off.
+        talk.feed(bytes("055D0500170E000000"))
+        assertTrue(Setting.Toggle("wind_detection", false) in talk.groups.flatMap { it.settings })
+        val on = talk.change(SettingChange.Toggle("wind_detection", true))!!
+        assertEquals(listOf("055A0400170E0001", "055A0400170E0002"), on.map { it.toHex() })
+        assertTrue(on.all(talk::allowed))
+        // The SDK takes a write's status 0 as the state written, whatever the third byte says.
+        talk.feed(bytes("055B0500170E000000"))
+        assertTrue(Setting.Toggle("wind_detection", true) in talk.groups.flatMap { it.settings })
+        talk.feed(bytes("055B0500170E000001"))
+        assertTrue(Setting.Toggle("wind_detection", true) in talk.groups.flatMap { it.settings })
+        // A refused write: the state the earbuds name.
+        talk.change(SettingChange.Toggle("wind_detection", false))
+        talk.feed(bytes("055B0500170E030001"))
+        assertTrue(Setting.Toggle("wind_detection", true) in talk.groups.flatMap { it.settings })
+        // A failed read changes nothing.
+        talk.feed(bytes("055B0500170E030000"))
+        assertTrue(Setting.Toggle("wind_detection", true) in talk.groups.flatMap { it.settings })
+        assertEquals("5b 03 00 00", talk.detectionReplies.last())
+        // Environment writes pass too.
+        assertTrue(talk.feed(bytes("055B0500170E000301")).changed)
+        assertTrue(talk.change(SettingChange.Toggle("fairbuds_environment", false))!!.all(talk::allowed))
+    }
+
+    private fun ByteArray.toHex(): String = joinToString("") { (it.toInt() and 0xFF).toString(16).padStart(2, '0').uppercase() }
+
+    @Test
     fun secondReadsPresetGroupAndUsesNativeAirohaDspPacketOnClassic() {
         val talk = Fairbuds2Talk()
         val embedded = "AB1577S_Earbuds".encodeToByteArray()

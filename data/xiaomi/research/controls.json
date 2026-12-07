@@ -1,0 +1,545 @@
+{
+  "controls": [
+    {
+      "id": "battery",
+      "screen": "About earphones",
+      "label": "Battery",
+      "kind": "info",
+      "read": [
+        "rcsp:0x02"
+      ],
+      "write": [],
+      "layout": "Target-info type 7: three bytes [left, right, case]; bit 7 charging, low 7 bits percent, 0xFF unknown. Type 2 is a separate single quantity and is not the row the app shows.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "z6.f parseTargetInfo; reference PROTOCOL.md battery section",
+      "status": "recorded"
+    },
+    {
+      "id": "firmware_version",
+      "screen": "About earphones",
+      "label": "Version",
+      "kind": "info",
+      "read": [
+        "rcsp:0x02"
+      ],
+      "write": [],
+      "layout": "Target-info type 1: four bytes; each nibble is a decimal digit, high nibble first (for example 20 22 20 22 is 2.0.2.2.2.0.2.2).",
+      "models": "all",
+      "defaults": "",
+      "evidence": "z6.f parseTargetInfo; GetTargetInfoResponse",
+      "status": "read"
+    },
+    {
+      "id": "device_name",
+      "screen": "About earphones",
+      "label": "Device name",
+      "kind": "info",
+      "read": [
+        "rcsp:0x02"
+      ],
+      "write": [],
+      "layout": "Target-info type 0: UTF-8 product name.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "z6.f parseTargetInfo; GetTargetInfoResponse",
+      "status": "recorded"
+    },
+    {
+      "id": "noise_mode",
+      "screen": "Noise cancellation",
+      "label": "Noise cancellation",
+      "kind": "choice",
+      "read": [
+        "rcsp:0xF3"
+      ],
+      "write": [
+        "rcsp:0x08"
+      ],
+      "layout": "Read config id 11, first byte. Write vendor TLV type 4 on SET_TARGET_INFO: 02 04 <mode>.",
+      "models": "models with anc",
+      "defaults": "",
+      "evidence": "DeviceConfigNoiseLevel (id 11); SetDeviceConfigHelper.sendSetRunInfo; reference PROTOCOL.md noise section",
+      "status": "recorded",
+      "values": {
+        "0": "Off",
+        "1": "Noise cancellation",
+        "2": "Transparency"
+      }
+    },
+    {
+      "id": "noise_level_noise",
+      "screen": "Noise cancellation",
+      "label": "Adjust noise cancellation",
+      "kind": "choice",
+      "read": [
+        "rcsp:0xF3"
+      ],
+      "write": [
+        "rcsp:0xF2"
+      ],
+      "layout": "Read config id 11, second byte. Write config id 11 value [mode, level]; mode must already be 1.",
+      "models": "models with anc",
+      "defaults": "",
+      "evidence": "DeviceConfigNoiseLevel; NoiseLevelConstants; NoiseReductionVM.getStringFromConfig",
+      "status": "recorded",
+      "values": {
+        "0": "Balanced",
+        "1": "Light",
+        "2": "Deep",
+        "4": "Wind resistance"
+      }
+    },
+    {
+      "id": "noise_level_transparency",
+      "screen": "Noise cancellation",
+      "label": "Adjust noise cancellation",
+      "kind": "choice",
+      "read": [
+        "rcsp:0xF3"
+      ],
+      "write": [
+        "rcsp:0xF2"
+      ],
+      "layout": "Read config id 11, second byte. Write config id 11 value [mode, level]; mode must already be 2.",
+      "models": "models with transparency",
+      "defaults": "",
+      "evidence": "DeviceConfigNoiseLevel; NoiseLevelConstants; NoiseReductionVM.getNoiseTransparentStr",
+      "status": "recorded",
+      "values": {
+        "0": "Regular",
+        "1": "Enhance voice",
+        "2": "Enhance ambient sound",
+        "3": "Enhance voice+"
+      }
+    },
+    {
+      "id": "auto_noise",
+      "screen": "Noise cancellation",
+      "label": "Automatic",
+      "kind": "toggle",
+      "read": [
+        "rcsp:0xF3"
+      ],
+      "write": [
+        "rcsp:0xF2"
+      ],
+      "layout": "Config id 37, one byte: 00 off, 01 on.",
+      "models": "models with anc",
+      "defaults": "",
+      "evidence": "DeviceConfigAutoNoise (id 37); device_settings_noise_reduction_auto",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "adaptive_sound",
+      "screen": "Sound settings",
+      "label": "Adaptive sound",
+      "kind": "toggle",
+      "read": [
+        "rcsp:0xF3"
+      ],
+      "write": [
+        "rcsp:0xF2"
+      ],
+      "layout": "Config id 41, one byte: 00 off, 01 on.",
+      "models": "models with adaptive sound",
+      "defaults": "",
+      "evidence": "DeviceConfigAdaptiveSense (id 41); device_settings_adaptive_sense",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "adaptive_volume",
+      "screen": "Sound settings",
+      "label": "Adaptive volume",
+      "kind": "toggle",
+      "read": [
+        "rcsp:0xF3"
+      ],
+      "write": [
+        "rcsp:0xF2"
+      ],
+      "layout": "Config id 72, one byte: 00 off, 01 on.",
+      "models": "models with adaptive volume",
+      "defaults": "",
+      "evidence": "DeviceConfigIdConstantKt.ADAPTIVE_VOLUME; device_settings_sound_adaptive_volume",
+      "status": "inferred",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "equalizer",
+      "screen": "Sound settings",
+      "label": "Equalizer",
+      "kind": "choice",
+      "read": [
+        "rcsp:0xF3"
+      ],
+      "write": [
+        "rcsp:0xF2"
+      ],
+      "layout": "Config id 7, one byte. The app shows only the presets the model's server feature list allows.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "DeviceConfigSoundEffect (id 7); SoundEffectExtKt; strings.xml",
+      "status": "read",
+      "values": {
+        "0": "Balanced sound",
+        "1": "Enhance voice",
+        "5": "Enhance bass",
+        "6": "Enhance treble",
+        "7": "Boost volume",
+        "10": "Custom",
+        "11": "Classic",
+        "12": "Audiophile",
+        "13": "Decrease bass",
+        "14": "Harman AudioEFX",
+        "15": "Harman Master",
+        "16": "Standard mode",
+        "17": "Outdoor mode",
+        "18": "Underwater mode"
+      }
+    },
+    {
+      "id": "custom_eq",
+      "screen": "Sound settings",
+      "label": "Equalizer",
+      "kind": "eq",
+      "read": [
+        "rcsp:0xF3"
+      ],
+      "write": [
+        "rcsp:0xF2"
+      ],
+      "layout": "Config id 55. Sub-command 3 selects a preset: 01 <mode>. Sub-command 4 sets bands: 01 0A 01 01 01 00 <count> then per band <freq u16 BE> <gain u8, negative as 128+abs>. Sub-command 5 previews the same band list. Sub-command 6 resets: 04 01 01 01.",
+      "models": "models with custom eq",
+      "defaults": "",
+      "evidence": "DeviceConfigCustomEq (id 55); EqualizerBarModel",
+      "status": "read"
+    },
+    {
+      "id": "gesture_map",
+      "screen": "Gestures",
+      "label": "Gestures",
+      "kind": "gesture_map",
+      "read": [
+        "rcsp:0xF3"
+      ],
+      "write": [
+        "rcsp:0xF2"
+      ],
+      "layout": "Config id 2: repeated triples [setType, leftAction, rightAction]; setType 1 double, 2 triple, 3 long-press, 4 single, 5 slide. Write one triple; FF leaves a side untouched. Action values are the action table.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "DeviceConfigClickSet (id 2); GestureType; GestureClick; GestureControlViewModel.getStringFromConfig",
+      "status": "recorded",
+      "slots": [
+        {
+          "label": "Double tap left earphone",
+          "set_type": 1,
+          "side": "left"
+        },
+        {
+          "label": "Triple tap left earphone",
+          "set_type": 2,
+          "side": "left"
+        },
+        {
+          "label": "Press and hold left earphone",
+          "set_type": 3,
+          "side": "left"
+        },
+        {
+          "label": "Swipe left earphone",
+          "set_type": 5,
+          "side": "left"
+        },
+        {
+          "label": "Double tap right earphone",
+          "set_type": 1,
+          "side": "right"
+        },
+        {
+          "label": "Triple tap right earphone",
+          "set_type": 2,
+          "side": "right"
+        },
+        {
+          "label": "Press and hold right earphone",
+          "set_type": 3,
+          "side": "right"
+        },
+        {
+          "label": "Swipe right earphone",
+          "set_type": 5,
+          "side": "right"
+        }
+      ],
+      "actions": {
+        "0": "Voice assistant",
+        "1": "Play/Pause",
+        "2": "Previous song",
+        "3": "Next song",
+        "4": "Volume up",
+        "5": "Volume down",
+        "6": "Noise cancellation",
+        "8": "None",
+        "9": "Take photo",
+        "10": "Record audio",
+        "11": "Adjust volume",
+        "12": "AI Subtitles",
+        "13": "Previous/next song"
+      }
+    },
+    {
+      "id": "noise_cycle",
+      "screen": "Gestures",
+      "label": "Press and hold to switch between two noise control modes",
+      "kind": "list",
+      "read": [
+        "rcsp:0xF3"
+      ],
+      "write": [
+        "rcsp:0xF2"
+      ],
+      "layout": "Config id 10: two bytes [leftMask, rightMask]; bit 0 Off, bit 1 Noise cancellation, bit 2 Transparency. FF leaves a side untouched.",
+      "models": "models with anc",
+      "defaults": "",
+      "evidence": "DeviceConfigNoiseModeChoose (id 10); device_settings_gesture_long_press_noise",
+      "status": "recorded",
+      "values": {
+        "1": "Off",
+        "2": "Noise cancellation",
+        "4": "Transparency"
+      }
+    },
+    {
+      "id": "dual_connection",
+      "screen": "More settings",
+      "label": "Dual connection",
+      "kind": "toggle",
+      "read": [
+        "rcsp:0xF3"
+      ],
+      "write": [
+        "rcsp:0xF2"
+      ],
+      "layout": "Config id 4, one byte: 00 off, 01 on.",
+      "models": "models with dual connection",
+      "defaults": "",
+      "evidence": "DeviceConfigMultipointConnection (id 4); device_settings_dual_device_connect",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "in_ear_detection",
+      "screen": "More settings",
+      "label": "In-ear detection",
+      "kind": "toggle",
+      "read": [
+        "rcsp:0xF3"
+      ],
+      "write": [
+        "rcsp:0xF2"
+      ],
+      "layout": "Config id 62, one byte: 00 off, 01 on.",
+      "models": "models with in-ear detection",
+      "defaults": "",
+      "evidence": "DeviceConfigEarCanalDetectionExist (id 62); device_settings_wear_detection",
+      "status": "inferred",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "game_mode",
+      "screen": "More settings",
+      "label": "Game mode",
+      "kind": "toggle",
+      "read": [
+        "rcsp:0xF3"
+      ],
+      "write": [
+        "rcsp:0xF2"
+      ],
+      "layout": "Config id 47, one byte: 00 off, 01 on.",
+      "models": "models with low latency",
+      "defaults": "",
+      "evidence": "DeviceConfigLowLatency (id 47); device_settings_low_latency_desc; device_settings_scene_game",
+      "status": "recorded",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "auto_answer",
+      "screen": "More settings",
+      "label": "Auto-answer calls",
+      "kind": "toggle",
+      "read": [
+        "rcsp:0xF3"
+      ],
+      "write": [
+        "rcsp:0xF2"
+      ],
+      "layout": "Config id 3, one byte: 00 off, 01 on.",
+      "models": "models with auto answer",
+      "defaults": "",
+      "evidence": "DeviceConfigAutoAnswerPhone (id 3); device_settings_auto_pick_call_suntitle",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "find_left",
+      "screen": "Find earphones",
+      "label": "Left",
+      "kind": "action",
+      "read": [],
+      "write": [
+        "rcsp:0xF2"
+      ],
+      "layout": "Config id 9, two bytes [state, deviceType]; state 01 rings, deviceType 01 for this row.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "DeviceConfigFindDevice (id 9); device_settings_find_side_left/right/sides",
+      "status": "recorded",
+      "values": {
+        "1": "Left"
+      }
+    },
+    {
+      "id": "find_right",
+      "screen": "Find earphones",
+      "label": "Right",
+      "kind": "action",
+      "read": [],
+      "write": [
+        "rcsp:0xF2"
+      ],
+      "layout": "Config id 9, two bytes [state, deviceType]; state 01 rings, deviceType 02 for this row.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "DeviceConfigFindDevice (id 9); device_settings_find_side_left/right/sides",
+      "status": "recorded",
+      "values": {
+        "1": "Right"
+      }
+    },
+    {
+      "id": "find_both",
+      "screen": "Find earphones",
+      "label": "Both",
+      "kind": "action",
+      "read": [],
+      "write": [
+        "rcsp:0xF2"
+      ],
+      "layout": "Config id 9, two bytes [state, deviceType]; state 01 rings, deviceType 03 for this row.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "DeviceConfigFindDevice (id 9); device_settings_find_side_left/right/sides",
+      "status": "recorded",
+      "values": {
+        "1": "Both"
+      }
+    },
+    {
+      "id": "find_stop",
+      "screen": "Find earphones",
+      "label": "Stop",
+      "kind": "action",
+      "read": [],
+      "write": [
+        "rcsp:0xF2"
+      ],
+      "layout": "Config id 9, two bytes [state, deviceType]; state 00 stops the alarm.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "DeviceConfigFindDevice (id 9); device_settings_find",
+      "status": "recorded",
+      "values": {
+        "0": "Stop"
+      }
+    },
+    {
+      "id": "spatial_audio",
+      "screen": "Sound settings",
+      "label": "Dimensional audio",
+      "kind": "toggle",
+      "read": [
+        "rcsp:0xF3"
+      ],
+      "write": [
+        "rcsp:0xF2"
+      ],
+      "layout": "Config id 29, one byte bitfield: bit 7 spatial audio, bits 6-5 preference (00 high quality, 01 low latency), bit 4 head tracking, bit 3 virtual surround.",
+      "models": "models with spatial audio",
+      "defaults": "",
+      "evidence": "DeviceConfigSpatialAudio (id 29); device_settings_sound_spatial_audio",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "head_tracking",
+      "screen": "Sound settings",
+      "label": "Track head movement",
+      "kind": "toggle",
+      "read": [
+        "rcsp:0xF3"
+      ],
+      "write": [
+        "rcsp:0xF2"
+      ],
+      "layout": "Config id 29, bit 4 of the one-byte bitfield.",
+      "models": "models with head tracking",
+      "defaults": "",
+      "evidence": "DeviceConfigSpatialAudio (id 29); device_settings_spatial_audio_head_tracking",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "spatial_preference",
+      "screen": "Sound settings",
+      "label": "Audio mode",
+      "kind": "choice",
+      "read": [
+        "rcsp:0xF3"
+      ],
+      "write": [
+        "rcsp:0xF2"
+      ],
+      "layout": "Config id 29, bits 6-5: 00 high quality, 01 low latency.",
+      "models": "models with spatial audio",
+      "defaults": "",
+      "evidence": "DeviceConfigSpatialAudio.PREFERENCE_HIGH_QUALITY/PREFERENCE_LOW_LATENCY; device_settings_spatial_audio_audio_mode",
+      "status": "read",
+      "values": {
+        "0": "High quality",
+        "1": "Low latency"
+      }
+    }
+  ]
+}

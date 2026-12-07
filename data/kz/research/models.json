@@ -1,0 +1,66 @@
+{
+  "models": [
+    {
+      "name": "KZ Carol",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "KZ Carol"
+      ],
+      "product_ids": [],
+      "chip": "JieLi or Qualcomm",
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "noise_levels",
+        "eq_presets",
+        "dual_connection",
+        "find_device"
+      ],
+      "evidence": "KZAUDIO 1.0.8 assets/jiLi/carol and carol_pro; com.yj.jie_li.manager; Qualcomm GAIA client present for the Qualcomm path",
+      "status": "inferred"
+    },
+    {
+      "name": "KZ Carol Pro",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "KZ Carol Pro"
+      ],
+      "product_ids": [],
+      "chip": "JieLi or Qualcomm",
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "noise_levels",
+        "eq_presets",
+        "dual_connection",
+        "find_device"
+      ],
+      "evidence": "KZAUDIO 1.0.8 assets/jiLi/carol and carol_pro; com.yj.jie_li.manager; Qualcomm GAIA client present for the Qualcomm path",
+      "status": "inferred"
+    },
+    {
+      "name": "KZ Krio",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "KZ Krio"
+      ],
+      "product_ids": [],
+      "chip": "JieLi or Qualcomm",
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "noise_levels",
+        "eq_presets",
+        "dual_connection",
+        "find_device",
+        "low_latency",
+        "ldac"
+      ],
+      "evidence": "KZAUDIO 1.0.8 assets/jiLi/carol and carol_pro; com.yj.jie_li.manager; Qualcomm GAIA client present for the Qualcomm path",
+      "status": "inferred"
+    }
+  ]
+}

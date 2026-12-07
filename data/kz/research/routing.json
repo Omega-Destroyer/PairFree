@@ -1,0 +1,91 @@
+{
+  "identification": "KZAUDIO discovers the headset over Bluetooth LE and Classic. The JieLi path uses the JieLi service UUID 0000AE00-0000-1000-8000-00805F9B34FB with write 0000AE01 and notify 0000AE02, or the SPP UUID 00001101; the Qualcomm path uses the GAIA client. The model is chosen from the advertised name and the app's product data.",
+  "products": [
+    {
+      "name": "KZ Carol",
+      "kind": "earbuds",
+      "transport": [
+        "ble",
+        "classic"
+      ],
+      "protocol": "jieLi-rcsp",
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "noise_levels",
+        "eq_presets",
+        "dual_connection",
+        "find_device"
+      ],
+      "eq_route": "sysinfo:4",
+      "identify": {
+        "via": "name",
+        "names": [
+          "KZ Carol"
+        ],
+        "service": "0000AE00-0000-1000-8000-00805F9B34FB"
+      },
+      "evidence": "KZAUDIO 1.0.8 assets/jiLi/carol and carol_pro; com.yj.jie_li.manager; Qualcomm GAIA client present for the Qualcomm path",
+      "status": "inferred"
+    },
+    {
+      "name": "KZ Carol Pro",
+      "kind": "earbuds",
+      "transport": [
+        "ble",
+        "classic"
+      ],
+      "protocol": "jieLi-rcsp",
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "noise_levels",
+        "eq_presets",
+        "dual_connection",
+        "find_device"
+      ],
+      "eq_route": "sysinfo:4",
+      "identify": {
+        "via": "name",
+        "names": [
+          "KZ Carol Pro"
+        ],
+        "service": "0000AE00-0000-1000-8000-00805F9B34FB"
+      },
+      "evidence": "KZAUDIO 1.0.8 assets/jiLi/carol and carol_pro; com.yj.jie_li.manager; Qualcomm GAIA client present for the Qualcomm path",
+      "status": "inferred"
+    },
+    {
+      "name": "KZ Krio",
+      "kind": "earbuds",
+      "transport": [
+        "ble",
+        "classic"
+      ],
+      "protocol": "jieLi-rcsp",
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "noise_levels",
+        "eq_presets",
+        "dual_connection",
+        "find_device",
+        "low_latency",
+        "ldac"
+      ],
+      "eq_route": "sysinfo:4",
+      "identify": {
+        "via": "name",
+        "names": [
+          "KZ Krio"
+        ],
+        "service": "0000AE00-0000-1000-8000-00805F9B34FB"
+      },
+      "evidence": "KZAUDIO 1.0.8 assets/jiLi/carol and carol_pro; com.yj.jie_li.manager; Qualcomm GAIA client present for the Qualcomm path",
+      "status": "inferred"
+    }
+  ]
+}

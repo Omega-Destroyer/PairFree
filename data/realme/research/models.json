@@ -1,0 +1,1249 @@
+{
+  "models": [
+    {
+      "name": "realme Buds Q",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Q"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-wm"
+      ],
+      "evidence": "HeadsetUtil constant V decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-wm",
+      "status": "read",
+      "protocol": "realme-wm"
+    },
+    {
+      "name": "realme Buds Qs",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Qs"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-wm"
+      ],
+      "evidence": "HeadsetUtil constant W decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-wm",
+      "status": "read",
+      "protocol": "realme-wm"
+    },
+    {
+      "name": "RB001 V0.0.3.0_378f439f",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "RB001 V0.0.3.0_378f439f"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-wm"
+      ],
+      "evidence": "HeadsetUtil constant RB001 V0.0.3.0_378f439f decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-wm",
+      "status": "read",
+      "protocol": "realme-wm"
+    },
+    {
+      "name": "RB001 V0.1.12.0_378f4371",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "RB001 V0.1.12.0_378f4371"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-wm"
+      ],
+      "evidence": "HeadsetUtil constant RB001 V0.1.12.0_378f4371 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-wm",
+      "status": "read",
+      "protocol": "realme-wm"
+    },
+    {
+      "name": "realme Buds Q V8.1.0.1",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Q V8.1.0.1"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-wm"
+      ],
+      "evidence": "HeadsetUtil constant realme Buds Q V8.1.0.1 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-wm",
+      "status": "read",
+      "protocol": "realme-wm"
+    },
+    {
+      "name": "realme Buds Q2",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Q2"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-wm"
+      ],
+      "evidence": "HeadsetUtil constant n decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-wm",
+      "status": "read",
+      "protocol": "realme-wm"
+    },
+    {
+      "name": "realme Buds Q2 Neo",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Q2 Neo"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-wm"
+      ],
+      "evidence": "HeadsetUtil constant o decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-wm",
+      "status": "read",
+      "protocol": "realme-wm"
+    },
+    {
+      "name": "DIZO GoPods D",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "DIZO GoPods D"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-wm"
+      ],
+      "evidence": "HeadsetUtil constant p decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-wm",
+      "status": "read",
+      "protocol": "realme-wm"
+    },
+    {
+      "name": "realme Buds Air Neo",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air Neo"
+      ],
+      "product_ids": [],
+      "chip": "Airoha",
+      "features": [
+        "realme-ld"
+      ],
+      "evidence": "HeadsetUtil constant U decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-ld",
+      "status": "read",
+      "protocol": "realme-ld"
+    },
+    {
+      "name": "realme Buds Air",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air"
+      ],
+      "product_ids": [],
+      "chip": "Airoha",
+      "features": [
+        "realme-ld"
+      ],
+      "evidence": "HeadsetUtil constant S decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-ld",
+      "status": "read",
+      "protocol": "realme-ld"
+    },
+    {
+      "name": "realme Cobble Speaker",
+      "kind": "speaker",
+      "bluetooth_names": [
+        "realme Cobble Speaker"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant z decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "DIZO Speaker",
+      "kind": "speaker",
+      "bluetooth_names": [
+        "DIZO Speaker"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant B decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Cobble Bluetooth Speaker",
+      "kind": "speaker",
+      "bluetooth_names": [
+        "realme Cobble Bluetooth Speaker"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant A decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Pocket Speaker",
+      "kind": "speaker",
+      "bluetooth_names": [
+        "realme Pocket Speaker"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant C decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "DIZO Speaker Neo",
+      "kind": "speaker",
+      "bluetooth_names": [
+        "DIZO Speaker Neo"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant F decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Pocket Bluetooth Speaker",
+      "kind": "speaker",
+      "bluetooth_names": [
+        "realme Pocket Bluetooth Speaker"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant D decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme B3 Speaker",
+      "kind": "speaker",
+      "bluetooth_names": [
+        "realme B3 Speaker"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant E decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Brick Speaker",
+      "kind": "speaker",
+      "bluetooth_names": [
+        "realme Brick Speaker"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant G decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Bluetooth Speaker B20",
+      "kind": "speaker",
+      "bluetooth_names": [
+        "realme Bluetooth Speaker B20"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant H decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "RMA210",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "RMA210"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant c decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Air Pro",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air Pro"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant b decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Air 2",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air 2"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant d decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "DIZO GoPods",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "DIZO GoPods"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant e decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "RMA2003",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "RMA2003"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant f decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Air 2 Neo",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air 2 Neo"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant g decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "RMA2008",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "RMA2008"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant i decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Q2 TWS",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Q2 TWS"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant h decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "DIZO GoPods Neo",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "DIZO GoPods Neo"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant j decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Wireless 2",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Wireless 2"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant k decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "DIZO Wireless Pro",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "DIZO Wireless Pro"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant m decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "RMA2009",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "RMA2009"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant l decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Wireless 2 Neo",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Wireless 2 Neo"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant q decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Wireless 2S",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Wireless 2S"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant s decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "DIZO Wireless",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "DIZO Wireless"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant r decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "DIZO Buds Z",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "DIZO Buds Z"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant O decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "DIZO Buds P",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "DIZO Buds P"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant N decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "DIZO Buds Z Pro",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "DIZO Buds Z Pro"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant P decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Air 3",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air 3"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant X decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "Lambo",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Lambo"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant Y decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Q2s",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Q2s"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant Z decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "carter",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "carter"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant a0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Air 3 Neo",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air 3 Neo"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant I decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Air 3 Lite",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air 3 Lite"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant J decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds T100",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds T100"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant K decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme TechLife Buds T100",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme TechLife Buds T100"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant L decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Q3",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Q3"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant u decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme KFC",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme KFC"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant v decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "DIZO Wireless Dash",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "DIZO Wireless Dash"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant M decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "DIZO Wireless Power",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "DIZO Wireless Power"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant x decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "DIZO Buds Z Power",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "DIZO Buds Z Power"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant Q decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "DIZO Wireless Active",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "DIZO Wireless Active"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant y decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Air 3S",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air 3S"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant t decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Wireless 3",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Wireless 3"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant b0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Air 5",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air 5"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant w decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Air 5 Pro",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air 5 Pro"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant d0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds T300",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds T300"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant e0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Wireless 3 Neo",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Wireless 3 Neo"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant g0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds T110",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds T110"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant h0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Air6 Pro",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air6 Pro"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant i0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Air6",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air6"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant j0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds N1 Pro",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds N1 Pro"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant k0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds T310",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds T310"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant l0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds N1",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds N1"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant m0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds T01",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds T01"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant n0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Wireless 5 ANC",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Wireless 5 ANC"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant o0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Air7",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air7"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant q0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Air7 Pro",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air7 Pro"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant r0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Air8 Pro",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air8 Pro"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant s0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds T200 Lite",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds T200 Lite"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant u0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds T200",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds T200"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant w0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds T200x",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds T200x"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant x0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Clip",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Clip"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant y0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme TechLife Buds",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme TechLife Buds"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant z0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds T500 Pro",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds T500 Pro"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant B0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds T300 Pro",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds T300 Pro"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant A0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Air8",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air8"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant F0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds Wireless 6 Neo",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Wireless 6 Neo"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant G0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme TechLife Buds Z3",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme TechLife Buds Z3"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant H0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme TechLife Buds Z3 ANC",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme TechLife Buds Z3 ANC"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant p0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme TechLife Buds T200 Lite",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme TechLife Buds T200 Lite"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant v0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme TechLife Buds T500 Pro",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme TechLife Buds T500 Pro"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant D0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme Buds T500 Pro HP Ed",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds T500 Pro HP Ed"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant C0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    },
+    {
+      "name": "realme TechLife Buds T500",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme TechLife Buds T500"
+      ],
+      "product_ids": [],
+      "chip": null,
+      "features": [
+        "realme-tl"
+      ],
+      "evidence": "HeadsetUtil constant E0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "status": "read",
+      "protocol": "realme-tl"
+    }
+  ]
+}

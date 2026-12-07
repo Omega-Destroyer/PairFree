@@ -1,0 +1,88 @@
+{
+  "vectors": [
+    {
+      "name": "get_target_info_request",
+      "input": "attribute mask FF FF FF FF; sequence 01; target app 4; response wanted",
+      "bytes": "fedcbac402000501ffffffffef",
+      "evidence": "z6.f.E; GetTargetInfoCmd",
+      "status": "read"
+    },
+    {
+      "name": "get_device_config_request_eq_noise_gesture",
+      "input": "config ids 7, 10, 11; sequence 01; target app 4; response wanted",
+      "bytes": "fedcbac4f30007010007000a000bef",
+      "evidence": "z6.f.E; GetDeviceConfigParam",
+      "status": "read"
+    },
+    {
+      "name": "set_equalizer_bass_request",
+      "input": "config id 7 value 05 (Enhance bass); TLV length 03; sequence 01",
+      "bytes": "fedcbac4f200050103000705ef",
+      "evidence": "CommonConfig.getRawData; DeviceConfigSoundEffect",
+      "status": "read"
+    },
+    {
+      "name": "set_noise_cancelling_request",
+      "input": "SET_TARGET_INFO vendor TLV type 4 value 01 (Noise cancellation); sequence 01",
+      "bytes": "fedcbac408000401020401ef",
+      "evidence": "SetDeviceConfigHelper.sendSetRunInfo; reference PROTOCOL.md noise section",
+      "status": "recorded"
+    },
+    {
+      "name": "auth_check_request",
+      "input": "version 01; challenge 385c2aecb03bfb32af3c54ec18db5c02; sequence 01; target app 1; response wanted",
+      "bytes": "fedcbac15000120101385c2aecb03bfb32af3c54ec18db5c02ef",
+      "evidence": "AuthCheckCmd; AuthCheckParam; BluetoothAuth",
+      "status": "recorded"
+    },
+    {
+      "name": "auth_check_response",
+      "input": "status 00; sequence 01; version 01; response 99a16782b8e05df000099bc2cb3417bf",
+      "bytes": "fedcba0150001300010199a16782b8e05df000099bc2cb3417bfef",
+      "evidence": "AuthCheckResponse; hardware-recorded answer in redmi-buds-linux tests",
+      "status": "recorded"
+    },
+    {
+      "name": "auth_send_calc_result_request",
+      "input": "version 01; pairResult 00; sequence 01; target app 1; response wanted",
+      "bytes": "fedcbac1510003010100ef",
+      "evidence": "AuthSendCalcResultCmd; AuthSendCalcResultParam",
+      "status": "recorded"
+    },
+    {
+      "name": "target_info_response_abridged",
+      "input": "name Redmi Buds 6 Play; version 20222022; battery e4 e4 32 (left 100 charging, right 100 charging, case 50)",
+      "bytes": "fedcba04020020000112005265646d692042756473203620506c61790501202220220407e4e432ef",
+      "evidence": "z6.f parseTargetInfo; GetTargetInfoResponse; reference PROTOCOL.md battery section",
+      "status": "recorded"
+    },
+    {
+      "name": "device_config_response_equalizer_bass",
+      "input": "config id 7 value 05; TLV length 03",
+      "bytes": "fedcba04f30006000103000705ef",
+      "evidence": "CommonConfig.PARSER; DeviceConfigSoundEffect",
+      "status": "read"
+    },
+    {
+      "name": "auth_vector_1",
+      "input": "challenge 385c2aecb03bfb32af3c54ec18db5c02",
+      "bytes": "99a16782b8e05df000099bc2cb3417bf",
+      "evidence": "redmi-buds-linux python/xiaomi_auth.py known answers; libxm_bluetooth.so function_E21",
+      "status": "recorded"
+    },
+    {
+      "name": "auth_vector_2",
+      "input": "challenge 1afe43fbfaaa3afb29d1e6053c7c9475",
+      "bytes": "f011ccd271c9d429d14bd4887d825611",
+      "evidence": "redmi-buds-linux python/xiaomi_auth.py known answers; libxm_bluetooth.so function_E21",
+      "status": "recorded"
+    },
+    {
+      "name": "auth_vector_3",
+      "input": "challenge acbb8a57b2d58c8aa24d2fb232cbddb7",
+      "bytes": "e696a4c36f460b55ca6f5b8fb0a4c7f8",
+      "evidence": "redmi-buds-linux python/xiaomi_auth.py known answers; libxm_bluetooth.so function_E21",
+      "status": "recorded"
+    }
+  ]
+}

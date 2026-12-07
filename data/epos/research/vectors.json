@@ -1,0 +1,60 @@
+{
+  "vectors": [
+    {
+      "name": "get_anc_state",
+      "input": "command 24, vendor 000A, no payload",
+      "bytes": "ff010000000a0018",
+      "evidence": "Commands.getSoundNoiseCancellationStateCommand; GaiaConverter",
+      "status": "inferred"
+    },
+    {
+      "name": "set_anc_off",
+      "input": "command 25, vendor 000A, payload 00",
+      "bytes": "ff010001000a001900",
+      "evidence": "ANC setter command next to get 24",
+      "status": "inferred"
+    },
+    {
+      "name": "get_software_version",
+      "input": "command 106, vendor 000A, no payload",
+      "bytes": "ff010000000a006a",
+      "evidence": "Commands.getService_SoftwareVersion",
+      "status": "inferred"
+    },
+    {
+      "name": "set_sound_preset_neutral",
+      "input": "command 132, vendor 000A, payload 00",
+      "bytes": "ff010001000a008400",
+      "evidence": "Commands.setSoundPreset",
+      "status": "inferred"
+    },
+    {
+      "name": "get_battery_voltage",
+      "input": "command 174, vendor 000A, no payload",
+      "bytes": "ff010000000a00ae",
+      "evidence": "Commands.getBatteryVoltage",
+      "status": "inferred"
+    },
+    {
+      "name": "get_charging_status",
+      "input": "command 176, vendor 000A, no payload",
+      "bytes": "ff010000000a00b0",
+      "evidence": "Commands.getChargingStatus",
+      "status": "inferred"
+    },
+    {
+      "name": "set_sidetone_50",
+      "input": "command 136, vendor 000A, payload 32",
+      "bytes": "ff010001000a008832",
+      "evidence": "Commands.setSetting_Sidetone",
+      "status": "inferred"
+    },
+    {
+      "name": "anc_state_response",
+      "input": "response 8018, status 00, state 00",
+      "bytes": "ff010002000a80180000",
+      "evidence": "GAIA v1 response shape",
+      "status": "inferred"
+    }
+  ]
+}

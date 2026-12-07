@@ -1,0 +1,168 @@
+{
+  "identification": "EPOS Connect reads supported_devices.json, then opens an SPP socket and tries the app's service UUID list in order. The first is A2129FF3-081B-4C45-8AFE-469D9C4842EB; the list also contains the 633313xx and 1ddce62a services. The native srcp-lib owns the GAIA channel and the SPP framer.",
+  "products": [
+    {
+      "name": "ADAPT E1",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "srcp-gaia",
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "equalizer",
+        "multipoint",
+        "sidetone",
+        "call_enhancement"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "EPOS ADAPT E1"
+        ],
+        "service": "A2129FF3-081B-4C45-8AFE-469D9C4842EB"
+      },
+      "evidence": "EPOS Connect 2.5.0 supported_devices.json; com.epos.bluetoothnative; libsrcp-lib GaiaChannel",
+      "status": "inferred"
+    },
+    {
+      "name": "IMPACT 1060T ANC",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "srcp-gaia",
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "equalizer",
+        "multipoint",
+        "sidetone",
+        "call_enhancement",
+        "busy_light",
+        "boom_arm"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "EPOS IMPACT 1060T ANC"
+        ],
+        "service": "A2129FF3-081B-4C45-8AFE-469D9C4842EB"
+      },
+      "evidence": "EPOS Connect 2.5.0 supported_devices.json; com.epos.bluetoothnative; libsrcp-lib GaiaChannel",
+      "status": "inferred"
+    },
+    {
+      "name": "IMPACT 1060 ANC",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "srcp-gaia",
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "equalizer",
+        "multipoint",
+        "sidetone",
+        "call_enhancement",
+        "busy_light",
+        "boom_arm"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "EPOS IMPACT 1060 ANC"
+        ],
+        "service": "A2129FF3-081B-4C45-8AFE-469D9C4842EB"
+      },
+      "evidence": "EPOS Connect 2.5.0 supported_devices.json; com.epos.bluetoothnative; libsrcp-lib GaiaChannel",
+      "status": "inferred"
+    },
+    {
+      "name": "ADAPT 660",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "srcp-gaia",
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "equalizer",
+        "multipoint",
+        "sidetone",
+        "call_enhancement",
+        "busy_light"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "EPOS ADAPT 660"
+        ],
+        "service": "A2129FF3-081B-4C45-8AFE-469D9C4842EB"
+      },
+      "evidence": "EPOS Connect 2.5.0 supported_devices.json; com.epos.bluetoothnative; libsrcp-lib GaiaChannel",
+      "status": "inferred"
+    },
+    {
+      "name": "ADAPT 560",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "srcp-gaia",
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "equalizer",
+        "multipoint",
+        "sidetone",
+        "call_enhancement"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "EPOS ADAPT 560"
+        ],
+        "service": "A2129FF3-081B-4C45-8AFE-469D9C4842EB"
+      },
+      "evidence": "EPOS Connect 2.5.0 supported_devices.json; com.epos.bluetoothnative; libsrcp-lib GaiaChannel",
+      "status": "inferred"
+    },
+    {
+      "name": "IMPACT 1000",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "srcp-gaia",
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "equalizer",
+        "multipoint",
+        "sidetone",
+        "call_enhancement",
+        "busy_light",
+        "boom_arm"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "EPOS IMPACT 1000"
+        ],
+        "service": "A2129FF3-081B-4C45-8AFE-469D9C4842EB"
+      },
+      "evidence": "EPOS Connect 2.5.0 supported_devices.json; com.epos.bluetoothnative; libsrcp-lib GaiaChannel",
+      "status": "inferred"
+    }
+  ]
+}

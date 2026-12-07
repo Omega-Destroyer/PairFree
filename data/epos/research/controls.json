@@ -1,0 +1,207 @@
+{
+  "controls": [
+    {
+      "id": "battery",
+      "screen": "Home",
+      "label": "Battery:",
+      "kind": "info",
+      "read": [
+        "gaia:174",
+        "gaia:176"
+      ],
+      "write": [],
+      "layout": "Battery voltage and charging status are separate reads; the app maps the voltage to a percentage.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "Commands.getBatteryVoltage; Commands.getChargingStatus",
+      "status": "read"
+    },
+    {
+      "id": "firmware",
+      "screen": "Firmware Version",
+      "label": "Firmware",
+      "kind": "info",
+      "read": [
+        "gaia:106"
+      ],
+      "write": [],
+      "layout": "Software-version read.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "Commands.getService_SoftwareVersion",
+      "status": "read"
+    },
+    {
+      "id": "anc",
+      "screen": "ANC and TalkThrough",
+      "label": "ANC",
+      "kind": "choice",
+      "read": [
+        "gaia:24"
+      ],
+      "write": [
+        "gaia:25"
+      ],
+      "layout": "One state byte; the level is a second byte for models with adjustable ANC. Adaptive is a separate status in the app.",
+      "models": "models with anc",
+      "defaults": "",
+      "evidence": "Commands.getSoundNoiseCancellationStateCommand; HearThroughFragment; strings device_anc_adaptive",
+      "status": "inferred",
+      "values": {
+        "0": "Off",
+        "1": "ANC",
+        "2": "TalkThrough",
+        "3": "Adaptive"
+      }
+    },
+    {
+      "id": "sound_preset",
+      "screen": "Equalizer",
+      "label": "Equalizer",
+      "kind": "choice",
+      "read": [
+        "gaia:134"
+      ],
+      "write": [
+        "gaia:132"
+      ],
+      "layout": "One preset byte.",
+      "models": "models with eq",
+      "defaults": "",
+      "evidence": "Commands.getSoundPreset / setSoundPreset; strings device_preset_title_*",
+      "status": "inferred",
+      "values": {
+        "0": "Neutral",
+        "1": "Club",
+        "2": "Movie",
+        "3": "Speech",
+        "4": "Director"
+      }
+    },
+    {
+      "id": "call_enhancement",
+      "screen": "Call Enhancement",
+      "label": "Call Enhancement",
+      "kind": "toggle",
+      "read": [
+        "gaia:146"
+      ],
+      "write": [
+        "gaia:144"
+      ],
+      "layout": "One byte: 0 off, 1 on.",
+      "models": "models with call enhancement",
+      "defaults": "",
+      "evidence": "Commands.getSound_CallEnhancement / setSound_CallEnhancement",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "sidetone",
+      "screen": "Sidetone",
+      "label": "Sidetone",
+      "kind": "level",
+      "read": [
+        "gaia:138"
+      ],
+      "write": [
+        "gaia:136"
+      ],
+      "layout": "One byte, 0\u2013100.",
+      "models": "models with sidetone",
+      "defaults": "",
+      "evidence": "Commands.getGetSideToneGain / setSetting_Sidetone",
+      "status": "read",
+      "min": 0,
+      "max": 100,
+      "unit": "percent"
+    },
+    {
+      "id": "multipoint",
+      "screen": "Bluetooth Multipoint",
+      "label": "Bluetooth Multipoint",
+      "kind": "toggle",
+      "read": [
+        "gaia:355"
+      ],
+      "write": [
+        "gaia:353"
+      ],
+      "layout": "One byte: 0 off, 1 on.",
+      "models": "models with multipoint",
+      "defaults": "",
+      "evidence": "Commands.getDevice_MultipointMode / setDevice_MultipointMode",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "audio_prompt_mode",
+      "screen": "Tone & Voice Prompts",
+      "label": "Tone & Voice Prompts",
+      "kind": "toggle",
+      "read": [
+        "gaia:186"
+      ],
+      "write": [
+        "gaia:184"
+      ],
+      "layout": "One byte: 0 tones, 1 voice prompts.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "Commands.getSetting_AudioPromptMode / setSetting_AudioPromptMode",
+      "status": "read",
+      "values": {
+        "0": "Tones",
+        "1": "Voice prompts"
+      }
+    },
+    {
+      "id": "voice_prompt_language",
+      "screen": "Voice Prompt Language",
+      "label": "Voice Prompt Language",
+      "kind": "choice",
+      "read": [
+        "gaia:190"
+      ],
+      "write": [
+        "gaia:188"
+      ],
+      "layout": "One language index. The app downloads the language list from EPOS Connect; the index is the device's slot.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "Commands.getVoicePrompt_Language / setVoicePrompt_Language",
+      "status": "inferred",
+      "values": {
+        "0": "Language slot 0",
+        "1": "Language slot 1"
+      }
+    },
+    {
+      "id": "voice_assistant",
+      "screen": "Voice Assistant",
+      "label": "Voice Assistant",
+      "kind": "toggle",
+      "read": [
+        "gaia:602"
+      ],
+      "write": [
+        "gaia:600"
+      ],
+      "layout": "One byte: 0 off, 1 on.",
+      "models": "models with voice assistant",
+      "defaults": "",
+      "evidence": "Commands.getVoice_Assistant_Mode / setVoice_Assistant_Mode",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    }
+  ]
+}

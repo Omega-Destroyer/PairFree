@@ -42,6 +42,9 @@ public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
     /** The last replies to the wind and environment reads and writes, as `type status data`, for the device report (issue #138). */
     public val detectionReplies: List<String> get() = detectionLog.toList()
     private var environment: Boolean? = null
+
+    /** The selector (0 wind, 3 environment) and state of a write whose response is still to come. */
+    private var pendingDetection: Pair<Int, Int>? = null
     private var ring: Int? = null
     private var expectedRing: Int? = null
     private var chip: RaceChip? = null
@@ -91,8 +94,8 @@ public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
         RacePacket.of(JblRace.FIRMWARE, 0),
         RacePacket.of(CAPABILITIES, 0, 1, 0, 0, 0, 0),
         RacePacket.nvRead(JblRace.NV_CHIP_NAME, 64),
-        RacePacket.of(DETECTION, 2),
-        RacePacket.of(DETECTION, 3, 2),
+        RacePacket.of(DETECTION, WIND_SELECTOR, DETECTION_QUERY),
+        RacePacket.of(DETECTION, ENVIRONMENT_SELECTOR, DETECTION_QUERY),
     ) + batteryReads()).map(RacePacket::bytes)
 
     override fun poll(): List<ByteArray> = if (transfer != null) emptyList() else batteryReads().map(RacePacket::bytes)
@@ -118,8 +121,9 @@ public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
             JblRace.NV_READ -> packet == RacePacket.nvRead(JblRace.NV_CHIP_NAME, 64)
             JblRace.MMI_GET -> data.size == 2 && packet.module in setOf(JblRace.MMI_ANC, TRANSPARENCY_GAIN)
             CAPABILITIES -> data.contentEquals(byteArrayOf(0, 1, 0, 0, 0, 0))
-            DETECTION -> data.size in 1..2 && data[0].u8() in setOf(0, 1, 2, 3) &&
-                (data.size == 1 || (data[0].u8() == 3 && data[1].u8() in 0..2))
+            // Selector and state, or the query value 2, for wind (0) and environment (3), as Airoha's SDK sends them
+            // (AncStageGet/SetWindDetectionStatus, AncStageGet/SetEnvironmentDetectionStatus).
+            DETECTION -> data.size == 2 && data[0].u8() in setOf(WIND_SELECTOR, ENVIRONMENT_SELECTOR) && data[1].u8() in 0..DETECTION_QUERY
             JblRace.ANC -> data.size in 2..5 && data[0].u8() == 0 && data[1].u8() in setOf(10, 11, 15)
             FIND_ME -> data.size == 3 && data[0].u8() in 0..1 && data[1].u8() == 0 && data[2].u8() in 0..2
             else -> false
@@ -146,6 +150,7 @@ public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
             pendingEq = null
         }
         if (request.id == FIND_ME) expectedRing = null
+        if (request.id == DETECTION && request.payload.getOrNull(1)?.u8() != DETECTION_QUERY) pendingDetection = null
         return false
     }
 
@@ -222,10 +227,19 @@ public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
                 // Whatever the earbuds answer to the wind and environment reads and writes, for the device report (issue #138).
                 detectionLog.addLast((listOf(packet.type, packet.status) + data.map { it.u8() }).joinToString(" ") { it.toString(16).padStart(2, '0') })
                 if (detectionLog.size > DETECTION_LOG) detectionLog.removeFirst()
-                if (packet.status == 0 && data.size >= 2 && data[1].u8() in 0..1) {
-                    when (data[0].u8()) {
-                        0 -> wind = data[1].u8() == 1
-                        3 -> environment = data[1].u8() == 1
+                // Payload: status, selector, state. As the SDK does: a read or an unasked indication counts only with status 0;
+                // the response to a write means the state written when its status is 0, else the state the earbuds name.
+                val selector = data.getOrNull(0)?.u8()
+                val reported = data.getOrNull(1)?.u8()
+                val pending = pendingDetection
+                val value = if (packet.type == JblRace.TYPE_RESPONSE && pending != null && pending.first == selector) {
+                    pendingDetection = null
+                    if (packet.status == 0) pending.second else reported
+                } else if (packet.status == 0) reported else null
+                if (value != null && value in 0..1) {
+                    when (selector) {
+                        WIND_SELECTOR -> wind = value == 1
+                        ENVIRONMENT_SELECTOR -> environment = value == 1
                     }
                 }
             }
@@ -281,13 +295,18 @@ public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
         is SettingChange.Toggle -> {
             val value = if (change.on) 1 else 0
             when {
-                change.key == WIND && wind != null -> listOf(RacePacket.of(DETECTION, 0, value), RacePacket.of(DETECTION, 2)).map(RacePacket::bytes)
-                change.key == ENVIRONMENT && environment != null -> listOf(RacePacket.of(DETECTION, 3, value), RacePacket.of(DETECTION, 3, 2)).map(RacePacket::bytes)
+                change.key == WIND && wind != null -> detectionWrite(WIND_SELECTOR, value)
+                change.key == ENVIRONMENT && environment != null -> detectionWrite(ENVIRONMENT_SELECTOR, value)
                 else -> null
             }
         }
         is SettingChange.Press -> ring(change.key)
         else -> null
+    }
+
+    private fun detectionWrite(selector: Int, value: Int): List<ByteArray> {
+        pendingDetection = selector to value
+        return listOf(RacePacket.of(DETECTION, selector, value), RacePacket.of(DETECTION, selector, DETECTION_QUERY)).map(RacePacket::bytes)
     }
 
     private fun ancWrite(filter: Int, gain: Int): List<ByteArray> {
@@ -403,6 +422,9 @@ public class Fairbuds2Talk : SessionTalk<ByteArray>(), BandEq {
         private const val CAPABILITIES = 0x0E30
         private const val DETECTION = 0x0E17
         private const val DETECTION_LOG = 6
+        private const val WIND_SELECTOR = 0
+        private const val ENVIRONMENT_SELECTOR = 3
+        private const val DETECTION_QUERY = 2
         private const val FIND_ME = 0x2C01
         private const val TRANSPARENCY_GAIN = 7
         private const val LEFT = 0

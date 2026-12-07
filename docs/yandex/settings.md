@@ -1,0 +1,202 @@
+# Yandex Drops: settings
+
+Every setting is a **property** in `satelite.Props.DeviceState`. Reading is `GetProp` (or the startup
+`GetPropsInfo`), writing is `SetProp` with only the changed properties, and the device pushes changes as
+`PropUpdateNotification`. Field numbers below are protobuf field numbers of the named message; "enum"
+means a varint whose values are listed.
+
+The app's own screens are the source of the labels. The Alice app's default resource folder is Russian,
+so the labels are Russian; `label_en` in `controls.json` is a translation for the reader only.
+
+## Screens the app has for these earbuds
+
+| Screen | What it shows | Evidence |
+|---|---|---|
+| Drops device card | title "Дропс", device image, left/right/case battery | `cherry_device_title`, `cherry_device_image_description`, `cherry_left_battery_status_icon_description`, `cherry_right_battery_status_icon_description`, `cherry_case_battery_status_icon_description` |
+| "Шумоподавление" section | four noise-control modes with icons | `cherry_anc_title`, `cherry_anc_mode_active`, `cherry_anc_mode_disabled`, `cherry_anc_mode_transparent`, `cherry_anc_mode_adaptive`, list built in `defpackage.v45` |
+| Pairing/onboarding | instructions, permissions, "Подключить" | `cherry_lite_*` strings, screen `defpackage.r4t` |
+| Firmware update | progress "Обновление %1$d%%", "Загружаем прошивку" | `cherry_lite_update_progress`, `cherry_lite_updating`, `cherry_lite_restart` |
+
+There is **no** equalizer, gesture, multipoint, in-ear or volume screen for these earbuds in this build:
+the protocol carries those properties (the app reads nine of them on connect, `defpackage.d1d.c`,
+`GetStateWithoutBluetoothList`) but the UI that would label them is not in this APK.
+
+## 1. Battery (property type 1)
+
+`DeviceState.battery` field 1 → `BatteryValue`.
+
+| Field | Number | Type | Meaning |
+|---|---|---|---|
+| left_level | 1 | int32 | left earbud charge, shown as percent (`cherry_battery_percentage` is `%1$d%%`) |
+| right_level | 2 | int32 | right earbud charge, percent |
+| case_level | 3 | int32 | case charge, percent |
+| case_charging | 4 | bool | case is charging |
+| main_device_level | 5 | int32 | charge of the main device (headset with one battery) |
+| main_device_charging | 6 | bool | main device is charging |
+| case_max_level | 7 | int32 | case maximum the device reports; `Action.ResetCaseMaxLevel` resets it |
+
+Read with `GetProp`; pushed by `PropUpdateNotification`. The app shows `--%`
+(`cherry_battery_percentage_unknown`) when a level is absent.
+
+## 2. Anc (property type 2)
+
+`DeviceState.anc` field 2 → `AncValue`.
+
+| Field | Number | Type | Meaning |
+|---|---|---|---|
+| mode | 1 | enum | current noise-control mode |
+| enabled_modes | 2 | repeated enum | the modes this device supports |
+| level | 3 | int32 | noise-control level (the app has no slider for it on Drops; `AncMeta.max_anc_level` is the maximum) |
+
+`AncValue.mode` values (`defpackage.tp0`):
+
+| Raw | Name | App label | App label (English) |
+|---|---|---|---|
+| 0 | Unknown | — | — |
+| 1 | Off | Выключено | Off |
+| 2 | On | Активно | Active |
+| 3 | Transparent | Прозрачно | Transparent |
+| 4 | Adaptive | Адаптивно | Adaptive |
+
+`AncMeta` (returned by `GetPropsInfo`) holds `supported_modes` field 1 (repeated enum) and
+`max_anc_level` field 2 (int32). The meta messages are part of the schema, but this build of the app
+never requests them (`GetPropsInfo` has no call site; see `OPEN.md`), so their values are what a device
+reports, not something the app was seen reading.
+
+The UI lists the four modes in the order Active, Off, Transparent, Adaptive (`defpackage.v45`).
+
+## 3. Equalizer (property type 3)
+
+`DeviceState.equalizer` field 3 → `EqualizerValue`.
+
+| Field | Number | Type | Meaning |
+|---|---|---|---|
+| points | 2 | repeated float (packed) | gain of each band, in the order of `EqualizerMeta.point_frequencies` |
+
+`EqualizerMeta` (from `GetPropsInfo`):
+
+| Field | Number | Type | Meaning |
+|---|---|---|---|
+| point_frequencies | 1 | repeated int32 | centre frequency of each band, in hertz |
+| min_level | 2 | int32 | lowest gain the device accepts |
+| max_level | 3 | int32 | highest gain the device accepts |
+
+The app writes a curve by sending the whole `points` list in `SetProp`. No equalizer screen exists for
+Drops in this build, so the band count and the frequency of each band come from the device's own meta,
+not from a table in the app.
+
+## 4. AiVoice (property type 4)
+
+`DeviceState.ai_voice` field 4 → `AiVoiceValue`.
+
+| Field | Number | Type | Meaning |
+|---|---|---|---|
+| auto_start_mode | 1 | enum | when the voice assistant starts listening (`defpackage.p20`: Off, On, WithBuffering, WithSpotterPhrase) |
+| keywords_handle_enabled | 3 | repeated enum | which keywords the earbuds act on (`defpackage.l20`: Unknown, Alice, Yandex, Play, Continue, …) |
+| keywords_notify_enabled | 5 | enum | whether the earbuds announce keyword handling |
+| keywords_handling_temporaly_disabled | 6 | bool | keyword handling temporarily off |
+| keyword_addtional_filtering_mode | 8 | enum | additional keyword filtering (`defpackage.j20`) |
+
+`AiVoiceMeta` holds `supported_modes` field 1 (repeated enum). The app writes this property for the
+"Алиса в наушниках" feature (string `cherry_lite_alice_title`), which in this build is described on an
+informational screen rather than a switch.
+
+## 5. DeviceInfo (property type 5)
+
+`DeviceState.device_info` field 5 → `DeviceInfoValue`.
+
+| Field | Number | Type | Meaning |
+|---|---|---|---|
+| mute | 1 | bool | device muted |
+| timestamp | 2 | int32 | device clock |
+| ready_for_ota | 3 | bool | the device accepts a firmware update now |
+| device_parts | 4 | repeated `DevicePartInfo` | one entry per part |
+| master_part | 5 | enum `DevicePart` | LEFT, RIGHT, CASE, MAIN, UNKNOWN |
+| bluetooth_name | 6 | string | the name the device reports |
+| logs_mode | 7 | enum | logging mode |
+| platform | 8 | enum | device platform |
+| color | 9 | enum | the device's colour code |
+| time_synced | 10 | bool | clock has been set |
+| protocol_version | 11 | int32 | protocol version the device speaks |
+
+`DevicePartInfo`: `part` 1 (enum `DevicePart`), `device_id` 2 (string), `fw_versions` 3 (repeated
+`PartFwVersion`), `box_state` 4 (enum). `PartFwVersion`: `type` 1 (enum), `version` 2 (string).
+
+This property is how a build reads the firmware version and the model's own name; the app shows neither
+in the Drops screen of this build.
+
+## 6. Gestures (property type 6)
+
+`DeviceState.gestures` field 6 → `GesturesValue`.
+
+| Field | Number | Type | Meaning |
+|---|---|---|---|
+| left | 1 | `EarphoneSetting` | the left earbud's mapping |
+| right | 2 | `EarphoneSetting` | the right earbud's mapping |
+| enabled | 3 | bool | touch controls on or off |
+| event | 4 | `GesturesEvent` | the last gesture the device reported |
+
+`EarphoneSetting`: `single_click` 1, `double_click` 2, `tripple_click` 3, `long_press` 4 — each an enum
+`defpackage.u6d`:
+
+| Raw | Name | Meaning |
+|---|---|---|
+| 0 | GestureMode_Unknown | — |
+| 1 | GestureMode_Disabled | no action |
+| 2 | GestureMode_PlayPause | play/pause |
+| 3 | GestureMode_PreviousTrack | previous track |
+| 4 | GestureMode_NextTrack | next track |
+| 5 | GestureMode_Assistant | voice assistant |
+| 6 | GestureMode_AncSwitch | switch noise control |
+
+`GesturesEvent`: `device_part` 1 (enum), `event_type` 2 (enum `defpackage.t6d`: Click 1, DoubleClick 2,
+TripleClick 3, LongPress 4, SwipeUp 5, SwipeDown 6).
+
+The app has no gesture screen for Drops in this build, so no per-slot label can be quoted from it. The
+action names above are the protocol's own enum names; the four slots are single click, double click,
+triple click and long press, in that field order.
+
+## 7. BluetoothDevices (property type 7)
+
+`DeviceState.bluetooth_devices` field 7 → `BluetoothDevicesValue`: `devices` 1 (repeated
+`BluetoothDevice`), `current_device_index` 2 (int32). `BluetoothDevice`: `address` 1 (string), `name` 2
+(string), `state` 3 (enum), `millis_end_connecting` 4 (int64), `millis_smart_app_subscribed` 5 (int64),
+`smart_app_priority` 6 (enum). This is the multipoint peer list.
+
+## 8. EarDetect (property type 8)
+
+`DeviceState.ear_detect` field 8 → `EarDetectValue`: `enabled` 1 (bool), `left_state` 2 (enum
+`defpackage.f7b`), `right_state` 3 (enum). `f7b`: Unknown 0, EarphoneIn 1, EarphoneOut 2.
+
+## 9. Multipoint (property type 9)
+
+`DeviceState.multipoint` field 9 → `MultipointValue`: `mode` 1 (enum `defpackage.qhi`): On 0, Off 1.
+
+## 10. Volume (property type 10)
+
+`DeviceState.music_volume` field 10 → `VolumeValue`: `music_volume` 1 (uint32), the phone-side music
+volume the earbuds report. `Action.SetVolumeLevel` (volume_percent 0..100) is the write path for the
+earbuds' own level.
+
+## 11. AudioStorageInfo (property type 11)
+
+`DeviceState.audio_storage_info` field 11 → `AudioStorageInfoValue`: `total_bytes` 1 (int64),
+`used_bytes` 2, `free_bytes` 3, `oldest_chunk_timestamp` 4 (int64), `newest_chunk_timestamp` 5 (int64),
+`segments_count` 6 (int32), `audio_bytes` 7 (int64). Voice-recording storage; no screen for it here.
+
+## 12. Speaker (property type 12)
+
+`DeviceState.speaker` field 12 → `SpeakerValue`: `buffer_fill_bytes` 1, `low_watermark_bytes` 2,
+`high_watermark_bytes` 3 (all int32). Audio buffering state for the transmit-audio path.
+
+## 13. Security (property type 13)
+
+`DeviceState.security` field 13 → `SecurityValue`: `app_key_id` 1 (bytes), `device_public_key` 2
+(bytes), `wrapped_key` 3 (bytes). This is the key material for the NOTA session described in
+`PROTOCOL.md` section 7; it is read, not written.
+
+## Writing a setting: what `SetProp` returns
+
+`SetPropResponse` carries a `SetPropStatus` per property (type 1, status 2). The app reads the resulting
+`DeviceState` from field 2 of the response (`defpackage.q1q`, the `hasSetPropResponse` branch) and
+updates its state from it — it does not optimistically assume the write took effect.

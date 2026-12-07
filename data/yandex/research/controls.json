@@ -1,0 +1,93 @@
+{
+  "_about": "Controls the Yandex Alice app offers for Yandex Drops in this build, with the app's own Russian label and the resource name it comes from. The app's UI language is Russian (the default res/values folder of this APK is Russian; there is no English string set installed), so labels are quoted verbatim; label_en gives a translation for the reader, not a string to ship.",
+  "controls": [
+    {
+      "id": "ctl.anc_mode",
+      "screen": "the Drops device screen, section \"Шумоподавление\"",
+      "label": "Шумоподавление",
+      "label_en": "Noise control",
+      "kind": "choice",
+      "read": ["proto.get_prop"],
+      "write": ["proto.set_prop"],
+      "layout": "SetProp.values.anc (DeviceState field 2) → mode (AncValue field 1, enum). The four values are listed in this order in the app.",
+      "values": {
+        "2": "Активно",
+        "1": "Выключено",
+        "3": "Прозрачно",
+        "4": "Адаптивно"
+      },
+      "values_en": {
+        "2": "Active",
+        "1": "Off",
+        "3": "Transparent",
+        "4": "Adaptive"
+      },
+      "value_order_note": "UI order is Active, Off, Transparent, Adaptive; the raw enum order is Off 1, On 2, Transparent 3, Adaptive 4.",
+      "models": ["Yandex Drops"],
+      "defaults": "not stated by the app; the device reports the current mode in AncValue.mode",
+      "evidence": "defpackage.v45 (the list of four modes with their labels and icons: cherry_anc_mode_active, cherry_anc_mode_disabled, cherry_anc_mode_transparent, cherry_anc_mode_adaptive); defpackage.kq0 (ON, OFF, TRANSPARENT, ADAPTIVE); defpackage.d1d.c, the SetAncMode branch, maps the mode 1..4 to tp0 Off/On/Transparent/Adaptive and builds SetProp with DeviceState.anc.mode; satelite.prop.Anc$AncValue",
+      "status": "read"
+    },
+    {
+      "id": "ctl.battery_left",
+      "screen": "the Drops device screen, left earbud",
+      "label": "Значок статуса батареи левого наушника",
+      "label_en": "Left earbud battery status icon",
+      "kind": "info",
+      "read": ["proto.get_prop"],
+      "write": [],
+      "layout": "DeviceState.battery (field 1) → BatteryValue.left_level (field 1), percent",
+      "unit": "percent",
+      "models": ["Yandex Drops"],
+      "defaults": "none",
+      "evidence": "satelite.prop.Battery$BatteryValue field 1; cherry_left_battery_status_icon_description in res/values/strings.xml",
+      "status": "read"
+    },
+    {
+      "id": "ctl.battery_right",
+      "screen": "the Drops device screen, right earbud",
+      "label": "Значок статуса батареи правого наушника",
+      "label_en": "Right earbud battery status icon",
+      "kind": "info",
+      "read": ["proto.get_prop"],
+      "write": [],
+      "layout": "DeviceState.battery (field 1) → BatteryValue.right_level (field 2), percent",
+      "unit": "percent",
+      "models": ["Yandex Drops"],
+      "defaults": "none",
+      "evidence": "satelite.prop.Battery$BatteryValue field 2; cherry_right_battery_status_icon_description",
+      "status": "read"
+    },
+    {
+      "id": "ctl.battery_case",
+      "screen": "the Drops device screen, case",
+      "label": "Значок статуса батареи футляра",
+      "label_en": "Case battery status icon",
+      "kind": "info",
+      "read": ["proto.get_prop"],
+      "write": [],
+      "layout": "DeviceState.battery (field 1) → BatteryValue.case_level (field 3), percent; case_charging (field 4) is a bool",
+      "unit": "percent",
+      "models": ["Yandex Drops"],
+      "defaults": "none",
+      "evidence": "satelite.prop.Battery$BatteryValue fields 3 and 4; cherry_case_battery_status_icon_description",
+      "status": "read"
+    },
+    {
+      "id": "ctl.firmware_update",
+      "screen": "the Drops firmware update flow",
+      "label": "Загружаем прошивку",
+      "label_en": "Downloading firmware",
+      "kind": "action",
+      "read": ["proto.get_prop"],
+      "write": ["proto.ota.request"],
+      "layout": "Ota request (Protocol.Request field 5): GetOtaInfo, StartOta, DataSegment, ApplyOta",
+      "models": ["Yandex Drops"],
+      "defaults": "none",
+      "never": true,
+      "evidence": "cherry_lite_updating, cherry_lite_update_progress, cherry_lite_restart, cherry_lite_update_instruction in res/values/strings.xml; satelite.ota.Ota$*",
+      "status": "read",
+      "unused_reason": "firmware update traffic is on PairFree's Never send list; the control is recorded so the integrator knows the app has it, not offered"
+    }
+  ]
+}

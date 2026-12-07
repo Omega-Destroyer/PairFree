@@ -1,0 +1,116 @@
+{
+  "models": [
+    {
+      "name": "Moto Buds (model 0x1A2901)",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Moto Buds"
+      ],
+      "product_ids": [
+        "0x1A2901"
+      ],
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "equalizer",
+        "in_ear_detection",
+        "dual_connection",
+        "game_mode",
+        "hi_res",
+        "spatial_audio",
+        "volume_boost",
+        "auto_volume",
+        "bass_enhancement",
+        "conversation_awareness",
+        "find_device"
+      ],
+      "evidence": "ModelRegistry model id; Motorola Moto Buds 2.001.01.24",
+      "status": "inferred"
+    },
+    {
+      "name": "Moto Buds (model 0x1A2B01)",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Moto Buds"
+      ],
+      "product_ids": [
+        "0x1A2B01"
+      ],
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "equalizer",
+        "in_ear_detection",
+        "dual_connection",
+        "game_mode",
+        "hi_res",
+        "spatial_audio",
+        "volume_boost",
+        "auto_volume",
+        "bass_enhancement",
+        "conversation_awareness",
+        "find_device"
+      ],
+      "evidence": "ModelRegistry model id; Motorola Moto Buds 2.001.01.24",
+      "status": "inferred"
+    },
+    {
+      "name": "Moto Buds (model 0x1A2B02)",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Moto Buds"
+      ],
+      "product_ids": [
+        "0x1A2B02"
+      ],
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "equalizer",
+        "in_ear_detection",
+        "dual_connection",
+        "game_mode",
+        "hi_res",
+        "spatial_audio",
+        "volume_boost",
+        "auto_volume",
+        "bass_enhancement",
+        "conversation_awareness",
+        "find_device"
+      ],
+      "evidence": "ModelRegistry model id; Motorola Moto Buds 2.001.01.24",
+      "status": "inferred"
+    },
+    {
+      "name": "Moto Buds (model 0x1A2D01)",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Moto Buds"
+      ],
+      "product_ids": [
+        "0x1A2D01"
+      ],
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "equalizer",
+        "in_ear_detection",
+        "dual_connection",
+        "game_mode",
+        "hi_res",
+        "spatial_audio",
+        "volume_boost",
+        "auto_volume",
+        "bass_enhancement",
+        "conversation_awareness",
+        "find_device"
+      ],
+      "evidence": "ModelRegistry model id; Motorola Moto Buds 2.001.01.24",
+      "status": "inferred"
+    }
+  ]
+}

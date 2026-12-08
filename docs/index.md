@@ -1,17 +1,21 @@
 ---
 layout: page
-title: "PairFree: open-source earbud and headphone app for Android and Windows"
-description: "A free, open-source app for Android and Windows that controls earbuds and headphones of many brands: Soundcore, Bose, JBL, Sony, Galaxy Buds, AirPods, Nothing, Pixel Buds, SOUNDPEATS, QCY, Jabra, Sennheiser, Skullcandy and more. No account, no internet."
+title: "PairFree: open-source earbud app for Android, Windows and Linux"
+description: "A free, open-source app for Android, Windows and Linux that controls earbuds and headphones of many brands: Soundcore, Bose, JBL, Sony, Galaxy Buds, AirPods, Nothing, Pixel Buds, SOUNDPEATS, QCY, Jabra, Sennheiser, Skullcandy and more. No account, no internet."
 permalink: /
 ---
 
-PairFree is a free, open-source app for **Android and Windows** that replaces the brand-specific apps for wireless earbuds and headphones with one light, fast one. It talks to your earbuds directly over Bluetooth to set noise cancelling, the equalizer, touch controls and more. It has no account, no internet access and no ads.
+PairFree is a free, open-source app for **Android, Windows and Linux** that replaces the brand-specific apps for wireless earbuds and headphones with one light, fast one. It talks to your earbuds directly over Bluetooth to set noise cancelling, the equalizer, touch controls and more. It has no account, no internet access and no ads.
 
-## Now on Windows
+## Now on Windows and Linux
 
 Almost none of these brands makes a Windows app, so on a PC their earbuds are plain Bluetooth audio. PairFree for Windows is one small portable program (no installer) with the same settings as the Android app, in a window made for a mouse and with a tray icon for the battery and quick switches. It needs Windows 10 (version 1809) or 11, 64-bit, with the earbuds paired in Windows' Bluetooth settings. AirPods and the Beats on Apple's chips are not on Windows: Windows gives programs no way to open their settings channel.
 
 <p><img src="https://omega-destroyer.github.io/PairFree/screenshots/windows-home.png" width="420" alt="PairFree on Windows: Home"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/windows-sound.png" width="420" alt="PairFree on Windows: Sound"></p>
+
+## On Linux
+
+PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon. It needs GTK 4 and BlueZ, with the earbuds paired in the system's Bluetooth settings. The few models it cannot open yet are listed in [docs/LINUX.md](https://github.com/Omega-Destroyer/PairFree/blob/main/docs/LINUX.md). AirPods and the Beats on Apple's chips are not on Linux either: PairFree has no Linux implementation of their settings channel.
 
 ## On Android
 
@@ -60,13 +64,13 @@ Each model shows only what it has: the battery of each earbud and the case, nois
 
 ## Get PairFree
 
-On Android, PairFree is on [F-Droid](https://f-droid.org/packages/io.github.omegadestroyer.pairfree/) and on the [GitHub releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest). On Windows 10 or 11, download `PairFree.exe` from the same page and run it. The source is at [github.com/Omega-Destroyer/PairFree](https://github.com/Omega-Destroyer/PairFree).
+On Android, PairFree is on [F-Droid](https://f-droid.org/packages/io.github.omegadestroyer.pairfree/) and on the [GitHub releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest). On Windows 10 or 11, download `PairFree.exe` from the same page and run it. On Linux, download `PairFree-<version>-linux-x86_64.tar.gz`, unpack it and run `./install.sh` or `./PairFree`. The source is at [github.com/Omega-Destroyer/PairFree](https://github.com/Omega-Destroyer/PairFree).
 
 ## Questions
 
 ### Is there an open-source app for my earbuds?
 
-Yes, for the brands above. PairFree is one open-source app (GPL-3.0) that talks directly to the earbuds over Bluetooth, so one app can replace the Soundcore, Bose Music, JBL Headphones, Sony Sound Connect, Galaxy Wearable, Nothing X, PeatsAudio, QCY, 1MORE, EarFun, Melomania, Sennheiser Smart Control, Jabra Sound+, Skullcandy, HUAWEI AI Life and HeyMelody apps, on Android and on Windows.
+Yes, for the brands above. PairFree is one open-source app (GPL-3.0) that talks directly to the earbuds over Bluetooth, so one app can replace the Soundcore, Bose Music, JBL Headphones, Sony Sound Connect, Galaxy Wearable, Nothing X, PeatsAudio, QCY, 1MORE, EarFun, Melomania, Sennheiser Smart Control, Jabra Sound+, Skullcandy, HUAWEI AI Life and HeyMelody apps, on Android, on Windows and on Linux.
 
 ### Does it work without an account or internet?
 
@@ -80,17 +84,17 @@ It lists every model its sources describe, and each model shows only the setting
 
 Not at the same time: only one app can hold the control connection to a pair of earbuds. Close the brand's own app first.
 
-### Is there a Windows app for my earbuds?
+### Is there a Windows or Linux app for my earbuds?
 
-Almost none of these brands makes one, and PairFree for Windows is a small portable program that fills the gap: noise cancelling, the equalizer, touch controls and the rest, from a window with a tray icon. It needs Windows 10 (1809) or 11, 64-bit, and every brand is there except AirPods and the Beats on Apple's chips, which Windows gives programs no way to reach.
+Almost none of these brands makes one, and PairFree for Windows and Linux fills the gap: noise cancelling, the equalizer, touch controls and the rest, from a window with a tray icon. The Windows program needs Windows 10 (1809) or 11, 64-bit. The Linux program needs GTK 4 and BlueZ. Every brand is there except AirPods and the Beats on Apple's chips, which neither system gives programs a way to reach; on Linux, the models that need a Bluetooth LE scan, the second try of a JBL, Sennheiser or Baseus model that falls back to LE, and Bose over USB-C are not there yet.
 
 ### Which phones and PCs does it need?
 
-Android 12 or later, or Windows 10 (version 1809) or 11. AirPods need Android 17, or one of the few phones on Android 16 that already open their settings channel.
+Android 12 or later, Windows 10 (version 1809) or 11, or a Linux desktop with GTK 4 and BlueZ. AirPods need Android 17, or one of the few phones on Android 16 that already open their settings channel.
 
 ### Where do I get it?
 
-The Android app is on F-Droid and on the GitHub releases page (the same APK, signed with the same key). The Windows program, PairFree.exe, is on the GitHub releases page.
+The Android app is on F-Droid and on the GitHub releases page (the same APK, signed with the same key). The Windows program, PairFree.exe, and the Linux tarball, PairFree-<version>-linux-x86_64.tar.gz, are on the GitHub releases page.
 
 ---
 

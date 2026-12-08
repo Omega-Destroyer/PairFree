@@ -3872,19 +3872,9 @@
       "models": [
         "WF-1000XM5 and the other set-2 earbuds with LE Audio"
       ],
-      "status": "open",
-      "what": "With LE Audio on, the phone holds two bonds for one pair of earbuds (a classic and an LE address) and, on a Samsung Galaxy S24 Ultra (One UI 7.1), both are named WF-1000XM5, so the connect list shows the earbuds twice. The first opens in LE Audio (GATT, confirmed by the 2026-12-08 report) and in Classic Audio mode; the second (LE side: services 180f, 1844, 1846, 184e, 184f only, no 110b or 110e) opens only in LE Audio mode and fails in Classic Audio ('read failed'). Cause read in the code: SonyModels.fromName drops only a name that starts with 'LE_' (the prefix other phones give the LE side), and SonyModels.identify then falls back to table set 2 whatever the services, so SonySpec.paired lists the LE bond. PairFree.pairedEarbuds lists every bonded device that listing() accepts and never compares two bonds of one name. Proposed fix: in SonyModels.identify, a device whose services hold LE Audio's (1844, 1846, 184e or 184f) and none of the classic audio profiles (110b, 110e) and neither Sony serial service is the LE side and returns null (a test in SonyModelsTest with the report's two service lists), or pairedEarbuds keeps one bond per name and brand, preferring the one with classic services.",
-      "reported": "issue #128, comment of 2026-12-08 (PairFree 0.23.1, Galaxy S24 Ultra, Android 15)",
-      "read": [
-        {
-          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/sony/SonyModels.kt",
-          "what": "fromName and identify: only the LE_ prefix is dropped; the service falls back to set 2"
-        },
-        {
-          "path": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/PairFreeApplication.kt",
-          "what": "pairedEarbuds and listing: each bond is judged alone, no de-duplication by name"
-        }
-      ]
+      "status": "built",
+      "what": "Built 2026-12-08 (issue #128): bonds are filtered by BondTwins.withoutLeTwins, so an LE bond is left out when a classic bond of the same brand and name exists; an LE bond alone stays (BondTwinsTest). | earlier: With LE Audio on, the phone holds two bonds for one pair of earbuds (a classic and an LE address) and, on a Samsung Galaxy S24 Ultra (One UI 7.1), both are named WF-1000XM5, so the connect list shows the earbuds twice. The first opens in LE Audio (GATT, confirmed by the 2026-12-08 report) and in Classic Audio mode; the second (LE side: services 180f, 1844, 1846, 184e, 184f only, no 110b or 110e) opens only in LE Audio mode and fails in Classic Audio ('read failed'). Cause read in the code: SonyModels.fromName drops only a name that starts with 'LE_' (the prefix other phones give the LE side), and SonyModels.identify then falls back to table set 2 whatever the services, so SonySpec.paired lists the LE bond. PairFree.pairedEarbuds lists every bonded device that listing() accepts and never compares two bonds of one name. Proposed fix: in SonyModels.identify, a device whose services hold LE Audio's (1844, 1846, 184e or 184f) and none of the classic audio profiles (110b, 110e) and neither Sony serial service is the LE side and returns null (a test in SonyModelsTest with the report's two service lists), or pairedEarbuds keeps one bond per name and brand, preferring the one with classic services.",
+      "reported": "issue #128, comment of 2026-12-08 (PairFree 0.23.1, Galaxy S24 Ultra, Android 15)"
     },
     {
       "id": "sony-inzone-buds-not-listed",

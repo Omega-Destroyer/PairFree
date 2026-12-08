@@ -676,6 +676,48 @@ class SoundcoreModelSessionTest {
         assertNull(session.change(SettingChange.Level("a3954_anc_strength", 3)), "a strength only in its own mode")
     }
 
+    /**
+     * The A3951 family's noise control sub-modes (Soundcore 2.9.9 and 5.0.35, `A3951DeviceManager` and `A3951AmbientModel.getAmbientSoundParam`): the
+     * Life Tune's reply from issue #219 (`00 00 01 00`: noise cancelling, transport), the scenes written in byte 1 with the other bytes as reported.
+     */
+    @Test
+    fun theA3951FamilyReadsAndWritesItsNoiseSubModes() {
+        val report = vectors.getValue("a3029_report").jsonObject
+        fun session(model: String, body: ByteArray) = SoundcoreSession(model).also { assertTrue(it.receive(SoundcorePacket(SoundcoreCommand.STATE, body))) }
+        fun SoundcoreSession.rows() = groups.flatMap { it.settings }.associateBy { it.key }
+        fun SoundcoreSession.body(change: SettingChange): String { val p = change(change)!!.single(); return "%04x:".format(p.command) + p.body.hex() }
+        fun SoundcoreSession.notice(hex: String) = receive(SoundcorePacket(SoundcoreCommand.SOUND_MODES, hex.hexBytes()))
+
+        val tune = session("A3029", report.str("body").hexBytes())
+        assertEquals(report.str("sound_modes"), SoundcoreState.parse(SoundcoreLayout.of("A3029")!!, report.str("body").hexBytes())!!.soundModes!!.hex())
+        assertEquals(Setting.Choice("sc_anc_scene", "transport", listOf("transport", "outdoor", "indoor")), tune.rows()["sc_anc_scene"])
+        assertNull(tune.rows()["sc_transparency_kind"], "the Life Tune has no transparency kinds (mHasTransSubItem)")
+        assertNull(tune.rows()["sc_anc_custom_level"])
+        assertEquals("0681:00010100", tune.body(SettingChange.Choice("sc_anc_scene", "outdoor")))
+        assertEquals("0681:00020100", tune.body(SettingChange.Choice("sc_anc_scene", "indoor")))
+        assertNull(tune.change(SettingChange.Choice("sc_anc_scene", "custom")), "custom is the Liberty Air 2 Pro's alone")
+        // The mode keeps the scene: the app's noise cancelling button sends the scene last chosen.
+        val anc = Command.ANC_MODE.labels.entries.first { it.value == "anc" }.key
+        assertEquals("00020100", tune.set(Command.ANC_MODE, anc)!!.copyOfRange(9, 13).hex())
+        tune.notice("02020100")
+        assertNull(tune.rows()["sc_anc_scene"], "no scene outside noise cancelling")
+
+        // The Life Q20 and Life Q20+ have the modes without the scenes (the app passes false for mHasAncSubItem).
+        for (model in listOf("A3025", "A3045")) assertNull(session(model, report.str("body").hexBytes()).rows()["sc_anc_scene"], model)
+
+        // The Life Dot 2 NC: scenes and transparency kinds (byte 2: 0 fully transparent, 1 vocal mode).
+        val air = session("A3931", ByteArray(36).plus("01000100".hexBytes()).plus(ByteArray(4)))
+        assertEquals(Setting.Choice("sc_transparency_kind", "vocal", listOf("full", "vocal")), air.rows()["sc_transparency_kind"])
+        assertEquals("0681:01000000", air.body(SettingChange.Choice("sc_transparency_kind", "full")))
+
+        // The Liberty Air 2 Pro: custom noise cancelling (scene 3) with its level 0 to 10 in byte 3.
+        val pro = session("A3951", ByteArray(77).plus("00030005".hexBytes()).plus(ByteArray(3)))
+        assertEquals(Setting.Choice("sc_anc_scene", "custom", listOf("transport", "outdoor", "indoor", "custom")), pro.rows()["sc_anc_scene"])
+        assertEquals(Setting.Level("sc_anc_custom_level", 5, 0, 10), pro.rows()["sc_anc_custom_level"])
+        assertEquals("0681:00030008", pro.body(SettingChange.Level("sc_anc_custom_level", 8)))
+        assertEquals("0681:00000008", pro.body(SettingChange.Choice("sc_anc_scene", "transport")))
+    }
+
     /** A P30i / R50i NC recorded from the official app (issue #45): its state, and the seven-byte sound modes writes it sent. */
     @Test
     fun theP30iFamilyReadsAndWritesItsNoiseControl() {

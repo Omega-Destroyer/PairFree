@@ -81,10 +81,13 @@ class NothingDriver(host: DriverHost, private val device: Paired) : TalkDriver<N
             appendLine("Model:           ${session.model?.name ?: "not in PairFree's table"} (product ${session.productId ?: "unknown"})")
             appendLine("Firmware:        ${session.firmware ?: "unknown"}")
             reportApp(info)
+            reportTraffic()
             appendLine()
             appendLine("The last answer to each read PairFree sent, and the battery and noise events")
             appendLine("(command: payload as hex; empty means the earbuds answered without a value):")
             reportReplies(session.replies)
+            // Issue #255: a report with no answers could not tell a silent channel from bytes PairFree could not read.
+            if (session.replies.isEmpty()) appendLine("  (none yet: no frame from the earbuds was understood)")
         }
     }
 }

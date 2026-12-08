@@ -77,6 +77,11 @@ class GattLink(
     private val writeLock = Mutex()
     @Volatile private var closed = false
 
+    /** What went each way, for the connection report's closing line: it tells a link that stayed silent from one that answered (issues #104, #239). */
+    @Volatile private var sentBytes = 0L
+    @Volatile private var receivedBytes = 0L
+    override val traffic: String get() = "$sentBytes bytes sent, $receivedBytes received"
+
     /** The MTU the phone and device agreed on; 23 (the least) until they do. */
     @Volatile override var mtu: Int = MIN_MTU
         private set
@@ -326,7 +331,10 @@ class GattLink(
         }
 
         override fun onCharacteristicChanged(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic, value: ByteArray) {
-            if (receives(characteristic.uuid)) incoming.trySend(value.copyOf())
+            if (receives(characteristic.uuid)) {
+                receivedBytes += value.size
+                incoming.trySend(value.copyOf())
+            }
         }
 
         // Android 13 and later call both forms; before 13 only this one.
@@ -334,7 +342,10 @@ class GattLink(
         override fun onCharacteristicChanged(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU || !receives(characteristic.uuid)) return
             @Suppress("DEPRECATION")
-            characteristic.value?.let { incoming.trySend(it.copyOf()) }
+            characteristic.value?.let {
+                receivedBytes += it.size
+                incoming.trySend(it.copyOf())
+            }
         }
     }
 
@@ -468,6 +479,7 @@ class GattLink(
             val status = withTimeoutOrNull(WRITE_MS) { written.receive() } ?: throw IOException("write not acknowledged")
             if (status != BluetoothGatt.GATT_SUCCESS) throw IOException("write failed (status $status)")
         }
+        sentBytes += frame.size
         log?.invoke("send ${frame.joinToString("") { "%02x".format(it) }}")
         Unit
     }

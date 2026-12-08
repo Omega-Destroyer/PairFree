@@ -102,8 +102,11 @@ class LinuxTransport : Transport {
     override suspend fun findJbl(model: JblModel, address: String, log: (String) -> Unit): LeTarget? =
         LinuxLeScan.findJbl(model, address, hostName(), log)
 
-    override suspend fun findQcy(company: Int, address: String, log: (String) -> Unit): QcyFound? =
-        LinuxLeScan.findQcy(company, address, log)
+    override suspend fun findQcy(company: Int, address: String, log: (String) -> Unit): QcyFound? {
+        // Finding the advert only to fail on QCY's characteristic-by-character channel wastes ten seconds.
+        log("QCY needs a Bluetooth LE service read one characteristic at a time, which this build cannot open")
+        return null
+    }
 
     override suspend fun findSennheiser(names: List<String>, address: String, log: (String) -> Unit): LeTarget? =
         LinuxLeScan.findSennheiser(names, address, log)

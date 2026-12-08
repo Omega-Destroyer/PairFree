@@ -98,7 +98,7 @@ PairFree reaches the earbuds over two kinds of channel, and Linux has both:
 
 What is not there yet:
 
-- **QCY's channel.** The scan finds QCY earbuds, but their protocol is read one characteristic at a time, which this build does not do yet. PairFree then
+- **QCY's channel.** QCY earbuds cannot be opened: their protocol is read one characteristic at a time, which this build does not do yet. PairFree
   says it **could not open** the earbuds.
 - **AirPods and the Beats on Apple's chips**, as on Windows: their settings channel is Apple's, and PairFree has no Linux implementation of it.
 - **Bose over USB-C**, which is Windows-only.

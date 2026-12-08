@@ -12,6 +12,7 @@ import io.github.omegadestroyer.pairfree.linux.gio.GVariant
 import io.github.omegadestroyer.pairfree.linux.gio.G_BUS_TYPE_SYSTEM
 import io.github.omegadestroyer.pairfree.linux.gio.G_DBUS_CALL_FLAGS_NONE
 import io.github.omegadestroyer.pairfree.linux.gio.GError
+import io.github.omegadestroyer.pairfree.linux.gio.G_VARIANT_TYPE_VARDICT
 import io.github.omegadestroyer.pairfree.linux.gio.G_VARIANT_TYPE_VARIANT
 import io.github.omegadestroyer.pairfree.linux.gio.g_bus_get_sync
 import io.github.omegadestroyer.pairfree.linux.gio.g_dbus_connection_call_sync
@@ -29,7 +30,15 @@ import io.github.omegadestroyer.pairfree.linux.gio.g_variant_iter_new
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_iter_next_value
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_lookup_value
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new
+import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_boolean
+import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_dict_entry
+import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_string
+import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_variant
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_unref
+import io.github.omegadestroyer.pairfree.linux.gio.GVariantBuilder
+import io.github.omegadestroyer.pairfree.linux.gio.g_variant_builder_add_value
+import io.github.omegadestroyer.pairfree.linux.gio.g_variant_builder_end
+import io.github.omegadestroyer.pairfree.linux.gio.g_variant_builder_init
 import kotlinx.cinterop.ByteVar
 import kotlinx.cinterop.CPointer
 import kotlinx.cinterop.CPointerVar
@@ -49,7 +58,7 @@ import kotlinx.io.IOException
 import kotlin.time.TimeSource
 
 /** One advertisement BlueZ saw: who sent it and what it carries. */
-internal class LeAdvert(
+internal data class LeAdvert(
     val address: String,
     val name: String,
     /** Manufacturer data by company id. */
@@ -85,6 +94,12 @@ internal object LinuxLeScan {
                 return@withContext false
             }
             try {
+                call(connection, adapter, ADAPTER, "SetDiscoveryFilter", discoveryFilter(), CALL_MS)
+            } catch (e: IOException) {
+                // The filter is an optimisation; an older BlueZ that refuses it can still discover.
+                log("scan filter failed: ${e.message}")
+            }
+            try {
                 call(connection, adapter, ADAPTER, "StartDiscovery", g_variant_new("()".cstr), CALL_MS)
             } catch (e: IOException) {
                 log("scan failed: ${e.message}")
@@ -92,14 +107,20 @@ internal object LinuxLeScan {
             }
             try {
                 val started = TimeSource.Monotonic.markNow()
-                val seen = mutableSetOf<String>()
+                val seen = mutableMapOf<String, String>()
                 while (started.elapsedNow().inWholeMilliseconds < timeoutMs) {
                     for (advert in adverts(connection)) {
-                        if (seen.add(advert.address) && onAdvert(advert)) return@withContext true
+                        val signature = advert.signature()
+                        if (seen[advert.address] == signature) continue
+                        seen[advert.address] = signature
+                        if (onAdvert(advert)) return@withContext true
                     }
                     delay(POLL_MS)
                 }
                 true
+            } catch (e: IOException) {
+                log("scan failed: ${e.message}")
+                false
             } finally {
                 runCatching { call(connection, adapter, ADAPTER, "StopDiscovery", g_variant_new("()".cstr), CALL_MS) }
             }
@@ -189,6 +210,39 @@ internal object LinuxLeScan {
         log("scan found ${if (found == null) "nothing" else "the product"}")
         return found?.let(::LinuxLeTarget)
     }
+
+    /** Discovery filter: LE only, and repeat adverts so a name or manufacturer data that arrives later is seen. */
+    private fun discoveryFilter(): CPointer<GVariant> = memScoped {
+        val builder = alloc<GVariantBuilder>()
+        g_variant_builder_init(builder.ptr, G_VARIANT_TYPE_VARDICT)
+        fun add(key: String, value: CPointer<GVariant>?) {
+            if (value != null) g_variant_builder_add_value(builder.ptr, g_variant_new_dict_entry(g_variant_new_string(key), g_variant_new_variant(value)))
+        }
+        add("Transport", g_variant_new_string("le"))
+        add("DuplicateData", g_variant_new_boolean(1))
+        g_variant_builder_end(builder.ptr)!!
+    }
+
+    /** BlueZ gives service-data keys as full 128-bit UUIDs; the finders use the short form Windows gives (fddf). */
+    internal fun shortUuid(uuid: String): String {
+        val lower = uuid.lowercase()
+        val head = lower.substringBefore('-')
+        return if (lower.endsWith("-0000-1000-8000-00805f9b34fb") && head.length == 8 && head.startsWith("0000")) head.substring(4) else lower
+    }
+
+    /** What makes an advert new: its name, manufacturer data, service data and UUIDs, not its address or RSSI. */
+    internal fun LeAdvert.signature(): String = buildString {
+        append(name).append('|')
+        manufacturer.entries.sortedBy { it.key }.forEach { (key, value) ->
+            append(key).append('=').append(value.toHex()).append(';')
+        }
+        append('|').append(serviceUuids.joinToString(",")).append('|')
+        serviceData.entries.sortedBy { it.key }.forEach { (key, value) ->
+            append(key).append('=').append(value.toHex()).append(';')
+        }
+    }
+
+    private fun ByteArray.toHex(): String = joinToString("") { (it.toInt() and 0xFF).toString(16).padStart(2, '0') }
 
     private fun adapterPath(connection: CPointer<GDBusConnection>): String? {
         val reply = managedObjects(connection)
@@ -351,7 +405,7 @@ internal object LinuxLeScan {
                         val data = g_variant_get_child_value(entry, 1u) ?: continue
                         try {
                             val uuid = g_variant_get_string(key, null)?.toKString() ?: continue
-                            items[uuid.lowercase()] = bytesOf(data)
+                            items[shortUuid(uuid)] = bytesOf(data)
                         } finally {
                             g_variant_unref(key)
                             g_variant_unref(data)

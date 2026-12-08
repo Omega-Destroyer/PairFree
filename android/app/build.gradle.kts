@@ -68,7 +68,7 @@ abstract class GenerateLooks : DefaultTask() {
             val art = look["art"] as? Map<String, Any?> ?: fail("lacks art")
             out.appendLine("    LookSpec(")
             out.appendLine("        id = ${str(id)},")
-            // The name people see is in the language file (CLAUDE.md, Text and translations); the file's own "name" is for readers of the file.
+            // The name people see is in the language file (docs/DESIGN.md#languages); the file's own "name" is for readers of the file.
             out.appendLine("        name = R.string.look_${id.replace('-', '_')},")
             out.appendLine("        dark = ${palette("dark")},")
             out.appendLine("        light = ${palette("light")},")
@@ -124,7 +124,7 @@ android {
         // Going lower would also need the old BLUETOOTH permission.
         minSdk = 31
         targetSdk = 37
-        // x.y.z, and the code is x * 1,000,000 + y * 1,000 + z (CLAUDE.md, Versions; tools/test_version.py checks it).
+        // x.y.z, and the code is x * 1,000,000 + y * 1,000 + z (tools/test_version.py checks it).
         versionCode = 24001
         versionName = "0.24.1"
         buildConfigField("String[]", "LANGUAGES", builtInLanguages.joinToString(prefix = "{", postfix = "}") { "\"$it\"" })

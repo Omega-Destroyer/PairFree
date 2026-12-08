@@ -172,7 +172,7 @@ key exists in the main file, and a string that names the phone or Android must h
   when the signature verifies against the same release key (public half embedded in the script; `openssl`, same 64-byte ECDSA P-256 / SHA-256 file as the EXE's).
   Every release signs the tarball with `tools/release_signing.py sign` as it signs the EXE, and uploads both `.sig` files.
 - Swap: download `PairFree.exe.new`, rename the running EXE to `.old`, move the new one in, restart, delete `.old`. `PairFree.toml` is never touched.
-- The project's hard rule is reworded: "the *Android* app never requests the internet permission; the desktop apps contact GitHub's release API only".
+- The hard rule in [DESIGN.md](DESIGN.md) is reworded: "the *Android* app never requests the internet permission; the desktop apps contact GitHub's release API only".
 - No Authenticode certificate (owner): the EXE shows Windows' SmartScreen warning on first run, and `docs/WINDOWS.md` says how to get past it.
 - 64-bit only (owner): Windows 10 1809 or later and Windows 11, x64; ARM PCs run it emulated.
 

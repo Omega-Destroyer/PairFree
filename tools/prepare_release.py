@@ -3,7 +3,7 @@
     python tools/prepare_release.py <brand> [--kind vendor|models|fix] [--issues 12,13] [--pr 183] [--drafts DIR] [--dry-run]
 
 What it does, on the working tree and nowhere else:
-  - raises the version by the rule of CLAUDE.md (a new vendor: minor + 1 and patch 0; more models or a fix: patch + 1) in android/app/build.gradle.kts
+  - raises the version by the rule of docs/ADDING_A_VENDOR.md (a new vendor: minor + 1 and patch 0; more models or a fix: patch + 1) in android/app/build.gradle.kts
     (versionName and versionCode = x * 1,000,000 + y * 1,000 + z), desktop/shell AppVersion.kt, README.md ("Latest release: vX.Y.Z" and the install script URL)
     docs/LINUX.md and RELEASE_VERSION in tools/install_linux.sh; tools/test_version.py and tools/test_package_linux.py then agree;
   - writes a release-notes draft and reply drafts that name the exact version into the drafts folder (default E:\\Builds\\releases) and reflows them;

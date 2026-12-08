@@ -23,7 +23,7 @@ public object Requests {
 
     public val BATTERY: List<Command> = listOf(Command.BATTERY_LEFT, Command.BATTERY_CASE, Command.BATTERY_RIGHT)
 
-    /** Commands that must never go out without the user confirming in that moment (CLAUDE.md). */
+    /** Commands that must never go out without the user confirming in that moment (docs/ADDING_A_VENDOR.md). */
     private val NEEDS_CONFIRMATION: Set<Command> = setOf(Command.FACTORY_RESET, Command.REBOOT)
 
     public fun get(command: Command): ByteArray =
@@ -67,7 +67,7 @@ public object Requests {
 
     /**
      * Factory reset. The earbuds lose every setting. Build this only from a confirmation
-     * the user has just accepted on screen, never from code on its own (CLAUDE.md).
+     * the user has just accepted on screen, never from code on its own (docs/ADDING_A_VENDOR.md).
      */
     public fun factoryResetConfirmedByUser(): ByteArray =
         Frame.build(requireNotNull(Command.FACTORY_RESET.set))

@@ -10,16 +10,19 @@ models that are missing; existing entries are never touched.
 
 --check  compare what this script makes of the models both lists hold with data/qcy/devices.json, and report the differences
 --write  add the missing models
+--switches  set zero_off (switches whose panel writes off as 00) and ldac_excludes_multipoint on the models that have them
 
 Derived facts only: no picture links, no ids of QCY's server records. Raw replies stay in server_dump/.
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DUMP = ROOT / "server_dump" / "qcy"
+# The saved panels; PAIRFREE_QCY_DUMP names another copy (a worktree has none of its own: server_dump/ is not committed).
+DUMP = Path(os.environ.get("PAIRFREE_QCY_DUMP") or ROOT / "server_dump" / "qcy")
 DEVICES = ROOT / "data" / "qcy" / "devices.json"
 
 FAMILIES = {0x10: "qualcomm", 0x40: "wuqi", 0x70: "jieli", 0x90: "zr", 0xA0: "rd", 0xC0: "realtek", 0xD0: "bes"}
@@ -321,6 +324,27 @@ def features(panel):
     return out
 
 
+def switch_facts(panel):
+    """What the panel's switch rows (type 4, `sub_items`) say beyond the item: the items whose off bytes end in 00 rather than QCY's 02 (QCY's app sends
+    the panel's bytes as they are, SingleSwitchItemView.switchChange), and whether LDAC (cmdid 35) and two devices (36) exclude each other (a note on either
+    row: LDAC turns dual or multi-device connection off, or two devices turn LDAC off)."""
+    zero, exclusive = [], False
+    for l in (panel.get("data") or {}).get("controlPanel", {}).get("layouts", []):
+        if l.get("type") != 4:
+            continue
+        for s_ in l.get("items", []):
+            cmd = s_.get("cmdid")
+            offs = [x.get("cmd", "") for x in s_.get("sub_items") or [] if x.get("boolVal") is False]
+            if isinstance(cmd, int) and offs and offs[0].upper().endswith("00") and f"{cmd:02X}" not in zero:
+                zero.append(f"{cmd:02X}")
+            note = (str(s_.get("msg", "")) + " " + str(s_.get("alert", ""))).lower()
+            if cmd == 35 and ("dual" in note or "multi-device" in note or "dual-device" in note):
+                exclusive = True
+            if cmd == 36 and "ldac" in note:
+                exclusive = True
+    return sorted(zero), exclusive
+
+
 def name(title):
     t = re.sub(r"[^\x20-\x7e]", " ", title).strip()
     t = re.sub(r"\s+", " ", t)
@@ -436,6 +460,22 @@ def main():
                         added += 1
         DEVICES.write_text(json.dumps(data, indent=1, ensure_ascii=False) + chr(10), encoding="utf-8", newline=chr(10))
         print("preset curves added to", added, "models")
+    if "--switches" in sys.argv:
+        # Sets zero_off and ldac_excludes_multipoint from the panels' switch rows, leaving every other field as it is.
+        zeroed = excl = 0
+        for v, d in have.items():
+            if v in prods and panel(v):
+                zero, exclusive = switch_facts(panel(v))
+                mine = {x["item"] for x in d.get("settings", [])}
+                zero = [z for z in zero if z in mine]
+                if zero:
+                    d["zero_off"] = zero
+                    zeroed += 1
+                if exclusive and {"23", "24"} <= mine:
+                    d["ldac_excludes_multipoint"] = True
+                    excl += 1
+        DEVICES.write_text(json.dumps(data, indent=1, ensure_ascii=False) + chr(10), encoding="utf-8", newline=chr(10))
+        print("off as 00 on", zeroed, "models; LDAC and two devices exclusive on", excl)
     if "--write" in sys.argv and new:
         data["devices"] = sorted(data["devices"] + new, key=lambda d: d["vendor_id"])
         about = data["_about"]

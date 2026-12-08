@@ -27,11 +27,18 @@ object Updates {
 
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
 
-    /** The desktop program's file name in a release: `PairFree.exe` on Windows, the same name in every release (the version is in the program and in the release's tag). */
+    /** The desktop program's file name in a Windows release: `PairFree.exe` in every release (the version is in the program and in the release's tag). */
     fun programName(extension: String = "exe") = "PairFree.$extension"
 
+    /** The Linux release's tarball, whose name carries the version. */
+    fun linuxProgramName(version: String) = "PairFree-$version-linux-x86_64.tar.gz"
+
     /** Reads GitHub's answer for the latest release, or null when it is not one. [extension] is the program's file type on this system. */
-    fun parseLatest(text: String, extension: String = "exe"): ReleaseInfo? {
+    fun parseLatest(text: String, extension: String = "exe"): ReleaseInfo? =
+        parseLatest(text) { programName(extension) }
+
+    /** Reads GitHub's answer for the latest release, or null when it is not one. [assetName] names the program file for a version. */
+    fun parseLatest(text: String, assetName: (String) -> String): ReleaseInfo? {
         val root = try {
             json.parseToJsonElement(text) as? JsonObject
         } catch (_: Exception) {
@@ -43,7 +50,7 @@ object Updates {
         val page = (root["html_url"] as? JsonPrimitive)?.content ?: "https://github.com/Omega-Destroyer/PairFree/releases/latest"
         val assets = (root["assets"] as? JsonArray).orEmpty().mapNotNull { it as? JsonObject }
         fun urlOf(name: String) = assets.firstOrNull { (it["name"] as? JsonPrimitive)?.content == name }?.let { (it["browser_download_url"] as? JsonPrimitive)?.content }
-        val name = programName(extension)
+        val name = assetName(version)
         return ReleaseInfo(version, page, urlOf(name), urlOf("$name.sig"))
     }
 

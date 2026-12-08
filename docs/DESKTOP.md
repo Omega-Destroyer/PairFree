@@ -165,13 +165,16 @@ key exists in the main file, and a string that names the phone or Android must h
 ### 6. Updates (requirement 9)
 
 - First run asks once; "Check now" is always in About. Only `api.github.com/repos/Omega-Destroyer/PairFree/releases/latest` and that release's
-  asset are contacted, through the system's own HTTPS (WinHTTP, NSURLSession): no network library in the EXE. Android stays without internet.
-- The download is checked against a signature made with a release key of the owner's (public half in the EXE) before anything is replaced.
+  assets are contacted, through the system's own HTTPS (WinHTTP, NSURLSession) or, on Linux, `curl`/`wget`: no network library in the program. Android stays without internet.
+- The download is checked against a signature made with a release key of the owner's (public half in the program) before anything is replaced.
 - The Linux installer (`tools/install_linux.sh`, `docs/LINUX.md`) has its own network use, apart from the update check: run without an unpacked release
   beside it, it downloads that version's `PairFree-<version>-linux-x86_64.tar.gz` and its `.sig` from GitHub's release files and nothing else, and installs only
   when the signature verifies against the same release key (public half embedded in the script; `openssl`, same 64-byte ECDSA P-256 / SHA-256 file as the EXE's).
   Every release signs the tarball with `tools/release_signing.py sign` as it signs the EXE, and uploads both `.sig` files.
-- Swap: download `PairFree.exe.new`, rename the running EXE to `.old`, move the new one in, restart, delete `.old`. `PairFree.toml` is never touched.
+- Windows swap: download `PairFree.exe.new`, rename the running EXE to `.old`, move the new one in, restart, delete `.old`. `PairFree.toml` is never touched.
+- Linux swap: download the tarball and its `.sig`, check with `openssl`, extract only `PairFree-<version>/PairFree` (refusing any other layout), write
+  `PairFree.new` without following a symlink and fsync it, rename the running program to `.old`, move the new one in, restart, delete `.old`. A
+  root-owned copy in `/usr/bin` is not replaced; the screen says the folder is not writable and points at the installer.
 - The hard rule in [DESIGN.md](DESIGN.md) is reworded: "the *Android* app never requests the internet permission; the desktop apps contact GitHub's release API only".
 - No Authenticode certificate (owner): the EXE shows Windows' SmartScreen warning on first run, and `docs/WINDOWS.md` says how to get past it.
 - 64-bit only (owner): Windows 10 1809 or later and Windows 11, x64; ARM PCs run it emulated.

@@ -76,7 +76,7 @@ def steps(root: Path):
         "android": ([str(android / gradle), *common, ":protocol:test", ":core:test", ":app:testDebugUnitTest", ":app:assembleDebug", ":app:lintDebug"], android, env),
         "windows": ([str(android / gradle), *common, "-p", "../desktop", ":app:compileKotlinMingwX64", ":shell:mingwX64Test", ":ui:mingwX64Test"], android, env),
         "linux": (["docker", "run", "--rm", "-v", f"{root}:/src", "-w", "/src/android", DOCKER_IMAGE, "sh", "-c",
-                   "./gradlew --no-daemon --console=plain --continue -p ../desktop :linux:linuxX64Test :ui:linuxX64Test :shell:linuxX64Test -x compileIcon"], root, env),
+                   "command -v openssl >/dev/null || dnf -y -q install openssl >/dev/null; ./gradlew --no-daemon --console=plain --continue -p ../desktop :linux:linuxX64Test :ui:linuxX64Test :shell:linuxX64Test -x compileIcon"], root, env),
     }
 
 

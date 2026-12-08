@@ -120,7 +120,7 @@
             android:name=".tile.NoiseTileService"
             android:exported="true"
             android:icon="@drawable/ic_status"
-            android:label="@string/tile_noise"
+            android:label="@string/noise_control"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />

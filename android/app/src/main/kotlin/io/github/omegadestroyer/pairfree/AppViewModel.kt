@@ -45,6 +45,7 @@ import io.github.omegadestroyer.pairfree.status.canNotify
 import io.github.omegadestroyer.pairfree.ui.CaptureActions
 import io.github.omegadestroyer.pairfree.ui.EarbudsActions
 import io.github.omegadestroyer.pairfree.brands.modelOf
+import io.github.omegadestroyer.pairfree.widget.WidgetTargets
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -499,7 +500,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
     private fun checkPermission(): Boolean = hub.hasPermission()
 
     private companion object {
-        const val KEY_LAST = "last_earbuds"
+        const val KEY_LAST = WidgetTargets.LAST
         const val ISSUES = "https://github.com/Omega-Destroyer/PairFree/issues"
 
         /** GitHub refuses links much longer than this; a longer report is pasted instead. */

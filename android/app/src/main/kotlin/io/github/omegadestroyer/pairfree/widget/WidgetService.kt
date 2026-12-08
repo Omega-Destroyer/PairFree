@@ -97,8 +97,7 @@ class WidgetService : Service() {
         val device = hub.pairedEarbuds().firstOrNull { it.address == tap.address } ?: return
         if (tap.slot == SYNC) return sync(device)
         if (tap.slot == CYCLE_NOISE) {
-            val choices = bareNoiseChoices(device)
-            if (choices.size >= 2) change(device, WidgetSlot.NoiseCycle(choices))
+            bareNoiseChoices(device)?.let { change(device, WidgetSlot.NoiseCycle(it)) }
             return PairFreeWidget.requestRefresh(this)
         }
         val slot = WidgetStore.load(hub.prefs, tap.widgetId)?.devices?.get(tap.address)?.let(WidgetStore::padded)?.getOrNull(tap.slot) ?: return
@@ -113,10 +112,9 @@ class WidgetService : Service() {
         PairFreeWidget.requestRefresh(this)
     }
 
-    /** The bare noise modes the model has, for the quick settings tile. */
-    private fun bareNoiseChoices(device: Paired): List<NoiseChoice> =
-        WidgetOptions.noiseChoices(this, device).filter { it.sub == null }
-            .ifEmpty { listOf(NoiseChoice("off"), NoiseChoice("anc"), NoiseChoice("transparency")) }
+    /** The bare noise modes the model has, or null when its replies are still unknown or it has fewer than two. */
+    private fun bareNoiseChoices(device: Paired): List<NoiseChoice>? =
+        WidgetOptions.noiseChoicesOrNull(this, device)?.filter { it.sub == null }?.takeIf { it.size >= 2 }
 
     /** Opens the channel if needed and applies [slot], the same way a widget button and the tile do. */
     private suspend fun change(device: Paired, slot: WidgetSlot) {
@@ -334,13 +332,17 @@ class WidgetService : Service() {
             }
         }
 
-        /** Cycles the connected earbuds' noise mode for the quick settings tile (docs/DESIGN.md, Quick settings tile). */
-        fun cycleNoise(context: Context, address: String) {
+        /**
+         * Cycles the connected earbuds' noise mode for the quick settings tile (docs/DESIGN.md, Quick settings tile).
+         * Returns false when Android refuses the foreground start, so the tile can open the app instead.
+         */
+        fun cycleNoise(context: Context, address: String): Boolean {
             val intent = Intent(context, WidgetService::class.java).setAction(ACTION_CYCLE_NOISE).putExtra(EXTRA_ADDRESS, address)
-            try {
+            return try {
                 androidx.core.content.ContextCompat.startForegroundService(context, intent)
+                true
             } catch (_: IllegalStateException) {
-                // Not allowed from the background: the tile will try again on the next tap.
+                false
             }
         }
 

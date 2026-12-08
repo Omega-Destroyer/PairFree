@@ -13,7 +13,11 @@ import io.github.omegadestroyer.pairfree.bluetooth.LinkStatus
 import io.github.omegadestroyer.pairfree.hub
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
+import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
+import io.github.omegadestroyer.pairfree.widget.WidgetNoise
+import io.github.omegadestroyer.pairfree.widget.WidgetOptions
 import io.github.omegadestroyer.pairfree.widget.WidgetService
+import io.github.omegadestroyer.pairfree.widget.WidgetTargets
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -53,24 +57,33 @@ class NoiseTileService : TileService() {
 
     override fun onClick() {
         val hub = hub
-        val connected = (hub.connection.status.value as? LinkStatus.Connected)?.device
-        if (!hub.hasPermission() || connected == null || !hub.connection.state.value.supports(Command.ANC_MODE)) {
+        if (!hub.hasPermission()) {
             openApp()
             return
         }
-        WidgetService.cycleNoise(this, connected.address)
+        val connected = (hub.connection.status.value as? LinkStatus.Connected)?.device
+        val target = connected ?: WidgetTargets.forTile(this)
+        if (target == null) {
+            openApp()
+            return
+        }
+        val choices = WidgetOptions.noiseChoicesOrNull(this, target)
+        if (!NoiseTile.canCycle(choices) || !WidgetService.cycleNoise(this, target.address)) openApp()
     }
 
-    private fun render(status: LinkStatus, state: EarbudState) {
+    private fun render(status: LinkStatus, live: EarbudState) {
         val tile = qsTile ?: return
+        val hub = hub
         val connected = (status as? LinkStatus.Connected)?.device
-        val supports = connected != null && state.supports(Command.ANC_MODE)
-        val mode = state.number(Command.ANC_MODE) ?: -1
+        val target = connected ?: WidgetTargets.forTile(this)
+        val cached = target?.let { WidgetNoise.load(hub.prefs, it.address) }
+        val choices = target?.let { WidgetOptions.noiseChoicesOrNull(this, it) }
+        val state = NoiseTile.state(target != null, if (connected != null) live else null, cached, choices)
         tile.icon = Icon.createWithResource(this, R.drawable.ic_status)
-        tile.label = getString(NoiseTile.label(mode, connected != null, supports))
-        tile.subtitle = connected?.shownName
-        tile.state = if (NoiseTile.active(mode, connected != null, supports)) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
-        tile.contentDescription = getString(NoiseTile.description(mode, connected != null, supports))
+        tile.label = NoiseTile.labelText(this, state.mode, state.target, state.supports)
+        tile.subtitle = target?.shownName
+        tile.state = if (NoiseTile.active(state.mode, state.target, state.supports)) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
+        tile.contentDescription = getString(NoiseTile.description(state.mode, state.target, state.supports))
         tile.updateTile()
     }
 
@@ -88,22 +101,51 @@ class NoiseTileService : TileService() {
 
 /** The tile's words and on/off state, kept apart from Android so they can be checked without a Quick Settings panel. */
 internal object NoiseTile {
-    fun label(mode: Int, connected: Boolean, supports: Boolean): Int = when {
-        !connected -> R.string.tile_noise_connect
-        !supports -> R.string.tile_noise_none
-        modeName(mode) == "anc" -> R.string.tile_noise_cancelling
-        modeName(mode) == "transparency" -> R.string.tile_noise_transparency
-        else -> R.string.tile_noise_off
+    data class State(val target: Boolean, val supports: Boolean, val mode: Int)
+
+    /**
+     * What the tile shows: the live state while PairFree holds the channel, else the last mode the earbuds reported, with
+     * the brand's table or that cache saying whether they have noise control at all.
+     */
+    fun state(target: Boolean, live: EarbudState?, cached: WidgetNoise?, choices: List<NoiseChoice>?): State {
+        val mode = live?.number(Command.ANC_MODE) ?: cached?.mode ?: -1
+        val supports = when {
+            live != null -> live.supports(Command.ANC_MODE)
+            choices != null -> choices.isNotEmpty()
+            else -> cached?.mode != null
+        }
+        return State(target, supports, mode)
     }
 
-    fun description(mode: Int, connected: Boolean, supports: Boolean): Int = when {
-        !connected -> R.string.tile_noise_connect_description
+    fun label(mode: Int, target: Boolean, supports: Boolean): Int = when {
+        !target -> R.string.widget_open_app
+        !supports -> R.string.tile_noise_none
+        else -> R.string.status_noise_button
+    }
+
+    fun labelText(context: android.content.Context, mode: Int, target: Boolean, supports: Boolean): CharSequence =
+        if (label(mode, target, supports) == R.string.status_noise_button) {
+            context.getString(R.string.status_noise_button, context.getString(modeWord(mode)))
+        } else {
+            context.getString(label(mode, target, supports))
+        }
+
+    fun description(mode: Int, target: Boolean, supports: Boolean): Int = when {
+        !target -> R.string.tile_noise_connect_description
         !supports -> R.string.tile_noise_none_description
         else -> R.string.tile_noise_description
     }
 
-    fun active(mode: Int, connected: Boolean, supports: Boolean): Boolean =
-        connected && supports && modeName(mode) in setOf("anc", "transparency")
+    fun active(mode: Int, target: Boolean, supports: Boolean): Boolean =
+        target && supports && modeName(mode) in setOf("anc", "transparency")
+
+    fun canCycle(choices: List<NoiseChoice>?): Boolean = choices != null && choices.count { it.sub == null } >= 2
+
+    fun modeWord(mode: Int): Int = when (modeName(mode)) {
+        "anc" -> R.string.anc_cancelling
+        "transparency" -> R.string.anc_transparency
+        else -> R.string.anc_off
+    }
 
     private fun modeName(mode: Int): String? = Command.ANC_MODE.labels[mode]
 }

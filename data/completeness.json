@@ -3831,10 +3831,28 @@
         "Soundcore Boom 2 (A3138)",
         "Soundcore 3 (A3117)"
       ],
-      "status": "open",
-      "what": "Both are speakers (held back, owner 2026-10-30), so PairFree lists them as report-only. The Boom 2's state reply is saved (data/soundcore/reports/A3138_unknown.txt, 146 bytes); the Soundcore 3 (A3117) answered nothing to the state request (issue #223): both are in the Soundcore app's product list; not read: their analysis services (A3138 has a manager under devicecmd/manager/product/a3138; A3117 is on the older protocol list). Kept open so the speaker work covers them.",
+      "status": "blocked",
+      "what": "Owner, 2026-10-30: speakers are held as future work, so PairFree lists the Soundcore Boom 2 (A3138) and Soundcore 3 (A3117) as report-only. The Boom 2's state reply is saved with its serial masked (data/soundcore/reports/A3138_unknown.txt, 146 bytes); the Soundcore 3 answered nothing to the state request (issue #223). Both are in the Soundcore app's product list (A3138 has a manager under devicecmd/manager/product/a3138; A3117 is on the older protocol list). Whenever the owner lifts the speaker hold the work starts from there.",
       "reported": "issues #218 and #223, 2026-12-05",
-      "needs": "Nothing from the users now."
+      "rule": "decision the owner has reserved",
+      "read": [
+        {
+          "path": "X:/Coding/PairFree/PairFree/docs/ADDING_A_VENDOR.md",
+          "what": "the standing decision on speakers (owner, 2026-10-30): held as future work, reports are saved under data/<brand>/reports/ and the brand's protocol doc says what adding them takes"
+        },
+        {
+          "path": "X:/Coding/PairFree/PairFree/data/soundcore/reports/A3138_unknown.txt",
+          "what": "the Boom 2's state reply, 146 bytes, on the vendor service ending in 3138 with the same 08 EE frame as the earbuds"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "X:/Coding/PairFree/PairFree/docs",
+          "glob": "ADDING_A_VENDOR\\.md$",
+          "pattern": "[Ss]peaker",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "oneplus-buds-4-mode-not-live",

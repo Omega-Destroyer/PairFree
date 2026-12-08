@@ -27,6 +27,7 @@
     "a3954_volume_limit_db": "setting_hearing_protection",
     "a3954_wind_noise": "setting_wind_reduction",
     "a3959_adaptive_level": "setting_a3959_adaptive_level",
+    "a3959_hear_guard": "setting_hear_guard",
     "a3959_manual_strength": "setting_anc_level",
     "a3959_nc_mode": "setting_a3959_nc_mode",
     "a3959_scene": "setting_a3959_scene",
@@ -536,6 +537,7 @@
     }
   },
   "strings": {
+    "setting_hear_guard": "Hear guard",
     "setting_sc_full_transparency": "Fully transparent",
     "setting_sc_vocal_mode": "Vocal mode"
   }

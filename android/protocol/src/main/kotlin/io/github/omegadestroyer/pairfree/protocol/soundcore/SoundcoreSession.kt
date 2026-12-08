@@ -90,7 +90,7 @@ public class SoundcoreSession(public val model: String) : FitTest {
                     put(Command.FIRMWARE_VERSION, Value.Text("${model}_${s.firmware ?: "unknown"}"))
                     if (l.battery != null && EARBUD_BATTERIES.any(l::has)) {
                         put(Command.BATTERY_LEFT, steps(s.batteryReading(0)))
-                        if (l.has("dual_battery") || l.has("dual_battery_level")) put(Command.BATTERY_RIGHT, steps(s.batteryReading(1)))
+                        if (!l.singleBattery && (l.has("dual_battery") || l.has("dual_battery_level"))) put(Command.BATTERY_RIGHT, steps(s.batteryReading(1)))
                     }
                     if (l.case != null && l.has("case_battery")) put(Command.BATTERY_CASE, steps(s.caseReading))
                     if (l.has("sound_modes")) put(Command.ANC_MODE, Value.Number(ancValue(s.ambientMode)))
@@ -112,7 +112,7 @@ public class SoundcoreSession(public val model: String) : FitTest {
                 // A40 the third is the case (docs/soundcore/PROTOCOL.md), so only the A40 reads it.
                 val l = layout ?: return false
                 val scale = l.battery ?: return false
-                val dual = l.has("dual_battery") || l.has("dual_battery_level")
+                val dual = !l.singleBattery && (l.has("dual_battery") || l.has("dual_battery_level"))
                 if (body.size < (if (dual) 2 else 1)) return false
                 state = state.copy(
                     values = state.values + buildMap {
@@ -332,6 +332,16 @@ public class SoundcoreSession(public val model: String) : FitTest {
         val ambient = b.u8(0)
         val kind = b.u8(3)
         val anc = ambient == 0
+        if (D1205_MODES in s.layout.features) {
+            // The P42i's home page (`D1205AmbientSoundConfig.h`): noise cancelling with its manual gears 1 to 5 or commuter, wind noise reduction on
+            // noise cancelling, adaptive and transparency, and the hear guard switch on transparency; it has no adaptive level and no scenes.
+            return listOfNotNull(
+                if (anc) Setting.Choice("a3959_nc_mode", A3959_KINDS.getOrNull(kind), A3959_KINDS) else null,
+                if (anc && kind == 0) Setting.Level("a3959_manual_strength", (b.u8(1) shr 4).coerceIn(1, 5), 1, 5) else null,
+                if (ambient == 1) Setting.Toggle("a3959_hear_guard", b.u8(2) == 1) else null,
+                if (ambient <= 1 || ambient == 3) Setting.Toggle("a3959_wind_noise", b.u8(4) and 1 != 0) else null,
+            )
+        }
         return listOfNotNull(
             if (anc) Setting.Choice("a3959_nc_mode", A3959_KINDS.getOrNull(kind), A3959_KINDS) else null,
             if (anc && kind == 0) Setting.Level("a3959_manual_strength", (b.u8(1) shr 4).coerceIn(1, 5), 1, 5) else null,
@@ -355,7 +365,11 @@ public class SoundcoreSession(public val model: String) : FitTest {
                 "a3959_manual_strength" -> bytes[1] = ((change.value.coerceIn(1, 5) shl 4) or (bytes.u8(1) and 15)).toByte()
                 else -> return null
             }
-            is SettingChange.Toggle -> if (change.key == "a3959_wind_noise") bytes[4] = (if (change.on) 1 else 0).toByte() else return null
+            is SettingChange.Toggle -> when {
+                change.key == "a3959_wind_noise" -> bytes[4] = (if (change.on) 1 else 0).toByte()
+                change.key == "a3959_hear_guard" && D1205_MODES in s.layout.features -> bytes[2] = (if (change.on) 1 else 0).toByte()
+                else -> return null
+            }
             else -> return null
         }
         normalizeModes(bytes, s.layout.features)
@@ -406,7 +420,7 @@ public class SoundcoreSession(public val model: String) : FitTest {
     }
 
     /** Whether the model's sound mode block is the P30i family's (seven bytes) or the P31i family's (eight), the two the official app's ANC page drives alike. */
-    private fun hasModesBlock(features: Set<String>) = A3959_MODES in features || D1202_MODES in features
+    private fun hasModesBlock(features: Set<String>) = A3959_MODES in features || D1202_MODES in features || D1205_MODES in features
 
     /**
      * The bytes the official app writes back (docs/soundcore/PROTOCOL.md, section 14; `A3958CmdService.M0`, `D1202CmdService.M0` of Soundcore 5.0.35):
@@ -417,7 +431,14 @@ public class SoundcoreSession(public val model: String) : FitTest {
      */
     private fun normalizeModes(bytes: ByteArray, features: Set<String>) {
         bytes[4] = (bytes.u8(4) and 1).toByte()
-        if (A3959_MODES in features) {
+        if (D1205_MODES in features) {
+            // `D1205CmdService.M0`: the mode, the manual gear with 15 in the low nibble, the hear guard (1 or 0), the mode kind, wind, 0, 0xFF, 0.
+            bytes[1] = (((bytes.u8(1) shr 4).coerceIn(1, 5) shl 4) or 15).toByte()
+            bytes[2] = (if (bytes.u8(2) == 1) 1 else 0).toByte()
+            bytes[5] = 0
+            bytes[6] = 0xFF.toByte()
+            bytes[7] = 0
+        } else if (A3959_MODES in features) {
             bytes[2] = bytes.u8(2).coerceIn(0, 2).toByte()
             bytes[5] = (if (bytes.u8(5) == 1) 1 else 0).toByte()
         } else {
@@ -924,6 +945,7 @@ public class SoundcoreSession(public val model: String) : FitTest {
          */
         private const val A3959_MODES = "a3959_sound_modes"
         private const val D1202_MODES = "d1202_sound_modes"
+        private const val D1205_MODES = "d1205_sound_modes"
         private val A3959_KINDS = listOf("manual", "adaptive", "multi_scene")
         private val A3959_SCENES = listOf("transport", "outdoor", "indoor")
         private const val A3951_SCENES = "a3951_anc_scenes"

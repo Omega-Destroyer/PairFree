@@ -65,7 +65,9 @@ def features(model):
     return [f for f in found if f not in app.get("lacks", [])]
 
 
-def battery(f):
+def battery(f, single=False):
+    if single:
+        return "One"
     if has(f, contains="dual_battery"):
         return "Each earbud, case" if has(f, contains="case_battery") else "Each earbud"
     return "One" if has(f, contains="battery") else NO
@@ -104,7 +106,7 @@ def rows(devices, checked=frozenset()):
             status = "Not tested"
         # A model's own eq or buttons entry counts too: a recording can add them where OpenSCQ30 has none (the Sleep A20).
         own = {"Equalizer": "eq" in m or "eq_normalized" in m, "Touch controls": "buttons" in m}
-        cells = [name, code, status, battery(f)] + [cell(m, title, test(f) or own.get(title, False)) for title, test in COLUMNS]
+        cells = [name, code, status, battery(f, m.get("battery", {}).get("single", False))] + [cell(m, title, test(f) or own.get(title, False)) for title, test in COLUMNS]
         out.append("<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>")
     return out
 

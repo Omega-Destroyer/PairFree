@@ -1,4 +1,5 @@
 """The Samsung page's table must match data/samsung/devices.json."""
+import re
 import unittest
 
 import gen_samsung_table as gen
@@ -13,7 +14,7 @@ class SamsungTable(unittest.TestCase):
 
     def row(self, model):
         rows = gen.rows(self.data["devices"], gen.checked_models())
-        row = next(r for r in rows if f"<td>{model}</td>" in r)
+        row = next(r for r in rows if f"<td>{model}</td>" in r or f">{model}</a></td>" in r)
         cells = [c.split(">", 1)[1] for c in row.removeprefix("<tr>").removesuffix("</tr>").split("</td>")[:-1]]
         return dict(zip(self.headers, cells))
 
@@ -25,7 +26,7 @@ class SamsungTable(unittest.TestCase):
     def test_summary(self):
         s = gen.summary()
         self.assertEqual(len(self.devices), s["models"])
-        self.assertEqual([], s["tested"], "no Galaxy Buds tried yet")
+        self.assertEqual(["Buds3 Pro"], s["tested"], "the Buds3 Pro device report of issue #251")
 
     def test_source_is_credited(self):
         src = self.data["source"]
@@ -36,7 +37,7 @@ class SamsungTable(unittest.TestCase):
     def test_checked_models_are_the_ones_with_test_replies(self):
         self.assertEqual({"SM-R170", "SM-R175", "SM-R180", "SM-R190", "SM-R177", "SM-R510", "SM-R400N"}, gen.checked_models())
         self.assertEqual("Checked", self.row("SM-R510")["Status"])
-        self.assertEqual("Not tested", self.row("SM-R630")["Status"])
+        self.assertEqual("Tested", self.row("SM-R630")["Status"], "the Buds3 Pro device report of issue #251")
 
     def test_rows_follow_the_models(self):
         buds = self.row("SM-R170")
@@ -55,7 +56,7 @@ class SamsungTable(unittest.TestCase):
         self.assertEqual(f"{gen.YES} rev. 5+", self.row("SM-R177")["Ambient per earbud"], "the Buds2 from state revision 5")
 
     def test_models_in_samsungs_order(self):
-        order = [r.split("</td><td>")[1] for r in gen.rows(self.data["devices"])]
+        order = [re.sub(r"<[^>]+>", "", r.split("</td><td>")[1]) for r in gen.rows(self.data["devices"])]
         self.assertEqual("SM-R170", order[0])
         self.assertEqual(sorted(order, key=lambda m: gen.spec(self.devices[m])["generation"]), order)
 

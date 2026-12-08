@@ -122,10 +122,17 @@ written as the item with that byte; item `33` is newer than 4.0.7's `DataBean`, 
 The newer 4.2.1 is packed (six readable classes), which keeps Head Control (80), AI scene noise cancelling (84), spatial audio v2 (91) and gaming v2 (74) unread.
 
 **Switch values:** QCY's app sends each switch's on and off bytes as the model's control panel gives
-them. Quicky did not keep those bytes. OpenQCY uses 01 on, 02 off for every switch, and so does
-PairFree; PeatsAudio's library wrote LDAC and two devices as 01 and 00. A report of 01 is on, anything
-else off. PairFree asks for the item again 3 s after each write, so the screen shows what the earbuds
-hold.
+them (`SingleSwitchItemView.switchChange` sends the row's `sub_items` bytes as they are). Quicky did not keep those bytes;
+QCY's own panels (fetched 2026-11-04) do: on is always 01, and off is 02 on most rows but 00 on every dynamic EQ (`27`), wind
+noise (`2A`), spatial audio (`2D`) and adaptive volume (`40`) row and on the LDAC and two-device rows of the newer panels.
+Since 2026-12-06 (issue #190) `zero_off` in `data/qcy/devices.json` lists, per model, the items whose panel writes off as 00
+(`tools/import_qcy_panels.py --switches`, 50 models); the others keep QCY's 02, as OpenQCY writes. PeatsAudio's library wrote
+LDAC and two devices as 01 and 00. A report of 01 is on, anything else off (`BoolDataBean`). PairFree asks for the item again 3 s
+after each write, so the screen shows what the earbuds hold.
+
+**LDAC and two devices (2026-12-06, issue #190):** 19 models' panels note that LDAC turns dual or multi-device connection off, or
+that two devices turn LDAC off (`ldac_excludes_multipoint`). QCY's app sends only the switch turned and the earbuds restart; PairFree
+does the same, shows the other switch off at once and reads both back. A MeloBuds N65 (2.0.11) does it both ways, as its user found.
 
 **Never sent:** reset `01`, clear pairing `02`, factory reset `03`, test mode `0D`, rename `18`, photo
 `1E`, standby `1F`, restart `25`, key reset `26`, TWS `34`, clock `3E`, alarm `3F`, and anything for
@@ -142,7 +149,9 @@ Quicky's tables:
 
 QCY's app takes each model's numbers from its control panel. PairFree offers the gestures the panel
 lists, with the panel's actions whose names match that table; "ANC mode" has no number there and is
-left out. A write is the whole table with the change, in key order, as OpenQCY writes it.
+left out. A write is the one key and its action, two bytes, as QCY's app writes a button (`ControlerPanl`: a key's `cmdBytes` are its
+event id and the action; `QCYConnectManager.setKeyFunction` sends them, then reads the table back). Until 2026-12-06 PairFree wrote the
+whole table, as OpenQCY does, and a T18 (1.0.98, issue #125) kept its old triple tap and hold whatever was picked.
 
 ## 5. Noise control
 
@@ -197,6 +206,10 @@ and the sequence number of the command it answers. A frame can span several noti
 | `FF` | Custom | QCY's items as in section 3, without the `FF` and length in front |
 
 The earbuds' own commands that want an answer get one: status 0 and their sequence number.
+
+PairFree ignores the answer to a custom command that writes (2026-12-06, issue #190): QCY's app ignores it (`JLDeviceImpl.sendCustomCMD`
+has an empty callback) and reads QCY's items only from the answers to its requests (`getCustomCMDInfo`, item `FE`) and from the earbuds'
+own custom commands. A MeloBuds N65 showed the same fit result after every start while PairFree read the start's answer as a result.
 
 **Attributes** (`C0`, `C1`) that QCY's app uses:
 

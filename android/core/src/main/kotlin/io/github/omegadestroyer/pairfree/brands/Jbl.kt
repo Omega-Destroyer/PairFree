@@ -35,8 +35,6 @@ import kotlinx.coroutines.ensureActive
 object JblSpec : BrandSpec(Brand.JBL) {
     override val officialApp = "JBL Headphones"
 
-    /** A TUNE BUDS pairs with the class 0x0000 (miscellaneous) on some phones (issue #229); only names in JBL's model tables are taken, so a JBL speaker or other device is not. */
-    override val matchesWithoutAudioClass = true
 
     override val rows get() = io.github.omegadestroyer.pairfree.rows.JblRows.data
 

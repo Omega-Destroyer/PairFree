@@ -24,7 +24,7 @@
     "FAIRBUDS": [],
     "MOONDROP": ["Moondrop"]
   },
-  "not_ours": ["Pixel Watch", "OnePlus Watch", "OnePlus Nord Watch", "OPPO Watch", "Redmi Buds", "Galaxy Watch", "SOUNDPEATS Watch", "Nothing Phone", "CMF Watch", "Knight Buds"],
+  "not_ours": ["Pixel Watch", "OnePlus Watch", "OnePlus Nord Watch", "OPPO Watch", "Redmi Buds", "Galaxy Watch", "SOUNDPEATS Watch", "Nothing Phone", "CMF Watch", "Knight Buds", "Galaxy Fit", "Galaxy Fit2", "Galaxy Fit3", "Galaxy Ring", "Galaxy Band", "Galaxy Tab", "Galaxy Book", "OPPO Band", "OnePlus Band", "OnePlus Pad", "OPPO Pad", "CMF Phone", "Pixel Tablet", "Pixel Fold"],
   "names": [
     {"name": "Space Travel 2", "brand": "MOONDROP", "model": "Space Travel 2"},
     {"name": "MOONDROP Pudding", "brand": "MOONDROP", "model": "MOONDROP Pudding"},
@@ -47,6 +47,11 @@
     {"name": "Dell WL127", "brand": "DELL"},
     {"name": "LEA-Dell WL5024 Headset", "brand": "DELL"},
     {"name": "Dell Laptop", "brand": null},
+    {"name": "Galaxy Fit3", "brand": null},
+    {"name": "Galaxy Ring", "brand": null},
+    {"name": "OPPO Band 2", "brand": null},
+    {"name": "OnePlus Pad", "brand": null},
+    {"name": "Pixel Tablet", "brand": null},
     {"name": "HUAWEI FreeBuds Pro 3", "brand": "HUAWEI"},
     {"name": "HUAWEI FreeBuds 5i", "brand": "HUAWEI"},
     {"name": "HUAWEI FreeClip", "brand": "HUAWEI"},

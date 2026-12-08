@@ -25,7 +25,6 @@ object FairbudsSpec : BrandSpec(Brand.FAIRBUDS) {
     override val rows get() = io.github.omegadestroyer.pairfree.rows.FairbudsRows.data
     override val offersRecording = false
     override val mayHaveNoise = true
-    override val matchesWithoutAudioClass = true
 
     override fun paired(address: String, name: String, uuids: List<String>): Paired? {
         val product = FairbudsModel.fromName(name) ?: return null

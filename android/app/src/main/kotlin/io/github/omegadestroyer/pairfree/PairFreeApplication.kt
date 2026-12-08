@@ -180,6 +180,19 @@ class Hub(private val app: Application) {
             .sortedBy { it.shownName }
     }
 
+    /** Android's major device class as a word, for the report of an unlisted device. */
+    private fun classWord(major: Int?): String = when (major) {
+        0x0100 -> "computer"
+        0x0200 -> "phone"
+        0x0300 -> "networking device"
+        0x0500 -> "peripheral"
+        0x0600 -> "imaging device"
+        0x0700 -> "wearable"
+        0x0800 -> "toy"
+        0x0900 -> "health device"
+        else -> "another kind of device"
+    }
+
     /** [d] as earbuds PairFree can control, or else why it is not one (in English, for the report). */
     @SuppressLint("MissingPermission") // the callers checked
     private fun listing(d: BluetoothDevice): Pair<Paired?, String> {
@@ -191,7 +204,7 @@ class Hub(private val app: Application) {
         val spec = Identify.maker(name, uuids)?.let { Brands[it] } ?: return null to "no brand recognised from its name or services"
         val major = d.bluetoothClass?.majorDeviceClass
         val brand = spec.brand.name.lowercase()
-        if (!spec.listedForClass(major)) return null to "taken for $brand, but Android does not class it as audio"
+        if (!spec.listedForClass(major)) return null to "taken for $brand, but Android classes it as 0x%04x (${classWord(major)}), not as audio".format(major ?: 0)
         val paired = spec.paired(d.address, name, uuids) ?: return null to "taken for $brand, but PairFree cannot control this one"
         return paired.copy(alias = d.alias?.takeIf { it.isNotBlank() && it != name }) to ""
     }

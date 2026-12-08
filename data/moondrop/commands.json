@@ -428,14 +428,14 @@
       "bluetooth_names": [
         "Space Travel 2"
       ],
-      "transport": "ble",
+      "transport": "auto",
       "curation": [
         "off",
         "anc",
         "transparency"
       ],
       "dac_gain": "space_travel_2",
-      "evidence": "Mooncontroller 681c2bb ADAPTATION.md and MiuixMoondrop 7ef7b02 hardware notes; the app's catalogue lists Space Travel 2 (Bluetrum, 5 EQ bands). Not tried by PairFree.",
+      "evidence": "Mooncontroller 681c2bb ADAPTATION.md and MiuixMoondrop 7ef7b02 hardware notes; the app's catalogue lists Space Travel 2 (Bluetrum, 5 EQ bands). Transport auto (was ble until issues #104 and #239): the app opens GAIA over the serial channel for earbuds connected for audio (BluetoothConnectionHandler keeps a CLASSIC entry over LOW_ENERGY), and Mooncontroller reaches this model over both. Not tried by PairFree.",
       "eq_backend": "gaia",
       "chip": "bluetrum"
     },

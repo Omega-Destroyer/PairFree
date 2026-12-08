@@ -92,6 +92,13 @@ public class Conversation<M>(
                     }
                     if (!answeredInTime) {
                         if (talk.unanswered(message)) changed()
+                        // What the talk wants sent instead, and a talk that gives up on a channel that stayed silent (Moondrop's).
+                        send(talk.takeOutbox())
+                        if (talk.closeRequested()) {
+                            log?.invoke("closing a channel that did not answer")
+                            wire.close()
+                            break
+                        }
                         if (pacing.closeWhenUnanswered) {
                             // The two sides' sequence numbers are in doubt: the channel closes and opens again.
                             log?.invoke("no acknowledgement for ${talk.describe(message) ?: message}")

@@ -105,7 +105,51 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
 
     private fun single(message: ByteArray): MoondropPacket? = MoondropReader(classic = false).feed(message).singleOrNull()
 
-    override fun bytes(message: ByteArray): ByteArray = if (ble) message else single(message)?.classic() ?: message
+    override fun bytes(message: ByteArray): ByteArray {
+        val out = if (ble) message else single(message)?.classic() ?: message
+        // The last messages that went out, for the device report: PairFree's own requests, never anything the earbuds said.
+        sentFrames = (sentFrames + out.hexLine()).takeLast(SENT_KEPT)
+        return out
+    }
+
+    /** Every byte that arrived on the channel, for the device report: it tells silent earbuds from replies PairFree could not read (issues #104, #239). */
+    public var received: Long = 0L
+        private set
+
+    /** The first bytes that arrived (at most four, the reports' rule for a message PairFree does not know). */
+    public var firstBytes: ByteArray = ByteArray(0)
+        private set
+
+    /** The messages read from what arrived. */
+    public var framesRead: Int = 0
+        private set
+
+    /** The last messages PairFree sent, as hex, oldest first. */
+    public var sentFrames: List<String> = emptyList()
+        private set
+
+    private var silent = false
+
+    /**
+     * The negotiation went unanswered. With nothing at all received the channel is dead to these earbuds: it is closed, so the connection opens the next
+     * route (the Space Travel 2 answered nothing on the first route PairFree 0.24.0 opened, issues #104 and #239). With bytes received but no answer to the
+     * negotiation, the feature list is asked for anyway, as Mooncontroller does on its Space Travel 2 (it sends no negotiation and reads BASIC directly).
+     */
+    override fun unanswered(sent: ByteArray): Boolean {
+        val packet = single(sent) ?: return false
+        if (packet.vendor != MoondropWire.NEGOTIATION_VENDOR || family != null) return false
+        if (received == 0L) {
+            silent = true
+            log?.invoke("nothing received on this channel")
+            return false
+        }
+        log?.invoke("no answer to the negotiation; asking for the feature list")
+        outbox = outbox + request(MoondropCommands.FEATURES)
+        return false
+    }
+
+    /** True once the channel stayed silent through the negotiation; the conversation then closes it. */
+    override fun closeRequested(): Boolean = silent
 
     /** The negotiation is answered by its own word with the acknowledgement bit; every other command by a reply or an error with the same feature and command. */
     override fun answers(sent: ByteArray, got: Any): Boolean = single(sent)?.let { keyOf(it.vendor, it.word) } == got
@@ -117,7 +161,11 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
     override fun feed(bytes: ByteArray): Fed {
         var changed = false
         val keys = mutableListOf<Any>()
-        for (packet in reader.feed(bytes)) guarded {
+        received += bytes.size
+        if (firstBytes.size < 4) firstBytes += bytes.copyOfRange(0, minOf(bytes.size, 4 - firstBytes.size))
+        val packets = reader.feed(bytes)
+        framesRead += packets.size
+        for (packet in packets) guarded {
             log?.invoke("recv $packet")
             if (packet.vendor == MoondropWire.NEGOTIATION_VENDOR) {
                 if (packet.word == (MoondropWire.NEGOTIATION_WORD or ACK)) {
@@ -138,7 +186,8 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
     /** The answer carries a status byte, then the protocol version, the API's major and its minor; the major is the GAIA family (section 8). */
     private fun onNegotiation(p: ByteArray) {
         replies["000a:8300"] = p
-        if (p.size < 4 || p[0].toInt() != 0) return
+        // The app's reader (zy5) takes a missing byte for 0, so the minor version may be left out; the major (the family) is at offset 2.
+        if (p.size < 3 || p[0].toInt() != 0) return
         family = p[2].toInt() and 0xFF
         if (family == FAMILY_V3) outbox = outbox + request(MoondropCommands.FEATURES)
     }
@@ -756,6 +805,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         private const val GAP_MS = 20L
         private const val ACK = 0x8000
         private const val FAMILY_V3 = 3
+        private const val SENT_KEPT = 5
 
         /** The gain levels from quietest to loudest, whichever index a model gives each. */
         private val GAIN_ORDER = listOf("low", "medium", "high")

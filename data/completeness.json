@@ -3865,6 +3865,192 @@
       "status": "built",
       "what": "Built 2026-12-08: BrandSpec.listedForClass lists audio/video and a missing, 0x1F00 or 0x0000 class for every brand (the per-brand flag matchesWithoutAudioClass is gone); phones, computers, wearables and peripherals stay out; not_ours gained the non-earbud products of the permissive brands (Galaxy Fit, Ring, Band, Tab, Book; OPPO and OnePlus Band and Pad; CMF Phone; Pixel Tablet and Fold). The reports it settles: #169 (OnePlus), #172 and #231 (Nothing), #190 (QCY), #202 (Sony), #229 and #285 (JBL).",
       "reported": "issues #169 #172 #190 #202 #229 #231 #285, 2026-11 to 2026-12"
+    },
+    {
+      "id": "sony-le-audio-duplicate-entry",
+      "brand": "sony",
+      "models": [
+        "WF-1000XM5 and the other set-2 earbuds with LE Audio"
+      ],
+      "status": "open",
+      "what": "With LE Audio on, the phone holds two bonds for one pair of earbuds (a classic and an LE address) and, on a Samsung Galaxy S24 Ultra (One UI 7.1), both are named WF-1000XM5, so the connect list shows the earbuds twice. The first opens in LE Audio (GATT, confirmed by the 2026-12-08 report) and in Classic Audio mode; the second (LE side: services 180f, 1844, 1846, 184e, 184f only, no 110b or 110e) opens only in LE Audio mode and fails in Classic Audio ('read failed'). Cause read in the code: SonyModels.fromName drops only a name that starts with 'LE_' (the prefix other phones give the LE side), and SonyModels.identify then falls back to table set 2 whatever the services, so SonySpec.paired lists the LE bond. PairFree.pairedEarbuds lists every bonded device that listing() accepts and never compares two bonds of one name. Proposed fix: in SonyModels.identify, a device whose services hold LE Audio's (1844, 1846, 184e or 184f) and none of the classic audio profiles (110b, 110e) and neither Sony serial service is the LE side and returns null (a test in SonyModelsTest with the report's two service lists), or pairedEarbuds keeps one bond per name and brand, preferring the one with classic services.",
+      "reported": "issue #128, comment of 2026-12-08 (PairFree 0.23.1, Galaxy S24 Ultra, Android 15)",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/sony/SonyModels.kt",
+          "what": "fromName and identify: only the LE_ prefix is dropped; the service falls back to set 2"
+        },
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/PairFreeApplication.kt",
+          "what": "pairedEarbuds and listing: each bond is judged alone, no de-duplication by name"
+        }
+      ]
+    },
+    {
+      "id": "sony-inzone-buds-not-listed",
+      "brand": "sony",
+      "models": [
+        "INZONE Buds (WF-G700N)"
+      ],
+      "status": "needs-report",
+      "what": "Sony's INZONE Buds (WF-G700N, LE-only, LE Audio services 1844, 1846, 184e, 184f; Bluetooth name 'INZONE Buds', no 'Sony' and no model number in it) are not listed: Identify finds no brand ('no brand recognised from its name or services'), and SonyModels has no INZONE or G700 model. The Sony | Sound Connect 13.3.0 sources and resources hold no INZONE, G700 or LE-only INZONE entry, so it is not known whether Sound Connect controls them at all (Sony's INZONE products have their own INZONE Hub app). The user's two bonds (two LE addresses of the one name) also show twice.",
+      "reported": "issue #305, 2026-12-08 (PairFree 0.23.1, Galaxy S24 Ultra)",
+      "needs": "Whether Sony | Sound Connect on their phone lists the INZONE Buds (a screenshot of its device list or a 'Record from the official app' report from it); if Sound Connect does not, the earbuds' own app and its name and package.",
+      "read": [
+        {
+          "path": "E:/Builds/research/decompiled/sony",
+          "what": "Sound Connect 13.3.0 sources and resources: no INZONE, WF-G700 or G700N string anywhere; KnownDeviceNames lists the WF and WH models without it"
+        },
+        {
+          "path": "x:/Coding/PairFree/PairFree/data/sony/devices.json",
+          "what": "the 24 Sony models PairFree holds, from Sound Connect and Gadgetbridge: none is an INZONE or WF-G700 model"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/core/src/main/kotlin",
+          "glob": "Sony\\.kt$",
+          "pattern": "GATT_TRIES",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "soundcore-d1205-p42i-battery-scale",
+      "brand": "soundcore",
+      "models": [
+        "Soundcore P42i (D1205)"
+      ],
+      "status": "built",
+      "what": "Built 2026-12-08: the P42i's battery levels were not shown because the model had no battery scale in data/soundcore/devices.json. The Soundcore app clamps the earbuds' and the case's bytes to 0 to 9 (Cmm2BtAnalysisRDService.V, D1205AnalysisService.W; the P31i's, D1202, the same), so ten steps from offset 1; the user's reply reads 09 09 and 09 (full). Added to D1205 with the report data/soundcore/reports/D1205_05.72.txt.",
+      "reported": "issue #287, 2026-12-07",
+      "evidence": [
+        {
+          "root": "data/soundcore",
+          "glob": "^devices\\.json$",
+          "pattern": "D1205_05\\.72",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "soundcore-no-battery-scale-models",
+      "brand": "soundcore",
+      "models": [
+        "A3600 Frames",
+        "A3871 AeroFit Pro",
+        "A3872 AeroFit",
+        "A3873 V30i",
+        "A3874 AeroFit 2",
+        "A3875 AeroFit 2 Pro",
+        "A3994 K20i",
+        "D1102",
+        "D1105",
+        "D1200 Liberty Buds",
+        "D1203 Liberty 5 Pro",
+        "D1204 Liberty 5 Pro Max",
+        "D1206 Liberty Buds 2",
+        "D1302",
+        "D1303"
+      ],
+      "status": "open",
+      "what": "Found with the P42i report (issue #287): fifteen more models whose state holds a battery field (dual_battery) but whose entry in data/soundcore/devices.json has no battery scale, so PairFree shows no battery for them either. Each model's scale is in its AnalysisService (the app clamps the byte: 0 to 9 on the D12xx earbuds, 0 to 100 where it says so, and the tag-length-value models read it from a record); read each and add the scale (or the reason there is none).",
+      "reported": "audit with issue #287, 2026-12-08"
+    },
+    {
+      "id": "soundcore-d1205-p42i-settings",
+      "brand": "soundcore",
+      "models": [
+        "Soundcore P42i (D1205)"
+      ],
+      "status": "open",
+      "what": "The user lists what the Soundcore app shows and PairFree does not: ambient sound and noise modes, gaming mode, touch sensitivity, hearing health monitoring, spatial audio, wearing detection, dual device connection, prompt tones (wearing, touch, low battery), LDAC sound mode and the auto power off timer. PairFree offers only the battery (now), firmware and touch controls on this model because D1205CmdService replaces the headers of the shared writes: the switches go as 08 EE 00 00 00 10 86 (E5 and V0), 08 EE 00 00 00 01 87 (J3) and 08 EE 00 00 00 10 94 (function 0 of h5), function 17 as the M2 command with 01 01 00, the noise mode as the 8-byte write of Cmm2CmdData f8226q1 (M0, with option 0 to 3 and level 1 to 5). The reply's sound-mode bytes (offset 193: 02 5f 01 00 00 00 ff 00) and tail (offset 202 on) hold the states. To do: read D1205CmdService and D1205AnalysisService.e1 for every switch the app's P42i screens show and build them (docs/soundcore/PROTOCOL.md section 14).",
+      "reported": "issue #287, 2026-12-07",
+      "read": [
+        {
+          "path": "E:/Builds/research/soundcore-full-protocol-2026-11-13/live-jadx/sources/com/oceanwing/devicecmd/manager/product/d1205/D1205CmdService.java",
+          "what": "E5, J3, V0, M0 and h5 build the writes named above; the screens' own switch list was not mapped to them yet"
+        }
+      ]
+    },
+    {
+      "id": "soundcore-space-2-pro-low-eq-frequency",
+      "brand": "soundcore",
+      "models": [
+        "Soundcore Space 2 Pro (D1406)"
+      ],
+      "status": "needs-report",
+      "what": "A user on firmware 2.76 finds that moving an equalizer band from 100 Hz to 20 or 30 Hz changes nothing audible (gains work and carry over to the Soundcore app). PairFree writes the chosen frequency as the little-endian float in each of the 03 8A filters (SoundcoreNormalizedEqualizer.custom: type 1, gain, Hz, Q, from the user's tuning) exactly as the app's CmmBtCmdService.m6 lays them out, but in the app's m6 the custom curve is eight fixed frequencies (100 Hz to 12.8 kHz, Q 0.7); the app's equalizer screen was not read for a frequency control, so nothing PairFree has read says what the headphones' DSP does with 20 or 30 Hz, or with a Q above 0.7. Not known whether it is the firmware ignoring or clamping the value, the drivers' response at 20 to 30 Hz, or a PairFree fault. Also asked: a custom curve with HearID on: PairFree's write sends the HearID switch off (the app does the same on this write), so the two do not combine.",
+      "reported": "issue #276, 2026-12-07",
+      "needs": "A Copy device report after setting band 1 to 30 Hz, Q 2 and +6 dB (and a note whether a band at 1 kHz moved the same way), then the same with the band back at 100 Hz, and say whether a sweep tone at 30 Hz is louder with the +6 dB band than without.",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore/SoundcoreNormalizedEq.kt",
+          "what": "custom() writes the user's Hz and Q per filter; the HearID switch byte is written 0"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin",
+          "glob": "SoundcoreNormalizedEq\\.kt$",
+          "pattern": "band\\?\\.hz",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "sennheiser-ie-pro-bt-module",
+      "brand": "sennheiser",
+      "models": [
+        "Sennheiser IE PRO BT Module"
+      ],
+      "status": "not-applicable",
+      "what": "Sennheiser's Smart Control app lists 'IE PRO BT Module' among its unsupported generic devices (Common.UNSUPPORTED_GENERIC_DEVICES), so the vendor's own app has no control for it. PairFree takes it for Sennheiser by its serial service a2129ff3-...42eb and lists nothing to control (issue #303: 'taken for sennheiser, but PairFree cannot control this one').",
+      "reported": "issue #303, 2026-12-08",
+      "read": [
+        {
+          "path": "E:/Builds/research/sennheiser/bundle.pretty.js",
+          "what": "line 61325: UNSUPPORTED_GENERIC_DEVICES = [\"IE PRO BT Module\"] in Smart Control 4.9.4's bundle, beside the legacy models it does not control"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/sennheiser",
+          "glob": "^bundle\\.pretty\\.js$",
+          "pattern": "UNSUPPORTED_GENERIC_DEVICES = \\[\"IE PRO BT Module\"\\]",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "honor-choice-earbuds",
+      "brand": "huawei",
+      "models": [
+        "HONOR CHOICE Earbuds X7",
+        "HONOR CHOICE Earbuds X7 Pro"
+      ],
+      "status": "needs-report",
+      "what": "HONOR CHOICE earbuds are not recognised ('no brand recognised from its name or services'): the name has the word HONOR but not FreeBuds, FlyPods or another of the Huawei words in data/identify.json, and the X7 lists BES's serial service 66666666-6666-6666-6666-666666666666 and 8a482a08-5507-42ac-b673-a88df48b3fc7, no Huawei service. HUAWEI Audio Connect 2.0.7's product list (data/huawei/devices.json, 52 products, three HONOR ones: FlyPods 3, Magic Earbuds, Earbuds 2 Lite) has no Choice model, so they are probably another maker's product under Honor's Choice label with an app of its own.",
+      "reported": "issues #277 and #286, 2026-12-07",
+      "needs": "The name and package of the app the user controls the HONOR CHOICE Earbuds X7 with (Google Play page or Settings, Apps), and its version.",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/data/huawei/devices.json",
+          "what": "the 52 products of Audio Connect 2.0.7: no Choice model, no X7"
+        },
+        {
+          "path": "x:/Coding/PairFree/PairFree/data/identify.json",
+          "what": "Huawei's brand words: FreeBuds, FreeClip, FreeLace, FreeArc, FlyPods"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/core/src/main/kotlin",
+          "glob": "Huawei\\.kt$",
+          "pattern": "object HuaweiSpec",
+          "expect": "some"
+        }
+      ]
     }
   ]
 }

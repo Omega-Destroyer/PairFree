@@ -40,6 +40,7 @@ Want to be on this list? One report from your model helps: see [Help add your mo
 | [@YoannDev90](https://github.com/YoannDev90) | JBL Endurance Peak 4 | A device report ([#86](https://github.com/Omega-Destroyer/PairFree/issues/86)) |
 | [@Ao1Pointblank](https://github.com/Ao1Pointblank) | JBL Endurance Peak 4 | A device report and screenshots showing the touch controls PairFree missed ([#96](https://github.com/Omega-Destroyer/PairFree/issues/96)) |
 | [@usr40k](https://github.com/usr40k) | JBL Tour Pro 3 | Device and connection reports ([#1](https://github.com/Omega-Destroyer/PairFree/issues/1)): the firmware number that read as 255.255.255, and a message in the report that held other devices' names, which 0.18.1 cuts |
+| [@Cataclizm](https://github.com/Cataclizm) | Soundcore P42i (D1205) | A device report ([#287](https://github.com/Omega-Destroyer/PairFree/issues/287)) from firmware 05.72: the state reply, which fits the layout read from the Soundcore app, and the finding that the model's battery scale was missing (the earbuds and the case read 09, full) |
 | A user who wrote to the project directly | Bose SoundLink Flex (BC59, a speaker) | A device report, 2026-10-30, the first Bose reading PairFree has |
 | A user who wrote to the project directly | Soundcore AeroClip (A3388) | A device report, 2026-10-29 |
 
@@ -65,7 +66,7 @@ The project's own readings come from its owner's SOUNDPEATS H3 and Air5 Pro+ and
 | [@HurricAngel](https://github.com/HurricAngel) | A QCY T18 device report ([#125](https://github.com/Omega-Destroyer/PairFree/issues/125)), which settled that PairFree reads its settings, and screenshots and tests of its Controls and Sound tabs: the touch controls work |
 | [@QwertZ-26](https://github.com/QwertZ-26) | A Soundcore Select 4 Go recording ([#132](https://github.com/Omega-Destroyer/PairFree/issues/132)), the first state reply of that speaker |
 | [@Stimmenhotel](https://github.com/Stimmenhotel) | A Soundcore Liberty 4 NC (A3947) device report: the first reply recorded from that model ([#164](https://github.com/Omega-Destroyer/PairFree/issues/164)) |
-| [@lirannl](https://github.com/lirannl) | A Sony WF-1000XM5 connection report with LE Audio on, which led to Sony's GATT route ([#128](https://github.com/Omega-Destroyer/PairFree/issues/128)) |
+| [@lirannl](https://github.com/lirannl) | A Sony WF-1000XM5 connection report with LE Audio on, which led to Sony's GATT route, and the device report that confirmed it on real earbuds (2026-12-08), with the finding that the connect list shows the earbuds twice ([#128](https://github.com/Omega-Destroyer/PairFree/issues/128)) |
 | [@hanaoverride](https://github.com/hanaoverride) | A QCY Crossky C50i connection report, which led to the scan diagnostics ([#131](https://github.com/Omega-Destroyer/PairFree/issues/131)) |
 | [@andikoch97](https://github.com/andikoch97) | A Jabra Elite 8 Active Gen 2 report that paired as "PR Buds" ([#130](https://github.com/Omega-Destroyer/PairFree/issues/130)) |
 | [@TheStone-64](https://github.com/TheStone-64) | A Skullcandy Crusher Evo connection report, which led to the GAIA route and the app's connect timing ([#140](https://github.com/Omega-Destroyer/PairFree/issues/140)) |

@@ -41,7 +41,7 @@
       "id": "motorola-moto-buds",
       "brand": "motorola",
       "what": "Motorola Moto Buds (companion app com.motorola.motobuds): a new vendor. The issue holds a long protocol write-up from a user's reading of the app (RFCOMM service fc9d9fe0-4899-11ee-be56-0242ac120002 and BLE service fc9d9ff0-..., a PDU with a HEAD magic, CRC32 and an opcode registry); none of it is checked against the app or earbuds yet, and no Motorola APK is among the reference APKs.",
-      "reported": "issue #80; issues #230 (moto buds+) and #256 (moto buds 2 plus): both list the service pair 18290100-4899-11ee-be56-0242ac120002 / fc9d9fe0-4899-11ee-be56-0242ac120002"
+      "reported": "issue #80; issues #230 (moto buds+) and #256 (moto buds 2 plus): both list the service pair 18290100-4899-11ee-be56-0242ac120002 / fc9d9fe0-4899-11ee-be56-0242ac120002; pull request #292 (research package for Moto Buds 2.001.01.24)"
     },
     {
       "id": "android-codec-switch",
@@ -65,7 +65,7 @@
       "id": "epos-headsets",
       "brand": "all",
       "what": "EPOS headsets (EPOS C20).",
-      "reported": "issue #95; issue #245 (EPOS C20 lists Sennheiser Communications service 1ddce62a-ecb1-4455-8153-0743c87aec9f, so PairFree says taken for sennheiser)"
+      "reported": "issue #95; issue #245 (EPOS C20 lists Sennheiser Communications service 1ddce62a-ecb1-4455-8153-0743c87aec9f, so PairFree says taken for sennheiser); pull request #295 (research package for EPOS Connect 2.5.0)"
     },
     {
       "id": "aukey-earbuds",
@@ -125,7 +125,7 @@
       "id": "kz-brand",
       "brand": "all",
       "what": "KZ Bluetooth adapters (AZ09 and others, with the ZS10 Pro X): not a brand PairFree has.",
-      "reported": "issue #105"
+      "reported": "issue #105; pull request #293 (research package for KZAUDIO 1.0.8; the app is also in the Reference APKs folder)"
     },
     {
       "id": "soundcore-select-4-go",
@@ -136,20 +136,20 @@
     {
       "id": "redmi-xiaomi-earbuds",
       "brand": "all",
-      "what": "Xiaomi / Redmi Buds (Redmi Buds 4 Pro, 4 Active, 6 Pro): not a brand PairFree has; 'Redmi Buds' is in identify.json's not_ours list. The 4 Pro shows Airoha's RACE service.",
-      "reported": "issues #114 #116 #135; issues #203 #240 #242 #248 #264 #269 (Redmi Buds 6 Play, 6 Lite, 3 Lite, 4 Active; Redmi Buds 4 Pro #198 earlier)"
+      "what": "Xiaomi / Redmi Buds (Redmi Buds 3 Lite, 4 Active, 4 Pro, 5, 5 Pro, 6 Play, 6 Lite, 6 Pro, 8 Lite, 8 Pro): not a brand PairFree has; 'Redmi Buds' is in identify.json's not_ours list. The 4 Pro and 5 Pro show Airoha's RACE service. Xiaomi Earbuds 1.32.0i is in the Reference APKs folder, and a research package for it is open as pull request #296.",
+      "reported": "issues #114 #116 #135; issues #203 #240 #242 #248 #264 #269 (Redmi Buds 6 Play, 6 Lite, 3 Lite, 4 Active; Redmi Buds 4 Pro #198 earlier); issues #151 #188 (Redmi Buds 4 Active, 8 Lite); issues #275 #282 #288 (Redmi Buds 8 Pro, 5, 5 Pro, 2026-12-07); pull request #296 (research package)"
     },
     {
       "id": "boat-earbuds",
       "brand": "all",
       "what": "boAt Airdopes and Nirvana earbuds (Airdopes 800, Flex 454 ANC, Nirvana Space): not a brand PairFree has. Two show Airoha's RACE service.",
-      "reported": "issues #126 #144 #146; issue #226 (Airdopes 800, lists Airoha 0099-AABBCCDDEEFF and Bluetrum-like services) and #204"
+      "reported": "issues #126 #144 #146; issue #226 (Airdopes 800, lists Airoha 0099-AABBCCDDEEFF and Bluetrum-like services) and #204; boAt hearables 1.8.4 is in the Reference APKs folder"
     },
     {
       "id": "mivi-hoco-acwo-onn-generic",
       "brand": "all",
-      "what": "Mivi DuoPods D3, HOCO ES78, ACwO DwOTS 717 Pro and Muze, onn. True Wireless ENC, QS-T41, BW-CXR: not brands PairFree has; most show only the standard audio services, so probably no vendor app or protocol to read.",
-      "reported": "issues #117 #119 #129 #136 #137 #141 #143; issue #268 (HOCO EQ10 Plus)"
+      "what": "Mivi DuoPods D3, HOCO ES78, EQ10 Plus and EQ22 ANC, Borofone BW93, REMAX TWS-28, ACwO DwOTS 717 Pro and Muze, onn. True Wireless ENC, QS-T41, BW-CXR: not brands PairFree has; most show only the standard audio services (the HOCO EQ22 ANC and Borofone BW93 add the service fe010000-1234-5678-abcd-00805f9b34fb), so probably no vendor app or protocol to read.",
+      "reported": "issues #117 #119 #129 #136 #137 #141 #143; issue #268 (HOCO EQ10 Plus); issues #273 (HOCO EQ22 ANC), #274 (Borofone BW93), #306 (REMAX TWS-28)"
     },
     {
       "id": "denon-perl-pro",
@@ -167,7 +167,7 @@
       "id": "beyerdynamic-amiron-300",
       "brand": "beyerdynamic",
       "what": "beyerdynamic AMIRON 300: the brand is being worked on (branch brand/beyerdynamic, not released).",
-      "reported": "issue #134"
+      "reported": "issue #134; pull request #294 (research package for MIY 2.10.0.1928)"
     },
     {
       "id": "linux-appimage-flatpak",
@@ -214,14 +214,14 @@
     {
       "id": "iqoo-vivo-tws-1e",
       "brand": "vivo",
-      "what": "iQOO TWS 1e (vivo; services 00000837-d102-11e1-9b23-00025b00a5a5 family): vivo/iQOO app not read.",
-      "reported": "issue #227"
+      "what": "iQOO TWS 1e and vivo TWS 4 (vivo; services 00000837-d102-11e1-9b23-00025b00a5a5 family, the TWS 4 with LE Audio services 1844, 184e, 184f): vivo/iQOO app not read.",
+      "reported": "issue #227; issue #280 (vivo TWS 4)"
     },
     {
       "id": "yandex-drops",
       "brand": "yandex",
       "what": "Yandex Drops earbuds (services 14bfa8af-f184-4487-ba10-c23450958a95, 664578b6-c390-42d8-956e-c1ae8b646436): Yandex app not read.",
-      "reported": "issue #249"
+      "reported": "issue #249; pull request #272 (research package for Yandex Alice 26.33.0)"
     },
     {
       "id": "unnamed-tws-2026-12-06",
@@ -240,6 +240,66 @@
       "brand": "all",
       "what": "An iOS (.ipa) version for sideloading users; the owner has no Apple device to test on (his reply of 2026-12-04); the user has an iPhone 15 Pro Max and a paid certificate.",
       "reported": "issue #192"
+    },
+    {
+      "id": "realme-dizo-earbuds",
+      "brand": "realme",
+      "what": "realme and DIZO earbuds (realme Buds Air 5, Air7, Air7 Pro, Air 8, Wireless 3 Neo, Wireless 5 ANC, T100, T200x, T200 Lite, T300, T310, T500 Pro): PairFree takes them for OnePlus ('taken for oneplus, but PairFree cannot control this one') because they share the HeyMelody service 0000079a-d102-11e1-9b23-00025b00a5a5. The realme Link app is not in the Reference APKs folder (realme_Store is another app); QuickBuds' research holds 140 models of the HeyMelody and realme Link lists (E:/Builds/research/quickbuds-2026-12-06, realme_dizo_table.md); a research package for realme Link 5.5.514.6702 is open as pull request #291. Registry: oneplus-realme-buds.",
+      "reported": "issues #113 #120 #121 #122 #123 #124 #133 #139 #145 #165 #169 #170 #235 #241 #246 #250 #252 #258 #260 #262 #263 #279 #283 #289; pull request #291"
+    },
+    {
+      "id": "tozo-earbuds",
+      "brand": "tozo",
+      "what": "TOZO earbuds (NC9 Pro, OpenWear, AeroSound6 Pro): not a brand PairFree has. A research package from TOZO 5.5.1 with replies recorded from an AeroSound6 Pro is open as pull request #300 (BLE advertisement markers WR/WOER, control service 00004d45-0000-1000-8000-00805f9b34fb).",
+      "reported": "issues #182 #191 #298; pull request #300"
+    },
+    {
+      "id": "teufel-airy-tws",
+      "brand": "teufel",
+      "what": "Teufel AIRY TWS PRO and the Teufel Go app: not a brand PairFree has; a research package is open as pull request #193.",
+      "reported": "issue #148; pull request #193"
+    },
+    {
+      "id": "technics-eah-az100",
+      "brand": "technics",
+      "what": "Technics EAH-AZ100 and the Arclet app's features for Android: not a brand PairFree has. Technics Audio Connect 5.0.1 is in the Reference APKs folder (not read yet); the request to work with the Arclet developer is a question for the owner.",
+      "reported": "issue #290"
+    },
+    {
+      "id": "honor-choice-earbuds",
+      "brand": "honor",
+      "what": "HONOR CHOICE Earbuds X7 and X7 Pro: not recognised; probably another maker's product under Honor's Choice label (BES serial service on the X7), not in HUAWEI Audio Connect 2.0.7's product list. Registry: honor-choice-earbuds.",
+      "reported": "issues #277 #286"
+    },
+    {
+      "id": "noise-alt-buds-s",
+      "brand": "noise",
+      "what": "Noise ALT Buds(S): not a brand PairFree has; only the standard audio services.",
+      "reported": "issue #278"
+    },
+    {
+      "id": "tecno-buds-4",
+      "brand": "tecno",
+      "what": "TECNO Buds 4: not a brand PairFree has; only the standard audio services.",
+      "reported": "issue #271"
+    },
+    {
+      "id": "small-brands-2026-12-03",
+      "brand": "all",
+      "what": "Tecsox TWS4 (#149), Kieslect Earbuds Open (#166), itel BudsAce New (#168), IMIKI MT2 (#194), SF-TWS-E067 (#196), UGREEN EchoBuds Plus WS222 (#197), G-TAB CLIP4 (#162), Mildstore T90 Pro (#302), A9 pro ANC (#284), Suppressor walker earbuds (#297): not brands PairFree has; their reports hold no vendor service of a brand PairFree knows.",
+      "reported": "issues #149 #162 #166 #168 #194 #196 #197 #284 #297 #302"
+    },
+    {
+      "id": "apple-try-anyway-unlisted-phones",
+      "brand": "apple",
+      "what": "AirPods on a phone whose Bluetooth stack is not on LibrePods' list (Android 15 and earlier, other makers): PairFree does not try the L2CAP channel and says it needs Android 17 (owner's choice, 2026-10-15). Two users on Android 14 and 15 (a Samsung A72 and a Xiaomi Mi 8 Pro on an AOSP build) ask for it, one saying the CAPod app works; CAPod's way of reading the AirPods has not been read, so that does not show the channel would open. An option to try anyway is for the owner to decide.",
+      "reported": "issues #281 #304"
+    },
+    {
+      "id": "soundcore-extra-low-eq-bands",
+      "brand": "soundcore",
+      "what": "Dedicated 30 Hz and 60 Hz bands on the Space 2 Pro's equalizer (the custom curve has eight bands from 100 Hz; the user may move each band's frequency, which the user reports to have no audible effect, registry soundcore-space-2-pro-low-eq-frequency).",
+      "reported": "issue #276"
     }
   ]
 }

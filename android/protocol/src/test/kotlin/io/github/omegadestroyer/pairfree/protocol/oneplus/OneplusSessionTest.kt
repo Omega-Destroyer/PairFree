@@ -114,6 +114,37 @@ class OneplusSessionTest {
     }
 
     @Test
+    fun theNoiseModeFollowsTheEarbudsPushesOnceRegistered() {
+        // Issue #199: a mode changed on the Buds 4 did not show. HeyMelody asks for the event list (0200) after the capability list and registers the
+        // offered events (0205 count codes, capability bit 22); the earbuds then push event 3 with the current mode.
+        val s = OneplusSession(OneplusModels.byId("065414"))
+        s.start()
+        val bits = listOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 17, 19, 20, 22, 25, 27, 29, 30, 31, 32, 33, 34, 37, 38, 41, 42, 43, 53, 56, 57, 58)
+        val mask = IntArray(9).also { m -> bits.forEach { m[it / 8] = m[it / 8] or (1 shl (it % 8)) } }
+        s.receive(reply(0x0100, 0, *mask))
+        val ask = s.takeOutbox().map(::parsed).single { it.command == 0x0200 }
+        assertTrue(ask.payload.isEmpty())
+        assertTrue(s.allowed(OneplusPacket(0x0200, 1).bytes()))
+        // The Buds 4 offer 01 02 03 04 08 0B F1 F2 F3 (QuickBuds' capture); PairFree registers the two it reads.
+        s.receive(reply(0x0200, 0, 9, 1, 2, 3, 4, 8, 0x0B, 0xF1, 0xF2, 0xF3))
+        val register = s.takeOutbox().map(::parsed).single()
+        assertEquals(0x0205, register.command)
+        assertEquals("020304", register.payload.joinToString("") { "%02x".format(it) })
+        s.receive(reply(0x010C, 0, 1, 1, 0x02))
+        fun mode() = (s.groups.flatMap { it.settings }.first { it.key == OneplusSession.MODE_KEY } as Setting.Choice).value
+        assertEquals("noise_cancelling", mode())
+        // Pushed: Adaptive (bit 11), then transparency's child (bit 8), then the cycle mask, which is not a mode.
+        fun push(vararg p: Int) = s.receive(OneplusPacket(0x0204, 0xFF, ByteArray(p.size) { p[it].toByte() }).bytes())
+        assertTrue(push(3, 1, 1, 0x00, 0x08))
+        assertEquals("auto", mode())
+        assertTrue(push(3, 1, 1, 0x00, 0x01))
+        assertEquals("transparency", mode())
+        assertEquals(Value.Number(anc("transparency")), s.state.values[Command.ANC_MODE])
+        push(3, 2, 1, 0x07, 0x08)
+        assertEquals("transparency", mode())
+    }
+
+    @Test
     fun theAdaptiveModeIsAChoiceAmongTheModelsTopModes() {
         // The Buds 4 list an auto mode (protocol index 11), which HeyMelody names Adaptive: the shared three positions cannot select it (issue #199).
         val s = OneplusSession(OneplusModels.byId("065414"))
@@ -339,7 +370,8 @@ class OneplusSessionTest {
         assertEquals(emptyList<ByteArray>(), s.takeOutbox())
         // Capabilities with bit 17 (0114) and bit 37 (0123, 041A): the two reads follow at once, once.
         s.receive(reply(0x0100, 0, 0, 0, 0x02, 0, 0x20, 0, 0, 0, 0))
-        val reads = s.takeOutbox().map { parsed(it) }
+        // The event list (0200, issue #199) follows them on a model with noise control.
+        val reads = s.takeOutbox().map { parsed(it) }.filter { it.command != 0x0200 }
         assertEquals(listOf(0x0114, 0x0123), reads.map { it.command })
         assertTrue(reads.all { s.allowed(OneplusPacket(it.command, it.sequence, it.payload).bytes()) })
         s.receive(reply(0x0100, 0, 0, 0, 0x02, 0, 0x20, 0, 0, 0, 0))
@@ -361,6 +393,6 @@ class OneplusSessionTest {
         // A model without the screen asks for nothing.
         val other = budsPro2()
         other.receive(reply(0x0100, 0, 0, 0, 0x02, 0, 0x20, 0, 0, 0, 0))
-        assertEquals(emptyList<ByteArray>(), other.takeOutbox())
+        assertEquals(listOf(0x0200), other.takeOutbox().map { parsed(it).command })
     }
 }

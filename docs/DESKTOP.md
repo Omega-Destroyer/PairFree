@@ -1,28 +1,33 @@
-# PairFree for Windows and macOS: the plan
+# PairFree for Windows, Linux and macOS: the plan
 
-Linux is released from 0.23.0 as a tarball: [LINUX.md](LINUX.md) says what it covers. It is the same shared code with its own side in
-`desktop/linux` (GTK 4, BlueZ), contributed by YoannDev90 ([pull request #94](https://github.com/Omega-Destroyer/PairFree/pull/94)).
+Windows is released from 0.16.0 as `PairFree.exe`; Linux from 0.23.0 as a tarball. [WINDOWS.md](WINDOWS.md) and [LINUX.md](LINUX.md) are the
+users' pages. Both are the same shared code with a shell of their own: `desktop/windows` (Win32, GDI+, WinRT) and `desktop/linux` (GTK 4, BlueZ,
+contributed by YoannDev90 in [pull request #94](https://github.com/Omega-Destroyer/PairFree/pull/94)). macOS is the only desktop platform still
+to come.
 
 Approved by the owner on 2026-11-16. Phase 0 (the spike) is done: `desktop/spike/RESULTS.md`. This file is the plan the later phases follow;
 change it when a decision changes.
 
 ## Context
 
-PairFree is Android only. The owner wants Windows and macOS versions: one portable EXE, very light, settings in a readable file beside it, tray
-behaviour, the same looks, every Android function, self-update from GitHub, and a code base where a new brand or feature is written once.
+PairFree began as an Android app. The owner wanted Windows and macOS versions, and Linux followed from a contributor's port: one portable EXE,
+very light, settings in a readable file beside it, tray behaviour, the same looks, every Android function, self-update from GitHub, and a code
+base where a new brand or feature is written once.
 
 Owner's answers (2026-11-16): a **native EXE** is preferred, and the desktop UI **need not copy the Android screens**: looks and colours carry over,
 the layout is redesigned for a mouse. **No Mac** is available, so Windows comes first and the Mac build follows from a GitHub Actions Mac runner,
 tested by users. Update check: **ask once on first run**.
 
-### What the code looks like today (read 2026-11-16)
+### What the code looks like today (read 2026-12-02, PairFree 0.23.1)
 
 | Part | State |
 |---|---|
-| `android/protocol` | 28,300 lines, 15 brands, plain Kotlin, **no `java.*`/`android.*` imports**, built with the `kotlin.jvm` plugin. About 267 uses of JVM-only calls in 74 files (mostly `"%02x".format(...)`), which Kotlin/Native lacks. |
-| `android/app` | 17,100 lines. 21 files have no Android import already (most of `brands/`, `eq/`, `capture/`, `bluetooth/ControlLink.kt`, `ui/EarbudsActions.kt`, the generated tables). Android Bluetooth is in 19 files (`bluetooth/*Link.kt`, the three finders, `EarbudsConnection`, four brand files, status, sleep upload). |
-| UI | 26 Compose files, foundation only (no Material). Looks are data (`data/looks/*.json`, `generateLooks`); device art is 294 generated vector drawables from `tools/gen_device_art.py`. |
-| Text | 1,683 strings in one `strings.xml`; 86 lines mention the phone or Android. |
+| `android/protocol` | 44,456 lines, 21 brands, plain Kotlin, **no `java.*`/`android.*` imports**, built with the `kotlin.jvm` plugin. |
+| `android/core` | 5,745 lines: brand specs and drivers, equalizer, capture, Bluetooth interfaces, look and string tables, shared by Android and desktop. |
+| `android/app` | 16,861 lines: the Compose screens, plus Android's Bluetooth, widget, notification and quick-settings tile. |
+| `desktop` | 13,142 lines: protocol and core built natively, the shell and UI toolkit, the Windows and Linux shells, and the app. macOS has no shell yet. |
+| UI | The Compose screens use foundation only (no Material). Looks are data (`data/looks/*.json`, `generateLooks`); device art is generated vector drawables from `tools/gen_device_art.py`. |
+| Text | 2,502 strings in one `strings.xml`, with desktop overrides where a computer's wording differs. |
 
 ## Recommendation (requirement 11): Kotlin, compiled natively
 
@@ -46,15 +51,18 @@ plain Android build: making its modules multiplatform would bring the Kotlin/Nat
 (`desktop/`, run with Android's wrapper: `gradlew.bat -p ..\desktop <task>`) and compiles the same source folders; nothing is copied.
 
 ```
-android/protocol  the protocol sources and tests (JVM, as before); tables.gradle.kts holds the generate*Tables tasks for both builds
-android/core      to come: everything about the app that is not a screen or an OS call, plain Kotlin (JVM here)
-android/app       Compose screens + Android's Bluetooth, widget, notification
-desktop/protocol  the same protocol sources built for Windows (Kotlin Multiplatform, mingwX64; macOS later)
-desktop/core      to come: the same core sources
-desktop/ui        to come: the desktop screens and PairFree's own small drawing toolkit, common to Windows and Mac
-desktop/windows   to come: Win32 window, tray, drawing, Bluetooth, audio, updater
+android/protocol  the protocol sources and tests (JVM); tables.gradle.kts holds the generate*Tables tasks for both builds
+android/core      everything about the app that is not a screen or an OS call, plain Kotlin (JVM here)
+android/app       Compose screens + Android's Bluetooth, widget, notification and tile
+desktop/protocol  the same protocol sources built for Windows and Linux (Kotlin Multiplatform; macOS later)
+desktop/core      the same core sources
+desktop/shell     settings, strings, looks and device drawings, common to every desktop system
+desktop/ui        the desktop screens and PairFree's own small drawing toolkit
+desktop/windows   Win32 window, tray, GDI+ drawing, Winsock and WinRT Bluetooth, audio, updater
+desktop/linux     GTK 4 window and StatusNotifier tray, BlueZ serial and GATT (contributed)
+desktop/app       PairFree.exe and pairfree-linux
 desktop/macos     to come: AppKit window, menu bar item, CoreGraphics/CoreText, IOBluetooth/CoreBluetooth
-desktop/spike     phase 0's EXE, kept until desktop/windows replaces it
+desktop/spike     phase 0's EXE, kept until desktop/windows replaced it
 ```
 
 - `core` takes, from `android/app`: `brands/` (specs and drivers; `BrandSpec.open` returns a description of the channel instead of opening an
@@ -70,9 +78,9 @@ desktop/spike     phase 0's EXE, kept until desktop/windows replaces it
 
 ### 2. Desktop UI
 
-Redesigned for a window and a mouse, **one implementation in Kotlin for both systems**: a small retained toolkit in `desktop/ui` (panel, button,
-choice, switch, slider, list, text field, dialog, EQ graph) drawn through a `Canvas` interface that Windows and Mac each back with their own
-drawing calls. Drawing it ourselves is what the looks require anyway (hairlines, Sketchbook's shadows and uneven corners); the look's `shape` and
+Redesigned for a window and a mouse, **one implementation in Kotlin for every desktop system**: a small toolkit in `desktop/ui` (panel, button,
+choice, switch, slider, list, text field, dialog, EQ graph) drawn through a `Canvas` interface that Windows and Linux back with their own
+drawing calls; macOS will add a third. Drawing it ourselves is what the looks require anyway (hairlines, Sketchbook's shadows and uneven corners); the look's `shape` and
 `type` tokens are honoured in the toolkit as they are in `ui/Components.kt`.
 
 **The layout the owner approved from mock-ups on 2026-11-16** (eight boards: the four screens, nothing connected, the tray, and Home in Studio
@@ -118,14 +126,15 @@ Light and Sketchbook):
 
 ### 4. Bluetooth on each system
 
-| Channel | Windows | macOS |
-|---|---|---|
-| Classic serial (most brands) | Winsock Bluetooth sockets by service UUID | IOBluetooth RFCOMM |
-| Bluetooth LE (JBL, QCY, some Sennheiser) | WinRT GATT, called through COM from Kotlin (fiddly; own phase) | CoreBluetooth |
-| L2CAP (AirPods, PSM 0x1001) | Not available to programs (phase 0); see 4.1. | IOBluetooth has L2CAP, but macOS itself talks to AirPods; likely nothing to add |
-| Paired devices, connect audio ("Use for sound") | Windows device enumeration and audio endpoint APIs | IOBluetooth |
+| Channel | Windows | Linux | macOS |
+|---|---|---|---|
+| Classic serial (most brands) | Winsock Bluetooth sockets by service UUID | BlueZ RFCOMM, with the channel from SDP | IOBluetooth RFCOMM |
+| Bluetooth LE (JBL, QCY, some Sennheiser) | WinRT GATT, called through COM from Kotlin | BlueZ GATT (`AcquireNotify` and `WriteValue`) | CoreBluetooth |
+| L2CAP (AirPods, PSM 0x1001) | Not available to programs (phase 0); see 4.1. | Not implemented; see [LINUX.md](LINUX.md) | IOBluetooth has L2CAP, but macOS itself talks to AirPods; likely nothing to add |
+| Paired devices, connect audio ("Use for sound") | Windows device enumeration and audio endpoint APIs | BlueZ's paired-device list | IOBluetooth |
 
-Hearing test, fit test tone and the A30 upload need audio output and a second serial channel: WASAPI/waveOut and CoreAudio behind `TonePlayer`.
+Hearing test, fit test tone and the A30 upload need audio output and a second serial channel: WASAPI/waveOut, `pactl` with `paplay`, `pw-play`
+or `aplay`, and CoreAudio behind `TonePlayer`.
 
 Android-only items and their desktop form: widget and notification → tray; "Record from the official app" → left out (owner: almost no vendor
 has a Windows app); Fast Pair and Find Hub → left out; the Samsung LDAC reminder → a note that Windows chooses the codec; the hidden-API and Android 17
@@ -163,20 +172,21 @@ key exists in the main file, and a string that names the phone or Android must h
   when the signature verifies against the same release key (public half embedded in the script; `openssl`, same 64-byte ECDSA P-256 / SHA-256 file as the EXE's).
   Every release signs the tarball with `tools/release_signing.py sign` as it signs the EXE, and uploads both `.sig` files.
 - Swap: download `PairFree.exe.new`, rename the running EXE to `.old`, move the new one in, restart, delete `.old`. `PairFree.toml` is never touched.
-- CLAUDE.md's hard rule is reworded: "the *Android* app never requests the internet permission; the desktop apps contact GitHub's release API only".
+- The project's hard rule is reworded: "the *Android* app never requests the internet permission; the desktop apps contact GitHub's release API only".
 - No Authenticode certificate (owner): the EXE shows Windows' SmartScreen warning on first run, and `docs/WINDOWS.md` says how to get past it.
 - 64-bit only (owner): Windows 10 1809 or later and Windows 11, x64; ARM PCs run it emulated.
 
 ### 7. Releases (requirement 7)
 
-One version number for all three. The tag builds the APK as now (F-Droid unchanged), `PairFree.exe` on Windows (the same file name in every release: the version is in the program's About and in the release's tag), and the Mac app
-(`PairFree.app`, zipped: macOS needs a bundle for the Bluetooth permission text; unsigned, so users right-click > Open) on a GitHub Actions Mac
-runner. `tools/test_version.py` covers the desktop version constant. README, site and F-Droid text name the platforms; device pages say per brand
-what a platform lacks (AirPods on Windows).
+One version number for Android, Windows and Linux. The tag builds the APK as before (F-Droid unchanged), `PairFree.exe` on Windows (the same
+file name in every release: the version is in the program's About and in the release's tag), and the Linux tarball. The Mac app
+(`PairFree.app`, zipped: macOS needs a bundle for the Bluetooth permission text; unsigned, so users right-click > Open) will come from a GitHub
+Actions Mac runner when phase 6 starts. `tools/test_version.py` covers the desktop version constant. README, site and F-Droid text name the
+platforms; device pages say per brand what a platform lacks (AirPods on Windows and Linux).
 
-## Status (2026-11-17, branch feature/desktop-spike)
+## Status (2026-12-02, PairFree 0.23.1)
 
-Built and tried on a real SoundPEATS H3 under Windows 11:
+Windows is released from 0.16.0 and Linux from 0.23.0; 0.23.1 is the current release. Built and tried on a real SoundPEATS H3 under Windows 11:
 
 - `desktop/` is a build of its own over the shared sources (`protocol`, `android/core`): modules `protocol`, `core`, `shell` (settings file,
   strings table, looks table, device drawings, the generated words of the setting rows and gestures), `ui` (the toolkit, the screens),
@@ -200,31 +210,41 @@ Built and tried on a real SoundPEATS H3 under Windows 11:
   link classes and finders are written from the Android ones and untested; Sennheiser's bonding relies on Windows pairing when an encrypted
   characteristic is read. Windows lists only classic devices when asked for paired ones, so an LE-only pairing (JBL's LE Audio models) does not show in the
   sidebar yet.
-- Not yet: AirPods (Windows gives programs no L2CAP),
-  the A30 sleep upload, the brands' touch controls beyond SOUNDPEATS and Soundcore (they come as rows), right-to-left mirroring, the
-  look's own fonts, the updater and the release pipeline, macOS.
+- Linux (0.23.0, contributed): GTK 4 window, StatusNotifier tray, BlueZ RFCOMM and GATT, `PairFree-<version>-linux-x86_64.tar.gz` with an
+  `install.sh` that checks the libraries and the release signature. The JBL Endurance Peak 4 was tried on real earbuds (batteries, noise control and
+  the rest, live). The LE scan is missing, so QCY, Skullcandy's Qualcomm models and the fallback for JBL, Sennheiser and Baseus cannot open; Bose
+  over USB-C is Windows-only; there is no update check yet. [LINUX.md](LINUX.md) is the users' page.
+- Not yet: AirPods (Windows gives programs no L2CAP, and Linux has no implementation of their settings channel), the A30 sleep upload, the brands'
+  touch controls beyond SOUNDPEATS and Soundcore (they come as rows), right-to-left mirroring, the look's own fonts, screen readers on Windows,
+  macOS. On Linux: the LE scan, and therefore QCY, Skullcandy's Qualcomm models and the fallback for JBL, Sennheiser and Baseus, plus Bose over USB-C.
 
 ## Phases (each on its own short branch, merged when it works)
 
-0. **Spike, the go/no-go**: done 2026-11-16, go (`desktop/spike/RESULTS.md`). Drawing was done with GDI+, whose bindings Kotlin/Native ships;
-   Direct2D or GDI+ is decided in phase 2 after trying Persian text and the equalizer graph.
-1. **Shared modules**: the desktop build compiles `protocol` (done 2026-11-16); `core` extracted from `android/app` with no change in the Android app's behaviour
+0. **Spike, the go/no-go**: **done** 2026-11-16, go (`desktop/spike/RESULTS.md`). Drawing was done with GDI+, whose bindings Kotlin/Native ships;
+   Direct2D or GDI+ was decided in phase 2 after trying Persian text and the equalizer graph.
+1. **Shared modules**: **done** 2026-11-16. The desktop build compiles `protocol`; `core` was extracted from `android/app` with no change in the Android app's behaviour
    (all tests, lint, a 0.14.0 comparison on the emulator). The desktop layout was approved from mock-ups on 2026-11-16 (section 2).
-2. **Windows shell**: toolkit, looks, strings, TOML settings, tray, window behaviour, single instance.
-3. **Windows, serial brands**: every screen for the brands on classic serial channels, tried on the H3, Air5 Pro+ and Space A40; EQ, profiles,
+2. **Windows shell**: **done**. Toolkit, looks, strings, TOML settings, tray, window behaviour, single instance.
+3. **Windows, serial brands**: **done**. Every screen for the brands on classic serial channels, tried on the H3, Air5 Pro+ and Space A40; EQ, profiles,
    controls, device report, hearing and fit tests.
-4. **Windows, Bluetooth LE brands** (JBL, QCY, Sennheiser LE).
-5. **Updater**, release pipeline, docs (README, site, `docs/DESIGN.md`, `CLAUDE.md`, a `docs/WINDOWS.md` for users), first Windows release.
-6. **macOS**: backends in `desktop/macos`, built on a Mac runner (needs the owner's go-ahead to push the workflow), tested by users.
+4. **Windows, Bluetooth LE brands** (JBL, QCY, Sennheiser LE): **implemented, no LE brand tried on Windows yet**.
+5. **Updater**, release pipeline, docs (README, site, `docs/DESIGN.md`, a `docs/WINDOWS.md` for users), first Windows release: **done**, 0.16.0.
+5b. **Linux** (contributed after phase 5): **done**, 0.23.0. GTK 4, BlueZ, the installer, the release tarball and [LINUX.md](LINUX.md).
+6. **macOS**: **not started**. Backends in `desktop/macos`, built on a Mac runner (needs the owner's go-ahead to push the workflow), tested by users.
 
 ## Verification
 
-- Every phase: `python -m unittest discover -s tools`; in the E: mirror `:protocol:test :app:testDebugUnitTest :app:assembleDebug :app:lintDebug`,
-  plus the native build and its smoke tests. Phase 1 additionally proves Android is unchanged (test vectors, emulator screenshots against 0.14.0).
+- Every phase: `python -m unittest discover -s tools`; in the Android build `:protocol:test :app:testDebugUnitTest :app:assembleDebug :app:lintDebug`;
+  in the desktop build `:linux:linuxX64Test :windows:mingwX64Test`; plus the native build and its smoke tests. Phase 1 additionally proved Android
+  was unchanged (test vectors, emulator screenshots against 0.14.0).
 - Windows: run the EXE against the owner's three earbuds; each setting compared with the Android app on the same earbuds; settings file edited by
   hand and reloaded; tray, close and minimise paths; update swap rehearsed against a test release on a fork; a clean Windows 10 and 11 machine or VM.
+- Linux: the JBL Endurance Peak 4 on real earbuds; the diagnostic executable's `channel`, `connect` and `gatt` commands; the installer with and
+  without an unpacked release, and its signature check.
 - Not checkable here: any Mac behaviour, ARM Windows, and every brand the owner has no earbuds for (as on Android: users' reports).
 
 ## Open points (owner)
 
 - Pushing a GitHub Actions workflow for the Mac build when phase 6 comes.
+- Screen readers on Windows need a UI Automation provider, which waits until after the first release.
+- A Windows LE-only pairing (JBL's LE Audio models) does not appear in the sidebar yet, because Windows lists only classic devices as paired.

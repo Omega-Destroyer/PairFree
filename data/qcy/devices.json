@@ -739,7 +739,10 @@
      "setting": "multipoint"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "zero_off": [
+    "2D"
+   ]
   },
   {
    "vendor_id": 6513,
@@ -3100,7 +3103,12 @@
      "setting": "multipoint"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "zero_off": [
+    "23",
+    "24"
+   ],
+   "ldac_excludes_multipoint": true
   },
   {
    "vendor_id": 16760,
@@ -3585,7 +3593,12 @@
      "setting": "multipoint"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "zero_off": [
+    "23",
+    "24"
+   ],
+   "ldac_excludes_multipoint": true
   },
   {
    "vendor_id": 16764,
@@ -3753,7 +3766,12 @@
      ]
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "zero_off": [
+    "23",
+    "24"
+   ],
+   "ldac_excludes_multipoint": true
   },
   {
    "vendor_id": 16765,
@@ -3921,7 +3939,12 @@
       }
      ]
     }
-   ]
+   ],
+   "zero_off": [
+    "23",
+    "24"
+   ],
+   "ldac_excludes_multipoint": true
   },
   {
    "vendor_id": 16767,
@@ -5738,7 +5761,12 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "zero_off": [
+    "23",
+    "24"
+   ],
+   "ldac_excludes_multipoint": true
   },
   {
    "vendor_id": 18297,
@@ -5876,7 +5904,10 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "zero_off": [
+    "2A"
+   ]
   },
   {
    "vendor_id": 18298,
@@ -6034,7 +6065,10 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "zero_off": [
+    "24"
+   ]
   },
   {
    "vendor_id": 18299,
@@ -6151,7 +6185,10 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "zero_off": [
+    "24"
+   ]
   },
   {
    "vendor_id": 18300,
@@ -6309,7 +6346,10 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "zero_off": [
+    "24"
+   ]
   },
   {
    "vendor_id": 18301,
@@ -6426,7 +6466,10 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "zero_off": [
+    "24"
+   ]
   },
   {
    "vendor_id": 18302,
@@ -6564,7 +6607,10 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "zero_off": [
+    "2A"
+   ]
   },
   {
    "vendor_id": 18303,
@@ -6685,7 +6731,12 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "zero_off": [
+    "23",
+    "24"
+   ],
+   "ldac_excludes_multipoint": true
   },
   {
    "vendor_id": 18801,
@@ -16429,7 +16480,10 @@
      "setting": "sleep_mode"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "zero_off": [
+    "2A"
+   ]
   },
   {
    "vendor_id": 19785,
@@ -16776,7 +16830,8 @@
      "setting": "multipoint"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "ldac_excludes_multipoint": true
   },
   {
    "vendor_id": 19787,
@@ -16922,7 +16977,11 @@
      "setting": "sleep_mode"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "zero_off": [
+    "2A"
+   ],
+   "ldac_excludes_multipoint": true
   },
   {
    "vendor_id": 19788,
@@ -17060,7 +17119,10 @@
      "setting": "sleep_mode"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "zero_off": [
+    "2A"
+   ]
   },
   {
    "vendor_id": 19789,
@@ -17206,7 +17268,11 @@
      "setting": "sleep_mode"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "zero_off": [
+    "2A"
+   ],
+   "ldac_excludes_multipoint": true
   },
   {
    "vendor_id": 19790,
@@ -17382,7 +17448,8 @@
      "setting": "multipoint"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "ldac_excludes_multipoint": true
   },
   {
    "vendor_id": 19791,
@@ -17510,7 +17577,8 @@
      "setting": "multipoint"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "ldac_excludes_multipoint": true
   },
   {
    "vendor_id": 19794,
@@ -17645,7 +17713,10 @@
      ]
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "zero_off": [
+    "2D"
+   ]
   },
   {
    "vendor_id": 19795,
@@ -17780,7 +17851,10 @@
      ]
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "zero_off": [
+    "2D"
+   ]
   },
   {
    "vendor_id": 19796,
@@ -17919,7 +17993,10 @@
      ]
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "zero_off": [
+    "2D"
+   ]
   },
   {
    "vendor_id": 19797,
@@ -18069,7 +18146,11 @@
      ]
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "zero_off": [
+    "27",
+    "40"
+   ]
   },
   {
    "vendor_id": 19798,
@@ -18197,7 +18278,10 @@
      "setting": "multipoint"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "zero_off": [
+    "40"
+   ]
   },
   {
    "vendor_id": 19799,
@@ -18347,7 +18431,11 @@
      ]
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "zero_off": [
+    "27",
+    "40"
+   ]
   },
   {
    "vendor_id": 19801,
@@ -18497,7 +18585,11 @@
      ]
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "zero_off": [
+    "27",
+    "40"
+   ]
   },
   {
    "vendor_id": 19802,
@@ -18775,7 +18867,12 @@
       }
      ]
     }
-   ]
+   ],
+   "zero_off": [
+    "27",
+    "40"
+   ],
+   "ldac_excludes_multipoint": true
   },
   {
    "vendor_id": 19804,
@@ -18929,7 +19026,12 @@
       }
      ]
     }
-   ]
+   ],
+   "zero_off": [
+    "27",
+    "40"
+   ],
+   "ldac_excludes_multipoint": true
   },
   {
    "vendor_id": 19805,
@@ -23095,7 +23197,10 @@
     }
    ],
    "sleep_timer": true,
-   "fit_test": true
+   "fit_test": true,
+   "zero_off": [
+    "2A"
+   ]
   },
   {
    "vendor_id": 23873,
@@ -23254,7 +23359,11 @@
     }
    ],
    "sleep_timer": true,
-   "fit_test": true
+   "fit_test": true,
+   "zero_off": [
+    "2A",
+    "2D"
+   ]
   },
   {
    "vendor_id": 23874,
@@ -23449,7 +23558,10 @@
     }
    ],
    "sleep_timer": true,
-   "fit_test": true
+   "fit_test": true,
+   "zero_off": [
+    "2A"
+   ]
   },
   {
    "vendor_id": 23875,
@@ -23655,7 +23767,10 @@
     }
    ],
    "sleep_timer": true,
-   "fit_test": true
+   "fit_test": true,
+   "zero_off": [
+    "2A"
+   ]
   },
   {
    "vendor_id": 23878,
@@ -23814,7 +23929,11 @@
     }
    ],
    "sleep_timer": true,
-   "fit_test": true
+   "fit_test": true,
+   "zero_off": [
+    "2A",
+    "2D"
+   ]
   },
   {
    "vendor_id": 23879,
@@ -24009,7 +24128,10 @@
     }
    ],
    "sleep_timer": true,
-   "fit_test": true
+   "fit_test": true,
+   "zero_off": [
+    "2A"
+   ]
   },
   {
    "vendor_id": 23880,
@@ -24197,7 +24319,10 @@
      "setting": "multipoint"
     }
    ],
-   "fit_test": true
+   "fit_test": true,
+   "zero_off": [
+    "2A"
+   ]
   },
   {
    "vendor_id": 23881,
@@ -24385,7 +24510,10 @@
      "setting": "multipoint"
     }
    ],
-   "fit_test": true
+   "fit_test": true,
+   "zero_off": [
+    "2A"
+   ]
   },
   {
    "vendor_id": 23883,
@@ -24580,7 +24708,10 @@
      "setting": "multipoint"
     }
    ],
-   "fit_test": true
+   "fit_test": true,
+   "zero_off": [
+    "2A"
+   ]
   },
   {
    "vendor_id": 23884,
@@ -24768,7 +24899,10 @@
      "setting": "multipoint"
     }
    ],
-   "fit_test": true
+   "fit_test": true,
+   "zero_off": [
+    "2A"
+   ]
   },
   {
    "vendor_id": 23885,
@@ -24954,7 +25088,10 @@
     "extra_actions": {
      "11": "noise_control"
     }
-   }
+   },
+   "zero_off": [
+    "24"
+   ]
   },
   {
    "vendor_id": 32882,
@@ -25122,7 +25259,10 @@
     "extra_actions": {
      "11": "noise_control"
     }
-   }
+   },
+   "zero_off": [
+    "24"
+   ]
   },
   {
    "vendor_id": 32883,
@@ -25297,7 +25437,10 @@
     "extra_actions": {
      "11": "noise_control"
     }
-   }
+   },
+   "zero_off": [
+    "24"
+   ]
   },
   {
    "vendor_id": 32884,
@@ -25474,7 +25617,10 @@
      "11": "noise_control"
     }
    },
-   "fit_test": true
+   "fit_test": true,
+   "zero_off": [
+    "24"
+   ]
   },
   {
    "vendor_id": 32885,
@@ -25651,7 +25797,10 @@
      "11": "noise_control"
     }
    },
-   "fit_test": true
+   "fit_test": true,
+   "zero_off": [
+    "24"
+   ]
   },
   {
    "vendor_id": 32886,
@@ -25842,7 +25991,14 @@
      "11": "noise_control"
     }
    },
-   "fit_test": true
+   "fit_test": true,
+   "zero_off": [
+    "23",
+    "24",
+    "27",
+    "2A"
+   ],
+   "ldac_excludes_multipoint": true
   },
   {
    "vendor_id": 32887,
@@ -26021,7 +26177,10 @@
      "11": "noise_control"
     }
    },
-   "fit_test": true
+   "fit_test": true,
+   "zero_off": [
+    "24"
+   ]
   },
   {
    "vendor_id": 32889,
@@ -26204,7 +26363,12 @@
      "11": "noise_control"
     }
    },
-   "fit_test": true
+   "fit_test": true,
+   "zero_off": [
+    "23",
+    "24"
+   ],
+   "ldac_excludes_multipoint": true
   },
   {
    "vendor_id": 32890,
@@ -26332,7 +26496,14 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "zero_off": [
+    "09",
+    "23",
+    "24",
+    "40"
+   ],
+   "ldac_excludes_multipoint": true
   },
   {
    "vendor_id": 32891,
@@ -26515,7 +26686,13 @@
    "reports": [
     "data/qcy/reports/N65_807B_2.0.11.txt"
    ],
-   "fit_test": true
+   "fit_test": true,
+   "zero_off": [
+    "23",
+    "24",
+    "27"
+   ],
+   "ldac_excludes_multipoint": true
   },
   {
    "vendor_id": 32892,
@@ -26694,7 +26871,10 @@
      "11": "noise_control"
     }
    },
-   "fit_test": true
+   "fit_test": true,
+   "zero_off": [
+    "24"
+   ]
   },
   {
    "vendor_id": 32893,
@@ -26885,7 +27065,14 @@
      "11": "noise_control"
     }
    },
-   "fit_test": true
+   "fit_test": true,
+   "zero_off": [
+    "23",
+    "24",
+    "27",
+    "2A"
+   ],
+   "ldac_excludes_multipoint": true
   },
   {
    "vendor_id": 32894,
@@ -27065,7 +27252,13 @@
      "11": "noise_control"
     }
    },
-   "fit_test": true
+   "fit_test": true,
+   "zero_off": [
+    "23",
+    "24",
+    "27"
+   ],
+   "ldac_excludes_multipoint": true
   },
   {
    "vendor_id": 36977,
@@ -27244,7 +27437,10 @@
      "11": "noise_control"
     }
    },
-   "fit_test": true
+   "fit_test": true,
+   "zero_off": [
+    "24"
+   ]
   }
  ]
 }

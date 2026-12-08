@@ -111,6 +111,11 @@ public data class QcyModel(
     val zeroOff: Set<Int> = emptySet(),
     /** Multipoint and LDAC are one either-or setting: a multipoint write first sends LDAC the other way (the Capsule3 Pro). */
     val multipointSwapsLdac: Boolean = false,
+    /**
+     * LDAC and two devices exclude each other: the earbuds restart and turn the other off when one is turned on (the control panel's note on either
+     * switch, `ldac_excludes_multipoint` in data/qcy/devices.json). QCY's app sends only the switch turned.
+     */
+    val ldacExcludesMultipoint: Boolean = false,
     /** The EQ goes as SOUNDPEATS' full curve on the EQ characteristic, type 00 (docs/soundpeats/PROTOCOL.md section 10.5). */
     val soundpeatsEq: Boolean = false,
 ) {

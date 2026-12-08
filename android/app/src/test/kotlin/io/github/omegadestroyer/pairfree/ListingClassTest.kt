@@ -2,6 +2,7 @@ package io.github.omegadestroyer.pairfree
 
 import io.github.omegadestroyer.pairfree.brands.Brands
 import io.github.omegadestroyer.pairfree.brands.FairbudsSpec
+import io.github.omegadestroyer.pairfree.brands.JblSpec
 import io.github.omegadestroyer.pairfree.brands.NothingSpec
 import io.github.omegadestroyer.pairfree.brands.QcySpec
 import io.github.omegadestroyer.pairfree.brands.SonySpec
@@ -39,6 +40,12 @@ class ListingClassTest {
         // Issue #202: a WF-C500 pairs with 0x1F00 on a Xiaomi phone running Android 16.
         for (c in listOf(null, uncategorised, misc)) assertTrue(SonySpec.listedForClass(c), "class $c")
         assertFalse(SonySpec.listedForClass(phone))
+    }
+
+    @Test fun jblAcceptsThemToo() {
+        // Issue #229: a JBL TUNE BUDS pairs with 0x0000.
+        for (c in listOf(null, uncategorised, misc)) assertTrue(JblSpec.listedForClass(c), "class $c")
+        assertFalse(JblSpec.listedForClass(phone))
     }
 
     @Test fun aBrandWithoutTheFlagStillNeedsAudio() {

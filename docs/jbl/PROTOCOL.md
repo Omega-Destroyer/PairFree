@@ -200,7 +200,8 @@ feature family the sound effect, the audio limiter and Hi-Res are feature record
 | Audio limiter | `AudioLimiterCard` | feature `35` | | 1 on |
 | Hi-Res audio | `HiResAudioCard` | feature `59` | | 1 on |
 | Low volume EQ | `LowVolumeEq`, `LowEQCompensationCard` | `9E` (direct), feature `24` | `01` | `02` (write `00`), on |
-| Find My Buds | `FindMyBudCard` | `36` | | one value per earbud: `11` start the left, `10` the right, `01` stop the left, `00` the right |
+| Find My Buds (older BES classes) | `FindMyBudCard` | `36` | | one value per earbud: `11` start the left, `10` the right, `01` stop the left, `00` the right |
+| Find My Buds (`FIND_ME_STATUS`) | `FindMyBudCard` | `23` | `01` | `02`, left, right (1 beeping); write `00`, left, right: `01` beep, `00` stop, `FF` leave as it is |
 
 Smart Audio & Video goes over two sets of commands. JBL's app has two status classes with the same methods and the same
 bytes for everything but this: `HmProtocol3DeviceStatusControl` (`SmartSwitchCmd`, `80` as in the table) and
@@ -221,8 +222,20 @@ matched on as many numbers as the model gives. The sound effect's names come fro
 list's `mEffectList` (`effects`); every model so far has Natural, more treble and more bass. JBL's
 configs put the sound effect and audio limiter with the call settings (`CallModeItems`), so
 PairFree shows them there; whether they act on calls alone has not been checked. The balance's
-middle is no balance at all, which PairFree writes as off. Find My Buds has no read; PairFree
-starts both earbuds and lets the user mute either, as on Galaxy Buds.
+middle is no balance at all, which PairFree writes as off. Find My Buds goes two ways (issue #229,
+read 2026-12-06): the older BES control classes (`TuneFlexControl`, `Tune130Control`, `Tune230Control`,
+`TuneBeamControl`, `LiveFlexControl`, `LivePro2Control`, `ReflectProSdkControl`, `EnduranceRaceSdkControl`,
+`EndurancePeak3Control` and `BesSdkControl`'s, such as the Tour Pro+ and Live 300TWS) call
+`BesDeviceStatusControl.setFindMyBuds`, which writes `36` one earbud at a time and has no read. The
+newer BES classes (`TuneBudsControl`, `WaveControl`, `TourPro2Control`, `SoundGearSenseControl`,
+`LiveBeam3Control`, `LiveFlex3Control`, `Tune520BTControl`, `Tune720BTControl`) and every protocol 3
+class (`TuneFlex2Control`, `TuneBuds2Control`, `TuneBeam2Control`, `VibeBuds2Control`,
+`VibeFlex2Control`, `WaveBuds2Control`, `WaveFlex2Control`) send `MessageID.FIND_ME_STATUS`, which
+`BesDeviceStatusControl` and `HmProtocol3DeviceStatusControl` (case 22) write with `BeepingCmd`:
+`AA 23 03 00 L R`, then the read `AA 23 01 01`, answered `AA 23 03 02 L R`. The models whose class
+sends it carry `"find": "status"` in devices.json. PairFree starts both earbuds and lets the user mute
+either, as on Galaxy Buds; on the `23` models a mute writes `FF` for the other earbud (JBL's
+`LEFT_SILENT`, `RIGHT_SILENT`), and an answer with both earbuds silent ends the search on screen.
 
 Protocol 4 (section 6) has each as a feature, one byte with the status in bit 7 and the level in
 bits 0 to 6 unless said: `4111` Smart Audio & Video (the four numbers, two bytes each, low first),
@@ -695,7 +708,7 @@ Connection `BLE`: service `5052494D-2DAB-0341-6972-6F6861424C45`; PairFree write
 `43484152-2DAB-3241-6972-6F6861424C45` and takes notifications from `43484152-2DAB-3141-6972-6F6861424C45`, asking
 for a 517-byte MTU (`GattLinkParam`). The LE side is found as in section 3.
 
-**Which transport (read in 5.37.10 on 2026-12-03, issue #171).** The product list's `connectType` does not decide it for the Airoha models whose control class is in `com.harman.cmdctrl.imp.control.u3.airoha` (Vibe Beam 2, Wave Beam 2, Endurance Race 2, Tune 775NC and 777NC, Quantum 910, 910P and 910X): the app finds them through the phone's A2DP-connected list, `gi.c.t` sets `PROTOCOL_SPP` unconditionally, and `AirohaConnector` builds a serial link on `...0099-AABBCCDDEEFF` at the paired classic address with a secure RFCOMM socket; its LE scan handlers (`gn.f0.onFound`, `onFoundLEADevice`) return early for an Airoha device ("isAirohaDevice"), so it never opens GATT to them. `data/jbl/devices.json` therefore says `BT` for these eight models, though the product list says `BLE`; before 0.23.1 PairFree followed the list and tried GATT on the classic address and on a scanned one, which gave a Vibe Beam 2 no answer (issue #171). The LE service is kept for earbuds paired as LE-only (LE Audio, above). No user has tried these earbuds with the serial route yet. The Tune 670NC and 770NC, which have an LE Audio class too, keep `BLE`: checked: only the `u3.airoha` classes and the A2DP discovery path were opened for issue #171, and the `u3.lea` classes are a separate question.
+**Which transport (read in 5.37.10 on 2026-12-03, issue #171).** The product list's `connectType` does not decide it for the Airoha models whose control class is in `com.harman.cmdctrl.imp.control.u3.airoha` (Vibe Beam 2, Wave Beam 2, Endurance Race 2, Tune 775NC and 777NC, Quantum 910, 910P and 910X): the app finds them through the phone's A2DP-connected list, `gi.c.t` sets `PROTOCOL_SPP` unconditionally, and `AirohaConnector` builds a serial link on `...0099-AABBCCDDEEFF` at the paired classic address with a secure RFCOMM socket; its LE scan handlers (`gn.f0.onFound`, `onFoundLEADevice`) return early for an Airoha device ("isAirohaDevice"), so it never opens GATT to them. `data/jbl/devices.json` therefore says `BT` for these eight models, though the product list says `BLE`; before 0.23.1 PairFree followed the list and tried GATT on the classic address and on a scanned one, which gave a Vibe Beam 2 no answer (issue #171). The LE service is kept for earbuds paired as LE-only (LE Audio, above). No user has tried these earbuds with the serial route yet. The Tune 670NC and 770NC (`20B5`, `20B6`, `20B7`, `20B8`) say `BT` too since issue #247 (read 2026-12-06): their product list entries name `com.harman.cmdctrl.imp.control.u3.lea.Tune670ncControl` and `...lea.Tune770ncControl` in both `cmdCtrlList` and `leaCtrl` (`AppTool.getControlInfo` takes `cmdCtrlList`'s first entry, and `leaCtrl` only for `PROTOCOL_LEA`), so the `u3.airoha` classes of the same name are used by the 775NC and 777NC alone. `LeaAhBaseControl.connect` hands the device to `gi.a.w`, which for any protocol but `PROTOCOL_LEA` sets `PROTOCOL_SPP` on the classic address and opens Airoha's SDK connector (`AirohaHmSDK` for AB155x), the same serial link as above; only a device paired over LE Audio goes to the LE address, which PairFree already covers with Airoha's LE service on an LE-only pairing. Before this PairFree tried GATT on the classic address and a scan, and a Tune 770NC paired classic-only (services 1101, 110B, 110E, 111E and fe010000-1234-5678-abcd-00805f9b34fb) gave no answer (issue #247).
 
 **Opening** (`AirohaConnector`, `AirohaDeviceConnector`, the control classes' `getAllCommands`):
 

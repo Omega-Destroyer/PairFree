@@ -67,7 +67,8 @@ class JblRaceTest {
         assertEquals(Form.HEADPHONES, model("JBL Tune 775NC").form)
         // The LE Audio models, on the same Airoha layer.
         assertEquals(JblModel.Family.AIROHA, model("JBL Tour Pro 3").family)
-        assertTrue(model("JBL Tune 670NC").gatt)
+        // The Tune 670NC and 770NC: their u3.lea class opens the serial link unless the pairing is LE Audio (gi.a.w, issue #247).
+        for (name in listOf("JBL Tune 670NC", "JBL Tune 770NC")) assertFalse(model(name).gatt, "$name is reached over Airoha's serial channel")
         assertEquals(model("JBL Tune 770NC"), JblModels.of(0x20B8))
     }
 

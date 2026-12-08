@@ -181,6 +181,15 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
         if (kit.reportsAa(command)) return kit.aa(command, p)
         when (command) {
             JblCommand.SMART_SWITCH -> if (p.u8(0) == RET && p.size >= 9) smartSwitch = (0 until 4).map { p.u16(1 + it * 2) }
+            // Find My Buds' state (BeepingCmd.parse): 02, then the left and the right earbud, 1 beeping. Both silent ends the search,
+            // as when the earbuds stop on their own.
+            JblCommand.FIND_ME_STATUS -> if (model.findStatus && p.u8(0) == RET && p.size >= 3) {
+                val left = p.u8(1) == 1
+                val right = p.u8(2) == 1
+                finding = left || right
+                mutedLeft = finding && !left
+                mutedRight = finding && !right
+            }
             // The BES models' reply holds the four numbers with no sub-command in front.
             JblCommand.SMART_SWITCH_BES_REPLY -> if (p.size >= 8) smartSwitch = (0 until 4).map { p.u16(it * 2) }
             // 05 and the type; 02 is the prompt language's version, which PairFree does not show.
@@ -795,6 +804,8 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
         return when {
             p4 -> beep(!mutedLeft, !mutedRight)
             race -> listOf(findMe(left, !muted))
+            // One earbud changed, the other left as it is (FF), as JBL's LEFT_SILENT and LEFT_BEEPING write it.
+            model.findStatus -> listOf(findStatus(if (left) !muted else null, if (left) null else !muted), FIND_STATUS_READ)
             else -> listOf(JblPacket.of(JblCommand.BEEPING, beepValue(left, !muted)))
         }
     }
@@ -813,8 +824,20 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
             val value = ((if (right) 1 else 0) shl 6) or ((if (left) 1 else 0) shl 5) or 0x1F
             return listOf(JblP4Packet.set(JblP4.FEATURE_FIND_MY_BUDS to byteArrayOf(value.toByte())))
         }
+        // Both earbuds in one write, then the read JBL's app sends after it (setFindMyBuds, getFindMyBuds).
+        if (model.findStatus) return listOf(findStatus(left, right), FIND_STATUS_READ)
         // One earbud per command, as JBL's app sends them.
         return listOf(JblPacket.of(JblCommand.BEEPING, beepValue(true, left)), JblPacket.of(JblCommand.BEEPING, beepValue(false, right)))
+    }
+
+    /** FIND_ME_STATUS's write (BeepingCmd.toBytesSet): 00, then each earbud 01 to beep, 00 to stop, FF ([null]) to leave as it is. */
+    private fun findStatus(left: Boolean?, right: Boolean?): JblPacket =
+        JblPacket.of(JblCommand.FIND_ME_STATUS, SET, findByte(left), findByte(right))
+
+    private fun findByte(on: Boolean?): Int = when (on) {
+        null -> FIND_LEAVE
+        true -> 1
+        false -> 0
     }
 
     private fun beepValue(left: Boolean, on: Boolean): Int = when {
@@ -954,6 +977,7 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
 
         private val AA_COMMANDS = setOf(
             JblCommand.FUNCTION_BUTTON, JblCommand.TOUCH_PANEL,
+            JblCommand.FIND_ME_STATUS,
             JblCommand.SMART_SWITCH, JblCommand.SMART_SWITCH_BES_REPLY, JblCommand.VOICE_PROMPTS, JblCommand.BALANCE, JblCommand.VOICE_AWARE,
             JblCommand.SAFE_SOUND, JblCommand.SPATIAL, JblCommand.SPEAK_TO_CHAT, JblCommand.GESTURES, JblCommand.LOW_VOLUME_EQ,
         )
@@ -994,6 +1018,10 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
 
         // Speak to chat: the seconds before the music comes back (SpeakToChatCard).
         private val TALK_SECONDS = listOf(5, 15, 20)
+
+        // FIND_ME_STATUS's read (BeepingCmd.toBytesReq) and its "leave this earbud" byte.
+        private val FIND_STATUS_READ = JblPacket.of(JblCommand.FIND_ME_STATUS, 0x01)
+        private const val FIND_LEAVE = 0xFF
 
         // Command 36's values (CmdBase.values_ear_beeping by BesBeepingType).
         private const val STOP_RIGHT = 0x00

@@ -37,6 +37,8 @@
     "sc_a10_volume": "setting_sc_a10_volume",
     "sc_adaptive_noise": "setting_sc_adaptive_noise",
     "sc_ambient_sound_prompt": "setting_sc_ambient_sound_prompt",
+    "sc_anc_custom_level": "setting_anc_level",
+    "sc_anc_scene": "setting_a3959_scene",
     "sc_anc_sensor": "setting_sc_anc_sensor",
     "sc_auto_power_off": "setting_sc_auto_power_off",
     "sc_bass_up": "setting_sc_bass_up",
@@ -103,6 +105,7 @@
     "sc_super_hearing": "setting_sc_super_hearing",
     "sc_super_volume": "setting_sc_super_volume",
     "sc_surround_sound": "setting_sc_surround_sound",
+    "sc_transparency_kind": "setting_transparency_mode",
     "sc_vibration": "setting_sc_vibration",
     "sc_voice_commands": "setting_sc_voice_commands",
     "sc_voice_language": "setting_sc_voice_language",
@@ -260,6 +263,23 @@
         "setting_sc_keep_playing"
       ]
     },
+    "t_sc_anc_scene": {
+      "@any": [
+        "{any}"
+      ],
+      "custom": [
+        "setting_eq_custom"
+      ],
+      "indoor": [
+        "a3959_indoor"
+      ],
+      "outdoor": [
+        "a3959_outdoor"
+      ],
+      "transport": [
+        "a3959_transport"
+      ]
+    },
     "t_sc_calibrate_": {
       "*": [
         "setting_sc_failed"
@@ -396,6 +416,17 @@
         "setting_sc_press_softest"
       ]
     },
+    "t_sc_transparency_kind": {
+      "@any": [
+        "{any}"
+      ],
+      "full": [
+        "setting_sc_full_transparency"
+      ],
+      "vocal": [
+        "setting_sc_vocal_mode"
+      ]
+    },
     "t_sc_voice_language": {
       "*": [
         "setting_sc_language_english"
@@ -432,6 +463,7 @@
     "a3959_scene": "t_a3959_scene",
     "sc_a10_countdown": "t_sc_a10_countdown",
     "sc_a10_play_time": "t_sc_a10_countdown",
+    "sc_anc_scene": "t_sc_anc_scene",
     "sc_calibrate_": "t_sc_calibrate_",
     "sc_calibrate_in_ear": "t_sc_calibrate_",
     "sc_calibrate_in_ear_result": "t_sc_calibrate_",
@@ -450,6 +482,7 @@
     "sc_neck_report": "t_sc_neck_report",
     "sc_personal_anc_result": "t_sc_calibrate_",
     "sc_press_sensitivity": "t_sc_press_sensitivity",
+    "sc_transparency_kind": "t_sc_transparency_kind",
     "sc_voice_language": "t_sc_voice_language"
   },
   "option_prefixes": {},
@@ -501,5 +534,9 @@
       ],
       "origin": true
     }
+  },
+  "strings": {
+    "setting_sc_full_transparency": "Fully transparent",
+    "setting_sc_vocal_mode": "Vocal mode"
   }
 }

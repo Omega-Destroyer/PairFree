@@ -34,6 +34,8 @@ object SoundcoreRows {
             "sc_a10_volume" to "setting_sc_a10_volume",
             "sc_adaptive_noise" to "setting_sc_adaptive_noise",
             "sc_ambient_sound_prompt" to "setting_sc_ambient_sound_prompt",
+            "sc_anc_custom_level" to "setting_anc_level",
+            "sc_anc_scene" to "setting_a3959_scene",
             "sc_anc_sensor" to "setting_sc_anc_sensor",
             "sc_auto_power_off" to "setting_sc_auto_power_off",
             "sc_bass_up" to "setting_sc_bass_up",
@@ -100,6 +102,7 @@ object SoundcoreRows {
             "sc_super_hearing" to "setting_sc_super_hearing",
             "sc_super_volume" to "setting_sc_super_volume",
             "sc_surround_sound" to "setting_sc_surround_sound",
+            "sc_transparency_kind" to "setting_transparency_mode",
             "sc_vibration" to "setting_sc_vibration",
             "sc_voice_commands" to "setting_sc_voice_commands",
             "sc_voice_language" to "setting_sc_voice_language",
@@ -197,6 +200,13 @@ object SoundcoreRows {
                 "@any" to listOf("{any}"),
                 "keep" to listOf("setting_sc_keep_playing"),
             ),
+            "t_sc_anc_scene" to mapOf(
+                "@any" to listOf("{any}"),
+                "custom" to listOf("setting_eq_custom"),
+                "indoor" to listOf("a3959_indoor"),
+                "outdoor" to listOf("a3959_outdoor"),
+                "transport" to listOf("a3959_transport"),
+            ),
             "t_sc_calibrate_" to mapOf(
                 "*" to listOf("setting_sc_failed"),
                 "@any" to listOf("{any}"),
@@ -253,6 +263,11 @@ object SoundcoreRows {
                 "soft" to listOf("setting_sc_press_soft"),
                 "softest" to listOf("setting_sc_press_softest"),
             ),
+            "t_sc_transparency_kind" to mapOf(
+                "@any" to listOf("{any}"),
+                "full" to listOf("setting_sc_full_transparency"),
+                "vocal" to listOf("setting_sc_vocal_mode"),
+            ),
             "t_sc_voice_language" to mapOf(
                 "*" to listOf("setting_sc_language_english"),
                 "@any" to listOf("{any}"),
@@ -283,6 +298,7 @@ object SoundcoreRows {
             "a3959_scene" to "t_a3959_scene",
             "sc_a10_countdown" to "t_sc_a10_countdown",
             "sc_a10_play_time" to "t_sc_a10_countdown",
+            "sc_anc_scene" to "t_sc_anc_scene",
             "sc_calibrate_" to "t_sc_calibrate_",
             "sc_calibrate_in_ear" to "t_sc_calibrate_",
             "sc_calibrate_in_ear_result" to "t_sc_calibrate_",
@@ -301,6 +317,7 @@ object SoundcoreRows {
             "sc_neck_report" to "t_sc_neck_report",
             "sc_personal_anc_result" to "t_sc_calibrate_",
             "sc_press_sensitivity" to "t_sc_press_sensitivity",
+            "sc_transparency_kind" to "t_sc_transparency_kind",
             "sc_voice_language" to "t_sc_voice_language",
         ),
         levels = mapOf(

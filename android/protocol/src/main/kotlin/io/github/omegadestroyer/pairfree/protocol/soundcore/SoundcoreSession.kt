@@ -236,7 +236,7 @@ public class SoundcoreSession(public val model: String) : FitTest {
                 if (switches.isEmpty()) null else SettingGroup("sc_device", SettingTab.DEVICE, switches),
                 if (home.isEmpty()) null else SettingGroup("sleep_sound", SettingTab.HOME, home),
                 if (rows.filterNot { it in home }.isEmpty()) null else SettingGroup("sleep", SettingTab.DEVICE, rows.filterNot { it in home }),
-                (a3954SoundRows(s) ?: a3959SoundRows(s))?.takeIf { it.isNotEmpty() }?.let { SettingGroup("noise", SettingTab.HOME, it) },
+                (a3954SoundRows(s) ?: a3959SoundRows(s) ?: a3951SoundRows(s))?.takeIf { it.isNotEmpty() }?.let { SettingGroup("noise", SettingTab.HOME, it) },
                 a3959FeatureRows(s)?.takeIf { it.isNotEmpty() }?.let { SettingGroup("other", SettingTab.DEVICE, it) },
                 a3954FeatureRows(s)?.takeIf { it.isNotEmpty() }?.let { SettingGroup("other", SettingTab.DEVICE, it) },
                 limitRows(s).takeIf { it.isNotEmpty() }?.let { SettingGroup("sc_limit", SettingTab.SOUND, it) },
@@ -359,6 +359,47 @@ public class SoundcoreSession(public val model: String) : FitTest {
             else -> return null
         }
         normalizeModes(bytes, s.layout.features)
+        lastState = s.with("sound_modes", bytes)
+        soundModes = bytes.copyOf()
+        return listOf(SoundcorePacket(SoundcoreCommand.SET_SOUND_MODES, bytes))
+    }
+
+    /**
+     * The A3951 family's noise control sub-modes (docs/soundcore/PROTOCOL.md, section 10; Soundcore 2.9.9 and 5.0.35's `A3951DeviceManager`, `A3951ANC`,
+     * `A3951AmbientSoundActivity`, `A3951AmbientModel.getAmbientSoundParam`): the four bytes are the mode (0 noise cancelling, 1 transparency, 2 normal),
+     * the noise cancelling scene (0 transport, 1 outdoor, 2 indoor, 3 custom), the transparency kind (0 full, 1 vocal) and the custom level (0 to 10).
+     * The scenes show where the app's parser sets `mHasAncSubItem` (not the Life Q20 nor the Life Q20+), the transparency kinds where it sets
+     * `mHasTransSubItem` (the Life Dot 2 NC, Life A2 NC and Liberty Air 2 Pro), custom and its level only on the Liberty Air 2 Pro (A3951).
+     */
+    private fun a3951SoundRows(s: SoundcoreState): List<Setting>? {
+        val features = s.layout.features
+        if (A3951_SCENES !in features && A3951_TRANS !in features) return null
+        val b = s.field("sound_modes")?.takeIf { it.size >= 4 } ?: return null
+        val scenes = a3951Scenes(features)
+        return listOfNotNull(
+            if (b.u8(0) == 0 && A3951_SCENES in features) Setting.Choice(A3951_SCENE_ROW, scenes.getOrNull(b.u8(1)), scenes) else null,
+            if (b.u8(0) == 0 && A3951_CUSTOM in features && b.u8(1) == 3) Setting.Level(A3951_CUSTOM_ROW, b.u8(3).coerceIn(0, 10), 0, 10) else null,
+            if (b.u8(0) == 1 && A3951_TRANS in features) Setting.Choice(A3951_TRANS_ROW, A3951_TRANS_KINDS.getOrNull(b.u8(2)), A3951_TRANS_KINDS) else null,
+        )
+    }
+
+    private fun a3951Scenes(features: Set<String>) = if (A3951_CUSTOM in features) A3951_SCENE_NAMES + "custom" else A3951_SCENE_NAMES
+
+    /** The write for a change to one of [a3951SoundRows]: `06 81` with the four bytes as reported and the one field changed, as the app's `m1` sends them. */
+    private fun a3951Change(s: SoundcoreState, change: SettingChange): List<SoundcorePacket>? {
+        if (a3951SoundRows(s) == null) return null
+        val bytes = s.field("sound_modes")?.takeIf { it.size >= 4 }?.copyOf() ?: return null
+        when {
+            change is SettingChange.Choice && change.key == A3951_SCENE_ROW && A3951_SCENES in s.layout.features ->
+                bytes[1] = a3951Scenes(s.layout.features).indexOf(change.option).takeIf { it >= 0 }?.toByte() ?: return null
+            change is SettingChange.Choice && change.key == A3951_TRANS_ROW && A3951_TRANS in s.layout.features ->
+                bytes[2] = A3951_TRANS_KINDS.indexOf(change.option).takeIf { it >= 0 }?.toByte() ?: return null
+            change is SettingChange.Level && change.key == A3951_CUSTOM_ROW && A3951_CUSTOM in s.layout.features -> {
+                bytes[1] = 3
+                bytes[3] = change.value.coerceIn(0, 10).toByte()
+            }
+            else -> return null
+        }
         lastState = s.with("sound_modes", bytes)
         soundModes = bytes.copyOf()
         return listOf(SoundcorePacket(SoundcoreCommand.SET_SOUND_MODES, bytes))
@@ -660,6 +701,7 @@ public class SoundcoreSession(public val model: String) : FitTest {
         if (change.key == FIND || change.key == FIND_PHONE || change.key == MUTE_LEFT || change.key == MUTE_RIGHT) return findChange(change)
         val s = lastState ?: return null
         a3959Change(s, change)?.let { return it }
+        a3951Change(s, change)?.let { return it }
         if (change is SettingChange.Toggle && change.key == SENSOR) {
             if (sensorRow(s) == null) return null
             val body = byteArrayOf(if (change.on) 1 else 2)
@@ -884,6 +926,14 @@ public class SoundcoreSession(public val model: String) : FitTest {
         private const val D1202_MODES = "d1202_sound_modes"
         private val A3959_KINDS = listOf("manual", "adaptive", "multi_scene")
         private val A3959_SCENES = listOf("transport", "outdoor", "indoor")
+        private const val A3951_SCENES = "a3951_anc_scenes"
+        private const val A3951_TRANS = "a3951_transparency_kinds"
+        private const val A3951_CUSTOM = "a3951_anc_custom"
+        private const val A3951_SCENE_ROW = "sc_anc_scene"
+        private const val A3951_TRANS_ROW = "sc_transparency_kind"
+        private const val A3951_CUSTOM_ROW = "sc_anc_custom_level"
+        private val A3951_SCENE_NAMES = listOf("transport", "outdoor", "indoor")
+        private val A3951_TRANS_KINDS = listOf("full", "vocal")
         private const val MAX_VOLUME = "sc_max_volume"
         private const val MAX_VOLUME_STEPS = 16
         private const val PRESS_SENSITIVITY = "sc_press_sensitivity"

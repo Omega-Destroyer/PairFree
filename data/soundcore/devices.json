@@ -234,6 +234,7 @@
     },
     {
       "model": "A3027",
+      "extra_features": ["a3951_anc_scenes"],
       "names": [
         "Soundcore Life Q35",
         "Soundcore Q35"
@@ -285,6 +286,7 @@
     },
     {
       "model": "A3028",
+      "extra_features": ["a3951_anc_scenes"],
       "names": [
         "Soundcore Q30",
         "Soundcore Life Q30"
@@ -335,6 +337,7 @@
     },
     {
       "model": "A3029",
+      "extra_features": ["a3951_anc_scenes"],
       "names": [
         "Soundcore Life Tune",
         "Soundcore Tune",
@@ -389,6 +392,7 @@
     },
     {
       "model": "A3030",
+      "extra_features": ["a3951_anc_scenes"],
       "names": [
         "Soundcore Life Tune Pro"
       ],
@@ -2181,6 +2185,7 @@
     },
     {
       "model": "A3931",
+      "extra_features": ["a3951_anc_scenes", "a3951_transparency_kinds"],
       "names": [
         "Soundcore Life Dot 2 NC",
         "Soundcore Life Dot 2 XR"
@@ -2331,6 +2336,7 @@
     },
     {
       "model": "A3935",
+      "extra_features": ["a3951_anc_scenes", "a3951_transparency_kinds"],
       "names": [
         "Soundcore Life A2 NC",
         "Soundcore Life A2 NC+"
@@ -3136,6 +3142,7 @@
     },
     {
       "model": "A3951",
+      "extra_features": ["a3951_anc_scenes", "a3951_transparency_kinds", "a3951_anc_custom"],
       "names": [
         "Soundcore Liberty Air 2 Pro"
       ],

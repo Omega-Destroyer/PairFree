@@ -34,7 +34,7 @@ object WidgetOptions {
     fun of(context: Context, device: Paired): WidgetChoices {
         val hub = context.hub
         val cache = WidgetCache.load(hub.prefs, device.address)
-        val noise = noiseOffline(device) ?: cache?.takeIf { it.noise }?.let { fromCache(device, it) }
+        val noise = noiseChoicesOrNull(context, device)
         val eq = eqOffline(device)?.let { (layout, target) ->
             val code = modelOf(device, EarbudState())?.code
             Equalizer.builtIns(layout, target) + code?.let { hub.equalizer.loadProfiles(it, layout) }.orEmpty()
@@ -68,6 +68,10 @@ object WidgetOptions {
         )
     }
 
+    /** The noise choices these earbuds have, or null when only the earbuds' replies can say and none was cached. */
+    fun noiseChoicesOrNull(context: Context, device: Paired): List<NoiseChoice>? =
+        noiseOffline(device) ?: WidgetCache.load(context.hub.prefs, device.address)?.takeIf { it.noise }?.let { fromCache(device, it) }
+
     /** The noise choices the brand's tables give ([io.github.omegadestroyer.pairfree.brands.BrandSpec.noiseOffline]), or null where only the earbuds' replies say. Empty: the model has none. */
     private fun noiseOffline(device: Paired): List<NoiseChoice>? = try {
         Brands[device.brand].noiseOffline(device)
@@ -84,5 +88,23 @@ object WidgetOptions {
         Brands[device.brand].eqOffline(device)
     } catch (_: RuntimeException) {
         null
+    }
+}
+
+/** Which paired earbuds the quick settings tile acts on: the ones connected for sound, else the last pair used. */
+object WidgetTargets {
+    const val LAST = "last_earbuds"
+
+    fun forTile(context: Context): Paired? {
+        val hub = context.hub
+        if (!hub.hasPermission()) return null
+        val paired = hub.pairedEarbuds()
+        if (paired.isEmpty()) return null
+        val last = hub.prefs.getString(LAST, null)
+        val sound = paired.filter { hub.audio.connected(it.address) == true }
+        if (sound.size == 1) return sound.single()
+        if (sound.size > 1) return sound.firstOrNull { it.address == last }
+        return paired.singleOrNull()?.takeIf { hub.audio.connected(it.address) != false }
+            ?: paired.firstOrNull { it.address == last }?.takeIf { hub.audio.connected(it.address) != false }
     }
 }

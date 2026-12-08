@@ -593,9 +593,22 @@ uncategorised goes in `not_ours`.
 - While it shows, the official app cannot connect; the recording steps say to choose None
   first.
 
-Planned, not yet designed:
+### Quick settings tile (2026-12-05)
 
-- A quick settings tile that cycles the noise mode.
+A tile in Android's Quick Settings cycles the connected earbuds' noise mode, as the status
+notification's noise button does. It shows **Noise: off**, **Noise: cancelling** or **Noise:
+transparency** and lights up for cancelling and transparency. With no earbuds connected it
+says **Open PairFree**; on earbuds that do not report noise control it says **No noise
+control**. A tap in either case opens PairFree.
+
+The tile is `tile/NoiseTileService`, exported behind Android's `BIND_QUICK_SETTINGS_TILE`
+permission. It does not hold a channel: a tap on earbuds connected for sound starts
+`widget/WidgetService`, which opens the channel if needed, cycles the bare modes the model
+offers, waits for the read-back and lets go. The tile follows `Hub.connection` while it is
+listening, so a change made on the earbuds or from another screen appears there too. With
+PairFree closed it uses the sound link and the last mode `WidgetNoise` cached, and the last
+pair used when several are paired (`WidgetTargets`); the notification's noise button, the
+widget and the tile all take their mode order from `WidgetOptions`.
 
 ### Widget (owner, 2026-11-07)
 

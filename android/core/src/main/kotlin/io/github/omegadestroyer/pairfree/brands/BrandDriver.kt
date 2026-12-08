@@ -220,12 +220,22 @@ abstract class TalkDriver<M, T : Talk<M>>(host: DriverHost) : BrandDriver(host) 
         private set
     private var conversation: Conversation<M>? = null
 
+    /** The channel now or last open; its byte counts go in the device report, so a silent channel shows as one. */
+    protected var link: ControlLink? = null
+        private set
+
+    /** The device report's line on the channel's traffic, where the link counts it. */
+    protected fun StringBuilder.reportTraffic() {
+        link?.traffic?.let { appendLine("Channel:         $it") }
+    }
+
     /** The talk for the channel that has just opened, or null when the model is not one PairFree can talk to. */
     protected abstract fun talk(opened: ControlLink): T?
 
     final override suspend fun serve(opened: ControlLink) {
         val talk = talk(opened) ?: return
         this.talk = talk
+        link = opened
         val wire = object : TalkWire {
             override suspend fun send(frame: ByteArray) = opened.send(frame)
             override fun reads(): Flow<ByteArray> = opened.reads()

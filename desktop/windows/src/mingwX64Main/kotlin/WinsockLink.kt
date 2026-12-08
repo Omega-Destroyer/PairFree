@@ -4,6 +4,8 @@ package io.github.omegadestroyer.pairfree.windows
 
 import io.github.omegadestroyer.pairfree.bluetooth.ControlLink
 import io.github.omegadestroyer.pairfree.protocol.FrameParser
+import io.github.omegadestroyer.pairfree.protocol.Wire
+import io.github.omegadestroyer.pairfree.protocol.nothing.NothingWire
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 import kotlinx.cinterop.addressOf
@@ -59,13 +61,27 @@ private fun guid(text: String): ByteArray {
 internal fun addressNumber(address: String): Long =
     address.replace(":", "").toLongOrNull(16) ?: throw IOException("not a Bluetooth address: $address")
 
-/** Windows' SOCKADDR_BTH (packed, 30 bytes): family, the address as a number, the service's GUID, and port 0 so Windows looks the channel up. */
-private fun sockaddr(address: Long, service: String): ByteArray {
+/**
+ * Windows' SOCKADDR_BTH (packed, 30 bytes): family, the address as a number, the service's GUID, and the RFCOMM channel. With [channel] 0 Windows looks
+ * the channel up by the service; with a channel and no service it opens that channel directly.
+ */
+private fun sockaddr(address: Long, service: String?, channel: Int = 0): ByteArray {
     val b = ByteArray(30)
     b[0] = AF_BTH.toByte()
     for (i in 0 until 8) b[2 + i] = (address shr (8 * i)).toByte()
-    guid(service).copyInto(b, 10)
+    service?.let { guid(it).copyInto(b, 10) }
+    for (i in 0 until 4) b[26 + i] = (channel shr (8 * i)).toByte()
     return b
+}
+
+/**
+ * The channel to open directly when the service lookup fails, as Android's SppLink does: 1 for the standard serial UUID, and 15 for Nothing's service,
+ * where Nothing X (BaseSppConnector) falls back to `createRfcommSocket(15)` (issue #77).
+ */
+internal fun directChannel(service: String): Int? = when {
+    service.equals(Wire.SPP_UUID, ignoreCase = true) -> 1
+    service.equals(NothingWire.SERVICE_UUID, ignoreCase = true) -> 15
+    else -> null
 }
 
 /**
@@ -76,19 +92,33 @@ internal class WinsockLink(private val address: String, private val service: Str
     private var socket: ULong = INVALID_SOCKET
     private val writeLock = Mutex()
     private var lastWrite: TimeMark? = null
+    private var sentBytes = 0L
+    private var receivedBytes = 0L
+    override val traffic: String get() = "$sentBytes bytes sent, $receivedBytes received"
 
+    /** By the service's record first; where that fails, the channel the official app opens directly ([directChannel]), as Android's SppLink does. */
     override suspend fun connect() = withContext(Dispatchers.IO) {
         Winsock.ensure()
+        val byService = open(sockaddr(addressNumber(address), service))
+        if (byService == 0) return@withContext
+        val channel = directChannel(service)
+        if (channel == null) throw IOException("could not open the serial channel (Windows error $byService)")
+        log?.invoke("service lookup failed (Windows error $byService); trying channel $channel directly")
+        val direct = open(sockaddr(addressNumber(address), null, channel))
+        if (direct != 0) throw IOException("could not open the serial channel (Windows error $byService; channel $channel directly: $direct)")
+        log?.invoke("opened on channel $channel directly")
+    }
+
+    /** One connect: 0 when it opened, else Windows' error, with the socket closed. */
+    private fun open(to: ByteArray): Int {
         val s = socket(AF_BTH, SOCK_STREAM, BTHPROTO_RFCOMM)
         if (s == INVALID_SOCKET) throw IOException("no Bluetooth socket (Windows error ${WSAGetLastError()})")
         socket = s
-        val to = sockaddr(addressNumber(address), service)
         val result = to.usePinned { connect(s, it.addressOf(0).reinterpret(), to.size) }
-        if (result != 0) {
-            val error = WSAGetLastError()
-            close()
-            throw IOException("could not open the serial channel (Windows error $error)")
-        }
+        if (result == 0) return 0
+        val error = WSAGetLastError()
+        close()
+        return error
     }
 
     override suspend fun send(frame: ByteArray): Unit = writeLock.withLock {
@@ -103,6 +133,7 @@ internal class WinsockLink(private val address: String, private val service: Str
                 if (n <= 0) throw IOException("send failed (Windows error ${WSAGetLastError()})")
                 sent += n
             }
+            sentBytes += frame.size
         }
         lastWrite = TimeSource.Monotonic.markNow()
         log?.let { log ->
@@ -118,6 +149,7 @@ internal class WinsockLink(private val address: String, private val service: Str
             if (s == INVALID_SOCKET) throw IOException("channel closed")
             val n = buffer.usePinned { recv(s, it.addressOf(0).reinterpret(), buffer.size, 0) }
             if (n <= 0) throw IOException("channel closed")
+            receivedBytes += n
             emit(buffer.copyOf(n))
         }
     }.flowOn(Dispatchers.IO)

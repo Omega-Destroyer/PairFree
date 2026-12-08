@@ -3,6 +3,12 @@
   "ceilings": {"gap_audit_open": 4, "doc_gaps_baseline": 70},
   "waived": [
     {"id": "soundcore-hearid-other", "why": "HearID 5 only tunes the AeroFit 2 Pro, which has presets and a custom equalizer; porting its library is a large job.", "date": "2026-11-27"},
-    {"id": "renaming-earbuds-all-brands", "why": "Owner, 2026-12-03: the phone-side alias route is built for every brand; the earbuds' own name (Samsung SMEP and the other brands' rename messages) needs a decision and testers, so 0.23.1 ships without it.", "date": "2026-12-03"}
+    {"id": "renaming-earbuds-all-brands", "why": "Owner, 2026-12-03: the phone-side alias route is built for every brand; the earbuds' own name (Samsung SMEP and the other brands' rename messages) needs a decision and testers, so 0.23.1 ships without it.", "date": "2026-12-03"},
+    {"id": "qcy-n65-head-tracking-adaptive-sound", "why": "Owner, 2026-12-09: 0.24.1 ships the QCY N65 fixes (fit test, LDAC and two-device switches, off bytes) and the T18 key write now; head tracking needs QCY app 4.2.1, which is packed (360 Jiagu) and has to be unpacked in a virtual run first.", "date": "2026-12-09"},
+    {"id": "qcy-n65-nod-shake-calls", "why": "Owner, 2026-12-09: same as head tracking: the write is only in the packed QCY app 4.2.1.", "date": "2026-12-09"},
+    {"id": "qcy-n65-scenario-noise-matrix", "why": "Owner, 2026-12-09: same as head tracking: the write is only in the packed QCY app 4.2.1.", "date": "2026-12-09"},
+    {"id": "qcy-n65-anc-strength-finer", "why": "Owner, 2026-12-09: same as head tracking: the write is only in the packed QCY app 4.2.1.", "date": "2026-12-09"},
+    {"id": "qcy-n65-find-earbuds", "why": "Owner, 2026-12-09: QCY's app sends nothing to the earbuds for this (it plays a looping sound on the phone); an app-side player is still to be built.", "date": "2026-12-09"},
+    {"id": "soundcore-d1205-p42i-settings", "why": "Owner, 2026-12-09: the P42i's noise mode, game mode, LDAC, two devices, auto power off, wear detection and prompts are built; spatial audio, touch lock and tones, and hearing health are in native code that still has to be disassembled.", "date": "2026-12-09"}
   ]
 }

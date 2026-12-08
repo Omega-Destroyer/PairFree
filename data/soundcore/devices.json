@@ -6097,6 +6097,17 @@
       "names": [
         "soundcore P42i"
       ],
+      "reports": ["data/soundcore/reports/D1205_05.72.txt"],
+      "battery": {
+        "earbuds": {
+          "max": 10,
+          "offset": 1
+        },
+        "case": {
+          "max": 10,
+          "offset": 1
+        }
+      },
       "openscq30": {
         "module": null,
         "source": "Soundcore app 5.0.35, its model registry (docs/soundcore/PROTOCOL.md, section 14)",
@@ -6130,7 +6141,7 @@
         ["skip", 2],
         ["skip", 15]
       ],
-      "notes": "Read from the Soundcore app 5.0.35 (D1205AnalysisService.e1), not from OpenSCQ30 and not tried on the earbuds. The reply is 228 bytes: the usual head, a 34-byte equalizer block (an index and 32 bytes of normalised filter data) and 111 HearID bytes that PairFree skips, the button block (eight bytes, as the P31i's, with the length byte), the sound modes (8 bytes), and a tail that begins as the P31i's (D1202). Its command service replaces headers of the shared writes (sound leak compensation and spatial audio among them) and the noise mode payload, so only the battery, the firmware and the touch controls (the shared 04 81 writer; its action lists are the P31i's) are offered. The buttons' length byte is taken as the P31i's (10). The equalizer is the `03 8A` parametric format (docs/soundcore/PROTOCOL.md section 14): a preset sends its command position and its filters from the app's table, a custom curve eight peaking filters at 100 Hz to 12.8 kHz. The write is rebuilt from the app's code and not tried on the earbuds. ",
+      "notes": "Read from the Soundcore app 5.0.35 (D1205AnalysisService.e1), not from OpenSCQ30 and not tried on the earbuds. The reply is 228 bytes: the usual head, a 34-byte equalizer block (an index and 32 bytes of normalised filter data) and 111 HearID bytes that PairFree skips, the button block (eight bytes, as the P31i's, with the length byte), the sound modes (8 bytes), and a tail that begins as the P31i's (D1202). Its command service replaces headers of the shared writes (sound leak compensation and spatial audio among them) and the noise mode payload, so only the battery, the firmware and the touch controls (the shared 04 81 writer; its action lists are the P31i's) are offered. The buttons' length byte is taken as the P31i's (10). Battery (issue #287, 2026-12-08): the app clamps both earbuds' bytes and the case's to 0 to 9 (Cmm2BtAnalysisRDService.V and D1205AnalysisService.W, as the P31i's), so ten steps from offset 1; the user's reply (data/soundcore/reports/D1205_05.72.txt, firmware 05.72) reads 09 09 and 09, full, and carries three 0xFF bytes after the 228 the layout lists. The equalizer is the `03 8A` parametric format (docs/soundcore/PROTOCOL.md section 14): a preset sends its command position and its filters from the app's table, a custom curve eight peaking filters at 100 Hz to 12.8 kHz. The write is rebuilt from the app's code and not tried on the earbuds. ",
       "buttons": {
         "groups": [
           {

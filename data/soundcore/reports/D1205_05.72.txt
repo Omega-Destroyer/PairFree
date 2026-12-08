@@ -1,0 +1,17 @@
+Soundcore P42i (D1205): a user's device report, state reply, firmware 05.72
+====================================================================
+
+Source:  GitHub issue #287, 2026-12-07, PairFree 0.23.0 on Android 17 (API 37), unedited below (the serial number was already masked by the app; its 16 bytes read XX).
+Note:    the reply is 231 bytes: the 228 the layout lists and three 0xFF more at the end on this firmware. The battery bytes read 09 09 (earbuds) and 09 (case): on the app's 0 to 9 scale, full.
+
+Bluetooth name:  soundcore P42i
+Brand:           Soundcore
+Model:           D1205
+Service:         0cf12d31-fac3-4553-bd80-d6832e7d1205
+Firmware:        05.72
+App:             PairFree 0.23.0
+OS:              Android 17 (API 37)
+Captured:        2026-12-07 17:30 UTC
+
+The earbuds' reply to the state request (01 01) (231 bytes, at least 228 bytes expected), as hex:
+01 01 09 09 00 00 30 35 2e 37 32 30 35 2e 37 32 XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX 30 35 2e 37 32 09 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 04 01 00 00 c0 40 00 00 a0 42 00 00 00 3f 01 00 00 00 40 00 00 48 43 00 00 20 40 01 00 00 c0 bf 00 80 02 44 66 66 a6 3f 01 00 00 c0 3f 00 c0 73 45 00 00 00 3f ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff 0a ff ff 66 66 f4 f4 4f 4f 65 02 5f 01 00 00 00 ff 00 64 01 00 00 01 01 01 01 5a 00 00 00 01 00 01 01 00 00 00 00 00 00 01 00 00 00 ff ff ff ff

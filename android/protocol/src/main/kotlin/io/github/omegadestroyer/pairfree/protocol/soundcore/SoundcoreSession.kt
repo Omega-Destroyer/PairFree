@@ -90,7 +90,7 @@ public class SoundcoreSession(public val model: String) : FitTest {
                     put(Command.FIRMWARE_VERSION, Value.Text("${model}_${s.firmware ?: "unknown"}"))
                     if (l.battery != null && EARBUD_BATTERIES.any(l::has)) {
                         put(Command.BATTERY_LEFT, steps(s.batteryReading(0)))
-                        if (l.has("dual_battery") || l.has("dual_battery_level")) put(Command.BATTERY_RIGHT, steps(s.batteryReading(1)))
+                        if (!l.singleBattery && (l.has("dual_battery") || l.has("dual_battery_level"))) put(Command.BATTERY_RIGHT, steps(s.batteryReading(1)))
                     }
                     if (l.case != null && l.has("case_battery")) put(Command.BATTERY_CASE, steps(s.caseReading))
                     if (l.has("sound_modes")) put(Command.ANC_MODE, Value.Number(ancValue(s.ambientMode)))
@@ -112,7 +112,7 @@ public class SoundcoreSession(public val model: String) : FitTest {
                 // A40 the third is the case (docs/soundcore/PROTOCOL.md), so only the A40 reads it.
                 val l = layout ?: return false
                 val scale = l.battery ?: return false
-                val dual = l.has("dual_battery") || l.has("dual_battery_level")
+                val dual = !l.singleBattery && (l.has("dual_battery") || l.has("dual_battery_level"))
                 if (body.size < (if (dual) 2 else 1)) return false
                 state = state.copy(
                     values = state.values + buildMap {

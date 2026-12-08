@@ -587,8 +587,17 @@ Git). What PairFree took from it, and what it did to the models and to pull requ
   | D1402 Space 2 | the Space One Pro (A3062) head, own tail | noise mode, LDAC, dual connections, auto power off, volume limit |
   | D1105, D1102, D1206, D1203, D1204, D1406, D1407, D1302, D1303 | tag-length-value (below) | see below |
 
-  The battery is shown only where a twin or a recording gives its scale: a parser's clamp (0 to 100, 0 to 9) is not a scale (the Liberty 5 and the
-  Liberty 4 Pro share one clamp and differ in scale), so the models above without a twin show no battery until a device report settles it. No earbud or
+  The battery scale is the app's display scale, not a parser's clamp (the Liberty 5 and the Liberty 4 Pro share one clamp and differ in scale). Three places
+  give it, read on 2026-12-08 for issue #287: the product class's `getMaxBatteryLevelForPercent` and `getMaxBoxBatteryLevelForPercent` (10 unless the class says
+  100: the Liberty 5 Pro pair, the A3954 and the Sleep Earbuds 4 pair), the home screen's `HomeTwsDeviceInfoItemModel2.maxBatteryLevel` (the same) and, for the
+  products whose class does not support the percentage view (`isSupportBatteryPercent` false), `BatteryView`, which draws 0 to 5 and ignores more
+  (`onChangeBatty`; the Frames' widget says 5 too). A maximum of 10 is read as the levels 1 to 10 sent as 0 to 9 (`AudioNoteEarbudsDevice.d`: `(level + 1) * 10`
+  unless the maximum is 100; the P42i's report reads 9 when full). So: A3874, A3875, D1102, D1105, D1200, D1206 are 10 from offset 1, earbuds and case; A3871, A3872,
+  A3873 are 5, earbuds and case; A3600 and A3994 are 5 (the Frames have one battery, the first byte: the app's widget and home page show one, so PairFree does
+  too, `battery.single`); D1203 and D1204 earbuds are 100; D1302 and D1303 are 100, earbuds and case, read raw (`Cmm2BtAnalysisRDService.l0`). The case of the
+  Liberty 5 Pro pair is not read from the earbuds' reply by the app (`A3956AnalysisService` reads record 8 only in its case parser), so the state has no case
+  scale for them. The A3331's product class also says 10 where `devices.json` has 5 (the C30i's scale from OpenSCQ30): not changed here, to settle with a
+  report. No earbud or
   headphone the app registers is report-only any more. The **Life NC (A3201)** speaks an older protocol: one request, `01 09` (it names its own
   `stateCommand` in `devices.json`), returns its whole state in a frame with no checksum (the level 0 to 5, the vibration switch, the custom button
   function, the volume limit's switch and value 0 to 16, the firmware as four characters, the serial and the name); the writes are `01 82`, `01 84` and

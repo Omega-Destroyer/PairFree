@@ -319,6 +319,7 @@ abstract class GenerateSoundcoreTables : DefaultTask() {
                 val s = battery[key] as Map<String, Any?>? ?: return "null"
                 return "BatteryScale(${(s.getValue("max") as Number).toInt()}, ${(s.getValue("offset") as Number).toInt()})"
             }
+            val singleBattery = if (battery["single"] == true) ", singleBattery = true" else ""
             val checksum = d["checksum"] != false
             val uuid = (d["service_uuid"] as String?)?.let { str(it) } ?: "null"
             @Suppress("UNCHECKED_CAST")
@@ -359,7 +360,7 @@ abstract class GenerateSoundcoreTables : DefaultTask() {
             val stateCommand = (d["state_command"] as String?)?.let { hex ->
                 ", stateCommand = SoundcoreCommand.${(commands.first { it["command"] == hex }["id"] as String).uppercase()}"
             } ?: ""
-            layoutLines += "        SoundcoreLayout(${str(d["model"])}, $fields, ${scale("earbuds")}, ${scale("case")}, $checksum, $uuid, $gaming, $minFirmware, $features, $vendorIds$tlv$tlvPrivate$stateCommand),"
+            layoutLines += "        SoundcoreLayout(${str(d["model"])}, $fields, ${scale("earbuds")}, ${scale("case")}, $checksum, $uuid, $gaming, $minFirmware, $features, $vendorIds$tlv$tlvPrivate$stateCommand$singleBattery),"
         }
         val chunks = layoutLines.chunked(12)
         chunks.forEachIndexed { i, lines ->

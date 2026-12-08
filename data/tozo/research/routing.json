@@ -1,0 +1,5311 @@
+{
+  "identification": "TOZO's Android app discovers devices via BLE scanning (com.tozo.ble.BleScanner.parseTozo) by looking for AD type 0xFF (Manufacturer Specific Data) containing the 6-byte Classic MAC address, 1-byte product ID, and ASCII marker 'WR' (followed by 1-byte batch/device-type code, e.g. 0x0E for earbuds/speakers, 0x09 for charging cases) or 'WOER'. Concatenating idHex + batchHex forms the device 'mark' (e.g. '0D0E' for TOZO AeroSound6 Pro). Because PairFree 0.24.0 only inspects paired Classic SDP services (where AeroSound6 Pro exposes standard A2DP/AVRCP/HFP and zeroed UUIDs), it reports 'no brand recognised from its name or services'. Once connected over BLE GATT, TOZO discovers characteristics whose UUIDs contain 'b611' (write) and 'b612' (notify). Online model metadata (is_uniform_accord and chip_type) is fetched from https://app-api.tozostore.com/api/v1/service/ota/getDeviceListV4; devices with is_uniform_accord=2 or protocol=0 use the unified TOZO BLE protocol (BleManagerImpl).",
+  "products": [
+    {
+      "name": "TOZO AU2287 T10",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "87",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.BES_AU2287_T10; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO AU2318 T6",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "86",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.BES_AU2318_T6; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO AeroSound2",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "C20D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.BES_DT_JX_AeroSound2; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO AeroSound2 HR",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "remember_anc",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "CC0D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.BES_DT_JX_AeroSound2_HR; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC3",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "AC",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.BES_DT_JX_NC3; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO HR",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "remember_anc",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "CB0D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.BES_DT_JX_NC3_HR; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 1A0E",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "remember_anc",
+        "game_mode",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "1A0E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.BES_SY_NC9_1A0E; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO QuietFit",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "remember_anc",
+        "game_mode",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "DE0D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.BES_SY_QuietFit; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T6",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "75",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.BES_T6; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO AeroSound4 (100E)",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "remember_anc",
+        "game_mode",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "100E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.BES_WQ_ZXL_AeroSound4_100E; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO AeroSound",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "BF0D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.BES_YW_WLT_AeroSound; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO AeroSound HR",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "remember_anc",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "CE0D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.BES_YW_WLT_AeroSound_HR; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC9",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "B1",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.BES_YW_WLT_NC9; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO HR",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "remember_anc",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "CD0D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.BES_YW_WLT_NC9_HR; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO H20",
+      "kind": "headphones",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "remember_anc",
+        "game_mode",
+        "multipoint",
+        "water_drain",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "030E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_AN_H20; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO HT3",
+      "kind": "headphones",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "remember_anc",
+        "game_mode",
+        "water_drain",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "DD0D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_AN_HT3; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO HT3V2",
+      "kind": "headphones",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "remember_anc",
+        "game_mode",
+        "water_drain",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "120E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_AN_HT3V2; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO AnybudsFits",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "83",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_DK_AnybudsFits; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 020E",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "020E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_DT_HSC_A1_020E; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 040E",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "040E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_DT_HSC_A1_040E; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T10",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "7C",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_DT_T10; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO DC0D",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "DC0D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_DT_T10S_DC0D; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO D80D",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "D80D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_DT_T10_D80D; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T6",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "7B",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_DT_T6; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO DB0D",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "DB0D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_DT_T6S_DB0D; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO D70D",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "D70D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_DT_T6_D70D; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO AgileNovaB0",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "B0",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_HK_AgileNovaB0; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO AgileSoloAE",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "AE",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_HK_AgileSoloAE; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO E1AD",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "AD",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_HK_E1AD; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO E2AF",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "AF",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_HK_E2AF; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO OpenEarRing",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "B3",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_HK_OpenEarRing; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO OpenEarRing HR",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "CF0D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_HK_OpenEarRing_HR; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO OpenEarRing HR V10",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "DF0D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_HK_OpenEarRing_HR_V10; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO OpenRhyme",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "C70D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_HK_OpenRhyme; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO OpenRhymeTest",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "C7",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_HK_OpenRhymeTest; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO OpenRhyme HR",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "D00D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_HK_OpenRhyme_HR; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO OpenRhyme HR V10",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "000E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_HK_OpenRhyme_HR_V10; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO H10",
+      "kind": "headphones",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "water_drain"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "A0",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_HL_H10; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO H100BD",
+      "kind": "headphones",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "water_drain"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "BD0D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_HL_H100BD; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO HA1B2",
+      "kind": "headphones",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "water_drain"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "B2",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_HL_HA1B2; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO HT2",
+      "kind": "headphones",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "water_drain"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "99",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_HL_HT2; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO PE1B60D",
+      "kind": "speaker",
+      "transport": [
+        "speaker-ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "water_drain"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "B60D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_JH_PE1B60D; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO PE1",
+      "kind": "speaker",
+      "transport": [
+        "speaker-ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "water_drain"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "B6",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_JLX_PE1; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO SoundGo",
+      "kind": "speaker",
+      "transport": [
+        "speaker-ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "water_drain"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "C60D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_JLX_SoundGo; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO AeroSound4",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "remember_anc",
+        "game_mode",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "0E0E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_SY_JLX_AeroSound4; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO AeroSound3",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "remember_anc",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "CA0D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_SY_XRX_AeroSound3; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO CrystalPods",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "remember_anc",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "C90D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_SY_XRX_CrystalPods; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO CrystalPods 2",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "remember_anc",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "D10D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_SY_XRX_CrystalPods_2; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO OpenEgo",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "9B",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_XRX_OpenEgo; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO PM1",
+      "kind": "speaker",
+      "transport": [
+        "speaker-ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "water_drain"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "D20D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_XRX_PM1; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO PM1V2",
+      "kind": "speaker",
+      "transport": [
+        "speaker-ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "water_drain"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "DA0D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_XRX_PM1V2; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO OpenEgo",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "C50D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_XRX_SY_OpenEgo; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO ColorPods",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "remember_anc",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "B40D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_YW_ColorPods; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO ColorPodsBox",
+      "kind": "case",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "anc",
+        "remember_anc",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "B409",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_YW_ColorPodsBox; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO EvoScreen",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "remember_anc",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "C80D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_YW_EvoScreen; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO EvoScreenBox",
+      "kind": "case",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "anc",
+        "remember_anc",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "C809",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_YW_EvoScreenBox; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 010E",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "010E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JL_YW_JS_A1_010E; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T9",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "72",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JX_BT_T9; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO BE0D",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "BE0D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JX_DT_HSC_A1_BE0D; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 050E",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "050E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JX_DT_XLX_A1_050E; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 0B0E",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "0B0E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JX_DT_XLX_A1_0B0E; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 090E",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "090E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JX_DT_XLX_T10S_090E; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 080E",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "080E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JX_DT_XLX_T10_080E; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 070E",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "070E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JX_DT_XLX_T6S_070E; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 060E",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "060E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JX_DT_XLX_T6_060E; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 52",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "52",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JX_G1_52; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO OpenReal",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "water_drain"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "88",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JX_HK_OpenReal; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO OpenRealOTA",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "water_drain"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "92",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JX_HK_OpenRealOTA; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T20",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "BB0D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JX_HK_T20; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T10",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "BA0D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JX_JH_T10; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T10S",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "C40D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JX_JH_T10S; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T6",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "B90D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JX_JH_T6; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T6S",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "C30D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JX_JH_T6S; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO PA2",
+      "kind": "speaker",
+      "transport": [
+        "speaker-ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "water_drain"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "81",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JX_LX_PA2; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 61",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "61",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JX_XLX_A1_61; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 55",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "55",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JX_XLX_G1S_55; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 62",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "62",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JX_XLX_T9S_62; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO AgileDots2 (B70D)",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "B70D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JX_YW_AgileDots2_B70D; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO AgileDots (66)",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "66",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.JX_YW_AgileDots_66; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC7",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "8C",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_ACL_HG_NC7; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC7Pro",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "8F",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_ACL_HG_NC7Pro; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC7Pro (A9)",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "A9",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_ACL_HG_NC7Pro_A9; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO A8",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "A8",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_ACL_HG_NC7_A8; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC9",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "8D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_ACL_HG_NC9; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC9Plus",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "8E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_ACL_HG_NC9Plus; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC9Pro",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "90",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_ACL_HG_NC9Pro; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO AU2312 T6",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "84",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_AU2312_T6; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO AU2319 T10",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "85",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_AU2319_T10; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC9",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "22",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_DP_NC9; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC9Pro",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "23",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_DP_NC9Pro; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO CrystalBuds (0A0E)",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "0A0E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_DT_CrystalBuds_0A0E; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO HT1",
+      "kind": "headphones",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "water_drain"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "70",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_DT_HT1; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T10",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "41",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_DT_T10; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T10A6",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "A6",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_DT_T10A6; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T10S",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "40",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_DT_T10S; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T10S98",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "98",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_DT_T10S98; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T10U",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "67",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_DT_T10U; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T10U8A",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "8A",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_DT_T10U8A; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T12U",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "74",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_DT_T12U; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T18",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "37",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_DT_T18; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T18B",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "69",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_DT_T18B; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T18S",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "38",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_DT_T18S; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T6",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "31",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_DT_T6; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T6A5",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "A5",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_DT_T6A5; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T6S",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "39",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_DT_T6S; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T6S97",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "97",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_DT_T6S97; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO Temp",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "58",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_DT_T6S_Temp; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T6U",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "63",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_DT_T6U; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T6U89",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "89",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_DT_T6U89; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC7Pro",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "14",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_HG_NC7Pro; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 11",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "11",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_HG_NC7_11; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC9Plus",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "13",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_HG_NC9Plus; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC9Pro",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "15",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_HG_NC9Pro; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC9ProMax",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "16",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_HG_NC9ProMax; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 12",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "12",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_HG_NC9_12; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO E20",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "9F",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_HK_E20; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO E21",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "A1",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_HK_E21; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T20",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "94",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_HK_T20; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T21",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "AB",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_HK_T21; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO TonalFits",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "9A",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_HK_TonalFits; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO TonalPods",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "9E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_HK_TonalPods; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO Z6",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "A2",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_JM_JH_Z6; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO X2",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "remember_anc",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "9C",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_JX_JH_X2; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 01",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "01",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_NC2_01; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 21",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "21",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_NC9_21; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T10",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "49",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_QW_T10; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T10UAI",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "6D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_QW_T10UAI; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T12",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "50",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_QW_T12; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T12SAA",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "AA",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_QW_T12SAA; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T12UAI",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "7D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_QW_T12UAI; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T12miniUAI",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "76",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_QW_T12miniUAI; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T6",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "44",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_QW_T6; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T6U",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "64",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_QW_T6U; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T6UAI",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "77",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_QW_T6UAI; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC2Pro (03)",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "03",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_SY_NC2Pro_03; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 02",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "02",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_SY_NC2_02; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 07",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "07",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_SY_NC2_C_07; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO Pro (73)",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "73",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_SY_NC2_Pro_73; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 05",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "05",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_SY_T9_B_05; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 06",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "06",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_SY_T9_S_06; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T12",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "47",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_TJ_T12; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO TonalPods",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "71",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_TJ_TonalPods; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO X1",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "eartune"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "45",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.LD_TJ_X1; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 95",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "95",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.RT_RY_O2_95; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO Openbuds",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "8B",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.RT_RY_Openbuds; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO OpenWear",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "B80D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.RY_DT_OpenWear; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO HiFi",
+      "kind": "speaker",
+      "transport": [
+        "speaker-ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "water_drain"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "96",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.TD_SJ_HiFi; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO PA1",
+      "kind": "speaker",
+      "transport": [
+        "speaker-ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "water_drain"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "6F",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.TD_SJ_PA1; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 46",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "46",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.TJ_LD_T20_46; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC9",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "6B",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.WQ_HG_NC9; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC991",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "91",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.WQ_HG_NC991; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC9Pro",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "93",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.WQ_HG_NC9Pro; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO AeroSound6",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "eartune",
+        "remember_anc",
+        "game_mode",
+        "multipoint",
+        "wear_detection",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "0C0E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.WQ_YW_AeroSound6; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO AeroSound6Pro",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "eartune",
+        "remember_anc",
+        "game_mode",
+        "multipoint",
+        "wear_detection",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "0D0E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.WQ_YW_AeroSound6Pro; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO AeroSound6Pro (150E)",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "eartune",
+        "remember_anc",
+        "game_mode",
+        "multipoint",
+        "wear_detection",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "150E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.WQ_YW_AeroSound6Pro_150E; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC20",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "eartune",
+        "remember_anc",
+        "game_mode",
+        "multipoint",
+        "wear_detection",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "D40D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.WQ_YW_NC20; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC20Pro",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "eartune",
+        "remember_anc",
+        "game_mode",
+        "multipoint",
+        "wear_detection",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "D50D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.WQ_YW_NC20Pro; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC20Pro (140E)",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "eartune",
+        "remember_anc",
+        "game_mode",
+        "multipoint",
+        "wear_detection",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "140E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.WQ_YW_NC20Pro_140E; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC20Pro (210E)",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "eartune",
+        "remember_anc",
+        "game_mode",
+        "multipoint",
+        "wear_detection",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "210E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.WQ_YW_NC20Pro_210E; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 130E",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "eartune",
+        "remember_anc",
+        "game_mode",
+        "multipoint",
+        "wear_detection",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "130E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.WQ_YW_NC20_130E; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 200E",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "eartune",
+        "remember_anc",
+        "game_mode",
+        "multipoint",
+        "wear_detection",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "200E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.WQ_YW_NC20_200E; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO OpenX2Pro",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode",
+        "multipoint",
+        "lr_balance",
+        "head_tracking",
+        "cervical_spine_monitor"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "D60D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.WQ_YW_OpenX2Pro; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO OpenX2Pro Domestic",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "remember_anc",
+        "game_mode",
+        "multipoint",
+        "lr_balance",
+        "head_tracking",
+        "cervical_spine_monitor"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "180E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.WQ_YW_OpenX2Pro_Domestic; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO T10",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "65",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.YX_DT_T10; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 51",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "51",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.YX_G1_51; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 53",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "53",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.YX_T12_53; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO GoldenX2Pro",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "D30D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.ZKLX_HK_GoldenX2Pro; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO GoldenX2ProBox",
+      "kind": "case",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "anc",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "D309",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.ZKLX_HK_GoldenX2ProBox; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO A1",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "D90D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.ZKLX_YW_A1; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 1B0E",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "1B0E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.ZK_DT_A1_1B0E; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 1D0E",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "1D0E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.ZK_DT_T10_1D0E; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 1C0E",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "1C0E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.ZK_DT_T6_1C0E; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO AnybudsPro",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "82",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.ZK_MY_AnybudsPro; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO E2Pro (170E)",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "170E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.ZK_SY_PS_E2Pro_170E; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 9D",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "9D",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.ZK_YW_A3_9D; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO AeroSound6ProBox",
+      "kind": "case",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "anc",
+        "remember_anc",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "0D09",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.ZK_YW_AeroSound6ProBox; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO AeroSound6ProBox (1509)",
+      "kind": "case",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "anc",
+        "eartune",
+        "remember_anc",
+        "game_mode",
+        "wear_detection"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "1509",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.ZK_YW_AeroSound6ProBox_1509; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC20ProBox",
+      "kind": "case",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "anc",
+        "eartune",
+        "remember_anc",
+        "game_mode"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "D509",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.ZK_YW_NC20ProBox; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC20ProBox (1409)",
+      "kind": "case",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "anc",
+        "eartune",
+        "remember_anc",
+        "game_mode",
+        "wear_detection"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "1409",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.ZK_YW_NC20ProBox_1409; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC20ProBox (2109)",
+      "kind": "case",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "anc",
+        "eartune",
+        "remember_anc",
+        "game_mode",
+        "multipoint",
+        "wear_detection"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "2109",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.ZK_YW_NC20ProBox_2109; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC9ProBox (1609)",
+      "kind": "case",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "anc",
+        "eartune",
+        "remember_anc"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "1609",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.ZK_YW_NC9ProBox_1609; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO NC9Pro (160E)",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "eartune",
+        "remember_anc",
+        "game_mode",
+        "multipoint",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "160E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.ZK_YW_NC9Pro_160E; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 0F0E",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "anc",
+        "remember_anc",
+        "game_mode",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "0F0E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.ZK_YW_NC9_0F0E; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO OpenX2ProBox",
+      "kind": "case",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "game_mode",
+        "head_tracking",
+        "cervical_spine_monitor"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "D609",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.ZK_YW_OpenX2ProBox; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO OpenX2ProBox Domestic",
+      "kind": "case",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "remember_anc",
+        "game_mode",
+        "head_tracking",
+        "cervical_spine_monitor"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "1809",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.ZK_YW_OpenX2ProBox_Domestic; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    },
+    {
+      "name": "TOZO 190E",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "tozo-ble-v1",
+      "features": [
+        "eq",
+        "find_device",
+        "game_mode",
+        "lr_balance"
+      ],
+      "eq_route": "ble-10band",
+      "identify": {
+        "via": "service",
+        "mark": "190E",
+        "manufacturer_magic": [
+          "WR",
+          "WOER"
+        ],
+        "gatt_characteristics": [
+          "b611",
+          "b612"
+        ]
+      },
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType.ZK_YW_QWR_A1_190E; com.tozo.ble.BleScanner.parseTozo",
+      "status": "read"
+    }
+  ]
+}

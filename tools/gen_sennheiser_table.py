@@ -89,7 +89,12 @@ def table():
         text = ", ".join(dict.fromkeys(GAIA2_LABELS[k] for k in p["properties"] if k in GAIA2_LABELS))
         if not p["eq"] and "eq_knob" in p["properties"]:
             text = text.replace("equalizer (bass, mid, treble), ", "").replace("equalizer (bass, mid, treble)", "")
-        rows.append(f"<tr><td>{escape(p['name'])} (GAIA v2)</td><td>{escape(', '.join(p['names']))}</td><td>{escape(text)}</td><td>{ble if p['transport'] == 'ble' else 'Not tested'}</td></tr>")
+        status = "Not tested"
+        if p.get("probe"):
+            # No product file in Smart Control (issue #303): PairFree only asks and lists the answers in the device report.
+            text = "Battery; the device report lists what else it answers (nothing can be changed yet)"
+            status = "Awaiting a device report"
+        rows.append(f"<tr><td>{escape(p['name'])} (GAIA v2)</td><td>{escape(', '.join(p['names']))}</td><td>{escape(text)}</td><td>{ble if p['transport'] == 'ble' else status}</td></tr>")
     for p in nautilus():
         text = ", ".join(dict.fromkeys(NAUTILUS_LABELS[k] for k in p["properties"] if k in NAUTILUS_LABELS))
         rows.append(f"<tr><td>{escape(p['name'])} (Nautilus)</td><td>{escape(', '.join(p['names']))}</td><td>{escape(text)}</td><td>Not tested</td></tr>")

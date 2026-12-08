@@ -145,7 +145,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [EarFun](docs/devices/earfun.md) | 26 | — |
 | [Cambridge Audio](docs/devices/cambridge.md) | 8 | — |
 | [OnePlus and OPPO](docs/devices/oneplus.md) | 53 | OPPO Enco Buds2 Pro, OnePlus Buds 4 |
-| [Sennheiser](docs/devices/sennheiser.md) | 28 | Momentum 5 Wireless |
+| [Sennheiser](docs/devices/sennheiser.md) | 29 | Momentum 5 Wireless |
 | [Jabra](docs/devices/jabra.md) | 34 | Jabra Elite 7 Active, Jabra Elite Active 75t |
 | [Skullcandy](docs/devices/skullcandy.md) | 56 | — |
 | [Huawei and Honor](docs/devices/huawei.md) | 52 | — |
@@ -153,7 +153,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Dell Audio](docs/devices/dell.md) | 9 | EB525 |
 | [Fairphone](docs/devices/fairbuds.md) | 5 | — |
 | [Moondrop](docs/devices/moondrop.md) | 80 | — |
-| **Total: 22 brands** | **1138** | **43 tried** |
+| **Total: 22 brands** | **1139** | **43 tried** |
 <!-- devices-summary:end -->
 
 ## Coming next

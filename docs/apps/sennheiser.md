@@ -25,7 +25,7 @@ Almost none of these brands makes a Windows app, so on a PC their earbuds are pl
 
 ## Sennheiser models
 
-PairFree knows 28 Sennheiser models. Models that have been tried on real earbuds: Momentum 5 Wireless.
+PairFree knows 29 Sennheiser models. Models that have been tried on real earbuds: Momentum 5 Wireless.
 
 Sennheiser support is read from Sennheiser Smart Control 4.9.4 and Smart Control Plus 1.6.3. It has not been tried with PairFree on any product yet. The older models on other protocols (Momentum 3, PXC 550, HD 450 and others) are not covered.
 
@@ -61,6 +61,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>CX 400BT True Wireless (GAIA v2)</td><td>CX TW, CX 400BT TW</td><td>battery, equalizer (bass, mid, treble), sidetone, voice prompts, answer calls automatically, smart pause, voice prompt language, lock the touch controls, transparent hearing, noise cancelling</td><td>Not tested. Bluetooth LE only</td></tr>
 <tr><td>Momentum True Wireless (GAIA v2)</td><td>MOMENTUM TW</td><td>battery, equalizer (bass, mid, treble), voice prompts, answer calls automatically, smart pause, voice prompt language, transparent hearing</td><td>Not tested. Bluetooth LE only</td></tr>
 <tr><td>Momentum True Wireless 2 (GAIA v2)</td><td>MOMENTUM TW 2</td><td>battery, equalizer (bass, mid, treble), sidetone, voice prompts, answer calls automatically, smart pause, voice prompt language, lock the touch controls, transparent hearing, noise cancelling</td><td>Not tested. Bluetooth LE only</td></tr>
+<tr><td>IE PRO BT Module (GAIA v2)</td><td>IE PRO BT Module</td><td>Battery; the device report lists what else it answers (nothing can be changed yet)</td><td>Awaiting a device report</td></tr>
 <tr><td>Momentum 3 Wireless (Nautilus)</td><td>MOMENTUM 3</td><td>battery, noise cancelling modes, pause music in transparency, transparent hearing, smart pause, voice prompts, voice prompt language, codec in use, equalizer (bass, mid, treble), Amazon Alexa</td><td>Not tested</td></tr>
 <tr><td>PXC 550 (Nautilus)</td><td>PXC 550</td><td>battery, noise cancelling modes, smart pause, voice prompts, voice prompt language, noise cancelling, call enhancement, sound presets, adaptive strength, director settings (boost, reverb, speaker distance, dynamic loudness)</td><td>Not tested</td></tr>
 <tr><td>PXC 550-II (Nautilus)</td><td>PXC 550-II</td><td>battery, noise cancelling modes, smart pause, voice prompts, voice prompt language, noise cancelling, call enhancement, middle position of the switch, sound presets, adaptive strength, Amazon Alexa, director settings (boost, reverb, speaker distance, dynamic loudness)</td><td>Not tested</td></tr>

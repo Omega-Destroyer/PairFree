@@ -2375,6 +2375,324 @@
      }
     }
    }
+  },
+  {
+   "name": "IE PRO BT Module",
+   "kind": "headband",
+   "names": [
+    "IE PRO BT Module"
+   ],
+   "transport": "spp",
+   "ble": null,
+   "probe": true,
+   "source": "no product file: Smart Control 4.9.4 lists it as unsupported; reads of the other serial products",
+   "eq": false,
+   "properties": {
+    "battery_percent": {
+     "get": {
+      "vendor": "0494",
+      "command": "0182",
+      "params": [],
+      "reply": "8182",
+      "reply_params": [
+       [
+        "UINT8",
+        ""
+       ],
+       [
+        "UINT8",
+        ""
+       ]
+      ]
+     }
+    },
+    "battery_charging": {
+     "values": {
+      "DISCONNECTED": 0,
+      "NORMAL_CHARGING": 1,
+      "CHARGING_COMPLETE": 2
+     },
+     "get": {
+      "vendor": "0494",
+      "command": "0185",
+      "params": [],
+      "reply": "8185",
+      "reply_params": [
+       [
+        "UINT8",
+        "left earbud"
+       ],
+       [
+        "UINT8",
+        "right earbud"
+       ]
+      ]
+     }
+    },
+    "audio_mode": {
+     "values": {
+      "USEREQ": 1,
+      "SPEECHMODE": 2
+     },
+     "get": {
+      "vendor": "0494",
+      "command": "0786",
+      "params": [],
+      "reply": "8786",
+      "reply_params": [
+       [
+        "UINT16",
+        "audiomode"
+       ]
+      ]
+     }
+    },
+    "eq_knob": {
+     "get": {
+      "vendor": "0494",
+      "command": "0685",
+      "params": [
+       [
+        "UINT16",
+        "Index"
+       ]
+      ],
+      "reply": "8685",
+      "reply_params": [
+       [
+        "UINT16",
+        "Value"
+       ]
+      ]
+     }
+    },
+    "firmware_version": {
+     "get": {
+      "vendor": "0494",
+      "command": "0280",
+      "params": [],
+      "reply": "8280",
+      "reply_params": [
+       [
+        "UINT16",
+        "Major"
+       ],
+       [
+        "UINT16",
+        "Minor"
+       ],
+       [
+        "UINT16",
+        "Patch"
+       ]
+      ]
+     }
+    },
+    "sidetone": {
+     "values": {
+      "OFF": 0,
+      "MIN": 1,
+      "MAX": 2
+     },
+     "get": {
+      "vendor": "0494",
+      "command": "0787",
+      "params": [],
+      "reply": "8787",
+      "reply_params": [
+       [
+        "UINT8",
+        "sidetone state"
+       ]
+      ]
+     }
+    },
+    "prompt_mode": {
+     "values": {
+      "toneVoiceOff": 0,
+      "toneOn": 1,
+      "toneVoiceOn": 2
+     },
+     "get": {
+      "vendor": "0494",
+      "command": "0781",
+      "params": [],
+      "reply": "8781",
+      "reply_params": [
+       [
+        "UINT8",
+        "mode"
+       ]
+      ]
+     }
+    },
+    "auto_call": {
+     "values": {
+      "on": 1,
+      "off": 0
+     },
+     "get": {
+      "vendor": "0494",
+      "command": "0684",
+      "params": [],
+      "reply": "8684",
+      "reply_params": [
+       [
+        "UINT8",
+        "mode"
+       ]
+      ]
+     }
+    },
+    "smart_pause": {
+     "values": {
+      "on": 1,
+      "off": 0
+     },
+     "get": {
+      "vendor": "0494",
+      "command": "0682",
+      "params": [],
+      "reply": "8682",
+      "reply_params": [
+       [
+        "UINT8",
+        "mode"
+       ]
+      ]
+     }
+    },
+    "codec": {
+     "values": {
+      "SBC": 0,
+      "AAC": 1,
+      "aptX": 2,
+      "aptX-LL": 3,
+      "MP3": 4,
+      "aptX-HD": 5,
+      "FastStream": 6,
+      "LHDC": 7,
+      "aptX adaptive": 8,
+      "": 255
+     },
+     "get": {
+      "vendor": "0494",
+      "command": "0184",
+      "params": [],
+      "reply": "8184",
+      "reply_params": [
+       [
+        "UINT8",
+        "codec type"
+       ]
+      ]
+     }
+    },
+    "auto_off": {
+     "get": {
+      "vendor": "000A",
+      "command": "0189",
+      "params": [
+       [
+        "UINT8",
+        "Timer number"
+       ]
+      ],
+      "reply": "8189",
+      "reply_params": [
+       [
+        "UINT8",
+        "Timer number"
+       ],
+       [
+        "UINT16",
+        "Timer value"
+       ]
+      ]
+     }
+    },
+    "multi_function": {
+     "values": {
+      "VoiceAssistant": 0,
+      "EQModes": 1
+     },
+     "get": {
+      "vendor": "0494",
+      "command": "0186",
+      "params": [],
+      "reply": "8186",
+      "reply_params": [
+       [
+        "UINT8",
+        "Button Preset"
+       ]
+      ]
+     }
+    },
+    "prompt_language": {
+     "values": {
+      "ENGLISH": 0,
+      "GERMAN": 1,
+      "CHINESE": 2,
+      "JAPANESE": 3,
+      "KOREAN": 4
+     },
+     "get": {
+      "vendor": "000A",
+      "command": "0292",
+      "params": [],
+      "reply": "8292",
+      "reply_params": [
+       [
+        "UINT8",
+        "A number representing the language"
+       ]
+      ]
+     }
+    },
+    "eq5_param": {
+     "get": {
+      "vendor": "000A",
+      "command": "029A",
+      "params": [
+       [
+        "UINT16",
+        "Parameter ID"
+       ]
+      ],
+      "reply": "829A",
+      "reply_params": [
+       [
+        "UINT16",
+        "Parameter ID"
+       ],
+       [
+        "UINT16",
+        "Parameter Value"
+       ]
+      ]
+     }
+    },
+    "eq_control": {
+     "values": {
+      "on": 1,
+      "off": 2,
+      "off_old": 0
+     },
+     "get": {
+      "vendor": "000A",
+      "command": "0294",
+      "params": [],
+      "reply": "8294",
+      "reply_params": [
+       [
+        "UINT8",
+        "Equalizer Bank number"
+       ]
+      ]
+     }
+    }
+   }
   }
  ]
 }

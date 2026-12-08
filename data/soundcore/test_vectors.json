@@ -1989,5 +1989,12 @@
       "0200000001fc",
       "0100000001fc"
     ]
+  },
+  "a3029_report": {
+    "model": "A3029",
+    "report": "data/soundcore/reports/A3029_03.50.txt",
+    "note": "GitHub issue #219: the state reply, its masked serial written as 0. Sound modes at body byte 35: mode 0 (noise cancelling), scene 0 (transport), transparency kind 1, custom level 0.",
+    "body": "05000000787878787878787800000000000000000000000000000000000000000000000000010030332e353000000000000000000000000000000000",
+    "sound_modes": "00000100"
   }
 }

@@ -1,11 +1,11 @@
 ---
 layout: page
 title: "Open-source AirPods app for Android (noise control and settings)"
-description: "PairFree is a free, open-source Android and Windows app for the settings of AirPods and Beats on Apple's chips, built from the LibrePods project's work: no account, no internet access."
+description: "PairFree is a free, open-source Android app for the settings of AirPods and Beats on Apple's chips, built from the LibrePods project's work: no account, no internet access."
 permalink: /open-source-airpods-beats-app/
 ---
 
-PairFree is a free, open-source Android and Windows app for the settings of AirPods and Beats on Apple's chips, built from the LibrePods project's work: no account, no internet access.
+PairFree is a free, open-source Android app for the settings of AirPods and Beats on Apple's chips, built from the LibrePods project's work: no account, no internet access.
 
 ## What you can control
 
@@ -15,9 +15,11 @@ Each model shows only the settings it has:
 - Listening modes: off, noise cancelling, transparency and adaptive, and Conversation Awareness.
 - Press speed, press and hold duration, swipe to change volume, automatic ear detection and Personalized Volume, where the AirPods report them.
 
-## On Windows too
+## On Windows and Linux too
 
 Almost none of these brands makes a Windows app, so on a PC their earbuds are plain Bluetooth audio. PairFree for Windows is one small portable program (no installer) with the same settings as the Android app, in a window made for a mouse and with a tray icon for the battery and quick switches. It needs Windows 10 (version 1809) or 11, 64-bit, with the earbuds paired in Windows' Bluetooth settings. AirPods and the Beats on Apple's chips are not on Windows: Windows gives programs no way to open their settings channel.
+
+PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon. It needs GTK 4 and BlueZ, with the earbuds paired in the system's Bluetooth settings. The few models it cannot open yet are listed in [docs/LINUX.md](https://github.com/Omega-Destroyer/PairFree/blob/main/docs/LINUX.md). AirPods and the Beats on Apple's chips are not on Linux either: PairFree has no Linux implementation of their settings channel.
 
 <p><img src="https://omega-destroyer.github.io/PairFree/screenshots/android-home.png" width="250" alt="PairFree on Android: Home"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/android-sound.png" width="250" alt="PairFree on Android: Sound"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/windows-home.png" width="420" alt="PairFree on Windows: Home"></p>
 
@@ -81,11 +83,11 @@ The same list is on [GitHub](https://github.com/Omega-Destroyer/PairFree/blob/ma
 - **One app for several brands.** The same screens for every brand, instead of one app per pair of earbuds.
 - **Open source.** GPL-3.0; the protocol is documented in the repository with tests, so anyone can check what the app sends to the earbuds.
 - **Small and quick:** about 8 MB on Android and 26 MB on Windows and Linux, and reproducible: the published APK can be rebuilt from the source.
-- **On Windows as well as Android,** where most of these brands have no app at all.
+- **On Windows and Linux as well as Android,** where most of these brands have no app at all.
 
 ## Get PairFree
 
-On Android, PairFree is on [F-Droid](https://f-droid.org/packages/io.github.omegadestroyer.pairfree/) and on the [GitHub releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest); it needs Android 12 or later. On Windows 10 or 11, download `PairFree.exe` from the same releases page and run it.
+On Android, PairFree is on [F-Droid](https://f-droid.org/packages/io.github.omegadestroyer.pairfree/) and on the [GitHub releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest); it needs Android 12 or later. On Windows 10 or 11, download `PairFree.exe` from the same releases page and run it. On Linux, download `PairFree-<version>-linux-x86_64.tar.gz` from the releases page, unpack it and run `./install.sh` or `./PairFree`.
 
 ## Other brands
 

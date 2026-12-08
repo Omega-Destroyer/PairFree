@@ -83,6 +83,7 @@ phone's language again. On Android 13 and later the choice also shows under the 
 | `de` | `values-de/strings.xml` | 100% (2335) | 0% (0) |
 | `fa` | `values-fa/strings.xml` | 96% (2263) | 95% (143) |
 | `fr` | `values-fr/strings.xml` | 99% (2326) | 95% (143) |
+| `ja` | `values-ja/strings.xml` | 100% (2412) | 100% (150) |
 | `tr` | `values-tr/strings.xml` | 92% (2150) | 92% (138) |
 <!-- END LANGUAGES -->
 

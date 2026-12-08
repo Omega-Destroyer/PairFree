@@ -3943,8 +3943,8 @@
         "D1302",
         "D1303"
       ],
-      "status": "open",
-      "what": "Found with the P42i report (issue #287): fifteen more models whose state holds a battery field (dual_battery) but whose entry in data/soundcore/devices.json has no battery scale, so PairFree shows no battery for them either. Each model's scale is in its AnalysisService (the app clamps the byte: 0 to 9 on the D12xx earbuds, 0 to 100 where it says so, and the tag-length-value models read it from a record); read each and add the scale (or the reason there is none).",
+      "status": "built",
+      "what": "Built 2026-12-08: battery scales for the 15 models from how the app draws the battery (ProductModel.getMaxBatteryLevelForPercent and getMaxBoxBatteryLevelForPercent, HomeTwsDeviceInfoItemModel2, BatteryView): 10 steps with offset 1 (A3874, A3875, D1102, D1105, D1200, D1206), 5 steps (A3871, A3872, A3873; A3600 and A3994 earbuds only), percent (D1203 and D1204 earbuds; D1302, D1303), A3600 shows one battery. D1203 and D1204 have no case scale: the app takes the case level from the case channel (A3956AnalysisService.J0), which PairFree does not read yet. The A3331's scale (app 10, PairFree 5 from OpenSCQ30) needs a report.",
       "reported": "audit with issue #287, 2026-12-08"
     },
     {
@@ -3954,7 +3954,7 @@
         "Soundcore P42i (D1205)"
       ],
       "status": "open",
-      "what": "The user lists what the Soundcore app shows and PairFree does not: ambient sound and noise modes, gaming mode, touch sensitivity, hearing health monitoring, spatial audio, wearing detection, dual device connection, prompt tones (wearing, touch, low battery), LDAC sound mode and the auto power off timer. PairFree offers only the battery (now), firmware and touch controls on this model because D1205CmdService replaces the headers of the shared writes: the switches go as 08 EE 00 00 00 10 86 (E5 and V0), 08 EE 00 00 00 01 87 (J3) and 08 EE 00 00 00 10 94 (function 0 of h5), function 17 as the M2 command with 01 01 00, the noise mode as the 8-byte write of Cmm2CmdData f8226q1 (M0, with option 0 to 3 and level 1 to 5). The reply's sound-mode bytes (offset 193: 02 5f 01 00 00 00 ff 00) and tail (offset 202 on) hold the states. To do: read D1205CmdService and D1205AnalysisService.e1 for every switch the app's P42i screens show and build them (docs/soundcore/PROTOCOL.md section 14).",
+      "what": "Partly built 2026-12-08 (issue #287): noise mode (8-byte 06 81 write, manual gear, commuter/adaptive kind, wind switch, hear guard on transparency), game mode, LDAC, two devices, auto power off, wear detection, wear tone, low battery prompt and press sensitivity (firmware-gated). Open: spatial audio (known write 10 81 [on 01 00], state offsets 211 and 212, wind noise mutex), touch lock (10 94), touch tone and click sound, hearing health monitoring and the hearing protection limit: their writes are in the restored app's native SoundcoreMoreVM, D1205MainActivity and hearing-health activities, still to be disassembled (CLAUDE.md: native code is not a blocker).",
       "reported": "issue #287, 2026-12-07",
       "read": [
         {

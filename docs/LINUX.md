@@ -106,8 +106,8 @@ What is not there yet:
 
 On the first run PairFree asks once whether it may look for updates on GitHub; **Check now** in About always asks again. It reads the latest
 release from `api.github.com`, downloads `PairFree-<version>-linux-x86_64.tar.gz` and its `.sig`, checks the signature against the release key
-carried in the program, and replaces only the program beside the running copy. Settings in `$XDG_CONFIG_HOME/pairfree/PairFree.toml` are not
-touched, and the program restarts itself.
+carried in the program, and replaces only the program beside the running copy. The tarball must have the release layout, `PairFree-<version>/PairFree`;
+any other layout is refused. Settings in `$XDG_CONFIG_HOME/pairfree/PairFree.toml` are not touched, and the program restarts itself.
 
 The swap needs write access to the program's folder. A copy in `/usr/bin` or `/usr/local/bin` owned by root cannot be replaced from the window;
 use the installer or get the new version from the [releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest) yourself. The check

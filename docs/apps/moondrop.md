@@ -1,11 +1,11 @@
 ---
 layout: page
 title: "Open-source Moondrop app alternative"
-description: "PairFree is a free, open-source Android and Windows app that controls Moondrop's earbuds and headphones (the Space Travel 2, Golden Ages, Pill, Pudding and the rest of the app's Bluetooth range) without the Moondrop app: no account, no internet access."
+description: "PairFree is a free, open-source Android, Windows and Linux app that controls Moondrop's earbuds and headphones (the Space Travel 2, Golden Ages, Pill, Pudding and the rest of the app's Bluetooth range) without the Moondrop app: no account, no internet access."
 permalink: /open-source-moondrop-app/
 ---
 
-PairFree is a free, open-source Android and Windows app that controls Moondrop's earbuds and headphones (the Space Travel 2, Golden Ages, Pill, Pudding and the rest of the app's Bluetooth range) without the Moondrop app: no account, no internet access.
+PairFree is a free, open-source Android, Windows and Linux app that controls Moondrop's earbuds and headphones (the Space Travel 2, Golden Ages, Pill, Pudding and the rest of the app's Bluetooth range) without the Moondrop app: no account, no internet access.
 
 PairFree does not need Moondrop to run, but only one app can hold the control connection to the earbuds at a time, so close Moondrop first.
 
@@ -21,7 +21,7 @@ Each model shows only the settings it has:
 
 Almost none of these brands makes a Windows app, so on a PC their earbuds are plain Bluetooth audio. PairFree for Windows is one small portable program (no installer) with the same settings as the Android app, in a window made for a mouse and with a tray icon for the battery and quick switches. It needs Windows 10 (version 1809) or 11, 64-bit, with the earbuds paired in Windows' Bluetooth settings. Moondrop is covered.
 
-PairFree for Linux is the same program, drawn with GTK 4 in a window made for a mouse, with the battery and quick switches in the system tray. It needs GTK 4 and BlueZ, with the earbuds paired in the system's Bluetooth settings, and covers the classic serial channel and Bluetooth LE command services. The models it cannot open yet are listed in [docs/LINUX.md](https://github.com/Omega-Destroyer/PairFree/blob/main/docs/LINUX.md): the ones that need a Bluetooth LE scan (QCY, Skullcandy's Qualcomm models) and Bose over USB-C.
+PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon. It needs GTK 4 and BlueZ, with the earbuds paired in the system's Bluetooth settings. The few models it cannot open yet are listed in [docs/LINUX.md](https://github.com/Omega-Destroyer/PairFree/blob/main/docs/LINUX.md).
 
 <p><img src="https://omega-destroyer.github.io/PairFree/screenshots/android-home.png" width="250" alt="PairFree on Android: Home"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/android-sound.png" width="250" alt="PairFree on Android: Sound"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/windows-home.png" width="420" alt="PairFree on Windows: Home"></p>
 

@@ -93,7 +93,7 @@ BRANDS = [
     dict(
         slug="airpods-beats", page="apple", name="AirPods and Beats", app="", close=False,
         title="Open-source AirPods app for Android (noise control and settings)",
-        lead="PairFree is a free, open-source Android and Windows app for the settings of AirPods and Beats on Apple's chips, built from the LibrePods project's work: no account, no internet access.",
+        lead="PairFree is a free, open-source Android app for the settings of AirPods and Beats on Apple's chips, built from the LibrePods project's work: no account, no internet access.",
         does=[
             "Battery for each AirPod and the case.",
             "Listening modes: off, noise cancelling, transparency and adaptive, and Conversation Awareness.",
@@ -244,7 +244,7 @@ BRANDS = [
     dict(
         slug="moondrop", page="moondrop", name="Moondrop", app="Moondrop",
         title="Open-source Moondrop app alternative",
-        lead="PairFree is a free, open-source Android and Windows app that controls Moondrop's earbuds and headphones (the Space Travel 2, Golden Ages, Pill, Pudding and the rest of the app's Bluetooth range) without the Moondrop app: no account, no internet access.",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Moondrop's earbuds and headphones (the Space Travel 2, Golden Ages, Pill, Pudding and the rest of the app's Bluetooth range) without the Moondrop app: no account, no internet access.",
         does=[
             "Battery for each earbud and the case.",
             "Touch controls (Touch V2, V3 and V4), noise control with its wind switch, strength and button cycle, and the equalizer with presets and a gain for each band.",
@@ -304,7 +304,7 @@ QUESTIONS = [
         "Almost none of these brands makes one, and PairFree for Windows and Linux fills the gap: noise cancelling, the equalizer, "
         "touch controls and the rest, from a window with a tray icon. The Windows program needs Windows 10 (1809) or 11, 64-bit. The Linux "
         "program needs GTK 4 and BlueZ. Every brand is there except AirPods and the Beats on Apple's chips, which neither system gives "
-        "programs a way to reach; on Linux, the models that need a Bluetooth LE scan and Bose over USB-C are not there yet.",
+        "programs a way to reach; on Linux, the models that need a Bluetooth LE scan, the second try of a JBL, Sennheiser or Baseus model that falls back to LE, and Bose over USB-C are not there yet.",
     ),
     (
         "Which phones and PCs does it need?",
@@ -354,16 +354,16 @@ WINDOWS_BLURB = (
 WINDOWS_NOT_APPLE = "AirPods and the Beats on Apple's chips are not on Windows: Windows gives programs no way to open their settings channel."
 
 LINUX_BLURB = (
-    "PairFree for Linux is the same program, drawn with GTK 4 in a window made for a mouse, with the battery and quick switches in the "
-    "system tray. It needs GTK 4 and BlueZ, with the earbuds paired in the system's Bluetooth settings, and covers the classic serial "
-    "channel and Bluetooth LE command services. The models it cannot open yet are listed in [docs/LINUX.md]"
-    f"({REPO}/blob/main/docs/LINUX.md): the ones that need a Bluetooth LE scan (QCY, Skullcandy's Qualcomm models) and Bose over USB-C."
+    "PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon. It needs GTK 4 and BlueZ, with the earbuds "
+    "paired in the system's Bluetooth settings. The few models it cannot open yet are listed in [docs/LINUX.md]"
+    f"({REPO}/blob/main/docs/LINUX.md)."
 )
 
 LINUX_NOT_APPLE = "AirPods and the Beats on Apple's chips are not on Linux either: PairFree has no Linux implementation of their settings channel."
-
+LINUX_BOSE_USB = "Bose over USB-C is Windows-only."
 LINUX_QCY = "QCY earbuds cannot be opened on Linux yet: their protocol needs a Bluetooth LE scan that the Linux build does not do."
 LINUX_SKULLCANDY = "Skullcandy's Qualcomm models cannot be opened on Linux yet: they need a Bluetooth LE scan that the Linux build does not do."
+LINUX_LE_FALLBACK = "A JBL, Sennheiser or Baseus model whose first attempt fails and falls back to Bluetooth LE cannot be opened on Linux yet."
 
 
 def url(slug):
@@ -384,8 +384,12 @@ def brand_page(b, models, tried):
     windows = WINDOWS_BLURB + (" " + WINDOWS_NOT_APPLE if b["slug"] == "airpods-beats" else f" {b['name']} is covered.")
     linux = LINUX_BLURB + {
         "airpods-beats": " " + LINUX_NOT_APPLE,
+        "bose": " " + LINUX_BOSE_USB,
         "qcy": " " + LINUX_QCY,
         "skullcandy": " " + LINUX_SKULLCANDY,
+        "jbl": " " + LINUX_LE_FALLBACK,
+        "sennheiser": " " + LINUX_LE_FALLBACK,
+        "baseus": " " + LINUX_LE_FALLBACK,
     }.get(b["slug"], "")
     pics = shots(("android-home", 250, "PairFree on Android: Home"), ("android-sound", 250, "PairFree on Android: Sound"),
                  ("windows-home", 420, "PairFree on Windows: Home"))

@@ -1,11 +1,11 @@
 ---
 layout: page
 title: "Open-source AirPods app for Android (noise control and settings)"
-description: "PairFree is a free, open-source Android and Windows app for the settings of AirPods and Beats on Apple's chips, built from the LibrePods project's work: no account, no internet access."
+description: "PairFree is a free, open-source Android app for the settings of AirPods and Beats on Apple's chips, built from the LibrePods project's work: no account, no internet access."
 permalink: /open-source-airpods-beats-app/
 ---
 
-PairFree is a free, open-source Android and Windows app for the settings of AirPods and Beats on Apple's chips, built from the LibrePods project's work: no account, no internet access.
+PairFree is a free, open-source Android app for the settings of AirPods and Beats on Apple's chips, built from the LibrePods project's work: no account, no internet access.
 
 ## What you can control
 
@@ -19,7 +19,7 @@ Each model shows only the settings it has:
 
 Almost none of these brands makes a Windows app, so on a PC their earbuds are plain Bluetooth audio. PairFree for Windows is one small portable program (no installer) with the same settings as the Android app, in a window made for a mouse and with a tray icon for the battery and quick switches. It needs Windows 10 (version 1809) or 11, 64-bit, with the earbuds paired in Windows' Bluetooth settings. AirPods and the Beats on Apple's chips are not on Windows: Windows gives programs no way to open their settings channel.
 
-PairFree for Linux is the same program, drawn with GTK 4 in a window made for a mouse, with the battery and quick switches in the system tray. It needs GTK 4 and BlueZ, with the earbuds paired in the system's Bluetooth settings, and covers the classic serial channel and Bluetooth LE command services. The models it cannot open yet are listed in [docs/LINUX.md](https://github.com/Omega-Destroyer/PairFree/blob/main/docs/LINUX.md): the ones that need a Bluetooth LE scan (QCY, Skullcandy's Qualcomm models) and Bose over USB-C. AirPods and the Beats on Apple's chips are not on Linux either: PairFree has no Linux implementation of their settings channel.
+PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon. It needs GTK 4 and BlueZ, with the earbuds paired in the system's Bluetooth settings. The few models it cannot open yet are listed in [docs/LINUX.md](https://github.com/Omega-Destroyer/PairFree/blob/main/docs/LINUX.md). AirPods and the Beats on Apple's chips are not on Linux either: PairFree has no Linux implementation of their settings channel.
 
 <p><img src="https://omega-destroyer.github.io/PairFree/screenshots/android-home.png" width="250" alt="PairFree on Android: Home"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/android-sound.png" width="250" alt="PairFree on Android: Sound"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/windows-home.png" width="420" alt="PairFree on Windows: Home"></p>
 

@@ -15,7 +15,7 @@ you, delete the file to start over. You may edit it while PairFree is closed. If
 settings in memory for that session.
 
 For the Bose QC Ultra Headphones (2nd Gen), connect a USB **data** cable, turn the headphones on, and select the **(USB)** entry in PairFree's sidebar.
-This works with Bluetooth off and needs no pairing; a charge-only cable does not show the entry. It is the only model PairFree recognizes over USB-C, and only on Windows.
+This works with Bluetooth off and needs no pairing; a charge-only cable does not show the entry. It is the only Bose model PairFree controls over USB-C, and only on Windows (Moondrop's USB products are covered on their own page).
 
 Windows may show a blue **Windows protected your PC** window the first time, because the program is not signed with a paid certificate. Choose **More info**,
 then **Run anyway**. Release notes list the file's SHA-256 checksum; check it if you like (`Get-FileHash PairFree.exe` in PowerShell).

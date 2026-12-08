@@ -1,6 +1,6 @@
 # Contributing
 
-PairFree controls earbuds from 21 brands, on Android, Windows and Linux. The same guide covers
+PairFree controls earbuds and headphones of many brands, on Android, Windows and Linux. The same guide covers
 all of them: a change usually touches one brand's folders, and the shared code only when the
 change is about a screen or a protocol both brands use.
 
@@ -55,9 +55,13 @@ A brand is a folder and a driver; the app finds it through the registry. Start f
 brand with the same kind of channel (for example `Fairbuds` for Bluetooth LE or `Dell` for a
 serial channel), then work through this list:
 
-1. **The data.** Create `data/<brand>/` with `commands.json`, `devices.json`,
-   `test_vectors.json` and `reports/`. Command numbers and wire constants must be generated
-   from these files, never typed into Kotlin by hand.
+1. **The data.** Create `data/<brand>/` with `commands.json`, `devices.json` (a brand whose
+   models are not a table may leave it out), `rows.json` (the words of its settings: names of
+   strings in `values/strings.xml`), `test_vectors.json` where the frames differ, and `reports/`.
+   Command numbers and wire constants must be generated from these files, never typed into
+   Kotlin by hand. The brand's words for finding the earbuds go in `data/identify.json`.
+   `docs/ADDING_A_VENDOR.md` is the full runbook (the research package, `tools/new_brand.py`,
+   `tools/check_research.py`, the wiring test and the gap audit); read it first.
 2. **The protocol.** Write `docs/<brand>/PROTOCOL.md`: transport, frames, commands, equalizer
    and what the official app does. `docs/UPSTREAM.md` says where the brand's app and the
    open-source projects it was checked against differ.
@@ -96,11 +100,12 @@ worse than a missing feature.
 
   ```
   python -m unittest discover -s tools -v
-  cd android && ./gradlew :protocol:test :app:testDebugUnitTest
-  ./gradlew -p ../desktop :linux:linuxX64Test :windows:mingwX64Test
+  cd android && ./gradlew :protocol:test :core:test :app:testDebugUnitTest :app:assembleDebug :app:lintDebug
   ```
 
-  The desktop tests need GTK 4 and BlueZ on Linux; see `docs/LINUX.md`.
+  The desktop tests run on their own platform: `./gradlew -p ../desktop :windows:mingwX64Test` on
+  Windows, and `./gradlew -p ../desktop :linux:linuxX64Test` on Linux (it needs GTK 4 and BlueZ; see
+  `docs/LINUX.md`). `python tools/verify_all.py` runs every step it can.
 
 ## What does not belong here
 

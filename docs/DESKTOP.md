@@ -18,16 +18,16 @@ Owner's answers (2026-11-16): a **native EXE** is preferred, and the desktop UI 
 the layout is redesigned for a mouse. **No Mac** is available, so Windows comes first and the Mac build follows from a GitHub Actions Mac runner,
 tested by users. Update check: **ask once on first run**.
 
-### What the code looks like today (read 2026-12-02, PairFree 0.23.1)
+### What the code looks like today (read 2026-12-02, PairFree 0.23.1; the sizes are approximate)
 
 | Part | State |
 |---|---|
-| `android/protocol` | 44,456 lines, 21 brands, plain Kotlin, **no `java.*`/`android.*` imports**, built with the `kotlin.jvm` plugin. |
+| `android/protocol` | about 47,000 lines, 22 brands, plain Kotlin, **no `java.*`/`android.*` imports**, built with the `kotlin.jvm` plugin. |
 | `android/core` | 5,745 lines: brand specs and drivers, equalizer, capture, Bluetooth interfaces, look and string tables, shared by Android and desktop. |
-| `android/app` | 16,861 lines: the Compose screens, plus Android's Bluetooth, widget, notification and quick-settings tile. |
-| `desktop` | 13,142 lines: protocol and core built natively, the shell and UI toolkit, the Windows and Linux shells, and the app. macOS has no shell yet. |
+| `android/app` | about 14,500 lines: the Compose screens, plus Android's Bluetooth, widget, notification and quick-settings tile. |
+| `desktop` | about 10,700 lines: protocol and core built natively, the shell and UI toolkit, the Windows and Linux shells, and the app. macOS has no shell yet. |
 | UI | The Compose screens use foundation only (no Material). Looks are data (`data/looks/*.json`, `generateLooks`); device art is generated vector drawables from `tools/gen_device_art.py`. |
-| Text | 2,502 strings in one `strings.xml`, with desktop overrides where a computer's wording differs. |
+| Text | about 2,570 strings in one `strings.xml`, with desktop overrides where a computer's wording differs. |
 
 ## Recommendation (requirement 11): Kotlin, compiled natively
 
@@ -60,7 +60,7 @@ desktop/shell     settings, strings, looks and device drawings, common to every 
 desktop/ui        the desktop screens and PairFree's own small drawing toolkit
 desktop/windows   Win32 window, tray, GDI+ drawing, Winsock and WinRT Bluetooth, audio, updater
 desktop/linux     GTK 4 window and StatusNotifier tray, BlueZ serial and GATT (contributed)
-desktop/app       PairFree.exe and pairfree-linux
+desktop/app       PairFree.exe (Windows) and PairFree (Linux)
 desktop/macos     to come: AppKit window, menu bar item, CoreGraphics/CoreText, IOBluetooth/CoreBluetooth
 desktop/spike     phase 0's EXE, kept until desktop/windows replaced it
 ```
@@ -184,9 +184,9 @@ file name in every release: the version is in the program's About and in the rel
 Actions Mac runner when phase 6 starts. `tools/test_version.py` covers the desktop version constant. README, site and F-Droid text name the
 platforms; device pages say per brand what a platform lacks (AirPods on Windows and Linux).
 
-## Status (2026-12-02, PairFree 0.23.1)
+## Status (2026-12-02; Windows and Linux are released)
 
-Windows is released from 0.16.0 and Linux from 0.23.0; 0.23.1 is the current release. Built and tried on a real SoundPEATS H3 under Windows 11:
+Windows is released from 0.16.0 and Linux from 0.23.0. Built and tried on a real SoundPEATS H3 under Windows 11:
 
 - `desktop/` is a build of its own over the shared sources (`protocol`, `android/core`): modules `protocol`, `core`, `shell` (settings file,
   strings table, looks table, device drawings, the generated words of the setting rows and gestures), `ui` (the toolkit, the screens),

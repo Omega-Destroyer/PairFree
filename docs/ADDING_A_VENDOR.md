@@ -27,7 +27,7 @@ The one-page runbook and the standing decisions. A vendor's research arrives as 
 5. **Wiring.** `python tools/new_brand.py <brand>` makes the mechanical edits in the shared files; `python tools/gen_brand_rows.py` writes the rows' Kotlin and strings; run every generator. No shared screen file is edited for the rows (the same lookup, `Rows.words`, serves Android, Windows and Linux). `tools/test_brand_wiring.py` names anything missing.
    The gap audit (`GapAuditTest`, `data/unused_ids.json`) needs a table of the vendor's ids to check: a generated command table if the app has one (Sony, Bose, Nothing, ...), the app's own opcode lists (`data/baseus/opcodes.json`), or, where the app has none, the ids of the docs' tables as `data/<brand>/commands.json` (Dell, Fairbuds: `family`, `id`, `name`, `what`, and `families.files` to search each protocol family in its own session file). An id no code uses is built or explained there with `blocked: <reason>; checked: <what was opened>`.
 6. **Verify.** `python tools/verify_all.py` runs the Python tests, the generators' `--check`, the Android tests, build and lint, the Windows compile and tests and the Linux build and tests. All must pass; none may be skipped.
-7. **Registry and docs.** Registry items, `docs/<brand>/` notes, the device page, README and site entries, `UPSTREAM.md`, the local-only `docs/<brand>/AGENTS.md` and the `CLAUDE.md` pointer.
+7. **Registry and docs.** Registry items, `docs/<brand>/` notes, the device page, README and site entries, `UPSTREAM.md`, and the local-only `docs/<brand>/AGENTS.md`.
 8. **Merge and prepare.** Merge `brand/<name>` into local `main`; `python tools/prepare_release.py <brand>`; report what is built, what is open and why, and the owner-only items.
 
 ## Which brand to copy

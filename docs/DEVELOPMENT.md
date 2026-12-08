@@ -2,7 +2,7 @@
 
 This is the technical side of the project. The [README](../README.md) is for people who want the app; this page is for people who want to read
 how it works, run the tests or add to it. The protocol of each brand is in `docs/<brand>/PROTOCOL.md`, the app's design in
-[DESIGN.md](DESIGN.md), the desktop apps' plan in [DESKTOP.md](DESKTOP.md) and the agents' working notes in `CLAUDE.md`.
+[DESIGN.md](DESIGN.md), the desktop apps' plan in [DESKTOP.md](DESKTOP.md) and the contribution guide in [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Building
 

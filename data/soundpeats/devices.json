@@ -72441,7 +72441,7 @@
     "H3": {
       "chip": "Qualcomm QCC3091",
       "expected_family": "QUALCOMM",
-      "source": "manufacturer listing, as recorded in CLAUDE.md",
+      "source": "manufacturer listing, as recorded in docs/soundpeats/PROTOCOL.md",
       "confirmed": "The H3 (S5) reports Qualcomm QCC3091 in its BLE Device Information service; see the S5 entry and data/soundpeats/reports/S5_0.4.9.txt."
     },
     "Air5 Pro+": {

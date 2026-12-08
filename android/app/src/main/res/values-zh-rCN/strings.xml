@@ -104,8 +104,7 @@
     <string name="speaker">音箱</string>
     <string name="percent">%1$d%%</string>
     <plurals name="battery_bars">
-        <item quantity="one">%1$d of %2$d bar</item>
-        <item quantity="other">%1$d of %2$d bars</item>
+        <item quantity="other">%2$d 格中的 %1$d 格</item>
     </plurals>
     <string name="unknown">—</string>
 
@@ -476,12 +475,10 @@
     <string name="capture_not_report">该文件不是错误报告。</string>
     <string name="capture_unreadable">无法读取该文件。</string>
     <plurals name="capture_found">
-        <item quantity="one">Found %d EQ curve.</item>
-        <item quantity="other">Found %d EQ curves.</item>
+        <item quantity="other">找到 %d 条 EQ 曲线。</item>
     </plurals>
     <plurals name="capture_need_names">
-        <item quantity="one">%d is new: tap it and pick the preset you tapped in PeatsAudio.</item>
-        <item quantity="other">%d are new: tap each and pick the preset you tapped in PeatsAudio, in order.</item>
+        <item quantity="other">有 %d 条是新的：逐条点按，并按顺序选择你在 PeatsAudio 中点按的预设。</item>
     </plurals>
     <string name="capture_all_known">这些都是 PairFree 已经知道的预设，已为你命名。</string>
     <string name="capture_needs_name">需要命名</string>
@@ -500,18 +497,15 @@
     <string name="capture_own_report_missing">若也要附上 PairFree 自己的设备报告，请在发送前先在 PairFree 中连接这些耳机。</string>
     <string name="capture_no_curves">此录制中没有 EQ 曲线。设置仍然值得发送。</string>
     <plurals name="capture_vendor_messages">
-        <item quantity="one">%d message from the official app</item>
-        <item quantity="other">%d messages from the official app</item>
+        <item quantity="other">来自官方 App 的 %d 条消息</item>
     </plurals>
     <plurals name="capture_vendor_replies">
-        <item quantity="one">%d from the earbuds</item>
-        <item quantity="other">%d from the earbuds</item>
+        <item quantity="other">来自耳机的 %d 条回复</item>
     </plurals>
     <string name="capture_vendor_sent">App 发送了：%1$s</string>
     <string name="capture_vendor_hint">报告末尾有一处可以按顺序写下你在官方 App 中改了什么。这能对应哪条消息是哪个设置。</string>
     <plurals name="capture_settings_read">
-        <item quantity="one">%d setting read by PeatsAudio</item>
-        <item quantity="other">%d settings read by PeatsAudio</item>
+        <item quantity="other">PeatsAudio 读取了 %d 项设置</item>
     </plurals>
     <string name="capture_same_as">与第 %1$d 条曲线相同</string>
     <string name="capture_name_title">曲线 %1$d</string>
@@ -1002,19 +996,6 @@
     <string name="status_connecting">连接中…</string>
     <string name="status_reconnecting">重新连接中…</string>
     <string name="status_connected">已连接</string>
-    <!-- Connected time, counted from Android's Bluetooth connection and kept on this phone only. -->
-    <string name="status_usage_today">今日 %1$s</string>
-    <string name="usage_title">连接时长</string>
-    <string name="usage_today">今日：%1$s</string>
-    <string name="usage_total">累计：%1$s</string>
-    <string name="usage_day_value">连接时长：%1$s</string>
-    <string name="usage_today_short">今日</string>
-    <string name="usage_total_short">累计</string>
-    <string name="usage_week">近 7 天</string>
-    <string name="usage_chart_bars">柱状</string>
-    <string name="usage_chart_line">折线</string>
-    <string name="usage_daily_average">日均 %1$s</string>
-    <string name="usage_longest">最长 %1$s</string>
     <string name="status_noise_button">降噪：%1$s</string>
     <string name="status_noise_description">降噪控制：%1$s。轻触切换到下一个模式。</string>
     <string name="status_game_is_on">游戏模式：开</string>
@@ -2603,4 +2584,12 @@
     <string name="setting_dell_touch_answer">接听电话</string>
     <string name="setting_dell_touch_reject_end">拒接或结束通话</string>
     <string name="setting_dell_touch_cycle">切换降噪模式</string>
+    <string name="setting_op_codec">音频编解码器</string>
+    <string name="setting_op_codec_note">仅当手机或平板支持所选编解码器并已开启时才会生效。LDAC 更耗电，在某些情况下可能出现声音卡顿。</string>
+    <string name="setting_op_codec_body">更改编解码器会重启耳机，耳机会自动重新连接手机。要继续吗？</string>
+    <string name="setting_op_codec_confirm">应用</string>
+    <string name="setting_bose_self_voice">自我声音</string>
+    <string name="setting_hear_guard">听力保护</string>
+    <string name="setting_sc_full_transparency">完全通透</string>
+    <string name="setting_sc_vocal_mode">人声模式</string>
 </resources>

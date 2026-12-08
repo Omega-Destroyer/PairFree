@@ -79,12 +79,13 @@ phone's language again. On Android 13 and later the choice also shows under the 
 <!-- BEGIN LANGUAGES -->
 | Language | File | PairFree's text | Vendor wording |
 |---|---|---|---|
-| English | `values/strings.xml` | 2335 entries | 150 entries |
-| `de` | `values-de/strings.xml` | 100% (2335) | 0% (0) |
-| `fa` | `values-fa/strings.xml` | 96% (2263) | 95% (143) |
-| `fr` | `values-fr/strings.xml` | 99% (2326) | 95% (143) |
-| `ja` | `values-ja/strings.xml` | 100% (2412) | 100% (150) |
-| `tr` | `values-tr/strings.xml` | 92% (2150) | 92% (138) |
+| English | `values/strings.xml` | 2415 entries | 150 entries |
+| `de` | `values-de/strings.xml` | 96% (2335) | 0% (0) |
+| `fa` | `values-fa/strings.xml` | 93% (2263) | 95% (143) |
+| `fr` | `values-fr/strings.xml` | 96% (2326) | 95% (143) |
+| `ja` | `values-ja/strings.xml` | 100% (2415) | 100% (150) |
+| `tr` | `values-tr/strings.xml` | 89% (2150) | 92% (138) |
+| `zh-rCN` | `values-zh-rCN/strings.xml` | 97% (2350) | 100% (150) |
 <!-- END LANGUAGES -->
 
 Translators are credited in [CONTRIBUTORS.md](../CONTRIBUTORS.md).

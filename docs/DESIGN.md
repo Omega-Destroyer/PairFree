@@ -537,6 +537,11 @@ connected wherever their protocol reports one (product ids, model ids, firmware 
 first guess. `names` in `data/identify.json` is the test corpus, and every detection bug gets an entry there;
 `IdentifyTest` also checks that every model name in each brand's table comes out as that brand.
 
+Android's device class is a last, coarse filter (`BrandSpec.listedForClass`), the same for every brand (owner, 2026-12-08, after seven earbuds
+were dropped one issue at a time): audio/video, and a missing, uncategorised (0x1F00) or miscellaneous (0x0000) class, which Android gives many
+earbuds, are listed; phones, computers, wearables (a Galaxy Fit3 is 0x0704) and peripherals are not. A non-earbud product that Android files as
+uncategorised goes in `not_ours`.
+
 ## Outside the app
 
 ### Notification (owner, 2026-10-13; the choice with Fast Pair, 2026-10-14)

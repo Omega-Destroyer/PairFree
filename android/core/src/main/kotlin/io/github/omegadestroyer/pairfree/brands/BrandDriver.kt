@@ -350,16 +350,14 @@ abstract class BrandSpec(val brand: Brand) {
     /** True when this device may need the scan: by default the brand's [needsScan]; Sennheiser's only for the products Smart Control opens over LE. */
     open fun needsScan(device: Paired): Boolean = needsScan
 
-    /** Some devices omit the classic Audio/Video class, such as earbuds paired over LE. */
-    open val matchesWithoutAudioClass: Boolean get() = false
-
     /**
-     * Whether a paired device of this brand is listed given Android's major device class (null when it gives none): audio/video
-     * always, and for brands with [matchesWithoutAudioClass] also a missing, uncategorised (0x1F00) or miscellaneous (0x0000)
-     * class (issue #172: a CMF Buds Pro 2 came with 0x0000 and was dropped).
+     * Whether a paired device of this brand is listed given Android's major device class (null when it gives none). Audio/video always; also a
+     * missing, uncategorised (0x1F00) or miscellaneous (0x0000) class, which Android gives many earbuds (issues #169, #172, #190, #202, #229, #231 and
+     * #285): the brand's own recognition ([io.github.omegadestroyer.pairfree.bluetooth.Identify], then [paired]) decides what they are. Any other class
+     * (phone, computer, wearable such as a fitness band, peripheral) is not listed.
      */
     fun listedForClass(major: Int?): Boolean =
-        major == AUDIO_VIDEO_CLASS || (matchesWithoutAudioClass && (major == null || major == UNCATEGORIZED_CLASS || major == MISC_CLASS))
+        major == AUDIO_VIDEO_CLASS || major == null || major == UNCATEGORIZED_CLASS || major == MISC_CLASS
 
     /** What the Controls tab shows: by default the driver's rows. */
     open val controls: Controls get() = Controls.ROWS

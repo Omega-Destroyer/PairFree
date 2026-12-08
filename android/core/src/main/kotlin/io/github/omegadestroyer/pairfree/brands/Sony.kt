@@ -25,8 +25,6 @@ import kotlinx.io.IOException
 object SonySpec : BrandSpec(Brand.SONY) {
     override val officialApp = "Sony | Sound Connect"
 
-    /** A WF-C500 pairs with the class 0x1F00 (uncategorised) on some phones (issue #202); Sony's own service tells it from a Sony phone or camera. */
-    override val matchesWithoutAudioClass = true
 
     override val rowFormat get() = SonyRowFormat
 

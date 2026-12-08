@@ -3855,6 +3855,16 @@
       "status": "built",
       "what": "Built 2026-12-08 (issue #125): QCY's app writes one key as two bytes (event id and action; ControlerPanl cmdBytes, QCYConnectManager.setKeyFunction) and reads the table back; PairFree wrote the whole table, now only the changed key (QcySession.touch). The user is to confirm. | earlier: On the T18 the touch and hold and the triple tap controls go back to the previous action whatever the user picks, while the single tap works (issue #125, 0.23.1 and later). QcySession.touchGroups shows a gesture row for each gesture the model's panel lists, writes it and reads the key table back; the earbuds may refuse the write or the table's key may be wrong. Not yet read: the T18's entry in data/qcy/devices.json (touch gestures and actions) against QCY's panel for it, and the write the app sends for hold and triple.",
       "reported": "issue #125, 2026-12-05"
+    },
+    {
+      "id": "listing-class-global",
+      "brand": "all",
+      "models": [
+        "every earbud Android files under no class, 'uncategorised' (0x1F00) or 'miscellaneous' (0x0000)"
+      ],
+      "status": "built",
+      "what": "Built 2026-12-08: BrandSpec.listedForClass lists audio/video and a missing, 0x1F00 or 0x0000 class for every brand (the per-brand flag matchesWithoutAudioClass is gone); phones, computers, wearables and peripherals stay out; not_ours gained the non-earbud products of the permissive brands (Galaxy Fit, Ring, Band, Tab, Book; OPPO and OnePlus Band and Pad; CMF Phone; Pixel Tablet and Fold). The reports it settles: #169 (OnePlus), #172 and #231 (Nothing), #190 (QCY), #202 (Sony), #229 and #285 (JBL).",
+      "reported": "issues #169 #172 #190 #202 #229 #231 #285, 2026-11 to 2026-12"
     }
   ]
 }

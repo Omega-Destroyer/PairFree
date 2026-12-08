@@ -1,56 +1,29 @@
 package io.github.omegadestroyer.pairfree
 
 import io.github.omegadestroyer.pairfree.brands.Brands
-import io.github.omegadestroyer.pairfree.brands.FairbudsSpec
-import io.github.omegadestroyer.pairfree.brands.JblSpec
-import io.github.omegadestroyer.pairfree.brands.NothingSpec
-import io.github.omegadestroyer.pairfree.brands.QcySpec
-import io.github.omegadestroyer.pairfree.brands.SonySpec
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
-/** Which of Android's device classes lets a recognised pair be listed (issue #172: a CMF Buds Pro 2 came with 0x0000). */
+/**
+ * Which of Android's device classes lets a recognised pair be listed, for every brand. Many earbuds come with no class, the uncategorised class
+ * 0x1F00 or the miscellaneous 0x0000 (issues #169, #172, #190, #202, #229, #231, #285); a phone, a computer, a wearable (the Galaxy Fit3 of issue
+ * #195 is 0x0704) or a peripheral is not an earbud whatever its name.
+ */
 class ListingClassTest {
     private val audio = 0x0400
     private val uncategorised = 0x1F00
     private val misc = 0x0000
-    private val phone = 0x0200
 
-    @Test fun audioIsAlwaysListed() {
+    @Test fun everyBrandListsAudio() {
         for (spec in Brands.ALL) assertTrue(spec.listedForClass(audio), spec.brand.name)
     }
 
-    @Test fun nothingAcceptsAMissingUncategorisedOrMiscellaneousClass() {
-        for (c in listOf(null, uncategorised, misc)) assertTrue(NothingSpec.listedForClass(c), "class $c")
-        assertFalse(NothingSpec.listedForClass(phone))
+    @Test fun everyBrandListsAMissingUncategorisedOrMiscellaneousClass() {
+        for (spec in Brands.ALL) for (c in listOf(null, uncategorised, misc)) assertTrue(spec.listedForClass(c), "${spec.brand.name} class $c")
     }
 
-    @Test fun fairbudsKeepsAcceptingThem() {
-        for (c in listOf(null, uncategorised, misc)) assertTrue(FairbudsSpec.listedForClass(c), "class $c")
-    }
-
-    @Test fun qcyAcceptsThemToo() {
-        // Issue #190: a QCY MeloBuds N65 pairs with 0x1F00.
-        for (c in listOf(null, uncategorised, misc)) assertTrue(QcySpec.listedForClass(c), "class $c")
-        assertFalse(QcySpec.listedForClass(phone))
-    }
-
-    @Test fun sonyAcceptsThemToo() {
-        // Issue #202: a WF-C500 pairs with 0x1F00 on a Xiaomi phone running Android 16.
-        for (c in listOf(null, uncategorised, misc)) assertTrue(SonySpec.listedForClass(c), "class $c")
-        assertFalse(SonySpec.listedForClass(phone))
-    }
-
-    @Test fun jblAcceptsThemToo() {
-        // Issue #229: a JBL TUNE BUDS pairs with 0x0000.
-        for (c in listOf(null, uncategorised, misc)) assertTrue(JblSpec.listedForClass(c), "class $c")
-        assertFalse(JblSpec.listedForClass(phone))
-    }
-
-    @Test fun aBrandWithoutTheFlagStillNeedsAudio() {
-        val spec = Brands.ALL.first { !it.matchesWithoutAudioClass }
-        assertFalse(spec.listedForClass(misc), spec.brand.name)
-        assertFalse(spec.listedForClass(null), spec.brand.name)
+    @Test fun noBrandListsAPhoneAComputerAWearableOrAPeripheral() {
+        for (spec in Brands.ALL) for (c in listOf(0x0100, 0x0200, 0x0500, 0x0700)) assertFalse(spec.listedForClass(c), "${spec.brand.name} class 0x${c.toString(16)}")
     }
 }

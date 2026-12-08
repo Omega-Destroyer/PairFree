@@ -26,7 +26,6 @@ object NothingSpec : BrandSpec(Brand.NOTHING) {
     override val officialApp = "Nothing X"
 
     override val rows get() = io.github.omegadestroyer.pairfree.rows.NothingRows.data
-    override val matchesWithoutAudioClass = true // a CMF Buds Pro 2 pairs with the class 0x0000 (issue #172)
 
     override fun eqNote(device: Paired): EqNote = EqNote.NOTHING
 

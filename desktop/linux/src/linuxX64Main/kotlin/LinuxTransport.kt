@@ -47,9 +47,7 @@ class LinuxTransport : Transport {
 
     override val hasLe: Boolean get() = true
 
-    // No LE advert scan yet: BlueZ discovery and the brands' adverts over it are not wired, so the brands that must
-    // find their earbuds by advert stop here instead of scanning for nothing.
-    override val mayScan: Boolean get() = false
+    override val mayScan: Boolean get() = true
 
     override val opensAppleChannel: Boolean get() = false
 
@@ -101,13 +99,20 @@ class LinuxTransport : Transport {
     override fun appleChannel(address: String, log: (String) -> Unit): ControlLink =
         throw IOException("AirPods are not supported on Linux")
 
-    override suspend fun findJbl(model: JblModel, address: String, log: (String) -> Unit): LeTarget? = null
+    override suspend fun findJbl(model: JblModel, address: String, log: (String) -> Unit): LeTarget? =
+        LinuxLeScan.findJbl(model, address, hostName(), log)
 
-    override suspend fun findQcy(company: Int, address: String, log: (String) -> Unit): QcyFound? = null
+    override suspend fun findQcy(company: Int, address: String, log: (String) -> Unit): QcyFound? {
+        // Finding the advert only to fail on QCY's characteristic-by-character channel wastes ten seconds.
+        log("QCY needs a Bluetooth LE service read one characteristic at a time, which this build cannot open")
+        return null
+    }
 
-    override suspend fun findSennheiser(names: List<String>, address: String, log: (String) -> Unit): LeTarget? = null
+    override suspend fun findSennheiser(names: List<String>, address: String, log: (String) -> Unit): LeTarget? =
+        LinuxLeScan.findSennheiser(names, address, log)
 
-    override suspend fun findNamedLe(names: List<String>, address: String, log: (String) -> Unit): LeTarget? = null
+    override suspend fun findNamedLe(names: List<String>, address: String, log: (String) -> Unit): LeTarget? =
+        LinuxLeScan.findNamedLe(names, address, log)
 
     companion object {
         /** What the connection and the reports say about this computer. */

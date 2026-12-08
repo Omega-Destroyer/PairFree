@@ -107,10 +107,11 @@ curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.24.1/to
 It needs GTK 4 and BlueZ, which every mainstream desktop has, and the earbuds paired in the system's Bluetooth settings.
 It talks to the earbuds over BlueZ, both the classic serial channel most brands use and Bluetooth LE command services.
 
-**Left out for now:** earbuds that can only be found by scanning for a Bluetooth LE advert (every QCY model among them), AirPods and the Beats on
-Apple's chips, Bose over USB-C, and an update check. Stock GNOME shows no tray icons without an extension, and without a tray, closing the window ends
-PairFree. A JBL Endurance Peak 4 has been tried on real earbuds with an earlier build; the release builds were checked to start on Ubuntu 24.04, Debian 13 and
-Fedora 44. [PairFree for Linux](docs/LINUX.md) has the details.
+**Left out for now:** QCY (its protocol is read one characteristic at a time, which the Linux build does not do yet), AirPods and the Beats on
+Apple's chips, Bose over USB-C, and an update check. The Bluetooth LE scan is there, so JBL, Sennheiser and Baseus models that need it and Skullcandy's
+Qualcomm models can be found. Stock GNOME shows no tray icons without an extension, and without a tray, closing the window ends PairFree. A JBL Endurance
+Peak 4 has been tried on real earbuds with an earlier build; the release builds were checked to start on Ubuntu 24.04, Debian 13 and Fedora 44.
+[PairFree for Linux](docs/LINUX.md) has the details.
 
 ## Looks
 

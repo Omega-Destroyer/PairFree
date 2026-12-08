@@ -93,12 +93,13 @@ PairFree reaches the earbuds over two kinds of channel, and Linux has both:
 - **The classic serial channel**, which most brands use: BlueZ gives the service's RFCOMM channel from SDP and PairFree opens it.
 - **Bluetooth LE command services (GATT)**: BlueZ connects to the device and hands PairFree the command service's notifications and writes. This is what
   JBL's gatt models speak. The JBL Endurance Peak 4 has been tried on real earbuds on Linux: batteries, noise control and the rest, live.
+- **The scan for LE adverts**, through BlueZ discovery: it finds the LE side of JBL, Sennheiser and Baseus models whose classic address does not answer,
+  and Skullcandy's Qualcomm models. The scan needs the Bluetooth adapter's discovery to be allowed; PairFree starts it only while it is looking.
 
 What is not there yet:
 
-- **The scan for earbuds' LE adverts.** PairFree does not scan on Linux, so the models whose only way in is a scan cannot be opened: every QCY model (whose
-  protocol also has to be read one characteristic at a time, which this build does not do yet), Skullcandy's Qualcomm models, and the second try of a JBL,
-  Sennheiser or Baseus model whose first attempt on the device's own address fails. PairFree then says it **could not open** the earbuds.
+- **QCY's channel.** QCY earbuds cannot be opened: their protocol is read one characteristic at a time, which this build does not do yet. PairFree
+  says it **could not open** the earbuds.
 - **AirPods and the Beats on Apple's chips**, as on Windows: their settings channel is Apple's, and PairFree has no Linux implementation of it.
 - **Bose over USB-C**, which is Windows-only.
 

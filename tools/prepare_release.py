@@ -78,9 +78,9 @@ def drafts(brand, version, issues, pr):
     replies = []
     if pr:
         replies += [f"## Pull request #{pr} ({name} research), reply", "",
-                    f"Thank you, the research is merged and {name} is in PairFree {v}. It has not been tried on any device yet: a device report from the Device tab, and a recording of the official app where the pages ask for one, would help most.", ""]
+                    f"Thanks a lot, your research is merged and {name} is in PairFree {v}. Nobody has tried it on a real device yet, so if you've got one, a device report from the Device tab (and a recording of the official app, where the pages ask for one) would help me most.", ""]
     for n in issues:
-        replies += [f"## Issue #{n}, reply", "", f"This is settled in PairFree {v}. Please say if it still happens on your {name}.", ""]
+        replies += [f"## Issue #{n}, reply", "", f"This is fixed in PairFree {v}. Let me know if it still happens on your {name}.", ""]
     return "\n".join(notes), "\n".join(replies)
 
 

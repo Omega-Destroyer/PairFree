@@ -113,7 +113,7 @@ class Gaia2Test {
         assertFalse(s.allowed(byteArrayOf(1, 2, 3)))
         assertTrue(Gaia2Models.ALL.filter { it.ble }.map { it.name }.containsAll(listOf("CX 400BT True Wireless", "Momentum True Wireless 2")))
         assertNotNull(Gaia2Models.fromName("hd 450bt"))
-        assertEquals(7, Gaia2Models.ALL.count { !it.ble })
+        assertEquals(8, Gaia2Models.ALL.count { !it.ble }, "seven products with a file and the IE PRO BT Module probe")
     }
 
     @Test
@@ -141,5 +141,27 @@ class Gaia2Test {
         assertEquals(17, sent.size)
         // A later curve does not set the filters up again.
         assertEquals(2, words(s.eqCurve(listOf(0.0, 0.0, 0.0, 0.0, 0.0))!!).size)
+    }
+
+    @Test
+    fun theIeProBtModuleIsAReadOnlyProbe() {
+        // Issue #303: Smart Control has no file for it and lists it as unsupported; it offers the GAIA v2 serial service, so PairFree only asks.
+        val m = model("IE PRO BT Module")
+        assertTrue(m.probe)
+        assertEquals(m, Gaia2Models.fromName("IE PRO BT Module"))
+        assertTrue(m.props.values.none { it.set != null }, "no write")
+        val s = Gaia2Session(m)
+        val start = s.start()
+        assertTrue(start.isNotEmpty())
+        assertTrue(start.all { s.allowed(it) })
+        // It asks the battery and the version reads of the other serial products, and nothing that needs a parameter but the auto power off timer 0.
+        assertTrue("0494:0182:" in words(start), "battery: ${words(start)}")
+        assertEquals(1, words(start).count { it.startsWith("000a:0189") })
+        assertTrue(words(start).none { it.startsWith("0494:0685") }, "no knob reads")
+        // What answers is shown in the report and nothing else: no rows, no way to write.
+        s.feed(response(0x0494, 0x0182, "0055"))
+        assertEquals("85", s.replies["battery_percent"]?.joinToString("") { "%d".format(it.toInt() and 0xFF) })
+        assertTrue(s.groups.isEmpty())
+        assertNull(s.change(SettingChange.Toggle("sh_smart_pause", true)))
     }
 }

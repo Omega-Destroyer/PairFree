@@ -3994,23 +3994,24 @@
       "models": [
         "Sennheiser IE PRO BT Module"
       ],
-      "status": "not-applicable",
-      "what": "Sennheiser's Smart Control app lists 'IE PRO BT Module' among its unsupported generic devices (Common.UNSUPPORTED_GENERIC_DEVICES), so the vendor's own app has no control for it. PairFree takes it for Sennheiser by its serial service a2129ff3-...42eb and lists nothing to control (issue #303: 'taken for sennheiser, but PairFree cannot control this one').",
+      "status": "needs-report",
+      "what": "Sennheiser's Smart Control app lists 'IE PRO BT Module' among its unsupported generic devices (Common.UNSUPPORTED_GENERIC_DEVICES), so its own app has no control for it, but the module offers the GAIA v2 serial service (a2129ff3-...42eb) and the Bluetooth battery service (issue #303), so it may answer the same reads as the IE 80S BT. Built 2026-12-08: a read-only probe entry (gaia2.json, Gaia2Session probe) that asks the parameterless reads of the serial products and lists the answers in the device report; nothing can be changed until a report shows what answers.",
       "reported": "issue #303, 2026-12-08",
       "read": [
         {
           "path": "E:/Builds/research/sennheiser/bundle.pretty.js",
-          "what": "line 61325: UNSUPPORTED_GENERIC_DEVICES = [\"IE PRO BT Module\"] in Smart Control 4.9.4's bundle, beside the legacy models it does not control"
+          "what": "line 61325: UNSUPPORTED_GENERIC_DEVICES = [\"IE PRO BT Module\"] in Smart Control 4.9.4's bundle: no product file, so which GAIA v2 properties the module answers cannot be read from the app"
         }
       ],
       "evidence": [
         {
-          "root": "E:/Builds/research/sennheiser",
-          "glob": "^bundle\\.pretty\\.js$",
-          "pattern": "UNSUPPORTED_GENERIC_DEVICES = \\[\"IE PRO BT Module\"\\]",
+          "root": "X:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/sennheiser",
+          "glob": "Gaia2\\.kt$",
+          "pattern": "model\\.probe",
           "expect": "some"
         }
-      ]
+      ],
+      "needs": "A device report from a PairFree build with the probe (0.24.2 or later) with the IE PRO BT Module connected: it lists the last answer to each property PairFree asked; writable settings are then built from what answers."
     },
     {
       "id": "honor-choice-earbuds",

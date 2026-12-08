@@ -131,6 +131,13 @@ public class Gaia2Session(public val model: Gaia2Model, private val ble: Boolean
     private val byKey: Map<Int, Gaia2Prop> = model.props.values.filter { it.get != null }.associateBy { Gaia2Packet.keyOf(it.getVendor!!, it.get!!) }
 
     override fun start(): List<ByteArray> = buildList {
+        // A probe (the IE PRO BT Module, issue #303) has no product file: it asks every read the serial products' files have that takes no parameter, writes nothing,
+        // and shows nothing but its battery; the device report lists what answered.
+        if (model.probe) {
+            for (p in model.props.values) if (p.get != null && p.id !in NEEDS_PARAMETER) read(p.id)?.let { add(it) }
+            read(PROP_AUTO_OFF, byteArrayOf(0))?.let { add(it) }
+            return@buildList
+        }
         for (id in READ_ON_OPEN) read(id)?.let { add(it) }
         if (prop(PROP_AUTO_OFF)?.get != null) read(PROP_AUTO_OFF, byteArrayOf(0))?.let { add(it) }
         if (model.eq && prop(PROP_EQ_KNOB)?.get != null) addAll(knobReads())
@@ -251,7 +258,7 @@ public class Gaia2Session(public val model: Gaia2Model, private val ble: Boolean
     // The rows ---------------------------------------------------------------------------------------------------------------------------------
 
     override val groups: List<SettingGroup>
-        get() = buildList {
+        get() = if (model.probe) emptyList() else buildList {
             val sound = buildList<Setting> {
                 if (eqKnown) add(Setting.Toggle(SennheiserSession.KEY_BASS_BOOST, eqBass))
                 u16At(PROP_AUDIO_MODE)?.let { add(Setting.Toggle(SennheiserSession.KEY_PODCAST, it == AUDIO_SPEECH)) }
@@ -472,6 +479,8 @@ public class Gaia2Session(public val model: Gaia2Model, private val ble: Boolean
         /** The gain limit of the app's three-band equalizer for these products (`get3BandParametersForDevice`'s default). */
         private const val THREE_BAND_LIMIT = 4
 
+        /** Reads that need a parameter (a timer number, a knob index, a band id): the probe leaves them out. */
+        private val NEEDS_PARAMETER = setOf(PROP_AUTO_OFF, PROP_EQ_KNOB, PROP_EQ5_PARAM)
         private val READ_ON_OPEN = listOf(PROP_BATTERY, PROP_CHARGING, PROP_VERSION, PROP_AUDIO_MODE, PROP_SIDETONE, PROP_PROMPT_MODE, PROP_AUTO_CALL, PROP_SMART_PAUSE, PROP_CODEC, PROP_MULTI, PROP_LANGUAGE)
         private val PROMPTS = linkedMapOf("tone_voice_off" to 0, "tone_on" to 1, "tone_voice_on" to 2)
         private val TOGGLES = mapOf(SennheiserSession.KEY_AUTO_CALL to PROP_AUTO_CALL, SennheiserSession.KEY_SMART_PAUSE to PROP_SMART_PAUSE)

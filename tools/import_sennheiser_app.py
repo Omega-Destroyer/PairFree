@@ -528,6 +528,17 @@ def main(assets):
                 continue
             props[pid] = entry
         legacy.append({"name": name, "kind": klass, "names": names, "transport": transport, "ble": BLE_V2.get(fname), "source": "Smart Control 4.9.4 " + fname, "eq": eq and "eq_knob" in props, "properties": props})
+    # The IE PRO BT Module has no product file: Smart Control lists it among its unsupported generic devices (issue #303), yet it offers the GAIA v2 serial service. It is
+    # entered as a read-only probe: every read of the serial products' files, no write, and nothing shown but what its device report says it answered.
+    probe_props = {}
+    for entry in legacy:
+        if entry["transport"] != "spp":
+            continue
+        for pid, prop in entry["properties"].items():
+            if "get" in prop and pid not in probe_props:
+                probe_props[pid] = {k: v for k, v in prop.items() if k != "set"}
+    legacy.append({"name": "IE PRO BT Module", "kind": "headband", "names": ["IE PRO BT Module"], "transport": "spp", "ble": None, "probe": True,
+                   "source": "no product file: Smart Control 4.9.4 lists it as unsupported; reads of the other serial products", "eq": False, "properties": probe_props})
     (OUT / "gaia2.json").write_text(json.dumps({
         "_about": "Sennheiser's GAIA v2 products as Smart Control 4.9.4's product files define them (docs/sennheiser/PROTOCOL.md section 4.9): a frame is FF, 01, flags, the payload's length, a vendor (0494 Sennheiser's, 000A Qualcomm's), a command and the payload; a response is the command + 8000 and starts with a status byte (0 is success). transport says how Android opens the product (spp: the serial port, ble: Bluetooth LE only). Written by tools/import_sennheiser_app.py.",
         "transport": {"spp_uuid": "a2129ff3-081b-4c45-8afe-469d9c4842eb", "vendor": "0494", "qualcomm_vendor": "000A"},

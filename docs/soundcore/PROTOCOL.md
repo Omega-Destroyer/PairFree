@@ -583,7 +583,7 @@ Git). What PairFree took from it, and what it did to the models and to pull requ
   | A3871, A3872, A3873 AeroFit Pro, AeroFit, V30i | the V20i's head, six touch bytes | touch controls, switches |
   | A3874, A3875, A3600, A3012, D1404 | their own head | head (the A3012 also its two switches) |
   | D1200 Liberty Buds | the Liberty 5 (A3957) up to the hearing protection, own tail | noise mode, switches, touch controls |
-  | D1205 P42i | its own head, the P31i's tail | head, touch controls |
+  | D1205 P42i | its own head, the P31i's tail | head, touch controls, noise mode, game mode, LDAC, two devices, auto power off, wear detection, tones, press sensitivity (below) |
   | D1402 Space 2 | the Space One Pro (A3062) head, own tail | noise mode, LDAC, dual connections, auto power off, volume limit |
   | D1105, D1102, D1206, D1203, D1204, D1406, D1407, D1302, D1303 | tag-length-value (below) | see below |
 
@@ -594,14 +594,24 @@ Git). What PairFree took from it, and what it did to the models and to pull requ
   (`onChangeBatty`; the Frames' widget says 5 too). A maximum of 10 is read as the levels 1 to 10 sent as 0 to 9 (`AudioNoteEarbudsDevice.d`: `(level + 1) * 10`
   unless the maximum is 100; the P42i's report reads 9 when full). So: A3874, A3875, D1102, D1105, D1200, D1206 are 10 from offset 1, earbuds and case; A3871, A3872,
   A3873 are 5, earbuds and case; A3600 and A3994 are 5 (the Frames have one battery, the first byte: the app's widget and home page show one, so PairFree does
-  too, `battery.single`); D1203 and D1204 earbuds are 100; D1302 and D1303 are 100, earbuds and case, read raw (`Cmm2BtAnalysisRDService.l0`). The case of the
-  Liberty 5 Pro pair is not read from the earbuds' reply by the app (`A3956AnalysisService` reads record 8 only in its case parser), so the state has no case
-  scale for them. The A3331's product class also says 10 where `devices.json` has 5 (the C30i's scale from OpenSCQ30): not changed here, to settle with a
+  too, `battery.single`); D1203 and D1204 earbuds are 100; D1302 and D1303 are 100, earbuds and case, read raw (`Cmm2BtAnalysisRDService.l0`). The state of the
+  Liberty 5 Pro pair has no case scale: blocked: the app takes the case's level from the case's own channel (`A3956AnalysisService.J0`, record 8), the Box product class has the default 10 where the pair's home page uses 100; checked: `A3956AnalysisService.e1` (records 3 and 4 only), `A3956BoxProductModel`. The A3331's product class also says 10 where `devices.json` has 5 (the C30i's scale from OpenSCQ30): not changed here, to settle with a
   report. No earbud or
   headphone the app registers is report-only any more. The **Life NC (A3201)** speaks an older protocol: one request, `01 09` (it names its own
   `stateCommand` in `devices.json`), returns its whole state in a frame with no checksum (the level 0 to 5, the vibration switch, the custom button
   function, the volume limit's switch and value 0 to 16, the firmware as four characters, the serial and the name); the writes are `01 82`, `01 84` and
   `01 85`. Its equalizer is read and set by index (`02 01`, `02 81`) and its presets are in a native screen, so none is offered.
+  **The P42i (D1205, issue #287, 2026-12-08).** `D1205CmdService` replaces only five writes: `E5` and `V0` (both `10 86`; neither is on the P42i's More page), `J3` (`01 87`: the game mode that `W5` sends on the Liberty 5, which sends `10 85`),
+  `h5` function 0 (`10 94`, the touch lock, PairFree's `buttons_disabled`) and function 17 (`10 81` with `01 01 00` or `00 01 00`: spatial audio), and `M0` (`06 81`, eight bytes: the mode 0 noise cancelling, 1 transparency, 2 normal, 3 adaptive; the manual gear 1 to 5 in the high nibble and 15 below; the hear guard 1 or 0;
+  the kind 0 manual, 1 adaptive, 2 commuter; the wind switch; 0; 0xFF; 0). `D1205AnalysisService.y3` reads the same block (offset 193 of the reply; byte 4 bit 0 wind, bit 1 wind detected). The tail from offset 202 is read field by field in `e1`:
+  touch tone 202, low battery prompt 203, LDAC 204, two devices 205, auto power off 206 (switch) and 207 (index into 10, 20, 30, 60 minutes: `A3952PowerOffModel.A3953_POWER_OFF_OPTIONS`), hearing protection 208 to 210, spatial audio 211 (switch) and 212 (mode 0 to 3), audio focus 213,
+  hearing loss overlay 214, wear detection 215, in-ear beep 216 (the wear tone), touch lock 217, music rush 218, audio wakeup 219, AI chat language 220, MFi 221, earphone in case 222, click sound 223, game mode 224, press sensitivity 225 (firmware 1.77 to 1.99 and 2.77 to 2.99 only, `isSupportPressSens`), hearing health 226.
+  The user's reply (firmware 05.72) reads mode normal at manual gear 5 with the hear guard on, LDAC off, two devices on, auto power off 20 minutes, wear detection and the wear tone on, game mode off.
+  Built from these: the noise mode (the shared rows of the P30i family: kind, gear, wind, and the hear guard on transparency), game mode (`01 87`), LDAC, two devices, auto power off durations, wear detection, the wear tone, the low battery prompt and the press sensitivity, all through the shared writes the command service does not replace.
+  Spatial audio: blocked: the app asks for wind noise to be off first (`showAntiWindSpatialMutexDialog`) and that body is native in the restored `D1205MainActivity`; checked: `D1205CmdService.h5` (the write `10 81` `[on 01 00]`),
+  `D1205AnalysisService.e1` (offsets 211 and 212), `D1205MainActivity` (native stubs), the home page binders (no D1205 spatial code). The touch lock, touch tone and click sound: blocked: which byte each writes is in the native `SoundcoreMoreVM` callbacks;
+  checked: `D1205MoreDataProvider.createD1205PromptTouchTone`, `D1205CmdService.h5` (function 0 is `10 94`), `SoundcoreMoreVM`. Hearing health monitoring and the hearing protection limit (208 to 210): blocked: their write commands are in the native activities;
+  checked: `HearingHealthSettingsActivity`, `D1205AnalysisService.e1` (offsets 208 to 210 and 226).
   **Switches of the tag-length-value models** (records 25 to 27; read from the restored method bodies on 2026-11-27). Each model shows what its settings
   screen (`<code>MoreDataProvider`) lists. On the models whose command service says `d6` (D1102, D1105, D1203, D1204, D1206, D1406, D1407; the Liberty 5 Pro
   pair is the app's A3956 and A3956X code) the app writes a switch as its bit in these records and 1 or 0: `41 87 <bit> <on>` for the tones of record 26

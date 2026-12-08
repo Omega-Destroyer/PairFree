@@ -203,7 +203,7 @@ class SppLink @RequiresPermission(Manifest.permission.BLUETOOTH_CONNECT) constru
     }
 
     companion object {
-        /** The official app leaves 50 ms between writes (CLAUDE.md). */
+        /** The official app leaves 50 ms between writes (docs/soundpeats/PROTOCOL.md). */
         const val WRITE_GAP_MS = 50L
 
         /** A pause before the next socket attempt (the official app waits 1.5 s and more). */

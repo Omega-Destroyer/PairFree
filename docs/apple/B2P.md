@@ -126,7 +126,7 @@ layout is unread; Android shows these models' battery through the standard Bluet
 ## BTP (Beats Pill+), not built
 
 Beats Pill+ is a speaker (`libBtpAdapter.so`: sessions, partner mode, authentication, volume, cue sounds). PairFree holds speakers as
-future work (the owner's rule on speakers), so BTP is not built; blocked: the owner's rule on speakers; checked: the adapter's exports show a
+future work ([the speaker decision in docs/ADDING_A_VENDOR.md](ADDING_A_VENDOR.md#standing-decisions-owner)), so BTP is not built; blocked: the owner's rule on speakers; checked: the adapter's exports show a
 session and partner layer that no earbud or headphone uses.
 
 ## Never sent

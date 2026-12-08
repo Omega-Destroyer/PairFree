@@ -1,6 +1,6 @@
 """List the protocol docs' unbuilt-feature statements that carry no "blocked ... checked:" line.
 
-The project's rule (2026-11-15): a feature a protocol doc says PairFree does not send, does not build, or has not read is either built or written as
+CLAUDE.md (2026-11-15): a feature a protocol doc says PairFree does not send, does not build, or has not read is either built or written as
 "blocked: <reason>; checked: <what was opened and what it showed>". The gap audit of 2026-11-12 only watched ids in the generated tables, so a gap
 written as a sentence (the older JieLi models' equalizer, issue #35) went unseen for days. `test_doc_gaps.py` fails on a new such statement;
 the statements that were already there are in data/doc_gaps_baseline.json as a worklist: build one and delete its line, or rewrite it with

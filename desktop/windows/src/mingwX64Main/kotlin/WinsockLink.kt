@@ -129,7 +129,7 @@ internal class WinsockLink(private val address: String, private val service: Str
     }
 
     private companion object {
-        /** The official app leaves 50 ms between writes (CLAUDE.md). */
+        /** The official app leaves 50 ms between writes (docs/soundpeats/PROTOCOL.md). */
         const val WRITE_GAP_MS = 50L
     }
 }

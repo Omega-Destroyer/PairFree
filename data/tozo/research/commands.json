@@ -1,0 +1,908 @@
+{
+  "commands": [
+    {
+      "id": "0001",
+      "name": "GET_DEVICE_FW_VERSION",
+      "direction": "read",
+      "payload": "empty (0 bytes)",
+      "values": {},
+      "reply": "3 bytes (single/left major.minor.patch) or 6 bytes (left[0..2], right[3..5])",
+      "models": "all",
+      "screen": "Device Settings",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_DEVICE_FW_VERSION; com.tozo.ble.DeviceDataEncoder.parseFirmwareVersion",
+      "status": "read"
+    },
+    {
+      "id": "0002",
+      "name": "GET_DEVICE_BATTERY_LEVEL",
+      "direction": "read",
+      "payload": "empty (0 bytes)",
+      "values": {},
+      "reply": "1 byte (single device % 0-100) or 2 bytes (left %, right %)",
+      "models": "all",
+      "screen": "Home",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_DEVICE_BATTERY_LEVEL; com.tozo.ble.DeviceDataEncoder.parseBatteryLevel",
+      "status": "read"
+    },
+    {
+      "id": "200E",
+      "name": "DEVICE_BATTERY_LEVEL_CHANGE",
+      "direction": "notification",
+      "payload": "1 byte (single %) or 2 bytes (left %, right %)",
+      "values": {},
+      "reply": "unsolicited notification",
+      "models": "all",
+      "screen": "Home",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_BATTERY_LEVEL_CHANGE; com.tozo.ble.DeviceDataEncoder.parseBatteryLevel",
+      "status": "read"
+    },
+    {
+      "id": "0031",
+      "name": "GET_DEVICE_CONN_STATUS",
+      "direction": "read",
+      "payload": "empty (0 bytes)",
+      "values": {},
+      "reply": "1 byte (single status) or 2 bytes (left status, right status)",
+      "models": "all",
+      "screen": "Home",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_DEVICE_CONN_STATUS; com.tozo.ble.DeviceDataEncoder.parseConnectionState",
+      "status": "read"
+    },
+    {
+      "id": "200D",
+      "name": "DEVICE_CONN_STATUS_CHANGE",
+      "direction": "notification",
+      "payload": "1 or 2 bytes (connection status per side)",
+      "values": {},
+      "reply": "unsolicited notification",
+      "models": "all",
+      "screen": "Home",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_CONN_STATUS_CHANGE",
+      "status": "read"
+    },
+    {
+      "id": "0003",
+      "name": "GET_DEVICE_BUTTON_CONFIG",
+      "direction": "read",
+      "payload": "empty (0 bytes)",
+      "values": {},
+      "reply": "5 bytes (single: [single, double, triple, long, reserved]) or 10 bytes (left[0..4], right[5..9])",
+      "models": "all",
+      "screen": "Touch Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_DEVICE_BUTTON_CONFIG; com.tozo.ble.DeviceDataEncoder.parseButtonConfig",
+      "status": "read"
+    },
+    {
+      "id": "1003",
+      "name": "SET_DEVICE_BUTTON_CONFIG",
+      "direction": "write",
+      "payload": "10 bytes: left[single, double, triple, long, 0x00] + right[single, double, triple, long, 0x00]",
+      "values": {
+        "0": "No effect",
+        "1": "Play/Pause",
+        "2": "Next song",
+        "3": "Previous song",
+        "4": "Voice assistant",
+        "5": "Volume +",
+        "6": "Volume -",
+        "7": "Game mode switch",
+        "8": "Switch modes",
+        "10": "Normal Mode",
+        "11": "TOZO Chat AI",
+        "12": "Bragi AI"
+      },
+      "reply": "1 byte status (0 = success)",
+      "models": "all",
+      "screen": "Touch Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_DEVICE_BUTTON_CONFIG; com.woertec.tozo.activity.TouchControlSettingActivity.getTouchStrs",
+      "status": "read"
+    },
+    {
+      "id": "0004",
+      "name": "GET_DEVICE_ANC_ONOFF",
+      "direction": "read",
+      "payload": "empty (0 bytes)",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "1 byte (0 or 1)",
+      "models": "anc",
+      "screen": "Noise Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_DEVICE_ANC_ONOFF",
+      "status": "read"
+    },
+    {
+      "id": "1004",
+      "name": "SET_DEVICE_ANC_ONOFF",
+      "direction": "write",
+      "payload": "1 byte: 0 = Off, 1 = On",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "1 byte status (0 = success)",
+      "models": "anc",
+      "screen": "Noise Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_DEVICE_ANC_ONOFF; com.woertec.tozo.fragment.AncFragment",
+      "status": "read"
+    },
+    {
+      "id": "2011",
+      "name": "DEVICE_ANC_ONOFF_CHANGE",
+      "direction": "notification",
+      "payload": "1 byte (0 or 1)",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "unsolicited notification",
+      "models": "anc",
+      "screen": "Noise Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_ANC_ONOFF_CHANGE",
+      "status": "read"
+    },
+    {
+      "id": "0005",
+      "name": "GET_DSP_HT_ONOFF",
+      "direction": "read",
+      "payload": "empty (0 bytes)",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "1 byte",
+      "models": "anc",
+      "screen": "Noise Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_DSP_HT_ONOFF",
+      "status": "read"
+    },
+    {
+      "id": "1005",
+      "name": "SET_DSP_HT_ONOFF",
+      "direction": "write",
+      "payload": "1 byte: 0 = Off, 1 = Transparency Mode On",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "1 byte status",
+      "models": "anc",
+      "screen": "Noise Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_DSP_HT_ONOFF",
+      "status": "read"
+    },
+    {
+      "id": "2010",
+      "name": "DEVICE_HT_ONOFF_CHANGE",
+      "direction": "notification",
+      "payload": "1 byte",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "unsolicited notification",
+      "models": "anc",
+      "screen": "Noise Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_HT_ONOFF_CHANGE",
+      "status": "read"
+    },
+    {
+      "id": "0007",
+      "name": "GET_DSP_REDUCE_WIND_NOISE_ONOFF",
+      "direction": "read",
+      "payload": "empty (0 bytes)",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "1 byte",
+      "models": "anc",
+      "screen": "Noise Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_DSP_REDUCE_WIND_NOISE_ONOFF",
+      "status": "read"
+    },
+    {
+      "id": "1007",
+      "name": "SET_DSP_REDUCE_WIND_NOISE_ONOFF",
+      "direction": "write",
+      "payload": "1 byte: 0 = Off, 1 = Reduce Wind Noise On",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "1 byte status",
+      "models": "anc",
+      "screen": "Noise Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_DSP_REDUCE_WIND_NOISE_ONOFF",
+      "status": "read"
+    },
+    {
+      "id": "2013",
+      "name": "DEVICE_WIND_NOISE_ONOFF_CHANGE",
+      "direction": "notification",
+      "payload": "1 byte",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "unsolicited notification",
+      "models": "anc",
+      "screen": "Noise Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_WIND_NOISE_ONOFF_CHANGE",
+      "status": "read"
+    },
+    {
+      "id": "0008",
+      "name": "GET_DSP_LEISURE_MODE_ONOFF",
+      "direction": "read",
+      "payload": "empty (0 bytes)",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "1 byte",
+      "models": "anc",
+      "screen": "Noise Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_DSP_LEISURE_MODE_ONOFF",
+      "status": "read"
+    },
+    {
+      "id": "1008",
+      "name": "SET_DSP_LEISURE_MODE_ONOFF",
+      "direction": "write",
+      "payload": "1 byte: 0 = Off, 1 = Leisure Mode On",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "1 byte status",
+      "models": "anc",
+      "screen": "Noise Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_DSP_LEISURE_MODE_ONOFF",
+      "status": "read"
+    },
+    {
+      "id": "2014",
+      "name": "DEVICE_LEISURE_ONOFF_CHANGE",
+      "direction": "notification",
+      "payload": "1 byte",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "unsolicited notification",
+      "models": "anc",
+      "screen": "Noise Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_LEISURE_ONOFF_CHANGE",
+      "status": "read"
+    },
+    {
+      "id": "000E",
+      "name": "GET_DSP_CUSTOM_ANC_ONOFF",
+      "direction": "read",
+      "payload": "empty (0 bytes)",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "1 byte",
+      "models": "anc_v1",
+      "screen": "Noise Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_DSP_CUSTOM_ANC_ONOFF",
+      "status": "read"
+    },
+    {
+      "id": "100E",
+      "name": "SET_DSP_CUSTOM_ANC_ONOFF",
+      "direction": "write",
+      "payload": "1 byte: 0 = Off, 1 = Custom Pattern On",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "1 byte status",
+      "models": "anc_v1",
+      "screen": "Noise Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_DSP_CUSTOM_ANC_ONOFF",
+      "status": "read"
+    },
+    {
+      "id": "000F",
+      "name": "GET_DSP_CUSTOM_ANC_LEVEL",
+      "direction": "read",
+      "payload": "empty (0 bytes)",
+      "values": {},
+      "reply": "1 byte raw level (UI level = raw / 2, clamped >= 1 for TOZO type)",
+      "models": "anc_v1",
+      "screen": "Noise Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_DSP_CUSTOM_ANC_LEVEL; com.woertec.headset.sdk.others.AncConvertAdapter",
+      "status": "read"
+    },
+    {
+      "id": "100F",
+      "name": "SET_DSP_CUSTOM_ANC_LEVEL",
+      "direction": "write",
+      "payload": "1 byte: raw = level * 2 (UI level 1..10 -> raw 2..20)",
+      "values": {},
+      "reply": "1 byte status",
+      "models": "anc_v1",
+      "screen": "Noise Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_DSP_CUSTOM_ANC_LEVEL; com.woertec.headset.sdk.others.AncConvertAdapter.setGain",
+      "status": "read"
+    },
+    {
+      "id": "2019",
+      "name": "DEVICE_CUSTOM_ANC_CHANGE",
+      "direction": "notification",
+      "payload": "2 bytes: [onOff, rawLevel]",
+      "values": {},
+      "reply": "unsolicited notification",
+      "models": "anc_v1",
+      "screen": "Noise Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_CUSTOM_ANC_CHANGE; com.tozo.ble.DeviceDataEncoder.parseCustomANCModeChange",
+      "status": "read"
+    },
+    {
+      "id": "0011",
+      "name": "GET_DSP_ADAPTIVE_MODE_ONOFF",
+      "direction": "read",
+      "payload": "empty (0 bytes)",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "1 byte",
+      "models": "anc_v2",
+      "screen": "Noise Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_DSP_ADAPTIVE_MODE_ONOFF",
+      "status": "read"
+    },
+    {
+      "id": "1011",
+      "name": "SET_DSP_ADAPTIVE_MODE_ONOFF",
+      "direction": "write",
+      "payload": "1 byte: 0 = Off, 1 = Adaptive Mode On",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "1 byte status",
+      "models": "anc_v2",
+      "screen": "Noise Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_DSP_ADAPTIVE_MODE_ONOFF",
+      "status": "read"
+    },
+    {
+      "id": "2015",
+      "name": "DEVICE_ADAPTIVE_ONOFF_CHANGE",
+      "direction": "notification",
+      "payload": "1 byte",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "unsolicited notification",
+      "models": "anc_v2",
+      "screen": "Noise Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_ADAPTIVE_ONOFF_CHANGE",
+      "status": "read"
+    },
+    {
+      "id": "0012",
+      "name": "GET_DSP_BOOT_UP_ANC_MODE",
+      "direction": "read",
+      "payload": "empty (0 bytes)",
+      "values": {
+        "0": "Normal Mode",
+        "1": "Noise Cancellation",
+        "2": "Transparency Mode",
+        "3": "Reduce Wind Noise",
+        "4": "Leisure Mode",
+        "5": "Custom pattern",
+        "6": "Adaptive Mode"
+      },
+      "reply": "1 byte",
+      "models": "remember_anc",
+      "screen": "Noise Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_DSP_BOOT_UP_ANC_MODE; com.woertec.tozo.feature.home.subfeature.anc.CommonAncBean",
+      "status": "read"
+    },
+    {
+      "id": "1012",
+      "name": "SET_DSP_BOOT_UP_ANC_MODE",
+      "direction": "write",
+      "payload": "1 byte: ANC mode id to remember on boot",
+      "values": {
+        "0": "Normal Mode",
+        "1": "Noise Cancellation",
+        "2": "Transparency Mode",
+        "3": "Reduce Wind Noise",
+        "4": "Leisure Mode",
+        "5": "Custom pattern",
+        "6": "Adaptive Mode"
+      },
+      "reply": "1 byte status",
+      "models": "remember_anc",
+      "screen": "Noise Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_DSP_BOOT_UP_ANC_MODE",
+      "status": "read"
+    },
+    {
+      "id": "2023",
+      "name": "NOTIFY_ANC_CHANGE",
+      "direction": "notification",
+      "payload": "1 byte (boot-up ANC mode)",
+      "values": {},
+      "reply": "unsolicited notification",
+      "models": "remember_anc",
+      "screen": "Noise Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.NOTIFY_ANC_CHANGE",
+      "status": "read"
+    },
+    {
+      "id": "0030",
+      "name": "GET_DEVICE_ANC_MODE",
+      "direction": "read",
+      "payload": "empty (0 bytes)",
+      "values": {
+        "0": "Normal Mode",
+        "1": "Noise Cancellation",
+        "2": "Transparency Mode",
+        "3": "Reduce Wind Noise",
+        "4": "Leisure Mode",
+        "5": "Custom pattern",
+        "6": "Adaptive Mode"
+      },
+      "reply": "1 byte active ANC mode",
+      "models": "anc",
+      "screen": "Noise Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_DEVICE_ANC_MODE; com.tozo.ble.DeviceDataEncoder.parseANCMode",
+      "status": "read"
+    },
+    {
+      "id": "2030",
+      "name": "DEVICE_ANC_MODE_CHANGE",
+      "direction": "notification",
+      "payload": "1 byte active ANC mode",
+      "values": {},
+      "reply": "unsolicited notification",
+      "models": "anc",
+      "screen": "Noise Control",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_ANC_MODE_CHANGE",
+      "status": "read"
+    },
+    {
+      "id": "000B",
+      "name": "GET_DSP_EQ_10_BAND_GAIN",
+      "direction": "read",
+      "payload": "empty (0 bytes)",
+      "values": {},
+      "reply": "20 bytes: 10 signed bytes gains (0.1 dB units) + 10 bytes Q values (0.1 units)",
+      "models": "all",
+      "screen": "Sound / EQ",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_DSP_EQ_10_BAND_GAIN; com.tozo.ble.DeviceDataEncoder.parseEQ10BandGain",
+      "status": "read"
+    },
+    {
+      "id": "100B",
+      "name": "SET_DSP_EQ_10_BAND_GAIN",
+      "direction": "write",
+      "payload": "21 bytes: 10 bytes gain (int(dB*10)) + 10 bytes Q (int(Q*10)) + 1 byte isSave (0/1)",
+      "values": {},
+      "reply": "1 byte status",
+      "models": "all",
+      "screen": "Sound / EQ",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_DSP_EQ_10_BAND_GAIN; com.tozo.ble.repository.TOZOBleControlImpl.setEQ10BandGain",
+      "status": "read"
+    },
+    {
+      "id": "2012",
+      "name": "DEVICE_DSP_EQ_10_BAND_CHANGE",
+      "direction": "notification",
+      "payload": "20 bytes (10 gains + 10 Q)",
+      "values": {},
+      "reply": "unsolicited notification",
+      "models": "all",
+      "screen": "Sound / EQ",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_DSP_EQ_10_BAND_CHANGE",
+      "status": "read"
+    },
+    {
+      "id": "100C",
+      "name": "SET_DSP_EQ_RESET",
+      "direction": "write",
+      "payload": "empty (0 bytes)",
+      "values": {},
+      "reply": "1 byte status",
+      "models": "all",
+      "screen": "Sound / EQ",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_DSP_EQ_RESET",
+      "status": "read"
+    },
+    {
+      "id": "0013",
+      "name": "GET_SOUND_EFFECT_MODE",
+      "direction": "read",
+      "payload": "empty (0 bytes)",
+      "values": {},
+      "reply": "1 byte preset ID (0..31)",
+      "models": "all",
+      "screen": "Sound / EQ",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_SOUND_EFFECT_MODE; com.woertec.tozo.feature.home.subfeature.eq.CommonEQBean",
+      "status": "read"
+    },
+    {
+      "id": "1013",
+      "name": "SET_SOUND_EFFECT_MODE",
+      "direction": "write",
+      "payload": "1 byte: preset ID (0=Standard, 1=Bass+, 2=Bass-, 3=Classical, 4=Dance, 5=Deep, 6=Hip-Pop, 7=Jazz, 8=Latin, 9=Original, 10=Symphony, 11=Pop, 12=Rock, 13=Vocal, 14=Treble+, 15=Treble-, 16=Electronic, 17=Blues, 18=Keyboard, 19=Piano, 20=Trumpet, 21=Heavy Metal, 22=Anime, 23=Slow Rock, 24=Podcast, 25=Relaxing, 26=Quiet, 27=Awake, 28=Crazy, 29=Folk, 30=Country, 31=R&B)",
+      "values": {
+        "0": "Standard",
+        "1": "Bass +",
+        "2": "Bass -",
+        "3": "Classical",
+        "4": "Dance",
+        "5": "Deep",
+        "6": "Hip-Pop",
+        "7": "Jazz",
+        "8": "Latin",
+        "9": "Original",
+        "10": "Symphony",
+        "11": "Pop",
+        "12": "Rock",
+        "13": "Vocal",
+        "14": "Treble +",
+        "15": "Treble -",
+        "16": "Electronic",
+        "17": "Blues",
+        "18": "Keyboard",
+        "19": "Piano",
+        "20": "Trumpet",
+        "21": "Heavy Metal",
+        "22": "Anime",
+        "23": "Slow Rock",
+        "24": "Podcast",
+        "25": "Relaxing",
+        "26": "Quiet",
+        "27": "Awake",
+        "28": "Crazy",
+        "29": "Folk",
+        "30": "Country",
+        "31": "R&B"
+      },
+      "reply": "1 byte status",
+      "models": "all",
+      "screen": "Sound / EQ",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_SOUND_EFFECT_MODE; com.woertec.tozo.feature.home.subfeature.eq.CommonEQBean",
+      "status": "read"
+    },
+    {
+      "id": "2017",
+      "name": "DEVICE_SOUND_EFFECT_CHANGE",
+      "direction": "notification",
+      "payload": "1 byte preset ID",
+      "values": {},
+      "reply": "unsolicited notification",
+      "models": "all",
+      "screen": "Sound / EQ",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_SOUND_EFFECT_CHANGE",
+      "status": "read"
+    },
+    {
+      "id": "0018",
+      "name": "GET_DSP_SENIOR_EQ_GAIN",
+      "direction": "read",
+      "payload": "empty (0 bytes)",
+      "values": {},
+      "reply": "N * 4 bytes: [freq_LE16 (2B), gain_0.1dB (1B), Q_0.1 (1B)]",
+      "models": "senior_eq",
+      "screen": "Sound / EQ",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_DSP_SENIOR_EQ_GAIN; com.tozo.ble.DeviceDataEncoder.parseSeniorEqGain",
+      "status": "read"
+    },
+    {
+      "id": "1018",
+      "name": "SET_DSP_SENIOR_EQ_GAIN",
+      "direction": "write",
+      "payload": "1 byte isSave (0x01) + N * 4 bytes: [freq_LE16 (2B), gain_0.1dB (1B), Q_0.1 (1B)]",
+      "values": {},
+      "reply": "1 byte status",
+      "models": "senior_eq",
+      "screen": "Sound / EQ",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_DSP_SENIOR_EQ_GAIN; recorded 10182901... on TOZO AeroSound6 Pro",
+      "status": "recorded"
+    },
+    {
+      "id": "0006",
+      "name": "GET_DSP_GAMING_MODE_ONOFF",
+      "direction": "read",
+      "payload": "empty (0 bytes)",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "1 byte",
+      "models": "game_mode",
+      "screen": "Device Settings",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_DSP_GAMING_MODE_ONOFF",
+      "status": "read"
+    },
+    {
+      "id": "1006",
+      "name": "SET_DSP_GAMING_MODE_ONOFF",
+      "direction": "write",
+      "payload": "1 byte: 0 = Off, 1 = On",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "1 byte status",
+      "models": "game_mode",
+      "screen": "Device Settings",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_DSP_GAMING_MODE_ONOFF; com.woertec.tozo.feature.home.setting.SettingsViewModel",
+      "status": "read"
+    },
+    {
+      "id": "200F",
+      "name": "DEVICE_GAMING_MODE_CHANGE",
+      "direction": "notification",
+      "payload": "1 byte",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "unsolicited notification",
+      "models": "game_mode",
+      "screen": "Device Settings",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_GAMING_MODE_CHANGE",
+      "status": "read"
+    },
+    {
+      "id": "0016",
+      "name": "GET_WEAR_DETECTION_STATUS",
+      "direction": "read",
+      "payload": "empty (0 bytes)",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "little-endian int (0 or 1)",
+      "models": "wear_detection",
+      "screen": "Device Settings",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_WEAR_DETECTION_STATUS; com.tozo.ble.DeviceDataEncoder.parseWearDetection",
+      "status": "read"
+    },
+    {
+      "id": "1016",
+      "name": "SET_WEAR_DETECTION_STATUS",
+      "direction": "write",
+      "payload": "1 byte: 0 = Off, 1 = On",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "1 byte status",
+      "models": "wear_detection",
+      "screen": "Device Settings",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_WEAR_DETECTION_STATUS",
+      "status": "read"
+    },
+    {
+      "id": "201E",
+      "name": "DEVICE_WEAR_STATE_CHANGE",
+      "direction": "notification",
+      "payload": "little-endian int",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "unsolicited notification",
+      "models": "wear_detection",
+      "screen": "Device Settings",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_WEAR_STATE_CHANGE",
+      "status": "read"
+    },
+    {
+      "id": "0025",
+      "name": "GET_1_TO_2_ONOFF",
+      "direction": "read",
+      "payload": "empty (0 bytes)",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "little-endian int (0 or 1)",
+      "models": "multipoint",
+      "screen": "Device Settings",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_1_TO_2_ONOFF",
+      "status": "read"
+    },
+    {
+      "id": "1025",
+      "name": "SET_1_TO_2_ONOFF",
+      "direction": "write",
+      "payload": "1 byte: 0 = Off, 1 = On (Dual-Device Connection)",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "1 byte OnOff",
+      "models": "multipoint",
+      "screen": "Device Settings",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_1_TO_2_ONOFF",
+      "status": "read"
+    },
+    {
+      "id": "201C",
+      "name": "NOTIFY_1_TO_2_ONOFF",
+      "direction": "notification",
+      "payload": "little-endian int",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "unsolicited notification",
+      "models": "multipoint",
+      "screen": "Device Settings",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.NOTIFY_1_TO_2_ONOFF",
+      "status": "read"
+    },
+    {
+      "id": "0029",
+      "name": "GET_LDAC_ONOFF",
+      "direction": "read",
+      "payload": "empty (0 bytes)",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "little-endian int (0 or 1)",
+      "models": "ldac",
+      "screen": "Device Settings",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_LDAC_ONOFF",
+      "status": "read"
+    },
+    {
+      "id": "1029",
+      "name": "SET_LDAC_ONOFF",
+      "direction": "write",
+      "payload": "1 byte: 0 = Off, 1 = On (Note: enabling LDAC disables dual-device and head tracking and restarts earbuds)",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "1 byte OnOff",
+      "models": "ldac",
+      "screen": "Device Settings",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_LDAC_ONOFF",
+      "status": "read"
+    },
+    {
+      "id": "2020",
+      "name": "NOTIFY_LDAC_ONOFF",
+      "direction": "notification",
+      "payload": "little-endian int",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "unsolicited notification",
+      "models": "ldac",
+      "screen": "Device Settings",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.NOTIFY_LDAC_ONOFF",
+      "status": "read"
+    },
+    {
+      "id": "0026",
+      "name": "GET_LR_SOUND_BALANCE",
+      "direction": "read",
+      "payload": "empty (0 bytes)",
+      "values": {},
+      "reply": "little-endian int (0..11)",
+      "models": "lr_balance",
+      "screen": "Device Settings",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_LR_SOUND_BALANCE; com.woertec.tozo.activity.VolumeBalanceActivity",
+      "status": "read"
+    },
+    {
+      "id": "1026",
+      "name": "SET_LR_SOUND_BALANCE",
+      "direction": "write",
+      "payload": "1 byte: balance value (0..11)",
+      "values": {},
+      "reply": "1 byte status",
+      "models": "lr_balance",
+      "screen": "Device Settings",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_LR_SOUND_BALANCE; com.woertec.tozo.activity.VolumeBalanceActivity",
+      "status": "read"
+    },
+    {
+      "id": "1027",
+      "name": "SET_PLAYER_OPERATE",
+      "direction": "write",
+      "payload": "1 byte: player operation code (e.g. find earbuds / drain / playback)",
+      "values": {},
+      "reply": "1 byte status",
+      "models": "all",
+      "screen": "Device Settings",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_PLAYER_OPERATE",
+      "status": "read"
+    },
+    {
+      "id": "1028",
+      "name": "SET_PLAYER_VOLUME_VALUE",
+      "direction": "write",
+      "payload": "1 byte: volume value",
+      "values": {},
+      "reply": "1 byte status",
+      "models": "all",
+      "screen": "Home / Player",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_PLAYER_VOLUME_VALUE",
+      "status": "read"
+    },
+    {
+      "id": "0028",
+      "name": "GET_PLAYER_VOLUME_VALUE",
+      "direction": "read",
+      "payload": "empty (0 bytes)",
+      "values": {},
+      "reply": "1 byte volume value",
+      "models": "all",
+      "screen": "Home / Player",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_PLAYER_VOLUME_VALUE",
+      "status": "read"
+    },
+    {
+      "id": "102D",
+      "name": "SET_EAR_CANAL_FIT_TEST_PRE_START",
+      "direction": "write",
+      "payload": "empty (0 bytes)",
+      "values": {},
+      "reply": "1 byte status",
+      "models": "eartune",
+      "screen": "Ear Fit Test",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_EAR_CANAL_FIT_TEST_PRE_START",
+      "status": "read"
+    },
+    {
+      "id": "102E",
+      "name": "SET_EAR_CANAL_FIT_TEST_START",
+      "direction": "write",
+      "payload": "empty (0 bytes)",
+      "values": {},
+      "reply": "1 byte status",
+      "models": "eartune",
+      "screen": "Ear Fit Test",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_EAR_CANAL_FIT_TEST_START",
+      "status": "read"
+    },
+    {
+      "id": "2027",
+      "name": "DEVICE_EAR_CANAL_FIT_STATUS",
+      "direction": "notification",
+      "payload": "1 byte (single) or 2 bytes (left, right fit status)",
+      "values": {},
+      "reply": "unsolicited notification",
+      "models": "eartune",
+      "screen": "Ear Fit Test",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_EAR_CANAL_FIT_STATUS",
+      "status": "read"
+    },
+    {
+      "id": "1010",
+      "name": "SET_DEVICE_POWER_ONOFF",
+      "direction": "write",
+      "payload": "1 byte: 0 = power off",
+      "values": {
+        "0": "Power off"
+      },
+      "reply": "1 byte status",
+      "models": "all",
+      "screen": "Device Settings",
+      "never_send": true,
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_DEVICE_POWER_ONOFF; com.woertec.tozo.fragment.SettingFragment",
+      "status": "read"
+    }
+  ]
+}

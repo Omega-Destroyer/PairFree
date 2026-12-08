@@ -1,0 +1,465 @@
+{
+  "controls": [
+    {
+      "id": "anc_mode",
+      "screen": "Noise Control",
+      "label": "Noise Cancellation",
+      "kind": "choice",
+      "read": [
+        "0030",
+        "0004",
+        "0005",
+        "0007",
+        "0008",
+        "000E",
+        "0011"
+      ],
+      "write": [
+        "1004",
+        "1005",
+        "1007",
+        "1008",
+        "100E",
+        "1011"
+      ],
+      "layout": "1 byte active mode on read (0030); write uses dedicated per-mode ON/OFF commands (1004/1005/1007/1008/100E/1011) with payload 0x01 or 0x00",
+      "values": {
+        "0": "Normal Mode",
+        "1": "Noise Cancellation",
+        "2": "Transparency Mode",
+        "3": "Reduce Wind Noise",
+        "4": "Leisure Mode",
+        "5": "Custom pattern",
+        "6": "Adaptive Mode"
+      },
+      "models": "anc",
+      "defaults": "0",
+      "evidence": "com.woertec.tozo.feature.home.subfeature.anc.CommonAncBean; res/values/strings.xml",
+      "status": "read"
+    },
+    {
+      "id": "custom_anc_level",
+      "screen": "Noise Control",
+      "label": "Custom pattern",
+      "kind": "level",
+      "read": [
+        "000F"
+      ],
+      "write": [
+        "100F"
+      ],
+      "layout": "1 byte raw = level * 2 (UI 1..10 -> raw 2..20)",
+      "min": 1,
+      "max": 10,
+      "unit": "step",
+      "models": "anc_v1",
+      "defaults": 1,
+      "evidence": "com.woertec.headset.sdk.others.AncConvertAdapter; com.woertec.tozo.feature.home.subfeature.anc.AncViewModel",
+      "status": "read"
+    },
+    {
+      "id": "remember_anc",
+      "screen": "Noise Control",
+      "label": "Remember my settings",
+      "kind": "choice",
+      "read": [
+        "0012"
+      ],
+      "write": [
+        "1012"
+      ],
+      "layout": "1 byte boot-up ANC mode",
+      "values": {
+        "0": "Normal Mode",
+        "1": "Noise Cancellation",
+        "2": "Transparency Mode",
+        "3": "Reduce Wind Noise",
+        "4": "Leisure Mode",
+        "5": "Custom pattern",
+        "6": "Adaptive Mode"
+      },
+      "models": "remember_anc",
+      "defaults": "0",
+      "evidence": "com.woertec.tozo.feature.home.subfeature.anc.AncViewModel; res/values/strings.xml:device_anc_remember",
+      "status": "read"
+    },
+    {
+      "id": "eq_preset",
+      "screen": "Sound / EQ",
+      "label": "Sound Effect",
+      "kind": "choice",
+      "read": [
+        "0013"
+      ],
+      "write": [
+        "1013"
+      ],
+      "layout": "1 byte preset ID (0..31)",
+      "values": {
+        "0": "Standard",
+        "1": "Bass +",
+        "2": "Bass -",
+        "3": "Classical",
+        "4": "Dance",
+        "5": "Deep",
+        "6": "Hip-Pop",
+        "7": "Jazz",
+        "8": "Latin",
+        "9": "Original",
+        "10": "Symphony",
+        "11": "Pop",
+        "12": "Rock",
+        "13": "Vocal",
+        "14": "Treble +",
+        "15": "Treble -",
+        "16": "Electronic",
+        "17": "Blues",
+        "18": "Keyboard",
+        "19": "Piano",
+        "20": "Trumpet",
+        "21": "Heavy Metal",
+        "22": "Anime",
+        "23": "Slow Rock",
+        "24": "Podcast",
+        "25": "Relaxing",
+        "26": "Quiet",
+        "27": "Awake",
+        "28": "Crazy",
+        "29": "Folk",
+        "30": "Country",
+        "31": "R&B"
+      },
+      "models": "all",
+      "defaults": "0",
+      "evidence": "com.woertec.tozo.feature.home.subfeature.eq.CommonEQBean; res/values/strings.xml",
+      "status": "read"
+    },
+    {
+      "id": "eq_10band",
+      "screen": "Sound / EQ",
+      "label": "Custom EQ",
+      "kind": "eq",
+      "read": [
+        "000B"
+      ],
+      "write": [
+        "100B",
+        "100C"
+      ],
+      "layout": "10 bands [20, 50, 100, 200, 400, 800, 1600, 3200, 6400, 12800] Hz; write 10B signed gain (0.1 dB) + 10B Q (0.1) + 1B isSave",
+      "models": "all",
+      "defaults": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "evidence": "com.woertec.headset.sdk.others.DeviceValueContainer.base_freq; com.tozo.ble.DeviceDataEncoder.parseEQ10BandGain",
+      "status": "read"
+    },
+    {
+      "id": "touch_v7",
+      "screen": "Touch Control",
+      "label": "Touch Control",
+      "kind": "gesture_map",
+      "read": [
+        "0003"
+      ],
+      "write": [
+        "1003"
+      ],
+      "layout": "10 bytes: left[0..4] + right[0..4]; byte 4 of each side is reserved (0x00)",
+      "slots": [
+        {
+          "index": 0,
+          "side": "left",
+          "label": "Single-Click"
+        },
+        {
+          "index": 1,
+          "side": "left",
+          "label": "Double-Click"
+        },
+        {
+          "index": 2,
+          "side": "left",
+          "label": "Triple-Click"
+        },
+        {
+          "index": 3,
+          "side": "left",
+          "label": "Long press"
+        },
+        {
+          "index": 5,
+          "side": "right",
+          "label": "Single-Click"
+        },
+        {
+          "index": 6,
+          "side": "right",
+          "label": "Double-Click"
+        },
+        {
+          "index": 7,
+          "side": "right",
+          "label": "Triple-Click"
+        },
+        {
+          "index": 8,
+          "side": "right",
+          "label": "Long press"
+        }
+      ],
+      "actions": {
+        "0": "No effect",
+        "1": "Play/Pause",
+        "2": "Next song",
+        "3": "Previous song",
+        "4": "Voice assistant",
+        "5": "Volume +",
+        "6": "Volume -",
+        "7": "Game mode switch",
+        "8": "Switch modes",
+        "10": "Normal Mode",
+        "11": "TOZO Chat AI",
+        "12": "Bragi AI"
+      },
+      "models": "all",
+      "defaults": {
+        "left": [
+          8,
+          3,
+          10,
+          6,
+          0
+        ],
+        "right": [
+          1,
+          2,
+          4,
+          5,
+          0
+        ]
+      },
+      "evidence": "com.woertec.headset.sdk.others.TouchConvertAdapter; com.woertec.headset.sdk.others.DeviceValueContainer; com.woertec.tozo.activity.TouchControlSettingActivity",
+      "status": "read"
+    },
+    {
+      "id": "game_mode",
+      "screen": "Device Settings",
+      "label": "Game Mode",
+      "kind": "toggle",
+      "read": [
+        "0006"
+      ],
+      "write": [
+        "1006"
+      ],
+      "layout": "1 byte: 0 = Off, 1 = On",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "models": "game_mode",
+      "defaults": "0",
+      "evidence": "com.woertec.tozo.feature.home.setting.SettingsViewModel.enableGameMode; res/values/strings.xml:device_game_mode",
+      "status": "read"
+    },
+    {
+      "id": "wear_detection",
+      "screen": "Device Settings",
+      "label": "In-ear Detection",
+      "kind": "toggle",
+      "read": [
+        "0016"
+      ],
+      "write": [
+        "1016"
+      ],
+      "layout": "1 byte: 0 = Off, 1 = On",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "models": "wear_detection",
+      "defaults": "0",
+      "evidence": "com.woertec.tozo.feature.home.setting.SettingsViewModel.enableDeviceTouchWear",
+      "status": "read"
+    },
+    {
+      "id": "multipoint",
+      "screen": "Device Settings",
+      "label": "Dual-Device Connection",
+      "kind": "toggle",
+      "read": [
+        "0025"
+      ],
+      "write": [
+        "1025"
+      ],
+      "layout": "1 byte: 0 = Off, 1 = On (disabled when LDAC is on)",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "models": "multipoint",
+      "defaults": "0",
+      "evidence": "com.woertec.tozo.feature.home.setting.SettingsViewModel; res/values/strings.xml:device_touch_ldac_switch",
+      "status": "read"
+    },
+    {
+      "id": "ldac",
+      "screen": "Device Settings",
+      "label": "LDAC",
+      "kind": "toggle",
+      "read": [
+        "0029"
+      ],
+      "write": [
+        "1029"
+      ],
+      "layout": "1 byte: 0 = Off, 1 = On (disables Dual-Device Connection and Head Tracking; triggers reboot)",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "models": "ldac",
+      "defaults": "0",
+      "evidence": "com.woertec.tozo.feature.home.setting.SettingsViewModel.setLDAC; res/values/strings.xml:device_touch_ldac_tit1",
+      "status": "read"
+    },
+    {
+      "id": "lr_balance",
+      "screen": "Device Settings",
+      "label": "Volume Balance",
+      "kind": "level",
+      "read": [
+        "0026"
+      ],
+      "write": [
+        "1026"
+      ],
+      "layout": "1 byte integer (0..11)",
+      "min": 0,
+      "max": 11,
+      "unit": "step",
+      "models": "lr_balance",
+      "defaults": 5,
+      "evidence": "com.woertec.tozo.activity.VolumeBalanceActivity",
+      "status": "read"
+    },
+    {
+      "id": "battery",
+      "screen": "Home",
+      "label": "Battery",
+      "kind": "info",
+      "read": [
+        "0002"
+      ],
+      "write": [],
+      "layout": "1 byte (single) or 2 bytes (left %, right %)",
+      "models": "all",
+      "evidence": "com.tozo.ble.DeviceDataEncoder.parseBatteryLevel",
+      "status": "read"
+    },
+    {
+      "id": "firmware_version",
+      "screen": "Device Settings",
+      "label": "Firmware Version",
+      "kind": "info",
+      "read": [
+        "0001"
+      ],
+      "write": [],
+      "layout": "3 bytes (single) or 6 bytes (left[0..2], right[3..5])",
+      "models": "all",
+      "evidence": "com.tozo.ble.DeviceDataEncoder.parseFirmwareVersion",
+      "status": "read"
+    },
+    {
+      "id": "connection_status",
+      "screen": "Home",
+      "label": "Connection Status",
+      "kind": "info",
+      "read": [
+        "0031"
+      ],
+      "write": [],
+      "layout": "1 or 2 bytes per-side connection state",
+      "models": "all",
+      "evidence": "com.tozo.ble.DeviceDataEncoder.parseConnectionState",
+      "status": "read"
+    },
+    {
+      "id": "senior_eq",
+      "screen": "Sound / EQ",
+      "label": "Senior EQ",
+      "kind": "eq",
+      "read": [
+        "0018"
+      ],
+      "write": [
+        "1018"
+      ],
+      "layout": "N * 4 bytes: [freq_LE16 (2B), gain_0.1dB (1B), Q_0.1 (1B)]",
+      "models": "senior_eq",
+      "evidence": "com.tozo.ble.DeviceDataEncoder.parseSeniorEqGain",
+      "status": "read"
+    },
+    {
+      "id": "player_volume",
+      "screen": "Home / Player",
+      "label": "Player Volume",
+      "kind": "level",
+      "read": [
+        "0028"
+      ],
+      "write": [
+        "1028"
+      ],
+      "layout": "1 byte volume value",
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "models": "all",
+      "evidence": "com.tozo.ble.repository.TOZOBleControlImpl.setPlayerVolumeValue",
+      "status": "read"
+    },
+    {
+      "id": "player_operate",
+      "screen": "Device Settings",
+      "label": "Player Operate",
+      "kind": "action",
+      "read": [],
+      "write": [
+        "1027"
+      ],
+      "layout": "1 byte operation code",
+      "models": "all",
+      "evidence": "com.tozo.ble.repository.TOZOBleControlImpl.setPlayerOperate",
+      "status": "read"
+    },
+    {
+      "id": "ear_fit_test",
+      "screen": "Ear Fit Test",
+      "label": "Ear Fit Test",
+      "kind": "action",
+      "read": [],
+      "write": [
+        "102D",
+        "102E"
+      ],
+      "layout": "empty payload pre-start (102D) and start (102E); result via notification 2027",
+      "models": "eartune",
+      "evidence": "com.tozo.ble.repository.TOZOBleControlImpl.earFitTestStart",
+      "status": "read"
+    }
+  ]
+}

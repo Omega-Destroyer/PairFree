@@ -32,6 +32,7 @@ public class QcyJieliSession(override val model: QcyModel?, advert: QcyAdvert? =
     private var noiseRange: List<Int>? = null            // the last noise mode attribute after its mode byte: length, then the minimum, maximum and current gain
     private val parser = RcspParser()
     private var sn = 0
+    private val writes = mutableSetOf<Int>()   // the sequence numbers of custom commands that write, whose answers are not read
     private val outbox = mutableListOf<ByteArray>()
     private var tracked = 0   // the attributes read on opening, read again when the earbuds ask
     private val _replies = linkedMapOf<String, ByteArray>()
@@ -233,7 +234,13 @@ public class QcyJieliSession(override val model: QcyModel?, advert: QcyAdvert? =
     private fun request(item: Int): ByteArray = custom(QcyEntry(QcyItem.REQUEST, byteArrayOf(item.toByte())))
 
     /** One QCY item in RCSP's custom command, without QCY's own header (JLDeviceImpl.sendCustomCMD). */
-    private fun custom(e: QcyEntry): ByteArray = frame(JieliWire.CUSTOM, byteArrayOf(e.item.toByte(), e.value.size.toByte()) + e.value)
+    private fun custom(e: QcyEntry): ByteArray {
+        // A sequence number comes round again after 256 frames: a write's that was never answered must not hide a later request's answer.
+        if (e.item != QcyItem.REQUEST) writes += sn else writes -= sn
+        return customFrame(e)
+    }
+
+    private fun customFrame(e: QcyEntry): ByteArray = frame(JieliWire.CUSTOM, byteArrayOf(e.item.toByte(), e.value.size.toByte()) + e.value)
 
     /** False for what PairFree never sends: JieLi's reboot, function and system writes, and QCY's forbidden items in the custom command. */
     override fun allowed(envelope: ByteArray): Boolean {
@@ -282,7 +289,9 @@ public class QcyJieliSession(override val model: QcyModel?, advert: QcyAdvert? =
                 }
                 JieliWire.ADV_GET -> changed = attributes(RcspFrame.attributes(f.payload)) || changed
                 JieliWire.GET_SYS_INFO -> changed = systemInfo(f.payload) || changed
-                JieliWire.CUSTOM -> changed = items(f.payload) || changed
+                // An answer to a write is not read: QCY's app ignores it (JLDeviceImpl.sendCustomCMD's callback is empty) and reads only the answers to its
+                // requests (getCustomCMDInfo) and the earbuds' own custom commands. A MeloBuds N65 showed the same fit result after every start (issue #190).
+                JieliWire.CUSTOM -> if (!writes.remove(f.sn)) changed = items(f.payload) || changed
             }
         }
         return changed

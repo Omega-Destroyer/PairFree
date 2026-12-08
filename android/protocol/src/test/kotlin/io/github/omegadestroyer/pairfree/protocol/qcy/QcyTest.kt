@@ -231,8 +231,34 @@ class QcyTest {
         assertEquals(listOf("none", "play_pause", "previous", "next", "voice_assistant", "volume_up", "volume_down", "game_mode"), double.options)
         val write = GattEnvelope.out(s.change(SettingChange.Choice("touch_double_left", "previous"))!!.single())!!
         assertEquals(QcyWire.KEYS_SHORT, write.short)
-        assertEquals("0101020103020402050406040905" + "0a06", hex(write.value))
+        // Only the key and its action, as QCY's app writes a button (ControlerPanl's cmdBytes, QCYConnectManager.setKeyFunction; issue #125).
+        assertEquals("0302", hex(write.value))
+        assertEquals("previous", (s.groups.first { it.key == "touch_left" }.settings.first { it.key == "touch_double_left" } as Setting.Choice).value)
         assertNotNull(s.groups.firstOrNull { it.key == "touch_right" })
+    }
+
+    @Test
+    fun aT18TouchWriteIsTheOneKeyChanged() {
+        // Issue #125: the T18 (1.0.98) kept its old triple tap and hold while PairFree wrote the whole table; QCY's app writes the event id and the action alone.
+        val s = QcySession(QcyModels.of(0x4A11))
+        s.receive(GattEnvelope.received(QcyWire.KEYS_SHORT, "0100020103030403050206020700080009020a03".hexBytes()))
+        assertEquals("0603", hex(GattEnvelope.out(s.change(SettingChange.Choice("touch_triple_right", "next"))!!.single())!!.value))
+        assertEquals("0a01", hex(GattEnvelope.out(s.change(SettingChange.Choice("touch_hold_right", "play_pause"))!!.single())!!.value))
+    }
+
+    @Test
+    fun theN65WritesItsPanelsOffBytesAndKeepsLdacAndTwoDevicesApart() {
+        // Issue #190 and the N65's panel (vendor id 32891): its switches' off bytes are 00 (270100, 230100, 240100), and its LDAC note says LDAC turns
+        // multi-device connection off; the user found the reverse too.
+        val s = QcySession(QcyModels.of(32891))
+        s.receive(settings("ff0c" + "270101" + "230101" + "240100"))
+        assertEquals("ff03270100", packet(s.change(SettingChange.Toggle("dynamic_eq", false))))
+        assertEquals("ff03240101", packet(s.set(Command.MULTIPOINT, 1)))
+        assertEquals(false, (s.state.values[Command.LDAC] as Value.Switch).on, "the earbuds turn LDAC off")
+        assertTrue(s.takeReadBacks().map { hex(GattEnvelope.out(it)!!.value) }.containsAll(listOf("ff03fe0124", "ff03fe0123")))
+        assertEquals("ff03230101", packet(s.set(Command.LDAC, 1)))
+        assertEquals(false, (s.state.values[Command.MULTIPOINT] as Value.Switch).on)
+        assertEquals("ff03230100", packet(s.set(Command.LDAC, 0)))
     }
 
     @Test

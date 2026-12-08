@@ -1,6 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol.qcy
 
 import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.FitResult
 import io.github.omegadestroyer.pairfree.protocol.GattEnvelope
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
@@ -194,8 +195,27 @@ class QcyJieliTest {
         // The read-back asks for item 17 inside the custom command too.
         assertEquals("fe0117", hex(frame(s.takeReadBacks().single()).payload))
         // A newer model's game mode is QCY's item, not JieLi's attribute.
-        s.receive(answer(JieliWire.CUSTOM, "090102".hexBytes()))
+        s.receive(answer(JieliWire.CUSTOM, "090102".hexBytes(), sn = 99))   // the answer to a request, not to the write above
         assertEquals("090101", hex(frame(s.set(Command.GAME_MODE, 1)!!.single()).payload))
+    }
+
+    @Test
+    fun anAnswerToAWriteIsNotReadAsTheEarbudsState() {
+        // Issue #190: a MeloBuds N65 showed "right good, left bad" after every fit test. QCY's app does not read the answer to a custom command it writes
+        // (JLDeviceImpl.sendCustomCMD), only the answers to its requests and the earbuds' own commands; PairFree took a write's answer as the result.
+        val s = QcyJieliSession(QcyModels.of(32891))
+        s.start()
+        val start = frame(s.startFitTest()!!.single())
+        assertEquals("1103010101", hex(start.payload))
+        s.receive(answer(JieliWire.CUSTOM, "1103020103".hexBytes(), sn = start.sn))
+        assertNull(s.state.fit, "the answer to the start is not a result")
+        val pushed = RcspFrame(command = true, wantsAnswer = true, opcode = JieliWire.CUSTOM, sn = 40, payload = "1103020303".hexBytes())
+        s.receive(GattEnvelope.received(JieliWire.NOTIFY_SHORT, pushed.bytes()))
+        assertEquals(FitResult(FitResult.Fit.GOOD, FitResult.Fit.GOOD), s.state.fit)
+        // A request's answer is read as before: the switch shows.
+        val ask = frame(s.start().first { frame(it).opcode == JieliWire.CUSTOM && hex(frame(it).payload) == "fe0127" })
+        s.receive(answer(JieliWire.CUSTOM, "270101".hexBytes(), sn = ask.sn))
+        assertTrue(s.groups.flatMap { it.settings }.any { it.key == "dynamic_eq" && (it as Setting.Toggle).on })
     }
 
     @Test

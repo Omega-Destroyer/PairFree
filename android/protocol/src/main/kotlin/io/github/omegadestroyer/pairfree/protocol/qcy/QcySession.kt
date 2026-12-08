@@ -463,6 +463,15 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
             val on = value == 1
             return listOf(switch(QcyItem.LDAC, !on), switch(QcyItem.MULTIPOINT, on)).also { refresh() }
         }
+        // LDAC and two devices exclude each other on these models (their panels' notes, and a MeloBuds N65 in issue #190). QCY's app sends only the switch
+        // turned, and the earbuds restart and turn the other off; the screen shows that at once and reads both back.
+        if (value == 1 && model?.ldacExcludesMultipoint == true && (command == Command.LDAC || command == Command.MULTIPOINT)) {
+            val other = if (command == Command.LDAC) QcyItem.MULTIPOINT else QcyItem.LDAC
+            if (values[other] != null) {
+                values[other] = byteArrayOf(offByte(other))
+                readBacks += request(other)
+            }
+        }
         val out: ByteArray = when (command) {
             Command.ANC_MODE -> {
                 val target = when (value) {
@@ -483,9 +492,12 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
         return listOf(out)
     }
 
-    /** Turns a switch item on (01) or off (02), as QCY's toggles take them. */
+    /** The off byte of a switch: 00 where the model's panel writes it so (its `sub_items`; `zero_off` in data/qcy/devices.json), else QCY's 02. */
+    private fun offByte(item: Int): Byte = if (model?.zeroOff?.contains(item) == true) 0.toByte() else OFF_VALUE
+
+    /** Turns a switch item on (01) or off ([offByte]), as QCY's app sends the bytes of the model's control panel (`SingleSwitchItemView`, `sub_items`). */
     private fun switch(item: Int, on: Boolean): ByteArray {
-        val off = if (model?.zeroOff?.contains(item) == true) 0.toByte() else OFF_VALUE
+        val off = offByte(item)
         values[item] = byteArrayOf(if (on) ON else off)
         readBacks += request(item)
         return command(item, if (on) ON.toInt() else off.toInt())
@@ -591,16 +603,19 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
         return listOf(out)
     }
 
-    /** One gesture's action: the whole key table with the change, in key order, written to its characteristic. */
+    /**
+     * One gesture's action: only that key and its action, written to the key characteristic, as QCY's app writes it (`ControlerPanl`: a button's
+     * `cmdBytes` are its event id and the action; `QCYConnectManager.setKeyFunction` sends those two bytes, then reads the table back). Until 0.24.1
+     * PairFree wrote the whole table, and a T18 (issue #125) kept its old triple tap and hold whatever was picked.
+     */
     private fun touch(key: String, option: String): ByteArray? {
         val table = keys ?: return null
         val gestureSide = key.removePrefix("touch_")
         val id = QcyKeys.KEYS.entries.firstOrNull { it.value == gestureSide }?.key ?: return null
         val action = (model?.touch?.table ?: QcyKeys.ACTIONS).entries.firstOrNull { it.value == option }?.key ?: return null
-        val next = (table + (id to action)).sortedByKey()
-        keys = next
+        keys = (table + (id to action)).sortedByKey()
         readBacks += GattEnvelope.read(QcyWire.KEYS_SHORT)
-        return GattEnvelope.write(QcyWire.KEYS_SHORT, next.flatMap { (k, a) -> listOf(k.toByte(), a.toByte()) }.toByteArray())
+        return GattEnvelope.write(QcyWire.KEYS_SHORT, byteArrayOf(id.toByte(), action.toByte()))
     }
 
     public companion object {

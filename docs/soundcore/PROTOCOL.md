@@ -393,6 +393,23 @@ and the Liberty 3 Pro with a fourth:
   their levels from 0 to 4 (4 is full, and anything higher reads as 4), where OpenSCQ30 reads them
   out of 5. Those three have no noise control in the app, and their touch actions leave out the
   noise mode. The Life Q20 (A3025) has the noise modes but none of their sub-modes.
+
+  **Noise control sub-modes** (issue #219; Soundcore 2.9.9 and 5.0.35, `A3951DeviceManager`, `A3951ANC`,
+  `A3951AmbientSoundActivity`, `A3951AmbientModel.getAmbientSoundParam`, `A3951AmbientAncSettingFragment`). The
+  state's four sound mode bytes are the mode (0 noise cancelling, 1 transparency, 2 normal; anything else reads as
+  2), the noise cancelling scene (0 transport, 1 outdoor, 2 indoor, 3 custom; clamped to 0 to 3), the transparency
+  kind (0 fully transparent, 1 vocal mode; clamped to 0 to 2) and the custom level (0 to 10, 255 kept). The app
+  writes all four with `06 81` (`m1`, each byte clamped the same way), changing only the field the user touched, and
+  its noise cancelling and transparency buttons send the scene or kind last chosen. Which models show what, from the
+  `A3951ANC` each parser builds: the scenes (`mHasAncSubItem`) on the A3027, A3028, A3029 (and A3029XR), A3030,
+  A3931, A3935 and A3951, not on the Life Q20 (A3025) nor the Life Q20+ (A3045, 5.0.35); the transparency kinds
+  (`mHasTransSubItem`, the manager's `M0` / `j1`) on the A3931, A3935 (and their XR and W variants) and A3951;
+  custom with its level (`mHasCustom`; the custom button is hidden on every other model by
+  `setCustomVisibility`, and its dial, `CircleCustomView`, has 11 steps) on the A3951 alone. The A3930's parser
+  sets no noise cancelling mode, and the A3033 has no noise control page. PairFree offers each as a Home tab row
+  (`sc_anc_scene`, `sc_transparency_kind`, `sc_anc_custom_level`; `extra_features` `a3951_anc_scenes`,
+  `a3951_transparency_kinds`, `a3951_anc_custom` in `devices.json`) and writes the four bytes as the app does. The
+  Life Tune's reply in issue #219 reads `00 00 01 00`: noise cancelling, transport. Not tried on the headphones.
 - **A3909 family** (A3909, A3913, A3910): the A3909's layout. The A3909 and A3913 offer volume,
   track, voice assistant and nothing else as touch actions, with no way to turn a touch off. The
   Liberty Air 2 (A3910) has its own parser after the HearID: for each touch a switch and an action

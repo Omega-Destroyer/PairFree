@@ -37,6 +37,8 @@ import io.github.omegadestroyer.pairfree.protocol.fairbuds.FairbudsTwsTalk
 import io.github.omegadestroyer.pairfree.protocol.fairbuds.FairbudsXlTalk
 import io.github.omegadestroyer.pairfree.protocol.huawei.HuaweiModels
 import io.github.omegadestroyer.pairfree.protocol.huawei.HuaweiTalk
+import io.github.omegadestroyer.pairfree.protocol.moondrop.MoondropModels
+import io.github.omegadestroyer.pairfree.protocol.moondrop.MoondropSession
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -390,5 +392,63 @@ class ConversationTest {
         val (expected, sent) = silent({ SoundcoreTalk("A3936") }, Pacing.POLL_MS * 2 + 100)
         assertEquals(1, expected.size)
         assertEquals(List(3) { expected.single() }, sent)
+    }
+
+    private fun moondropHex(frame: List<Byte>) = frame.joinToString("") { "%02x".format(it) }
+    private fun moondropBytes(hex: String) = hex.replace(" ", "").let { h -> ByteArray(h.length / 2) { h.substring(it * 2, it * 2 + 2).toInt(16).toByte() } }
+
+    @Test
+    fun aMoondropChannelThatSaysNothingIsClosedAfterTheNegotiation() = runTest {
+        // Issues #104 and #239: the Space Travel 2 answered nothing on the channel PairFree 0.24.0 opened, and the app waited forever.
+        val wire = Wire(this)
+        val session = MoondropSession(MoondropModels.ALL.first { it.name == "Space Travel 2" }, ble = true)
+        val job = backgroundScope.launch { Conversation(session, wire).run() }
+        advanceTimeBy(3_100)
+        runCurrent()
+        assertEquals(listOf("000a0300"), wire.sent.map { moondropHex(it.second) })
+        assertTrue(wire.closed, "the silent channel was closed so the next route is opened")
+        assertTrue(session.closeRequested())
+        assertEquals(0L, session.received)
+        assertEquals(listOf("000a0300"), session.sentFrames)
+        job.cancel()
+    }
+
+    @Test
+    fun aMoondropThatAnswersButNotTheNegotiationIsAskedForItsFeaturesAnyway() = runTest {
+        // Mooncontroller reads BASIC on its Space Travel 2 without the negotiation; bytes that arrive show the channel is alive.
+        val wire = Wire(this)
+        val session = MoondropSession(MoondropModels.ALL.first { it.name == "Space Travel 2" }, ble = true)
+        val job = backgroundScope.launch { Conversation(session, wire).run() }
+        runCurrent()
+        wire.incoming.trySend(moondropBytes("001d 1a81 01 50"))
+        advanceTimeBy(3_100)
+        runCurrent()
+        assertEquals(listOf("000a0300", "001d0001"), wire.sent.map { moondropHex(it.second) })
+        assertFalse(wire.closed)
+        // The feature list's answer goes on as after a negotiation.
+        wire.incoming.trySend(moondropBytes("001d0101 00 00 02 0d 03"))
+        advanceTimeBy(100)
+        runCurrent()
+        assertTrue(wire.sent.map { moondropHex(it.second) }.contains("001d00070d"), "the battery notifications were registered: ${wire.sent.map { moondropHex(it.second) }}")
+        assertEquals(15L, session.received)
+        job.cancel()
+    }
+
+    @Test
+    fun aMoondropOnTheSerialChannelGetsTheEnvelopeAndAShortNegotiationAnswerCounts() = runTest {
+        // The app opens a Space Travel 2 connected for audio over the serial channel; its reader takes a missing minor version for 0.
+        val wire = Wire(this)
+        val session = MoondropSession(MoondropModels.ALL.first { it.name == "Space Travel 2" }, ble = false)
+        wire.peer = { frame ->
+            if (moondropHex(frame.toList()) == "ff010000000a0300") wire.incoming.trySend(moondropBytes("ff 01 00 03 000a 8300 00 03 03"))
+        }
+        val job = backgroundScope.launch { Conversation(session, wire).run() }
+        advanceTimeBy(100)
+        runCurrent()
+        assertEquals(listOf("ff010000000a0300", "ff010000001d0001"), wire.sent.map { moondropHex(it.second) })
+        assertEquals(3, session.family)
+        assertEquals(listOf(0xff, 0x01, 0x00, 0x03), session.firstBytes.map { it.toInt() and 0xFF })
+        assertEquals(1, session.framesRead)
+        job.cancel()
     }
 }

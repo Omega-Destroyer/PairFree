@@ -36,7 +36,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <div style="overflow-x:auto">
 <table>
 <tr><th>Model</th><th>Control link</th><th>PairFree controls</th><th>Status</th></tr>
-<tr><td>Space Travel 2</td><td>Bluetooth LE</td><td>Battery, touch controls where the earbuds list them, noise control (off, anc, transparency), DAC gain</td><td>Awaiting hardware test</td></tr>
+<tr><td>Space Travel 2</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them, noise control (off, anc, transparency), DAC gain</td><td>Awaiting hardware test</td></tr>
 <tr><td>BIANCA:STIGMATA</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
 <tr><td>H.I.D.E.404_Klukai</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
 <tr><td>LAPLACE-OBA-Ⅱ</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>

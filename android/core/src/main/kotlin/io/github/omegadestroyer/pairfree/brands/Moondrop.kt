@@ -71,26 +71,22 @@ object MoondropSpec : BrandSpec(Brand.MOONDROP) {
             env.note("Moondrop USB HID control channel")
             return env.hold(transport.usb(device.address)).apply { connect() }
         }
-        if (!transport.hasLe) throw IOException("Bluetooth LE is unavailable on this system")
-        val spec = GattSpec(GattUuids(MoondropWire.GAIA_SERVICE, MoondropWire.GAIA_NOTIFY, MoondropWire.GAIA_WRITE, MoondropWire.MTU), writeNoResponse = true)
-        fun gatt(target: LeTarget) = env.hold(transport.gatt(target, spec, env.linkLog))
-        try {
-            env.note("Moondrop GAIA over LE on the classic address")
-            return gatt(transport.at(device.address)).apply { connect() }
-        } catch (e: IOException) {
-            env.log?.invoke("LE on the classic address: ${e.message}")
-            env.note("failed: ${ConnectionReport.describe(e)}")
-        }
-        currentCoroutineContext().ensureActive()
-        // A product not known to be Bluetooth LE only may also answer on the serial service: the app tries the standard one, then Moondrop's GAIA serial service.
-        if (product(device)?.ble != true) {
+        val moondrop = driver as? MoondropDriver
+        moondrop?.noteSilence()
+        // A route that stayed silent through the negotiation is skipped the next time, until every route has been silent (issues #104 and #239).
+        val skip = moondrop?.silentRoutes.orEmpty().let { if (it.containsAll(ROUTES)) emptySet() else it }
+        if (skip.size != moondrop?.silentRoutes?.size) moondrop?.silentRoutes?.clear()
+        fun opened(route: String, link: ControlLink): ControlLink = link.also { moondrop?.route = route }
+        // The app opens GAIA over the serial channel for earbuds Android lists as connected for audio, and over LE only for those its LE scan alone found
+        // (BluetoothConnectionHandler: a CLASSIC entry is never replaced by LOW_ENERGY; the connected list is built from the A2DP and headset profiles).
+        if (ROUTE_SERIAL !in skip) {
             val uuid = device.service ?: MoondropWire.CLASSIC_UUID
             try {
                 env.note("Moondrop serial channel $uuid")
                 val classic = env.hold(transport.serial(device.address, uuid, env.linkLog))
                 try {
                     classic.connect()
-                    return classic
+                    return opened(ROUTE_SERIAL, classic)
                 } catch (e: IOException) {
                     classic.close()
                     throw e
@@ -100,16 +96,48 @@ object MoondropSpec : BrandSpec(Brand.MOONDROP) {
             }
             currentCoroutineContext().ensureActive()
         }
+        if (!transport.hasLe) throw IOException("Bluetooth LE is unavailable on this system")
+        val spec = GattSpec(GattUuids(MoondropWire.GAIA_SERVICE, MoondropWire.GAIA_NOTIFY, MoondropWire.GAIA_WRITE, MoondropWire.MTU), writeNoResponse = true)
+        fun gatt(target: LeTarget) = env.hold(transport.gatt(target, spec, env.linkLog))
+        if (ROUTE_LE_CLASSIC !in skip) {
+            try {
+                env.note("Moondrop GAIA over LE on the classic address")
+                return opened(ROUTE_LE_CLASSIC, gatt(transport.at(device.address)).apply { connect() })
+            } catch (e: IOException) {
+                env.log?.invoke("LE on the classic address: ${e.message}")
+                env.note("failed: ${ConnectionReport.describe(e)}")
+            }
+            currentCoroutineContext().ensureActive()
+        }
         if (!transport.mayScan) throw ScanNotAllowed()
         val names = (product(device)?.names.orEmpty() + device.name).distinct()
         val found = transport.findNamedLe(names, device.address, env.linkLog) ?: throw NotFound()
         env.note("Moondrop GAIA over LE on the address the scan found")
-        return gatt(found).apply { connect() }
+        return opened(ROUTE_LE_SCAN, gatt(found).apply { connect() })
     }
+
+    /** The routes [open] tries, in its order: what the device report names as the channel that opened. */
+    const val ROUTE_SERIAL = "serial (RFCOMM)"
+    const val ROUTE_LE_CLASSIC = "GATT over LE on the classic address"
+    const val ROUTE_LE_SCAN = "GATT over LE on the address a scan found"
+    private val ROUTES = setOf(ROUTE_SERIAL, ROUTE_LE_CLASSIC, ROUTE_LE_SCAN)
 }
 
 /** A Moondrop product: [MoondropSession] over GATT, one command at a time. */
-private class MoondropDriver(host: DriverHost, private val product: MoondropModel?) : TalkDriver<ByteArray, SessionTalk<ByteArray>>(host) {
+internal class MoondropDriver(host: DriverHost, private val product: MoondropModel?) : TalkDriver<ByteArray, SessionTalk<ByteArray>>(host) {
+    /** The route of the channel now or last open ([MoondropSpec.open]). */
+    var route: String? = null
+
+    /** The routes whose channel stayed silent through the negotiation; [MoondropSpec.open] skips them. */
+    val silentRoutes: MutableSet<String> = mutableSetOf()
+
+    /** Notes the last channel's route as silent when its session gave up on it for saying nothing. */
+    fun noteSilence() {
+        val last = talk as? MoondropSession ?: return
+        val r = route ?: return
+        if (last.closeRequested()) silentRoutes += r
+    }
+
     /** The conversation by the product's chip label: GAIA over Bluetooth, SPV or Jiu over USB (the other USB chips are not built, see data/completeness.json). */
     override fun talk(opened: ControlLink): SessionTalk<ByteArray>? = when {
         product?.usb != true -> MoondropSession(product, ble = opened is GattChannel)
@@ -149,6 +177,14 @@ private class MoondropDriver(host: DriverHost, private val product: MoondropMode
                 appendLine("Firmware:        ${any.state.firmware?.version ?: "unknown"}")
             }
             reportApp(info)
+            if (session != null) {
+                // Tells earbuds that send nothing from replies PairFree could not read (issues #104 and #239).
+                appendLine("Channel:         ${route ?: "unknown"}")
+                if (silentRoutes.isNotEmpty()) appendLine("Silent before:   ${silentRoutes.joinToString()}")
+                val first = hex(session.firstBytes)
+                appendLine("Bytes received:  ${session.received} (${session.framesRead} messages read)${if (first.isEmpty()) "" else ", starting $first"}")
+                appendLine("Last sent:       ${session.sentFrames.joinToString(" ").ifEmpty { "nothing" }}")
+            }
             appendLine()
             appendLine("The last answer to each command PairFree read (feature:command: payload as hex):")
             if (session != null) for ((id, bytes) in session.answered) appendLine("  $id: ${hex(bytes)}")

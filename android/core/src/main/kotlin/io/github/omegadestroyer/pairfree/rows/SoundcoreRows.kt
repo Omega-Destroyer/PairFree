@@ -24,6 +24,7 @@ object SoundcoreRows {
             "a3954_volume_limit_db" to "setting_hearing_protection",
             "a3954_wind_noise" to "setting_wind_reduction",
             "a3959_adaptive_level" to "setting_a3959_adaptive_level",
+            "a3959_hear_guard" to "setting_hear_guard",
             "a3959_manual_strength" to "setting_anc_level",
             "a3959_nc_mode" to "setting_a3959_nc_mode",
             "a3959_scene" to "setting_a3959_scene",

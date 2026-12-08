@@ -117,6 +117,8 @@ public class SoundcoreLayout(
     public val tlvPrivate: Set<Int> = emptySet(),
     /** The command that asks for and carries the state: [SoundcoreCommand.STATE], or the model's own (the Life NC's `01 09`). */
     public val stateCommand: Int = SoundcoreCommand.STATE,
+    /** True for a product with two battery bytes but one battery (the Frames: the app shows the first one). */
+    public val singleBattery: Boolean = false,
 ) {
     /** The bytes every reply has; optional fields come after them. */
     public val minSize: Int = fields.filterNot { it.optional }.sumOf { it.size }

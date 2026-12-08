@@ -33,6 +33,7 @@ import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_boolean
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_dict_entry
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_string
+import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_tuple
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_variant
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_unref
 import io.github.omegadestroyer.pairfree.linux.gio.GVariantBuilder
@@ -43,11 +44,13 @@ import kotlinx.cinterop.ByteVar
 import kotlinx.cinterop.CPointer
 import kotlinx.cinterop.CPointerVar
 import kotlinx.cinterop.alloc
+import kotlinx.cinterop.allocArray
 import kotlinx.cinterop.cstr
 import kotlinx.cinterop.get
 import kotlinx.cinterop.memScoped
 import kotlinx.cinterop.ptr
 import kotlinx.cinterop.reinterpret
+import kotlinx.cinterop.set
 import kotlinx.cinterop.toKString
 import kotlinx.cinterop.value
 import kotlinx.coroutines.Dispatchers
@@ -220,7 +223,10 @@ internal object LinuxLeScan {
         }
         add("Transport", g_variant_new_string("le"))
         add("DuplicateData", g_variant_new_boolean(1))
-        g_variant_builder_end(builder.ptr)!!
+        // A D-Bus call takes its parameters as a tuple: SetDiscoveryFilter(a{sv}) is the one-element tuple "(a{sv})".
+        val children = allocArray<CPointerVar<GVariant>>(1)
+        children[0] = g_variant_builder_end(builder.ptr)
+        g_variant_new_tuple(children, 1u)!!
     }
 
     /** BlueZ gives service-data keys as full 128-bit UUIDs; the finders use the short form Windows gives (fddf). */

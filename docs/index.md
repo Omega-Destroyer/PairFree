@@ -15,7 +15,7 @@ Almost none of these brands makes a Windows app, so on a PC their earbuds are pl
 
 ## On Linux
 
-PairFree for Linux is the same program, drawn with GTK 4 in a window made for a mouse, with the battery and quick switches in the system tray. It needs GTK 4 and BlueZ, with the earbuds paired in the system's Bluetooth settings, and covers the classic serial channel and Bluetooth LE command services. The models it cannot open yet are listed in [docs/LINUX.md](https://github.com/Omega-Destroyer/PairFree/blob/main/docs/LINUX.md): the ones that need a Bluetooth LE scan (QCY, Skullcandy's Qualcomm models) and Bose over USB-C. AirPods and the Beats on Apple's chips are not on Linux either: PairFree has no Linux implementation of their settings channel.
+PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon. It needs GTK 4 and BlueZ, with the earbuds paired in the system's Bluetooth settings. The few models it cannot open yet are listed in [docs/LINUX.md](https://github.com/Omega-Destroyer/PairFree/blob/main/docs/LINUX.md). AirPods and the Beats on Apple's chips are not on Linux either: PairFree has no Linux implementation of their settings channel.
 
 ## On Android
 
@@ -86,7 +86,7 @@ Not at the same time: only one app can hold the control connection to a pair of 
 
 ### Is there a Windows or Linux app for my earbuds?
 
-Almost none of these brands makes one, and PairFree for Windows and Linux fills the gap: noise cancelling, the equalizer, touch controls and the rest, from a window with a tray icon. The Windows program needs Windows 10 (1809) or 11, 64-bit. The Linux program needs GTK 4 and BlueZ. Every brand is there except AirPods and the Beats on Apple's chips, which neither system gives programs a way to reach; on Linux, the models that need a Bluetooth LE scan and Bose over USB-C are not there yet.
+Almost none of these brands makes one, and PairFree for Windows and Linux fills the gap: noise cancelling, the equalizer, touch controls and the rest, from a window with a tray icon. The Windows program needs Windows 10 (1809) or 11, 64-bit. The Linux program needs GTK 4 and BlueZ. Every brand is there except AirPods and the Beats on Apple's chips, which neither system gives programs a way to reach; on Linux, the models that need a Bluetooth LE scan, the second try of a JBL, Sennheiser or Baseus model that falls back to LE, and Bose over USB-C are not there yet.
 
 ### Which phones and PCs does it need?
 

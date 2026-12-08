@@ -3667,10 +3667,24 @@
       "models": [
         "Moondrop Space Travel 2"
       ],
-      "status": "open",
-      "what": "On 0.24.0 two users (issues #104 on Android 14 and #239 on a POCO X5 with HyperOS) see the earbuds 'connected' and 'Reading the earbuds' for ever: the device report has no GAIA family, firmware or feature, so no command was answered, and no connection report exists because nothing failed. MoondropSpec.open tries LE (GATT on the classic address) first, then the serial service, then a scan, and returns the first channel that connects; a GATT link that connects without the GAIA notifications answering would look exactly like this. Not yet read: what MoondropSession sends on open against the app's feature-directory read (bw1.z, nf4.f), and whether the Space Travel 2's route is LE or serial. The Pill (issue #108) answered on the same code, so the session works for a model whose route is right.",
+      "status": "needs-report",
+      "what": "On 0.24.0 two users (issues #104 on Android 14 and #239 on a POCO X5 with HyperOS) see the earbuds 'connected' and 'Reading the earbuds' for ever: the device report has no GAIA family, firmware or feature, so no command was answered, and no connection report exists because nothing failed. MoondropSpec.open tries LE (GATT on the classic address) first, then the serial service, then a scan, and returns the first channel that connects; a GATT link that connects without the GAIA notifications answering would look exactly like this. Not yet read: what MoondropSession sends on open against the app's feature-directory read (bw1.z, nf4.f), and whether the Space Travel 2's route is LE or serial. The Pill (issue #108) answered on the same code, so the session works for a model whose route is right. | 2026-12-08: built what the app shows: Moondrop's app builds its connected list from the A2DP and headset profiles as CLASSIC and opens RFCOMM serial for those, GATT only for LE entries, so PairFree now tries serial first, then GATT on the classic address, then a scan, skips a route that stayed silent, and answers a missing negotiation by asking for the feature list anyway (fix/moondrop-1206, commit 08e27118). Not tried on earbuds.",
       "reported": "issues #104 and #239, 2026-12-05 and 2026-12-06",
-      "needs": "Nothing yet: make the device report of a connected but silent Moondrop say which channel opened (route and bytes received, as the 1MORE Q30 report does), read MoondropSession.start against the app, then ask the users for that report."
+      "needs": "A device report from the next version (0.24.2 or later) with the Space Travel 2: its Channel, Silent before, Bytes received and Last sent lines show whether the serial channel or LE answers.",
+      "read": [
+        {
+          "path": "E:/Builds/research/moondrop-2026-12-03",
+          "what": "Moondrop's app 2.28.0c: BluetoothConnectionHandler p50.h/m/j builds the list from A2DP/headset as CLASSIC and opens fp4 (RFCOMM) for CLASSIC, n73 (GATT) for LE; GATT setup gg2, bb2.h; negotiation az5/zy5; Mooncontroller's GaiaBleClient and CapabilityProbe agree on the serial route answering"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "X:/Coding/PairFree/PairFree/android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands",
+          "glob": "Moondrop\\.kt$",
+          "pattern": "ROUTE_SERIAL",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "nothing-cmf-buds-2a-windows-silent",

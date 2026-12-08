@@ -2825,24 +2825,9 @@
       "models": [
         "Fairbuds 2 (firmware v0.4.3)"
       ],
-      "status": "open",
-      "what": "Wind detection can be switched off but not on again: the row stays off after the user taps it (user's device report, 0.23.0, Android 16). PairFree writes 0E17 with one byte (0 or 1) and reads it back with 0E17 02; the earbuds may need another payload to turn it on, or the reply to the write is read wrongly. Not yet traced in the vendor's app and SDK (Fairbuds2Talk.change and FairbudsTalkTest only prove the bytes agree with the notes). NOT SETTLED 2026-12-04 (issue #138, 0.23.1): the user reports the toggle still does not turn wind detection on. The write is the app's own (AncStageSetWindDetectionStatus, RACE 0E17 with [0, on]), so the earbuds' reply decides: the device report now lists the last replies to the wind and environment reads and writes (type, status, data). UPDATE 2026-12-06 (issue #138, 0.24.0, report saved as data/fairbuds/reports/Fairbuds2_v0.4.3.txt): after tapping the toggle the replies are '5d 00 00 00' (three times) and '5b 03 02 00' (three times). Read so far: the log prints type, status, then data. PairFree's DETECTION handler only takes a reply with status 0 and at least two data bytes of which the second is 0 or 1, so the 5d replies (status 00, data 00 00... read as sub-command 0, value 0) show wind off and the 5b replies carry status 03, which PairFree ignores. What status 03 means for the read (0E17 02) and for the write is not read yet: the app's callers of 3607 are in b8/a.java, da/l.java, m8/l0.java, s0/k3.java, s0/x1.java, u5/b.java, w1/b.java, w3/a.java and w3/c.java (research dir). Now open: reading those settles it.",
-      "reported": "issue #138, 2026-12-02",
-      "needs": "Nothing from the user now: read the app classes named above for the meaning of status 03 and for the write that turns wind detection on.",
-      "read": [
-        {
-          "path": "E:/Builds/research/fairbuds-2026-11-20/vendor/sources/w5/j.java",
-          "what": "the app's AncStageSetWindDetectionStatus sends command 3607 (0x0E17) with payload [0, on] and type 0x5A, which PairFree sends too"
-        }
-      ],
-      "evidence": [
-        {
-          "root": "android/protocol/src/main/kotlin",
-          "glob": "Fairbuds2Talk\\.kt$",
-          "pattern": "RacePacket\\.of\\(DETECTION, 0, value\\)",
-          "expect": "some"
-        }
-      ]
+      "status": "built",
+      "what": "Built 2026-12-08 (issue #138, commit fcb4066b): the wind write 0E17 00 v was dropped by Fairbuds2Talk.allowed; the read is now 00 02 (AncStageGetWindDetectionStatus) and write replies are read as the app's w5.j does. Not tried on earbuds. | earlier: Wind detection can be switched off but not on again: the row stays off after the user taps it (user's device report, 0.23.0, Android 16). PairFree writes 0E17 with one byte (0 or 1) and reads it back with 0E17 02; the earbuds may need another payload to turn it on, or the reply to the write is read wrongly. Not yet traced in the vendor's app and SDK (Fairbuds2Talk.change and FairbudsTalkTest only prove the bytes agree with the notes). NOT SETTLED 2026-12-04 (issue #138, 0.23.1): the user reports the toggle still does not turn wind detection on. The write is the app's own (AncStageSetWindDetectionStatus, RACE 0E17 with [0, on]), so the earbuds' reply decides: the device report now lists the last replies to the wind and environment reads and writes (type, status, data). UPDATE 2026-12-06 (issue #138, 0.24.0, report saved as data/fairbuds/reports/Fairbuds2_v0.4.3.txt): after tapping the toggle the replies are '5d 00 00 00' (three times) and '5b 03 02 00' (three times). Read so far: the log prints type, status, then data. PairFree's DETECTION handler only takes a reply with status 0 and at least two data bytes of which the second is 0 or 1, so the 5d replies (status 00, data 00 00... read as sub-command 0, value 0) show wind off and the 5b replies carry status 03, which PairFree ignores. What status 03 means for the read (0E17 02) and for the write is not read yet: the app's callers of 3607 are in b8/a.java, da/l.java, m8/l0.java, s0/k3.java, s0/x1.java, u5/b.java, w1/b.java, w3/a.java and w3/c.java (research dir). Now open: reading those settles it.",
+      "reported": "issue #138, 2026-12-02"
     },
     {
       "id": "nothing-headphone-a-spatial-modes",
@@ -3593,10 +3578,9 @@
         "JBL Tune 770NC (20B7, 20B8)",
         "JBL Tune 670NC (20B5, 20B6)"
       ],
-      "status": "open",
-      "what": "The Tune 770NC could not be opened: PairFree tried LE on the classic address (no answer after 10 s) and then scanned for LE (found nothing) and never tried the serial channel (connection report, 0.24.0, issue #247). devices.json still says connect BLE for these two models, as the product list does; the 0.23.1 fix for issue #171 moved eight Airoha models to BT after reading that the app opens Airoha's serial link for every control class in com.harman.cmdctrl.imp.control.u3.airoha, and the Tune 670NC and 770NC classes (Tune670ncControl, Tune770ncControl) are in that package, as the Tune 775NC and 777NC (which share Tune770ncControl) are. The 0.23.1 note says they 'keep BLE: checked: only the u3.airoha classes and the A2DP discovery path were opened'; the same read covers them. Fix: set connect BT for 20B5, 20B6, 20B7 and 20B8 (data/jbl/devices.json) and keep the LE route for LE-only pairs (LE Audio). CORRECTION 2026-12-06 (main session, read in the JBL app 5.37.10 decompile): the agent's claim that these two models use the u3.airoha classes is not shown. There are two classes of each name: com.harman.cmdctrl.imp.control.u3.airoha.Tune770ncControl (extends AirohaBasicControl; the 775NC and 777NC) and u3.lea.Tune670ncControl and Tune770ncControl (extend LeaAhBaseControl, which sets and requires DeviceProtocol.PROTOCOL_LEA, an LE Audio protocol, not Airoha's serial link). Which one the product ids 20B5 to 20B8 get is chosen from the product list by name and was not found; the report's own phone has them paired classic only. So do not switch these four to BT until that is read (the product list's control mapping and the LEA connect path in LeaAhBaseControl line 1417 onward).",
-      "reported": "issue #247, 2026-12-06",
-      "needs": "Nothing from the user: change the two entries, release; ask for a device report afterwards."
+      "status": "built",
+      "what": "Built 2026-12-08 (issue #247): product_list.json names u3.lea.Tune670ncControl/Tune770ncControl for these ids; LeaAhBaseControl.connect hands the device to gi.a.w, which sets PROTOCOL_SPP on the classic address (Airoha's serial link) unless the pairing is LE Audio, so data/jbl/devices.json connect is BT for 20B5 to 20B8. Not tried on earbuds. | earlier: The Tune 770NC could not be opened: PairFree tried LE on the classic address (no answer after 10 s) and then scanned for LE (found nothing) and never tried the serial channel (connection report, 0.24.0, issue #247). devices.json still says connect BLE for these two models, as the product list does; the 0.23.1 fix for issue #171 moved eight Airoha models to BT after reading that the app opens Airoha's serial link for every control class in com.harman.cmdctrl.imp.control.u3.airoha, and the Tune 670NC and 770NC classes (Tune670ncControl, Tune770ncControl) are in that package, as the Tune 775NC and 777NC (which share Tune770ncControl) are. The 0.23.1 note says they 'keep BLE: checked: only the u3.airoha classes and the A2DP discovery path were opened'; the same read covers them. Fix: set connect BT for 20B5, 20B6, 20B7 and 20B8 (data/jbl/devices.json) and keep the LE route for LE-only pairs (LE Audio). CORRECTION 2026-12-06 (main session, read in the JBL app 5.37.10 decompile): the agent's claim that these two models use the u3.airoha classes is not shown. There are two classes of each name: com.harman.cmdctrl.imp.control.u3.airoha.Tune770ncControl (extends AirohaBasicControl; the 775NC and 777NC) and u3.lea.Tune670ncControl and Tune770ncControl (extend LeaAhBaseControl, which sets and requires DeviceProtocol.PROTOCOL_LEA, an LE Audio protocol, not Airoha's serial link). Which one the product ids 20B5 to 20B8 get is chosen from the product list by name and was not found; the report's own phone has them paired classic only. So do not switch these four to BT until that is read (the product list's control mapping and the LEA connect path in LeaAhBaseControl line 1417 onward).",
+      "reported": "issue #247, 2026-12-06"
     },
     {
       "id": "jbl-find-my-buds-aa23",
@@ -3608,10 +3592,9 @@
         "JBL Soundgear Sense",
         "JBL Live Beam 3 and Live Flex 3 (family feature: to check)"
       ],
-      "status": "open",
-      "what": "Find my earbuds does nothing on the TUNE BUDS (user's report, 0.23.0). PairFree sends command 0x36 (generateSetEarBeepingCmd: 11, 10, 01, 00) for the 'direct' family (JblExtras.beep). JBL's app does that only where its control class calls the device control's setFindMyBuds; TuneBudsControl.setFindMyBuds instead sends a BaseMessage FIND_ME_STATUS, which BesDeviceStatusControl case 22 turns into BeepingCmd: header AA, command 0x23, payload sub 00, left, right (1 beep, 0 stop, -1 leave); the read is AA 23 01 and the reply AA 23 02 left right (parse reads bytes 4 and 5). PairFree has no 0x23 command in data/jbl/commands.json. The same FIND_ME_STATUS send is in the app's WaveControl, TourPro2Control, SoundGearSenseControl, Tune520BTControl, Tune720BTControl, LiveBeam3Control and LiveFlex3Control (read by name only; their reads of 36 vs 23 not compared). Fix: a find_me_status command (AA 23) in commands.json, sent for these control classes instead of 36, with its read (AA 23 01) and reply; test with the TUNE BUDS owner.",
-      "reported": "issue #229 (second comment), 2026-12-05",
-      "needs": "Nothing from the user to build it; ask the TUNE BUDS owner to try it."
+      "status": "built",
+      "what": "Built 2026-12-08 (issue #229): Find My Buds goes as FIND_ME_STATUS (AA 23: set 03 00 L R, read 01 01) for the 21 models whose control class sends it (Bes and protocol 3 classes), read in JBL 5.37.10 BesDeviceStatusControl and HmProtocol3DeviceStatusControl case 22 and BeepingCmd; 36 stays for the older classes. data/jbl/devices.json find=status. Not tried on earbuds. | earlier: Find my earbuds does nothing on the TUNE BUDS (user's report, 0.23.0). PairFree sends command 0x36 (generateSetEarBeepingCmd: 11, 10, 01, 00) for the 'direct' family (JblExtras.beep). JBL's app does that only where its control class calls the device control's setFindMyBuds; TuneBudsControl.setFindMyBuds instead sends a BaseMessage FIND_ME_STATUS, which BesDeviceStatusControl case 22 turns into BeepingCmd: header AA, command 0x23, payload sub 00, left, right (1 beep, 0 stop, -1 leave); the read is AA 23 01 and the reply AA 23 02 left right (parse reads bytes 4 and 5). PairFree has no 0x23 command in data/jbl/commands.json. The same FIND_ME_STATUS send is in the app's WaveControl, TourPro2Control, SoundGearSenseControl, Tune520BTControl, Tune720BTControl, LiveBeam3Control and LiveFlex3Control (read by name only; their reads of 36 vs 23 not compared). Fix: a find_me_status command (AA 23) in commands.json, sent for these control classes instead of 36, with its read (AA 23 01) and reply; test with the TUNE BUDS owner.",
+      "reported": "issue #229 (second comment), 2026-12-05"
     },
     {
       "id": "jbl-tune-buds-misc-class",
@@ -3619,10 +3602,9 @@
       "models": [
         "JBL TUNE BUDS (20B9)"
       ],
-      "status": "open",
-      "what": "The TUNE BUDS pair with Android class 0x0000 (miscellaneous); JblSpec does not set matchesWithoutAudioClass, so the connect screen lists nothing ('taken for jbl, but Android does not class it as audio', issue #229, 0.23.0), as for the CMF Buds Pro 2 (#172, Nothing), Sony (#202) and QCY (#190), which have it. Fix: override val matchesWithoutAudioClass = true in the JBL spec (core/.../brands/Jbl.kt), with a ListingClassTest case. The user did reach a device report, so the channel itself opens.",
-      "reported": "issue #229, 2026-12-05",
-      "needs": "Nothing from the user: build it and release."
+      "status": "built",
+      "what": "Built 2026-12-08 (issue #229): JblSpec.matchesWithoutAudioClass, ListingClassTest. | earlier: The TUNE BUDS pair with Android class 0x0000 (miscellaneous); JblSpec does not set matchesWithoutAudioClass, so the connect screen lists nothing ('taken for jbl, but Android does not class it as audio', issue #229, 0.23.0), as for the CMF Buds Pro 2 (#172, Nothing), Sony (#202) and QCY (#190), which have it. Fix: override val matchesWithoutAudioClass = true in the JBL spec (core/.../brands/Jbl.kt), with a ListingClassTest case. The user did reach a device report, so the channel itself opens.",
+      "reported": "issue #229, 2026-12-05"
     },
     {
       "id": "jbl-tune-510bt-not-in-app",
@@ -3696,10 +3678,28 @@
       "models": [
         "CMF Buds 2a (Windows)"
       ],
-      "status": "open",
+      "status": "needs-report",
       "what": "On Windows 0.24.0 the CMF Buds 2a stay on 'Reading the earbuds' and the device report shows no answer to any read (issue #255). The model is in data/nothing/devices.json. Not read: the Windows RFCOMM path for Nothing's service (docs/WINDOWS.md, desktop/windows) and whether this model answers over classic serial at all; the user did not say whether the same earbuds work on Android.",
       "reported": "issue #255, 2026-12-06",
-      "needs": "Whether PairFree on an Android phone reads the same earbuds, and the Windows build's connection report if it offers one."
+      "needs": "A device report and a connection report from PairFree.exe 0.24.2 or later with the CMF Buds 2a: the new 'Channel:' line gives the bytes sent and received, which tells a silent channel from bytes that arrived and were not understood.",
+      "read": [
+        {
+          "path": "E:/Builds/research/decompiled/nothing",
+          "what": "Nothing X 3.10.5 IOTProductDeviceHoothoot (B185) uses DonphanProtocol: the classic serial service AEAC4A03, activation C001, and BaseSppConnector, which tries the service record twice and then RFCOMM channel 15; no BLE path and nothing model-specific that PairFree lacks"
+        },
+        {
+          "path": "X:/Coding/PairFree/PairFree/desktop/windows/src/mingwX64Main/kotlin/WinsockLink.kt",
+          "what": "the Windows link now opens channel 15 (Nothing) or 1 directly when the service lookup fails, as Android's SppLink does, and counts bytes"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "X:/Coding/PairFree/PairFree/desktop/windows/src/mingwX64Main/kotlin",
+          "glob": "WinsockLink\\.kt$",
+          "pattern": "directChannel",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "samsung-buds3-pro-home-crash",
@@ -3707,28 +3707,9 @@
       "models": [
         "Galaxy Buds3 Pro (SM-R630)"
       ],
-      "status": "needs-report",
-      "what": "The app crashes while the Home tab loads after connecting Buds3 Pro (0.24.0, issue #251); tapping the headphones line in time moves to another tab and the app then works. No crash text was posted. The same exception as #237 (numeric option into a %d word) is a candidate only if a Home-tab row of this model uses one of the numeric rows listed in app-rows-numeric-option-crash; not shown. SamsungStatus.parse keeps what it read when the reply is shorter than its layout (IndexOutOfBounds is caught), so a short rev 2 state alone does not explain it. The state in the report (message 97, revision 2, 58 bytes) is saved.",
-      "reported": "issue #251, 2026-12-06",
-      "needs": "The crash text from Android (adb logcat -b crash, or the stack Android shows) taken at the moment of the crash, or the Samsung model's Home tab rows.",
-      "read": [
-        {
-          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/samsung/SamsungStatus.kt",
-          "what": "parse catches IndexOutOfBoundsException and keeps the fields read"
-        },
-        {
-          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/samsung/SamsungSession.kt",
-          "what": "receive() applies message 97 through SamsungStatus.parse; the Home tab rows were not read"
-        }
-      ],
-      "evidence": [
-        {
-          "root": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin",
-          "glob": "SamsungStatus\\.kt$",
-          "pattern": "IndexOutOfBoundsException",
-          "expect": "some"
-        }
-      ]
+      "status": "built",
+      "what": "Built 2026-12-06 (issue #251): the crash was the Device-tab number crash of 0.24.0 (the voice detect wait row, setting_seconds %d given text), fixed in 0.24.1; SamsungBuds3ProHomeTest feeds the SM-R630 report and checks every row. | earlier: The app crashes while the Home tab loads after connecting Buds3 Pro (0.24.0, issue #251); tapping the headphones line in time moves to another tab and the app then works. No crash text was posted. The same exception as #237 (numeric option into a %d word) is a candidate only if a Home-tab row of this model uses one of the numeric rows listed in app-rows-numeric-option-crash; not shown. SamsungStatus.parse keeps what it read when the reply is shorter than its layout (IndexOutOfBounds is caught), so a short rev 2 state alone does not explain it. The state in the report (message 97, revision 2, 58 bytes) is saved.",
+      "reported": "issue #251, 2026-12-06"
     },
     {
       "id": "qcy-n65-head-tracking-adaptive-sound",
@@ -3836,10 +3817,9 @@
       "models": [
         "OnePlus Buds 4 (Windows)"
       ],
-      "status": "open",
-      "what": "After 0.24.0 the Adaptive noise mode can be chosen on the Buds 4, but the app does not follow it in real time (issue #199: the user says it works but 'doesn't update in the app real time'; the earlier report was from Windows 11). Not read yet: whether HeyMelody sends the earbuds' noise mode change as an unasked message that OneplusSession reads, and whether the user means a change made on the earbuds or by the app.",
-      "reported": "issue #199, 2026-12-05",
-      "needs": "A second line from the user: is it a change made by touching the earbuds or one made in PairFree, and on Android or Windows."
+      "status": "built",
+      "what": "Built 2026-12-08 (issue #199, commit 006632c0): PairFree registers the noise event as HeyMelody does (0200, then 0205/0201 with the offered codes 03 and 04) and reads push 0204 event 03 like the 010C reply, so a mode chosen on the earbuds shows on the Home tab. Not tried on earbuds. | earlier: After 0.24.0 the Adaptive noise mode can be chosen on the Buds 4, but the app does not follow it in real time (issue #199: the user says it works but 'doesn't update in the app real time'; the earlier report was from Windows 11). Not read yet: whether HeyMelody sends the earbuds' noise mode change as an unasked message that OneplusSession reads, and whether the user means a change made on the earbuds or by the app.",
+      "reported": "issue #199, 2026-12-05"
     },
     {
       "id": "qcy-t18-hold-and-triple-tap-reset",

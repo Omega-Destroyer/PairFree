@@ -34,6 +34,12 @@ public data class JblModel(
      * (`BesDeviceStatusControl`: devices.json smart_switch bes). JBL's app was seen sending it so to a Tune 230NC (docs/jbl/VIRTUAL_TESTING.md).
      */
     val besSmartSwitch: Boolean = false,
+    /**
+     * Find My Buds goes as `FIND_ME_STATUS` (`BeepingCmd`, command `23`: both earbuds in one write) instead of command `36`, on the models
+     * whose control class sends that message (TuneBudsControl, WaveControl, TourPro2Control and the protocol 3 classes; devices.json find
+     * status; docs/jbl/PROTOCOL.md section 4.8).
+     */
+    val findStatus: Boolean = false,
     /** The sound effects the model lists, by name (standard, treble, bass). */
     val effects: List<String> = emptyList(),
     /** The noise cycle the ambient touch set starts with: 11 noise cancelling and ambient sound, 13 Ambient Aware and off. */

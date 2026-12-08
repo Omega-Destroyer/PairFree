@@ -3714,8 +3714,8 @@
     {
       "id": "qcy-n65-head-tracking-adaptive-sound",
       "status": "open",
-      "what": "The QCY app shows head tracking / adaptive sound for the N65 (is it on, a switch); PairFree has no row for it. Not read yet: which item or command carries it in QCY's app 4.0.7 for this model (807B) and whether the N65's control panel lists it.",
-      "needs": "Nothing from the user.",
+      "what": "The QCY app shows head tracking / adaptive sound for the N65 (is it on, a switch); PairFree has no row for it. Not read yet: which item or command carries it in QCY's app 4.0.7 for this model (807B) and whether the N65's control panel lists it. | 2026-12-08: the code that writes these items (cmd ids 74/80/84/91) is only in QCY 4.2.1, which is packed (360 Jiagu: the decompile holds the StubApp loader and 6 files); QCY 4.0.7 has none of them and panel 32891 gives ids and values, not byte layouts. Packing is not a blocker: unpack it at run time as was done for Soundcore (E:\\Builds\research\\SOUNDCORE-unpacker-2026-11-19) and read it.",
+      "needs": "Unpack QCY 4.2.1 (virtual run in the emulator, as for Soundcore's packed app) and read the writes of these items, then build them.",
       "brand": "qcy",
       "models": [
         "QCY MeloBuds N65 (807B, firmware 2.0.11)"
@@ -3725,8 +3725,8 @@
     {
       "id": "qcy-n65-nod-shake-calls",
       "status": "open",
-      "what": "Answer a call by nodding and reject it by shaking the head (a setting of the QCY app on the N65); PairFree has no row. Not read yet in QCY's app.",
-      "needs": "Nothing from the user.",
+      "what": "Answer a call by nodding and reject it by shaking the head (a setting of the QCY app on the N65); PairFree has no row. Not read yet in QCY's app. | 2026-12-08: the code that writes these items (cmd ids 74/80/84/91) is only in QCY 4.2.1, which is packed (360 Jiagu: the decompile holds the StubApp loader and 6 files); QCY 4.0.7 has none of them and panel 32891 gives ids and values, not byte layouts. Packing is not a blocker: unpack it at run time as was done for Soundcore (E:\\Builds\research\\SOUNDCORE-unpacker-2026-11-19) and read it.",
+      "needs": "Unpack QCY 4.2.1 (virtual run in the emulator, as for Soundcore's packed app) and read the writes of these items, then build them.",
       "brand": "qcy",
       "models": [
         "QCY MeloBuds N65 (807B, firmware 2.0.11)"
@@ -3736,8 +3736,8 @@
     {
       "id": "qcy-n65-scenario-noise-matrix",
       "status": "open",
-      "what": "The N65's scenario noise scheme in QCY's app: activity (walking, running, standing) by noise level (quiet, medium, loud), each with an action (transparency, a stronger ANC); PairFree offers none. devices.json holds the N65's adaptive/noisy/commuting/indoor/anti-wind scenes of noise cancelling (item 17) but not this matrix. Not read yet in QCY's app (item and layout).",
-      "needs": "Nothing from the user.",
+      "what": "The N65's scenario noise scheme in QCY's app: activity (walking, running, standing) by noise level (quiet, medium, loud), each with an action (transparency, a stronger ANC); PairFree offers none. devices.json holds the N65's adaptive/noisy/commuting/indoor/anti-wind scenes of noise cancelling (item 17) but not this matrix. Not read yet in QCY's app (item and layout). | 2026-12-08: the code that writes these items (cmd ids 74/80/84/91) is only in QCY 4.2.1, which is packed (360 Jiagu: the decompile holds the StubApp loader and 6 files); QCY 4.0.7 has none of them and panel 32891 gives ids and values, not byte layouts. Packing is not a blocker: unpack it at run time as was done for Soundcore (E:\\Builds\research\\SOUNDCORE-unpacker-2026-11-19) and read it.",
+      "needs": "Unpack QCY 4.2.1 (virtual run in the emulator, as for Soundcore's packed app) and read the writes of these items, then build them.",
       "brand": "qcy",
       "models": [
         "QCY MeloBuds N65 (807B, firmware 2.0.11)"
@@ -3747,8 +3747,8 @@
     {
       "id": "qcy-n65-anc-strength-finer",
       "status": "open",
-      "what": "The user says the app's noise cancelling level is adjustable much more finely than in PairFree on the N65. PairFree offers the scenes in devices.json (anc entries 010100 to 01ffff for 807E and the same family for 807B). Not read yet: the app's strength control and its item bytes for this model.",
-      "needs": "Nothing from the user.",
+      "what": "The user says the app's noise cancelling level is adjustable much more finely than in PairFree on the N65. PairFree offers the scenes in devices.json (anc entries 010100 to 01ffff for 807E and the same family for 807B). Not read yet: the app's strength control and its item bytes for this model. | 2026-12-08: the code that writes these items (cmd ids 74/80/84/91) is only in QCY 4.2.1, which is packed (360 Jiagu: the decompile holds the StubApp loader and 6 files); QCY 4.0.7 has none of them and panel 32891 gives ids and values, not byte layouts. Packing is not a blocker: unpack it at run time as was done for Soundcore (E:\\Builds\research\\SOUNDCORE-unpacker-2026-11-19) and read it.",
+      "needs": "Unpack QCY 4.2.1 (virtual run in the emulator, as for Soundcore's packed app) and read the writes of these items, then build them.",
       "brand": "qcy",
       "models": [
         "QCY MeloBuds N65 (807B, firmware 2.0.11)"
@@ -3757,20 +3757,33 @@
     },
     {
       "id": "qcy-n65-adaptive-eq-not-kept",
-      "status": "open",
+      "status": "needs-report",
       "what": "The user says the adaptive (dynamic) EQ shows off after the app restarts although they switched it on; their report holds item 27 = 01 (on, per data/qcy/commands.json '01 on, 02 off'), and QcySession reads it as on (on(item) = first byte 1) and shows toggle dynamic_eq in the Sound group. The N65 goes through QcyJieliSession (jieli_custom); not yet traced whether item 27 is requested after the channel opens or only written. Cause not known.",
-      "needs": "A second report taken while the app shows it off, if reading the session finds nothing.",
+      "needs": "A device report taken while PairFree shows dynamic EQ off on the N65, and whether the equalizer was changed before it: the read matches QCY's app (BoolDataBean, 01 is on), the off byte is now the panel's 00, and PairFree does not rewrite the EQ when it connects.",
       "brand": "qcy",
       "models": [
         "QCY MeloBuds N65 (807B, firmware 2.0.11)"
       ],
-      "reported": "issue #190 (comment of 2026-12-05 and 2026-12-06)"
+      "reported": "issue #190 (comment of 2026-12-05 and 2026-12-06)",
+      "read": [
+        {
+          "path": "E:/Builds/research/decompiled/qcy/sources",
+          "what": "QCY 4.0.7 BoolDataBean reads 01 as on; EQItemView treats adaptive EQ as an EQ preset (cmdID 9 sets item 39); PairFree reads item 27 the same way and writes nothing on connect"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "X:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/qcy",
+          "glob": "QcySession\\.kt$",
+          "pattern": "zero_off|zeroOff",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "qcy-n65-fit-test-fixed-result",
-      "status": "open",
-      "what": "The ear tip fit test always says right good, left bad (devices.json: fit_test true for both N65 entries). Not read yet: how QcyFitSound reads item 11 for this model and what the N65's QCY app does (a different item or a result per earbud).",
-      "needs": "Nothing from the user.",
+      "status": "built",
+      "what": "Built 2026-12-08 (issue #190): QCY's app ignores the answer to a custom command it writes (JLDeviceImpl.sendCustomCMD has an empty callback); PairFree read the answer to the fit-test start as the result. QcyJieliSession now ignores answers to custom writes, matched by sequence number. | earlier: The ear tip fit test always says right good, left bad (devices.json: fit_test true for both N65 entries). Not read yet: how QcyFitSound reads item 11 for this model and what the N65's QCY app does (a different item or a result per earbud).",
       "brand": "qcy",
       "models": [
         "QCY MeloBuds N65 (807B, firmware 2.0.11)"
@@ -3780,7 +3793,7 @@
     {
       "id": "qcy-n65-find-earbuds",
       "status": "open",
-      "what": "QCY's app can make the N65's earbuds beep (find my earbuds); PairFree has none. Not read yet: the item or command in QCY's app.",
+      "what": "QCY's app can make the N65's earbuds beep (find my earbuds); PairFree has none. Not read yet: the item or command in QCY's app. | 2026-12-08: QCY's app sends nothing to the earbuds: it loops its res/raw/didi2 sound on the phone's media stream at half volume, raised every 2 s (LocalMapActivity.playAlarm). Buildable as an app-side looping tone like Soundcore's FindTone; not built yet.",
       "needs": "Nothing from the user.",
       "brand": "qcy",
       "models": [
@@ -3790,9 +3803,8 @@
     },
     {
       "id": "qcy-n65-ldac-multipoint-exclusive",
-      "status": "open",
-      "what": "PairFree shows the LDAC switch (item 23) and the two-devices switch (item 24) of the N65 as separate; the earbuds treat them as one either-or (LDAC on: no multipoint; LDAC off: up to three devices), as the user found. Only the Capsule model sets multipointSwapsLdac and zeroOff (Capsule.kt lines 46 and 47); the JSON-table models (devices.json) have no such field. Fix: a 'multipoint_swaps_ldac' (and the off value QCY's app writes) in devices.json for the N65 entries, read by the QCY model loader, after checking in QCY's app 4.0.7 that it is the same on this model.",
-      "needs": "Nothing from the user.",
+      "status": "built",
+      "what": "Built 2026-12-08 (issue #190): ldac_excludes_multipoint from the panels' notes (19 models incl. panels 32891 and 32894); only the switch turned is sent, the other shows off and both are read back. Switch off bytes follow the panels' sub_items too (zero_off for 50 models; the N65 gets items 23, 24 and 27). | earlier: PairFree shows the LDAC switch (item 23) and the two-devices switch (item 24) of the N65 as separate; the earbuds treat them as one either-or (LDAC on: no multipoint; LDAC off: up to three devices), as the user found. Only the Capsule model sets multipointSwapsLdac and zeroOff (Capsule.kt lines 46 and 47); the JSON-table models (devices.json) have no such field. Fix: a 'multipoint_swaps_ldac' (and the off value QCY's app writes) in devices.json for the N65 entries, read by the QCY model loader, after checking in QCY's app 4.0.7 that it is the same on this model.",
       "brand": "qcy",
       "models": [
         "QCY MeloBuds N65 (807B, firmware 2.0.11)"
@@ -3827,10 +3839,9 @@
       "models": [
         "QCY T18"
       ],
-      "status": "open",
-      "what": "On the T18 the touch and hold and the triple tap controls go back to the previous action whatever the user picks, while the single tap works (issue #125, 0.23.1 and later). QcySession.touchGroups shows a gesture row for each gesture the model's panel lists, writes it and reads the key table back; the earbuds may refuse the write or the table's key may be wrong. Not yet read: the T18's entry in data/qcy/devices.json (touch gestures and actions) against QCY's panel for it, and the write the app sends for hold and triple.",
-      "reported": "issue #125, 2026-12-05",
-      "needs": "Nothing from the user yet; read the T18 touch entry and QCY's app 4.0.7 for the T18's hold and triple writes."
+      "status": "built",
+      "what": "Built 2026-12-08 (issue #125): QCY's app writes one key as two bytes (event id and action; ControlerPanl cmdBytes, QCYConnectManager.setKeyFunction) and reads the table back; PairFree wrote the whole table, now only the changed key (QcySession.touch). The user is to confirm. | earlier: On the T18 the touch and hold and the triple tap controls go back to the previous action whatever the user picks, while the single tap works (issue #125, 0.23.1 and later). QcySession.touchGroups shows a gesture row for each gesture the model's panel lists, writes it and reads the key table back; the earbuds may refuse the write or the table's key may be wrong. Not yet read: the T18's entry in data/qcy/devices.json (touch gestures and actions) against QCY's panel for it, and the write the app sends for hold and triple.",
+      "reported": "issue #125, 2026-12-05"
     }
   ]
 }

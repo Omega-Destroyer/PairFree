@@ -128,6 +128,13 @@ type, then a minimally sized 1..4-byte little-endian value. Preserve model-speci
 hierarchy; older Free2/Air2 families have different indices. A label such as off or adaptive is not a
 brand-wide number.
 
+Noise changes made on the earbuds arrive only as a push, and only once events are registered (`NotificationCommandManager`, `j`): when the
+capability list is in, HeyMelody reads the offered events with `0200` (reply `status, count, codes`) and registers them with `0205 count codes`
+(capability bit 22) or else `0201 code` per code. Push `0204` event `03` carries `01, type, bitmap` (CurrentNoiseModeInfo, the current mode), `02, type,
+value` (the long press's cycle) or `04, ...` (IntelligentNoiseModeInfo). PairFree registers the offered events it reads (`03` noise, `04` fit) on models
+with noise control and takes the `03` push as it takes the `010C` reply (issue #199: up to 0.24.1 nothing was registered and a mode chosen on the
+earbuds never showed). QuickBuds' docs say the same; no difference to record.
+
 For shared switches, PollCommandManager selects feature ids from catalog flags, including hearing
 enhancement, personalized noise, game/zen-related features, multipoint, recording, high sound quality and
 sleep detection. Do not poll every numerical id merely because `010D` permits a list.

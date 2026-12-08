@@ -137,6 +137,9 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
     private fun apply(p: OneplusPacket) {
         if (!p.response) {
             if (p.command == OneplusCommand.EVENT) fitEvent(p.payload)
+            // A noise change pushed by the earbuds (event 3, HeyMelody's NotificationCommandManager): `03, 01, type, bitmap...` is the current mode
+            // in CurrentNoiseModeInfo's layout, `03, 02, type, value...` the long press's cycle; both laid out as the 010C reply after its status byte.
+            if (p.command == OneplusCommand.EVENT && p.payload.firstOrNull()?.toInt() == NOISE_EVENT) noise(p.payload)
             // The earbuds announce a changed custom equalizer list unasked (command 0506, no status byte).
             if (p.command == OneplusCommand.CUSTOM_EQ_NOTIFY) customEqs = parseCustomEqs(p.payload, 0) ?: customEqs
             return
@@ -144,7 +147,8 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
         val d = p.payload
         if (d.firstOrNull()?.toInt() != 0) return
         when (p.id) {
-            OneplusCommand.CAPABILITIES -> { capabilities = OneplusReads.capabilityBits(p); askCodec() }
+            OneplusCommand.CAPABILITIES -> { capabilities = OneplusReads.capabilityBits(p); askCodec(); askEvents() }
+            OneplusCommand.EVENT_LIST -> registerEvents(d)
             OneplusCommand.BATTERY -> OneplusBattery.of(p)?.let(::battery)
             OneplusCommand.PRODUCT -> if (d.size >= PRODUCT_SIZE) productId = listOf(d[3], d[2], d[1]).joinToString("") { it.toHex2().uppercase() }
             OneplusCommand.TYPED_NOISE -> noise(d)
@@ -174,6 +178,30 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
         if (CODEC_BIT in bits) outbox += next(OneplusCommand.CODEC)
         outbox += next(OneplusCommand.CODEC_LIST)
     }
+
+    /**
+     * HeyMelody asks which events the earbuds can push (`0200`) once the capability list is in, and registers them (`0205 count codes`, or `0201 code` for
+     * each where the capability list lacks `0205`); without that the earbuds push no noise change made on them (issue #199). PairFree asks only on
+     * models with noise control, and registers the offered events it reads: the noise mode and the fit test.
+     */
+    private fun askEvents() {
+        if (eventsAsked || model?.noise.isNullOrEmpty()) return
+        eventsAsked = true
+        outbox += next(OneplusCommand.EVENT_LIST)
+    }
+
+    /** `status, count, codes...` (HeyMelody's `handleReceiveNotificationCapabilities`). */
+    private fun registerEvents(d: ByteArray) {
+        if (d.size < 2) return
+        val count = d[1].toInt() and 0xFF
+        if (d.size < 2 + count) return
+        val codes = (0 until count).map { d[2 + it].toInt() and 0xFF }.filter { it in READ_EVENTS }.distinct()
+        if (codes.isEmpty()) return
+        if (EVENTS_BIT in capabilities.orEmpty()) outbox += next(OneplusCommand.SET_EVENTS, codes.size, *codes.toIntArray())
+        else codes.forEach { outbox += next(OneplusCommand.SET_EVENT, it) }
+    }
+
+    private var eventsAsked = false
 
     /** Reads the earbuds asked for as a result of what they answered, to be sent at once; empties the list. */
     public fun takeOutbox(): List<ByteArray> = outbox.toList().also { outbox.clear() }
@@ -723,6 +751,10 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
         private const val CYCLE_TYPE = 1
         private const val MIN_CYCLE = 2
         private const val FIT_EVENT = 4
+        private const val NOISE_EVENT = 3
+        private val READ_EVENTS = setOf(NOISE_EVENT, FIT_EVENT)
+        /** Capability bit 22 permits `0205` (docs/oneplus/CAPABILITIES.md). */
+        private const val EVENTS_BIT = 22
         private val CYCLE_MODES = listOf("cycle_off" to "off", "cycle_anc" to "noise_cancelling", "cycle_transparency" to "transparency")
         private const val OP_ADD = 1
         private const val OP_SAVE = 2
@@ -740,7 +772,7 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
 
         public val ALLOWED: Set<Int> = setOf(
             OneplusCommand.CAPABILITIES, OneplusCommand.VENDOR, OneplusCommand.BATTERY, OneplusCommand.PRODUCT, OneplusCommand.MTU,
-            OneplusCommand.TYPED_NOISE, OneplusCommand.EQ_PRESET, OneplusCommand.SWITCHES,
+            OneplusCommand.TYPED_NOISE, OneplusCommand.EQ_PRESET, OneplusCommand.EVENT_LIST, OneplusCommand.SWITCHES,
             OneplusCommand.SET_NOISE, OneplusCommand.SET_EQ_PRESET, OneplusCommand.SET_SWITCH, OneplusCommand.KEYS, OneplusCommand.SET_KEYS, OneplusCommand.CUSTOM_EQ, OneplusCommand.SET_CUSTOM_EQ, OneplusCommand.SPATIAL, OneplusCommand.SET_SPATIAL, OneplusCommand.FIND,
             OneplusCommand.MULTI_CONNECT, OneplusCommand.VOLUME, OneplusCommand.TAP_LEVEL, OneplusCommand.HEAD_MOTION,
             OneplusCommand.CODEC, OneplusCommand.CODEC_LIST, OneplusCommand.SET_CODEC, OneplusCommand.SET_EVENT, OneplusCommand.SET_EVENTS, OneplusCommand.SET_FIT, OneplusCommand.SET_HEARING_STATUS, OneplusCommand.SET_HEARING_DETECT, OneplusCommand.SET_MULTI_CONNECT, OneplusCommand.SET_VOLUME, OneplusCommand.SET_TAP_LEVEL, OneplusCommand.SET_HEAD_MOTION,

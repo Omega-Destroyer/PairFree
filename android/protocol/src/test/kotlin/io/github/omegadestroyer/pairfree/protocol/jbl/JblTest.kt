@@ -447,7 +447,8 @@ class JblTest {
 
     @Test
     fun findMyBudsStartsBothEarbudsAndMutesEach() {
-        val s = JblSession(model("JBL Tune Flex 2"))
+        // TuneFlexControl sends command 36 through BesDeviceStatusControl.setFindMyBuds, one earbud per command.
+        val s = JblSession(model("JBL TUNE FLEX"))
         assertEquals(listOf(Setting.Action("find")), s.groups.single { it.key == "find" }.settings)
         assertEquals(listOf("aa360111", "aa360110"), s.change(SettingChange.Press("find"))!!.map { it.hex() })
         assertEquals(Setting.Toggle("find_mute_left", false), setting(s, "find_mute_left"))
@@ -462,6 +463,32 @@ class JblTest {
         assertEquals(JblP4Packet.set(JblP4.FEATURE_FIND_MY_BUDS to byteArrayOf(0x7F)), p4.change(SettingChange.Press("find"))!!.single())
         assertEquals(JblP4Packet.set(JblP4.FEATURE_FIND_MY_BUDS to byteArrayOf(0x3F)), p4.change(SettingChange.Toggle("find_mute_right", true))!!.single())
         assertEquals(JblP4Packet.set(JblP4.FEATURE_FIND_MY_BUDS to byteArrayOf(0x1F)), p4.change(SettingChange.Press("find"))!!.single())
+    }
+
+    @Test
+    fun findMyBudsGoesAsFindMeStatusWhereTheControlClassSendsIt() {
+        // Issue #229: TuneBudsControl (and TuneFlex2Control, WaveControl, TourPro2Control...) send MessageID.FIND_ME_STATUS, which
+        // BesDeviceStatusControl and HmProtocol3DeviceStatusControl write with BeepingCmd: AA 23, 00 and both earbuds, then read with 01.
+        for (name in listOf("JBL TUNE BUDS", "JBL Tune Flex 2", "JBL WAVE BUDS", "JBL TOUR PRO 2", "JBL Live Beam 3")) {
+            assertTrue(model(name).findStatus, name)
+        }
+        for (name in listOf("JBL TUNE FLEX", "JBL TUNE230NC TWS", "JBL LIVE PRO 2 TWS", "JBL TOUR PRO+ TWS")) assertFalse(model(name).findStatus, name)
+        val s = JblSession(model("JBL TUNE BUDS"))
+        assertEquals(listOf("aa2303000101", "aa230101"), s.change(SettingChange.Press("find"))!!.map { it.hex() })
+        // LEFT_SILENT: the left stops, the right left as it is (FF).
+        assertEquals(listOf("aa23030000ff", "aa230101"), s.change(SettingChange.Toggle("find_mute_left", true))!!.map { it.hex() })
+        assertEquals(listOf("aa230300ff00", "aa230101"), s.change(SettingChange.Toggle("find_mute_right", true))!!.map { it.hex() })
+        assertEquals(listOf("aa23030001ff", "aa230101"), s.change(SettingChange.Toggle("find_mute_left", false))!!.map { it.hex() })
+        // The earbuds' answer (BeepingCmd.parse): 02, left, right.
+        s.receive(packet("aa2303020100"))
+        assertEquals(Setting.Toggle("find_mute_left", false), setting(s, "find_mute_left"))
+        assertEquals(Setting.Toggle("find_mute_right", true), setting(s, "find_mute_right"))
+        // Both silent: the search is over, as when the earbuds stop on their own.
+        s.receive(packet("aa2303020000"))
+        assertEquals(Setting.Action("find", false), setting(s, "find"))
+        assertNull(setting(s, "find_mute_left"))
+        assertEquals(listOf("aa2303000101", "aa230101"), s.change(SettingChange.Press("find"))!!.map { it.hex() })
+        assertEquals(listOf("aa2303000000", "aa230101"), s.change(SettingChange.Press("find"))!!.map { it.hex() })
     }
 
     @Test

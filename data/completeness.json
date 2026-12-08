@@ -3988,7 +3988,7 @@
         "Soundcore Space 2 Pro (D1406)"
       ],
       "status": "needs-report",
-      "what": "A user on firmware 2.76 finds that moving an equalizer band from 100 Hz to 20 or 30 Hz changes nothing audible (gains work and carry over to the Soundcore app). PairFree writes the chosen frequency as the little-endian float in each of the 03 8A filters (SoundcoreNormalizedEqualizer.custom: type 1, gain, Hz, Q, from the user's tuning) exactly as the app's CmmBtCmdService.m6 lays them out, but in the app's m6 the custom curve is eight fixed frequencies (100 Hz to 12.8 kHz, Q 0.7); the app's equalizer screen was not read for a frequency control, so nothing PairFree has read says what the headphones' DSP does with 20 or 30 Hz, or with a Q above 0.7. Not known whether it is the firmware ignoring or clamping the value, the drivers' response at 20 to 30 Hz, or a PairFree fault. Also asked: a custom curve with HearID on: PairFree's write sends the HearID switch off (the app does the same on this write), so the two do not combine.",
+      "what": "A user on firmware 2.76 finds that moving an equalizer band from 100 Hz to 20 or 30 Hz changes nothing audible (gains work and carry over to the Soundcore app). PairFree writes the chosen frequency as the little-endian float in each of the 03 8A filters (SoundcoreNormalizedEqualizer.custom: type 1, gain, Hz, Q, from the user's tuning) exactly as the app's CmmBtCmdService.m6 lays them out, but in the app's m6 the custom curve is eight fixed frequencies (100 Hz to 12.8 kHz, Q 0.7); the app's equalizer screen was not read for a frequency control, so nothing PairFree has read says what the headphones' DSP does with 20 or 30 Hz, or with a Q above 0.7. Not known whether it is the firmware ignoring or clamping the value, the drivers' response at 20 to 30 Hz, or a PairFree fault. Also asked: a custom curve with HearID on: PairFree's write sends the HearID switch off (the app does the same on this write), so the two do not combine. | 2026-12-09, issue #276: the reporter also tested the same low frequencies in Poweramp, the stock Dolby equalizer and on a laptop (Dolby and DTS): all of them respond at 30 Hz when isolated from other bands, so the 30 and 60 Hz bands PairFree writes seem not to take effect on the headphones; the cause is still not read (the app only ever writes its eight fixed bands 100 to 12800 Hz at Q 0.7).",
       "reported": "issue #276, 2026-12-07",
       "needs": "A Copy device report after setting band 1 to 30 Hz, Q 2 and +6 dB (and a note whether a band at 1 kHz moved the same way), then the same with the band back at 100 Hz, and say whether a sweep tone at 30 Hz is louder with the +6 dB band than without.",
       "read": [
@@ -4060,6 +4060,16 @@
           "expect": "some"
         }
       ]
+    },
+    {
+      "id": "moondrop-pill-no-equalizer",
+      "brand": "moondrop",
+      "models": [
+        "MOONDROP Pill"
+      ],
+      "status": "open",
+      "what": "The Moondrop Pill's device report (issue #108) shows the earbuds answered the equalizer reads (GAIA feature 5), yet PairFree's Sound tab shows no equalizer for it. Not read yet: how the Moondrop session decides to offer the GAIA equalizer (bands, preset names, the Airoha upload) and what the Pill's answers hold. To do: read the Pill's saved report (data/moondrop/reports/PILL_1.6.0.txt) against MoondropSession's equalizer reads and the Moondrop app's equalizer screen, and build it.",
+      "reported": "issue #108, 2026-12-05 and 2026-12-09"
     }
   ]
 }

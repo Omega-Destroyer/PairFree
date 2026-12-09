@@ -60,15 +60,15 @@
       "models": [
         "realme-tl"
       ],
-      "evidence": "SetCommandManager.a; TLHeadsetConnectionImp.H6; NoiseReductionInfo; strings voca_main_voice_reduction_text, voca_main_voice_reduction_default, headset_voice_reduction_transparent, headset_noise_reduction_mode_light, headset_noise_reduction_mode_medium, headset_noise_reduction_mode_deep",
-      "status": "inferred",
+      "evidence": "SetCommandManager.a; TLHeadsetConnectionImp.H6; SdkProtocol.NOISE_REDUCTION_VALUE; strings voca_main_voice_reduction_default, headset_voice_reduction_transparent, headset_noise_reduction_mode_light, headset_noise_reduction_mode_medium, headset_noise_reduction_mode_deep, headset_noise_reduction_mode_smart",
+      "status": "read",
       "values": {
-        "1": "Noise cancellation",
+        "1": "Normal/Off",
         "2": "Transparency",
-        "4": "Normal",
-        "8": "Mild",
-        "16": "Moderate",
-        "32": "Max"
+        "4": "Mild",
+        "8": "Noise cancellation/Deep",
+        "16": "Moderate/Medium",
+        "32": "Max/Smart"
       }
     },
     {
@@ -81,13 +81,13 @@
       ],
       "layout": "write action=2, type=1 or 2, value=wire cycle value",
       "models": "realme-tl",
-      "evidence": "SetCommandManager.a; TLHeadsetConnectionImp.I6; p6; NoiseReductionInfo",
-      "status": "inferred",
+      "evidence": "SetCommandManager.a; TLHeadsetConnectionImp.I6; p6; SdkProtocol.NOISE_REDUCTION_REDUCTION_CYCLE_VALUE",
+      "status": "read",
       "values": {
-        "9": "Smart",
-        "10": "Normal",
-        "3": "Transparency",
-        "11": "Noise cancellation"
+        "3": "Normal + Transparency",
+        "9": "Normal + Noise cancellation",
+        "10": "Transparency + Noise cancellation",
+        "11": "Normal + Transparency + Noise cancellation"
       }
     },
     {
@@ -121,13 +121,13 @@
       ],
       "layout": "write eq_id:u8@0",
       "models": "realme-tl",
-      "evidence": "SetCommandManager.n; TLHeadsetConnectionImp.M6; strings headset_sound_effect_balanced, headset_virtual_bass, headset_sound_effect_brightness, headset_sound_effect_dynamic",
-      "status": "inferred",
+      "evidence": "SetCommandManager.n; TLHeadsetConnectionImp.M6; ItemFactory.m0; strings headset_sound_effect_balanced, headset_dynamic, headset_sound_effect_brightness, headset_pure_bass",
+      "status": "read",
       "values": {
-        "0": "Bass Boost+",
-        "1": "Balanced",
+        "0": "Balanced",
+        "1": "Bass Boost+",
         "2": "Bright",
-        "3": "Dynamic"
+        "3": "Clear Bass"
       }
     },
     {
@@ -230,6 +230,7 @@
       "label": "Volume enhancer",
       "kind": "toggle",
       "read": [
+        "tl:0x0110",
         "tl:0x8110"
       ],
       "write": [
@@ -346,31 +347,30 @@
       "write": [
         "tl:0x0412"
       ],
-      "layout": "write enabled:u8@0",
+      "layout": "write enabled:u8@0 (1 on, 2 off)",
       "models": "realme-tl",
       "evidence": "SetCommandManager.v; TLHeadsetConnectionImp.K6; string headset_personalization_noise",
       "status": "read",
       "values": {
-        "0": "Off",
-        "1": "On"
+        "1": "On",
+        "2": "Off"
       }
     },
     {
       "id": "spatial_audio",
-      "label": "Spatial Audio",
-      "kind": "choice",
+      "label": "Spatial Audio (3D sound)",
+      "kind": "toggle",
       "read": [],
       "write": [
         "tl:0x041E"
       ],
-      "layout": "write type:u8@0",
+      "layout": "write enabled:u8@0 (1 on, 2 off)",
       "models": "realme-tl",
-      "evidence": "SetCommandManager.x; strings headset_3d_sound, headset_3d_mode_change",
-      "status": "inferred",
+      "evidence": "SetCommandManager.x; SpatialAudioOpHeadset.i; string headset_3d_sound; fixed/head-tracked is phone-side SpatialAudioOpPhone, not written to the earbuds",
+      "status": "read",
       "values": {
-        "0": "Off",
-        "1": "Fixed",
-        "2": "Head tracked"
+        "1": "On",
+        "2": "Off"
       }
     },
     {
@@ -398,30 +398,60 @@
       ],
       "layout": "write count:u8@0, then one KeyFunctionInfo per setting: device_type:u8, button:u8, key:u8, function:u8",
       "models": "realme-tl",
-      "evidence": "SetCommandManager.s; ParamsConverter.r; KeyFunctionInfo; strings voca_main_key_click, voca_main_key_double_click, voca_main_key_triple_click, headset_long_one, headset_key_anc, headset_key_multi_func, voca_rt003_group_left, voca_rt003_group_right, voca_rt003_group_both_press",
+      "evidence": "SetCommandManager.s; ParamsConverter.r; ParamsConverter.A; ItemFactory.f; KeyFunctionInfo; strings voca_main_key_click, voca_main_key_double_click, voca_main_key_triple_click, headset_long_one, voca_main_key_title",
       "status": "read",
       "slots": [
         {
-          "label": "Single tap",
+          "label": "Left earbud single tap",
           "device_type": 1,
           "button": 1,
           "key": 1
         },
         {
-          "label": "Double tap",
+          "label": "Left earbud double tap",
           "device_type": 1,
           "button": 1,
           "key": 2
         },
         {
-          "label": "Triple tap",
+          "label": "Left earbud triple tap",
           "device_type": 1,
           "button": 1,
           "key": 3
         },
         {
-          "label": "Touch and hold",
+          "label": "Left earbud touch and hold",
           "device_type": 1,
+          "button": 1,
+          "key": 4
+        },
+        {
+          "label": "Left earbud long press 3s",
+          "device_type": 1,
+          "button": 1,
+          "key": 6
+        },
+        {
+          "label": "Right earbud double tap",
+          "device_type": 2,
+          "button": 1,
+          "key": 2
+        },
+        {
+          "label": "Right earbud triple tap",
+          "device_type": 2,
+          "button": 1,
+          "key": 3
+        },
+        {
+          "label": "Right earbud touch and hold",
+          "device_type": 2,
+          "button": 1,
+          "key": 4
+        },
+        {
+          "label": "Both earbuds touch and hold",
+          "device_type": 4,
           "button": 1,
           "key": 4
         },
@@ -448,61 +478,258 @@
           "device_type": 1,
           "button": 4,
           "key": 4
-        },
-        {
-          "label": "Left earbud double tap",
-          "device_type": 1,
-          "button": 1,
-          "key": 2
-        },
-        {
-          "label": "Left earbud triple tap",
-          "device_type": 1,
-          "button": 1,
-          "key": 3
-        },
-        {
-          "label": "Left earbud touch and hold",
-          "device_type": 1,
-          "button": 1,
-          "key": 4
-        },
-        {
-          "label": "Right earbud double tap",
-          "device_type": 2,
-          "button": 1,
-          "key": 2
-        },
-        {
-          "label": "Right earbud triple tap",
-          "device_type": 2,
-          "button": 1,
-          "key": 3
-        },
-        {
-          "label": "Right earbud touch and hold",
-          "device_type": 2,
-          "button": 1,
-          "key": 4
-        },
-        {
-          "label": "Left + Right earbud touch and hold",
-          "device_type": 4,
-          "button": 1,
-          "key": 4
         }
       ],
       "actions": {
         "1": "Play/Pause",
         "2": "Next track",
         "3": "Previous track",
-        "4": "Voice Assistant",
-        "5": "Switch noise control modes",
-        "6": "Switch devices",
+        "4": "Voice assistant",
+        "5": "Noise control",
+        "6": "Switch device",
         "7": "Game mode",
         "8": "Volume up",
-        "9": "Volume down"
+        "9": "Volume down",
+        "11": "Volume up",
+        "12": "Volume down",
+        "13": "Switch device",
+        "17": "Game mode",
+        "26": "AI translate conversation",
+        "27": "AI translate live",
+        "31": "AI assistant"
       }
+    },
+    {
+      "id": "product_id",
+      "label": "Product ID",
+      "kind": "info",
+      "read": [
+        "tl:0x0103"
+      ],
+      "write": [],
+      "layout": "reply status, 3-byte product id big-endian",
+      "models": [
+        "realme-tl"
+      ],
+      "evidence": "PollCommandManager.E; PollCommandManager.n0; HeadsetUtil.c",
+      "status": "read"
+    },
+    {
+      "id": "capabilities",
+      "label": "Capabilities",
+      "kind": "info",
+      "read": [
+        "tl:0x0100"
+      ],
+      "write": [],
+      "layout": "reply status, capability bits; bit i selects Protocol.b2[i]",
+      "models": [
+        "realme-tl"
+      ],
+      "evidence": "PollCommandManager.t0; PollCommandManager.l0; Protocol.b2",
+      "status": "read"
+    },
+    {
+      "id": "mtu",
+      "label": "MTU",
+      "kind": "info",
+      "read": [
+        "tl:0x0101"
+      ],
+      "write": [],
+      "layout": "reply status, 16-bit MTU big-endian",
+      "models": [
+        "realme-tl"
+      ],
+      "evidence": "PollCommandManager.D; PollCommandManager.m0",
+      "status": "read"
+    },
+    {
+      "id": "vendor_id",
+      "label": "Vendor ID",
+      "kind": "info",
+      "read": [
+        "tl:0x0102"
+      ],
+      "write": [],
+      "layout": "reply status, 16-bit vendor id big-endian",
+      "models": [
+        "realme-tl"
+      ],
+      "evidence": "PollCommandManager.F; PollCommandManager.o0",
+      "status": "read"
+    },
+    {
+      "id": "ear_language",
+      "label": "Language",
+      "kind": "info",
+      "read": [
+        "tl:0x0120"
+      ],
+      "write": [],
+      "layout": "reply status, language:u8@1",
+      "models": [
+        "realme-tl"
+      ],
+      "evidence": "PollCommandManager.m; PollCommandManager.R",
+      "status": "read"
+    },
+    {
+      "id": "multi_bass_engine",
+      "label": "Bass engine",
+      "kind": "info",
+      "read": [
+        "tl:0x012C"
+      ],
+      "write": [
+        "tl:0x041B"
+      ],
+      "layout": "reply status, count, then type/min/max/value entries",
+      "models": [
+        "realme-tl"
+      ],
+      "evidence": "PollCommandManager.v; PollCommandManager.S; SetCommandManager.l; CommandUtil.l",
+      "status": "read"
+    },
+    {
+      "id": "notification_capabilities",
+      "label": "Notification capabilities",
+      "kind": "list",
+      "read": [
+        "tl:0x0200"
+      ],
+      "write": [
+        "tl:0x0201",
+        "tl:0x0202",
+        "tl:0x0203",
+        "tl:0x0205"
+      ],
+      "layout": "reply status, count, event ids; write event id to register or cancel",
+      "models": [
+        "realme-tl"
+      ],
+      "evidence": "NotificationCommandManager.b; c; a; x; v",
+      "status": "read"
+    },
+    {
+      "id": "auto_answer",
+      "label": "Auto answer",
+      "kind": "toggle",
+      "read": [
+        "tl:0x810D"
+      ],
+      "write": [
+        "tl:0x0403"
+      ],
+      "layout": "write feature_id=8, enabled:u8@1",
+      "models": [
+        "realme-tl"
+      ],
+      "evidence": "SetCommandManager.y; TLHeadsetConnectionImp.t4 setting type 16 -> t6; PollCommandManager.x0 feature 8; string headset_setting_auto_answer_phone",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "personalized_hearing",
+      "label": "Personalized hearing",
+      "kind": "toggle",
+      "read": [
+        "tl:0x810D"
+      ],
+      "write": [
+        "tl:0x0403"
+      ],
+      "layout": "write feature_id=11, enabled:u8@1",
+      "models": [
+        "realme-tl"
+      ],
+      "evidence": "PollCommandManager.x0 feature 11 -> SettingsInfo type 19; ItemFactory.e0; string headset_personalization_hearing",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "sound_3d",
+      "label": "3D sound effect",
+      "kind": "toggle",
+      "read": [
+        "tl:0x810D"
+      ],
+      "write": [
+        "tl:0x0403"
+      ],
+      "layout": "write feature_id=27, enabled:u8@1",
+      "models": [
+        "realme-tl"
+      ],
+      "evidence": "SetCommandManager.y; TLHeadsetConnectionImp.s6; PollCommandManager.x0 feature 27 -> SettingsInfo type 38; ItemFactory.k; string headset_3d_sound",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "find_phone",
+      "label": "Find my phone",
+      "kind": "toggle",
+      "read": [
+        "tl:0x810D"
+      ],
+      "write": [
+        "tl:0x0403"
+      ],
+      "layout": "write feature_id=38, enabled:u8@1",
+      "models": [
+        "realme-tl"
+      ],
+      "evidence": "SetCommandManager.y; TLHeadsetConnectionImp.A6; PollCommandManager.x0 feature 38 -> SettingsInfo type 42; HeadsetFindPhoneSettingsActivity",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "virtual_bass",
+      "label": "Bass Boost+",
+      "kind": "toggle",
+      "read": [
+        "tl:0x810D"
+      ],
+      "write": [
+        "tl:0x0403"
+      ],
+      "layout": "write feature_id=54, enabled:u8@1",
+      "models": [
+        "realme-tl"
+      ],
+      "evidence": "SetCommandManager.y; TLHeadsetConnectionImp.N6(...,54); PollCommandManager.x0 feature 54 -> SettingsInfo type 46; ItemFactory.q0; string headset_virtual_bass",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "protocol_version",
+      "label": "Protocol version",
+      "kind": "info",
+      "read": [],
+      "write": [
+        "tl:0x0104"
+      ],
+      "layout": "write ASCII version; the app sends 0.0.1",
+      "models": [
+        "realme-tl"
+      ],
+      "evidence": "PollCommandManager.B; PollCommandManager.k0",
+      "status": "read"
     }
   ]
 }

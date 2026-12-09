@@ -1,6 +1,6 @@
 {
   "vendor": "realme",
-  "identification": "realme Link resolves a paired device by its Bluetooth name. IotVendorManager maps each name in HeadsetUtil to a headset vendor (ld, tl or wm); the name is also the key for the server-delivered RUS configuration that lists the model features. The model id (product_id) is not in the APK: HeadsetDeviceActivity reads modelId from that server config and DeviceInfo stores it.",
+  "identification": "realme Link keys a paired device by its Bluetooth name (IotVendorManager -> realme-ld/tl/wm), then loads a bundled RUS asset when one exists, otherwise HeadsetLocalRusConfigManager builds the view list. The TL product id is available locally for many models (HeadsetUtil.c) and in androidConfig.modelId for bundled assets; the remaining models only expose it at runtime in 0x8103. The 180D/2A37 GATT path is present in the TL SDK but has no call site in either APK; TL control traffic uses the classic SPP/OPPOv1 path.",
   "products": [
     {
       "name": "realme Buds Q",
@@ -20,7 +20,10 @@
         ]
       },
       "evidence": "HeadsetUtil constant V decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-wm",
-      "status": "read"
+      "status": "read",
+      "product_ids": [
+        "060412"
+      ]
     },
     {
       "name": "realme Buds Qs",
@@ -120,7 +123,10 @@
         ]
       },
       "evidence": "HeadsetUtil constant n decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-wm",
-      "status": "read"
+      "status": "read",
+      "product_ids": [
+        "693878"
+      ]
     },
     {
       "name": "realme Buds Q2 Neo",
@@ -170,7 +176,16 @@
       ],
       "protocol": "realme-ld",
       "features": [
-        "realme-ld"
+        "GROUP_DEVICE_TWS",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "none",
       "identify": {
@@ -180,7 +195,10 @@
         ]
       },
       "evidence": "HeadsetUtil constant U decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-ld",
-      "status": "read"
+      "status": "read",
+      "product_ids": [
+        "F85450"
+      ]
     },
     {
       "name": "realme Buds Air",
@@ -190,7 +208,9 @@
       ],
       "protocol": "realme-ld",
       "features": [
-        "realme-ld"
+        "GROUP_DEVICE_TWS",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_RIGHT"
       ],
       "eq_route": "none",
       "identify": {
@@ -200,7 +220,10 @@
         ]
       },
       "evidence": "HeadsetUtil constant S decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-ld",
-      "status": "read"
+      "status": "read",
+      "product_ids": [
+        "3D59CF"
+      ]
     },
     {
       "name": "realme Cobble Speaker",
@@ -210,7 +233,17 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_SPEAKER",
+        "GROUP_KEY_FK",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_AUTO_POWER_OFF",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_PARTY_MODE"
       ],
       "eq_route": "none",
       "identify": {
@@ -219,8 +252,11 @@
           "realme Cobble Speaker"
         ]
       },
-      "evidence": "HeadsetUtil constant z decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant z decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
+      "status": "read",
+      "product_ids": [
+        "49074B"
+      ]
     },
     {
       "name": "DIZO Speaker",
@@ -230,7 +266,17 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_SPEAKER",
+        "GROUP_KEY_FK",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_AUTO_POWER_OFF",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_PARTY_MODE"
       ],
       "eq_route": "none",
       "identify": {
@@ -239,7 +285,7 @@
           "DIZO Speaker"
         ]
       },
-      "evidence": "HeadsetUtil constant B decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant B decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
       "status": "read"
     },
     {
@@ -250,7 +296,17 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_SPEAKER",
+        "GROUP_KEY_FK",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_AUTO_POWER_OFF",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_PARTY_MODE"
       ],
       "eq_route": "none",
       "identify": {
@@ -259,7 +315,7 @@
           "realme Cobble Bluetooth Speaker"
         ]
       },
-      "evidence": "HeadsetUtil constant A decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant A decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
       "status": "read"
     },
     {
@@ -270,7 +326,17 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_SPEAKER",
+        "GROUP_KEY_FK",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_AUTO_POWER_OFF",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_PARTY_MODE"
       ],
       "eq_route": "none",
       "identify": {
@@ -279,8 +345,11 @@
           "realme Pocket Speaker"
         ]
       },
-      "evidence": "HeadsetUtil constant C decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant C decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
+      "status": "read",
+      "product_ids": [
+        "C70A75"
+      ]
     },
     {
       "name": "DIZO Speaker Neo",
@@ -290,7 +359,17 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_SPEAKER",
+        "GROUP_KEY_FK",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_AUTO_POWER_OFF",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_PARTY_MODE"
       ],
       "eq_route": "none",
       "identify": {
@@ -299,7 +378,7 @@
           "DIZO Speaker Neo"
         ]
       },
-      "evidence": "HeadsetUtil constant F decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant F decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
       "status": "read"
     },
     {
@@ -310,7 +389,17 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_SPEAKER",
+        "GROUP_KEY_FK",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_AUTO_POWER_OFF",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_PARTY_MODE"
       ],
       "eq_route": "none",
       "identify": {
@@ -319,7 +408,7 @@
           "realme Pocket Bluetooth Speaker"
         ]
       },
-      "evidence": "HeadsetUtil constant D decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant D decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
       "status": "read"
     },
     {
@@ -330,7 +419,17 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_SPEAKER",
+        "GROUP_KEY_FK",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_AUTO_POWER_OFF",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_PARTY_MODE"
       ],
       "eq_route": "none",
       "identify": {
@@ -339,7 +438,7 @@
           "realme B3 Speaker"
         ]
       },
-      "evidence": "HeadsetUtil constant E decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant E decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
       "status": "read"
     },
     {
@@ -350,7 +449,17 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_SPEAKER",
+        "GROUP_KEY_FK",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_AUTO_POWER_OFF",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_PARTY_MODE"
       ],
       "eq_route": "none",
       "identify": {
@@ -359,8 +468,11 @@
           "realme Brick Speaker"
         ]
       },
-      "evidence": "HeadsetUtil constant G decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant G decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
+      "status": "read",
+      "product_ids": [
+        "A5FD66"
+      ]
     },
     {
       "name": "realme Bluetooth Speaker B20",
@@ -370,7 +482,17 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_SPEAKER",
+        "GROUP_KEY_FK",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_AUTO_POWER_OFF",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_PARTY_MODE"
       ],
       "eq_route": "none",
       "identify": {
@@ -379,7 +501,7 @@
           "realme Bluetooth Speaker B20"
         ]
       },
-      "evidence": "HeadsetUtil constant H decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant H decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
       "status": "read"
     },
     {
@@ -390,7 +512,23 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_TWS",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_CYCLE",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_NOISE_NORMAL",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_WEAR_DETECT"
       ],
       "eq_route": "tl",
       "identify": {
@@ -399,7 +537,7 @@
           "RMA210"
         ]
       },
-      "evidence": "HeadsetUtil constant c decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant c decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
       "status": "read"
     },
     {
@@ -410,7 +548,23 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_TWS",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_CYCLE",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_NOISE_NORMAL",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_WEAR_DETECT"
       ],
       "eq_route": "tl",
       "identify": {
@@ -419,8 +573,11 @@
           "realme Buds Air Pro"
         ]
       },
-      "evidence": "HeadsetUtil constant b decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant b decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
+      "status": "read",
+      "product_ids": [
+        "8CD10F"
+      ]
     },
     {
       "name": "realme Buds Air 2",
@@ -430,7 +587,26 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_TWS",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_CYCLE",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_NOISE_NORMAL",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_WEAR_DETECT"
       ],
       "eq_route": "tl",
       "identify": {
@@ -439,8 +615,11 @@
           "realme Buds Air 2"
         ]
       },
-      "evidence": "HeadsetUtil constant d decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant d decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
+      "status": "read",
+      "product_ids": [
+        "BA5D56"
+      ]
     },
     {
       "name": "DIZO GoPods",
@@ -450,7 +629,26 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_TWS",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_CYCLE",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_NOISE_NORMAL",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_WEAR_DETECT"
       ],
       "eq_route": "tl",
       "identify": {
@@ -459,7 +657,7 @@
           "DIZO GoPods"
         ]
       },
-      "evidence": "HeadsetUtil constant e decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant e decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
       "status": "read"
     },
     {
@@ -470,7 +668,26 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_TWS",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_CYCLE",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_NOISE_NORMAL",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_WEAR_DETECT"
       ],
       "eq_route": "tl",
       "identify": {
@@ -479,7 +696,7 @@
           "RMA2003"
         ]
       },
-      "evidence": "HeadsetUtil constant f decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant f decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
       "status": "read"
     },
     {
@@ -490,7 +707,25 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_TWS",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_CYCLE",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_NOISE_NORMAL",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -499,8 +734,11 @@
           "realme Buds Air 2 Neo"
         ]
       },
-      "evidence": "HeadsetUtil constant g decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant g decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
+      "status": "read",
+      "product_ids": [
+        "1B5374"
+      ]
     },
     {
       "name": "RMA2008",
@@ -510,7 +748,25 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_TWS",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_CYCLE",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_NOISE_NORMAL",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -519,7 +775,7 @@
           "RMA2008"
         ]
       },
-      "evidence": "HeadsetUtil constant i decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant i decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
       "status": "read"
     },
     {
@@ -530,7 +786,25 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_TWS",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_CYCLE",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_NOISE_NORMAL",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -539,7 +813,7 @@
           "realme Buds Q2 TWS"
         ]
       },
-      "evidence": "HeadsetUtil constant h decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant h decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
       "status": "read"
     },
     {
@@ -550,7 +824,25 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_TWS",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_CYCLE",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_NOISE_NORMAL",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -559,7 +851,7 @@
           "DIZO GoPods Neo"
         ]
       },
-      "evidence": "HeadsetUtil constant j decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant j decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
       "status": "read"
     },
     {
@@ -570,7 +862,28 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_BATTERY",
+        "GROUP_DEVICE_NECK",
+        "GROUP_KEY_FK",
+        "GROUP_KEY_NOISE",
+        "GROUP_MODE",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_CYCLE",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_AUTO_POWER_OFF",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_NOISE_NORMAL",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_POWER_SAVING_MODE",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -579,8 +892,11 @@
           "realme Buds Wireless 2"
         ]
       },
-      "evidence": "HeadsetUtil constant k decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant k decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
+      "status": "read",
+      "product_ids": [
+        "C1E2B1"
+      ]
     },
     {
       "name": "DIZO Wireless Pro",
@@ -590,7 +906,18 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_NECK",
+        "GROUP_KEY_FK",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "GROUP_SOUND_EFFECT_MODE_GRID",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -599,7 +926,7 @@
           "DIZO Wireless Pro"
         ]
       },
-      "evidence": "HeadsetUtil constant m decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant m decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
       "status": "read"
     },
     {
@@ -610,7 +937,28 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_BATTERY",
+        "GROUP_DEVICE_NECK",
+        "GROUP_KEY_FK",
+        "GROUP_KEY_NOISE",
+        "GROUP_MODE",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_CYCLE",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_AUTO_POWER_OFF",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_NOISE_NORMAL",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_POWER_SAVING_MODE",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -619,7 +967,7 @@
           "RMA2009"
         ]
       },
-      "evidence": "HeadsetUtil constant l decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant l decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
       "status": "read"
     },
     {
@@ -630,7 +978,18 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_NECK",
+        "GROUP_KEY_FK",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "GROUP_SOUND_EFFECT_MODE_GRID",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -639,8 +998,11 @@
           "realme Buds Wireless 2 Neo"
         ]
       },
-      "evidence": "HeadsetUtil constant q decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant q decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
+      "status": "read",
+      "product_ids": [
+        "C70A6D"
+      ]
     },
     {
       "name": "realme Buds Wireless 2S",
@@ -650,7 +1012,19 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_NECK",
+        "GROUP_KEY_FK",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "GROUP_SOUND_EFFECT_MODE_GRID",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_DIRAC",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -659,8 +1033,11 @@
           "realme Buds Wireless 2S"
         ]
       },
-      "evidence": "HeadsetUtil constant s decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant s decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
+      "status": "read",
+      "product_ids": [
+        "050412"
+      ]
     },
     {
       "name": "DIZO Wireless",
@@ -670,7 +1047,18 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_NECK",
+        "GROUP_KEY_FK",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "GROUP_SOUND_EFFECT_MODE_GRID",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -679,7 +1067,7 @@
           "DIZO Wireless"
         ]
       },
-      "evidence": "HeadsetUtil constant r decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant r decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
       "status": "read"
     },
     {
@@ -690,7 +1078,19 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_TWS",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -699,7 +1099,7 @@
           "DIZO Buds Z"
         ]
       },
-      "evidence": "HeadsetUtil constant O decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant O decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
       "status": "read"
     },
     {
@@ -710,7 +1110,19 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_TWS",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -719,7 +1131,7 @@
           "DIZO Buds P"
         ]
       },
-      "evidence": "HeadsetUtil constant N decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant N decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
       "status": "read"
     },
     {
@@ -730,7 +1142,25 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_TWS",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_CYCLE",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_NOISE_NORMAL",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -739,7 +1169,7 @@
           "DIZO Buds Z Pro"
         ]
       },
-      "evidence": "HeadsetUtil constant P decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant P decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
       "status": "read"
     },
     {
@@ -750,7 +1180,35 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_TWS_LARGE_ICON",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_CYCLE",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_NOISE_LEVEL",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_COMPACTNESS_DETECT",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_DOUBLE_DEVICE_CONNECT",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_NOISE_CONTROL_WIND_NOISE",
+        "ITEM_NOISE_LEVEL_STRONG",
+        "ITEM_NOISE_LEVEL_WEAK",
+        "ITEM_NOISE_NORMAL",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_PERSONALIZATION_HEARING",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_WEAR_DETECT"
       ],
       "eq_route": "tl",
       "identify": {
@@ -759,8 +1217,11 @@
           "realme Buds Air 3"
         ]
       },
-      "evidence": "HeadsetUtil constant X decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant X decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
+      "status": "read",
+      "product_ids": [
+        "060812"
+      ]
     },
     {
       "name": "Lambo",
@@ -770,7 +1231,35 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_TWS_LARGE_ICON",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_CYCLE",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_NOISE_LEVEL",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_COMPACTNESS_DETECT",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_DOUBLE_DEVICE_CONNECT",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_NOISE_CONTROL_WIND_NOISE",
+        "ITEM_NOISE_LEVEL_STRONG",
+        "ITEM_NOISE_LEVEL_WEAK",
+        "ITEM_NOISE_NORMAL",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_PERSONALIZATION_HEARING",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_WEAR_DETECT"
       ],
       "eq_route": "tl",
       "identify": {
@@ -779,7 +1268,7 @@
           "Lambo"
         ]
       },
-      "evidence": "HeadsetUtil constant Y decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant Y decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
       "status": "read"
     },
     {
@@ -790,7 +1279,19 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_TWS_LARGE_ICON",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -799,8 +1300,11 @@
           "realme Buds Q2s"
         ]
       },
-      "evidence": "HeadsetUtil constant Z decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant Z decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
+      "status": "read",
+      "product_ids": [
+        "060C12"
+      ]
     },
     {
       "name": "carter",
@@ -810,7 +1314,19 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_TWS_LARGE_ICON",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -819,7 +1335,7 @@
           "carter"
         ]
       },
-      "evidence": "HeadsetUtil constant a0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant a0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
       "status": "read"
     },
     {
@@ -830,7 +1346,19 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_TWS_LARGE_ICON",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -839,8 +1367,11 @@
           "realme Buds Air 3 Neo"
         ]
       },
-      "evidence": "HeadsetUtil constant I decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant I decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
+      "status": "read",
+      "product_ids": [
+        "061812"
+      ]
     },
     {
       "name": "realme Buds Air 3 Lite",
@@ -850,7 +1381,19 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_TWS_LARGE_ICON",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -859,7 +1402,7 @@
           "realme Buds Air 3 Lite"
         ]
       },
-      "evidence": "HeadsetUtil constant J decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant J decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
       "status": "read"
     },
     {
@@ -870,7 +1413,20 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_TWS_LARGE_ICON",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_DIRAC",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -879,8 +1435,11 @@
           "realme Buds T100"
         ]
       },
-      "evidence": "HeadsetUtil constant K decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant K decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
+      "status": "read",
+      "product_ids": [
+        "061412"
+      ]
     },
     {
       "name": "realme TechLife Buds T100",
@@ -890,7 +1449,20 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_TWS_LARGE_ICON",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_DIRAC",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -899,7 +1471,7 @@
           "realme TechLife Buds T100"
         ]
       },
-      "evidence": "HeadsetUtil constant L decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant L decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
       "status": "read"
     },
     {
@@ -910,7 +1482,23 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_TWS_LARGE_ICON",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE_GRID",
+        "ITEM_CUSTOM_EQ",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_DOUBLE_DEVICE_CONNECT",
+        "ITEM_FIND_EARBUDS",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_TAKE_PHOTO_ASSIST"
       ],
       "eq_route": "tl",
       "identify": {
@@ -919,8 +1507,11 @@
           "realme Buds Q3"
         ]
       },
-      "evidence": "HeadsetUtil constant u decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant u decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
+      "status": "read",
+      "product_ids": [
+        "061012"
+      ]
     },
     {
       "name": "realme KFC",
@@ -930,7 +1521,23 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_TWS_LARGE_ICON",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE_GRID",
+        "ITEM_CUSTOM_EQ",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_DOUBLE_DEVICE_CONNECT",
+        "ITEM_FIND_EARBUDS",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_TAKE_PHOTO_ASSIST"
       ],
       "eq_route": "tl",
       "identify": {
@@ -939,8 +1546,11 @@
           "realme KFC"
         ]
       },
-      "evidence": "HeadsetUtil constant v decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant v decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
+      "status": "read",
+      "product_ids": [
+        "061012"
+      ]
     },
     {
       "name": "DIZO Wireless Dash",
@@ -950,7 +1560,18 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_NECK",
+        "GROUP_KEY_FK",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "GROUP_SOUND_EFFECT_MODE_GRID",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -959,7 +1580,7 @@
           "DIZO Wireless Dash"
         ]
       },
-      "evidence": "HeadsetUtil constant M decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant M decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
       "status": "read"
     },
     {
@@ -970,7 +1591,18 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_NECK",
+        "GROUP_KEY_FK",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "GROUP_SOUND_EFFECT_MODE_GRID",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -979,7 +1611,7 @@
           "DIZO Wireless Power"
         ]
       },
-      "evidence": "HeadsetUtil constant x decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant x decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
       "status": "read"
     },
     {
@@ -990,7 +1622,24 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_TWS",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_BRIGHTNESS",
+        "ITEM_DYNAMIC",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -999,7 +1648,7 @@
           "DIZO Buds Z Power"
         ]
       },
-      "evidence": "HeadsetUtil constant Q decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant Q decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
       "status": "read"
     },
     {
@@ -1010,7 +1659,18 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_NECK",
+        "GROUP_KEY_FK",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "GROUP_SOUND_EFFECT_MODE_GRID",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1019,7 +1679,7 @@
           "DIZO Wireless Active"
         ]
       },
-      "evidence": "HeadsetUtil constant y decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
+      "evidence": "HeadsetUtil constant y decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from local HeadsetLocalRusConfigManager",
       "status": "read"
     },
     {
@@ -1030,7 +1690,30 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_TWS_LARGE_ICON",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE_GRID",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_BASS_FAT",
+        "ITEM_BASS_PURE",
+        "ITEM_CUSTOM_EQ",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_DOUBLE_DEVICE_CONNECT",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_PURE_RAW",
+        "ITEM_PURE_VOICE",
+        "ITEM_SEARCH_HEADSET",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_TAKE_PHOTO"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1039,8 +1722,11 @@
           "realme Buds Air 3S"
         ]
       },
-      "evidence": "HeadsetUtil constant t decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant t decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "061012"
+      ]
     },
     {
       "name": "realme Buds Wireless 3",
@@ -1050,7 +1736,26 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_NECK_LARGE_ICON",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_CYCLE",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "ITEM_3D_SOUND_EFFECT",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_DOUBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_DYNAMIC_LOW_SOUND",
+        "ITEM_FIND_PHONE",
+        "ITEM_GAME_MODE",
+        "ITEM_GESTURE_OPERATION",
+        "ITEM_NOISE_CLOSE",
+        "ITEM_NOISE_CONTROL_WIND_NOISE",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_TAKE_PHOTO"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1059,8 +1764,11 @@
           "realme Buds Wireless 3"
         ]
       },
-      "evidence": "HeadsetUtil constant b0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant b0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "050812"
+      ]
     },
     {
       "name": "realme Buds Air 5",
@@ -1070,7 +1778,42 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_NOISE_CONTROL_MODE_LIST",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_USE_TIME",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_COMPACTNESS_DETECT",
+        "ITEM_DEEP_REDUCTION",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_DYNAMIC_LOW_SOUND",
+        "ITEM_FIND_PHONE",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LIGHT_REDUCTION",
+        "ITEM_MEDIUM_REDUCTION",
+        "ITEM_MORE",
+        "ITEM_NOISE_CLOSE",
+        "ITEM_NOISE_CONTROL_STRENGTHEN_VOICE",
+        "ITEM_NOISE_CONTROL_WIND_NOISE",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SEARCH_HEADSET",
+        "ITEM_SMART_PLAY_PAUSE",
+        "ITEM_SMART_REDUCTION",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_TAKE_PHOTO"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1079,8 +1822,11 @@
           "realme Buds Air 5"
         ]
       },
-      "evidence": "HeadsetUtil constant w decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant w decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "062012"
+      ]
     },
     {
       "name": "realme Buds Air 5 Pro",
@@ -1090,7 +1836,45 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_NOISE_CONTROL_MODE_LIST",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "ITEM_3D_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_COMPACTNESS_DETECT",
+        "ITEM_DEEP_REDUCTION",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_DOUBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_DYNAMIC_LOW_SOUND",
+        "ITEM_GAME_MODE",
+        "ITEM_GOLDEN_HEARING",
+        "ITEM_HIGH_QUALITY_SOUND",
+        "ITEM_KEY_SETTING",
+        "ITEM_LIGHT_REDUCTION",
+        "ITEM_MEDIUM_REDUCTION",
+        "ITEM_MORE",
+        "ITEM_NOISE_CLOSE",
+        "ITEM_NOISE_CONTROL_PERSONALIZATION",
+        "ITEM_NOISE_CONTROL_STRENGTHEN_VOICE",
+        "ITEM_NOISE_CONTROL_WIND_NOISE",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SEARCH_HEADSET",
+        "ITEM_SMART_REDUCTION",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_TAKE_PHOTO",
+        "ITEM_WEAR_DETECT"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1099,8 +1883,11 @@
           "realme Buds Air 5 Pro"
         ]
       },
-      "evidence": "HeadsetUtil constant d0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant d0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "061C12"
+      ]
     },
     {
       "name": "realme Buds T300",
@@ -1110,7 +1897,30 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "ITEM_3D_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_FIND_PHONE",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_NOISE_CLOSE",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SEARCH_HEADSET",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_TAKE_PHOTO"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1119,8 +1929,11 @@
           "realme Buds T300"
         ]
       },
-      "evidence": "HeadsetUtil constant e0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant e0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "062412"
+      ]
     },
     {
       "name": "realme Buds Wireless 3 Neo",
@@ -1130,7 +1943,24 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_NECK_LARGE_ICON",
+        "GROUP_FK_KEY",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_SINGLE_CLICK",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_DOUBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_DYNAMIC_LOW_SOUND",
+        "ITEM_FIND_PHONE",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_OREALITY_AUDIO",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1139,8 +1969,11 @@
           "realme Buds Wireless 3 Neo"
         ]
       },
-      "evidence": "HeadsetUtil constant g0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant g0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "050C12"
+      ]
     },
     {
       "name": "realme Buds T110",
@@ -1150,7 +1983,24 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_BRIGHTNESS",
+        "ITEM_DYNAMIC",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1159,8 +2009,11 @@
           "realme Buds T110"
         ]
       },
-      "evidence": "HeadsetUtil constant h0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant h0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "062812"
+      ]
     },
     {
       "name": "realme Buds Air6 Pro",
@@ -1170,7 +2023,47 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_NOISE_CONTROL_MODE_LIST",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "ITEM_3D_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_COMPACTNESS_DETECT",
+        "ITEM_DEEP_REDUCTION",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_DOUBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_DYNAMIC_LOW_SOUND",
+        "ITEM_GAME_MODE",
+        "ITEM_GOLDEN_HEARING",
+        "ITEM_HIGH_QUALITY_SOUND",
+        "ITEM_KEY_SETTING",
+        "ITEM_LIGHT_REDUCTION",
+        "ITEM_MEDIUM_REDUCTION",
+        "ITEM_MORE",
+        "ITEM_NOISE_CLOSE",
+        "ITEM_NOISE_CONTROL_PERSONALIZATION",
+        "ITEM_NOISE_CONTROL_STRENGTHEN_VOICE",
+        "ITEM_NOISE_CONTROL_WIND_NOISE",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_OREALITY_AUDIO",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SEARCH_HEADSET",
+        "ITEM_SMART_REDUCTION",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_TAKE_PHOTO",
+        "ITEM_WEAR_DETECT",
+        "ITEM_WHITE_NOISE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1179,8 +2072,11 @@
           "realme Buds Air6 Pro"
         ]
       },
-      "evidence": "HeadsetUtil constant i0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant i0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "063012"
+      ]
     },
     {
       "name": "realme Buds Air6",
@@ -1190,7 +2086,45 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_NOISE_CONTROL_MODE_LIST",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_USE_TIME",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_COMPACTNESS_DETECT",
+        "ITEM_DEEP_REDUCTION",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_DYNAMIC_LOW_SOUND",
+        "ITEM_FIND_PHONE",
+        "ITEM_GAME_MODE",
+        "ITEM_HI_RES_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LIGHT_REDUCTION",
+        "ITEM_MEDIUM_REDUCTION",
+        "ITEM_MORE",
+        "ITEM_NOISE_CLOSE",
+        "ITEM_NOISE_CONTROL_STRENGTHEN_VOICE",
+        "ITEM_NOISE_CONTROL_WIND_NOISE",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_OREALITY_AUDIO",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SEARCH_HEADSET",
+        "ITEM_SMART_PLAY_PAUSE",
+        "ITEM_SMART_REDUCTION",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_TAKE_PHOTO",
+        "ITEM_WHITE_NOISE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1199,8 +2133,11 @@
           "realme Buds Air6"
         ]
       },
-      "evidence": "HeadsetUtil constant j0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant j0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "063412"
+      ]
     },
     {
       "name": "realme Buds N1 Pro",
@@ -1210,7 +2147,45 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_NOISE_CONTROL_MODE_LIST",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_USE_TIME",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_COMPACTNESS_DETECT",
+        "ITEM_DEEP_REDUCTION",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_DYNAMIC_LOW_SOUND",
+        "ITEM_FIND_PHONE",
+        "ITEM_GAME_MODE",
+        "ITEM_HI_RES_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LIGHT_REDUCTION",
+        "ITEM_MEDIUM_REDUCTION",
+        "ITEM_MORE",
+        "ITEM_NOISE_CLOSE",
+        "ITEM_NOISE_CONTROL_STRENGTHEN_VOICE",
+        "ITEM_NOISE_CONTROL_WIND_NOISE",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_OREALITY_AUDIO",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SEARCH_HEADSET",
+        "ITEM_SMART_PLAY_PAUSE",
+        "ITEM_SMART_REDUCTION",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_TAKE_PHOTO",
+        "ITEM_WHITE_NOISE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1219,8 +2194,11 @@
           "realme Buds N1 Pro"
         ]
       },
-      "evidence": "HeadsetUtil constant k0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant k0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "063812"
+      ]
     },
     {
       "name": "realme Buds T310",
@@ -1230,7 +2208,42 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_NOISE_CONTROL_MODE_LIST",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "ITEM_3D_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_COMPACTNESS_DETECT",
+        "ITEM_DEEP_REDUCTION",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_DOUBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_DYNAMIC_SOUND_EFFECT",
+        "ITEM_FIND_PHONE",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LIGHT_REDUCTION",
+        "ITEM_MEDIUM_REDUCTION",
+        "ITEM_MORE",
+        "ITEM_NOISE_CLOSE",
+        "ITEM_NOISE_CONTROL_STRENGTHEN_VOICE",
+        "ITEM_NOISE_CONTROL_WIND_NOISE",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_OREALITY_AUDIO",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SEARCH_HEADSET",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_TAKE_PHOTO",
+        "ITEM_WHITE_NOISE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1239,8 +2252,11 @@
           "realme Buds T310"
         ]
       },
-      "evidence": "HeadsetUtil constant l0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant l0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "063C12"
+      ]
     },
     {
       "name": "realme Buds N1",
@@ -1250,7 +2266,42 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_NOISE_CONTROL_MODE_LIST",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "ITEM_3D_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_COMPACTNESS_DETECT",
+        "ITEM_DEEP_REDUCTION",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_DOUBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_DYNAMIC_SOUND_EFFECT",
+        "ITEM_FIND_PHONE",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LIGHT_REDUCTION",
+        "ITEM_MEDIUM_REDUCTION",
+        "ITEM_MORE",
+        "ITEM_NOISE_CLOSE",
+        "ITEM_NOISE_CONTROL_STRENGTHEN_VOICE",
+        "ITEM_NOISE_CONTROL_WIND_NOISE",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_OREALITY_AUDIO",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SEARCH_HEADSET",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_TAKE_PHOTO",
+        "ITEM_WHITE_NOISE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1259,8 +2310,11 @@
           "realme Buds N1"
         ]
       },
-      "evidence": "HeadsetUtil constant m0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant m0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "064012"
+      ]
     },
     {
       "name": "realme Buds T01",
@@ -1270,7 +2324,24 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_SOUND_EFFECT_MODE",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_BRIGHTNESS",
+        "ITEM_DYNAMIC",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LOW_SOUND_ENHANCE",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1279,8 +2350,11 @@
           "realme Buds T01"
         ]
       },
-      "evidence": "HeadsetUtil constant n0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant n0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "064412"
+      ]
     },
     {
       "name": "realme Buds Wireless 5 ANC",
@@ -1290,7 +2364,39 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_NECK_LARGE_ICON",
+        "GROUP_FK_KEY",
+        "GROUP_KEY_NOISE",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_NOISE_CONTROL_MODE_LIST",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "ITEM_3D_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_SINGLE_CLICK",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_COMPACTNESS_DETECT",
+        "ITEM_DEEP_REDUCTION",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_DOUBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_DYNAMIC_SOUND_EFFECT",
+        "ITEM_FIND_PHONE",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LIGHT_REDUCTION",
+        "ITEM_MEDIUM_REDUCTION",
+        "ITEM_NOISE_CLOSE",
+        "ITEM_NOISE_CONTROL_STRENGTHEN_VOICE",
+        "ITEM_NOISE_CONTROL_WIND_NOISE",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_OREALITY_AUDIO",
+        "ITEM_SMART_REDUCTION",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1299,8 +2405,11 @@
           "realme Buds Wireless 5 ANC"
         ]
       },
-      "evidence": "HeadsetUtil constant o0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant o0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "051412"
+      ]
     },
     {
       "name": "realme Buds Air7",
@@ -1310,7 +2419,46 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_NOISE_CONTROL_MODE_LIST",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "ITEM_3D_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_COMPACTNESS_DETECT",
+        "ITEM_DEEP_REDUCTION",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_DOUBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_DYNAMIC_SOUND_EFFECT",
+        "ITEM_FIND_PHONE",
+        "ITEM_GAME_MODE",
+        "ITEM_HI_RES_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LIGHT_REDUCTION",
+        "ITEM_MEDIUM_REDUCTION",
+        "ITEM_MORE",
+        "ITEM_NOISE_CLOSE",
+        "ITEM_NOISE_CONTROL_STRENGTHEN_VOICE",
+        "ITEM_NOISE_CONTROL_WIND_NOISE",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_OREALITY_AUDIO",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SEARCH_HEADSET",
+        "ITEM_SMART_PLAY_PAUSE",
+        "ITEM_SMART_REDUCTION",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_TAKE_PHOTO",
+        "ITEM_WHITE_NOISE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1319,8 +2467,11 @@
           "realme Buds Air7"
         ]
       },
-      "evidence": "HeadsetUtil constant q0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant q0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "064812"
+      ]
     },
     {
       "name": "realme Buds Air7 Pro",
@@ -1330,7 +2481,50 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_AI",
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_NOISE_CONTROL_MODE_LIST",
+        "GROUP_PERSONALIZATION",
+        "GROUP_SAFE",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_USE_TIME",
+        "ITEM_3D_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_AI_ASSIST",
+        "ITEM_AI_TRANSLATE",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_COMPACTNESS_DETECT",
+        "ITEM_DEEP_REDUCTION",
+        "ITEM_DOUBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_DYNAMIC_SOUND_EFFECT",
+        "ITEM_FIND_PHONE",
+        "ITEM_GAME_MODE",
+        "ITEM_GOLDEN_HEARING",
+        "ITEM_HI_RES_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LIGHT_REDUCTION",
+        "ITEM_MEDIUM_REDUCTION",
+        "ITEM_NOISE_CLOSE",
+        "ITEM_NOISE_CONTROL_STRENGTHEN_VOICE",
+        "ITEM_NOISE_CONTROL_WIND_NOISE",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SEARCH_HEADSET",
+        "ITEM_SMART_PLAY_PAUSE",
+        "ITEM_SMART_REDUCTION",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_TAKE_PHOTO",
+        "ITEM_WHITE_NOISE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1339,8 +2533,11 @@
           "realme Buds Air7 Pro"
         ]
       },
-      "evidence": "HeadsetUtil constant r0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant r0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "064C12"
+      ]
     },
     {
       "name": "realme Buds Air8 Pro",
@@ -1350,7 +2547,50 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_AI",
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_NOISE_CONTROL_MODE_LIST",
+        "GROUP_PERSONALIZATION",
+        "GROUP_SAFE",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_USE_TIME",
+        "ITEM_3D_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_AI_ASSIST",
+        "ITEM_AI_TRANSLATE",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_COMPACTNESS_DETECT",
+        "ITEM_DEEP_REDUCTION",
+        "ITEM_DYNAMIC_SOUND_EFFECT",
+        "ITEM_FIND_PHONE",
+        "ITEM_GAME_MODE",
+        "ITEM_GOLDEN_HEARING",
+        "ITEM_HI_RES_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LIGHT_REDUCTION",
+        "ITEM_MEDIUM_REDUCTION",
+        "ITEM_NOISE_CLOSE",
+        "ITEM_NOISE_CONTROL_STRENGTHEN_VOICE",
+        "ITEM_NOISE_CONTROL_WIND_NOISE",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SEARCH_HEADSET",
+        "ITEM_SMART_PLAY_PAUSE",
+        "ITEM_SMART_REDUCTION",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_TAKE_PHOTO",
+        "ITEM_TRIBBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_WHITE_NOISE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1359,8 +2599,11 @@
           "realme Buds Air8 Pro"
         ]
       },
-      "evidence": "HeadsetUtil constant s0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant s0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "066C12"
+      ]
     },
     {
       "name": "realme Buds T200 Lite",
@@ -1370,7 +2613,22 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_DOUBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1379,8 +2637,11 @@
           "realme Buds T200 Lite"
         ]
       },
-      "evidence": "HeadsetUtil constant u0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant u0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "065052"
+      ]
     },
     {
       "name": "realme Buds T200",
@@ -1390,7 +2651,36 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_PERSONALIZATION",
+        "GROUP_SAFE",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_USE_TIME",
+        "ITEM_3D_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_DOUBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_DYNAMIC_SOUND_EFFECT",
+        "ITEM_FIND_PHONE",
+        "ITEM_GAME_MODE",
+        "ITEM_HIGH_QUALITY_SOUND",
+        "ITEM_KEY_SETTING",
+        "ITEM_NOISE_CLOSE",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SEARCH_HEADSET",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_TAKE_PHOTO",
+        "ITEM_WHITE_NOISE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1399,8 +2689,11 @@
           "realme Buds T200"
         ]
       },
-      "evidence": "HeadsetUtil constant w0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant w0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "065452"
+      ]
     },
     {
       "name": "realme Buds T200x",
@@ -1410,7 +2703,27 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_DOUBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_NOISE_CLOSE",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1419,8 +2732,11 @@
           "realme Buds T200x"
         ]
       },
-      "evidence": "HeadsetUtil constant x0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant x0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "065852"
+      ]
     },
     {
       "name": "realme Buds Clip",
@@ -1430,7 +2746,29 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_AI",
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_PERSONALIZATION",
+        "GROUP_SAFE",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_USE_TIME",
+        "ITEM_3D_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_AI_TRANSLATE",
+        "ITEM_DOUBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_DYNAMIC_SOUND_EFFECT",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SEARCH_HEADSET",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_VIRTUAL_BASS",
+        "ITEM_WHITE_NOISE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1439,8 +2777,11 @@
           "realme Buds Clip"
         ]
       },
-      "evidence": "HeadsetUtil constant y0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant y0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "065C12"
+      ]
     },
     {
       "name": "realme TechLife Buds",
@@ -1450,7 +2791,26 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_PERSONALIZATION",
+        "GROUP_SAFE",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_USE_TIME",
+        "ITEM_3D_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_DOUBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_DYNAMIC_LOW_SOUND_SWITCH",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SEARCH_HEADSET",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1459,8 +2819,11 @@
           "realme TechLife Buds"
         ]
       },
-      "evidence": "HeadsetUtil constant z0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant z0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "066012"
+      ]
     },
     {
       "name": "realme Buds T500 Pro",
@@ -1470,7 +2833,48 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_AI",
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_NOISE_CONTROL_MODE_LIST",
+        "GROUP_PERSONALIZATION",
+        "GROUP_SAFE",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_USE_TIME",
+        "ITEM_3D_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_AI_TRANSLATE",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_COMPACTNESS_DETECT",
+        "ITEM_DEEP_REDUCTION",
+        "ITEM_DYNAMIC_SOUND_EFFECT",
+        "ITEM_FIND_PHONE",
+        "ITEM_GAME_MODE",
+        "ITEM_HI_RES_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LIGHT_REDUCTION",
+        "ITEM_MEDIUM_REDUCTION",
+        "ITEM_NOISE_CLOSE",
+        "ITEM_NOISE_CONTROL_STRENGTHEN_VOICE",
+        "ITEM_NOISE_CONTROL_WIND_NOISE",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SEARCH_HEADSET",
+        "ITEM_SMART_PLAY_PAUSE",
+        "ITEM_SMART_REDUCTION",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_TAKE_PHOTO",
+        "ITEM_TRIBBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_WHITE_NOISE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1479,8 +2883,11 @@
           "realme Buds T500 Pro"
         ]
       },
-      "evidence": "HeadsetUtil constant B0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant B0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "066452"
+      ]
     },
     {
       "name": "realme Buds T300 Pro",
@@ -1490,7 +2897,48 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_AI",
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_NOISE_CONTROL_MODE_LIST",
+        "GROUP_PERSONALIZATION",
+        "GROUP_SAFE",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_USE_TIME",
+        "ITEM_3D_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_AI_TRANSLATE",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_COMPACTNESS_DETECT",
+        "ITEM_DEEP_REDUCTION",
+        "ITEM_DYNAMIC_SOUND_EFFECT",
+        "ITEM_FIND_PHONE",
+        "ITEM_GAME_MODE",
+        "ITEM_HI_RES_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LIGHT_REDUCTION",
+        "ITEM_MEDIUM_REDUCTION",
+        "ITEM_NOISE_CLOSE",
+        "ITEM_NOISE_CONTROL_STRENGTHEN_VOICE",
+        "ITEM_NOISE_CONTROL_WIND_NOISE",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SEARCH_HEADSET",
+        "ITEM_SMART_PLAY_PAUSE",
+        "ITEM_SMART_REDUCTION",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_TAKE_PHOTO",
+        "ITEM_TRIBBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_WHITE_NOISE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1499,8 +2947,11 @@
           "realme Buds T300 Pro"
         ]
       },
-      "evidence": "HeadsetUtil constant A0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant A0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "066452"
+      ]
     },
     {
       "name": "realme Buds Air8",
@@ -1510,7 +2961,50 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_AI",
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_NOISE_CONTROL_MODE_LIST",
+        "GROUP_PERSONALIZATION",
+        "GROUP_SAFE",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_USE_TIME",
+        "ITEM_3D_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_AI_ASSIST",
+        "ITEM_AI_TRANSLATE",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_COMPACTNESS_DETECT",
+        "ITEM_DEEP_REDUCTION",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_DYNAMIC_SOUND_EFFECT",
+        "ITEM_FIND_PHONE",
+        "ITEM_GAME_MODE",
+        "ITEM_HI_RES_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LIGHT_REDUCTION",
+        "ITEM_MEDIUM_REDUCTION",
+        "ITEM_NOISE_CLOSE",
+        "ITEM_NOISE_CONTROL_STRENGTHEN_VOICE",
+        "ITEM_NOISE_CONTROL_WIND_NOISE",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SEARCH_HEADSET",
+        "ITEM_SMART_PLAY_PAUSE",
+        "ITEM_SMART_REDUCTION",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_TAKE_PHOTO",
+        "ITEM_TRIBBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_WHITE_NOISE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1519,8 +3013,11 @@
           "realme Buds Air8"
         ]
       },
-      "evidence": "HeadsetUtil constant F0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant F0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "066812"
+      ]
     },
     {
       "name": "realme Buds Wireless 6 Neo",
@@ -1530,7 +3027,30 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_NECK_LARGE_ICON",
+        "GROUP_FK_KEY",
+        "GROUP_MODE",
+        "GROUP_PERSONALIZATION",
+        "GROUP_SAFE",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_USE_TIME",
+        "ITEM_3D_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_SINGLE_CLICK",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_DOUBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_DYNAMIC_SOUND_EFFECT",
+        "ITEM_FIND_PHONE",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_OREALITY_AUDIO",
+        "ITEM_SEARCH_HEADSET",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_WHITE_NOISE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1539,8 +3059,11 @@
           "realme Buds Wireless 6 Neo"
         ]
       },
-      "evidence": "HeadsetUtil constant G0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant G0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "051812"
+      ]
     },
     {
       "name": "realme TechLife Buds Z3",
@@ -1550,7 +3073,30 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_NECK_LARGE_ICON",
+        "GROUP_FK_KEY",
+        "GROUP_MODE",
+        "GROUP_PERSONALIZATION",
+        "GROUP_SAFE",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_USE_TIME",
+        "ITEM_3D_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_SINGLE_CLICK",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_DOUBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_DYNAMIC_SOUND_EFFECT",
+        "ITEM_FIND_PHONE",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_OREALITY_AUDIO",
+        "ITEM_SEARCH_HEADSET",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_WHITE_NOISE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1559,8 +3105,11 @@
           "realme TechLife Buds Z3"
         ]
       },
-      "evidence": "HeadsetUtil constant H0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant H0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "051C52"
+      ]
     },
     {
       "name": "realme TechLife Buds Z3 ANC",
@@ -1570,7 +3119,39 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_NECK_LARGE_ICON",
+        "GROUP_FK_KEY",
+        "GROUP_KEY_NOISE",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_NOISE_CONTROL_MODE_LIST",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "ITEM_3D_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_SINGLE_CLICK",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_COMPACTNESS_DETECT",
+        "ITEM_DEEP_REDUCTION",
+        "ITEM_DOLBY_ATMOS",
+        "ITEM_DOUBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_DYNAMIC_SOUND_EFFECT",
+        "ITEM_FIND_PHONE",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LIGHT_REDUCTION",
+        "ITEM_MEDIUM_REDUCTION",
+        "ITEM_NOISE_CLOSE",
+        "ITEM_NOISE_CONTROL_STRENGTHEN_VOICE",
+        "ITEM_NOISE_CONTROL_WIND_NOISE",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_OREALITY_AUDIO",
+        "ITEM_SMART_REDUCTION",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1579,8 +3160,11 @@
           "realme TechLife Buds Z3 ANC"
         ]
       },
-      "evidence": "HeadsetUtil constant p0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant p0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "052052"
+      ]
     },
     {
       "name": "realme TechLife Buds T200 Lite",
@@ -1590,7 +3174,22 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_DOUBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1599,8 +3198,11 @@
           "realme TechLife Buds T200 Lite"
         ]
       },
-      "evidence": "HeadsetUtil constant v0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant v0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "067C52"
+      ]
     },
     {
       "name": "realme TechLife Buds T500 Pro",
@@ -1610,7 +3212,48 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_AI",
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_NOISE_CONTROL_MODE_LIST",
+        "GROUP_PERSONALIZATION",
+        "GROUP_SAFE",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_USE_TIME",
+        "ITEM_3D_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_AI_TRANSLATE",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_COMPACTNESS_DETECT",
+        "ITEM_DEEP_REDUCTION",
+        "ITEM_DYNAMIC_SOUND_EFFECT",
+        "ITEM_FIND_PHONE",
+        "ITEM_GAME_MODE",
+        "ITEM_HI_RES_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LIGHT_REDUCTION",
+        "ITEM_MEDIUM_REDUCTION",
+        "ITEM_NOISE_CLOSE",
+        "ITEM_NOISE_CONTROL_STRENGTHEN_VOICE",
+        "ITEM_NOISE_CONTROL_WIND_NOISE",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SEARCH_HEADSET",
+        "ITEM_SMART_PLAY_PAUSE",
+        "ITEM_SMART_REDUCTION",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_TAKE_PHOTO",
+        "ITEM_TRIBBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_WHITE_NOISE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1619,8 +3262,11 @@
           "realme TechLife Buds T500 Pro"
         ]
       },
-      "evidence": "HeadsetUtil constant D0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant D0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "067852"
+      ]
     },
     {
       "name": "realme Buds T500 Pro HP Ed",
@@ -1630,7 +3276,48 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_AI",
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_NOISE_CONTROL_MODE_LIST",
+        "GROUP_PERSONALIZATION",
+        "GROUP_SAFE",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_USE_TIME",
+        "ITEM_3D_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_AI_TRANSLATE",
+        "ITEM_AUTO_ANSWER",
+        "ITEM_COMPACTNESS_DETECT",
+        "ITEM_DEEP_REDUCTION",
+        "ITEM_DYNAMIC_SOUND_EFFECT",
+        "ITEM_FIND_PHONE",
+        "ITEM_GAME_MODE",
+        "ITEM_HI_RES_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_LIGHT_REDUCTION",
+        "ITEM_MEDIUM_REDUCTION",
+        "ITEM_NOISE_CLOSE",
+        "ITEM_NOISE_CONTROL_STRENGTHEN_VOICE",
+        "ITEM_NOISE_CONTROL_WIND_NOISE",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SEARCH_HEADSET",
+        "ITEM_SMART_PLAY_PAUSE",
+        "ITEM_SMART_REDUCTION",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_TAKE_PHOTO",
+        "ITEM_TRIBBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_WHITE_NOISE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1639,8 +3326,11 @@
           "realme Buds T500 Pro HP Ed"
         ]
       },
-      "evidence": "HeadsetUtil constant C0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant C0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "067452"
+      ]
     },
     {
       "name": "realme TechLife Buds T500",
@@ -1650,7 +3340,35 @@
       ],
       "protocol": "realme-tl",
       "features": [
-        "realme-tl"
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_MODE",
+        "GROUP_NOISE_CONTROL",
+        "GROUP_NOISE_CONTROL_MODE",
+        "GROUP_PERSONALIZATION",
+        "GROUP_SAFE",
+        "GROUP_SOUND_EFFECT",
+        "GROUP_USE_TIME",
+        "ITEM_3D_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_DYNAMIC_SOUND_EFFECT",
+        "ITEM_FIND_PHONE",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_NOISE_CLOSE",
+        "ITEM_NOISE_REDUCTION",
+        "ITEM_NOISE_TRANSPARENT",
+        "ITEM_PERSONALIZED_THEME",
+        "ITEM_SEARCH_HEADSET",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE",
+        "ITEM_TAKE_PHOTO",
+        "ITEM_TRIBBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_WHITE_NOISE"
       ],
       "eq_route": "tl",
       "identify": {
@@ -1659,8 +3377,49 @@
           "realme TechLife Buds T500"
         ]
       },
-      "evidence": "HeadsetUtil constant E0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl",
-      "status": "read"
+      "evidence": "HeadsetUtil constant E0 decrypted from ConstantEncrypt; IotVendorManager maps the Bluetooth name to realme-tl; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "067052"
+      ]
+    },
+    {
+      "name": "realme Buds T02",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "realme-tl",
+      "features": [
+        "GROUP_DEVICE_3D",
+        "GROUP_HEADER_BATTERY",
+        "GROUP_KEY_LEFT",
+        "GROUP_KEY_LEFT_RIGHT",
+        "GROUP_KEY_RIGHT",
+        "GROUP_OTHER",
+        "GROUP_SOUND_EFFECT",
+        "ITEM_ACTION_DOUBLE_CLICK",
+        "ITEM_ACTION_LONG_CLICK_1S",
+        "ITEM_ACTION_TRI_CLICK",
+        "ITEM_DOUBLE_DEVICE_CONNECT_CONFIG",
+        "ITEM_GAME_MODE",
+        "ITEM_KEY_SETTING",
+        "ITEM_SOUND_EFFECT_CONFIG",
+        "ITEM_SOUND_ENHANCE"
+      ],
+      "eq_route": "none",
+      "identify": {
+        "via": "name",
+        "names": [
+          "realme Buds T02"
+        ]
+      },
+      "evidence": "HeadsetUtil constant t0 decrypted from ConstantEncrypt; RUS asset present; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset; product id from HeadsetUtil.c and/or RUS androidConfig.modelId; features from bundled RUS asset",
+      "status": "read",
+      "product_ids": [
+        "065052"
+      ]
     }
-  ]
+  ],
+  "ble_path": "0000180D/00002A37 are declared in tl/internal/connect/UUIDStorage and used by GattConnection/BLEDeviceInteractionImpl, but BLEDeviceInteractionImpl is never instantiated in either APK. Treat it as unused SDK residue, not a second control transport."
 }

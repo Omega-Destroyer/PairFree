@@ -1,0 +1,125 @@
+{
+  "models": [
+    {
+      "name": "ADAPT E1",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "EPOS ADAPT E1"
+      ],
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "equalizer",
+        "multipoint",
+        "sidetone",
+        "call_enhancement"
+      ],
+      "protocol": "srcp-gaia",
+      "evidence": "EPOS Connect 2.5.0 supported_devices.json; com.epos.bluetoothnative; libsrcp-lib GaiaChannel",
+      "status": "inferred"
+    },
+    {
+      "name": "IMPACT 1060T ANC",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "EPOS IMPACT 1060T ANC"
+      ],
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "equalizer",
+        "multipoint",
+        "sidetone",
+        "call_enhancement",
+        "busy_light",
+        "boom_arm"
+      ],
+      "protocol": "srcp-gaia",
+      "evidence": "EPOS Connect 2.5.0 supported_devices.json; com.epos.bluetoothnative; libsrcp-lib GaiaChannel",
+      "status": "inferred"
+    },
+    {
+      "name": "IMPACT 1060 ANC",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "EPOS IMPACT 1060 ANC"
+      ],
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "equalizer",
+        "multipoint",
+        "sidetone",
+        "call_enhancement",
+        "busy_light",
+        "boom_arm"
+      ],
+      "protocol": "srcp-gaia",
+      "evidence": "EPOS Connect 2.5.0 supported_devices.json; com.epos.bluetoothnative; libsrcp-lib GaiaChannel",
+      "status": "inferred"
+    },
+    {
+      "name": "ADAPT 660",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "EPOS ADAPT 660"
+      ],
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "equalizer",
+        "multipoint",
+        "sidetone",
+        "call_enhancement",
+        "busy_light"
+      ],
+      "protocol": "srcp-gaia",
+      "evidence": "EPOS Connect 2.5.0 supported_devices.json; com.epos.bluetoothnative; libsrcp-lib GaiaChannel",
+      "status": "inferred"
+    },
+    {
+      "name": "ADAPT 560",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "EPOS ADAPT 560"
+      ],
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "equalizer",
+        "multipoint",
+        "sidetone",
+        "call_enhancement"
+      ],
+      "protocol": "srcp-gaia",
+      "evidence": "EPOS Connect 2.5.0 supported_devices.json; com.epos.bluetoothnative; libsrcp-lib GaiaChannel",
+      "status": "inferred"
+    },
+    {
+      "name": "IMPACT 1000",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "EPOS IMPACT 1000"
+      ],
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "equalizer",
+        "multipoint",
+        "sidetone",
+        "call_enhancement",
+        "busy_light",
+        "boom_arm"
+      ],
+      "protocol": "srcp-gaia",
+      "evidence": "EPOS Connect 2.5.0 supported_devices.json; com.epos.bluetoothnative; libsrcp-lib GaiaChannel",
+      "status": "inferred"
+    }
+  ]
+}

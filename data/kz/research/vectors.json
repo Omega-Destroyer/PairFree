@@ -1,0 +1,46 @@
+{
+  "vectors": [
+    {
+      "name": "get_target_info_request",
+      "input": "attribute mask FF FF FF FF; sequence 01; response wanted",
+      "bytes": "fedcbac003000501ffffffffef",
+      "evidence": "GetTargetInfoCmd; ParseHelper.packSendBasePacket",
+      "status": "read"
+    },
+    {
+      "name": "get_sys_info_battery_request",
+      "input": "public function FF; mask 00000001 (battery); sequence 01",
+      "bytes": "fedcbac007000601ff00000001ef",
+      "evidence": "CommandBuilder.buildGetBatteryCmd; GetSysInfoParam",
+      "status": "read"
+    },
+    {
+      "name": "set_volume_request",
+      "input": "public function FF; attribute type 1 value 20; sequence 01",
+      "bytes": "fedcbac008000501ff020120ef",
+      "evidence": "CommandBuilder.buildSetVolumeCmd; AttrBean.getData",
+      "status": "read"
+    },
+    {
+      "name": "set_noise_mode_request",
+      "input": "public function FF; attribute type 13, nine-byte voice mode 01 0000 0000 0000 0000; sequence 01",
+      "bytes": "fedcbac008000e01ff0a0d01000000000000000000ef",
+      "evidence": "CommandBuilder.buildSetCurrentVoiceMode; VoiceMode.getBytes",
+      "status": "read"
+    },
+    {
+      "name": "target_info_response_abridged",
+      "input": "status 00; sequence 01; firmware attribute 05 01 32; battery attribute 04 00 64 64 32",
+      "bytes": "fedcba0003000a00010501320400646432ef",
+      "evidence": "ParseHelper.parseTargetInfo; TargetInfoResponse",
+      "status": "read"
+    },
+    {
+      "name": "sys_info_battery_response",
+      "input": "status 00; sequence 01; battery attribute 04 00 64 64 32",
+      "bytes": "fedcba0007000700010400646432ef",
+      "evidence": "RcspDataHandler.parsePublicData case 0",
+      "status": "read"
+    }
+  ]
+}

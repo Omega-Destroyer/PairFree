@@ -1,0 +1,159 @@
+{
+  "controls": [
+    {
+      "id": "battery",
+      "screen": "About headphones",
+      "label": "Battery",
+      "kind": "info",
+      "read": [
+        "rcsp:0x07"
+      ],
+      "write": [],
+      "layout": "Public sys-info attribute 0: one byte per battery. The app reads the left, right and case values from the target-info and sys-info replies.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "AttrAndFunCode.SYS_INFO_ATTR_BATTERY; RcspDataHandler.parsePublicData case 0",
+      "status": "read"
+    },
+    {
+      "id": "firmware_version",
+      "screen": "About headphones",
+      "label": "Firmware version:",
+      "kind": "info",
+      "read": [
+        "rcsp:0x03"
+      ],
+      "write": [],
+      "layout": "Target-info attribute 5: firmware string.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "AttrAndFunCode.ATTR_TYPE_FIRMWARE_INFO; ParseHelper.parseTargetInfo",
+      "status": "read"
+    },
+    {
+      "id": "noise_mode",
+      "screen": "Noise reduction",
+      "label": "Noise reduction",
+      "kind": "choice",
+      "read": [
+        "rcsp:0x07"
+      ],
+      "write": [
+        "rcsp:0x08"
+      ],
+      "layout": "Read public sys-info attribute 13 (nine bytes: mode, left max u16, right max u16, left current u16, right current u16). Write the same nine-byte value with the first byte changed. Mode 0 Off, 1 Noise reduction, 2 Transparency.",
+      "models": "models with anc",
+      "defaults": "",
+      "evidence": "VoiceMode; SYS_INFO_ATTR_CURRENT_NOISE_MODE; BaseManager.setVoiceMode",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "Noise reduction",
+        "2": "Transparency"
+      }
+    },
+    {
+      "id": "noise_level",
+      "screen": "Noise reduction",
+      "label": "Noise reduction control",
+      "kind": "level",
+      "read": [
+        "rcsp:0x07"
+      ],
+      "write": [
+        "rcsp:0x08"
+      ],
+      "layout": "The current and maximum fields of the nine-byte voice-mode value are 16-bit big-endian. Write the desired current level with the same maximum; do not change the mode byte.",
+      "models": "models with anc",
+      "defaults": "",
+      "evidence": "VoiceMode.getBytes; SYS_INFO_ATTR_CURRENT_NOISE_MODE",
+      "status": "read",
+      "min": 0,
+      "max": 100,
+      "unit": "percent of the model's maximum"
+    },
+    {
+      "id": "adaptive_anc",
+      "screen": "Noise reduction",
+      "label": "Adaptive noise reduction",
+      "kind": "toggle",
+      "read": [
+        "rcsp:0x07"
+      ],
+      "write": [
+        "rcsp:0x08"
+      ],
+      "layout": "Public sys-info attribute 21, one byte: 00 off, 01 on.",
+      "models": "models with adaptive anc",
+      "defaults": "",
+      "evidence": "SYS_INFO_ATTR_ADAPTIVE_ANC; AdaptiveData",
+      "status": "inferred",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "equalizer",
+      "screen": "Sound",
+      "label": "Equalizer",
+      "kind": "choice",
+      "read": [
+        "rcsp:0x07"
+      ],
+      "write": [
+        "rcsp:0x08"
+      ],
+      "layout": "Public sys-info attribute 4. The app writes an 11-byte value: mode byte then ten signed gain bytes. Preset 0 Standard sound effects, 1 Bass enhancement, 2 Vocal enhancement, 3 High resolution.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "SYS_INFO_ATTR_EQ; CommandBuilder.buildSetEqValueCmd; KZAUDIO strings",
+      "status": "read",
+      "values": {
+        "0": "Standard sound effects",
+        "1": "Bass enhancement",
+        "2": "Vocal enhancement",
+        "3": "High resolution"
+      }
+    },
+    {
+      "id": "dual_connection",
+      "screen": "Settings",
+      "label": "Dual device connection",
+      "kind": "toggle",
+      "read": [
+        "rcsp:0x07"
+      ],
+      "write": [
+        "rcsp:0x08"
+      ],
+      "layout": "Public sys-info attribute 27, one byte: 00 off, 01 on.",
+      "models": "models with dual connection",
+      "defaults": "",
+      "evidence": "SYS_INFO_ATTR_DOUBLE_CONNECT; KZAUDIO strings",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "find",
+      "screen": "Find headphones",
+      "label": "Find",
+      "kind": "action",
+      "read": [],
+      "write": [
+        "rcsp:0x19"
+      ],
+      "layout": "Search-device command. The app sends the same opcode with the stop parameters to end the ring.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "Command.CMD_SEARCH_DEVICE; SearchDevCmd",
+      "status": "read",
+      "values": {
+        "1": "Start"
+      }
+    }
+  ]
+}

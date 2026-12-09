@@ -1,0 +1,137 @@
+{
+  "identification": "Moto Buds scans the BLE advertisement for the model id, then connects to the handshake characteristic fc9d9ff0-4899-11ee-be56-0242ac120002. ModelRegistry maps 0x1A2901, 0x1A2B01, 0x1A2B02 and 0x1A2D01 to their anti-spoofing public keys; a model id outside that table stops the handshake.",
+  "products": [
+    {
+      "name": "Moto Buds (model 0x1A2901)",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "mipp",
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "equalizer",
+        "in_ear_detection",
+        "dual_connection",
+        "game_mode",
+        "hi_res",
+        "spatial_audio",
+        "volume_boost",
+        "auto_volume",
+        "bass_enhancement",
+        "conversation_awareness",
+        "find_device"
+      ],
+      "identify": {
+        "via": "sku",
+        "ids": [
+          "0x1A2901"
+        ],
+        "service": "fc9d9ff0-4899-11ee-be56-0242ac120002"
+      },
+      "evidence": "ModelRegistry model id; Motorola Moto Buds 2.001.01.24",
+      "status": "inferred"
+    },
+    {
+      "name": "Moto Buds (model 0x1A2B01)",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "mipp",
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "equalizer",
+        "in_ear_detection",
+        "dual_connection",
+        "game_mode",
+        "hi_res",
+        "spatial_audio",
+        "volume_boost",
+        "auto_volume",
+        "bass_enhancement",
+        "conversation_awareness",
+        "find_device"
+      ],
+      "identify": {
+        "via": "sku",
+        "ids": [
+          "0x1A2B01"
+        ],
+        "service": "fc9d9ff0-4899-11ee-be56-0242ac120002"
+      },
+      "evidence": "ModelRegistry model id; Motorola Moto Buds 2.001.01.24",
+      "status": "inferred"
+    },
+    {
+      "name": "Moto Buds (model 0x1A2B02)",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "mipp",
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "equalizer",
+        "in_ear_detection",
+        "dual_connection",
+        "game_mode",
+        "hi_res",
+        "spatial_audio",
+        "volume_boost",
+        "auto_volume",
+        "bass_enhancement",
+        "conversation_awareness",
+        "find_device"
+      ],
+      "identify": {
+        "via": "sku",
+        "ids": [
+          "0x1A2B02"
+        ],
+        "service": "fc9d9ff0-4899-11ee-be56-0242ac120002"
+      },
+      "evidence": "ModelRegistry model id; Motorola Moto Buds 2.001.01.24",
+      "status": "inferred"
+    },
+    {
+      "name": "Moto Buds (model 0x1A2D01)",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "mipp",
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "equalizer",
+        "in_ear_detection",
+        "dual_connection",
+        "game_mode",
+        "hi_res",
+        "spatial_audio",
+        "volume_boost",
+        "auto_volume",
+        "bass_enhancement",
+        "conversation_awareness",
+        "find_device"
+      ],
+      "identify": {
+        "via": "sku",
+        "ids": [
+          "0x1A2D01"
+        ],
+        "service": "fc9d9ff0-4899-11ee-be56-0242ac120002"
+      },
+      "evidence": "ModelRegistry model id; Motorola Moto Buds 2.001.01.24",
+      "status": "inferred"
+    }
+  ]
+}

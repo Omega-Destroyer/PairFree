@@ -1,0 +1,74 @@
+{
+  "vectors": [
+    {
+      "name": "handshake_start",
+      "input": "buds notification",
+      "bytes": "010101",
+      "evidence": "MippHandshakeHandler step 1",
+      "status": "read"
+    },
+    {
+      "name": "handshake_public_key_prefix",
+      "input": "app write: 02 40 then 64 bytes",
+      "bytes": "024000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "evidence": "MippHandshakeHandler step 2",
+      "status": "read"
+    },
+    {
+      "name": "handshake_session_ready",
+      "input": "buds notification and app echo",
+      "bytes": "0500",
+      "evidence": "MippHandshakeHandler step 6",
+      "status": "read"
+    },
+    {
+      "name": "get_battery_request",
+      "input": "opcode 5, command ack, seq 0, empty payload",
+      "bytes": "4845414408000005800000000000c158f1915441494c",
+      "evidence": "OP_GET_EARBUDS_BATTERY_LEVEL; BudsProxy.q",
+      "status": "read"
+    },
+    {
+      "name": "get_anc_request",
+      "input": "opcode 512, command ack, seq 0",
+      "bytes": "48454144080002008000000000001b70ec815441494c",
+      "evidence": "OP_GET_CURRENT_ANC_MODE",
+      "status": "read"
+    },
+    {
+      "name": "set_anc_noise_cancellation",
+      "input": "opcode 513, payload 02 01",
+      "bytes": "484541440a00020180000200000002017650534b5441494c",
+      "evidence": "OP_SET_CURRENT_ANC_MODE; NoiseConfig",
+      "status": "inferred"
+    },
+    {
+      "name": "get_eq_request",
+      "input": "opcode 768, command ack, seq 0",
+      "bytes": "48454144080003008000000000008570464d5441494c",
+      "evidence": "OP_GET_EQ_STATE",
+      "status": "read"
+    },
+    {
+      "name": "set_eq_bass_boost",
+      "input": "opcode 771, payload 02",
+      "bytes": "484541440900030380000100000002ed4ef2d35441494c",
+      "evidence": "OP_SET_EQ_SET; EqualiserConfig",
+      "status": "inferred"
+    },
+    {
+      "name": "find_request",
+      "input": "opcode 1029, command ack, seq 0",
+      "bytes": "48454144080004058000000000003b56bb155441494c",
+      "evidence": "OP_FIND_MY_DEVICE",
+      "status": "read"
+    },
+    {
+      "name": "battery_response",
+      "input": "opcode 5, response no ack, payload 64 64 32",
+      "bytes": "484541440b0000052000030000006464324258ea395441494c",
+      "evidence": "OP_GET_EARBUDS_BATTERY_LEVEL response",
+      "status": "read"
+    }
+  ]
+}

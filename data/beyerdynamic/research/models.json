@@ -20,8 +20,13 @@
         "led_brightness"
       ],
       "protocol": "gaia3-bhp",
-      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes",
-      "status": "inferred"
+      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes; BdHeadphone class and assets/capabilities.json for the route",
+      "status": "inferred",
+      "product_ids": [
+        4
+      ],
+      "product_id_source": "BHP BeyerVersionInfo.ModelInfo.SoftwareVariant: BlueByrd2=1, BlueByrd2_ANC=2, Xelento2_Wireless=3, FreeByrd=4 (BhpProtos; BdHeadphone.valueOf).",
+      "eq_route": "bhp-eq"
     },
     {
       "name": "Amiron wireless",
@@ -36,9 +41,12 @@
         "led_brightness",
         "voice_prompts"
       ],
-      "protocol": "gaia1",
-      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes",
-      "status": "inferred"
+      "protocol": "legacy-spp",
+      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes; BdHeadphone class and assets/capabilities.json for the route",
+      "status": "inferred",
+      "product_ids": [],
+      "product_id_source": "No numeric product id: MIY matches the exact Bluetooth name (or the alias in BdHeadphone.byName) and reads the model from assets/capabilities.json; no product id is stored or read.",
+      "eq_route": "legacy-property-13"
     },
     {
       "name": "Aventho wireless",
@@ -53,9 +61,12 @@
         "led_brightness",
         "voice_prompts"
       ],
-      "protocol": "gaia1",
-      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes",
-      "status": "inferred"
+      "protocol": "legacy-spp",
+      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes; BdHeadphone class and assets/capabilities.json for the route",
+      "status": "inferred",
+      "product_ids": [],
+      "product_id_source": "No numeric product id: MIY matches the exact Bluetooth name (or the alias in BdHeadphone.byName) and reads the model from assets/capabilities.json; no product id is stored or read.",
+      "eq_route": "legacy-property-13"
     },
     {
       "name": "Lagoon ANC",
@@ -65,16 +76,17 @@
       ],
       "features": [
         "battery",
-        "anc",
-        "transparency",
         "equalizer",
         "sidetone",
         "led_brightness",
         "voice_prompts"
       ],
-      "protocol": "gaia1",
-      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes",
-      "status": "inferred"
+      "protocol": "legacy-spp",
+      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes; BdHeadphone class and assets/capabilities.json for the route",
+      "status": "inferred",
+      "product_ids": [],
+      "product_id_source": "No numeric product id: MIY matches the exact Bluetooth name (or the alias in BdHeadphone.byName) and reads the model from assets/capabilities.json; no product id is stored or read.",
+      "eq_route": "legacy-property-13"
     },
     {
       "name": "Blue BYRD (2nd generation)",
@@ -87,9 +99,14 @@
         "voice_prompts",
         "led_brightness"
       ],
-      "protocol": "gaia1",
-      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes",
-      "status": "inferred"
+      "protocol": "gaia3-bhp",
+      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes; BdHeadphone class and assets/capabilities.json for the route",
+      "status": "inferred",
+      "product_ids": [
+        1
+      ],
+      "product_id_source": "BHP BeyerVersionInfo.ModelInfo.SoftwareVariant: BlueByrd2=1, BlueByrd2_ANC=2, Xelento2_Wireless=3, FreeByrd=4 (BhpProtos; BdHeadphone.valueOf).",
+      "eq_route": "bhp-eq"
     },
     {
       "name": "Blue BYRD ANC (2nd generation)",
@@ -104,9 +121,14 @@
         "voice_prompts",
         "led_brightness"
       ],
-      "protocol": "gaia1",
-      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes",
-      "status": "inferred"
+      "protocol": "gaia3-bhp",
+      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes; BdHeadphone class and assets/capabilities.json for the route",
+      "status": "inferred",
+      "product_ids": [
+        2
+      ],
+      "product_id_source": "BHP BeyerVersionInfo.ModelInfo.SoftwareVariant: BlueByrd2=1, BlueByrd2_ANC=2, Xelento2_Wireless=3, FreeByrd=4 (BhpProtos; BdHeadphone.valueOf).",
+      "eq_route": "bhp-eq"
     },
     {
       "name": "Xelento wireless (2nd generation)",
@@ -121,9 +143,14 @@
         "led_brightness",
         "voice_prompts"
       ],
-      "protocol": "gaia1",
-      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes",
-      "status": "inferred"
+      "protocol": "gaia3-bhp",
+      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes; BdHeadphone class and assets/capabilities.json for the route",
+      "status": "inferred",
+      "product_ids": [
+        3
+      ],
+      "product_id_source": "BHP BeyerVersionInfo.ModelInfo.SoftwareVariant: BlueByrd2=1, BlueByrd2_ANC=2, Xelento2_Wireless=3, FreeByrd=4 (BhpProtos; BdHeadphone.valueOf).",
+      "eq_route": "bhp-eq"
     }
   ]
 }

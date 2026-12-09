@@ -221,6 +221,31 @@
       "min": 0,
       "max": 9,
       "unit": "level"
+    },
+    {
+      "id": "legacy_equalizer",
+      "screen": "Sound",
+      "label": "Equalizer (legacy)",
+      "kind": "choice",
+      "read": [
+        "legacy:property-13"
+      ],
+      "write": [
+        "legacy:property-13"
+      ],
+      "layout": "Three bytes: property id 0x0D, then the 3-byte value. The value is one byte: bit 3 is enabled, bits 0-2 are the preset (0 Original, 1 Bass boost, 2 Warm, 3 Smooth treble, 4 V shape, 5 Speech; 6/7 read as Original).",
+      "models": "Amiron wireless, Aventho wireless, Lagoon ANC",
+      "defaults": "",
+      "evidence": "LegacyProperty.SubProperty.Equalizer (id 13, payload size 3); EqualizerState; EqualizerPreset",
+      "status": "read",
+      "values": {
+        "0": "Original",
+        "1": "Bass boost",
+        "2": "Warm",
+        "3": "Smooth treble",
+        "4": "V shape",
+        "5": "Speech"
+      }
     }
   ]
 }

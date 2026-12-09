@@ -94,12 +94,12 @@
       "id": "rcsp:0x08",
       "name": "SET_TARGET_INFO",
       "direction": "write",
-      "payload": "Command payload: sequence u8, then vendor TLVs len u8 | type u8 | value. Type 4 carries noise mode: 00 off, 01 noise cancelling, 02 transparency.",
-      "values": "Type 4 value is one byte. Other types are used by the app for target attributes.",
+      "payload": "Command payload: sequence u8, then vendor TLVs len u8 | type u8 | value. Type 4 carries noise mode: 00 off, 01 noise cancelling, 02 transparency. Type 6 carries the wear-detection switch: one data byte, 00 on and 01 off (the app writes the inverse of the UI switch).",
+      "values": "Type 4: one byte, 00/01/02. Type 6: one byte, 00 on, 01 off.",
       "reply": "Status u8, sequence u8.",
       "models": "models with noise control",
       "screen": "Noise cancellation",
-      "evidence": "z6.f.E; SetDeviceConfigHelper.sendSetRunInfo; reference PROTOCOL.md noise section",
+      "evidence": "z6.f.E; SetDeviceConfigHelper.sendSetRunInfo (opcode 8); FunctionConfigImpl.wearChecked sets VendorData type 6, length 2, value !isOpen ? 1 : 0",
       "status": "read"
     },
     {
@@ -107,12 +107,12 @@
       "name": "GET_DEVICE_RUN_INFO",
       "direction": "read",
       "payload": "Request: sequence u8, then a 4-byte big-endian attribute mask (FF FF FF FF asks all). Reply: status u8, sequence u8, then attributes as len u8 | type u8 | value.",
-      "values": "Types observed: 0 EDR address, 1 BLE address, 2-6 small fields, 11 ANC/EDR/power/TWS/auto-play status.",
+      "values": "Types observed: 0 EDR address, 1 BLE address, 2-6 small fields, 11 ANC/EDR/power/TWS/auto-play status. The app reads autoPlay from this response and shows it as the wear-detection switch (0 = on, 1 = off).",
       "reply": "Attribute list.",
       "models": "all",
       "screen": "Connection diagnostics",
-      "evidence": "Command.CMD_GET_DEVICE_RUN_INFO; z6.f parseDeviceRunInfo",
-      "status": "inferred",
+      "evidence": "Command.CMD_GET_DEVICE_RUN_INFO; z6.f parseDeviceRunInfo; DeviceSetMoreFragment reads GetDeviceRunInfoResponse.getAutoPlay() and calls onWearMonitorSet(monitor == 0)",
+      "status": "read",
       "unused_reason": "Connection diagnostics; no user control in PairFree."
     },
     {

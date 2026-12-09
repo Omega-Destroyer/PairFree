@@ -28,7 +28,8 @@
         ]
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "recorded"
+      "status": "recorded",
+      "product_id_source": "Recorded from GET_TARGET_INFO type 3: VID 0x2717, PID 0x509b. 0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Redmi Buds 6 Lite",
@@ -59,7 +60,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "recorded"
+      "status": "recorded",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Redmi Buds 6 Active",
@@ -85,7 +87,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Redmi Buds 6",
@@ -120,7 +123,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Redmi Buds 6 Pro",
@@ -158,7 +162,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Redmi Buds 5",
@@ -191,7 +196,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Redmi Buds 5 Pro",
@@ -228,7 +234,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Redmi Buds 5 Pro Gaming",
@@ -263,7 +270,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Redmi Buds 4",
@@ -294,7 +302,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Redmi Buds 4 Pro",
@@ -327,7 +336,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Redmi Buds 4 Active",
@@ -352,7 +362,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Redmi Buds 4 Lite",
@@ -377,7 +388,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Redmi Buds 3",
@@ -405,7 +417,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Redmi Buds 3 Pro",
@@ -433,7 +446,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Redmi Buds 3 Lite",
@@ -458,7 +472,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Redmi Buds 8 Active",
@@ -484,7 +499,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Redmi Buds 8 Lite",
@@ -510,7 +526,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Redmi Buds 8",
@@ -543,7 +560,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Redmi Buds 8 Pro",
@@ -580,7 +598,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Xiaomi Buds 3",
@@ -610,7 +629,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Xiaomi Buds 3 Pro",
@@ -641,7 +661,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Xiaomi Buds 4",
@@ -672,7 +693,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Xiaomi Buds 4 Pro",
@@ -705,7 +727,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Xiaomi Buds 5",
@@ -740,7 +763,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Xiaomi Buds 5 Pro",
@@ -777,7 +801,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Xiaomi Buds 6",
@@ -813,7 +838,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Xiaomi Buds 6 Pro",
@@ -851,7 +877,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Xiaomi OpenWear Stereo",
@@ -880,7 +907,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "Xiaomi OpenWear Stereo Pro",
@@ -910,7 +938,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "POCO Buds Pro Genshin Impact",
@@ -941,7 +970,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     },
     {
       "name": "POCO Pods",
@@ -966,7 +996,8 @@
         "service": "0000FD2D-0000-1000-8000-00805F9B34FB"
       },
       "evidence": "Xiaomi Earbuds 1.32.0i product catalogue is server-side (DeviceModel.hasFunction; ProductListResp); model name list cross-checked with redmi-buds-linux PROTOCOL.md and public product names",
-      "status": "inferred"
+      "status": "inferred",
+      "product_id_source": "0x02 GET_TARGET_INFO attribute type 3 (VID/PID) is read at run time; GetTargetInfoResponse stores vendorID and productID and DeviceManager matches them to the server product catalogue. The APK has no local name-to-id table. VID 0x2717 is Xiaomi; the 6 Play row records 2717:509b."
     }
   ]
 }

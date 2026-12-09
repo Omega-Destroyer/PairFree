@@ -1,6 +1,7 @@
 """Checks a vendor research package (package v1) before anyone builds from it.
 
-    python tools/check_research.py <folder>                  # a `submission/` folder
+    python tools/check_research.py <folder>                  # a `submission/` folder, or a pull request's data/<vendor>/research
+    # (for data/<vendor>/research the four markdown files may sit in docs/<vendor>/ beside it: both layouts are read)
     python tools/check_research.py --brand moondrop           # docs/moondrop and data/moondrop/research of this repository
     python tools/check_research.py --brand moondrop --prompt  # also print a prompt to paste back to the contributor's model
     python tools/check_research.py <folder> --legacy          # the older six-file package: missing v1 files are warnings
@@ -66,12 +67,16 @@ class Report:
 def load(folder: Path | None, brand: str | None):
     """The package's files by name: from one folder, or from docs/<brand> and data/<brand>/research of the repository."""
     sources = [folder] if folder else [ROOT / "docs" / brand, ROOT / "data" / brand / "research"]
+    # A pull request puts the markdown in docs/<vendor>/ and the JSON in data/<vendor>/research/ (the contributor README says so): read both.
+    if folder and folder.resolve().name == "research" and folder.resolve().parent.parent.name == "data":
+        resolved = folder.resolve()
+        sources.append(resolved.parent.parent.parent / "docs" / resolved.parent.name)
     files = {}
     for source in sources:
         if not source.is_dir():
             continue
         for path in source.iterdir():
-            if path.is_file() and path.name in MARKDOWN + JSON_V0 + JSON_V1:
+            if path.is_file() and path.name in MARKDOWN + JSON_V0 + JSON_V1 and path.name not in files:
                 files[path.name] = path
     return files, sources
 
@@ -245,6 +250,33 @@ def check(files: dict, legacy: bool = False) -> Report:
             c = next((x for x in commands if x.get("id") == cid), {})
             if cid and cid not in referenced and not c.get("unused_reason") and not c.get("never_send") and c.get("direction") != "notification":
                 r.warn("commands.json", f"{cid}: used by no control and no unused_reason", f"commands.json {cid}: name the control that uses it (controls.json read/write), or give unused_reason.")
+
+    # What the first hand-in most often lacks (owner, 2026-12-09, after the realme package): ids, per-model features, one protocol table per family.
+    protocols = sorted({p.get("protocol") for p in rows_of(routing, "products")} - {None, ""}) if routing is not None else []
+    if models and not legacy:
+        bare = [m.get("name") for m in models if not m.get("product_ids") and not m.get("product_id_source") and m.get("kind") != "speaker"]
+        if bare:
+            r.warn("models.json", f"{len(bare)} models have no product_ids ({', '.join(str(b) for b in bare[:3])}...)",
+                   "models.json: give each model's product id (what the earbuds answer, or the id the app maps their name to), or product_id_source saying the app reads it from the device at run time.")
+        if all(len([f for f in (m.get("features") or []) if f]) <= 1 for m in models):
+            r.warn("models.json", "no model has features beyond one tag",
+                   "models.json: give each model's feature list (the screens and items the app shows for it: noise modes, EQ presets, gesture menus, switches). A route name alone is not a feature list.")
+    if routing is not None and any(c.get("kind") == "eq" for c in rows_of(data.get("controls.json", {}), "controls")):
+        if all(str(p.get("eq_route") or "none").lower() == "none" for p in rows_of(routing, "products")):
+            r.warn("routing.json", "every product has eq_route none although controls.json has an equalizer", "routing.json: say, per product, how its equalizer is reached (eq_route).")
+    for c in rows_of(data.get("controls.json", {}), "controls"):
+        if c.get("status") == "inferred" and isinstance(c.get("values"), dict) and c.get("values"):
+            r.warn("controls.json", f"{c.get('id')}: the value table is inferred", f"controls.json {c.get('id')}: read the value table from the screen code and the wire bytes (status read), do not infer it.")
+    findings = texts.get("FINDINGS.md", "")
+    for m in re.finditer(r"\b(\d+)\s+(?:TL\s+)?commands?\b", findings):
+        if commands and abs(int(m.group(1)) - len(commands)) > 0 and "recorded" not in m.group(0):
+            r.warn("FINDINGS.md", f"says {m.group(1)} commands but commands.json holds {len(commands)}", "FINDINGS.md and commands.json disagree on the number of commands: account for every id (INSTRUCTIONS.md step 2.5).")
+            break
+    protocol_text = texts.get("PROTOCOL.md", "").lower() + texts.get("OPEN.md", "").lower()
+    for family in protocols:
+        if len(protocols) > 1 and family.lower() not in protocol_text:
+            r.warn("PROTOCOL.md", f"protocol family {family!r} is routed but not described",
+                   f"PROTOCOL.md: describe the {family} family (its framing, service UUID and commands), or write 'blocked: <reason>; checked: <what you opened>' in OPEN.md for it.")
 
     # Vectors: hand-built frames and native outputs the tests can load.
     vectors = rows_of(data.get("vectors.json", {}), "vectors")

@@ -155,3 +155,19 @@ PairFree's notes had `03 62` as 0 when the phone supports Dolby and 1 when not. 
 | 9ECA characteristics: MiuixMoondrop's protocol notes list write `0001`, reply `0002`, notify `0003`, capability `0004` and firmware `0005`. The app's client discovers and uses only `0001` (write) and `0003` (device notifications and command replies); command replies arrive on `0003`, matched by command ID. `0002`, `0004` and `0005` may exist on particular firmware. | `x30` (discovery), `z30.k` (receive path) and `docs/moondrop/PROTOCOL.md` section 2 | No |
 | GAIA battery reply: an outside example shows a count before the role and level pairs. The app's `lz5.E` reads a flat run of role and level pairs and strips no count. | `lz5.E`, `docs/moondrop/PROTOCOL.md` section 5 | No |
 | Audio Curation modes: the app's parser names mode types 1 static ANC, 2 leakthrough ANC, 3 adaptive ANC, 4 adaptive leakthrough ANC; Mooncontroller's Space Travel 2 and Golden Ages 2 tables write 1 off, 2 ANC, 4 transparency, 3 anti-wind. Which table a model uses is not settled without a recording of the official app. | `fz5`, `docs/moondrop/OPEN.md` | No |
+
+## Beyerdynamic: contributor research (pull request #294) against the reading of MIY 2.10.0.1928
+
+Not an open-source project but an independent reading of the same app (the pull request's package covers seven of the 22 model routes PairFree read in
+[docs/beyerdynamic/](beyerdynamic/MODELS.md)). The app wins where they differ; the owner's reading (virtually tested) is in `docs/beyerdynamic/PROTOCOL.md`.
+Differences found on 2026-12-09, to be settled by the contributor's reply on the pull request:
+- **Transport of the first-generation models.** The package routes Amiron wireless, Aventho wireless and Lagoon ANC as `gaia1` over the GAIA serial service
+  `00001107-d102-11e1-9b23-00025b00a5a5`, like the second-generation models. PairFree's reading (`LegacyHeadphoneDevice`, `SppInterface`,
+  `assets/capabilities.json`) has them on the legacy property protocol over RFCOMM `00001101-0000-1000-8000-00805f9b34fb`, with a BLE compatibility mode
+  that uses the same property UUIDs; only Blue BYRD (2nd gen.), Blue BYRD ANC (2nd gen.), Xelento wireless (2nd gen.) and Free BYRD speak BHP over GAIA
+  (GAIA v1 with vendor `2E50`, GAIA v3/v4 with vendor `001D` feature 64).
+- **Lagoon ANC.** The package lists noise cancelling and transparency; PairFree found no app-controlled ANC write for it that is confirmed on the wire.
+- **Product ids.** The BHP models are the protobuf software variants 1 to 4 (Blue BYRD 2nd gen. 1, Blue BYRD ANC 2nd gen. 2, Xelento 2nd gen. 3, Free BYRD 4);
+  the first-generation models have no numeric id and are matched by exact name or alias through the capability asset.
+Not yet reported (the pull request comment asks the contributor to check the transport).
+

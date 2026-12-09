@@ -4070,6 +4070,16 @@
       "status": "open",
       "what": "The Moondrop Pill's device report (issue #108) shows the earbuds answered the equalizer reads (GAIA feature 5), yet PairFree's Sound tab shows no equalizer for it. Not read yet: how the Moondrop session decides to offer the GAIA equalizer (bands, preset names, the Airoha upload) and what the Pill's answers hold. To do: read the Pill's saved report (data/moondrop/reports/PILL_1.6.0.txt) against MoondropSession's equalizer reads and the Moondrop app's equalizer screen, and build it.",
       "reported": "issue #108, 2026-12-05 and 2026-12-09"
+    },
+    {
+      "id": "beyerdynamic-integration",
+      "brand": "beyerdynamic",
+      "models": [
+        "22 Beyerdynamic model routes of MIY 2.10.0.1928 and the newer app"
+      ],
+      "status": "open",
+      "what": "The owner's research and integration of Beyerdynamic (MIY 2.10.0.1928 and the newer controller app: legacy property protocol, BHP over GAIA v1 and v3/v4, GAIA SDK models; 22 routes, virtually tested on an emulator) is in docs/beyerdynamic and data/beyerdynamic on main since 2026-12-09, but its code is still on the branch brand/beyerdynamic (40 files, based on main of 2026-11-30: before the data-driven rows, data/brands.json and the wiring tests). To do: port it to current main as a brand (data/beyerdynamic/rows.json and its strings, data/brands.json, identify.json words, Brand enum, the generated tables, device art, the device page and site entry, the gap audit), with the add-vendor workflow, then cross-check against the contributor research in pull request #294.",
+      "reported": "owner's branch, 2026-11-30; merged as research 2026-12-09"
     }
   ]
 }

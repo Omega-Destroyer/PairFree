@@ -26,7 +26,7 @@ The labels below are the app's own English strings from Xiaomi Earbuds 1.32.0i. 
 | Equalizer | `rcsp:0xF3` config 7 | `rcsp:0xF2` config 7 | One byte preset: 00 Balanced sound, 01 Enhance voice, 05 Enhance bass, 06 Enhance treble, 07 Boost volume, 10 Custom, 11 Classic, 12 Audiophile, 13 Decrease bass, 14 Harman AudioEFX, 15 Harman Master, 16 Standard mode, 17 Outdoor mode, 18 Underwater mode. The visible list is per model. | all |
 | Equalizer (custom bands) | `rcsp:0xF3` config 55 | `rcsp:0xF2` config 55 | Sub-command 3 selects a preset: `01 <mode>`. Sub-command 4 sets bands: `01 0A 01 01 01 00 <count>` then per band `<freq u16 BE> <gain u8, negative as 128 + abs>`. Sub-command 5 previews the same list. Sub-command 6 resets: `04 01 01 01`. | models with custom eq |
 | Adaptive sound | `rcsp:0xF3` config 41 | `rcsp:0xF2` config 41 | One byte: 00 Off, 01 On. | models with adaptive sound |
-| Adaptive volume | `rcsp:0xF3` config 72 | `rcsp:0xF2` config 72 | One byte: 00 Off, 01 On. | models with adaptive volume |
+| Adaptive volume | `rcsp:0xF3` config 72 | `rcsp:0xF2` config 72 | One byte: 00 Off, 01 On; `DeviceConfigAdaptiveVolume` writes 1 for on and 0 for off. | models with adaptive volume |
 | Dimensional audio | `rcsp:0xF3` config 29 | `rcsp:0xF2` config 29 | One byte bitfield: bit 7 on, bits 6-5 preference (00 High quality, 01 Low latency), bit 4 head tracking, bit 3 virtual surround. | models with spatial audio |
 | Track head movement | `rcsp:0xF3` config 29 | `rcsp:0xF2` config 29 | Bit 4 of the same byte. | models with head tracking |
 | Audio mode | `rcsp:0xF3` config 29 | `rcsp:0xF2` config 29 | Bits 6-5: 00 High quality, 01 Low latency. | models with spatial audio |
@@ -74,7 +74,7 @@ Gesture actions:
 | Label | Read | Write | Value and layout | Models |
 |---|---|---|---|---|
 | Dual connection | `rcsp:0xF3` config 4 | `rcsp:0xF2` config 4 | One byte: 00 Off, 01 On. | models with dual connection |
-| In-ear detection | `rcsp:0xF3` config 62 | `rcsp:0xF2` config 62 | One byte: 00 Off, 01 On. | models with in-ear detection |
+| In-ear detection | `rcsp:0x09` autoPlay | `rcsp:0x08` type 6 | Vendor TLV type 6, one byte: 00 On, 01 Off (inverted). Config 62 is only the capability. | models with in-ear detection |
 | Game mode | `rcsp:0xF3` config 47 | `rcsp:0xF2` config 47 | One byte: 00 Off, 01 On. | models with low latency |
 | Auto-answer calls | `rcsp:0xF3` config 3 | `rcsp:0xF2` config 3 | One byte: 00 Off, 01 On. | models with auto answer |
 

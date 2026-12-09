@@ -169,8 +169,8 @@
       "layout": "Config id 72, one byte: 00 off, 01 on.",
       "models": "models with adaptive volume",
       "defaults": "",
-      "evidence": "DeviceConfigIdConstantKt.ADAPTIVE_VOLUME; device_settings_sound_adaptive_volume",
-      "status": "inferred",
+      "evidence": "DeviceConfigAdaptiveVolume (super(72)); changeState sets mode 1 for on and 0 for off; isOpen tests mode == 1. UI: device_settings_sound_adaptive_volume.",
+      "status": "read",
       "values": {
         "0": "Off",
         "1": "On"
@@ -349,19 +349,19 @@
       "label": "In-ear detection",
       "kind": "toggle",
       "read": [
-        "rcsp:0xF3"
+        "rcsp:0x09"
       ],
       "write": [
-        "rcsp:0xF2"
+        "rcsp:0x08"
       ],
-      "layout": "Config id 62, one byte: 00 off, 01 on.",
+      "layout": "Wear detection is not config 62. The app writes a vendor TLV on SET_TARGET_INFO: type 6, length 2, one data byte, 00 on and 01 off (the app writes !isOpen). It reads GetDeviceRunInfoResponse.autoPlay, where 0 means on and 1 means off.",
       "models": "models with in-ear detection",
       "defaults": "",
-      "evidence": "DeviceConfigEarCanalDetectionExist (id 62); device_settings_wear_detection",
-      "status": "inferred",
+      "evidence": "FunctionConfigImpl.wearChecked (VendorData type 6, value !isOpenCheck ? 1 : 0); SetDeviceConfigHelper.sendSetRunInfo (opcode 8); DeviceSetMoreFragment reads GetDeviceRunInfoResponse.getAutoPlay() and calls onWearMonitorSet(monitor == 0)",
+      "status": "read",
       "values": {
-        "0": "Off",
-        "1": "On"
+        "0": "On",
+        "1": "Off"
       }
     },
     {

@@ -118,7 +118,7 @@ Types observed:
 | 0 | product name, UTF-8 |
 | 1 | version, four bytes, one decimal digit per nibble |
 | 2 | single quantity |
-| 3 | VID / PID, two 16-bit values |
+| 3 | VID / PID, two 16-bit values; `GetTargetInfoResponse` keeps them as `vendorID` and `productID` |
 | 5 | mandatory-upgrade flag |
 | 6 | uboot version |
 | 7 | multi-battery |
@@ -167,8 +167,8 @@ Config ids used by the settings in this package:
 | 47 | low latency / game mode | one byte, 00 off, 01 on |
 | 55 | custom EQ | sub-command format, see `controls.json` |
 | 60 | ear-canal fit test | one byte open flag; read returns left and right fit values |
-| 62 | ear-canal detection exists | one byte, 00 or 01 |
-| 72 | adaptive volume | one byte, 00 off, 01 on |
+| 62 | ear-canal detection exists (capability) | one byte, 00 or 01 |
+| 72 | adaptive volume | one byte, 00 off, 01 on; `DeviceConfigAdaptiveVolume` writes 1 for on and 0 for off |
 | 83 | dongle gesture | two bytes `[setType, action]`; not the earbud gesture id |
 | 102 | smart noise status | read-only status |
 | 112 | recording config | recording feature, not implemented |
@@ -178,6 +178,17 @@ Config ids used by the settings in this package:
 | 116 | case sound set | case feature |
 
 Other ids from `DeviceConfigIdConstantKt` are listed in `OPEN.md`. They are used by models or screens outside the tested pair.
+
+### In-ear detection is not config 62
+
+Config 62 is `EAR_CANAL_DETECTION_EXIST`: a capability byte, not the switch. The switch is a **vendor TLV on `SET_TARGET_INFO` (0x08)**:
+
+```
+length u8 = 02 | type u8 = 06 | value u8
+00 on, 01 off
+```
+
+The app writes the inverse of the UI switch (`!isOpen ? 1 : 0`). It reads the state from `GET_DEVICE_RUN_INFO` (0x09): `GetDeviceRunInfoResponse.autoPlay` is 0 when wear detection is on and 1 when it is off.
 
 ### Noise control is not a config write
 

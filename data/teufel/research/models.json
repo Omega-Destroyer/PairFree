@@ -1,0 +1,918 @@
+{
+ "_about": "All 24 product models in Teufel Go 1.20 (w7 package), earbuds, headphones and speakers. The app identifies a model only by an exact, case-insensitive match of the Bluetooth device name with bluetooth_names (v7.C0.G, xc.q.G). Speakers advertise a Teufel manufacturer-data record (company 0x0AD2, else 0x2CC2: device id u16 BE, colour id, capabilities, power state; q7.C2861y7) used for discovery and colour only. Colour ids (v7.A0): 0 Night Black, 1 Pearl White, 2 Steel Blue, 3 Space Blue, 4 Arctic Blue, 5 Sand White, 6 Ivy Green, 7 Coral Pink, 8 Pale Gold, 9 Fender Black White, 10 Silver White, 11 Red Black, 12 Grey Black, 13 Titanium Gray, 14 Pure White, 15 Sage Green, 16 Ruby Red, 17 Misty Green, 18 Cosmic Teal, 19 Warm Black, 20 Warm White, 21 Wild Berry, 22 Light Mint, 23 Green Black, 24 Light Gray, 25 Moon Gray, 26 Emerald Green, 27 Soft Lavender. features names are the app's v7 feature classes; their commands are in commands.json and settings.md. status read = from the model class; kind_status says how the kind was decided.",
+ "app": "Teufel Go 1.20 (versionCode 11834), de.teufel.android.app.bluetooth.playstore",
+ "models": [
+  {
+   "name": "AIRY TWS PRO",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Teufel AIRY TWS PRO",
+    "AIRY TWS PRO"
+   ],
+   "product_ids": {
+    "teufel_model_number": 42,
+    "note": "w7.M.y(): used to match firmware-update catalogue entries; not seen compared with anything the device sends"
+   },
+   "chip": "Qualcomm (GAIA v3)",
+   "protocol_family": "gaia3",
+   "transport": "Classic Bluetooth RFCOMM; GAIA v3 frames, Teufel vendor 2CC2 feature 20 (PROTOCOL.md section 3)",
+   "features": [
+    "AdaptiveAnc (v7.C3239e): ANC level 1/0 via 24/25",
+    "AiryTwsProTouchControls (v7.C3243i): 2 sides x 4 gestures, volume slider switch",
+    "AutoOffTimer 0..10800 s, can disable (v7.C3246l)",
+    "BaseNoiseControl off/ANC/transparency, no conversation (v7.C3249o(false))",
+    "BatteryTws (v7.C3253s)",
+    "BluetoothFirmwareVersion (v7.C3255u)",
+    "ConnectionStatesTws (v7.C3256v)",
+    "GaiaUpgrade (v7.C3211C, never send)",
+    "GetColor (v7.C3212D)",
+    "Multipoint (v7.C3221M)",
+    "PlayfulEqualizer EQ pad (v7.C3227T)",
+    "SoundIcons, not inverted (v7.Z(null,3))",
+    "TwsOnEarDetection / smart pause (v7.g0)"
+   ],
+   "colours": [
+    "NIGHT_BLACK 0",
+    "SILVER_WHITE 10",
+    "STEEL_BLUE 2",
+    "MISTY_GREEN 17",
+    "COSMIC_TEAL 18"
+   ],
+   "evidence": "w7.C3405f (AiryTwsPro): u() names, w() display name, y() number, z() feature set, J() colours, B() presets; family from n7.q.l",
+   "status": "read",
+   "kind_status": "read (BatteryTws, TWS smart pause, help_searching_airy_tws_pro_01_body: charging case)",
+   "eq_presets": "EQ pad named points (PROTOCOL.md section 6); no model preset table (B() empty)"
+  },
+  {
+   "name": "AIRY SPORTS",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Teufel AIRY SPORTS"
+   ],
+   "product_ids": {
+    "teufel_model_number": 33,
+    "note": "w7.M.y(): used to match firmware-update catalogue entries; not seen compared with anything the device sends"
+   },
+   "chip": "Qualcomm (GAIA v1 frames)",
+   "protocol_family": "gaia1",
+   "transport": "Classic Bluetooth RFCOMM; GAIA v1 frames, vendors 000A and 2CC2 (PROTOCOL.md section 2)",
+   "features": [
+    "Battery (charger events)",
+    "QualcommBluetoothFirmwareVersion",
+    "GaiaUpgrade (never send)",
+    "AutoOffTimer 0..10800 s",
+    "AutoPlay",
+    "PlayfulEqualizer (default tuning)",
+    "VoiceAssistant"
+   ],
+   "colours": [
+    "NIGHT_BLACK 0",
+    "ARCTIC_BLUE 4",
+    "CORAL_PINK 7",
+    "MOON_GRAY 25",
+    "STEEL_BLUE 2"
+   ],
+   "evidence": "w7.C3402c (AirySports): u() names, w() display name, y() number, z() feature set, J() colours, B() presets; family from n7.q.l",
+   "status": "read",
+   "kind_status": "inferred (name \"AIRY SPORTS\"; no TWS battery feature, so probably a wired-together sports pair: not settled)"
+  },
+  {
+   "name": "REAL BLUE",
+   "kind": "headphones",
+   "bluetooth_names": [
+    "Teufel REAL BLUE"
+   ],
+   "product_ids": {
+    "teufel_model_number": 35,
+    "note": "w7.M.y(): used to match firmware-update catalogue entries; not seen compared with anything the device sends"
+   },
+   "chip": "Qualcomm (GAIA v1 frames)",
+   "protocol_family": "gaia1",
+   "transport": "Classic Bluetooth RFCOMM; GAIA v1 frames, vendors 000A and 2CC2 (PROTOCOL.md section 2)",
+   "features": [
+    "Battery (charger events)",
+    "QualcommBluetoothFirmwareVersion",
+    "GaiaUpgrade (never send)",
+    "AutoOffTimer",
+    "PlayfulEqualizer (default tuning)",
+    "SoundIcons, read value inverted (v7.Z(null,2))"
+   ],
+   "colours": [
+    "NIGHT_BLACK 0",
+    "PEARL_WHITE 1",
+    "STEEL_BLUE 2"
+   ],
+   "evidence": "w7.s (RealBlue2): u() names, w() display name, y() number, z() feature set, J() colours, B() presets; family from n7.q.l",
+   "status": "read",
+   "kind_status": "inferred (no TWS or in-ear marker; Real Blue headphone line; quick-guide strings)",
+   "note": "Its Bluetooth name \"Teufel REAL BLUE\" is also in v7.C0.H, the list that shows \"Product not supported\" (OPEN.md)"
+  },
+  {
+   "name": "REAL BLUE IN",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Teufel REAL BLUE IN"
+   ],
+   "product_ids": {
+    "teufel_model_number": 37,
+    "note": "w7.M.y(): used to match firmware-update catalogue entries; not seen compared with anything the device sends"
+   },
+   "chip": "Qualcomm (GAIA v1 frames)",
+   "protocol_family": "gaia1",
+   "transport": "Classic Bluetooth RFCOMM; GAIA v1 frames, vendors 000A and 2CC2 (PROTOCOL.md section 2)",
+   "features": [
+    "Battery (charger events)",
+    "QualcommBluetoothFirmwareVersion",
+    "GaiaUpgrade (never send)",
+    "AutoOffTimer",
+    "AutoPlay",
+    "PlayfulEqualizer (Real Blue In tuning, p7.d)",
+    "SoundIcons, inverted",
+    "VoiceAssistant"
+   ],
+   "colours": [
+    "NIGHT_BLACK 0",
+    "SILVER_WHITE 10"
+   ],
+   "evidence": "w7.t (RealBlueIn): u() names, w() display name, y() number, z() feature set, J() colours, B() presets; family from n7.q.l",
+   "status": "read",
+   "kind_status": "inferred (in-ear \"IN\" model, not true wireless)"
+  },
+  {
+   "name": "REAL BLUE NC",
+   "kind": "headphones",
+   "bluetooth_names": [
+    "Teufel REAL BLUE NC"
+   ],
+   "product_ids": {
+    "teufel_model_number": 34,
+    "note": "w7.M.y(): used to match firmware-update catalogue entries; not seen compared with anything the device sends"
+   },
+   "chip": "Qualcomm (GAIA v1 frames)",
+   "protocol_family": "gaia1",
+   "transport": "Classic Bluetooth RFCOMM; GAIA v1 frames, vendors 000A and 2CC2 (PROTOCOL.md section 2)",
+   "features": [
+    "Battery (charger events)",
+    "QualcommBluetoothFirmwareVersion",
+    "GaiaUpgrade (never send)",
+    "AutoOffTimer",
+    "BaseNoiseControl off/ANC/aware",
+    "PlayfulEqualizer (default tuning)",
+    "SoundIcons, inverted"
+   ],
+   "colours": [
+    "NIGHT_BLACK 0",
+    "PEARL_WHITE 1",
+    "STEEL_BLUE 2"
+   ],
+   "evidence": "w7.u (RealBlueNc2): u() names, w() display name, y() number, z() feature set, J() colours, B() presets; family from n7.q.l",
+   "status": "read",
+   "kind_status": "inferred (noise-cancelling Real Blue headphone line; quick-guide strings)",
+   "note": "Its Bluetooth name \"Teufel REAL BLUE NC\" is also in v7.C0.H (\"Product not supported\") (OPEN.md)"
+  },
+  {
+   "name": "REAL BLUE PRO",
+   "kind": "headphones",
+   "bluetooth_names": [
+    "Teufel REAL BLUE PRO"
+   ],
+   "product_ids": {
+    "teufel_model_number": 36,
+    "note": "w7.M.y(): used to match firmware-update catalogue entries; not seen compared with anything the device sends"
+   },
+   "chip": "Qualcomm (GAIA v1 frames)",
+   "protocol_family": "gaia1",
+   "transport": "Classic Bluetooth RFCOMM; GAIA v1 frames, vendors 000A and 2CC2 (PROTOCOL.md section 2)",
+   "features": [
+    "Battery (charger events; 0302 value taken as percent)",
+    "QualcommBluetoothFirmwareVersion",
+    "GaiaUpgrade (never send)",
+    "AdvancedNoiseControl ANC level low/mid/high",
+    "AncButtonsToggling (ANC button cycle)",
+    "AutoOffTimer",
+    "BaseNoiseControl",
+    "DynamicBass",
+    "Dynamore",
+    "Mimi hearing profile (no push-to-test)",
+    "OnEarDetection",
+    "PlayfulEqualizer (default tuning)",
+    "RealBlueProTouchControls (media + call)",
+    "SoundIcons, inverted",
+    "VoiceAssistant"
+   ],
+   "colours": [
+    "NIGHT_BLACK 0",
+    "TITANIUM_GRAY 13"
+   ],
+   "evidence": "w7.x (RealBluePro): u() names, w() display name, y() number, z() feature set, J() colours, B() presets; family from n7.q.l",
+   "status": "read",
+   "kind_status": "inferred (string walkthrough_real_blue_pro_smart_pause_body: taken off the head)"
+  },
+  {
+   "name": "SUPREME IN",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Teufel SUPREME IN"
+   ],
+   "product_ids": {
+    "teufel_model_number": 32,
+    "note": "w7.M.y(): used to match firmware-update catalogue entries; not seen compared with anything the device sends"
+   },
+   "chip": "Qualcomm (GAIA v1 frames)",
+   "protocol_family": "gaia1",
+   "transport": "Classic Bluetooth RFCOMM; GAIA v1 frames, vendors 000A and 2CC2 (PROTOCOL.md section 2)",
+   "features": [
+    "Battery (charger events)",
+    "QualcommBluetoothFirmwareVersion",
+    "GaiaUpgrade (never send)",
+    "AutoOffTimer",
+    "AutoPlay",
+    "PlayfulEqualizer (Supreme In tuning: base -4 dB, extra bands 4 and 5)",
+    "VoiceAssistant"
+   ],
+   "colours": [
+    "NIGHT_BLACK 0",
+    "MOON_GRAY 25",
+    "IVY_GREEN 6",
+    "SAND_WHITE 5",
+    "SPACE_BLUE 3",
+    "PALE_GOLD 8"
+   ],
+   "evidence": "w7.C3397J (SupremeIn): u() names, w() display name, y() number, z() feature set, J() colours, B() presets; family from n7.q.l",
+   "status": "read",
+   "kind_status": "inferred (in-ear \"IN\" model)"
+  },
+  {
+   "name": "SUPREME ON",
+   "kind": "headphones",
+   "bluetooth_names": [
+    "Teufel SUPREME ON"
+   ],
+   "product_ids": {
+    "teufel_model_number": 25,
+    "note": "w7.M.y(): used to match firmware-update catalogue entries; not seen compared with anything the device sends"
+   },
+   "chip": "Qualcomm (GAIA v1 frames)",
+   "protocol_family": "gaia1",
+   "transport": "Classic Bluetooth RFCOMM; GAIA v1 frames, vendors 000A and 2CC2 (PROTOCOL.md section 2)",
+   "features": [
+    "Battery (charger events)",
+    "QualcommBluetoothFirmwareVersion",
+    "GaiaUpgrade (never send)",
+    "AutoOffTimer",
+    "OnEarDetection",
+    "PlayfulEqualizer (default tuning)",
+    "VoiceAssistant"
+   ],
+   "colours": [
+    "NIGHT_BLACK 0",
+    "MOON_GRAY 25",
+    "PALE_GOLD 8",
+    "SAND_WHITE 5",
+    "IVY_GREEN 6",
+    "SPACE_BLUE 3"
+   ],
+   "evidence": "w7.C3398K (SupremeOn): u() names, w() display name, y() number, z() feature set, J() colours, B() presets; family from n7.q.l",
+   "status": "read",
+   "kind_status": "inferred (on-ear \"ON\" model with on-ear detection)"
+  },
+  {
+   "name": "ROCKSTER AIR 2",
+   "kind": "speaker",
+   "bluetooth_names": [
+    "ROCKSTER AIR 2",
+    "F x T ROCKSTER AIR 2",
+    "Teufel Rockster Air 2",
+    "FxT ROCKSTER AIR 2"
+   ],
+   "product_ids": {
+    "teufel_model_number": 52,
+    "note": "w7.M.y(): used to match firmware-update catalogue entries; not seen compared with anything the device sends"
+   },
+   "chip": "Qualcomm (GAIA v1 frames)",
+   "protocol_family": "gaia1",
+   "transport": "Classic Bluetooth RFCOMM; GAIA v1 frames, vendors 000A and 2CC2 (PROTOCOL.md section 2)",
+   "features": [
+    "McuTunnel: speaker commands wrapped in 2CC2:0851",
+    "Battery (events + polling)",
+    "DspFirmwareVersion",
+    "McuFirmwareVersion",
+    "QualcommBluetoothFirmwareVersion",
+    "EqGain bass/treble -10..+10 dB",
+    "ExternalBattery",
+    "InternalBattery",
+    "GetColor",
+    "MasterVolume (no range)",
+    "PartyLinkTws (swap channels)",
+    "SoundMode (ECO flag only)",
+    "SoundIcons (events)",
+    "SourceVolume (no handler)",
+    "XlrInput LINE_IN/MIC (no handler)",
+    "UserManual"
+   ],
+   "colours": [
+    "NIGHT_BLACK 0",
+    "FENDER_BLACK_WHITE 9"
+   ],
+   "evidence": "w7.C3389B (RocksterAir2): u() names, w() display name, y() number, z() feature set, J() colours, B() presets; family from n7.q.l",
+   "status": "read",
+   "kind_status": "read (o() = true)",
+   "eq_presets": "Neutral 0/0, Bass 5/0, Ambient -4/-3, Podcast -3/2, Night -5/1, Party 4/3, Outdoor 2/4 (bass/treble dB)",
+   "sources": "BLUETOOTH, AUX, INSTRUMENT, MIC (declared; no Source feature)",
+   "note": "Not in w7.AbstractC3396I.f29429a (device picker list): v1.20 most likely does not offer it to users"
+  },
+  {
+   "name": "AIRY SPORTS TWS 2",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "AIRY SPORTS TWS 2",
+    "TASTWS2_BLE"
+   ],
+   "product_ids": {
+    "teufel_model_number": 69,
+    "note": "w7.M.y(): used to match firmware-update catalogue entries; not seen compared with anything the device sends"
+   },
+   "chip": "Airoha",
+   "protocol_family": "race",
+   "transport": "Classic Bluetooth RFCOMM on 00000000-0000-0000-0099-AABBCCDDEEFF; Airoha RACE frames with Teufel EExx ids (PROTOCOL.md section 4)",
+   "features": [
+    "BluetoothFirmwareVersion",
+    "AirohaTwsUpgrade (never send)",
+    "AutoOffTimer 0..10800 s",
+    "BaseNoiseControl",
+    "BasicTouchControls (on/off, side 2)",
+    "BatteryTws",
+    "ConnectionStatesTws",
+    "GetColor",
+    "Multipoint",
+    "PlayfulEqualizer (asset coefficients)"
+   ],
+   "colours": [
+    "NIGHT_BLACK 0",
+    "MOON_GRAY 25",
+    "MISTY_GREEN 17",
+    "SPACE_BLUE 3"
+   ],
+   "evidence": "w7.C3403d (AirySportsTws2): u() names, w() display name, y() number, z() feature set, J() colours, B() presets; family from n7.q.l",
+   "status": "read",
+   "kind_status": "read (BatteryTws)"
+  },
+  {
+   "name": "AIRY TWS 2",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "AIRY TWS 2",
+    "tatws2_ble",
+    "Teufel AIRY TWS 2"
+   ],
+   "product_ids": {
+    "teufel_model_number": 53,
+    "note": "w7.M.y(): used to match firmware-update catalogue entries; not seen compared with anything the device sends"
+   },
+   "chip": "Airoha",
+   "protocol_family": "race",
+   "transport": "Classic Bluetooth RFCOMM on 00000000-0000-0000-0099-AABBCCDDEEFF; Airoha RACE frames with Teufel EExx ids (PROTOCOL.md section 4)",
+   "features": [
+    "BluetoothFirmwareVersion",
+    "AirohaTwsUpgrade (never send)",
+    "AutoOffTimer 0..10800 s",
+    "BaseNoiseControl",
+    "BatteryTws",
+    "ConnectionStatesTws",
+    "GetColor",
+    "Multipoint",
+    "PlayfulEqualizer (asset coefficients)"
+   ],
+   "colours": [
+    "NIGHT_BLACK 0",
+    "PURE_WHITE 14",
+    "SPACE_BLUE 3",
+    "SAGE_GREEN 15",
+    "RUBY_RED 16"
+   ],
+   "evidence": "w7.C3404e (AiryTws2): u() names, w() display name, y() number, z() feature set, J() colours, B() presets; family from n7.q.l",
+   "status": "read",
+   "kind_status": "read (BatteryTws)"
+  },
+  {
+   "name": "REAL BLUE NC 3",
+   "kind": "headphones",
+   "bluetooth_names": [
+    "REAL BLUE NC 3",
+    "Teufel REAL BLUE NC 3"
+   ],
+   "product_ids": {
+    "teufel_model_number": 60,
+    "note": "w7.M.y(): used to match firmware-update catalogue entries; not seen compared with anything the device sends"
+   },
+   "chip": "Airoha",
+   "protocol_family": "race",
+   "transport": "Classic Bluetooth RFCOMM on 00000000-0000-0000-0099-AABBCCDDEEFF; Airoha RACE frames with Teufel EExx ids (PROTOCOL.md section 4)",
+   "features": [
+    "BluetoothFirmwareVersion",
+    "AirohaUpgrade (min battery 30 %, never send)",
+    "AutoOffTimer 0..10800 s",
+    "BaseNoiseControl with Conversation mode",
+    "Battery (charger events)",
+    "GetColor",
+    "Multipoint",
+    "PlayfulEqualizer (asset coefficients)",
+    "SoundIcons",
+    "VoiceAssistant"
+   ],
+   "colours": [
+    "NIGHT_BLACK 0",
+    "PEARL_WHITE 1",
+    "STEEL_BLUE 2"
+   ],
+   "evidence": "w7.v (RealBlueNc3): u() names, w() display name, y() number, z() feature set, J() colours, B() presets; family from n7.q.l",
+   "status": "read",
+   "kind_status": "inferred (no BatteryTws; smart-pause and quick-guide texts say headphones)"
+  },
+  {
+   "name": "REAL BLUE PRO 2",
+   "kind": "headphones",
+   "bluetooth_names": [
+    "REAL BLUE PRO 2"
+   ],
+   "product_ids": {
+    "teufel_model_number": 72,
+    "note": "w7.M.y(): used to match firmware-update catalogue entries; not seen compared with anything the device sends"
+   },
+   "chip": "Airoha",
+   "protocol_family": "race",
+   "transport": "Classic Bluetooth RFCOMM on 00000000-0000-0000-0099-AABBCCDDEEFF; Airoha RACE frames with Teufel EExx ids (PROTOCOL.md section 4)",
+   "features": [
+    "BluetoothFirmwareVersion",
+    "AirohaUpgrade (never send)",
+    "AdaptiveAnc",
+    "AutoOffTimer",
+    "BaseNoiseControl",
+    "Battery (charger events)",
+    "DynamicBass",
+    "EqGain bass/mids/treble -6..+6 dB",
+    "GetColor",
+    "McuFirmwareVersion",
+    "DspFirmwareVersion (routed to the GAIA manager: app quirk)",
+    "Mimi hearing profile (push-to-test)",
+    "Multipoint",
+    "OnEarDetection",
+    "RealBluePro2TouchControls (media + call)",
+    "SoundIcons",
+    "VoiceAssistant",
+    "Ldac, Spatializer, AuracastReceiver, SmartTransparency, AutoOffWhileAnc (declared, no implementation)",
+    "UserManual"
+   ],
+   "colours": [
+    "NIGHT_BLACK 0",
+    "TITANIUM_GRAY 13"
+   ],
+   "evidence": "w7.w (RealBluePro2): u() names, w() display name, y() number, z() feature set, J() colours, B() presets; family from n7.q.l",
+   "status": "read",
+   "kind_status": "inferred (no BatteryTws)",
+   "eq_presets": "NEUTRAL 0/0/0, BASS +6/0/-2, TREBLE -2/0/+6, VOICE -4/+6/-2, NIGHT -6/0/+3 (bass/mids/treble dB)"
+  },
+  {
+   "name": "REAL BLUE TWS 2",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Teufel REAL BLUE TWS 2",
+    "TRBTWS2_BLE"
+   ],
+   "product_ids": {
+    "teufel_model_number": 48,
+    "note": "w7.M.y(): used to match firmware-update catalogue entries; not seen compared with anything the device sends"
+   },
+   "chip": "Airoha",
+   "protocol_family": "race",
+   "transport": "Classic Bluetooth RFCOMM on 00000000-0000-0000-0099-AABBCCDDEEFF; Airoha RACE frames with Teufel EExx ids (PROTOCOL.md section 4)",
+   "features": [
+    "BluetoothFirmwareVersion",
+    "AutoOffTimer 0..10800 s, cannot disable",
+    "BaseNoiseControl via Airoha 0E06/0901",
+    "BatteryTws",
+    "ConnectionStatesTws",
+    "PlayfulEqualizer (asset coefficients)"
+   ],
+   "colours": [
+    "NIGHT_BLACK 0",
+    "PEARL_WHITE 1"
+   ],
+   "evidence": "w7.y (RealBlueTws2): u() names, w() display name, y() number, z() feature set, J() colours, B() presets; family from n7.q.l",
+   "status": "read",
+   "kind_status": "read (BatteryTws)"
+  },
+  {
+   "name": "REAL BLUE TWS 3",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "REAL BLUE TWS 3",
+    "trbtws3_ble",
+    "Teufel REAL BLUE TWS 3"
+   ],
+   "product_ids": {
+    "teufel_model_number": 49,
+    "note": "w7.M.y(): used to match firmware-update catalogue entries; not seen compared with anything the device sends"
+   },
+   "chip": "Airoha",
+   "protocol_family": "race",
+   "transport": "Classic Bluetooth RFCOMM on 00000000-0000-0000-0099-AABBCCDDEEFF; Airoha RACE frames with Teufel EExx ids (PROTOCOL.md section 4)",
+   "features": [
+    "BluetoothFirmwareVersion",
+    "AirohaTwsUpgrade (never send)",
+    "AutoOffTimer",
+    "BaseNoiseControl",
+    "BatteryTws",
+    "ConnectionStatesTws",
+    "GetColor",
+    "Multipoint",
+    "PlayfulEqualizer (asset coefficients)",
+    "RealBlueTws3TouchControls",
+    "TwsOnEarDetection"
+   ],
+   "colours": [
+    "NIGHT_BLACK 0",
+    "PURE_WHITE 14",
+    "STEEL_BLUE 2",
+    "MISTY_GREEN 17"
+   ],
+   "evidence": "w7.z (RealBlueTws3): u() names, w() display name, y() number, z() feature set, J() colours, B() presets; family from n7.q.l",
+   "status": "read",
+   "kind_status": "read (BatteryTws)"
+  },
+  {
+   "name": "MOTIV GO 2",
+   "kind": "speaker",
+   "bluetooth_names": [
+    "MOTIV GO 2",
+    "TMOGO2_BLE",
+    "Teufel MotivGo2"
+   ],
+   "product_ids": {
+    "teufel_model_number": 64,
+    "note": "w7.M.y(): used to match firmware-update catalogue entries; not seen compared with anything the device sends"
+   },
+   "chip": "Actions Semiconductor (app platform name ACTIONS; control uses the Teufel GAIA v1 command set)",
+   "protocol_family": "actions",
+   "transport": "Classic Bluetooth RFCOMM; GAIA v1 frames, vendor 2CC2 (PROTOCOL.md sections 2 and 5)",
+   "features": [
+    "BluetoothFirmwareVersion",
+    "GetColor",
+    "UserManual",
+    "ActionsUpgrade (never send)",
+    "AutoOffTimer (no range)",
+    "Battery (charger events)",
+    "Dynamore",
+    "EqGain bass/treble -6..+6 dB",
+    "LedBrightness {0, 8, 36, 85}",
+    "MasterVolume (no range)",
+    "Multipoint",
+    "PartyLinkBroadcast",
+    "PartyLinkTws (swap)",
+    "SoundIcons",
+    "SoundMode (eco flag)",
+    "Source"
+   ],
+   "colours": [
+    "NIGHT_BLACK 0",
+    "SILVER_WHITE 10",
+    "SOFT_LAVENDER 27"
+   ],
+   "evidence": "w7.o (MotivGo2): u() names, w() display name, y() number, z() feature set, J() colours, B() presets; family from n7.q.l",
+   "status": "read",
+   "kind_status": "read",
+   "sources": "BLUETOOTH, USB",
+   "eq_presets": "Neutral 0/0, Bass 5/-1, Ambient -4/-2, Podcast -3/3, Night -6/1, Party 4/3, Outdoor 1/5"
+  },
+  {
+   "name": "MYND",
+   "kind": "speaker",
+   "bluetooth_names": [
+    "TMYND_BLE",
+    "MYND",
+    "ECO Speaker"
+   ],
+   "product_ids": {
+    "teufel_model_number": 63,
+    "note": "w7.M.y(): used to match firmware-update catalogue entries; not seen compared with anything the device sends"
+   },
+   "chip": "Actions Semiconductor (app platform name ACTIONS; control uses the Teufel GAIA v1 command set)",
+   "protocol_family": "actions",
+   "transport": "Classic Bluetooth RFCOMM; GAIA v1 frames, vendor 2CC2 (PROTOCOL.md sections 2 and 5)",
+   "features": [
+    "BluetoothFirmwareVersion",
+    "GetColor",
+    "UserManual",
+    "ActionsUpgrade (never send)",
+    "AutoOffTimer 0..10800 s",
+    "Battery (charger events)",
+    "BatteryHealth (capacity, battery-friendly charging)",
+    "DspFirmwareVersion",
+    "EqGain bass/treble -6..+6 dB",
+    "LedBrightness 0..100",
+    "MasterMuted (events)",
+    "MasterVolume 0..100",
+    "McuFirmwareVersion",
+    "Multipoint",
+    "PartyLinkBroadcast",
+    "SoundIcons, inverted",
+    "SoundMode (eco flag)",
+    "Source"
+   ],
+   "colours": [
+    "WARM_BLACK 19",
+    "WARM_WHITE 20",
+    "LIGHT_MINT 22",
+    "WILD_BERRY 21"
+   ],
+   "evidence": "w7.p (Mynd): u() names, w() display name, y() number, z() feature set, J() colours, B() presets; family from n7.q.l",
+   "status": "read",
+   "kind_status": "read",
+   "sources": "BLUETOOTH, AUX, USB",
+   "eq_presets": "Neutral 0/0, Bass 5/0, Ambient -4/-3, Podcast -3/2, Night -5/1, Party 4/3, Outdoor 2/4"
+  },
+  {
+   "name": "ROCKSTER 2",
+   "kind": "speaker",
+   "bluetooth_names": [
+    "TRO2_CH1_BLE",
+    "ROCKSTER 2 Channel 1",
+    "ROCKSTER 2 Ch.1",
+    "Teufel ROCKSTER 2 Ch.1"
+   ],
+   "product_ids": {
+    "teufel_model_number": 65,
+    "note": "w7.M.y(): used to match firmware-update catalogue entries; not seen compared with anything the device sends"
+   },
+   "chip": "Actions Semiconductor (app platform name ACTIONS; control uses the Teufel GAIA v1 command set)",
+   "protocol_family": "actions",
+   "transport": "Classic Bluetooth RFCOMM; GAIA v1 frames, vendor 2CC2 (PROTOCOL.md sections 2 and 5)",
+   "features": [
+    "BluetoothFirmwareVersion",
+    "GetColor",
+    "UserManual",
+    "ActionsUpgrade (never send)",
+    "Battery (charger events)",
+    "Dmx light show",
+    "DspFirmwareVersion",
+    "InternalBattery",
+    "LedBrightness {2, 6, 24, 100}",
+    "MasterVolume 0..100",
+    "McuFirmwareVersion",
+    "PartyLinkBroadcast",
+    "PartyLinkTws (no swap)",
+    "SoundIcons",
+    "SoundMode standard/user EQ/outdoor/eco",
+    "SourceMuted (microphone)",
+    "UserPanelLocked",
+    "VoiceClarity"
+   ],
+   "colours": [
+    "NIGHT_BLACK 0"
+   ],
+   "evidence": "w7.C3388A (Rockster2): u() names, w() display name, y() number, z() feature set, J() colours, B() presets; family from n7.q.l",
+   "status": "read",
+   "kind_status": "read",
+   "sources": "BLUETOOTH, USB (declared; no Source feature)",
+   "note": "The second unit name \"ROCKSTER 2 Channel 2\" is in v7.C0.H and is never controlled"
+  },
+  {
+   "name": "ROCKSTER CROSS 2",
+   "kind": "speaker",
+   "bluetooth_names": [
+    "TROCRO2_BLE",
+    "ROCKSTER CROSS 2",
+    "Teufel ROCKSTER CROSS 2"
+   ],
+   "product_ids": {
+    "teufel_model_number": 46,
+    "note": "w7.M.y(): used to match firmware-update catalogue entries; not seen compared with anything the device sends"
+   },
+   "chip": "Actions Semiconductor (app platform name ACTIONS; control uses the Teufel GAIA v1 command set)",
+   "protocol_family": "actions",
+   "transport": "Classic Bluetooth RFCOMM; GAIA v1 frames, vendor 2CC2 (PROTOCOL.md sections 2 and 5)",
+   "features": [
+    "BluetoothFirmwareVersion",
+    "GetColor",
+    "UserManual",
+    "ActionsUpgrade (never send)",
+    "AutoOffTimer (no range)",
+    "Battery",
+    "EqGain bass/treble -6..+6 dB",
+    "LedBrightness {0, 25, 50, 100}",
+    "MasterMuted (polled)",
+    "MasterVolume 0..100",
+    "PartyLinkBroadcast",
+    "PartyLinkTws (swap)",
+    "SoundIcons, inverted",
+    "SoundMode standard/user EQ/outdoor/eco",
+    "Source"
+   ],
+   "colours": [
+    "RED_BLACK 11",
+    "GREEN_BLACK 23",
+    "LIGHT_GRAY 24"
+   ],
+   "evidence": "w7.C3390C (RocksterCross2): u() names, w() display name, y() number, z() feature set, J() colours, B() presets; family from n7.q.l",
+   "status": "read",
+   "kind_status": "read",
+   "sources": "BLUETOOTH, AUX, USB",
+   "eq_presets": "Neutral 0/0, Bass 5/0, Ambient -4/-3, Podcast -3/2, Night -5/1, Party 4/3"
+  },
+  {
+   "name": "F x T ROCKSTER CROSS 2",
+   "kind": "speaker",
+   "bluetooth_names": [
+    "F x T ROCKSTER CROSS 2",
+    "FxT ROCKSTER CROSS 2"
+   ],
+   "product_ids": {
+    "teufel_model_number": 61,
+    "note": "w7.M.y(): used to match firmware-update catalogue entries; not seen compared with anything the device sends"
+   },
+   "chip": "Actions Semiconductor (app platform name ACTIONS; control uses the Teufel GAIA v1 command set)",
+   "protocol_family": "actions",
+   "transport": "Classic Bluetooth RFCOMM; GAIA v1 frames, vendor 2CC2 (PROTOCOL.md sections 2 and 5)",
+   "features": [
+    "same feature set object as ROCKSTER CROSS 2"
+   ],
+   "colours": [
+    "FENDER_BLACK_WHITE 9"
+   ],
+   "evidence": "w7.C3391D (RocksterCross2Fender): u() names, w() display name, y() number, z() feature set, J() colours, B() presets; family from n7.q.l",
+   "status": "read",
+   "kind_status": "read",
+   "sources": "BLUETOOTH, AUX, USB",
+   "eq_presets": "as ROCKSTER CROSS 2"
+  },
+  {
+   "name": "ROCKSTER EDGE",
+   "kind": "speaker",
+   "bluetooth_names": [
+    "TROEDGE_BLE",
+    "ROCKSTER EDGE",
+    "COMPACT",
+    "ROCKSTER COMPACT",
+    "TROCOM_BLE"
+   ],
+   "product_ids": {
+    "teufel_model_number": 70,
+    "note": "w7.M.y(): used to match firmware-update catalogue entries; not seen compared with anything the device sends"
+   },
+   "chip": "Actions Semiconductor (app platform name ACTIONS; control uses the Teufel GAIA v1 command set)",
+   "protocol_family": "actions",
+   "transport": "Classic Bluetooth RFCOMM; GAIA v1 frames, vendor 2CC2 (PROTOCOL.md sections 2 and 5)",
+   "features": [
+    "BluetoothFirmwareVersion",
+    "GetColor",
+    "UserManual",
+    "ActionsUpgrade (never send)",
+    "AutoOffTimer 0..10800 s",
+    "Battery",
+    "EqGain bass/treble -10..+10 dB",
+    "LedBrightness 0..100",
+    "MasterVolume 0..100",
+    "McuFirmwareVersion",
+    "Multipoint",
+    "PartyLinkBroadcast",
+    "PartyLinkTws (swap)",
+    "PartyLinkWired (declared, not implemented)",
+    "SoundIcons",
+    "SoundMode standard/outdoor (no eco)",
+    "Source (XLR button writes the AUX code)",
+    "SourceClipping (not implemented)",
+    "UserPanelLocked",
+    "XlrInput (not implemented)"
+   ],
+   "colours": [
+    "RED_BLACK 11",
+    "GREEN_BLACK 23",
+    "NIGHT_BLACK 0"
+   ],
+   "evidence": "w7.C3392E (RocksterEdge): u() names, w() display name, y() number, z() feature set, J() colours, B() presets; family from n7.q.l",
+   "status": "read",
+   "kind_status": "read",
+   "sources": "BLUETOOTH, AUX, USB, XLR",
+   "eq_presets": "Neutral 0/0, Bass 5/-1, Ambient -4/-2, Podcast -3/4, Night -5/1, Party 4/3",
+   "note": "Not in the discovery list f29429a; recognised only when already connected"
+  },
+  {
+   "name": "ROCKSTER GO 2",
+   "kind": "speaker",
+   "bluetooth_names": [
+    "ROCKSTER GO",
+    "F x T ROCKSTER GO 2",
+    "ROCKSTER GO 2",
+    "Teufel Rockster Go 2",
+    "FxT ROCKSTER GO 2"
+   ],
+   "product_ids": {
+    "teufel_model_number": 58,
+    "note": "w7.M.y(): used to match firmware-update catalogue entries; not seen compared with anything the device sends"
+   },
+   "chip": "Actions Semiconductor (app platform name ACTIONS; control uses the Teufel GAIA v1 command set)",
+   "protocol_family": "actions",
+   "transport": "Classic Bluetooth RFCOMM; GAIA v1 frames, vendor 2CC2 (PROTOCOL.md sections 2 and 5)",
+   "features": [
+    "BluetoothFirmwareVersion",
+    "GetColor",
+    "UserManual",
+    "ActionsUpgrade (never send)",
+    "AutoOffTimer (no range)",
+    "Battery",
+    "Dynamore",
+    "EqGain bass/treble -6..+6 dB",
+    "LedBrightness 0..100",
+    "MasterVolume 0..100",
+    "Multipoint",
+    "PartyLinkBroadcast (same model only)",
+    "PartyLinkTws (swap)",
+    "SoundIcons",
+    "SoundMode (eco flag)",
+    "Source"
+   ],
+   "colours": [
+    "NIGHT_BLACK 0",
+    "FENDER_BLACK_WHITE 9",
+    "RED_BLACK 11",
+    "GREY_BLACK 12"
+   ],
+   "evidence": "w7.C3393F (RocksterGo2): u() names, w() display name, y() number, z() feature set, J() colours, B() presets; family from n7.q.l",
+   "status": "read",
+   "kind_status": "read",
+   "sources": "BLUETOOTH, USB",
+   "eq_presets": "Neutral 0/0, Bass 5/-1, Ambient -4/-2, Podcast -3/3, Night -6/1, Party 4/3, Outdoor 1/5"
+  },
+  {
+   "name": "ROCKSTER NEO",
+   "kind": "speaker",
+   "bluetooth_names": [
+    "TRONEO_BLE",
+    "ROCKSTER NEO",
+    "Teufel ROCKSTER NEO"
+   ],
+   "product_ids": {
+    "teufel_model_number": 62,
+    "note": "w7.M.y(): used to match firmware-update catalogue entries; not seen compared with anything the device sends"
+   },
+   "chip": "Actions Semiconductor (app platform name ACTIONS; control uses the Teufel GAIA v1 command set)",
+   "protocol_family": "actions",
+   "transport": "Classic Bluetooth RFCOMM; GAIA v1 frames, vendor 2CC2 (PROTOCOL.md sections 2 and 5)",
+   "features": [
+    "BluetoothFirmwareVersion",
+    "GetColor",
+    "UserManual",
+    "ActionsUpgrade (never send)",
+    "AutoOffTimer (no range)",
+    "Battery",
+    "DspFirmwareVersion",
+    "EqGain bass/mids/treble -10..+10 dB",
+    "InternalBattery",
+    "LedBrightness {3, 15, 100}",
+    "MasterMuted (events)",
+    "MasterVolume 0..100",
+    "McuFirmwareVersion",
+    "Multipoint",
+    "PartyLinkBroadcast",
+    "PartyLinkTws (no swap)",
+    "PartyLinkWired (declared, not implemented)",
+    "SoundIcons",
+    "SoundMode standard/user EQ/outdoor/eco"
+   ],
+   "colours": [
+    "RED_BLACK 11"
+   ],
+   "evidence": "w7.C3394G (RocksterNeo): u() names, w() display name, y() number, z() feature set, J() colours, B() presets; family from n7.q.l",
+   "status": "read",
+   "kind_status": "read",
+   "sources": "BLUETOOTH, LINE_IN_1, LINE_IN_2 (declared; no Source feature)",
+   "eq_presets": "Bass 8/0/-2, Treble -2/0/8, Voice -4/6/-2, Night -10/0/3, Party 6/-3/6 (bass/mids/treble dB)"
+  },
+  {
+   "name": "F x T ROCKSTER NEO",
+   "kind": "speaker",
+   "bluetooth_names": [
+    "F x T ROCKSTER NEO",
+    "FxT ROCKSTER NEO"
+   ],
+   "product_ids": {
+    "teufel_model_number": 67,
+    "note": "w7.M.y(): used to match firmware-update catalogue entries; not seen compared with anything the device sends"
+   },
+   "chip": "Actions Semiconductor (app platform name ACTIONS; control uses the Teufel GAIA v1 command set)",
+   "protocol_family": "actions",
+   "transport": "Classic Bluetooth RFCOMM; GAIA v1 frames, vendor 2CC2 (PROTOCOL.md sections 2 and 5)",
+   "features": [
+    "same feature set object as ROCKSTER NEO"
+   ],
+   "colours": [
+    "FENDER_BLACK_WHITE 9"
+   ],
+   "evidence": "w7.C3395H (RocksterNeoFender): u() names, w() display name, y() number, z() feature set, J() colours, B() presets; family from n7.q.l",
+   "status": "read",
+   "kind_status": "read",
+   "sources": "as ROCKSTER NEO",
+   "eq_presets": "as ROCKSTER NEO"
+  }
+ ]
+}

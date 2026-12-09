@@ -1,0 +1,129 @@
+{
+  "models": [
+    {
+      "name": "Free BYRD",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Free BYRD"
+      ],
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "equalizer",
+        "custom_eq",
+        "multipoint",
+        "sidetone",
+        "enhancement",
+        "gaming",
+        "auto_pause",
+        "led_brightness"
+      ],
+      "protocol": "gaia3-bhp",
+      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes",
+      "status": "inferred"
+    },
+    {
+      "name": "Amiron wireless",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "Amiron wireless"
+      ],
+      "features": [
+        "battery",
+        "equalizer",
+        "sidetone",
+        "led_brightness",
+        "voice_prompts"
+      ],
+      "protocol": "gaia1",
+      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes",
+      "status": "inferred"
+    },
+    {
+      "name": "Aventho wireless",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "Aventho wireless"
+      ],
+      "features": [
+        "battery",
+        "equalizer",
+        "sidetone",
+        "led_brightness",
+        "voice_prompts"
+      ],
+      "protocol": "gaia1",
+      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes",
+      "status": "inferred"
+    },
+    {
+      "name": "Lagoon ANC",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "Lagoon ANC"
+      ],
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "equalizer",
+        "sidetone",
+        "led_brightness",
+        "voice_prompts"
+      ],
+      "protocol": "gaia1",
+      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes",
+      "status": "inferred"
+    },
+    {
+      "name": "Blue BYRD (2nd generation)",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Blue BYRD (2nd generation)"
+      ],
+      "features": [
+        "battery",
+        "voice_prompts",
+        "led_brightness"
+      ],
+      "protocol": "gaia1",
+      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes",
+      "status": "inferred"
+    },
+    {
+      "name": "Blue BYRD ANC (2nd generation)",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Blue BYRD ANC (2nd generation)"
+      ],
+      "features": [
+        "battery",
+        "anc",
+        "transparency",
+        "voice_prompts",
+        "led_brightness"
+      ],
+      "protocol": "gaia1",
+      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes",
+      "status": "inferred"
+    },
+    {
+      "name": "Xelento wireless (2nd generation)",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Xelento wireless (2nd generation)"
+      ],
+      "features": [
+        "battery",
+        "equalizer",
+        "sidetone",
+        "led_brightness",
+        "voice_prompts"
+      ],
+      "protocol": "gaia1",
+      "evidence": "MIY 2.10.0.1928 assets/capabilities.json; strings; bd.headphone property and GAIA classes",
+      "status": "inferred"
+    }
+  ]
+}

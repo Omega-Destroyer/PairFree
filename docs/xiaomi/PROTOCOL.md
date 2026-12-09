@@ -134,7 +134,7 @@ Types observed:
 
 Battery type 7 is three bytes in the order left, right, case. Each byte is `bit 7 = charging`, `low 7 bits = percent`. `0xFF` means the value is not available. The case byte is only meaningful while the buds sit in the case; when they are worn the firmware may report `0xFF` and the app hides the case column. Type 2 is a separate single quantity and is not the three-cell row the app shows.
 
-`GET_DEVICE_RUN_INFO` (0x09) uses the same request mask and attribute shape. Its type 0 is the EDR address, type 1 the BLE address, and type 11 a status byte for ANC, EDR, power, TWS role and auto-play. PairFree does not need the addresses.
+`GET_DEVICE_RUN_INFO` (0x09) uses the same request mask and attribute shape. Its type 0 is the EDR address, type 1 the BLE address, and type 11 a status byte for ANC, EDR, power, TWS role and auto-play. PairFree can ignore the addresses.
 
 ## 5. Device config
 
@@ -171,8 +171,8 @@ Config ids used by the settings in this package:
 | 72 | adaptive volume | one byte, 00 off, 01 on; `DeviceConfigAdaptiveVolume` writes 1 for on and 0 for off |
 | 83 | dongle gesture | two bytes `[setType, action]`; not the earbud gesture id |
 | 102 | smart noise status | read-only status |
-| 112 | recording config | recording feature, not implemented |
-| 113 | recording gesture | recording feature, not implemented |
+| 112 | recording config | recording feature, see `OPEN.md` |
+| 113 | recording gesture | recording feature, see `OPEN.md` |
 | 114 | case sound list | case feature |
 | 115 | case sound config | case feature |
 | 116 | case sound set | case feature |

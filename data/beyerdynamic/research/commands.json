@@ -305,6 +305,31 @@
       "evidence": "Command.PLOG_GET_STATS_COUNTERS",
       "status": "read",
       "unused_reason": "Playback statistics are not displayed by PairFree."
+    },
+    {
+      "id": "legacy:spp",
+      "name": "LEGACY_SPP_PROPERTY",
+      "direction": "read",
+      "payload": "55 | length u16 big-endian | service id u8 | payload | AA. The length counts the service id, payload and the trailing AA. Service discovery is 55 00 06 00 00 AA; a read is 55 00 06 <service id> 00 AA; a write adds the payload before AA.",
+      "values": "The service id is the property id from LegacyProperty.SubProperty; id 13 is the equalizer.",
+      "reply": "The reply has the same 55 ... AA frame; the first payload byte is the property id and the second is the written length for an acknowledgement.",
+      "models": "Amiron wireless, Aventho wireless, Lagoon ANC",
+      "screen": "All legacy settings",
+      "evidence": "SppInterface (SPP_UUID 00001101-...), SppService.readCommand/writeCommand, SppServiceRecord.toService, LegacyProperty",
+      "status": "read",
+      "unused_reason": "Transport frame used by every legacy property; property 13 is the equalizer control."
+    },
+    {
+      "id": "legacy:property-13",
+      "name": "LEGACY_EQUALIZER",
+      "direction": "read",
+      "payload": "Legacy SPP service id 13. Read: 55 00 06 0D 00 AA. Write: 55 00 08 0D <value> AA, where value is one byte: bit 3 enabled, bits 0-2 preset.",
+      "values": "Preset 0 Original, 1 Bass boost, 2 Warm, 3 Smooth treble, 4 V shape, 5 Speech; 6 and 7 read as Original.",
+      "reply": "The same 55 ... AA frame; the payload starts with service id 0D and the three value bytes.",
+      "models": "Amiron wireless, Aventho wireless, Lagoon ANC",
+      "screen": "Sound",
+      "evidence": "LegacyProperty.SubProperty.Equalizer (id 13, payload size 3); EqualizerState; EqualizerPreset",
+      "status": "read"
     }
   ]
 }

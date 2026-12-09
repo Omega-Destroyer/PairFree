@@ -6,8 +6,8 @@ The labels are the English strings in MIY 2.10.0.1928 and the names in the BHP p
 |---|---|---|---|---|
 | Home | Battery | info | percentage and charging state | BHP status 21 |
 | About | Firmware version | info | string | BHP version 0; GAIA v1 `0300` |
-| Sound | ANC | choice | Off, Transparent, On | BHP settings field 13 |
-| Sound | Equalizer | choice | Original, Bass boost, Warm, Smooth treble, V shape, Speech, HiFi | BHP settings field 10 |
+| Sound | ANC | choice | Off, Transparent, On | BHP settings field 13 (BHP models only; the legacy models have no ANC property) |
+| Sound | Equalizer | choice | Original, Bass boost, Warm, Smooth treble, V shape, Speech, HiFi | BHP settings field 10; legacy property 13 |
 | Sound | Configuration | eq | custom curve | BHP EQ 26/27 |
 | Settings | Multipoint | choice | Singlepoint, Multipoint, Barge-in | BHP settings field 21 |
 | Settings | Sidetone | toggle | Off, On | BHP settings field 9 |
@@ -69,4 +69,19 @@ The app's string table calls bank 6 "Brilliance" and its detail line "HiFi enhan
 
 ## Legacy products
 
-Amiron wireless, Aventho wireless, Lagoon ANC, Blue BYRD, Blue BYRD ANC and Xelento use the GAIA v1 property layer. Their capabilities come from `assets/capabilities.json`; the same labels apply, but the values are read and written through the legacy property UUIDs.
+Amiron wireless, Aventho wireless and Lagoon ANC use the legacy property protocol over plain RFCOMM `00001101-0000-1000-8000-00805F9B34FB`. Their capabilities come from `assets/capabilities.json`.
+
+The legacy equalizer is property 13, a 3-byte payload whose third byte holds `enabled << 3 | preset`:
+
+| Raw | Label |
+|---|---|
+| 0 | Original |
+| 1 | Bass boost |
+| 2 | Warm |
+| 3 | Smooth treble |
+| 4 | V shape |
+| 5 | Speech |
+
+`assets/capabilities.json` has no `AncMode` entry for Amiron, Aventho or Lagoon ANC, and `LegacyProperty.Companion.invoke` throws for `BdProperty.AncMode`; the app has no legacy ANC write for these three.
+
+Blue BYRD (2nd generation), Blue BYRD ANC (2nd generation), Xelento wireless (2nd generation) and Free BYRD use the BHP route, not the legacy property route.

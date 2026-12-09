@@ -1,0 +1,239 @@
+{
+  "vendor": "realme",
+  "vectors": [
+    {
+      "name": "battery status, two entries",
+      "input": {
+        "command": 33030,
+        "sequence": 1,
+        "payload": "status=0, count=2, left=100, right=95"
+      },
+      "bytes": "AA 0D 00 00 06 81 01 06 00 00 02 01 64 02 5F",
+      "evidence": "PollCommandManager.W; CommandUtil.d; BatteryInfo; Packet.a; OPPOv1Wrapper.m",
+      "status": "read"
+    },
+    {
+      "name": "set noise cancellation (wire value 8)",
+      "input": {
+        "command": 1028,
+        "sequence": 0,
+        "payload": "action=1, type=1, value=8 (Noise cancellation/Deep)"
+      },
+      "bytes": "AA 0A 00 00 04 04 00 03 00 01 01 08",
+      "evidence": "SetCommandManager.a; TLHeadsetConnectionImp.H6; SdkProtocol.NOISE_REDUCTION_VALUE; Packet.a; OPPOv1Wrapper.m",
+      "status": "read"
+    },
+    {
+      "name": "set one key function: play/pause",
+      "input": {
+        "command": 1025,
+        "sequence": 0,
+        "payload": "count=1, device_type=1, button=1, key=1, function=1"
+      },
+      "bytes": "AA 0C 00 00 01 04 00 05 00 01 01 01 01 01",
+      "evidence": "SetCommandManager.s; ParamsConverter.r; KeyFunctionInfo; Packet.a; OPPOv1Wrapper.m",
+      "status": "read"
+    },
+    {
+      "name": "set EQ preset 1",
+      "input": {
+        "command": 1030,
+        "sequence": 0,
+        "payload": "eq_id=1"
+      },
+      "bytes": "AA 08 00 00 06 04 00 01 00 01",
+      "evidence": "SetCommandManager.n; TLHeadsetConnectionImp.M6; Packet.a; OPPOv1Wrapper.m",
+      "status": "read"
+    },
+    {
+      "name": "set standby timer 30 minutes",
+      "input": {
+        "command": 1034,
+        "sequence": 0,
+        "payload": "minutes=30"
+      },
+      "bytes": "AA 08 00 00 0A 04 00 01 00 1E",
+      "evidence": "SetCommandManager.k; TLHeadsetConnectionImp.u6; Packet.a; OPPOv1Wrapper.m",
+      "status": "read"
+    },
+    {
+      "name": "start find earbuds",
+      "input": {
+        "command": 1024,
+        "sequence": 0,
+        "payload": "enabled=1"
+      },
+      "bytes": "AA 08 00 00 00 04 00 01 00 01",
+      "evidence": "SetCommandManager.q; Packet.a; OPPOv1Wrapper.m",
+      "status": "read"
+    },
+    {
+      "name": "enable game mode",
+      "input": {
+        "command": 1027,
+        "sequence": 0,
+        "payload": "feature_id=6, enabled=1"
+      },
+      "bytes": "AA 09 00 00 03 04 00 02 00 06 01",
+      "evidence": "SetCommandManager.y; TLHeadsetConnectionImp.B6; Packet.a; OPPOv1Wrapper.m",
+      "status": "read"
+    },
+    {
+      "name": "query noise cycle value 11",
+      "input": {
+        "command": 1028,
+        "sequence": 1,
+        "payload": "action=2, type=1, value=11"
+      },
+      "bytes": "AA 0A 00 00 04 04 01 03 00 02 01 0B",
+      "evidence": "SetCommandManager.a; TLHeadsetConnectionImp.I6; Packet.a; OPPOv1Wrapper.m",
+      "status": "read"
+    },
+    {
+      "name": "enable volume enhancer",
+      "input": {
+        "command": 1031,
+        "sequence": 0,
+        "payload": "enabled=1"
+      },
+      "bytes": "AA 08 00 00 07 04 00 01 00 01",
+      "evidence": "SetCommandManager.r; TLHeadsetConnectionImp.D6; Packet.a; OPPOv1Wrapper.m",
+      "status": "read"
+    },
+    {
+      "name": "get product id",
+      "input": {
+        "description": "input: command=259, sequence=0, payload empty"
+      },
+      "bytes": "AA 07 00 00 03 01 00 00 00",
+      "evidence": "PollCommandManager.E; PollCommandManager.n0; Packet.a; OPPOv1Wrapper.m",
+      "status": "read"
+    },
+    {
+      "name": "get capabilities",
+      "input": {
+        "description": "input: command=256, sequence=0, payload empty"
+      },
+      "bytes": "AA 07 00 00 00 01 00 00 00",
+      "evidence": "PollCommandManager.t0; PollCommandManager.l0; Protocol.b2; Packet.a; OPPOv1Wrapper.m",
+      "status": "read"
+    },
+    {
+      "name": "get MTU, requested 512",
+      "input": {
+        "description": "input: command=257, sequence=0, payload=0x0200"
+      },
+      "bytes": "AA 09 00 00 01 01 00 02 00 02 00",
+      "evidence": "PollCommandManager.D; PollCommandManager.m0; Packet.a; OPPOv1Wrapper.m",
+      "status": "read"
+    },
+    {
+      "name": "set protocol version 0.0.1",
+      "input": {
+        "description": "input: command=260, sequence=0, payload=ascii 0.0.1"
+      },
+      "bytes": "AA 0C 00 00 04 01 00 05 00 30 2E 30 2E 31",
+      "evidence": "PollCommandManager.B; Packet.a; OPPOv1Wrapper.m",
+      "status": "read"
+    },
+    {
+      "name": "get high volume state",
+      "input": {
+        "description": "input: command=272, sequence=0, payload empty"
+      },
+      "bytes": "AA 07 00 00 10 01 00 00 00",
+      "evidence": "PollCommandManager.j; RequestCommandManager.c; Packet.a; OPPOv1Wrapper.m",
+      "status": "read"
+    },
+    {
+      "name": "get ear language",
+      "input": {
+        "description": "input: command=288, sequence=0, payload empty"
+      },
+      "bytes": "AA 07 00 00 20 01 00 00 00",
+      "evidence": "PollCommandManager.m; PollCommandManager.R; Packet.a; OPPOv1Wrapper.m",
+      "status": "read"
+    },
+    {
+      "name": "get multi bass engine",
+      "input": {
+        "description": "input: command=300, sequence=0, payload empty"
+      },
+      "bytes": "AA 07 00 00 2C 01 00 00 00",
+      "evidence": "PollCommandManager.v; PollCommandManager.S; CommandUtil.l; Packet.a; OPPOv1Wrapper.m",
+      "status": "read"
+    },
+    {
+      "name": "get notification capabilities",
+      "input": {
+        "description": "input: command=512, sequence=0, payload empty"
+      },
+      "bytes": "AA 07 00 00 00 02 00 00 00",
+      "evidence": "NotificationCommandManager.b; NotificationCommandManager.i; Packet.a; OPPOv1Wrapper.m",
+      "status": "read"
+    },
+    {
+      "name": "register two multi-notification events",
+      "input": {
+        "description": "input: command=517, sequence=0, payload=count=2, ids=1,2"
+      },
+      "bytes": "AA 0A 00 00 05 02 00 03 00 02 01 02",
+      "evidence": "NotificationCommandManager.v; Packet.a; OPPOv1Wrapper.m",
+      "status": "read"
+    },
+    {
+      "name": "device pushes operation request action 5",
+      "input": {
+        "description": "input: command=1282, sequence=0, payload=action=5"
+      },
+      "bytes": "AA 08 00 00 02 05 00 01 00 05",
+      "evidence": "RequestCommandManager.h; Packet.a; OPPOv1Wrapper.m",
+      "status": "read"
+    },
+    {
+      "name": "set button long press 1s to play/pause",
+      "input": {
+        "description": "input: command=1025, sequence=0, payload=count=1, device_type=1, button=1, key=4, function=1"
+      },
+      "bytes": "AA 0C 00 00 01 04 00 05 00 01 01 01 04 01",
+      "evidence": "SetCommandManager.s; ParamsConverter.r; Packet.a; OPPOv1Wrapper.m",
+      "status": "read"
+    },
+    {
+      "name": "set button double tap to volume up",
+      "input": {
+        "description": "input: command=1025, sequence=0, payload=count=1, device_type=1, button=1, key=2, function=11"
+      },
+      "bytes": "AA 0C 00 00 01 04 00 05 00 01 01 01 02 0B",
+      "evidence": "SetCommandManager.s; ParamsConverter.A; Packet.a; OPPOv1Wrapper.m",
+      "status": "read"
+    },
+    {
+      "name": "set EQ preset 0 Balanced",
+      "input": {
+        "description": "input: command=1030, sequence=0, payload=eq_id=0"
+      },
+      "bytes": "AA 08 00 00 06 04 00 01 00 00",
+      "evidence": "SetCommandManager.n; TLHeadsetConnectionImp.M6; Packet.a; OPPOv1Wrapper.m",
+      "status": "read"
+    },
+    {
+      "name": "set spatial audio on",
+      "input": {
+        "description": "input: command=1054, sequence=0, payload=enabled=1"
+      },
+      "bytes": "AA 08 00 00 1E 04 00 01 00 01",
+      "evidence": "SetCommandManager.x; SpatialAudioOpHeadset.i; Packet.a; OPPOv1Wrapper.m",
+      "status": "read"
+    },
+    {
+      "name": "set noise mode Normal/Off (wire value 1)",
+      "input": {
+        "description": "input: command=1028, sequence=0, payload=action=1, type=1, value=1"
+      },
+      "bytes": "AA 0A 00 00 04 04 00 03 00 01 01 01",
+      "evidence": "SetCommandManager.a; TLHeadsetConnectionImp.H6; SdkProtocol.NOISE_REDUCTION_VALUE; Packet.a; OPPOv1Wrapper.m",
+      "status": "read"
+    }
+  ]
+}

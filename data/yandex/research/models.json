@@ -1,0 +1,36 @@
+{
+  "_about": "The product the app controls over the protocol in this package. The app's internal device-type table (defpackage.kn3) is keyed by one byte of the BLE advertisement's manufacturer data and lists ~39 Yandex devices by codename; only the two codenames the cherry stack accepts are listed here, because only those carry this protocol. The app holds no marketing model table for them: names reach it from the account/server side.",
+  "models": [
+    {
+      "name": "Yandex Drops",
+      "kind": "earbuds",
+      "bluetooth_names": ["Яндекс Дропс"],
+      "product_ids": [],
+      "product_id_source": "Read from the device at run time, not from the APK: the DeviceInfo property (type 5) carries device_parts (field 4), and each DevicePartInfo holds a device_id string (field 2) beside its firmware versions (field 3) and box state (field 4). The app keeps no product-id table for this family, so nothing in the APK maps a name to an id; the only identifier it matches locally is the BLE advertisement's manufacturer-data byte (company id 0x0905, first byte 0x17 cherry / 0x29 blueberry), which names the family rather than the product.",
+      "chip": "not stated by the app",
+      "features": ["battery", "noise control", "equalizer", "gestures", "in-ear detection", "multipoint", "alice voice", "firmware update", "find my earbuds"],
+      "evidence": "The product name is the Bluetooth name in the user's own PairFree report (issue #249: \"Bluetooth name: Яндекс Дропс\") and the app's own UI strings cherry_device_title (\"Дропс\"), cherry_device_image_description (\"Изображение наушников Дропс\"), iot_location_permission_description_details (\"Чтобы можно было подключить наушники Яндекс Дропс\"). The feature list is the property set the app reads from any cherry device (defpackage.d1d.c, GetState lists nine property types) plus the update flow in res/values/strings.xml.",
+      "status": "read"
+    },
+    {
+      "name": "cherry",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": ["manufacturer data 0x0905, first byte 23 (0x17)"],
+      "chip": "not stated by the app",
+      "features": ["battery", "noise control", "equalizer", "gestures", "in-ear detection", "multipoint", "alice voice", "firmware update"],
+      "evidence": "defpackage.kn3 constant CHERRY(\"cherry\", 23) and defpackage.exl CHERRY(23); defpackage.fhf accepts a scan result only for these types. This is the internal codename of the device family the protocol serves.",
+      "status": "read"
+    },
+    {
+      "name": "blueberry",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": ["manufacturer data 0x0905, first byte 41 (0x29)"],
+      "chip": "not stated by the app",
+      "features": ["battery", "noise control", "equalizer", "gestures", "in-ear detection", "multipoint", "alice voice", "firmware update"],
+      "evidence": "defpackage.kn3 constant BLUEBERRY(\"blueberry\", 41) and defpackage.exl BLUEBERRY(41); the second type the same scan filter and stack accept. Which retail product this codename is was not established from the app.",
+      "status": "read"
+    }
+  ]
+}

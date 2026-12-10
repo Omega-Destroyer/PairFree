@@ -1,0 +1,61 @@
+{
+  "_about": "Hand-built frames. Each is the body of one GATT write to 14bfa8af-f184-4487-ba10-c23450958a96, after the frame-type byte: the write on the wire is 00 followed by bytes. Built by hand from the protobuf field numbers read in the app's generated classes; none was sent to a device.",
+  "vectors": [
+    {
+      "name": "get_props_info_empty",
+      "input": "Protocol.Request{get_props_info_request:{}}",
+      "bytes": "0A00",
+      "evidence": "satelite.Protocol$Request GET_PROPS_INFO_REQUEST_FIELD_NUMBER = 1, encoded in defpackage.d1d.c (branch defpackage.p0d); an empty message is a zero-length field",
+      "status": "inferred"
+    },
+    {
+      "name": "get_prop_all",
+      "input": "Protocol.Request{get_prop_request:{all:true}}",
+      "bytes": "12021001",
+      "evidence": "Protocol$Request field 2 for get_prop_request; Protocol$GetPropRequest ALL_FIELD_NUMBER = 2 (varint bool); the app builds this exact request in defpackage.d1d.c for GetState",
+      "status": "inferred"
+    },
+    {
+      "name": "get_prop_three_types",
+      "input": "Protocol.Request{get_prop_request:{types:[Anc(2), Battery(1), DeviceInfo(5)]}}",
+      "bytes": "12050A03020105",
+      "evidence": "Protocol$GetPropRequest TYPES_FIELD_NUMBER = 1, packed repeated enum; the app's GetStateWithoutBluetoothList list in defpackage.d1d.c holds AiVoice, Anc, AudioStorageInfo, Battery, DeviceInfo, EarDetect, Equalizer, Gestures, Multipoint — the three here are taken from it for a short example",
+      "status": "inferred"
+    },
+    {
+      "name": "set_prop_anc_active",
+      "input": "Protocol.Request{set_prop_request:{values:{anc:{mode:On(2)}}}}",
+      "bytes": "1A060A0412020802",
+      "evidence": "Protocol$Request field 3; Protocol$SetPropRequest VALUES_FIELD_NUMBER = 1; Props$DeviceState ANC_FIELD_NUMBER = 2; Anc$AncValue MODE_FIELD_NUMBER = 1; the mode value 2 is tp0.On (defpackage.tp0)",
+      "status": "inferred"
+    },
+    {
+      "name": "set_prop_anc_off",
+      "input": "Protocol.Request{set_prop_request:{values:{anc:{mode:Off(1)}}}}",
+      "bytes": "1A060A0412020801",
+      "evidence": "same layout as set_prop_anc_active; value 1 is tp0.Off",
+      "status": "inferred"
+    },
+    {
+      "name": "set_prop_anc_adaptive",
+      "input": "Protocol.Request{set_prop_request:{values:{anc:{mode:Adaptive(4)}}}}",
+      "bytes": "1A060A0412020804",
+      "evidence": "same layout; value 4 is tp0.Adaptive (defpackage.tp0)",
+      "status": "inferred"
+    },
+    {
+      "name": "set_prop_anc_active_authenticated",
+      "input": "the frame of set_prop_anc_active plus mac field 100 carrying 16 bytes of HMAC-SHA256(session_key, 0x01 || body)",
+      "bytes": "1A060A0412020802A2061000000000000000000000000000000000",
+      "evidence": "defpackage.tpj.a appends the mac as field 100 (tag A2 06, length 10) after the body; defpackage.h1s.c parses exactly that suffix. The 16 mac bytes here are zero placeholders: a real frame needs the session key from the NOTA handshake, so this vector shows the envelope only and must not be compared as a MAC test.",
+      "status": "inferred"
+    },
+    {
+      "name": "session_start_example",
+      "input": "Protocol.Request{request_id:1, session_start_request:{app_key_id:<8 bytes 00..07>, app_nonce:<16 bytes 00..0F>}}",
+      "bytes": "5A1C0A0800010203040506071210000102030405060708090A0B0C0D0E0F7001",
+      "evidence": "Protocol$Request field 11 for session_start_request and field 14 for request_id; Protocol$SessionStartRequest APP_KEY_ID = 1, APP_NONCE = 2; the app sets request_id 1 for this request in defpackage.lnd",
+      "status": "inferred"
+    }
+  ]
+}

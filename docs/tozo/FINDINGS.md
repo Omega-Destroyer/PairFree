@@ -11,7 +11,7 @@
 
 - **Discovery & Identification:** BLE advertisement Manufacturer Specific Data (`0xFF`) parsing in `BleScanner.parseTozo` (`"WR"` / `"WOER"` markers + Classic MAC + product ID + batch byte), GATT characteristic matching (`b611` write, `b612` notify), and server-side model metadata (`getDeviceListV4`).
 - **Models:** 186 device entries extracted from `HeadsetDeviceType` and `FunctionSupportHelp`, including earbuds (e.g., `TOZO AeroSound6 Pro` marks `0D0E` and `150E`, WuQi chip), headphones, 8 speakers (`PA1`, `PA2`, `HiFi`, `PE1`, `SoundGo`, `PM1`), and smart charging cases.
-- **Commands & Controls:** 62 core commands across battery, firmware version, connection state, ANC modes (7 modes + custom ANC level 1–10 + boot-up remember ANC), 10-band EQ (32 presets + custom 10-band gain/Q), touch gesture mapping (`v1`–`v14`, with `v7` covering `AeroSound6 Pro`), game mode, in-ear detection, dual-device connection, LDAC, L/R volume balance, and ear-canal fit test.
+- **Commands & Controls:** 131 unique `BleBasicCmd` IDs (132 constants total, with `110C` shared by `CB_WALL_PAPER` and `SET_CB_MESSAGE_PUSH`): 62 core commands across battery, firmware version, connection state, ANC modes (7 modes + custom ANC level 1–10 + boot-up remember ANC), 10-band EQ (32 presets + custom 10-band gain/Q), touch gesture mapping (`v1`–`v14`, with `v7` covering `AeroSound6 Pro`), game mode, in-ear detection, dual-device connection, LDAC, L/R volume balance, and ear-canal fit test, plus 69 box/AI/head-tracking/factory commands documented with `unused_reason`.
 - **Test Vectors:** 6 hexadecimal frames generated from `DataEncoderImpl.encode`.
 
 ## What Is Not Covered
@@ -26,7 +26,7 @@
 |---|---|
 | `PROTOCOL.md` | BLE GATT transport, `DataEncoderImpl` frame layout, checksum rule, and worked examples. |
 | `models.json` | 186 TOZO models (earbuds, headphones, speakers, charging cases) with chip families and feature flags. |
-| `commands.json` | 62 commands (`00xx` read, `10xx` write, `20xx` notification) including `never_send` safety flags. |
+| `commands.json` | 131 commands (`00xx` read, `10xx` write, `20xx` notification, plus `01xx`/`11xx`/`21xx` charging-box & unused entries) including `never_send` safety flags. |
 | `settings.md` | Screen-by-screen documentation of user-facing settings, value tables, and dependencies. |
 | `controls.json` | Structured UI controls with exact English labels from `res/values/strings.xml`. |
 | `routing.json` | BLE advert identification (`WR`/`WOER`), `mark` construction, and per-product routing. |

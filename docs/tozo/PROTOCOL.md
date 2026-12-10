@@ -9,10 +9,11 @@
   - **Write (`b611`):** `writeCharacteristicUUID` (Write Without Response, `writeType = 1`). Recorded on `TOZO AeroSound6 Pro`: `0000b611-0000-1000-8000-00805f9b34fb`.
   - **Notify (`b612`):** `readCharacteristicUUID` (enables notification + writes `0x0001` to CCCD `00002902-0000-1000-8000-00805f9b34fb`). Recorded on `TOZO AeroSound6 Pro`: `0000b612-0000-1000-8000-00805f9b34fb`.
   - **OTA Service / Characteristics (Never send):** Service `00007033-0000-1000-8000-00805f9b34fb` (earbuds) or `000001ff-3c17-d293-8e48-14fe2e4da212` (case), characteristics `0000b511-0000-1000-8000-00805f9b34fb` (write) / `0000b512-0000-1000-8000-00805f9b34fb` (notify).
-- **Legacy Chip Paths (`TOZOBleControlImpl.getOrCreateBleManager`):**
-  - `protocol == 0` (or `is_uniform_accord == 2`): Unified TOZO BLE (`BleManagerImpl`).
-  - `protocol == 1`: Airoha SDK (`AirohaBlemanager` / `HeadsetAirohaControl`).
-  - `protocol == 2`: JuXin SDK (`JuXinBlemanager` / `HeadsetJuxinControl`).
+- **Live Code Secondary Transports (`TOZOBleControlImpl.getOrCreateBleManager`):**
+  All three managers below are **live code** instantiated at runtime by `TOZOBleControlImpl.getOrCreateBleManager(device)` based on `device.getProtocol()`:
+  - `protocol == 0` (or `is_uniform_accord == 2`): Unified TOZO BLE (`BleManagerImpl`, documented above).
+  - `protocol == 1`: **Airoha SDK (`AirohaBlemanager` / `HeadsetAirohaControl`)** — uses Classic Bluetooth SPP (`ConnectionProtocol.PROTOCOL_SPP`) with UUID `00000000-0000-0000-0099-AABBCCDDEEFF` (`UuidTable.AIROHA_SPP_UUID`). `HeadsetAirohaControl` translates TOZO UI entities (`HeadsetDataEncoder`) into `com.airoha.sdk` RACE/API calls (ANC, EQ, touch, game mode, battery, firmware version).
+  - `protocol == 2`: **JuXin SDK (`JuXinBlemanager` / `HeadsetJuxinControl`)** — uses BLE GATT (`com.ble.BleController`) with Service `0000faa0-0000-1000-8000-00805f9b34fb`, Write `0000faa1-0000-1000-8000-00805f9b34fb`, and Notify `0000faa2-0000-1000-8000-00805f9b34fb` (CCCD `00002902-...`). `HeadsetJuxinControl` delegates wire framing to `com.chuangyi.lib.bo.BleInterface`.
 
 ## 2. Frame Format (`DataEncoderImpl`)
 

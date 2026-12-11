@@ -33,7 +33,9 @@ The models built on Airoha's chips (the Club Pro+, Reflect Mini NC, Reflect Aero
 Live Free 2, Live Buds 3, Quantum TWS and TWS Air, Quantum 910, Endurance Race 2, Wave Beam 2,
 Vibe Beam 2, Tune 670NC, 770NC, 775NC and 777NC, and Tour Pro 3) take their settings through Airoha's own
 commands instead, on a channel of their own. Paired over LE Audio, they are reached over Bluetooth LE at the
-address the phone paired. PairFree reads which Airoha chip they have first, since a few commands
+address the phone paired; the Tune 670NC, 770NC and Tour Pro 3, which JBL's app opens over LE Audio when the phone connects
+them that way, are tried over Airoha's Bluetooth LE service first when the phone has them connected on LE Audio. On the Wave Beam 2 (and the other
+AB1562 earbuds) the other earbud's charge is a read PairFree relays through the connected one, as JBL's app does. PairFree reads which Airoha chip they have first, since a few commands
 differ between chips, and the device report names it. Their touch controls are written to the
 earbuds' own key maps exactly as JBL's app writes them, on the Live Buds 3, Live Free 2, Quantum TWS
 and TWS Air, Reflect Aero, Reflect Mini NC, Live Free NC+ and Endurance Race 2; the noise cancelling

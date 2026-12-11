@@ -26,6 +26,8 @@
   },
   "not_ours": ["Pixel Watch", "OnePlus Watch", "OnePlus Nord Watch", "OPPO Watch", "Redmi Buds", "Galaxy Watch", "SOUNDPEATS Watch", "Nothing Phone", "CMF Watch", "Knight Buds", "Galaxy Fit", "Galaxy Fit2", "Galaxy Fit3", "Galaxy Ring", "Galaxy Band", "Galaxy Tab", "Galaxy Book", "OPPO Band", "OnePlus Band", "OnePlus Pad", "OPPO Pad", "CMF Phone", "Pixel Tablet", "Pixel Fold"],
   "names": [
+    {"name": "My headphones", "uuids": ["00000000-deca-fade-deca-deafdecacaff", "00001101-0000-1000-8000-00805f9b34fb", "00001108-0000-1000-8000-00805f9b34fb", "0000110b-0000-1000-8000-00805f9b34fb", "0000110e-0000-1000-8000-00805f9b34fb", "0000111e-0000-1000-8000-00805f9b34fb", "9b26d8c0-a8ed-440b-95b0-c4714a518bcc"], "brand": "BOSE", "note": "GitHub issue #324: a Bose QC 45 renamed by its owner listed no service of Bose's app (FEBE, FDD2, Bragi); its BMAP record together with the service 9b26d8c0 identifies it (the real name was not kept in the report)"},
+    {"name": "My headphones", "uuids": ["00000000-deca-fade-deca-deafdecacaff", "00001101-0000-1000-8000-00805f9b34fb"], "brand": null, "note": "BMAP's record alone is a Qualcomm default (Sony, Jabra and Skullcandy list it too), so it does not decide"},
     {"name": "Space Travel 2", "brand": "MOONDROP", "model": "Space Travel 2"},
     {"name": "MOONDROP Pudding", "brand": "MOONDROP", "model": "MOONDROP Pudding"},
     {"name": "Moondrop Golden Ages 2", "brand": "MOONDROP", "model": "Moondrop Golden Ages 2"},

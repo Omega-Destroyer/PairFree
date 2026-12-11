@@ -3113,6 +3113,12 @@ abstract class GenerateMoondropTables : DefaultTask() {
         val legacyGestures = legacy.getValue("gestures") as Map<String, Any?>
         out.appendLine("    public val LEGACY_EARS: Map<Int, String> = mapOf(${legacyEars.entries.joinToString(", ") { "${it.key} to ${str(it.value)}" }})")
         out.appendLine("    public val LEGACY_GESTURES: Map<Int, String> = mapOf(${legacyGestures.entries.joinToString(", ") { "${it.key} to ${str(it.value)}" }})")
+        out.appendLine("    /** The byte of a legacy action that has no gesture. */")
+        out.appendLine("    public const val LEGACY_NONE: Int = ${num(legacy.getValue("none"))}")
+        @Suppress("UNCHECKED_CAST")
+        val legacyOff = legacy.getValue("unavailable") as Map<String, List<String>>
+        out.appendLine("    /** The legacy actions the app offers no row for, by product name. */")
+        out.appendLine("    public val LEGACY_UNAVAILABLE: Map<String, List<String>> = mapOf(${legacyOff.entries.joinToString(", ") { e -> "${str(e.key)} to listOf(${e.value.joinToString(", ") { str(it) }})" }})")
         out.appendLine("    /** DAC gain index to level, by the model's table. */")
         out.appendLine("    public val DAC_GAIN: Map<String, Map<Int, String>> = mapOf(")
         for ((k, v) in dac) {

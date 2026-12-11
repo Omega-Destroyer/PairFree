@@ -3408,10 +3408,9 @@
       "models": [
         "Bose QuietComfort Headphones (product 4075)"
       ],
-      "status": "needs-report",
-      "what": "The app does not follow a mode changed on the headphones (user, issue #106, 2026-12-04, 0.23.1). BoseSession takes any 31.3 STATUS or RESULT as the current mode (status() sets currentMode), so either the headphones do not push it over this link or the push is not a 31.3 STATUS. | 2026-12-09 (issue #106, 0.24.1): the second device report, taken after changing the mode with the headphones' own button, shows 31.3 and 31.4 reading 00 where the first read 03, so the headphones do report the new mode; the report does not say whether PairFree's mode switcher followed it, or whether PairFree's own read asked for it (31.3 is also in the polled reads).",
+      "status": "built",
+      "what": "The app does not follow a mode changed on the headphones (user, issue #106, 2026-12-04, 0.23.1). BoseSession takes any 31.3 STATUS or RESULT as the current mode (status() sets currentMode), so either the headphones do not push it over this link or the push is not a 31.3 STATUS. | 2026-12-09 (issue #106, 0.24.1): the second device report, taken after changing the mode with the headphones' own button, shows 31.3 and 31.4 reading 00 where the first read 03, so the headphones do report the new mode; the report does not say whether PairFree's mode switcher followed it, or whether PairFree's own read asked for it (31.3 is also in the polled reads). | 2026-12-11 (branch fix/bose-moondrop-baseus): the polled reads (30 s, with the battery) now include 31.3 once the mode is known (BoseSession.batteryRequests), so the switch follows a change made with the headphones' button within one round whether or not the headphones push it; the report after the button shows 31.3 and 31.4 changed. Whether they push is still unknown; the user has not said what the screen showed.",
       "reported": "issue #106, 2026-12-04",
-      "needs": "Whether PairFree's mode switcher moves by itself, without leaving the Device tab, within ten seconds of pressing the headphones' mode button (and which mode it shows against the headphones' voice prompt).",
       "read": [
         {
           "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/bose/BoseSession.kt",
@@ -3433,8 +3432,8 @@
       "models": [
         "Bose QuietComfort Headphones (product 4075)"
       ],
-      "status": "needs-report",
-      "what": "In Bose's app the noise cancelling level cannot be changed in the standard Quiet and Aware modes, nor in a mode with wind block on (user's screenshots, issue #106, 2026-12-04). PairFree shows the level slider where the mode's flag bit 0 (level may change) is set (BoseSession.modeLevel) and does not look at the wind flag; the pasted device report held only mode 0's 31.6 reply (19 bytes), so the flags of the other modes are not known.",
+      "status": "built",
+      "what": "In Bose's app the noise cancelling level cannot be changed in the standard Quiet and Aware modes, nor in a mode with wind block on (user's screenshots, issue #106, 2026-12-04). PairFree shows the level slider where the mode's flag bit 0 (level may change) is set (BoseSession.modeLevel) and does not look at the wind flag; the pasted device report held only mode 0's 31.6 reply (19 bytes), so the flags of the other modes are not known. | 2026-12-11 (branch fix/bose-moondrop-baseus): the owner's second report (4075_1.0.6_after_mode_button.txt) holds the four modes: Quiet and Aware flags 00, a mode with flags 09 and wind byte 46 = 01, one with 09 and 00. The level slider is now hidden where wind block is on (BoseSession.modeLevel), the 1.5 slider no longer stands in where the modes hold the level, and the mode's wind switch (flag bit 3, the app's anrWindToggleMutable) is a row that writes the same 31.6 SETGET. Read: AudioModesModeConfigResponse (byte 46 is windBlockToggleEnabled, bit 3 of byte 41 anrWindToggleMutable). Not tried on headphones.",
       "reported": "issue #106, 2026-12-04",
       "needs": "The complete device report from 0.23.1 (every mode's '31.6 mode N' line; the pasted one stopped after mode 0), and which modes show the slider in PairFree: with the flag bytes the rule can be checked against the app's.",
       "read": [
@@ -3548,7 +3547,7 @@
         "Baseus Bowie E18"
       ],
       "status": "needs-report",
-      "what": "The Bowie E18 is not in the Baseus app 2.18.0 catalogue PairFree was read from (data/baseus/catalogue.json, docs/baseus/MODELS.md list no E18), so it is one of the 'taken for baseus, but PairFree cannot control this one' pairs (issue #254, 0.23.0). A newer Baseus app may list it. | 2026-12-09 (issue #254): the reporter named the app that controls it: Baseus on Google Play, package com.baseus.intelligent, version 2.19.0 ('The official Baseus app does not have support for the Bowie E18', they write, so it may not list it either). PairFree has 2.18.0 (X:/Coding/PairFree/PairFree Reference APKs/Baseus). Version 2.19.0 has to be fetched and read.",
+      "what": "The Bowie E18 is not in the Baseus app 2.18.0 catalogue PairFree was read from (data/baseus/catalogue.json, docs/baseus/MODELS.md list no E18), so it is one of the 'taken for baseus, but PairFree cannot control this one' pairs (issue #254, 0.23.0). A newer Baseus app may list it. | 2026-12-09 (issue #254): the reporter named the app that controls it: Baseus on Google Play, package com.baseus.intelligent, version 2.19.0 ('The official Baseus app does not have support for the Bowie E18', they write, so it may not list it either). PairFree has 2.18.0 (X:/Coding/PairFree/PairFree Reference APKs/Baseus). Version 2.19.0 has to be fetched and read. | 2026-12-11: checked: X:/Coding/PairFree/PairFree Reference APKs/Baseus holds the 2.18.0 xapk and the MH1 controller zip only; the mirror 2.18.0 came from refuses a scripted download (browser challenge), so 2.19.0 was not fetched. The app's connect sequence (docs/baseus/TRANSPORT.md) needs the catalogue's UUID triple per model, so an unlisted E18 cannot be opened as a 'generic Baseus device' without inventing the service and opcodes.",
       "reported": "issue #254, 2026-12-06",
       "needs": "The owner fetches the Baseus app 2.19.0 (com.baseus.intelligent, from the Play Store or APKMirror) and searches its model catalogue for the E18; if it does not list it, a recording from the official app is the only source left (the reporter says the official app does not support the E18).",
       "read": [
@@ -4060,8 +4059,8 @@
       "models": [
         "MOONDROP Pill"
       ],
-      "status": "open",
-      "what": "The Moondrop Pill's device report (issue #108) shows the earbuds answered the equalizer reads (GAIA feature 5), yet PairFree's Sound tab shows no equalizer for it. Not read yet: how the Moondrop session decides to offer the GAIA equalizer (bands, preset names, the Airoha upload) and what the Pill's answers hold. To do: read the Pill's saved report (data/moondrop/reports/PILL_1.6.0.txt) against MoondropSession's equalizer reads and the Moondrop app's equalizer screen, and build it.",
+      "status": "built",
+      "what": "The Moondrop Pill's device report (issue #108) shows the earbuds answered the equalizer reads (GAIA feature 5), yet PairFree's Sound tab shows no equalizer for it. Not read yet: how the Moondrop session decides to offer the GAIA equalizer (bands, preset names, the Airoha upload) and what the Pill's answers hold. To do: read the Pill's saved report (data/moondrop/reports/PILL_1.6.0.txt) against MoondropSession's equalizer reads and the Moondrop app's equalizer screen, and build it. | 2026-12-11 (branch fix/bose-moondrop-baseus): cause found: MoondropSession (and the SPV and Jiu sessions) never set Talk.eq, so EqEvent.OPEN never fired and the Sound tab never opened, whatever the earbuds answered; the Pill's feature-5 replies parse (five bands with a pre-gain, six presets). Fixed with a test fed the Pill's report. The Pill's owner reports sound adjustments in working condition (issue #108, 2026-12-09); the Pill and the Space Travel 2 (which answered feature 5 too) are marked tested.",
       "reported": "issue #108, 2026-12-05 and 2026-12-09"
     },
     {
@@ -4121,8 +4120,8 @@
         "Moondrop Space Travel 2 (legacy touch, feature 1)",
         "every Moondrop product that lists feature 1"
       ],
-      "status": "open",
-      "what": "Two faults of the legacy touch rows (issue #104, 0.24.1, Space Travel 2): an action cannot be set to 'nothing' (the Moondrop app can; PairFree shows 'none' for an unassigned action but its option list holds only ear and gesture pairs, so MoondropSession.legacyByte returns null for 'none' and the change is dropped), and the rows offer the volume up and volume down actions, which do nothing for this user (the Moondrop app does not offer them on the Space Travel 2, he writes). The Space Travel 2's feature list (issue #316) has feature 1 and none of Touch V2, V3 or V4. Not read: the app's TouchV1 page (gg1.a, hx4, mm1, nm1) for which actions each product shows and for how it unassigns a gesture; the byte for 'nothing' may be 00 (docs say gesture 0 is undefined).",
+      "status": "built",
+      "what": "Two faults of the legacy touch rows (issue #104, 0.24.1, Space Travel 2): an action cannot be set to 'nothing' (the Moondrop app can; PairFree shows 'none' for an unassigned action but its option list holds only ear and gesture pairs, so MoondropSession.legacyByte returns null for 'none' and the change is dropped), and the rows offer the volume up and volume down actions, which do nothing for this user (the Moondrop app does not offer them on the Space Travel 2, he writes). The Space Travel 2's feature list (issue #316) has feature 1 and none of Touch V2, V3 or V4. Not read: the app's TouchV1 page (gg1.a, hx4, mm1, nm1) for which actions each product shows and for how it unassigns a gesture; the byte for 'nothing' may be 00 (docs say gesture 0 is undefined). | 2026-12-11 (branch fix/bose-moondrop-baseus): 'nothing' is offered and written as the byte 0 (the app's enums, hx4's default branch; docs/moondrop/OPEN.md, Settled 2026-12-11) and the Space Travel 2's rows lose the two volume actions (tables.legacy.unavailable, from its owner's observation of the app). The page's rule for hiding volume on other products is a Dart-side flag set by an event and was not traced to a product list (checked: libapp.so 0x96f3b0-0x971200 and 0x836ba0-0x838100).",
       "reported": "issue #104, 2026-12-09"
     },
     {
@@ -4131,8 +4130,8 @@
       "models": [
         "Baseus Bowie EZ10 and the other GATT models"
       ],
-      "status": "open",
-      "what": "Baseus GATT models fail with 'gatt: disconnected (status 133)' after about 5 s (issue #228, 0.24.1, Galaxy A32 on Android 13): BaseusSpec.open tries GATT on the classic address and then scans for the earbuds' LE address only when transport.mayScan, and BaseusSpec never overrides needsScan (read 2026-12-09: Baseus.kt has no needsScan; Moondrop, Sennheiser and Skullcandy do), so the Bluetooth scan permission is never asked. Pull request #311 (FawryFx) adds needsScan for the GATT models and matches the LE name with and without the brand word; the author tested it on a Bowie EZ10, which connected after the Nearby devices prompt. To do: take it (review, merge, test) and release.",
+      "status": "built",
+      "what": "Baseus GATT models fail with 'gatt: disconnected (status 133)' after about 5 s (issue #228, 0.24.1, Galaxy A32 on Android 13): BaseusSpec.open tries GATT on the classic address and then scans for the earbuds' LE address only when transport.mayScan, and BaseusSpec never overrides needsScan (read 2026-12-09: Baseus.kt has no needsScan; Moondrop, Sennheiser and Skullcandy do), so the Bluetooth scan permission is never asked. Pull request #311 (FawryFx) adds needsScan for the GATT models and matches the LE name with and without the brand word; the author tested it on a Bowie EZ10, which connected after the Nearby devices prompt. To do: take it (review, merge, test) and release. | 2026-12-11 (branch fix/bose-moondrop-baseus): pull request #311 (FawryFx) merged as 56f8c82e (BaseusSpec.needsScan for the GATT models, LE name with and without the brand word; the author connected a Bowie EZ10). The app's connect sequence was read for anything else status 133 needs and there is nothing: an LE scan with a name filter, connectGatt(autoConnect false, TRANSPORT_LE), a 200 ms wait before discoverServices, no bond, refresh or retry (docs/baseus/TRANSPORT.md, How the app connects).",
       "reported": "issue #228 and pull request #311, 2026-12-09"
     },
     {
@@ -4254,9 +4253,19 @@
       "models": [
         "Bose QuietComfort 45 (4039)"
       ],
-      "status": "open",
-      "what": "Issue #324 (0.24.1, Pixel 10 Pro): PairFree did not list the QC 45 ('no brand recognised from its name or services') until the user changed the earbuds' name back to the default. Its service list holds 00000000-deca-fade-deca-deafdecacaff, 9b26d8c0-a8ed-440b-95b0-c4714a518bcc, 1101, 1108, 110b, 110e and 111e, none of which BoseModels.hasService matches (it checks febe, fdd2 and Bragi's f4c93a79). So a renamed QC 45 is only recognised by name. The name printed in the report was 'Bose QC 45', which Identify's brand word would match, so the report's name may have been masked or changed before it was copied: not settled. To do: read the Bose app's isBoseDevice and the QC 45's service records for a service that identifies it, and add it to the identification (names in data/identify.json or the service check).",
+      "status": "built",
+      "what": "Issue #324 (0.24.1, Pixel 10 Pro): PairFree did not list the QC 45 ('no brand recognised from its name or services') until the user changed the earbuds' name back to the default. Its service list holds 00000000-deca-fade-deca-deafdecacaff, 9b26d8c0-a8ed-440b-95b0-c4714a518bcc, 1101, 1108, 110b, 110e and 111e, none of which BoseModels.hasService matches (it checks febe, fdd2 and Bragi's f4c93a79). So a renamed QC 45 is only recognised by name. The name printed in the report was 'Bose QC 45', which Identify's brand word would match, so the report's name may have been masked or changed before it was copied: not settled. To do: read the Bose app's isBoseDevice and the QC 45's service records for a service that identifies it, and add it to the identification (names in data/identify.json or the service check). | 2026-12-11 (branch fix/bose-moondrop-baseus): BoseModels.hasService takes BMAP's record together with the service 9b26d8c0-a8ed-440b-95b0-c4714a518bcc as Bose's (the QC 45's pair); Bose's app does not identify its products by classic services (checked: isBoseDevice looks for FEBE, FDD2 and the Bragi UUID in advertised services; the string 9b26d8c0 is in none of the app's split files, dex, libraries or assets). The case and the BMAP-only case are in data/identify.json names. One device is the only evidence.",
       "reported": "issue #324, 2026-12-10"
+    },
+    {
+      "id": "bose-mode-editor",
+      "brand": "bose",
+      "models": [
+        "Bose QuietComfort Headphones and every model with modes (31.2)"
+      ],
+      "status": "open",
+      "what": "Bose's app creates, renames and deletes modes and edits each mode's prompt, spatial audio, wind block and ANC toggle (31.6 SETGET, 31.7 user indices, 31.9 reset); PairFree writes a mode's level and wind switch only (docs/bose/PROTOCOL.md section 9 'Editing modes.' listed it with no registry item; 31.9 deletes a mode and is built only behind a confirmed delete).",
+      "reported": "docs/bose/PROTOCOL.md section 9, found 2026-12-11"
     }
   ]
 }

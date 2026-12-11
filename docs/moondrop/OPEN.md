@@ -37,6 +37,16 @@ Each item is something the app's code can settle; none is blocked.
 - The wireless microphone: the Flutter API and screen that map gain, pairing, broadcast and output to PDUs inside the transport described in PROTOCOL.md section 18, and the product labels (the catalogue has no microphone class).
 - Storage replies: the response decoders, the file list parser, media preparation, timer units and model gating beyond what PROTOCOL.md section 14 records.
 
+## Settled 2026-12-11 (issues #104 and #108)
+
+- **Legacy touch, "nothing".** An action without a gesture is the byte 0: the app reads ear 0 as UNKNOWN and gesture 0 as UNDIFINED (`gg1.a`, `nm1`), the write of its page (`hx4`, default branch) sends the whole
+  eleven-byte array with `0xFF` for each slot to keep, so "nothing" cannot be `0xFF`, and the Space Travel 2's owner sees "nothing" in the app. PairFree offers it and writes 0. Not tried on earbuds.
+- **Legacy touch, volume.** The Space Travel 2's owner finds no volume control in the app and PairFree's two volume actions did nothing, so `tables.legacy.unavailable` hides them for that product.
+  The page's own rule is a flag the Dart side sets from an event (the item builder at `0x96f6f0` hides `volumeUp` and `volumeDown` when it is set, `0x837934` stores it); which products set it is not traced
+  (checked: `libapp.so` at `0x96f3b0` to `0x971200` and `0x836ba0` to `0x838100`, the page's three late fields, the Java side's `zf1` and `hx4`; no table of products found), so no other product is listed.
+- **The Pill's Sound tab.** The session reported its equalizer to the screen through no key (`Talk.eq` stayed null), so the Sound tab never opened for any Moondrop session although the Pill's
+  feature-5 replies parse (five bands, six presets, a pre-gain of -186/60 dB). `eq` now is the bands and presets once they are there, in the GAIA, SPV and Jiu sessions.
+
 ## Never send
 
 Nothing was transmitted during this research. The exclusions name hazardous operation classes; their request bodies are deliberately left out. Normal EQ persistence is documented separately and is not firmware upload or reset.

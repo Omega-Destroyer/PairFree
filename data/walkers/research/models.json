@@ -1,0 +1,224 @@
+{
+  "models": [
+    {
+      "name": "Suppressor",
+      "kind": "earbuds",
+      "display_name": "Suppressor",
+      "bluetooth_names": ["Suppressor", "Supressor", "LE-Suppressor", "LE-Supressor"],
+      "note": "The app holds both spellings and picks by a build/region flag; BLE names carry an LE- prefix. Protocol family AB; wire-confirmed by the HCI captures of 2026-12-09 (protocol) and 2026-12-10 (touch gestures, device pushes) — see PROTOCOL.md recorded evidence.",
+      "chip": "not stated in the app",
+      "features": ["volume left/right 0-14 (default 4), per-ear balance offsets applied at write time", "listening mode, cycled on-device by touch hold and pushed back as FF 20 08 notifications", "device-pushed battery/charging state (FF 20 03; first byte meaning unconfirmed)", "touch media control via AVRCP on the classic link (play/pause, next)", "auto off sleep timer", "battery left/right/case percent", "firmware version", "ambient enabled flag (re-enabled on connect)", "volume sync (no screen control found)"],
+      "evidence": "data/models/Devices.java device table; helpers/abLibrary/*; ui/viewModels/ABViewModel.java",
+      "status": "read"
+    },
+    {
+      "name": "Disrupter",
+      "kind": "earbuds",
+      "display_name": "Disrupter",
+      "bluetooth_names": ["Disrupter"],
+      "note": "Classic SPP; com.awota SDK. Protocol family AWHA.",
+      "chip": "not stated in the app (SDK package com.awota)",
+      "features": ["ambient volume left/right with balance offset, max state 15", "listening mode + focus combined environment index 0-7", "ambient mode Max Protection / Life Style", "noise cancelling flag carried in HA table", "10-band equalizer + global gain + custom flag", "battery left/right/case percent", "firmware version left and right", "connection status / ear side"],
+      "evidence": "data/models/Devices.java device table; manager/awha/AWHAService.java; ui/viewModels/AWHAViewModel.java; com/awota/*",
+      "status": "read"
+    },
+    {
+      "name": "Silencer",
+      "kind": "earbuds",
+      "display_name": "Isolator\u2122",
+      "bluetooth_names": ["Silencer BT"],
+      "note": "Original GAIA model: battery reply value is used directly as a percentage (no millivolt conversion). Max volume 14.",
+      "chip": "Qualcomm (GAIA family)",
+      "features": ["volume left/right 0-14", "listening mode", "auto off sleep timer", "battery (raw percent on this model)", "RSSI telemetry", "API version", "charger notification"],
+      "evidence": "data/models/Devices.java device table; manager/gaia/MainGaiaManager.java; ui/viewModels/GaiaViewModel.java",
+      "status": "read"
+    },
+    {
+      "name": "Silencer 2",
+      "kind": "earbuds",
+      "display_name": "Restrictor\u2122BT",
+      "bluetooth_names": ["Silencer BT 2.0"],
+      "note": "App key SilencerBt2; display name collides with the separate Restrictor model - both show as Restrictor\u2122BT in the app. Max volume state is 7 (GaiaViewModel sets 7 for this model, 14 otherwise).",
+      "chip": "Qualcomm (GAIA family)",
+      "features": ["volume left/right 0-7", "listening mode", "auto off sleep timer", "battery millivolts converted to percent", "RSSI telemetry", "API version", "charger notification"],
+      "evidence": "data/models/Devices.java device table; ui/viewModels/GaiaViewModel.java lines ~138-140",
+      "status": "read"
+    },
+    {
+      "name": "Razor XV",
+      "kind": "earbuds",
+      "display_name": "Razor XV 3.0",
+      "bluetooth_names": ["Razor XV 3.0"],
+      "note": "App key Razor (collides conceptually with the muff 'Razor'; distinct device-table entry). Max volume 14.",
+      "chip": "Qualcomm (GAIA family)",
+      "features": ["volume left/right 0-14", "listening mode", "auto off sleep timer", "battery millivolts converted to percent", "RSSI telemetry", "API version", "charger notification"],
+      "evidence": "data/models/Devices.java device table; manager/gaia/MainGaiaManager.java",
+      "status": "read"
+    },
+    {
+      "name": "Atacs",
+      "kind": "earbuds",
+      "display_name": "Atacs",
+      "bluetooth_names": ["Walker's ATACS"],
+      "note": "Bluetooth name uses a straight apostrophe. Max volume 14.",
+      "chip": "Qualcomm (GAIA family)",
+      "features": ["volume left/right 0-14", "listening mode", "auto off sleep timer", "battery millivolts converted to percent", "RSSI telemetry", "API version", "charger notification"],
+      "evidence": "data/models/Devices.java device table; manager/gaia/MainGaiaManager.java",
+      "status": "read"
+    },
+    {
+      "name": "Raptor",
+      "kind": "earbuds",
+      "display_name": "Raptor",
+      "bluetooth_names": ["Raptor"],
+      "note": "Max volume 14.",
+      "chip": "Qualcomm (GAIA family)",
+      "features": ["volume left/right 0-14", "listening mode", "auto off sleep timer", "battery millivolts converted to percent", "RSSI telemetry", "API version", "charger notification"],
+      "evidence": "data/models/Devices.java device table; manager/gaia/MainGaiaManager.java",
+      "status": "read"
+    },
+    {
+      "name": "Restrictor",
+      "kind": "earbuds",
+      "display_name": "Restrictor\u2122BT",
+      "bluetooth_names": ["Restrictor BT", "Restrictor BT_BLE"],
+      "note": "BLE name uses an underscore before BLE (unlike the '(BLE)' suffix on muff/WT names). Max volume 14.",
+      "chip": "Qualcomm (GAIA family)",
+      "features": ["volume left/right 0-14", "listening mode", "auto off sleep timer", "battery millivolts converted to percent", "RSSI telemetry", "API version", "charger notification"],
+      "evidence": "data/models/Devices.java device table; manager/gaia/MainGaiaManager.java",
+      "status": "read"
+    },
+    {
+      "name": "Recon BT",
+      "kind": "headphones",
+      "display_name": "Recon BT",
+      "bluetooth_names": ["Recon Digital BT 2.0", "Recon Digital BT 2.0(BLE)"],
+      "note": "Electronic hearing-protection muff; kind headphones is the closest PairFree category. Protocol family Muff.",
+      "chip": "not stated in the app",
+      "features": ["volume (displayed = wire - 1, UI 0-9 default)", "auto off sleep timer", "listening mode", "battery percent"],
+      "evidence": "data/models/Devices.java device table; helpers/muffs/*; ui/viewModels/MuffViewModel.java",
+      "status": "read"
+    },
+    {
+      "name": "Firemax BT",
+      "kind": "headphones",
+      "display_name": "Firemax BT",
+      "bluetooth_names": ["Firemax Digital BT 2.0", "Firemax Digital BT 2.0(BLE)"],
+      "note": "App key FiremaxMuff. Protocol family Muff.",
+      "chip": "not stated in the app",
+      "features": ["volume (displayed = wire - 1, UI 0-9 default)", "auto off sleep timer", "listening mode", "battery percent"],
+      "evidence": "data/models/Devices.java device table; helpers/muffs/*; ui/viewModels/MuffViewModel.java",
+      "status": "read"
+    },
+    {
+      "name": "Razor",
+      "kind": "headphones",
+      "display_name": "Razor",
+      "bluetooth_names": ["Digital Razor BT 2.0", "Digital Razor BT 2.0(BLE)"],
+      "note": "App key RazorMuff - the muff 'Razor', distinct from the GAIA 'Razor XV'. Protocol family Muff.",
+      "chip": "not stated in the app",
+      "features": ["volume (displayed = wire - 1, UI 0-9 default)", "auto off sleep timer", "listening mode", "battery percent"],
+      "evidence": "data/models/Devices.java device table; helpers/muffs/*; ui/viewModels/MuffViewModel.java",
+      "status": "read"
+    },
+    {
+      "name": "Razor v2",
+      "kind": "headphones",
+      "display_name": "Razor",
+      "bluetooth_names": ["Digital BT Muff v2", "Digital BT Muff v2(BLE)"],
+      "note": "App key RazorMuffV2; shares the display name 'Razor' with the first-generation muff. Protocol family Muff.",
+      "chip": "not stated in the app",
+      "features": ["volume (displayed = wire - 1, UI 0-9 default)", "auto off sleep timer", "listening mode", "battery percent"],
+      "evidence": "data/models/Devices.java device table; helpers/muffs/*; ui/viewModels/MuffViewModel.java",
+      "status": "read"
+    },
+    {
+      "name": "XCel",
+      "kind": "headphones",
+      "display_name": "XCel",
+      "bluetooth_names": ["Xcel Digital BT 2.0", "Xcel Digital BT 2.0_BLE"],
+      "note": "App key XcelMuff; BLE name uses an underscore before BLE. Protocol family Muff.",
+      "chip": "not stated in the app",
+      "features": ["volume (displayed = wire - 1, UI 0-9 default)", "auto off sleep timer", "listening mode", "battery percent"],
+      "evidence": "data/models/Devices.java device table; helpers/muffs/*; ui/viewModels/MuffViewModel.java",
+      "status": "read"
+    },
+    {
+      "name": "Razor WT",
+      "kind": "headphones",
+      "display_name": "Razor WT",
+      "bluetooth_names": ["Razor WT BT 2.0", "Razor WT BT 2.0(BLE)"],
+      "note": "Walkie-talkie headset; app DeviceType WalkieTalkie. Protocol family WT.",
+      "chip": "not stated in the app",
+      "features": ["volume UI 1-8 (wire + 1)", "main channel UI 1-22 (wire + 1)", "sub channel wire 0-99 shown as-is", "priority channel wire 0-22 shown as-is", "vox mode Disable/Low/High", "battery percent", "app-local named channel presets"],
+      "evidence": "data/models/Devices.java device table; helpers/walkietalkie/*; ui/viewModels/WalkieTalkieViewModel.java",
+      "status": "read"
+    },
+    {
+      "name": "Recon WT",
+      "kind": "headphones",
+      "display_name": "Recon WT",
+      "bluetooth_names": ["Recon WT BT 2.0", "Recon WT BT 2.0(BLE)"],
+      "note": "Walkie-talkie headset; app key ReconWalkieTalkie. Protocol family WT.",
+      "chip": "not stated in the app",
+      "features": ["volume UI 1-8 (wire + 1)", "main channel UI 1-22 (wire + 1)", "sub channel wire 0-99 shown as-is", "priority channel wire 0-22 shown as-is", "vox mode Disable/Low/High", "battery percent", "app-local named channel presets"],
+      "evidence": "data/models/Devices.java device table; helpers/walkietalkie/*; ui/viewModels/WalkieTalkieViewModel.java",
+      "status": "read"
+    },
+    {
+      "name": "Shotsync",
+      "kind": "other",
+      "display_name": "Shotsync",
+      "bluetooth_names": ["Shotsync", "walker's"],
+      "note": "Shooting-training wristband (BLEType SHOTSYNC); the app's Point Strike game drives it. Out of scope for audio protocol research - not analysed.",
+      "chip": "not stated in the app",
+      "features": [],
+      "evidence": "data/models/Devices.java device table; ui/games/pointStrike package presence",
+      "status": "read"
+    },
+    {
+      "name": "Bullseye Sniper",
+      "kind": "other",
+      "display_name": "Bullseye Sniper",
+      "bluetooth_names": ["Bullseye Sniper"],
+      "note": "WiFi device (app manager/wifi/bullseye, BullseyeType LONG_RANGE). Out of scope - not analysed.",
+      "chip": "not stated in the app",
+      "features": [],
+      "evidence": "data/models/Devices.java device table lines ~108-111 (bullseyeVariant helper); manager/wifi/bullseye package presence",
+      "status": "read"
+    },
+    {
+      "name": "Bullseye Short Range",
+      "kind": "other",
+      "display_name": "Bullseye Short Range",
+      "bluetooth_names": ["Bullseye Short Range"],
+      "note": "WiFi device (BullseyeType SHORT_RANGE). Out of scope - not analysed.",
+      "chip": "not stated in the app",
+      "features": [],
+      "evidence": "data/models/Devices.java device table lines ~108-111; manager/wifi/bullseye package presence",
+      "status": "read"
+    },
+    {
+      "name": "Bullseye Spotting Scope",
+      "kind": "other",
+      "display_name": "Bullseye Spotting Scope",
+      "bluetooth_names": ["Bullseye Spotting Scope"],
+      "note": "WiFi device (BullseyeType SCOPE). Out of scope - not analysed.",
+      "chip": "not stated in the app",
+      "features": [],
+      "evidence": "data/models/Devices.java device table lines ~108-111; manager/wifi/bullseye package presence",
+      "status": "read"
+    },
+    {
+      "name": "Bullseye",
+      "kind": "other",
+      "display_name": "Bullseye",
+      "bluetooth_names": ["Bullseye"],
+      "note": "Fallback identifier for unrecognised Bullseye variants. Out of scope - not analysed.",
+      "chip": "not stated in the app",
+      "features": [],
+      "evidence": "data/models/Devices.java device table lines ~108-111 (fallback id)",
+      "status": "read"
+    }
+  ]
+}

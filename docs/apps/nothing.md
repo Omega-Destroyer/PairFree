@@ -28,7 +28,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## Nothing and CMF models
 
-PairFree knows 25 Nothing and CMF models. Models that have been tried on real earbuds: Nothing Ear, Nothing Ear (open), Nothing Headphone (1), Nothing Headphone (a).
+PairFree knows 25 Nothing and CMF models. Models that have been tried on real earbuds: Nothing Ear, Nothing Ear (3) (B201), Nothing Ear (open), Nothing Headphone (1), Nothing Headphone (a).
 
 Nothing support is read from Nothing X and checked against two open-source projects tried on four Nothing and CMF models. It has not been tried with PairFree yet.
 
@@ -39,7 +39,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <div style="overflow-x:auto">
 25 models, by the product ids they report. Noise control and the rest come from the feature table Nothing X bundles, for the newest firmware it lists; a model that reports a product id missing here gets whatever it answers for.
 
-<b>Tested</b> (4): tried with PairFree. <b>nada</b>, <b>nadamas</b> (4): <a href="https://github.com/chukfinley/nada">nada</a> and <a href="https://github.com/ezvk/nadamas">nadamas</a> were used with one, sending the messages PairFree sends. <b>Not tested</b>: from Nothing X alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
+<b>Tested</b> (5): tried with PairFree. <b>nada</b>, <b>nadamas</b> (4): <a href="https://github.com/chukfinley/nada">nada</a> and <a href="https://github.com/ezvk/nadamas">nadamas</a> were used with one, sending the messages PairFree sends. <b>Not tested</b>: from Nothing X alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
 
 <table>
 <tr><th>Model</th><th>Product</th><th>Type</th><th>Noise control</th><th>Also</th><th>Status</th></tr>
@@ -52,7 +52,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>Nothing Ear (1)</td><td><code>B181</code></td><td>Earbuds</td><td>ANC (high, low), transparency</td><td>EQ presets, in-ear detection, low lag, touch controls</td><td>Not tested</td></tr>
 <tr><td>Nothing (project 24272)</td><td><code>B183</code></td><td>Earbuds</td><td>ANC (adaptive, high, mid, low), transparency</td><td>EQ presets, custom EQ, bass boost, LDAC, in-ear detection, low lag, touch controls</td><td>Not tested</td></tr>
 <tr><td>Nothing Ear (3a)</td><td><code>B190</code></td><td>Earbuds</td><td>ANC (adaptive, high, mid, low), transparency</td><td>EQ presets, custom EQ, spatial audio, LDAC, in-ear detection, low lag, touch controls</td><td>nadamas</td></tr>
-<tr><td>Nothing (product B201)</td><td><code>B201</code></td><td>Earbuds</td><td>ANC (adaptive, high, mid, low), transparency</td><td>EQ presets, custom EQ, bass boost, spatial audio, LDAC, in-ear detection, low lag, touch controls</td><td>Not tested</td></tr>
+<tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/nothing/reports/B201_1.0.1.68.txt">Nothing Ear (3) (B201)</a></td><td><code>B201</code></td><td>Earbuds</td><td>ANC (adaptive, high, mid, low), transparency</td><td>EQ presets, custom EQ, bass boost, spatial audio, LDAC, in-ear detection, low lag, touch controls</td><td>Tested</td></tr>
 <tr><td>CMF Buds Pro</td><td><code>B163</code></td><td>Earbuds</td><td>ANC (high, mid, low), transparency</td><td>EQ presets, custom EQ, in-ear detection, low lag, touch controls</td><td>Not tested</td></tr>
 <tr><td>CMF Buds</td><td><code>B168</code></td><td>Earbuds</td><td>ANC, transparency</td><td>custom EQ, bass boost, in-ear detection, low lag, touch controls</td><td>Not tested</td></tr>
 <tr><td>CMF Buds Pro 2</td><td><code>B172</code></td><td>Earbuds</td><td>ANC (adaptive, high, mid, low), transparency</td><td>custom EQ, bass boost, spatial audio, LDAC, in-ear detection, low lag, touch controls</td><td>Not tested</td></tr>

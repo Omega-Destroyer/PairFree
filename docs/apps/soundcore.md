@@ -28,7 +28,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## Soundcore models
 
-PairFree knows 83 Soundcore models. Models that have been tried on real earbuds: AeroClip, Liberty 4 NC, Life Tune, Tune, Life Tune XR, P30i, R50i NC, Q20I, Sleep A20, Space A40, soundcore P42i.
+PairFree knows 83 Soundcore models. Models that have been tried on real earbuds: AeroClip, Liberty 4 NC, Life Tune, Tune, Life Tune XR, P30i, R50i NC, Q20I, Sleep A20, Space A40, soundcore H30i, soundcore P42i.
 
 Soundcore support is built on OpenSCQ30, the open-source Soundcore app by Kyle Scheuing (GPL-3.0-or-later), and checked against recordings from real earbuds.
 
@@ -39,7 +39,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <div style="overflow-x:auto">
 83 models. What each model has, and where each setting sits in its replies, comes from <a href="https://github.com/Oppzippy/OpenSCQ30">OpenSCQ30</a> (commit <code>bc77a29</code>, 2026-09-26), the open-source Soundcore app by Kyle Scheuing, checked against the Soundcore app's own code (version 2.9.9, 3.3.0, the last one that can be read) where it has the model, plus what PairFree confirmed on the earbuds.
 
-<b>Tested</b> (8): tried on the earbuds with PairFree. <b>Checked</b> (41): PairFree reads every reply from the model that OpenSCQ30's tests hold, most of them from its users' bug reports, or reads the reply as the Soundcore app's own code does. <b>Not tested</b>: read from OpenSCQ30's code alone. <b>Report only</b>: the Soundcore app lists it, but nothing gives its layout yet; PairFree finds it and offers a device report, and shows no settings. A device report from any of these helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
+<b>Tested</b> (9): tried on the earbuds with PairFree. <b>Checked</b> (41): PairFree reads every reply from the model that OpenSCQ30's tests hold, most of them from its users' bug reports, or reads the reply as the Soundcore app's own code does. <b>Not tested</b>: read from OpenSCQ30's code alone. <b>Report only</b>: the Soundcore app lists it, but nothing gives its layout yet; PairFree finds it and offers a device report, and shows no settings. A device report from any of these helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
 
 ✅ the model has it. — it does not, as far as OpenSCQ30 knows. PairFree shows battery, noise control, two devices, LDAC, game mode, touch controls and touch tone on every model that has them, and the equalizer: its column says Tested (recorded from the Soundcore app on the owner's earbuds), Recorded (recorded from the Soundcore app on a user's earbuds), Checked (OpenSCQ30's tests hold the exact packet) or Not tested (OpenSCQ30's code alone). Touch controls say the same of their writes. The other columns are not in PairFree yet.
 
@@ -65,7 +65,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>soundcore C40i</td><td>A3331</td><td>Not tested</td><td>Each earbud, case</td><td>—</td><td>✅ Not tested</td><td>—</td><td>✅ Checked</td><td>✅</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✅</td><td>—</td></tr>
 <tr><td>C50i</td><td>D1101</td><td>Checked</td><td>Each earbud</td><td>—</td><td>✅ Not tested</td><td>—</td><td>✅ Not tested</td><td>✅</td><td>✅</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✅</td></tr>
 <tr><td>Frames</td><td>A3600</td><td>Not tested</td><td>One</td><td>—</td><td>✅ Not tested</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td>soundcore H30i</td><td>A3012</td><td>Not tested</td><td>One</td><td>—</td><td>✅ Not tested</td><td>—</td><td>—</td><td>✅</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>soundcore H30i</td><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/soundcore/reports/A3012_01.24_recording.txt">A3012</a></td><td>Tested</td><td>One</td><td>—</td><td>✅ Not tested</td><td>—</td><td>—</td><td>✅</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td>soundcore K20i</td><td>A3994</td><td>Not tested</td><td>Each earbud</td><td>—</td><td>✅ Not tested</td><td>—</td><td>✅ Not tested</td><td>—</td><td>—</td><td>✅</td><td>—</td><td>—</td><td>✅</td><td>✅</td></tr>
 <tr><td>Liberty 2</td><td>A3913</td><td>Checked</td><td>Each earbud</td><td>—</td><td>✅ Not tested</td><td>—</td><td>✅ Not tested</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td>Liberty 2 Pro</td><td>A3909</td><td>Checked</td><td>Each earbud</td><td>—</td><td>✅ Not tested</td><td>—</td><td>✅ Not tested</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>

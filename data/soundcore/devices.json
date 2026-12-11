@@ -145,6 +145,9 @@
       "names": [
         "soundcore H30i"
       ],
+      "reports": [
+        "data/soundcore/reports/A3012_01.24_recording.txt"
+      ],
       "openscq30": {
         "module": null,
         "source": "Soundcore app 5.0.35, its model registry (docs/soundcore/PROTOCOL.md, section 14)",

@@ -101,7 +101,7 @@
     <string name="speaker">Динамик</string>
     <string name="percent">%1$d%%</string>
     <plurals name="battery_bars">
-        <item quantity="one">%1$d из %2$d делений</item>
+        <item quantity="one">%1$d из %2$d деления</item>
         <item quantity="few">%1$d из %2$d делений</item>
         <item quantity="many">%1$d из %2$d делений</item>
         <item quantity="other">%1$d из %2$d делений</item>
@@ -320,11 +320,11 @@
     <string name="setting_touch_single">Одно касание</string>
     <string name="setting_touch_double">Двойное касание</string>
     <string name="setting_touch_triple">Тройное касание</string>
-    <string name="setting_touch_hold">Касание с удержанием</string>
+    <string name="setting_touch_hold">Долгое касание</string>
     <string name="setting_touch_lock">Выключить управление касаниями</string>
     <string name="setting_touch_double_call">Двойное касание во время звонков</string>
     <string name="setting_touch_hold_call">Касание с удержанием во время звонков</string>
-    <string name="setting_hold_side">Касание с удержанием, %1$s</string>
+    <string name="setting_hold_side">Долгое касание, %1$s</string>
     <string name="setting_hold_volume">Громкость</string>
     
     <string name="setting_hold_quick_ambient">Быстрый окружающий звук</string>
@@ -703,7 +703,7 @@
     <string name="setting_jbl_case_page_ambient">Страница на кейсе: управление окружающими звуками</string>
     <string name="setting_jbl_case_page_equalizer">Страница на кейсе: эквалайзер</string>
     <string name="setting_jbl_case_page_speak_to_chat">Страница на кейсе: разговор вслух</string>
-    <string name="setting_jbl_case_page_spatial">Пространственный 3D-звук</string>
+    <string name="setting_jbl_case_page_spatial">Страница на кейсе: пространственный 3D-звук</string>
     <string name="setting_jbl_case_page_low_eq">Страница на кейсе: эквалайзер тихой громкости</string>
     <string name="setting_jbl_case_page_voice_aware">Страница на кейсе: VoiceAware</string>
     <string name="setting_jbl_case_page_auto_pause">Страница на кейсе: автовоспроизведение и пауза</string>
@@ -1682,7 +1682,7 @@
     <string name="setting_sc_calibrating">Калибровка…</string>
     <string name="setting_sc_calibrate_table_result">Шаг на столе</string>
     <string name="setting_sc_calibrate_worn_result">Шаг в надетых наушниках</string>
-    <string name="setting_sc_personal_anc">Настроить шумоподавление под ваши уши</string>
+    <string name="setting_sc_personal_anc">Настроить шумоподавление под мои уши</string>
     <string name="setting_sc_personal_anc_cancel">Прервать тест</string>
     <string name="setting_sc_personal_anc_result">Тест</string>
     <string name="setting_sc_personal_anc_reset">Удалить персональное шумоподавление</string>

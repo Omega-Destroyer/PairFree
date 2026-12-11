@@ -167,7 +167,9 @@
           134
         ],
         "digits": 1,
-        "presets": "a3005"
+        "presets": "a3005",
+        "checked": "recording",
+        "note": "Recorded from the Soundcore app (data/soundcore/reports/A3012_01.24_recording.txt, GitHub issue #337): 02 83 with the preset, the curve and its correction for every preset and for custom curves, every byte as PairFree builds it. Every preset is the A3005's set (Bass Booster as 7E 7E, which A3012CmdService.q6 writes), as on the Q20i."
       },
       "state": [
         ["single_battery", 2],
@@ -178,7 +180,7 @@
         ["dual_connections_enabled", 1],
         ["low_battery_prompt", 1]
       ],
-      "notes": "Read from the Soundcore app 5.0.35 (A3012AnalysisService.e1), not from OpenSCQ30 and not tried on the headphones: the level and charging, the firmware, the serial, the equalizer block (an index and ten bytes), the colour, the dual connections switch and the low battery prompt. Its command service overrides only the equalizer write, so the two switches use the shared writes. No equalizer is offered (its write is the model's own, not compared) and no battery scale is shown: the parser does not give one.",
+      "notes": "Read from the Soundcore app 5.0.35 (A3012AnalysisService.e1) and confirmed by a user's recording of the Soundcore app (issue #337): the level and charging, the firmware, the serial, the equalizer block (an index and ten bytes), the colour, the dual connections switch (0B 84) and the low battery prompt (10 82). Its command service overrides only the equalizer write (q6: the Bass Booster is sent as 7E 7E), so the two switches use the shared writes. The equalizer is the Q20i's (02 83, one curve and its correction, the A3005's presets), offered since 0.18.1 and now confirmed. No battery scale is shown: the parser does not give one.",
       "kind": "headphones"
     },
     {
@@ -929,8 +931,9 @@
         ["skip", 4],
         ["serial", 16]
       ],
-      "notes": "Read from the Soundcore app 5.0.35 (A3201DeviceManager and A3201CmdConstants), not tried on the headphones. The older protocol the Life NC speaks has one request, `01 09`, that returns its whole state in a frame without a checksum: the level (0 to 5), the vibration switch, the custom button function (skipped), the volume limit's switch and value (0 to 16), the firmware (four characters), the serial and the name; the writes are `01 82` (vibration), `01 84` and `01 85` (the volume limit). Its equalizer is three presets, read and set by number (`02 01`, `02 81`; Soundcore 3.3.0's `A3201EQPresenter`: 0 original, 1 bass boost, 2 office).",
+      "notes": "Read from the Soundcore app 5.0.35 (A3201DeviceManager and A3201CmdConstants), not tried on the headphones. The older protocol the Life NC speaks has one request, `01 09`, that returns its whole state in a frame without a checksum: the level (0 to 5), the vibration switch, the custom button function (skipped), the volume limit's switch and value (0 to 16), the firmware (four characters), the serial and the name; the writes are `01 82` (vibration), `01 84` and `01 85` (the volume limit). Its equalizer is three presets, read and set by number (`02 01`, `02 81`; Soundcore 3.3.0's `A3201EQPresenter`: 0 original, 1 bass boost, 2 office), offered as the brand row `sc_life_nc_eq` (not the Sound tab, which has no band curve to draw).",
       "kind": "headphones",
+      "eq_row": "sc_life_nc_eq",
       "checksum": false,
       "state_command": "0109",
       "battery": {

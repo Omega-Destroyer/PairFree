@@ -243,7 +243,6 @@ change both (`BandEq.eqTuning`, `eqTunedFrames`; `protocol/EqTuning.kt`):
 | EarFun | every model with an equalizer | 0.1 to 10 | |
 | 1MORE | models with a custom curve | 0.1 to 10 | the earbuds report where their bands are |
 | JBL | the A2, protocol 4, Realtek and Airoha writes | 0.1 to 10; whole numbers from 1 on the plain A2 write | the earbuds report their bands; JBL's calibration is worked out from the moved curve |
-| Soundcore | the parametric `03 8A` models | 0.1 to 10 | |
 | Baseus | the filter-row models and the Bowie MH1 | 0.1 to 10 | |
 | Skullcandy | the Airoha models | 0.1 to 10 | the curve is read back with its bands |
 | Skullcandy | the BES models | 0.1 to 5.4 (Q is one byte) | defaults are the app's five bands at Q 0.91 |
@@ -260,6 +259,9 @@ the screen allows.
 change. Where the earbuds keep whatever bands they were last given (QCY, Skullcandy's BES and Bragi models; `BandEq.eqWritesBands`), every curve is
 written with all of them, preset curves included. Jabra's app has no flat curve of its own (it writes back whatever the earbuds report, and its device
 definitions give only ranges: 20 Hz to 20 kHz, Q 0.25 to 8), so Jabra's bands stay fixed.
+
+Soundcore's bands stay fixed too (owner's rule, 2026-12-11, from issue #276): the parametric `03 8A` write carries a frequency and a Q per filter, but the Soundcore app's custom curve is always its eight bands (100 Hz to 12.8 kHz, Q 0.7; `CmmBtCmdService.j5`) and a tone test on the Space 2 Pro showed the headphones keep those frequencies and take only the gains. Every other Soundcore equalizer sends gains at the earbuds' own fixed bands.
+
 
 - A frequency stays between 20 Hz and 20 kHz and between the neighbouring bands, so the bands keep their order. It is typed into a box under the gain.
 - Q has a slider spaced by ratio, minus and plus buttons, an information button saying what Q does, and a line saying from where to where the band

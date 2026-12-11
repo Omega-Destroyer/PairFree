@@ -58,7 +58,7 @@
     <string name="desktop_fit_quiet">Перед началом остановите любой другой звук на этом компьютере (музыку, видео, звонок): он испортит тест.</string>
     <string name="desktop_fit_sound_playing">Сейчас на этом компьютере играет звук. Остановите его перед началом теста.</string>
     <string name="desktop_update_title">Обновления</string>
-    <string name="desktop_update_toggle">Проверять новую версию при запуске PairFree</string>
+    <string name="desktop_update_toggle">Проверять наличие новой версии при запуске PairFree</string>
     <string name="desktop_update_question_title">Проверять обновления?</string>
     <string name="desktop_update_question">При запуске PairFree может проверить новую версию на GitHub. Он обращается только к странице релизов GitHub и ничего не отправляет о вас или ваших наушниках. Это можно изменить в настройках.</string>
     <string name="desktop_update_yes">Проверять обновления</string>
@@ -76,7 +76,7 @@
     <string name="no_paired">Нет сопряжённых поддерживаемых наушников. Сначала сопрягите их в настройках Bluetooth.</string>
     <string name="bluetooth_off">Bluetooth выключен.</string>
     <string name="bluetooth_settings">Настройки Bluetooth</string>
-    <string name="privacy_line">Без аккаунта. Без интернета. Ничего не покидает телефон.</string>
+    <string name="privacy_line">Без аккаунта. Без интернета. Данные не покидают телефон.</string>
     <string name="failed_could_not_open">Не удалось получить доступ к управлению %1$s. Закройте %2$s, если оно открыто, проверьте, что наушники подключены для звука, и попробуйте ещё раз.</string>
     <string name="failed_could_not_open_airpods">Не удалось получить доступ к управлению %1$s. Проверьте, что они подключены для звука (надеты или кейс открыт), и попробуйте ещё раз.</string>
     <string name="failed_lost">Связь с %1$s прервалась.</string>
@@ -101,8 +101,10 @@
     <string name="speaker">Динамик</string>
     <string name="percent">%1$d%%</string>
     <plurals name="battery_bars">
-        <item quantity="one">%1$d из %2$d деления</item>
-        <item quantity="other">%1$d из %2$d деления</item>
+        <item quantity="one">%1$d из %2$d делений</item>
+        <item quantity="few">%1$d из %2$d делений</item>
+        <item quantity="many">%1$d из %2$d делений</item>
+        <item quantity="other">%1$d из %2$d делений</item>
     </plurals>
     <string name="unknown">—</string>
 
@@ -173,7 +175,7 @@
     <string name="eq_hz_unit">Гц</string>
     <string name="eq_frequency_range">От %1$d до %2$d Гц, между соседними полосами.</string>
     
-    <string name="eq_q_about">Q определяет, насколько широка полоса. Низкий Q мягко меняет широкий участок частот. Высокий Q меняет узкий участок вокруг частоты полосы — так можно выделить что-то одно, например резкий тон. Заштрихованная часть графика примерно показывает, где действует полоса. Если стандартный звук модели построен на этих полосах, сдвиг полосы или изменение её Q сдвигает и эту часть стандартного звука. Проверьте на слух, что изменение даёт ожидаемое.</string>
+    <string name="eq_q_about">Q определяет, насколько широка полоса. Низкий Q мягко меняет широкий участок частот. Высокий Q меняет узкий участок вокруг частоты полосы — так можно выделить что-то одно, например резкий тон. Заштрихованная часть графика примерно показывает, где действует полоса. Если стандартный звук модели построен на этих полосах, сдвиг полосы или изменение её Q сдвигает и эту часть стандартного звука. Проверьте на слух, что изменение даёт ожидаемый результат.</string>
     <string name="eq_band_covers">Действует в основном от %1$s до %2$s.</string>
     <string name="eq_reset_bands">Сбросить частоты и Q</string>
     <string name="eq_default_value">По умолчанию: %1$s</string>
@@ -200,7 +202,7 @@
     <string name="gesture_tap">Касание</string>
     <string name="gesture_double">Двойное касание</string>
     <string name="gesture_triple">Тройное касание</string>
-    <string name="gesture_hold">Нажатие с удержанием</string>
+    <string name="gesture_hold">Долгое нажатие</string>
     <string name="pick_action">%1$s, %2$s</string>
     <string name="action_none">Ничего</string>
     <string name="action_volume_up">Громче</string>
@@ -223,7 +225,7 @@
     <string name="action_translate">Перевод</string>
     <string name="action_recording">Запись</string>
     <string name="action_ask_answer">Спросить или ответить</string>
-    <string name="slides">Проведения</string>
+    <string name="slides">Свайпы</string>
     <string name="gesture_slide_up">Провести вверх</string>
     <string name="gesture_slide_down">Провести вниз</string>
     <string name="during_calls">Во время звонков</string>
@@ -259,8 +261,8 @@
     <string name="setting_personalized_volume_note">Подстраивает громкость музыки под обстановку.</string>
     <string name="setting_press_speed">Скорость нажатия</string>
     <string name="setting_hold_duration">Длительность нажатия с удержанием</string>
-    <string name="setting_volume_swipe">Проведение для громкости</string>
-    <string name="setting_volume_swipe_length">Длина проведения для громкости</string>
+    <string name="setting_volume_swipe">Свайп для громкости</string>
+    <string name="setting_volume_swipe_length">Длина свайпа для громкости</string>
     <string name="setting_ear_detection">Автоматический датчик ношения в ушах</string>
     <string name="setting_allow_off">«Выкл.» как режим прослушивания</string>
     <string name="setting_microphone">Микрофон</string>
@@ -277,7 +279,7 @@
     <string name="setting_call_mute">Выключает или включает микрофон</string>
     <string name="setting_call_hang_up">Завершает звонок</string>
     <string name="setting_cycle_mode">Удержание переключает на %1$s</string>
-    <string name="setting_allow_off_note">Позволяет удержанием на ножке переключать шумоподавление и в режим «выкл.».</string>
+    <string name="setting_allow_off_note">Позволяет удержанием на ножке также выключать шумоподавление.</string>
     <string name="setting_option_default">По умолчанию</string>
     <string name="setting_option_slower">Медленнее</string>
     <string name="setting_option_slowest">Самый медленный</string>
@@ -300,7 +302,7 @@
     <string name="setting_noise_one_earbud_note">Разрешает шумоподавление и окружающий звук, когда надет только один наушник.</string>
     <string name="setting_voice_detect">Определение голоса</string>
     <string name="setting_voice_detect_note">Когда вы начинаете говорить, наушники переходят на окружающий звук и снижают громкость.</string>
-    <string name="setting_voice_detect_wait">Возврат к обычному через</string>
+    <string name="setting_voice_detect_wait">Возврат к обычному режиму через</string>
     <string name="setting_seconds">%1$d с</string>
     <string name="setting_balance">Баланс левого и правого</string>
     <string name="setting_balance_left">Левый +%1$d</string>
@@ -336,7 +338,7 @@
     <string name="setting_edge_double_tap_note">Дважды коснитесь края левого наушника, чтобы сделать тише, или правого, чтобы сделать громче.</string>
     <string name="setting_extra_clear_call">Особенно чёткие звонки</string>
     <string name="setting_sidetone">Окружающий звук во время звонков</string>
-    <string name="setting_sidetone_note">Слышать свой голос на звонках чётче.</string>
+    <string name="setting_sidetone_note">Слышать свой голос во время звонков чётче.</string>
     <string name="setting_call_path">Датчик ношения в ушах для звонков</string>
     <string name="setting_call_path_note">Звонки идут в наушники, пока они надеты, и через телефон, когда сняты.</string>
     <string name="setting_seamless_connection">Бесшовное подключение наушников</string>
@@ -366,7 +368,7 @@
 
     <string name="find_earbuds">Найти наушники</string>
     <string name="find_warning">Сначала выньте наушники из ушей. Писк громкий.</string>
-    <string name="beep">Пищать (%1$s)</string>
+    <string name="beep">Пискнуть (%1$s)</string>
     <string name="stop_beep">Остановить писк (%1$s)</string>
     <string name="maintenance">Обслуживание</string>
     <!-- Fit test, water drain, LE Audio -->
@@ -391,7 +393,7 @@
     <string name="seal_check_good">Хорошее прилегание</string>
     <string name="seal_check_fair">Среднее прилегание</string>
     <string name="seal_check_poor">Плохое прилегание</string>
-    <string name="seal_check_advice">При среднем или плохом прилегании поправьте наушник или попробуйте амбушюр другого размера и повторите проверку. Уровни свои у PairFree, поэтому сравнивайте наушники друг с другом.</string>
+    <string name="seal_check_advice">При среднем или плохом прилегании поправьте наушник или попробуйте амбушюр другого размера и повторите проверку. Уровни у PairFree свои, поэтому сравнивайте наушники друг с другом.</string>
     <string name="oneplus_hearing_intro">Наушники играют тон на каждой из двенадцати точек, по шесть частот в каждом наушнике. Двигайте ползунок до самого тихого уровня, на котором вы ещё слышите тон, и нажимайте «Далее». Найдите тихое место и наденьте оба наушника. В конце наушники рассчитают ваше улучшение слуха и включат его.</string>
     <string name="oneplus_hearing_point">%1$s наушник, частота %2$d из %3$d</string>
     <string name="oneplus_hearing_listen">Опускайте ползунок, пока тон не исчезнет, потом немного поднимите.</string>
@@ -455,12 +457,12 @@
     <string name="capture_intro">PairFree узнаёт возможности модели и её эквалайзер по тому, что официальное приложение (PeatsAudio, Soundcore, Galaxy Wearable, Sound Connect или Nothing X) читает с наушников и отправляет им. Android умеет это записывать, и одной записи на модель хватит, чтобы добавить её для всех.</string>
     <string name="capture_step_developer">Включите параметры разработчика: в настройках откройте «О телефоне» и нажмите «Номер сборки» семь раз. На Samsung: «О телефоне» → «Сведения о программном обеспечении».</string>
     <string name="capture_step_log">В настройках, в параметрах разработчика, включите журнал HCI Bluetooth: выберите «Включено», а не «С фильтрацией». Затем выключите и включите Bluetooth.</string>
-    <string name="capture_step_app">Откройте официальное приложение для этих наушников, подключив их. Откройте каждый его экран по разу, чтобы оно прочитало все настройки. Затем меняйте по одной настройки, которые PairFree должен узнать, с паузой в несколько секунд, и записывайте, что изменили. Пока не возвращайтесь в PairFree. Если для этих наушников показывается уведомление о состоянии PairFree, сначала выберите для него «Нет» на вкладке «Устройство»: пока оно видно, официальное приложение не может подключиться.</string>
+    <string name="capture_step_app">Откройте официальное приложение для этих наушников, подключив их. Откройте каждый его экран по разу, чтобы оно прочитало все настройки. Затем меняйте настройки по одной — те, которые PairFree должен узнать, — с паузой в несколько секунд и записывайте, что изменили. Пока не возвращайтесь в PairFree. Если для этих наушников показывается уведомление о состоянии PairFree, сначала выберите для него «Нет» на вкладке «Устройство»: пока оно видно, официальное приложение не может подключиться.</string>
     <string name="capture_step_peats_eq">На наушниках SOUNDPEATS также пройдите тест посадки в PeatsAudio, если он там есть, а на экране эквалайзера нажмите по разу SOUNDPEATS Classic и каждый другой пресет с паузой в несколько секунд.</string>
     <string name="capture_step_report">Вернитесь в параметры разработчика, нажмите «Создать отчёт об ошибке», затем «Полный отчёт».</string>
     <string name="capture_step_report_wait">Это занимает несколько минут, и Android ничего не показывает, пока работает. Дождитесь уведомления о готовности.</string>
     <string name="capture_step_share">Когда в уведомлении появится, что отчёт готов, нажмите на него и поделитесь отчётом с PairFree. Если пропустили уведомление, нажмите «Выбрать отчёт об ошибке» ниже, откройте меню и выберите «Отчёты об ошибках», чтобы найти его.</string>
-    <string name="capture_step_name">PairFree покажет, что нашёл. На наушниках SOUNDPEATS назовите кривые эквалайзера в том порядке, в котором нажимали пресеты. Затем отправьте отчёт и напишите в нём, что меняли в официальном приложении. Если PairFree подключён к тем же наушникам, его собственный отчёт об устройстве тоже войдёт в него.</string>
+    <string name="capture_step_name">PairFree покажет, что нашёл. На наушниках SOUNDPEATS назовите кривые эквалайзера в том порядке, в котором нажимали пресеты. Затем отправьте отчёт и напишите в нём, что меняли в официальном приложении. Если PairFree подключён к тем же наушникам, отчёт об устройстве от самого PairFree тоже войдёт в этот отчёт.</string>
     <string name="capture_step_cleanup">После этого снова отключите журнал HCI Bluetooth и удалите отчёт об ошибке. В нём много личных данных: отправляйте отчёт PairFree, а не сам отчёт об ошибке, ведь задачи на GitHub видны всем.</string>
     <string name="capture_choose">Выбрать отчёт об ошибке</string>
     <string name="capture_reading">Читаю отчёт об ошибке. Это может занять минуту.</string>
@@ -473,10 +475,14 @@
     <string name="capture_unreadable">Не удалось прочитать этот файл.</string>
     <plurals name="capture_found">
         <item quantity="one">Найдена %d кривая эквалайзера.</item>
+        <item quantity="few">Найдены %d кривые эквалайзера.</item>
+        <item quantity="many">Найдено %d кривых эквалайзера.</item>
         <item quantity="other">Найдено %d кривых эквалайзера.</item>
     </plurals>
     <plurals name="capture_need_names">
         <item quantity="one">%d — новая: нажмите на неё и выберите пресет, который нажимали в PeatsAudio.</item>
+        <item quantity="few">%d — новые: нажмите на каждую и по порядку выберите пресеты, которые нажимали в PeatsAudio.</item>
+        <item quantity="many">%d — новые: нажмите на каждую и по порядку выберите пресеты, которые нажимали в PeatsAudio.</item>
         <item quantity="other">%d — новые: нажмите на каждую и по порядку выберите пресеты, которые нажимали в PeatsAudio.</item>
     </plurals>
     <string name="capture_all_known">Все они — пресеты, которые PairFree уже знает и назвал за вас.</string>
@@ -497,16 +503,22 @@
     <string name="capture_no_curves">В этой записи нет кривых эквалайзера. Настройки всё равно стоит отправить.</string>
     <plurals name="capture_vendor_messages">
         <item quantity="one">%d сообщение из официального приложения</item>
+        <item quantity="few">%d сообщения из официального приложения</item>
+        <item quantity="many">%d сообщений из официального приложения</item>
         <item quantity="other">%d сообщений из официального приложения</item>
     </plurals>
     <plurals name="capture_vendor_replies">
         <item quantity="one">%d от наушников</item>
+        <item quantity="few">%d от наушников</item>
+        <item quantity="many">%d от наушников</item>
         <item quantity="other">%d от наушников</item>
     </plurals>
     <string name="capture_vendor_sent">Приложение отправило: %1$s</string>
-    <string name="capture_vendor_hint">В конце отчёта есть место, где можно по порядку написать, что вы меняли в официальном приложении. По этому видно, какое сообщение относится к какой настройке.</string>
+    <string name="capture_vendor_hint">В конце отчёта есть место, где можно по порядку написать, что вы меняли в официальном приложении. По нему видно, какое сообщение относится к какой настройке.</string>
     <plurals name="capture_settings_read">
         <item quantity="one">%d настройка, прочитанная PeatsAudio</item>
+        <item quantity="few">%d настройки, прочитанные PeatsAudio</item>
+        <item quantity="many">%d настроек, прочитанных PeatsAudio</item>
         <item quantity="other">%d настроек, прочитанных PeatsAudio</item>
     </plurals>
     <string name="capture_same_as">та же кривая, что %1$d</string>
@@ -516,7 +528,7 @@
     <string name="capture_send">Отправить на GitHub</string>
     <string name="capture_share">Поделиться отчётом другим способом</string>
     <string name="capture_name_first">Назовите хотя бы одну кривую, чтобы отправить отчёт.</string>
-    <string name="capture_send_hint">С телефона пока ничего не ушло. «Отправить на GitHub» копирует отчёт и открывает в браузере новую задачу с уже заполненным текстом. Отчёт уйдёт только когда вы отправите задачу там. Если задача пустая, вставьте отчёт в неё.</string>
+    <string name="capture_send_hint">С телефона пока ничего не ушло. «Отправить на GitHub» копирует отчёт и открывает в браузере новую задачу с уже заполненным текстом. Отчёт уйдёт только тогда, когда вы отправите задачу там. Если задача пустая, вставьте отчёт в неё.</string>
     <string name="capture_copied">Скопировано. Если новая задача на GitHub пустая, вставьте в неё отчёт и отправьте.</string>
     <string name="setting_auto_pause">Пауза, когда наушник вынимают</string>
     <string name="setting_siren_detect">Определение сирены</string>
@@ -524,7 +536,7 @@
     <string name="setting_conversation_boost">Усиление разговора</string>
     
     <string name="setting_hold_digital_assistant">Цифровой помощник</string>
-    <string name="setting_wind_reduction">Снижение шума ветра</string>
+    <string name="setting_wind_reduction">Подавление шума ветра</string>
     <string name="setting_wind_reduction_note">Единственная настройка шумоподавления у Sony, сделанная для ветра. Работает только при включённом шумоподавлении.</string>
     <string name="setting_speak_to_chat">Разговор вслух</string>
     <string name="setting_speak_to_chat_note">Ставит музыку на паузу и пропускает звуки вокруг, когда вы начинаете говорить.</string>
@@ -558,7 +570,7 @@
     <string name="setting_jbl_audio">Аудио</string>
     <string name="setting_jbl_video">Видео</string>
     
-    <string name="setting_jbl_voice_aware_note">Сколько собственного голоса вы слышите при звонках.</string>
+    <string name="setting_jbl_voice_aware_note">Сколько своего голоса вы слышите при звонках.</string>
     
     <string name="setting_jbl_safe_sound_note">Держит громкость на уровне, безопасном для слуха.</string>
     <string name="setting_group_psap">Усиление окружающего звука</string>
@@ -589,7 +601,7 @@
     <string name="setting_jbl_sens_left">Левый наушник</string>
     <string name="setting_jbl_sens_right">Правый наушник</string>
     <string name="setting_jbl_function_button">Функциональная кнопка</string>
-    <string name="setting_jbl_touch_panel">Нажатие с удержанием на сенсоре</string>
+    <string name="setting_jbl_touch_panel">Долгое касание сенсора</string>
     <string name="setting_jbl_dial_1">Колёсико 1</string>
     <string name="setting_jbl_dial_2">Колёсико 2</string>
     <string name="setting_jbl_mic_button">Кнопка микрофона</string>
@@ -691,7 +703,7 @@
     <string name="setting_jbl_case_page_ambient">Страница на кейсе: управление окружающими звуками</string>
     <string name="setting_jbl_case_page_equalizer">Страница на кейсе: эквалайзер</string>
     <string name="setting_jbl_case_page_speak_to_chat">Страница на кейсе: разговор вслух</string>
-    <string name="setting_jbl_case_page_spatial">Страница на кейсе: 3D-звук вокруг</string>
+    <string name="setting_jbl_case_page_spatial">Пространственный 3D-звук</string>
     <string name="setting_jbl_case_page_low_eq">Страница на кейсе: эквалайзер тихой громкости</string>
     <string name="setting_jbl_case_page_voice_aware">Страница на кейсе: VoiceAware</string>
     <string name="setting_jbl_case_page_auto_pause">Страница на кейсе: автовоспроизведение и пауза</string>
@@ -729,12 +741,12 @@
     <string name="setting_jbl_speak_to_chat_note">Ставит музыку на паузу, пока вы говорите, и включает её снова, когда вы замолчали на выбранное время.</string>
     <string name="setting_jbl_after_seconds">Через %1$d с</string>
     <string name="setting_jbl_hi_res">Звук Hi-Res</string>
-    <string name="setting_jbl_touch_playback">Воспроизведение: касание — играть или пауза, два касания — следующий трек, три — предыдущий, удержание — голосовой помощник</string>
+    <string name="setting_jbl_touch_playback">Воспроизведение: касание — воспроизведение или пауза, два касания — следующий трек, три — предыдущий, удержание — голосовой помощник</string>
     <string name="setting_jbl_touch_ambient">Шумоподавление: касание — сменить режим шума, два касания — TalkThru, удержание — голосовой помощник</string>
     <string name="setting_jbl_touch_assistant">Голосовой помощник: удерживайте, чтобы говорить с голосовым помощником телефона</string>
     <string name="setting_jbl_touch_volume">Громкость: касание — громче, два касания — тише, удержание — голосовой помощник</string>
     <string name="setting_jbl_low_volume_eq">Эквалайзер тихой громкости</string>
-    <string name="setting_jbl_low_volume_eq_note">Сохраняет полными басы и высокие при тихом прослушивании.</string>
+    <string name="setting_jbl_low_volume_eq_note">Сохраняет полными басы и высокие частоты при тихом прослушивании.</string>
     <string name="setting_jbl_adaptive_anc">Адаптивное шумоподавление</string>
     <string name="setting_jbl_adaptive_anc_note">Шумоподавление подстраивается под шум вокруг вас.</string>
     <string name="setting_jbl_auto_compensation">Автокомпенсация</string>
@@ -752,7 +764,7 @@
     <string name="setting_jbl_gesture_press">нажатие</string>
     <string name="setting_jbl_gesture_double_press">двойное нажатие</string>
     <string name="setting_jbl_gesture_triple_press">тройное нажатие</string>
-    <string name="setting_jbl_gesture_press_hold">нажатие с удержанием</string>
+    <string name="setting_jbl_gesture_press_hold">долгое нажатие</string>
     <string name="setting_jbl_fn_noise">Сменить режим шума</string>
     <string name="setting_jbl_fn_talk_thru">TalkThru вкл. или выкл.</string>
     <string name="setting_jbl_fn_volume_up">Громче</string>
@@ -764,7 +776,7 @@
     <string name="setting_jbl_fn_spatial">Пространственный звук вкл. или выкл.</string>
     <string name="setting_jbl_fn_voice_aware">VoiceAware вкл. или выкл.</string>
     <string name="setting_jbl_fn_assistant">Голосовой помощник</string>
-    <string name="setting_jbl_touch_note">Что делает нажатие с удержанием на этом наушнике.</string>
+    <string name="setting_jbl_touch_note">Что делает долгое касание на этом наушнике.</string>
     <string name="eq_beats">В приложении Beats от Apple нет эквалайзера для Beats, поэтому PairFree нечего показать.</string>
     <string name="earbuds_battery">Наушники</string>
     <string name="beats_bcd_home">PairFree не получает заряд от этих Beats; Android показывает его в настройках Bluetooth там, где Beats его сообщают. Настройки — на вкладке «Устройство».</string>
@@ -886,11 +898,11 @@
     <string name="setting_sk_anc_level">Сила шумоподавления</string>
     <string name="setting_sk_gaming_mode">Игровой режим (низкая задержка)</string>
     <string name="setting_sk_wear_detect">Датчик ношения (пауза при снятии)</string>
-    <string name="setting_sk_sidetone">Сидетон (слышно свой голос в звонках)</string>
+    <string name="setting_sk_sidetone">Свой голос (слышать себя во время звонков)</string>
     <string name="setting_sk_touch_control">Управление касаниями</string>
     <string name="setting_sk_anc_profile">Профиль шумоподавления</string>
     <string name="setting_sk_transparency_profile">Профиль прозрачности</string>
-    <string name="setting_sk_sidetone_level">Громкость сидетона</string>
+    <string name="setting_sk_sidetone_level">Громкость своего голоса</string>
     <string name="setting_sk_chat_mix">Баланс игры и чата</string>
     <string name="setting_sk_mic_gain">Громкость микрофона</string>
     <string name="setting_sk_adaptive_anc">Адаптивное шумоподавление</string>
@@ -927,11 +939,11 @@
     <string name="setting_sk_rbutton_left_single">Левый наушник: одно нажатие</string>
     <string name="setting_sk_rbutton_left_double">Левый наушник: двойное нажатие</string>
     <string name="setting_sk_rbutton_left_triple">Левый наушник: тройное нажатие</string>
-    <string name="setting_sk_rbutton_left_hold">Левый наушник: нажатие с удержанием</string>
+    <string name="setting_sk_rbutton_left_hold">Левый наушник: долгое нажатие</string>
     <string name="setting_sk_rbutton_right_single">Правый наушник: одно нажатие</string>
     <string name="setting_sk_rbutton_right_double">Правый наушник: двойное нажатие</string>
     <string name="setting_sk_rbutton_right_triple">Правый наушник: тройное нажатие</string>
-    <string name="setting_sk_rbutton_right_hold">Правый наушник: нажатие с удержанием</string>
+    <string name="setting_sk_rbutton_right_hold">Правый наушник: долгое нажатие</string>
     <string name="setting_sk_action_stay_aware">Переключить прозрачность</string>
     <string name="setting_sk_action_spotify">Spotify в одно касание</string>
     <string name="setting_sk_action_spatial">Переключать пространственный звук</string>
@@ -945,7 +957,7 @@
     <string name="setting_sk_button_single">Одно нажатие</string>
     <string name="setting_sk_button_double">Двойное нажатие</string>
     <string name="setting_sk_button_triple">Тройное нажатие</string>
-    <string name="setting_sk_button_hold">Нажатие с удержанием</string>
+    <string name="setting_sk_button_hold">Долгое нажатие</string>
     <string name="setting_sk_action_play_pause">Воспроизведение / пауза</string>
     <string name="setting_sk_action_track_back">Предыдущий трек</string>
     <string name="setting_sk_action_track_forward">Следующий трек</string>
@@ -955,12 +967,12 @@
     <string name="setting_sk_action_voice_assistant">Голосовой помощник</string>
     <string name="setting_sleep_timer">Таймер сна</string>
     <string name="setting_sleep_timer_note">Наушники останавливают воспроизведение по истечении выбранного времени.</string>
-    <string name="setting_group_touch_dial_note">Нажмите колесико дважды с удержанием, чтобы заблокировать или разблокировать его.</string>
+    <string name="setting_group_touch_dial_note">Нажмите колёсико дважды и удерживайте, чтобы заблокировать или разблокировать его.</string>
     <string name="setting_group_touch_case">Кнопка кейса</string>
     <string name="setting_dial_press">Нажатие</string>
     <string name="setting_dial_double">Двойное нажатие</string>
     <string name="setting_dial_triple">Тройное нажатие</string>
-    <string name="setting_dial_hold">Нажатие с удержанием</string>
+    <string name="setting_dial_hold">Долгое нажатие</string>
     <string name="setting_dial_turn">Поворот</string>
     <string name="setting_dial_double_call">Двойное нажатие во время звонка</string>
     <string name="setting_dial_triple_call">Тройное нажатие во время звонка</string>
@@ -977,7 +989,7 @@
     <string name="rename_title">Название</string>
     <string name="rename_hint">Название этих наушников</string>
     <string name="rename_confirm">Переименовать</string>
-    <string name="rename_note">Новое название видит только этот телефон — как и в настройках Bluetooth в Android; у самих наушников остаётся их. При первом подключении Android попросит связать PairFree с наушниками.</string>
+    <string name="rename_note">Новое название видит только этот телефон — как и в настройках Bluetooth в Android; у самих наушников остаётся их название. При первом подключении Android попросит связать PairFree с наушниками.</string>
     <string name="rename_failed">Android не принял название. Свяжите PairFree с наушниками и попробуйте ещё раз.</string>
     <string name="status_title">Уведомление о состоянии</string>
     <string name="status_option_pairfree">PairFree</string>
@@ -992,14 +1004,14 @@
     <string name="status_allow">Разрешить уведомления</string>
     <string name="status_link_note">Чтобы уведомление появлялось при подключении наушников, когда PairFree закрыт, Android один раз попросит связать PairFree с этими наушниками. В запросе сказано, что связанное приложение может синхронизировать данные, например имя звонящего; PairFree использует связь только для запуска этого уведомления.</string>
     <string name="status_link_title">Показывать при подключении наушников?</string>
-    <string name="status_link_body">Android запускает уведомление PairFree при подключении этих наушников, когда PairFree закрыт, только после того, как PairFree связан с ними. В следующем запросе Android говорится, что связанное приложение может синхронизировать данные, например имя звонящего. PairFree использует связь только для запуска этого уведомления и по-прежнему не имеет доступа к интернету.</string>
+    <string name="status_link_body">Android запускает уведомление PairFree при подключении этих наушников, когда PairFree закрыт, только после того, как PairFree связан с ними. В следующем запросе Android сообщает, что связанное приложение может синхронизировать данные, например имя звонящего. PairFree использует связь только для запуска этого уведомления и по-прежнему не имеет доступа к интернету.</string>
     <string name="status_link_continue">Продолжить</string>
     <string name="status_link_later">Не сейчас</string>
     <string name="status_link">Связать PairFree с этими наушниками</string>
     <string name="status_channel">Состояние наушников</string>
     <string name="status_channel_description">Заряд и шумоподавление подключённых наушников.</string>
     <string name="status_connecting">Подключение…</string>
-    <string name="status_reconnecting">Повторное подключение…</string>
+    <string name="status_reconnecting">Переподключение…</string>
     <string name="status_connected">Подключено</string>
     <string name="status_noise_button">Шум: %1$s</string>
     <string name="status_noise_description">Шумоподавление: %1$s. Нажмите, чтобы выбрать следующий режим.</string>
@@ -1044,7 +1056,7 @@
     <string name="setting_baseus_anc_scene">Сцена шумоподавления</string>
     <string name="setting_baseus_double_press">Двойное нажатие</string>
     <string name="setting_baseus_triple_press">Тройное нажатие</string>
-    <string name="setting_baseus_hold">Нажатие с удержанием</string>
+    <string name="setting_baseus_hold">Долгое нажатие</string>
     <string name="setting_baseus_scene_mild">Мягкий</string>
     <string name="setting_baseus_scene_deep">Глубокий</string>
     <string name="setting_baseus_scene_normal">Обычный</string>
@@ -1167,13 +1179,13 @@
     <string name="setting_bose_action_cnc_down">Меньше шумоподавления</string>
     <string name="setting_bose_action_switch_device">Переключить устройство</string>
     <string name="setting_bose_action_conversation">Режим разговора</string>
-    <string name="setting_bose_action_wind">Подавление ветра</string>
+    <string name="setting_bose_action_wind">Wind Block</string>
     <string name="setting_bose_action_volume_presets">Пресеты громкости</string>
     <string name="setting_bose_action_other">Настраивается в приложении Bose</string>
     <string name="setting_button_press">Кнопка: нажатие</string>
-    <string name="setting_button_hold">Кнопка: нажатие с удержанием</string>
-    <string name="setting_roller_press">Колесико: нажатие</string>
-    <string name="setting_roller_hold">Колесико: нажатие с удержанием</string>
+    <string name="setting_button_hold">Кнопка: долгое нажатие</string>
+    <string name="setting_roller_press">Колёсико: нажатие</string>
+    <string name="setting_roller_hold">Колёсико: долгое нажатие</string>
     <string name="setting_slider">Ползунок</string>
     <string name="setting_custom_eq">Настраиваемый эквалайзер</string>
     <string name="setting_custom_eq_note">Низкие, средние и высокие частоты — на той прошивке AirPods, где они поддерживаются.</string>
@@ -1203,7 +1215,7 @@
     <string name="setting_head_gestures_note">Отвечать на звонки и уведомления движениями головы.</string>
     <string name="setting_tap_mute">Касание для отключения микрофона во время звонка</string>
     <string name="setting_translate_anc">Шумоподавление во время Live Translate</string>
-    <string name="setting_translate_anc_note">Включает шумоподавление само, пока работает Live Translate; для этого нужно приложение Google Переводчик.</string>
+    <string name="setting_translate_anc_note">Включает шумоподавление автоматически, пока работает Live Translate; для этого нужно приложение Google Переводчик.</string>
     <string name="setting_adaptive_sound">Adaptive Sound</string>
     <string name="setting_adaptive_sound_note">Подстраивает громкость под шум вокруг.</string>
     <string name="setting_shared_mode">Обнаружение совместного прослушивания</string>
@@ -1236,7 +1248,7 @@
     <string name="setting_ef_button_nc">Кнопка шумоподавления</string>
     <string name="setting_ef_press">нажатие</string>
     <string name="setting_ef_press_double">двойное нажатие</string>
-    <string name="setting_ef_press_hold">нажатие с удержанием</string>
+    <string name="setting_ef_press_hold">долгое нажатие</string>
     <string name="setting_ef_press_call">нажатие во время звонка</string>
     <string name="setting_ef_hold_call">удержание во время звонка</string>
     <string name="action_privacy_mode">Режим приватности</string>
@@ -1278,7 +1290,7 @@
     <string name="setting_bose_default_mode">Режим при включении</string>
     <string name="setting_bose_default_mode_note">Звуковой режим, в котором наушники включаются.</string>
     <string name="setting_bose_modes_persist">Запоминать последний режим</string>
-    <string name="setting_bose_modes_persist_note">Сохраняет режим, в котором вы были, когда наушники выключают и снова включают. Настройка от Bose; как именно она влияет на режим при включении, не описано.</string>
+    <string name="setting_bose_modes_persist_note">Сохраняет режим, в котором вы были, когда наушники выключаются и снова включаются. Настройка от Bose; как именно она влияет на режим при включении, не описано.</string>
     <string name="setting_bose_latency">Задержка звука</string>
     <string name="setting_bose_latency_note">Насколько задерживается звук, в миллисекундах, чтобы совпасть с видео. Меньше — быстрее; диапазон показывают наушники.</string>
     <string name="setting_bose_volume">Громкость наушников</string>
@@ -1313,7 +1325,7 @@
     <string name="setting_nt_eq_reset">Сбросить к ровной кривой</string>
     <string name="setting_advanced_eq_note">Подробный эквалайзер наушников: восемь полос, которые настраиваются здесь. Пока он включён, пресеты и кривая на три полосы выше недоступны — отключите его, чтобы ими пользоваться.</string>
     <string name="setting_power_off_time">Отключать при простое</string>
-    <string name="setting_power_off_time_note">Выключает наушники или переводит их в ждущий режим после стольких минут без работы. Что именно происходит, решают наушники.</string>
+    <string name="setting_power_off_time_note">Выключает наушники или переводит их в ждущий режим после заданного числа минут без работы. Что именно происходит, решают наушники.</string>
     <string name="setting_dirac_eq">Звук Dirac</string>
     <string name="setting_dirac_eq_note">Звуковые профили, настроенные с Dirac Opteo. Первый — стандартная настройка, остальные подчёркивают тот или иной стиль музыки. Своя кривая, заданная в Nothing X, отображается как «Своя».</string>
     <string name="setting_dirac_opteo">Dirac Opteo</string>
@@ -1342,7 +1354,7 @@
     <string name="setting_caring_charge_note">Забота о батарее от Sony при зарядке кейса или оголовья. Точный предел задаёт прошивка наушников; приложение Sony его не указывает.</string>
     <string name="setting_caring_charge_threshold_note">Забота о батарее от Sony при зарядке. Точный предел задаёт прошивка наушников; приложение Sony его не указывает.</string>
     <string name="setting_stamina_note">Режим экономии бережёт батарею. Приложение Sony не говорит, какие функции при этом ограничены.</string>
-    <string name="setting_touch_panel_backlight_off_note">Само выключает подсветку вокруг сенсорной панели через некоторое время.</string>
+    <string name="setting_touch_panel_backlight_off_note">Автоматически выключает подсветку вокруг сенсорной панели через некоторое время.</string>
     <string name="setting_auto_play_note">Сам запускает музыку, когда вы надеваете наушники.</string>
     <string name="setting_auto_standby_note">Переводит наушники в ждущий режим, когда ничего не играет, чтобы сберечь заряд.</string>
     <string name="setting_auto_volume_optimizer_note">Сам подстраивает громкость, когда меняется звук вокруг.</string>
@@ -1388,7 +1400,7 @@
     <string name="setting_bgm_large">Кафе</string>
     <string name="setting_voice_guidance_volume">Громкость голосовых подсказок</string>
     <string name="setting_touch_panel">Сенсорная панель управления</string>
-    <string name="setting_wide_area_tap">Касание по широкой площади</string>
+    <string name="setting_wide_area_tap">Касание широкой зоны</string>
     <string name="setting_tap_sensitivity">Сниженная чувствительность касаний</string>
     <string name="setting_nc_optimizer_start">Оптимизировать шумоподавление</string>
     <string name="setting_nc_optimizer_stop">Остановить оптимизацию</string>
@@ -1458,7 +1470,7 @@
     <string name="widget_connect_once">Некоторые варианты появятся после того, как эти наушники один раз подключатся к PairFree.</string>
     <string name="widget_nothing_to_offer">Для этих наушников PairFree нечего вынести на кнопку виджета.</string>
     <string name="widget_size_hint">Виджет 1×1 показывает первую кнопку; виджеты пошире показывают больше кнопок первого ряда, а с двумя рядами виден и второй.</string>
-    <string name="widget_follows_hint">Виджет показывает кнопки тех из этих наушников, которые подключены.</string>
+    <string name="widget_follows_hint">Виджет показывает кнопки тех наушников, которые подключены.</string>
     <string name="widget_not_set_up">Не настроено</string>
     <string name="widget_buttons_set">Кнопок настроено: %1$d</string>
     <string name="widget_empty_slot">Пусто</string>
@@ -1478,7 +1490,7 @@
     <!-- Cambridge Audio's legacy Melomania (its rows; the Melomania app's wording where it has one) -->
     <string name="eq_cambridge">Выберите пресет ниже, чтобы начать настраивать пять полос усиления. Приложение Melomania не задаёт полосам частоты (там они называются Bass, Mid-Range и Treble), поэтому кривая не строится.</string>
     <string name="setting_ca_eq">Эквалайзер</string>
-    <string name="setting_ca_eq_note">Значения усиления отсчитываются от выбранного пресета. Пользовательская кривая, уже сохранённая в наушниках, неизвестна, пока вы не выберете здесь пресет. Изменения применяются в режиме пользовательского эквалайзера наушников. Три сохранённых слота в приложении производителя хранятся на том телефоне.</string>
+    <string name="setting_ca_eq_note">Значения усиления отсчитываются от выбранного пресета. Пользовательская кривая, уже сохранённая в наушниках, неизвестна, пока вы не выберете здесь пресет. Изменения применяются в режиме пользовательского эквалайзера наушников. Три сохранённых слота в приложении производителя хранятся на телефоне, где стоит это приложение.</string>
     <string name="setting_ca_codec_note">Чтобы сменить язык или кодек, нужны оба наушника. Предпочтение кодека меняет то, что предлагают наушники; активный кодек выбирает Android. Смена может переподключить наушники.</string>
     <string name="setting_ca_ambient_level">Уровень внешних звуков</string>
     <string name="setting_ca_preset">Пресет</string>
@@ -1514,7 +1526,7 @@
     <string name="setting_ca_spatial">Пространственный звук</string>
     <string name="setting_ca_proximity">Датчик ношения</string>
     <string name="setting_ca_find_alert">Сигнал поиска наушников</string>
-    <string name="setting_ca_auto_off">Автоотключение (минут)</string>
+    <string name="setting_ca_auto_off">Автоотключение (мин)</string>
     <string name="setting_ca_mic_mute">Отключение микрофона</string>
     <string name="setting_ca_transparency_control">Управление прозрачностью</string>
     <string name="setting_ca_gaming_control">Управление игровым режимом</string>
@@ -1670,7 +1682,7 @@
     <string name="setting_sc_calibrating">Калибровка…</string>
     <string name="setting_sc_calibrate_table_result">Шаг на столе</string>
     <string name="setting_sc_calibrate_worn_result">Шаг в надетых наушниках</string>
-    <string name="setting_sc_personal_anc">Настроить шумоподавление под мои уши</string>
+    <string name="setting_sc_personal_anc">Настроить шумоподавление под ваши уши</string>
     <string name="setting_sc_personal_anc_cancel">Прервать тест</string>
     <string name="setting_sc_personal_anc_result">Тест</string>
     <string name="setting_sc_personal_anc_reset">Удалить персональное шумоподавление</string>
@@ -1749,7 +1761,7 @@
     <string name="setting_sh_low_latency">Режим низкой задержки</string>
     <string name="setting_sh_touch_lock">Блокировка управления касаниями</string>
     <string name="setting_sh_eco_mode">Экорежим</string>
-    <string name="setting_sh_battery_protection">Защита аккумулятора</string>
+    <string name="setting_sh_battery_protection">Защита батареи</string>
     <string name="setting_sh_prompts">Голосовые подсказки и сигналы</string>
     <string name="setting_sh_prompts_tones">Только сигналы</string>
     <string name="setting_sh_prompts_voice">Сигналы и голос</string>
@@ -1813,13 +1825,13 @@
     <string name="setting_group_sh_fit">Тест посадки</string>
     <string name="setting_sh_fit_test">Тест посадки</string>
     <string name="setting_sh_fit_start">Начать тест посадки</string>
-    <string name="setting_sh_fit_cancel">Не ждать результат</string>
+    <string name="setting_sh_fit_cancel">Не ждать результата</string>
     <string name="setting_sh_fit_left">Левый наушник</string>
     <string name="setting_sh_fit_right">Правый наушник</string>
     <string name="setting_sh_fit_good">Хорошая посадка</string>
     <string name="setting_sh_fit_acceptable">Приемлемая посадка</string>
     <string name="setting_sh_fit_bad">Плохая посадка</string>
-    <string name="setting_sh_fit_invalid">Нет пригодного результата</string>
+    <string name="setting_sh_fit_invalid">Нет подходящего результата</string>
     <string name="setting_sh_fit_not_ready">Не готово: наденьте оба наушника</string>
     <string name="setting_sh_fit_note">Наденьте оба наушника и запустите тест. PairFree подаёт с телефона ровный низкий тон, пока наушники измеряют, примерно 25 секунд; держите громкость телефона на комфортном среднем уровне и не шумите.</string>
     <string name="setting_sh_peer_connect">Подключить сопряжённое устройство</string>
@@ -1827,7 +1839,7 @@
     <string name="setting_bose_peer_disconnect">Отключить устройство</string>
     <string name="setting_bose_pairing_mode">Разрешить сопряжение другого устройства</string>
     <string name="setting_sh_peer_delete">Забыть сопряжённое устройство</string>
-    <string name="setting_sh_peer_delete_body">%1$s будет удалено из списка сопряжённых устройств, который хранят наушники. Чтобы пользоваться им снова, сопрягите его заново.</string>
+    <string name="setting_sh_peer_delete_body">Устройство «%1$s» будет удалено из списка сопряжённых устройств, который хранят наушники. Чтобы пользоваться им снова, сопрягите его заново.</string>
     <string name="setting_sh_peer_delete_confirm">Забыть</string>
     <string name="setting_sh_auracast_code_title">Код трансляции</string>
     <string name="setting_sh_auracast_code_send">Отправить код</string>
@@ -1869,7 +1881,7 @@
     <string name="sleep_upload_open">Отправить звук в наушники</string>
     <string name="sleep_upload_intro">Выберите аудиофайл. PairFree обрежет его до 60 секунд, сделает монофоническим, преобразует так же, как приложение Soundcore, и отправит в наушники по второму каналу Bluetooth. Держите телефон рядом с наушниками и сначала зарядите их.</string>
     <string name="sleep_upload_warning_title">Не проверено на настоящих наушниках</string>
-    <string name="sleep_upload_warning">Это сделано по коду приложения Soundcore и проверено только на имитации наушников. На Sleep A30 это ещё никто не пробовал. Используется та же передача, что и при обновлении наушников, а ID звука PairFree придумывает сам, потому что приложение Soundcore берёт его с сервера Soundcore. Наушники могут отклонить звук, или слот звука придётся заново настроить в приложении Soundcore. Если что-то пойдёт не так, напишите об этом в issues проекта.</string>
+    <string name="sleep_upload_warning">Это сделано по коду приложения Soundcore и проверено только на имитации наушников. На Sleep A30 это ещё никто не пробовал. Используется та же передача, что и при обновлении наушников, а ID звука PairFree придумывает сам, потому что приложение Soundcore берёт его с сервера Soundcore. Наушники могут отклонить звук, или слот звука придётся заново настроить в приложении Soundcore. Если что-то пойдёт не так, напишите об этом в задачах проекта.</string>
     <string name="sleep_upload_understood">Я понимаю и хочу попробовать</string>
     <string name="sleep_upload_sound">Звук</string>
     <string name="sleep_upload_pick">Выбрать аудиофайл</string>
@@ -1885,7 +1897,7 @@
     <string name="sleep_upload_preparing">Готовлю звук…</string>
     <string name="sleep_upload_connecting">Открываю звуковой канал наушников…</string>
     <string name="sleep_upload_sending">Отправка: %1$d%%</string>
-    <string name="sleep_upload_done">Отправлено: %1$d с звука. Переключите наушники в локальный режим (вкладка «Устройство»), чтобы его включить.</string>
+    <string name="sleep_upload_done">Отправлено: %1$d с аудио. Переключите наушники в локальный режим (вкладка «Устройство»), чтобы его включить.</string>
     <string name="sleep_upload_clipped">Звук был длиннее 60 секунд, поэтому его обрезали.</string>
     <string name="sleep_upload_slot_holds">Звук %1$d: %2$s</string>
     <string name="sleep_upload_slot_unknown">не отправлено из PairFree</string>
@@ -1900,7 +1912,7 @@
     <string name="sleep_upload_entry_forget">Удалить</string>
     <string name="sleep_upload_next">Если наушники его не играют, возможно, выбрать звук нужно в приложении Soundcore.</string>
     <string name="sleep_upload_failed">Звук не отправлен: %1$s</string>
-    <string name="sleep_upload_failed_next">Больше в наушниках ничего не меняется. Попробуйте ещё раз, а если не получается, сообщите об этом в issues проекта вместе с текстом выше.</string>
+    <string name="sleep_upload_failed_next">Больше в наушниках ничего не меняется. Попробуйте ещё раз, а если не получается, сообщите об этом в задачах проекта вместе с текстом выше.</string>
 
     <!-- BEGIN EQ PRESET NAMES: generated by tools/gen_vendor_strings.py. In this English file, do not edit by hand. -->
     <!-- Names PairFree gives the vendors' presets. Translate these. -->
@@ -1955,7 +1967,7 @@
     <string name="vendor_baseus_classic">Baseus Classic</string>
     <string name="vendor_clear_treble">Чистые высокие</string>
     <string name="vendor_hi_fi_live">Hi-Fi Live</string>
-    <string name="vendor_human_voice_enhancement">Улучшение человеческого голоса</string>
+    <string name="vendor_human_voice_enhancement">Улучшение голоса</string>
     <string name="vendor_voice_of_nature">Голос природы</string>
     <!-- Baseus, EarFun, JBL, Sennheiser, Sony, Soundcore -->
     <string name="vendor_jazz">Джаз</string>
@@ -2356,7 +2368,7 @@
     <string name="jb_group_buttons_call_ongoing">Кнопки во время звонка</string>
     <string name="jb_group_buttons_music">Кнопки при воспроизведении музыки</string>
     <string name="jb_group_call_experience">Звонки</string>
-    <string name="jb_group_extra">Ещё настройки</string>
+    <string name="jb_group_extra">Другие настройки</string>
     <string name="jb_group_firmware">Прошивка</string>
     <string name="jb_group_headphone_readouts">Озвучивание</string>
     <string name="jb_group_headset">Настройки</string>
@@ -2526,7 +2538,7 @@
     <string name="setting_baseus_personal_anc">Персональное шумоподавление</string>
     <string name="setting_baseus_anc_test">Измерить для персонального шумоподавления</string>
     <string name="setting_baseus_anc_test_state">Измерение</string>
-    <string name="setting_baseus_break_reminder">Напоминание о перерыве</string>
+    <string name="setting_baseus_break_reminder">Напоминание о перерыве для слуха</string>
     <string name="setting_baseus_quiet_hours">Тихие часы для напоминания</string>
     <string name="setting_baseus_quiet_start">Начало тихих часов (ЧЧ:ММ)</string>
     <string name="setting_baseus_quiet_end">Конец тихих часов (ЧЧ:ММ)</string>

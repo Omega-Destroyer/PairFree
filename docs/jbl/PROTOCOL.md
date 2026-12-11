@@ -356,7 +356,11 @@ Live Beam 3 (the fit checks), the Tune Flex and Tune Flex 2 (the ear tips) and e
   Bluetooth address as six bytes, 194 its language): ids 1 to 17 are the pages the case's screen can show (ambient sound control, equalizer, speak to chat, 3D spatial sound,
   low volume EQ, VoiceAware, auto play and pause, Silent Now, earbuds in the case, timer, lock screen wallpaper, notifications, find my buds, flashlight, music playback, volume,
   screen brightness), each 1 for shown and 0 for hidden (`ChargingCaseFeatureCmd.toBytesSet`, whose list form writes each page's id with `pageDisplay`). A write is `00` and the pairs.
-  `03` launches the case's firmware update and is never sent.
+  `03` launches the case's firmware update and is never sent. The pages' ids go on past 17 in the app (`FeatureShortcut`): 18 ear tips sound settings, 19 24-hour time, 20 audio source, 21 case clock, with
+  the page's order and whether it may be configured coming from the protocol 4 case configs (`DeviceInfoFeature5.Case*PageConfig`). On the Airoha LE Audio class (`TourPro3LeControl`) the app reads the pages
+  twice, as the 0081 struct and as this frame passed through `0093` (`AA A4 01 01`), and writes the list form (`AA A4 00` and the id and value pairs) through `0093` when the page list is set, the struct otherwise;
+  PairFree sends the passthrough read on those models only, keeps the answer in the device report (`race.0093.a4`, the case's address blanked) and writes the pages as the struct, reading `0081` back after each
+  change (`JblHarmanKitRace.readBack`). Which of pages 18 to 21 a case lists is for a report to show.
 - **The clock** (`A7`). JBL's app sends it on every connection to every model (`gn/p0.java` on `CONNECT_STATUS`), and the control class decides: the BES models write
   `00 01 hh mm ss weekday day month yearLo yearHi` with the phone's local time (weekday 0 is Sunday; `SyncTimeToDeviceCmd.toBytesSet(long)`), and so does PairFree, once, when the
   channel opens, on the models whose config has the `SyncTimeCard`. The display format (`02` and 1 for 12 hours, 2 for 24 hours, the variant with the format) belongs to the models that
@@ -708,6 +712,25 @@ Connection `BLE`: service `5052494D-2DAB-0341-6972-6F6861424C45`; PairFree write
 `43484152-2DAB-3241-6972-6F6861424C45` and takes notifications from `43484152-2DAB-3141-6972-6F6861424C45`, asking
 for a 517-byte MTU (`GattLinkParam`). The LE side is found as in section 3.
 
+**The opening sequence** (read 2026-12-11 in `GattController` of Airoha's `liblinker` and in `BleDevice`, issues #96, #247, #325, #327): after the link is up both JBL's BES code and Airoha's SDK
+**discover the services first** (`BleDevice.onConnectionStateChange`, after a 2M PHY request; `GattController.init`: `discoverServices`, then the connection priority `1` (high), then the MTU, then
+the descriptor write), and only after the discovery ask for the high connection priority and the MTU (512 on the BES models, 517 on Airoha's). PairFree did the MTU first; the JBL models now
+(`GattSpec.discoverFirst`) follow the apps' order. Airoha's tasks time out after 5 s and are repeated twice (`GattTask`: `TimeoutMs` 5000, `MaxRetryCount` 2; the connect task 10 s); a status 133 is retried
+(Skullcandy's `n3`, up to three times). PairFree's `GattLink` now gives the link 10 s and the rest of the opening (discovery, the MTU, the subscription) 15 s from the moment the link is up, asks for
+the discovery again after 5 s of silence (twice, the second time after a refresh of Android's cache) and retries a status 133 for every brand; before, one 10 s budget covered all of it, which the reports of
+issues #140 and #327 show running out on phones where the link took seconds to come up or Android never called back after the discovery. The scan for the LE side (`JblFinder`) falls back to a scan with no
+filters when the filtered one fails (JBL's `qi.n.F`, "fallbackToUnfilteredScan") or shows no Harman advert in 4 s, and logs how many Harman adverts it saw. None of this has been seen to cure a phone: the
+Xiaomi reports (#96, #140, #325, #327) show a link that comes up and goes silent, or never comes up, and no recording of the vendor's app exists for them.
+
+**The LE Audio classes (read 2026-12-11, issue #247).** The Tune 670NC, 770NC and the Tour Pro 3 (`le_audio` in `devices.json`; the product list's `@lea`) are found by JBL's app in one of two ways (`hh.g.n`): in the
+phone's A2DP-connected list (`PROTOCOL_SPP`, the serial link of `gi.a.w`) or in the LE Audio profile's connected devices, group by group (`PROTOCOL_LEA`, `gi.a.w` sets the LE address of the lead earbud, then of the other,
+and `AirohaConnector` opens `GattLinkParam`'s defaults: Airoha's service, transport LE, connection priority high, MTU 517). PairFree opens Airoha's LE service when the pairing is LE-only or the LE Audio profile has the
+earbuds connected at the paired address (`Transport.leAudioConnected`, as for Sony), else the serial link, and for these models Airoha's LE service on the paired address last. The report of issue #247 (Tune 770NC,
+Galaxy S25 Ultra, Android 17) shows a classic-only pairing whose services are the standard ones and `fe010000-1234-5678-abcd-00805f9b34fb`, not `0099-AABBCCDDEEFF`: the serial link on `0099` fails, so JBL's app,
+which builds the same link for a classic pairing, would fail the same way unless the phone connects the earbuds over LE Audio. No vendor app names `fe010000-...` (searched in JBL 5.37.10 and the other Airoha apps read); it is
+also in other cheap Airoha-based earbuds' service lists. PairFree tries it first when the pair lists it and not `0099`, and after `0099` when both are listed. That RACE runs over it is an inference, marked as such in the
+connection report (each serial try is a line).
+
 **Which transport (read in 5.37.10 on 2026-12-03, issue #171).** The product list's `connectType` does not decide it for the Airoha models whose control class is in `com.harman.cmdctrl.imp.control.u3.airoha` (Vibe Beam 2, Wave Beam 2, Endurance Race 2, Tune 775NC and 777NC, Quantum 910, 910P and 910X): the app finds them through the phone's A2DP-connected list, `gi.c.t` sets `PROTOCOL_SPP` unconditionally, and `AirohaConnector` builds a serial link on `...0099-AABBCCDDEEFF` at the paired classic address with a secure RFCOMM socket; its LE scan handlers (`gn.f0.onFound`, `onFoundLEADevice`) return early for an Airoha device ("isAirohaDevice"), so it never opens GATT to them. `data/jbl/devices.json` therefore says `BT` for these eight models, though the product list says `BLE`; before 0.23.1 PairFree followed the list and tried GATT on the classic address and on a scanned one, which gave a Vibe Beam 2 no answer (issue #171). The LE service is kept for earbuds paired as LE-only (LE Audio, above). No user has tried these earbuds with the serial route yet. The Tune 670NC and 770NC (`20B5`, `20B6`, `20B7`, `20B8`) say `BT` too since issue #247 (read 2026-12-06): their product list entries name `com.harman.cmdctrl.imp.control.u3.lea.Tune670ncControl` and `...lea.Tune770ncControl` in both `cmdCtrlList` and `leaCtrl` (`AppTool.getControlInfo` takes `cmdCtrlList`'s first entry, and `leaCtrl` only for `PROTOCOL_LEA`), so the `u3.airoha` classes of the same name are used by the 775NC and 777NC alone. `LeaAhBaseControl.connect` hands the device to `gi.a.w`, which for any protocol but `PROTOCOL_LEA` sets `PROTOCOL_SPP` on the classic address and opens Airoha's SDK connector (`AirohaHmSDK` for AB155x), the same serial link as above; only a device paired over LE Audio goes to the LE address, which PairFree already covers with Airoha's LE service on an LE-only pairing. Before this PairFree tried GATT on the classic address and a scan, and a Tune 770NC paired classic-only (services 1101, 110B, 110E, 111E and fe010000-1234-5678-abcd-00805f9b34fb) gave no answer (issue #247).
 
 **Opening** (`AirohaConnector`, `AirohaDeviceConnector`, the control classes' `getAllCommands`):
@@ -717,9 +740,9 @@ for a 517-byte MTU (`GattLinkParam`). The LE side is found as in section 3.
 | Chip name | `0A00` NV key `1002`, 1000 bytes | the name in ASCII |
 | Push of changes on | `0006` `01` | status |
 | Which earbud PairFree talks to (the agent) | `0CD4` | status, 1 when it is the right one |
-| Firmware | `1C07` `00` | status, role, length, the version in ASCII |
+| Firmware | `1C07` `00`; on the AB1562 `1C07` `01 FF` (one recipient, everyone; `MmiStageGetFwVersion`) | status, role, length, the version in ASCII; on the AB1562 status, 1, role, length, the version (the Wave Beam 2 answered `1C07` `00` with 18 bytes of binary data, issue #317) |
 | Battery | `0CD6` `00` agent, `01` the other earbud | status, role, level (indication) |
-| Case battery | `000B` | status, level; 0 or less unknown (indication) |
+| Case battery | `000B` | status, level; 0 or less unknown (`GET_BOX_BATTERY`, `box_battery` is a signed byte: the Wave Beam 2's `00 FF` is unknown, which JBL's app treats the same; indication `0067` when the case reports) |
 | Noise control | `0901` module `0005` | module, status, filter, gain (two bytes) |
 | Model name, once the chip is known | NV key `F500` (AB155x, AB1568) or `1003` (AB1568 v3, AB158x), 100 bytes; the AB1562 `1C09` `01 FF` | 20 bytes, then the model name: on JBL's models the product id ("20F1"); the AB1562's answer holds it at byte 29 of its data, after the address |
 
@@ -738,16 +761,16 @@ or `MT283…` the AB158x; anything else the AB155x. What differs:
 
 | | AB155x | AB1562 | AB1568, AB158x |
 |---|---|---|---|
-| Noise on | `0E06` `00 0A` filter | `00 0A` filter, mode, `01` | `00 0A` filter, mode |
+| Noise on | `0E06` `00 0A` filter | `00 0A` filter, mode, `01` (mode 1 for noise cancelling, 4 for a passthrough: `AirohaAB1562DeviceStatusControl` SET_ANC) | `00 0A` filter, mode (0 for noise cancelling, 4 for a passthrough) |
 | Noise off | `0E06` `00 0B` | `00 0B 01` | `00 0B` |
 | Ambient Aware, TalkThru filters | 5, 6 | 9, 10 | 9, 10 |
 | Auto power-off | NV key `F2F1` (on, minutes); write `0007` on, `00`, minutes (two bytes) | as AB155x | config `0001`: on (two bytes), seconds (two bytes) |
 | Pause when taken off | NV key `F2F0`; write `000A` on | as AB155x | config `0002`: on |
-| The other earbud's battery | `0CD6` `01` | relayed (`0D01`), so PairFree shows the agent's alone | `0CD6` `01` |
+| The other earbud's battery | `0CD6` `01` | relayed: `0D01` with the destination `0D00` gave (the entry of type 5) and the frame `0CD6` `00` (`MmiStageTwsGetBatteryRelay`); the answer is a `0D01` indication holding the other earbud's own `0CD6` answer | `0CD6` `01` |
 
 Filters: 0 off, 1 noise cancelling (2 with the sports mode some cards offer), then the passthroughs (Ambient
-Aware, TalkThru). The mode is 0 for noise cancelling and 4 for a passthrough (`SDKAncSettings`,
-`AirohaDeviceStatusControl.convertToAirohaAncIndex`). Until the chip is known PairFree sends no noise,
+Aware, TalkThru). The mode is 0 for noise cancelling and 4 for a passthrough on the AB155x, AB1568 and AB158x adapter (`AirohaDeviceStatusControl`, `SDKAncSettings`) and 1 and 4 on the AB1562's own
+adapter (`AirohaAB1562DeviceStatusControl`, which sets mode 1 for filters up to 1): PairFree sent 0 to the AB1562 until 0.24.1, and a Wave Beam 2 dropped its link on it (issue #317). Until the chip is known PairFree sends no noise,
 auto power-off or pause write.
 
 **Other settings.** Each a JBL command id of its own unless said, read with no payload; the values are the

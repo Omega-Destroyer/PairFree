@@ -3690,10 +3690,9 @@
       "models": [
         "CMF Buds 2a (Windows)"
       ],
-      "status": "needs-report",
-      "what": "On Windows 0.24.0 the CMF Buds 2a stay on 'Reading the earbuds' and the device report shows no answer to any read (issue #255). The model is in data/nothing/devices.json. Not read: the Windows RFCOMM path for Nothing's service (docs/WINDOWS.md, desktop/windows) and whether this model answers over classic serial at all; the user did not say whether the same earbuds work on Android. Update 2026-12-10: the user sent reports from 0.24.1 on a phone (191 bytes sent, 279 received) and on Windows (131 and 243): bytes arrive and are not understood, so the channel is not silent; see nothing-cmf-bytes-not-understood.",
+      "status": "built",
+      "what": "On Windows 0.24.0 the CMF Buds 2a stayed on 'Reading the earbuds' with no answer shown (issue #255). The reports from 0.24.1 (phone: 191 bytes sent, 279 received; Windows: 131 and 243) show the channel was not silent: bytes came back and PairFree's parser dropped them. Same cause and fix as nothing-cmf-bytes-not-understood (the parser dropped frames whose CRC it could not verify; it now reads them as Nothing X does). Windows uses the same parser, so no Windows-specific change. Unconfirmed until the user tries the next build.",
       "reported": "issue #255, 2026-12-06",
-      "needs": "A device report and a connection report from PairFree.exe 0.24.2 or later with the CMF Buds 2a: the new 'Channel:' line gives the bytes sent and received, which tells a silent channel from bytes that arrived and were not understood.",
       "read": [
         {
           "path": "E:/Builds/research/decompiled/nothing",
@@ -3702,13 +3701,17 @@
         {
           "path": "X:/Coding/PairFree/PairFree/desktop/windows/src/mingwX64Main/kotlin/WinsockLink.kt",
           "what": "the Windows link now opens channel 15 (Nothing) or 1 directly when the service lookup fails, as Android's SppLink does, and counts bytes"
+        },
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/nothing/NothingFrame.kt",
+          "what": "NothingParser is shared by Android and the desktop apps; the reports' byte counts come from the links (SppLink, WinsockLink), so bytes arrived on both"
         }
       ],
       "evidence": [
         {
-          "root": "X:/Coding/PairFree/PairFree/desktop/windows/src/mingwX64Main/kotlin",
-          "glob": "WinsockLink\\.kt$",
-          "pattern": "directChannel",
+          "root": "X:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin",
+          "glob": "NothingFrame\\.kt$",
+          "pattern": "crcMissing",
           "expect": "some"
         }
       ]
@@ -4208,9 +4211,39 @@
         "CMF Buds Pro 2",
         "CMF Buds 2a"
       ],
-      "status": "open",
-      "what": "Issues #335 (Neo, Android 16, 81 bytes sent and 162 received), #341 (Pro 2, Windows, 201 and 311) and #255 (2a, phone 191 and 279, Windows 131 and 243), all on 0.24.1: the channel opens and bytes come back, but 'no frame from the earbuds was understood', so these are not silent channels. Not read yet: what Nothing X (3.10.5) sends these models and how their frames differ from the Ear (3) and Headphone (1) that do decode (frame header, CRC flag, a second protocol), and what PairFree's frame reader drops. To do: read Nothing X's protocol class for these product ids and PairFree's NothingWire frame reader, make the report show the first bytes received (masked as for other unknown messages), then fix the framing. Not asked of the users yet.",
-      "reported": "issues #255, #335, #341"
+      "status": "built",
+      "what": "Issues #335 (CMF Buds Neo, Android 16, 81 bytes sent and 162 received), #341 (CMF Buds Pro 2, Windows, 201 and 311) and #255 (CMF Buds 2a, phone 191 and 279, Windows 131 and 243), all on 0.24.1: the channel opens and bytes come back, but 'no frame from the earbuds was understood'. Cause (read 2026-12-11): PairFree's NothingParser dropped every frame whose CRC it could not verify, silently. Nothing X never checks a CRC on what it receives (Message.checkPacket has no callers) and its splitter (XDefaultParser.getReceiveCommand) takes a frame that sets the CRC bit but arrives as exactly header and payload as one without CRC bytes; nada, tried on a CMF Buds 2 Plus, accepts a mismatching CRC with the comment 'some devices have buggy CRC', and nadamas logs it and carries on. The byte counts fit it: the 2a's phone run sent all 19 reads (191 bytes) and received 279 bytes, about one frame per read. Built: the parser reads as those clients do (CRC match, a mismatching CRC where the frame ends at the end of the bytes or before the next 55, a CRC bit without CRC bytes), counts each kind, and the device report has a 'Frames read:' line with the counts and the first four bytes, so a different cause shows. Unconfirmed on the earbuds: the users are asked to try the next build.",
+      "reported": "issues #255, #335, #341",
+      "read": [
+        {
+          "path": "E:/Builds/research/nothing-3.10.5/decompiled/sources/com/nothing/protocol/model/Message.java",
+          "what": "checkPacket() (CRC comparison) is never called anywhere in the app; Message(byte[]) takes the CRC only as the two bytes after the payload when the control field's bit 5 is set"
+        },
+        {
+          "path": "E:/Builds/research/nothing-3.10.5/decompiled/sources/com/nothing/link/bluetooth/sdk/connect/tranform/XDefaultParser.java",
+          "what": "getReceiveCommand: a frame with the CRC bit whose size equals the whole read is taken as header plus payload only (length + 8), else length + 10; no CRC check, no control-field check"
+        },
+        {
+          "path": "E:/Builds/research/nothing-3.10.5/decompiled/sources/com/nothing/link/bluetooth/sdk/connect/spp/XSppConnector.java",
+          "what": "the reader (XSppStickReader) joins split reads and hands every frame on; same UUID AEAC4A03, channel 15 fallback as PairFree; no per-model framing (the protocol classes of corsola, donphan, espeon, heracross and hoothoot all use device type 1, the standard UUID and activation C001)"
+        },
+        {
+          "path": "E:/Builds/research/nothing-oss/nada/app/src/main/java/com/nothing/earbuds/protocol/ResponseParser.kt",
+          "what": "nada (MIT) verifies the CRC for the log only: 'CRC mismatch ... Continue anyway, some devices have buggy CRC'; written against a CMF Buds 2 Plus (B184)"
+        },
+        {
+          "path": "E:/Builds/research/nothing-oss/nadamas/nadamas/protocol.py",
+          "what": "nadamas (MIT) _process_x55 logs '[RX CRC ERR]' and dispatches the frame anyway"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "X:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin",
+          "glob": "NothingFrame\\.kt$",
+          "pattern": "crcMismatches",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "jbl-le-no-answer-xiaomi-reports",

@@ -16,7 +16,8 @@ import io.github.omegadestroyer.pairfree.protocol.SettingGroup
  */
 public class NothingTalk(hint: NothingModel?) : SessionTalk<NothingFrame>() {
     public val session: NothingSession = NothingSession(hint)
-    private val parser = NothingParser()
+    /** What the earbuds sent, split into frames; its counts go in the device report. */
+    public val parser: NothingParser = NothingParser()
     override val state: EarbudState get() = session.state
     override val groups: List<SettingGroup> get() = session.groups
     override val eq: Any? get() = session.eq

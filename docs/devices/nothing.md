@@ -35,6 +35,8 @@ Added in 0.12.0 from Nothing X (its Kotlin and its Flutter layer; none tried on 
 the Dirac Opteo presets on the CMF models, the timed power off of the CMF Headphone Pro, call transparency on the Ear (3), and the switch of
 the advanced equalizer.
 
+**CMF Buds Neo, Pro 2 and 2a:** three users' reports from 0.24.1 (issues #335, #341 and #255, phone and Windows) showed the earbuds answering and PairFree understanding nothing: its reader dropped every frame whose CRC it could not verify, which Nothing X never does. It now reads them as Nothing X does and the device report says how many frames it took that way (`Frames read:`). Not yet confirmed on the earbuds; a report from the next build will say.
+
 Not yet: the advanced equalizer's own band editor (Nothing X edits it in a plugin of its own) and Mimi's hearing test (it needs Mimi's sign-in).
 
 Nothing and CMF support is written from Nothing's own app (Nothing X 3.4.15), read for its

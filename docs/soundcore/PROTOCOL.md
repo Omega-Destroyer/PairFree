@@ -600,7 +600,7 @@ Git). What PairFree took from it, and what it did to the models and to pull requ
   headphone the app registers is report-only any more. The **Life NC (A3201)** speaks an older protocol: one request, `01 09` (it names its own
   `stateCommand` in `devices.json`), returns its whole state in a frame with no checksum (the level 0 to 5, the vibration switch, the custom button
   function, the volume limit's switch and value 0 to 16, the firmware as four characters, the serial and the name); the writes are `01 82`, `01 84` and
-  `01 85`. Its equalizer is read and set by index (`02 01`, `02 81`) and its presets are in a native screen, so none is offered.
+  `01 85`. Its equalizer is read and set by index (`02 01`, `02 81`) and its three presets (3.3.0's `A3201EQPresenter`) are offered as the brand row `sc_life_nc_eq` (`eq_row` in `devices.json`), not on the Sound tab.
   **The P42i (D1205, issue #287, 2026-12-08).** `D1205CmdService` replaces only five writes: `E5` and `V0` (both `10 86`; neither is on the P42i's More page), `J3` (`01 87`: the game mode that `W5` sends on the Liberty 5, which sends `10 85`),
   `h5` function 0 (`10 94`, the touch lock, PairFree's `buttons_disabled`) and function 17 (`10 81` with `01 01 00` or `00 01 00`: spatial audio), and `M0` (`06 81`, eight bytes: the mode 0 noise cancelling, 1 transparency, 2 normal, 3 adaptive; the manual gear 1 to 5 in the high nibble and 15 below; the hear guard 1 or 0;
   the kind 0 manual, 1 adaptive, 2 commuter; the wind switch; 0; 0xFF; 0). `D1205AnalysisService.y3` reads the same block (offset 193 of the reply; byte 4 bit 0 wind, bit 1 wind detected). The tail from offset 202 is read field by field in `e1`:
@@ -691,7 +691,7 @@ Git). What PairFree took from it, and what it did to the models and to pull requ
   (`data/soundcore/eq_filters.json`: Soundcore Signature, Clear Vocals, Powerful Bass, Soothing Calm, and Balanced where the model has it); the Liberty 5 Pro
   pair's list depends on the firmware (3.48 to 3.98, 4.48 to 4.98, 5.48 to 5.98 and 6.48 to 6.98 list Balanced at position 0 and the Signature at 4). A
   custom curve is position 0xFEFE with up to eight peaking filters (type 1, Q 0.7) at 100, 200, 400, 800, 1600, 3200, 6400 and 12800 Hz whose gains
-  are the curve's; PairFree offers -6 to 6 dB in half steps (the app's own HearID curve limit is 7 dB less one; the custom screen's range is in the app's
+  are the curve's (the app writes exactly these bands, `CmmBtCmdService.j5`, and the user cannot move them: see "Frequency and Q" below); PairFree offers -6 to 6 dB in half steps (the app's own HearID curve limit is 7 dB less one; the custom screen's range is in the app's
   native screen code). The earbuds report the position they hold (record 11), so a preset shows by name; a custom curve's gains are not in the reply.
   Left out: the AeroClip 2's "volume booster" (position 30), whose table holds values (type 0xFD, and -3, 2 and 4 in the gain, frequency and Q columns)
   that look like another structure. Bytes are pinned by `theNormalisedEqualizerWritesTheAppsBytes`, which rebuilds the Liberty Buds 2's signature and
@@ -899,7 +899,7 @@ From the Soundcore app 5.0.35's command services; none tried. Presets are writte
 
 | Models | Write | Presets |
 |---|---|---|
-| Q20i Plus, Q21i NC, H30i | `02 83`, one curve and its correction (as the Q20i's) | the Q11i's |
+| Q20i Plus, Q21i NC, H30i | `02 83`, one curve and its correction (as the Q20i's) | the Q11i's (the H30i's confirmed by a user's recording, below) |
 | AeroFit, AeroFit Pro, V30i | `02 83`, one curve and its correction (`q6`) | `AeroNew2EQGainValues` |
 | AeroFit 2, AeroFit 2 Pro | the same; the Pro twice, for two earbuds and for one (`A3875CmdService.r6`) | `AeroNew3EQGainValues` |
 | K20i | `02 83`, one curve | `K20IEQGainValues` |
@@ -918,3 +918,36 @@ The first reply recorded from a Liberty 4 NC (`data/soundcore/reports/A3947_04.8
 The low battery prompt (offset 157, `10 82`) is only in 5.0.35: its `A3947PromptVoiceVM.hasLowBatteryFun()` is true for firmware 03.81 to 03.99 and 04.81 and up (read from bytecode). PairFree gates it with `min_firmware` 04.81; firmware 03.81 to 03.99 gets the switch only if it exists: checked: the app's view model, its parsers and OpenSCQ30 were read and none says an A3947 with that firmware exists, so the gate starts at 04.81.
 
 The five bytes at offset 32 are the charging case's firmware string, which the app reads only from a frame of at least 169 bytes with a firmware of 04.20 or newer (03.20 or newer when the hundreds digit is odd); on older firmware the reply is five bytes shorter and PairFree's fixed skip would misread it (inferred; no recording).
+
+## The equalizer audit, the H30i and the fixed bands (2026-12-11)
+
+**H30i (A3012, issue #337).** A user's recording of the Soundcore app (`data/soundcore/reports/A3012_01.24_recording.txt`) holds 43 equalizer writes: every one of the
+21 presets and the custom curve at flat, raised, lowered and walked up and down. Each is `02 83` with a two-byte preset (`FE FE` for a custom curve), the ten-byte
+curve and the ten-byte corrected curve, byte for byte what PairFree already built for the Q20i from `A3012CmdService.q6` (the Bass Booster goes out as `7E 7E`; the
+preset curves are the Q11i's set: ten bands, the tenth at -12 dB; the correction is OpenSCQ30's, which bands 9 and 10 turn into 0 dB and -12 dB). `data/soundcore/test_vectors.json`
+(`a3012_recording`) holds the writes, the state reply and the two switch writes (`0B 84` dual connections, `10 82` low battery prompt) and
+`rebuildsTheH30isRecordedEqAndSwitchWrites` rebuilds them; the model's equalizer is now `checked: recording`. **The equalizer was not missing:** PairFree has offered it
+since 0.18.1 (commit e3ef33e8, 2026-11-27, "equalizers for twelve more models"), but the H30i's `notes` still said "No equalizer is offered (its write is the model's own, not
+compared)", written when the layout was added on 2026-11-15. The 2026-12-10 triage read that sentence, not the `eq` entry beside it, and opened the registry item
+`soundcore-a3012-h30i-equalizer`. The page `docs/devices/soundcore.md` had the Equalizer column ticked ("Not tested") all along.
+
+**Why the earlier sweeps missed it, and the check that now catches it.** The sweeps of 2026-11-27 (`soundcore-missing-eq`, the app's command table) compared PairFree's code with the
+app's code, but nothing compared the model's *description* with the code: the sentence in `notes` and the registry text are free text no test read. Two checks replace that.
+`tools/soundcore_app_eq.py` reads, for every model, the app's own state parser (the restored 5.0.35 `AnalysisService`, or the older `DeviceManager`) and records in
+`data/soundcore/app_eq.json` whether it stores an equalizer (`setEqIndex`, `setCurEqValues`, `setCustomEqValues`, `setEqType`, `setEqCmdMode`): 80 of the 83 models do, and
+the Sleep A30, Sleep Earbuds 4 and 4 Pro do not. `tools/test_soundcore_eq_audit.py` fails when a model the app gives an equalizer has none here (`eq`, `eq_normalized` or
+`eq_row` in `devices.json`) without an `eq_blocked` line ("blocked: ...; checked: ..."), when a model PairFree gives one is not in that table (or says why), when the
+app has none and PairFree offers one, and when a model's `notes` or this document say there is no equalizer for a model that has one. Run across all 83 models it found no
+other miss: the 80 are the 70 with `eq`, the nine parametric ones and the Life NC's row, four of them (D1102, A3031, A300B, A3969) with no
+parser of their own in the registry, read through the model they share one with (`NO_PARSER` in the tool; the D1302's registry entry has none either and the app screens are the D1303's). The Life NC's own sentence ("none is offered") was stale in the same way and is fixed.
+
+**Frequency and Q (issue #276, Space 2 Pro D1406).** `CmmBtCmdService.j5`, the one writer every parametric (`c6()`) model's equalizer screen calls, builds a custom curve from the
+user's eight gains and the constant frequencies 100, 200, 400, 800, 1600, 3200, 6400 and 12800 Hz at type 1 and Q 0.7 (`new FrequencyPoint(1, gain, fArr[i], 0.7f)`);
+`m6`, which lays the points out, is reached only from there and from the HearID screens (`A3956HearIdPreferenceVM`, `A3875HearId5PreferenceVM`). The app has no control for a
+frequency or a Q anywhere on these models' screens (`NormalizeSoundEffectsActivity`, `CustomEQActivity`, `D1406MainVM`). The user's tone test (a band moved from 100 to 30 Hz at Q 2:
+a 100 Hz tone still moves by the gain, a 30 Hz tone does not) shows the Space 2 Pro's firmware applies the gains at its own fixed frequencies and ignores the ones in the write. So
+PairFree no longer offers frequency and Q for the parametric models (`SoundcoreNormalizedBandEq` has no `eqTuning`): the owner's rule for earbuds whose app has none (Jabra's bands),
+and `docs/DESIGN.md` says so. The other parametric models (Liberty 5 Pro pair, AeroClip 2 and 2 Pro, P42i, Liberty Buds 2, Q31i, Space 2 Pro Max) share the writer and are treated
+the same: nothing says their firmware would take another frequency, and the app never sends one. Every other Soundcore equalizer (`02 83`, `02 81`, `03 87` and the rest) writes
+gains at the earbuds' own bands, with no frequency in the write at all, so none ever offered tuning. The presets of the parametric models keep their own frequencies and Qs: they are the
+app's, sent as the app sends them.

@@ -1689,7 +1689,7 @@
         "AeroFit 2 Pro (A3875, HearID 5)"
       ],
       "status": "open",
-      "what": "HearID 5, whose logic is in libhid_app.so: not analysed.",
+      "what": "HearID 5 (AeroFit 2 Pro, A3875: A3875HearId5PreferenceActivity and A3875HearId5PreferenceVM): an A/B preference test over music. Read 2026-12-11: libhid_app.so (arm64, 2.3 MB, built from the vendor's feature_hear_id/hid_app with nlohmann json) is not a trained network: it exports a dueling-bandit agent (HID::wsw_dueling: select_arms, select_arms_dts for double Thompson sampling, borda_scores, borda_winner, weak_regret, update(arm, arm, win), load_state_from_json) and Dueling_Agent, with PEQ_Action tables (single_PEQ_Action, from_Json) and a User_Profile, driven from Java through HidAppWrapper.init, getNextEqParams(handle, left, right) and updateUserFeedback(reward); the earbuds get each candidate as CmmBtCmdService.m6 / A3875CmdService.m6 (03 8A, FrequencyPoint list). So it can be ported (the algorithm is ordinary C++ and the owner allowed porting a library). Still to do: disassemble select_arms_dts, update, borda_scores and the PEQ_Action constructors from libhid_app.so (E:\\Builds\research\\soundcore-unpack-2026-11-11\u0005.0.35\\extracted\\lib\u0007rm64-v8a, ghidra-feature-project beside it), find where the arms (the actions_list) come from (Java or a JSON string in the library), then write the screen. Not started beyond this reading.",
       "reported": "HearID worked through, 2026-11-27"
     },
     {
@@ -3989,21 +3989,13 @@
       "models": [
         "Soundcore Space 2 Pro (D1406)"
       ],
-      "status": "open",
-      "what": "A user on firmware 2.76 finds that moving an equalizer band from 100 Hz to 20 or 30 Hz changes nothing audible (gains work and carry over to the Soundcore app). PairFree writes the chosen frequency as the little-endian float in each of the 03 8A filters (SoundcoreNormalizedEqualizer.custom: type 1, gain, Hz, Q, from the user's tuning) exactly as the app's CmmBtCmdService.m6 lays them out, but in the app's m6 the custom curve is eight fixed frequencies (100 Hz to 12.8 kHz, Q 0.7); the app's equalizer screen was not read for a frequency control, so nothing PairFree has read says what the headphones' DSP does with 20 or 30 Hz, or with a Q above 0.7. Not known whether it is the firmware ignoring or clamping the value, the drivers' response at 20 to 30 Hz, or a PairFree fault. Also asked: a custom curve with HearID on: PairFree's write sends the HearID switch off (the app does the same on this write), so the two do not combine. | 2026-12-09, issue #276: the reporter also tested the same low frequencies in Poweramp, the stock Dolby equalizer and on a laptop (Dolby and DTS): all of them respond at 30 Hz when isolated from other bands, so the 30 and 60 Hz bands PairFree writes seem not to take effect on the headphones; the cause is still not read (the app only ever writes its eight fixed bands 100 to 12800 Hz at Q 0.7). | 2026-12-09 (issue #276, follow-up with screenshots): the tone test the report asked for is done. Bands moved from 100 to 30 Hz, 200 to 60 Hz and 400 to 100 Hz: gain changes still act at the ORIGINAL frequencies (a 100 Hz tone changed by -6/0/+6 dB with band 1 set to 30 Hz, Q 2; a 30 Hz tone barely changed). So the headphones accept the gains and ignore the centre frequencies PairFree writes, and the same tones respond in Poweramp, Dolby and DTS at 30 Hz, so it is not the headphones' drivers. The app only ever writes its eight fixed bands (100 Hz to 12.8 kHz at Q 0.7), so by the rule for earbuds whose app has no frequency control (CLAUDE.md, Equalizer frequency and Q; Jabra's bands stay fixed) PairFree should keep this model's bands fixed. To do: stop offering frequency and Q for the Space 2 Pro (D1406) in the Sound tab, and check whether the other Soundcore models' firmware does the same (nothing read says), then write the reason in docs/soundcore/PROTOCOL.md.",
+      "status": "built",
+      "what": "Issue #276 (Space 2 Pro, D1406): the headphones keep the app's eight fixed frequencies and ignore the one in the write (the user's tone test: a band moved from 100 to 30 Hz still acts at 100 Hz). Built 2026-12-11: the app's only custom-curve writer for the parametric (c6) models, CmmBtCmdService.j5, always sends type 1 at 100, 200, 400, 800, 1600, 3200, 6400 and 12800 Hz with Q 0.7 and has no frequency or Q control on any screen, so PairFree keeps the bands fixed for these models (SoundcoreNormalizedBandEq has no eqTuning; SoundcoreNormalizedEqualizer.custom takes no tune; EqTuningTest checks the bands; docs/DESIGN.md and docs/soundcore/PROTOCOL.md say why). The HearID question: the write turns HearID off, as the app's does.",
       "reported": "issue #276, 2026-12-07",
       "read": [
         {
           "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore/SoundcoreNormalizedEq.kt",
           "what": "custom() writes the user's Hz and Q per filter; the HearID switch byte is written 0"
-        }
-      ],
-      "evidence": [
-        {
-          "root": "android/protocol/src/main/kotlin",
-          "glob": "SoundcoreNormalizedEq\\.kt$",
-          "pattern": "band\\?\\.hz",
-          "expect": "some"
         }
       ]
     },
@@ -4159,8 +4151,8 @@
       "models": [
         "every Soundcore model whose Sound tab offers frequency and Q"
       ],
-      "status": "open",
-      "what": "Issue #276's tone test shows the Space 2 Pro (D1406) ignores the centre frequency PairFree writes (see soundcore-space-2-pro-low-eq-frequency). The app only writes fixed frequencies on the models whose m6 layout was read; which other models take a changed frequency is not known: the list of models for which PairFree offers frequency and Q (BandEq.eqTuning for Soundcore) was not checked against the app's equalizer screens. To do: read the app's equalizer screens for a frequency or Q control on each model, and keep the bands fixed where it has none.",
+      "status": "built",
+      "what": "Checked 2026-12-11 against the app: every Soundcore model with a frequency or Q in its equalizer write is a parametric (03 8A) model, and they all take their custom curve from the one writer CmmBtCmdService.j5 with fixed bands (so none of them offers tuning now); every other Soundcore equalizer (02 83, 02 81, 03 87, the Frames', the Life NC's) writes gains only, at the earbuds' own bands, and never offered tuning. Whether another parametric model's firmware would take another frequency is unknown and not worth testing: the app never sends one.",
       "reported": "issue #276, 2026-12-09"
     },
     {
@@ -4199,8 +4191,8 @@
       "models": [
         "soundcore H30i (A3012)"
       ],
-      "status": "open",
-      "what": "Issue #337: a recording of the Soundcore app (data/soundcore/reports/A3012_01.24_recording.txt) gives the H30i's equalizer writes (02 83, 22 bytes: a two byte preset, ten bytes of curve, ten bytes of corrected curve) for every preset and for custom curves, plus 0B 84 (dual connections) and 10 82 (low battery prompt). The model's entry says its equalizer write was 'not compared' and offers none. To do: compare the recorded writes with the model's 'drc' write and the A3005 presets (note that preset curves end 78 00 while custom ones end 78 78), add test vectors from the recording, and offer the equalizer.",
+      "status": "built",
+      "what": "Issue #337: the H30i's equalizer was already offered (since 0.18.1, commit e3ef33e8: 02 83, one curve and its correction, the Q11i's presets); the triage read a stale sentence in the model's notes (\"No equalizer is offered\"), not the eq entry. Built 2026-12-11: the user's recording (43 equalizer writes, every preset, custom curves, 0B 84 and 10 82) is in data/soundcore/test_vectors.json (a3012_recording) and rebuilt byte for byte by rebuildsTheH30isRecordedEqAndSwitchWrites, the eq entry is checked: recording, the stale notes are fixed, and tools/test_soundcore_eq_audit.py (with data/soundcore/app_eq.json from tools/soundcore_app_eq.py) now fails when a model the Soundcore app gives an equalizer has none here or when a model's notes deny one it has. Read: A3012CmdService.q6 (index 2 is written as 32382, 7E 7E), A3012AnalysisService.e1 (the equalizer block, 0xFE 0xFE custom), A3012MainVM (createEQModel).",
       "reported": "issue #337, 2026-12-10"
     },
     {

@@ -129,8 +129,14 @@ public class BoseSession : FitTest {
     /** What the session wants sent next: settings to read again after a refused write. */
     public fun takeOutbox(): List<BosePacket> = outbox.toList().also { outbox.clear() }
 
-    /** The battery read, to send again now and then. */
-    public fun batteryRequests(): List<BosePacket> = listOf(BosePacket.get(BoseFunction.STATUS_BATTERY_LEVEL))
+    /**
+     * The reads to send again now and then: the battery, and the current mode once it is known, so a mode changed with the headphones' own button reaches the screen
+     * within one round even when the headphones do not push it (issue #106: the QC Headphones' 31.3 read 00 after the button where it read 03 before; whether it was pushed is not known).
+     */
+    public fun batteryRequests(): List<BosePacket> = buildList {
+        add(BosePacket.get(BoseFunction.STATUS_BATTERY_LEVEL))
+        if (currentMode != null) add(BosePacket.get(BoseFunction.AUDIO_MODES_CURRENT_MODE))
+    }
 
     /** True when [reply] answers [sent]: the same function, whatever the operator. */
     public fun answers(sent: BosePacket, reply: BosePacket): Boolean = reply.function == sent.function
@@ -436,12 +442,13 @@ public class BoseSession : FitTest {
             // Bose's app (13.3.4) has no screen for the mode at start (31.4): it never reads or writes it (issue #106).
         }
         modeLevel()?.let { add(Setting.Level(ANC_LEVEL_KEY, MODE_LEVEL_MAX - it.u8(MODE_CONFIG_CNC), 0, MODE_LEVEL_MAX)) }
+        modeWind()?.let { add(Setting.Toggle(WIND_BLOCK_KEY, it.u8(MODE_CONFIG_WIND) == 1)) }
         anr?.let { v -> add(Setting.Choice("anr", ANR.firstOrNull { it.first == v }?.second, ANR.map { it.second })) }
         ultra2Config()?.let { config ->
             if (config.u8(4) in 0..1) add(Setting.Toggle(ANC_KEY, config.u8(4) == 1))
             if (config.u8(3) in 0..1) add(Setting.Toggle(WIND_BLOCK_KEY, config.u8(3) == 1))
         }
-        cnc?.takeIf { modeLevel() == null }?.let { c ->
+        cnc?.takeIf { !levelInModes() }?.let { c ->
             val max = c.u8(0) - 1
             val step = ultra2Config()?.u8(0) ?: c.u8(1)
             if (max > 0) {
@@ -495,7 +502,7 @@ public class BoseSession : FitTest {
                     "pause_taken_off" -> BosePacket.setGet(BoseFunction.SETTINGS_AUTO_PLAY_PAUSE, b).also { autoPlayPause = on }
                     "auto_answer" -> BosePacket.setGet(BoseFunction.SETTINGS_AUTO_ANSWER, b).also { autoAnswer = on }
                     ANC_KEY -> changeAudioConfig(4, b) ?: return null
-                    WIND_BLOCK_KEY -> changeAudioConfig(3, b) ?: return null
+                    WIND_BLOCK_KEY -> modeWind()?.let { modeWrite(it.copyOf().also { c -> c[MODE_CONFIG_WIND] = b.toByte() }) } ?: changeAudioConfig(3, b) ?: return null
                     ALERT_RINGTONE, ALERT_HAPTICS -> {
                         // Bose's SettingsAlertsSetGetPacket: bit 0 the ringtone, bit 1 the haptics, in one byte.
                         val held = alerts ?: return null
@@ -643,10 +650,16 @@ public class BoseSession : FitTest {
      * (the app builds the 1.5 slider only without 31.2, and 31.10 only when it answers) and the mode lets the level change (flag bit 0).
      */
     private fun modeLevel(): ByteArray? {
-        if (modesCapabilities == null || settingsConfig != null) return null
+        if (!levelInModes()) return null
         val config = modeConfigs[currentMode ?: return null] ?: return null
+        // The level cannot change in a mode with wind block on (byte 46, WindBlockEnabled): the QC Headphones' report (issue #106, 2026-12-09) holds a mode with flag 09 and wind 01,
+        // which the owner's screenshots of Bose's app show without a level, and one with flag 09 and wind 00 with it; Quiet and Aware have flag 00.
+        if (config.size > MODE_CONFIG_WIND && config.u8(MODE_CONFIG_WIND) == 1) return null
         return config.takeIf { it.u8(MODE_CONFIG_FLAGS) and MODE_CNC_MUTABLE != 0 }
     }
+
+    /** Whether the noise cancelling level belongs to each mode (the device answered 31.2 and not 31.10) and not to the 1.5 slider. */
+    private fun levelInModes(): Boolean = modesCapabilities != null && settingsConfig == null
 
     /**
      * Bose's write for a mode's level: 31.6 SETGET, `[index, prompt, prompt, name x32, level, auto, (spatial, wind), (anc)]`
@@ -654,12 +667,28 @@ public class BoseSession : FitTest {
      */
     private fun modeLevelWrite(config: ByteArray, strength: Int): BosePacket {
         val wire = (MODE_LEVEL_MAX - strength).coerceIn(0, MODE_LEVEL_MAX)
+        return modeWrite(config.copyOf().also { it[MODE_CONFIG_CNC] = wire.toByte() })
+    }
+
+    /** The same write for a [config] whose fields were changed: the app's packet carries the whole mode, so one changed byte is the rest as the device reported it. */
+    private fun modeWrite(config: ByteArray): BosePacket {
         val name = config.copyOfRange(MODE_NAME_START, MODE_NAME_END).also { n -> n.indexOf(0).takeIf { it >= 0 }?.let { n.fill(0, it, n.size) } }
-        val payload = byteArrayOf(config[0], config[1], config[2]) + name + byteArrayOf(wire.toByte(), config[43]) +
+        val payload = byteArrayOf(config[0], config[1], config[2]) + name + byteArrayOf(config[MODE_CONFIG_CNC], config[43]) +
             (if (config.size >= 45) byteArrayOf(config[44], if (config.size >= 47) config[46] else 0) else byteArrayOf()) +
             (if (config.size >= 48) byteArrayOf(config[47]) else byteArrayOf())
-        modeConfigs[config.u8(0)] = config.copyOf().also { it[MODE_CONFIG_CNC] = wire.toByte() }
+        modeConfigs[config.u8(0)] = config.copyOf()
         return BosePacket(BoseFunction.AUDIO_MODES_MODE_CONFIG, BoseOperator.SETGET, payload)
+    }
+
+    /**
+     * The current mode's whole 31.6 reply when the mode lets its wind block change (flag bit 3, the app's `anrWindToggleMutable`) and the reply carries the wind byte (47 bytes or more):
+     * the switch is the mode's own on a device whose modes hold their settings.
+     */
+    private fun modeWind(): ByteArray? {
+        if (!levelInModes()) return null
+        val config = modeConfigs[currentMode ?: return null] ?: return null
+        if (config.size <= MODE_CONFIG_WIND || config.u8(MODE_CONFIG_WIND) !in 0..1) return null
+        return config.takeIf { it.u8(MODE_CONFIG_FLAGS) and MODE_WIND_MUTABLE != 0 }
     }
 
     private fun ultra2Config(): ByteArray? = settingsConfig.takeIf { productId == QC_ULTRA_2_HEADPHONES }
@@ -760,7 +789,9 @@ public class BoseSession : FitTest {
         private const val MODE_LEVEL_MAX = 10
         private const val MODE_CONFIG_FLAGS = 41
         private const val MODE_CONFIG_CNC = 42
+        private const val MODE_CONFIG_WIND = 46
         private const val MODE_CNC_MUTABLE = 1
+        private const val MODE_WIND_MUTABLE = 8
         private const val WIND_BLOCK_KEY = "bose_wind_block"
 
         // Bose's SettingsMultipointResponse: bit 0 on, bit 1 supported, bit 2 can be turned off.

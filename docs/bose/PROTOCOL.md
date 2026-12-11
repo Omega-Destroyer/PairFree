@@ -25,6 +25,12 @@ The QuietComfort Earbuds (product `402F`, tried with bosectl) list no standard s
 Bose's app knows a device as Bose's by its services (`BluetoothService.isBoseDevice`): a 16-bit
 UUID `FEBE` or `FDD2`, or a UUID starting `F4C93A79-D04F-4565` ("Bragi"). PairFree uses the
 same test on the services the phone lists for a paired device, else "Bose" in its name.
+A QuietComfort 45 its owner had renamed (issue #324, firmware 4.0.4) listed none of those: its services were `00000000-deca-fade-deca-deafdecacaff` (BMAP's record, a Qualcomm
+default that Sony's, Jabra's and Skullcandy's earbuds list too), the standard serial, handsfree and audio profiles and `9b26d8c0-a8ed-440b-95b0-c4714a518bcc`, and the report's name
+was not kept, so PairFree said "no brand recognised". Bose's app does not use classic services to tell its products (it scans for the advertised services above and connects), and the
+service `9b26d8c0-...` is not in any of the app's split files (checked: base.apk, the arm64 split, every dex and every shared library, as text and as raw bytes). PairFree therefore takes the
+pair, BMAP's record together with that service, as Bose's (`BoseModels.hasService`; the corpus in `data/identify.json` holds the case and the BMAP-only case, which stays unrecognised). One device is all the
+evidence there is: if another brand lists both, the name decides between the two as it does for any two brands' services.
 
 On Windows the QC Ultra Headphones (2nd Gen) also expose BMAP over USB HID (USB
 `05a7:4082`, interface 0, usage page `ff00`, usage `01`). The data is the same BMAP
@@ -138,7 +144,13 @@ to 10 (most ambient sound). PairFree shows cancellation strength, with 10 as the
 - **Which path edits the level** (Bose app: `C3348Jp1:365`, `C3810Lk0:306-342`): a device that answers 31.2 never gets the 1.5 CNC slider; its level is the
   mode's own (31.6 SETGET, enabled by flag bit 0). 31.10 is the "level out of modes" and exists only where it answers (the 4075 refuses it: error 4). So the
   4075's level went back to 10 on 1.5 SETGET, which it refuses (bosectl). PairFree follows the app: the mode's level where 31.2 answers and 31.10 does
-  not (shown as strength 10 minus the wire step), else 31.10, else 1.5.
+  not (shown as strength 10 minus the wire step), else 31.10, else 1.5. The level slider is hidden in a mode with wind block on (byte 46 is 1): the QuietComfort Headphones' report
+  after the button (issue #106, `data/bose/reports/4075_1.0.6_after_mode_button.txt`) holds four modes, Quiet and Aware with flags `00`, a mode with flags `09` and wind `01` (no slider in Bose's app,
+  the owner's screenshots) and one with flags `09` and wind `00` (slider). Bit 3 of the flags (`anrWindToggleMutable` in the app's `AudioModesModeConfigResponse`) lets the wind block change:
+  PairFree shows it as a switch of the mode and writes the same 31.6 SETGET with the wind byte changed (not tried on headphones; the app's packet, `C12046gd7`, carries `windBlockToggleEnabled`).
+- **Following a change made on the headphones:** the second report of issue #106, taken after changing the mode with the headphones' button, reads 31.3 `00` where the first read `03`, so the
+  new mode reaches PairFree either by a push (the app handles any `AudioModesCurrentModeResponse` the same way, asked or not) or by a read. Whether the headphones push it is not known, so the polled
+  reads (every 30 s with the battery) include 31.3 once the mode is known (`BoseSession.batteryRequests`): the switch follows within one round. Not tried on headphones.
 - **Mode at start (31.4):** Bose's app has no screen for it and never writes it, so PairFree shows none. The persistence toggle (31.5) is a Settings row
   wherever 31.5 answers.
 - **Switching:** START 31.3 `[index, 1]` from the app's list (the flag asks for the voice prompt; only its onboarding tour sends 0), with no get-all or other

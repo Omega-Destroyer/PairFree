@@ -67,13 +67,19 @@ class EqTuningTest {
         assertEquals(1007f, JblEq.custom(gains, tune = JblEq.BANDS_HZ.map { EqBandTune(it + 7, 2.5) })[5].hz)
     }
 
+    /**
+     * Soundcore's parametric write carries a frequency and a Q per filter, but the app's custom curve is always the eight bands at Q 0.7 and the Space 2 Pro's
+     * headphones ignore other frequencies (issue #276), so the custom curve's bands are fixed: every filter is at its own frequency and Q.
+     */
     @Test
-    fun soundcoresParametricOwnBandsGiveTheSameBytes() {
-        val gains = List(SoundcoreNormalizedEqualizer.CUSTOM_HZ.size) { 0.5 }
-        val tune = SoundcoreNormalizedEqualizer.CUSTOM_HZ.map { EqBandTune(it, SoundcoreNormalizedEqualizer.CUSTOM_Q) }
-        val plain = SoundcoreNormalizedEqualizer.custom(gains, null).body
-        assertEquals(hex(listOf(plain)), hex(listOf(SoundcoreNormalizedEqualizer.custom(gains, null, tune).body)))
-        assertNotEquals(hex(listOf(plain)), hex(listOf(SoundcoreNormalizedEqualizer.custom(gains, null, tune.moved()).body)))
+    fun soundcoresParametricCustomCurveKeepsItsFixedBands() {
+        val body = SoundcoreNormalizedEqualizer.custom(List(SoundcoreNormalizedEqualizer.CUSTOM_HZ.size) { 0.5 }, null).body
+        SoundcoreNormalizedEqualizer.CUSTOM_HZ.forEachIndexed { i, hz ->
+            val at = 9 + 13 * i
+            val bits = fun(from: Int) = (0 until 4).fold(0) { acc, k -> acc or ((body[from + k].toInt() and 0xFF) shl (8 * k)) }
+            assertEquals(hz.toFloat(), Float.fromBits(bits(at + 5)))
+            assertEquals(SoundcoreNormalizedEqualizer.CUSTOM_Q.toFloat(), Float.fromBits(bits(at + 9)))
+        }
     }
 
     @Test

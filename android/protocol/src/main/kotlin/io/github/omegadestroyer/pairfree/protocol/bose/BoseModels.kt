@@ -27,8 +27,13 @@ public object BoseModels {
     public fun isBose(name: String, uuids: List<String>): Boolean = hasService(uuids) || name.contains(BRAND, ignoreCase = true)
 
     /** Whether the device lists one of the services Bose's app looks for. */
-    public fun hasService(uuids: List<String>): Boolean =
-        uuids.any { u -> val l = u.lowercase(); l.startsWith(BOSE_SHORT_1) || l.startsWith(BOSE_SHORT_2) || l.startsWith(BRAGI) }
+    public fun hasService(uuids: List<String>): Boolean {
+        val lower = uuids.map { it.lowercase() }
+        // A QuietComfort 45 renamed by its owner (issue #324) lists Bose's BMAP record next to a service of its own, and neither is in Bose's app (it finds products by
+        // their advertised FEBE, FDD2 or Bragi service and by connecting): the pair of them decides, since BMAP's record alone is a Qualcomm default other brands leave in.
+        val qc45 = BMAP in lower && QC45_SERVICE in lower
+        return qc45 || lower.any { l -> l.startsWith(BOSE_SHORT_1) || l.startsWith(BOSE_SHORT_2) || l.startsWith(BRAGI) }
+    }
 
     /**
      * The screens' [Model] for a model name as PairFree shows it ([BoseModel.name], or the name the
@@ -42,6 +47,8 @@ public object BoseModels {
 
     private const val BOSE_SHORT_1 = "0000febe-"
     private const val BOSE_SHORT_2 = "0000fdd2-"
+    private const val BMAP = BoseService.BMAP
+    private const val QC45_SERVICE = "9b26d8c0-a8ed-440b-95b0-c4714a518bcc"
     private const val BRAGI = "f4c93a79-d04f-4565-"
     private const val BRAND = "Bose"
     private const val FAMILY = "BOSE"

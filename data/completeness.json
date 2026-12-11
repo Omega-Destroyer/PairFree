@@ -3972,13 +3972,15 @@
       "models": [
         "Soundcore P42i (D1205)"
       ],
-      "status": "open",
-      "what": "Partly built 2026-12-08 (issue #287): noise mode (8-byte 06 81 write, manual gear, commuter/adaptive kind, wind switch, hear guard on transparency), game mode, LDAC, two devices, auto power off, wear detection, wear tone, low battery prompt and press sensitivity (firmware-gated). Open: spatial audio (known write 10 81 [on 01 00], state offsets 211 and 212, wind noise mutex), touch lock (10 94), touch tone and click sound, hearing health monitoring and the hearing protection limit: their writes are in the restored app's native SoundcoreMoreVM, D1205MainActivity and hearing-health activities, still to be disassembled (CLAUDE.md: native code is not a blocker).",
+      "status": "built",
+      "what": "Built 2026-12-11 (issue #287): spatial audio (10 81 on, 1, 0; D1205 is in MutexAdditionalUtils so the app sends it through SpatialAudioItemModelHandler.j7; wind noise and spatial audio exclude each other), touch lock (10 94), touch tone (01 83), single tap prompt tone (01 8E, PromptToneVM.l, CmmBtCmdService.x3), the hearing protection limit (20 82, HearingHealthSettingsActivity.e6) and hearing health monitoring (20 87, CmmBtCmdService.i2). Not read: the body of HearingHealthSettingsActivity.handleMonitoringSwitch, a native method of the packed (AJM) classes; the switch is the Java builder's, named by the dispatcher (SET_HEARING_HEALTH_SWITCH). Not tried on earbuds.",
       "reported": "issue #287, 2026-12-07",
-      "read": [
+      "evidence": [
         {
-          "path": "E:/Builds/research/soundcore-full-protocol-2026-11-13/live-jadx/sources/com/oceanwing/devicecmd/manager/product/d1205/D1205CmdService.java",
-          "what": "E5, J3, V0, M0 and h5 build the writes named above; the screens' own switch list was not mapped to them yet"
+          "root": "data/soundcore",
+          "glob": "^commands\\.json$",
+          "pattern": "click_sound",
+          "expect": "some"
         }
       ]
     },
@@ -4179,9 +4181,17 @@
       "models": [
         "Liberty 5 Pro (D1203) and Liberty 5 Pro Max (D1204)"
       ],
-      "status": "open",
-      "what": "Issue #342: the Soundcore app lets the user pick which noise modes the long-press cycles (two or three, the app shows code 04 for its choice). PairFree's long-press only offers a noise cancelling action and then shows None with no way back. The state list of D1203 in data/soundcore/devices.json holds records 36 to 38 (noise mode) but no record 46 (the modes the button cycles), and no 06 82 write is wired for the model; the 'a3956' action list in data/soundcore/button_actions.json was not compared with the app's action list for the long press. To do: read A3956AnalysisService and A3956CmdService (Soundcore 5.0.35) for the cycle record and the long-press actions, and build the cycled-modes choice like the Liberty Buds 2's (soundcore-d1206-ambient-cycle).",
-      "reported": "issue #342, 2026-12-11"
+      "status": "built",
+      "what": "Built 2026-12-11 (issue #342): record 46 of the Liberty 5 Pro pair (D1203, D1204; A3956AnalysisService.e1, K(b,1) to K(b,8): noise cancelling, transparency, normal, adaptive, then the same for one earbud) is read and written with 06 82 (CmmBtCmdService.K0, DeviceInfoUtil.O); the app's screen (A3956DataSource.I, l) lists the four modes and keeps at least two in the cycle (CustomUiSetUpItemBinder.g). Also built for D1202, D1202C, D1205, A3947, A3953, A3982, A3983, A3992 and A3993, and the single-earbud group of the six-bit models fixed to bits 3 to 5 (docs/UPSTREAM.md). Not tried on earbuds.",
+      "reported": "issue #342, 2026-12-11",
+      "evidence": [
+        {
+          "root": "data/soundcore",
+          "glob": "^devices\\.json$",
+          "pattern": "\\[46, 0, 1\\]",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "soundcore-d1205-noise-cycle-and-modes",
@@ -4189,9 +4199,17 @@
       "models": [
         "Soundcore P42i (D1205)"
       ],
-      "status": "open",
-      "what": "Issue #287 (second comment, 2026-12-10, firmware 05.72, screenshots of the Soundcore app): (1) no way to choose which noise modes the touch control cycles (the earbuds' default is manual noise cancelling and transparency); (2) the app lists manual noise cancelling and adaptive as separate options, PairFree bundles them under noise cancelling; (3) manual noise cancelling lacks a transportation mode (the low-frequency blocking option). Not read yet: D1205's cycle record and its noise mode screen in the Soundcore app (D1205AnalysisService, D1205CmdService, the sound modes screen). To do: read them, then build the cycle choice, the separate adaptive entry and the transportation option, or write the blocker with what was checked.",
-      "reported": "issue #287, 2026-12-10"
+      "status": "built",
+      "what": "Built 2026-12-11 (issue #287, second comment): the cycle byte follows the button block (D1205AnalysisService.e1) and is written with 06 82; Adaptive is its own mode (mode byte 3, D1205AmbientSoundConfig.modes), shown as a switch; the noise cancelling type is Manual or Transportation Mode (kind 2, AncSubMode.Commuter, string d1205_anc_multi_mode; kind 1, Ultra, is manual gear 5); PairFree had labelled kinds 1 and 2 'adaptive' and 'multi-scene'. Not tried on earbuds.",
+      "reported": "issue #287, 2026-12-10",
+      "evidence": [
+        {
+          "root": "data/soundcore",
+          "glob": "^rows\\.json$",
+          "pattern": "d1205_nc_mode",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "soundcore-d1205-press-sensitivity-firmware",
@@ -4199,9 +4217,17 @@
       "models": [
         "Soundcore P42i (D1205)"
       ],
-      "status": "open",
-      "what": "Issue #287: the user's P42i (firmware 05.72) shows no touch/press sensitivity. PairFree offers it only for firmware 1.77 to 1.99 and 2.77 to 2.99 (the range found in the app's code); 05.72 is outside both. Not read: whether the Soundcore app itself shows the control on 05.72 or hides it (what the firmware gate in D1205's screen actually tests).",
-      "reported": "issue #287, 2026-12-10"
+      "status": "built",
+      "what": "Built 2026-12-11: the P42i's touch screen always lists Touch sensitivity (D1205DataSource.g, route a3957PressSensActivity); the firmware range test in D1205MoreDataProvider.isSupportPressSens is never called (it is called in D1206MoreDataProvider and D1200MoreDataProvider). PairFree now shows the row on every firmware for the P42i and keeps the gate for the Liberty Buds 2 (feature press_sensitivity_firmware).",
+      "reported": "issue #287, 2026-12-10",
+      "evidence": [
+        {
+          "root": "data/soundcore",
+          "glob": "^devices\\.json$",
+          "pattern": "press_sensitivity_firmware",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "soundcore-a3012-h30i-equalizer",

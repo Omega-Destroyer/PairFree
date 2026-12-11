@@ -153,8 +153,8 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Baseus](docs/devices/baseus.md) | 140 | — |
 | [Dell Audio](docs/devices/dell.md) | 9 | EB525 |
 | [Fairphone](docs/devices/fairbuds.md) | 5 | — |
-| [Moondrop](docs/devices/moondrop.md) | 80 | — |
-| **Total: 22 brands** | **1139** | **47 tried** |
+| [Moondrop](docs/devices/moondrop.md) | 80 | Space Travel 2, MOONDROP PILL |
+| **Total: 22 brands** | **1139** | **49 tried** |
 <!-- devices-summary:end -->
 
 ## Coming next

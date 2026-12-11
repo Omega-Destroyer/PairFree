@@ -4,6 +4,7 @@
   "prefix": [
     "a3954_",
     "a3959_",
+    "d1205_",
     "sc_"
   ],
   "complete": true,
@@ -32,6 +33,8 @@
     "a3959_nc_mode": "setting_a3959_nc_mode",
     "a3959_scene": "setting_a3959_scene",
     "a3959_wind_noise": "setting_wind_reduction",
+    "d1205_adaptive": "setting_adaptive_noise",
+    "d1205_nc_mode": "setting_a3959_nc_mode",
     "sc_a10_alarm": "setting_sc_a10_alarm",
     "sc_a10_countdown": "setting_sc_a10_countdown",
     "sc_a10_play_time": "setting_sc_a10_play_time",
@@ -61,6 +64,7 @@
     "sc_case_sleep_check": "setting_sc_case_sleep_check",
     "sc_case_sleep_report": "setting_sc_case_sleep_report",
     "sc_case_sound": "setting_sc_case_sound",
+    "sc_click_sound": "setting_sc_click_sound",
     "sc_connect_tone": "setting_sc_connect_tone",
     "sc_dongle_connect": "setting_sc_dongle_connect",
     "sc_dongle_low_power": "setting_sc_dongle_low_power",
@@ -68,6 +72,7 @@
     "sc_dongle_type": "setting_sc_dongle_type",
     "sc_easy_chat": "setting_sc_easy_chat",
     "sc_hear_id": "setting_sc_hear_id",
+    "sc_hearing_health": "setting_sc_hearing_health",
     "sc_heart_rate": "setting_sc_heart_rate",
     "sc_heart_rate_value": "setting_sc_heart_rate_value",
     "sc_in_ear_tone": "setting_sc_in_ear_tone",
@@ -120,10 +125,13 @@
     "sc_wearing_detection": "setting_sc_wearing_detection"
   },
   "notes": {
+    "d1205_adaptive": "setting_adaptive_noise_note",
+    "d1205_nc_mode": "setting_d1205_nc_mode_note",
     "sc_a10_alarm": "setting_sc_a10_alarm_note",
     "sc_call_noise": "setting_sc_call_noise_note",
     "sc_easy_chat": "setting_sc_easy_chat_note",
     "sc_hear_id": "setting_sc_hear_id_note",
+    "sc_hearing_health": "setting_sc_hearing_health_note",
     "sc_voice_wake": "setting_sc_voice_wake_note"
   },
   "groups": {
@@ -239,6 +247,17 @@
       ],
       "transport": [
         "a3959_transport"
+      ]
+    },
+    "t_d1205_nc_mode": {
+      "@any": [
+        "{any}"
+      ],
+      "manual": [
+        "a3959_manual"
+      ],
+      "transportation": [
+        "d1205_transportation_mode"
       ]
     },
     "t_sc_a10_countdown": {
@@ -462,6 +481,7 @@
     "a3954_wind_noise": "t_a3954_",
     "a3959_nc_mode": "t_a3959_nc_mode",
     "a3959_scene": "t_a3959_scene",
+    "d1205_nc_mode": "t_d1205_nc_mode",
     "sc_a10_countdown": "t_sc_a10_countdown",
     "sc_a10_play_time": "t_sc_a10_countdown",
     "sc_anc_scene": "t_sc_anc_scene",
@@ -537,8 +557,13 @@
     }
   },
   "strings": {
+    "d1205_transportation_mode": "Transportation mode",
+    "setting_d1205_nc_mode_note": "Manual lets you set the level yourself. Transportation mode targets low-frequency noise such as engines and roads.",
     "setting_hear_guard": "Hear guard",
+    "setting_sc_click_sound": "Single tap prompt tone",
     "setting_sc_full_transparency": "Fully transparent",
+    "setting_sc_hearing_health": "Hearing health monitoring",
+    "setting_sc_hearing_health_note": "Lets the earbuds measure the volume you listen at.",
     "setting_sc_vocal_mode": "Vocal mode"
   }
 }

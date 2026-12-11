@@ -30,6 +30,15 @@ public class SoundcoreTouch private constructor(public val state: SoundcoreState
 
     private val cycleTws = offers("ambient_sound_mode_cycle_tws")
 
+    /**
+     * The cycle byte holds two groups of mode bits, one for both earbuds in and one for a single earbud (the app reads both,
+     * `Cmm2BtAnalysisRDService.b0` and each model's own parser, and its write `06 82` sends both: `CmmBtCmdService.F0` six
+     * bits, `K0` eight). Models with the adaptive mode keep four bits per group (the single earbud's from bit 4: D1203 to D1206),
+     * the others three (the single earbud's from bit 3: `BytesUtil.K(b, 4)` is bit 3).
+     */
+    private val groupMask = if (offers("ambient_sound_mode_cycle_adaptive")) 0xF else 7
+    private val aloneShift = if (offers("ambient_sound_mode_cycle_adaptive")) 4 else 3
+
     /** The modes this model's button can cycle through, in the order the screens list them. */
     public val noiseCycleModes: List<AmbientMode> = CYCLE_BITS.map { it.first }.filter { it != AmbientMode.ADAPTIVE || offers("ambient_sound_mode_cycle_adaptive") }
 
@@ -38,7 +47,7 @@ public class SoundcoreTouch private constructor(public val state: SoundcoreState
         get() {
             if (!offers("ambient_sound_mode_cycle") && !cycleTws) return null
             val byte = state.byte(CYCLE) ?: return null
-            val bits = if (cycleTws && !SoundcoreButtons.tws(state)) byte shr 4 else byte and 0xF
+            val bits = if (cycleTws && !SoundcoreButtons.tws(state)) (byte shr aloneShift) and groupMask else byte and groupMask
             return CYCLE_BITS.filter { (mode, bit) -> mode in noiseCycleModes && bits and bit != 0 }.map { it.first }.toSet()
         }
 
@@ -67,18 +76,22 @@ public class SoundcoreTouch private constructor(public val state: SoundcoreState
     public fun setTouchEnabled(on: Boolean): SoundcoreButtons.Change? =
         disableField?.takeIf { touchEnabled != null }?.let { change(SoundcoreCommand.BUTTONS_DISABLED, it, if (on) 0 else 1) }
 
-    /** Null when the model has no cycle setting, or [modes] is empty. */
+    /**
+     * Null when the model has no cycle setting, or [modes] holds fewer than two: the Soundcore app lets a mode be taken out of the cycle
+     * only while more than two are in (`CustomUiSetUpItemBinder.g`: `if (i10 > 2)`), so a cycle always has at least two.
+     */
     public fun setNoiseCycle(modes: Set<AmbientMode>): SoundcoreButtons.Change? {
-        if (noiseCycle == null || modes.isEmpty()) return null
+        if (noiseCycle == null || modes.size < 2) return null
         val old = state.byte(CYCLE) ?: return null
+        val alone = cycleTws && !SoundcoreButtons.tws(state)
         // Bits of modes this model does not list are sent back as the earbuds reported them.
         val offered = CYCLE_BITS.filter { it.first in noiseCycleModes }.sumOf { it.second }
-        val held = if (cycleTws && !SoundcoreButtons.tws(state)) old shr 4 else old and 0xF
-        val bits = (held and offered.inv() and 0xF) or CYCLE_BITS.filter { it.first in modes && it.first in noiseCycleModes }.sumOf { it.second }
+        val held = (if (alone) old shr aloneShift else old) and groupMask
+        val bits = (held and offered.inv() and groupMask) or CYCLE_BITS.filter { it.first in modes && it.first in noiseCycleModes }.sumOf { it.second }
         val byte = when {
             !cycleTws -> bits
-            SoundcoreButtons.tws(state) -> (old and 0xF0) or bits
-            else -> (old and 0x0F) or (bits shl 4)
+            alone -> (old and (groupMask shl aloneShift).inv()) or (bits shl aloneShift)
+            else -> (old and groupMask.inv()) or bits
         }
         return change(SoundcoreCommand.SOUND_MODE_CYCLE, CYCLE, byte)
     }

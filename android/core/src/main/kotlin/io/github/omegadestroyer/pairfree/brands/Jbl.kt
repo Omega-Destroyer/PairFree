@@ -65,6 +65,11 @@ object JblSpec : BrandSpec(Brand.JBL) {
     /**
      * The classic serial channel, or for JBL's LE models GATT, first on the classic address, where the Tune Flex 2's LE
      * side answers (JblTray), else on the LE device a scan finds (docs/jbl/PROTOCOL.md section 3).
+     *
+     * The Airoha models with an LE Audio control class (the Tune 670NC and 770NC, the Tour Pro 3) are opened as JBL's app opens them
+     * (`gi.a.w`, `hh.g.n`): over Airoha's LE service when the pairing is LE Audio, which is what the app finds in the LE Audio profile's
+     * connected devices (`AirohaConnector` with `GattLinkParam`'s defaults: discover, connection priority high, MTU 517, subscribe), else over the
+     * serial link (docs/jbl/PROTOCOL.md section 10).
      */
     override suspend fun open(env: OpenEnv, device: Paired, driver: BrandDriver): ControlLink {
         val model = modelOf(device)
@@ -73,12 +78,23 @@ object JblSpec : BrandSpec(Brand.JBL) {
         val airoha = model?.family == JblModel.Family.AIROHA
         // Airoha earbuds paired over LE Audio are an LE device: JBL's app reaches them over Airoha's LE service at that
         // address, whatever the model's usual connection (docs/jbl/PROTOCOL.md section 10).
-        if (airoha && transport.hasLe && transport.isLeOnly(device.address)) {
-            env.note("Airoha's LE service on the LE address")
-            return env.hold(transport.gatt(transport.at(device.address), GattSpec(GattUuids.AIROHA), env.linkLog)).apply { connect() }
+        if (airoha && transport.hasLe) {
+            val leOnly = transport.isLeOnly(device.address)
+            if (leOnly || (model?.leAudio == true && transport.leAudioConnected(device.address) == true)) {
+                env.note(if (leOnly) "Airoha's LE service on the LE address" else "Airoha's LE service, the LE Audio profile has the earbuds connected")
+                try {
+                    return env.hold(transport.gatt(transport.at(device.address), GattSpec(GattUuids.AIROHA, discoverFirst = true), env.linkLog)).apply { connect() }
+                } catch (e: IOException) {
+                    if (leOnly) throw e
+                    env.log?.invoke("Airoha's LE service: ${e.message}")
+                    env.note("failed: ${ConnectionReport.describe(e)}")
+                    currentCoroutineContext().ensureActive()
+                }
+            }
         }
         if (model?.gatt != true || !transport.hasLe) {
-            val uuid = if (airoha) JblRace.SPP_UUID else device.service ?: Wire.SPP_UUID
+            if (airoha) return openAirohaSerial(env, device, model)
+            val uuid = device.service ?: Wire.SPP_UUID
             env.note("serial channel $uuid")
             return env.hold(transport.serial(device.address, uuid, env.linkLog)).apply { connect() }
         }
@@ -86,7 +102,7 @@ object JblSpec : BrandSpec(Brand.JBL) {
         // the raw characteristic, and mode 3 writes the phone's name checksum to it first.
         val rawNotify = model.security == 1 || model.security == 3
         val preamble = if (model.security == 3) hostNameCrc(transport.hostName()) else null
-        val spec = GattSpec(if (airoha) GattUuids.AIROHA else GattUuids.HARMAN, rawNotify = rawNotify, rawPreamble = preamble)
+        val spec = GattSpec(if (airoha) GattUuids.AIROHA else GattUuids.HARMAN, rawNotify = rawNotify, rawPreamble = preamble, discoverFirst = true)
         fun gatt(target: LeTarget) = env.hold(transport.gatt(target, spec, env.linkLog))
         try {
             env.note("LE (GATT) on the classic address, security mode ${model.security}")
@@ -101,6 +117,61 @@ object JblSpec : BrandSpec(Brand.JBL) {
         env.note("LE (GATT) on the address the scan found")
         return gatt(found).apply { connect() }
     }
+
+    /**
+     * Airoha's serial link: the service JBL's app builds it on (`UuidTable.AIROHA_SPP_UUID`), and for a pair that lists the other serial
+     * service Airoha firmware also offers ([AIROHA_SERIAL_ALT], the Tune 770NC's, issue #247) and not that one, that one first, with the
+     * other as the next try. The LE Audio models whose serial link does not open are tried over Airoha's LE service on the paired address
+     * last, as the app does for an LE Audio pairing.
+     */
+    private suspend fun openAirohaSerial(env: OpenEnv, device: Paired, model: JblModel?): ControlLink {
+        val transport = env.transport
+        val listed = transport.serviceUuids(device.address)?.map { it.lowercase() }
+        val standard = JblRace.SPP_UUID
+        val uuids = serialCandidates(listed, standard)
+        var failure: IOException? = null
+        for (uuid in uuids) {
+            env.note("serial channel $uuid")
+            try {
+                return env.hold(transport.serial(device.address, uuid, env.linkLog)).apply { connect() }
+            } catch (e: IOException) {
+                currentCoroutineContext().ensureActive()
+                failure = e
+                env.log?.invoke("serial channel $uuid: ${e.message}")
+                env.note("failed: ${ConnectionReport.describe(e)}")
+            }
+        }
+        if (model?.leAudio == true && transport.hasLe) {
+            env.note("Airoha's LE service on the paired address")
+            try {
+                return env.hold(transport.gatt(transport.at(device.address), GattSpec(GattUuids.AIROHA, discoverFirst = true), env.linkLog)).apply { connect() }
+            } catch (e: IOException) {
+                currentCoroutineContext().ensureActive()
+                env.note("failed: ${ConnectionReport.describe(e)}")
+                failure = failure ?: e
+            }
+        }
+        throw failure ?: IOException("no serial channel")
+    }
+
+    /** The serial services to try, in order, given the services the pair lists (lower case; null when the system does not say). */
+    internal fun serialCandidates(listed: List<String>?, standard: String): List<String> {
+        val std = standard.lowercase()
+        if (listed == null) return listOf(standard)
+        val hasStd = std in listed
+        val hasAlt = AIROHA_SERIAL_ALT in listed
+        return when {
+            hasStd && hasAlt -> listOf(standard, AIROHA_SERIAL_ALT)
+            hasAlt -> listOf(AIROHA_SERIAL_ALT, standard)
+            else -> listOf(standard)
+        }
+    }
+
+    /**
+     * The other serial service some Airoha firmware lists (the Tune 770NC's pair lists it and not `0099-AABBCCDDEEFF`; no vendor app names it, so
+     * that RACE runs over it is an inference, tried only after the first fails or when the standard one is not listed).
+     */
+    private const val AIROHA_SERIAL_ALT = "fe010000-1234-5678-abcd-00805f9b34fb"
 
     /** The checksum of this phone's Bluetooth name, as JBL's security mode 3 writes it (JblAdvert's CRC-16/ARC, low byte first). */
     private fun hostNameCrc(name: String?): ByteArray? {

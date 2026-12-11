@@ -69,6 +69,12 @@ public data class JblModel(
      * "left:set=tap,double,triple,hold;set=...|right:...", an empty action for a gesture the set does not write (devices.json ui4_gestures; section 4.9.1).
      */
     val ui4Gestures: String? = null,
+    /**
+     * Airoha models whose control class in JBL's app is an LE Audio one (`u3.lea`, the product list's `@lea`; devices.json le_audio): the app
+     * opens Airoha's LE service at the address the LE Audio profile lists for them, and the serial link only when the pairing is not LE Audio
+     * (`gi.a.w`; docs/jbl/PROTOCOL.md section 10).
+     */
+    val leAudio: Boolean = false,
 ) {
     /** [ui4Gestures] by side and set: the actions of tap, double tap, triple tap and hold, null where the set leaves the gesture alone. */
     public val ui4Sets: Map<String, Map<String, List<Int?>>> get() = ui4Gestures?.split('|')?.associate { side ->

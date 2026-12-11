@@ -102,6 +102,20 @@ class JblHarmanKitRaceTest {
     }
 
     @Test
+    fun theLeAudioClassesCaseAlsoReadsTheShortcutPagesAsHarmansA4() {
+        // TourPro3LeControl.getChargingCaseFeatureSettingsStatus sends the 0081 read and ChargingCaseFeatureCmd.toBytesGet (AA A4 01 01) through 0093.
+        val read = RacePacket(0x93, "aaa40101".hexBytes())
+        val tp3 = JblSession(model("JBL Tour Pro 3"))
+        assertTrue(read in tp3.start())
+        assertTrue(tp3.allowed(read))
+        assertFalse(tp3.allowed(RacePacket(0x93, "aaa4020100".hexBytes())), "only the read, never an A4 write or the firmware launch")
+        assertFalse(read in JblSession(model("JBL Live Buds 3")).start(), "a model without the LE Audio control class is not asked")
+        // The answer is kept for the device report with the case's address (id 193) blanked: AA A4 len 02, 1 on, 21 off, 192 the version, 193 the address.
+        tp3.receive(packet("055b1600" + "9300" + "00" + "aaa4" + "10" + "02" + "0101" + "1500" + "c0010002" + "c1aabbccddeeff"))
+        assertEquals("0201011500c0010002c1000000000000", tp3.replies["race.0093.a4"]!!.joinToString("") { "%02x".format(it) })
+    }
+
+    @Test
     fun theNoiseCheckReadsTheDetectionAndTheSealCheckTheLeakageIndication() {
         val s = JblSession(model("JBL Live Buds 3"))
         assertTrue("fit_test" in model("JBL Live Buds 3").extras)

@@ -79,6 +79,12 @@ class AndroidTransport(private val context: Context?, private val adapter: Bluet
 
     override fun leAudioConnected(address: String): Boolean? = links?.leAudioConnected(address)
 
+    override fun serviceUuids(address: String): List<String>? = try {
+        remote(address).uuids?.map { it.toString().lowercase() }
+    } catch (_: SecurityException) {
+        null
+    }
+
     override fun hostName(): String? = try {
         adapter?.name
     } catch (_: SecurityException) {
@@ -112,6 +118,7 @@ class AndroidTransport(private val context: Context?, private val adapter: Bluet
         writeNoResponse = spec.writeNoResponse,
         lengthCharacteristic = spec.lengthCharacteristic?.let { UUID.fromString(it) },
         mtuDelayMs = spec.mtuDelayMs,
+        discoverFirst = spec.discoverFirst,
     )
 
     override fun envelopeGatt(target: LeTarget, service: String, log: (String) -> Unit): ControlLink =

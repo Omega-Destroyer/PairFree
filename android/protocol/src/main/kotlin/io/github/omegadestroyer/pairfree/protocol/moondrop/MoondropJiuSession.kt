@@ -34,6 +34,9 @@ public class MoondropJiuSession(public val model: MoondropModel?) : SessionTalk<
     /** The equalizer the earbuds report, once all ten registers were answered. */
     public val bandEq: MoondropJiuEq by lazy { MoondropJiuEq(this) }
 
+    /** What the Sound tab opens over: the bands and presets once the equalizer is there, so the screen opens when the replies arrive (the Pill's report, issue #108, showed no equalizer because this stayed null). */
+    override val eq: Any? get() = if (bandEq.available) bandEq.eqBandsHz to bandEq.eqPresetNames else null
+
     private fun frame(register: Int, opcode: Int, vararg data: Int): ByteArray {
         val d = IntArray(4) { if (it < data.size) data[it] else 0 }
         return byteArrayOf(MoondropUsb.REPORT_ID.toByte(), register.toByte(), 0, 0, 0, opcode.toByte(), 0, d[0].toByte(), d[1].toByte(), d[2].toByte(), d[3].toByte())

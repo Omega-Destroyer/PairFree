@@ -76,6 +76,17 @@ and Storm 5. `Eli Sport 1` has a record under that spelling, so the separate
 includes some RFCOMM models' advertised names, such as Bowie MH1. Determine the
 control route using the app's `H0` and `Q0` switches.
 
+### How the app connects (read for issues #228 and #254)
+
+`BleToolManager` takes its devices from an LE scan with one filter for each model name (`BletoothImpl.a`: `ScanFilter.setDeviceName`), so the address it connects to is the one
+the LE side advertises, not the classic one. `connectGatt(context, false, callback, 2)` (no auto-connect, `TRANSPORT_LE`) runs one device at a time through `ConnectQueue`; on a
+connected state it waits 200 ms and calls `discoverServices`; any status other than 0 closes the link (`c0`) without a retry, a cache refresh or a bond request. The MTU is asked later (`requestMtu`).
+A Bowie EZ10 reported status 133 after five seconds on the classic address (issue #228): the LE side advertises under another address, so PairFree's try on the classic one fails and only a scan
+finds the earbuds, which needs the scan permission that the Baseus brand did not ask for (pull request #311 asks for it, and matches the LE name with and without the brand word;
+its author connected a Bowie EZ10 after the Nearby devices prompt). Nothing else in the app's sequence differs in a way that decides a status 133. The Bowie E18 (issue #254) is not in the
+2.18.0 catalogue; the reporter's app is `com.baseus.intelligent` 2.19.0, which is not in the reference folder (checked: the folder holds 2.18.0 only; a download from the mirror the 2.18.0
+file came from is refused with a browser challenge, so it was not fetched).
+
 ## Gesture commands
 
 The bundled v1 and v2 choices are indexed by model in the [structured catalogue](../../data/baseus/catalogue.json).

@@ -2799,7 +2799,7 @@
       }
     },
     {
-      "name": "JBL Tour Pro 3", "reports": ["data/jbl/reports/20F2_v6.0.1.txt"],
+      "name": "JBL Tour Pro 3", "reports": ["data/jbl/reports/20F2_v6.0.1.txt", "data/jbl/reports/20F2_case_wallpaper_notes_issue1.txt"],
       "pids": ["20F2"],
       "kind": "earbuds",
       "connect": "BT",
@@ -2860,6 +2860,7 @@
     },
     {
       "name": "JBL Wave Beam 2",
+      "reports": ["data/jbl/reports/20FE_Wave_Beam_2_0.23.1.txt"],
       "pids": ["20FE"],
       "kind": "earbuds",
       "connect": "BT",

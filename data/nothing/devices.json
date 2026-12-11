@@ -4592,9 +4592,10 @@
   },
   {
    "product_id": "B201",
-   "name": "Nothing (product B201)",
+   "name": "Nothing Ear (3) (B201)",
    "codename": "b201",
    "names": [],
+   "reports": ["data/nothing/reports/B201_1.0.1.68.txt"],
    "kind": "earbuds",
    "brand": "Nothing",
    "crc": true,

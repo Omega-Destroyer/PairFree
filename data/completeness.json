@@ -828,7 +828,7 @@
       ],
       "status": "blocked",
       "rule": "firmware",
-      "what": "Putting a picture of the user's own on the case (and the lock screen's pictures, features 7954 to 7960 with their opacity and colour theme) is not a display setting: JBL's LockScreenOtaViewModel builds image_ota.bin, checks its CRC32 and sends it through the case's firmware updater (HmOtaMgr's startOta with UpgradeInfo, OTADfuInfo.IS_CASE_OTA and SCREEN_SAVER_IMAGE_FILE_SIZE, the same upgrading, reboot and failure statuses as a firmware update). PairFree never sends firmware-update traffic (docs/ADDING_A_VENDOR.md, Standing decisions: only Qualcomm, behind an opt-in flag, with a user's image); the CRC32 write (A3 id 7, feature 7955's neighbour) is part of that transfer. Owner, 2026-11-24: not wanted; it stays unbuilt.",
+      "what": "Putting a picture of the user's own on the case (and the lock screen's pictures, features 7954 to 7960 with their opacity and colour theme) is not a display setting: JBL's LockScreenOtaViewModel builds image_ota.bin, checks its CRC32 and sends it through the case's firmware updater (HmOtaMgr's startOta with UpgradeInfo, OTADfuInfo.IS_CASE_OTA and SCREEN_SAVER_IMAGE_FILE_SIZE, the same upgrading, reboot and failure statuses as a firmware update). PairFree never sends firmware-update traffic (docs/ADDING_A_VENDOR.md, Standing decisions: only Qualcomm, behind an opt-in flag, with a user's image); the CRC32 write (A3 id 7, feature 7955's neighbour) is part of that transfer. Owner, 2026-11-24: not wanted; it stays unbuilt. | 2026-12-08, issue #1 (andode, who built the same in his own music app): the custom picture goes over a separate BLE service on the case (65786365-6c70-6f69-6e74-2e636f6d0000, image write ...0002) after RACE 0083 'prepare', as a start frame, 289 windowed data chunks and a commit that restarts the case; the app asks for a Bluetooth bond first. It is an image transfer to the case, so the owner's 2026-11-24 decision (no firmware-update traffic; JBL's app sends it through the case's updater) applies unless the owner reconsiders: his notes are saved as data/jbl/reports/20F2_case_wallpaper_notes_issue1.txt.",
       "reported": "audit 2026-11-23",
       "read": [
         {
@@ -2977,8 +2977,8 @@
       "models": [
         "Crusher Evo (S6EVW)"
       ],
-      "status": "built",
-      "what": "No answer on the 0099 serial channel (two failures), then no answer over LE on the classic address and on the scanned one (connection report from PairFree 0.18.1, Xiaomi). The app's table lists the Crusher Evo twice, a Qualcomm BLE entry and an Airoha classic entry (crusherEvoRC); which one this pair is is not known. Read 2026-12-03 (Skullcandy 5.0.6, issue #140): this pair is the Qualcomm BLE twin (0x02): it lists neither the 0099 Airoha service nor Skullcandy's AT/RPC services. The app drives the Crusher ANC, Crusher Evo and Crusher 540 Active with standard Qualcomm GAIA frames (vendor 000A, no start byte, no length) through SKDYCrusherService, not the C-Chip frames PairFree sends (those are for the Indy Fuel, Indy Evo and Push Ultra only). The app asks MTU 517, waits 2 s (bonded) after the MTU callback before discovering services, waits 1 s before the CCCD write (CCCD first, then setCharacteristicNotification), retries on status 133 and refreshes the GATT cache; PairFree discovers at once from onMtuChanged. The UUID 00000000-deca-fade-deca-deafdecacaff is not used anywhere in Skullcandy's app (all splits, native libraries and Dart strings searched). To build: the Crusher GAIA route (command ids 0294, 0A02, 0A04, 0214, 021A, 0A01, 0A03; battery by 180F/2A19; reply layouts still to be read from the closures in skdycrusherservice.dart) and a Skullcandy flavour of GattLink with the app's delays and retries. BUILT 2026-12-03: GattLink follows the app's timing for Skullcandy's Qualcomm route (GattSpec.settle: MTU 517, 2 s or 0.8 s before discovery, 1 s before the descriptor write, status 133 retries, one cache refresh) and the three Crusher models speak GAIA (SkullcandyGaiaTalk: the Evo's and 540 Active's preset read and set, the battery from 2A19); the reply layout is inferred, no recording yet.",
+      "status": "open",
+      "what": "No answer on the 0099 serial channel (two failures), then no answer over LE on the classic address and on the scanned one (connection report from PairFree 0.18.1, Xiaomi). The app's table lists the Crusher Evo twice, a Qualcomm BLE entry and an Airoha classic entry (crusherEvoRC); which one this pair is is not known. Read 2026-12-03 (Skullcandy 5.0.6, issue #140): this pair is the Qualcomm BLE twin (0x02): it lists neither the 0099 Airoha service nor Skullcandy's AT/RPC services. The app drives the Crusher ANC, Crusher Evo and Crusher 540 Active with standard Qualcomm GAIA frames (vendor 000A, no start byte, no length) through SKDYCrusherService, not the C-Chip frames PairFree sends (those are for the Indy Fuel, Indy Evo and Push Ultra only). The app asks MTU 517, waits 2 s (bonded) after the MTU callback before discovering services, waits 1 s before the CCCD write (CCCD first, then setCharacteristicNotification), retries on status 133 and refreshes the GATT cache; PairFree discovers at once from onMtuChanged. The UUID 00000000-deca-fade-deca-deafdecacaff is not used anywhere in Skullcandy's app (all splits, native libraries and Dart strings searched). To build: the Crusher GAIA route (command ids 0294, 0A02, 0A04, 0214, 021A, 0A01, 0A03; battery by 180F/2A19; reply layouts still to be read from the closures in skdycrusherservice.dart) and a Skullcandy flavour of GattLink with the app's delays and retries. BUILT 2026-12-03: GattLink follows the app's timing for Skullcandy's Qualcomm route (GattSpec.settle: MTU 517, 2 s or 0.8 s before discovery, 1 s before the descriptor write, status 133 retries, one cache refresh) and the three Crusher models speak GAIA (SkullcandyGaiaTalk: the Evo's and 540 Active's preset read and set, the battery from 2A19); the reply layout is inferred, no recording yet. 2026-12-10 (issue #140, PairFree 0.23.1, Xiaomi Android 13, a new report after the GAIA route and the app's timing were built): the serial channel 0099 failed twice, then LE on the classic address and on the scanned address: link up, MTU answered (64, status 0), and the link closed about 7 s later with no 'services found' line, so discovery never completed or the earbuds dropped the link. Reopened: the built route has not been seen to work on this phone. The report is from 0.23.1, which already holds the timing; no GattLink change since matters to it. To do: read why discovery gives nothing after the MTU answer (the app's retries on status 133 and its cache refresh, whether a bond is required), and compare with the Xiaomi reports for JBL (registry jbl-le-no-answer-xiaomi-reports).",
       "reported": "issue #140, 2026-12-02",
       "needs": "A connection report from PairFree 0.23.0 (0.18.1 is older than the Airoha and LE changes), the earbuds' firmware, and whether Skullcandy's app works with them.",
       "read": [
@@ -3409,9 +3409,9 @@
         "Bose QuietComfort Headphones (product 4075)"
       ],
       "status": "needs-report",
-      "what": "The app does not follow a mode changed on the headphones (user, issue #106, 2026-12-04, 0.23.1). BoseSession takes any 31.3 STATUS or RESULT as the current mode (status() sets currentMode), so either the headphones do not push it over this link or the push is not a 31.3 STATUS.",
+      "what": "The app does not follow a mode changed on the headphones (user, issue #106, 2026-12-04, 0.23.1). BoseSession takes any 31.3 STATUS or RESULT as the current mode (status() sets currentMode), so either the headphones do not push it over this link or the push is not a 31.3 STATUS. | 2026-12-09 (issue #106, 0.24.1): the second device report, taken after changing the mode with the headphones' own button, shows 31.3 and 31.4 reading 00 where the first read 03, so the headphones do report the new mode; the report does not say whether PairFree's mode switcher followed it, or whether PairFree's own read asked for it (31.3 is also in the polled reads).",
       "reported": "issue #106, 2026-12-04",
-      "needs": "A device report taken after changing the mode with the headphones' own button (wait ten seconds first): its '31.3' line shows whether the headphones sent the new mode, and the connection report line for it if the push arrives under another function.",
+      "needs": "Whether PairFree's mode switcher moves by itself, without leaving the Device tab, within ten seconds of pressing the headphones' mode button (and which mode it shows against the headphones' voice prompt).",
       "read": [
         {
           "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/bose/BoseSession.kt",
@@ -3548,9 +3548,9 @@
         "Baseus Bowie E18"
       ],
       "status": "needs-report",
-      "what": "The Bowie E18 is not in the Baseus app 2.18.0 catalogue PairFree was read from (data/baseus/catalogue.json, docs/baseus/MODELS.md list no E18), so it is one of the 'taken for baseus, but PairFree cannot control this one' pairs (issue #254, 0.23.0). A newer Baseus app may list it.",
+      "what": "The Bowie E18 is not in the Baseus app 2.18.0 catalogue PairFree was read from (data/baseus/catalogue.json, docs/baseus/MODELS.md list no E18), so it is one of the 'taken for baseus, but PairFree cannot control this one' pairs (issue #254, 0.23.0). A newer Baseus app may list it. | 2026-12-09 (issue #254): the reporter named the app that controls it: Baseus on Google Play, package com.baseus.intelligent, version 2.19.0 ('The official Baseus app does not have support for the Bowie E18', they write, so it may not list it either). PairFree has 2.18.0 (X:/Coding/PairFree/PairFree Reference APKs/Baseus). Version 2.19.0 has to be fetched and read.",
       "reported": "issue #254, 2026-12-06",
-      "needs": "The APK of the newer Baseus app that lists the Bowie E18 (package com.baseus.intelligent, its version and where to get it), or a recording from it with the E18 connected ('Record from the official app'); the E18's Bluetooth name is 'Baseus Bowie E18'.",
+      "needs": "The owner fetches the Baseus app 2.19.0 (com.baseus.intelligent, from the Play Store or APKMirror) and searches its model catalogue for the E18; if it does not list it, a recording from the official app is the only source left (the reporter says the official app does not support the E18).",
       "read": [
         {
           "path": "X:/Coding/PairFree/PairFree/data/baseus/catalogue.json",
@@ -3577,8 +3577,8 @@
         "JBL Tune 770NC (20B7, 20B8)",
         "JBL Tune 670NC (20B5, 20B6)"
       ],
-      "status": "built",
-      "what": "Built 2026-12-08 (issue #247): product_list.json names u3.lea.Tune670ncControl/Tune770ncControl for these ids; LeaAhBaseControl.connect hands the device to gi.a.w, which sets PROTOCOL_SPP on the classic address (Airoha's serial link) unless the pairing is LE Audio, so data/jbl/devices.json connect is BT for 20B5 to 20B8. Not tried on earbuds. | earlier: The Tune 770NC could not be opened: PairFree tried LE on the classic address (no answer after 10 s) and then scanned for LE (found nothing) and never tried the serial channel (connection report, 0.24.0, issue #247). devices.json still says connect BLE for these two models, as the product list does; the 0.23.1 fix for issue #171 moved eight Airoha models to BT after reading that the app opens Airoha's serial link for every control class in com.harman.cmdctrl.imp.control.u3.airoha, and the Tune 670NC and 770NC classes (Tune670ncControl, Tune770ncControl) are in that package, as the Tune 775NC and 777NC (which share Tune770ncControl) are. The 0.23.1 note says they 'keep BLE: checked: only the u3.airoha classes and the A2DP discovery path were opened'; the same read covers them. Fix: set connect BT for 20B5, 20B6, 20B7 and 20B8 (data/jbl/devices.json) and keep the LE route for LE-only pairs (LE Audio). CORRECTION 2026-12-06 (main session, read in the JBL app 5.37.10 decompile): the agent's claim that these two models use the u3.airoha classes is not shown. There are two classes of each name: com.harman.cmdctrl.imp.control.u3.airoha.Tune770ncControl (extends AirohaBasicControl; the 775NC and 777NC) and u3.lea.Tune670ncControl and Tune770ncControl (extend LeaAhBaseControl, which sets and requires DeviceProtocol.PROTOCOL_LEA, an LE Audio protocol, not Airoha's serial link). Which one the product ids 20B5 to 20B8 get is chosen from the product list by name and was not found; the report's own phone has them paired classic only. So do not switch these four to BT until that is read (the product list's control mapping and the LEA connect path in LeaAhBaseControl line 1417 onward).",
+      "status": "open",
+      "what": "2026-12-09 (issue #247, PairFree 0.24.1, Galaxy S25 Ultra on Android 17): NOT SETTLED, the 2026-12-08 'built' status was wrong. With connect BT PairFree opened the serial channel 0099-AABBCCDDEEFF and the socket failed twice ('read failed, socket might closed or timeout, read ret: -1'), so the earbuds do not answer Airoha's serial link. The pair's own service list (classic, paired) holds only the standard serial, handsfree, A2DP and AVRCP services and fe010000-1234-5678-abcd-00805f9b34fb: no 0099-AABBCCDDEEFF, which every Airoha pair in the other reports (Wave Beam 2, Raycon, R100 Pro) lists; the JBL app's product list (E:/Builds/research/jbl-products.txt) says Tune670ncControl@lea and Tune770ncControl@lea with connection BLE for 20B5 to 20B8, which is the LE Audio control class (LeaAhBaseControl), and the app does not mention fe010000 anywhere (searched the 5.37.10 sources). So the BT route PairFree switched to on 2026-12-08 is the one the 2026-12-06 correction said not to take. To do: read gi.a.w and the LEA connect (LeaAhBaseControl line 1406 onward: preferred protocol, the LE address of the leader and slave) for how a classic-only pairing is opened, then set the route in data/jbl/devices.json (BLE again if that is it, with the 0.24.0 failure 'no answer after 10 s, scan found nothing' still to explain). | Built 2026-12-08 (issue #247): product_list.json names u3.lea.Tune670ncControl/Tune770ncControl for these ids; LeaAhBaseControl.connect hands the device to gi.a.w, which sets PROTOCOL_SPP on the classic address (Airoha's serial link) unless the pairing is LE Audio, so data/jbl/devices.json connect is BT for 20B5 to 20B8. Not tried on earbuds. | earlier: The Tune 770NC could not be opened: PairFree tried LE on the classic address (no answer after 10 s) and then scanned for LE (found nothing) and never tried the serial channel (connection report, 0.24.0, issue #247). devices.json still says connect BLE for these two models, as the product list does; the 0.23.1 fix for issue #171 moved eight Airoha models to BT after reading that the app opens Airoha's serial link for every control class in com.harman.cmdctrl.imp.control.u3.airoha, and the Tune 670NC and 770NC classes (Tune670ncControl, Tune770ncControl) are in that package, as the Tune 775NC and 777NC (which share Tune770ncControl) are. The 0.23.1 note says they 'keep BLE: checked: only the u3.airoha classes and the A2DP discovery path were opened'; the same read covers them. Fix: set connect BT for 20B5, 20B6, 20B7 and 20B8 (data/jbl/devices.json) and keep the LE route for LE-only pairs (LE Audio). CORRECTION 2026-12-06 (main session, read in the JBL app 5.37.10 decompile): the agent's claim that these two models use the u3.airoha classes is not shown. There are two classes of each name: com.harman.cmdctrl.imp.control.u3.airoha.Tune770ncControl (extends AirohaBasicControl; the 775NC and 777NC) and u3.lea.Tune670ncControl and Tune770ncControl (extend LeaAhBaseControl, which sets and requires DeviceProtocol.PROTOCOL_LEA, an LE Audio protocol, not Airoha's serial link). Which one the product ids 20B5 to 20B8 get is chosen from the product list by name and was not found; the report's own phone has them paired classic only. So do not switch these four to BT until that is read (the product list's control mapping and the LEA connect path in LeaAhBaseControl line 1417 onward).",
       "reported": "issue #247, 2026-12-06"
     },
     {
@@ -3642,9 +3642,9 @@
         "Fairphone Earbuds (first edition)"
       ],
       "status": "needs-report",
-      "what": "A pair named 'Fairphone Earbuds' that lists Airoha's service 0099-AABBCCDDEEFF and the standard serial and headset services is not recognised ('no brand recognised from its name or services', issues #221 and #95, 0.23.0). The Fairbuds app 5.3.0 PairFree was read from lists three device types by Bluetooth name (Fairbuds, Fairbuds 2, Fairbuds XL) and no 'Fairphone Earbuds' (FairbudsModel.fromName matches those three exactly); searching the app's sources for that name found nothing. Whether this is a Fairbuds 2 under another Bluetooth name or another product, and which app controls it, is not known.",
+      "what": "A pair named 'Fairphone Earbuds' that lists Airoha's service 0099-AABBCCDDEEFF and the standard serial and headset services is not recognised ('no brand recognised from its name or services', issues #221 and #95, 0.23.0). The Fairbuds app 5.3.0 PairFree was read from lists three device types by Bluetooth name (Fairbuds, Fairbuds 2, Fairbuds XL) and no 'Fairphone Earbuds' (FairbudsModel.fromName matches those three exactly); searching the app's sources for that name found nothing. Whether this is a Fairbuds 2 under another Bluetooth name or another product, and which app controls it, is not known. | 2026-12-09 (issue #221): the reporter now says the box says 'Fairbuds' (Bluetooth name 'Fairphone Earbuds', a Fairphone FP4 on Android 15). The original Fairbuds speak QXW over BLE in PairFree's tables (docs/fairbuds/AGENTS.md), but the pair's services list Airoha's 0099-AABBCCDDEEFF, as the Fairbuds 2 does; so which of the two this is, is still not known and no names entry has been written.",
       "reported": "issues #95 and #221, 2026-12-05",
-      "needs": "The name and package of the official app that controls these earbuds (the Play Store link), the model number on the box or in Android's Bluetooth settings, and ideally PairFree's 'Copy device report' (it will not appear until the pair is named); then a names entry or a new model can be written.",
+      "needs": "Which Fairphone app the user controls them with, what it calls the earbuds (Fairbuds or Fairbuds 2) on its home screen, and the model or hardware revision in its About screen; with PairFree's device report once it is named.",
       "read": [
         {
           "path": "E:/Builds/research/fairbuds-2026-11-20/vendor/sources/com/fairphone/fairsound/core/model/DeviceType.java",
@@ -3666,10 +3666,9 @@
       "models": [
         "Moondrop Space Travel 2"
       ],
-      "status": "needs-report",
-      "what": "On 0.24.0 two users (issues #104 on Android 14 and #239 on a POCO X5 with HyperOS) see the earbuds 'connected' and 'Reading the earbuds' for ever: the device report has no GAIA family, firmware or feature, so no command was answered, and no connection report exists because nothing failed. MoondropSpec.open tries LE (GATT on the classic address) first, then the serial service, then a scan, and returns the first channel that connects; a GATT link that connects without the GAIA notifications answering would look exactly like this. Not yet read: what MoondropSession sends on open against the app's feature-directory read (bw1.z, nf4.f), and whether the Space Travel 2's route is LE or serial. The Pill (issue #108) answered on the same code, so the session works for a model whose route is right. | 2026-12-08: built what the app shows: Moondrop's app builds its connected list from the A2DP and headset profiles as CLASSIC and opens RFCOMM serial for those, GATT only for LE entries, so PairFree now tries serial first, then GATT on the classic address, then a scan, skips a route that stayed silent, and answers a missing negotiation by asking for the feature list anyway (fix/moondrop-1206, commit 08e27118). Not tried on earbuds.",
+      "status": "built",
+      "what": "2026-12-09: answered on PairFree 0.24.1 (issue #316, a Space Travel 2 on Android 17, firmware 1.6.0, serial channel: 408 bytes, 31 messages, GAIA family 3, ten features) and issue #104's reporter writes that the earbuds now show properly and almost everything works; the fix of 2026-12-08 (serial first) is confirmed. The legacy touch rows have two faults (moondrop-legacy-touch-none-and-volume). | On 0.24.0 two users (issues #104 on Android 14 and #239 on a POCO X5 with HyperOS) see the earbuds 'connected' and 'Reading the earbuds' for ever: the device report has no GAIA family, firmware or feature, so no command was answered, and no connection report exists because nothing failed. MoondropSpec.open tries LE (GATT on the classic address) first, then the serial service, then a scan, and returns the first channel that connects; a GATT link that connects without the GAIA notifications answering would look exactly like this. Not yet read: what MoondropSession sends on open against the app's feature-directory read (bw1.z, nf4.f), and whether the Space Travel 2's route is LE or serial. The Pill (issue #108) answered on the same code, so the session works for a model whose route is right. | 2026-12-08: built what the app shows: Moondrop's app builds its connected list from the A2DP and headset profiles as CLASSIC and opens RFCOMM serial for those, GATT only for LE entries, so PairFree now tries serial first, then GATT on the classic address, then a scan, skips a route that stayed silent, and answers a missing negotiation by asking for the feature list anyway (fix/moondrop-1206, commit 08e27118). Not tried on earbuds.",
       "reported": "issues #104 and #239, 2026-12-05 and 2026-12-06",
-      "needs": "A device report from the next version (0.24.2 or later) with the Space Travel 2: its Channel, Silent before, Bytes received and Last sent lines show whether the serial channel or LE answers.",
       "read": [
         {
           "path": "E:/Builds/research/moondrop-2026-12-03",
@@ -3692,7 +3691,7 @@
         "CMF Buds 2a (Windows)"
       ],
       "status": "needs-report",
-      "what": "On Windows 0.24.0 the CMF Buds 2a stay on 'Reading the earbuds' and the device report shows no answer to any read (issue #255). The model is in data/nothing/devices.json. Not read: the Windows RFCOMM path for Nothing's service (docs/WINDOWS.md, desktop/windows) and whether this model answers over classic serial at all; the user did not say whether the same earbuds work on Android.",
+      "what": "On Windows 0.24.0 the CMF Buds 2a stay on 'Reading the earbuds' and the device report shows no answer to any read (issue #255). The model is in data/nothing/devices.json. Not read: the Windows RFCOMM path for Nothing's service (docs/WINDOWS.md, desktop/windows) and whether this model answers over classic serial at all; the user did not say whether the same earbuds work on Android. Update 2026-12-10: the user sent reports from 0.24.1 on a phone (191 bytes sent, 279 received) and on Windows (131 and 243): bytes arrive and are not understood, so the channel is not silent; see nothing-cmf-bytes-not-understood.",
       "reported": "issue #255, 2026-12-06",
       "needs": "A device report and a connection report from PairFree.exe 0.24.2 or later with the CMF Buds 2a: the new 'Channel:' line gives the bytes sent and received, which tells a silent channel from bytes that arrived and were not understood.",
       "read": [
@@ -3987,10 +3986,9 @@
       "models": [
         "Soundcore Space 2 Pro (D1406)"
       ],
-      "status": "needs-report",
-      "what": "A user on firmware 2.76 finds that moving an equalizer band from 100 Hz to 20 or 30 Hz changes nothing audible (gains work and carry over to the Soundcore app). PairFree writes the chosen frequency as the little-endian float in each of the 03 8A filters (SoundcoreNormalizedEqualizer.custom: type 1, gain, Hz, Q, from the user's tuning) exactly as the app's CmmBtCmdService.m6 lays them out, but in the app's m6 the custom curve is eight fixed frequencies (100 Hz to 12.8 kHz, Q 0.7); the app's equalizer screen was not read for a frequency control, so nothing PairFree has read says what the headphones' DSP does with 20 or 30 Hz, or with a Q above 0.7. Not known whether it is the firmware ignoring or clamping the value, the drivers' response at 20 to 30 Hz, or a PairFree fault. Also asked: a custom curve with HearID on: PairFree's write sends the HearID switch off (the app does the same on this write), so the two do not combine. | 2026-12-09, issue #276: the reporter also tested the same low frequencies in Poweramp, the stock Dolby equalizer and on a laptop (Dolby and DTS): all of them respond at 30 Hz when isolated from other bands, so the 30 and 60 Hz bands PairFree writes seem not to take effect on the headphones; the cause is still not read (the app only ever writes its eight fixed bands 100 to 12800 Hz at Q 0.7).",
+      "status": "open",
+      "what": "A user on firmware 2.76 finds that moving an equalizer band from 100 Hz to 20 or 30 Hz changes nothing audible (gains work and carry over to the Soundcore app). PairFree writes the chosen frequency as the little-endian float in each of the 03 8A filters (SoundcoreNormalizedEqualizer.custom: type 1, gain, Hz, Q, from the user's tuning) exactly as the app's CmmBtCmdService.m6 lays them out, but in the app's m6 the custom curve is eight fixed frequencies (100 Hz to 12.8 kHz, Q 0.7); the app's equalizer screen was not read for a frequency control, so nothing PairFree has read says what the headphones' DSP does with 20 or 30 Hz, or with a Q above 0.7. Not known whether it is the firmware ignoring or clamping the value, the drivers' response at 20 to 30 Hz, or a PairFree fault. Also asked: a custom curve with HearID on: PairFree's write sends the HearID switch off (the app does the same on this write), so the two do not combine. | 2026-12-09, issue #276: the reporter also tested the same low frequencies in Poweramp, the stock Dolby equalizer and on a laptop (Dolby and DTS): all of them respond at 30 Hz when isolated from other bands, so the 30 and 60 Hz bands PairFree writes seem not to take effect on the headphones; the cause is still not read (the app only ever writes its eight fixed bands 100 to 12800 Hz at Q 0.7). | 2026-12-09 (issue #276, follow-up with screenshots): the tone test the report asked for is done. Bands moved from 100 to 30 Hz, 200 to 60 Hz and 400 to 100 Hz: gain changes still act at the ORIGINAL frequencies (a 100 Hz tone changed by -6/0/+6 dB with band 1 set to 30 Hz, Q 2; a 30 Hz tone barely changed). So the headphones accept the gains and ignore the centre frequencies PairFree writes, and the same tones respond in Poweramp, Dolby and DTS at 30 Hz, so it is not the headphones' drivers. The app only ever writes its eight fixed bands (100 Hz to 12.8 kHz at Q 0.7), so by the rule for earbuds whose app has no frequency control (CLAUDE.md, Equalizer frequency and Q; Jabra's bands stay fixed) PairFree should keep this model's bands fixed. To do: stop offering frequency and Q for the Space 2 Pro (D1406) in the Sound tab, and check whether the other Soundcore models' firmware does the same (nothing read says), then write the reason in docs/soundcore/PROTOCOL.md.",
       "reported": "issue #276, 2026-12-07",
-      "needs": "A Copy device report after setting band 1 to 30 Hz, Q 2 and +6 dB (and a note whether a band at 1 kHz moved the same way), then the same with the band back at 100 Hz, and say whether a sweep tone at 30 Hz is louder with the +6 dB band than without.",
       "read": [
         {
           "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore/SoundcoreNormalizedEq.kt",
@@ -4039,9 +4037,9 @@
         "HONOR CHOICE Earbuds X7 Pro"
       ],
       "status": "needs-report",
-      "what": "HONOR CHOICE earbuds are not recognised ('no brand recognised from its name or services'): the name has the word HONOR but not FreeBuds, FlyPods or another of the Huawei words in data/identify.json, and the X7 lists BES's serial service 66666666-6666-6666-6666-666666666666 and 8a482a08-5507-42ac-b673-a88df48b3fc7, no Huawei service. HUAWEI Audio Connect 2.0.7's product list (data/huawei/devices.json, 52 products, three HONOR ones: FlyPods 3, Magic Earbuds, Earbuds 2 Lite) has no Choice model, so they are probably another maker's product under Honor's Choice label with an app of its own.",
+      "what": "HONOR CHOICE earbuds are not recognised ('no brand recognised from its name or services'): the name has the word HONOR but not FreeBuds, FlyPods or another of the Huawei words in data/identify.json, and the X7 lists BES's serial service 66666666-6666-6666-6666-666666666666 and 8a482a08-5507-42ac-b673-a88df48b3fc7, no Huawei service. HUAWEI Audio Connect 2.0.7's product list (data/huawei/devices.json, 52 products, three HONOR ones: FlyPods 3, Magic Earbuds, Earbuds 2 Lite) has no Choice model, so they are probably another maker's product under Honor's Choice label with an app of its own. | 2026-12-09 (issue #286): the reporter uses 'HONOR AI Space', version 10.63.10.303, for the HONOR CHOICE Earbuds X7 Pro; its package name was not given (not read). That app is not in the reference APK folder.",
       "reported": "issues #277 and #286, 2026-12-07",
-      "needs": "The name and package of the app the user controls the HONOR CHOICE Earbuds X7 with (Google Play page or Settings, Apps), and its version.",
+      "needs": "The owner fetches HONOR AI Space (version 10.63.10.303 or newer; Play Store or the APK mirrors) and reads its earbuds module and the Choice earbuds' protocol; the reporter has not named the package.",
       "read": [
         {
           "path": "x:/Coding/PairFree/PairFree/data/huawei/devices.json",
@@ -4080,6 +4078,160 @@
       "status": "open",
       "what": "The owner's research and integration of Beyerdynamic (MIY 2.10.0.1928 and the newer controller app: legacy property protocol, BHP over GAIA v1 and v3/v4, GAIA SDK models; 22 routes, virtually tested on an emulator) is in docs/beyerdynamic and data/beyerdynamic on main since 2026-12-09, but its code is still on the branch brand/beyerdynamic (40 files, based on main of 2026-11-30: before the data-driven rows, data/brands.json and the wiring tests). To do: port it to current main as a brand (data/beyerdynamic/rows.json and its strings, data/brands.json, identify.json words, Brand enum, the generated tables, device art, the device page and site entry, the gap audit), with the add-vendor workflow, then cross-check against the contributor research in pull request #294.",
       "reported": "owner's branch, 2026-11-30; merged as research 2026-12-09"
+    },
+    {
+      "id": "jbl-wave-beam-2-other-earbud-battery",
+      "brand": "jbl",
+      "models": [
+        "JBL Wave Beam 2 (20FE, AB1562E)"
+      ],
+      "status": "open",
+      "what": "Only one earbud's charge shows (issue #317, 0.23.1; JBL's app shows both). docs/jbl/PROTOCOL.md says the AB1562 relays the other earbud's battery read (0D01), so JblSession.raceBatteries sends the other earbud's 0CD6 on every chip but the AB1562 and the AB1562 shows the agent's alone; the report has race.0cd6.role0 (100) and no role1. The earbuds also push the other earbud's battery unasked as module 0066 (JblRace.NOTIFY_PARTNER_BATTERY is handled in JblSession.race) and none was seen in the report. Not read: how JBL's app gets it on the AB1562 (the relay read and its frame), and whether PairFree's relay rule (never send relays except the PEQ's) lets a battery relay through; both are in the app's AirohaDeviceConnector.",
+      "reported": "issue #317, 2026-12-09"
+    },
+    {
+      "id": "jbl-wave-beam-2-case-battery",
+      "brand": "jbl",
+      "models": [
+        "JBL Wave Beam 2 (20FE, AB1562E)"
+      ],
+      "status": "open",
+      "what": "The case's charge is not shown (issue #317, 0.23.1): race.000b answered 00 ff (no level), and the case's unasked indication (module 0067) did not reach the report. Not read: JBL's app for how it gets the case level on the AB1562 (the same relay question as the other earbud's battery, or another read).",
+      "reported": "issue #317, 2026-12-09"
+    },
+    {
+      "id": "jbl-wave-beam-2-firmware-text",
+      "brand": "jbl",
+      "models": [
+        "JBL Wave Beam 2 (20FE, AB1562E)"
+      ],
+      "status": "open",
+      "what": "The Wave Beam 2's firmware line is one broken character (issue #317, 0.23.1). The report's race.1c07.role0 answer is 00 00 12 00 00 03 00 00 02 81 20: the layout in docs/jbl/PROTOCOL.md (status, role, length, the version in ASCII) would make 18 bytes of text, but eight non-text bytes follow the length; the Live Buds 3 answers 00 00 06 'v8.1.5' (data/jbl/reports/20F1_v8.1.5_0.4.1.txt). Not read: how JBL's app decodes the AB1562's version (it may be the 1C07 reply's other form or another read, such as the AE information).",
+      "reported": "issue #317, 2026-12-09"
+    },
+    {
+      "id": "jbl-wave-beam-2-noise-on-disconnects",
+      "brand": "jbl",
+      "models": [
+        "JBL Wave Beam 2 (20FE, AB1562E)"
+      ],
+      "status": "open",
+      "what": "Switching noise cancelling on in PairFree disconnects the earbuds, and the user is not sure whether the app crashes (issue #317, 0.23.1). PairFree's AB1562 write is 0E06 00 0A filter, mode, 01 (docs/jbl/PROTOCOL.md, The chip); I have not read the code that builds it for this model nor JBL's AB1562 path for what it sends, and the report has no connection report of the drop. The report's own read race.0e06 answered 00 0a 01 01 01 00.",
+      "reported": "issue #317, 2026-12-09"
+    },
+    {
+      "id": "moondrop-legacy-touch-none-and-volume",
+      "brand": "moondrop",
+      "models": [
+        "Moondrop Space Travel 2 (legacy touch, feature 1)",
+        "every Moondrop product that lists feature 1"
+      ],
+      "status": "open",
+      "what": "Two faults of the legacy touch rows (issue #104, 0.24.1, Space Travel 2): an action cannot be set to 'nothing' (the Moondrop app can; PairFree shows 'none' for an unassigned action but its option list holds only ear and gesture pairs, so MoondropSession.legacyByte returns null for 'none' and the change is dropped), and the rows offer the volume up and volume down actions, which do nothing for this user (the Moondrop app does not offer them on the Space Travel 2, he writes). The Space Travel 2's feature list (issue #316) has feature 1 and none of Touch V2, V3 or V4. Not read: the app's TouchV1 page (gg1.a, hx4, mm1, nm1) for which actions each product shows and for how it unassigns a gesture; the byte for 'nothing' may be 00 (docs say gesture 0 is undefined).",
+      "reported": "issue #104, 2026-12-09"
+    },
+    {
+      "id": "baseus-gatt-scan-permission",
+      "brand": "baseus",
+      "models": [
+        "Baseus Bowie EZ10 and the other GATT models"
+      ],
+      "status": "open",
+      "what": "Baseus GATT models fail with 'gatt: disconnected (status 133)' after about 5 s (issue #228, 0.24.1, Galaxy A32 on Android 13): BaseusSpec.open tries GATT on the classic address and then scans for the earbuds' LE address only when transport.mayScan, and BaseusSpec never overrides needsScan (read 2026-12-09: Baseus.kt has no needsScan; Moondrop, Sennheiser and Skullcandy do), so the Bluetooth scan permission is never asked. Pull request #311 (FawryFx) adds needsScan for the GATT models and matches the LE name with and without the brand word; the author tested it on a Bowie EZ10, which connected after the Nearby devices prompt. To do: take it (review, merge, test) and release.",
+      "reported": "issue #228 and pull request #311, 2026-12-09"
+    },
+    {
+      "id": "jbl-case-shortcut-aa-a4-readback",
+      "brand": "jbl",
+      "models": [
+        "JBL Tour Pro 3 and its Smart Case (case firmware 5.7.0)"
+      ],
+      "status": "open",
+      "what": "A contributor's notes (issue #1, 2026-12-08) say the case's shortcut/pages layout is read with RACE 0093 'AA A4 01 01' (reply: records of page id and enabled flag, plus a C0 firmware and a C1 identity record) and written as AA A4 <1 + 2n> 00 <pairs>, and that the SET's echo carries the same opcode without the case metadata, so a write must be confirmed by reading again and comparing. PairFree builds the case pages from the 27-byte feature struct (0081/0082, JblHarmanKitRace.pageRows, PAGE_AT) and sends the case's clock through 0093; not read: whether JBL's app 5.37.10 uses the AA A4 shortcut layout on the Tour Pro 3's case and whether PairFree's page write verifies by a read.",
+      "reported": "issue #1, 2026-12-08"
+    },
+    {
+      "id": "soundcore-d1406-eq-frequency-ignored-other-models",
+      "brand": "soundcore",
+      "models": [
+        "every Soundcore model whose Sound tab offers frequency and Q"
+      ],
+      "status": "open",
+      "what": "Issue #276's tone test shows the Space 2 Pro (D1406) ignores the centre frequency PairFree writes (see soundcore-space-2-pro-low-eq-frequency). The app only writes fixed frequencies on the models whose m6 layout was read; which other models take a changed frequency is not known: the list of models for which PairFree offers frequency and Q (BandEq.eqTuning for Soundcore) was not checked against the app's equalizer screens. To do: read the app's equalizer screens for a frequency or Q control on each model, and keep the bands fixed where it has none.",
+      "reported": "issue #276, 2026-12-09"
+    },
+    {
+      "id": "soundcore-d1203-noise-cycle-modes",
+      "brand": "soundcore",
+      "models": [
+        "Liberty 5 Pro (D1203) and Liberty 5 Pro Max (D1204)"
+      ],
+      "status": "open",
+      "what": "Issue #342: the Soundcore app lets the user pick which noise modes the long-press cycles (two or three, the app shows code 04 for its choice). PairFree's long-press only offers a noise cancelling action and then shows None with no way back. The state list of D1203 in data/soundcore/devices.json holds records 36 to 38 (noise mode) but no record 46 (the modes the button cycles), and no 06 82 write is wired for the model; the 'a3956' action list in data/soundcore/button_actions.json was not compared with the app's action list for the long press. To do: read A3956AnalysisService and A3956CmdService (Soundcore 5.0.35) for the cycle record and the long-press actions, and build the cycled-modes choice like the Liberty Buds 2's (soundcore-d1206-ambient-cycle).",
+      "reported": "issue #342, 2026-12-11"
+    },
+    {
+      "id": "soundcore-d1205-noise-cycle-and-modes",
+      "brand": "soundcore",
+      "models": [
+        "Soundcore P42i (D1205)"
+      ],
+      "status": "open",
+      "what": "Issue #287 (second comment, 2026-12-10, firmware 05.72, screenshots of the Soundcore app): (1) no way to choose which noise modes the touch control cycles (the earbuds' default is manual noise cancelling and transparency); (2) the app lists manual noise cancelling and adaptive as separate options, PairFree bundles them under noise cancelling; (3) manual noise cancelling lacks a transportation mode (the low-frequency blocking option). Not read yet: D1205's cycle record and its noise mode screen in the Soundcore app (D1205AnalysisService, D1205CmdService, the sound modes screen). To do: read them, then build the cycle choice, the separate adaptive entry and the transportation option, or write the blocker with what was checked.",
+      "reported": "issue #287, 2026-12-10"
+    },
+    {
+      "id": "soundcore-d1205-press-sensitivity-firmware",
+      "brand": "soundcore",
+      "models": [
+        "Soundcore P42i (D1205)"
+      ],
+      "status": "open",
+      "what": "Issue #287: the user's P42i (firmware 05.72) shows no touch/press sensitivity. PairFree offers it only for firmware 1.77 to 1.99 and 2.77 to 2.99 (the range found in the app's code); 05.72 is outside both. Not read: whether the Soundcore app itself shows the control on 05.72 or hides it (what the firmware gate in D1205's screen actually tests).",
+      "reported": "issue #287, 2026-12-10"
+    },
+    {
+      "id": "soundcore-a3012-h30i-equalizer",
+      "brand": "soundcore",
+      "models": [
+        "soundcore H30i (A3012)"
+      ],
+      "status": "open",
+      "what": "Issue #337: a recording of the Soundcore app (data/soundcore/reports/A3012_01.24_recording.txt) gives the H30i's equalizer writes (02 83, 22 bytes: a two byte preset, ten bytes of curve, ten bytes of corrected curve) for every preset and for custom curves, plus 0B 84 (dual connections) and 10 82 (low battery prompt). The model's entry says its equalizer write was 'not compared' and offers none. To do: compare the recorded writes with the model's 'drc' write and the A3005 presets (note that preset curves end 78 00 while custom ones end 78 78), add test vectors from the recording, and offer the equalizer.",
+      "reported": "issue #337, 2026-12-10"
+    },
+    {
+      "id": "nothing-cmf-bytes-not-understood",
+      "brand": "nothing",
+      "models": [
+        "CMF Buds Neo (B193)",
+        "CMF Buds Pro 2",
+        "CMF Buds 2a"
+      ],
+      "status": "open",
+      "what": "Issues #335 (Neo, Android 16, 81 bytes sent and 162 received), #341 (Pro 2, Windows, 201 and 311) and #255 (2a, phone 191 and 279, Windows 131 and 243), all on 0.24.1: the channel opens and bytes come back, but 'no frame from the earbuds was understood', so these are not silent channels. Not read yet: what Nothing X (3.10.5) sends these models and how their frames differ from the Ear (3) and Headphone (1) that do decode (frame header, CRC flag, a second protocol), and what PairFree's frame reader drops. To do: read Nothing X's protocol class for these product ids and PairFree's NothingWire frame reader, make the report show the first bytes received (masked as for other unknown messages), then fix the framing. Not asked of the users yet.",
+      "reported": "issues #255, #335, #341"
+    },
+    {
+      "id": "jbl-le-no-answer-xiaomi-reports",
+      "brand": "jbl",
+      "models": [
+        "JBL Tune 520BT (20B3, 20F7)",
+        "JBL Wave Buds 2 (2100)"
+      ],
+      "status": "open",
+      "what": "Issue #325 (Tune 520BT, Xiaomi 2201116TG, Android 13, 0.24.1): the GATT attempt on the classic address got no answer for 10 s and the scan found nothing; the JBL app was closed. Issue #327 (Wave Buds 2, Xiaomi 2602EPTC0G, Android 16, 0.23.1): scan found the earbuds, link up, no MTU answer, closed after 10 s. Same shape as the Peak 4 on a Xiaomi (issue #96, registry jbl-peak4-no-answer-over-le) and the Skullcandy Crusher Evo on a Xiaomi (issue #140): three of the four reports are Xiaomi phones. Not read: how JBL's app opens the LE link for these models (a bond first, a connect call, the transport, a delay) compared with GattLink, and whether the Tune 520BT is reached over LE or classic RFCOMM in the app (its table says connect BLE, platform Rtk). To do: read JBL's connect code for the Rtk and Bes LE models.",
+      "reported": "issues #325, #327"
+    },
+    {
+      "id": "bose-qc45-custom-name-not-recognised",
+      "brand": "bose",
+      "models": [
+        "Bose QuietComfort 45 (4039)"
+      ],
+      "status": "open",
+      "what": "Issue #324 (0.24.1, Pixel 10 Pro): PairFree did not list the QC 45 ('no brand recognised from its name or services') until the user changed the earbuds' name back to the default. Its service list holds 00000000-deca-fade-deca-deafdecacaff, 9b26d8c0-a8ed-440b-95b0-c4714a518bcc, 1101, 1108, 110b, 110e and 111e, none of which BoseModels.hasService matches (it checks febe, fdd2 and Bragi's f4c93a79). So a renamed QC 45 is only recognised by name. The name printed in the report was 'Bose QC 45', which Identify's brand word would match, so the report's name may have been masked or changed before it was copied: not settled. To do: read the Bose app's isBoseDevice and the QC 45's service records for a service that identifies it, and add it to the identification (names in data/identify.json or the service check).",
+      "reported": "issue #324, 2026-12-10"
     }
   ]
 }

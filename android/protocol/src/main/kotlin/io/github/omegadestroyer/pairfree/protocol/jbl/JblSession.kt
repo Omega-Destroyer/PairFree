@@ -985,7 +985,7 @@ public class JblSession(initial: JblModel) {
         // The AB1562's relayed battery read, and only that.
         p.id == JblRace.RELAY -> p == batteryRelay()
         // The case's clock: JBL's own Harman frame A7 through the passthrough, as the app writes it on connecting (section 4.13).
-        p.id == JblRace.HM_PASSTHROUGH -> p.payload.size >= 4 && (p.payload[0].toInt() and 0xFF) == 0xAA && ((p.payload[1].toInt() and 0xFF) == JblCommand.SYNC_TIME || JblLeAudio.allowed(p.payload))
+        p.id == JblRace.HM_PASSTHROUGH -> JblHarmanKitRace.isShortcutRead(p.payload) || (p.payload.size >= 4 && (p.payload[0].toInt() and 0xFF) == 0xAA && ((p.payload[1].toInt() and 0xFF) == JblCommand.SYNC_TIME || JblLeAudio.allowed(p.payload)))
         p.id == JblRace.PERSONIFI_EQ_SET || p.id == JblRace.PERSONIFI_FLOW_SET || p.id == JblRace.PERSONIFI_STATUS_SET -> true
         p.id in JblRace.NEVER_SEND -> false
         p.id == JblRace.KEY_EVENT -> p.payload.size >= 2 && ((p.payload[0].toInt() and 0xFF) or ((p.payload[1].toInt() and 0xFF) shl 8)) in JblRace.KEY_EVENTS
@@ -1003,6 +1003,10 @@ public class JblSession(initial: JblModel) {
             if (first && chip == RaceChip.AB1562) batteryRelay()?.let { outbox += it }
         }
         if (p.id == JblRace.RELAY && relayedBattery(p)) return
+        // The case's pages as Harman's own `A4` reply, kept apart for the device report (the case's address blanked): which pages the case lists beyond the 17 of the 0081 struct (issue #1).
+        if (p.id == JblRace.HM_PASSTHROUGH && p.status == 0 && p.data.size >= 4 && p.data.u8(0) == 0xAA && p.data.u8(1) == JblCommand.CHARGING_CASE_FEATURE) {
+            _replies["race.0093.a4"] = harmanReportable(JblCommand.CHARGING_CASE_FEATURE, p.data.copyOfRange(3, p.data.size))
+        }
         if (airohaEq?.receive(p) { outbox += it } == true) {
             if (airohaEq?.done == true || airohaEq?.failed == true) startGestureRead()
             return

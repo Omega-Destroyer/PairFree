@@ -2695,5 +2695,9 @@
     <string name="setting_sc_sleep_sound_slots">Slots and sound IDs</string>
     <string name="setting_sc_sleep_sounds">Sleep sounds</string>
     <string name="setting_sc_vocal_mode">Vocal mode</string>
+    <string name="setting_sleep_auto_switch_once_asleep">Switch to sleep sounds once asleep</string>
+    <string name="setting_sleep_post_sleep_audio">Once asleep</string>
+    <string name="setting_sleep_post_sleep_local">Play the sleep sounds</string>
+    <string name="setting_sleep_post_sleep_pause">Pause the audio</string>
     <!-- Brand rows: end of the generated section. -->
 </resources>

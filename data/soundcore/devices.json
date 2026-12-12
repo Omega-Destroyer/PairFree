@@ -2172,6 +2172,7 @@
     },
     {
       "model": "A3930",
+      "extra_features": ["ambient_sound_mode_cycle", "ambient_sound_mode_cycle_flags"],
       "names": [
         "Soundcore Liberty 2 Pro+"
       ],
@@ -2251,7 +2252,7 @@
     },
     {
       "model": "A3931",
-      "extra_features": ["a3951_anc_scenes", "a3951_transparency_kinds"],
+      "extra_features": ["a3951_anc_scenes", "a3951_transparency_kinds", "ambient_sound_mode_cycle", "ambient_sound_mode_cycle_flags"],
       "names": [
         "Soundcore Life Dot 2 NC",
         "Soundcore Life Dot 2 XR"
@@ -2402,7 +2403,7 @@
     },
     {
       "model": "A3935",
-      "extra_features": ["a3951_anc_scenes", "a3951_transparency_kinds"],
+      "extra_features": ["a3951_anc_scenes", "a3951_transparency_kinds", "ambient_sound_mode_cycle", "ambient_sound_mode_cycle_flags"],
       "names": [
         "Soundcore Life A2 NC",
         "Soundcore Life A2 NC+"
@@ -3210,7 +3211,7 @@
     },
     {
       "model": "A3951",
-      "extra_features": ["a3951_anc_scenes", "a3951_transparency_kinds", "a3951_anc_custom"],
+      "extra_features": ["a3951_anc_scenes", "a3951_transparency_kinds", "a3951_anc_custom", "ambient_sound_mode_cycle", "ambient_sound_mode_cycle_flags"],
       "names": [
         "Soundcore Liberty Air 2 Pro"
       ],
@@ -4900,7 +4901,7 @@
         "listening_mode_prompt": "01.38"
       },
       "reports": ["data/soundcore/reports/A6611_03.22.txt"],
-      "notes": "OpenSCQ30's library does not support the Sleep A20; its device faker holds a Sleep A20's state reply (131 bytes) with what each byte is, as far as OpenSCQ30 knows, and a user's recording of the Soundcore app (GitHub issue #8) confirmed the EQ (bytes 30-51), the touch controls (53-56) and the sleep timer (67-70: the play mode, the minutes as two bytes, little-endian, then the switch to sleep mode flag; 15 85 writes them, 15 03 reads them). Soundcore 5.0.35's A6611AnalysisService.e1 reads the rest of the reply (read 2026-12-11): the listening mode (65, 01 A9) and the one it starts in (66, 10 95), the touch tone (75, 01 83), the low battery prompt (76, 10 82), and from firmware 1.38 the auto power-off prompt (124, 10 77) and the mode switch prompt (125, 10 75); byte 74 is the connection tone, which the app's A6611 screens do not show. Not built: the alarms (14 01 reads them, 14 81 sets one, 14 82 deletes one), see docs/soundcore/PROTOCOL.md section 11."
+      "notes": "OpenSCQ30's library does not support the Sleep A20; its device faker holds a Sleep A20's state reply (131 bytes) with what each byte is, as far as OpenSCQ30 knows, and a user's recording of the Soundcore app (GitHub issue #8) confirmed the EQ (bytes 30-51), the touch controls (53-56) and the sleep timer (67-70: the play mode, the minutes as two bytes, little-endian, then the switch to sleep mode flag; 15 85 writes them, 15 03 reads them). Soundcore 5.0.35's A6611AnalysisService.e1 reads the rest of the reply (read 2026-12-11): the listening mode (65, 01 A9) and the one it starts in (66, 10 95), the touch tone (75, 01 83), the low battery prompt (76, 10 82), and from firmware 1.38 the auto power-off prompt (124, 10 77) and the mode switch prompt (125, 10 75); byte 74 is the connection tone, which the app's A6611 screens do not show. The alarms (14 01 reads them, 14 81 sets one, 14 82 deletes one) and the sounds on the earbuds (13 01) are built too (docs/soundcore/PROTOCOL.md section 11); none of it was recorded changing."
     },
     {
       "model": "D1101",

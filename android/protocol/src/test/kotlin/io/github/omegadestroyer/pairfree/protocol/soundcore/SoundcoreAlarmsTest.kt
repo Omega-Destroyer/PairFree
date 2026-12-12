@@ -145,4 +145,17 @@ class SoundcoreAlarmsTest {
         assertEquals(listOf(0), library.slots.filter { it.address == "addr" }.map { it.slot })
         assertTrue(!library.reconcile("addr", emptyMap()))
     }
+
+    @Test
+    fun theA30SwitchesToItsSleepSoundsOnceAsleep() {
+        val s = session("D1301")
+        val on = s.change(SettingChange.Toggle("sc_sleep_auto_switch", true))!!.single()
+        assertEquals(SoundcoreCommand.AUTO_SWITCH_ONCE_ASLEEP, on.command)
+        assertArrayEquals(hex(1), on.body)
+        val audio = s.change(SettingChange.Choice("sc_sleep_post_audio", "local"))!!.single()
+        assertEquals(SoundcoreCommand.SET_SLEEP_TIMER, audio.command)
+        assertArrayEquals(hex(255, 255, 255, 1), audio.body)
+        assertNull(s.change(SettingChange.Choice("sc_sleep_post_audio", "loud")))
+        assertTrue(session("A6611").groups.none { g -> g.settings.any { it.key == "sc_sleep_post_audio" } })
+    }
 }

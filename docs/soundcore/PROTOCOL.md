@@ -987,3 +987,10 @@ and `docs/DESIGN.md` says so. The other parametric models (Liberty 5 Pro pair, A
 the same: nothing says their firmware would take another frequency, and the app never sends one. Every other Soundcore equalizer (`02 83`, `02 81`, `03 87` and the rest) writes
 gains at the earbuds' own bands, with no frequency in the write at all, so none ever offered tuning. The presets of the parametric models keep their own frequencies and Qs: they are the
 app's, sent as the app sends them.
+
+
+## The 2026-12-12 audit: the A3951 family's cycle, the wearing tone and the fields no row read
+
+- **A3951 family noise-control cycle (A3930, A3931, A3935, A3951).** The earlier pass looked for a cycle byte in the state and found none; the app keeps it apart. `A3951DeviceManager.Q0` asks `06 02`, `b0` reads three bytes (1 when noise cancelling, transparency and normal are in the cycle), and `Q1` writes `06 82` with the same three bytes (`A3951ControllerSelectedVM.setAmbDetail`, the choice of the "custom_trans" button action). The state parsers `A1` (A3931, A3935), `C1` (A3951) and `z1` (A3930) read no cycle. PairFree asks for `06 02` with its other lists, keeps the answer beside the state (`SoundcoreState.withExtra`) and shows the cycle card as on the other models (two modes at least). Not tried on earbuds.
+- **Wearing tone** (A3947, A3952, A3957, D1200): the state field OpenSCQ30 calls the wearing tone is written as the in-ear tone `01 8C` (`CmmBtCmdService.t0`; read in A3947PromptVoiceActivity and A3952VoicePromptActivity; the A3957 and D1200's own screens were not found, the field is OpenSCQ30's).
+- **State fields no row read.** `tools/test_soundcore_feature_audit.py` lists every state field of `devices.json` that no Kotlin row names; the ones it found each have an `open` item in `data/completeness.json` (wind noise detection, auto play/pause, Dolby audio, colourful lights, immersive experience, pressure sensitivity, the Motion+'s auto power-off duration, the personalised noise cancelling flag).

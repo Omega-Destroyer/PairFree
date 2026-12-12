@@ -31,29 +31,9 @@ internal class GdiCanvas(private val graphics: COpaquePointer?, private val scal
         GdipSetPixelOffsetMode(graphics, PixelOffsetModeHalf)
     }
 
-    private fun argb(color: Int): UInt = color.toUInt()
+    private inline fun <T> withBrush(color: Int, block: (COpaquePointer?) -> T): T = block(Brushes.of(color))
 
-    private inline fun <T> withBrush(color: Int, block: (COpaquePointer?) -> T): T = memScoped {
-        val b = alloc<COpaquePointerVar>()
-        GdipCreateSolidFill(argb(color), b.ptr)
-        try {
-            block(b.value)
-        } finally {
-            GdipDeleteBrush(b.value)
-        }
-    }
-
-    private inline fun <T> withPen(color: Int, width: Float, block: (COpaquePointer?) -> T): T = memScoped {
-        val p = alloc<COpaquePointerVar>()
-        GdipCreatePen1(argb(color), width, UnitWorld, p.ptr)
-        GdipSetPenLineCap197819(p.value, LineCapRound, LineCapRound, DashCapRound)
-        GdipSetPenLineJoin(p.value, LineJoinRound)
-        try {
-            block(p.value)
-        } finally {
-            GdipDeletePen(p.value)
-        }
-    }
+    private inline fun <T> withPen(color: Int, width: Float, block: (COpaquePointer?) -> T): T = block(Pens.of(color, width))
 
     /** A rounded rectangle as a path; a radius of 0 is a plain rectangle. */
     private fun roundRect(x: Float, y: Float, w: Float, h: Float, radius: Float): COpaquePointer? = memScoped {
@@ -168,6 +148,36 @@ internal class GdiCanvas(private val graphics: COpaquePointer?, private val scal
 
     override fun popClip() {
         if (saved.isNotEmpty()) GdipRestoreGraphics(graphics, saved.removeAt(saved.size - 1))
+    }
+}
+
+/** Solid brushes, made once per colour: a frame fills the same few colours again and again. */
+private object Brushes {
+    private val cache = HashMap<Int, COpaquePointer?>()
+
+    fun of(color: Int): COpaquePointer? = cache.getOrPut(color) {
+        memScoped {
+            val out = alloc<COpaquePointerVar>()
+            GdipCreateSolidFill(color.toUInt(), out.ptr)
+            out.value
+        }
+    }
+}
+
+/** Pens, made once per colour and width, with the toolkit's rounded ends. */
+private object Pens {
+    private data class Key(val color: Int, val width: Float)
+
+    private val cache = HashMap<Key, COpaquePointer?>()
+
+    fun of(color: Int, width: Float): COpaquePointer? = cache.getOrPut(Key(color, width)) {
+        memScoped {
+            val out = alloc<COpaquePointerVar>()
+            GdipCreatePen1(color.toUInt(), width, UnitWorld, out.ptr)
+            GdipSetPenLineCap197819(out.value, LineCapRound, LineCapRound, DashCapRound)
+            GdipSetPenLineJoin(out.value, LineJoinRound)
+            out.value
+        }
     }
 }
 

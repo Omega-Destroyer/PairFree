@@ -16,7 +16,7 @@ Each model shows only the settings it has:
 - Battery for each earbud and the case, and noise control with its scenes and strength.
 - The equalizer, as a curve of your own over the bands the earbuds report.
 - What each tap, double tap, triple tap and hold does, game mode and its sound effects, in-ear detection, LDAC, two devices at once, the timed power-off and turning off after a disconnect, where the model has them.
-- The newer rows: head control (a nod answers, a shake rejects), AI noise cancelling with its activity and noise matrix, spatial audio with head tracking, touch controls, and find my earbuds with the phone's sound.
+- The newer rows: head control (a nod answers, a shake rejects), AI noise cancelling with its activity and noise matrix on a grid, spatial audio with head tracking, touch controls, find my earbuds with the phone's sound, and pairing a new phone.
 - Both of QCY's protocols: QCY's own, and the one used on JieLi chips.
 
 ## On Windows and Linux too

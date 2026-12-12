@@ -13,6 +13,8 @@ object QcyRows {
             "qcy_head_nod" to "setting_qcy_head_nod",
             "qcy_head_shake" to "setting_qcy_head_shake",
             "qcy_music_mode" to "setting_qcy_music_mode",
+            "qcy_phones_connected" to "setting_qcy_phones_connected",
+            "qcy_phones_paired" to "setting_qcy_phones_paired",
             "qcy_spatial" to "setting_op_spatial",
             "qcy_touch_controls" to "setting_sk_touch_control",
             "qcy_touch_sensitivity" to "setting_qcy_touch_sensitivity",
@@ -25,9 +27,16 @@ object QcyRows {
             "qcy_touch_sensitivity" to "setting_qcy_touch_sensitivity_note",
         ),
         groups = mapOf(
-            "qcy_ai" to "setting_qcy_ai_group",
+            "ai_matrix" to "setting_qcy_ai_group",
+            "qcy_devices" to "setting_qcy_devices_group",
             "qcy_game" to "setting_qcy_game_group",
             "qcy_head" to "setting_group_head_motion",
+        ),
+        actionStart = mapOf(
+            "qcy_pair" to "setting_qcy_pair_new",
+        ),
+        actionStop = mapOf(
+            "qcy_pair" to "setting_qcy_pair_stop",
         ),
         options = mapOf(
             "t_qcy_head_action" to mapOf(
@@ -40,6 +49,9 @@ object QcyRows {
                 "@any" to listOf("{any}"),
                 "gaming" to listOf("action_game_mode"),
                 "movie" to listOf("setting_qcy_mode_movie"),
+            ),
+            "t_qcy_phones" to mapOf(
+                "none" to listOf("action_none"),
             ),
             "t_qcy_spatial" to mapOf(
                 "fixed" to listOf("op_spatial_fixed"),
@@ -57,8 +69,10 @@ object QcyRows {
             "qcy_head_nod" to "t_qcy_head_action",
             "qcy_head_shake" to "t_qcy_head_action",
             "qcy_music_mode" to "t_qcy_music_mode",
+            "qcy_phones_connected" to "t_qcy_phones",
             "qcy_spatial" to "t_qcy_spatial",
             "qcy_touch_sensitivity" to "t_qcy_touch_sensitivity",
         ),
+        informationWords = setOf("qcy_phones_connected"),
     )
 }

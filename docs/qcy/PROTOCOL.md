@@ -153,8 +153,8 @@ is item `FE` with the item to report, as section 3. All nine values below are on
 | `4A` | Game mode | two bytes: game mode `01`/`00`, then game sound effects `01`/`00`. QCY's gameModePro screen writes both and reads them back. |
 | `1F` | Disconnect power | minutes without a connection, two bytes low first; `FFFF` never. The old table called this STANDBY and never sent it; QCY's disconnectPowerOff screen offers 5, 10, 30 and 60 minutes. |
 | `10` | Touch controls | on the newer panels this is Gestensteuerung, not sleep mode: `01` on, `02` off. QCY's switch writes `01`/`00`; the earbuds answer `02` for off. |
-| `4D`/`4F` | Phone list and status | the paired phones and the state of pairing a new one (`4D`: a count, then each entry's length, status, address and name; `4F`: a phone's address and status, `10` uploading, `11` done). PairFree reads neither yet. |
-| `66` | Pair a new phone | `01` starts, `00` ends; the outcome comes back as item `66`. The panel's multiConnect screen, not a switch. |
+| `4D`/`4F` | Phone list and status | the paired phones and the state of pairing a new one (`4D`: a count, then each entry's length, status, address and name; `4F`: a phone's address and status, `10` uploading, `11` done). PairFree shows the names from `4D`. blocked: per-phone connect, disconnect and delete need a device-list screen PairFree does not have; checked: MultiConfigActivity and MultiConfigVM send item `77` (the same number on JieLi) as `[action, mac]`, action 1 connect, 2 delete, 3 disconnect, with `isAdd` true. |
+| `66` | Pair a new phone | `01` starts, `00` ends; the outcome comes back as item `66`. PairFree offers this as a button on the Device tab. The new phone pairs in its own Bluetooth settings; no QCY app is needed on it. |
 
 The **fit test** (`11`) and **find my earbuds** (`75`) are as section 8: the fit test's start is `11 01 01 01`, its result status `02` with the
 left and right fit; find my earbuds has no earbud command at all, and QCY's app plays a looping sound on the phone (`FindEarphonePlayer`, a loud

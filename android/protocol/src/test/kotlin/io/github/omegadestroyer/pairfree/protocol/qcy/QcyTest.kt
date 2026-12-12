@@ -137,7 +137,7 @@ class QcyTest {
                 QcyItem.TONE_VOLUME, QcyItem.ANC_SETTING, QcyItem.GAME_MODE, QcyItem.WIND_DETECTION, QcyItem.SLEEP_MODE, QcyItem.LDAC,
                 QcyItem.MULTIPOINT, QcyItem.BALANCE, QcyItem.POWER_MANAGER, QcyItem.HEAD_ACTION, QcyItem.SENSOR_CONFIG, QcyItem.AI_ANC,
                 QcyItem.AI_ANC_DEFAULT, QcyItem.AI_ANC_CONFIG, QcyItem.SPACE_AUDIO_MODE, QcyItem.GAME_CONFIG, QcyItem.ADAPTIVE_EQ,
-                QcyItem.DISCONNECT_POWER, QcyItem.PHONE_INFO, QcyItem.PHONE_STATUS, QcyItem.MULTI_EQ_2, QcyItem.MAX_EQ_COUNT,
+                QcyItem.DISCONNECT_POWER, QcyItem.PHONE_INFO, QcyItem.PHONE_STATUS, QcyItem.MULTI_PAIR, QcyItem.MULTI_EQ_2, QcyItem.MAX_EQ_COUNT,
             ),
             asked,
         )
@@ -299,6 +299,19 @@ class QcyTest {
         assertEquals("ff044a020100", packet(s.change(SettingChange.Toggle("qcy_game_mode", true))))
         assertEquals("ff03100102", packet(s.change(SettingChange.Toggle("qcy_touch_controls", false))))
         assertEquals("ff041f021e00", packet(s.change(SettingChange.Choice("qcy_disconnect_power", "30"))))
+    }
+
+    @Test
+    fun theN65sPhoneListAndPairingMode() {
+        // Item 4D (PhoneBeanList): a count, then each entry's length, status, address and name. The app puts the buds into pairing mode
+        // with item 66; the new phone pairs in its own Bluetooth settings, no QCY app needed there.
+        val s = QcySession(QcyModels.of(32891))
+        s.receive(settings("ff0e4d0c010a02c4aa21edb03c414243"))
+        assertEquals("ABC", (setting(s, "qcy_phones_connected") as Setting.Information).value)
+        assertEquals(Setting.Action("qcy_pair", false), setting(s, "qcy_pair"))
+        assertEquals("ff03660101", packet(s.change(SettingChange.Press("qcy_pair"))))
+        assertEquals(Setting.Action("qcy_pair", true), setting(s, "qcy_pair"))
+        assertEquals("ff03660100", packet(s.change(SettingChange.Press("qcy_pair"))))
     }
 
     @Test

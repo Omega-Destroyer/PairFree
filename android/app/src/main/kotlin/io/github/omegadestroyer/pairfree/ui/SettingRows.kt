@@ -1,10 +1,16 @@
 package io.github.omegadestroyer.pairfree.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.style.TextAlign
 import android.content.Context
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.Composable
@@ -46,6 +52,10 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
     var confirmingChoice by remember { mutableStateOf<SettingChange.Choice?>(null) }
     val context = LocalContext.current
     for (group in groups.filter { it.tab == tab }) {
+        if (group.key == "ai_matrix") {
+            QcyAiMatrix(group, onChange) { picking = it }
+            continue
+        }
         Panel {
             Label(groupTitle(group.key))
             group.settings.forEachIndexed { i, setting ->
@@ -193,6 +203,63 @@ private fun FindTone(active: Boolean, group: SettingGroup) {
         if (active && side != null) player.playOnSide(FIND_TONE_HZ, FIND_TONE_DB, 1, side, loop = true) else player.stop()
         onDispose { }
     }
+}
+
+/**
+ * QCY's AI noise cancelling matrix as a grid: the three activities down the side, the three noise levels across the top, and each cell
+ * what the earbuds do there. A cell opens the same picker as the brand's other choices; the switch above it is the feature's own.
+ */
+@Composable
+private fun QcyAiMatrix(group: SettingGroup, onChange: (SettingChange) -> Unit, onPick: (Setting.Choice) -> Unit) {
+    val toggle = group.settings.filterIsInstance<Setting.Toggle>().firstOrNull()
+    val rows = group.settings.filterIsInstance<Setting.Choice>().chunked(3)
+    Panel {
+        Label(groupTitle(group.key))
+        if (toggle != null) {
+            SwitchRow(settingTitle(toggle.key), toggle.on, { onChange(SettingChange.Toggle(toggle.key, it)) }, note = settingNote(toggle.key), enabled = toggle.enabled)
+            Divider()
+        }
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Spacer(Modifier.weight(1.15f))
+            for (noise in 0..2) {
+                Text(stringResource(aiNoise(noise)), Modifier.weight(1f), style = Look.type.label, color = Look.colors.label, textAlign = TextAlign.Center)
+            }
+        }
+        for (activity in 1..3) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(stringResource(aiActivity(activity)), Modifier.weight(1.15f), style = Look.type.small, color = Look.colors.secondaryText)
+                for (noise in 0..2) {
+                    val setting = rows.getOrNull(activity - 1)?.getOrNull(noise)
+                    if (setting == null) {
+                        Spacer(Modifier.weight(1f))
+                    } else {
+                        Box(
+                            Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(Look.colors.raised).clickable { onPick(setting) }.padding(horizontal = 4.dp, vertical = 8.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                setting.value?.let { optionName(setting.key, it) } ?: stringResource(R.string.unknown),
+                                style = Look.type.small,
+                                textAlign = TextAlign.Center,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private fun aiActivity(activity: Int): Int = when (activity) {
+    1 -> R.string.setting_qcy_ai_activity_1
+    2 -> R.string.setting_qcy_ai_activity_2
+    else -> R.string.setting_qcy_ai_activity_3
+}
+
+private fun aiNoise(noise: Int): Int = when (noise) {
+    0 -> R.string.setting_level_low
+    1 -> R.string.setting_level_medium
+    else -> R.string.setting_level_high
 }
 
 private const val FIND_TONE_HZ = 2700f

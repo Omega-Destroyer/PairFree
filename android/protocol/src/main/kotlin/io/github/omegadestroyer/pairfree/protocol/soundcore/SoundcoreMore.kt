@@ -40,7 +40,7 @@ internal object SoundcoreMore {
     fun lights(s: SoundcoreState): List<Setting> {
         val b = s.field(LIGHT_FIELD)?.takeIf { it.size == 7 } ?: return emptyList()
         val mode = b.u8(3).coerceIn(0, MUSIC_MODE)
-        val colour = "#%02X%02X%02X".format(b.u8(4), b.u8(5), b.u8(6))
+        val colour = "#" + (4..6).joinToString("") { b.u8(it).toString(16).padStart(2, '0').uppercase() }
         return listOf(
             Setting.Toggle(LIGHT, b.u8(0) == 1),
             Setting.Choice(LIGHT_MODE, LIGHT_MODES[mode], LIGHT_MODES),

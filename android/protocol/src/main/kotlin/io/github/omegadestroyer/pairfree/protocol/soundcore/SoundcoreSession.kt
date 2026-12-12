@@ -214,7 +214,7 @@ public class SoundcoreSession(public val model: String) : FitTest {
         val slots = list.map { (it.slot + 1).toString() }
         return listOf(SettingGroup("sc_sleep_sounds", SettingTab.DEVICE, buildList {
             add(Setting.Information("sc_sleep_sound_count", list.size.toString()))
-            add(Setting.Information(SLEEP_SOUND_SLOTS, list.joinToString("; ") { "${it.slot + 1}: ${"%016X".format(it.mediaId)}" }))
+            add(Setting.Information(SLEEP_SOUND_SLOTS, list.joinToString("; ") { "${it.slot + 1}: ${it.mediaId.toULong().toString(16).uppercase().padStart(16, '0')}" }))
             if (list.isNotEmpty()) {
                 // Play one of the sounds held on the earbuds, or stop (`13 02`), and the volume they play at (`13 05`).
                 val playing = soundSlot?.plus(1)?.toString()?.takeIf { soundPlaying && it in slots } ?: OFF

@@ -135,7 +135,9 @@
     "sc_alarm_time": "setting_baseus_alarm_time",
     "sc_alarm_tune": "setting_sc_alarm_tune",
     "sc_alarm_volume": "setting_baseus_alarm_volume",
-    "sc_alarm_snooze": "setting_baseus_alarm_snooze"
+    "sc_alarm_snooze": "setting_baseus_alarm_snooze",
+    "sc_sleep_sound_count": "setting_sc_sleep_sound_count",
+    "sc_sleep_sound_slots": "setting_sc_sleep_sound_slots"
   },
   "notes": {
     "d1205_adaptive": "setting_adaptive_noise_note",
@@ -160,7 +162,8 @@
     "sc_player": "setting_sc_player",
     "sc_tests": "setting_sc_tests",
     "sc_alarms": "setting_baseus_alarms",
-    "sc_alarm_editor": "setting_baseus_alarm_editor"
+    "sc_alarm_editor": "setting_baseus_alarm_editor",
+    "sc_sleep_sounds": "setting_sc_sleep_sounds"
   },
   "action_start": {
     "sc_a10_alarm_clear": "setting_sc_a10_alarm_clear",
@@ -652,6 +655,9 @@
     "setting_sc_full_transparency": "Fully transparent",
     "setting_sc_hearing_health": "Hearing health monitoring",
     "setting_sc_hearing_health_note": "Lets the earbuds measure the volume you listen at.",
+    "setting_sc_sleep_sound_count": "Sounds on the earbuds",
+    "setting_sc_sleep_sound_slots": "Slots and sound IDs",
+    "setting_sc_sleep_sounds": "Sleep sounds",
     "setting_sc_vocal_mode": "Vocal mode"
   },
   "title_prefixes": {

@@ -44,6 +44,16 @@ public class SoundcoreSession(public val model: String) : FitTest {
     private val neck: SoundcoreNeck? = if (layout?.features?.contains(SoundcoreHealth.FEATURE) == true) SoundcoreNeck() else null
     private val health: SoundcoreHealth? = if (layout?.features?.contains(SoundcoreHealth.FEATURE) == true) SoundcoreHealth() else null
     private val dongle: SoundcoreDongle? = if (layout?.features?.contains(SoundcoreDongle.FEATURE) == true) SoundcoreDongle() else null
+    /**
+     * The sounds the Sleep A20 and A30 hold, from `13 01` (Soundcore 5.0.35 `Cmm2BtAnalysisRDService.J2`): a count, then each sound's slot, media id
+     * (eight bytes, little-endian) and kind, then the slot playing and whether it plays. Null until the earbuds have answered.
+     */
+    public var sleepSounds: List<SleepSound>? = null
+        private set
+
+    /** One sound on the earbuds: its slot, its media id and its kind (the app reads 0 as 2). */
+    public data class SleepSound(val slot: Int, val mediaId: Long, val kind: Int)
+
     private val alarms: SoundcoreAlarms? = if (layout?.features?.contains(SoundcoreAlarms.FEATURE) == true) SoundcoreAlarms(model) else null
 
     /** The requests for the lists the earbuds keep besides their state: the paired devices, and the VR P10's dongles. */
@@ -52,6 +62,7 @@ public class SoundcoreSession(public val model: String) : FitTest {
         listOfNotNull(if (model == "A3201") SoundcorePacket.build(SoundcoreCommand.EQUALIZER_PRESET, checksum = checksum) else null) +
         // The Sleep A20's and A30's alarm list.
         listOfNotNull(alarms?.let { SoundcorePacket.build(SoundcoreCommand.SLEEP_ALARMS, checksum = checksum) }) +
+        listOfNotNull(alarms?.let { SoundcorePacket.build(SoundcoreCommand.SLEEP_SOUND_LIST, checksum = checksum) }) +
         if (dongle == null) emptyList() else listOf(SoundcoreCommand.DONGLE_INFO, SoundcoreCommand.DONGLE_LOW_POWER_STATE).map { SoundcorePacket.build(it, checksum = checksum) }
     private val tests = SoundcoreTests(layout?.features ?: emptySet())
 
@@ -72,6 +83,7 @@ public class SoundcoreSession(public val model: String) : FitTest {
         val body = packet.body
         // An empty alarm list is an empty body.
         if (packet.command == SoundcoreCommand.SLEEP_ALARMS) return alarms?.receive(body) == true
+        if (packet.command == SoundcoreCommand.SLEEP_SOUND_LIST && alarms != null) return receiveSleepSounds(body)
         if (body.isEmpty()) return false
         val before = state
         // The Life NC asks for its state with `01 09` ([SoundcoreCommand.DEVICE_INFO]) and answers under it.
@@ -148,6 +160,28 @@ public class SoundcoreSession(public val model: String) : FitTest {
             SoundcoreCommand.TWS_STATUS -> lastState?.let { s -> lastState = s.with("tws_status", body) }
         }
         return state != before
+    }
+
+    private fun receiveSleepSounds(body: ByteArray): Boolean {
+        val count = body.firstOrNull()?.toInt()?.and(0xFF) ?: return false
+        if (body.size < 1 + count * 10 + 2) return false
+        val list = (0 until count).map { i ->
+            val at = 1 + i * 10
+            val id = (0 until 8).fold(0L) { v, k -> v or ((body[at + 1 + k].toLong() and 0xFF) shl (8 * k)) }
+            SleepSound(body[at].toInt() and 0xFF, id, (body[at + 9].toInt() and 0xFF).let { if (it == 0) 2 else it })
+        }
+        val changed = list != sleepSounds
+        sleepSounds = list
+        return changed
+    }
+
+    /** The sounds on the earbuds as rows, for the Device tab and the sleep sound screen ([SLEEP_SOUND_SLOTS] holds "1: 0000…; 2: …"). */
+    private fun sleepSoundRows(): List<SettingGroup> {
+        val list = sleepSounds ?: return emptyList()
+        return listOf(SettingGroup("sc_sleep_sounds", SettingTab.DEVICE, listOf(
+            Setting.Information("sc_sleep_sound_count", list.size.toString()),
+            Setting.Information(SLEEP_SOUND_SLOTS, list.joinToString("; ") { "${it.slot + 1}: ${"%016X".format(it.mediaId)}" }),
+        )))
     }
 
     /** Starts the ear tip fit test on the models whose manager in Soundcore 2.9.9 has it; the result arrives as a packet. */
@@ -249,6 +283,7 @@ public class SoundcoreSession(public val model: String) : FitTest {
                 lifeNcPreset?.let { SettingGroup("sc_life_nc", SettingTab.SOUND, listOf(Setting.Choice(LIFE_NC_EQ, LIFE_NC_PRESETS.getOrNull(it), LIFE_NC_PRESETS))) },
                 peerRows().takeIf { it.isNotEmpty() }?.let { SettingGroup("sc_peers", SettingTab.DEVICE, it) },
                 *(alarms?.groups().orEmpty()).toTypedArray(),
+                *sleepSoundRows().toTypedArray(),
                 dongle?.rows()?.takeIf { it.isNotEmpty() }?.let { SettingGroup("sc_dongle", SettingTab.DEVICE, it) },
                 if (lastState != null) health?.rows()?.let { SettingGroup("sc_health", SettingTab.DEVICE, it) } else null,
                 if (model != "A6610") null else SettingGroup("sc_player", SettingTab.DEVICE, SoundcoreSleepPlayer.rows(s) +
@@ -1113,6 +1148,9 @@ public class SoundcoreSession(public val model: String) : FitTest {
         private val A30_DEFAULT_LISTENING_MODE = A30Choice("sleep_default_listening_mode", "default_listening_mode", "d1301_listening_mode", SoundcoreCommand.SET_DEFAULT_LISTENING_MODE)
         private val A30_MODES = listOf("bluetooth", "local")
         private val SPATIAL_MODES = listOf("fixed", "head_tracking", "podcast", "movie", "gaming")
+
+        /** The Information row that lists the slots of the sounds on the earbuds, for the sleep sound screen to compare with what it sent. */
+        public const val SLEEP_SOUND_SLOTS: String = "sc_sleep_sound_slots"
 
         public const val FIND: String = "find"
         public const val FIND_PHONE: String = "find_phone"

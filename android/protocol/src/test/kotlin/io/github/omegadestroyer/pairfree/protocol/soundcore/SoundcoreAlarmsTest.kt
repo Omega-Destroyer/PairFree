@@ -18,6 +18,7 @@ class SoundcoreAlarmsTest {
 
     private fun session(model: String, vararg record: Int): SoundcoreSession {
         val s = SoundcoreSession(model)
+        s.receive(SoundcorePacket(SoundcoreCommand.STATE, ByteArray(SoundcoreLayout.of(model)?.minSize ?: 0)))
         s.receive(SoundcorePacket(SoundcoreCommand.SLEEP_ALARMS, hex(*record)))
         return s
     }
@@ -121,5 +122,27 @@ class SoundcoreAlarmsTest {
         assertEquals(SoundcoreCommand.SET_LISTENING_MODE to 1, s.change(SettingChange.Choice("sleep_listening_mode", "local"))!!.single().let { it.command to it.body.single().toInt() })
         assertEquals(SoundcoreCommand.SET_DEFAULT_LISTENING_MODE to 1, s.change(SettingChange.Choice("sleep_default_listening_mode", "local"))!!.single().let { it.command to it.body.single().toInt() })
         assertEquals(SoundcoreCommand.RESET_BUTTONS, SoundcoreTouch.of(s.lastState!!).reset()!!.command)
+    }
+
+    @Test
+    fun theSoundsOnTheEarbudsAreReadAndCompared() {
+        // Two sounds: slot 0 id 0x0102030405060708 kind 1, slot 1 id 5 kind 0 (read as 2); slot 1 playing.
+        val body = hex(2, 0, 8, 7, 6, 5, 4, 3, 2, 1, 1, 1, 5, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1)
+        val s = session("D1301")
+        assertTrue(s.receive(SoundcorePacket(SoundcoreCommand.SLEEP_SOUND_LIST, body)))
+        assertEquals(listOf(SoundcoreSession.SleepSound(0, 0x0102030405060708L, 1), SoundcoreSession.SleepSound(1, 5, 2)), s.sleepSounds)
+        val info = s.groups.first { it.key == "sc_sleep_sounds" }.settings.filterIsInstance<Setting.Information>().associate { it.key to it.value }
+        assertEquals("2", info["sc_sleep_sound_count"])
+        assertEquals("1: 0102030405060708; 2: 0000000000000005", info[SoundcoreSession.SLEEP_SOUND_SLOTS])
+        assertTrue(!s.receive(SoundcorePacket(SoundcoreCommand.SLEEP_SOUND_LIST, hex(2, 0))), "too short, as the app ignores it")
+        // The catalogue forgets a slot the earbuds hold another sound in.
+        val library = SleepLibrary()
+        library.add(SleepLibrary.Entry("aa", 0x0102030405060708L, "rain", 60, 128, 1, 1L))
+        library.add(SleepLibrary.Entry("bb", 9L, "waves", 60, 128, 1, 1L))
+        library.sent("addr", 0, "aa", 1L)
+        library.sent("addr", 1, "bb", 1L)
+        assertTrue(library.reconcile("addr", mapOf(0 to 0x0102030405060708L, 1 to 5L)))
+        assertEquals(listOf(0), library.slots.filter { it.address == "addr" }.map { it.slot })
+        assertTrue(!library.reconcile("addr", emptyMap()))
     }
 }

@@ -5,6 +5,7 @@ package io.github.omegadestroyer.pairfree.windows
 import io.github.omegadestroyer.pairfree.shell.PathCommand
 import io.github.omegadestroyer.pairfree.ui.Canvas
 import io.github.omegadestroyer.pairfree.ui.Font
+import io.github.omegadestroyer.pairfree.ui.TextWidthCache
 import kotlinx.cinterop.COpaquePointer
 import kotlinx.cinterop.COpaquePointerVar
 import kotlinx.cinterop.FloatVar
@@ -113,15 +114,21 @@ internal class GdiCanvas(private val graphics: COpaquePointer?, private val scal
 
     override fun textWidth(text: String, font: Font): Float {
         if (text.isEmpty()) return 0f
-        return memScoped {
-            val layout = alloc<RectF>()
-            layout.X = 0f; layout.Y = 0f; layout.Width = 100000f; layout.Height = 100000f
-            val bounds = alloc<RectF>()
-            GdipResetWorldTransform(graphics)
-            GdipMeasureString(graphics, text.wcstr.ptr, -1, Fonts.of(font, scale), layout.ptr, Fonts.format, bounds.ptr, null, null)
-            GdipScaleWorldTransform(graphics, scale, scale, MatrixOrderPrepend)
-            bounds.Width / scale
+        return widths.width(text, font, scale) {
+            memScoped {
+                val layout = alloc<RectF>()
+                layout.X = 0f; layout.Y = 0f; layout.Width = 100000f; layout.Height = 100000f
+                val bounds = alloc<RectF>()
+                GdipResetWorldTransform(graphics)
+                GdipMeasureString(graphics, text.wcstr.ptr, -1, Fonts.of(font, scale), layout.ptr, Fonts.format, bounds.ptr, null, null)
+                GdipScaleWorldTransform(graphics, scale, scale, MatrixOrderPrepend)
+                bounds.Width / scale
+            }
         }
+    }
+
+    private companion object {
+        val widths = TextWidthCache()
     }
 
     override fun lineHeight(font: Font): Float = font.size * 1.4f

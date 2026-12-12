@@ -93,6 +93,11 @@ public class SoundcoreTouch private constructor(public val state: SoundcoreState
             alone -> (old and (groupMask shl aloneShift).inv()) or (bits shl aloneShift)
             else -> (old and groupMask.inv()) or bits
         }
+        // The A3951 family's earbuds take the three modes as three bytes, 1 for each one in the cycle (`A3951DeviceManager.Q1`).
+        if (offers("ambient_sound_mode_cycle_flags")) {
+            val flags = byteArrayOf(if (byte and 1 != 0) 1 else 0, if (byte and 2 != 0) 1 else 0, if (byte and 4 != 0) 1 else 0)
+            return SoundcoreButtons.Change(listOf(SoundcorePacket(SoundcoreCommand.SOUND_MODE_CYCLE, flags)), state.with(CYCLE, byteArrayOf(byte.toByte())))
+        }
         return change(SoundcoreCommand.SOUND_MODE_CYCLE, CYCLE, byte)
     }
 

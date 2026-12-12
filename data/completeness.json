@@ -1686,11 +1686,41 @@
       "id": "soundcore-hearid-other",
       "brand": "soundcore",
       "models": [
-        "AeroFit 2 Pro (A3875, HearID 5)"
+        "AeroFit 2 Pro (A3875)",
+        "Liberty 5 Pro and Pro Max (D1203, D1204)",
+        "AeroClip 2 (D1105)",
+        "P42i (D1205)",
+        "Liberty Buds 2 (D1206)",
+        "Q31i (D1404)",
+        "Space 2 Pro (D1406)"
       ],
-      "status": "open",
-      "what": "HearID 5 (AeroFit 2 Pro, A3875: A3875HearId5PreferenceActivity and A3875HearId5PreferenceVM): an A/B preference test over music. Read 2026-12-11: libhid_app.so (arm64, 2.3 MB, built from the vendor's feature_hear_id/hid_app with nlohmann json) is not a trained network: it exports a dueling-bandit agent (HID::wsw_dueling: select_arms, select_arms_dts for double Thompson sampling, borda_scores, borda_winner, weak_regret, update(arm, arm, win), load_state_from_json) and Dueling_Agent, with PEQ_Action tables (single_PEQ_Action, from_Json) and a User_Profile, driven from Java through HidAppWrapper.init, getNextEqParams(handle, left, right) and updateUserFeedback(reward); the earbuds get each candidate as CmmBtCmdService.m6 / A3875CmdService.m6 (03 8A, FrequencyPoint list). So it can be ported (the algorithm is ordinary C++ and the owner allowed porting a library). Still to do: disassemble select_arms_dts, update, borda_scores and the PEQ_Action constructors from libhid_app.so (E:\\Builds\research\\soundcore-unpack-2026-11-11\u0005.0.35\\extracted\\lib\u0007rm64-v8a, ghidra-feature-project beside it), find where the arms (the actions_list) come from (Java or a JSON string in the library), then write the screen. Not started beyond this reading.",
-      "reported": "HearID worked through, 2026-11-27"
+      "status": "built",
+      "what": "HearID 5, the preference test of the models whose Soundcore screens call HidAppWrapper. Built 2026-12-12 (docs/soundcore/PROTOCOL.md, HearID 5): the native agent libhid_app.so (a winner-stays dueling bandit over four families, SAVAGE and double Thompson sampling inside the family, 23 curve tables, levels that refine the curves) was read by disassembly and decompilation and run on an arm64 emulator through its C++ entry points; SoundcoreHearId5.kt reproduces its pairs, results and levels for the same seed and answers (data/soundcore/hearid5_vectors.json, SoundcoreHearId5Test), the screen is SoundcoreHearId5Screen. Not tried on earbuds.",
+      "reported": "HearID worked through, 2026-11-27",
+      "read": [
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore/SoundcoreHearId5.kt",
+          "what": "the port: tables, mt19937 and libc++ distributions, WswAgent, SavageAgent, the stage machine, the 03 8A write"
+        },
+        {
+          "path": "data/soundcore/hearid5_vectors.json",
+          "what": "runs of the app's own library, chained across tests, which the port reproduces"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore",
+          "glob": "SoundcoreHearId5\\.kt$",
+          "pattern": "class WswAgent",
+          "expect": "some"
+        },
+        {
+          "root": "data/soundcore",
+          "glob": "hearid5_vectors\\.json$",
+          "pattern": "\"chains\"",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "soundcore-hearid-flutter",
@@ -4479,6 +4509,448 @@
       "status": "built",
       "what": "2026-12-12 (docs/jbl/PROTOCOL.md section 11.2; JblPeqReadTest): the session reads the audio path, subset, the group in use (0901 module 0) and for a custom group its UI data (EF00 plus the slot) and extra data (EF10 plus the slot: category, master gain) with the first battery poll, maps the group to a preset (Airoha's category less one; on the chips that keep every curve in slot 0 the extra data names it) or a curve of the user's own, and the Sound tab follows it (JblEqSpec.reports for the Airoha path). Never tried on earbuds.",
       "reported": "docs/jbl/PROTOCOL.md section 11.2, 2026-12-11"
+    },
+    {
+      "id": "soundcore-a3909-transparency-switch",
+      "brand": "soundcore",
+      "models": [
+        "Liberty 2 Pro (A3909)",
+        "Liberty 2 (A3913)"
+      ],
+      "status": "not-applicable",
+      "what": "The transparency switch byte after the buttons in the Liberty 2 Pro's and Liberty 2's state reply (offset 44 on the four-byte button layout, 48 on the A3910's) and its notification `06 01`. PairFree reads the byte (state field `transparency_switch`, optional); the Soundcore app has no control for it: no screen uses the value and the write `06 81` has no sender in 2.9.9, 3.3.0 or 5.0.35, so there is nothing to offer. The press action 'transparency' is a touch-control action, already built.",
+      "reported": "docs/soundcore/PROTOCOL.md legacy A3909 family, doc_gaps baseline, owner request 2026-12-11",
+      "read": [
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/spp/a3909/A3909DeviceManager.java",
+          "what": "u0 (state, offset 48) and y0 (offset 44) set A3909DeviceInfo.transSwitch; X sets it from the `06 01` notification; no method builds `06 81` (A3909CmdConstants.N)"
+        },
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/spp/a3909/A3909Dispatch.java",
+          "what": "passes isTransSwitch to the callback F0 only; N's result goes to R1"
+        },
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/spp/a3909/A3909EventAdapter.java",
+          "what": "F0 and R1 are empty adapter methods; no activity, fragment or view model of the A3909 overrides them"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/soundcore-2.9.9/sources/com/oceanwing/soundcore/spp/s/d.java",
+          "what": "2.9.9: the same empty adapter (u2) and no sender of the constant {8,-18,0,0,0,6,-127}"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/spp/a3909",
+          "glob": "A3909DeviceManager\\.java$",
+          "pattern": "A3909CmdConstants\\.N\b",
+          "expect": "none"
+        },
+        {
+          "root": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/activity/a3909",
+          "glob": ".*\\.java$",
+          "pattern": "isTransSwitch",
+          "expect": "none"
+        },
+        {
+          "root": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/model/a3909",
+          "glob": "A3909DeviceInfo\\.java$",
+          "pattern": "setTransSwitch",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "soundcore-sleep-a30-button-reset",
+      "brand": "soundcore",
+      "models": [
+        "Sleep A30 (D1301)"
+      ],
+      "status": "built",
+      "what": "The reset of the touch controls (04 82) on the Sleep A30: offered. The earlier reading looked only at the D1301's own classes; its main activity opens the app's shared controls screen (D1301MainActivity routes to TwsCustomUIActivity), whose Reset footer (LeftCustomFragment.initView) sends Cmm2BtDeviceManager.R3 (CmmBtCmdService.j0) for every model it serves, as the other models' items say.",
+      "reported": "docs/soundcore/PROTOCOL.md section 11 and the doc gaps baseline, owner request 2026-12-11",
+      "read": [
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/activity/d1301/D1301MainActivity.java",
+          "what": "routes the Controls button to /control/v/TwsCustomUIActivity"
+        },
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/soundcore/control/fragment/LeftCustomFragment.java",
+          "what": "initView adds the reset footer unconditionally"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/activity/d1301",
+          "glob": "D1301MainActivity\\.java$",
+          "pattern": "TwsCustomUIActivity",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "soundcore-a20-controls",
+      "brand": "soundcore",
+      "models": [
+        "Soundcore Sleep A20"
+      ],
+      "status": "built",
+      "what": "The Sleep A20's listening mode (01 A9) and the one it starts in (10 95), touch tone (01 83), low battery prompt (10 82), auto power-off prompt (10 77) and mode switch prompt (10 75): the notes called them 'not confirmed' and 'not offered', but A6611AnalysisService.e1 and the More screen's provider read and write them.",
+      "reported": "owner, 2026-12-11 (fix all unbuilt settings); the doc-gap statements in PROTOCOL.md section 11",
+      "read": [
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/devicecmd/manager/product/a6611/A6611AnalysisService.java",
+          "what": "e1 reads curMode, defaultSleepMode, shutOffMode, the minutes, switchToSleepMode, connect tone, touch tone, low battery, the colour, the sounds, then the two prompts from firmware 1.38 and the case battery from 1.42"
+        },
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/activity/a6611/more/A6611MoreDataProvider.java",
+          "what": "the prompts page lists the low battery, auto-shutdown, touch and mode switch prompts; the model of each switch writes through PromptToneVM to CmmBtCmdService N3 (10 77), O1 (10 75), Z1 (01 83), X3 (10 82)"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/devicecmd/manager/product/a6611",
+          "glob": "A6611AnalysisService\\.java$",
+          "pattern": "setTouchToneSwitch",
+          "expect": "some"
+        },
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore",
+          "glob": "SoundcoreSession.kt",
+          "pattern": "commandFor",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "soundcore-reset-shared-controls",
+      "brand": "soundcore",
+      "models": [
+        "A3035",
+        "A3040",
+        "A3062",
+        "A3943",
+        "A3944",
+        "A3968",
+        "A3994",
+        "D1101",
+        "D1102",
+        "D1105",
+        "D1203",
+        "D1204",
+        "D1206",
+        "D1302",
+        "D1303",
+        "A6611"
+      ],
+      "status": "built",
+      "what": "The reset of the touch controls (04 82) on every model whose controls screen has the app's Reset footer; PairFree offered it on 40 models only (OpenSCQ30's list). A3909, A3910 and A3913 have no controls screen in the app, so none is offered there.",
+      "reported": "owner, 2026-12-11; the same failure as the A20 note",
+      "read": [
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/soundcore/control/fragment/LeftCustomFragment.java",
+          "what": "initView adds the reset footer to every controls screen unconditionally; the click goes to TwsCustomUIActivity.resetCustom"
+        },
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/soundcore/control/viewModel/CustomUIViewModel.java",
+          "what": "k sends Cmm2BtDeviceManager.R3, which is CmmBtCmdService.j0 (04 82), overridden by no product"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/devicecmd/manager/cmmbt2",
+          "glob": "CmmBtCmdService\\.java$",
+          "pattern": "SendCmdDataBean j0\\(\\)",
+          "expect": "some"
+        },
+        {
+          "root": "data/soundcore",
+          "glob": "devices\\.json$",
+          "pattern": "\"reset\": true",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "soundcore-sleep-alarms",
+      "brand": "soundcore",
+      "models": [
+        "Soundcore Sleep A20",
+        "Soundcore Sleep A30"
+      ],
+      "status": "built",
+      "what": "The alarms (14 01 reads the list, 14 81 sets one, 14 82 deletes one): up to five, with time, days, wake-up tune and, on the A30, volume and snooze. The command table called them private and the notes 'not confirmed'; private only means a recording leaves them out.",
+      "reported": "owner, 2026-12-11; PROTOCOL.md section 11",
+      "read": [
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/devicecmd/manager/cmmbt2/CmmBtCmdService.java",
+          "what": "p3 (14 01), m3 (14 81, 7 or 8 bytes), i4 (14 82)"
+        },
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/devicecmd/manager/product/d1301/D1301AnalysisService.java",
+          "what": "r0 reads eight-byte records; the default parser (Cmm2BtAnalysisRDService.r0) reads the A20 seven-byte ones"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore",
+          "glob": "SoundcoreAlarms.kt",
+          "pattern": "SET_SLEEP_ALARM",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "soundcore-sleep-sound-list",
+      "brand": "soundcore",
+      "models": [
+        "Soundcore Sleep A20",
+        "Soundcore Sleep A30"
+      ],
+      "status": "built",
+      "what": "The earbuds' own list of sounds (13 01) is read and shown, and the Sleep sound screen forgets a slot whose sound the earbuds report differently.",
+      "reported": "doc-gap statement in PROTOCOL.md section 14",
+      "read": [
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/devicecmd/manager/cmmbt2/Cmm2BtAnalysisRDService.java",
+          "what": "J2 parses the 13 01 reply: count, then slot, media id and kind per sound, then the slot playing and whether it plays"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore",
+          "glob": "SoundcoreSession.kt",
+          "pattern": "SLEEP_SOUND_LIST",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "soundcore-a3951-noise-cycle",
+      "brand": "soundcore",
+      "models": [
+        "A3930",
+        "A3931",
+        "A3935",
+        "A3951"
+      ],
+      "status": "built",
+      "what": "The noise-control cycle of the A3951 family: not a byte of the state but its own reply (06 02: ANC, transparency, normal, one byte each) and write (06 82, the same three bytes). The earlier pass looked in the state's button block only.",
+      "reported": "owner, 2026-12-11 (cycle byte on A3931, A3935 and A3951 unchecked)",
+      "read": [
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/spp/a3951/A3951DeviceManager.java",
+          "what": "A1 (A3931, A3935), C1 (A3951) and z1 (A3930) parse no cycle byte; Q0 asks 06 02, b0 reads three flags, Q1 writes 06 82 with three bytes"
+        },
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/viewmodel/a3951/A3951ControllerSelectedVM.java",
+          "what": "setAmbDetail(anc, trans, normal) is the user choice and calls Q1"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore",
+          "glob": "SoundcoreTouch.kt",
+          "pattern": "ambient_sound_mode_cycle_flags",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "soundcore-a30-auto-stop",
+      "brand": "soundcore",
+      "models": [
+        "Soundcore Sleep A30"
+      ],
+      "status": "open",
+      "what": "The Sleep A30's auto stop timer: 15 03 answers an enabled byte, minutes (two bytes), a byte and the seconds left (four); 15 85 writes the first four (OpenSCQ30 d1301 auto_stop_timer, 1 to 240 minutes). The D1301 screens never call P6 (the A20's writer), so what the app itself offers has not been found yet; read D1301SleepAudioSettingsPopup and the D1301 main view model for the timer, then build it beside the A20's.",
+      "reported": "the audit of OpenSCQ30 features against the session (d1301_auto_stop_timer), 2026-12-12",
+      "read": [
+        {
+          "path": "E:/Builds/research/OpenSCQ30/lib/src/devices/soundcore/d1301/modules/auto_stop_timer/setting_handler.rs",
+          "what": "one toggle and a 1 to 240 minute range"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "soundcore-d1302-d1303-alarms",
+      "brand": "soundcore",
+      "models": [
+        "Anker Sleep Earbuds 4 Pro",
+        "Anker Sleep Earbuds 4"
+      ],
+      "status": "open",
+      "what": "The Sleep Earbuds 4 and 4 Pro's wake-up alarms: the app's D1303AlarmSettingActivity and the sleep cycle screens (d130203_wakeupalarm_*: bedtime, wake-up, sleep duration, sleep reminder, alarm sound, snooze, volume, up to 7 cycles) write the same 14 81 record (eight bytes) with their own sheets; the tune names and the cycle logic are still unread.",
+      "reported": "found while building the A20 and A30 alarms, 2026-12-12",
+      "read": [
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/devicecmd/manager/product/d1303/D1303AnalysisService.java",
+          "what": "r0 reads eight-byte alarm records like the A30"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "soundcore-a20-sleep-sounds",
+      "brand": "soundcore",
+      "models": [
+        "Soundcore Sleep A20"
+      ],
+      "status": "open",
+      "what": "The Sleep A20's sleep sounds beyond the timer: choosing which sound plays (13 02), the sound volume, the smart switch sound (d7) and the bedtime and alarm reminders the screens set (Y6), seen as calls on Cmm2BtDeviceManager from the a6611 screens (A6611MainActivity, A6611AudioLibraryActivity, SleepSettingViewModel, ScheduleShutdownViewModel). Read each, then build or record why not.",
+      "reported": "found while reading the A20 screens, 2026-12-12",
+      "read": [
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/activity/a6611/v2/scheduledShutdown/viewModel/ScheduleShutdownViewModel.java",
+          "what": "calls P6, the A20 playback setting writer; its screen has more rows than PairFree shows"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "soundcore-state-wind-noise",
+      "brand": "soundcore",
+      "models": [
+        "A3933",
+        "A3939",
+        "A3961",
+        "A3982",
+        "A3983",
+        "A3992",
+        "A3993"
+      ],
+      "status": "open",
+      "what": "The the wind noise detection switch: the state field is read by the layout, no row shows it; the write is not in the command table (the A3954 keeps it in the sound modes block). Read the models managers (spp/a3933, the main and more screens) for its command, then add the row.",
+      "reported": "the 2026-12-12 audit: state fields in data/soundcore/devices.json that no Kotlin row reads",
+      "read": [
+        {
+          "path": "data/soundcore/devices.json",
+          "what": "the layouts hold the field wind_noise_detection"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "soundcore-state-auto-play-pause",
+      "brand": "soundcore",
+      "models": [
+        "A3035",
+        "A3947"
+      ],
+      "status": "open",
+      "what": "The the auto play/pause switch (earbuds out pauses): the state field is in the layout, no row shows it and no command is in the table; read the A3035/A3040 and A3947 more screens for the write.",
+      "reported": "the 2026-12-12 audit: state fields in data/soundcore/devices.json that no Kotlin row reads",
+      "read": [
+        {
+          "path": "data/soundcore/devices.json",
+          "what": "the layouts hold the field auto_play_pause"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "soundcore-state-dolby",
+      "brand": "soundcore",
+      "models": [
+        "A3062"
+      ],
+      "status": "open",
+      "what": "The the Space One Pro Dolby Audio switch: field in the layout, no row, no command; read A3062MainActivity and its more page.",
+      "reported": "the 2026-12-12 audit: state fields in data/soundcore/devices.json that no Kotlin row reads",
+      "read": [
+        {
+          "path": "data/soundcore/devices.json",
+          "what": "the layouts hold the field dolby_audio"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "soundcore-state-colorful-lights",
+      "brand": "soundcore",
+      "models": [
+        "A3876"
+      ],
+      "status": "open",
+      "what": "The the V20i colourful lights switch: field in the layout, no row, no command; read the A3876 main and more screens.",
+      "reported": "the 2026-12-12 audit: state fields in data/soundcore/devices.json that no Kotlin row reads",
+      "read": [
+        {
+          "path": "data/soundcore/devices.json",
+          "what": "the layouts hold the field colorful_lights"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "soundcore-state-immersive",
+      "brand": "soundcore",
+      "models": [
+        "A3957"
+      ],
+      "status": "open",
+      "what": "The the immersive experience switch of the A3957 (and the A3955, A3937 that list a3955_immersive_experience): field in the layout, no row, no command.",
+      "reported": "the 2026-12-12 audit: state fields in data/soundcore/devices.json that no Kotlin row reads",
+      "read": [
+        {
+          "path": "data/soundcore/devices.json",
+          "what": "the layouts hold the field immersive_experience"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "soundcore-state-pressure",
+      "brand": "soundcore",
+      "models": [
+        "A3957",
+        "D1200"
+      ],
+      "status": "open",
+      "what": "The the pressure (press) sensitivity of the A3957 and D1200: field in the layout, only the P42i and Liberty Buds 2 have a press sensitivity row; read the models more screens.",
+      "reported": "the 2026-12-12 audit: state fields in data/soundcore/devices.json that no Kotlin row reads",
+      "read": [
+        {
+          "path": "data/soundcore/devices.json",
+          "what": "the layouts hold the field pressure_sensitivity"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "soundcore-state-a3116-auto-off",
+      "brand": "soundcore",
+      "models": [
+        "A3116"
+      ],
+      "status": "open",
+      "what": "The the Motion+ auto power-off duration: field in the layout (auto_power_off_duration, a3116_auto_power_off), no row; read spp/a3116.",
+      "reported": "the 2026-12-12 audit: state fields in data/soundcore/devices.json that no Kotlin row reads",
+      "read": [
+        {
+          "path": "data/soundcore/devices.json",
+          "what": "the layouts hold the field auto_power_off_duration"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "soundcore-state-anc-personalized",
+      "brand": "soundcore",
+      "models": [
+        "A3937",
+        "A3955"
+      ],
+      "status": "open",
+      "what": "The the personalised noise cancelling flag of the A3937 and A3955: field in the layout; the test (03 88, 03 89) is offered on other models, check these two.",
+      "reported": "the 2026-12-12 audit: state fields in data/soundcore/devices.json that no Kotlin row reads",
+      "read": [
+        {
+          "path": "data/soundcore/devices.json",
+          "what": "the layouts hold the field anc_personalized"
+        }
+      ],
+      "evidence": []
     },
     {
       "id": "jbl-voice-assistant-other-pages",

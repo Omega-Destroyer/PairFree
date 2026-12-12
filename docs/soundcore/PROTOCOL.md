@@ -450,7 +450,11 @@ write rebuilt byte for byte in `data/soundcore/test_vectors.json` (`a6611_record
   then store the low four bits in both halves. Actions: 0 volume up, 1 volume down, 2 previous, 3 next,
   6 play or pause, 13 change mode (Bluetooth or sleep sounds), the Sleep A30's set without noise cancelling.
   The recording used 0, 2, 6, 13 and `F`; 1 is the left triple tap's default, and 3 is taken from the
-  Sleep A30. A reset to the defaults (`04 82`) was not recorded, so PairFree does not offer one.
+  Sleep A30. The reset to the defaults (`04 82`, no body) is built (2026-12-12): the Sleep A20's Controls button opens the app's shared touch-control screen
+  (`A6611MainActivity` routes to `TwsCustomUIActivity`), whose `LeftCustomFragment.initView` adds the reset footer and `CustomUIViewModel.k` sends `CmmBtCmdService.j0`.
+  The same footer is on every model that screen serves (A3035, A3040, A3062, A3943, A3944, A3968, A3994, D1101, D1102, D1105, D1203, D1204, D1206, D1302, D1303 got
+  `reset` in `devices.json` the same day, each model's own main activity read); the Liberty 2 Pro, Air2 and Liberty 2 (A3909, A3910, A3913) have no controls screen in the
+  app, so none is offered. Not recorded on earbuds.
 - **Sleep timer.** Off keeps the minutes. The recording set 120 and 30 minutes; PairFree offers 30
   minutes to 8 hours in half hours, from OpenSCQ30's note that the app goes up to 8 hours.
 
@@ -460,9 +464,38 @@ the faker gives five alarms of seven bytes); `05 03`, `05 83`, `15 01`, `15 88`,
 the sleep logs and their transfer, which hold the user's sleep times; and `01 A9` with 1 and then 0,
 which the earbuds answer with `01 14` and `13 03`, and which the user's list of changes would explain.
 
-Not yet confirmed, so not offered: the alarm (58-61), sleep mode (65), touch tone (75), the low
-battery prompt (76), and the prompts for auto power-off and for switching modes (124-125). Each needs
-a recording in which the user changes it, with the change written down.
+**Read from the app (Soundcore 5.0.35, `A6611AnalysisService.e1` and the screens' views, 2026-12-12), built, none recorded changing.** Byte numbers are this
+document's (the app's minus 9); the recording's reply confirms where each sits (a user's 131-byte reply and OpenSCQ30's faker state agree with the parser):
+
+| Byte | What | Write |
+|---|---|---|
+| 65 | listening mode (0 Bluetooth, 1 sleep sounds) | `01 A9` (`setCurMode`) |
+| 66 | the mode it starts in | `10 95` |
+| 67-70 | play mode (0, 1 until I fall asleep with the minutes as the limit, 2 all night; the recording's "off"), minutes, switch to sleep mode flag | `15 85` |
+| 74 | connection tone (no screen of the A20 shows it) | |
+| 75 | touch tone | `01 83` |
+| 76 | low battery prompt | `10 82` |
+| 122-123 | sleep data switch, smart music change index (no setting in the screens read) | |
+| 124 | auto power-off prompt (from firmware 1.38) | `10 77` |
+| 125 | mode switch prompt (from firmware 1.38) | `10 75` |
+| 126 | the case's battery (from firmware 1.42) | |
+
+`10 77` and `10 75` are the A20's numbers for the prompts; the Sleep A30's own are `10 9E` and `10 9F` (`devices.json` `commands` names the A20's). Reply bytes 124 to 126 are
+optional, so a reply of older firmware is still read.
+
+**Alarms (built 2026-12-12, not tried).** `14 01` answers with one record per alarm, back to back: slot (0 to 4), 1 when on, the minutes since midnight (two bytes,
+little-endian), the days (bit 7 Sunday down to bit 1 Saturday), the wake-up tune, the volume, and on the Sleep A30 the snooze minutes; the A20's records are seven bytes
+(`Cmm2BtAnalysisRDService.r0`) and the A30's eight (`D1301AnalysisService.r0`). `14 81` writes one alarm as eight bytes (`CmmBtCmdService.m3`; the A20's screen sends a snooze of 0 and no
+volume of its own) and `14 82` deletes the slot named by its byte. OpenSCQ30 captured an A30 write (09:20, weekends, tune 0, volume 50, snooze 10, slot 1) and a test rebuilds it. The A20's
+tunes are Serenity, Spring Rain, Explore and Puppy (`a6611_alarm_sounds1` to 4); the A30's Nature, Glow, Rhythm and Bloom; the A30's snooze is 5 or 10 minutes. PairFree edits one alarm
+on a sheet and sends it when the user saves (`SoundcoreAlarms`); it does not set the earbuds' clock (the Soundcore app does, `01 A6`). The Sleep Earbuds 4 and 4 Pro (D1302, D1303) use sleep cycles with
+their own sheets, not this list; open in `data/completeness.json`.
+
+**Sounds on the earbuds.** `13 01` (`CmmBtCmdService.g2`; reply `Cmm2BtAnalysisRDService.J2`): a count, then each sound's slot, its media ID (eight bytes, little-endian) and its kind (0 reads
+as 2), then the slot playing and whether it plays. PairFree asks for it with the alarms, shows the sounds on the Device tab, and the Sleep sound screen forgets what it sent to a slot
+whose sound the earbuds report otherwise (`SleepLibrary.reconcile`). **The Sleep A30's switch to the sleep sounds once asleep** (`15 8F`, one byte) and what to do then (`15 85` with `FF FF FF` and 0 pause or
+1 play the sleep sounds) are rows too. Still to build, open as `soundcore-a30-auto-stop` in `data/completeness.json`: the A30's auto stop timer (`15 03` answers an enabled byte, the minutes as two bytes, a byte and the seconds left as four; `15 85` writes the first
+four): OpenSCQ30 allows 1 to 240 minutes, and the Sleep A30's own screens never call `P6`, the A20's timer writer, so what the app offers is still to be read.
 
 ## 12. Q20i (A3004)
 
@@ -683,7 +716,9 @@ Git). What PairFree took from it, and what it did to the models and to pull requ
   positions per ear, a big-endian time), the buttons come as four bytes on the A3909 and A3913 and, on the A3910, as enable and function pairs with a
   wear detection byte from 51 bytes and the single taps from 55. The writes are `04 81` (side, gesture, one function byte on this family; the newer
   `CmmBtCmdService` packs two nibbles under the same command), `04 83` (side, gesture, enabled), `02 81` (an index and eight positions per ear) and `03 82`
-  (HearID). The A3909 and A3913 carry a transparency switch byte after the buttons that PairFree does not read.
+  (HearID). The A3909 and A3913 carry a transparency switch byte after the buttons (offset 44 here; 48 on the A3910's longer layout), which PairFree reads
+  (`transparency_switch`, optional) and the `06 01` notification repeats. No control is offered: the Soundcore app has none (no screen uses the value) and its write `06 81`
+  has no sender in 2.9.9, 3.3.0 or 5.0.35 (not-applicable: the app has no such control; checked: `A3909DeviceManager`, `A3909Dispatch`, `A3909EventAdapter`, the A3909 activities).
 - **The parametric equalizer (`03 8A`).** The models whose command service takes `c6()` (the Liberty 5 Pro pair, the AeroClip 2 and 2 Pro, the P42i, the
   Liberty Buds 2, the Q31i and the Space 2 Pro pair; `eq_normalized` in `devices.json`) write their equalizer as one packet,
   `CmmBtCmdService.m6`: the position (u16 little-endian), the HearID switch (always off), the HearID state and its time (u32 little-endian, as the earbuds
@@ -724,8 +759,10 @@ Git). What PairFree took from it, and what it did to the models and to pull requ
      PairFree carries a port of FFmpeg's `sbc` encoder (from BlueZ's codec, LGPL-2.1-or-later, credited in the file): 8 subbands, 16 blocks, loudness
      allocation, bitpool 60 / 32 at 16 kHz and 28 / 14 at 32 kHz for 128 / 72 kb/s (frames of 128, 72, 64 and 36 bytes). `SbcEncoderTest` compares its output
      byte for byte with FFmpeg's (PyAV 17) at all four settings. Any further option in the app's FFmpeg command line (beyond rate, channels
-     and bit rate) was not checked here. The AAC branch and the decoding of the user's own audio files (MP3, M4A and so on) to
-     16-bit mono PCM are not built; Android's `MediaCodec` does the decoding in the app.
+     and bit rate) was not checked here. The AAC branch does not apply to the A30: the app takes it only for the D1105
+     (`MusicDownloadManager.c` returns audio type 1 for D1105 alone; `AudioMixHelper.B` gives the D1105 its own 96 kb/s, 32 kHz settings), and the A30 gets SBC. The app has no
+     decoding of the user's own files at all (it mixes the sounds its server lists with FFmpeg's `amix`); the user's MP3, M4A and other files are decoded by PairFree itself with
+     Android's `MediaCodec` to 16-bit mono PCM (`SleepSound.prepare`), which is built.
   3. Media IDs: PairFree picks a random positive 64-bit ID (`SleepUploader`) and the screen says so. Not settled: whether the earbuds accept it. Blocked from the app: the app takes them from its server (`getIdFromServer`) and no source says whether the earbuds accept an ID PairFree picks; checked:
      `SLEEP_A30_UPLOAD_PROTOCOL_5_0_35.md` section 8 and the evidence JSON's `unresolved` list.
   4. The transport: built (`BesLink`, `BesUploadRunner`): a second RFCOMM socket on `66666666-6666-6666-6666-666666666666` opened beside the control channel,
@@ -735,16 +772,16 @@ Git). What PairFree took from it, and what it did to the models and to pull requ
      bytes).
      The catalogue (`SleepLibrary`, kept in `files/sleep/` on the phone): a sound is identified by the SHA-256 of its encoded audio and sound type, so the
      same audio keeps the media ID it was first given and is stored once; PairFree remembers which sound it last sent to each slot of each earbud and does
-     not send it again unless asked ("send anyway"). It does not read the earbuds' inventory (`13 01`), so a slot changed by the Soundcore app since is not
-     noticed. The prepared container is kept, so a catalogued sound is sent again without the original file.
+     not send it again unless asked ("send anyway"). It reads the earbuds' inventory (`13 01`, section 11), and a slot whose sound the earbuds report differently (changed by the Soundcore app since) is forgotten
+     (`SleepLibrary.reconcile`, called by the Sleep sound screen). The prepared container is kept, so a catalogued sound is sent again without the original file.
   5. Acceptance: the screen asks for an opt-in switch and a confirmation before anything is sent, and says it is untested. No independently prepared file has been played by an A30 (research section 10). The transfer is the app's firmware-update machinery with the
      music-file settings (`upgradeType 2`, user flag 1); PairFree's rule is that such traffic goes only behind an explicit confirmation and an opt-in, and
      the first real test is the issue's author's A30.
   Local playback itself needs none of this: the listening mode `01 A9` (0 Bluetooth, 1 local) is in the Device tab since 0.9.0, so a sound the Soundcore app
   already put on the earbuds plays in local mode from PairFree.
 - **Not recoverable from the app.** The online product catalogue (HTTP 401 without an account) and the screens' view models (native code in the 5.0.35
-  restoration). The Sleep A30's audio upload is in the research branch's `SLEEP_A30_UPLOAD_PROTOCOL_5_0_35.md`; PairFree builds none of it
-  (section 13).
+  restoration). The Sleep A30's audio upload is in the research branch's `SLEEP_A30_UPLOAD_PROTOCOL_5_0_35.md`; PairFree builds the upload (this section) and the
+  reading of the earbuds' sounds (section 11).
 
 ## Issues 76 and 79 (2026-11-27)
 
@@ -853,9 +890,18 @@ keeping a result writes back what the earbuds held.
 The Flutter test (Liberty 4 Pro family and Liberty 5): blocked: its gains come from a trained network the app bundles, which the owner decided (2026-11-27)
 PairFree does not ship; checked: `NL2Util` (native, `assets/model_parameters`), the Dart code of `hearing_test_vm`.
 
-**Not built:** HearID 5 (AeroFit 2 Pro), left out for now by the owner's decision (2026-11-27) and still open (data/completeness.json, `soundcore-hearid-other`);
-checked: `HidAppWrapper` (native), the exported symbols of `libhid_app.so` (a preference agent), the A3875 `hearid5` screens. The P41i's app opens no test; its stored result can be switched. The app also measures the room's noise with the microphone before the test; PairFree asks no
-microphone permission.
+**HearID 5** (2026-12-12): built for the AeroFit 2 Pro (A3875), Liberty 5 Pro and Pro Max (D1203, D1204), AeroClip 2 (D1105), P42i (D1205), Liberty Buds 2 (D1206), Q31i (D1404) and Space 2 Pro (D1406), the models whose screens call `HidAppWrapper` (`A3875HearId5PreferenceActivity`, `A3956HearIdPreferenceActivity`, `HearId5Utils`). It is a preference test, not a hearing test: seven rounds, each two sound profiles over the listener's own music (PairFree asks for music of the listener's own, as for HearID 3's comparison). Code: `SoundcoreHearId5.kt` (the agent, the tables, the wire), `SoundcoreHearId5Screen.kt`; tests `SoundcoreHearId5Test` over `data/soundcore/hearid5_vectors.json`. Not tried on earbuds.
+
+The agent is the native library `libhid_app.so` (arm64; the app's `HidAppWrapper` is a JNI shell over it), read by disassembly and decompilation outside the repo (Ghidra), then checked by running the library itself on an arm64 emulator (its libc calls shimmed) through its C++ entry points (`init_hid_app`, `get_next_EQ_params`, `update_user_feedback`, `get_user_profile`): the same seed and answers give the same pairs, results and levels in the port. Not a network: ordinary dueling bandits with numbers of its own.
+
+- **The curves.** Twenty-three tables of two to seven filters each (type 0, 1 or 2: low shelf, peaking, high shelf; gain, frequency, Q): Flat (three flat peaking filters), the bass family `LFP` and `LFP2` to `LFP7`, the middle `MFP` to `MFP7`, the treble `HFP` to `HFP7`, and Harman. A result is named by the first table it matches within 0.1 (Flat, Bass to Bass7, Mid to Mid7, Hi to Hi7, Harman; the app's own words for them are in its strings, PairFree's are shorter).
+- **A test, first time.** Rounds 1 to 3 are chained duels: Flat against bass, the winner against the middle, that winner against the treble. They feed a winner-stays dueling bandit over the four families (Chen and Frazier's WS-W: counts, advantages, a round ends at an advantage of `(K-1)(r+1)`); its Borda winner, of the arms tied the ones that never lost, is the family. Rounds 4 to 6 are SAVAGE (a Borda dueling bandit with confidence bounds `sqrt(log2(K(K-1)T/delta) / 2N)`, T 1000, delta 0.01) over the family's three curves (`flat`: Flat, Harman, Harman; `lf`: LFP, LFP4, LFP5; `mf`: MFP, MFP4, MFP5; `hf`: HFP, HFP4, HFP5), asking for the least compared pair. Round 7 is the flat curve against the winner (Harman where the winner is Flat); its answer changes nothing the agent learns. The result is the winner.
+- **The order.** Which curve is heard first is a coin the library draws afresh each time from an unseeded generator; the agent's own draws come from `std::mt19937` seeded with the profile's seed (-1: a random one), which `HearIdRng` reproduces with libc++'s `uniform_int_distribution`, `shuffle`, `generate_canonical`, `bernoulli` and `gamma` so that a seed gives the library's draws.
+- **Later tests.** The profile (count of answers, tests, level, the curve kept and the one before it, the counts of both agents and the family's curves) is kept on the phone; the app keeps it in its own storage too. From the second test on the test starts at the families: three rounds of the winner-stays agent choosing the pair, then three inside the family by double Thompson sampling (Beta draws from the wins and losses, the two highest duel; the flat family keeps SAVAGE). The level rises by one at the end of a test (the first time) and then by one at each of the last two answers while the family's best Borda score is above 1.5; from level 2 the family's curves are the one the last test chose with two finer ones (`LFP2` to `LFP7` and the middle and treble equivalents), and from level 3 the last test's own curves. The counts of a family are loaded only into an agent that holds the same curves.
+- **The write** is `03 8A` (`Cmm2CmdData.I1`, `CmmBtCmdService.m6`, `A3875CmdService.m6`, as the equalizer of these models): the position of the preset the earbuds hold, the HearID switch on, a state byte (2 while a curve is tried, 1 when it is kept, 3 on leaving), the time as the profile stamps it, the filter count and each filter's type, gain, frequency and Q as little-endian floats. Leaving sends state 3 with one empty filter. PairFree's `Keep` sends state 1 with the curve and stores the profile; leaving without keeping stores nothing, as the app does.
+- **Checked against the earbuds' state:** nothing. The state bytes of A3875's `equalizer` block hold the position PairFree reads (the first two bytes); whether the earbuds report the kept curve back is unknown.
+
+The Flutter hearing test (Liberty 4 Pro family and Liberty 5) stays blocked as above. The P41i's app opens no test; its stored result can be switched, which PairFree does. The app also measures the room noise with the microphone before the test; PairFree asks no microphone permission.
 
 ## Charging cases (2026-11-27)
 
@@ -952,3 +998,10 @@ and `docs/DESIGN.md` says so. The other parametric models (Liberty 5 Pro pair, A
 the same: nothing says their firmware would take another frequency, and the app never sends one. Every other Soundcore equalizer (`02 83`, `02 81`, `03 87` and the rest) writes
 gains at the earbuds' own bands, with no frequency in the write at all, so none ever offered tuning. The presets of the parametric models keep their own frequencies and Qs: they are the
 app's, sent as the app sends them.
+
+
+## The 2026-12-12 audit: the A3951 family's cycle, the wearing tone and the fields no row read
+
+- **A3951 family noise-control cycle (A3930, A3931, A3935, A3951).** The earlier pass looked for a cycle byte in the state; the app keeps it apart. `A3951DeviceManager.Q0` asks `06 02`, `b0` reads three bytes (1 when noise cancelling, transparency and normal are in the cycle), and `Q1` writes `06 82` with the same three bytes (`A3951ControllerSelectedVM.setAmbDetail`, the choice of the "custom_trans" button action). The state parsers `A1` (A3931, A3935), `C1` (A3951) and `z1` (A3930) stop before any cycle byte. PairFree asks for `06 02` with its other lists, keeps the answer beside the state (`SoundcoreState.withExtra`) and shows the cycle card as on the other models (two modes at least). Not tried on earbuds.
+- **Wearing tone** (A3947, A3952, A3957, D1200): the state field OpenSCQ30 calls the wearing tone is written as the in-ear tone `01 8C` (`CmmBtCmdService.t0`; read in A3947PromptVoiceActivity and A3952VoicePromptActivity; the A3957 and D1200's own screens were not found, the field is OpenSCQ30's).
+- **State fields no row read.** `tools/test_soundcore_feature_audit.py` lists every state field of `devices.json` that no Kotlin row names; the ones it found each have an `open` item in `data/completeness.json` (wind noise detection, auto play/pause, Dolby audio, colourful lights, immersive experience, pressure sensitivity, the Motion+'s auto power-off duration, the personalised noise cancelling flag).

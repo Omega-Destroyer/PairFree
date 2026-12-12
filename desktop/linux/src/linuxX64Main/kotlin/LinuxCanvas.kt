@@ -140,9 +140,11 @@ internal class LinuxCanvas(private val cr: CPointer<cairo_t>) : Canvas {
         description
     }
 
-    /** The layout for [text] in [font]; the caller unreferences it. */
+    /** One layout per frame: Pango copies the font and the text into it, so every run of text can reuse it. */
+    private var textLayout: CPointer<PangoLayout>? = null
+
     private fun layout(text: String, font: Font): CPointer<PangoLayout> {
-        val layout = pango_cairo_create_layout(cr)!!
+        val layout = textLayout ?: pango_cairo_create_layout(cr)!!.also { textLayout = it }
         pango_layout_set_font_description(layout, description(font))
         pango_layout_set_text(layout, text, -1)
         return layout
@@ -151,14 +153,10 @@ internal class LinuxCanvas(private val cr: CPointer<cairo_t>) : Canvas {
     /** The line box Pango would draw [text] in [font] into, in logical pixels. */
     private fun measure(text: String, font: Font): Extents = memScoped {
         val layout = layout(text, font)
-        try {
-            val logical = alloc<PangoRectangle>()
-            pango_layout_get_extents(layout, null, logical.ptr)
-            // Read the fields here: PangoRectangle lives in this scope's arena, and a struct returned past it dangles.
-            Extents(logical.x, logical.y, logical.width, logical.height)
-        } finally {
-            g_object_unref(layout)
-        }
+        val logical = alloc<PangoRectangle>()
+        pango_layout_get_extents(layout, null, logical.ptr)
+        // Read the fields here: PangoRectangle lives in this scope's arena, and a struct returned past it dangles.
+        Extents(logical.x, logical.y, logical.width, logical.height)
     }
 
     /** Pango's line box for one run of text, copied out of native memory. */
@@ -167,18 +165,19 @@ internal class LinuxCanvas(private val cr: CPointer<cairo_t>) : Canvas {
     override fun text(text: String, x: Float, y: Float, font: Font, color: Int) {
         if (text.isEmpty()) return
         val layout = layout(text, font)
-        try {
-            memScoped {
-                val logical = alloc<PangoRectangle>()
-                pango_layout_get_extents(layout, null, logical.ptr)
-                source(color)
-                // Pango draws from the line box's origin, which sits at (logical.x, logical.y) there; the canvas wants the box's top left.
-                cairo_move_to(cr, (x - logical.x / PANGO_SCALE).toDouble(), (y - logical.y / PANGO_SCALE).toDouble())
-                pango_cairo_show_layout(cr, layout)
-            }
-        } finally {
-            g_object_unref(layout)
+        memScoped {
+            val logical = alloc<PangoRectangle>()
+            pango_layout_get_extents(layout, null, logical.ptr)
+            source(color)
+            // Pango draws from the line box's origin, which sits at (logical.x, logical.y) there; the canvas wants the box's top left.
+            cairo_move_to(cr, (x - logical.x / PANGO_SCALE).toDouble(), (y - logical.y / PANGO_SCALE).toDouble())
+            pango_cairo_show_layout(cr, layout)
         }
+    }
+
+    override fun close() {
+        textLayout?.let { g_object_unref(it) }
+        textLayout = null
     }
 
     override fun textWidth(text: String, font: Font): Float {

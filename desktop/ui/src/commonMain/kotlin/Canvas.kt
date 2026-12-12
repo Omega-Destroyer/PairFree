@@ -35,4 +35,7 @@ interface Canvas {
     fun pushClip(x: Float, y: Float, w: Float, h: Float)
 
     fun popClip()
+
+    /** Releases what the canvas kept for this frame. */
+    fun close() = Unit
 }

@@ -351,6 +351,7 @@ class DesktopApp(
         hits = all.mapNotNull { (it as? Clickable)?.takeIf { clickable -> clickable.enabled } }
         if (contentHeight > viewHeight) scrollbar(canvas, theme, width, height)
         dialog?.let { hits = drawDialog(ctx, it, width, height) }
+        canvas.close()
     }
 
     /** The open dialog over a dimmed window; returns what can be pressed while it is open. */

@@ -534,7 +534,15 @@ class MoondropSessionTest {
         // A name playing: area, name length, name, position, state.
         s.feed(("001d3b32 01 04 " + "7261696e" + " 0000 01").bytes())
         val rows = s.groups.first { it.key == "sleep_sounds" }.settings
-        assertEquals("rain, ocean, wind", (rows.first { it.key == "moondrop_sleep_list" } as Setting.Information).value)
+        val sounds = rows.first { it.key == "moondrop_sleep_list" } as Setting.Choice
+        assertEquals(listOf("rain", "ocean", "wind"), sounds.options)
+        assertEquals("rain", sounds.value)
+        // Playing a sound by name is the app's PLAY_FILE (feature 1d, command 30): the area it is in, the name's length, the name and the library's mode 1;
+        // the area is the header's where the reply has one, else the area that list was asked for (the second list was asked with area 1).
+        assertEquals(listOf("001d3a30 01 04 77696e64 01".replace(" ", "")), s.change(SettingChange.Choice("moondrop_sleep_list", "wind"))!!.map { it.hex() })
+        assertEquals(listOf("001d3a30 00 05 6f6365616e 01".replace(" ", "")), s.change(SettingChange.Choice("moondrop_sleep_list", "ocean"))!!.map { it.hex() })
+        assertEquals(listOf("001d3a32"), s.takeReadBacks().map { it.hex() })
+        assertNull(s.change(SettingChange.Choice("moondrop_sleep_list", "unknown")))
         assertEquals("rain", (rows.first { it.key == "moondrop_sleep_now" } as Setting.Information).value)
         // The two lists are asked for with area 0 and area 1; nothing else of the feature's file commands goes out.
         val asked = MoondropSession(MoondropModels.ALL.first()).let { f ->

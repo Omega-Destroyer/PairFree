@@ -33,8 +33,12 @@ import io.github.omegadestroyer.pairfree.ui.theme.Look
  * screen says first; nothing goes out before the opt-in switch and the confirmation.
  */
 @Composable
-internal fun SleepSoundScreen(address: String, uploader: SleepUploader, onClose: () -> Unit) {
+internal fun SleepSoundScreen(address: String, uploader: SleepUploader, groups: List<io.github.omegadestroyer.pairfree.protocol.SettingGroup>, onClose: () -> Unit) {
     BackHandler(onBack = onClose)
+    // What the earbuds hold (their own list, `13 01`) corrects what this screen remembers having sent.
+    val earbudSlots = groups.asSequence().flatMap { it.settings }.filterIsInstance<io.github.omegadestroyer.pairfree.protocol.Setting.Information>()
+        .firstOrNull { it.key == io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreSession.SLEEP_SOUND_SLOTS }?.value
+    androidx.compose.runtime.LaunchedEffect(earbudSlots) { earbudSlots?.let { uploader.reconcile(address, it) } }
     val ui by uploader.state.collectAsState()
     var understood by rememberSaveable { mutableStateOf(false) }
     var picked by rememberSaveable { mutableStateOf<Uri?>(null) }

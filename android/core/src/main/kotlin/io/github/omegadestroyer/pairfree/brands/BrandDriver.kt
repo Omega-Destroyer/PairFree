@@ -450,6 +450,24 @@ sealed interface OwnHearingTest {
 
     /** Soundcore's HearID test (docs/soundcore/PROTOCOL.md, HearID), on the models whose screen in its app was read. */
     data class Soundcore(val spec: io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreHearingSpec) : OwnHearingTest
+
+    /** Soundcore's HearID 5 (docs/soundcore/PROTOCOL.md, HearID 5): seven rounds of comparing two curves over the listener's own music. */
+    data object SoundcoreHearId5 : OwnHearingTest
+}
+
+/** What Soundcore's HearID 5 test needs of the open channel and of the phone's storage. Implemented by the Soundcore driver. */
+interface SoundcoreHearId5Host {
+    /** What the earlier tests of these earbuds settled, or null for a first test. */
+    val profile: io.github.omegadestroyer.pairfree.protocol.soundcore.HearId5Profile?
+
+    /** Plays [curve] on the earbuds while the listener compares; false when it could not be sent. */
+    fun preview(curve: List<io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreFilter>): Boolean
+
+    /** Keeps [curve] in the earbuds with HearID on and stores [profile] on the phone; false when it could not be sent. */
+    fun keep(curve: List<io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreFilter>, profile: io.github.omegadestroyer.pairfree.protocol.soundcore.HearId5Profile): Boolean
+
+    /** Leaves the test without keeping anything. */
+    fun leave()
 }
 
 /** What Soundcore's hearing test needs of the open channel. Implemented by the Soundcore driver. */

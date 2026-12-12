@@ -1070,7 +1070,10 @@ abstract class GenerateJblTables : DefaultTask() {
                     "extras = $extras, smartAudioVideo = $sav, besSmartSwitch = ${d["smart_switch"] == "bes"}, findStatus = ${d["find"] == "status"}, effects = $effects, gestureNoise = ${(d["gesture_noise"] as Number?)?.toInt() ?: 11}, " +
                     "racePush = ${d["push_status"] != false}, names = ${(d["names"] as List<*>? ?: emptyList<Any>()).joinToString(", ", "listOf(", ")") { str(it) }}, eq = $eq, " +
                     "airohaGestures = ${d["airoha_gestures"]?.let { str(it) } ?: "null"}, gestureUll = ${d["gesture_ull"] == true}, " +
-                    "p5Gestures = ${d["p5_gestures"]?.let { str(it) } ?: "null"}, ui4Gestures = ${ui4(d["ui4_gestures"])}, leAudio = ${d["le_audio"] == true}),",
+                    "p5Gestures = ${d["p5_gestures"]?.let { str(it) } ?: "null"}, ui4Gestures = ${ui4(d["ui4_gestures"])}, leAudio = ${d["le_audio"] == true}, " +
+                    "ancSubModes = ${(d["anc_sub_modes"] as List<*>? ?: emptyList<Any>()).joinToString(", ", "listOf(", ")") { str(it) }}, " +
+                    "assistants = ${(d["assistants"] as List<*>? ?: emptyList<Any>()).joinToString(", ", "listOf(", ")") { str(it) }}, alexaAfter = ${d["alexa_after"]?.let { str(it) } ?: "null"}, " +
+                    "assistantHeadband = ${d["assistant_headband"] == true}, hotword = ${d["hotword"] == true}),",
             )
         }
         out.appendLine(")")

@@ -75,6 +75,21 @@ public data class JblModel(
      * (`gi.a.w`; docs/jbl/PROTOCOL.md section 10).
      */
     val leAudio: Boolean = false,
+    /**
+     * The noise cancelling modes JBL's old Home screen lists beyond plain on and off (the product list's `dashboardModel.ancSubMode`: everyday, travel, active, adaptive; devices.json
+     * anc_sub_modes). Empty on models without that pop-up. Command 91's sub-modes on the Harman models, noise cancelling's sports filter on the Club Pro+ (docs/jbl/PROTOCOL.md section 4.4).
+     */
+    val ancSubModes: List<String> = emptyList(),
+    /**
+     * The voice assistants JBL's page offers the model (phone, google, alexa; devices.json assistants; the dashboard's `VoiceAssistantCard`, Alexa left out where `js.a` and
+     * `gs.e` leave it out), and for the two models whose Alexa depends on the firmware the version it must be newer than (alexa_after). Empty without the card.
+     */
+    val assistants: List<String> = emptyList(),
+    val alexaAfter: String? = null,
+    /** The headphones whose product entry has a customized gesture page: choosing an assistant writes the right side's playback set (docs/jbl/PROTOCOL.md section 4.20). */
+    val assistantHeadband: Boolean = false,
+    /** The models whose control class has the hot word mode (`AppUtils.isSupportHotwordMode`, not Airoha): choosing Alexa turns it on, and it has a switch (command 92). */
+    val hotword: Boolean = false,
 ) {
     /** [ui4Gestures] by side and set: the actions of tap, double tap, triple tap and hold, null where the set leaves the gesture alone. */
     public val ui4Sets: Map<String, Map<String, List<Int?>>> get() = ui4Gestures?.split('|')?.associate { side ->

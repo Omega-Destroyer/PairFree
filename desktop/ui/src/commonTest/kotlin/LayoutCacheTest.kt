@@ -28,7 +28,7 @@ private class CountingCanvas : Canvas {
 private class CountingWidget(private val height: Float = 10f) : Widget() {
     var heightCalls = 0
 
-    override fun height(ctx: Ctx, width: Float): Float {
+    override fun measure(ctx: Ctx, width: Float): Float {
         heightCalls++
         return height
     }
@@ -54,6 +54,16 @@ class LayoutCacheTest {
         Column(listOf(child)).place(Ctx(CountingCanvas(), theme), 0f, 0f, 100f)
 
         assertEquals(1, child.heightCalls)
+    }
+
+    @Test
+    fun nestedColumnMeasuresLeafOncePerPlace() {
+        val leaf = CountingWidget()
+        val inner = Column(listOf(leaf))
+        val outer = Column(listOf(inner))
+        outer.place(Ctx(CountingCanvas(), theme), 0f, 0f, 100f)
+
+        assertEquals(1, leaf.heightCalls)
     }
 
     @Test

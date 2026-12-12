@@ -79,6 +79,12 @@ private object State {
     var scale = 1f
     var smallIcon: HICON? = null
     var trayTip = ""
+
+    /** The frame is drawn here first, then copied over at once; kept between paints, remade when the window changes size. */
+    var buffer: HDC? = null
+    var bufferBitmap: HBITMAP? = null
+    var bufferWidth = 0
+    var bufferHeight = 0
 }
 
 private inline fun <reified F : Function<*>> user32(name: String): CPointer<CFunction<F>>? =
@@ -98,6 +104,26 @@ fun windowsColors(): SystemColors {
     return SystemColors((accent or 0xFF000000u).toInt(), night = light == 0u)
 }
 
+private fun releaseBuffer() {
+    State.bufferBitmap?.let { DeleteObject(it) }
+    State.buffer?.let { DeleteDC(it) }
+    State.bufferBitmap = null
+    State.buffer = null
+    State.bufferWidth = 0
+    State.bufferHeight = 0
+}
+
+/** The off-screen frame for [w] by [h], remade only when the window changes size. */
+private fun bufferFor(dc: HDC?, w: Int, h: Int): HDC? {
+    if (State.buffer != null && State.bufferWidth == w && State.bufferHeight == h) return State.buffer
+    releaseBuffer()
+    State.buffer = CreateCompatibleDC(dc)
+    State.bufferBitmap = CreateCompatibleBitmap(dc, w, h)
+    State.bufferWidth = w
+    State.bufferHeight = h
+    return State.buffer
+}
+
 private fun paint(window: HWND?) = memScoped {
     val app = State.app ?: return@memScoped
     val ps = alloc<PAINTSTRUCT>()
@@ -105,9 +131,8 @@ private fun paint(window: HWND?) = memScoped {
     val w = State.width
     val h = State.height
     // Draw into a bitmap and copy it over at once, so the window never shows a half-drawn frame.
-    val memory = CreateCompatibleDC(dc)
-    val bitmap = CreateCompatibleBitmap(dc, w, h)
-    val old = SelectObject(memory, bitmap)
+    val memory = bufferFor(dc, w, h)
+    val old = SelectObject(memory, State.bufferBitmap)
     val g = alloc<COpaquePointerVar>()
     GdipCreateFromHDC(memory, g.ptr)
     GdipScaleWorldTransform(g.value, State.scale, State.scale, MatrixOrderPrepend)
@@ -115,8 +140,6 @@ private fun paint(window: HWND?) = memScoped {
     GdipDeleteGraphics(g.value)
     BitBlt(dc, 0, 0, w, h, memory, 0, 0, SRCCOPY.convert())
     SelectObject(memory, old)
-    DeleteObject(bitmap)
-    DeleteDC(memory)
     EndPaint(window, ps.ptr)
 }
 
@@ -296,6 +319,7 @@ private fun windowProc(window: HWND?, message: UInt, w: WPARAM, l: LPARAM): LRES
         WM_CLOSE.toUInt() -> { onClose(window); return 0 }
         WM_DESTROY.toUInt() -> {
             trayCall(NIM_DELETE.convert())
+            releaseBuffer()
             PostQuitMessage(0)
             return 0
         }

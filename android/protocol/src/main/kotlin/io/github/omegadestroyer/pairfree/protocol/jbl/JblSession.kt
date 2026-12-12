@@ -99,6 +99,15 @@ public class JblSession(initial: JblModel) {
     private var gestureVariant: String? = null
     private var gestureKeyId: Int? = null
 
+    // The voice assistant on Airoha's chips (docs/jbl/PROTOCOL.md section 4.20): the flow under way, the write waiting for the gesture write before it, and whether a read is due.
+    private var assistantFlow: JblAirohaAssistant? = null
+    private var pendingAssistant: Int? = null
+    private var assistantReadDue = false
+
+    // Airoha's PEQ read back: whether it is due, and the read under way (kept in [airohaEq] too, so a write of PairFree's takes its place).
+    private var eqReadDue = false
+    private var eqReader: JblAirohaEq? = null
+
     // The customized button page (protocol 4 models): each gesture feature's value as the earbuds answered it.
     private val p5Values = mutableMapOf<Int, Int>()
 
@@ -343,6 +352,7 @@ public class JblSession(initial: JblModel) {
             // Noise control and more wait for the chip's name: asked again until it answers (issue #1, rows gone but Speak to chat).
             if (chip == null) add(RacePacket.nvRead(JblRace.NV_CHIP_NAME, RACE_NV_LENGTH))
             addAll(raceBatteries())
+            addAll(startEqRead())
             return@buildList
         }
         if (model.family == JblModel.Family.P4) {
@@ -368,7 +378,7 @@ public class JblSession(initial: JblModel) {
         is JblPacket -> frame.command !in JblCommand.NEVER_SEND
         is JblP4Packet -> frame.command !in JblP4.NEVER_SEND
         is JblP4Part -> frame.command !in JblP4.NEVER_SEND
-        is RacePacket -> raceAllowed(frame) || airohaEq?.sent?.contains(frame) == true || gestureFlow?.sent?.contains(frame) == true
+        is RacePacket -> raceAllowed(frame) || airohaEq?.sent?.contains(frame) == true || gestureFlow?.sent?.contains(frame) == true || assistantFlow?.sent?.contains(frame) == true
         // Raw bytes only as the parts of PairFree's own last EQ write.
         is JblRaw -> frame in rawOut
         else -> false
@@ -518,6 +528,7 @@ public class JblSession(initial: JblModel) {
                 autoOffMinutes = p.u8(2) or (p.u8(3) shl 8)
             }
             JblStatus.AUTO_PLAY_PAUSE -> autoPlayPause = p.u8(1) != 0
+            JblStatus.MULTI_AI -> extras.assistantIs(p.u8(1))
             JblStatus.SEAL_CHECK -> extras.kit.sealReply(p)
         }
     }
@@ -651,6 +662,7 @@ public class JblSession(initial: JblModel) {
             group("sound", SettingTab.SOUND, extras.soundRows()),
             group("calls", SettingTab.DEVICE, extras.callRows()),
             group("other", SettingTab.DEVICE, otherRows()),
+            group("assistant", SettingTab.DEVICE, assistantRows()),
             group("find", SettingTab.DEVICE, extras.findRows()),
             group("touch_left", SettingTab.CONTROLS, if (model.airohaGestures != null) airohaTouchRows("left") else extras.touchRows("left")),
             group("touch_right", SettingTab.CONTROLS, if (model.airohaGestures != null) airohaTouchRows("right") else extras.touchRows("right")),
@@ -730,8 +742,10 @@ public class JblSession(initial: JblModel) {
             AIROHA_TOUCH_KEYS.entries.firstOrNull { it.value == change.key }?.let { return airohaTouch(it.key, change.option) }
         }
         if (change is SettingChange.Level && (change.key == ANC_LEVEL_KEY || change.key == AA_LEVEL_KEY)) return levelChange(change)
+        if (change is SettingChange.Choice && change.key == JblExtras.ANC_STYLE_KEY && model.ancSubModes.isNotEmpty()) return ancSubMode(change.option)
+        if (change is SettingChange.Choice && change.key == JblExtras.ASSISTANT_KEY) return assistantChange(change.option)
         extras.change(change)?.let { out ->
-            extras.readBack(change.key)?.let { readBacks += it }
+            readBacks += extras.readBacks(change.key)
             return out
         }
         return when (change) {
@@ -838,6 +852,145 @@ public class JblSession(initial: JblModel) {
         }
         refresh()
         return out
+    }
+
+    // ---- the voice assistant (docs/jbl/PROTOCOL.md section 4.20) ----
+
+    /** The choices the page offers: the model's, Alexa only where its firmware allows it (`js.a`), and the one the earbuds report if the page does not list it (Xiaowei). */
+    private fun assistantOptions(current: String?): List<String> {
+        val after = model.alexaAfter
+        val own = model.assistants.filter { it != "alexa" || after == null || newer(firmware, after) }
+        return if (current != null && current !in own) own + current else own
+    }
+
+    /** The voice assistant row, once the earbuds have said which one they are set to (the AB1562 does not keep it, JBL's adapter has none), and the hot word switch beside it. */
+    private fun assistantRows(): List<Setting> {
+        if (model.assistants.isEmpty() || chip == RaceChip.AB1562) return emptyList()
+        val raw = extras.assistantRaw ?: return emptyList()
+        val current = JblAssistant.name(raw) ?: return emptyList()
+        return listOf(Setting.Choice(JblExtras.ASSISTANT_KEY, current, assistantOptions(current))) + extras.hotwordRows()
+    }
+
+    private fun assistantChange(option: String): List<JblFrame>? {
+        val raw = JblAssistant.CODES[option] ?: return null
+        if (option !in assistantOptions(null) || extras.assistantRaw == null) return null
+        if (model.family == JblModel.Family.AIROHA) return raceAssistant(raw)
+        val out = extras.assistantWrite(raw)
+        readBacks += extras.assistantReadBacks()
+        return out
+    }
+
+    /**
+     * The Airoha models: the touch sets' holds first, written to the key maps as the gesture page writes them, then the NV key (JBL's adapter has no AB1562 form and does nothing
+     * there). Each is a flow of its own; the second starts when the first has been answered ([pendingAssistant]).
+     */
+    private fun raceAssistant(raw: Int): List<JblFrame>? {
+        abandonEqRead()
+        val c = chip ?: return null
+        if (c == RaceChip.AB1562 || gestureFlow != null || assistantFlow != null || airohaEq?.let { !it.done && !it.failed } == true) return null
+        extras.assistantIs(raw)
+        val variant = gestureVariant
+        val list = if (model.airohaGestures != null && variant != null) JblAssistant.rewrite(raw, true, model.gestureUll) { airohaGestures[it] } else emptyList()
+        if (list.isNotEmpty() && variant != null) {
+            val flow = JblAirohaGesture.write(variant, model.form != Form.HEADPHONES, agentRight, airohaGestures, gestureKeyId, list)
+            gestureFlow = flow
+            list.forEach { (g, a) -> airohaGestures[g] = a }
+            pendingAssistant = raw
+            return listOfNotNull(flow.start())
+        }
+        return startAssistantWrite(raw)
+    }
+
+    private fun startAssistantWrite(raw: Int): List<JblFrame> {
+        val flow = JblAirohaAssistant.write(model.form != Form.HEADPHONES, raw)
+        assistantFlow = flow
+        return listOfNotNull(flow.start())
+    }
+
+    /** The read of the assistant on both earbuds, once the chip is known and no other Airoha flow is under way (their NV answers do not name the key they answer). */
+    private fun startAssistantRead() {
+        val c = chip ?: return
+        if (!assistantReadDue || c == RaceChip.AB1562 || gestureFlow != null || assistantFlow != null || airohaEq?.let { !it.done && !it.failed } == true) return
+        assistantReadDue = false
+        val flow = JblAirohaAssistant.read(model.form != Form.HEADPHONES)
+        assistantFlow = flow
+        flow.start()?.let { outbox += it }
+    }
+
+    /** What follows an Airoha flow's end: the gesture read, then the assistant read. */
+    private fun startReads() {
+        startGestureRead()
+        startAssistantRead()
+    }
+
+    /**
+     * The read of the PEQ the earbuds hold (`AirohaPEQControl.getRunningEQSetting`, docs/jbl/PROTOCOL.md section 11.2): the audio path and subset, the group in use and for a
+     * custom group its UI data and extra data. Its answers are NV key data that do not name the key, so it starts with a battery poll, when the reads of the connection have been
+     * answered, and only while no other Airoha flow is under way; a write of PairFree's own that has started since is not read over.
+     */
+    private fun startEqRead(): List<JblFrame> {
+        val c = chip ?: return emptyList()
+        if (!eqReadDue || gestureFlow != null || assistantFlow != null || gestureReadDue || assistantReadDue || airohaEq != null) return emptyList()
+        eqReadDue = false
+        val flow = JblAirohaEq.readBack(c, model.form != Form.HEADPHONES, null, readExt = true)
+        airohaEq = flow
+        eqReader = flow
+        return flow.start()
+    }
+
+    /** A change of the user's takes the place of an EQ read still waiting for its answers (a late answer is dropped as one that no flow asked for). */
+    private fun abandonEqRead() {
+        val r = eqReader ?: return
+        if (airohaEq === r && !r.done && !r.failed) airohaEq = null
+        eqReader = null
+    }
+
+    /**
+     * What the read found as the EQ the earbuds hold: a preset by its category (Airoha's are JBL's moved up one, `AirohaHmSDK`; on the chips that keep every curve in slot 0 the extra
+     * data names the preset), or a curve of the user's own with the master gain of its extra data. Shown unless a write of PairFree's has set it since.
+     */
+    private fun takeHeld(r: JblAirohaEq) {
+        val h = r.held ?: return
+        val spec = model.eq ?: return
+        if (eq != null) return
+        val category = if (h.category in 1..AIROHA_PRESETS) h.category - 1 else h.category
+        eq = if (category in AIROHA_CUSTOM_FIRST..AIROHA_CUSTOM_LAST) {
+            if (!h.custom || h.bands.isEmpty()) return
+            JblEqCurve(JblEqWire.CUSTOM, 0f, JblEq.SAMPLE_RATE, h.masterDb, h.masterDb, h.bands)
+        } else {
+            val preset = spec.presets.firstOrNull { it.category == category } ?: return
+            JblEqCurve(preset.category, 0f, JblEq.SAMPLE_RATE, preset.leftGain, preset.rightGain, preset.bands)
+        }
+    }
+
+    /**
+     * A noise cancelling mode of JBL's old Home screen (`ln.r`, docs/jbl/PROTOCOL.md section 4.4): picking one turns noise cancelling on when it is off (`ln.r.w`), then the
+     * sub-mode goes out as the model's control class writes it. The Harman models take command 91's sub-command 00 (`BesDeviceStatusControl.setANCSubMode`); the Club Pro+
+     * writes the noise filter, whose sports variant is Active (`ClubProControl.setANCSubModes`: the filter, the sports flag and the level, -15 dB Everyday, -10 dB Active).
+     */
+    private fun ancSubMode(option: String): List<JblFrame>? {
+        if (option !in model.ancSubModes || JblExtras.ANC_STYLE !in model.extras || !noiseKnown) return null
+        if (model.family == JblModel.Family.AIROHA) {
+            val c = chip ?: return null
+            val sports = option == SUB_MODE_ACTIVE
+            extras.styleIs(sports)
+            readBacks += RacePacket.mmiGet(JblRace.MMI_ANC)
+            mode = Mode.ANC
+            refresh()
+            return raceSportsNoise(c, sports)
+        }
+        val on = if (mode != Mode.ANC && Mode.ANC in model.modes) noise(Mode.ANC) ?: return null else emptyList()
+        val frames = extras.change(SettingChange.Choice(JblExtras.ANC_STYLE_KEY, option)) ?: return null
+        readBacks += extras.readBacks(JblExtras.ANC_STYLE_KEY)
+        return on + frames
+    }
+
+    /** Noise cancelling on with the sports filter or without it, as [raceNoise] writes it; on the AB155x the gain follows as a second command (`MmiStageSetAncPassThruGain`, 1500 dB hundredths). */
+    private fun raceSportsNoise(c: RaceChip, sports: Boolean): List<JblFrame>? {
+        val write = raceNoise(Mode.ANC, sports) ?: return null
+        if (c != RaceChip.AB155X) return listOf(write)
+        val gain = if (sports) SPORTS_GAIN else EVERYDAY_GAIN
+        return listOf(write, RacePacket.of(JblRace.ANC, 0, JblRace.ANC_GAIN, gain and 0xFF, (gain shr 8) and 0xFF))
     }
 
     private fun autoOff(on: Boolean, minutes: Int): List<JblFrame>? {
@@ -1009,7 +1162,14 @@ public class JblSession(initial: JblModel) {
             _replies["race.0093.a4"] = harmanReportable(JblCommand.CHARGING_CASE_FEATURE, p.data.copyOfRange(3, p.data.size))
         }
         if (airohaEq?.receive(p) { outbox += it } == true) {
-            if (airohaEq?.done == true || airohaEq?.failed == true) startGestureRead()
+            val flow = airohaEq
+            if (flow != null && (flow.done || flow.failed)) {
+                if (flow === eqReader) {
+                    eqReader = null
+                    if (flow.done) takeHeld(flow)
+                }
+                startReads()
+            }
             return
         }
         gestureFlow?.let { flow ->
@@ -1024,7 +1184,19 @@ public class JblSession(initial: JblModel) {
             }
             if (flow.done || flow.failed) {
                 gestureFlow = null
-                startGestureRead()
+                // A new assistant's holds are in: its own write follows (JBL's page writes the gestures first).
+                val pending = pendingAssistant
+                pendingAssistant = null
+                if (pending != null) outbox += startAssistantWrite(pending) else startReads()
+            }
+            return
+        }
+        assistantFlow?.let { flow ->
+            if (!flow.receive(p) { outbox += it }) return@let
+            if (flow.done || flow.failed) {
+                assistantFlow = null
+                if (!flow.reads) assistantReadDue = true else if (flow.done) flow.number?.let { extras.assistantIs(it) }
+                startReads()
             }
             return
         }
@@ -1154,6 +1326,8 @@ public class JblSession(initial: JblModel) {
     private fun raceChip(c: RaceChip) {
         chip = c
         gestureReadDue = model.airohaGestures != null
+        assistantReadDue = model.assistants.isNotEmpty() && c != RaceChip.AB1562
+        eqReadDue = model.eq?.let { it.path == JblEqSpec.Path.AIROHA && it.written } == true
         if (model.autoOff != null) outbox += raceAutoOffRead()
         if (model.autoPlayPause) outbox += raceAutoPlayRead()
         // The AB1562 reads the firmware as one recipient (everyone, 0xFF) and relays the other earbud's battery to the destination it finds first.
@@ -1167,7 +1341,7 @@ public class JblSession(initial: JblModel) {
             RaceChip.AB1568 -> listOf(RacePacket.nvRead(JblRace.NV_MODEL_NAME_OLD, RACE_MODEL_NAME_LENGTH), RacePacket.nvRead(JblRace.NV_MODEL_NAME, RACE_MODEL_NAME_LENGTH))
             RaceChip.AB158X -> listOf(RacePacket.nvRead(JblRace.NV_MODEL_NAME, RACE_MODEL_NAME_LENGTH))
         }
-        startGestureRead()
+        startReads()
     }
 
     /** The customized button page: one row per gesture whose feature answered, with the functions JBL's page offers it. */
@@ -1222,8 +1396,9 @@ public class JblSession(initial: JblModel) {
      * on the settings page; the second long press at 0 on Airoha models), written to the earbuds' key maps.
      */
     private fun airohaTouch(side: String, option: String): List<JblFrame>? {
+        abandonEqRead()
         val variant = gestureVariant ?: return null
-        if (gestureFlow != null || airohaEq?.let { !it.done && !it.failed } == true) return null
+        if (gestureFlow != null || assistantFlow != null || airohaEq?.let { !it.done && !it.failed } == true) return null
         var list = airohaSet(side, option) ?: return null
         // The voice assistant is on one earbud at a time on the settings page (em.o): when the other side has it, that side
         // goes to playback (the right) or noise control (the left), in the same write.
@@ -1273,7 +1448,7 @@ public class JblSession(initial: JblModel) {
      */
     private fun startGestureRead() {
         val c = chip ?: return
-        if (!gestureReadDue || gestureFlow != null || airohaEq?.let { !it.done && !it.failed } == true) return
+        if (!gestureReadDue || gestureFlow != null || assistantFlow != null || airohaEq?.let { !it.done && !it.failed } == true) return
         gestureReadDue = false
         val flow = JblAirohaGesture.read(c, null, model.form != Form.HEADPHONES)
         gestureFlow = flow
@@ -1290,6 +1465,8 @@ public class JblSession(initial: JblModel) {
     /** A noise filter: off, noise cancelling (with or without sports mode), Ambient Aware or TalkThru; others are left alone. */
     private fun raceAnc(filter: Int) {
         if (model.modes.isEmpty()) return
+        // The Club Pro+'s Active mode is the sports filter.
+        if (JblExtras.ANC_STYLE in model.extras && (filter == JblRace.ANC_FILTER_ANC || filter == JblRace.ANC_FILTER_ANC_SPORTS)) extras.styleIs(filter == JblRace.ANC_FILTER_ANC_SPORTS)
         mode = when (filter) {
             0 -> null
             JblRace.ANC_FILTER_ANC, JblRace.ANC_FILTER_ANC_SPORTS -> Mode.ANC
@@ -1330,10 +1507,10 @@ public class JblSession(initial: JblModel) {
      * Noise control as the chip takes it: off; or on with a filter, the AB1568 and later adding the mode (0 noise
      * cancelling, 4 passthrough) and the AB1562 the mode (1 for noise cancelling, 4) and a sync byte (1). Null until the chip is known.
      */
-    private fun raceNoise(m: Mode?): RacePacket? {
+    private fun raceNoise(m: Mode?, sports: Boolean = false): RacePacket? {
         val c = chip ?: return null
         if (m == null) return if (c == RaceChip.AB1562) RacePacket.of(JblRace.ANC, 0, JblRace.ANC_OFF, 1) else RacePacket.of(JblRace.ANC, 0, JblRace.ANC_OFF)
-        val filter = raceFilter(m)
+        val filter = if (sports && m == Mode.ANC) JblRace.ANC_FILTER_ANC_SPORTS else raceFilter(m)
         val mode = if (m == Mode.ANC) JblRace.ANC_MODE_ANC else JblRace.ANC_MODE_PASSTHROUGH
         // The AB1562's adapter in JBL's app (`AirohaAB1562DeviceStatusControl`, SET_ANC) names noise cancelling mode 1, not 0: with 0 the Wave Beam 2 dropped its link (issue #317).
         val mode1562 = if (m == Mode.ANC) JblRace.ANC_MODE_ANC_AB1562 else JblRace.ANC_MODE_PASSTHROUGH
@@ -1487,6 +1664,14 @@ public class JblSession(initial: JblModel) {
         /** The Airoha module that answers with the Ambient Aware level (`MmiStage_GetAaLevel`). */
         const val MMI_AA_LEVEL = 7
         private const val RACE_ANC_LEVEL = 0x1E
+        /** The Club Pro+'s sub-mode with the sports filter, and the noise gains (hundredths of a dB) its everyday and active modes write on the AB155x. */
+        const val SUB_MODE_ACTIVE = "active"
+        /** Airoha's categories: JBL's presets 0 to 99 are 1 to 100, a curve of the user's own is 101 to 104. */
+        const val AIROHA_PRESETS = 100
+        const val AIROHA_CUSTOM_FIRST = 101
+        const val AIROHA_CUSTOM_LAST = 104
+        const val EVERYDAY_GAIN = -1500
+        const val SPORTS_GAIN = -1000
         const val ANC_LEVEL_KEY = "jbl_anc_level"
         const val AA_LEVEL_KEY = "jbl_aa_level"
         const val LEVEL_STEPS = 7

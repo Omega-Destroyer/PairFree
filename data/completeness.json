@@ -4492,8 +4492,8 @@
         "JBL Live Free 2, Reflect Aero, Quantum TWS, Tune 670NC, 770NC, 775NC, 777NC (VoiceAssistantCard, VoiceAssistantLeAudioCard)",
         "the BES models whose dash file has VoiceAssistantCard"
       ],
-      "status": "open",
-      "what": "The choice of voice assistant itself (phone's own, Google Assistant, Alexa; command 34 with the values 01, 02, DF, status type 35) is not offered. JBL's page (gs.m) writes it with L1/setMultiAI and then rewrites the touch sets' holds per xp.p.e (gesture 49 and 50 to 161, 164 or 166, the other side 0 when an assistant other than the phone's has it) and, for Alexa on the models that support the hot word, the hot word mode (D1); the app sends the user on to the Google Assistant and Alexa apps to set them up. To build: the 34 write and its read, the per-model rewrite of the holds (customizedGesture.d()), the hot word mode, tests.",
+      "status": "built",
+      "what": "2026-12-12 (docs/jbl/PROTOCOL.md section 4.20; JblAssistantTest): built from gs.m/gs.e, sp.a.b, xp.p.e, BesDeviceStatusControl.setMultiAIStatus and the Airoha SDK's setVaIndex. The row jbl_assistant (phone's own, Google Assistant, Alexa where JBL's page offers it) writes AA 34 01 <value> on the Harman models after rewriting the touch sets' holds (one AA 77 batch; the headphones with a customized gesture page write the right side's playback set) and, for Alexa on the hot word models, AA 92 03 00 02 01; the Alexa hot word switch is jbl_hotword. The Airoha models write one byte in NV key F2EA (relayed to the other earbud first, then reloaded) after the gesture key-map write, and read it from both earbuds; the AB1562 has none in JBL's adapter. Never tried on earbuds. The older BES models' VoiceAssistantFragment and the protocol 4 models are in jbl-voice-assistant-other-pages.",
       "reported": "docs/jbl/PROTOCOL.md section 4.9 and section 10, 2026-12-11"
     },
     {
@@ -4504,8 +4504,8 @@
         "JBL UA Project Rock",
         "the models whose old Home screen shows the Everyday, Travel and Active pop-up (ln/r)"
       ],
-      "status": "open",
-      "what": "The sports mode of the Club Pro+ (ln/s0 K0, ClubProControl.setANCSubModes: filter 1 with the sports flag and level -10, else -15, written as the noise write with filter 2 on the Airoha chip) and of the UA Project Rock (ln/e0: the noise write with the sports flag and the sub-mode 3 or 0), and the Everyday, Travel and Active pop-up (ln/r, ANCSubModes 2, 3 and 4 through command 91 sub-command 00) are not offered. The Tour One's own sub-mode (AscCardForAncMode) is built (jbl-tour-one-anc-style). To build: which models show each screen (the old HomeActivity's product checks), the writes per family, tests.",
+      "status": "built",
+      "what": "2026-12-12 (docs/jbl/PROTOCOL.md section 4.4; JblSubModeTest): the product list's dashboardModel.ancSubMode names the models (Club Pro+ and UA Project Rock Everyday and Active, Live Pro+ Everyday, Travel and Active). Built as the row jbl_anc_style: AA 91 02 00 <mode> on the Harman models (UA Project Rock's sports switch ln/e0 is mode 4 or 0; the registry's earlier '3 or 0' was wrong), the noise write with the sports filter 2 on the Club Pro+ (the AB155x adds the gain command 0E06 00 0F, -10 or -15 dB). Picking a mode turns noise cancelling on first, as ln/r.w does. Never tried on earbuds.",
       "reported": "docs/jbl/PROTOCOL.md section 4.4, 2026-12-11"
     },
     {
@@ -4514,8 +4514,8 @@
       "models": [
         "JBL LIVE300TWS (1F37, 201D)"
       ],
-      "status": "open",
-      "what": "The Live 300TWS' control class writes gestures in the older variant (Live300TwsSdkControl.setGestureStatus with ProtocolVersion.VERSION_OLD: one frame a gesture, AA 71 03 <enable> <gesture wire> <action>, read AA 72 01 <gesture wire>, answer AA 73 03 <enable> <gesture> <action>; BesDeviceStatusControl case 15 and CmdGen.genSetGestureControlOld71 and genGetGestureControlOld72) and the old gesture page (em.o, AppUtils.setCommandAiRoHaGesture) offers playback (8, 5, 6), ambient (tap 3, double tap 4 on the 300TWS), volume and voice assistant sets; PairFree has no touch controls for the model. To build: the old frames beside the 77 batch, the 300TWS' ambient set, rows, tests. The other nine older BES models inherit the batch write (VERSION_NEW) and have no old variant.",
+      "status": "built",
+      "what": "2026-12-12 (docs/jbl/PROTOCOL.md section 4.9.2; JblOldGestureTest): the Live 300TWS' touch controls in the older variant, AA 71 03 01 <gesture> <action> one frame a gesture in the order of AppUtils.setCommandAiRoHaGesture, the four reads AA 72 01 <gesture> (02, 04, 0A, 0B) answered AA 73; the sets Playback, Ambient (tap 3), Volume, Voice assistant (one earbud at a time) and None, rows jbl_touch_left and jbl_touch_right. JBL's app keeps its own record of the sets and reads neither tap, so the rows show the last set written and, for the right earbud, what its double tap says. Never tried on earbuds.",
       "reported": "docs/jbl/PROTOCOL.md section 5, 2026-12-11"
     },
     {
@@ -4524,8 +4524,8 @@
       "models": [
         "the Airoha models with the PEQ (Live Buds 3, Tour Pro 3, Tune 670NC, 770NC and the rest of section 11.2)"
       ],
-      "status": "open",
-      "what": "The EQ the earbuds hold is not read back: JBL's SDK reads the PEQ group in use (0901 module 0, the audio path and subset NV reads of the write's step 5) and, for a custom slot (catID above 100), the UI data (NV EF00 plus the slot: ten bands of 18 bytes) and the extra data (EF10 plus the slot: category, payload id, sample rate, band count, master gain) (AirohaPEQControl, PeqStageLoadUiData, PeqStageLoadUiExtData), and for a preset (catID up to 100) the preset's own numbers. PairFree keeps the last choice on the phone. To build: the reads in the session, the mapping of catID and slot to PairFree's presets and curve, the Sound tab following the report where the model's EQ reports it, tests with synthetic answers.",
+      "status": "built",
+      "what": "2026-12-12 (docs/jbl/PROTOCOL.md section 11.2; JblPeqReadTest): the session reads the audio path, subset, the group in use (0901 module 0) and for a custom group its UI data (EF00 plus the slot) and extra data (EF10 plus the slot: category, master gain) with the first battery poll, maps the group to a preset (Airoha's category less one; on the chips that keep every curve in slot 0 the extra data names it) or a curve of the user's own, and the Sound tab follows it (JblEqSpec.reports for the Airoha path). Never tried on earbuds.",
       "reported": "docs/jbl/PROTOCOL.md section 11.2, 2026-12-11"
     },
     {
@@ -5228,6 +5228,17 @@
           "expect": "some"
         }
       ]
+    },
+    {
+      "id": "jbl-voice-assistant-other-pages",
+      "brand": "jbl",
+      "models": [
+        "JBL LIVE220BT, LIVE300TWS, LIVE400BT, LIVE500BT, LIVE650BTNC, CLUB700BT, CLUB950NC, LIVE PRO+ TWS, TOUR PRO+ TWS, UA PROJECT ROCK (the older BES models with no dashboard file)",
+        "the protocol 4 models (Tour One M3, Live 680NC and 780NC, Live Beam 4, Live Buds 4, Live Flex 4 and the rest of section 6)"
+      ],
+      "status": "open",
+      "what": "Found 2026-12-12 while building jbl-voice-assistant-choice. The older BES models reach the assistant choice on VoiceAssistantFragment (jbl/stc/com/fragment, started from em.o's voice assistant set and SettingActivity for the Live 300TWS, Live 220BT, 650NC, 500BT and 400BT) and the protocol 4 models write it as General4Control.setMultiAIStatus (feature MultiAI, StatusLevelSize1, value as AA 34's) although their dash files carry only a Hotword flag and no VoiceAssistantCard. Neither page's code was read through (which choices it offers per model, its holds, its hot word). To build: read VoiceAssistantFragment and HeadbandVoiceAssistantFragment, the protocol 4 MultiAI feature and its page, then the rows and tests.",
+      "reported": "docs/jbl/PROTOCOL.md section 4.20, 2026-12-12"
     },
     {
       "id": "soundcore-state-wind-noise-others",

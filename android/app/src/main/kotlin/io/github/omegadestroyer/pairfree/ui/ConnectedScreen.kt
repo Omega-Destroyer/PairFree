@@ -81,14 +81,14 @@ internal enum class Tab(@StringRes val title: Int) {
 @Composable
 internal fun ConnectedScreen(vm: AppViewModel, device: Paired, live: Boolean, localSleep: LocalSleepSelection) {
     val state by vm.connection.state.collectAsStateWithLifecycle()
-    val model = modelOf(device, state)
+    val model = remember(device, state) { modelOf(device, state) }
     LaunchedEffect(device.address, model) { vm.openEqualizer(device, model) }
     val eq by vm.equalizer.state.collectAsStateWithLifecycle()
     val extra by vm.connection.extra.collectAsStateWithLifecycle()
     val soundcore = extra as? SoundcoreState
     val brandSettings by vm.connection.settings.collectAsStateWithLifecycle()
     // The driver's rows, or for SOUNDPEATS earbuds the rows that follow from the state they answered.
-    val settings = Brands[device.brand].groups(state, model, brandSettings)
+    val settings = remember(device.brand, state, model, brandSettings) { Brands[device.brand].groups(state, model, brandSettings) }
     val status by vm.statusUi.collectAsStateWithLifecycle()
     val prompt by vm.statusPrompt.collectAsStateWithLifecycle()
     StatusPrompts(prompt, device.address, vm::statusPromptDone)
@@ -123,7 +123,7 @@ internal fun ConnectedScreen(
     var sealCheck by rememberSaveable { mutableStateOf(false) }
     var sleepSounds by rememberSaveable { mutableStateOf(false) }
     var finder by rememberSaveable { mutableStateOf(false) }
-    val model = modelOf(device, state)
+    val model = remember(device, state) { modelOf(device, state) }
     if (sealCheck) {
         SealCheckScreen(onClose = { sealCheck = false })
         return
@@ -137,23 +137,22 @@ internal fun ConnectedScreen(
         FitTestScreen(device, state, actions, onClose = { fitTest = false })
         return
     }
-    val oneplusTest = remember(device.address, state) { actions.oneplusHearingTest() }
+    val oneplusTest = remember(device.address, state.firmware?.code, live) { actions.oneplusHearingTest() }
     if (hearingTest && oneplusTest != null) {
-        // The test that was there when the screen opened stays until it closes: `oneplusTest` is made anew whenever the
-        // earbuds report anything, and a new one mid-test would start its points over under another id.
+        // The test that was there when the screen opened stays until it closes; a new one mid-test would start its points over.
         val running = remember { oneplusTest }
         OneplusHearingTestScreen(running, actions::sendFrames, onClose = { hearingTest = false })
         return
     }
     val ownHearing = Brands[device.brand].ownHearingTest(device)
-    val jblPersonifi = if (ownHearing is OwnHearingTest.Jbl) remember(device.address, state) { actions.jblPersonifi() } else null
+    val jblPersonifi = if (ownHearing is OwnHearingTest.Jbl) remember(device.address, state.firmware?.code, live) { actions.jblPersonifi() } else null
     if (hearingTest && jblPersonifi != null) {
         // As the Oneplus test: the hold on the channel that was there when the screen opened stays until it closes.
         val host = remember { jblPersonifi }
         JblPersonifiScreen(host, onClose = { hearingTest = false })
         return
     }
-    val soundcoreHearing = if (ownHearing is OwnHearingTest.Soundcore) remember(device.address, state) { actions.soundcoreHearing() } else null
+    val soundcoreHearing = if (ownHearing is OwnHearingTest.Soundcore) remember(device.address, state.firmware?.code, live) { actions.soundcoreHearing() } else null
     if (hearingTest && soundcoreHearing != null) {
         // As the Oneplus test: the hold on the channel that was there when the screen opened stays until it closes.
         val host = remember { soundcoreHearing }
@@ -242,7 +241,7 @@ private fun HomeScreen(
     onOpenSound: () -> Unit,
 ) {
     val form = model?.form ?: Form.EARBUDS
-    val art = deviceArt(state.firmware?.code, device.name, form)
+    val art = remember(state.firmware?.code, device.name, form) { deviceArt(state.firmware?.code, device.name, form) }
     TabContent {
         // Model name and connection state, and a button to switch earbuds.
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {

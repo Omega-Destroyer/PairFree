@@ -132,7 +132,15 @@ class QcyTest {
         val reads = start.map { GattEnvelope.out(it)!! }.filter { it.operation == GattEnvelope.READ }.map { it.short }
         assertEquals(listOf(QcyWire.VERSION_SHORT, QcyWire.BATTERY_SHORT, QcyWire.SETTINGS_SHORT, QcyWire.KEYS_SHORT, QcyWire.EQ_SHORT), reads)
         val asked = start.map { GattEnvelope.out(it)!! }.filter { it.operation == GattEnvelope.WRITE }.map { QcyPacket.parse(it.value).single().u8(0) }
-        assertEquals(listOf(QcyItem.TONE_VOLUME, QcyItem.ANC_SETTING, QcyItem.GAME_MODE, QcyItem.WIND_DETECTION, QcyItem.SLEEP_MODE, QcyItem.LDAC, QcyItem.MULTIPOINT, QcyItem.BALANCE, QcyItem.POWER_MANAGER, QcyItem.MULTI_EQ_2, QcyItem.MAX_EQ_COUNT), asked)
+        assertEquals(
+            listOf(
+                QcyItem.TONE_VOLUME, QcyItem.ANC_SETTING, QcyItem.GAME_MODE, QcyItem.WIND_DETECTION, QcyItem.SLEEP_MODE, QcyItem.LDAC,
+                QcyItem.MULTIPOINT, QcyItem.BALANCE, QcyItem.POWER_MANAGER, QcyItem.HEAD_ACTION, QcyItem.SENSOR_CONFIG, QcyItem.AI_ANC,
+                QcyItem.AI_ANC_DEFAULT, QcyItem.AI_ANC_CONFIG, QcyItem.SPACE_AUDIO_MODE, QcyItem.GAME_CONFIG, QcyItem.ADAPTIVE_EQ,
+                QcyItem.DISCONNECT_POWER, QcyItem.PHONE_INFO, QcyItem.PHONE_STATUS, QcyItem.MULTI_EQ_2, QcyItem.MAX_EQ_COUNT,
+            ),
+            asked,
+        )
         val s = n70()
         assertTrue(start.all(s::allowed))
         assertFalse(s.allowed(GattEnvelope.write(QcyWire.COMMAND_SHORT, QcyPacket.of(QcyItem.FACTORY_RESET))))
@@ -259,6 +267,49 @@ class QcyTest {
         assertEquals("ff03230101", packet(s.set(Command.LDAC, 1)))
         assertEquals(false, (s.state.values[Command.MULTIPOINT] as Value.Switch).on)
         assertEquals("ff03230100", packet(s.set(Command.LDAC, 0)))
+    }
+
+    @Test
+    fun theN65sNewerRowsHeadAiSpatialGameTouchAndDisconnectPower() {
+        // QCY 4.2.1's rows on the N65 (2.0.11), read from the earbuds with PairFree's own probe: head control 01 with nod 1 and shake 2, AI noise
+        // cancelling 1/0/1/3/1, the scenario matrix, spatial audio off, game mode and effects off, touch controls off, and 5 minutes after disconnecting.
+        val s = QcySession(QcyModels.of(32891))
+        val ai = "5606010001030101"
+        val matrix = "562d" + "0100010102" + "0101010102" + "0102010202" + "0200010101" + "0201010102" + "0202010402" + "0300010400" + "0301010400" + "0302010402"
+        for (packet in listOf("ff03500101", "ff0a51080101020203000400", "ff0854" + ai.substring(2), "ff035b0101", "ff044a020000", "ff03100102", "ff041f020500")) {
+            s.receive(settings(packet))
+        }
+        s.receive(settings("ff2f" + matrix))
+        assertEquals(Setting.Toggle("qcy_head_control", true), setting(s, "qcy_head_control"))
+        assertEquals("accept", (setting(s, "qcy_head_nod") as Setting.Choice).value)
+        assertEquals("reject", (setting(s, "qcy_head_shake") as Setting.Choice).value)
+        assertEquals(Setting.Toggle("qcy_ai_anc", true), setting(s, "qcy_ai_anc"))
+        assertEquals("anc_noisy_3", (setting(s, "qcy_ai_2_1") as Setting.Choice).value)
+        assertEquals("off", (setting(s, "qcy_spatial") as Setting.Choice).value)
+        assertEquals(Setting.Toggle("qcy_game_mode", false), setting(s, "qcy_game_mode"))
+        assertEquals(Setting.Toggle("qcy_game_effects", false), setting(s, "qcy_game_effects"))
+        assertEquals(Setting.Toggle("qcy_touch_controls", false), setting(s, "qcy_touch_controls"))
+        assertEquals("5", (setting(s, "qcy_disconnect_power") as Setting.Choice).value)
+
+        assertEquals("ff03500100", packet(s.change(SettingChange.Toggle("qcy_head_control", false))))
+        assertEquals("ff0451020102", packet(s.change(SettingChange.Choice("qcy_head_nod", "reject"))))
+        assertEquals("ff085406040000000001", packet(s.change(SettingChange.Toggle("qcy_ai_anc", false))))
+        assertEquals("ff0756050201010301", packet(s.change(SettingChange.Choice("qcy_ai_2_1", "anc_indoor_2"))))
+        assertEquals("ff035b0102", packet(s.change(SettingChange.Choice("qcy_spatial", "fixed"))))
+        assertEquals("ff044a020100", packet(s.change(SettingChange.Toggle("qcy_game_mode", true))))
+        assertEquals("ff03100102", packet(s.change(SettingChange.Toggle("qcy_touch_controls", false))))
+        assertEquals("ff041f021e00", packet(s.change(SettingChange.Choice("qcy_disconnect_power", "30"))))
+    }
+
+    @Test
+    fun findMyEarbudsIsThePhonesSound() {
+        // The N65's panel has a findEar row (item 4B) but QCY's app sends nothing for it: it plays a looping sound on the phone, as Soundcore's phones do.
+        val s = QcySession(QcyModels.of(32891))
+        assertEquals(Setting.Action("find_phone", false), setting(s, "find_phone"))
+        assertEquals(emptyList<ByteArray>(), s.change(SettingChange.Press("find_phone")))
+        assertEquals(Setting.Action("find_phone", true), setting(s, "find_phone"))
+        assertEquals(emptyList<ByteArray>(), s.change(SettingChange.Press("find_phone")))
+        assertEquals(Setting.Action("find_phone", false), setting(s, "find_phone"))
     }
 
     @Test

@@ -183,6 +183,22 @@ class QcyJieliTest {
     }
 
     @Test
+    fun theN65sNewRowsGoInTheCustomCommand() {
+        // The N65 is a newer JieLi model (`jieli_custom`): head control, AI noise cancelling, the matrix, spatial audio, game mode and
+        // disconnect power all travel as QCY's items inside RCSP's custom command, not as JieLi attributes.
+        val n65 = QcyModels.of(32891)!!
+        val s = QcyJieliSession(n65)
+        val frames = s.start().map(::frame)
+        val asked = frames.filter { it.command && it.opcode == JieliWire.CUSTOM }
+            .flatMap { QcyPacket.parse(it.payload).map { entry -> if (entry.item == QcyItem.REQUEST) entry.u8(0) else entry.item } }
+        assertTrue(asked.containsAll(listOf(QcyItem.HEAD_ACTION, QcyItem.AI_ANC, QcyItem.AI_ANC_CONFIG, QcyItem.SPACE_AUDIO_MODE, QcyItem.GAME_CONFIG)), frames.joinToString { "${it.opcode}/${it.payload.size}" })
+        s.receive(answer(JieliWire.CUSTOM, "500101".hexBytes()))
+        val write = frame(s.change(SettingChange.Toggle("qcy_head_control", false))!!.single())
+        assertEquals(JieliWire.CUSTOM, write.opcode)
+        assertArrayEquals("500100".hexBytes(), write.payload)
+    }
+
+    @Test
     fun noiseControlInTheCustomCommand() {
         val s = QcyJieliSession(ht16)
         assertEquals(QcyProtocol.JIELI_CUSTOM, ht16.protocol)

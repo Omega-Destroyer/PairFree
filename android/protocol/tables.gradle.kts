@@ -1645,6 +1645,8 @@ abstract class GenerateQcyTables : DefaultTask() {
             // The switches whose off byte the panel gives as 00, and LDAC and two devices excluding each other (tools/import_qcy_panels.py --switches).
             val zeroOff = (d["zero_off"] as List<*>?).orEmpty().joinToString(", ", "setOf(", ")") { hex(it) }
             out.appendLine("        zeroOff = $zeroOff, ldacExcludesMultipoint = ${d["ldac_excludes_multipoint"] == true},")
+            out.appendLine("        touchEnable = ${d["touch_enable"] == true}, findTone = ${d["find_tone"] == true}, headControl = ${d["head_control"] == true},")
+            out.appendLine("        aiAnc = ${d["ai_anc"] == true}, spatialAudio = ${d["spatial_audio"] == true}, gameConfig = ${d["game_config"] == true}, disconnectPower = ${d["disconnect_power"] == true},")
             out.appendLine("    ),")
         }
         out.appendLine(")")

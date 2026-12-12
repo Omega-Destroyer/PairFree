@@ -54,6 +54,45 @@ object SonyRowFormat : RowFormatter {
     }
 }
 
+/**
+ * QCY's AI noise cancelling matrix (items 55 and 56) is keyed by activity and noise level (`qcy_ai_<activity>_<noise>`), and each cell's
+ * option is a packed mode, scene and level; the row's words say the activity and noise, its options what the earbuds do there.
+ */
+object QcyRowFormat : RowFormatter {
+    override fun title(key: String, words: RowWords): Word? {
+        if (!key.startsWith("qcy_ai_") || key == "qcy_ai_anc") return null
+        val parts = key.removePrefix("qcy_ai_").split('_')
+        if (parts.size != 2) return null
+        return Word("setting_qcy_ai_row", listOf(Word("setting_qcy_ai_activity_${parts[0]}"), Word("setting_qcy_ai_noise_${parts[1]}")))
+    }
+
+    override fun option(key: String, option: String, words: RowWords): List<Word>? {
+        if (key == "qcy_disconnect_power") {
+            return listOf(if (option == "off") Word("action_off") else Word("setting_qcy_minutes", listOf(option.toIntOrNull() ?: return null)))
+        }
+        if (!key.startsWith("qcy_ai_")) return null
+        if (option == "off") return listOf(Word("action_off"))
+        if (option == "adaptive") return listOf(Word("scene_adaptive"))
+        if (option.startsWith("transparency_")) {
+            val level = option.removePrefix("transparency_").toIntOrNull() ?: return null
+            return listOf(Word("setting_qcy_ai_target", listOf(Word("anc_transparency"), level)))
+        }
+        if (option.startsWith("anc_")) {
+            val parts = option.removePrefix("anc_").split('_')
+            val scene = when (parts.getOrNull(0)) {
+                "noisy" -> Word("setting_scene_noisy")
+                "commuting" -> Word("setting_scene_commuting")
+                "indoor" -> Word("scene_indoor")
+                "anti_wind" -> Word("scene_wind")
+                else -> return null
+            }
+            val level = parts.getOrNull(1)?.toIntOrNull() ?: return null
+            return listOf(Word("setting_qcy_ai_target", listOf(scene, level)))
+        }
+        return null
+    }
+}
+
 /** Baseus's gesture rows are keyed by button and press number (`baseus_gesture_<button>_<press>`), and its ANC cycle rows by two numbers. */
 object BaseusRowFormat : RowFormatter {
     override fun title(key: String, words: RowWords): Word? = if (key.startsWith("baseus_gesture_")) gesture(key) else null

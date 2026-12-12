@@ -118,6 +118,20 @@ public data class QcyModel(
     val ldacExcludesMultipoint: Boolean = false,
     /** The EQ goes as SOUNDPEATS' full curve on the EQ characteristic, type 00 (docs/soundpeats/PROTOCOL.md section 10.5). */
     val soundpeatsEq: Boolean = false,
+    /** The panel's touchEnable row: item 10 is "touch controls" (01 on, 02 off), not the older sleep mode. */
+    val touchEnable: Boolean = false,
+    /** The panel's findEar row: the phone plays the sound, as QCY's app sends nothing to the earbuds. */
+    val findTone: Boolean = false,
+    /** The panel's headControl row: item 50 on or off, the nod and shake actions in item 51. */
+    val headControl: Boolean = false,
+    /** The panel's aiANC row: item 54, its scenario matrices in items 55/56 and its preview in 5A. */
+    val aiAnc: Boolean = false,
+    /** The panel's spatialAudio row: item 5B, 01 off, 02 fixed, 03 head tracking. */
+    val spatialAudio: Boolean = false,
+    /** The panel's gameModePro row: item 4A, game mode and game sound effects. */
+    val gameConfig: Boolean = false,
+    /** The panel's disconnectPowerOff row: item 1F, minutes until the earbuds turn off after disconnecting. */
+    val disconnectPower: Boolean = false,
 ) {
     /** The vendor id as four hex digits, as PairFree's tables and reports name the model. */
     val code: String get() = vendorId.toString(16).uppercase().padStart(4, '0')

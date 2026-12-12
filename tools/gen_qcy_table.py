@@ -50,8 +50,9 @@ def noise(model):
     return ", ".join(parts) or "—"
 
 
-NAMES = {"music_mode": "sound mode (music, gaming, movie)", "touch_sensitivity": "touch sensitivity", "game_mode": "game mode", "sleep_mode": "sleep mode", "in_ear": "in-ear detection", "ldac": "LDAC", "multipoint": "two devices",
-         "wind_detection": "wind detection", "spatial_audio": "spatial audio", "dynamic_eq": "dynamic EQ", "adaptive_volume": "adaptive volume", "led": "status light"}
+NAMES = {"music_mode": "sound mode (music, gaming, movie)", "touch_sensitivity": "touch sensitivity", "game_mode": "game mode", "sleep_mode": "sleep mode", "touch_enable": "touch controls",
+         "in_ear": "in-ear detection", "ldac": "LDAC", "multipoint": "two devices", "wind_detection": "wind detection", "spatial_audio": "spatial audio",
+         "dynamic_eq": "dynamic EQ", "adaptive_volume": "adaptive volume", "led": "status light"}
 
 
 def features(model):
@@ -62,6 +63,10 @@ def features(model):
         out.append("timed power off")
     if model.get("touch") and model["protocol"] == "qcy":
         out.append("touch controls")
+    for flag, name in (("head_control", "head control"), ("ai_anc", "AI noise cancelling"), ("spatial_audio", "spatial audio"),
+                       ("game_config", "game mode and sound effects"), ("disconnect_power", "disconnect power off"), ("find_tone", "find my earbuds")):
+        if model.get(flag):
+            out.append(name)
     return ", ".join(out) or "—"
 
 

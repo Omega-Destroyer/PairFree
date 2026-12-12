@@ -6,12 +6,29 @@
   ],
   "complete": true,
   "titles": {
+    "qcy_ai_anc": "setting_qcy_ai_anc",
+    "qcy_disconnect_power": "setting_qcy_disconnect_power",
+    "qcy_game_effects": "setting_qcy_game_effects",
+    "qcy_game_mode": "game_mode",
+    "qcy_head_control": "setting_qcy_head_control",
+    "qcy_head_nod": "setting_qcy_head_nod",
+    "qcy_head_shake": "setting_qcy_head_shake",
     "qcy_music_mode": "setting_qcy_music_mode",
+    "qcy_spatial": "setting_op_spatial",
+    "qcy_touch_controls": "setting_sk_touch_control",
     "qcy_touch_sensitivity": "setting_qcy_touch_sensitivity"
   },
   "notes": {
+    "qcy_ai_anc": "setting_qcy_ai_anc_note",
+    "qcy_disconnect_power": "setting_qcy_disconnect_power_note",
+    "qcy_head_control": "setting_qcy_head_control_note",
     "qcy_music_mode": "setting_qcy_music_mode_note",
     "qcy_touch_sensitivity": "setting_qcy_touch_sensitivity_note"
+  },
+  "groups": {
+    "qcy_ai": "setting_qcy_ai_group",
+    "qcy_game": "setting_qcy_game_group",
+    "qcy_head": "setting_group_head_motion"
   },
   "options": {
     "t_qcy_music_mode": {
@@ -41,10 +58,35 @@
       "medium": [
         "setting_level_medium"
       ]
+    },
+    "t_qcy_head_action": {
+      "accept": [
+        "action_answer_call"
+      ],
+      "none": [
+        "action_none"
+      ],
+      "reject": [
+        "action_decline_call"
+      ]
+    },
+    "t_qcy_spatial": {
+      "fixed": [
+        "op_spatial_fixed"
+      ],
+      "head_tracking": [
+        "op_spatial_head"
+      ],
+      "off": [
+        "action_off"
+      ]
     }
   },
   "option_keys": {
+    "qcy_head_nod": "t_qcy_head_action",
+    "qcy_head_shake": "t_qcy_head_action",
     "qcy_music_mode": "t_qcy_music_mode",
+    "qcy_spatial": "t_qcy_spatial",
     "qcy_touch_sensitivity": "t_qcy_touch_sensitivity"
   },
   "option_prefixes": {}

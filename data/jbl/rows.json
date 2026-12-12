@@ -7,6 +7,7 @@
   "complete": true,
   "titles": {
     "jbl_aa_level": "setting_jbl_aa_level",
+    "jbl_assistant": "setting_jbl_assistant",
     "jbl_adaptive_anc": "setting_jbl_adaptive_anc",
     "jbl_anc_level": "setting_jbl_anc_level",
     "jbl_anc_style": "setting_jbl_anc_style",
@@ -67,6 +68,7 @@
     "jbl_fit_noise": "setting_jbl_fit_noise",
     "jbl_function_button": "setting_jbl_function_button",
     "jbl_hi_res": "setting_jbl_hi_res",
+    "jbl_hotword": "setting_jbl_hotword",
     "jbl_le_audio": "setting_jbl_le_audio",
     "jbl_leakage_comp": "setting_jbl_leakage_comp",
     "jbl_low_volume_eq": "setting_jbl_low_volume_eq",
@@ -136,11 +138,13 @@
   },
   "notes": {
     "jbl_adaptive_anc": "setting_jbl_adaptive_anc_note",
+    "jbl_assistant": "setting_jbl_assistant_note",
     "jbl_auto_compensation": "setting_jbl_auto_compensation_note",
     "jbl_case_find": "setting_jbl_case_find_note",
     "jbl_case_unlock": "setting_jbl_case_unlock_note",
     "jbl_case_wake": "setting_jbl_case_wake_note",
     "jbl_ear_tips": "setting_jbl_ear_tips_note",
+    "jbl_hotword": "setting_jbl_hotword_note",
     "jbl_le_audio": "setting_jbl_le_audio_note",
     "jbl_low_volume_eq": "setting_jbl_low_volume_eq_note",
     "jbl_personifi": "setting_jbl_personifi_note",
@@ -352,11 +356,37 @@
       "@any": [
         "{any}"
       ],
+      "active": [
+        "setting_jbl_style_active"
+      ],
       "adaptive": [
         "setting_jbl_style_adaptive"
       ],
       "off": [
         "action_off"
+      ],
+      "travel": [
+        "setting_jbl_style_travel"
+      ]
+    },
+    "t_jbl_assistant": {
+      "*": [
+        "{o}"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "alexa": [
+        "setting_jbl_assistant_alexa"
+      ],
+      "google": [
+        "setting_jbl_assistant_google"
+      ],
+      "phone": [
+        "setting_jbl_assistant_phone"
+      ],
+      "xiaowei": [
+        "setting_jbl_assistant_xiaowei"
       ]
     },
     "t_jbl_ear_tips": {
@@ -569,6 +599,7 @@
     "jbl_adaptive_anc": "t_jbl_",
     "jbl_anc_level": "t_jbl_",
     "jbl_anc_style": "t_jbl_anc_style",
+    "jbl_assistant": "t_jbl_assistant",
     "jbl_audio_limiter": "t_jbl_",
     "jbl_auracast_add": "t_jbl_",
     "jbl_auracast_code": "t_jbl_",
@@ -643,6 +674,7 @@
     "jbl_fit_noise": "t_jbl_",
     "jbl_function_button": "t_jbl_dial_1",
     "jbl_hi_res": "t_jbl_",
+    "jbl_hotword": "t_jbl_",
     "jbl_le_audio": "t_jbl_",
     "jbl_leakage_comp": "t_jbl_",
     "jbl_low_volume_eq": "t_jbl_",

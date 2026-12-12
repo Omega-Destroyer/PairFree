@@ -37,6 +37,7 @@
       "auto_off": "v1",
       "config": "jbl_club_one.json",
       "settings": ["personifi", "function_button", "touch_panel"],
+      "assistants": ["phone", "google", "alexa"],
       "eq": {
         "path": "club",
         "presets": "jbl_club_one",
@@ -65,6 +66,7 @@
         "video": [197, 53, 80, 250]
       },
       "settings": ["smart_audio_video", "voice_aware"],
+      "assistants": ["phone", "google", "alexa"],
       "auto_off": "v2",
       "auto_off_minutes": [15, 30, 60, 120],
       "eq": {
@@ -95,6 +97,7 @@
         "video": [197, 53, 80, 250]
       },
       "settings": ["smart_audio_video", "voice_aware"],
+      "assistants": ["phone", "google", "alexa"],
       "auto_off": "v2",
       "auto_off_minutes": [15, 30, 60, 120],
       "eq": {
@@ -125,6 +128,8 @@
         "video": [197, 53, 80]
       },
       "settings": ["smart_audio_video", "voice_aware", "function_button", "touch_panel", "anc_style"],
+      "assistants": ["phone", "google", "alexa"],
+      "hotword": true,
       "auto_off": "v2",
       "auto_off_minutes": [15, 30, 60, 120],
       "eq": {
@@ -155,6 +160,8 @@
         "video": [197, 41, 120]
       },
       "settings": ["smart_audio_video", "voice_aware", "find_buds", "gestures"],
+      "assistants": ["phone", "google", "alexa"],
+      "hotword": true,
       "auto_off": "v2",
       "auto_off_minutes": [15, 30, 60, 120],
       "eq": {
@@ -184,6 +191,7 @@
         "video": [197, 46, 120]
       },
       "settings": ["smart_audio_video", "voice_aware", "find_buds", "gestures"],
+      "assistants": ["phone", "google", "alexa"],
       "auto_off": "v2",
       "auto_off_minutes": [15, 30, 60, 120],
       "eq": {
@@ -213,6 +221,7 @@
         "video": [197, 46, 120]
       },
       "settings": ["smart_audio_video", "voice_aware", "find_buds", "gestures"],
+      "assistants": ["phone", "google", "alexa"],
       "auto_off": "v2",
       "auto_off_minutes": [15, 30, 60, 120],
       "eq": {
@@ -242,6 +251,7 @@
         "video": [197, 46, 120]
       },
       "settings": ["smart_audio_video", "voice_aware", "find_buds", "gestures"],
+      "assistants": ["phone", "google", "alexa"],
       "auto_off": "v2",
       "auto_off_minutes": [15, 30, 60, 120],
       "eq": {
@@ -271,6 +281,7 @@
         "video": [197, 46, 120]
       },
       "settings": ["smart_audio_video", "balance", "voice_aware", "find_buds", "gestures"],
+      "assistants": ["phone", "google", "alexa"],
       "auto_off": "v2",
       "auto_off_minutes": [15, 30, 60, 120],
       "eq": {
@@ -301,6 +312,8 @@
         "video": [197, 46, 80]
       },
       "settings": ["smart_audio_video", "voice_prompts", "balance", "voice_aware", "find_buds", "gestures", "fit_test", "aa_level"],
+      "assistants": ["phone", "google", "alexa"],
+      "hotword": true,
       "auto_off": "v2",
       "auto_off_minutes": [30, 60, 120],
       "eq": {
@@ -330,6 +343,7 @@
         "video": [197, 46, 120]
       },
       "settings": ["smart_audio_video", "voice_prompts", "balance", "voice_aware", "gestures", "touch_panel"],
+      "assistants": ["phone", "google"],
       "gesture_noise": 13,
       "eq": {
         "path": "a2",
@@ -358,6 +372,7 @@
         "video": [197, 46, 120]
       },
       "settings": ["smart_audio_video", "voice_prompts", "balance", "voice_aware", "safe_sound", "find_buds", "gestures", "ear_tips", "function_button", "touch_panel"],
+      "assistants": ["phone", "google"],
       "auto_off": "v2",
       "auto_off_minutes": [30, 60, 120],
       "eq": {
@@ -480,6 +495,8 @@
         "video": [197, 46, 80]
       },
       "settings": ["smart_audio_video", "voice_prompts", "balance", "voice_aware", "safe_sound", "spatial", "speak_to_chat", "gestures", "low_volume_eq", "psap", "auracast", "personifi", "le_audio", "aa_level", "function_button", "touch_panel"],
+      "assistants": ["phone", "google", "alexa"],
+      "hotword": true,
       "gesture_noise": 13,
       "eq": {
         "path": "a2",
@@ -509,6 +526,8 @@
         "video": [197, 46, 100]
       },
       "settings": ["smart_audio_video", "voice_prompts", "balance", "voice_aware", "safe_sound", "spatial", "find_buds", "gestures", "personifi", "le_audio"],
+      "assistants": ["phone", "google", "alexa"],
+      "hotword": true,
       "auto_off": "v2",
       "auto_off_minutes": [30, 60, 120],
       "eq": {
@@ -540,6 +559,8 @@
         "video": [197, 46, 80]
       },
       "settings": ["smart_audio_video", "voice_prompts", "balance", "voice_aware", "safe_sound", "find_buds", "gestures", "psap", "case_pages", "case_brightness", "case_notifications", "case_screen_saver", "case_clock", "fit_test", "case_info", "auracast", "personifi", "le_audio", "case_find", "aa_level", "function_button", "touch_panel"],
+      "assistants": ["phone", "google", "alexa"],
+      "hotword": true,
       "auto_off": "v2",
       "auto_off_minutes": [30, 60, 120],
       "eq": {
@@ -654,6 +675,7 @@
         "video": [197, 46, 80]
       },
       "settings": ["smart_audio_video", "voice_prompts", "balance", "voice_aware", "safe_sound", "find_buds", "gestures"],
+      "assistants": ["phone", "google"],
       "auto_off": "v2",
       "auto_off_minutes": [30, 60, 120],
       "eq": {
@@ -683,6 +705,8 @@
         "video": [197, 46, 80]
       },
       "settings": ["smart_audio_video", "voice_prompts", "balance", "voice_aware", "safe_sound", "find_buds", "gestures"],
+      "assistants": ["phone", "google", "alexa"],
+      "alexa_after": "2.0.0",
       "auto_off": "v2",
       "auto_off_minutes": [30, 60, 120],
       "eq": {
@@ -714,6 +738,8 @@
         "video": [197, 46, 80]
       },
       "settings": ["smart_audio_video", "voice_prompts", "balance", "voice_aware", "safe_sound", "find_buds", "gestures"],
+      "assistants": ["phone", "google", "alexa"],
+      "alexa_after": "4.0.0",
       "auto_off": "v2",
       "auto_off_minutes": [30, 60, 120],
       "eq": {
@@ -775,6 +801,9 @@
         "video": [197, 46, 50]
       },
       "settings": ["smart_audio_video", "voice_prompts", "balance", "voice_aware", "safe_sound", "spatial", "low_volume_eq", "gestures", "psap", "personifi", "aa_level", "function_button", "touch_panel"],
+      "assistants": ["phone", "google", "alexa"],
+      "assistant_headband": true,
+      "hotword": true,
       "eq": {
         "path": "a2_q10",
         "series": "live",
@@ -806,6 +835,9 @@
         "video": [197, 46, 100]
       },
       "settings": ["smart_audio_video", "voice_prompts", "balance", "voice_aware", "safe_sound", "spatial", "low_volume_eq", "gestures", "psap", "personifi", "aa_level", "function_button", "touch_panel"],
+      "assistants": ["phone", "google", "alexa"],
+      "assistant_headband": true,
+      "hotword": true,
       "eq": {
         "path": "a2_q10",
         "series": "live",
@@ -996,6 +1028,9 @@
         "video": [197, 46, 50]
       },
       "settings": ["smart_audio_video", "voice_prompts", "balance", "voice_aware", "safe_sound", "spatial", "low_volume_eq", "gestures", "psap", "personifi", "aa_level", "function_button", "touch_panel"],
+      "assistants": ["phone", "google", "alexa"],
+      "assistant_headband": true,
+      "hotword": true,
       "eq": {
         "path": "a2_q10",
         "series": "live",
@@ -1350,6 +1385,7 @@
         "video": [197, 46, 100]
       },
       "settings": ["smart_audio_video", "voice_prompts", "balance", "voice_aware", "safe_sound", "spatial", "low_volume_eq", "gestures", "psap", "personifi", "aa_level", "function_button", "touch_panel"],
+      "assistants": ["phone", "google"],
       "eq": {
         "path": "a2_q10",
         "series": "live",
@@ -1405,6 +1441,7 @@
         "video": [197, 46, 120]
       },
       "settings": ["smart_audio_video", "voice_prompts", "balance", "voice_aware", "gestures", "touch_panel"],
+      "assistants": ["phone", "google"],
       "gesture_noise": 13,
       "eq": {
         "path": "a2",
@@ -2461,7 +2498,8 @@
         "audio": [256, 53, 150, 400],
         "video": [197, 41, 100, 250]
       },
-      "settings": ["smart_audio_video", "voice_prompts", "voice_aware"],
+      "settings": ["smart_audio_video", "voice_prompts", "voice_aware", "anc_style"],
+      "anc_sub_modes": ["everyday", "active"],
       "eq": {
         "path": "airoha",
         "presets": "jbl_club_pro+_tws",
@@ -2545,6 +2583,7 @@
         "video": [197, 46, 120, 400]
       },
       "settings": ["smart_audio_video", "voice_prompts", "balance", "voice_aware", "find_buds", "fit_test", "aa_level"],
+      "assistants": ["phone", "google", "alexa"],
       "eq": {
         "path": "airoha",
         "presets": "jbl_live_free_2_tws",
@@ -2575,6 +2614,7 @@
         "video": [197, 46, 120, 250]
       },
       "settings": ["smart_audio_video", "voice_prompts", "balance", "voice_aware", "find_buds", "fit_test", "aa_level"],
+      "assistants": ["phone", "google", "alexa"],
       "eq": {
         "path": "airoha",
         "presets": "jbl_reflect_aero",
@@ -2601,6 +2641,7 @@
       "auto_off_minutes": [30, 60, 120],
       "auto_play_pause": true,
       "settings": ["voice_prompts", "balance", "voice_aware", "find_buds", "fit_test", "aa_level"],
+      "assistants": ["phone", "google", "alexa"],
       "eq": {
         "path": "airoha",
         "presets": "jbl_quantum_tws",
@@ -2655,6 +2696,7 @@
         "video": [197, 46, 100, 250]
       },
       "settings": ["smart_audio_video", "voice_prompts", "balance", "voice_aware", "safe_sound"],
+      "assistants": ["phone", "google", "alexa"],
       "eq": {
         "path": "airoha",
         "presets": "jbl_tune_670nc",
@@ -2684,6 +2726,7 @@
         "video": [197, 46, 100, 250]
       },
       "settings": ["smart_audio_video", "voice_prompts", "balance", "voice_aware", "safe_sound", "le_audio"],
+      "assistants": ["phone", "google", "alexa"],
       "eq": {
         "path": "airoha",
         "presets": "jbl_tune_670nc",
@@ -2939,6 +2982,7 @@
         "video": [197, 46, 100, 250]
       },
       "settings": ["smart_audio_video", "voice_prompts", "balance", "voice_aware", "safe_sound", "le_audio"],
+      "assistants": ["phone", "google"],
       "eq": {
         "path": "airoha",
         "presets": "jbl_tune_775nc",
@@ -2967,6 +3011,7 @@
         "video": [197, 46, 100, 250]
       },
       "settings": ["smart_audio_video", "voice_prompts", "balance", "voice_aware", "safe_sound", "le_audio"],
+      "assistants": ["phone", "google"],
       "eq": {
         "path": "airoha",
         "presets": "jbl_tune_775nc",
@@ -3007,7 +3052,7 @@
       "noise": "old",
       "modes": ["ambient_aware", "talk_thru"],
       "auto_play_pause": true,
-      "settings": ["find_buds", "function_button", "touch_panel"],
+      "settings": ["find_buds", "function_button", "touch_panel", "gestures_old"],
       "auto_off": "v1",
       "eq": {
         "path": "club",
@@ -3133,7 +3178,8 @@
         "audio": [256, 53, 200],
         "video": [197, 41, 150]
       },
-      "settings": ["smart_audio_video", "function_button", "touch_panel"],
+      "settings": ["smart_audio_video", "function_button", "touch_panel", "anc_style"],
+      "anc_sub_modes": ["everyday", "travel", "active"],
       "auto_off": "v2",
       "auto_off_minutes": [30, 60, 120],
       "eq": {
@@ -3189,7 +3235,8 @@
         "audio": [256, 53, 150],
         "video": [197, 53, 80]
       },
-      "settings": ["smart_audio_video", "function_button", "touch_panel"],
+      "settings": ["smart_audio_video", "function_button", "touch_panel", "anc_style"],
+      "anc_sub_modes": ["everyday", "active"],
       "auto_off": "v2",
       "auto_off_minutes": [30, 60, 120],
       "eq": {

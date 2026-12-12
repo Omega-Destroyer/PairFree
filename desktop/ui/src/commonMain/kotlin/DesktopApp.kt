@@ -278,9 +278,21 @@ class DesktopApp(
     /** Strings follow the settings. */
     private var strings = DesktopStrings(settings.language)
 
+    private var themeCache: Theme? = null
+    private var themeLook: String? = null
+    private var themeNight = false
+    private var themeAccent = 0
+
     private fun theme(): Theme {
         val sys = system()
-        return Theme(DesktopLook.byId(settings.look), sys.night, SystemTones(sys.accent))
+        val cached = themeCache
+        if (cached != null && themeLook == settings.look && themeNight == sys.night && themeAccent == sys.accent) return cached
+        return Theme(DesktopLook.byId(settings.look), sys.night, SystemTones(sys.accent)).also {
+            themeCache = it
+            themeLook = settings.look
+            themeNight = sys.night
+            themeAccent = sys.accent
+        }
     }
 
     /**
@@ -353,7 +365,7 @@ class DesktopApp(
         val box = Panel(Column(parts, 14f), 20f)
         val w = min(420f, width - 48f)
         box.place(ctx, (width - w) / 2f, 0f, w)
-        box.place(ctx, (width - w) / 2f, max(24f, (height - box.h) / 2f), w)
+        box.shift(max(24f, (height - box.h) / 2f))
         box.draw(ctx)
         val all = mutableListOf<Widget>()
         box.collect(all)

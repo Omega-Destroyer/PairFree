@@ -4492,6 +4492,40 @@
           "expect": "some"
         }
       ]
+    },
+    {
+      "id": "soundcore-sleep-a30-button-reset",
+      "brand": "soundcore",
+      "models": [
+        "Sleep A30 (D1301)"
+      ],
+      "status": "not-applicable",
+      "what": "A reset of the touch controls to their defaults (04 82) on the Sleep A30. The Soundcore app has no such control for it: the call that sends 04 82 (Cmm2BtDeviceManager.R3) is made by other models' custom-button screens (the Sleep A10's controller among them) and by nothing of the D1301.",
+      "reported": "docs/soundcore/PROTOCOL.md section 11 and the doc gaps baseline, owner request 2026-12-11",
+      "read": [
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/viewmodel/a6610/controller/A6610ControllerVM.java",
+          "what": "the Sleep A10's controller calls R3() (04 82); the D1301's activities and view models contain no such call"
+        },
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/activity/d1301/D1301MainActivity.java",
+          "what": "only a log line names resetCustomBtn; no call"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/activity/d1301",
+          "glob": ".*\\.java$",
+          "pattern": "D2\\(\\)\\.R3\\(\\)",
+          "expect": "none"
+        },
+        {
+          "root": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/viewmodel/a6610/controller",
+          "glob": "A6610ControllerVM\\.java$",
+          "pattern": "D2\\(\\)\\.R3\\(\\)",
+          "expect": "some"
+        }
+      ]
     }
   ]
 }

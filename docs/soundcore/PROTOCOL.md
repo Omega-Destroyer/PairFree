@@ -450,7 +450,7 @@ write rebuilt byte for byte in `data/soundcore/test_vectors.json` (`a6611_record
   then store the low four bits in both halves. Actions: 0 volume up, 1 volume down, 2 previous, 3 next,
   6 play or pause, 13 change mode (Bluetooth or sleep sounds), the Sleep A30's set without noise cancelling.
   The recording used 0, 2, 6, 13 and `F`; 1 is the left triple tap's default, and 3 is taken from the
-  Sleep A30. A reset to the defaults (`04 82`) was not recorded, so PairFree does not offer one.
+  Sleep A30. A reset to the defaults (`04 82`) is not offered: not-applicable, the Soundcore app has no such control for the A30 (checked: `Cmm2BtDeviceManager.R3`, the call that sends it, appears in the Sleep A10's controller and other models' custom-button screens and in nothing of the D1301).
 - **Sleep timer.** Off keeps the minutes. The recording set 120 and 30 minutes; PairFree offers 30
   minutes to 8 hours in half hours, from OpenSCQ30's note that the app goes up to 8 hours.
 

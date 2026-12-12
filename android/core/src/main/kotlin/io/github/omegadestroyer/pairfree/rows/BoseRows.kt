@@ -25,6 +25,11 @@ object BoseRows {
             "bose_head_gesture" to "setting_bose_head_gesture",
             "bose_latency" to "setting_bose_latency",
             "bose_le_audio" to "setting_bose_le_audio",
+            "bose_mode_anc" to "setting_bose_anc",
+            "bose_mode_auto" to "setting_bose_mode_auto",
+            "bose_mode_delete" to "setting_bose_mode_delete",
+            "bose_mode_new" to "setting_bose_mode_new",
+            "bose_mode_rename" to "setting_bose_mode_rename",
             "bose_modes_persist" to "setting_bose_modes_persist",
             "bose_motion_auto_off" to "setting_bose_motion_auto_off",
             "bose_on_head" to "setting_bose_on_head",
@@ -49,11 +54,20 @@ object BoseRows {
             "bose_default_mode" to "setting_bose_default_mode_note",
             "bose_latency" to "setting_bose_latency_note",
             "bose_le_audio" to "setting_bose_le_audio_note",
+            "bose_mode_auto" to "setting_bose_mode_auto_note",
+            "bose_mode_new" to "setting_bose_mode_new_note",
+            "bose_mode_rename" to "setting_bose_mode_rename_note",
             "bose_modes_persist" to "setting_bose_modes_persist_note",
             "bose_on_head" to "setting_bose_on_head_note",
             "bose_teams_button" to "setting_bose_teams_button_note",
             "bose_volume" to "setting_bose_volume_note",
             "bose_volume_control" to "setting_bose_volume_control_note",
+        ),
+        groups = mapOf(
+            "bose_modes" to "setting_group_bose_modes",
+        ),
+        groupNotes = mapOf(
+            "bose_modes" to "setting_bose_modes_note",
         ),
         options = mapOf(
             "t_bose_button_" to mapOf(
@@ -75,6 +89,19 @@ object BoseRows {
                 "volume_presets" to listOf("setting_bose_action_volume_presets"),
                 "wind_mode" to listOf("setting_bose_action_wind"),
             ),
+            "t_bose_mode_names" to mapOf(
+                "@any" to listOf("{any}"),
+                "Commute" to listOf("setting_bose_name_commute"),
+                "Focus" to listOf("setting_bose_name_focus"),
+                "Home" to listOf("setting_bose_name_home"),
+                "Music" to listOf("setting_bose_name_music"),
+                "Outdoor" to listOf("setting_bose_name_outdoor"),
+                "Relax" to listOf("setting_bose_name_relax"),
+                "Run" to listOf("setting_bose_name_run"),
+                "Walk" to listOf("setting_bose_name_walk"),
+                "Work" to listOf("setting_bose_name_work"),
+                "Workout" to listOf("setting_bose_name_workout"),
+            ),
             "t_bose_teams_button" to mapOf(
                 "*" to listOf("setting_bose_teams_combination"),
                 "@any" to listOf("{any}"),
@@ -89,6 +116,8 @@ object BoseRows {
             ),
         ),
         optionKeys = mapOf(
+            "bose_mode_new" to "t_bose_mode_names",
+            "bose_mode_rename" to "t_bose_mode_names",
             "bose_teams_button" to "t_bose_teams_button",
             "bose_volume_control" to "t_bose_volume_control",
         ),
@@ -96,6 +125,7 @@ object BoseRows {
             "bose_button_" to "t_bose_button_",
         ),
         choiceConfirms = mapOf(
+            "bose_mode_delete" to ChoiceConfirm("setting_bose_mode_delete_body({o})", "setting_bose_mode_delete_confirm"),
             "bose_peer_delete" to ChoiceConfirm("setting_sh_peer_delete_body({o})", "setting_sh_peer_delete_confirm"),
         ),
     )

@@ -558,7 +558,6 @@
     "OneMoreCommand.TRANSFER_START": "never sent or private: music upload, delete and the AI licence (hard rules: no uploads; no licence or identity data); checked: CmdKt.sendSppTransfer*, DispatcherKt typeDelMusic/typeGetAiLicense"
   },
   "soundcore": {
-    "SoundcoreCommand.AUTO_SWITCH_ONCE_ASLEEP": "blocked: the Sleep A30's sleep-triggered mode switch (`15 8F`, one byte); its state field is not in the layout PairFree holds for the A30 and no recording shows it; checked: OpenSCQ30 d1301 outbound packets, the A30 layout, docs/soundcore/SLEEP_A30_CAPTURE_GUIDE.md",
     "SoundcoreCommand.CALL_BUTTON_ACTION": "used by its number from data/soundcore/devices.json (the C30i's (A3330) button group, command 0487); the audit looks for the name",
     "SoundcoreCommand.CHARGING": "blocked: the earbuds' unasked notice that each earbud is charging (left, right, 1 while charging); a status with no setting, and the shared screens have no charging field to show it in; checked: commands.json note, A3936 recording",
     "SoundcoreCommand.CLEAR_USAGE_STATISTICS": "never sent or private: sleep alarms, clock sync, sleep history and usage statistics are personal data, and the counters' reset is never sent (docs/soundcore/PROTOCOL.md, recording research); checked: commands.json private and never_send flags",

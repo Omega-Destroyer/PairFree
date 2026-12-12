@@ -4340,6 +4340,226 @@
       "status": "open",
       "what": "Bose's app creates, renames and deletes modes and edits each mode's prompt, spatial audio, wind block and ANC toggle (31.6 SETGET, 31.7 user indices, 31.9 reset); PairFree writes a mode's level and wind switch only (docs/bose/PROTOCOL.md section 9 'Editing modes.' listed it with no registry item; 31.9 deletes a mode and is built only behind a confirmed delete).",
       "reported": "docs/bose/PROTOCOL.md section 9, found 2026-12-11"
+    },
+    {
+      "id": "soundcore-a20-controls",
+      "brand": "soundcore",
+      "models": [
+        "Soundcore Sleep A20"
+      ],
+      "status": "built",
+      "what": "The Sleep A20's listening mode (01 A9) and the one it starts in (10 95), touch tone (01 83), low battery prompt (10 82), auto power-off prompt (10 77) and mode switch prompt (10 75): the notes called them 'not confirmed' and 'not offered', but A6611AnalysisService.e1 and the More screen's provider read and write them.",
+      "reported": "owner, 2026-12-11 (fix all unbuilt settings); the doc-gap statements in PROTOCOL.md section 11",
+      "read": [
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/devicecmd/manager/product/a6611/A6611AnalysisService.java",
+          "what": "e1 reads curMode, defaultSleepMode, shutOffMode, the minutes, switchToSleepMode, connect tone, touch tone, low battery, the colour, the sounds, then the two prompts from firmware 1.38 and the case battery from 1.42"
+        },
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/activity/a6611/more/A6611MoreDataProvider.java",
+          "what": "the prompts page lists the low battery, auto-shutdown, touch and mode switch prompts; the model of each switch writes through PromptToneVM to CmmBtCmdService N3 (10 77), O1 (10 75), Z1 (01 83), X3 (10 82)"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/devicecmd/manager/product/a6611",
+          "glob": "A6611AnalysisService\\.java$",
+          "pattern": "setTouchToneSwitch",
+          "expect": "some"
+        },
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore",
+          "glob": "SoundcoreSession.kt",
+          "pattern": "commandFor",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "soundcore-reset-shared-controls",
+      "brand": "soundcore",
+      "models": [
+        "A3035",
+        "A3040",
+        "A3062",
+        "A3943",
+        "A3944",
+        "A3968",
+        "A3994",
+        "D1101",
+        "D1102",
+        "D1105",
+        "D1203",
+        "D1204",
+        "D1206",
+        "D1302",
+        "D1303",
+        "A6611"
+      ],
+      "status": "built",
+      "what": "The reset of the touch controls (04 82) on every model whose controls screen has the app's Reset footer; PairFree offered it on 40 models only (OpenSCQ30's list). A3909, A3910 and A3913 have no controls screen in the app, so none is offered there.",
+      "reported": "owner, 2026-12-11; the same failure as the A20 note",
+      "read": [
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/soundcore/control/fragment/LeftCustomFragment.java",
+          "what": "initView adds the reset footer to every controls screen unconditionally; the click goes to TwsCustomUIActivity.resetCustom"
+        },
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/soundcore/control/viewModel/CustomUIViewModel.java",
+          "what": "k sends Cmm2BtDeviceManager.R3, which is CmmBtCmdService.j0 (04 82), overridden by no product"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/devicecmd/manager/cmmbt2",
+          "glob": "CmmBtCmdService\\.java$",
+          "pattern": "SendCmdDataBean j0\\(\\)",
+          "expect": "some"
+        },
+        {
+          "root": "data/soundcore",
+          "glob": "devices\\.json$",
+          "pattern": "\"reset\": true",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "soundcore-sleep-alarms",
+      "brand": "soundcore",
+      "models": [
+        "Soundcore Sleep A20",
+        "Soundcore Sleep A30"
+      ],
+      "status": "built",
+      "what": "The alarms (14 01 reads the list, 14 81 sets one, 14 82 deletes one): up to five, with time, days, wake-up tune and, on the A30, volume and snooze. The command table called them private and the notes 'not confirmed'; private only means a recording leaves them out.",
+      "reported": "owner, 2026-12-11; PROTOCOL.md section 11",
+      "read": [
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/devicecmd/manager/cmmbt2/CmmBtCmdService.java",
+          "what": "p3 (14 01), m3 (14 81, 7 or 8 bytes), i4 (14 82)"
+        },
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/devicecmd/manager/product/d1301/D1301AnalysisService.java",
+          "what": "r0 reads eight-byte records; the default parser (Cmm2BtAnalysisRDService.r0) reads the A20 seven-byte ones"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore",
+          "glob": "SoundcoreAlarms.kt",
+          "pattern": "SET_SLEEP_ALARM",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "soundcore-sleep-sound-list",
+      "brand": "soundcore",
+      "models": [
+        "Soundcore Sleep A20",
+        "Soundcore Sleep A30"
+      ],
+      "status": "built",
+      "what": "The earbuds' own list of sounds (13 01) is read and shown, and the Sleep sound screen forgets a slot whose sound the earbuds report differently.",
+      "reported": "doc-gap statement in PROTOCOL.md section 14",
+      "read": [
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/devicecmd/manager/cmmbt2/Cmm2BtAnalysisRDService.java",
+          "what": "J2 parses the 13 01 reply: count, then slot, media id and kind per sound, then the slot playing and whether it plays"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore",
+          "glob": "SoundcoreSession.kt",
+          "pattern": "SLEEP_SOUND_LIST",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "soundcore-a3951-noise-cycle",
+      "brand": "soundcore",
+      "models": [
+        "A3930",
+        "A3931",
+        "A3935",
+        "A3951"
+      ],
+      "status": "built",
+      "what": "The noise-control cycle of the A3951 family: not a byte of the state but its own reply (06 02: ANC, transparency, normal, one byte each) and write (06 82, the same three bytes). The earlier pass looked in the state's button block only.",
+      "reported": "owner, 2026-12-11 (cycle byte on A3931, A3935 and A3951 unchecked)",
+      "read": [
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/spp/a3951/A3951DeviceManager.java",
+          "what": "A1 (A3931, A3935), C1 (A3951) and z1 (A3930) parse no cycle byte; Q0 asks 06 02, b0 reads three flags, Q1 writes 06 82 with three bytes"
+        },
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/viewmodel/a3951/A3951ControllerSelectedVM.java",
+          "what": "setAmbDetail(anc, trans, normal) is the user choice and calls Q1"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore",
+          "glob": "SoundcoreTouch.kt",
+          "pattern": "ambient_sound_mode_cycle_flags",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "soundcore-a30-auto-stop",
+      "brand": "soundcore",
+      "models": [
+        "Soundcore Sleep A30"
+      ],
+      "status": "open",
+      "what": "The Sleep A30's auto stop timer: 15 03 answers an enabled byte, minutes (two bytes), a byte and the seconds left (four); 15 85 writes the first four (OpenSCQ30 d1301 auto_stop_timer, 1 to 240 minutes). The D1301 screens never call P6 (the A20's writer), so what the app itself offers has not been found yet; read D1301SleepAudioSettingsPopup and the D1301 main view model for the timer, then build it beside the A20's.",
+      "reported": "the audit of OpenSCQ30 features against the session (d1301_auto_stop_timer), 2026-12-12",
+      "read": [
+        {
+          "path": "E:/Builds/research/OpenSCQ30/lib/src/devices/soundcore/d1301/modules/auto_stop_timer/setting_handler.rs",
+          "what": "one toggle and a 1 to 240 minute range"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "soundcore-d1302-d1303-alarms",
+      "brand": "soundcore",
+      "models": [
+        "Anker Sleep Earbuds 4 Pro",
+        "Anker Sleep Earbuds 4"
+      ],
+      "status": "open",
+      "what": "The Sleep Earbuds 4 and 4 Pro's wake-up alarms: the app's D1303AlarmSettingActivity and the sleep cycle screens (d130203_wakeupalarm_*: bedtime, wake-up, sleep duration, sleep reminder, alarm sound, snooze, volume, up to 7 cycles) write the same 14 81 record (eight bytes) with their own sheets; the tune names and the cycle logic are still unread.",
+      "reported": "found while building the A20 and A30 alarms, 2026-12-12",
+      "read": [
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/devicecmd/manager/product/d1303/D1303AnalysisService.java",
+          "what": "r0 reads eight-byte alarm records like the A30"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "soundcore-a20-sleep-sounds",
+      "brand": "soundcore",
+      "models": [
+        "Soundcore Sleep A20"
+      ],
+      "status": "open",
+      "what": "The Sleep A20's sleep sounds beyond the timer: choosing which sound plays (13 02), the sound volume, the smart switch sound (d7) and the bedtime and alarm reminders the screens set (Y6), seen as calls on Cmm2BtDeviceManager from the a6611 screens (A6611MainActivity, A6611AudioLibraryActivity, SleepSettingViewModel, ScheduleShutdownViewModel). Read each, then build or record why not.",
+      "reported": "found while reading the A20 screens, 2026-12-12",
+      "read": [
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/activity/a6611/v2/scheduledShutdown/viewModel/ScheduleShutdownViewModel.java",
+          "what": "calls P6, the A20 playback setting writer; its screen has more rows than PairFree shows"
+        }
+      ],
+      "evidence": []
     }
   ]
 }

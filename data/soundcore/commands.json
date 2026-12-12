@@ -114,6 +114,7 @@
      "note": "The earbuds send the sound modes after a change."},
     {"id": "set_sound_modes", "command": "0681", "source": "openscq30", "confirmed": ["A3936"],
      "note": "Body: the sound modes block, 6 bytes on the A3936; byte 0: 0 noise cancelling, 1 transparency, 2 normal."},
+    {"id": "sound_mode_cycle_read", "command": "0602", "source": "soundcore_app", "note": "The A3951 family's noise cycle: no body to ask, the reply is three bytes, 1 when ANC, transparency and normal are in the cycle (Soundcore 5.0.35 `A3951DeviceManager.Q0`, `b0`). `06 82` writes the same three bytes (`Q1`)."},
     {"id": "sound_mode_cycle", "command": "0682", "source": "openscq30",
      "note": "Which noise modes the noise-control touch action cycles through. Body: 1 noise cancelling + 2 transparency + 4 normal; on models with a TWS cycle, the low four bits with both earbuds in, the high four with one."},
     {"id": "dual_connections_devices", "command": "0B01", "source": "openscq30", "confirmed": ["A3936"], "private": true,

@@ -450,7 +450,11 @@ write rebuilt byte for byte in `data/soundcore/test_vectors.json` (`a6611_record
   then store the low four bits in both halves. Actions: 0 volume up, 1 volume down, 2 previous, 3 next,
   6 play or pause, 13 change mode (Bluetooth or sleep sounds), the Sleep A30's set without noise cancelling.
   The recording used 0, 2, 6, 13 and `F`; 1 is the left triple tap's default, and 3 is taken from the
-  Sleep A30. A reset to the defaults (`04 82`) was not recorded, so PairFree does not offer one.
+  Sleep A30. The reset to the defaults (`04 82`, no body) is built (2026-12-12): the Sleep A20's Controls button opens the app's shared touch-control screen
+  (`A6611MainActivity` routes to `TwsCustomUIActivity`), whose `LeftCustomFragment.initView` adds the reset footer and `CustomUIViewModel.k` sends `CmmBtCmdService.j0`.
+  The same footer is on every model that screen serves (A3035, A3040, A3062, A3943, A3944, A3968, A3994, D1101, D1102, D1105, D1203, D1204, D1206, D1302, D1303 got
+  `reset` in `devices.json` the same day, each model's own main activity read); the Liberty 2 Pro, Air2 and Liberty 2 (A3909, A3910, A3913) have no controls screen in the
+  app, so none is offered. Not recorded on earbuds.
 - **Sleep timer.** Off keeps the minutes. The recording set 120 and 30 minutes; PairFree offers 30
   minutes to 8 hours in half hours, from OpenSCQ30's note that the app goes up to 8 hours.
 
@@ -460,9 +464,38 @@ the faker gives five alarms of seven bytes); `05 03`, `05 83`, `15 01`, `15 88`,
 the sleep logs and their transfer, which hold the user's sleep times; and `01 A9` with 1 and then 0,
 which the earbuds answer with `01 14` and `13 03`, and which the user's list of changes would explain.
 
-Not yet confirmed, so not offered: the alarm (58-61), sleep mode (65), touch tone (75), the low
-battery prompt (76), and the prompts for auto power-off and for switching modes (124-125). Each needs
-a recording in which the user changes it, with the change written down.
+**Read from the app (Soundcore 5.0.35, `A6611AnalysisService.e1` and the screens' views, 2026-12-12), built, none recorded changing.** Byte numbers are this
+document's (the app's minus 9); the recording's reply confirms where each sits (a user's 131-byte reply and OpenSCQ30's faker state agree with the parser):
+
+| Byte | What | Write |
+|---|---|---|
+| 65 | listening mode (0 Bluetooth, 1 sleep sounds) | `01 A9` (`setCurMode`) |
+| 66 | the mode it starts in | `10 95` |
+| 67-70 | play mode (0, 1 until I fall asleep with the minutes as the limit, 2 all night; the recording's "off"), minutes, switch to sleep mode flag | `15 85` |
+| 74 | connection tone (no screen of the A20 shows it) | |
+| 75 | touch tone | `01 83` |
+| 76 | low battery prompt | `10 82` |
+| 122-123 | sleep data switch, smart music change index (no setting in the screens read) | |
+| 124 | auto power-off prompt (from firmware 1.38) | `10 77` |
+| 125 | mode switch prompt (from firmware 1.38) | `10 75` |
+| 126 | the case's battery (from firmware 1.42) | |
+
+`10 77` and `10 75` are the A20's numbers for the prompts; the Sleep A30's own are `10 9E` and `10 9F` (`devices.json` `commands` names the A20's). Reply bytes 124 to 126 are
+optional, so a reply of older firmware is still read.
+
+**Alarms (built 2026-12-12, not tried).** `14 01` answers with one record per alarm, back to back: slot (0 to 4), 1 when on, the minutes since midnight (two bytes,
+little-endian), the days (bit 7 Sunday down to bit 1 Saturday), the wake-up tune, the volume, and on the Sleep A30 the snooze minutes; the A20's records are seven bytes
+(`Cmm2BtAnalysisRDService.r0`) and the A30's eight (`D1301AnalysisService.r0`). `14 81` writes one alarm as eight bytes (`CmmBtCmdService.m3`; the A20's screen sends a snooze of 0 and no
+volume of its own) and `14 82` deletes the slot named by its byte. OpenSCQ30 captured an A30 write (09:20, weekends, tune 0, volume 50, snooze 10, slot 1) and a test rebuilds it. The A20's
+tunes are Serenity, Spring Rain, Explore and Puppy (`a6611_alarm_sounds1` to 4); the A30's Nature, Glow, Rhythm and Bloom; the A30's snooze is 5 or 10 minutes. PairFree edits one alarm
+on a sheet and sends it when the user saves (`SoundcoreAlarms`); it does not set the earbuds' clock (the Soundcore app does, `01 A6`). The Sleep Earbuds 4 and 4 Pro (D1302, D1303) use sleep cycles with
+their own sheets, not this list; open in `data/completeness.json`.
+
+**Sounds on the earbuds.** `13 01` (`CmmBtCmdService.g2`; reply `Cmm2BtAnalysisRDService.J2`): a count, then each sound's slot, its media ID (eight bytes, little-endian) and its kind (0 reads
+as 2), then the slot playing and whether it plays. PairFree asks for it with the alarms, shows the sounds on the Device tab, and the Sleep sound screen forgets what it sent to a slot
+whose sound the earbuds report otherwise (`SleepLibrary.reconcile`). **The Sleep A30's switch to the sleep sounds once asleep** (`15 8F`, one byte) and what to do then (`15 85` with `FF FF FF` and 0 pause or
+1 play the sleep sounds) are rows too. Still to build, open as `soundcore-a30-auto-stop` in `data/completeness.json`: the A30's auto stop timer (`15 03` answers an enabled byte, the minutes as two bytes, a byte and the seconds left as four; `15 85` writes the first
+four): OpenSCQ30 allows 1 to 240 minutes, and the Sleep A30's own screens never call `P6`, the A20's timer writer, so what the app offers is still to be read.
 
 ## 12. Q20i (A3004)
 
@@ -724,8 +757,10 @@ Git). What PairFree took from it, and what it did to the models and to pull requ
      PairFree carries a port of FFmpeg's `sbc` encoder (from BlueZ's codec, LGPL-2.1-or-later, credited in the file): 8 subbands, 16 blocks, loudness
      allocation, bitpool 60 / 32 at 16 kHz and 28 / 14 at 32 kHz for 128 / 72 kb/s (frames of 128, 72, 64 and 36 bytes). `SbcEncoderTest` compares its output
      byte for byte with FFmpeg's (PyAV 17) at all four settings. Any further option in the app's FFmpeg command line (beyond rate, channels
-     and bit rate) was not checked here. The AAC branch and the decoding of the user's own audio files (MP3, M4A and so on) to
-     16-bit mono PCM are not built; Android's `MediaCodec` does the decoding in the app.
+     and bit rate) was not checked here. The AAC branch does not apply to the A30: the app takes it only for the D1105
+     (`MusicDownloadManager.c` returns audio type 1 for D1105 alone; `AudioMixHelper.B` gives the D1105 its own 96 kb/s, 32 kHz settings), and the A30 gets SBC. The app has no
+     decoding of the user's own files at all (it mixes the sounds its server lists with FFmpeg's `amix`); the user's MP3, M4A and other files are decoded by PairFree itself with
+     Android's `MediaCodec` to 16-bit mono PCM (`SleepSound.prepare`), which is built.
   3. Media IDs: PairFree picks a random positive 64-bit ID (`SleepUploader`) and the screen says so. Not settled: whether the earbuds accept it. Blocked from the app: the app takes them from its server (`getIdFromServer`) and no source says whether the earbuds accept an ID PairFree picks; checked:
      `SLEEP_A30_UPLOAD_PROTOCOL_5_0_35.md` section 8 and the evidence JSON's `unresolved` list.
   4. The transport: built (`BesLink`, `BesUploadRunner`): a second RFCOMM socket on `66666666-6666-6666-6666-666666666666` opened beside the control channel,
@@ -735,16 +770,16 @@ Git). What PairFree took from it, and what it did to the models and to pull requ
      bytes).
      The catalogue (`SleepLibrary`, kept in `files/sleep/` on the phone): a sound is identified by the SHA-256 of its encoded audio and sound type, so the
      same audio keeps the media ID it was first given and is stored once; PairFree remembers which sound it last sent to each slot of each earbud and does
-     not send it again unless asked ("send anyway"). It does not read the earbuds' inventory (`13 01`), so a slot changed by the Soundcore app since is not
-     noticed. The prepared container is kept, so a catalogued sound is sent again without the original file.
+     not send it again unless asked ("send anyway"). It reads the earbuds' inventory (`13 01`, section 11), and a slot whose sound the earbuds report differently (changed by the Soundcore app since) is forgotten
+     (`SleepLibrary.reconcile`, called by the Sleep sound screen). The prepared container is kept, so a catalogued sound is sent again without the original file.
   5. Acceptance: the screen asks for an opt-in switch and a confirmation before anything is sent, and says it is untested. No independently prepared file has been played by an A30 (research section 10). The transfer is the app's firmware-update machinery with the
      music-file settings (`upgradeType 2`, user flag 1); PairFree's rule is that such traffic goes only behind an explicit confirmation and an opt-in, and
      the first real test is the issue's author's A30.
   Local playback itself needs none of this: the listening mode `01 A9` (0 Bluetooth, 1 local) is in the Device tab since 0.9.0, so a sound the Soundcore app
   already put on the earbuds plays in local mode from PairFree.
 - **Not recoverable from the app.** The online product catalogue (HTTP 401 without an account) and the screens' view models (native code in the 5.0.35
-  restoration). The Sleep A30's audio upload is in the research branch's `SLEEP_A30_UPLOAD_PROTOCOL_5_0_35.md`; PairFree builds none of it
-  (section 13).
+  restoration). The Sleep A30's audio upload is in the research branch's `SLEEP_A30_UPLOAD_PROTOCOL_5_0_35.md`; PairFree builds the upload (this section) and the
+  reading of the earbuds' sounds (section 11).
 
 ## Issues 76 and 79 (2026-11-27)
 

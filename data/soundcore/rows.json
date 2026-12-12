@@ -137,7 +137,9 @@
     "sc_alarm_volume": "setting_baseus_alarm_volume",
     "sc_alarm_snooze": "setting_baseus_alarm_snooze",
     "sc_sleep_sound_count": "setting_sc_sleep_sound_count",
-    "sc_sleep_sound_slots": "setting_sc_sleep_sound_slots"
+    "sc_sleep_sound_slots": "setting_sc_sleep_sound_slots",
+    "sc_sleep_auto_switch": "setting_sleep_auto_switch_once_asleep",
+    "sc_sleep_post_audio": "setting_sleep_post_sleep_audio"
   },
   "notes": {
     "d1205_adaptive": "setting_adaptive_noise_note",
@@ -534,6 +536,20 @@
       "@any": [
         "{any}"
       ]
+    },
+    "t_sc_sleep_post_audio": {
+      "@any": [
+        "{any}"
+      ],
+      "*": [
+        "{H}"
+      ],
+      "pause": [
+        "setting_sleep_post_sleep_pause"
+      ],
+      "local": [
+        "setting_sleep_post_sleep_local"
+      ]
     }
   },
   "option_keys": {
@@ -583,7 +599,8 @@
     "sc_transparency_kind": "t_sc_transparency_kind",
     "sc_voice_language": "t_sc_voice_language",
     "sc_alarm_tune": "t_sc_alarm_tune",
-    "sc_alarm_snooze": "t_sc_alarm_snooze"
+    "sc_alarm_snooze": "t_sc_alarm_snooze",
+    "sc_sleep_post_audio": "t_sc_sleep_post_audio"
   },
   "option_prefixes": {},
   "confirm": {
@@ -658,7 +675,11 @@
     "setting_sc_sleep_sound_count": "Sounds on the earbuds",
     "setting_sc_sleep_sound_slots": "Slots and sound IDs",
     "setting_sc_sleep_sounds": "Sleep sounds",
-    "setting_sc_vocal_mode": "Vocal mode"
+    "setting_sc_vocal_mode": "Vocal mode",
+    "setting_sleep_auto_switch_once_asleep": "Switch to sleep sounds once asleep",
+    "setting_sleep_post_sleep_audio": "Once asleep",
+    "setting_sleep_post_sleep_local": "Play the sleep sounds",
+    "setting_sleep_post_sleep_pause": "Pause the audio"
   },
   "title_prefixes": {
     "sc_alarm_switch_": "{last}",

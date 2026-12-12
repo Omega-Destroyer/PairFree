@@ -567,10 +567,12 @@ A read's payload lists feature ids (two bytes each); a write's gives per feature
 value's length (two bytes each) and the value. An answer's or notification's first packet
 starts with a status code (two bytes, 0 when all is well) and then the same records as a write.
 JBL's app splits payloads over 497 bytes into several packets and joins answers by index.
-PairFree asks for the features page by page, at most ten per read: the core (product id,
-firmware, battery, noise, auto-off) first, then the dashboard's settings, PersoniFi, the UI4
-gestures and finally LE Audio and ambient sound control. A feature the earbuds refuse then costs
-only its own page, not the product id, battery or noise.
+PairFree sends every protocol 4 packet in parts of the link's MTU less 15 bytes, each with the
+part count and its index, so a link that settles at the least MTU (23) still carries a read
+longer than one ATT write. It asks for the features page by page, at most ten per read: the core
+(product id, firmware, battery, noise, auto-off) first, then the dashboard's settings, PersoniFi,
+the UI4 gestures and finally LE Audio and ambient sound control. A feature the earbuds refuse
+then costs only its own page, not the product id, battery or noise.
 
 Features PairFree uses (`DeviceInfoFeature5`): `4` product id (two bytes), `12` firmware (its
 bytes, shown joined by dots), `13` and `14` the left and right earbud's battery, `7939` the

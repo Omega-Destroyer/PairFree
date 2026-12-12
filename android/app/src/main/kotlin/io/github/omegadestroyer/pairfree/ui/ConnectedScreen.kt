@@ -160,6 +160,13 @@ internal fun ConnectedScreen(
         SoundcoreHearingScreen(host, onClose = { hearingTest = false })
         return
     }
+    val soundcoreHearId5 = if (ownHearing is OwnHearingTest.SoundcoreHearId5) remember(device.address, state) { actions.soundcoreHearId5() } else null
+    if (hearingTest && soundcoreHearId5 != null) {
+        // As the Oneplus test: the hold on the channel that was there when the screen opened stays until it closes.
+        val host = remember { soundcoreHearId5 }
+        SoundcoreHearId5Screen(host, onClose = { hearingTest = false })
+        return
+    }
     val qcyHearing = ownHearing as? OwnHearingTest.Qcy
     if (hearingTest && qcyHearing != null) {
         QcyPersonalScreen(qcyHearing.spec, actions::sendFrames, onClose = { hearingTest = false })
@@ -187,7 +194,7 @@ internal fun ConnectedScreen(
                 Tab.SOUND -> SoundScreen(
                     eq, eqActions, if (Brands[device.brand].offersRecording) actions::openCapture else null, settings, actions::changeSetting,
                     unavailableNote = Brands[device.brand].eqNote(device).text,
-                    onHearingTest = if (samsungHearing || qcyHearing != null || jblPersonifi != null || soundcoreHearing != null || oneplusTest != null || hearing != null) ({ hearingTest = true }) else null,
+                    onHearingTest = if (samsungHearing || qcyHearing != null || jblPersonifi != null || soundcoreHearing != null || soundcoreHearId5 != null || oneplusTest != null || hearing != null) ({ hearingTest = true }) else null,
                     onFinder = if (eq != null && eq.target.hasCustom) ({ finder = true }) else null,
                 )
                 Tab.CONTROLS -> ControlsScreen(device, state, actions, touch, settings)

@@ -124,7 +124,7 @@
         "audio": [256, 53, 150],
         "video": [197, 53, 80]
       },
-      "settings": ["smart_audio_video", "voice_aware", "function_button", "touch_panel"],
+      "settings": ["smart_audio_video", "voice_aware", "function_button", "touch_panel", "anc_style"],
       "auto_off": "v2",
       "auto_off_minutes": [15, 30, 60, 120],
       "eq": {

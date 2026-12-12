@@ -198,7 +198,7 @@ QCY's control panels pack each noise state as one number: `mode << 16 | scene <<
     The panels name scenes 1 and 3 the other way round on some models; PairFree goes by each model's
     panel.
   - Mode 2 is off.
-  - Mode 3 (on two models 4) is transparency, with a level in the value (up to seven).
+  - Mode 3 (on two models 4) is transparency, with a level in the value (up to seven). The N65's 2.0.11 takes `030103` to `030106` (four levels) and turns noise control off for lower values, so its table starts at `030103` (read on the earbuds, 2026-12-12).
   - QCY's app sends transparency at scene 1, value 0 as scene 2 (`QCYHeadsetClient.setNoiseMode`).
 - **Older models:** one byte, sent as item `0C`: `0x02` off, `0x41`-`0x43`, `0x51`-`0x53`, `0x61`-`0x63`
   and `0x71` the scenes, `0xA0`-`0xA6` transparency.

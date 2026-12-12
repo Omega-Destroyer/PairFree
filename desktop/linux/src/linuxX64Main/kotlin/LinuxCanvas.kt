@@ -44,6 +44,7 @@ import io.github.omegadestroyer.pairfree.linux.gtk.pango_layout_set_text
 import io.github.omegadestroyer.pairfree.shell.PathCommand
 import io.github.omegadestroyer.pairfree.ui.Canvas
 import io.github.omegadestroyer.pairfree.ui.Font
+import io.github.omegadestroyer.pairfree.ui.TextWidthCache
 import kotlinx.cinterop.CPointer
 import kotlinx.cinterop.alloc
 import kotlinx.cinterop.cstr
@@ -176,7 +177,11 @@ internal class LinuxCanvas(private val cr: CPointer<cairo_t>) : Canvas {
 
     override fun textWidth(text: String, font: Font): Float {
         if (text.isEmpty()) return 0f
-        return measure(text, font).width / PANGO_SCALE.toFloat()
+        return widths.width(text, font, 1f) { measure(text, font).width / PANGO_SCALE.toFloat() }
+    }
+
+    private companion object {
+        val widths = TextWidthCache()
     }
 
     override fun lineHeight(font: Font): Float = font.size * 1.4f

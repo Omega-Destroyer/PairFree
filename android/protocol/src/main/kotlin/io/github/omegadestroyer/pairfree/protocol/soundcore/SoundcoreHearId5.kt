@@ -566,6 +566,11 @@ public class HearId5Test(profile: HearId5Profile? = null, private val random: Ra
             arms[winner1] = refined(winner1, winner2, profile.groupArms)
             agents[winner1] = SavageAgent(3, agentRng())
         }
+        // The library loads a saved family's counts only into an agent that holds the same curves (`Dueling_Agent::load_state_from_json`), in the saved order; the
+        // refined curves of a later test are not the saved ones, so from the third test on the family starts again.
+        val now = arms.getValue(winner1)
+        if (!profile.groupArms.all { saved -> now.any { HearId5Tables.matches(it, saved) } }) return
+        arms[winner1] = profile.groupArms
         val g = profile.group
         if (g.size == 3 + 27) {
             val agent = agents.getValue(winner1)
@@ -757,4 +762,42 @@ public class HearId5Test(profile: HearId5Profile? = null, private val random: Ra
         /** The rounds of a test: three between the families, three inside the winner and the result against the flat curve. */
         public const val ROUNDS: Int = 7
     }
+}
+
+/**
+ * HearID 5 on the earbuds: which models the Soundcore app opens it for, and what it writes (`A3875HearId5PreferenceVM.sendEqDataToDevice` and its siblings, then
+ * `Cmm2BtDeviceManager.O5`, `CmmBtCmdService.m6`, the `03 8A` of [SoundcoreNormalizedEqualizer]). A curve being tried goes with the HearID switch on and state 2, the one kept
+ * with state 1 and the time the test ended, and leaving the test with state 3 and a single empty filter. Not tried on earbuds.
+ */
+public object SoundcoreHearId5 {
+    /** The AeroFit 2 Pro, the Liberty 5 Pro pair, the AeroClip 2, the P42i, the Liberty Buds 2, the Q31i and the Space 2 Pro: the models whose Soundcore screens hold HearID 5 (`HearId5Utils`, `A3875HearId5PreferenceActivity`). */
+    public val MODELS: Set<String> = setOf("A3875", "D1203", "D1204", "D1105", "D1205", "D1206", "D1404", "D1406")
+
+    public const val TRIAL: Int = 2
+    public const val KEPT: Int = 1
+    public const val LEFT: Int = 3
+
+    public fun supports(model: String?): Boolean = model in MODELS
+
+    /** The position of the preset the earbuds hold, which every write passes on (`getEqDetails().getEqIndex()`); the custom position where the state has none. */
+    internal fun position(model: String, state: SoundcoreState?): Int {
+        if (state == null) return SoundcoreNormalizedEqualizer.CUSTOM
+        if (model == "A3875") {
+            val b = state.field("equalizer")
+            if (b != null && b.size >= 2) return (b[0].toInt() and 0xFF) or ((b[1].toInt() and 0xFF) shl 8)
+            return SoundcoreNormalizedEqualizer.CUSTOM
+        }
+        return SoundcoreNormalizedEqualizer.position(state) ?: SoundcoreNormalizedEqualizer.CUSTOM
+    }
+
+    /** The write of [curve] in [hearIdState] ([TRIAL], [KEPT] or [LEFT]), stamped [time] (seconds since 1970). */
+    public fun write(model: String, state: SoundcoreState?, curve: List<SoundcoreFilter>, hearIdState: Int, time: Long): SoundcorePacket =
+        SoundcorePacket(SoundcoreCommand.EQ_NORMALIZED, SoundcoreNormalizedEqualizer.body(position(model, state), true, hearIdState, time, curve))
+
+    /** Leaving the test: state 3 with one empty filter, which gives the earbuds back their own equalizer. */
+    public fun leave(model: String, state: SoundcoreState?, time: Long): SoundcorePacket =
+        SoundcorePacket(
+            SoundcoreCommand.EQ_NORMALIZED,
+            SoundcoreNormalizedEqualizer.body(position(model, state), false, LEFT, time, listOf(SoundcoreFilter(0, 0f, 0f, 0f))),
+        )
 }

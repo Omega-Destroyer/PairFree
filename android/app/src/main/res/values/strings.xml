@@ -622,8 +622,8 @@
     <string name="setting_jbl_style_travel">Travel</string>
     <string name="setting_jbl_style_active">Active</string>
     <string name="setting_jbl_assistant">Voice assistant</string>
-    <string name="setting_jbl_assistant_note">The assistant the earbuds talk to when you hold a touch control. Google Assistant and Alexa have to be set up in their own apps first; PairFree moves the hold of the touch controls to the one you pick, as JBL's app does.</string>
-    <string name="setting_jbl_assistant_phone">Phone's own assistant</string>
+    <string name="setting_jbl_assistant_note">The assistant the earbuds talk to when you hold a touch control. Google Assistant and Alexa have to be set up in their own apps first; PairFree moves the hold of the touch controls to the one you pick, as JBL\'s app does.</string>
+    <string name="setting_jbl_assistant_phone">Phone\'s own assistant</string>
     <string name="setting_jbl_assistant_google">Google Assistant</string>
     <string name="setting_jbl_assistant_alexa">Amazon Alexa</string>
     <string name="setting_jbl_assistant_xiaowei">Tencent Xiaowei</string>

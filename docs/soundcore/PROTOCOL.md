@@ -683,7 +683,9 @@ Git). What PairFree took from it, and what it did to the models and to pull requ
   positions per ear, a big-endian time), the buttons come as four bytes on the A3909 and A3913 and, on the A3910, as enable and function pairs with a
   wear detection byte from 51 bytes and the single taps from 55. The writes are `04 81` (side, gesture, one function byte on this family; the newer
   `CmmBtCmdService` packs two nibbles under the same command), `04 83` (side, gesture, enabled), `02 81` (an index and eight positions per ear) and `03 82`
-  (HearID). The A3909 and A3913 carry a transparency switch byte after the buttons that PairFree does not read.
+  (HearID). The A3909 and A3913 carry a transparency switch byte after the buttons (offset 44 here; 48 on the A3910's longer layout), which PairFree reads
+  (`transparency_switch`, optional) and the `06 01` notification repeats. No control is offered: the Soundcore app has none (no screen uses the value) and its write `06 81`
+  has no sender in 2.9.9, 3.3.0 or 5.0.35 (not-applicable: the app has no such control; checked: `A3909DeviceManager`, `A3909Dispatch`, `A3909EventAdapter`, the A3909 activities).
 - **The parametric equalizer (`03 8A`).** The models whose command service takes `c6()` (the Liberty 5 Pro pair, the AeroClip 2 and 2 Pro, the P42i, the
   Liberty Buds 2, the Q31i and the Space 2 Pro pair; `eq_normalized` in `devices.json`) write their equalizer as one packet,
   `CmmBtCmdService.m6`: the position (u16 little-endian), the HearID switch (always off), the HearID state and its time (u32 little-endian, as the earbuds

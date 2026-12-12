@@ -1841,7 +1841,8 @@
         ["gender", 1],
         ["age_range", 1],
         ["hear_id", 21],
-        ["buttons", 4]
+        ["buttons", 4],
+        ["optional:transparency_switch", 1]
       ],
       "eq": {
         "write": "a3909",
@@ -1962,7 +1963,8 @@
         ["gender", 1],
         ["age_range", 1],
         ["hear_id", 21],
-        ["buttons", 4]
+        ["buttons", 4],
+        ["optional:transparency_switch", 1]
       ],
       "notes": "Not in OpenSCQ30. The Soundcore app (2.9.9) reads it with the same code as the Liberty 2 Pro (A3909), offers the same touch actions and opens the standard serial port for it. Not tried on the earbuds.",
       "battery": {

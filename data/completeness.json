@@ -4340,6 +4340,55 @@
       "status": "open",
       "what": "Bose's app creates, renames and deletes modes and edits each mode's prompt, spatial audio, wind block and ANC toggle (31.6 SETGET, 31.7 user indices, 31.9 reset); PairFree writes a mode's level and wind switch only (docs/bose/PROTOCOL.md section 9 'Editing modes.' listed it with no registry item; 31.9 deletes a mode and is built only behind a confirmed delete).",
       "reported": "docs/bose/PROTOCOL.md section 9, found 2026-12-11"
+    },
+    {
+      "id": "soundcore-a3909-transparency-switch",
+      "brand": "soundcore",
+      "models": [
+        "Liberty 2 Pro (A3909)",
+        "Liberty 2 (A3913)"
+      ],
+      "status": "not-applicable",
+      "what": "The transparency switch byte after the buttons in the Liberty 2 Pro's and Liberty 2's state reply (offset 44 on the four-byte button layout, 48 on the A3910's) and its notification `06 01`. PairFree reads the byte (state field `transparency_switch`, optional); the Soundcore app has no control for it: no screen uses the value and the write `06 81` has no sender in 2.9.9, 3.3.0 or 5.0.35, so there is nothing to offer. The press action 'transparency' is a touch-control action, already built.",
+      "reported": "docs/soundcore/PROTOCOL.md legacy A3909 family, doc_gaps baseline, owner request 2026-12-11",
+      "read": [
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/spp/a3909/A3909DeviceManager.java",
+          "what": "u0 (state, offset 48) and y0 (offset 44) set A3909DeviceInfo.transSwitch; X sets it from the `06 01` notification; no method builds `06 81` (A3909CmdConstants.N)"
+        },
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/spp/a3909/A3909Dispatch.java",
+          "what": "passes isTransSwitch to the callback F0 only; N's result goes to R1"
+        },
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/spp/a3909/A3909EventAdapter.java",
+          "what": "F0 and R1 are empty adapter methods; no activity, fragment or view model of the A3909 overrides them"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/soundcore-2.9.9/sources/com/oceanwing/soundcore/spp/s/d.java",
+          "what": "2.9.9: the same empty adapter (u2) and no sender of the constant {8,-18,0,0,0,6,-127}"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/spp/a3909",
+          "glob": "A3909DeviceManager\\.java$",
+          "pattern": "A3909CmdConstants\\.N\b",
+          "expect": "none"
+        },
+        {
+          "root": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/activity/a3909",
+          "glob": ".*\\.java$",
+          "pattern": "isTransSwitch",
+          "expect": "none"
+        },
+        {
+          "root": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/model/a3909",
+          "glob": "A3909DeviceInfo\\.java$",
+          "pattern": "setTransSwitch",
+          "expect": "some"
+        }
+      ]
     }
   ]
 }

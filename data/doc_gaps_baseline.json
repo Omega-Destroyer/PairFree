@@ -207,10 +207,6 @@
   },
   {
    "file": "docs/soundcore/PROTOCOL.md",
-   "line": "(HearID). The A3909 and A3913 carry a transparency switch byte after the buttons that PairFree does not read."
-  },
-  {
-   "file": "docs/soundcore/PROTOCOL.md",
    "line": "16-bit mono PCM are not built; Android's `MediaCodec` does the decoding in the app."
   },
   {

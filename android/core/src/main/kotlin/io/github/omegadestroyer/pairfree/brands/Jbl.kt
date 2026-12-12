@@ -33,7 +33,8 @@ import kotlinx.coroutines.ensureActive
 
 /** JBL (docs/jbl/PROTOCOL.md). */
 object JblSpec : BrandSpec(Brand.JBL) {
-    override val officialApp = "JBL Headphones"
+    override val officialApp = "JBL Headphones"
+
 
 
     override val rows get() = io.github.omegadestroyer.pairfree.rows.JblRows.data
@@ -230,7 +231,8 @@ class JblDriver(host: DriverHost, private val device: Paired) : TalkDriver<JblFr
     override fun eqSource(device: Paired, model: Model?): EqSource? {
         val session = session ?: return null
         val spec = session.model.eq
-        if (spec?.written != true || (spec.reports && session.eq == null)) return null
+        // The Airoha PEQ is read some time after connecting (a battery poll starts it); until then the screen shows the EQ as not known.
+        if (spec?.written != true || (spec.reports && spec.path != JblEqSpec.Path.AIROHA && session.eq == null)) return null
         val band = JblBandEq(session)
         val target = BandEqTarget(band)
         return EqSource(session, target.layout, target) { current -> this.session?.eq?.let { band.report(it) }?.let { target.reportedAs(it, current) } }

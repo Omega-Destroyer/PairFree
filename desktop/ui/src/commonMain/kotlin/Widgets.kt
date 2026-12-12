@@ -80,11 +80,12 @@ class Label(
     private val caps: Boolean = false,
 ) : Widget() {
     private var lines: List<String> = emptyList()
+    private var lineWidths: List<Float> = emptyList()
     private var linesWidth = Float.NaN
 
     private fun shown() = if (caps) text.uppercase() else text
 
-    private fun wrap(ctx: Ctx, width: Float): List<String> {
+    private fun wrap(ctx: Ctx, width: Float): Pair<List<String>, List<Float>> {
         val f = font ?: ctx.theme.body
         val out = mutableListOf<String>()
         for (paragraph in shown().split('\n')) {
@@ -100,12 +101,16 @@ class Label(
             }
             out += line
         }
-        return out
+        // Only aligned lines need their width again when drawn; START lines draw from x.
+        val widths = if (align == Align.START) emptyList() else out.map { ctx.canvas.textWidth(it, f) }
+        return out to widths
     }
 
     private fun linesFor(ctx: Ctx, width: Float): List<String> {
         if (width != linesWidth) {
-            lines = wrap(ctx, width)
+            val (wrapped, widths) = wrap(ctx, width)
+            lines = wrapped
+            lineWidths = widths
             linesWidth = width
         }
         return lines
@@ -129,11 +134,10 @@ class Label(
         val c = color ?: ctx.theme.text
         val lh = ctx.canvas.lineHeight(f)
         for ((i, line) in lines.withIndex()) {
-            val tw = ctx.canvas.textWidth(line, f)
             val lx = when (align) {
                 Align.START -> x
-                Align.CENTER -> x + (w - tw) / 2f
-                Align.END -> x + w - tw
+                Align.CENTER -> x + (w - lineWidths[i]) / 2f
+                Align.END -> x + w - lineWidths[i]
             }
             ctx.canvas.text(line, lx, y + i * lh, f, c)
         }

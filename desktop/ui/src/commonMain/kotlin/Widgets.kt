@@ -46,9 +46,9 @@ abstract class Widget {
         y += dy
     }
 
-    /** Adds this widget and its children, back to front. */
-    open fun collect(into: MutableList<Widget>) {
-        into += this
+    /** Adds the clickable widgets here and under this one, back to front. */
+    open fun collect(into: MutableList<Clickable>) {
+        if (this is Clickable) into += this
     }
 
     fun contains(px: Float, py: Float) = px >= x && px < x + w && py >= y && py < y + h
@@ -166,8 +166,8 @@ class Column(private val children: List<Widget>, private val gap: Float = 8f) : 
 
     override fun draw(ctx: Ctx) = children.forEach { it.draw(ctx) }
 
-    override fun collect(into: MutableList<Widget>) {
-        into += this
+    override fun collect(into: MutableList<Clickable>) {
+        super.collect(into)
         children.forEach { it.collect(into) }
     }
 }
@@ -205,8 +205,8 @@ class Row(private val children: List<Widget>, private val gap: Float = 8f, priva
 
     override fun draw(ctx: Ctx) = children.forEach { it.draw(ctx) }
 
-    override fun collect(into: MutableList<Widget>) {
-        into += this
+    override fun collect(into: MutableList<Clickable>) {
+        super.collect(into)
         children.forEach { it.collect(into) }
     }
 }
@@ -250,8 +250,8 @@ class Beside(private val first: Widget, private val second: Widget, private val 
         second.draw(ctx)
     }
 
-    override fun collect(into: MutableList<Widget>) {
-        into += this
+    override fun collect(into: MutableList<Clickable>) {
+        super.collect(into)
         first.collect(into)
         second.collect(into)
     }
@@ -283,8 +283,8 @@ class Panel(private val child: Widget, private val pad: Float = 16f) : Widget() 
         child.draw(ctx)
     }
 
-    override fun collect(into: MutableList<Widget>) {
-        into += this
+    override fun collect(into: MutableList<Clickable>) {
+        super.collect(into)
         child.collect(into)
     }
 }
@@ -382,8 +382,8 @@ private class Trough(private val child: Widget) : Widget() {
         child.draw(ctx)
     }
 
-    override fun collect(into: MutableList<Widget>) {
-        into += this
+    override fun collect(into: MutableList<Clickable>) {
+        super.collect(into)
         child.collect(into)
     }
 }
@@ -469,8 +469,8 @@ class Sized(private val child: Widget, private val width: Float) : Widget() {
 
     override fun draw(ctx: Ctx) = child.draw(ctx)
 
-    override fun collect(into: MutableList<Widget>) {
-        into += this
+    override fun collect(into: MutableList<Clickable>) {
+        super.collect(into)
         child.collect(into)
     }
 }
@@ -498,8 +498,8 @@ class Stack(private val children: List<Widget>) : Widget() {
 
     override fun draw(ctx: Ctx) = children.forEach { it.draw(ctx) }
 
-    override fun collect(into: MutableList<Widget>) {
-        into += this
+    override fun collect(into: MutableList<Clickable>) {
+        super.collect(into)
         children.forEach { it.collect(into) }
     }
 }
@@ -531,8 +531,8 @@ class Card(private val child: Widget, key: String, private val selected: Boolean
         child.draw(ctx)
     }
 
-    override fun collect(into: MutableList<Widget>) {
-        into += this
+    override fun collect(into: MutableList<Clickable>) {
+        super.collect(into)
         child.collect(into)
     }
 }
@@ -564,8 +564,8 @@ class Split(private val left: Widget, private val right: Widget, private val rig
         right.draw(ctx)
     }
 
-    override fun collect(into: MutableList<Widget>) {
-        into += this
+    override fun collect(into: MutableList<Clickable>) {
+        super.collect(into)
         left.collect(into)
         right.collect(into)
     }
@@ -607,8 +607,8 @@ class Tappable(private val child: Widget, key: String, enabled: Boolean = true, 
         child.draw(ctx)
     }
 
-    override fun collect(into: MutableList<Widget>) {
-        into += this
+    override fun collect(into: MutableList<Clickable>) {
+        super.collect(into)
         child.collect(into)
     }
 }

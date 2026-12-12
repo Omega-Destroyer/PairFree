@@ -328,14 +328,14 @@ class DesktopApp(
         val ctx = Ctx(canvas, theme, hover, pressed)
         canvas.fillRoundRect(0f, 0f, width, height, 0f, theme.background)
         val sideWidth = min(216f, width * 0.3f)
-        val all = mutableListOf<Widget>()
+        val clickables = mutableListOf<Clickable>()
 
         val side = sidebar(theme)
         side.place(ctx, 16f, 16f, sideWidth - 32f)
         canvas.fillRoundRect(0f, 0f, sideWidth, height, 0f, theme.panel)
         canvas.line(sideWidth - 0.5f, 0f, sideWidth - 0.5f, height, theme.outline, 1f)
         side.draw(ctx)
-        side.collect(all)
+        side.collect(clickables)
 
         val contentX = sideWidth + 24f
         val contentW = max(200f, width - contentX - 24f)
@@ -347,8 +347,9 @@ class DesktopApp(
         canvas.pushClip(sideWidth, 0f, width - sideWidth, height)
         content.draw(ctx)
         canvas.popClip()
-        content.collect(all)
-        hits = all.mapNotNull { (it as? Clickable)?.takeIf { clickable -> clickable.enabled } }
+        content.collect(clickables)
+        clickables.removeAll { !it.enabled }
+        hits = clickables
         if (contentHeight > viewHeight) scrollbar(canvas, theme, width, height)
         dialog?.let { hits = drawDialog(ctx, it, width, height) }
         canvas.close()
@@ -368,9 +369,9 @@ class DesktopApp(
         box.place(ctx, (width - w) / 2f, 0f, w)
         box.shift(max(24f, (height - box.h) / 2f))
         box.draw(ctx)
-        val all = mutableListOf<Widget>()
-        box.collect(all)
-        return all.filterIsInstance<Clickable>()
+        val clickables = mutableListOf<Clickable>()
+        box.collect(clickables)
+        return clickables
     }
 
     private fun closeDialog() {

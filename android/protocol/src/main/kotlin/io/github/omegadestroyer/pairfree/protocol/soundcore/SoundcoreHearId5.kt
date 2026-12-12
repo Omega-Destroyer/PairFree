@@ -564,7 +564,10 @@ public class HearId5Test(profile: HearId5Profile? = null, private val random: Ra
         if (winner1 !in 0..3 || profile.groupArms.size != 3) return
         if (level >= 2 && winner1 in 1..3) {
             arms[winner1] = refined(winner1, winner2, profile.groupArms)
-            agents[winner1] = SavageAgent(3, agentRng())
+            // The library's code for the middle family's third curve from the fourth test on builds its agent without the seed (`_refresh_PEQ_Actions_level3`), so that
+            // agent draws from a random generator whatever the seed is. Kept, so a seeded run is not the library's there.
+            val unseeded = level >= 3 && winner1 == 2 && winner2 == 2
+            agents[winner1] = SavageAgent(3, if (unseeded) HearIdRng(random.nextInt().toLong() and 0xFFFFFFFFL) else agentRng())
         }
         // The library loads a saved family's counts only into an agent that holds the same curves (`Dueling_Agent::load_state_from_json`), in the saved order; the
         // refined curves of a later test are not the saved ones, so from the third test on the family starts again.

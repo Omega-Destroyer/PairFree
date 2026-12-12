@@ -199,10 +199,6 @@
   },
   {
    "file": "docs/soundcore/PROTOCOL.md",
-   "line": "PairFree does not use; `optional:` marks fields only some firmware sends. Each model also has"
-  },
-  {
-   "file": "docs/soundcore/PROTOCOL.md",
    "line": "Sleep A30. A reset to the defaults (`04 82`) was not recorded, so PairFree does not offer one."
   },
   {

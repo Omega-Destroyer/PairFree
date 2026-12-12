@@ -34,6 +34,8 @@ internal class JblHarmanKitRace(private val model: JblModel, private val clock: 
         if (has(JblHarmanKit.PSAP)) add(RacePacket(JblRace.PSAP_GET))
         if (usesDisplay) add(RacePacket(JblRace.CASE_DISPLAY_GET))
         if (has(JblHarmanKit.CASE_PAGES)) add(RacePacket(JblRace.CASE_FEATURE_GET))
+        // The LE Audio class's case also reads the pages as Harman's own `A4` through the passthrough (`TourPro3LeControl.getChargingCaseFeatureSettingsStatus`).
+        if (has(JblHarmanKit.CASE_PAGES) && model.leAudio) add(RacePacket(JblRace.HM_PASSTHROUGH, SHORTCUT_READ))
         if (has(JblExtras.ADAPTIVE_ANC)) add(RacePacket(JblRace.ENV_STATUS, byteArrayOf(ENV_ADAPTIVE, ENV_READ)))
         if (has(JblExtras.AUTO_COMPENSATION)) add(compensationRead())
     }
@@ -267,7 +269,12 @@ internal class JblHarmanKitRace(private val model: JblModel, private val clock: 
         else -> if (key in PAGE_AT.values) RacePacket(JblRace.CASE_FEATURE_GET) else null
     }
 
-    companion object {
+    companion object {
+        /** `ChargingCaseFeatureCmd.toBytesGet`: the pages' read, `AA A4 01 01`, as the passthrough carries it. */
+        val SHORTCUT_READ: ByteArray = JblPacket.of(JblCommand.CHARGING_CASE_FEATURE, 1).bytes()
+
+        /** True for the passthrough payload of exactly that read: the one `A4` frame PairFree passes besides the clock and the LE Audio switch. */
+        fun isShortcutRead(payload: ByteArray): Boolean = payload.contentEquals(SHORTCUT_READ)
         /** `getEnvironmentNoise`: the line for each pair of product ids. */
         private val NOISE: Map<Set<String>, (Double) -> Double> = mapOf(
             setOf("2067", "2068") to { x -> (x + 1183900.0) / 11420.0 },

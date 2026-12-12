@@ -563,6 +563,22 @@ class JblTest {
     }
 
     @Test
+    fun protocol4PacketsAreSplitToTheLinkMtu() {
+        val talk = JblTalk(model("JBL Endurance Peak 4"), notifications = true, mtu = 23)
+        assertTrue(talk.start().none { it is JblP4Part }, "the first mode 2 start only asks the host type and PairingStatus")
+        val parts = talk.start().filterIsInstance<JblP4Part>()
+        assertTrue(parts.isNotEmpty(), "the 26-byte core read is split at mtu 23")
+        assertTrue(parts.all { it.bytes().size <= 20 }, "each part fits an ATT payload of mtu 23")
+        assertTrue(parts.all { it.count > 1 })
+        assertTrue(parts.filter { !it.last }.all { talk.replyMs(it) == 0L }, "only the last part waits for the answer")
+        assertTrue(parts.filter { it.last }.all { talk.replyMs(it) == 1000L })
+        val parser = JblP4Parser()
+        val joined = parts.flatMap { parser.feed(it.bytes()) }
+        val core = listOf(0x0004, 0x000C, 0x000D, 0x000E, 0x1F03, 0x0018, 0x0019, 0x001A, 0x0012)
+        assertTrue(joined.any { it.command == JblP4.GET && it.payload.contentEquals(JblP4Packet.get(core).payload) }, "the parts rejoin the core read")
+    }
+
+    @Test
     fun touchSetsAreReadAndWrittenAsJblsGesturePageDoes() {
         val s = JblSession(model("JBL Tune Flex 2"))
         assertTrue("aa770201ff" in s.start().map { it.hex() })

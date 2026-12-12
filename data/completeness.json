@@ -2598,9 +2598,9 @@
         "JBL Endurance Peak 4"
       ],
       "status": "needs-report",
-      "what": "On one user's Xiaomi (Android 15) the Peak 4 gave no answer over LE, on the classic address and on the scanned one (issue #96). The 0.18.0 reports show it answered a single 24-feature read; later builds added PairingStatus, the UI4 gestures and LE Audio to that same read, and the 0.22.x report shows only a p4.0019 notification. PairFree now asks PairingStatus first on security mode 2 and reads the features page by page, core first, so the product id, firmware, battery and noise survive a page the earbuds refuse.",
+      "what": "On one user's Xiaomi (Android 15) the Peak 4 gave no answer over LE, on the classic address and on the scanned one (issue #96). The 0.18.0 reports show it answered a single 24-feature read; later builds added PairingStatus, the UI4 gestures and LE Audio to that same read, and the 0.22.x report shows only a p4.0019 notification. The 2026-12-12 report settled the link at MTU 23 (the MTU request went unanswered) and sent the 26-byte core read as one write: the earbuds answered only the noise mode (p4.0018). PairFree now asks PairingStatus first on security mode 2, reads the features page by page and splits every protocol 4 packet into MTU-sized parts (MTU less 15 bytes), so product, firmware, battery and noise reach the earbuds even at the least MTU.",
       "reported": "issue #96, 2026-11-30",
-      "needs": "A connection report from the next build: the first group should answer product (p4.0004), firmware (p4.000c), battery (p4.000d/e) and noise (p4.0018/19/1a), and the log should show whether PairingStatus reached 1. The report now carries the last 150 lines of link and conversation log.",
+      "needs": "A connection report from the next build: the log should show the core read as `p4 part 1/3`, `2/3`, `3/3` and then answers for p4.0004, p4.000c, p4.000d/e, p4.0012, p4.0018, p4.0019 and p4.001a. If only p4.0018 still answers, the earbuds do not join request parts and the MTU request itself has to be retried.",
       "read": [
         {
           "path": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth/GattLink.kt",
@@ -2612,7 +2612,7 @@
         },
         {
           "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/jbl/JblTalk.kt",
-          "what": "logs every decoded frame and the raw bytes the parser did not understand"
+          "what": "splits every protocol 4 packet to the link's MTU (MTU less 15 bytes per part), waits for an answer only after the last part, and logs every decoded frame and the raw bytes the parser did not understand"
         },
         {
           "path": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth/EarbudsConnection.kt",

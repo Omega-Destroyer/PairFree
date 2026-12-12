@@ -36,6 +36,12 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
     private var hiRes: Boolean? = null
     private var adaptiveAnc: Boolean? = null
 
+    /** The voice assistant the earbuds are set to (the whole status's `MultiAI` byte), null until it is read. */
+    private var assistant: Int? = null
+
+    /** The noise cancelling mode of the Tour One's `AscCardForAncMode` (command 91's sub-modes): 5 True Adaptive NC, 2 Everyday. */
+    private var ancStyle: Int? = null
+
     /** The noise cancelling and Ambient Aware levels the earbuds last reported on command 91 (AdvancedAncCmd types 04 and A1), 0 to 7. */
     /** Leakage and ear canal compensation, the other two switches of JBL's customize page (AdvancedAncCmd types 05 and 06; the Harman models only). */
     private var leakageComp: Boolean? = null
@@ -63,6 +69,30 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
     /** PSAP, the smart case, the clock, the fit test and the ear tips (docs/jbl/PROTOCOL.md section 4.11). */
     val kit = JblHarmanKit(model, clock, env)
 
+    /** The assistant byte of the whole status. */
+    fun assistantIs(value: Int) {
+        assistant = value
+    }
+
+    /**
+     * The action a set gives the hold gesture, as `xp.p.b` builds it: the playback set holds for the assistant the earbuds are set to (Google Assistant 164, Alexa 166, Xiaowei 168, else the
+     * phone's own, 161), the other sets for the phone's own only while that is the choice, and nothing when another assistant has the hold.
+     */
+    private fun holdAction(option: String): Int {
+        val a = assistant
+        val phone = a == null || a == 0 || a == ASSISTANT_PHONE
+        return when {
+            option == PLAYBACK -> when (a) {
+                ASSISTANT_GOOGLE -> ACTION_GOOGLE
+                ASSISTANT_ALEXA -> ACTION_ALEXA
+                ASSISTANT_XIAOWEI, ASSISTANT_AIROHA_XIAOWEI -> ACTION_XIAOWEI
+                else -> ACTION_ASSISTANT
+            }
+            phone -> ACTION_ASSISTANT
+            else -> 0
+        }
+    }
+
     /** The reads of a direct or feature model, after its own. */
     fun reads(): List<JblFrame> = if (p4 || race) emptyList() else buildList {
         addAll(kit.reads())
@@ -77,6 +107,7 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
         if (has(GESTURES) || has(QUANTUM_DIALS) || ui4.isNotEmpty() && !p4) add(gestureRead())
         if (has(FUNCTION_BUTTON)) add(JblPacket.of(JblCommand.FUNCTION_BUTTON, READ))
         if (has(TOUCH_PANEL)) add(JblPacket.of(JblCommand.TOUCH_PANEL, READ))
+        if (has(ANC_STYLE)) add(JblPacket.of(JblCommand.NOISE_MODES, READ))
         if (has(ADAPTIVE_ANC) || has(AUTO_COMPENSATION) || has(ANC_LEVEL) || has(AA_LEVEL) || has(LEAKAGE_COMP) || has(EAR_CANAL_COMP)) add(JblPacket.of(JblCommand.NOISE_MODES, ADVANCED_READ))
         val features = listOfNotNull(
             JblFeature.SOUND_EFFECT.takeIf { has(SOUND_EFFECT) },
@@ -213,7 +244,10 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
                 talkSeconds = p.u8(2)
             }
             // Advanced noise cancelling (AdvancedAncCmd.parse): 22, then pairs of type and value. Noise control reads the other sub-commands.
-            JblCommand.NOISE_MODES -> if (p.u8(0) == ADVANCED_RET) {
+            // 02 and the sub-mode (HandleParse case 23: ANCSubModes, 0 off, 2 everyday, 5 adaptive); the noise modes are the session's.
+            JblCommand.NOISE_MODES -> if (p.u8(0) == RET) {
+                if (p.size >= 2) ancStyle = p.u8(1)
+            } else if (p.u8(0) == ADVANCED_RET) {
                 var at = 1
                 while (at + 1 < p.size) {
                     when (p.u8(at)) {
@@ -304,6 +338,7 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
 
     /** Adaptive noise cancelling and auto compensation, the noise card's "customize" entries in JBL's app. */
     fun adaptiveRows(): List<Setting> = listOfNotNull(
+        ancStyle?.takeIf { has(ANC_STYLE) && it in STYLE_NAMES }?.let { Setting.Choice(ANC_STYLE_KEY, STYLE_NAMES[it], STYLE_ORDER) },
         adaptiveAnc?.takeIf { has(ADAPTIVE_ANC) }?.let { Setting.Toggle(ADAPTIVE_KEY, it) },
         autoCompensation?.takeIf { has(AUTO_COMPENSATION) }?.let { Setting.Toggle(COMPENSATION_KEY, it) },
         leakageComp?.takeIf { has(LEAKAGE_COMP) }?.let { Setting.Toggle(LEAKAGE_KEY, it) },
@@ -515,6 +550,8 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
             TALK_KEY -> listOf(talk(change.option))
             FUNCTION_KEY -> FUNCTION_NAMES.entries.firstOrNull { it.value == change.option }?.key?.let { c -> functionButton = c; listOf(JblPacket.of(JblCommand.FUNCTION_BUTTON, SET, 1, c)) }
             PANEL_KEY -> PANEL_NAMES.entries.firstOrNull { it.value == change.option }?.key?.let { c -> touchPanel = c; listOf(JblPacket.of(JblCommand.TOUCH_PANEL, SET, 1, c)) }
+            // CmdGen.genSetANCSubModes: the sub-command 00 and the sub-mode.
+            ANC_STYLE_KEY -> STYLE_NAMES.entries.firstOrNull { it.value == change.option && has(ANC_STYLE) }?.key?.let { c -> ancStyle = c; listOf(JblPacket.of(JblCommand.NOISE_MODES, SET, c)) }
             DIAL_ONE_KEY, DIAL_TWO_KEY, BUTTON_KEY -> dial(change.key, change.option)?.let(::listOf)
             else -> null
         }
@@ -580,6 +617,7 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
                 if (p4) JblP4Packet.get(ui4Ids().map { P4_GESTURE.getValue(it) }) else gestureRead()
             FUNCTION_KEY -> JblPacket.of(JblCommand.FUNCTION_BUTTON, READ)
             PANEL_KEY -> JblPacket.of(JblCommand.TOUCH_PANEL, READ)
+            ANC_STYLE_KEY -> JblPacket.of(JblCommand.NOISE_MODES, READ)
             ADAPTIVE_KEY, COMPENSATION_KEY, LEAKAGE_KEY, EAR_CANAL_KEY -> JblPacket.of(JblCommand.NOISE_MODES, ADVANCED_READ)
             LOW_EQ_KEY -> if (model.family == JblModel.Family.DIRECT) {
                 JblPacket.of(JblCommand.LOW_VOLUME_EQ, READ)
@@ -616,9 +654,9 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
         val ids = SIDE_GESTURES.getValue(side)
         val noise = gestures[ids[0]]?.takeIf { it in NOISE_CYCLES } ?: model.gestureNoise
         val actions = when (option) {
-            PLAYBACK -> listOf(ACTION_PLAY_PAUSE_VA, ACTION_NEXT, ACTION_PREVIOUS, ACTION_ASSISTANT)
-            AMBIENT -> listOf(noise, ACTION_TALK_THRU, 0, ACTION_ASSISTANT)
-            VOLUME -> listOf(ACTION_VOLUME_UP, ACTION_VOLUME_DOWN, 0, ACTION_ASSISTANT)
+            PLAYBACK -> listOf(ACTION_PLAY_PAUSE_VA, ACTION_NEXT, ACTION_PREVIOUS, holdAction(option))
+            AMBIENT -> listOf(noise, ACTION_TALK_THRU, 0, holdAction(option))
+            VOLUME -> listOf(ACTION_VOLUME_UP, ACTION_VOLUME_DOWN, 0, holdAction(option))
             NONE -> listOf(0, 0, 0, 0)
             else -> return null
         }
@@ -888,6 +926,10 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
         private val DIAL_ACTIONS = linkedMapOf(0xAA to "volume", 0xA9 to "game_chat", 0 to NONE)
         private val BUTTON_ACTIONS = linkedMapOf(0xAB to "mic_mute", 0xAC to "led", 0 to NONE)
         const val ADAPTIVE_ANC = "adaptive_anc"
+        const val ANC_STYLE = "anc_style"
+        const val ANC_STYLE_KEY = "jbl_anc_style"
+        private val STYLE_NAMES = linkedMapOf(5 to "adaptive", 2 to "everyday", 0 to "everyday")
+        private val STYLE_ORDER = listOf("adaptive", "everyday")
         const val LOW_VOLUME_EQ = "low_volume_eq"
         const val LOW_EQ_KEY = "jbl_low_volume_eq"
         const val AUTO_COMPENSATION = "auto_compensation"
@@ -961,6 +1003,14 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
         private const val ACTION_PLAY_PAUSE_VA = 10
         private const val ACTION_SPORTS = 15
         private const val ACTION_ASSISTANT = 161
+        private const val ACTION_GOOGLE = 164
+        private const val ACTION_ALEXA = 166
+        private const val ACTION_XIAOWEI = 168
+        private const val ASSISTANT_GOOGLE = 1
+        private const val ASSISTANT_ALEXA = 2
+        private const val ASSISTANT_XIAOWEI = 3
+        private const val ASSISTANT_AIROHA_XIAOWEI = 4
+        private const val ASSISTANT_PHONE = 0xDF
         // Noise cancelling and Ambient Aware, noise cancelling and ambient sound, noise cancelling and off, Ambient Aware and off.
         private val NOISE_CYCLES = setOf(9, 11, 12, 13)
         private val ASSISTANTS = setOf(160, 164, 166, 168)

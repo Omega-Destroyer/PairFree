@@ -43,7 +43,8 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
     private var ancMode: String? = null
     private var ancCycle: ByteArray? = null
     private var playing: Boolean? = null
-    private val sounds = linkedSetOf<String>()
+    private val sounds = linkedMapOf<String, Int>()   // each sound's name and the storage area it is in
+    private val listAreas = ArrayDeque<Int>()          // the areas whose file list was asked for, oldest first, to tell which one a reply is of
     private var playingName: String? = null
     private var volume: Int? = null
     private var minutes: Int? = null
@@ -237,8 +238,12 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             }
             id(MoondropCommands.PLAYBACK_STOP).get -> playing = false
             id(MoondropCommands.PLAYBACK_LIST).get -> {
-                val list = MoondropFileList.decode(p) ?: return false
-                if (!sounds.addAll(list.map { it.name })) return false
+                val (list, header) = MoondropFileList.listing(p) ?: return false
+                val asked = listAreas.removeFirstOrNull()
+                val area = header ?: asked ?: 0
+                var added = false
+                for (entry in list) if (sounds.put(entry.name, area) != area) added = true
+                if (!added) return false
             }
             id(MoondropCommands.PLAYBACK_VOLUME).get -> if (p.size == 1) volume = (p[0].toInt() and 0xFF).coerceAtMost(100) else return false
             id(MoondropCommands.PLAYBACK_TIME).get -> if (p.isNotEmpty()) minutes = p[0].toInt() and 0xFF else return false
@@ -520,7 +525,10 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             add(request(MoondropCommands.PLAYBACK_STATUS))
             add(request(MoondropCommands.PLAYBACK_VOLUME))
             add(request(MoondropCommands.PLAYBACK_TIME))
-            for (area in 0..1) add(request(MoondropCommands.PLAYBACK_LIST, area))
+            for (area in 0..1) {
+                listAreas.addLast(area)
+                add(request(MoondropCommands.PLAYBACK_LIST, area))
+            }
         }
         if (MoondropWire.FEATURE_EQ in features) {
             add(request(MoondropCommands.EQ_PRESENT))
@@ -641,6 +649,15 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
                 readBacks = listOf(request(MoondropCommands.PLAYBACK_STATUS))
                 listOf(request(MoondropCommands.PLAYBACK_SWITCH, if (change.on) 1 else 0))
             }
+            // PLAY_FILE as the white noise library's item sends it (docs/moondrop/PROTOCOL.md section 14): the area, the name's length, the name, the mode 1.
+            change is SettingChange.Choice && change.key == KEY_SLEEP_LIST -> {
+                val area = sounds[change.option] ?: return null
+                val name = change.option.encodeToByteArray()
+                if (name.size > MAX_SOUND_NAME) return null
+                playingName = change.option
+                readBacks = listOf(request(MoondropCommands.PLAYBACK_STATUS))
+                listOf(MoondropPacket.request(command(MoondropCommands.PLAYBACK_PLAY).feature, command(MoondropCommands.PLAYBACK_PLAY).get, byteArrayOf(area.toByte(), name.size.toByte()) + name + byteArrayOf(PLAY_MODE.toByte())).raw())
+            }
             change is SettingChange.Press && change.key == KEY_SLEEP_NEXT -> listOf(request(MoondropCommands.PLAYBACK_NEXT))
             change is SettingChange.Press && change.key == KEY_SLEEP_PREVIOUS -> listOf(request(MoondropCommands.PLAYBACK_PREVIOUS))
             change is SettingChange.Press && change.key == KEY_SLEEP_STOP -> listOf(request(MoondropCommands.PLAYBACK_STOP))
@@ -662,7 +679,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             playing?.let { add(Setting.Toggle(KEY_SLEEP_PLAYING, it)) }
             volume?.let { add(Setting.Level(KEY_SLEEP_VOLUME, it, 0, 100)) }
             minutes?.let { add(Setting.Level(KEY_SLEEP_MINUTES, it, 0, 255)) }
-            if (sounds.isNotEmpty()) add(Setting.Information(KEY_SLEEP_LIST, sounds.joinToString(", ")))
+            if (sounds.isNotEmpty()) add(Setting.Choice(KEY_SLEEP_LIST, playingName?.takeIf { it in sounds }, sounds.keys.toList()))
             playingName?.let { add(Setting.Information(KEY_SLEEP_NOW, it)) }
             if (playing != null) {
                 add(Setting.Action(KEY_SLEEP_PREVIOUS))
@@ -794,6 +811,8 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         public const val KEY_PROMPT: String = "moondrop_prompt_tone"
         public const val KEY_PROMPT_VOLUME: String = "moondrop_prompt_volume"
         public const val SLEEP_PREFIX: String = "moondrop_sleep_"
+        private const val MAX_SOUND_NAME = 240
+        private const val PLAY_MODE = 1
         public const val KEY_SLEEP_PLAYING: String = "moondrop_sleep_playing"
         public const val KEY_SLEEP_VOLUME: String = "moondrop_sleep_volume"
         public const val KEY_SLEEP_MINUTES: String = "moondrop_sleep_minutes"

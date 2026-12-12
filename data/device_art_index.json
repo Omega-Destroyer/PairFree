@@ -2313,6 +2313,10 @@
    "device_sennheiser_momentum_tw_4_bud",
    "device_generic_case"
   ],
+  "moondrop space travel 2": [
+   "device_moondrop_space_travel_2_bud",
+   "device_generic_case"
+  ],
   "msport1": [
    "device_sennheiser_momentum_sport_bud",
    "device_generic_case"
@@ -4204,6 +4208,10 @@
   "soundpeats wings2": [
    "device_wings2_bud",
    "device_wings2_case"
+  ],
+  "space travel 2": [
+   "device_moondrop_space_travel_2_bud",
+   "device_generic_case"
   ],
   "speak2 75": [
    "device_jabra_speak2_75_bud",
@@ -7214,6 +7222,10 @@
   "Soundcore VR P10": [
    "device_soundcore_stem_bud",
    "device_soundcore_stem_case"
+  ],
+  "Space Travel 2": [
+   "device_moondrop_space_travel_2_bud",
+   "device_generic_case"
   ],
   "T2": [
    "device_popclip_bud",

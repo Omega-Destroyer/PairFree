@@ -15,7 +15,8 @@ Primary source: Skullcandy 5.0.6 (`app.skullcandy`), reference XAPK SHA-256
 `255153c95a3a12131af83350dc962a22b20eb49b6e73ce4a92800e82af254e9a`.
 All four APK splits were inventoried. Flutter/Dart AOT code is in the arm64 split's `libapp.so`;
 the base carries Java/Kotlin SDKs, product/feature metadata, and readable protobuf schemas.
-The app's `assets/flutter_assets/assets/secrets/secrets.json` was not read.
+The app's `assets/flutter_assets/assets/secrets/secrets.json` stays unopened: blocked: a hard rule (CLAUDE.md, Hard rules: an app's secrets files are not read; they hold the vendor's server credentials);
+checked: the file's name and place in the split's listing only, and that every device, service and command table this document uses comes from `product-manifest.json`, the SDK classes and `libapp.so`, none from a secrets file.
 
 Source locators in `E:\Builds\research\decompiled\skullcandy`:
 
@@ -61,8 +62,8 @@ custom controls/EQ, multipoint and low latency. **Sound by Bose does not make it
 Earshot identifies its Bragi codename as CHP300 and describes a secure RFCOMM data service
 `54C5BF4C-C52F-4635-98DC-EEBF97C6726F`, with a distinct Airoha third-party service
 `A4602B24-...`. These service-selection facts remain attributed to that reference until the matching
-vendor device-config path is independently pinned for each product. Do not send PPP to a RACE service
-just because an RFCOMM socket opens.
+vendor device-config path is independently pinned for each product. PPP goes to a RACE service never because an RFCOMM socket opens, only where the model's configuration
+names that service.
 
 ## 3. Bragi stream framing
 

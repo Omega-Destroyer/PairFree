@@ -4310,6 +4310,30 @@
       "reported": "issue #337, 2026-12-10"
     },
     {
+      "id": "nothing-ultra-bass-type",
+      "brand": "nothing",
+      "models": [
+        "CMF Buds Neo (B193)",
+        "Nothing Headphone (a)"
+      ],
+      "status": "open",
+      "what": "Nothing X 3.10.5's ear_white_list.json gives these models ultraBassType 3; it is absent from 3.4.15, whose Dart (3.9.2) is readable, so what the field turns on (an Ultra Bass setting and its values) is unread. Nothing X 3.10.5 is Dart 3.13, which the current decompiler cannot read, but a disassembly of libapp.so is possible (the Moondrop research has a Dart disassembler: E:\\Builds\\research\\moondrop-2026-12-11\\dartdis.py). Not a blocker: read the 3.10.5 libapp.so and build the setting, or prove the app has no screen for it.",
+      "reported": "owner sweep 2026-12-11 (found by the Nothing CMF fix)",
+      "read": [
+        {
+          "path": "data/nothing/devices.json",
+          "what": "every other table field of ear_white_list.json for B172, B187, B185 and B193 is built; ultraBassType is the one open field"
+        }
+      ],
+      "evidence": [
+        {
+          "search": "ultraBassType",
+          "path": "docs/nothing/PROTOCOL.md",
+          "why": "the protocol doc names the open field"
+        }
+      ]
+    },
+    {
       "id": "nothing-cmf-bytes-not-understood",
       "brand": "nothing",
       "models": [

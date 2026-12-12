@@ -17,15 +17,15 @@ that it never uses it for your location. Without it, PairFree still tries the di
 What it shows, where JBL's app shows it for the model:
 - **Home:** the battery (each earbud and the case, or one for headphones), and noise control:
   noise cancelling, Ambient Aware and TalkThru, as JBL's app offers them on the model, with
-  adaptive noise cancelling and auto compensation where it has them.
+  adaptive noise cancelling and auto compensation where it has them, and the Everyday, Travel and Active modes of the Club Pro+, Live Pro+ and UA Project Rock.
 - **Sound:** Smart Audio & Video, 3D spatial sound, left/right balance, SafeSound, Hi-Res audio
   and low volume EQ; and on every model the equalizer, with JBL's presets for the model and a curve
   of your own on its ten bands: once the headphones or earbuds report theirs, or on the older models
-  (Live 460NC to Tune Flex, which do not report it) and the models on Airoha's chips, as this phone
-  last set it. On most models each band's frequency and Q (width) can be changed too; not yet tried on a
+  (Live 460NC to Tune Flex, which do not report it) as this phone
+  last set it; the models on Airoha's chips report theirs a while after connecting. On most models each band's frequency and Q (width) can be changed too; not yet tried on a
   device.
 - **Controls:** a set of touch controls for each earbud, on the models with JBL's gesture page.
-- **Device:** auto power-off (never, after 30, 60 or 120 minutes), pause when taken off,
+- **Device:** the voice assistant (the phone's own, Google Assistant or Alexa, with the touch controls' hold moved to it as JBL's app does, and the Alexa hot word) on the models whose JBL page has it, auto power-off (never, after 30, 60 or 120 minutes), pause when taken off,
   VoiceAware, the call sound effect and audio limiter, speak to chat, voice prompts and Find My
   Buds.
 
@@ -57,7 +57,7 @@ Not listed among your earbuds, because JBL's app (5.37.10) has no controls for t
 The older models (Live 220BT, 300TWS, 400BT, 500BT and 650BTNC, Club 700BT and 950NC, Live Pro+,
 Tour Pro+ and UA Project Rock) have no description of their settings in JBL's app; PairFree takes
 what they have from the code JBL's app drives them with and its older screens, and shows each
-setting once the headphones or earbuds answer it. Their touch panel and function button are set once they answer.
+setting once the headphones or earbuds answer it. Their touch panel and function button are set once they answer, and the Live 300TWS' touch controls (JBL's older gesture variant, one frame a gesture).
 
 JBL support is written from JBL's own app (JBL Headphones 5.37.10), read for its commands and
 for the settings it shows on each model, and checked against two open-source projects:

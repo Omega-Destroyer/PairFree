@@ -265,6 +265,7 @@ private fun QcyAiMatrix(group: SettingGroup, onChange: (SettingChange) -> Unit, 
 @Composable
 private fun QcyAiCellDialog(cell: Setting.Choice, onDismiss: () -> Unit, onApply: (String) -> Unit) {
     val initial = parseAiOption(cell.value)
+    val maxTransparency = cell.options.mapNotNull { it.removePrefix("transparency_").toIntOrNull() }.maxOrNull() ?: 6
     var mode by remember(cell.key, cell.value) { mutableStateOf(initial.mode) }
     var scene by remember(cell.key, cell.value) { mutableStateOf(initial.scene) }
     var level by remember(cell.key, cell.value) { mutableStateOf(initial.level) }
@@ -281,7 +282,7 @@ private fun QcyAiCellDialog(cell: Setting.Choice, onDismiss: () -> Unit, onApply
         }
         if (mode == "transparency") {
             Label(stringResource(R.string.setting_qcy_ai_level))
-            Segmented((1..6).toList(), level, { stringResource(R.string.scene_level, it) }, { level = it }, primary = false)
+            Segmented((1..maxTransparency).toList(), level.coerceIn(1, maxTransparency), { stringResource(R.string.scene_level, it) }, { level = it }, primary = false)
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             AppButton(stringResource(R.string.cancel), onDismiss, Modifier.weight(1f))

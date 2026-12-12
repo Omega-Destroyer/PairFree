@@ -441,24 +441,38 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
             state?.let { add(Setting.Toggle("qcy_ai_anc", it.on)) }
             for (activity in 1..3) for (noise in 0..2) {
                 val target = config?.firstOrNull { it.activity == activity && it.noise == noise }
-                add(Setting.Choice("qcy_ai_${activity}_$noise", target?.let(::aiToken), AI_OPTIONS))
+                add(Setting.Choice("qcy_ai_${activity}_$noise", target?.let(::aiToken), aiOptions()))
             }
         }
     }
 
     private fun aiToken(t: QcyAiTarget): String? = when {
         t.mode == AI_OFF -> "off"
-        t.mode == AI_TRANSPARENCY -> "transparency_${t.level.coerceIn(1, 6)}"
+        t.mode == AI_TRANSPARENCY -> {
+            // The matrix stores the same level byte as item 17; the screen names it from the model's own first level.
+            val first = model?.mode(TRANSPARENCY)?.from ?: 1
+            "transparency_${(t.level - first + 1).coerceIn(1, (model?.mode(TRANSPARENCY)?.let { it.to - it.from + 1 } ?: 6))}"
+        }
         t.mode == AI_CANCELLING && t.scene == AI_ADAPTIVE -> "adaptive"
         t.mode == AI_CANCELLING -> AI_SCENES.entries.firstOrNull { it.value == t.scene }?.key?.let { "anc_${it}_${t.level + 1}" }
         else -> null
+    }
+
+    /** The options a matrix cell offers: its transparency strength levels are the model's own, not a fixed six. */
+    private fun aiOptions(): List<String> {
+        val levels = model?.mode(TRANSPARENCY)?.let { (it.to - it.from + 1).coerceIn(1, 7) } ?: 6
+        return listOf("off", "adaptive") + (1..levels).map { "transparency_$it" } +
+            AI_SCENES.keys.flatMap { scene -> (1..3).map { "anc_${scene}_$it" } }
     }
 
     /** The mode, scene and level a matrix option stands for, or null for an option this model's matrix does not have. */
     private fun aiTarget(option: String): QcyAiTarget? = when {
         option == "off" -> QcyAiTarget(0, 0, AI_OFF, 0, 0)
         option == "adaptive" -> QcyAiTarget(0, 0, AI_CANCELLING, AI_ADAPTIVE, 0)
-        option.startsWith("transparency_") -> option.removePrefix("transparency_").toIntOrNull()?.takeIf { it in 1..6 }?.let { QcyAiTarget(0, 0, AI_TRANSPARENCY, 1, it) }
+        option.startsWith("transparency_") -> option.removePrefix("transparency_").toIntOrNull()?.takeIf { it in 1..7 }?.let { level ->
+            val first = model?.mode(TRANSPARENCY)?.from ?: 1
+            QcyAiTarget(0, 0, AI_TRANSPARENCY, 1, first + level - 1)
+        }
         option.startsWith("anc_") -> {
             // The scene name itself can hold an underscore (anti_wind): split before the last one, not before the first.
             val body = option.removePrefix("anc_")
@@ -900,8 +914,6 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
         private const val AI_TRANSPARENCY = 3
         private const val AI_ADAPTIVE = 5
         private val AI_SCENES = linkedMapOf("noisy" to 1, "commuting" to 2, "indoor" to 3, "anti_wind" to 4)
-        private val AI_OPTIONS = listOf("off", "adaptive") + (1..6).map { "transparency_$it" } +
-            AI_SCENES.keys.flatMap { scene -> (1..3).map { "anc_${scene}_$it" } }
 
         private val FIND_MUTE_KEYS = setOf("find_mute_left", "find_mute_right")
         private const val NONE = "none"

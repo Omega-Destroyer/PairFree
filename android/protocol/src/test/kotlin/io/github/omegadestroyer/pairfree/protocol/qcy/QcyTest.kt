@@ -286,6 +286,9 @@ class QcyTest {
         assertEquals(Setting.Toggle("qcy_ai_anc", true), setting(s, "qcy_ai_anc"))
         assertEquals("anc_noisy_3", (setting(s, "qcy_ai_2_1") as Setting.Choice).value)
         assertEquals("anc_anti_wind_3", (setting(s, "qcy_ai_2_2") as Setting.Choice).value)
+        val aiOptions = (setting(s, "qcy_ai_1_0") as Setting.Choice).options
+        assertTrue(aiOptions.contains("transparency_4"))
+        assertFalse(aiOptions.contains("transparency_5"), "the N65 takes four transparency levels, not six")
         assertEquals("off", (setting(s, "qcy_spatial") as Setting.Choice).value)
         assertEquals(Setting.Toggle("qcy_game_mode", false), setting(s, "qcy_game_mode"))
         assertEquals(Setting.Toggle("qcy_game_effects", false), setting(s, "qcy_game_effects"))
@@ -297,6 +300,7 @@ class QcyTest {
         assertEquals("ff085406040000000001", packet(s.change(SettingChange.Toggle("qcy_ai_anc", false))))
         assertEquals("ff0756050201010301", packet(s.change(SettingChange.Choice("qcy_ai_2_1", "anc_indoor_2"))))
         assertEquals("ff0756050202010400", packet(s.change(SettingChange.Choice("qcy_ai_2_2", "anc_anti_wind_1"))))
+        assertEquals("ff0756050100030106", packet(s.change(SettingChange.Choice("qcy_ai_1_0", "transparency_4"))))
         assertEquals("ff035b0102", packet(s.change(SettingChange.Choice("qcy_spatial", "fixed"))))
         assertEquals("ff044a020100", packet(s.change(SettingChange.Toggle("qcy_game_mode", true))))
         assertEquals("ff03100102", packet(s.change(SettingChange.Toggle("qcy_touch_controls", false))))

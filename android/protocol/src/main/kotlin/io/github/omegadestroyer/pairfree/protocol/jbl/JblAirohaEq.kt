@@ -105,13 +105,14 @@ internal class JblAirohaEq private constructor(
     val sent: MutableSet<RacePacket> = mutableSetOf()
 
     /** What [readBack] found the earbuds hold: the category of the running group and, for a custom one, its enabled bands. */
-    internal class Held(val category: Int, val custom: Boolean, val bands: List<JblEqBand>)
+    internal class Held(val category: Int, val custom: Boolean, val bands: List<JblEqBand>, val masterDb: Float = 0f)
 
     /** Set by a [readBack] once its steps have been answered. */
     var held: Held? = null
         private set
 
     private var reading = false
+    private var readsExt = false
     private var runningIndex = 0
 
     /** True once every step has been answered. */
@@ -350,6 +351,13 @@ internal class JblAirohaEq private constructor(
                         at += 18
                     }
                     held = Held(r.category, true, out)
+                    // The extra data (PeqStageLoadUiExtData, EF10 plus the slot): the category the curve was written under (a preset on the chips that keep every curve in slot 0),
+                    // the payload id, the sample rate, the band count and the master gain in hundredths of a dB.
+                    if (readsExt) steps += Step(false, { nvRead(JblRace.PEQ_UI_EXT + r.offset) }) { e ->
+                        val x = e.data
+                        if (x.size >= UI_EXT_SIZE) held = Held(i32(x, 0), true, out, i32(x, UI_EXT_GAIN_AT) / 100f)
+                        true
+                    }
                     true
                 }
             }
@@ -438,6 +446,8 @@ internal class JblAirohaEq private constructor(
 
     companion object {
         private const val UI_BANDS = 10
+        private const val UI_EXT_SIZE = 18
+        private const val UI_EXT_GAIN_AT = 14
         private const val CUSTOM_FIRST = 101
 
         /** The custom category JBL's app writes a curve of the user's own under on Airoha (EqCatIndex.CUSTOM_EQ). */
@@ -456,10 +466,11 @@ internal class JblAirohaEq private constructor(
         /** The read of what the earbuds hold, for [chip]; see [planRead]. */
         fun readBack(
             chip: RaceChip, earbuds: Boolean, nvdmVersion: Int?, library: AirohaPeq.Library = AirohaPeq.Library.SERIALIZE,
-            strictReadPaths: Boolean = false,
+            strictReadPaths: Boolean = false, readExt: Boolean = false,
         ): JblAirohaEq {
             val w = JblAirohaEq(chip, earbuds, nvdmVersion, 0, emptyList(), 0f, library, false, strictReadPaths = strictReadPaths)
             w.reading = true
+            w.readsExt = readExt
             w.planRead()
             return w
         }

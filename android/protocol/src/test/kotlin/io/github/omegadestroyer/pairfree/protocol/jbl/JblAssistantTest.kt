@@ -32,10 +32,10 @@ class JblAssistantTest {
         assertNull(row(s, "jbl_assistant"), "nothing until the status says")
         s.status("df")
         assertEquals(Setting.Choice("jbl_assistant", "phone", listOf("phone", "google", "alexa")), row(s, "jbl_assistant"))
-        // The touch controls are not known yet: only the choice goes, and the earbuds are asked for it (status type 35).
+        // The touch controls are not known yet: only the choice goes, and the earbuds are asked for it (status type 35) and for the gestures.
         assertEquals(listOf("aa340101"), s.change(SettingChange.Choice("jbl_assistant", "google"))!!.map { it.hex() })
         assertEquals("google", (row(s, "jbl_assistant") as Setting.Choice).value)
-        assertEquals(listOf("aa210135"), s.takeReadBacks().map { it.hex() })
+        assertEquals(listOf("aa210135", "aa770201ff"), s.takeReadBacks().map { it.hex() })
         s.receive(packet("aa2202" + "3502"))
         assertEquals("alexa", (row(s, "jbl_assistant") as Setting.Choice).value)
         assertEquals(listOf("aa3401df"), s.change(SettingChange.Choice("jbl_assistant", "phone"))!!.map { it.hex() })
@@ -85,10 +85,10 @@ class JblAssistantTest {
         assertEquals("2.0.0", model("JBL TUNE BEAM").alexaAfter)
         assertEquals("4.0.0", model("JBL TUNE BUDS").alexaAfter)
         val s = JblSession(model("JBL TUNE BEAM"))
-        s.receive(packet("aa12" + "1d" + "00".repeat(16) + "bb20" + "00".repeat(14) + "010203"))
+        s.receive(packet("aa12" + "1d" + "00".repeat(16) + "bb20" + "00".repeat(8) + "010203"))
         s.status("df")
         assertEquals(listOf("phone", "google"), (row(s, "jbl_assistant") as Setting.Choice).options)
-        s.receive(packet("aa12" + "1d" + "00".repeat(16) + "bb20" + "00".repeat(14) + "030000"))
+        s.receive(packet("aa12" + "1d" + "00".repeat(16) + "bb20" + "00".repeat(8) + "030000"))
         assertEquals(listOf("phone", "google", "alexa"), (row(s, "jbl_assistant") as Setting.Choice).options)
     }
 

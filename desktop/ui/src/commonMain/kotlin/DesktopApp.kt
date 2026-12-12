@@ -348,7 +348,7 @@ class DesktopApp(
         content.draw(ctx)
         canvas.popClip()
         content.collect(all)
-        hits = all.filterIsInstance<Clickable>().filter { it.enabled }
+        hits = all.mapNotNull { (it as? Clickable)?.takeIf { clickable -> clickable.enabled } }
         if (contentHeight > viewHeight) scrollbar(canvas, theme, width, height)
         dialog?.let { hits = drawDialog(ctx, it, width, height) }
     }

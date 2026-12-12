@@ -238,7 +238,7 @@ private fun SoundcoreControls(device: Paired, state: EarbudState, touch: Soundco
     }
 }
 
-/** Which noise modes the noise-control touch action cycles through. At least one stays on. */
+/** Which noise modes the noise-control touch action cycles through. At least two stay on, as in the Soundcore app (it lets a mode off only while more than two are on). */
 @Composable
 private fun NoiseCycle(cycle: Set<AmbientMode>, offered: List<AmbientMode>, actions: EarbudsActions) {
     val modes = offered.map { mode ->
@@ -258,7 +258,7 @@ private fun NoiseCycle(cycle: Set<AmbientMode>, offered: List<AmbientMode>, acti
                 stringResource(title),
                 on,
                 { v -> actions.changeTouch { t -> t.noiseCycle?.let { now -> t.setNoiseCycle(if (v) now + mode else now - mode) } } },
-                enabled = !(on && cycle.size == 1),
+                enabled = !(on && cycle.size <= 2),
             )
         }
     }

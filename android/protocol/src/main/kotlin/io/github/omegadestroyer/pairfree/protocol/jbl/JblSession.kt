@@ -110,6 +110,9 @@ public class JblSession(initial: JblModel) {
 
     // Airoha models: the chip family they report, and whether the earbud PairFree talks to (the agent) is the right one.
     private var chip: RaceChip? = null
+
+    /** The destination of the other earbud ([JblRace.RELAY_DST]'s answer), which the AB1562's relayed battery read needs; null until read or without a partner. */
+    private var partnerDst: ByteArray? = null
     private var agentRight = false
 
     /** The reads on opening the channel. */
@@ -944,8 +947,34 @@ public class JblSession(initial: JblModel) {
     private fun raceBatteries(): List<JblFrame> = buildList {
         add(RacePacket.of(JblRace.BATTERY, RACE_AGENT))
         if (model.form == Form.HEADPHONES) return@buildList
-        if (chip != RaceChip.AB1562) add(RacePacket.of(JblRace.BATTERY, RACE_PARTNER))
+        if (chip != RaceChip.AB1562) add(RacePacket.of(JblRace.BATTERY, RACE_PARTNER)) else batteryRelay()?.let { add(it) }
         add(RacePacket.of(JblRace.CASE_BATTERY))
+    }
+
+    /**
+     * The other earbud's battery on the AB1562, which does not answer a read of it directly: Airoha's `MmiStageTwsGetBatteryRelay` relays the
+     * battery read (`0CD6` `00`, as the earbud's own) to the destination `MmiStageGetAvaDst` found (docs/jbl/PROTOCOL.md section 10). The one
+     * relay PairFree sends besides the Airoha PEQ's and the touch controls'. Null until the destination is known.
+     */
+    private fun batteryRelay(): RacePacket? =
+        partnerDst?.let { RacePacket(JblRace.RELAY, it + RacePacket.of(JblRace.BATTERY, RACE_AGENT).bytes()) }
+
+    /** The destination of the other earbud in a [JblRace.RELAY_DST] answer: the entry (type, id) of the peer type, the pairs counted from the first payload byte as Airoha's stage does. */
+    private fun partnerOf(payload: ByteArray): ByteArray? =
+        (0 until payload.size - 1 step 2).map { payload.copyOfRange(it, it + 2) }.firstOrNull { (it[0].toInt() and 0xFF) == JblRace.PEQ_PARTNER_DST }
+
+    /** The relayed answer to [batteryRelay]: the other earbud's own frame inside, its role byte being the one the read named (the agent of that earbud). */
+    private fun relayedBattery(p: RacePacket): Boolean {
+        if (p.type != JblRace.TYPE_INDICATION || p.id != JblRace.RELAY || p.payload.size < 8) return false
+        val raw = p.payload.copyOfRange(2, p.payload.size)
+        val n = raw.u16(2)
+        if (raw.size < 4 + n || n < 3 || raw.u16(4) != JblRace.BATTERY) return false
+        val inner = RacePacket(JblRace.BATTERY, raw.copyOfRange(6, 4 + n), raw.u8(1))
+        if (inner.status == 0 && inner.data.size >= 2) {
+            raceBattery(RACE_PARTNER, inner.data.u8(1))
+            _replies["race.0d01.battery"] = inner.payload.copyOf()
+        }
+        return true
     }
 
     /**
@@ -953,8 +982,10 @@ public class JblSession(initial: JblModel) {
      * and relays of an Airoha PEQ write PairFree built itself are let through by [allowed].
      */
     private fun raceAllowed(p: RacePacket): Boolean = when {
+        // The AB1562's relayed battery read, and only that.
+        p.id == JblRace.RELAY -> p == batteryRelay()
         // The case's clock: JBL's own Harman frame A7 through the passthrough, as the app writes it on connecting (section 4.13).
-        p.id == JblRace.HM_PASSTHROUGH -> p.payload.size >= 4 && (p.payload[0].toInt() and 0xFF) == 0xAA && ((p.payload[1].toInt() and 0xFF) == JblCommand.SYNC_TIME || JblLeAudio.allowed(p.payload))
+        p.id == JblRace.HM_PASSTHROUGH -> JblHarmanKitRace.isShortcutRead(p.payload) || (p.payload.size >= 4 && (p.payload[0].toInt() and 0xFF) == 0xAA && ((p.payload[1].toInt() and 0xFF) == JblCommand.SYNC_TIME || JblLeAudio.allowed(p.payload)))
         p.id == JblRace.PERSONIFI_EQ_SET || p.id == JblRace.PERSONIFI_FLOW_SET || p.id == JblRace.PERSONIFI_STATUS_SET -> true
         p.id in JblRace.NEVER_SEND -> false
         p.id == JblRace.KEY_EVENT -> p.payload.size >= 2 && ((p.payload[0].toInt() and 0xFF) or ((p.payload[1].toInt() and 0xFF) shl 8)) in JblRace.KEY_EVENTS
@@ -965,6 +996,17 @@ public class JblSession(initial: JblModel) {
     /** One RACE response or indication. The earbuds also send noise control and the batteries unasked, as indications. */
     private fun race(p: RacePacket) {
         if (p.type == JblRace.TYPE_COMMAND || p.type == JblRace.TYPE_COMMAND_NO_RESPONSE) return
+        // Whichever read asked, the answer names the other earbud's destination; the relayed battery's answer is never a flow's.
+        if (p.id == JblRace.RELAY_DST && p.status == 0) {
+            val first = partnerDst == null
+            partnerDst = partnerOf(p.payload)
+            if (first && chip == RaceChip.AB1562) batteryRelay()?.let { outbox += it }
+        }
+        if (p.id == JblRace.RELAY && relayedBattery(p)) return
+        // The case's pages as Harman's own `A4` reply, kept apart for the device report (the case's address blanked): which pages the case lists beyond the 17 of the 0081 struct (issue #1).
+        if (p.id == JblRace.HM_PASSTHROUGH && p.status == 0 && p.data.size >= 4 && p.data.u8(0) == 0xAA && p.data.u8(1) == JblCommand.CHARGING_CASE_FEATURE) {
+            _replies["race.0093.a4"] = harmanReportable(JblCommand.CHARGING_CASE_FEATURE, p.data.copyOfRange(3, p.data.size))
+        }
         if (airohaEq?.receive(p) { outbox += it } == true) {
             if (airohaEq?.done == true || airohaEq?.failed == true) startGestureRead()
             return
@@ -1017,9 +1059,17 @@ public class JblSession(initial: JblModel) {
                 return
             }
             // The role, the text's length and the text (ASCII); the agent's is the one JBL's app shows.
-            JblRace.FIRMWARE -> if (p.status == 0 && d.size >= 2 && d.u8(0) == RACE_AGENT) {
-                val n = d.u8(1).coerceAtMost(d.size - 2)
-                firmware = d.copyOfRange(2, 2 + n).decodeToString().trim { it <= ' ' }
+            JblRace.FIRMWARE -> if (p.status == 0) {
+                if (chip == RaceChip.AB1562) {
+                    // The AB1562's answer to the version read of one recipient (`MmiStageGetFwVersion`): the count (1), the role, the text's length and the text.
+                    if (d.size >= 3 && d.u8(0) == 1) {
+                        val n = d.u8(2).coerceAtMost(d.size - 3)
+                        firmware = d.copyOfRange(3, 3 + n).decodeToString().trim { it <= ' ' }
+                    }
+                } else if (d.size >= 2 && d.u8(0) == RACE_AGENT) {
+                    val n = d.u8(1).coerceAtMost(d.size - 2)
+                    firmware = d.copyOfRange(2, 2 + n).decodeToString().trim { it <= ' ' }
+                }
             }
             JblRace.CONFIG_GET -> if (p.status == 0) {
                 when (p.module) {
@@ -1105,6 +1155,11 @@ public class JblSession(initial: JblModel) {
         gestureReadDue = model.airohaGestures != null
         if (model.autoOff != null) outbox += raceAutoOffRead()
         if (model.autoPlayPause) outbox += raceAutoPlayRead()
+        // The AB1562 reads the firmware as one recipient (everyone, 0xFF) and relays the other earbud's battery to the destination it finds first.
+        if (c == RaceChip.AB1562) {
+            outbox += RacePacket.of(JblRace.FIRMWARE, 1, 0xFF)
+            if (model.form != Form.HEADPHONES && partnerDst == null && !gestureReadDue) outbox += RacePacket(JblRace.RELAY_DST)
+        }
         outbox += when (c) {
             RaceChip.AB1562 -> listOf(RacePacket.of(JblRace.AE_INFO, 1, 0xFF))
             RaceChip.AB155X -> listOf(RacePacket.nvRead(JblRace.NV_MODEL_NAME_OLD, RACE_MODEL_NAME_LENGTH))
@@ -1272,16 +1327,18 @@ public class JblSession(initial: JblModel) {
 
     /**
      * Noise control as the chip takes it: off; or on with a filter, the AB1568 and later adding the mode (0 noise
-     * cancelling, 4 passthrough) and the AB1562 the mode and a sync byte (1). Null until the chip is known.
+     * cancelling, 4 passthrough) and the AB1562 the mode (1 for noise cancelling, 4) and a sync byte (1). Null until the chip is known.
      */
     private fun raceNoise(m: Mode?): RacePacket? {
         val c = chip ?: return null
         if (m == null) return if (c == RaceChip.AB1562) RacePacket.of(JblRace.ANC, 0, JblRace.ANC_OFF, 1) else RacePacket.of(JblRace.ANC, 0, JblRace.ANC_OFF)
         val filter = raceFilter(m)
         val mode = if (m == Mode.ANC) JblRace.ANC_MODE_ANC else JblRace.ANC_MODE_PASSTHROUGH
+        // The AB1562's adapter in JBL's app (`AirohaAB1562DeviceStatusControl`, SET_ANC) names noise cancelling mode 1, not 0: with 0 the Wave Beam 2 dropped its link (issue #317).
+        val mode1562 = if (m == Mode.ANC) JblRace.ANC_MODE_ANC_AB1562 else JblRace.ANC_MODE_PASSTHROUGH
         return when (c) {
             RaceChip.AB155X -> RacePacket.of(JblRace.ANC, 0, JblRace.ANC_ON, filter)
-            RaceChip.AB1562 -> RacePacket.of(JblRace.ANC, 0, JblRace.ANC_ON, filter, mode, 1)
+            RaceChip.AB1562 -> RacePacket.of(JblRace.ANC, 0, JblRace.ANC_ON, filter, mode1562, 1)
             RaceChip.AB1568, RaceChip.AB158X -> RacePacket.of(JblRace.ANC, 0, JblRace.ANC_ON, filter, mode)
         }
     }

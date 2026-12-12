@@ -333,11 +333,15 @@ public class SoundcoreSession(public val model: String) : FitTest {
         val kind = b.u8(3)
         val anc = ambient == 0
         if (D1205_MODES in s.layout.features) {
-            // The P42i's home page (`D1205AmbientSoundConfig.h`): noise cancelling with its manual gears 1 to 5 or commuter, wind noise reduction on
-            // noise cancelling, adaptive and transparency, and the hear guard switch on transparency; it has no adaptive level and no scenes.
+            // The P42i's home page (`D1205AmbientSoundConfig.h`, `AmbientSoundConverter`): the app lists four modes, Normal, Noise cancelling, Adaptive (mode 3) and
+            // Transparency. Noise cancelling has Manual with its five gears or the Transportation mode (kind 2, low-frequency noise); kind 1, "Ultra", is shown as
+            // manual gear 5 (`foldUltraIntoManualGear5`). Wind noise reduction is on noise cancelling, adaptive and transparency, the hear guard switch on
+            // transparency; it has no adaptive level and no scenes. The shared control has no adaptive, so it is a switch here.
+            val ultra = kind == 1
             return listOfNotNull(
-                if (anc) Setting.Choice("a3959_nc_mode", A3959_KINDS.getOrNull(kind), A3959_KINDS) else null,
-                if (anc && kind == 0) Setting.Level("a3959_manual_strength", (b.u8(1) shr 4).coerceIn(1, 5), 1, 5) else null,
+                Setting.Toggle(D1205_ADAPTIVE, ambient == 3),
+                if (anc) Setting.Choice(D1205_KIND, if (kind == 2) "transportation" else "manual", D1205_KINDS) else null,
+                if (anc && kind != 2) Setting.Level("a3959_manual_strength", if (ultra) 5 else (b.u8(1) shr 4).coerceIn(1, 5), 1, 5) else null,
                 if (ambient == 1) Setting.Toggle("a3959_hear_guard", b.u8(2) == 1) else null,
                 if (ambient <= 1 || ambient == 3) Setting.Toggle("a3959_wind_noise", b.u8(4) and 1 != 0) else null,
             )
@@ -353,19 +357,27 @@ public class SoundcoreSession(public val model: String) : FitTest {
 
     /** The write for a change to one of [a3959SoundRows]: the seven bytes as the earbuds reported them with the one field changed. */
     private fun a3959Change(s: SoundcoreState, change: SettingChange): List<SoundcorePacket>? {
-        if (!hasModesBlock(s.layout.features) || !change.key.startsWith("a3959_")) return null
-        val bytes = s.field("sound_modes")?.takeIf { it.size >= 7 } ?: return null
+        if (!hasModesBlock(s.layout.features) || !(change.key.startsWith("a3959_") || (D1205_MODES in s.layout.features && change.key.startsWith("d1205_")))) return null
+        val bytes = s.field("sound_modes")?.takeIf { it.size >= 7 }?.copyOf() ?: return null
         when (change) {
             is SettingChange.Choice -> when (change.key) {
+                // The P42i's transportation mode is kind 2; manual is kind 0 (kind 1, ultra, is manual gear 5 in the app's screens).
+                D1205_KIND -> bytes[3] = D1205_KINDS.indexOf(change.option).takeIf { it >= 0 }?.let { if (it == 1) 2 else 0 }?.toByte() ?: return null
                 "a3959_nc_mode" -> bytes[3] = A3959_KINDS.indexOf(change.option).takeIf { it >= 0 }?.toByte() ?: return null
                 "a3959_scene" -> bytes[6] = A3959_SCENES.indexOf(change.option).takeIf { it >= 0 }?.toByte() ?: return null
                 else -> return null
             }
             is SettingChange.Level -> when (change.key) {
-                "a3959_manual_strength" -> bytes[1] = ((change.value.coerceIn(1, 5) shl 4) or (bytes.u8(1) and 15)).toByte()
+                "a3959_manual_strength" -> {
+                    bytes[1] = ((change.value.coerceIn(1, 5) shl 4) or (bytes.u8(1) and 15)).toByte()
+                    // A gear is the manual kind; the app writes the ultra kind back as manual gear 5 (`AmbientSoundConverter.a`).
+                    if (D1205_MODES in s.layout.features) bytes[3] = 0
+                }
                 else -> return null
             }
             is SettingChange.Toggle -> when {
+                // The adaptive mode is mode 3 (`AmbientSoundEnums.Mode.Adaptive`); off goes back to noise cancelling.
+                change.key == D1205_ADAPTIVE && D1205_MODES in s.layout.features -> bytes[0] = (if (change.on) 3 else 0).toByte()
                 change.key == "a3959_wind_noise" -> bytes[4] = (if (change.on) 1 else 0).toByte()
                 change.key == "a3959_hear_guard" && D1205_MODES in s.layout.features -> bytes[2] = (if (change.on) 1 else 0).toByte()
                 else -> return null
@@ -373,9 +385,15 @@ public class SoundcoreSession(public val model: String) : FitTest {
             else -> return null
         }
         normalizeModes(bytes, s.layout.features)
-        lastState = s.with("sound_modes", bytes)
+        // The P42i's wind noise reduction and spatial audio exclude each other: turning wind noise on turns spatial audio off first.
+        val spatial = s.field("spatial_audio")?.copyOf()
+        val spatialOff = if (D1205_MODES in s.layout.features && change is SettingChange.Toggle && change.key == "a3959_wind_noise" && change.on && spatial != null && spatial.u8(0) == 1) {
+            spatial[0] = 0
+            SoundcorePacket(SoundcoreCommand.SPATIAL_AUDIO, byteArrayOf(0, 1, 0))
+        } else null
+        lastState = (if (spatialOff != null && spatial != null) s.with("spatial_audio", spatial) else s).with("sound_modes", bytes)
         soundModes = bytes.copyOf()
-        return listOf(SoundcorePacket(SoundcoreCommand.SET_SOUND_MODES, bytes))
+        return listOfNotNull(spatialOff, SoundcorePacket(SoundcoreCommand.SET_SOUND_MODES, bytes))
     }
 
     /**
@@ -503,14 +521,19 @@ public class SoundcoreSession(public val model: String) : FitTest {
 
     /**
      * The press sensitivity, set with both earbuds connected (the app's screen): five levels from softest (0) to firmest (4) on the A3953, or low (0),
-     * medium and high (2) on the Liberty Buds 2, where the app shows it only on firmware 1.77 to 1.99 and 2.77 to 2.99 (`D1206MoreDataProvider`).
+     * medium and high (2) on the Liberty Buds 2, where the app shows it only on firmware 1.77 to 1.99 and 2.77 to 2.99 (`D1206MoreDataProvider.isSupportPressSens`,
+     * which gates [PRESS_FIRMWARE]). The P42i has the same three levels and no such gate: its touch screen always lists "Touch sensitivity"
+     * (`D1205DataSource.g`, the route `a3957PressSensActivity`), and the same range test in `D1205MoreDataProvider` is never called (issue #287, firmware 05.72).
      */
     private fun pressRow(s: SoundcoreState): Setting? {
         val v = s.field("press_sensitivity")?.takeIf { it.isNotEmpty() }?.u8(0) ?: return null
         val levels = pressLevels(s)
         if (levels === PRESS_LEVELS_3) {
-            val version = s.firmware?.replace(".", "")?.toIntOrNull() ?: return null
-            if (v !in levels.indices || (version !in 177..199 && version !in 277..299)) return null
+            if (v !in levels.indices) return null
+            if (PRESS_FIRMWARE in s.layout.features) {
+                val version = s.firmware?.replace(".", "")?.toIntOrNull() ?: return null
+                if (version !in 177..199 && version !in 277..299) return null
+            }
         }
         return Setting.Choice(PRESS_SENSITIVITY, levels.getOrNull(v), levels)
     }
@@ -790,6 +813,22 @@ public class SoundcoreSession(public val model: String) : FitTest {
                 val held = s.field(w.field) ?: return null
                 val body = held.copyOf().also { it[0] = if (change.on) 1 else 0 }
                 lastState = s.with(w.field, body)
+                // The P42i's spatial audio is `10 81` with the switch, the effect (1, fixed) and sound mode 0
+                // (`SpatialAudioItemModelHandler`: `j7(isChecked, effectMode, "D1205" ? 0 : soundMode)`); it and wind noise reduction exclude each other
+                // (`showAntiWindSpatialMutexDialog`), so turning it on turns wind noise off first.
+                if (D1205_MODES in s.layout.features && w.field == "spatial_audio") {
+                    val packets = mutableListOf<SoundcorePacket>()
+                    val modes = s.field("sound_modes")?.takeIf { it.size >= 7 }?.copyOf()
+                    if (change.on && modes != null && modes.u8(4) and 1 != 0) {
+                        modes[4] = 0
+                        normalizeModes(modes, s.layout.features)
+                        lastState = lastState?.with("sound_modes", modes)
+                        soundModes = modes.copyOf()
+                        packets += SoundcorePacket(SoundcoreCommand.SET_SOUND_MODES, modes)
+                    }
+                    packets += SoundcorePacket(w.command, byteArrayOf(body[0], 1, 0))
+                    return packets
+                }
                 return listOf(SoundcorePacket(w.command, if (w.index != null) byteArrayOf(w.index.toByte(), body[0]) else body))
             }
             val f = A30_FLAGS.firstOrNull { it.key == change.key } ?: return null
@@ -946,6 +985,9 @@ public class SoundcoreSession(public val model: String) : FitTest {
         private const val A3959_MODES = "a3959_sound_modes"
         private const val D1202_MODES = "d1202_sound_modes"
         private const val D1205_MODES = "d1205_sound_modes"
+        private const val D1205_ADAPTIVE = "d1205_adaptive"
+        private const val D1205_KIND = "d1205_nc_mode"
+        private val D1205_KINDS = listOf("manual", "transportation")
         private val A3959_KINDS = listOf("manual", "adaptive", "multi_scene")
         private val A3959_SCENES = listOf("transport", "outdoor", "indoor")
         private const val A3951_SCENES = "a3951_anc_scenes"
@@ -962,6 +1004,8 @@ public class SoundcoreSession(public val model: String) : FitTest {
         private val PRESS_LEVELS = listOf("softest", "soft", "normal", "firm", "firmest")
         private val PRESS_LEVELS_3 = listOf("low", "medium", "high")
         private const val PRESS_3 = "press_sensitivity_3"
+        /** The model's app shows the three-level press sensitivity only on some firmware (the Liberty Buds 2). */
+        private const val PRESS_FIRMWARE = "press_sensitivity_firmware"
         private const val DOUBLE_PRESS = "sc_nc_double_press"
         private val DOUBLE_PRESS_OPTIONS = listOf("none", "bass")
         private const val HOLD = "sc_mfb_hold"
@@ -1014,6 +1058,8 @@ public class SoundcoreSession(public val model: String) : FitTest {
             Switch("sc_wearing_detection", "wearing_detection", SoundcoreCommand.WEARING_DETECTION),
             Switch("sc_side_tone", "side_tone", SoundcoreCommand.SIDE_TONE),
             Switch("sc_in_ear_tone", "in_ear_tone", SoundcoreCommand.IN_EAR_TONE),
+            Switch("sc_click_sound", "click_sound", SoundcoreCommand.CLICK_SOUND),
+            Switch("sc_hearing_health", "hearing_health", SoundcoreCommand.HEARING_HEALTH),
             Switch("sc_bass_up", "bass_up", SoundcoreCommand.BASS_UP),
             Switch("sc_spatial_audio", "spatial_audio", SoundcoreCommand.SPATIAL_AUDIO),
             Switch("sc_low_battery_prompt", "low_battery_prompt", SoundcoreCommand.LOW_BATTERY_PROMPT),

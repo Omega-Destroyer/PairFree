@@ -58,6 +58,8 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
     private var finding = false                          // the phone plays the find sound
     private var mutedLeft = false
     private var mutedRight = false
+    private var phones: List<QcyPhone> = emptyList()     // item 4D: the paired phones, and which are connected
+    private var pairing = false                          // item 66: pairing a new phone is on
 
     init {
         advert?.let { battery(byteArrayOf(raw(it.left), raw(it.right), raw(it.case))) }
@@ -198,6 +200,8 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
             QcyItem.AI_ANC -> if (e.value.size >= 5) ai = QcyAiState(e.u8(0), e.u8(1), e.u8(2), e.u8(3), e.u8(4)) else values[e.item] = e.value.copyOf()
             QcyItem.AI_ANC_CONFIG -> parseAi(e.value)?.let { aiConfig = it } ?: run { values[e.item] = e.value.copyOf() }
             QcyItem.AI_ANC_DEFAULT -> parseAi(e.value)?.let { aiDefault = it } ?: run { values[e.item] = e.value.copyOf() }
+            QcyItem.PHONE_INFO -> phones = parsePhones(e.value)
+            QcyItem.MULTI_PAIR -> pairing = e.value.isNotEmpty() && e.u8(0) == 1
             else -> values[e.item] = e.value.copyOf()
         }
     }
@@ -209,6 +213,24 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
             val at = i * AI_ENTRY
             QcyAiTarget(v[at].toInt() and 0xFF, v[at + 1].toInt() and 0xFF, v[at + 2].toInt() and 0xFF, v[at + 3].toInt() and 0xFF, v[at + 4].toInt() and 0xFF)
         }
+    }
+
+    /** QCY's phone list (item 4D, `PhoneBeanList`): a count, then each entry's length, status, address and name. */
+    private fun parsePhones(v: ByteArray): List<QcyPhone> {
+        if (v.isEmpty()) return emptyList()
+        val out = mutableListOf<QcyPhone>()
+        var at = 1
+        while (at < v.size) {
+            val length = v[at].toInt() and 0xFF
+            if (length < 7 || at + 1 + length > v.size) break
+            val entry = v.copyOfRange(at + 1, at + 1 + length)
+            fun u8(i: Int) = entry[i].toInt() and 0xFF
+            val mac = (1..6).joinToString(":") { u8(it).toString(16).uppercase().padStart(2, '0') }
+            val name = entry.copyOfRange(7, entry.size).takeWhile { it.toInt() != 0 }.toByteArray().decodeToString().trim()
+            out += QcyPhone(name.ifEmpty { mac }, mac, u8(0))
+            at += 1 + length
+        }
+        return out
     }
 
     /**
@@ -375,7 +397,7 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
                     toggle(QcyItem.ADAPTIVE_VOLUME, "adaptive_volume"),
                 ),
             ),
-            group("qcy_ai", SettingTab.HOME, aiRows()),
+            group("ai_matrix", SettingTab.HOME, aiRows()),
             group("qcy_game", SettingTab.HOME, gameRows()),
             group(
                 "other", SettingTab.DEVICE,
@@ -388,6 +410,7 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
                     promptVolumeRow(),
                 ) + choiceRows(),
             ),
+            group("qcy_devices", SettingTab.DEVICE, deviceRows()),
             group("qcy_find", SettingTab.DEVICE, findRows()),
             group("qcy_head", SettingTab.CONTROLS, headRows()),
             group(PowerActions.GROUP, SettingTab.DEVICE, listOfNotNull(Setting.Action(PowerActions.POWER_OFF).takeIf { model?.sleepTimer == true })),
@@ -453,6 +476,19 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
             Setting.Toggle("qcy_game_mode", game),
             v.getOrNull(1)?.let { Setting.Toggle("qcy_game_effects", it.toInt() == 1) },
         )
+    }
+
+    /**
+     * The connected phones (items 4D and 66): the paired-device list, and pairing a new phone. The new phone pairs in its own Bluetooth
+     * settings; the earbuds only have to be in pairing mode, as QCY's app puts them from its multi-device screen.
+     */
+    private fun deviceRows(): List<Setting> {
+        if (model?.has("multipoint") != true && values[QcyItem.MULTIPOINT] == null && values[QcyItem.PHONE_INFO] == null) return emptyList()
+        return buildList {
+            add(Setting.Action("qcy_pair", pairing))
+            add(Setting.Information("qcy_phones_connected", phones.filter { it.connected }.joinToString(", ") { it.name }.ifEmpty { NONE }))
+            if (phones.isNotEmpty()) add(Setting.Information("qcy_phones_paired", phones.joinToString(", ") { it.name }))
+        }
     }
 
     /** Find my earbuds where the phone plays the sound (the panel's findEar row): nothing goes to the earbuds. */
@@ -716,6 +752,12 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
     /** The messages for a change to one of the [groups], or null when the earbuds do not have the setting. */
     override fun change(change: SettingChange): List<ByteArray>? {
         val setting = groups.flatMap { it.settings }.firstOrNull { it.key == change.key } ?: return null
+        if (change is SettingChange.Press && change.key == "qcy_pair") {
+            pairing = !pairing
+            readBacks += request(QcyItem.MULTI_PAIR)
+            readBacks += request(QcyItem.PHONE_INFO)
+            return listOf(command(QcyItem.MULTI_PAIR, if (pairing) 1 else 0))
+        }
         // The find sound and its muted earbuds are the phone's, as QCY's app leaves them: nothing goes to the earbuds.
         if (change is SettingChange.Press && change.key == "find_phone") {
             finding = !finding
@@ -832,7 +874,7 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
         private val EXTRA_ITEMS = listOf(
             QcyItem.HEAD_ACTION, QcyItem.SENSOR_CONFIG, QcyItem.AI_ANC, QcyItem.AI_ANC_DEFAULT, QcyItem.AI_ANC_CONFIG,
             QcyItem.SPACE_AUDIO_MODE, QcyItem.GAME_CONFIG, QcyItem.ADAPTIVE_EQ, QcyItem.LDAC, QcyItem.MULTIPOINT,
-            QcyItem.DISCONNECT_POWER, QcyItem.SLEEP_MODE, QcyItem.PHONE_INFO, QcyItem.PHONE_STATUS,
+            QcyItem.DISCONNECT_POWER, QcyItem.SLEEP_MODE, QcyItem.PHONE_INFO, QcyItem.PHONE_STATUS, QcyItem.MULTI_PAIR,
         )
 
         private const val SPATIAL_KEY = "qcy_spatial"
@@ -861,6 +903,7 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
             AI_SCENES.keys.flatMap { scene -> (1..3).map { "anc_${scene}_$it" } }
 
         private val FIND_MUTE_KEYS = setOf("find_mute_left", "find_mute_right")
+        private const val NONE = "none"
 
         // The timed power off: its row, QCY's off, and the minutes QCY's app lists (EarphonePowerManagerActivity).
         private const val TIMER_KEY = "power_off_timer"
@@ -912,6 +955,11 @@ public data class QcyAiState(val status: Int, val noise: Int, val mode: Int, val
 
 /** One cell of QCY's AI noise cancelling matrix (items 55 and 56): an activity, a noise level, and what to do there. */
 public data class QcyAiTarget(val activity: Int, val noise: Int, val mode: Int, val scene: Int, val level: Int)
+
+/** One phone in QCY's paired-device list (item 4D): its name, address and status (2 and 3 connected, 1 in history, 4 connecting). */
+public data class QcyPhone(val name: String, val mac: String, val status: Int) {
+    public val connected: Boolean get() = status == 2 || status == 3
+}
 
 /** QCY earbuds' EQ as they reported it: the bands' frequencies (Hz) and gains (whole dB), each from minus to plus [maxDb]. */
 public data class QcyEq(

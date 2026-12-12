@@ -4,6 +4,7 @@ import kotlin.math.ceil
 import kotlin.math.exp
 import kotlin.math.ln
 import kotlin.math.log2
+import kotlin.math.nextDown
 import kotlin.math.pow
 import kotlin.math.sqrt
 import kotlin.random.Random
@@ -110,7 +111,7 @@ internal class HearIdRng(seed: Long) {
     fun uniformInt(a: Int, b: Int): Int {
         val range = b.toLong() - a + 1
         if (range == 1L) return a
-        var w = 32 - Integer.numberOfLeadingZeros(range.toInt()) - 1
+        var w = 32 - range.toInt().countLeadingZeroBits() - 1
         if (range and (0xFFFFFFFFL ushr (32 - w)) != 0L) w++
         val mask = if (w >= 32) 0xFFFFFFFFL else (1L shl w) - 1
         var u: Long
@@ -141,7 +142,7 @@ internal class HearIdRng(seed: Long) {
         val hi = next()
         val sum = ULong.MIN_VALUE + lo.toULong() + (hi.toULong() shl 32)
         val r = sum.toDouble() / 18446744073709551616.0
-        return if (r >= 1.0) Math.nextAfter(1.0, 0.0) else r
+        return if (r >= 1.0) 1.0.nextDown() else r
     }
 
     fun bernoulli(p: Double): Boolean = canonical() < p

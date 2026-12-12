@@ -201,12 +201,13 @@ class QcyJieliTest {
     @Test
     fun theN65TransparencyStrengthIsQcysItem17() {
         // The JieLi noise-mode attribute has a strength slider only on the models whose panel gives one; the N65's transparency
-        // strength is QCY's item 17, and 6 is the next value after its 030104 (level 5).
+        // strength is QCY's item 17. The earbuds take 030103 to 030106 (four steps), so 030104 is level 2 and level 4 is 030106.
         val s = QcyJieliSession(QcyModels.of(32891))
         s.receive(answer(JieliWire.CUSTOM, "1703030104".hexBytes()))
-        val write = frame(s.change(SettingChange.Level("transparency_strength", 6))!!.single())
+        assertEquals(Setting.Level("transparency_strength", 2, 1, 4), s.groups.flatMap { it.settings }.first { it.key == "transparency_strength" })
+        val write = frame(s.change(SettingChange.Level("transparency_strength", 4))!!.single())
         assertEquals(JieliWire.CUSTOM, write.opcode)
-        assertArrayEquals("1703030105".hexBytes(), write.payload)
+        assertArrayEquals("1703030106".hexBytes(), write.payload)
     }
 
     @Test

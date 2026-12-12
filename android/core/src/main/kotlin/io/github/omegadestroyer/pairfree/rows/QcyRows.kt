@@ -28,7 +28,7 @@ object QcyRows {
         ),
         groups = mapOf(
             "ai_matrix" to "setting_qcy_ai_group",
-            "qcy_devices" to "setting_qcy_devices_group",
+            "phone_list" to "setting_qcy_devices_group",
             "qcy_game" to "setting_qcy_game_group",
             "qcy_head" to "setting_group_head_motion",
         ),

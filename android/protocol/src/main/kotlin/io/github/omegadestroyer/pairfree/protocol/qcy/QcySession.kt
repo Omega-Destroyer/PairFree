@@ -410,7 +410,7 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
                     promptVolumeRow(),
                 ) + choiceRows(),
             ),
-            group("qcy_devices", SettingTab.DEVICE, deviceRows()),
+            group("phone_list", SettingTab.DEVICE, deviceRows()),
             group("qcy_find", SettingTab.DEVICE, findRows()),
             group("qcy_head", SettingTab.CONTROLS, headRows()),
             group(PowerActions.GROUP, SettingTab.DEVICE, listOfNotNull(Setting.Action(PowerActions.POWER_OFF).takeIf { model?.sleepTimer == true })),

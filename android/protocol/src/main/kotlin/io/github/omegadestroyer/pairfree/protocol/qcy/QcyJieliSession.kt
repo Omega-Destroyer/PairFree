@@ -94,7 +94,9 @@ public class QcyJieliSession(override val model: QcyModel?, advert: QcyAdvert? =
     override fun set(command: Command, value: Int): List<ByteArray>? = inner.set(command, value)?.let(::translate)
 
     override fun change(change: SettingChange): List<ByteArray>? {
-        if (change is SettingChange.Level && change.key in STRENGTH_KEYS) return strengthWrite(change.value)
+        // The JieLi noise mode's own strength slider only on the models whose panel gives their mode one (`strength`); every other
+        // `anc_scene_level` and `transparency_strength` is QCY's item 17, which QcySession writes.
+        if (change is SettingChange.Level && change.key in STRENGTH_KEYS && strengthMode() != null) return strengthWrite(change.value)
         return inner.change(change)?.let(::translate)
     }
 

@@ -2685,4 +2685,9 @@
     <string name="setting_qcy_pair_note">イヤホンがペアリングモードになります。新しいスマートフォンのBluetooth設定でペアリングしてください。そのスマートフォンにQCYのアプリは不要です。</string>
     <string name="setting_qcy_phones_connected">接続中のスマートフォン</string>
     <string name="setting_qcy_phones_paired">ペアリング済みのスマートフォン</string>
+    <string name="up_to_three_devices">最大3台</string>
+    <string name="setting_qcy_ai_mode">モード</string>
+    <string name="setting_qcy_ai_scene">ノイズキャンセリングのシーン</string>
+    <string name="setting_qcy_ai_level">強さ</string>
+    <string name="setting_qcy_ai_apply">適用</string>
 </resources>

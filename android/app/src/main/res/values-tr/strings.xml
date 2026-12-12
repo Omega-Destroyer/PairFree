@@ -2385,4 +2385,9 @@
     <string name="setting_qcy_pair_note">Kulaklık eşleştirme moduna geçer. Yeni telefonun Bluetooth ayarlarından eşleştirin: o telefonda QCY uygulaması gerekmez.</string>
     <string name="setting_qcy_phones_connected">Bağlı telefonlar</string>
     <string name="setting_qcy_phones_paired">Eşleştirilmiş telefonlar</string>
+    <string name="up_to_three_devices">En fazla üç cihaz</string>
+    <string name="setting_qcy_ai_mode">Mod</string>
+    <string name="setting_qcy_ai_scene">Gürültü engelleme sahnesi</string>
+    <string name="setting_qcy_ai_level">Güç</string>
+    <string name="setting_qcy_ai_apply">Uygula</string>
 </resources>

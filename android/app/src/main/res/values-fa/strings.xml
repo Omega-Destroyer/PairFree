@@ -43,6 +43,7 @@
     <string name="firmware">فریم‌ور %1$s</string>
     <string name="switch_earbuds">تعویض دستگاه</string>
     <string name="reading">در حال خواندن اطلاعات ایرباد…</string>
+    <string name="waiting_pairing">در انتظار جفت‌شدن ایرباد…</string>
     <string name="battery">باتری</string>
     <string name="left">چپ</string>
     <string name="right">راست</string>

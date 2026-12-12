@@ -33,8 +33,7 @@ import kotlinx.coroutines.ensureActive
 
 /** JBL (docs/jbl/PROTOCOL.md). */
 object JblSpec : BrandSpec(Brand.JBL) {
-    override val officialApp = "JBL Headphones"
-
+    override val officialApp = "JBL Headphones"
 
     override val rows get() = io.github.omegadestroyer.pairfree.rows.JblRows.data
 
@@ -173,6 +172,10 @@ class JblDriver(host: DriverHost, private val device: Paired) : TalkDriver<JblFr
             val id = session.productId?.let { it.hexText(4, upper = true) } ?: "unknown"
             appendLine("Model:           ${session.model.name} (product $id, ${if (session.model.gatt) "Bluetooth LE" else "serial channel"})")
             appendLine("Firmware:        ${session.firmware ?: "unknown"}")
+            if (session.model.family == JblModel.Family.P4) {
+                appendLine("Pairing status:  ${session.pairingStatus?.toString() ?: "unknown"} (JBL's feature 46; 1 when the earbuds take commands)")
+                if (session.askedFeatures.isNotEmpty()) appendLine("Asked for:       ${session.askedFeatures.joinToString(" ")}")
+            }
             if (session.model.family == JblModel.Family.AIROHA) {
                 appendLine("Airoha chip:     ${session.chipName ?: "unknown"}")
                 appendLine("Model name:      ${session.modelName ?: "unknown"}")

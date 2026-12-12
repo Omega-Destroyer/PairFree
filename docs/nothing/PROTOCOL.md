@@ -287,6 +287,9 @@ The owner supplied Nothing X 3.10.5; its Kotlin layer, command table and bundled
   symbols (`_kDartSnapshotData` and `_kDartSnapshotText` in one snapshot, where blutter wants the VM and isolate snapshots apart) and blutter's
   latest commit (2026-08-18), which stops at that symbol. Head tracking on the new headphones is decided there (`data/completeness.json`).
 
+- **`ultraBassType`** (3 on the CMF Buds Neo and the Headphone (a), found 2026-12-11 comparing `ear_white_list.json` with `devices.json`): the one table field of 3.10.5 that no row uses. It is
+  absent from 3.4.15, so only the Dart of 3.10.5 names what it turns on. Registry item `nothing-ultra-bass-type` (open): disassemble that `libapp.so` directly, as was done for Moondrop's Dart.
+
 None of this has been tried on earbuds, apart from what the user's Headphone (a) report shows (PairFree 0.12.0's reads answered).
 
 ## 7. Not yet

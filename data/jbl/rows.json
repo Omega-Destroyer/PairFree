@@ -9,6 +9,7 @@
     "jbl_aa_level": "setting_jbl_aa_level",
     "jbl_adaptive_anc": "setting_jbl_adaptive_anc",
     "jbl_anc_level": "setting_jbl_anc_level",
+    "jbl_anc_style": "setting_jbl_anc_style",
     "jbl_audio_limiter": "setting_jbl_audio_limiter",
     "jbl_auracast_add": "setting_jbl_auracast_add",
     "jbl_auracast_code": "setting_jbl_auracast_code",
@@ -32,6 +33,8 @@
     "jbl_case_latest": "setting_jbl_case_latest",
     "jbl_case_notifications": "setting_jbl_case_notifications",
     "jbl_case_page_ambient": "setting_jbl_case_page_ambient",
+    "jbl_case_page_audio_source": "setting_jbl_case_page_audio_source",
+    "jbl_case_page_clock": "setting_jbl_case_page_clock",
     "jbl_case_page_auto_pause": "setting_jbl_case_page_auto_pause",
     "jbl_case_page_brightness": "setting_jbl_case_page_brightness",
     "jbl_case_page_equalizer": "setting_jbl_case_page_equalizer",
@@ -342,6 +345,20 @@
         "setting_jbl_btn_volume"
       ]
     },
+    "t_jbl_anc_style": {
+      "*": [
+        "setting_jbl_style_everyday"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "adaptive": [
+        "setting_jbl_style_adaptive"
+      ],
+      "off": [
+        "action_off"
+      ]
+    },
     "t_jbl_ear_tips": {
       "*": [
         "setting_jbl_tips_sealing"
@@ -551,6 +568,7 @@
     "jbl_aa_level": "t_jbl_",
     "jbl_adaptive_anc": "t_jbl_",
     "jbl_anc_level": "t_jbl_",
+    "jbl_anc_style": "t_jbl_anc_style",
     "jbl_audio_limiter": "t_jbl_",
     "jbl_auracast_add": "t_jbl_",
     "jbl_auracast_code": "t_jbl_",
@@ -590,6 +608,8 @@
     "jbl_case_latest": "t_jbl_",
     "jbl_case_notifications": "t_jbl_",
     "jbl_case_page_ambient": "t_jbl_",
+    "jbl_case_page_audio_source": "t_jbl_",
+    "jbl_case_page_clock": "t_jbl_",
     "jbl_case_page_auto_pause": "t_jbl_",
     "jbl_case_page_brightness": "t_jbl_",
     "jbl_case_page_equalizer": "t_jbl_",

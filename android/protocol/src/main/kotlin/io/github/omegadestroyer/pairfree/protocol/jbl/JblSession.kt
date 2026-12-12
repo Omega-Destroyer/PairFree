@@ -352,6 +352,7 @@ public class JblSession(initial: JblModel) {
             // Noise control and more wait for the chip's name: asked again until it answers (issue #1, rows gone but Speak to chat).
             if (chip == null) add(RacePacket.nvRead(JblRace.NV_CHIP_NAME, RACE_NV_LENGTH))
             addAll(raceBatteries())
+            addAll(startEqRead())
             return@buildList
         }
         if (model.family == JblModel.Family.P4) {
@@ -884,6 +885,7 @@ public class JblSession(initial: JblModel) {
      * there). Each is a flow of its own; the second starts when the first has been answered ([pendingAssistant]).
      */
     private fun raceAssistant(raw: Int): List<JblFrame>? {
+        abandonEqRead()
         val c = chip ?: return null
         if (c == RaceChip.AB1562 || gestureFlow != null || assistantFlow != null || airohaEq?.let { !it.done && !it.failed } == true) return null
         extras.assistantIs(raw)
@@ -915,29 +917,32 @@ public class JblSession(initial: JblModel) {
         flow.start()?.let { outbox += it }
     }
 
-    /** What follows an Airoha flow's end: the gesture read, the assistant read, then the equalizer read. */
+    /** What follows an Airoha flow's end: the gesture read, then the assistant read. */
     private fun startReads() {
         startGestureRead()
         startAssistantRead()
-        startEqRead()
     }
 
     /**
      * The read of the PEQ the earbuds hold (`AirohaPEQControl.getRunningEQSetting`, docs/jbl/PROTOCOL.md section 11.2): the audio path and subset, the group in use and for a
-     * custom group its UI data and extra data. Once the chip is known and no other Airoha flow is under way; a write of PairFree's own that has started since is not read over.
+     * custom group its UI data and extra data. Its answers are NV key data that do not name the key, so it starts with a battery poll, when the reads of the connection have been
+     * answered, and only while no other Airoha flow is under way; a write of PairFree's own that has started since is not read over.
      */
-    private fun startEqRead() {
-        val c = chip ?: return
-        if (!eqReadDue || gestureFlow != null || assistantFlow != null || airohaEq != null) return
+    private fun startEqRead(): List<JblFrame> {
+        val c = chip ?: return emptyList()
+        if (!eqReadDue || gestureFlow != null || assistantFlow != null || gestureReadDue || assistantReadDue || airohaEq != null) return emptyList()
         eqReadDue = false
         val flow = JblAirohaEq.readBack(c, model.form != Form.HEADPHONES, null, readExt = true)
         airohaEq = flow
         eqReader = flow
-        flow.start()?.let { outbox += it }
-        if (flow.failed || flow.done) {
-            eqReader = null
-            startReads()
-        }
+        return flow.start()
+    }
+
+    /** A change of the user's takes the place of an EQ read still waiting for its answers (a late answer is dropped as one that no flow asked for). */
+    private fun abandonEqRead() {
+        val r = eqReader ?: return
+        if (airohaEq === r && !r.done && !r.failed) airohaEq = null
+        eqReader = null
     }
 
     /**
@@ -1391,6 +1396,7 @@ public class JblSession(initial: JblModel) {
      * on the settings page; the second long press at 0 on Airoha models), written to the earbuds' key maps.
      */
     private fun airohaTouch(side: String, option: String): List<JblFrame>? {
+        abandonEqRead()
         val variant = gestureVariant ?: return null
         if (gestureFlow != null || assistantFlow != null || airohaEq?.let { !it.done && !it.failed } == true) return null
         var list = airohaSet(side, option) ?: return null

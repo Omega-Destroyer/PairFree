@@ -58,50 +58,6 @@
    "line": "(`getNormalData(src)` instead of the payload), a slip that does not matter to PairFree, which does not read it."
   },
   {
-   "file": "docs/jbl/PROTOCOL.md",
-   "line": "a packet count after a one-byte length; PairFree does not send it."
-  },
-  {
-   "file": "docs/jbl/PROTOCOL.md",
-   "line": "sub-modes `00` to `02` other modes; PairFree does not use them yet."
-  },
-  {
-   "file": "docs/jbl/PROTOCOL.md",
-   "line": "playback set holds for that assistant instead. PairFree does not read that choice and always writes"
-  },
-  {
-   "file": "docs/jbl/PROTOCOL.md",
-   "line": "noise set at `0D` as headphones do. Not covered yet: `HeadTourOneGestureCard` (the Tour One's class reads gestures but"
-  },
-  {
-   "file": "docs/jbl/PROTOCOL.md",
-   "line": "Types: `01` adaptive noise cancelling, `08` auto compensation (and, not offered by PairFree, `04`"
-  },
-  {
-   "file": "docs/jbl/PROTOCOL.md",
-   "line": "written in the older variant of the gesture command, are not covered."
-  },
-  {
-   "file": "docs/jbl/PROTOCOL.md",
-   "line": "up. It never bonds itself, so this reflects the ordinary Bluetooth pairing. PairFree does not"
-  },
-  {
-   "file": "docs/jbl/PROTOCOL.md",
-   "line": "did not yet read the model name (NV `1003`); whether it answers is still to see."
-  },
-  {
-   "file": "docs/jbl/PROTOCOL.md",
-   "line": "off (`0900` module `0001`), so PairFree does not either. The sound effect has no off on these models. The"
-  },
-  {
-   "file": "docs/jbl/PROTOCOL.md",
-   "line": "**Touch controls** (section 10.1) are covered on the models whose page JBL's app has. **Not covered yet:** the noise cancelling and Ambient Aware level"
-  },
-  {
-   "file": "docs/jbl/PROTOCOL.md",
-   "line": "its manager never queues it, and PairFree does not send it. PairFree does not read the curve back yet (the SDK reads"
-  },
-  {
    "file": "docs/nothing/PROTOCOL.md",
    "line": "- Models whose feature table sets `eq` to 0 use Dirac Opteo presets, which PairFree does not"
   },
@@ -164,14 +120,6 @@
   {
    "file": "docs/samsung/PROTOCOL.md",
    "line": "- **Buds2 Pro (R510):** the plugin's table adds voice boost and volume normalization from revision 14 (read now), and at revision 1 only an ear adaptation status and fitting and sound detect modes (bytes 41 to 44; not read: revision 1 is the first firmware), and at revision 6 only a skipped byte (amplify ambient sound). Auto adjust sound from revision 3, head tracking from 8, charging from 11 and extra clear call sound and extra high ambient from 13 match GalaxyBudsClient."
-  },
-  {
-   "file": "docs/skullcandy/PROTOCOL.md",
-   "line": "The app's `assets/flutter_assets/assets/secrets/secrets.json` was not read."
-  },
-  {
-   "file": "docs/skullcandy/PROTOCOL.md",
-   "line": "vendor device-config path is independently pinned for each product. Do not send PPP to a RACE service"
   },
   {
    "file": "docs/sony/PROTOCOL.md",

@@ -4360,10 +4360,9 @@
       "models": [
         "JBL Tour Pro 3 and its Smart Case"
       ],
-      "status": "needs-report",
-      "what": "The smart case's page ids go on past the 17 of the 0081 struct (FeatureShortcut: 18 ear tips sound settings, 19 24-hour time, 20 audio source, 21 case clock), written in the A4 list form through 0093. Which of them a Tour Pro 3's case lists, and what the list form's order and 'may be configured' flags are, is in the case's A4 answer, which PairFree now asks for and keeps in the device report (race.0093.a4). No rows for the four pages until an answer shows them: their value layout beyond one byte per page is not in the app's code for the Airoha class.",
+      "status": "built",
+      "what": "2026-12-11, read again: the Airoha class's case struct (`AirohaDeviceStatusControl` case 32 and the GET_CHARGING_CASE_FEATURE_SETTING notify) is 27 bytes and ends at the screen brightness (page 17), and `ChargingCaseFeatureCmd.parseInfo` fills only ids 1 to 17 and 192 to 194, so a Tour Pro 3's case has no pages 18 to 21 in JBL's app (not applicable there). The pages exist on protocol 4 as `DeviceInfoFeature5` page configs: 24-hour time 8081 (built before), the case clock 8082, volume control 8083 and audio source 8084, built now in `JblHarmanKit4.PAGES` (rows `jbl_case_page_clock`, `jbl_case_page_volume`, `jbl_case_page_audio_source`; test in `JblHarmanKit4Test`); page 18 (ear tips sound settings) has no feature in the app (`FeatureShortcut.EarTipsSoundSettings` has none). Never tried on earbuds.",
       "reported": "issue #1 notes, 2026-12-08; found 2026-12-11 reading ChargingCaseFeatureInfo.FeatureShortcut",
-      "needs": "A device report from a Tour Pro 3 on the build that sends the A4 read: its race.0093.a4 line.",
       "read": [
         {
           "path": "E:/Builds/research/decompiled/jbl/sources/com/harman/sdk/message/ChargingCaseFeatureInfo.java",
@@ -4372,6 +4371,10 @@
         {
           "path": "E:/Builds/research/decompiled/jbl/sources/com/harman/bluetooth/imp/cmd/ChargingCaseFeatureCmd.java",
           "what": "toBytesGet AA A4 01 01, toBytesSet list form, parseInfo of the 02 reply"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/jbl/sources/com/airoha/adapter/harman/AirohaDeviceStatusControl.java",
+          "what": "case 32 and the case feature notify: a 27-byte struct, pages 1 to 17 and the version, address and language; no byte for pages 18 to 21"
         }
       ],
       "evidence": [
@@ -4443,6 +4446,69 @@
       "reported": "docs/moondrop/OPEN.md, 2026-12-11",
       "what": "GAIA values with no label read yet: the audio source (feature 0x17: the app's developer command panel reads and sets an index, 0 Bluetooth and 1 to 255 other sources, with the strings 'select input source' beside the panel's other commands; no production screen found), the file order (raw index, no labels), the multipoint timeout (no unit), the power-off and standby timers (setters never sent), the fit test (notification only), statistics, the diagnostic log and the user and system information.",
       "needs": "Reading the production screens that show each (libapp.so, work/flutter-lite); no user input."
+    },
+    {
+      "id": "jbl-tour-one-anc-style",
+      "brand": "jbl",
+      "models": [
+        "JBL TOUR ONE (2021, 2028)"
+      ],
+      "status": "built",
+      "what": "2026-12-11 (docs/jbl/PROTOCOL.md section 4.4): the Tour One's AscCardForAncMode, True Adaptive NC or Everyday, is command 91's sub-mode (write AA 91 02 00 05 or 02, read AA 91 01 01, answer sub-command 02 and the mode), built as the row jbl_anc_style (setting anc_style). Never tried on earbuds.",
+      "reported": "docs/jbl/PROTOCOL.md section 4.4 ('PairFree does not use them yet'), 2026-12-11"
+    },
+    {
+      "id": "jbl-assistant-hold",
+      "brand": "jbl",
+      "models": [
+        "JBL models with the 77 touch sets (direct family)"
+      ],
+      "status": "built",
+      "what": "2026-12-11 (docs/jbl/PROTOCOL.md section 4.9): the voice assistant the earbuds are set to is read from the whole status (the byte after the EQ preset) and the touch sets write the hold the app writes for it (xp.p.b: Google Assistant 164, Alexa 166, Xiaowei 168 on the playback set, A1 for the phone's own, nothing on the other sets while another assistant holds). Never tried on earbuds.",
+      "reported": "docs/jbl/PROTOCOL.md section 4.9 ('PairFree does not read that choice'), 2026-12-11"
+    },
+    {
+      "id": "jbl-voice-assistant-choice",
+      "brand": "jbl",
+      "models": [
+        "JBL Live Free 2, Reflect Aero, Quantum TWS, Tune 670NC, 770NC, 775NC, 777NC (VoiceAssistantCard, VoiceAssistantLeAudioCard)",
+        "the BES models whose dash file has VoiceAssistantCard"
+      ],
+      "status": "open",
+      "what": "The choice of voice assistant itself (phone's own, Google Assistant, Alexa; command 34 with the values 01, 02, DF, status type 35) is not offered. JBL's page (gs.m) writes it with L1/setMultiAI and then rewrites the touch sets' holds per xp.p.e (gesture 49 and 50 to 161, 164 or 166, the other side 0 when an assistant other than the phone's has it) and, for Alexa on the models that support the hot word, the hot word mode (D1); the app sends the user on to the Google Assistant and Alexa apps to set them up. To build: the 34 write and its read, the per-model rewrite of the holds (customizedGesture.d()), the hot word mode, tests.",
+      "reported": "docs/jbl/PROTOCOL.md section 4.9 and section 10, 2026-12-11"
+    },
+    {
+      "id": "jbl-anc-sports-and-submodes",
+      "brand": "jbl",
+      "models": [
+        "JBL CLUB PRO+ TWS",
+        "JBL UA Project Rock",
+        "the models whose old Home screen shows the Everyday, Travel and Active pop-up (ln/r)"
+      ],
+      "status": "open",
+      "what": "The sports mode of the Club Pro+ (ln/s0 K0, ClubProControl.setANCSubModes: filter 1 with the sports flag and level -10, else -15, written as the noise write with filter 2 on the Airoha chip) and of the UA Project Rock (ln/e0: the noise write with the sports flag and the sub-mode 3 or 0), and the Everyday, Travel and Active pop-up (ln/r, ANCSubModes 2, 3 and 4 through command 91 sub-command 00) are not offered. The Tour One's own sub-mode (AscCardForAncMode) is built (jbl-tour-one-anc-style). To build: which models show each screen (the old HomeActivity's product checks), the writes per family, tests.",
+      "reported": "docs/jbl/PROTOCOL.md section 4.4, 2026-12-11"
+    },
+    {
+      "id": "jbl-old-bes-gestures",
+      "brand": "jbl",
+      "models": [
+        "JBL LIVE300TWS (1F37, 201D)"
+      ],
+      "status": "open",
+      "what": "The Live 300TWS' control class writes gestures in the older variant (Live300TwsSdkControl.setGestureStatus with ProtocolVersion.VERSION_OLD: one frame a gesture, AA 71 03 <enable> <gesture wire> <action>, read AA 72 01 <gesture wire>, answer AA 73 03 <enable> <gesture> <action>; BesDeviceStatusControl case 15 and CmdGen.genSetGestureControlOld71 and genGetGestureControlOld72) and the old gesture page (em.o, AppUtils.setCommandAiRoHaGesture) offers playback (8, 5, 6), ambient (tap 3, double tap 4 on the 300TWS), volume and voice assistant sets; PairFree has no touch controls for the model. To build: the old frames beside the 77 batch, the 300TWS' ambient set, rows, tests. The other nine older BES models inherit the batch write (VERSION_NEW) and have no old variant.",
+      "reported": "docs/jbl/PROTOCOL.md section 5, 2026-12-11"
+    },
+    {
+      "id": "jbl-airoha-peq-readback",
+      "brand": "jbl",
+      "models": [
+        "the Airoha models with the PEQ (Live Buds 3, Tour Pro 3, Tune 670NC, 770NC and the rest of section 11.2)"
+      ],
+      "status": "open",
+      "what": "The EQ the earbuds hold is not read back: JBL's SDK reads the PEQ group in use (0901 module 0, the audio path and subset NV reads of the write's step 5) and, for a custom slot (catID above 100), the UI data (NV EF00 plus the slot: ten bands of 18 bytes) and the extra data (EF10 plus the slot: category, payload id, sample rate, band count, master gain) (AirohaPEQControl, PeqStageLoadUiData, PeqStageLoadUiExtData), and for a preset (catID up to 100) the preset's own numbers. PairFree keeps the last choice on the phone. To build: the reads in the session, the mapping of catID and slot to PairFree's presets and curve, the Sound tab following the report where the model's EQ reports it, tests with synthetic answers.",
+      "reported": "docs/jbl/PROTOCOL.md section 11.2, 2026-12-11"
     },
     {
       "id": "soundcore-a3909-transparency-switch",

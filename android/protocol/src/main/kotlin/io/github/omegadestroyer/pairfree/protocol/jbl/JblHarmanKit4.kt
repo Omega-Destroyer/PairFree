@@ -244,13 +244,17 @@ internal class JblHarmanKit4(private val model: JblModel, private val clock: () 
         const val CASE_REMOVE = 7955
         const val CASE_24H = 7953
 
-        /** The case's page configs (`DeviceInfoFeature5` 8064 to 8081) by their row. */
+        /**
+         * The case's page configs (`DeviceInfoFeature5` 8064 to 8084: the pages `ChargingCaseFeatureInfo.FeatureShortcut` names, with their
+         * `Case*PageConfig` features) by their row. 8085 and on are the case's other screens, not pages the user shows or hides.
+         */
         val PAGES: Map<Int, String> = linkedMapOf(
             8064 to "jbl_case_page_ambient", 8065 to "jbl_case_page_equalizer", 8066 to "jbl_case_page_speak_to_chat", 8067 to "jbl_case_page_spatial",
             8068 to "jbl_case_page_low_eq", 8069 to "jbl_case_page_voice_aware", 8070 to "jbl_case_page_auto_pause", 8071 to "jbl_case_page_silent_now",
             8072 to "jbl_case_page_in_case", 8073 to "jbl_case_page_timer", 8074 to "jbl_case_page_wallpaper", 8075 to "jbl_case_page_notification",
             8076 to "jbl_case_page_find", 8077 to "jbl_case_page_flashlight", 8078 to "jbl_case_page_music", 8079 to "jbl_case_page_brightness",
-            8080 to "jbl_case_page_language", 8081 to "jbl_case_page_time24",
+            8080 to "jbl_case_page_language", 8081 to "jbl_case_page_time24", 8082 to "jbl_case_page_clock", 8083 to "jbl_case_page_volume",
+            8084 to "jbl_case_page_audio_source",
         )
 
         val IDS: Set<Int> = setOf(

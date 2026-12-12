@@ -493,6 +493,7 @@ public class JblSession(initial: JblModel) {
                 // The one-byte auto power-off, unless FF, and on newer firmware the three-byte one after it.
                 if (p.size > ALL_AUTO_OFF && p.u8(ALL_AUTO_OFF) != 0xFF) autoOffByte(p.u8(ALL_AUTO_OFF))
                 if (p.size > ALL_AUTO_PLAY) autoPlayPause = p.u8(ALL_AUTO_PLAY) != 0
+                if (p.size > ALL_ASSISTANT) extras.assistantIs(p.u8(ALL_ASSISTANT))
                 if (p.size >= ALL_AUTO_OFF_2 + 3) {
                     val minutes = p.u8(ALL_AUTO_OFF_2 + 1) or (p.u8(ALL_AUTO_OFF_2 + 2) shl 8)
                     val on = boolean(p.u8(ALL_AUTO_OFF_2))
@@ -1451,6 +1452,8 @@ public class JblSession(initial: JblModel) {
         // The whole status (payload offsets after the type): auto power-off (one byte), auto play/pause, auto power-off (three bytes).
         const val ALL_AUTO_OFF = 3
         const val ALL_AUTO_PLAY = 8
+        // The voice assistant the earbuds are set to (HandleParse.parseMultiAI: 01 Google Assistant, 02 Alexa, 03 and 04 Xiaowei, DF the phone's own, else off).
+        const val ALL_ASSISTANT = 5
         const val ALL_AUTO_OFF_2 = 10
 
         const val AUTO_OFF_ON = 0x80

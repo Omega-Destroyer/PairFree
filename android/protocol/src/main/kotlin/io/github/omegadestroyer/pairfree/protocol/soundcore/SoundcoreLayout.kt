@@ -121,6 +121,12 @@ public class SoundcoreLayout(
     public val singleBattery: Boolean = false,
     /** Command numbers this model writes a state field with where they differ from the shared table (devices.json `commands`: the Sleep A20's prompts). */
     public val commandFor: Map<String, Int> = emptyMap(),
+    /**
+     * The RFCOMM service the Soundcore app opens for a product that shares this layout, by the Bluetooth name (devices.json `name_services`): the R50i
+     * (`A3949R50`) has its own `...7b394b`, where the P20i's is `...7b3949` and the P25i's `...7b394a` (`A3949R50ProductModel.getSppUUID`). Used when the
+     * phone's list of the device's services holds no vendor service.
+     */
+    public val nameServices: Map<String, String> = emptyMap(),
 ) {
     /** The bytes every reply has; optional fields come after them. */
     public val minSize: Int = fields.filterNot { it.optional }.sumOf { it.size }

@@ -30,6 +30,11 @@ Two models get a fixed service instead:
   number;
 - the A3930 (Liberty 2 Pro+) uses SPP.
 
+The Soundcore app also gives the A3949 family one service each (`A3949ProductModel`, `A3949P25ProductModel`, `A3949R50ProductModel`, `getSppUUID`): the P20i `...7b3949`, the P25i `...7b394a` and the R50i
+`...7b394b`, which it finds in the phone's list of the earbuds' services by the ids `3949`, `4A39`/`394A` and `4B39`/`394B` and opens with an insecure RFCOMM socket. OpenSCQ30 takes no vendor service for these models
+and the P20i and P25i work on the serial port; an R50i whose phone lists no vendor service ended every try on the serial port with "read ret: -1" (issue #189, 0.23.0). Since 2026-12-12 PairFree opens the R50i's own service when
+the phone lists none (`data/soundcore/devices.json` `name_services`, matched by the Bluetooth name); the P20i and P25i go on as before. Not confirmed on an R50i yet.
+
 The Space A40 (A3936) offers `0cf12d31-fac3-4553-bd80-d6832e7b3936` (RFCOMM channel 5), so
 both known vendor UUIDs end in `b` and the model number: the earbuds name their model in their
 service list (section 4). The Soundcore app (2.9.9) opens this form for most of its models, with
@@ -475,7 +480,9 @@ document's (the app's minus 9); the recording's reply confirms where each sits (
 | 74 | connection tone (no screen of the A20 shows it) | |
 | 75 | touch tone | `01 83` |
 | 76 | low battery prompt | `10 82` |
-| 122-123 | sleep data switch, smart music change index (no setting in the screens read) | |
+| 78 | the sleep sounds' volume, 0 to 100 (`A6611AnalysisService.F3`) | `13 05` |
+| 79-81 | the sound chosen, whether it plays, the count; then up to ten bytes a sound (slot, id, kind) to byte 121 | `13 02`: slot, 1 play or 0 stop |
+| 122-123 | sleep data switch (no setting in the screens read); smart music change index, the sound it changes to once asleep | `15 87`: the sound's slot |
 | 124 | auto power-off prompt (from firmware 1.38) | `10 77` |
 | 125 | mode switch prompt (from firmware 1.38) | `10 75` |
 | 126 | the case's battery (from firmware 1.42) | |
@@ -487,15 +494,34 @@ optional, so a reply of older firmware is still read.
 little-endian), the days (bit 7 Sunday down to bit 1 Saturday), the wake-up tune, the volume, and on the Sleep A30 the snooze minutes; the A20's records are seven bytes
 (`Cmm2BtAnalysisRDService.r0`) and the A30's eight (`D1301AnalysisService.r0`). `14 81` writes one alarm as eight bytes (`CmmBtCmdService.m3`; the A20's screen sends a snooze of 0 and no
 volume of its own) and `14 82` deletes the slot named by its byte. OpenSCQ30 captured an A30 write (09:20, weekends, tune 0, volume 50, snooze 10, slot 1) and a test rebuilds it. The A20's
-tunes are Serenity, Spring Rain, Explore and Puppy (`a6611_alarm_sounds1` to 4); the A30's Nature, Glow, Rhythm and Bloom; the A30's snooze is 5 or 10 minutes. PairFree edits one alarm
-on a sheet and sends it when the user saves (`SoundcoreAlarms`); it does not set the earbuds' clock (the Soundcore app does, `01 A6`). The Sleep Earbuds 4 and 4 Pro (D1302, D1303) use sleep cycles with
-their own sheets, not this list; open in `data/completeness.json`.
+tunes are Serenity, Spring Rain, Explore and Puppy (`a6611_alarm_sounds1` to 4); the A30's Nature, Glow, Rhythm and Bloom; the A30's snooze is off, 5 or 10 minutes (`D1301SnoozeTimeSettingDialog`). PairFree edits one alarm
+on a sheet and sends it when the user saves (`SoundcoreAlarms`); it does not set the earbuds' clock (the Soundcore app does, `01 A6`).
+**The Sleep Earbuds 4 and 4 Pro (D1302, D1303, built 2026-12-12).** Their sleep cycle screens (`d130203_wakeupalarm_*`: bedtime, wake-up, sleep duration, sleep reminder, alarm sound, snooze, volume; up to seven cycles,
+`NewD1303AlarmActivity`) keep the cycle on the phone and write each cycle's alarm as the same eight-byte record: `D1303AnalysisService.r0` reads eight-byte records exactly as the A30's, and
+`D1303AlarmSettingActivity` runs on `A6611AlarmPopupVM`, whose `u4` and `E0` are `14 81` and `14 82` (`CmmBtCmdService.m3`; the snooze byte is always sent, so the record is eight bytes). The tunes are the
+same four names (`d1301_iotsettings_alarms_name1` to 4: the popup lists them in that order, `popup_d1303_alarm_audio.xml`), the snooze off, 5 or 10 minutes (`D1303SnoozeTimeSettingDialog`) and the volume a 0 to 100 slider.
+PairFree shows the earbuds' alarm list on these two models as on the A30, with room for seven (one per cycle). The cycles' bedtime, duration and reminder are phone-side (the app posts them to its own
+reminder code, `A6611AlamUtils`), so nothing of them goes to the earbuds. Not tried on earbuds.
 
 **Sounds on the earbuds.** `13 01` (`CmmBtCmdService.g2`; reply `Cmm2BtAnalysisRDService.J2`): a count, then each sound's slot, its media ID (eight bytes, little-endian) and its kind (0 reads
 as 2), then the slot playing and whether it plays. PairFree asks for it with the alarms, shows the sounds on the Device tab, and the Sleep sound screen forgets what it sent to a slot
 whose sound the earbuds report otherwise (`SleepLibrary.reconcile`). **The Sleep A30's switch to the sleep sounds once asleep** (`15 8F`, one byte) and what to do then (`15 85` with `FF FF FF` and 0 pause or
-1 play the sleep sounds) are rows too. Still to build, open as `soundcore-a30-auto-stop` in `data/completeness.json`: the A30's auto stop timer (`15 03` answers an enabled byte, the minutes as two bytes, a byte and the seconds left as four; `15 85` writes the first
-four): OpenSCQ30 allows 1 to 240 minutes, and the Sleep A30's own screens never call `P6`, the A20's timer writer, so what the app offers is still to be read.
+1 play the sleep sounds) are rows too.
+
+**Sound controls (A20 and A30, built 2026-12-12).** The sound bar of the app's My Library screens (`SoundPlayBarView`, `HeadphoneAudioActivity`) plays and stops a sound held on the earbuds with `13 02` (`CmmBtCmdService.W1`,
+`Cmm2BtDeviceManager.K`: the sound's slot, then 1 or 0) and sets their volume with `13 05` (`G`, `h7`: 0 to 100, shown as a percentage; the state holds it, A20 byte 78, A30 byte 71). The end of the `13 01` reply says which
+slot is chosen and whether it plays (`J2`). PairFree's Sleep sounds group on the Device tab has a choice (off or a slot), the volume and, on the A20, the sound it changes to once asleep (`15 87`, `ScheduleShutdownViewModel.v`
+over `d7`; the state's smart music change index, byte 123, held it all along). Slots are shown from 1. Not tried on earbuds.
+
+**The Sleep A30's auto stop timer (built 2026-12-12).** The A30's playing time dialog (`D1301PlayingTimeSettingDialog`, opened from `D1301MainActivity`) shows a switch (`PlaybackSettingModel.shutOffMode == 1`), the presets 10, 20, 30, 60 and 90
+minutes and a wheel up to four hours (`MAX_HOUR = 04`), and starts from 30 minutes; the reply to `15 03` is parsed by `D1301AnalysisService.C2`: the switch, the minutes (two bytes, little-endian), a byte (the switch to the sleep sounds)
+and the seconds left (four bytes), and the phone counts them down (`D1301TimerManager`). The A30's screens never call `P6`, the A20's writer: the dialog's own send (`sendCmdToDevice`) is a protected native body that could not be read, but
+`15 85` is the only playback write the app has (`CmmBtCmdService.u2`, four bytes: the switch, the minutes, the byte as read; `y6`, a three-byte form with no visible caller) and OpenSCQ30 sends the same four bytes for its
+`set_auto_stop_timer` with 1 to 240 minutes, off as 0. PairFree asks for `15 03` with its other lists, shows a switch and a 1 to 240 minute slider, and sends the four bytes with the last as read; the earbuds' own unasked `15 03` after a change
+updates the rows. The A20's timer is a field of its state (bytes 67 to 70), a different row. Not tried on earbuds.
+
+**Open: `10 72`.** `Cmm2BtDeviceManager.Y6` (`CmmBtCmdService.p5`) sends `10 72` with 1 or 0 and its answer is the "sleep scene switch" callback; it is called from `A6611AlarmPopupVM.X` and `SleepVM.f`, whose callers are protected native bodies
+(`A6611BedtimeRemindPopup` and the sleep fragment), and no state byte holds it, so what it controls and where it shows are not known: `soundcore-a20-sleep-scene` in `data/completeness.json` asks for a recording of the app's bedtime reminder switch.
 
 ## 12. Q20i (A3004)
 
@@ -1004,4 +1030,12 @@ app's, sent as the app sends them.
 
 - **A3951 family noise-control cycle (A3930, A3931, A3935, A3951).** The earlier pass looked for a cycle byte in the state; the app keeps it apart. `A3951DeviceManager.Q0` asks `06 02`, `b0` reads three bytes (1 when noise cancelling, transparency and normal are in the cycle), and `Q1` writes `06 82` with the same three bytes (`A3951ControllerSelectedVM.setAmbDetail`, the choice of the "custom_trans" button action). The state parsers `A1` (A3931, A3935), `C1` (A3951) and `z1` (A3930) stop before any cycle byte. PairFree asks for `06 02` with its other lists, keeps the answer beside the state (`SoundcoreState.withExtra`) and shows the cycle card as on the other models (two modes at least). Not tried on earbuds.
 - **Wearing tone** (A3947, A3952, A3957, D1200): the state field OpenSCQ30 calls the wearing tone is written as the in-ear tone `01 8C` (`CmmBtCmdService.t0`; read in A3947PromptVoiceActivity and A3952VoicePromptActivity; the A3957 and D1200's own screens were not found, the field is OpenSCQ30's).
-- **State fields no row read.** `tools/test_soundcore_feature_audit.py` lists every state field of `devices.json` that no Kotlin row names; the ones it found each have an `open` item in `data/completeness.json` (wind noise detection, auto play/pause, Dolby audio, colourful lights, immersive experience, pressure sensitivity, the Motion+'s auto power-off duration, the personalised noise cancelling flag).
+- **State fields no row read.** `tools/test_soundcore_feature_audit.py` lists every state field of `devices.json` that no Kotlin row names; the eight it found were worked through the same day (2026-12-12, from Soundcore 5.0.35's screens and writers; none was tried on earbuds):
+  - **Wind noise detection** (the Sport X10, A3961): `01 A5` with 1 or 0 (`A3933DeviceManager.x1`, `A3961MoreVM`); the app greys it out in normal mode. The A3933, A3939, A3982, A3983, A3992 and A3993 parse the byte (`A3933DeviceManager`, byte 137) and have no screen for it (`A3933MoreActivity` has none), so PairFree skips it there.
+  - **Auto play and pause** (the Space One A3035, the Liberty 4 NC A3947): the same `01 81` as the other models' wear detection (`CmmBtCmdService.B3`, `A3035WearDetectionVM`, `A3947MoreVM`), under its own title.
+  - **Dolby Audio** (the Space One Pro, A3062): the app's 3D sound switch `02 86` (`A3062SoundDataProvider.create3DSoundItemModel`, `k4`/`O3`), titled Dolby Audio, not available with LDAC on (`a3062_dolby_ldac_exclusive`); PairFree greys it out then. The Liberty Buds (D1200) read the same effect byte after the hearing protection block (`D1200AnalysisService`) and show it as 3D sound.
+  - **Colourful lights** (the V20i, A3876): the seven bytes are the switch, the brightness (1 to 10), the minutes before they turn off (1 to 120, `LightStayTimePickerView`), the mode (light on, breathing, flash, music follows) and the colour (red, green, blue); the writes are `0E 87`, `0E 82`, `0E 84`, `0E 86` and `0E 85` (`CmmBtCmdService.T4`, `o3`, `h1`, `r1`, `V3`). In music mode the app locks brightness and colour, so PairFree sends neither then. The colour is a text row (`#RRGGBB`); the app's colour wheel and its saved colours are phone-side.
+  - **Immersive experience** (the P40i and P41i, A3955 and A3937): `12 81` with 0 off, 1 game mode, 2 movie mode (`HomeImmersiveItemBinder.r`, `CmmBtCmdService.Z`); the state byte after the auto power-off bytes holds the status in its high four bits and the last mode in its low four (`A3955AnalysisService`, `BytesUtil.H` and `L`). OpenSCQ30 calls the Liberty 5's (A3957) byte at the same place in its reply "immersive experience"; the app reads it as the spatial audio switch followed by the effect and the sound mode (`A3957AnalysisService`), so PairFree shows it as spatial audio (`10 81`, `D3DolbySoundHandler`, three bytes written back as held) and the A3957 has no game or movie immersive item (`A3957MainVM` never adds one).
+  - **Press sensitivity**: the Liberty 5 offers softest, medium and firmest (`04 85` with 0, 1, 2; `A3957PressSensVM`) from firmware 3.88 where the hundreds are odd and 4.88 where they are even (`A3957VersionUtils.a`); the Liberty Buds (D1200) offer default and sensitive (0 and 1; `D1200MoreDataProvider`) on the same firmware ranges as the Liberty Buds 2.
+  - **The Motion+'s auto power-off duration** (A3116): `01 83` with 1 for 5 minutes, 2 for 10, 3 for 30, 4 for 60 (`A3116BtDeviceManager.y0`, `A3116APActivity`).
+  - **Personalised noise cancelling** (the P40i and P41i): the flag the earbuds keep after the ear canal test; `03 90` with 1 or 0 (`A3955AncViewModel.i`, `Cmm2BtDeviceManager.J6`). The test itself is not in these two models' app screens (no `V2`).

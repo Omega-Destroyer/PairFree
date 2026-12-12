@@ -1,5 +1,5 @@
 {
-  "_about": "Soundcore models PairFree knows. model is Soundcore's model number, which the earbuds' vendor service UUID and serial number carry. openscq30 holds the module and features OpenSCQ30 implements for the model (see source, refreshed by tools/import_openscq30.py). The rest was found by PairFree: ldac_excludes lists features LDAC turns off on the earbuds (PairFree's ids, data/soundpeats/commands.json), extra_features lists features confirmed on the earbuds that OpenSCQ30 does not offer, and reports lists recordings in data/soundcore/reports. state is the model's reply to the state request (01 01) as [field, bytes] in order, read from OpenSCQ30's parser and checked against its test replies where it has any; skip marks bytes PairFree does not use, optional: fields only some firmware sends. battery gives each level's scale: max is how many steps the model reports, from offset (empty) to offset + max (full), so percent = (value - offset) * 100 / max. PairFree shows the steps as bars, one per step, as the Soundcore app does, and a max of 100 as a percentage. checksum false means the packets carry none. service_uuid fixes the RFCOMM service when OpenSCQ30 does. commands overrides a command number for one model, as OpenSCQ30 does (game mode on the A3947 and A3957). min_firmware names fields the earbuds send but only use from a firmware version on; both earbuds must have that version or newer. kind is what the product is when it is not earbuds (headphones or speaker); those report one battery, and the app labels and draws it as the product. eq is the model's equalizer, read from OpenSCQ30: write names the packet format (docs/soundcore/PROTOCOL.md section 8), channels and bands its curves, range and digits the value scale, presets the set in eq_presets.json, hear_id the HearID block the write passes on from the state. eq.checked says what confirms the model's EQ write: hardware (a recording from the earbuds) or openscq30_tests (a test of OpenSCQ30's in openscq30_eq); PairFree offers the EQ only then. buttons is the model's touch controls, read from OpenSCQ30: each group lists the state fields that hold it, the order of its buttons there and, per press, the button number the writes use, whether each button has an enabled byte (none, single, or tws: low four bits with both earbuds in, high four bits with one), the same for its action byte, when it can be turned off (never, each_side, both_sides: turning one side off turns the other off too) and its action set in button_actions.json. set_all means a change to several buttons goes as one 04 84; ignore_enabled means an action of F turns a button off and its enabled byte is not used; command overrides 04 81; during: call is a group used during calls. reset means 04 82 restores the defaults; fixed names presses the model has that cannot be changed. buttons.checked says what confirms the writes: hardware or openscq30_tests (data/soundcore/test_vectors.json openscq30_buttons). report_only marks models only the Soundcore app's strings name (names and number): PairFree lists them and offers a device report, and shows no settings until their layout is known. Names also include the other names the Soundcore app gives a model (label_ strings, such as its European name).",
+  "_about": "Soundcore models PairFree knows. model is Soundcore's model number, which the earbuds' vendor service UUID and serial number carry. openscq30 holds the module and features OpenSCQ30 implements for the model (see source, refreshed by tools/import_openscq30.py). The rest was found by PairFree: ldac_excludes lists features LDAC turns off on the earbuds (PairFree's ids, data/soundpeats/commands.json), extra_features lists features confirmed on the earbuds that OpenSCQ30 does not offer, and reports lists recordings in data/soundcore/reports. state is the model's reply to the state request (01 01) as [field, bytes] in order, read from OpenSCQ30's parser and checked against its test replies where it has any; skip marks bytes PairFree does not use, optional: fields only some firmware sends. battery gives each level's scale: max is how many steps the model reports, from offset (empty) to offset + max (full), so percent = (value - offset) * 100 / max. PairFree shows the steps as bars, one per step, as the Soundcore app does, and a max of 100 as a percentage. checksum false means the packets carry none. service_uuid fixes the RFCOMM service when OpenSCQ30 does. name_services names, for a Bluetooth name, the service the Soundcore app opens for that product when the phone lists no vendor service (the R50i, `A3949R50ProductModel`). commands overrides a command number for one model, as OpenSCQ30 does (game mode on the A3947 and A3957). min_firmware names fields the earbuds send but only use from a firmware version on; both earbuds must have that version or newer. kind is what the product is when it is not earbuds (headphones or speaker); those report one battery, and the app labels and draws it as the product. eq is the model's equalizer, read from OpenSCQ30: write names the packet format (docs/soundcore/PROTOCOL.md section 8), channels and bands its curves, range and digits the value scale, presets the set in eq_presets.json, hear_id the HearID block the write passes on from the state. eq.checked says what confirms the model's EQ write: hardware (a recording from the earbuds) or openscq30_tests (a test of OpenSCQ30's in openscq30_eq); PairFree offers the EQ only then. buttons is the model's touch controls, read from OpenSCQ30: each group lists the state fields that hold it, the order of its buttons there and, per press, the button number the writes use, whether each button has an enabled byte (none, single, or tws: low four bits with both earbuds in, high four bits with one), the same for its action byte, when it can be turned off (never, each_side, both_sides: turning one side off turns the other off too) and its action set in button_actions.json. set_all means a change to several buttons goes as one 04 84; ignore_enabled means an action of F turns a button off and its enabled byte is not used; command overrides 04 81; during: call is a group used during calls. reset means 04 82 restores the defaults; fixed names presses the model has that cannot be changed. buttons.checked says what confirms the writes: hardware or openscq30_tests (data/soundcore/test_vectors.json openscq30_buttons). report_only marks models only the Soundcore app's strings name (names and number): PairFree lists them and offers a device report, and shows no settings until their layout is known. Names also include the other names the Soundcore app gives a model (label_ strings, such as its European name).",
   "source": {
     "project": "OpenSCQ30",
     "url": "https://github.com/Oppzippy/OpenSCQ30",
@@ -2369,7 +2369,7 @@
         ["optional:case_battery", 1],
         ["optional:skip", 1],
         ["optional:color", 1],
-        ["optional:wind_noise_detection", 1],
+        ["optional:skip", 1],
         ["optional:skip", 3]
       ],
       "eq": {
@@ -2630,7 +2630,7 @@
         ["dual_connections_enabled", 1],
         ["limit_high_volume", 3],
         ["auto_power_off", 2],
-        ["skip", 1],
+        ["immersive_experience", 1],
         ["low_battery_prompt", 1]
       ],
       "notes": "Read from the Soundcore app 5.0.35: the app builds the P41i with A3955AnalysisService and A3955CmdService, the classes it builds the P40i (A3955) with, and the parser holds no branch on the product code, so its state, noise modes, equalizer and touch controls are the P40i's (its action list is the same). The battery scale is the P40i's; a device report settles it. Not tried on the earbuds.",
@@ -2732,7 +2732,7 @@
         ["optional:case_battery", 1],
         ["optional:skip", 1],
         ["optional:color", 1],
-        ["optional:wind_noise_detection", 1],
+        ["optional:skip", 1],
         ["optional:skip", 3]
       ],
       "eq": {
@@ -3152,6 +3152,7 @@
         "Soundcore P25i",
         "Soundcore R50i"
       ],
+      "name_services": {"Soundcore R50i": "0cf12d31-fac3-4553-bd80-d6832e7b394b"},
       "openscq30": {
         "module": "a3949",
         "features": [
@@ -3735,7 +3736,7 @@
         ["dual_connections_enabled", 1],
         ["limit_high_volume", 3],
         ["auto_power_off", 2],
-        ["skip", 1],
+        ["immersive_experience", 1],
         ["low_battery_prompt", 1]
       ],
       "eq": {
@@ -3781,7 +3782,7 @@
     },
     {
       "model": "A3957",
-      "extra_features": ["find_device", "ambient_sound_mode_cycle_tws"],
+      "extra_features": ["find_device", "ambient_sound_mode_cycle_tws", "press_sensitivity_3", "press_sensitivity_a3957"],
       "names": [
         "Soundcore Liberty 5"
       ],
@@ -3840,13 +3841,13 @@
         ["dual_connections_enabled", 1],
         ["auto_power_off", 2],
         ["limit_high_volume", 3],
-        ["immersive_experience", 1],
-        ["skip", 6],
+        ["spatial_audio", 3],
+        ["skip", 4],
         ["sound_leak_compensation", 1],
         ["wearing_detection", 1],
         ["touch_tone", 1],
         ["gaming_mode", 1],
-        ["pressure_sensitivity", 1],
+        ["press_sensitivity", 1],
         ["skip", 6]
       ],
       "eq": {
@@ -4363,7 +4364,7 @@
         ["optional:case_battery", 1],
         ["optional:skip", 1],
         ["optional:color", 1],
-        ["optional:wind_noise_detection", 1],
+        ["optional:skip", 1],
         ["optional:skip", 3]
       ],
       "notes": "Not in OpenSCQ30. The Soundcore app (2.9.9) reads it with the same code as the Life Note 3 (A3933) and shows it on the same screens, so it has the A3933's layout, equalizer and touch controls; fields only some firmware sends show once the earbuds send them. Not tried on the earbuds.",
@@ -4453,7 +4454,7 @@
         ["optional:case_battery", 1],
         ["optional:skip", 1],
         ["optional:color", 1],
-        ["optional:wind_noise_detection", 1],
+        ["optional:skip", 1],
         ["optional:skip", 3]
       ],
       "notes": "Not in OpenSCQ30. The Soundcore app (2.9.9) reads it with the same code as the Life Note 3 (A3933) and shows it on the same screens, so it has the A3933's layout, equalizer and touch controls; fields only some firmware sends show once the earbuds send them. Not tried on the earbuds.",
@@ -4543,7 +4544,7 @@
         ["optional:case_battery", 1],
         ["optional:skip", 1],
         ["optional:color", 1],
-        ["optional:wind_noise_detection", 1],
+        ["optional:skip", 1],
         ["optional:skip", 3]
       ],
       "notes": "Not in OpenSCQ30. The Soundcore app (2.9.9) reads it with the same code as the Life Note 3 (A3933) and shows it on the same screens, so it has the A3933's layout, equalizer and touch controls; fields only some firmware sends show once the earbuds send them. Not tried on the earbuds.",
@@ -4633,7 +4634,7 @@
         ["optional:case_battery", 1],
         ["optional:skip", 1],
         ["optional:color", 1],
-        ["optional:wind_noise_detection", 1],
+        ["optional:skip", 1],
         ["optional:skip", 3]
       ],
       "notes": "Not in OpenSCQ30. The Soundcore app (2.9.9) reads it with the same code as the Life Note 3 (A3933) and shows it on the same screens, so it has the A3933's layout, equalizer and touch controls; fields only some firmware sends show once the earbuds send them. Not tried on the earbuds.",
@@ -4852,7 +4853,10 @@
         ["skip", 4],
         ["touch_tone", 1],
         ["low_battery_prompt", 1],
-        ["skip", 47],
+        ["skip", 1],
+        ["sleep_volume", 1],
+        ["skip", 44],
+        ["smart_music_index", 1],
         ["optional:auto_power_off_prompt", 1],
         ["optional:listening_mode_prompt", 1],
         ["optional:case_battery", 1],
@@ -5666,7 +5670,7 @@
     },
     {
       "model": "D1200",
-      "extra_features": ["find_device", "ambient_sound_mode_cycle_tws"],
+      "extra_features": ["find_device", "ambient_sound_mode_cycle_tws", "press_sensitivity_2", "press_sensitivity_firmware"],
       "names": [
         "Liberty Buds"
       ],
@@ -5749,14 +5753,15 @@
         ["dual_connections_enabled", 1],
         ["auto_power_off", 2],
         ["limit_high_volume", 3],
-        ["skip", 3],
+        ["surround_sound", 1],
+        ["skip", 2],
         ["sound_leak_compensation", 1],
         ["wearing_detection", 1],
         ["touch_tone", 1],
         ["gaming_mode", 1],
         ["skip", 3],
         ["skip", 3],
-        ["pressure_sensitivity", 1]
+        ["press_sensitivity", 1]
       ],
       "notes": "Read from the Soundcore app 5.0.35 (D1200AnalysisService.e1), not from OpenSCQ30 and not tried on the earbuds. Its reads are the Liberty 5's (A3957) in the same order up to the hearing protection block; after it the app reads a 3D effect mode, the dual device audio focus and the hearing loss overlay (skipped here), then the EQ compensation, wear detection, touch tone and game mode switches, the touch lock, music rush and audio wake-up switches (skipped: no command known), the AI chat language and the connected device count (skipped), and the press sensitivity. Its command service is the Liberty 5's but for the manual noise level's range (0 to 3 here, 1 to 5 there), so the mode switch, the switches and the touch controls are offered. The equalizer is written as the P31i's (`CmmBtCmdService.n6`), with the standard presets its data holder lists; not tried. The buttons' length byte is taken as the Liberty 5's (10).",
       "buttons": {
@@ -6802,7 +6807,9 @@
         ["default_listening_mode", 1],
         ["skip", 2],
         ["low_battery_prompt", 1],
-        ["skip", 67],
+        ["skip", 1],
+        ["sleep_volume", 1],
+        ["skip", 65],
         ["auto_power_off_prompt", 1],
         ["listening_mode_prompt", 1],
         ["skip", 1],
@@ -6831,7 +6838,7 @@
     },
     {
       "model": "D1302",
-      "extra_features": ["find_device",
+      "extra_features": ["find_device", "sleep_alarms",
 "d1301_noise_canceling_prompt",
 "d1301_listening_mode_prompt",
 "d1301_auto_power_off_prompt",
@@ -6922,7 +6929,7 @@
     },
     {
       "model": "D1303",
-      "extra_features": ["find_device",
+      "extra_features": ["find_device", "sleep_alarms",
 "d1301_noise_canceling_prompt",
 "d1301_listening_mode_prompt",
 "d1301_auto_power_off_prompt",

@@ -47,7 +47,9 @@ that step itself, so these are in the table: the Live 4 generation, Tune 530BT, 
 730BT, 735BT, 780NC and 785NC, Live 680NC and 780NC, Tour One M3, Sense Pro, Endurance Pace, Run
 3 and Peak 4, Soundgear Clips, Junior Free and the Smart Tx. The step is read from JBL's app
 without a recording. A user's Endurance Peak 4 answered PairFree's reads through it (issue #86);
-none of the others has been tried, so a report from any of them is especially useful.
+later builds lost that when the opening read grew, so PairFree now waits for PairingStatus and
+reads the features page by page, core first (issue #96). None of the others has been tried, so a
+report from any of them is especially useful.
 
 The Everest Elite range and the Reflect Aware speak Avnera's serial protocol and are in the table below the models. The Quantum 910 headsets' dials are not set: JBL's app cannot write them either.
 Not listed among your earbuds, because JBL's app (5.37.10) has no controls for them: the Tour Pro 4, Tour One M4 and the newer Smart Tx.

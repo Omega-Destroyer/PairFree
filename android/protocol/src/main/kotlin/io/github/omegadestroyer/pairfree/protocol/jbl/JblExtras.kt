@@ -87,8 +87,8 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
         if (features.isNotEmpty()) add(JblPacket.featureGet(features))
     }
 
-    /** The protocol 4 features read with the model's own. */
-    fun p4Features(): List<Int> = if (!p4) emptyList() else kit.p4Features() + ui4Ids().map { P4_GESTURE.getValue(it) } + listOfNotNull(
+    /** The protocol 4 features the model's dashboard and PairFree's own settings need. */
+    fun p4BaseFeatures(): List<Int> = if (!p4) emptyList() else kit.p4BaseFeatures() + listOfNotNull(
         JblP4.FEATURE_SMART_SWITCH.takeIf { has(SMART_AV) },
         JblP4.FEATURE_VOICE_PROMPT.takeIf { has(VOICE_PROMPTS) },
         JblP4.FEATURE_BALANCE.takeIf { has(BALANCE) },
@@ -105,6 +105,11 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
         JblP4.FEATURE_LEFT_TOUCH_SENSITIVITY.takeIf { has(TOUCH_SENSITIVITY) },
         JblP4.FEATURE_RIGHT_TOUCH_SENSITIVITY.takeIf { has(TOUCH_SENSITIVITY) },
     )
+
+    fun p4PersonifiFeatures(): List<Int> = if (!p4) emptyList() else kit.p4PersonifiFeatures()
+    fun p4GestureFeatures(): List<Int> = if (!p4) emptyList() else ui4Ids().map { P4_GESTURE.getValue(it) }
+    fun p4LeAudioFeatures(): List<Int> = if (!p4) emptyList() else kit.p4LeAudioFeatures()
+    fun p4Features(): List<Int> = p4BaseFeatures() + p4PersonifiFeatures() + p4GestureFeatures() + p4LeAudioFeatures()
 
     /** The reads of an Airoha model, after its own: each setting's read as JBL's app sends it over RACE (docs/jbl/PROTOCOL.md section 10). */
     fun raceReads(): List<JblFrame> = if (!race) emptyList() else buildList {

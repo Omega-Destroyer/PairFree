@@ -494,8 +494,8 @@ class JblTest {
     @Test
     fun theTuneFlex3sOtherSettingsAreProtocol4Features() {
         val s = JblSession(model("JBL Tune Flex 3"))
-        val read = s.start()[1] as JblP4Packet
-        val ids = read.payload.toList().chunked(2).map { (it[0].toInt() and 0xFF) or ((it[1].toInt() and 0xFF) shl 8) }
+        val ids = s.start().filterIsInstance<JblP4Packet>().filter { it.command == JblP4.GET }
+            .flatMap { read -> read.payload.toList().chunked(2).map { (it[0].toInt() and 0xFF) or ((it[1].toInt() and 0xFF) shl 8) } }
         for (id in listOf(JblP4.FEATURE_SMART_SWITCH, JblP4.FEATURE_BALANCE, JblP4.FEATURE_SPATIAL_SCENE, JblP4.FEATURE_SMART_TALK, JblP4.FEATURE_SOUND_EFFECT)) {
             assertTrue(id in ids, id.toString())
         }
@@ -525,6 +525,41 @@ class JblTest {
             listOf(JblP4.FEATURE_SPATIAL_SCENE, JblP4.FEATURE_BALANCE, JblP4.FEATURE_SMART_TALK, JblP4.FEATURE_SMART_SWITCH).map { JblP4Packet.get(listOf(it)) },
             s.takeReadBacks(),
         )
+    }
+
+    @Test
+    fun protocol4FeaturesAreReadInSmallGroups() {
+        val s = JblSession(model("JBL Tour One M3"))
+        val reads = s.start().filterIsInstance<JblP4Packet>().filter { it.command == JblP4.GET }
+        assertTrue(reads.size > 1, "the features are read in groups")
+        assertTrue(reads.all { it.payload.size <= 20 }, "each group holds at most 10 features")
+        val first = reads.first().payload.toList().chunked(2).map { (lo, hi) -> (lo.toInt() and 0xFF) or ((hi.toInt() and 0xFF) shl 8) }
+        assertTrue(JblP4.FEATURE_PAIRING_STATUS !in first, "mode 1 does not ask the mode 2 pairing status")
+        assertTrue("p4.0004" in s.askedFeatures, "the report lists what was asked")
+    }
+
+    @Test
+    fun protocol4Mode2WaitsForPairingStatusBeforeReading() {
+        val s = JblSession(model("JBL Endurance Peak 4"))
+        val first = s.start().filterIsInstance<JblP4Packet>()
+        assertEquals(listOf(JblP4.SET, JblP4.GET), first.map { it.command })
+        assertEquals(listOf(JblP4.FEATURE_PAIRING_STATUS), first[1].payload.toList().chunked(2).map { (lo, hi) -> (lo.toInt() and 0xFF) or ((hi.toInt() and 0xFF) shl 8) })
+        // PairingStatus 1 opens the rest of the reads through the outbox.
+        s.receive(JblReader().feed(JblP4Packet(JblP4.NOTIFICATION, byteArrayOf(0, 0, 0x2e, 0, 1, 0, 1)).bytes()).single())
+        assertEquals(1, s.pairingStatus)
+        val opened = s.takeOutbox().filterIsInstance<JblP4Packet>().filter { it.command == JblP4.GET }
+        assertTrue(opened.isNotEmpty())
+        val firstIds = opened.first().payload.toList().chunked(2).map { (lo, hi) -> (lo.toInt() and 0xFF) or ((hi.toInt() and 0xFF) shl 8) }
+        for (id in listOf(JblP4.FEATURE_PRODUCT_ID, JblP4.FEATURE_FIRMWARE, JblP4.FEATURE_BATTERY_LEFT, JblP4.FEATURE_ANC)) {
+            assertTrue(id in firstIds, "the first group keeps the product, firmware, battery and noise ($id)")
+        }
+        assertTrue(JblP4.FEATURE_AMBIENT_SOUND_CONTROL !in firstIds, "the unsupported Ambient Sound Control stays out of the core group")
+        assertTrue(0x0F04 !in firstIds, "the UI4 gestures stay out of the core group")
+        assertTrue(JblP4.FEATURE_LE_AUDIO_UNICAST !in firstIds, "LE Audio stays out of the core group")
+        val allIds = opened.flatMap { it.payload.toList().chunked(2).map { (lo, hi) -> (lo.toInt() and 0xFF) or ((hi.toInt() and 0xFF) shl 8) } }
+        assertTrue(allIds.indexOf(0x0F04) > allIds.indexOf(JblP4.FEATURE_AUDIO_LIMITER), "the newer gesture page is read after the known settings")
+        // The fallback start has nothing left to send once the reply opened the reads.
+        assertTrue(s.start().isEmpty())
     }
 
     @Test

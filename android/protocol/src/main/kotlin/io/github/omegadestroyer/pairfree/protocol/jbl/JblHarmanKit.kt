@@ -47,7 +47,10 @@ internal class JblHarmanKit(private val model: JblModel, private val clock: () -
         if (personifi != null && p.id in PERSONIFI_RACE) { if (p.status == 0) personifi.raceReply(p.data) } else if (p.id == JblRace.HM_PASSTHROUGH) { if (p.status == 0) leAudio?.passthroughReply(p.data) } else kr?.receive(p)
     }
 
-    fun p4Features(): List<Int> = k4?.features().orEmpty() + personifi?.p4Features().orEmpty() + leAudio?.p4Features().orEmpty()
+    fun p4BaseFeatures(): List<Int> = k4?.features().orEmpty()
+    fun p4PersonifiFeatures(): List<Int> = personifi?.p4Features().orEmpty()
+    fun p4LeAudioFeatures(): List<Int> = leAudio?.p4Features().orEmpty()
+    fun p4Features(): List<Int> = p4BaseFeatures() + p4PersonifiFeatures() + p4LeAudioFeatures()
     fun p4Start(): List<JblFrame> = k4?.start().orEmpty()
     fun p4(id: Int, v: ByteArray) {
         k4?.record(id, v)

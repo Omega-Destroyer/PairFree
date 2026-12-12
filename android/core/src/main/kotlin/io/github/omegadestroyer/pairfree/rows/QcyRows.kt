@@ -5,19 +5,58 @@ package io.github.omegadestroyer.pairfree.rows
 object QcyRows {
     val data = RowData(
         titles = mapOf(
+            "qcy_ai_anc" to "setting_qcy_ai_anc",
+            "qcy_disconnect_power" to "setting_qcy_disconnect_power",
+            "qcy_game_effects" to "setting_qcy_game_effects",
+            "qcy_game_mode" to "game_mode",
+            "qcy_head_control" to "setting_qcy_head_control",
+            "qcy_head_nod" to "setting_qcy_head_nod",
+            "qcy_head_shake" to "setting_qcy_head_shake",
             "qcy_music_mode" to "setting_qcy_music_mode",
+            "qcy_phones_connected" to "setting_qcy_phones_connected",
+            "qcy_phones_paired" to "setting_qcy_phones_paired",
+            "qcy_spatial" to "setting_op_spatial",
+            "qcy_touch_controls" to "setting_sk_touch_control",
             "qcy_touch_sensitivity" to "setting_qcy_touch_sensitivity",
         ),
         notes = mapOf(
+            "qcy_ai_anc" to "setting_qcy_ai_anc_note",
+            "qcy_disconnect_power" to "setting_qcy_disconnect_power_note",
+            "qcy_head_control" to "setting_qcy_head_control_note",
             "qcy_music_mode" to "setting_qcy_music_mode_note",
             "qcy_touch_sensitivity" to "setting_qcy_touch_sensitivity_note",
         ),
+        groups = mapOf(
+            "ai_matrix" to "setting_qcy_ai_group",
+            "phone_list" to "setting_qcy_devices_group",
+            "qcy_game" to "setting_qcy_game_group",
+            "qcy_head" to "setting_group_head_motion",
+        ),
+        actionStart = mapOf(
+            "qcy_pair" to "setting_qcy_pair_new",
+        ),
+        actionStop = mapOf(
+            "qcy_pair" to "setting_qcy_pair_stop",
+        ),
         options = mapOf(
+            "t_qcy_head_action" to mapOf(
+                "accept" to listOf("action_answer_call"),
+                "none" to listOf("action_none"),
+                "reject" to listOf("action_decline_call"),
+            ),
             "t_qcy_music_mode" to mapOf(
                 "*" to listOf("setting_qcy_mode_music"),
                 "@any" to listOf("{any}"),
                 "gaming" to listOf("action_game_mode"),
                 "movie" to listOf("setting_qcy_mode_movie"),
+            ),
+            "t_qcy_phones" to mapOf(
+                "none" to listOf("action_none"),
+            ),
+            "t_qcy_spatial" to mapOf(
+                "fixed" to listOf("op_spatial_fixed"),
+                "head_tracking" to listOf("op_spatial_head"),
+                "off" to listOf("action_off"),
             ),
             "t_qcy_touch_sensitivity" to mapOf(
                 "*" to listOf("setting_qcy_sensitivity_normal"),
@@ -27,8 +66,13 @@ object QcyRows {
             ),
         ),
         optionKeys = mapOf(
+            "qcy_head_nod" to "t_qcy_head_action",
+            "qcy_head_shake" to "t_qcy_head_action",
             "qcy_music_mode" to "t_qcy_music_mode",
+            "qcy_phones_connected" to "t_qcy_phones",
+            "qcy_spatial" to "t_qcy_spatial",
             "qcy_touch_sensitivity" to "t_qcy_touch_sensitivity",
         ),
+        informationWords = setOf("qcy_phones_connected"),
     )
 }

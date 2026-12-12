@@ -33,6 +33,8 @@ object QcySpec : BrandSpec(Brand.QCY) {
 
     override val rows get() = io.github.omegadestroyer.pairfree.rows.QcyRows.data
 
+    override val rowFormat get() = QcyRowFormat
+
 
     /** QCY's earbuds are always found by a scan (docs/qcy/PROTOCOL.md section 2). */
     override val needsScan: Boolean get() = true

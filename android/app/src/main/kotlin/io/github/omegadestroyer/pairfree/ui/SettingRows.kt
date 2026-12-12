@@ -1,10 +1,16 @@
 package io.github.omegadestroyer.pairfree.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.style.TextAlign
 import android.content.Context
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.Composable
@@ -44,8 +50,17 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
     var confirming by remember { mutableStateOf<String?>(null) }
     var typing by remember { mutableStateOf<Setting.Text?>(null) }
     var confirmingChoice by remember { mutableStateOf<SettingChange.Choice?>(null) }
+    var matrixCell by remember { mutableStateOf<Setting.Choice?>(null) }
     val context = LocalContext.current
     for (group in groups.filter { it.tab == tab }) {
+        if (group.key == "ai_matrix") {
+            QcyAiMatrix(group, onChange) { matrixCell = it }
+            continue
+        }
+        if (group.key == "phone_list") {
+            PhoneListPanel(group, onChange)
+            continue
+        }
         Panel {
             Label(groupTitle(group.key))
             group.settings.forEachIndexed { i, setting ->
@@ -148,6 +163,16 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
             destructive = true,
         )
     }
+    matrixCell?.let { cell ->
+        QcyAiCellDialog(
+            cell,
+            onDismiss = { matrixCell = null },
+            onApply = { option ->
+                onChange(SettingChange.Choice(cell.key, option))
+                matrixCell = null
+            },
+        )
+    }
     picking?.let { choice ->
         PickerDialog(
             title = settingTitle(choice.key),
@@ -193,6 +218,164 @@ private fun FindTone(active: Boolean, group: SettingGroup) {
         if (active && side != null) player.playOnSide(FIND_TONE_HZ, FIND_TONE_DB, 1, side, loop = true) else player.stop()
         onDispose { }
     }
+}
+
+/**
+ * QCY's AI noise cancelling matrix as a grid: the three activities down the side, the three noise levels across the top, and each cell
+ * what the earbuds do there. A cell opens the same picker as the brand's other choices; the switch above it is the feature's own.
+ */
+@Composable
+private fun QcyAiMatrix(group: SettingGroup, onChange: (SettingChange) -> Unit, onPick: (Setting.Choice) -> Unit) {
+    val toggle = group.settings.filterIsInstance<Setting.Toggle>().firstOrNull()
+    val rows = group.settings.filterIsInstance<Setting.Choice>().chunked(3)
+    Panel {
+        Label(groupTitle(group.key))
+        if (toggle != null) {
+            SwitchRow(settingTitle(toggle.key), toggle.on, { onChange(SettingChange.Toggle(toggle.key, it)) }, note = settingNote(toggle.key), enabled = toggle.enabled)
+            Divider()
+        }
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Spacer(Modifier.weight(1.15f))
+            for (noise in 0..2) {
+                Text(stringResource(aiNoise(noise)), Modifier.weight(1f), style = Look.type.label, color = Look.colors.label, textAlign = TextAlign.Center)
+            }
+        }
+        for (activity in 1..3) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(stringResource(aiActivity(activity)), Modifier.weight(1.15f), style = Look.type.small, color = Look.colors.secondaryText)
+                for (noise in 0..2) {
+                    val setting = rows.getOrNull(activity - 1)?.getOrNull(noise)
+                    if (setting == null) {
+                        Spacer(Modifier.weight(1f))
+                    } else {
+                        Box(
+                            Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).background(Look.colors.raised).clickable { onPick(setting) }.padding(horizontal = 4.dp, vertical = 8.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(aiCellLabel(setting), style = Look.type.small, textAlign = TextAlign.Center)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** One cell's picker: the mode, then the scene or transparency strength, as the normal noise control offers them. */
+@Composable
+private fun QcyAiCellDialog(cell: Setting.Choice, onDismiss: () -> Unit, onApply: (String) -> Unit) {
+    val initial = parseAiOption(cell.value)
+    val maxTransparency = cell.options.mapNotNull { it.removePrefix("transparency_").toIntOrNull() }.maxOrNull() ?: 6
+    var mode by remember(cell.key, cell.value) { mutableStateOf(initial.mode) }
+    var scene by remember(cell.key, cell.value) { mutableStateOf(initial.scene) }
+    var level by remember(cell.key, cell.value) { mutableStateOf(initial.level) }
+    AppDialog(settingTitle(cell.key), onDismiss) {
+        Label(stringResource(R.string.setting_qcy_ai_mode))
+        Segmented(listOf("off", "anc", "transparency"), mode, { stringResource(aiModeName(it)) }, { mode = it }, primary = false)
+        if (mode == "anc") {
+            Label(stringResource(R.string.setting_qcy_ai_scene))
+            Segmented(AI_SCENES, scene, { stringResource(aiSceneName(it)) }, { scene = it; if (it == "anti_wind") level = 1 }, primary = false)
+            if (scene != "anti_wind") {
+                Label(stringResource(R.string.setting_qcy_ai_level))
+                Segmented((1..3).toList(), level, { stringResource(R.string.scene_level, it) }, { level = it }, primary = false)
+            }
+        }
+        if (mode == "transparency") {
+            Label(stringResource(R.string.setting_qcy_ai_level))
+            Segmented((1..maxTransparency).toList(), level.coerceIn(1, maxTransparency), { stringResource(R.string.scene_level, it) }, { level = it }, primary = false)
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            AppButton(stringResource(R.string.cancel), onDismiss, Modifier.weight(1f))
+            AppButton(stringResource(R.string.setting_qcy_ai_apply), { onApply(aiOptionToken(mode, scene, level)) }, Modifier.weight(1f), primary = true)
+        }
+    }
+}
+
+private val AI_SCENES = listOf("noisy", "commuting", "indoor", "anti_wind")
+
+private data class AiOption(val mode: String, val scene: String, val level: Int)
+
+private fun parseAiOption(option: String?): AiOption = when {
+    option == "off" -> AiOption("off", "noisy", 1)
+    option == "adaptive" -> AiOption("adaptive", "noisy", 1)
+    option?.startsWith("transparency_") == true -> AiOption("transparency", "noisy", option.removePrefix("transparency_").toIntOrNull()?.coerceIn(1, 6) ?: 1)
+    option?.startsWith("anc_") == true -> {
+        val body = option.removePrefix("anc_")
+        AiOption("anc", body.substringBeforeLast('_'), body.substringAfterLast('_').toIntOrNull()?.coerceIn(1, 3) ?: 1)
+    }
+    else -> AiOption("anc", "noisy", 1)
+}
+
+private fun aiOptionToken(mode: String, scene: String, level: Int): String = when (mode) {
+    "off" -> "off"
+    "adaptive" -> "adaptive"
+    "transparency" -> "transparency_${level.coerceIn(1, 6)}"
+    else -> "anc_${scene}_${level.coerceIn(1, 3)}"
+}
+
+private fun aiModeName(mode: String): Int = when (mode) {
+    "off" -> R.string.action_off
+    "transparency" -> R.string.anc_transparency
+    "adaptive" -> R.string.scene_adaptive
+    else -> R.string.anc_cancelling
+}
+
+private fun aiSceneName(scene: String): Int = when (scene) {
+    "commuting" -> R.string.setting_scene_commuting
+    "indoor" -> R.string.scene_indoor
+    "anti_wind" -> R.string.scene_wind
+    else -> R.string.setting_scene_noisy
+}
+
+/** The words of one cell, without the option token: off, adaptive, transparency with its level, or a scene with its level. */
+@Composable
+private fun aiCellLabel(setting: Setting.Choice): String {
+    val option = setting.value ?: return stringResource(R.string.unknown)
+    val parsed = parseAiOption(option)
+    return when (parsed.mode) {
+        "off" -> stringResource(R.string.action_off)
+        "adaptive" -> stringResource(R.string.scene_adaptive)
+        "transparency" -> stringResource(R.string.setting_qcy_ai_target, stringResource(R.string.anc_transparency), parsed.level)
+        else -> if (parsed.scene == "anti_wind") stringResource(R.string.scene_wind) else stringResource(R.string.setting_qcy_ai_target, stringResource(aiSceneName(parsed.scene)), parsed.level)
+    }
+}
+
+/** The paired phones as a vertical list: a pairing button, then the connected and the paired names on lines of their own. */
+@Composable
+private fun PhoneListPanel(group: SettingGroup, onChange: (SettingChange) -> Unit) {
+    Panel {
+        Label(groupTitle(group.key))
+        group.settings.filterIsInstance<Setting.Action>().forEach { action ->
+            AppButton(
+                if (action.active) actionStopText(action.key) else actionStartText(action.key),
+                { onChange(SettingChange.Press(action.key)) },
+                Modifier.fillMaxWidth(),
+                primary = action.active,
+            )
+        }
+        group.settings.filterIsInstance<Setting.Information>().forEach { info ->
+            Divider()
+            Label(settingTitle(info.key))
+            val names = if (info.value == "none") emptyList() else info.value.split(", ").filter { it.isNotBlank() }
+            if (names.isEmpty()) {
+                Text(stringResource(R.string.action_none), color = Look.colors.secondaryText)
+            } else {
+                names.forEach { name -> Text(name, Modifier.fillMaxWidth().padding(vertical = 4.dp)) }
+            }
+        }
+    }
+}
+
+private fun aiActivity(activity: Int): Int = when (activity) {
+    1 -> R.string.setting_qcy_ai_activity_1
+    2 -> R.string.setting_qcy_ai_activity_2
+    else -> R.string.setting_qcy_ai_activity_3
+}
+
+private fun aiNoise(noise: Int): Int = when (noise) {
+    0 -> R.string.setting_level_low
+    1 -> R.string.setting_level_medium
+    else -> R.string.setting_level_high
 }
 
 private const val FIND_TONE_HZ = 2700f

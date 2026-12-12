@@ -1330,8 +1330,15 @@ class SoundcoreSleepA20Test {
         assertEquals("play_pause", action(TouchSide.RIGHT, TouchPress.DOUBLE))
         assertEquals("volume_down", action(TouchSide.LEFT, TouchPress.TRIPLE))
         assertEquals("volume_up", action(TouchSide.RIGHT, TouchPress.TRIPLE))
-        assertNull(touch.touchTone, "not confirmed on the A20, so not offered")
-        assertTrue(!touch.canReset)
+        // Read from the app's own parser (A6611AnalysisService.e1, Soundcore 5.0.35), not seen changing in a recording.
+        assertEquals(true, touch.touchTone, "byte 75")
+        assertEquals(false, state.flag("low_battery_prompt"), "byte 76")
+        assertEquals(0, state.byte("listening_mode"), "byte 65, Bluetooth")
+        assertEquals(0, state.byte("default_listening_mode"), "byte 66")
+        assertEquals(0, state.byte("auto_power_off_prompt"), "byte 124")
+        assertEquals(1, state.byte("listening_mode_prompt"), "byte 125")
+        assertEquals(90, state.batteryCase, "byte 126")
+        assertTrue(touch.canReset, "the shared Controls screen's reset footer (04 82)")
     }
 
     @Test
@@ -1447,7 +1454,7 @@ class SoundcoreSleepA20Test {
     fun theSleepTimerIsABrandRow() {
         val session = SoundcoreSession("A6611")
         session.receive(SoundcorePacket(SoundcoreCommand.STATE, rec.str("state").hexBytes()))
-        val row = session.groups.single { it.key == "sleep" }.settings.single() as Setting.Choice
+        val row = session.groups.single { it.key == "sleep" }.settings.first { it.key == "sleep_timer" } as Setting.Choice
         assertEquals("sleep_timer", row.key)
         assertEquals("off", row.value, "02 78 00 01: off, 120 minutes kept")
         assertEquals("30", row.options[1])
@@ -1456,7 +1463,7 @@ class SoundcoreSleepA20Test {
             val packets = session.change(SettingChange.Choice("sleep_timer", step.str("option")))!!
             assertEquals(step.frames(), packets.map { SoundcorePacket.build(it.command, it.body).hex() }, step.toString())
         }
-        assertEquals("off", (session.groups.single { it.key == "sleep" }.settings.single() as Setting.Choice).value)
+        assertEquals("off", (session.groups.single { it.key == "sleep" }.settings.first { it.key == "sleep_timer" } as Setting.Choice).value)
         assertNull(SoundcoreSession("A3936").also { it.receive(SoundcorePacket(SoundcoreCommand.STATE, vectors.getValue("a3936_state").jsonObject.str("body").hexBytes())) }.groups.firstOrNull { it.key == "sleep" }, "the A40 has no sleep timer")
     }
 
@@ -1480,7 +1487,8 @@ class SoundcoreSleepA20Test {
         assertEquals("1095" to "01", "%04x".format(start.command) to start.body.hex())
         assertEquals("109e", "%04x".format(session.change(SettingChange.Toggle("sleep_auto_power_off_prompt", true))!!.single().command))
         assertNull(session.change(SettingChange.Toggle("sleep_noise_canceling_x", true)))
-        assertNull(SoundcoreSession("A6611").also { it.receive(SoundcorePacket(SoundcoreCommand.STATE, rec.str("state").hexBytes())) }.groups.singleOrNull { it.key == "sleep_sound" }, "the A20 has none of these")
+        val a20 = SoundcoreSession("A6611").also { it.receive(SoundcorePacket(SoundcoreCommand.STATE, rec.str("state").hexBytes())) }.groups.singleOrNull { it.key == "sleep_sound" }
+        assertEquals(listOf("sleep_listening_mode"), a20?.settings?.map { it.key }, "the A20 has the listening mode (01 A9) and no noise cancelling")
     }
 
     @Test

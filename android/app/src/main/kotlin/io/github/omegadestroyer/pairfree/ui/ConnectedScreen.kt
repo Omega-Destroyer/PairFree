@@ -130,7 +130,7 @@ internal fun ConnectedScreen(
     }
     val uploader = if (Brands[device.brand].offersSleepSounds(device)) actions.sleepUploader() else null
     if (sleepSounds && uploader != null) {
-        SleepSoundScreen(device.address, uploader, onClose = { sleepSounds = false })
+        SleepSoundScreen(device.address, uploader, settings, onClose = { sleepSounds = false })
         return
     }
     if (fitTest) {

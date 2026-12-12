@@ -134,6 +134,7 @@ class JblAssistantTest {
         assertNull(row(s, "jbl_assistant"))
         s.receive(nvRead("01"))
         assertEquals(Setting.Choice("jbl_assistant", "google", listOf("phone", "google", "alexa")), row(s, "jbl_assistant"))
+        s.takeOutbox()
         // Alexa is index 0: the key written, then reloaded; headphones have no other earbud to relay to.
         val first = s.change(SettingChange.Choice("jbl_assistant", "alexa"))!!.single()
         assertEquals(RacePacket(JblRace.NV_WRITE, byteArrayOf(0xEA.toByte(), 0xF2.toByte(), 0)).hex(), first.hex())

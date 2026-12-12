@@ -2369,7 +2369,7 @@
         ["optional:case_battery", 1],
         ["optional:skip", 1],
         ["optional:color", 1],
-        ["optional:wind_noise_detection", 1],
+        ["optional:skip", 1],
         ["optional:skip", 3]
       ],
       "eq": {
@@ -2630,7 +2630,7 @@
         ["dual_connections_enabled", 1],
         ["limit_high_volume", 3],
         ["auto_power_off", 2],
-        ["skip", 1],
+        ["immersive_experience", 1],
         ["low_battery_prompt", 1]
       ],
       "notes": "Read from the Soundcore app 5.0.35: the app builds the P41i with A3955AnalysisService and A3955CmdService, the classes it builds the P40i (A3955) with, and the parser holds no branch on the product code, so its state, noise modes, equalizer and touch controls are the P40i's (its action list is the same). The battery scale is the P40i's; a device report settles it. Not tried on the earbuds.",
@@ -2732,7 +2732,7 @@
         ["optional:case_battery", 1],
         ["optional:skip", 1],
         ["optional:color", 1],
-        ["optional:wind_noise_detection", 1],
+        ["optional:skip", 1],
         ["optional:skip", 3]
       ],
       "eq": {
@@ -3152,6 +3152,7 @@
         "Soundcore P25i",
         "Soundcore R50i"
       ],
+      "name_services": {"Soundcore R50i": "0cf12d31-fac3-4553-bd80-d6832e7b394b"},
       "openscq30": {
         "module": "a3949",
         "features": [
@@ -3735,7 +3736,7 @@
         ["dual_connections_enabled", 1],
         ["limit_high_volume", 3],
         ["auto_power_off", 2],
-        ["skip", 1],
+        ["immersive_experience", 1],
         ["low_battery_prompt", 1]
       ],
       "eq": {
@@ -3781,7 +3782,7 @@
     },
     {
       "model": "A3957",
-      "extra_features": ["find_device", "ambient_sound_mode_cycle_tws"],
+      "extra_features": ["find_device", "ambient_sound_mode_cycle_tws", "press_sensitivity_3", "press_sensitivity_a3957"],
       "names": [
         "Soundcore Liberty 5"
       ],
@@ -3840,13 +3841,13 @@
         ["dual_connections_enabled", 1],
         ["auto_power_off", 2],
         ["limit_high_volume", 3],
-        ["immersive_experience", 1],
-        ["skip", 6],
+        ["spatial_audio", 3],
+        ["skip", 4],
         ["sound_leak_compensation", 1],
         ["wearing_detection", 1],
         ["touch_tone", 1],
         ["gaming_mode", 1],
-        ["pressure_sensitivity", 1],
+        ["press_sensitivity", 1],
         ["skip", 6]
       ],
       "eq": {
@@ -4363,7 +4364,7 @@
         ["optional:case_battery", 1],
         ["optional:skip", 1],
         ["optional:color", 1],
-        ["optional:wind_noise_detection", 1],
+        ["optional:skip", 1],
         ["optional:skip", 3]
       ],
       "notes": "Not in OpenSCQ30. The Soundcore app (2.9.9) reads it with the same code as the Life Note 3 (A3933) and shows it on the same screens, so it has the A3933's layout, equalizer and touch controls; fields only some firmware sends show once the earbuds send them. Not tried on the earbuds.",
@@ -4453,7 +4454,7 @@
         ["optional:case_battery", 1],
         ["optional:skip", 1],
         ["optional:color", 1],
-        ["optional:wind_noise_detection", 1],
+        ["optional:skip", 1],
         ["optional:skip", 3]
       ],
       "notes": "Not in OpenSCQ30. The Soundcore app (2.9.9) reads it with the same code as the Life Note 3 (A3933) and shows it on the same screens, so it has the A3933's layout, equalizer and touch controls; fields only some firmware sends show once the earbuds send them. Not tried on the earbuds.",
@@ -4543,7 +4544,7 @@
         ["optional:case_battery", 1],
         ["optional:skip", 1],
         ["optional:color", 1],
-        ["optional:wind_noise_detection", 1],
+        ["optional:skip", 1],
         ["optional:skip", 3]
       ],
       "notes": "Not in OpenSCQ30. The Soundcore app (2.9.9) reads it with the same code as the Life Note 3 (A3933) and shows it on the same screens, so it has the A3933's layout, equalizer and touch controls; fields only some firmware sends show once the earbuds send them. Not tried on the earbuds.",
@@ -4633,7 +4634,7 @@
         ["optional:case_battery", 1],
         ["optional:skip", 1],
         ["optional:color", 1],
-        ["optional:wind_noise_detection", 1],
+        ["optional:skip", 1],
         ["optional:skip", 3]
       ],
       "notes": "Not in OpenSCQ30. The Soundcore app (2.9.9) reads it with the same code as the Life Note 3 (A3933) and shows it on the same screens, so it has the A3933's layout, equalizer and touch controls; fields only some firmware sends show once the earbuds send them. Not tried on the earbuds.",
@@ -4852,7 +4853,10 @@
         ["skip", 4],
         ["touch_tone", 1],
         ["low_battery_prompt", 1],
-        ["skip", 47],
+        ["skip", 1],
+        ["sleep_volume", 1],
+        ["skip", 44],
+        ["smart_music_index", 1],
         ["optional:auto_power_off_prompt", 1],
         ["optional:listening_mode_prompt", 1],
         ["optional:case_battery", 1],
@@ -5666,7 +5670,7 @@
     },
     {
       "model": "D1200",
-      "extra_features": ["find_device", "ambient_sound_mode_cycle_tws"],
+      "extra_features": ["find_device", "ambient_sound_mode_cycle_tws", "press_sensitivity_2", "press_sensitivity_firmware"],
       "names": [
         "Liberty Buds"
       ],
@@ -5749,14 +5753,15 @@
         ["dual_connections_enabled", 1],
         ["auto_power_off", 2],
         ["limit_high_volume", 3],
-        ["skip", 3],
+        ["surround_sound", 1],
+        ["skip", 2],
         ["sound_leak_compensation", 1],
         ["wearing_detection", 1],
         ["touch_tone", 1],
         ["gaming_mode", 1],
         ["skip", 3],
         ["skip", 3],
-        ["pressure_sensitivity", 1]
+        ["press_sensitivity", 1]
       ],
       "notes": "Read from the Soundcore app 5.0.35 (D1200AnalysisService.e1), not from OpenSCQ30 and not tried on the earbuds. Its reads are the Liberty 5's (A3957) in the same order up to the hearing protection block; after it the app reads a 3D effect mode, the dual device audio focus and the hearing loss overlay (skipped here), then the EQ compensation, wear detection, touch tone and game mode switches, the touch lock, music rush and audio wake-up switches (skipped: no command known), the AI chat language and the connected device count (skipped), and the press sensitivity. Its command service is the Liberty 5's but for the manual noise level's range (0 to 3 here, 1 to 5 there), so the mode switch, the switches and the touch controls are offered. The equalizer is written as the P31i's (`CmmBtCmdService.n6`), with the standard presets its data holder lists; not tried. The buttons' length byte is taken as the Liberty 5's (10).",
       "buttons": {
@@ -6802,7 +6807,9 @@
         ["default_listening_mode", 1],
         ["skip", 2],
         ["low_battery_prompt", 1],
-        ["skip", 67],
+        ["skip", 1],
+        ["sleep_volume", 1],
+        ["skip", 65],
         ["auto_power_off_prompt", 1],
         ["listening_mode_prompt", 1],
         ["skip", 1],
@@ -6831,7 +6838,7 @@
     },
     {
       "model": "D1302",
-      "extra_features": ["find_device",
+      "extra_features": ["find_device", "sleep_alarms",
 "d1301_noise_canceling_prompt",
 "d1301_listening_mode_prompt",
 "d1301_auto_power_off_prompt",
@@ -6922,7 +6929,7 @@
     },
     {
       "model": "D1303",
-      "extra_features": ["find_device",
+      "extra_features": ["find_device", "sleep_alarms",
 "d1301_noise_canceling_prompt",
 "d1301_listening_mode_prompt",
 "d1301_auto_power_off_prompt",

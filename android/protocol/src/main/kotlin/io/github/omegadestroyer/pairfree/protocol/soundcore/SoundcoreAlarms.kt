@@ -6,7 +6,8 @@ import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
 
 /**
- * The alarms of the Sleep A20 (A6611) and the Sleep A30 (D1301), read from Soundcore 5.0.35 (docs/soundcore/PROTOCOL.md, Sleep alarms); not tried on earbuds.
+ * The alarms of the Sleep A20 (A6611), the Sleep A30 (D1301) and the Sleep Earbuds 4 and 4 Pro (D1302, D1303: their sleep cycles each make one alarm of the same
+ * record, `D1303AnalysisService.r0`, `D1303AlarmSettingActivity` over `A6611AlarmPopupVM`; the cycles' bedtime, duration and reminder are kept on the phone), read from Soundcore 5.0.35 (docs/soundcore/PROTOCOL.md, Sleep alarms); not tried on earbuds.
  *
  * `14 01` answers with one record per alarm, back to back: the slot (0 to 4), 1 when on, the minutes since midnight (two bytes, little-endian),
  * the days (bit 7 Sunday down to bit 1 Saturday), the wake-up tune, the volume and, on the A30, the snooze minutes (the A20's records are seven
@@ -30,6 +31,7 @@ public class SoundcoreAlarms(private val model: String) {
 
     private val tunes: List<String> = if (model == A20) A20_TUNES else A30_TUNES
     private val hasVolume: Boolean = model != A20
+    private val max: Int = if (model in CYCLE_MODELS) CYCLE_MAX else MAX
 
     /** Reads the earbuds' list. An empty body is an empty list. Returns true when the list changed. */
     public fun receive(body: ByteArray): Boolean {
@@ -57,7 +59,7 @@ public class SoundcoreAlarms(private val model: String) {
                 add(Setting.Toggle("$SWITCH${item.id}_${item.clock}", item.on))
                 add(Setting.Action("$EDIT${item.id}_${item.clock}"))
             }
-            if (list.size < MAX) add(Setting.Action(NEW))
+            if (list.size < max) add(Setting.Action(NEW))
         }
         return listOf(SettingGroup(GROUP, SettingTab.DEVICE, rows))
     }
@@ -87,7 +89,7 @@ public class SoundcoreAlarms(private val model: String) {
                     listOf(SoundcorePacket(SoundcoreCommand.SET_SLEEP_ALARM, alarm.copy(on = change.on).body()))
                 }
                 change is SettingChange.Press && key == NEW -> {
-                    val slot = (0 until MAX).firstOrNull { s -> list.none { it.id == s } } ?: return null
+                    val slot = (0 until max).firstOrNull { s -> list.none { it.id == s } } ?: return null
                     draft = Alarm(slot, true, 7 * 60, 0, 0, if (hasVolume) DEFAULT_VOLUME else 0, if (hasVolume) DEFAULT_SNOOZE else null)
                     emptyList()
                 }
@@ -168,9 +170,13 @@ public class SoundcoreAlarms(private val model: String) {
 
         private const val A20 = "A6611"
         private const val MAX = 5
+        /** The Sleep Earbuds 4 and 4 Pro keep up to seven sleep cycles, each with its alarm (`d130203_wakeupalarm_upto7cycles`). */
+        private const val CYCLE_MAX = 7
+        private val CYCLE_MODELS = setOf("D1302", "D1303")
         private const val DEFAULT_VOLUME = 50
         private const val DEFAULT_SNOOZE = 10
-        private val SNOOZE_MINUTES = listOf(5, 10)
+        /** The snooze dialogs (`D1301SnoozeTimeSettingDialog`, `D1303SnoozeTimeSettingDialog`): off, 5 or 10 minutes. */
+        private val SNOOZE_MINUTES = listOf(0, 5, 10)
         /** Bit 7 is Sunday, bit 1 Saturday (the app's `Repeat`, OpenSCQ30's `AlarmRepeat`). */
         private val DAYS = listOf("sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday")
         private val A20_TUNES = listOf("serenity", "spring_rain", "explore", "puppy")

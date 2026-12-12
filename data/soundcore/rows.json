@@ -140,7 +140,23 @@
     "sc_sleep_sound_slots": "setting_sc_sleep_sound_slots",
     "sc_sleep_auto_switch": "setting_sleep_auto_switch_once_asleep",
     "sc_sleep_post_audio": "setting_sleep_post_sleep_audio",
-    "sc_wearing_tone": "setting_sc_in_ear_tone"
+    "sc_wearing_tone": "setting_sc_in_ear_tone",
+    "sc_auto_play_pause": "setting_sc_auto_play_pause",
+    "sc_wind_noise_detection": "setting_sc_wind_noise_detection",
+    "sc_dolby_audio": "setting_sc_dolby_audio",
+    "sc_personal_anc_switch": "setting_sc_personal_anc_switch",
+    "sc_immersive": "setting_sc_immersive",
+    "sc_auto_power_off_minutes": "auto_shutdown",
+    "sc_v20_light": "setting_sc_v20_light",
+    "sc_v20_light_mode": "setting_sc_v20_light_mode",
+    "sc_v20_light_brightness": "setting_sc_v20_light_brightness",
+    "sc_v20_light_time": "setting_sc_v20_light_time",
+    "sc_v20_light_colour": "setting_sc_v20_light_colour",
+    "sc_auto_stop": "setting_sc_auto_stop",
+    "sc_auto_stop_minutes": "setting_sc_auto_stop_minutes",
+    "sc_sleep_play": "setting_sc_sleep_play",
+    "sc_sleep_volume": "setting_sc_sleep_volume",
+    "sc_smart_switch_sound": "setting_sc_smart_switch_sound"
   },
   "notes": {
     "d1205_adaptive": "setting_adaptive_noise_note",
@@ -166,7 +182,8 @@
     "sc_tests": "setting_sc_tests",
     "sc_alarms": "setting_baseus_alarms",
     "sc_alarm_editor": "setting_baseus_alarm_editor",
-    "sc_sleep_sounds": "setting_sc_sleep_sounds"
+    "sc_sleep_sounds": "setting_sc_sleep_sounds",
+    "sc_v20_lights": "setting_sc_v20_light"
   },
   "action_start": {
     "sc_a10_alarm_clear": "setting_sc_a10_alarm_clear",
@@ -459,6 +476,12 @@
       ],
       "softest": [
         "setting_sc_press_softest"
+      ],
+      "default": [
+        "setting_sc_press_default"
+      ],
+      "sensitive": [
+        "setting_sc_press_sensitive"
       ]
     },
     "t_sc_transparency_kind": {
@@ -551,6 +574,62 @@
       "local": [
         "setting_sleep_post_sleep_local"
       ]
+    },
+    "t_sc_immersive": {
+      "*": [
+        "action_off"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "game": [
+        "setting_sc_immersive_game"
+      ],
+      "movie": [
+        "setting_sc_immersive_movie"
+      ]
+    },
+    "t_sc_v20_light_mode": {
+      "*": [
+        "setting_sc_v20_mode_on"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "breathing": [
+        "setting_sc_light_breathing"
+      ],
+      "flash": [
+        "setting_sc_v20_mode_flash"
+      ],
+      "music": [
+        "setting_sc_v20_mode_music"
+      ]
+    },
+    "t_sc_sleep_slot": {
+      "*": [
+        "{o}"
+      ],
+      "#": [
+        "setting_sc_sleep_slot({o})"
+      ],
+      "off": [
+        "action_off"
+      ],
+      "@any": [
+        "{any}"
+      ]
+    },
+    "t_sc_power_off_minutes": {
+      "*": [
+        "{o}"
+      ],
+      "#": [
+        "jb_fixed_min({o})"
+      ],
+      "@any": [
+        "{any}"
+      ]
     }
   },
   "option_keys": {
@@ -601,7 +680,12 @@
     "sc_voice_language": "t_sc_voice_language",
     "sc_alarm_tune": "t_sc_alarm_tune",
     "sc_alarm_snooze": "t_sc_alarm_snooze",
-    "sc_sleep_post_audio": "t_sc_sleep_post_audio"
+    "sc_sleep_post_audio": "t_sc_sleep_post_audio",
+    "sc_immersive": "t_sc_immersive",
+    "sc_v20_light_mode": "t_sc_v20_light_mode",
+    "sc_sleep_play": "t_sc_sleep_slot",
+    "sc_smart_switch_sound": "t_sc_sleep_slot",
+    "sc_auto_power_off_minutes": "t_sc_power_off_minutes"
   },
   "option_prefixes": {},
   "confirm": {
@@ -654,6 +738,18 @@
         "setting_balance_middle"
       ],
       "origin": true
+    },
+    "sc_v20_light_time": {
+      "kind": "format",
+      "name": "setting_sc_minutes_value"
+    },
+    "sc_auto_stop_minutes": {
+      "kind": "format",
+      "name": "setting_sc_minutes_value"
+    },
+    "sc_sleep_volume": {
+      "kind": "format",
+      "name": "setting_sc_percent_value"
     }
   },
   "strings": {
@@ -680,7 +776,33 @@
     "setting_sleep_auto_switch_once_asleep": "Switch to sleep sounds once asleep",
     "setting_sleep_post_sleep_audio": "Once asleep",
     "setting_sleep_post_sleep_local": "Play the sleep sounds",
-    "setting_sleep_post_sleep_pause": "Pause the audio"
+    "setting_sleep_post_sleep_pause": "Pause the audio",
+    "setting_sc_auto_play_pause": "Auto play and pause",
+    "setting_sc_wind_noise_detection": "Wind noise detection",
+    "setting_sc_dolby_audio": "Dolby Audio",
+    "setting_sc_personal_anc_switch": "ANC personalised to the ear canal",
+    "setting_sc_immersive": "Immersive experience",
+    "setting_sc_v20_light": "Colourful lights",
+    "setting_sc_v20_light_mode": "Light mode",
+    "setting_sc_v20_light_brightness": "Brightness",
+    "setting_sc_v20_light_time": "Lights turn off after",
+    "setting_sc_v20_light_colour": "Light colour",
+    "setting_sc_auto_stop": "Stop the audio after a time",
+    "setting_sc_auto_stop_minutes": "Playing time",
+    "setting_sc_sleep_play": "Play a sound",
+    "setting_sc_sleep_volume": "Sleep sound volume",
+    "setting_sc_smart_switch_sound": "Sound to switch to once asleep",
+    "setting_sc_immersive_game": "Game mode",
+    "setting_sc_immersive_movie": "Movie mode",
+    "setting_sc_v20_mode_on": "Light on",
+    "setting_sc_v20_mode_flash": "Flash",
+    "setting_sc_v20_mode_music": "Music follows",
+    "setting_sc_sleep_slot": "Sound %1$s",
+    "setting_sc_press_default": "Default",
+    "setting_sc_press_sensitive": "Sensitive",
+    "setting_sc_minutes_value": "%1$s min",
+    "setting_sc_percent_value": "%1$s%%",
+    "setting_sc_v20_colour_hint": "Colour as red, green and blue, such as #00CBEB"
   },
   "title_prefixes": {
     "sc_alarm_switch_": "{last}",
@@ -695,6 +817,11 @@
   "text_dialogs": {
     "sc_alarm_time": {
       "hint": "setting_baseus_alarm_time_hint",
+      "confirm": "setting_baseus_alarm_save",
+      "initial_value": true
+    },
+    "sc_v20_light_colour": {
+      "hint": "setting_sc_v20_colour_hint",
       "confirm": "setting_baseus_alarm_save",
       "initial_value": true
     }

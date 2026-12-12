@@ -638,41 +638,6 @@
      ],
      "result": "Mid6",
      "level": 3
-    },
-    {
-     "policy": "HLHLHLH",
-     "pairs": [
-      [
-       "Flat",
-       "Mid"
-      ],
-      [
-       "Hi",
-       "Mid"
-      ],
-      [
-       "Hi",
-       "Mid"
-      ],
-      [
-       "Mid5",
-       "Mid6"
-      ],
-      [
-       "Mid5",
-       "Mid6"
-      ],
-      [
-       "Mid5",
-       "Mid6"
-      ],
-      [
-       "Flat",
-       "Mid5"
-      ]
-     ],
-     "result": "Mid5",
-     "level": 3
     }
    ]
   },

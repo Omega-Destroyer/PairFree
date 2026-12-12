@@ -616,6 +616,9 @@
     <string name="setting_jbl_btn_mic_mute">Mute the microphone</string>
     <string name="setting_jbl_btn_led">Light</string>
     <string name="setting_jbl_anc_level">Noise cancelling level</string>
+    <string name="setting_jbl_anc_style">Noise cancelling mode</string>
+    <string name="setting_jbl_style_adaptive">True Adaptive NC</string>
+    <string name="setting_jbl_style_everyday">Everyday</string>
     <string name="setting_jbl_leakage_comp">Leakage compensation</string>
     <string name="setting_jbl_ear_canal_comp">Ear canal compensation</string>
     <string name="setting_jbl_aa_level">Ambient Aware level</string>
@@ -719,6 +722,8 @@
     <string name="setting_jbl_case_page_music">Page on the case: Music playback</string>
     <string name="setting_jbl_case_page_volume">Page on the case: Volume</string>
     <string name="setting_jbl_case_page_brightness">Page on the case: Screen brightness</string>
+    <string name="setting_jbl_case_page_clock">Page on the case: Clock</string>
+    <string name="setting_jbl_case_page_audio_source">Page on the case: Audio source</string>
     <string name="setting_jbl_lang_english">English</string>
     <string name="setting_jbl_lang_dutch">Nederlands</string>
     <string name="setting_jbl_lang_french">Français</string>

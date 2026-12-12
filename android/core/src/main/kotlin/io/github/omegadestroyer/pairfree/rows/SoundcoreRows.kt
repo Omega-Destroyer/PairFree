@@ -136,6 +136,7 @@ object SoundcoreRows {
             "sc_volume_limit" to "setting_sc_volume_limit",
             "sc_volume_limit_db" to "setting_sc_volume_limit_db",
             "sc_wearing_detection" to "setting_sc_wearing_detection",
+            "sc_wearing_tone" to "setting_sc_in_ear_tone",
         ),
         titlePrefixes = mapOf(
             "sc_alarm_edit_" to "setting_baseus_alarm_edit({last})",

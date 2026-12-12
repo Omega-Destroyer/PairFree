@@ -1130,6 +1130,8 @@ public class SoundcoreSession(public val model: String) : FitTest {
             Switch("sc_wearing_detection", "wearing_detection", SoundcoreCommand.WEARING_DETECTION),
             Switch("sc_side_tone", "side_tone", SoundcoreCommand.SIDE_TONE),
             Switch("sc_in_ear_tone", "in_ear_tone", SoundcoreCommand.IN_EAR_TONE),
+            // OpenSCQ30 names it the wearing tone on the A3947, A3952, A3957 and D1200; the app writes it as the in-ear tone (`CmmBtCmdService.t0`, A3947PromptVoiceActivity, A3952VoicePromptActivity).
+            Switch("sc_wearing_tone", "wearing_tone", SoundcoreCommand.IN_EAR_TONE),
             Switch("sc_click_sound", "click_sound", SoundcoreCommand.CLICK_SOUND),
             Switch("sc_hearing_health", "hearing_health", SoundcoreCommand.HEARING_HEALTH),
             Switch("sc_bass_up", "bass_up", SoundcoreCommand.BASS_UP),

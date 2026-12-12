@@ -62,6 +62,7 @@ EXTRAS = {
     "leakage_comp": "leakage compensation",
     "ear_canal_comp": "ear canal compensation",
     "aa_level": "Ambient Aware level",
+    "anc_style": "noise cancelling mode (True Adaptive NC or Everyday)",
     "case_find": "find my case",
     "case_unlock": "the smart case's unlock indicator",
 }

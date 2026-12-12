@@ -252,6 +252,12 @@
       "note": "PLAYBACK_SWITCH: switch u8 0/1; the reply is the switch state and the play state"
     },
     {
+      "id": "playback_play",
+      "feature": "audio_storage",
+      "command": 48,
+      "note": "PLAY_FILE (the app's vp.PLAY_FILE): area u8, name length u8, the name in UTF-8 (at most 240 bytes), playback mode u8. The app's white noise library item sends mode 1 (the Dart closure at 0xb17dd4 calls the builder at 0x10993cc with 1; the 'play device audio' path at 0x1099284 sends 0); no label names the mode, so PairFree sends the library's 1 and reads the play state back"
+    },
+    {
       "id": "playback_stop",
       "feature": "audio_storage",
       "command": 49,

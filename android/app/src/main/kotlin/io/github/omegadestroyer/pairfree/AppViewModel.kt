@@ -262,6 +262,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
 
     override fun soundcoreHearing() = (connection.driver as? io.github.omegadestroyer.pairfree.brands.SoundcoreDriver)?.hearing()
 
+    /** HearID 5 keeps what a test settled on the phone, for each pair of earbuds. */
+    override fun soundcoreHearId5(): io.github.omegadestroyer.pairfree.brands.SoundcoreHearId5Host? {
+        val address = connectedDevice()?.address ?: return null
+        val key = "soundcore_hearid5_$address"
+        return (connection.driver as? io.github.omegadestroyer.pairfree.brands.SoundcoreDriver)?.hearId5({ prefs.getString(key, null) }, { prefs.edit { putString(key, it) } })
+    }
+
     private val sleepUploader = io.github.omegadestroyer.pairfree.sleep.SleepUploader(app, viewModelScope, adapter)
 
     override fun sleepUploader() = sleepUploader

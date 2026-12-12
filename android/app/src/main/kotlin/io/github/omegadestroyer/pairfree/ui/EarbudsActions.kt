@@ -53,6 +53,9 @@ interface EarbudsActions {
     /** The open channel's part in Soundcore's HearID test, or null where the earbuds have none. */
     fun soundcoreHearing(): io.github.omegadestroyer.pairfree.brands.SoundcoreHearingHost? = null
 
+    /** The open channel's part in Soundcore's HearID 5 test, or null where the earbuds have none. */
+    fun soundcoreHearId5(): io.github.omegadestroyer.pairfree.brands.SoundcoreHearId5Host? = null
+
     /** The Sleep A30's sound upload, or null where the earbuds have none. */
     fun sleepUploader(): io.github.omegadestroyer.pairfree.sleep.SleepUploader? = null
 

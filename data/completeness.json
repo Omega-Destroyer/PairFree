@@ -1686,11 +1686,41 @@
       "id": "soundcore-hearid-other",
       "brand": "soundcore",
       "models": [
-        "AeroFit 2 Pro (A3875, HearID 5)"
+        "AeroFit 2 Pro (A3875)",
+        "Liberty 5 Pro and Pro Max (D1203, D1204)",
+        "AeroClip 2 (D1105)",
+        "P42i (D1205)",
+        "Liberty Buds 2 (D1206)",
+        "Q31i (D1404)",
+        "Space 2 Pro (D1406)"
       ],
-      "status": "open",
-      "what": "HearID 5 (AeroFit 2 Pro, A3875: A3875HearId5PreferenceActivity and A3875HearId5PreferenceVM): an A/B preference test over music. Read 2026-12-11: libhid_app.so (arm64, 2.3 MB, built from the vendor's feature_hear_id/hid_app with nlohmann json) is not a trained network: it exports a dueling-bandit agent (HID::wsw_dueling: select_arms, select_arms_dts for double Thompson sampling, borda_scores, borda_winner, weak_regret, update(arm, arm, win), load_state_from_json) and Dueling_Agent, with PEQ_Action tables (single_PEQ_Action, from_Json) and a User_Profile, driven from Java through HidAppWrapper.init, getNextEqParams(handle, left, right) and updateUserFeedback(reward); the earbuds get each candidate as CmmBtCmdService.m6 / A3875CmdService.m6 (03 8A, FrequencyPoint list). So it can be ported (the algorithm is ordinary C++ and the owner allowed porting a library). Still to do: disassemble select_arms_dts, update, borda_scores and the PEQ_Action constructors from libhid_app.so (E:\\Builds\research\\soundcore-unpack-2026-11-11\u0005.0.35\\extracted\\lib\u0007rm64-v8a, ghidra-feature-project beside it), find where the arms (the actions_list) come from (Java or a JSON string in the library), then write the screen. Not started beyond this reading.",
-      "reported": "HearID worked through, 2026-11-27"
+      "status": "built",
+      "what": "HearID 5, the preference test of the models whose Soundcore screens call HidAppWrapper. Built 2026-12-12 (docs/soundcore/PROTOCOL.md, HearID 5): the native agent libhid_app.so (a winner-stays dueling bandit over four families, SAVAGE and double Thompson sampling inside the family, 23 curve tables, levels that refine the curves) was read by disassembly and decompilation and run on an arm64 emulator through its C++ entry points; SoundcoreHearId5.kt reproduces its pairs, results and levels for the same seed and answers (data/soundcore/hearid5_vectors.json, SoundcoreHearId5Test), the screen is SoundcoreHearId5Screen. Not tried on earbuds.",
+      "reported": "HearID worked through, 2026-11-27",
+      "read": [
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore/SoundcoreHearId5.kt",
+          "what": "the port: tables, mt19937 and libc++ distributions, WswAgent, SavageAgent, the stage machine, the 03 8A write"
+        },
+        {
+          "path": "data/soundcore/hearid5_vectors.json",
+          "what": "runs of the app's own library, chained across tests, which the port reproduces"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore",
+          "glob": "SoundcoreHearId5\\.kt$",
+          "pattern": "class WswAgent",
+          "expect": "some"
+        },
+        {
+          "root": "data/soundcore",
+          "glob": "hearid5_vectors\\.json$",
+          "pattern": "\"chains\"",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "soundcore-hearid-flutter",
@@ -4479,6 +4509,83 @@
       "status": "open",
       "what": "The EQ the earbuds hold is not read back: JBL's SDK reads the PEQ group in use (0901 module 0, the audio path and subset NV reads of the write's step 5) and, for a custom slot (catID above 100), the UI data (NV EF00 plus the slot: ten bands of 18 bytes) and the extra data (EF10 plus the slot: category, payload id, sample rate, band count, master gain) (AirohaPEQControl, PeqStageLoadUiData, PeqStageLoadUiExtData), and for a preset (catID up to 100) the preset's own numbers. PairFree keeps the last choice on the phone. To build: the reads in the session, the mapping of catID and slot to PairFree's presets and curve, the Sound tab following the report where the model's EQ reports it, tests with synthetic answers.",
       "reported": "docs/jbl/PROTOCOL.md section 11.2, 2026-12-11"
+    },
+    {
+      "id": "soundcore-a3909-transparency-switch",
+      "brand": "soundcore",
+      "models": [
+        "Liberty 2 Pro (A3909)",
+        "Liberty 2 (A3913)"
+      ],
+      "status": "not-applicable",
+      "what": "The transparency switch byte after the buttons in the Liberty 2 Pro's and Liberty 2's state reply (offset 44 on the four-byte button layout, 48 on the A3910's) and its notification `06 01`. PairFree reads the byte (state field `transparency_switch`, optional); the Soundcore app has no control for it: no screen uses the value and the write `06 81` has no sender in 2.9.9, 3.3.0 or 5.0.35, so there is nothing to offer. The press action 'transparency' is a touch-control action, already built.",
+      "reported": "docs/soundcore/PROTOCOL.md legacy A3909 family, doc_gaps baseline, owner request 2026-12-11",
+      "read": [
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/spp/a3909/A3909DeviceManager.java",
+          "what": "u0 (state, offset 48) and y0 (offset 44) set A3909DeviceInfo.transSwitch; X sets it from the `06 01` notification; no method builds `06 81` (A3909CmdConstants.N)"
+        },
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/spp/a3909/A3909Dispatch.java",
+          "what": "passes isTransSwitch to the callback F0 only; N's result goes to R1"
+        },
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/spp/a3909/A3909EventAdapter.java",
+          "what": "F0 and R1 are empty adapter methods; no activity, fragment or view model of the A3909 overrides them"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/soundcore-2.9.9/sources/com/oceanwing/soundcore/spp/s/d.java",
+          "what": "2.9.9: the same empty adapter (u2) and no sender of the constant {8,-18,0,0,0,6,-127}"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/spp/a3909",
+          "glob": "A3909DeviceManager\\.java$",
+          "pattern": "A3909CmdConstants\\.N\b",
+          "expect": "none"
+        },
+        {
+          "root": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/activity/a3909",
+          "glob": ".*\\.java$",
+          "pattern": "isTransSwitch",
+          "expect": "none"
+        },
+        {
+          "root": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/model/a3909",
+          "glob": "A3909DeviceInfo\\.java$",
+          "pattern": "setTransSwitch",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "soundcore-sleep-a30-button-reset",
+      "brand": "soundcore",
+      "models": [
+        "Sleep A30 (D1301)"
+      ],
+      "status": "built",
+      "what": "The reset of the touch controls (04 82) on the Sleep A30: offered. The earlier reading looked only at the D1301's own classes; its main activity opens the app's shared controls screen (D1301MainActivity routes to TwsCustomUIActivity), whose Reset footer (LeftCustomFragment.initView) sends Cmm2BtDeviceManager.R3 (CmmBtCmdService.j0) for every model it serves, as the other models' items say.",
+      "reported": "docs/soundcore/PROTOCOL.md section 11 and the doc gaps baseline, owner request 2026-12-11",
+      "read": [
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/activity/d1301/D1301MainActivity.java",
+          "what": "routes the Controls button to /control/v/TwsCustomUIActivity"
+        },
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/soundcore/control/fragment/LeftCustomFragment.java",
+          "what": "initView adds the reset footer unconditionally"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/activity/d1301",
+          "glob": "D1301MainActivity\\.java$",
+          "pattern": "TwsCustomUIActivity",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "soundcore-a20-controls",

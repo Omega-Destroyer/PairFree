@@ -707,6 +707,14 @@ public class SoundcoreSession(public val model: String) : FitTest {
         return listOf(packet)
     }
 
+    /** A HearID 5 curve [curve] being tried ([SoundcoreHearId5.TRIAL]) or kept ([SoundcoreHearId5.KEPT]), or null where the earbuds have no HearID 5. */
+    public fun hearId5Write(curve: List<SoundcoreFilter>, hearIdState: Int, time: Long): List<SoundcorePacket>? =
+        if (SoundcoreHearId5.supports(model)) listOf(SoundcoreHearId5.write(model, lastState, curve, hearIdState, time)) else null
+
+    /** Leaves a HearID 5 test without keeping anything. */
+    public fun hearId5Leave(time: Long): List<SoundcorePacket>? =
+        if (SoundcoreHearId5.supports(model)) listOf(SoundcoreHearId5.leave(model, lastState, time)) else null
+
     /** Tells the earbuds a hearing test ([SoundcoreHearingSpec]) starts or has ended (`03 83`). */
     public fun hearingTest(running: Boolean): List<SoundcorePacket> =
         if (SoundcoreHearingSpec.of(model) == null) emptyList()

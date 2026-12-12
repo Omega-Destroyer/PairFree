@@ -147,15 +147,7 @@
   },
   {
    "file": "docs/soundcore/PROTOCOL.md",
-   "line": "Sleep A30. A reset to the defaults (`04 82`) was not recorded, so PairFree does not offer one."
-  },
-  {
-   "file": "docs/soundcore/PROTOCOL.md",
    "line": "Not yet confirmed, so not offered: the alarm (58-61), sleep mode (65), touch tone (75), the low"
-  },
-  {
-   "file": "docs/soundcore/PROTOCOL.md",
-   "line": "(HearID). The A3909 and A3913 carry a transparency switch byte after the buttons that PairFree does not read."
   },
   {
    "file": "docs/soundcore/PROTOCOL.md",

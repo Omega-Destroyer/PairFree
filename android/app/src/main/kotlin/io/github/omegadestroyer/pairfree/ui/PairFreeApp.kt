@@ -56,7 +56,6 @@ fun PairFreeApp(vm: AppViewModel = viewModel()) {
     val hasPermission by vm.hasPermission.collectAsStateWithLifecycle()
     val status by vm.connection.status.collectAsStateWithLifecycle()
     val capture by vm.capture.collectAsStateWithLifecycle()
-    val earbuds by vm.connection.state.collectAsStateWithLifecycle()
     val localSleep = rememberLocalSleepSelection()
     Box(
         Modifier
@@ -68,7 +67,11 @@ fun PairFreeApp(vm: AppViewModel = viewModel()) {
         // One call site for both, so the open tab survives a reconnect.
         val shown = (current as? LinkStatus.Connected)?.device ?: (current as? LinkStatus.Reconnecting)?.device
         when {
-            capture != Capture.Closed -> CaptureScreen(capture, vm, earbuds.firmware?.code.takeIf { status is LinkStatus.Connected })
+            capture != Capture.Closed -> {
+                // Read here, not above: battery updates must not recompose the rest of the app.
+                val earbuds by vm.connection.state.collectAsStateWithLifecycle()
+                CaptureScreen(capture, vm, earbuds.firmware?.code.takeIf { status is LinkStatus.Connected })
+            }
             !hasPermission -> PermissionScreen(vm::onPermissionResult)
             shown != null -> ConnectedScreen(vm, shown, live = current is LinkStatus.Connected, localSleep = localSleep)
             else -> NotConnectedScreen(vm, current)

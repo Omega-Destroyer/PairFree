@@ -1330,8 +1330,15 @@ class SoundcoreSleepA20Test {
         assertEquals("play_pause", action(TouchSide.RIGHT, TouchPress.DOUBLE))
         assertEquals("volume_down", action(TouchSide.LEFT, TouchPress.TRIPLE))
         assertEquals("volume_up", action(TouchSide.RIGHT, TouchPress.TRIPLE))
-        assertNull(touch.touchTone, "not confirmed on the A20, so not offered")
-        assertTrue(!touch.canReset)
+        // Read from the app's own parser (A6611AnalysisService.e1, Soundcore 5.0.35), not seen changing in a recording.
+        assertEquals(true, touch.touchTone, "byte 75")
+        assertEquals(false, state.flag("low_battery_prompt"), "byte 76")
+        assertEquals(0, state.byte("listening_mode"), "byte 65, Bluetooth")
+        assertEquals(0, state.byte("default_listening_mode"), "byte 66")
+        assertEquals(0, state.byte("auto_power_off_prompt"), "byte 124")
+        assertEquals(1, state.byte("listening_mode_prompt"), "byte 125")
+        assertEquals(90, state.batteryCase, "byte 126")
+        assertTrue(touch.canReset, "the shared Controls screen's reset footer (04 82)")
     }
 
     @Test

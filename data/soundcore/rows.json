@@ -122,7 +122,20 @@
     "sc_volume_balance": "setting_sc_volume_balance",
     "sc_volume_limit": "setting_sc_volume_limit",
     "sc_volume_limit_db": "setting_sc_volume_limit_db",
-    "sc_wearing_detection": "setting_sc_wearing_detection"
+    "sc_wearing_detection": "setting_sc_wearing_detection",
+    "sc_alarm_sunday": "setting_baseus_alarm_sunday",
+    "sc_alarm_monday": "setting_baseus_alarm_monday",
+    "sc_alarm_tuesday": "setting_baseus_alarm_tuesday",
+    "sc_alarm_wednesday": "setting_baseus_alarm_wednesday",
+    "sc_alarm_thursday": "setting_baseus_alarm_thursday",
+    "sc_alarm_friday": "setting_baseus_alarm_friday",
+    "sc_alarm_saturday": "setting_baseus_alarm_saturday",
+    "sc_alarm_count": "setting_baseus_alarm_count",
+    "sc_alarm_enabled": "setting_baseus_alarm_enabled",
+    "sc_alarm_time": "setting_baseus_alarm_time",
+    "sc_alarm_tune": "setting_sc_alarm_tune",
+    "sc_alarm_volume": "setting_baseus_alarm_volume",
+    "sc_alarm_snooze": "setting_baseus_alarm_snooze"
   },
   "notes": {
     "d1205_adaptive": "setting_adaptive_noise_note",
@@ -145,7 +158,9 @@
     "sc_neck": "setting_sc_neck",
     "sc_peers": "setting_group_peers",
     "sc_player": "setting_sc_player",
-    "sc_tests": "setting_sc_tests"
+    "sc_tests": "setting_sc_tests",
+    "sc_alarms": "setting_baseus_alarms",
+    "sc_alarm_editor": "setting_baseus_alarm_editor"
   },
   "action_start": {
     "sc_a10_alarm_clear": "setting_sc_a10_alarm_clear",
@@ -160,7 +175,11 @@
     "sc_neck_clear": "setting_sc_neck_clear",
     "sc_neck_history": "setting_sc_neck_history",
     "sc_personal_anc": "setting_sc_personal_anc",
-    "sc_personal_anc_reset": "setting_sc_personal_anc_reset"
+    "sc_personal_anc_reset": "setting_sc_personal_anc_reset",
+    "sc_alarm_new": "setting_baseus_alarm_new",
+    "sc_alarm_save": "setting_baseus_alarm_save",
+    "sc_alarm_cancel": "cancel",
+    "sc_alarm_delete": "setting_baseus_alarm_delete"
   },
   "action_stop": {
     "sc_calibrate_in_ear": "setting_sc_calibrating",
@@ -457,6 +476,61 @@
       "chinese": [
         "setting_sc_language_chinese"
       ]
+    },
+    "t_sc_alarm_tune": {
+      "@any": [
+        "{any}"
+      ],
+      "*": [
+        "{H}"
+      ],
+      "serenity": [
+        "setting_sc_alarm_tune_serenity"
+      ],
+      "spring_rain": [
+        "setting_sc_alarm_tune_spring_rain"
+      ],
+      "explore": [
+        "setting_sc_alarm_tune_explore"
+      ],
+      "puppy": [
+        "setting_sc_alarm_tune_puppy"
+      ],
+      "nature": [
+        "setting_sc_alarm_tune_nature"
+      ],
+      "glow": [
+        "setting_sc_alarm_tune_glow"
+      ],
+      "rhythm": [
+        "setting_sc_alarm_tune_rhythm"
+      ],
+      "bloom": [
+        "setting_sc_alarm_tune_bloom"
+      ]
+    },
+    "t_sc_alarm_snooze": {
+      "#": [
+        "jb_fixed_min({o})"
+      ],
+      "*": [
+        "{o}"
+      ],
+      "0": [
+        "action_off"
+      ],
+      "00": [
+        "jb_fixed_min({n})"
+      ],
+      "01": [
+        "jb_fixed_min({n})"
+      ],
+      "02": [
+        "jb_fixed_min({n})"
+      ],
+      "@any": [
+        "{any}"
+      ]
     }
   },
   "option_keys": {
@@ -504,7 +578,9 @@
     "sc_personal_anc_result": "t_sc_calibrate_",
     "sc_press_sensitivity": "t_sc_press_sensitivity",
     "sc_transparency_kind": "t_sc_transparency_kind",
-    "sc_voice_language": "t_sc_voice_language"
+    "sc_voice_language": "t_sc_voice_language",
+    "sc_alarm_tune": "t_sc_alarm_tune",
+    "sc_alarm_snooze": "t_sc_alarm_snooze"
   },
   "option_prefixes": {},
   "confirm": {
@@ -524,6 +600,9 @@
       },
       "sc_hear_id_delete": {
         "body": "setting_sc_hear_id_delete_body"
+      },
+      "sc_alarm_delete": {
+        "body": "setting_baseus_alarm_delete_body"
       }
     }
   },
@@ -560,10 +639,36 @@
     "d1205_transportation_mode": "Transportation mode",
     "setting_d1205_nc_mode_note": "Manual lets you set the level yourself. Transportation mode targets low-frequency noise such as engines and roads.",
     "setting_hear_guard": "Hear guard",
+    "setting_sc_alarm_tune": "Wake-up tune",
+    "setting_sc_alarm_tune_bloom": "Bloom",
+    "setting_sc_alarm_tune_explore": "Explore",
+    "setting_sc_alarm_tune_glow": "Glow",
+    "setting_sc_alarm_tune_nature": "Nature",
+    "setting_sc_alarm_tune_puppy": "Puppy",
+    "setting_sc_alarm_tune_rhythm": "Rhythm",
+    "setting_sc_alarm_tune_serenity": "Serenity",
+    "setting_sc_alarm_tune_spring_rain": "Spring Rain",
     "setting_sc_click_sound": "Single tap prompt tone",
     "setting_sc_full_transparency": "Fully transparent",
     "setting_sc_hearing_health": "Hearing health monitoring",
     "setting_sc_hearing_health_note": "Lets the earbuds measure the volume you listen at.",
     "setting_sc_vocal_mode": "Vocal mode"
+  },
+  "title_prefixes": {
+    "sc_alarm_switch_": "{last}",
+    "sc_alarm_edit_": "setting_baseus_alarm_edit({last})"
+  },
+  "action_start_prefixes": {
+    "sc_alarm_edit_": "{title}"
+  },
+  "action_stop_prefixes": {
+    "sc_alarm_edit_": "{title}"
+  },
+  "text_dialogs": {
+    "sc_alarm_time": {
+      "hint": "setting_baseus_alarm_time_hint",
+      "confirm": "setting_baseus_alarm_save",
+      "initial_value": true
+    }
   }
 }

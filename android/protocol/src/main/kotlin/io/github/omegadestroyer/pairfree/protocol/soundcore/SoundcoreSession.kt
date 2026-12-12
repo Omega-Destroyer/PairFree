@@ -44,11 +44,14 @@ public class SoundcoreSession(public val model: String) : FitTest {
     private val neck: SoundcoreNeck? = if (layout?.features?.contains(SoundcoreHealth.FEATURE) == true) SoundcoreNeck() else null
     private val health: SoundcoreHealth? = if (layout?.features?.contains(SoundcoreHealth.FEATURE) == true) SoundcoreHealth() else null
     private val dongle: SoundcoreDongle? = if (layout?.features?.contains(SoundcoreDongle.FEATURE) == true) SoundcoreDongle() else null
+    private val alarms: SoundcoreAlarms? = if (layout?.features?.contains(SoundcoreAlarms.FEATURE) == true) SoundcoreAlarms(model) else null
 
     /** The requests for the lists the earbuds keep besides their state: the paired devices, and the VR P10's dongles. */
     public fun requestLists(): List<ByteArray> = listOfNotNull(if (listsPeers) requestPeers() else null) +
         // The Life NC's equalizer preset is not in its state: it is asked for by itself.
         listOfNotNull(if (model == "A3201") SoundcorePacket.build(SoundcoreCommand.EQUALIZER_PRESET, checksum = checksum) else null) +
+        // The Sleep A20's and A30's alarm list.
+        listOfNotNull(alarms?.let { SoundcorePacket.build(SoundcoreCommand.SLEEP_ALARMS, checksum = checksum) }) +
         if (dongle == null) emptyList() else listOf(SoundcoreCommand.DONGLE_INFO, SoundcoreCommand.DONGLE_LOW_POWER_STATE).map { SoundcorePacket.build(it, checksum = checksum) }
     private val tests = SoundcoreTests(layout?.features ?: emptySet())
 
@@ -67,6 +70,8 @@ public class SoundcoreSession(public val model: String) : FitTest {
      */
     public fun receive(packet: SoundcorePacket): Boolean {
         val body = packet.body
+        // An empty alarm list is an empty body.
+        if (packet.command == SoundcoreCommand.SLEEP_ALARMS) return alarms?.receive(body) == true
         if (body.isEmpty()) return false
         val before = state
         // The Life NC asks for its state with `01 09` ([SoundcoreCommand.DEVICE_INFO]) and answers under it.
@@ -243,6 +248,7 @@ public class SoundcoreSession(public val model: String) : FitTest {
                 SoundcoreHearingId.rows(model, s).takeIf { it.isNotEmpty() }?.let { SettingGroup("sc_hear_id", SettingTab.SOUND, it) },
                 lifeNcPreset?.let { SettingGroup("sc_life_nc", SettingTab.SOUND, listOf(Setting.Choice(LIFE_NC_EQ, LIFE_NC_PRESETS.getOrNull(it), LIFE_NC_PRESETS))) },
                 peerRows().takeIf { it.isNotEmpty() }?.let { SettingGroup("sc_peers", SettingTab.DEVICE, it) },
+                *(alarms?.groups().orEmpty()).toTypedArray(),
                 dongle?.rows()?.takeIf { it.isNotEmpty() }?.let { SettingGroup("sc_dongle", SettingTab.DEVICE, it) },
                 if (lastState != null) health?.rows()?.let { SettingGroup("sc_health", SettingTab.DEVICE, it) } else null,
                 if (model != "A6610") null else SettingGroup("sc_player", SettingTab.DEVICE, SoundcoreSleepPlayer.rows(s) +
@@ -774,6 +780,7 @@ public class SoundcoreSession(public val model: String) : FitTest {
             lastState = next
             return listOf(packet)
         }
+        if (change.key.startsWith("sc_alarm")) return alarms?.change(change)
         health?.change(change)?.let { return it }
         neck?.change(change)?.let { return it }
         if (change.key.startsWith("sc_dongle_")) return dongle?.change(change)
@@ -834,7 +841,7 @@ public class SoundcoreSession(public val model: String) : FitTest {
             val f = A30_FLAGS.firstOrNull { it.key == change.key } ?: return null
             if (flagRow(s, f) == null) return null
             lastState = s.with(f.field, byteArrayOf(if (change.on) 1 else 0))
-            return listOf(SoundcorePacket(f.command, byteArrayOf(if (change.on) 1 else 0)))
+            return listOf(SoundcorePacket(s.layout.commandFor[f.field] ?: f.command, byteArrayOf(if (change.on) 1 else 0)))
         }
         if (change is SettingChange.Choice && change.key == PRESS_SENSITIVITY) {
             val v = pressLevels(s).indexOf(change.option).takeIf { it >= 0 && pressRow(s) != null } ?: return null

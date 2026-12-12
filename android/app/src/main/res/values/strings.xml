@@ -2678,6 +2678,15 @@
     <string name="setting_bose_self_voice">Self voice</string>
     <string name="setting_d1205_nc_mode_note">Manual lets you set the level yourself. Transportation mode targets low-frequency noise such as engines and roads.</string>
     <string name="setting_hear_guard">Hear guard</string>
+    <string name="setting_sc_alarm_tune">Wake-up tune</string>
+    <string name="setting_sc_alarm_tune_bloom">Bloom</string>
+    <string name="setting_sc_alarm_tune_explore">Explore</string>
+    <string name="setting_sc_alarm_tune_glow">Glow</string>
+    <string name="setting_sc_alarm_tune_nature">Nature</string>
+    <string name="setting_sc_alarm_tune_puppy">Puppy</string>
+    <string name="setting_sc_alarm_tune_rhythm">Rhythm</string>
+    <string name="setting_sc_alarm_tune_serenity">Serenity</string>
+    <string name="setting_sc_alarm_tune_spring_rain">Spring Rain</string>
     <string name="setting_sc_click_sound">Single tap prompt tone</string>
     <string name="setting_sc_full_transparency">Fully transparent</string>
     <string name="setting_sc_hearing_health">Hearing health monitoring</string>

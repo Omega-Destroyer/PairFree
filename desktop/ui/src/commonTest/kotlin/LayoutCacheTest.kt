@@ -1,0 +1,58 @@
+package io.github.omegadestroyer.pairfree.ui
+
+import io.github.omegadestroyer.pairfree.shell.DesktopLook
+import io.github.omegadestroyer.pairfree.shell.PathCommand
+import io.github.omegadestroyer.pairfree.shell.SystemTones
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+private class CountingCanvas : Canvas {
+    var widthCalls = 0
+
+    override fun fillRoundRect(x: Float, y: Float, w: Float, h: Float, radius: Float, color: Int) = Unit
+    override fun strokeRoundRect(x: Float, y: Float, w: Float, h: Float, radius: Float, color: Int, width: Float) = Unit
+    override fun line(x1: Float, y1: Float, x2: Float, y2: Float, color: Int, width: Float) = Unit
+    override fun fillCircle(cx: Float, cy: Float, r: Float, color: Int) = Unit
+    override fun text(text: String, x: Float, y: Float, font: Font, color: Int) = Unit
+    override fun textWidth(text: String, font: Font): Float {
+        widthCalls++
+        return text.length * font.size * 0.5f
+    }
+    override fun lineHeight(font: Font) = font.size * 1.4f
+    override fun path(commands: List<PathCommand>, x: Float, y: Float, scale: Float, mirror: Boolean, boxWidth: Float, fill: Int?, stroke: Int?, strokeWidth: Float) = Unit
+    override fun pushClip(x: Float, y: Float, w: Float, h: Float) = Unit
+    override fun popClip() = Unit
+}
+
+private class CountingWidget : Widget() {
+    var heightCalls = 0
+
+    override fun height(ctx: Ctx, width: Float): Float {
+        heightCalls++
+        return 10f
+    }
+
+    override fun draw(ctx: Ctx) = Unit
+}
+
+class LayoutCacheTest {
+    private val theme = Theme(DesktopLook.byId("studio"), true, SystemTones(0xFF0078D4.toInt()))
+
+    @Test
+    fun labelMeasuresEachWordOncePerPlace() {
+        val canvas = CountingCanvas()
+        val ctx = Ctx(canvas, theme)
+        Label("one two three four five", theme.body).place(ctx, 0f, 0f, 40f)
+
+        assertTrue(canvas.widthCalls <= 4, "one wrap measures four candidate lines, not two wraps: ${canvas.widthCalls}")
+    }
+
+    @Test
+    fun columnMeasuresEachChildOncePerPlace() {
+        val child = CountingWidget()
+        Column(listOf(child)).place(Ctx(CountingCanvas(), theme), 0f, 0f, 100f)
+
+        assertEquals(1, child.heightCalls)
+    }
+}

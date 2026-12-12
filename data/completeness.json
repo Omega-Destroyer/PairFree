@@ -3232,7 +3232,7 @@
         "Space Travel 2 and the other Moondrop earbuds, headphones and the MM3A speaker"
       ],
       "status": "open",
-      "what": "Moondrop is a PairFree brand since 2026-12-04 for all 45 Bluetooth audio products of the app's catalogue (by catalogue name, any \"Moondrop\" name, LE then serial then scan), driven by the GAIA features each product lists: battery, Audio Curation noise control and DAC gain (Space Travel 2 and Golden Ages 2 tables from Mooncontroller's hardware reports), ANC V2 and V3 (modes, wind, strength, the button's cycle), the GAIA equalizer (feature 5) and the Airoha coefficient upload, Touch V2, V3 and V4, wear detection, LED, dual-device connection, spatial audio, dual-mic ENC, channel swap, auto sleep, knock detection, battery saver, post-gain, the LC3, LDAC and LHDC switches (confirmed first), find, and the on-device white noise controls. Still open: see moondrop-usb-dacs, moondrop-single-button-legacy-touch, moondrop-eq-other-routes, moondrop-gaia-remaining and moondrop-model-routes; the brand's entry in the release gate's list is the owner's file.",
+      "what": "Moondrop is a PairFree brand since 2026-12-04 for all 45 Bluetooth audio products of the app's catalogue (by catalogue name, any \"Moondrop\" name, LE then serial then scan), driven by the GAIA features each product lists: battery, Audio Curation noise control and DAC gain (Space Travel 2 and Golden Ages 2 tables from Mooncontroller's hardware reports), ANC V2 and V3 (modes, wind, strength, the button's cycle), the GAIA equalizer (feature 5) and the Airoha coefficient upload, Touch V2, V3 and V4, wear detection, LED, dual-device connection, spatial audio, dual-mic ENC, channel swap, auto sleep, knock detection, battery saver, post-gain, the LC3, LDAC and LHDC switches (confirmed first), find, and the on-device white noise controls. Still open: see moondrop-usb-dacs, moondrop-single-button-legacy-touch, moondrop-eq-other-routes, moondrop-gaia-remaining and moondrop-model-routes; the brand's entry in the release gate's list is the owner's file. | 2026-12-11 (branch fix/moondrop-bose2): drawing traced for the Space Travel 2, the audio resource play built, the EQ 'game' entry settled; the open points moved to moondrop-audio-upload, moondrop-gaia-unlabelled, moondrop-prompt-voice-index (needs a report) beside moondrop-usb-dacs and moondrop-app-reading-open-points.",
       "reported": "pull request #183 and the owner's own research, 2026-12-03",
       "needs": "Nothing from users to continue: build the next session from docs/moondrop/PROTOCOL.md and settings.md. A recording of the official app on a Space Travel 2 would settle the Audio Curation table.",
       "read": [],
@@ -3245,7 +3245,7 @@
         "Moondrop (all)"
       ],
       "status": "open",
-      "what": "Points the app's code can still settle (docs/moondrop/OPEN.md, Still to read in the app): the Flutter labels of the Touch V2, V3 and V4 action IDs and the ANC V3 selectors; prompt language tables, head-tracking states and timeout units; what Pill 2, Flash, BOLERO and MOONDROP X select; the Space Travel 2 Ultra branch at 0x85dbd8 and which EQ route each Space Travel generation uses; the production MM3A editor's commit labels; the wireless microphone's setting PDUs; the storage reply decoders and list parser.",
+      "what": "Points the app's code can still settle (docs/moondrop/OPEN.md, Still to read in the app): the Flutter labels of the Touch V2, V3 and V4 action IDs and the ANC V3 selectors; prompt language tables, head-tracking states and timeout units; what Pill 2, Flash, BOLERO and MOONDROP X select; the Space Travel 2 Ultra branch at 0x85dbd8 and which EQ route each Space Travel generation uses; the production MM3A editor's commit labels; the wireless microphone's setting PDUs; the storage reply decoders and list parser. | 2026-12-11 (branch fix/moondrop-bose2): settled: the Touch V3 and V4 action lists (the V2 list, tables.touch_v3 and touch_v4 in commands.json), the Space Travel 2 Ultra branch (a preset tag group, moondrop-eq-other-routes), the prompt language table (a server package index, moondrop-prompt-voice-index), the audio resource play call (moondrop-gaia-remaining). Still to read: the ANC V3 mode and strength selectors' labels, the head-tracking states and timeout units, what Pill 2, Flash, BOLERO and MOONDROP X select, the production MM3A editor's commit labels, the wireless microphone's setting PDUs and the storage reply decoders (the Sound-library code at 0xb17d38.. and the status parser near 0x914a14 were the places read this time).",
       "reported": "research merge, 2026-12-03",
       "needs": "Reading the app (libapp.so at the addresses in OPEN.md, with the object pool in the research folder); no user input.",
       "read": [],
@@ -3257,8 +3257,8 @@
       "models": [
         "Space Travel 2"
       ],
-      "status": "open",
-      "what": "The Space Travel 2 has no device drawing yet (tools/device_art/moondrop, assets/devices/moondrop, gen_device_art.py's TRACED list); the screens use the generic drawing until it is traced from a product render.",
+      "status": "built",
+      "what": "The Space Travel 2 has no device drawing yet (tools/device_art/moondrop, assets/devices/moondrop, gen_device_art.py's TRACED list); the screens use the generic drawing until it is traced from a product render. | BUILT 2026-12-11 (branch fix/moondrop-bose2): tools/device_art/moondrop/space-travel-2.json, traced from the public banner picture the Moondrop app shows for the product (bannerImgT, fetched by E:/Builds/research/moondrop-tools/fetch_art.py from the CDN the app uses, no account; the picture is not in the repo), generated into assets/devices/moondrop, the vector drawable and DeviceArtTable.kt. Other Moondrop models use the generic drawing until their banner pictures are traced the same way (their paths are in the product-detail replies; only the Space Travel 2's was fetched).",
       "reported": "brand build, 2026-12-04",
       "needs": "Tracing a product render as the other brands' art was (no drawing from primitives).",
       "read": [],
@@ -3321,20 +3321,42 @@
     },
     {
       "brand": "moondrop",
-      "status": "open",
+      "status": "not-applicable",
       "reported": "brand build, 2026-12-04",
-      "read": [],
-      "evidence": [],
+      "read": [
+        {
+          "path": "E:/Builds/research/moondrop-2026-12-03/work/flutter-lite/pp.txt",
+          "what": "Pool 0x60258 is [game, music, movie], 0x60278 is [game], 0x4e6f0 pairs the tag words with Chinese ones, and the log text is '===>_groupedTags: ': the EQ page groups its preset list by tags."
+        },
+        {
+          "path": "E:/Builds/research/moondrop-2026-12-03/work/decoded/lib/arm64-v8a/libapp.so",
+          "what": "0x85db40 compares the normalised product name with spacetravel2ultra; 0x85e214 returns the list [game] when it matches and a count field is 1, else []; its callers (0x85de24, 0x85f88c, 0x9bc518, 0x9bc8cc) compare it with the grouped tags of the preset list (0x752fbc). No device message is built from it."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/moondrop-2026-12-03/work/flutter-lite",
+          "glob": "^pp\\.txt$",
+          "pattern": "===>_groupedTags: ",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/moondrop-2026-12-03/work/flutter-lite",
+          "glob": "^pp\\.txt$",
+          "pattern": "spacetravel2ultra",
+          "expect": "some"
+        }
+      ],
       "id": "moondrop-eq-other-routes",
       "models": [
         "Space Travel 2 Ultra"
       ],
-      "what": "The earbuds' equalizer is GAIA feature 5 (built, with the Airoha upload) and the SPV products' is built; the 9ECA route is the MM3A speaker's (settings.md: source BLE route), deferred by the owner. The one open point: the Space Travel 2 Ultra's EQ page lists an extra \"game\" entry (the function at 0x85dbd8 normalises the product name and returns [\"game\"] for spacetravel2ultra and [] for every other product); what that entry sends is not traced.",
+      "what": "The earbuds' equalizer is GAIA feature 5 (built, with the Airoha upload) and the SPV products' is built; the 9ECA route is the MM3A speaker's (settings.md: source BLE route), deferred by the owner. The one open point: the Space Travel 2 Ultra's EQ page lists an extra \"game\" entry (the function at 0x85dbd8 normalises the product name and returns [\"game\"] for spacetravel2ultra and [] for every other product); what that entry sends is not traced. | SETTLED 2026-12-11 (branch fix/moondrop-bose2): the extra \"game\" entry is the preset tag group of the EQ page (tag words in the pool list [game, music, movie] with Chinese pairs, log text _groupedTags), shown for the Ultra by the getter at 0x85e214; it is not an EQ route and sends nothing (docs/moondrop/PROTOCOL.md section 15). The Ultra's EQ is the GAIA feature 5 route like the Space Travel 2's.",
       "needs": "Following the list's consumer in libapp.so (work/flutter-lite); no user input."
     },
     {
       "brand": "moondrop",
-      "status": "open",
+      "status": "built",
       "reported": "brand build, 2026-12-04",
       "read": [],
       "evidence": [],
@@ -3342,7 +3364,7 @@
       "models": [
         "Moondrop (GAIA models)"
       ],
-      "what": "Built: head tracking, the prompt tone's switch and volume, and the on-device white noise's switch, next and previous sound, stop, volume, timer, the list of sounds (files of storage area 0 and 1, read with a decoder that accepts only a layout that reads the whole reply) and the name playing. Not built: (1) the prompt voice index. The Voice Settings page offers four languages (the app's strings promptToneLanguageZh, En, Ja and Ko: Chinese, English, Japanese, Korean), but which index each language has is not in the code read: the page's list is built through the localisation getters, which a static search does not follow; the index stays as the earbuds report it. (2) Playing a sound by name: the call needs a playback mode value that the app's own tool requires but does not name (\"missing playback mode field\"). (3) The upload: files are .mp3, the file index and the area of an uploaded file are chosen by code not read, and the app builds the mixes itself. (4) The audio source (feature 0x17): the app's developer tool reads and sets an index (0 Bluetooth, 1 to 255 other sources) and no production screen using it was found. (5) The file order (raw, no labels), the multipoint timeout and the power-off and standby timers (setters never sent; no unit), the advanced Audio Curation setters (the app has no builder), the fit test (notification only), statistics, the diagnostic log and the user and system information.",
+      "what": "Built: head tracking, the prompt tone's switch and volume, and the on-device white noise's switch, next and previous sound, stop, volume, timer, the list of sounds (files of storage area 0 and 1, read with a decoder that accepts only a layout that reads the whole reply) and the name playing. Not built: (1) the prompt voice index. The Voice Settings page offers four languages (the app's strings promptToneLanguageZh, En, Ja and Ko: Chinese, English, Japanese, Korean), but which index each language has is not in the code read: the page's list is built through the localisation getters, which a static search does not follow; the index stays as the earbuds report it. (2) Playing a sound by name: the call needs a playback mode value that the app's own tool requires but does not name (\"missing playback mode field\"). (3) The upload: files are .mp3, the file index and the area of an uploaded file are chosen by code not read, and the app builds the mixes itself. (4) The audio source (feature 0x17): the app's developer tool reads and sets an index (0 Bluetooth, 1 to 255 other sources) and no production screen using it was found. (5) The file order (raw, no labels), the multipoint timeout and the power-off and standby timers (setters never sent; no unit), the advanced Audio Curation setters (the app has no builder), the fit test (notification only), statistics, the diagnostic log and the user and system information. | 2026-12-11 (branch fix/moondrop-bose2): (2) BUILT: a sound is played by name with PLAY_FILE (1d.30: area, name length, name, mode 1, the mode the app's white noise library item sends; the 'play device audio' path sends 0; the string 'missing playback mode field' belongs to the status parser), as the Sounds on the earbuds choice; each sound's area comes from the list reply's header or the area that list was asked for (MoondropSessionTest). (1) moved to moondrop-prompt-voice-index, (3) to moondrop-audio-upload, (4) and (5) to moondrop-gaia-unlabelled, each with what was read.",
       "needs": "Following the Voice Settings page's list through the localisation getters and the white noise page's play call in libapp.so for the index order, the playback mode and the upload's index and area; no user input."
     },
     {
@@ -3355,7 +3377,7 @@
       "models": [
         "Moondrop USB DACs and wired IEMs (34 catalogue rows: SPV, Synopsys, Comture, Jiu, JieLi USB)"
       ],
-      "what": "USB (34 catalogue rows), recognised by the USB product string on a vendor-defined HID collection of vendor 35D8, on Windows and Linux (hidraw). Built: SPV (14 products): battery, firmware, the switches, post-gain, ANC V3 with its button cycle, spatial audio, prompt tones, the touch page, and the parametric equalizer in the full native form (the short form needs the app's ARIA3 route, which no catalogue product has; the biquad maths is checked against the 15 recorded vectors); Jiu (5): the five-band equalizer. Not built: the Synopsys sessions (6 products; the coefficient designer is ported and reproduces 26 of the 30 recorded vectors, the others one count off in a 24-bit word; the products use HID GET_REPORT and SET_REPORT transfers on interface 3 and not streamed reports), Comture (5: its reports are USB vendor control transfers, which Windows' audio driver does not hand to a program without WinUSB; usbfs on Linux could), and the JieLi USB protocol (4; no layout in the research). Android USB is not wanted (owner, 2026-12-04).",
+      "what": "USB (34 catalogue rows), recognised by the USB product string on a vendor-defined HID collection of vendor 35D8, on Windows and Linux (hidraw). Built: SPV (14 products): battery, firmware, the switches, post-gain, ANC V3 with its button cycle, spatial audio, prompt tones, the touch page, and the parametric equalizer in the full native form (the short form needs the app's ARIA3 route, which no catalogue product has; the biquad maths is checked against the 15 recorded vectors); Jiu (5): the five-band equalizer. Not built: the Synopsys sessions (6 products; the coefficient designer is ported and reproduces 26 of the 30 recorded vectors, the others one count off in a 24-bit word; the products use HID GET_REPORT and SET_REPORT transfers on interface 3 and not streamed reports), Comture (5: its reports are USB vendor control transfers, which Windows' audio driver does not hand to a program without WinUSB; usbfs on Linux could), and the JieLi USB protocol (4; no layout in the research). Android USB is not wanted (owner, 2026-12-04). | 2026-12-11: not worked on in the branch fix/moondrop-bose2 (the Synopsys, Comture and JieLi USB sessions need transport code on Windows and Linux that no device here can test); the remaining work is as stated above.",
       "needs": "The Synopsys link and sessions and the Comture control transfers are code from the research; JieLi USB needs reading the app."
     },
     {
@@ -4337,9 +4359,60 @@
       "models": [
         "Bose QuietComfort Headphones and every model with modes (31.2)"
       ],
-      "status": "open",
-      "what": "Bose's app creates, renames and deletes modes and edits each mode's prompt, spatial audio, wind block and ANC toggle (31.6 SETGET, 31.7 user indices, 31.9 reset); PairFree writes a mode's level and wind switch only (docs/bose/PROTOCOL.md section 9 'Editing modes.' listed it with no registry item; 31.9 deletes a mode and is built only behind a confirmed delete).",
+      "status": "built",
+      "what": "Bose's app creates, renames and deletes modes and edits each mode's prompt, spatial audio, wind block and ANC toggle (31.6 SETGET, 31.7 user indices, 31.9 reset); PairFree writes a mode's level and wind switch only (docs/bose/PROTOCOL.md section 9 'Editing modes.' listed it with no registry item; 31.9 deletes a mode and is built only behind a confirmed delete). | 2026-12-11 (branch fix/moondrop-bose2): BUILT from Bose's mode details, naming and selection screens (QP4, MQ4, C19041rS4): add a mode in the first empty user slot (name and prompt from the app's ten names, level 5, joins the favourites and becomes current), rename a user mode, clear a user mode (31.9 START, then the favourites and the current mode, with the app's by-hand clear when the reset is refused, behind a confirmation), each mode's automatic level, spatial audio and ANC toggle (31.6 SETGET), the favourites (31.8) and supported names (31.11) read. docs/bose/PROTOCOL.md section 7; BoseModeEditorTest. Not tried on headphones.",
       "reported": "docs/bose/PROTOCOL.md section 9, found 2026-12-11"
+    },
+    {
+      "id": "moondrop-prompt-voice-index",
+      "brand": "moondrop",
+      "models": [
+        "Moondrop (GAIA models with feature 0x0e)"
+      ],
+      "status": "needs-report",
+      "reported": "docs/moondrop/OPEN.md, 2026-12-11",
+      "what": "The prompt voice index (the third byte of the voice config, G:0e). The code gives the four languages (Chinese, English, Japanese, Korean) no index: the Voice Settings page's words are localisation getters reached only through the locale lookup, the page loads the product's voice list from the server (GET /api/v1/ota-config-voices/all, cached as cachedVoiceList_, and related-product-ota/search), and OTAPage takes the package with promptToneIndex=0 as the default; that points to an index of prompt-tone packages delivered by the OTA route (never sent). PairFree keeps the index as the earbuds report it. A fetch of ota-config-voices/all without the page's parameters answered HTTP 400 (2026-12-11) and the parameter names are not in the code read.",
+      "needs": "The product's reply of ota-config-voices/all (index and language of each package), or a recording of the official app's Voice Settings page choosing each language with the config read before and after; a user's device report does not hold it.",
+      "read": [
+        {
+          "path": "E:/Builds/research/moondrop-2026-12-03/work/flutter-lite/pp.txt",
+          "what": "promptToneLanguageZh/En/Ja/Ko at pool 0x19dc0..0x19df0; the string 'https://cdn-service.moondroplab.tech/api/v1/ota-config-voices/all' at 0x671c8 (with cachedVoiceList_), 'related-product-ota/search' at 0x686a8, 'OTAPage _getDefaultPromptToneOtaFile ... promptToneIndex=0'."
+        },
+        {
+          "path": "E:/Builds/research/moondrop-2026-12-03/work/decoded/lib/arm64-v8a/libapp.so",
+          "what": "0x8bf420 picks a language's text by locale (en-US, ja-JP, ko-KR) and calls the getters at 0x8bf510..0x8bf5c0; 0x103a430 requests the voice list (no query keys in the code read)."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/moondrop-2026-12-03/work/flutter-lite",
+          "glob": "^pp\\.txt$",
+          "pattern": "ota-config-voices/all",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "moondrop-audio-upload",
+      "brand": "moondrop",
+      "models": [
+        "Moondrop (GAIA models with feature 0x1d)"
+      ],
+      "status": "open",
+      "reported": "docs/moondrop/PROTOCOL.md section 14, 2026-12-11",
+      "what": "Uploading a sound to the earbuds' storage (1d.01 start, 02 chunk, 03 end, 04 state: the layouts are read, section 14). Not built: the file index and the area of an uploaded file are chosen by code not traced (the white noise library builds mixes itself and downloads its tracks from the vendor's server, which PairFree never contacts), and a wrong index would overwrite a user's file. Delete and format stay never-sent.",
+      "needs": "Following the library's upload call (the caller of the START builder at 0xa62c34) to the index and area it passes, then a user-supplied .mp3 picker; no user input otherwise."
+    },
+    {
+      "id": "moondrop-gaia-unlabelled",
+      "brand": "moondrop",
+      "models": [
+        "Moondrop (GAIA models)"
+      ],
+      "status": "open",
+      "reported": "docs/moondrop/OPEN.md, 2026-12-11",
+      "what": "GAIA values with no label read yet: the audio source (feature 0x17: the app's developer command panel reads and sets an index, 0 Bluetooth and 1 to 255 other sources, with the strings 'select input source' beside the panel's other commands; no production screen found), the file order (raw index, no labels), the multipoint timeout (no unit), the power-off and standby timers (setters never sent), the fit test (notification only), statistics, the diagnostic log and the user and system information.",
+      "needs": "Reading the production screens that show each (libapp.so, work/flutter-lite); no user input."
     }
   ]
 }

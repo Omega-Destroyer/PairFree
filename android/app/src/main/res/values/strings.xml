@@ -2720,10 +2720,26 @@
     <string name="setting_d1205_nc_mode_note">Manual lets you set the level yourself. Transportation mode targets low-frequency noise such as engines and roads.</string>
     <string name="setting_group_bose_modes">Modes</string>
     <string name="setting_hear_guard">Hear guard</string>
+    <string name="setting_sc_alarm_tune">Wake-up tune</string>
+    <string name="setting_sc_alarm_tune_bloom">Bloom</string>
+    <string name="setting_sc_alarm_tune_explore">Explore</string>
+    <string name="setting_sc_alarm_tune_glow">Glow</string>
+    <string name="setting_sc_alarm_tune_nature">Nature</string>
+    <string name="setting_sc_alarm_tune_puppy">Puppy</string>
+    <string name="setting_sc_alarm_tune_rhythm">Rhythm</string>
+    <string name="setting_sc_alarm_tune_serenity">Serenity</string>
+    <string name="setting_sc_alarm_tune_spring_rain">Spring Rain</string>
     <string name="setting_sc_click_sound">Single tap prompt tone</string>
     <string name="setting_sc_full_transparency">Fully transparent</string>
     <string name="setting_sc_hearing_health">Hearing health monitoring</string>
     <string name="setting_sc_hearing_health_note">Lets the earbuds measure the volume you listen at.</string>
+    <string name="setting_sc_sleep_sound_count">Sounds on the earbuds</string>
+    <string name="setting_sc_sleep_sound_slots">Slots and sound IDs</string>
+    <string name="setting_sc_sleep_sounds">Sleep sounds</string>
     <string name="setting_sc_vocal_mode">Vocal mode</string>
+    <string name="setting_sleep_auto_switch_once_asleep">Switch to sleep sounds once asleep</string>
+    <string name="setting_sleep_post_sleep_audio">Once asleep</string>
+    <string name="setting_sleep_post_sleep_local">Play the sleep sounds</string>
+    <string name="setting_sleep_post_sleep_pause">Pause the audio</string>
     <!-- Brand rows: end of the generated section. -->
 </resources>

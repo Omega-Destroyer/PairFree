@@ -119,6 +119,8 @@ public class SoundcoreLayout(
     public val stateCommand: Int = SoundcoreCommand.STATE,
     /** True for a product with two battery bytes but one battery (the Frames: the app shows the first one). */
     public val singleBattery: Boolean = false,
+    /** Command numbers this model writes a state field with where they differ from the shared table (devices.json `commands`: the Sleep A20's prompts). */
+    public val commandFor: Map<String, Int> = emptyMap(),
 ) {
     /** The bytes every reply has; optional fields come after them. */
     public val minSize: Int = fields.filterNot { it.optional }.sumOf { it.size }
@@ -157,6 +159,8 @@ public class SoundcoreState private constructor(
     private val body: ByteArray,
     /** The reply as the earbuds sent it; the body is the same for a fixed layout. */
     private val raw: ByteArray = body,
+    /** Values the earbuds report in a reply of their own, not in the state (the A3951 family's noise cycle, `06 02`), by field name. */
+    private val extras: Map<String, ByteArray> = emptyMap(),
 ) {
     /** The reply's length in bytes. */
     public val size: Int get() = body.size
@@ -166,16 +170,23 @@ public class SoundcoreState private constructor(
 
     /** This reply with field [name] replaced by [value], for showing a change before the earbuds report it. */
     public fun with(name: String, value: ByteArray): SoundcoreState {
+        if (name in extras) return withExtra(name, value)
         val (at, size) = layout.locate(name) ?: return this
         if (value.size != size || at + size > body.size) return this
-        return SoundcoreState(layout, body.copyOf().also { value.copyInto(it, at) }, raw)
+        return SoundcoreState(layout, body.copyOf().also { value.copyInto(it, at) }, raw, extras)
     }
+
+    /** This state with the value of [name] from a reply of its own; kept across the state replies that follow. */
+    public fun withExtra(name: String, value: ByteArray): SoundcoreState = SoundcoreState(layout, body, raw, extras + (name to value))
+
+    /** The values held from replies of their own. */
+    internal val extraValues: Map<String, ByteArray> get() = extras
 
     /** A field's first byte, or null when the model or this reply does not send it. */
     public fun byte(name: String): Int? = u8(name)
 
     private fun bytes(name: String): ByteArray? =
-        layout.locate(name)?.let { (at, size) -> if (at + size <= body.size) body.copyOfRange(at, at + size) else null }
+        layout.locate(name)?.let { (at, size) -> if (at + size <= body.size) body.copyOfRange(at, at + size) else null } ?: extras[name]
 
     private fun u8(name: String, index: Int = 0): Int? = bytes(name)?.getOrNull(index)?.let { it.toInt() and 0xFF }
 

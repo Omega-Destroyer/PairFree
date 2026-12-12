@@ -325,6 +325,11 @@ abstract class GenerateSoundcoreTables : DefaultTask() {
             @Suppress("UNCHECKED_CAST")
             val gaming = ((d["commands"] as Map<String, Any?>?)?.get("gaming_mode") as String?)?.let { "0x$it" }
                 ?: "SoundcoreCommand.GAMING_MODE"
+            // The other per-model command numbers, by the state field they write (a6611: auto_power_off_prompt).
+            @Suppress("UNCHECKED_CAST")
+            val commandFor = ((d["commands"] as Map<String, Any?>?) ?: emptyMap()).filterKeys { it != "gaming_mode" }
+                .entries.joinToString(", ", ", commandFor = mapOf(", ")") { (k, v) -> "${str(k)} to 0x${v as String}" }
+                .let { if (it.endsWith("mapOf()")) "" else it }
             @Suppress("UNCHECKED_CAST")
             val minFirmware = (d["min_firmware"] as Map<String, Any?>? ?: emptyMap())
                 .entries.joinToString(", ", "mapOf(", ")") { (k, v) -> "${str(k)} to ${str(v)}" }
@@ -360,7 +365,7 @@ abstract class GenerateSoundcoreTables : DefaultTask() {
             val stateCommand = (d["state_command"] as String?)?.let { hex ->
                 ", stateCommand = SoundcoreCommand.${(commands.first { it["command"] == hex }["id"] as String).uppercase()}"
             } ?: ""
-            layoutLines += "        SoundcoreLayout(${str(d["model"])}, $fields, ${scale("earbuds")}, ${scale("case")}, $checksum, $uuid, $gaming, $minFirmware, $features, $vendorIds$tlv$tlvPrivate$stateCommand$singleBattery),"
+            layoutLines += "        SoundcoreLayout(${str(d["model"])}, $fields, ${scale("earbuds")}, ${scale("case")}, $checksum, $uuid, $gaming, $minFirmware, $features, $vendorIds$tlv$tlvPrivate$stateCommand$singleBattery$commandFor),"
         }
         val chunks = layoutLines.chunked(12)
         chunks.forEachIndexed { i, lines ->

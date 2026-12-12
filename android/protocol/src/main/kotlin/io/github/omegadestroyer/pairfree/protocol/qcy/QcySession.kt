@@ -461,7 +461,7 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
     /** The options a matrix cell offers: its transparency strength levels are the model's own, not a fixed six. */
     private fun aiOptions(): List<String> {
         val levels = model?.mode(TRANSPARENCY)?.let { (it.to - it.from + 1).coerceIn(1, 7) } ?: 6
-        return listOf("off", "adaptive") + (1..levels).map { "transparency_$it" } +
+        return listOf("off") + (1..levels).map { "transparency_$it" } +
             AI_SCENES.keys.flatMap { scene -> (1..3).map { "anc_${scene}_$it" } }
     }
 

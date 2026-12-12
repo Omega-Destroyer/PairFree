@@ -289,6 +289,7 @@ class QcyTest {
         val aiOptions = (setting(s, "qcy_ai_1_0") as Setting.Choice).options
         assertTrue(aiOptions.contains("transparency_4"))
         assertFalse(aiOptions.contains("transparency_5"), "the N65 takes four transparency levels, not six")
+        assertFalse(aiOptions.contains("adaptive"), "QCY's AI matrix has no adaptive target")
         assertEquals("off", (setting(s, "qcy_spatial") as Setting.Choice).value)
         assertEquals(Setting.Toggle("qcy_game_mode", false), setting(s, "qcy_game_mode"))
         assertEquals(Setting.Toggle("qcy_game_effects", false), setting(s, "qcy_game_effects"))

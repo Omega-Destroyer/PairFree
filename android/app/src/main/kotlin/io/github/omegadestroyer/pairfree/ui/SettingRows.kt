@@ -271,7 +271,7 @@ private fun QcyAiCellDialog(cell: Setting.Choice, onDismiss: () -> Unit, onApply
     var level by remember(cell.key, cell.value) { mutableStateOf(initial.level) }
     AppDialog(settingTitle(cell.key), onDismiss) {
         Label(stringResource(R.string.setting_qcy_ai_mode))
-        Segmented(listOf("off", "anc", "transparency", "adaptive"), mode, { stringResource(aiModeName(it)) }, { mode = it }, primary = false)
+        Segmented(listOf("off", "anc", "transparency"), mode, { stringResource(aiModeName(it)) }, { mode = it }, primary = false)
         if (mode == "anc") {
             Label(stringResource(R.string.setting_qcy_ai_scene))
             Segmented(AI_SCENES, scene, { stringResource(aiSceneName(it)) }, { scene = it; if (it == "anti_wind") level = 1 }, primary = false)

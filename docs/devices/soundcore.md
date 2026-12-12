@@ -16,6 +16,10 @@ On the Space A40, Liberty Air 2 Pro, Liberty 2 Pro+, Liberty 2 Pro, Liberty 2, L
 Space One Pro, Space 2, P40i and Sport X20 the Sound tab also runs Soundcore's HearID hearing test and puts the result on the
 earbuds, with a switch for it and a way to delete it. It has not been tried on earbuds.
 
+On the AeroFit 2 Pro, Liberty 5 Pro, Liberty 5 Pro Max, AeroClip 2, P42i, Liberty Buds 2, Q31i and Space 2 Pro the Sound tab also runs HearID 5, the sound test of seven
+rounds in which you compare two sound profiles over your own music; it settles on a profile, keeps it on the earbuds, and a second test starts from the first. It has not been tried
+on earbuds.
+
 The charging cases of the Liberty 5 Pro, Liberty 5 Pro Max and Sleep Earbuds 4 Pro are reached over their own Bluetooth link: PairFree sets their clock, and
 on the Sleep Earbuds 4 Pro's shows its notification and sleep switches and pauses its sound. It has not been tried on a case.
 

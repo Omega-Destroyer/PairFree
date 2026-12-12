@@ -68,6 +68,7 @@
      "note": "The A3330's touch actions during calls. Body: side, button, action."},
     {"id": "buttons_disabled", "command": "1094", "source": "openscq30",
      "note": "Body: 1 turns every touch control off, 0 back on."},
+    {"id": "sleep_sound_list", "command": "1301", "source": "soundcore_app", "note": "Asks for the sounds the Sleep A20 and A30 hold: the reply is a count, then for each sound its slot (1 byte), its media id (8 bytes, little-endian) and its kind (1 byte; 0 reads as 2), then the slot playing and whether it plays (Soundcore 5.0.35 `Cmm2BtAnalysisRDService.J2`, `CmmBtCmdService.g2`)."},
     {"id": "sleep_timer", "command": "1503", "source": "soundcore_app", "confirmed": ["A6611"],
      "note": "Reads the Sleep A20's sleep timer: 1 on or 2 off, the minutes (two bytes, little-endian), then a byte sent back as it is."},
     {"id": "set_sleep_timer", "command": "1585", "source": "soundcore_app", "confirmed": ["A6611"],

@@ -112,6 +112,8 @@ object SoundcoreRows {
             "sc_sedentary" to "setting_sc_sedentary",
             "sc_side_tone" to "setting_sc_side_tone",
             "sc_sitting_posture" to "setting_sc_sitting_posture",
+            "sc_sleep_sound_count" to "setting_sc_sleep_sound_count",
+            "sc_sleep_sound_slots" to "setting_sc_sleep_sound_slots",
             "sc_smart_play" to "setting_sc_smart_play",
             "sc_sound_field" to "setting_sc_sound_field",
             "sc_sound_leak_compensation" to "setting_sc_sound_leak_compensation",
@@ -160,6 +162,7 @@ object SoundcoreRows {
             "sc_neck" to "setting_sc_neck",
             "sc_peers" to "setting_group_peers",
             "sc_player" to "setting_sc_player",
+            "sc_sleep_sounds" to "setting_sc_sleep_sounds",
             "sc_tests" to "setting_sc_tests",
         ),
         actionStart = mapOf(

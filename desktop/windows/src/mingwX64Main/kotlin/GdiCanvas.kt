@@ -35,11 +35,17 @@ internal class GdiCanvas(private val graphics: COpaquePointer?, private val scal
 
     private inline fun <T> withPen(color: Int, width: Float, block: (COpaquePointer?) -> T): T = block(Pens.of(color, width))
 
+    /** One path for every rounded rectangle in the frame, reset between them. */
+    private var roundPath: COpaquePointer? = null
+
     /** A rounded rectangle as a path; a radius of 0 is a plain rectangle. */
-    private fun roundRect(x: Float, y: Float, w: Float, h: Float, radius: Float): COpaquePointer? = memScoped {
-        val out = alloc<COpaquePointerVar>()
-        GdipCreatePath(FillModeWinding, out.ptr)
-        val path = out.value
+    private fun roundRect(x: Float, y: Float, w: Float, h: Float, radius: Float): COpaquePointer? {
+        val path = roundPath ?: memScoped {
+            val out = alloc<COpaquePointerVar>()
+            GdipCreatePath(FillModeWinding, out.ptr)
+            out.value
+        }.also { roundPath = it }
+        GdipResetPath(path)
         val r = minOf(radius, w / 2f, h / 2f)
         if (r <= 0.5f) {
             GdipAddPathRectangle(path, x, y, w, h)
@@ -51,19 +57,20 @@ internal class GdiCanvas(private val graphics: COpaquePointer?, private val scal
             GdipAddPathArc(path, x, y + h - d, d, d, 90f, 90f)
             GdipClosePathFigure(path)
         }
-        path
+        return path
     }
 
     override fun fillRoundRect(x: Float, y: Float, w: Float, h: Float, radius: Float, color: Int) {
-        val path = roundRect(x, y, w, h, radius)
-        withBrush(color) { GdipFillPath(graphics, it, path) }
-        GdipDeletePath(path)
+        withBrush(color) { GdipFillPath(graphics, it, roundRect(x, y, w, h, radius)) }
     }
 
     override fun strokeRoundRect(x: Float, y: Float, w: Float, h: Float, radius: Float, color: Int, width: Float) {
-        val path = roundRect(x, y, w, h, radius)
-        withPen(color, width) { GdipDrawPath(graphics, it, path) }
-        GdipDeletePath(path)
+        withPen(color, width) { GdipDrawPath(graphics, it, roundRect(x, y, w, h, radius)) }
+    }
+
+    override fun close() {
+        roundPath?.let { GdipDeletePath(it) }
+        roundPath = null
     }
 
     override fun line(x1: Float, y1: Float, x2: Float, y2: Float, color: Int, width: Float) {

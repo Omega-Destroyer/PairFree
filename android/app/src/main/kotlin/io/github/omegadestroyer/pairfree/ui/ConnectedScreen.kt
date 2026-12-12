@@ -61,6 +61,7 @@ import io.github.omegadestroyer.pairfree.protocol.Form
 import io.github.omegadestroyer.pairfree.protocol.Model
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
+import io.github.omegadestroyer.pairfree.protocol.SoundpeatsSettings
 import io.github.omegadestroyer.pairfree.protocol.apple.AppleModels
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreState
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreTouch
@@ -81,14 +82,20 @@ internal enum class Tab(@StringRes val title: Int) {
 @Composable
 internal fun ConnectedScreen(vm: AppViewModel, device: Paired, live: Boolean, localSleep: LocalSleepSelection) {
     val state by vm.connection.state.collectAsStateWithLifecycle()
-    val model = remember(device, state) { modelOf(device, state) }
+    val model = remember(device, state.firmware?.code, state.firmware?.text, state.supports(Command.BATTERY_RIGHT)) { modelOf(device, state) }
     LaunchedEffect(device.address, model) { vm.openEqualizer(device, model) }
     val eq by vm.equalizer.state.collectAsStateWithLifecycle()
     val extra by vm.connection.extra.collectAsStateWithLifecycle()
     val soundcore = extra as? SoundcoreState
     val brandSettings by vm.connection.settings.collectAsStateWithLifecycle()
-    // The driver's rows, or for SOUNDPEATS earbuds the rows that follow from the state they answered.
-    val settings = remember(device.brand, state, model, brandSettings) { Brands[device.brand].groups(state, model, brandSettings) }
+    // The driver's rows, or for SOUNDPEATS earbuds the rows that follow from the state they answered. Battery and
+    // signal updates leave the rows alone: only the values they read are part of the key.
+    val settingsState = if (device.brand == Brand.SOUNDPEATS) {
+        state.values.filterKeys { it in SoundpeatsSettings.stateCommands }
+    } else {
+        null
+    }
+    val settings = remember(device.brand, model, brandSettings, settingsState) { Brands[device.brand].groups(state, model, brandSettings) }
     val status by vm.statusUi.collectAsStateWithLifecycle()
     val prompt by vm.statusPrompt.collectAsStateWithLifecycle()
     StatusPrompts(prompt, device.address, vm::statusPromptDone)
@@ -123,7 +130,7 @@ internal fun ConnectedScreen(
     var sealCheck by rememberSaveable { mutableStateOf(false) }
     var sleepSounds by rememberSaveable { mutableStateOf(false) }
     var finder by rememberSaveable { mutableStateOf(false) }
-    val model = remember(device, state) { modelOf(device, state) }
+    val model = remember(device, state.firmware?.code, state.firmware?.text, state.supports(Command.BATTERY_RIGHT)) { modelOf(device, state) }
     if (sealCheck) {
         SealCheckScreen(onClose = { sealCheck = false })
         return

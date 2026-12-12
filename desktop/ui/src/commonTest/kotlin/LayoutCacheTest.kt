@@ -45,7 +45,20 @@ class LayoutCacheTest {
         val ctx = Ctx(canvas, theme)
         Label("one two three four five", theme.body).place(ctx, 0f, 0f, 40f)
 
-        assertTrue(canvas.widthCalls <= 4, "one wrap measures four candidate lines, not two wraps: ${canvas.widthCalls}")
+        assertTrue(canvas.widthCalls <= 5, "one wrap measures each word once, not two wraps: ${canvas.widthCalls}")
+    }
+
+    @Test
+    fun labelDrawUsesTheWidthsMeasuredAtPlace() {
+        val canvas = CountingCanvas()
+        val ctx = Ctx(canvas, theme)
+        val label = Label("one two three", theme.body, align = Align.END)
+        label.place(ctx, 0f, 0f, 40f)
+        val measured = canvas.widthCalls
+
+        label.draw(ctx)
+
+        assertEquals(measured, canvas.widthCalls, "draw reuses the widths the wrap measured")
     }
 
     @Test

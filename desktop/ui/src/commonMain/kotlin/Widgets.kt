@@ -64,6 +64,7 @@ class Label(
     private val caps: Boolean = false,
 ) : Widget() {
     private var lines: List<String> = emptyList()
+    private var linesWidth = Float.NaN
 
     private fun shown() = if (caps) text.uppercase() else text
 
@@ -86,14 +87,25 @@ class Label(
         return out
     }
 
+    private fun linesFor(ctx: Ctx, width: Float): List<String> {
+        if (width != linesWidth) {
+            lines = wrap(ctx, width)
+            linesWidth = width
+        }
+        return lines
+    }
+
     override fun height(ctx: Ctx, width: Float): Float {
         val f = font ?: ctx.theme.body
-        return wrap(ctx, width).size * ctx.canvas.lineHeight(f)
+        return linesFor(ctx, width).size * ctx.canvas.lineHeight(f)
     }
 
     override fun place(ctx: Ctx, x: Float, y: Float, width: Float) {
-        super.place(ctx, x, y, width)
-        lines = wrap(ctx, width)
+        this.x = x
+        this.y = y
+        w = width
+        val f = font ?: ctx.theme.body
+        h = linesFor(ctx, width).size * ctx.canvas.lineHeight(f)
     }
 
     override fun draw(ctx: Ctx) {
@@ -118,12 +130,17 @@ class Column(private val children: List<Widget>, private val gap: Float = 8f) : 
         children.sumOf { it.height(ctx, width).toDouble() }.toFloat() + gap * max(0, children.size - 1)
 
     override fun place(ctx: Ctx, x: Float, y: Float, width: Float) {
-        super.place(ctx, x, y, width)
+        this.x = x
+        this.y = y
+        w = width
         var cy = y
+        var total = 0f
         for (c in children) {
             c.place(ctx, x, cy, width)
             cy += c.h + gap
+            total += c.h
         }
+        h = total + gap * max(0, children.size - 1)
     }
 
     override fun draw(ctx: Ctx) = children.forEach { it.draw(ctx) }
@@ -146,12 +163,18 @@ class Row(private val children: List<Widget>, private val gap: Float = 8f, priva
     override fun height(ctx: Ctx, width: Float): Float = widths(width).withIndex().maxOfOrNull { (i, cw) -> children[i].height(ctx, cw) } ?: 0f
 
     override fun place(ctx: Ctx, x: Float, y: Float, width: Float) {
-        super.place(ctx, x, y, width)
+        this.x = x
+        this.y = y
+        w = width
         var cx = x
+        var tallest = 0f
         for ((i, cw) in widths(width).withIndex()) {
-            children[i].place(ctx, cx, y, cw)
+            val child = children[i]
+            child.place(ctx, cx, y, cw)
+            tallest = max(tallest, child.h)
             cx += cw + gap
         }
+        h = tallest
     }
 
     override fun draw(ctx: Ctx) = children.forEach { it.draw(ctx) }
@@ -175,14 +198,18 @@ class Beside(private val first: Widget, private val second: Widget, private val 
         }
 
     override fun place(ctx: Ctx, x: Float, y: Float, width: Float) {
-        super.place(ctx, x, y, width)
+        this.x = x
+        this.y = y
+        w = width
         if (sideBySide(width)) {
             val each = (width - gap) / 2f
             first.place(ctx, x, y, each)
             second.place(ctx, x + each + gap, y, each)
+            h = max(first.h, second.h)
         } else {
             first.place(ctx, x, y, width)
             second.place(ctx, x, y + first.h + gap, width)
+            h = first.h + gap + second.h
         }
     }
 
@@ -203,8 +230,11 @@ class Panel(private val child: Widget, private val pad: Float = 16f) : Widget() 
     override fun height(ctx: Ctx, width: Float) = child.height(ctx, width - 2 * pad) + 2 * pad
 
     override fun place(ctx: Ctx, x: Float, y: Float, width: Float) {
-        super.place(ctx, x, y, width)
+        this.x = x
+        this.y = y
+        w = width
         child.place(ctx, x + pad, y + pad, width - 2 * pad)
+        h = child.h + 2 * pad
     }
 
     override fun draw(ctx: Ctx) {
@@ -296,8 +326,11 @@ private class Trough(private val child: Widget) : Widget() {
     override fun height(ctx: Ctx, width: Float) = child.height(ctx, width)
 
     override fun place(ctx: Ctx, x: Float, y: Float, width: Float) {
-        super.place(ctx, x, y, width)
+        this.x = x
+        this.y = y
+        w = width
         child.place(ctx, x, y, width)
+        h = child.h
     }
 
     override fun draw(ctx: Ctx) {
@@ -380,8 +413,11 @@ class Sized(private val child: Widget, private val width: Float) : Widget() {
     override fun height(ctx: Ctx, width: Float) = child.height(ctx, this.width)
 
     override fun place(ctx: Ctx, x: Float, y: Float, width: Float) {
-        super.place(ctx, x, y, width)
+        this.x = x
+        this.y = y
+        w = width
         child.place(ctx, x, y, this.width)
+        h = child.h
     }
 
     override fun draw(ctx: Ctx) = child.draw(ctx)
@@ -397,8 +433,15 @@ class Stack(private val children: List<Widget>) : Widget() {
     override fun height(ctx: Ctx, width: Float) = children.maxOfOrNull { it.height(ctx, width) } ?: 0f
 
     override fun place(ctx: Ctx, x: Float, y: Float, width: Float) {
-        super.place(ctx, x, y, width)
-        children.forEach { it.place(ctx, x, y, width) }
+        this.x = x
+        this.y = y
+        w = width
+        var tallest = 0f
+        children.forEach {
+            it.place(ctx, x, y, width)
+            tallest = max(tallest, it.h)
+        }
+        h = tallest
     }
 
     override fun draw(ctx: Ctx) = children.forEach { it.draw(ctx) }
@@ -416,8 +459,11 @@ class Card(private val child: Widget, key: String, private val selected: Boolean
     override fun height(ctx: Ctx, width: Float) = child.height(ctx, width - 2 * pad) + 2 * pad
 
     override fun place(ctx: Ctx, x: Float, y: Float, width: Float) {
-        super.place(ctx, x, y, width)
+        this.x = x
+        this.y = y
+        w = width
         child.place(ctx, x + pad, y + pad, width - 2 * pad)
+        h = child.h + 2 * pad
     }
 
     override fun draw(ctx: Ctx) {
@@ -476,8 +522,11 @@ class Tappable(private val child: Widget, key: String, enabled: Boolean = true, 
     override fun height(ctx: Ctx, width: Float) = child.height(ctx, width - 16f) + 16f
 
     override fun place(ctx: Ctx, x: Float, y: Float, width: Float) {
-        super.place(ctx, x, y, width)
+        this.x = x
+        this.y = y
+        w = width
         child.place(ctx, x + 8f, y + 8f, width - 16f)
+        h = child.h + 16f
     }
 
     override fun draw(ctx: Ctx) {

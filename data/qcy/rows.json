@@ -22,7 +22,7 @@
   },
   "groups": {
     "ai_matrix": "setting_qcy_ai_group",
-    "qcy_devices": "setting_qcy_devices_group",
+    "phone_list": "setting_qcy_devices_group",
     "qcy_game": "setting_qcy_game_group",
     "qcy_head": "setting_group_head_motion"
   },

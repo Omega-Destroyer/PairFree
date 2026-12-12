@@ -2383,4 +2383,9 @@
     <string name="setting_qcy_pair_note">Die Ohrhörer gehen in den Kopplungsmodus. Koppel sie in den Bluetooth-Einstellungen des neuen Handys: QCYs App wird dort nicht gebraucht.</string>
     <string name="setting_qcy_phones_connected">Verbundene Handys</string>
     <string name="setting_qcy_phones_paired">Gekoppelte Handys</string>
+    <string name="up_to_three_devices">Bis zu drei Geräte</string>
+    <string name="setting_qcy_ai_mode">Modus</string>
+    <string name="setting_qcy_ai_scene">Szene der Geräuschunterdrückung</string>
+    <string name="setting_qcy_ai_level">Stärke</string>
+    <string name="setting_qcy_ai_apply">Übernehmen</string>
 </resources>

@@ -71,7 +71,7 @@ internal fun DeviceScreen(
         RenameSection(device, shownName) { shownName = it }
 
         val connection = listOf(
-            Command.MULTIPOINT to R.string.two_devices,
+            Command.MULTIPOINT to multipointTitle(model),
             Command.LDAC to R.string.ldac,
             Command.LE_AUDIO to R.string.le_audio,
         ).filter { state.offers(it.first, model) }

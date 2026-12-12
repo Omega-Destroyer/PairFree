@@ -2510,4 +2510,9 @@
     <string name="setting_qcy_pair_note">هدفون به حالت اتصال می‌رود. آن را در تنظیمات بلوتوث گوشی جدید متصل کنید: برنامه QCY روی آن گوشی لازم نیست.</string>
     <string name="setting_qcy_phones_connected">گوشی‌های متصل</string>
     <string name="setting_qcy_phones_paired">گوشی‌های جفت‌شده</string>
+    <string name="up_to_three_devices">تا سه دستگاه</string>
+    <string name="setting_qcy_ai_mode">حالت</string>
+    <string name="setting_qcy_ai_scene">صحنه حذف نویز</string>
+    <string name="setting_qcy_ai_level">شدت</string>
+    <string name="setting_qcy_ai_apply">اعمال</string>
 </resources>

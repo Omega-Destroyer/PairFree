@@ -141,6 +141,7 @@
     <string name="quick_switches">Quick switches</string>
     <string name="game_mode">Game mode</string>
     <string name="two_devices">Two devices</string>
+    <string name="up_to_three_devices">Up to three devices</string>
     <string name="in_ear_detection">In-ear detection</string>
     <string name="ldac">LDAC</string>
     <string name="needs_ldac_off">Turn LDAC off to use this</string>
@@ -2684,6 +2685,10 @@
     <string name="setting_qcy_ai_noise_1">medium noise</string>
     <string name="setting_qcy_ai_noise_2">high noise</string>
     <string name="setting_qcy_ai_target">%1$s, level %2$d</string>
+    <string name="setting_qcy_ai_mode">Mode</string>
+    <string name="setting_qcy_ai_scene">Noise cancelling scene</string>
+    <string name="setting_qcy_ai_level">Strength</string>
+    <string name="setting_qcy_ai_apply">Apply</string>
     <string name="setting_qcy_disconnect_power">Turn off after disconnecting</string>
     <string name="setting_qcy_disconnect_power_note">The earbuds turn off after this long without a connected device. This is not the same as the idle timer.</string>
     <string name="setting_qcy_game_effects">Game sound effects</string>

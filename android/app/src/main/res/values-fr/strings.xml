@@ -2589,4 +2589,9 @@
     <string name="setting_qcy_pair_note">Les écouteurs passent en mode association. Associez-les dans les réglages Bluetooth du nouveau téléphone : l\'appli QCY n\'y est pas nécessaire.</string>
     <string name="setting_qcy_phones_connected">Téléphones connectés</string>
     <string name="setting_qcy_phones_paired">Téléphones associés</string>
+    <string name="up_to_three_devices">Jusqu\'à trois appareils</string>
+    <string name="setting_qcy_ai_mode">Mode</string>
+    <string name="setting_qcy_ai_scene">Scène de réduction de bruit</string>
+    <string name="setting_qcy_ai_level">Intensité</string>
+    <string name="setting_qcy_ai_apply">Appliquer</string>
 </resources>

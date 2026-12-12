@@ -199,6 +199,17 @@ class QcyJieliTest {
     }
 
     @Test
+    fun theN65TransparencyStrengthIsQcysItem17() {
+        // The JieLi noise-mode attribute has a strength slider only on the models whose panel gives one; the N65's transparency
+        // strength is QCY's item 17, and 6 is the next value after its 030104 (level 5).
+        val s = QcyJieliSession(QcyModels.of(32891))
+        s.receive(answer(JieliWire.CUSTOM, "1703030104".hexBytes()))
+        val write = frame(s.change(SettingChange.Level("transparency_strength", 6))!!.single())
+        assertEquals(JieliWire.CUSTOM, write.opcode)
+        assertArrayEquals("1703030105".hexBytes(), write.payload)
+    }
+
+    @Test
     fun noiseControlInTheCustomCommand() {
         val s = QcyJieliSession(ht16)
         assertEquals(QcyProtocol.JIELI_CUSTOM, ht16.protocol)

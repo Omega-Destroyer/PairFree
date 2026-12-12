@@ -405,7 +405,7 @@ private fun NoiseControl(state: EarbudState, actions: EarbudsActions) {
 private fun QuickSwitches(state: EarbudState, model: Model?, actions: EarbudsActions) {
     val switches = listOf(
         Command.GAME_MODE to R.string.game_mode,
-        Command.MULTIPOINT to R.string.two_devices,
+        Command.MULTIPOINT to multipointTitle(model),
         Command.IN_EAR_DETECTION to R.string.in_ear_detection,
         Command.LDAC to R.string.ldac,
     ).filter { state.supports(it.first) }
@@ -431,6 +431,9 @@ private fun QuickSwitches(state: EarbudState, model: Model?, actions: EarbudsAct
         }
     }
 }
+
+/** The multipoint row's words: QCY's newer panels connect up to three devices, not two. */
+internal fun multipointTitle(model: Model?): Int = if (model?.family == "QCY") R.string.up_to_three_devices else R.string.two_devices
 
 /** A switch as a tile: name, switch, and its state in words, or why it cannot be used now. */
 @Composable

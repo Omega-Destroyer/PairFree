@@ -299,8 +299,8 @@ private fun parseAiOption(option: String?): AiOption = when {
     option == "adaptive" -> AiOption("adaptive", "noisy", 1)
     option?.startsWith("transparency_") == true -> AiOption("transparency", "noisy", option.removePrefix("transparency_").toIntOrNull()?.coerceIn(1, 6) ?: 1)
     option?.startsWith("anc_") == true -> {
-        val parts = option.removePrefix("anc_").split('_')
-        AiOption("anc", parts.getOrNull(0) ?: "noisy", parts.getOrNull(1)?.toIntOrNull()?.minus(1)?.coerceIn(1, 3) ?: 1)
+        val body = option.removePrefix("anc_")
+        AiOption("anc", body.substringBeforeLast('_'), body.substringAfterLast('_').toIntOrNull()?.coerceIn(1, 3) ?: 1)
     }
     else -> AiOption("anc", "noisy", 1)
 }

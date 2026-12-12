@@ -25,12 +25,12 @@ private class CountingCanvas : Canvas {
     override fun popClip() = Unit
 }
 
-private class CountingWidget : Widget() {
+private class CountingWidget(private val height: Float = 10f) : Widget() {
     var heightCalls = 0
 
     override fun height(ctx: Ctx, width: Float): Float {
         heightCalls++
-        return 10f
+        return height
     }
 
     override fun draw(ctx: Ctx) = Unit
@@ -54,5 +54,26 @@ class LayoutCacheTest {
         Column(listOf(child)).place(Ctx(CountingCanvas(), theme), 0f, 0f, 100f)
 
         assertEquals(1, child.heightCalls)
+    }
+
+    @Test
+    fun splitMeasuresEachChildOncePerPlace() {
+        val left = CountingWidget()
+        val right = CountingWidget()
+        Split(left, right, rightWidth = 40f).place(Ctx(CountingCanvas(), theme), 0f, 0f, 100f)
+
+        assertEquals(1, left.heightCalls)
+        assertEquals(1, right.heightCalls)
+    }
+
+    @Test
+    fun splitCentresShorterChildWithoutMeasuringAgain() {
+        val inner = CountingWidget(10f)
+        val left = Column(listOf(inner))
+        val right = CountingWidget(40f)
+        Split(left, right, rightWidth = 40f).place(Ctx(CountingCanvas(), theme), 0f, 0f, 100f)
+
+        assertEquals(1, inner.heightCalls)
+        assertEquals(15f, inner.y)
     }
 }

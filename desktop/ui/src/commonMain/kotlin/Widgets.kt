@@ -30,6 +30,11 @@ abstract class Widget {
 
     abstract fun draw(ctx: Ctx)
 
+    /** Moves this widget and its children down by [dy] after layout, without measuring them again. */
+    open fun shift(dy: Float) {
+        y += dy
+    }
+
     /** Adds this widget and its children, back to front. */
     open fun collect(into: MutableList<Widget>) {
         into += this
@@ -143,6 +148,11 @@ class Column(private val children: List<Widget>, private val gap: Float = 8f) : 
         h = total + gap * max(0, children.size - 1)
     }
 
+    override fun shift(dy: Float) {
+        super.shift(dy)
+        children.forEach { it.shift(dy) }
+    }
+
     override fun draw(ctx: Ctx) = children.forEach { it.draw(ctx) }
 
     override fun collect(into: MutableList<Widget>) {
@@ -175,6 +185,11 @@ class Row(private val children: List<Widget>, private val gap: Float = 8f, priva
             cx += cw + gap
         }
         h = tallest
+    }
+
+    override fun shift(dy: Float) {
+        super.shift(dy)
+        children.forEach { it.shift(dy) }
     }
 
     override fun draw(ctx: Ctx) = children.forEach { it.draw(ctx) }
@@ -213,6 +228,12 @@ class Beside(private val first: Widget, private val second: Widget, private val 
         }
     }
 
+    override fun shift(dy: Float) {
+        super.shift(dy)
+        first.shift(dy)
+        second.shift(dy)
+    }
+
     override fun draw(ctx: Ctx) {
         first.draw(ctx)
         second.draw(ctx)
@@ -235,6 +256,11 @@ class Panel(private val child: Widget, private val pad: Float = 16f) : Widget() 
         w = width
         child.place(ctx, x + pad, y + pad, width - 2 * pad)
         h = child.h + 2 * pad
+    }
+
+    override fun shift(dy: Float) {
+        super.shift(dy)
+        child.shift(dy)
     }
 
     override fun draw(ctx: Ctx) {
@@ -333,6 +359,11 @@ private class Trough(private val child: Widget) : Widget() {
         h = child.h
     }
 
+    override fun shift(dy: Float) {
+        super.shift(dy)
+        child.shift(dy)
+    }
+
     override fun draw(ctx: Ctx) {
         val t = ctx.theme
         ctx.canvas.fillRoundRect(x, y, w, h, t.smallCorner, t.raised)
@@ -420,6 +451,11 @@ class Sized(private val child: Widget, private val width: Float) : Widget() {
         h = child.h
     }
 
+    override fun shift(dy: Float) {
+        super.shift(dy)
+        child.shift(dy)
+    }
+
     override fun draw(ctx: Ctx) = child.draw(ctx)
 
     override fun collect(into: MutableList<Widget>) {
@@ -444,6 +480,11 @@ class Stack(private val children: List<Widget>) : Widget() {
         h = tallest
     }
 
+    override fun shift(dy: Float) {
+        super.shift(dy)
+        children.forEach { it.shift(dy) }
+    }
+
     override fun draw(ctx: Ctx) = children.forEach { it.draw(ctx) }
 
     override fun collect(into: MutableList<Widget>) {
@@ -466,6 +507,11 @@ class Card(private val child: Widget, key: String, private val selected: Boolean
         h = child.h + 2 * pad
     }
 
+    override fun shift(dy: Float) {
+        super.shift(dy)
+        child.shift(dy)
+    }
+
     override fun draw(ctx: Ctx) {
         val t = ctx.theme
         val hot = ctx.hover == key
@@ -485,10 +531,21 @@ class Split(private val left: Widget, private val right: Widget, private val rig
     override fun height(ctx: Ctx, width: Float) = max(left.height(ctx, width - rightWidth - gap), right.height(ctx, rightWidth))
 
     override fun place(ctx: Ctx, x: Float, y: Float, width: Float) {
-        super.place(ctx, x, y, width)
+        this.x = x
+        this.y = y
+        w = width
         val lw = width - rightWidth - gap
-        left.place(ctx, x, y + (h - left.height(ctx, lw)) / 2f, lw)
-        right.place(ctx, x + width - rightWidth, y + (h - right.height(ctx, rightWidth)) / 2f, rightWidth)
+        left.place(ctx, x, y, lw)
+        right.place(ctx, x + width - rightWidth, y, rightWidth)
+        h = max(left.h, right.h)
+        left.shift((h - left.h) / 2f)
+        right.shift((h - right.h) / 2f)
+    }
+
+    override fun shift(dy: Float) {
+        super.shift(dy)
+        left.shift(dy)
+        right.shift(dy)
     }
 
     override fun draw(ctx: Ctx) {
@@ -527,6 +584,11 @@ class Tappable(private val child: Widget, key: String, enabled: Boolean = true, 
         w = width
         child.place(ctx, x + 8f, y + 8f, width - 16f)
         h = child.h + 16f
+    }
+
+    override fun shift(dy: Float) {
+        super.shift(dy)
+        child.shift(dy)
     }
 
     override fun draw(ctx: Ctx) {

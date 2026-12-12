@@ -156,9 +156,15 @@ to 10 (most ambient sound). PairFree shows cancellation strength, with 10 as the
 - **Switching:** START 31.3 `[index, 1]` from the app's list (the flag asks for the voice prompt; only its onboarding tour sends 0), with no get-all or other
   step first. The reply is RESULT or STATUS with the index; bosectl recorded a PROCESSING first on a 4075 and the switch applied afterwards. The app lists
   every mode whose prompt is not None (`00 00`), except Cinema (`00 24`); PairFree lists by name and set-up, which gave the same list for the reporter.
-- **Other reads:** 31.2 capabilities (byte 0 Bose-defined mode count, 1 user mode count, 5 bits: level, auto CNC, spatial, wind, favourites, ANC toggle),
-  31.7 user indices, 31.8 favourites, 31.11 supported name prompts. 31.9 (reset, `[index]`) deletes a user mode: never probe it; only from a confirmed
-  delete. PairFree sends none of 31.7, 31.4 or 31.9 writes: blocked: the app has no caller for 31.7 and 31.4 writes and 31.9 deletes a mode; checked: the app's block 31 packets and screens (`QP4`, `C19041rS4`).
+- **Capabilities (31.2):** byte 0 the count of Bose's own modes, byte 1 the count of user modes, byte 5 bits (Bose's `AudioModesCapabilitiesResponse`): 0 level, 1 automatic level, 2 spatial audio, 3 wind block, 4 favourites, 5 ANC toggle; byte 6 (when there) the fewest favourites the headphones keep. The QuietComfort Headphones read `02 02 00 00 00 09`: two user slots, level and wind block, no favourites, no spatial audio, no automatic level, no ANC toggle.
+- **The mode editor (built 2026-12-11 from Bose's mode details, naming and selection screens, `QP4`, `MQ4`, `C19041rS4`).** The headphones hold a fixed number of slots (31.2 bytes 0 and 1); a user slot with prompt `00 00` is empty. Bose's app:
+  - **Adds a mode** by writing the first empty slot (31.6 SETGET, the layout above) with a prompt and name from its naming screen's ten names (`ModeNameCollection`: Commute 7, Focus 13, Home 10, Music 12, Outdoor 8, Relax 14, Run 20, Walk 21, Work 11, Workout 9; the prompt is the second byte, the name is the same word as text), level 5 and every other field as the empty slot reported it; then, where favourites exist (31.2 bit 4), adds the index to the favourites and sets it as the current mode.
+  - **Renames** a user mode (the mode screen's name, user slots only) by writing the mode again with another of the ten names and prompts, the rest as it was.
+  - **Clears** a user mode with 31.9 START `[index]` (`AudioModesResetStartPacket`, answered by a RESULT), then removes it from the favourites (31.8 SETGET) and sets the first favourite (or mode 0 where there are no favourites) as the current mode. A mode that is a favourite cannot be cleared when the favourites would fall below byte 6 of 31.2. When the reset is refused the app writes the slot back by hand: no prompt, no name, level 5 (`QP4.d2` and `n2`).
+  - **Edits a mode's fields** in the same 31.6 SETGET: level (flag bit 0), automatic level (flag bit 1, byte 43; shown where 31.2 bit 1), spatial audio (flag bit 2, byte 44; shown where 31.2 bit 2), wind block (flag bit 3, byte 46) and the ANC toggle (flag bit 4, byte 47; shown where 31.2 bit 5).
+  - **Favourites (31.8):** a byte with the number of modes (31.2 byte 0 plus byte 1), then ceil(n / 8) bytes of bits, the last byte holding modes 0 to 7 (`AudioModesFavoritesResponse` reads it, `AudioModesFavoritesSetGetPacket` writes it the same way). **Supported names (31.11):** five bytes of bits, prompt 8 * byte + bit (the last byte to bit 4); the app reads them and its naming screen does not use them.
+  PairFree builds all of it as the app does (`BoseSession`: rows `bose_mode_new`, `bose_mode_rename`, `bose_mode_delete`, `bose_mode_auto`, spatial audio and `bose_mode_anc`, on the models that answer 31.2 and have user slots; clearing asks for a confirmation). It differs in two small ways: it offers only the names 31.11 lists when the headphones list any, and the names it writes are English words (the app writes its language's word for the name). Not tried on headphones; the QuietComfort Headphones' report shows no free slot and no favourites, so only renaming and clearing apply to them until a user clears a mode.
+- **Other reads:** 31.7 user indices (a list of the user modes' indices; the app reads it and has no screen or caller for the write `setModesUserIndices`). PairFree reads none of them: the user slot flag of each 31.6 reply says the same.
 
 ## 8. Never sent
 
@@ -173,7 +179,7 @@ Firmware update, factory default, ship mode, reset, debug and the Authentication
   Ultra Headphones; multipoint not yet tried).
 - Whether every model takes the button, standby timer and spatial audio writes as Bose's app sends
   them, and which standby times each model accepts.
-- Editing modes.
+- Editing modes: built (section 7); the first report of a mode added or cleared on real headphones settles it.
 - Speakers (future work, held by the owner on 2026-10-30). `devices.json` leaves Bose's speakers out,
   but PairFree finds one by "Bose" in its name and reads it as it would headphones. A SoundLink Flex
   (product BC59, not in Bose's app 13.3.4's list; `data/bose/reports/BC59_1.0.20.txt`) answered the

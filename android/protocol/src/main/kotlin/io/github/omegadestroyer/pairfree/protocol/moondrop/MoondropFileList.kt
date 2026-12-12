@@ -20,9 +20,12 @@ internal object MoondropFileList {
         }
     }
 
-    fun decode(bytes: ByteArray): List<Entry>? {
-        if (bytes.isEmpty()) return emptyList()
-        var best: List<Entry>? = null
+    fun decode(bytes: ByteArray): List<Entry>? = listing(bytes)?.first
+
+    /** The list and, when the layout that read it carries the area in its header (the byte first), that area. */
+    fun listing(bytes: ByteArray): Pair<List<Entry>, Int?>? {
+        if (bytes.isEmpty()) return emptyList<Entry>() to null
+        var best: Pair<List<Entry>, Int?>? = null
         var bestScore = -1
         for (layout in layouts) {
             val entries = parse(bytes, layout) ?: continue
@@ -30,7 +33,7 @@ internal object MoondropFileList {
             val score = (if (declared != null && declared == entries.size) 1000 else 0) + entries.size
             if (score > bestScore) {
                 bestScore = score
-                best = entries
+                best = entries to if (layout.area) bytes[0].toInt() and 0xFF else null
             }
         }
         return best

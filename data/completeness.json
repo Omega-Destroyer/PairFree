@@ -4560,6 +4560,151 @@
         }
       ],
       "evidence": []
+    },
+    {
+      "id": "soundcore-state-wind-noise",
+      "brand": "soundcore",
+      "models": [
+        "A3933",
+        "A3939",
+        "A3961",
+        "A3982",
+        "A3983",
+        "A3992",
+        "A3993"
+      ],
+      "status": "open",
+      "what": "The the wind noise detection switch: the state field is read by the layout, no row shows it; the write is not in the command table (the A3954 keeps it in the sound modes block). Read the models managers (spp/a3933, the main and more screens) for its command, then add the row.",
+      "reported": "the 2026-12-12 audit: state fields in data/soundcore/devices.json that no Kotlin row reads",
+      "read": [
+        {
+          "path": "data/soundcore/devices.json",
+          "what": "the layouts hold the field wind_noise_detection"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "soundcore-state-auto-play-pause",
+      "brand": "soundcore",
+      "models": [
+        "A3035",
+        "A3947"
+      ],
+      "status": "open",
+      "what": "The the auto play/pause switch (earbuds out pauses): the state field is in the layout, no row shows it and no command is in the table; read the A3035/A3040 and A3947 more screens for the write.",
+      "reported": "the 2026-12-12 audit: state fields in data/soundcore/devices.json that no Kotlin row reads",
+      "read": [
+        {
+          "path": "data/soundcore/devices.json",
+          "what": "the layouts hold the field auto_play_pause"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "soundcore-state-dolby",
+      "brand": "soundcore",
+      "models": [
+        "A3062"
+      ],
+      "status": "open",
+      "what": "The the Space One Pro Dolby Audio switch: field in the layout, no row, no command; read A3062MainActivity and its more page.",
+      "reported": "the 2026-12-12 audit: state fields in data/soundcore/devices.json that no Kotlin row reads",
+      "read": [
+        {
+          "path": "data/soundcore/devices.json",
+          "what": "the layouts hold the field dolby_audio"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "soundcore-state-colorful-lights",
+      "brand": "soundcore",
+      "models": [
+        "A3876"
+      ],
+      "status": "open",
+      "what": "The the V20i colourful lights switch: field in the layout, no row, no command; read the A3876 main and more screens.",
+      "reported": "the 2026-12-12 audit: state fields in data/soundcore/devices.json that no Kotlin row reads",
+      "read": [
+        {
+          "path": "data/soundcore/devices.json",
+          "what": "the layouts hold the field colorful_lights"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "soundcore-state-immersive",
+      "brand": "soundcore",
+      "models": [
+        "A3957"
+      ],
+      "status": "open",
+      "what": "The the immersive experience switch of the A3957 (and the A3955, A3937 that list a3955_immersive_experience): field in the layout, no row, no command.",
+      "reported": "the 2026-12-12 audit: state fields in data/soundcore/devices.json that no Kotlin row reads",
+      "read": [
+        {
+          "path": "data/soundcore/devices.json",
+          "what": "the layouts hold the field immersive_experience"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "soundcore-state-pressure",
+      "brand": "soundcore",
+      "models": [
+        "A3957",
+        "D1200"
+      ],
+      "status": "open",
+      "what": "The the pressure (press) sensitivity of the A3957 and D1200: field in the layout, only the P42i and Liberty Buds 2 have a press sensitivity row; read the models more screens.",
+      "reported": "the 2026-12-12 audit: state fields in data/soundcore/devices.json that no Kotlin row reads",
+      "read": [
+        {
+          "path": "data/soundcore/devices.json",
+          "what": "the layouts hold the field pressure_sensitivity"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "soundcore-state-a3116-auto-off",
+      "brand": "soundcore",
+      "models": [
+        "A3116"
+      ],
+      "status": "open",
+      "what": "The the Motion+ auto power-off duration: field in the layout (auto_power_off_duration, a3116_auto_power_off), no row; read spp/a3116.",
+      "reported": "the 2026-12-12 audit: state fields in data/soundcore/devices.json that no Kotlin row reads",
+      "read": [
+        {
+          "path": "data/soundcore/devices.json",
+          "what": "the layouts hold the field auto_power_off_duration"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "soundcore-state-anc-personalized",
+      "brand": "soundcore",
+      "models": [
+        "A3937",
+        "A3955"
+      ],
+      "status": "open",
+      "what": "The the personalised noise cancelling flag of the A3937 and A3955: field in the layout; the test (03 88, 03 89) is offered on other models, check these two.",
+      "reported": "the 2026-12-12 audit: state fields in data/soundcore/devices.json that no Kotlin row reads",
+      "read": [
+        {
+          "path": "data/soundcore/devices.json",
+          "what": "the layouts hold the field anc_personalized"
+        }
+      ],
+      "evidence": []
     }
   ]
 }

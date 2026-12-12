@@ -139,7 +139,8 @@
     "sc_sleep_sound_count": "setting_sc_sleep_sound_count",
     "sc_sleep_sound_slots": "setting_sc_sleep_sound_slots",
     "sc_sleep_auto_switch": "setting_sleep_auto_switch_once_asleep",
-    "sc_sleep_post_audio": "setting_sleep_post_sleep_audio"
+    "sc_sleep_post_audio": "setting_sleep_post_sleep_audio",
+    "sc_wearing_tone": "setting_sc_in_ear_tone"
   },
   "notes": {
     "d1205_adaptive": "setting_adaptive_noise_note",

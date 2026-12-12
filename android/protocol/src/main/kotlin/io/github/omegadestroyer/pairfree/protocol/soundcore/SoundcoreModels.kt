@@ -63,6 +63,12 @@ public object SoundcoreModels {
         val named = vendor?.let(::fromServiceUuid)
         val model = named?.takeIf { SoundcoreLayout.of(it) != null } ?: fromName(name) ?: named ?: return null
         val layout = SoundcoreLayout.of(model) ?: return vendor?.let { Match(model, it) }
-        return Match(layout.model, layout.serviceUuid ?: vendor)
+        return Match(layout.model, layout.serviceUuid ?: vendor ?: serviceForName(layout, name))
+    }
+
+    /** The service the Soundcore app opens for the product [name] names, when the model's layout lists one ([SoundcoreLayout.nameServices]). */
+    private fun serviceForName(layout: SoundcoreLayout, name: String): String? {
+        val key = nameKey(name)
+        return layout.nameServices.entries.firstOrNull { nameKey(it.key) == key }?.value
     }
 }

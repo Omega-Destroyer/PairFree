@@ -331,6 +331,10 @@ abstract class GenerateSoundcoreTables : DefaultTask() {
                 .entries.joinToString(", ", ", commandFor = mapOf(", ")") { (k, v) -> "${str(k)} to 0x${v as String}" }
                 .let { if (it.endsWith("mapOf()")) "" else it }
             @Suppress("UNCHECKED_CAST")
+            val nameServices = ((d["name_services"] as Map<String, Any?>?) ?: emptyMap())
+                .entries.joinToString(", ", ", nameServices = mapOf(", ")") { (k, v) -> "${str(k)} to ${str(v)}" }
+                .let { if (it.endsWith("mapOf()")) "" else it }
+            @Suppress("UNCHECKED_CAST")
             val minFirmware = (d["min_firmware"] as Map<String, Any?>? ?: emptyMap())
                 .entries.joinToString(", ", "mapOf(", ")") { (k, v) -> "${str(k)} to ${str(v)}" }
             // What OpenSCQ30 offers, what the Soundcore app's own code shows on a model OpenSCQ30 lacks, and what PairFree
@@ -365,7 +369,7 @@ abstract class GenerateSoundcoreTables : DefaultTask() {
             val stateCommand = (d["state_command"] as String?)?.let { hex ->
                 ", stateCommand = SoundcoreCommand.${(commands.first { it["command"] == hex }["id"] as String).uppercase()}"
             } ?: ""
-            layoutLines += "        SoundcoreLayout(${str(d["model"])}, $fields, ${scale("earbuds")}, ${scale("case")}, $checksum, $uuid, $gaming, $minFirmware, $features, $vendorIds$tlv$tlvPrivate$stateCommand$singleBattery$commandFor),"
+            layoutLines += "        SoundcoreLayout(${str(d["model"])}, $fields, ${scale("earbuds")}, ${scale("case")}, $checksum, $uuid, $gaming, $minFirmware, $features, $vendorIds$tlv$tlvPrivate$stateCommand$singleBattery$commandFor$nameServices),"
         }
         val chunks = layoutLines.chunked(12)
         chunks.forEachIndexed { i, lines ->

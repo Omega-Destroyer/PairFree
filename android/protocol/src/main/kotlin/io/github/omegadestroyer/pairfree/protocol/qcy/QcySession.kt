@@ -460,9 +460,10 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
         option == "adaptive" -> QcyAiTarget(0, 0, AI_CANCELLING, AI_ADAPTIVE, 0)
         option.startsWith("transparency_") -> option.removePrefix("transparency_").toIntOrNull()?.takeIf { it in 1..6 }?.let { QcyAiTarget(0, 0, AI_TRANSPARENCY, 1, it) }
         option.startsWith("anc_") -> {
-            val parts = option.removePrefix("anc_").split('_')
-            val scene = AI_SCENES[parts.getOrNull(0)] ?: return null
-            val level = parts.getOrNull(1)?.toIntOrNull()?.minus(1) ?: return null
+            // The scene name itself can hold an underscore (anti_wind): split before the last one, not before the first.
+            val body = option.removePrefix("anc_")
+            val scene = AI_SCENES[body.substringBeforeLast('_')] ?: return null
+            val level = body.substringAfterLast('_').toIntOrNull()?.minus(1) ?: return null
             if (level !in 0..2) null else QcyAiTarget(0, 0, AI_CANCELLING, scene, level)
         }
         else -> null

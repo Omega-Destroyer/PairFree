@@ -78,15 +78,15 @@ object QcyRowFormat : RowFormatter {
             return listOf(Word("setting_qcy_ai_target", listOf(Word("anc_transparency"), level)))
         }
         if (option.startsWith("anc_")) {
-            val parts = option.removePrefix("anc_").split('_')
-            val scene = when (parts.getOrNull(0)) {
+            val body = option.removePrefix("anc_")
+            val scene = when (body.substringBeforeLast('_')) {
                 "noisy" -> Word("setting_scene_noisy")
                 "commuting" -> Word("setting_scene_commuting")
                 "indoor" -> Word("scene_indoor")
                 "anti_wind" -> Word("scene_wind")
                 else -> return null
             }
-            val level = parts.getOrNull(1)?.toIntOrNull() ?: return null
+            val level = body.substringAfterLast('_').toIntOrNull() ?: return null
             return listOf(Word("setting_qcy_ai_target", listOf(scene, level)))
         }
         return null

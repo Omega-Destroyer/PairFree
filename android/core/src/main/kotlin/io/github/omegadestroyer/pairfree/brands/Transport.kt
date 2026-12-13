@@ -150,6 +150,15 @@ interface Transport {
     /** Scans for the LE side of a JBL [model] paired at [address] (docs/jbl/PROTOCOL.md section 3); null when it is not found. */
     suspend fun findJbl(model: JblModel, address: String, log: (String) -> Unit): LeTarget?
 
+    /** The LE address a scan found earlier for the JBL [model] paired at [address], while it is still fresh; null when there is none. */
+    fun rememberedJbl(model: JblModel, address: String): LeTarget? = null
+
+    /** Keeps the LE address a scan found for the JBL [model] paired at [address]. */
+    fun rememberJbl(model: JblModel, address: String, target: LeTarget) {}
+
+    /** Forgets the remembered LE address for the JBL [model] paired at [address]. */
+    fun forgetJbl(model: JblModel, address: String) {}
+
     /** Scans for the advert of QCY earbuds paired at [address], sent under [company]'s id (docs/qcy/PROTOCOL.md section 2). */
     suspend fun findQcy(company: Int, address: String, log: (String) -> Unit): QcyFound?
 

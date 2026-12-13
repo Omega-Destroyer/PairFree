@@ -1,0 +1,63 @@
+package io.github.omegadestroyer.pairfree.bluetooth
+
+import io.github.omegadestroyer.pairfree.eq.TextStore
+import io.github.omegadestroyer.pairfree.protocol.jbl.JblModel
+
+/**
+ * The LE address a JBL scan found, kept in the app's settings so a reconnect can skip the scan. Android's
+ * public address type tells public from random, not a random static address from a resolvable private one:
+ * a public address lives for [PUBLIC_MS], a random one for [RANDOM_MS]. The value stays local; the address
+ * is never put in a connection report or a log.
+ */
+internal class JblLeCache(private val store: TextStore) {
+    internal enum class AddressType { PUBLIC, RANDOM, ANONYMOUS, UNKNOWN }
+
+    internal class Entry(val address: String, val type: AddressType)
+
+    fun get(model: JblModel, classic: String, now: Long = System.currentTimeMillis()): Entry? {
+        val key = key(classic)
+        val text = store.get(key) ?: return null
+        val parts = text.split('|', limit = 4)
+        if (parts.size != 4) return forget(key)
+        val address = parts[0]
+        val type = runCatching { AddressType.valueOf(parts[1]) }.getOrNull()
+        val at = parts[2].toLongOrNull()
+        if (address.isBlank() || type == null || at == null || at < 0 || parts[3] != model.name || type == AddressType.ANONYMOUS ||
+            at > now + CLOCK_SLACK_MS || now - at > ttl(type)
+        ) {
+            return forget(key)
+        }
+        return Entry(address, type)
+    }
+
+    fun put(model: JblModel, classic: String, address: String, type: AddressType, now: Long = System.currentTimeMillis()) {
+        val key = key(classic)
+        if (address.isBlank() || type == AddressType.ANONYMOUS) {
+            store.remove(key)
+            return
+        }
+        store.put(key, listOf(address, type.name, now.toString(), model.name).joinToString("|"))
+    }
+
+    fun remove(classic: String) = store.remove(key(classic))
+
+    private fun forget(key: String): Entry? {
+        store.remove(key)
+        return null
+    }
+
+    private fun key(classic: String) = "jbl_le_" + classic.uppercase()
+
+    private fun ttl(type: AddressType): Long = when (type) {
+        AddressType.PUBLIC -> PUBLIC_MS
+        AddressType.RANDOM, AddressType.UNKNOWN -> RANDOM_MS
+        AddressType.ANONYMOUS -> 0
+    }
+
+    internal companion object {
+        /** A random address may be a resolvable private one, which the earbuds rotate (often every 15 minutes). */
+        const val RANDOM_MS = 10 * 60 * 1000L
+        const val PUBLIC_MS = 30L * 24 * 60 * 60 * 1000
+        private const val CLOCK_SLACK_MS = 60_000L
+    }
+}

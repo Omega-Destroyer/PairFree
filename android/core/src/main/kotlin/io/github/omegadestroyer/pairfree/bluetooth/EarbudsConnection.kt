@@ -16,6 +16,8 @@ import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.ConnectionReport
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Maker
+import io.github.omegadestroyer.pairfree.protocol.ReportDetail
+import io.github.omegadestroyer.pairfree.protocol.ReportPrivacy
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import kotlin.time.TimeMark
@@ -138,14 +140,36 @@ class EarbudsConnection(
     private var startedAt: TimeMark = TimeSource.Monotonic.markNow()
     private var opening = false
 
+    // Everything the link and the conversation said, kept after opening so a device report can show why a
+    // channel stayed silent (a release build has no logcat). The links write from their own threads, so the
+    // list is replaced whole each time.
+    private val diagnostics = MutableStateFlow<List<String>>(emptyList())
+
+    private fun record(line: String) {
+        log?.invoke(line)
+        val stamped = "+${startedAt.elapsedNow().inWholeMilliseconds} $line"
+        diagnostics.update { (it + stamped).takeLast(MAX_LOG_LINES) }
+    }
+
     private fun note(step: String) {
         val line = "+${startedAt.elapsedNow().inWholeMilliseconds} $step"
         steps.update { it + line }
     }
 
+    /** The last lines of the link and conversation for a device report, as [detail] allows; empty before a connection. */
+    fun diagnosticsReport(detail: ReportDetail): String {
+        val lines = diagnostics.value.takeLast(MAX_REPORT_LINES).filter(detail::keepsConnectionLine)
+        if (lines.isEmpty()) return ""
+        return buildString {
+            appendLine()
+            appendLine("Connection log (last ${lines.size} lines, milliseconds since the attempt began):")
+            lines.forEach { appendLine("  ${ReportPrivacy.addresses(it)}") }
+        }
+    }
+
     /** What a driver may use of this connection. */
     private val host = object : DriverHost {
-        override val log: ((String) -> Unit)? get() = this@EarbudsConnection.log
+        override val log: ((String) -> Unit)? get() = this@EarbudsConnection::record
         override val state: MutableStateFlow<EarbudState> get() = _state
         override val settings: MutableStateFlow<List<SettingGroup>> get() = _settings
         override val extra: MutableStateFlow<Any?> get() = _extra
@@ -163,11 +187,11 @@ class EarbudsConnection(
     /** What opening a channel may use of this connection. */
     private val env = object : OpenEnv {
         override val transport: Transport get() = this@EarbudsConnection.transport
-        override val log: ((String) -> Unit)? get() = this@EarbudsConnection.log
+        override val log: ((String) -> Unit)? get() = this@EarbudsConnection::record
 
-        /** [log], and while a channel opens, the links' lines as steps of the report too. */
+        /** [record], and while a channel opens, the links' lines as steps of the failure report too. */
         override val linkLog: (String) -> Unit = { line ->
-            this@EarbudsConnection.log?.invoke(line)
+            this@EarbudsConnection.record(line)
             if (opening) this@EarbudsConnection.note(line)
         }
         override fun note(step: String) = this@EarbudsConnection.note(step)
@@ -190,6 +214,7 @@ class EarbudsConnection(
         val token = Any()
         attempt = token
         steps.value = emptyList()
+        diagnostics.value = emptyList()
         startedAt = TimeSource.Monotonic.markNow()
         val spec = Brands[device.brand]
         val driver = spec.driver(device, host)
@@ -362,5 +387,9 @@ class EarbudsConnection(
 
         /** Longest wait for a fit result before noise control goes back on regardless. */
         const val FIT_WAIT_MS = 20_000L
+
+        /** How many lines of link and conversation log to keep, and how many a device report shows. */
+        const val MAX_LOG_LINES = 300
+        const val MAX_REPORT_LINES = 150
     }
 }

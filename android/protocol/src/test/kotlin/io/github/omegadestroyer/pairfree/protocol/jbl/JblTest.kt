@@ -563,6 +563,12 @@ class JblTest {
     }
 
     @Test
+    fun peak4FindsItsAdvertBeforeTryingTheClassicAddress() {
+        assertTrue(model("JBL Endurance Peak 4").scanFirst, "the classic address can take nine seconds to refuse the LE link")
+        assertFalse(model("JBL Tune Flex 2").scanFirst, "the Tune Flex 2 answers on the classic address")
+    }
+
+    @Test
     fun protocol4PacketsAreSplitToTheLinkMtu() {
         val talk = JblTalk(model("JBL Endurance Peak 4"), notifications = true, mtu = 23)
         assertTrue(talk.start().none { it is JblP4Part }, "the first mode 2 start only asks the host type and PairingStatus")

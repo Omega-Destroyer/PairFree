@@ -12,6 +12,9 @@ import kotlinx.io.IOException
  */
 interface LeTarget {
     val address: String
+
+    /** The system's name for the address type ("public", "random", "anonymous", "unknown"), or null where it does not say. */
+    val addressTypeName: String? get() = null
 }
 
 /** A command service over GATT: its UUID, the characteristic the device notifies on, the one PairFree writes to, and the MTU asked for. */
@@ -149,6 +152,9 @@ interface Transport {
 
     /** Scans for the LE side of a JBL [model] paired at [address] (docs/jbl/PROTOCOL.md section 3); null when it is not found. */
     suspend fun findJbl(model: JblModel, address: String, log: (String) -> Unit): LeTarget?
+
+    /** What the system remembers of the JBL [model]'s LE address at [address], for the connection report; null where there is no memory. */
+    fun jblMemory(model: JblModel, address: String): String? = null
 
     /** The LE address a scan found earlier for the JBL [model] paired at [address], while it is still fresh; null when there is none. */
     fun rememberedJbl(model: JblModel, address: String): LeTarget? = null

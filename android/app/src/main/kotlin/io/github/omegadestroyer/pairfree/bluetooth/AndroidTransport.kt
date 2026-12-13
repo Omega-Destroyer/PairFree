@@ -26,9 +26,11 @@ import java.util.UUID
  */
 @SuppressLint("MissingPermission") // only used while connecting, which needs the permission; the scan's is asked through mayScan
 class AndroidTransport(private val context: Context?, private val adapter: BluetoothAdapter?) : Transport {
-    private class Target(val device: BluetoothDevice) : LeTarget {
+    private class Target(val device: BluetoothDevice, override val addressTypeName: String? = null) : LeTarget {
         override val address: String get() = device.address
     }
+
+    private fun target(device: BluetoothDevice) = Target(device, addressTypeOf(device).name.lowercase())
 
     private val jblLeCache: JblLeCache? by lazy {
         context?.let { JblLeCache(PrefsTextStore(it.getSharedPreferences("pairfree", Context.MODE_PRIVATE))) }
@@ -116,7 +118,7 @@ class AndroidTransport(private val context: Context?, private val adapter: Bluet
         )
     }
 
-    override fun at(address: String): LeTarget = Target(remote(address))
+    override fun at(address: String): LeTarget = remote(address).let(::target)
 
     override fun serial(address: String, uuid: String, log: (String) -> Unit): ControlLink = SppLink(remote(address), log, uuid)
 
@@ -143,7 +145,23 @@ class AndroidTransport(private val context: Context?, private val adapter: Bluet
         AppleLink(adapter ?: throw IOException("no Bluetooth adapter"), remote(address), log)
 
     override suspend fun findJbl(model: JblModel, address: String, log: (String) -> Unit): LeTarget? =
-        adapter?.let { JblFinder(it, log).find(model, address) }?.let(::Target)
+        adapter?.let { JblFinder(it, log).find(model, address) }?.let(::target)
+
+    override fun jblMemory(model: JblModel, address: String): String? {
+        val cache = jblLeCache ?: return null
+        val bond = try {
+            adapter?.getRemoteDevice(address)?.bondState
+        } catch (_: IllegalArgumentException) {
+            null
+        }
+        val bondText = when (bond) {
+            BluetoothDevice.BOND_BONDED -> "bonded"
+            BluetoothDevice.BOND_BONDING -> "bonding"
+            null -> "no device"
+            else -> "not bonded"
+        }
+        return "${cache.describe(model, address)}; $bondText"
+    }
 
     override fun rememberedJbl(model: JblModel, address: String): LeTarget? {
         val a = adapter ?: return null
@@ -158,7 +176,7 @@ class AndroidTransport(private val context: Context?, private val adapter: Bluet
         }
         val entry = jblLeCache?.get(model, address) ?: return null
         return try {
-            Target(a.getRemoteDevice(entry.address))
+            Target(a.getRemoteDevice(entry.address), entry.type.name.lowercase())
         } catch (_: IllegalArgumentException) {
             jblLeCache?.remove(address)
             null
@@ -175,11 +193,11 @@ class AndroidTransport(private val context: Context?, private val adapter: Bluet
     }
 
     override suspend fun findQcy(company: Int, address: String, log: (String) -> Unit): QcyFound? =
-        adapter?.let { QcyFinder(it, log, company).find(address) }?.let { QcyFound(Target(it.device), it.advert) }
+        adapter?.let { QcyFinder(it, log, company).find(address) }?.let { QcyFound(target(it.device), it.advert) }
 
     override suspend fun findSennheiser(names: List<String>, address: String, log: (String) -> Unit): LeTarget? =
-        adapter?.let { SennheiserFinder(it, log).find(names, address) }?.let(::Target)
+        adapter?.let { SennheiserFinder(it, log).find(names, address) }?.let(::target)
 
     override suspend fun findNamedLe(names: List<String>, address: String, log: (String) -> Unit): LeTarget? =
-        adapter?.let { SkullcandyFinder(it, log).find(names, address) }?.let(::Target)
+        adapter?.let { SkullcandyFinder(it, log).find(names, address) }?.let(::target)
 }

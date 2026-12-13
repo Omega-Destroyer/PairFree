@@ -346,7 +346,7 @@ private fun EqGraph(eq: EqState, selected: Int, editable: Boolean, onSelect: (In
     val user = eq.layout.userRangeDb
     val stepDb = eq.target.gainStepDb
     val n = gains.size
-    val labels = remember(eq.curveBands) { eq.curveBands.map { bandShort(it) } }
+    val labels = eq.curveBands.map { bandShort(it) }
     val axisHz = PitchAxis.of(eq)
     val frequencies = eq.curveHz
     val picked = if (editable && axisHz != null) eq.bands.getOrNull(selected)?.let { EqBandTune(it.hz, it.q).edges() } else null

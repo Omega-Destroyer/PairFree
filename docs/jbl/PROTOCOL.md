@@ -94,12 +94,17 @@ and 13 the phones' name CRCs, 12 the address CRC, 11 the address and more), then
 that order (`qi.b`, BroadcastParse). PairFree reads both layouts.
 
 PairFree first connects over LE to the classic address itself, since JblTray found the Tune
-Flex 2 answers there, and needs no scan for that. Only if that fails within 10 s does it scan,
-for at most 10 s, and take the advert with the model's product id that comes from the classic
-address, carries the CRC of the classic address in bytes 7–8, or carries this phone's name
-CRC; with only name CRCs it takes a device only when exactly one matched. Scanning needs
-Android's BLUETOOTH_SCAN permission: PairFree declares it never used for location, asks for it
-only when the user opens a JBL model, and keeps nothing it saw.
+Flex 2 answers there, and needs no scan for that. The Peak 4 is the exception (`scan_first` in
+`devices.json`): its classic address can take nine seconds to refuse the link while its advert
+answers at once, so PairFree scans first for that model. If the classic address fails within
+10 s, it scans for at most 10 s, and takes the advert with the model's product id that comes
+from the classic address, carries the CRC of the classic address in bytes 7–8, or carries this
+phone's name CRC; with only name CRCs it takes a device only when exactly one matched.
+Scanning needs Android's BLUETOOTH_SCAN permission: PairFree declares it never used for
+location and asks for it only when the user opens a JBL model. It keeps the scanned address in
+the app's settings, for 10 minutes when it is random and 30 days when it is public, and
+reconnects to it directly while it lasts, scanning again only when it stops answering. The
+address itself never goes in a connection report.
 
 ## 4. Commands
 

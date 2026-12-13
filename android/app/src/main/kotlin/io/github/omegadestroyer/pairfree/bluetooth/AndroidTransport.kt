@@ -6,6 +6,7 @@ import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothDevice
 import android.content.Context
 import android.content.pm.PackageManager
+import android.os.Build
 import androidx.core.content.ContextCompat
 import io.github.omegadestroyer.pairfree.brands.GattChannel
 import io.github.omegadestroyer.pairfree.brands.GattSpec
@@ -13,6 +14,7 @@ import io.github.omegadestroyer.pairfree.brands.LeTarget
 import io.github.omegadestroyer.pairfree.brands.LocalTime
 import io.github.omegadestroyer.pairfree.brands.QcyFound
 import io.github.omegadestroyer.pairfree.brands.Transport
+import io.github.omegadestroyer.pairfree.eq.PrefsTextStore
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblModel
 import java.io.IOException
 import java.util.UUID
@@ -24,8 +26,30 @@ import java.util.UUID
  */
 @SuppressLint("MissingPermission") // only used while connecting, which needs the permission; the scan's is asked through mayScan
 class AndroidTransport(private val context: Context?, private val adapter: BluetoothAdapter?) : Transport {
-    private class Target(val device: BluetoothDevice) : LeTarget {
+    private class Target(val device: BluetoothDevice, override val addressTypeName: String? = null) : LeTarget {
         override val address: String get() = device.address
+    }
+
+    private fun target(device: BluetoothDevice) = Target(device, addressTypeOf(device).name.lowercase())
+
+    private val leCache: LeAddressCache? by lazy {
+        context?.let { LeAddressCache(PrefsTextStore(it.getSharedPreferences("pairfree", Context.MODE_PRIVATE))) }
+    }
+
+    @Suppress("InlinedApi")
+    private fun addressTypeOf(device: BluetoothDevice): LeAddressCache.AddressType = try {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            when (device.addressType) {
+                BluetoothDevice.ADDRESS_TYPE_PUBLIC -> LeAddressCache.AddressType.PUBLIC
+                BluetoothDevice.ADDRESS_TYPE_RANDOM -> LeAddressCache.AddressType.RANDOM
+                BluetoothDevice.ADDRESS_TYPE_ANONYMOUS -> LeAddressCache.AddressType.ANONYMOUS
+                else -> LeAddressCache.AddressType.UNKNOWN
+            }
+        } else {
+            LeAddressCache.AddressType.UNKNOWN
+        }
+    } catch (_: SecurityException) {
+        LeAddressCache.AddressType.UNKNOWN
     }
 
     private fun remote(address: String): BluetoothDevice = adapter?.getRemoteDevice(address) ?: throw IOException("no Bluetooth adapter")
@@ -121,14 +145,59 @@ class AndroidTransport(private val context: Context?, private val adapter: Bluet
         AppleLink(adapter ?: throw IOException("no Bluetooth adapter"), remote(address), log)
 
     override suspend fun findJbl(model: JblModel, address: String, log: (String) -> Unit): LeTarget? =
-        adapter?.let { JblFinder(it, log).find(model, address) }?.let(::Target)
+        adapter?.let { JblFinder(it, log).find(model, address) }?.let(::target)
+
+    override fun leMemory(brand: Brand, address: String, model: String?): String? {
+        val cache = leCache ?: return null
+        val bond = try {
+            adapter?.getRemoteDevice(address)?.bondState
+        } catch (_: IllegalArgumentException) {
+            null
+        }
+        val bondText = when (bond) {
+            BluetoothDevice.BOND_BONDED -> "bonded"
+            BluetoothDevice.BOND_BONDING -> "bonding"
+            null -> "no device"
+            else -> "not bonded"
+        }
+        return "${cache.describe(brand, address, model)}; $bondText"
+    }
+
+    override fun rememberedLe(brand: Brand, address: String, model: String?): LeTarget? {
+        val a = adapter ?: return null
+        val paired = try {
+            a.getRemoteDevice(address)
+        } catch (_: IllegalArgumentException) {
+            return null
+        }
+        if (paired.bondState != BluetoothDevice.BOND_BONDED) {
+            leCache?.remove(brand, address)
+            return null
+        }
+        val entry = leCache?.get(brand, address, model) ?: return null
+        return try {
+            Target(a.getRemoteDevice(entry.address), entry.type.name.lowercase())
+        } catch (_: IllegalArgumentException) {
+            leCache?.remove(brand, address)
+            null
+        }
+    }
+
+    override fun rememberLe(brand: Brand, address: String, model: String?, target: LeTarget) {
+        val t = target as? Target ?: return
+        leCache?.put(brand, address, model, t.address, addressTypeOf(t.device))
+    }
+
+    override fun forgetLe(brand: Brand, address: String, model: String?) {
+        leCache?.remove(brand, address)
+    }
 
     override suspend fun findQcy(company: Int, address: String, log: (String) -> Unit): QcyFound? =
-        adapter?.let { QcyFinder(it, log, company).find(address) }?.let { QcyFound(Target(it.device), it.advert) }
+        adapter?.let { QcyFinder(it, log, company).find(address) }?.let { QcyFound(target(it.device), it.advert) }
 
     override suspend fun findSennheiser(names: List<String>, address: String, log: (String) -> Unit): LeTarget? =
-        adapter?.let { SennheiserFinder(it, log).find(names, address) }?.let(::Target)
+        adapter?.let { SennheiserFinder(it, log).find(names, address) }?.let(::target)
 
     override suspend fun findNamedLe(names: List<String>, address: String, log: (String) -> Unit): LeTarget? =
-        adapter?.let { SkullcandyFinder(it, log).find(names, address) }?.let(::Target)
+        adapter?.let { SkullcandyFinder(it, log).find(names, address) }?.let(::target)
 }

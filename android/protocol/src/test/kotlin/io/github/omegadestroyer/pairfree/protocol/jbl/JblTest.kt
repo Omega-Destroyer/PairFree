@@ -599,6 +599,12 @@ class JblTest {
         assertEquals(JblP4Packet.set(JblP4.FEATURE_LOW_VOLUME_EQ to byteArrayOf(0x7F)), p4.change(SettingChange.Toggle("jbl_low_volume_eq", false))!!.single())
     }
 
+    @Test
+    fun thePeak4ScansBeforeTryingTheClassicAddress() {
+        assertTrue(model("JBL Endurance Peak 4").scanFirst, "its classic address can take nine seconds to refuse the LE link")
+        assertFalse(model("JBL Tune Flex 2").scanFirst, "the Tune Flex 2 answers on the classic address")
+    }
+
     private fun anc(name: String): Int = Command.ANC_MODE.labels.entries.first { it.value == name }.key
 
     private companion object {

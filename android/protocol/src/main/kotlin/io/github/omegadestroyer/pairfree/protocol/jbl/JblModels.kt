@@ -69,6 +69,11 @@ public data class JblModel(
      * "left:set=tap,double,triple,hold;set=...|right:...", an empty action for a gesture the set does not write (devices.json ui4_gestures; section 4.9.1).
      */
     val ui4Gestures: String? = null,
+    /**
+     * Find the earbuds by their LE advert before trying the classic address (devices.json scan_first). The Peak 4's
+     * classic address can take nine seconds to refuse the LE link while its advert answers at once.
+     */
+    val scanFirst: Boolean = false,
 ) {
     /** [ui4Gestures] by side and set: the actions of tap, double tap, triple tap and hold, null where the set leaves the gesture alone. */
     public val ui4Sets: Map<String, Map<String, List<Int?>>> get() = ui4Gestures?.split('|')?.associate { side ->

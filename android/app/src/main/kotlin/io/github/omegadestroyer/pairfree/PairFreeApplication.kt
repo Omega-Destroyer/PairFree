@@ -28,8 +28,10 @@ import io.github.omegadestroyer.pairfree.bluetooth.withoutLeTwins
 import io.github.omegadestroyer.pairfree.eq.EqOpener
 import io.github.omegadestroyer.pairfree.eq.PrefsTextStore
 import io.github.omegadestroyer.pairfree.eq.Equalizer
+import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Identify
+import io.github.omegadestroyer.pairfree.protocol.Kind
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -41,6 +43,7 @@ import io.github.omegadestroyer.pairfree.brands.modelOf
 import io.github.omegadestroyer.pairfree.protocol.offers
 import io.github.omegadestroyer.pairfree.protocol.widget.ToggleKeys
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONException
@@ -66,6 +69,19 @@ private data class WidgetInputs(
     val groups: List<io.github.omegadestroyer.pairfree.protocol.SettingGroup>,
     val eq: io.github.omegadestroyer.pairfree.eq.EqState?,
 )
+
+/** The state values the widget cache and its switches read; battery and other updates must not redraw it. */
+private val WIDGET_COMMANDS: Set<Command> = buildSet {
+    add(Command.FIRMWARE_VERSION)
+    add(Command.BATTERY_RIGHT)
+    add(Command.ANC_MODE)
+    add(Command.ANC_LEVEL)
+    add(Command.TRANSPARENCY_LEVEL)
+    addAll(Command.entries.filter { it.kind == Kind.SWITCH })
+}
+
+private fun EarbudState.forWidgets(): EarbudState =
+    if (values.keys.all { it in WIDGET_COMMANDS }) this else copy(values = values.filterKeys { it in WIDGET_COMMANDS })
 
 /** The process's [Hub]. */
 val Context.hub: Hub get() = (applicationContext as PairFreeApplication).hub
@@ -261,7 +277,9 @@ class Hub(private val app: Application) {
         // The home screen widget follows the earbuds and their state, and remembers what connected earbuds show that the tables
         // do not give (docs/DESIGN.md, Widget).
         scope.launch {
-            combine(connection.status, connection.state, connection.settings, equalizer.state) { status, state, groups, eq -> WidgetInputs(status, state, groups, eq) }.collect { (status, state, groups, eq) ->
+            combine(connection.status, connection.state, connection.settings, equalizer.state) { status, state, groups, eq ->
+                WidgetInputs(status, state.forWidgets(), groups, eq)
+            }.distinctUntilChanged().collect { (status, state, groups, eq) ->
                 if (status is LinkStatus.Connected) {
                     val device = status.device
                     WidgetCache.record(prefs, device, state, eq.takeIf { equalizer.openFor == device.address })

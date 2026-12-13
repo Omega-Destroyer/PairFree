@@ -96,6 +96,7 @@
     <string name="firmware">固件 %1$s</string>
     <string name="switch_earbuds">切换</string>
     <string name="reading">正在读取耳机…</string>
+    <string name="waiting_pairing">正在等待耳机配对…</string>
     <string name="battery">电量</string>
     <string name="left">左耳</string>
     <string name="right">右耳</string>

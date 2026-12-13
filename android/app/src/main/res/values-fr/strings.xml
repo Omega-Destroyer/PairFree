@@ -95,6 +95,7 @@
     <string name="firmware">Micrologiciel %1$s</string>
     <string name="switch_earbuds">Changer</string>
     <string name="reading">Lecture des écouteurs…</string>
+    <string name="waiting_pairing">En attente de l’appairage des écouteurs…</string>
     <string name="battery">Batterie</string>
     <string name="left">Gauche</string>
     <string name="right">Droite</string>

@@ -28,9 +28,14 @@ import io.github.omegadestroyer.pairfree.protocol.jbl.JblTalk
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblWallClock
 import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
 import kotlinx.io.IOException
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.selects.select
+import kotlinx.coroutines.withTimeout
 
 /** JBL (docs/jbl/PROTOCOL.md). */
 object JblSpec : BrandSpec(Brand.JBL) {
@@ -92,21 +97,17 @@ object JblSpec : BrandSpec(Brand.JBL) {
         val spec = GattSpec(if (airoha) GattUuids.AIROHA else GattUuids.HARMAN, rawNotify = rawNotify, rawPreamble = preamble)
         fun gatt(target: LeTarget) = env.hold(transport.gatt(target, spec, env.linkLog))
         transport.jblMemory(model, device.address)?.let { env.log?.invoke(it) }
+        var scanned = false
         // A scan's address stays good for a while; connecting straight to it skips both the scan and its hand-over to connect.
         transport.rememberedJbl(model, device.address)?.let { remembered ->
             env.note("LE (GATT) on the remembered address, security mode ${model.security}")
-            val link = try {
-                withTimeoutOrNull(REMEMBERED_MS) { gatt(remembered).apply { connect() } }
-            } catch (e: IOException) {
-                env.log?.invoke("remembered LE address: ${e.message}")
-                null
-            }
-            if (link != null) return link
-            transport.forgetJbl(model, device.address)
-            env.log?.invoke("remembered LE address did not answer; scanning")
+            scanned = transport.mayScan
+            rememberedOrScan(env, model, device, transport, spec, remembered)?.let { return it }
+            env.log?.invoke("remembered LE address or scan did not connect; using the classic address")
         }
         // The Peak 4's classic address can take nine seconds to refuse the link while its advert answers at once.
-        if (model.scanFirst && transport.mayScan) {
+        if (!scanned && model.scanFirst && transport.mayScan) {
+            scanned = true
             env.log?.invoke("scanning for the LE address")
             val found = transport.findJbl(model, device.address, env.linkLog)
             if (found != null) {
@@ -130,6 +131,7 @@ object JblSpec : BrandSpec(Brand.JBL) {
         }
         currentCoroutineContext().ensureActive()   // not after a disconnect closed the first try
         if (!transport.mayScan) throw ScanNotAllowed()
+        if (scanned) throw IOException("not found over LE")
         val found = transport.findJbl(model, device.address, env.linkLog) ?: throw IOException("not found over LE")
         transport.rememberJbl(model, device.address, found)
         env.log?.invoke("scanned LE address type: ${found.addressTypeName ?: "unknown"}")
@@ -139,6 +141,127 @@ object JblSpec : BrandSpec(Brand.JBL) {
         } catch (e: IOException) {
             transport.forgetJbl(model, device.address)
             throw e
+        }
+    }
+
+    /** Tries the remembered address and a scan at the same time, so a sleeping earbud's scan does not wait for the 1 s timeout. */
+    internal suspend fun rememberedOrScan(
+        env: OpenEnv,
+        model: JblModel,
+        device: Paired,
+        transport: Transport,
+        spec: GattSpec,
+        remembered: LeTarget,
+    ): ControlLink? = coroutineScope {
+        val scan = if (transport.mayScan) async {
+            val found = try {
+                transport.findJbl(model, device.address, env.linkLog)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                env.log?.invoke("scan failed: ${e.message}")
+                null
+            }
+            if (found != null) JblAttempt.Scanned(found) else JblAttempt.NoScan
+        } else null
+        val directLink = try {
+            env.hold(transport.gatt(remembered, spec, env.linkLog))
+        } catch (e: IOException) {
+            env.log?.invoke("remembered LE address: ${e.message}")
+            transport.forgetJbl(model, device.address)
+            return@coroutineScope when (val found = scan?.await()) {
+                is JblAttempt.Scanned -> scannedLink(env, model, device, transport, spec, found.target)
+                else -> null
+            }
+        }
+        val direct = async {
+            try {
+                withTimeout(REMEMBERED_MS) { directLink.connect() }
+                JblAttempt.Direct(directLink)
+            } catch (e: TimeoutCancellationException) {
+                directLink.close()
+                JblAttempt.DirectFailed(IOException("remembered address did not answer"))
+            } catch (e: CancellationException) {
+                directLink.close()
+                throw e
+            } catch (e: Exception) {
+                directLink.close()
+                JblAttempt.DirectFailed(e as? IOException ?: IOException(e.message ?: "remembered address failed"))
+            }
+        }
+
+        if (scan == null) {
+            return@coroutineScope when (val result = direct.await()) {
+                is JblAttempt.Direct -> result.link
+                is JblAttempt.DirectFailed -> {
+                    env.log?.invoke("remembered LE address: ${result.error.message}")
+                    transport.forgetJbl(model, device.address)
+                    null
+                }
+                else -> null
+            }
+        }
+
+        when (val first = select<JblAttempt> {
+            direct.onAwait { it }
+            scan.onAwait { it }
+        }) {
+            is JblAttempt.Direct -> {
+                scan.cancel()
+                first.link
+            }
+            is JblAttempt.Scanned -> {
+                direct.cancel()
+                directLink.close()
+                env.log?.invoke("scan found the earbuds before the remembered address answered")
+                scannedLink(env, model, device, transport, spec, first.target)
+            }
+            is JblAttempt.DirectFailed -> {
+                env.log?.invoke("remembered LE address: ${first.error.message}")
+                when (val second = scan.await()) {
+                    is JblAttempt.Scanned -> scannedLink(env, model, device, transport, spec, second.target)
+                    else -> {
+                        transport.forgetJbl(model, device.address)
+                        null
+                    }
+                }
+            }
+            is JblAttempt.NoScan -> when (val second = direct.await()) {
+                is JblAttempt.Direct -> second.link
+                is JblAttempt.DirectFailed -> {
+                    env.log?.invoke("remembered LE address: ${second.error.message}")
+                    transport.forgetJbl(model, device.address)
+                    null
+                }
+                else -> null
+            }
+        }
+    }
+
+    private suspend fun scannedLink(
+        env: OpenEnv,
+        model: JblModel,
+        device: Paired,
+        transport: Transport,
+        spec: GattSpec,
+        target: LeTarget,
+    ): ControlLink? {
+        transport.rememberJbl(model, device.address, target)
+        env.log?.invoke("scanned LE address type: ${target.addressTypeName ?: "unknown"}")
+        env.note("LE (GATT) on the address the scan found, security mode ${model.security}")
+        val link = try {
+            env.hold(transport.gatt(target, spec, env.linkLog))
+        } catch (e: IOException) {
+            transport.forgetJbl(model, device.address)
+            env.log?.invoke("LE on the scanned address: ${e.message}")
+            return null
+        }
+        return try {
+            link.apply { connect() }
+        } catch (e: IOException) {
+            transport.forgetJbl(model, device.address)
+            env.log?.invoke("LE on the scanned address: ${e.message}")
+            null
         }
     }
 
@@ -246,4 +369,11 @@ class AvneraDriver(host: DriverHost, private val device: Paired) : TalkDriver<Av
             reportReplies(talk.replies.mapKeys { it.key.toString() })
         }
     }
+}
+
+private sealed class JblAttempt {
+    class Direct(val link: ControlLink) : JblAttempt()
+    class DirectFailed(val error: IOException) : JblAttempt()
+    class Scanned(val target: LeTarget) : JblAttempt()
+    object NoScan : JblAttempt()
 }

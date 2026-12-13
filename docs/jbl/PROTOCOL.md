@@ -106,10 +106,13 @@ the app's settings, keyed by the paired classic address and model, so a reconnec
 straight to it without scanning. A public LE address is kept for 30 days, a random one for
 10 minutes because it may be a resolvable private address the earbuds rotate (often every
 15 minutes). A remembered address that does not answer within a second, whose bond is gone,
-or whose model changed is forgotten and the scan runs. The address stays on the phone and
-is never put in a connection report or a log. Scanning needs Android's BLUETOOTH_SCAN
-permission: PairFree declares it never used for location, asks for it only when the user
-opens a JBL model, and keeps nothing else it saw.
+or whose model changed is forgotten. The scan runs alongside the remembered attempt: if the
+remembered link is up first it is kept and the scan stops; if the scan finds the earbuds
+first, the remembered link is closed and the scanned one opens, so a sleeping pair is not
+held back by the one-second timeout. The address stays on the phone and is never put in a
+connection report or a log. Scanning needs Android's BLUETOOTH_SCAN permission: PairFree
+declares it never used for location, asks for it only when the user opens a JBL model, and
+keeps nothing else it saw.
 
 ## 4. Commands
 

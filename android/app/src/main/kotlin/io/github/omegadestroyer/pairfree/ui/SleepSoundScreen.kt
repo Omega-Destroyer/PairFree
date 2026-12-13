@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -23,6 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.omegadestroyer.pairfree.R
 import io.github.omegadestroyer.pairfree.sleep.SleepUploadUi
 import io.github.omegadestroyer.pairfree.sleep.SleepUploader
@@ -35,7 +35,7 @@ import io.github.omegadestroyer.pairfree.ui.theme.Look
 @Composable
 internal fun SleepSoundScreen(address: String, uploader: SleepUploader, onClose: () -> Unit) {
     BackHandler(onBack = onClose)
-    val ui by uploader.state.collectAsState()
+    val ui by uploader.state.collectAsStateWithLifecycle()
     var understood by rememberSaveable { mutableStateOf(false) }
     var picked by rememberSaveable { mutableStateOf<Uri?>(null) }
     var name by rememberSaveable { mutableStateOf("") }
@@ -43,7 +43,7 @@ internal fun SleepSoundScreen(address: String, uploader: SleepUploader, onClose:
     var high by rememberSaveable { mutableStateOf(false) }
     // What the confirmation dialog will send: the sound's name and the action.
     var pending by remember { mutableStateOf<Pair<String, () -> Unit>?>(null) }
-    val catalogue by uploader.catalogue.collectAsState()
+    val catalogue by uploader.catalogue.collectAsStateWithLifecycle()
     val c = Look.colors
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {

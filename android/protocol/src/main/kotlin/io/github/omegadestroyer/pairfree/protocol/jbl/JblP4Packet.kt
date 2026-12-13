@@ -157,11 +157,16 @@ public class JblReader(private val race: Boolean = false, private val p4: Boolea
 
 /** One part of a protocol 4 packet too long for one frame ([JblP4Packet.frames]): its command, and the frame as sent. */
 public class JblP4Part(public val command: Int, private val raw: ByteArray) : JblFrame {
+    /** How many parts the packet went out in, and this part's place among them (both from the frame's header). */
+    public val count: Int get() = raw[4].toInt() and 0xFF
+    public val index: Int get() = raw[5].toInt() and 0xFF
+    public val last: Boolean get() = index >= count - 1
+
     override fun bytes(): ByteArray = raw.copyOf()
 
     override fun equals(other: Any?): Boolean = other is JblP4Part && command == other.command && raw.contentEquals(other.raw)
 
     override fun hashCode(): Int = command * 31 + raw.contentHashCode()
 
-    override fun toString(): String = "JblP4Part(${command.toString(16).padStart(4, '0')}, ${raw.size} bytes)"
+    override fun toString(): String = "JblP4Part(${command.toString(16).padStart(4, '0')}, ${index + 1}/$count, ${raw.size} bytes)"
 }

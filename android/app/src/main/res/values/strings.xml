@@ -97,6 +97,7 @@
     <string name="firmware">Firmware %1$s</string>
     <string name="switch_earbuds">Switch</string>
     <string name="reading">Reading the earbuds…</string>
+    <string name="waiting_pairing">Waiting for the earbuds to finish pairing…</string>
     <string name="battery">Battery</string>
     <string name="left">Left</string>
     <string name="right">Right</string>

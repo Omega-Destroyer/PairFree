@@ -294,6 +294,7 @@ private fun HomeScreen(
         if (batteries.isEmpty()) {
             // The older Beats (BCD) have no battery or noise control that PairFree reads: say so instead of waiting for ever.
             if (AppleModels.bcd(device.name) != null) Label(stringResource(R.string.beats_bcd_home))
+            else if (state.pairing == 0) Label(stringResource(R.string.waiting_pairing))
             else if (!reportOnly) Label(stringResource(R.string.reading))
         } else {
             Panel {

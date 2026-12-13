@@ -572,6 +572,12 @@ A read's payload lists feature ids (two bytes each); a write's gives per feature
 value's length (two bytes each) and the value. An answer's or notification's first packet
 starts with a status code (two bytes, 0 when all is well) and then the same records as a write.
 JBL's app splits payloads over 497 bytes into several packets and joins answers by index.
+PairFree sends every protocol 4 packet in parts of the link's MTU less 15 bytes, each with the
+part count and its index, so a link that settles at the least MTU (23) still carries a read
+longer than one ATT write. It asks for the features page by page, at most ten per read: the core
+(product id, firmware, battery, noise, auto-off) first, then the dashboard's settings, PersoniFi,
+the UI4 gestures and finally LE Audio and ambient sound control. A feature the earbuds refuse
+then costs only its own page, not the product id, battery or noise.
 
 Features PairFree uses (`DeviceInfoFeature5`): `4` product id (two bytes), `12` firmware (its
 bytes, shown joined by dots), `13` and `14` the left and right earbud's battery, `7939` the
@@ -623,8 +629,9 @@ device.
 - **Mode 2** (Tune 530/535/730/735/520BT2, Tune 680/780/785NC, Sense Pro, Soundgear Clips, Junior
   Free, Endurance Pace, Run 3 and Peak 4): the app waits for the earbuds to report PairingStatus
   (feature `46`) = 1, which arrives on `...0001` as a normal frame, before it treats the link as
-  up. It never bonds itself, so this reflects the ordinary Bluetooth pairing. PairFree does not
-  block on it: its reads simply go unanswered until the earbuds are ready, as for any brand.
+  up. It never bonds itself, so this reflects the ordinary Bluetooth pairing. PairFree asks for
+  PairingStatus first and sends the rest of the reads once it reports 1; if it never does, a
+  second start 3 s later reads anyway (JblSession.start, JblTalk.pacing).
 - **Mode 3** (Live Beam, Buds and Flex 4): the app subscribes `...0003`, writes the checksum of
   this phone's Bluetooth name (CRC-16/ARC, section 3) as feature `7` to `...0003`, waits up to 1 s
   for the earbuds to echo it, then carries on regardless. PairFree writes the checksum and carries
@@ -656,11 +663,13 @@ sends them in JBL's app (owner, 2026-11-04), and no other.
   app gives them says; it does not compare them for these models.
 - Which models' LE side answers on the classic address, as the Tune Flex 2's does.
 - Whether the feature-family headphones (Junior, Quantum 360) answer the battery read `25`.
-- Protocol 4 has no recorded frame yet: sections 6 and 7 are from JBL's app alone.
+- Protocol 4's feature reads are recorded from the Peak 4 (`data/jbl/reports/2151_*.txt`);
+  the security steps themselves have no recording yet.
 - Section 4.8's settings have no recorded frame: they are from JBL's app alone. Whether the sound
   effect and audio limiter act on calls alone, as JBL's configs group them.
 - Whether a security-mode model answers commands before its step (mode 2's pairing report, mode
-  3's host checksum) is unknown; PairFree runs the step but does not block on it.
+  3's host checksum) is unknown; PairFree asks mode 2's PairingStatus before the reads and writes
+  mode 3's checksum without waiting.
 - What the acknowledgement's status values mean; PairFree reads a setting back rather than
   trusting them.
 - The equalizer (section 11) has no recorded frame: whether the earbuds answer the reads as JBL's app expects,

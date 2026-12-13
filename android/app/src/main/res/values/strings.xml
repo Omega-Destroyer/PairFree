@@ -1038,6 +1038,10 @@
     <string name="status_battery_right">R %1$s</string>
     <string name="status_battery_one">Battery %1$s</string>
     <string name="copy_report">Copy device report</string>
+    <string name="report_detail">Device report detail</string>
+    <string name="report_detail_concise">Concise — what the earbuds answered</string>
+    <string name="report_detail_medium">With connection details — no Bluetooth frames</string>
+    <string name="report_detail_full">Everything — including Bluetooth frames</string>
     <string name="report_copied">Copied. Paste it into a device report issue on the project page to help support these earbuds.</string>
     <string name="missing_device">Missing your earbuds?</string>
     <string name="missing_device_pick">Which paired device is missing?</string>

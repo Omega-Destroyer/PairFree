@@ -87,6 +87,19 @@ object JblSpec : BrandSpec(Brand.JBL) {
         val preamble = if (model.security == 3) hostNameCrc(transport.hostName()) else null
         val spec = GattSpec(if (airoha) GattUuids.AIROHA else GattUuids.HARMAN, rawNotify = rawNotify, rawPreamble = preamble)
         fun gatt(target: LeTarget) = env.hold(transport.gatt(target, spec, env.linkLog))
+        // The Peak 4's classic address can take nine seconds to refuse the link while its advert answers at once.
+        if (model.scanFirst && transport.mayScan) {
+            env.log?.invoke("scanning for the LE address")
+            val found = transport.findJbl(model, device.address, env.linkLog)
+            if (found != null) {
+                env.note("LE (GATT) on the address the scan found, security mode ${model.security}")
+                try {
+                    return gatt(found).apply { connect() }
+                } catch (e: IOException) {
+                    env.log?.invoke("LE on the scanned address: ${e.message}")
+                }
+            }
+        }
         try {
             env.note("LE (GATT) on the classic address, security mode ${model.security}")
             return gatt(transport.at(device.address)).apply { connect() }

@@ -97,9 +97,13 @@ PairFree first connects over LE to the classic address itself, since JblTray fou
 Flex 2 answers there, and needs no scan for that. Only if that fails within 10 s does it scan,
 for at most 10 s, and take the advert with the model's product id that comes from the classic
 address, carries the CRC of the classic address in bytes 7–8, or carries this phone's name
-CRC; with only name CRCs it takes a device only when exactly one matched. Scanning needs
-Android's BLUETOOTH_SCAN permission: PairFree declares it never used for location, asks for it
-only when the user opens a JBL model, and keeps nothing it saw.
+CRC; with only name CRCs it takes a device only when exactly one matched. Models whose
+devices.json entry sets `scan_first` (the Peak 4) scan first: their classic address can take
+nine seconds to refuse the LE link while the advert answers at once, and the scan found the
+earbuds in under a second in the owner's report. PairFree falls back to the classic address
+when the scan finds nothing or the scanned link fails. Scanning needs Android's
+BLUETOOTH_SCAN permission: PairFree declares it never used for location, asks for it only when
+the user opens a JBL model, and keeps nothing it saw.
 
 ## 4. Commands
 

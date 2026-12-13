@@ -30,6 +30,33 @@ internal class JblLeCache(private val store: TextStore) {
         return Entry(address, type)
     }
 
+    /** What the cache holds for [model], as a connection-report line; never the address itself. */
+    fun describe(model: JblModel, classic: String, now: Long = System.currentTimeMillis()): String {
+        val key = key(classic)
+        val text = store.get(key) ?: return "JBL memory: none"
+        val parts = text.split('|', limit = 4)
+        if (parts.size != 4) {
+            store.remove(key)
+            return "JBL memory: unreadable"
+        }
+        val type = runCatching { AddressType.valueOf(parts[1]) }.getOrNull()
+        val at = parts[2].toLongOrNull()
+        if (parts[0].isBlank() || type == null || at == null || at < 0 || parts[3] != model.name) {
+            store.remove(key)
+            return "JBL memory: invalid"
+        }
+        if (type == AddressType.ANONYMOUS) {
+            store.remove(key)
+            return "JBL memory: anonymous, not kept"
+        }
+        val age = now - at
+        if (age < 0 || age > ttl(type)) {
+            store.remove(key)
+            return "JBL memory: expired (${type.name.lowercase()}, ${(age / 60_000).coerceAtLeast(0)} min old)"
+        }
+        return "JBL memory: ${type.name.lowercase()}, ${age / 60_000} min old"
+    }
+
     fun put(model: JblModel, classic: String, address: String, type: AddressType, now: Long = System.currentTimeMillis()) {
         val key = key(classic)
         if (address.isBlank() || type == AddressType.ANONYMOUS) {

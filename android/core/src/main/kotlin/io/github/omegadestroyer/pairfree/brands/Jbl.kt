@@ -91,6 +91,7 @@ object JblSpec : BrandSpec(Brand.JBL) {
         val preamble = if (model.security == 3) hostNameCrc(transport.hostName()) else null
         val spec = GattSpec(if (airoha) GattUuids.AIROHA else GattUuids.HARMAN, rawNotify = rawNotify, rawPreamble = preamble)
         fun gatt(target: LeTarget) = env.hold(transport.gatt(target, spec, env.linkLog))
+        transport.jblMemory(model, device.address)?.let { env.log?.invoke(it) }
         // A scan's address stays good for a while; connecting straight to it skips both the scan and its hand-over to connect.
         transport.rememberedJbl(model, device.address)?.let { remembered ->
             env.note("LE (GATT) on the remembered address, security mode ${model.security}")
@@ -110,6 +111,7 @@ object JblSpec : BrandSpec(Brand.JBL) {
             val found = transport.findJbl(model, device.address, env.linkLog)
             if (found != null) {
                 transport.rememberJbl(model, device.address, found)
+                env.log?.invoke("scanned LE address type: ${found.addressTypeName ?: "unknown"}")
                 env.note("LE (GATT) on the address the scan found, security mode ${model.security}")
                 try {
                     return gatt(found).apply { connect() }
@@ -130,6 +132,7 @@ object JblSpec : BrandSpec(Brand.JBL) {
         if (!transport.mayScan) throw ScanNotAllowed()
         val found = transport.findJbl(model, device.address, env.linkLog) ?: throw IOException("not found over LE")
         transport.rememberJbl(model, device.address, found)
+        env.log?.invoke("scanned LE address type: ${found.addressTypeName ?: "unknown"}")
         env.note("LE (GATT) on the address the scan found")
         return try {
             gatt(found).apply { connect() }

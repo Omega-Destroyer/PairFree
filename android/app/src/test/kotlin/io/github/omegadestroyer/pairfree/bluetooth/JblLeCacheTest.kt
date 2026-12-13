@@ -82,6 +82,40 @@ class JblLeCacheTest {
     }
 
     @Test
+    fun describeSaysWhenThereIsNoEntry() {
+        assertEquals("JBL memory: none", JblLeCache(MapStore()).describe(model, classic, now = 0))
+    }
+
+    @Test
+    fun describeSaysTheTypeAndAge() {
+        val store = MapStore()
+        val cache = JblLeCache(store)
+        cache.put(model, classic, le, JblLeCache.AddressType.RANDOM, now = 0)
+
+        assertEquals("JBL memory: random, 3 min old", cache.describe(model, classic, now = 3 * MINUTE))
+    }
+
+    @Test
+    fun describeSaysWhenTheEntryExpired() {
+        val store = MapStore()
+        val cache = JblLeCache(store)
+        cache.put(model, classic, le, JblLeCache.AddressType.RANDOM, now = 0)
+
+        assertEquals("JBL memory: expired (random, 16 min old)", cache.describe(model, classic, now = 16 * MINUTE))
+        assertTrue(store.map.isEmpty())
+    }
+
+    @Test
+    fun describeSaysWhenTheModelChanged() {
+        val store = MapStore()
+        val cache = JblLeCache(store)
+        cache.put(model, classic, le, JblLeCache.AddressType.PUBLIC, now = 0)
+
+        assertEquals("JBL memory: invalid", cache.describe(other, classic, now = 0))
+        assertTrue(store.map.isEmpty())
+    }
+
+    @Test
     fun removeDropsTheAddress() {
         val store = MapStore()
         val cache = JblLeCache(store)

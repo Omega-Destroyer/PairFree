@@ -1,0 +1,37 @@
+{
+  "vectors": [
+    {
+      "name": "OPOv1 capability read, inner packet",
+      "input": {
+        "command": 256,
+        "sequence": 0,
+        "payload": ""
+      },
+      "bytes": "00 01 00 00 00",
+      "evidence": "Packet.java inner layout plus 0100 in PollCommandManager",
+      "status": "inferred"
+    },
+    {
+      "name": "OPOv1 capability read, outer TLV frame",
+      "input": {
+        "inner": "00 01 00 00 00",
+        "control": 0,
+        "reserved": 0
+      },
+      "bytes": "AA 07 00 00 00 01 00 00 00",
+      "evidence": "OPPOv1Wrapper and Packet layout; analytical example only",
+      "status": "inferred"
+    },
+    {
+      "name": "Realme 0404 noise write payload",
+      "input": {
+        "left/right selector": 1,
+        "noise type": 1,
+        "mode": 1
+      },
+      "bytes": "04 04 00 03 01 01 01",
+      "evidence": "SetCommandManager.m45452a; hand-built inner packet, no outer TLV bytes",
+      "status": "inferred"
+    }
+  ]
+}

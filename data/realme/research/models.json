@@ -1,0 +1,2075 @@
+{
+  "models": [
+    {
+      "name": "realme Buds Air 2",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air 2"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Air 2",
+      "status": "read"
+    },
+    {
+      "name": "DIZO GoPods",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "DIZO GoPods"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for DIZO GoPods",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Air 2 Neo",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air 2 Neo"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Air 2 Neo",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Q2 TWS",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Q2 TWS"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Q2 TWS",
+      "status": "read"
+    },
+    {
+      "name": "DIZO GoPods Neo",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "DIZO GoPods Neo"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for DIZO GoPods Neo",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Wireless 2",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Wireless 2"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Wireless 2",
+      "status": "read"
+    },
+    {
+      "name": "DIZO Wireless Pro",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "DIZO Wireless Pro"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for DIZO Wireless Pro",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Q2",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Q2"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Q2",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Q2 Neo",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Q2 Neo"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Q2 Neo",
+      "status": "read"
+    },
+    {
+      "name": "DIZO GoPods D",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "DIZO GoPods D"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for DIZO GoPods D",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Wireless 2 Neo",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Wireless 2 Neo"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Wireless 2 Neo",
+      "status": "read"
+    },
+    {
+      "name": "DIZO Wireless",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "DIZO Wireless"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for DIZO Wireless",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Wireless 2S",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Wireless 2S"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Wireless 2S",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Air 3S",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air 3S"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Air 3S",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Q3",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Q3"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Q3",
+      "status": "read"
+    },
+    {
+      "name": "realme KFC",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme KFC"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme KFC",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Air 5",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air 5"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Air 5",
+      "status": "read"
+    },
+    {
+      "name": "DIZO Wireless Power",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "DIZO Wireless Power"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for DIZO Wireless Power",
+      "status": "read"
+    },
+    {
+      "name": "DIZO Wireless Active",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "DIZO Wireless Active"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for DIZO Wireless Active",
+      "status": "read"
+    },
+    {
+      "name": "realme Cobble Speaker",
+      "kind": "speaker",
+      "bluetooth_names": [
+        "realme Cobble Speaker"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "volume",
+        "power",
+        "stereo pairing",
+        "party/multi-speaker linking",
+        "firmware version"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Cobble Speaker",
+      "status": "read"
+    },
+    {
+      "name": "realme Cobble Bluetooth Speaker",
+      "kind": "speaker",
+      "bluetooth_names": [
+        "realme Cobble Bluetooth Speaker"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "volume",
+        "power",
+        "stereo pairing",
+        "party/multi-speaker linking",
+        "firmware version"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Cobble Bluetooth Speaker",
+      "status": "read"
+    },
+    {
+      "name": "DIZO Speaker",
+      "kind": "speaker",
+      "bluetooth_names": [
+        "DIZO Speaker"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "volume",
+        "power",
+        "stereo pairing",
+        "party/multi-speaker linking",
+        "firmware version"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for DIZO Speaker",
+      "status": "read"
+    },
+    {
+      "name": "realme Pocket Speaker",
+      "kind": "speaker",
+      "bluetooth_names": [
+        "realme Pocket Speaker"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "volume",
+        "power",
+        "stereo pairing",
+        "party/multi-speaker linking",
+        "firmware version"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Pocket Speaker",
+      "status": "read"
+    },
+    {
+      "name": "realme Pocket Bluetooth Speaker",
+      "kind": "speaker",
+      "bluetooth_names": [
+        "realme Pocket Bluetooth Speaker"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "volume",
+        "power",
+        "stereo pairing",
+        "party/multi-speaker linking",
+        "firmware version"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Pocket Bluetooth Speaker",
+      "status": "read"
+    },
+    {
+      "name": "realme B3 Speaker",
+      "kind": "speaker",
+      "bluetooth_names": [
+        "realme B3 Speaker"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "volume",
+        "power",
+        "stereo pairing",
+        "party/multi-speaker linking",
+        "firmware version"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme B3 Speaker",
+      "status": "read"
+    },
+    {
+      "name": "DIZO Speaker Neo",
+      "kind": "speaker",
+      "bluetooth_names": [
+        "DIZO Speaker Neo"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "volume",
+        "power",
+        "stereo pairing",
+        "party/multi-speaker linking",
+        "firmware version"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for DIZO Speaker Neo",
+      "status": "read"
+    },
+    {
+      "name": "realme Brick Speaker",
+      "kind": "speaker",
+      "bluetooth_names": [
+        "realme Brick Speaker"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "volume",
+        "power",
+        "stereo pairing",
+        "party/multi-speaker linking",
+        "firmware version"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Brick Speaker",
+      "status": "read"
+    },
+    {
+      "name": "realme Bluetooth Speaker B20",
+      "kind": "speaker",
+      "bluetooth_names": [
+        "realme Bluetooth Speaker B20"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "volume",
+        "power",
+        "stereo pairing",
+        "party/multi-speaker linking",
+        "firmware version"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Bluetooth Speaker B20",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Air 3 Neo",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air 3 Neo"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Air 3 Neo",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Air 3 Lite",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air 3 Lite"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Air 3 Lite",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds T100",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds T100"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds T100",
+      "status": "read"
+    },
+    {
+      "name": "realme TechLife Buds T100",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme TechLife Buds T100"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme TechLife Buds T100",
+      "status": "read"
+    },
+    {
+      "name": "DIZO Wireless Dash",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "DIZO Wireless Dash"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for DIZO Wireless Dash",
+      "status": "read"
+    },
+    {
+      "name": "DIZO Buds P",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "DIZO Buds P"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for DIZO Buds P",
+      "status": "read"
+    },
+    {
+      "name": "DIZO Buds Z",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "DIZO Buds Z"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for DIZO Buds Z",
+      "status": "read"
+    },
+    {
+      "name": "DIZO Buds Z Pro",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "DIZO Buds Z Pro"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for DIZO Buds Z Pro",
+      "status": "read"
+    },
+    {
+      "name": "DIZO Buds Z Power",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "DIZO Buds Z Power"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for DIZO Buds Z Power",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Air 3",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air 3"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Air 3",
+      "status": "read"
+    },
+    {
+      "name": "Lambo",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Lambo"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for Lambo",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Q2s",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Q2s"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Q2s",
+      "status": "read"
+    },
+    {
+      "name": "carter",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "carter"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for carter",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Wireless 3",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Wireless 3"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Wireless 3",
+      "status": "read"
+    },
+    {
+      "name": "realme beethoven",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme beethoven"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme beethoven",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Air 5 Pro",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air 5 Pro"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Air 5 Pro",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds T300",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds T300"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds T300",
+      "status": "read"
+    },
+    {
+      "name": "realme evolution",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme evolution"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme evolution",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Wireless 3 Neo",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Wireless 3 Neo"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Wireless 3 Neo",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds T110",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds T110"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds T110",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Air6 Pro",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air6 Pro"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Air6 Pro",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Air6",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air6"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Air6",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds N1 Pro",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds N1 Pro"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds N1 Pro",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds T310",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds T310"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds T310",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds N1",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds N1"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds N1",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds T01",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds T01"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds T01",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Wireless 5 ANC",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Wireless 5 ANC"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Wireless 5 ANC",
+      "status": "read"
+    },
+    {
+      "name": "realme TechLife Wireless Z3ANC",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme TechLife Wireless Z3ANC"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme TechLife Wireless Z3ANC",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Air7",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air7"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Air7",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Air7 Pro",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air7 Pro"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Air7 Pro",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Air8 Pro",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air8 Pro"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Air8 Pro",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds T02",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds T02"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds T02",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds T200 Lite",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds T200 Lite"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds T200 Lite",
+      "status": "read"
+    },
+    {
+      "name": "realme TechLife Buds T200 Lite",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme TechLife Buds T200 Lite"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme TechLife Buds T200 Lite",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds T200",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds T200"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds T200",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds T200x",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds T200x"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds T200x",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Clip",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Clip"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Clip",
+      "status": "read"
+    },
+    {
+      "name": "realme TechLife Buds",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme TechLife Buds"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme TechLife Buds",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds T300 Pro",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds T300 Pro"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds T300 Pro",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds T500 Pro",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds T500 Pro"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds T500 Pro",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds T500 Pro HP Ed",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds T500 Pro HP Ed"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds T500 Pro HP Ed",
+      "status": "read"
+    },
+    {
+      "name": "realme TechLife Buds T500 Pro",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme TechLife Buds T500 Pro"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme TechLife Buds T500 Pro",
+      "status": "read"
+    },
+    {
+      "name": "realme TechLife Buds T500",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme TechLife Buds T500"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme TechLife Buds T500",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Air8",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air8"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Air8",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Wireless 6 Neo",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Wireless 6 Neo"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Wireless 6 Neo",
+      "status": "read"
+    },
+    {
+      "name": "realme TechLife Wireless Z3",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme TechLife Wireless Z3"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme TechLife Wireless Z3",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Wireless Pro",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Wireless Pro"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Wireless Pro",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Air",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Air",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Air-GFP",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air-GFP"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Air-GFP",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Air Neo",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air Neo"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Air Neo",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Q",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Q"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Q",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Qs",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Qs"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Qs",
+      "status": "read"
+    },
+    {
+      "name": "realme Buds Air Pro",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "realme Buds Air Pro"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for realme Buds Air Pro",
+      "status": "read"
+    },
+    {
+      "name": "RMA210",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "RMA210"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for RMA210",
+      "status": "read"
+    },
+    {
+      "name": "RMA2003",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "RMA2003"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for RMA2003",
+      "status": "read"
+    },
+    {
+      "name": "RMA2008",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "RMA2008"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for RMA2008",
+      "status": "read"
+    },
+    {
+      "name": "RMA2009",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "RMA2009"
+      ],
+      "product_ids": [],
+      "product_id_source": "runtime product id reported by the device or server whitelist entry; the bundled app does not publish a complete local numeric table",
+      "chip": "blocked: chip/firmware-specific mapping is in the server whitelist or can differ within a marketing name; checked: HeadsetUtil and IotVendorManager",
+      "features": [
+        "battery",
+        "noise control",
+        "equalizer",
+        "touch controls",
+        "in-ear detection",
+        "multipoint",
+        "game/low-latency mode",
+        "find my earbuds",
+        "firmware version",
+        "codec selection",
+        "hearing test"
+      ],
+      "evidence": "HeadsetUtil or IotVendorManager bundled Bluetooth-name mapping for RMA2009",
+      "status": "read"
+    }
+  ]
+}

@@ -36,9 +36,6 @@ import kotlinx.coroutines.withTimeoutOrNull
 object JblSpec : BrandSpec(Brand.JBL) {
     override val officialApp = "JBL Headphones"
 
-    /** The LE target a scan found, by the paired classic address, so a reconnect skips the scan. */
-    private val scannedTargets = mutableMapOf<String, LeTarget>()
-
     /** How long a remembered LE address may take before the scan takes over. */
     private const val REMEMBERED_MS = 1_000L
 
@@ -95,7 +92,7 @@ object JblSpec : BrandSpec(Brand.JBL) {
         val spec = GattSpec(if (airoha) GattUuids.AIROHA else GattUuids.HARMAN, rawNotify = rawNotify, rawPreamble = preamble)
         fun gatt(target: LeTarget) = env.hold(transport.gatt(target, spec, env.linkLog))
         // A scan's address stays good for a while; connecting straight to it skips both the scan and its hand-over to connect.
-        scannedTargets[device.address]?.let { remembered ->
+        transport.rememberedJbl(model, device.address)?.let { remembered ->
             env.note("LE (GATT) on the remembered address, security mode ${model.security}")
             val link = try {
                 withTimeoutOrNull(REMEMBERED_MS) { gatt(remembered).apply { connect() } }
@@ -104,7 +101,7 @@ object JblSpec : BrandSpec(Brand.JBL) {
                 null
             }
             if (link != null) return link
-            scannedTargets.remove(device.address)
+            transport.forgetJbl(model, device.address)
             env.log?.invoke("remembered LE address did not answer; scanning")
         }
         // The Peak 4's classic address can take nine seconds to refuse the link while its advert answers at once.
@@ -112,12 +109,12 @@ object JblSpec : BrandSpec(Brand.JBL) {
             env.log?.invoke("scanning for the LE address")
             val found = transport.findJbl(model, device.address, env.linkLog)
             if (found != null) {
-                scannedTargets[device.address] = found
+                transport.rememberJbl(model, device.address, found)
                 env.note("LE (GATT) on the address the scan found, security mode ${model.security}")
                 try {
                     return gatt(found).apply { connect() }
                 } catch (e: IOException) {
-                    scannedTargets.remove(device.address)
+                    transport.forgetJbl(model, device.address)
                     env.log?.invoke("LE on the scanned address: ${e.message}")
                 }
             }
@@ -132,12 +129,12 @@ object JblSpec : BrandSpec(Brand.JBL) {
         currentCoroutineContext().ensureActive()   // not after a disconnect closed the first try
         if (!transport.mayScan) throw ScanNotAllowed()
         val found = transport.findJbl(model, device.address, env.linkLog) ?: throw IOException("not found over LE")
-        scannedTargets[device.address] = found
+        transport.rememberJbl(model, device.address, found)
         env.note("LE (GATT) on the address the scan found")
         return try {
             gatt(found).apply { connect() }
         } catch (e: IOException) {
-            scannedTargets.remove(device.address)
+            transport.forgetJbl(model, device.address)
             throw e
         }
     }

@@ -30,10 +30,17 @@ import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
 import kotlinx.io.IOException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** JBL (docs/jbl/PROTOCOL.md). */
 object JblSpec : BrandSpec(Brand.JBL) {
     override val officialApp = "JBL Headphones"
+
+    /** The LE target a scan found, by the paired classic address, so a reconnect skips the scan. */
+    private val scannedTargets = mutableMapOf<String, LeTarget>()
+
+    /** How long a remembered LE address may take before the scan takes over. */
+    private const val REMEMBERED_MS = 1_000L
 
     override val rows get() = io.github.omegadestroyer.pairfree.rows.JblRows.data
 
@@ -87,15 +94,30 @@ object JblSpec : BrandSpec(Brand.JBL) {
         val preamble = if (model.security == 3) hostNameCrc(transport.hostName()) else null
         val spec = GattSpec(if (airoha) GattUuids.AIROHA else GattUuids.HARMAN, rawNotify = rawNotify, rawPreamble = preamble)
         fun gatt(target: LeTarget) = env.hold(transport.gatt(target, spec, env.linkLog))
+        // A scan's address stays good for a while; connecting straight to it skips both the scan and its hand-over to connect.
+        scannedTargets[device.address]?.let { remembered ->
+            env.note("LE (GATT) on the remembered address, security mode ${model.security}")
+            val link = try {
+                withTimeoutOrNull(REMEMBERED_MS) { gatt(remembered).apply { connect() } }
+            } catch (e: IOException) {
+                env.log?.invoke("remembered LE address: ${e.message}")
+                null
+            }
+            if (link != null) return link
+            scannedTargets.remove(device.address)
+            env.log?.invoke("remembered LE address did not answer; scanning")
+        }
         // The Peak 4's classic address can take nine seconds to refuse the link while its advert answers at once.
         if (model.scanFirst && transport.mayScan) {
             env.log?.invoke("scanning for the LE address")
             val found = transport.findJbl(model, device.address, env.linkLog)
             if (found != null) {
+                scannedTargets[device.address] = found
                 env.note("LE (GATT) on the address the scan found, security mode ${model.security}")
                 try {
                     return gatt(found).apply { connect() }
                 } catch (e: IOException) {
+                    scannedTargets.remove(device.address)
                     env.log?.invoke("LE on the scanned address: ${e.message}")
                 }
             }
@@ -110,8 +132,14 @@ object JblSpec : BrandSpec(Brand.JBL) {
         currentCoroutineContext().ensureActive()   // not after a disconnect closed the first try
         if (!transport.mayScan) throw ScanNotAllowed()
         val found = transport.findJbl(model, device.address, env.linkLog) ?: throw IOException("not found over LE")
+        scannedTargets[device.address] = found
         env.note("LE (GATT) on the address the scan found")
-        return gatt(found).apply { connect() }
+        return try {
+            gatt(found).apply { connect() }
+        } catch (e: IOException) {
+            scannedTargets.remove(device.address)
+            throw e
+        }
     }
 
     /** The checksum of this phone's Bluetooth name, as JBL's security mode 3 writes it (JblAdvert's CRC-16/ARC, low byte first). */

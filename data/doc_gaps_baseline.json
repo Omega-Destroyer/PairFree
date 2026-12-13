@@ -83,10 +83,6 @@
   },
   {
    "file": "docs/jbl/PROTOCOL.md",
-   "line": "up. It never bonds itself, so this reflects the ordinary Bluetooth pairing. PairFree does not"
-  },
-  {
-   "file": "docs/jbl/PROTOCOL.md",
    "line": "did not yet read the model name (NV `1003`); whether it answers is still to see."
   },
   {

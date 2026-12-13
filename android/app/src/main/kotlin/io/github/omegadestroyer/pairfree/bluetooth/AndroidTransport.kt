@@ -38,7 +38,7 @@ class AndroidTransport(private val context: Context?, private val adapter: Bluet
 
     @Suppress("InlinedApi")
     private fun addressTypeOf(device: BluetoothDevice): LeAddressCache.AddressType = try {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
             when (device.addressType) {
                 BluetoothDevice.ADDRESS_TYPE_PUBLIC -> LeAddressCache.AddressType.PUBLIC
                 BluetoothDevice.ADDRESS_TYPE_RANDOM -> LeAddressCache.AddressType.RANDOM

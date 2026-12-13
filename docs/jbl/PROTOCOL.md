@@ -101,9 +101,11 @@ CRC; with only name CRCs it takes a device only when exactly one matched. Models
 devices.json entry sets `scan_first` (the Peak 4) scan first: their classic address can take
 nine seconds to refuse the LE link while the advert answers at once, and the scan found the
 earbuds in under a second in the owner's report. PairFree falls back to the classic address
-when the scan finds nothing or the scanned link fails. Scanning needs Android's
-BLUETOOTH_SCAN permission: PairFree declares it never used for location, asks for it only when
-the user opens a JBL model, and keeps nothing it saw.
+when the scan finds nothing or the scanned link fails. It remembers the address a scan found
+for the rest of the process, so a reconnect connects straight to it without scanning; a
+remembered address that does not answer within a second is forgotten and the scan runs.
+Scanning needs Android's BLUETOOTH_SCAN permission: PairFree declares it never used for
+location, asks for it only when the user opens a JBL model, and keeps nothing it saw.
 
 ## 4. Commands
 

@@ -45,6 +45,18 @@ Airoha, BMAP or the brand serial protocols applies.
 - Whether retail firmware demands the NOTA session. The app starts plaintext and only starts the session
   when a response carries `auth_required`; no recording exists to say what the earbuds do.
 
+## The HCI capture (2026-12-14)
+
+One btsnoop capture of the official app with the reporter's own Drops connected answers what the code could
+not. The app talks **GATT over BR/EDR** (the SDP record of `14bfa8af-…8a95` carries L2CAP PSM `0x001F`; the
+app connects with transport BREDR, `defpackage.p1d`/`fb0`), uses ATT value handle `0x000D` for writes
+(Write Command) and `0x000A` for notifications (Handle Value Notification), and puts the frame byte `00`
+before every request and every response. **It sent plain `GetProp` and `SetProp` and the earbuds answered
+plainly: no `auth_required`, no `session_start_response`, no `request_id`, no `mac`.** The noise-mode
+writes `1A 06 0A 04 12 02 08 02` (On), `…08 03` (Transparent) and `…08 01` (Off) and the nine-type
+`GetProp` list were seen byte for byte as the vectors give them; the AiVoice keyword write
+(`SetProp{ai_voice{keywords_handle_enabled}}`) was seen too. The capture itself stays outside the package.
+
 ## Files
 
 | File | Contents |
@@ -55,7 +67,7 @@ Airoha, BMAP or the brand serial protocols applies.
 | [commands.json](commands.json) | Every request and notification the app can send or handle, with the Never send entries marked |
 | [controls.json](controls.json) | The controls the app offers, with its own labels, the value tables and the layout each writes |
 | [routing.json](routing.json) | How the app finds a Drops device, and the service route PairFree should use |
-| [vectors.json](vectors.json) | Eight hand-built frames with their inputs |
+| [vectors.json](vectors.json) | Ten frames with their inputs; six of them were observed byte for byte in the 2026-12-14 capture |
 | [OPEN.md](OPEN.md) | The Never send list, what is blocked and what was checked, and what a recording would settle |
 
 ## Inputs and SHA-256
@@ -78,10 +90,10 @@ The APKs, the decompiled tree and the raw notes stay outside this package and ou
   descriptors for every protobuf class), so the layouts in `settings.md` are the schema's own numbers,
   not an inference from byte order.
 - Every worked frame in `vectors.json` was rebuilt from those field numbers with an independent
-  encoder written for this package, then decoded back with a second, independent parser and compared
-  with the input it claims: all seven frames that carry no session key round-trip exactly. The eighth
-  (the authenticated example) shows the envelope only and is marked as such. No frame was sent to a
-  device; each vector says `inferred` for that reason.
+  encoder written for this package and decoded back with a second parser. The frames marked `recorded`
+  were then seen byte for byte in the HCI capture of the official app (the two GetProp frames, the three
+  noise-mode frames and the AiVoice frame); the rest stay `inferred`, and the authenticated example shows
+  the envelope only.
 - The three service UUIDs were matched against the LE services in the reporter's PairFree device report
   (issue #249), which the app never saw: an independent confirmation that this is the protocol the
   earbuds advertise.

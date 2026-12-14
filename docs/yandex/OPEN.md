@@ -1,7 +1,9 @@
 # Yandex Drops research: what is open
 
 Everything here was read from the Yandex Alice app (`com.yandex.aliceapp` 26.33.0.universal) with jadx
-1.5.7. No Bluetooth session was opened, no device was addressed, and no vendor server was contacted.
+1.5.7, plus one HCI capture of that app with the reporter's own Drops (btsnoop log, 2026-12-14). The
+capture stays outside the package; no vendor server was contacted and the app, not this research, sent
+every command.
 
 ## Never send
 
@@ -23,12 +25,12 @@ These are in the app and are listed so that a build does not send them. `command
 
 ## Blocked
 
-- blocked: whether the Drops firmware requires the NOTA session before it accepts a SetProp is not visible in the app's code; the app starts plaintext and only starts the session when a response carries `auth_required`, and no recording exists to say which the device does. checked: `defpackage.ghg.R` (sends unsealed while the session state is not ready, seals only when a session object exists), `defpackage.cij` (matches `auth_required` to the plain request), `defpackage.lnd.R` (the SessionStart exchange and its nonce checks), `defpackage.h1s`/`defpackage.tpj` (the HMAC envelope).
-- blocked: how the earbuds fragment a long notification (device to app); the app parses each notification in one piece and no reassembly code was found on the notification path. checked: `defpackage.q1q` (parses the notification body directly), `defpackage.qff.onCharacteristicChanged` (routes by characteristic, no buffering), `defpackage.och.i` (fragmentation exists only on the write side, `00` whole / `01` + 4-byte big-endian length + fragments).
+- answered by the HCI capture (2026-12-14): this Drops firmware needs no NOTA session. The app talked GATT over BR/EDR, sent plain `GetProp`/`SetProp` and the earbuds answered plain responses; no `auth_required` (16), no `session_start_response` (15), and no `request_id` (14) or `mac` (100) in any request. checked: the capture, and `defpackage.q1q`/`defpackage.ghg.R` (the plain path the app takes when no session exists). Other firmware may differ.
+- answered: the framing is symmetric. `defpackage.q1q.c` reads the first byte of a notification: `00` means the rest is the whole `Protocol.Response`, `01` means the next 4 bytes are the big-endian total length and the value starts the buffer (`q1q.a`); later values are appended until it is full. checked: `q1q.c`, `q1q.a`, `q1q.b`; the capture shows the `00` form only.
 - blocked: labels for the touch/gesture slots, the equalizer bands, multipoint and in-ear detection are not held by this APK; the app has no screen for them on Drops, and its string table has no keys for them. checked: every `cherry_*` key in `res/values/strings.xml` (listed in `settings.md`), the Compose screens `defpackage.v45` (the four noise modes) and `defpackage.r4t` (the "Алиса в наушниках" informational screen), and the whole `values` folder (the app's default locale is Russian).
 - blocked: which retail product the internal codename `blueberry` (advertisement byte 41) is; the app carries codenames, not marketing names. checked: `defpackage.kn3` (the full table of 39 device types), `defpackage.exl` (the two types the cherry stack accepts), `defpackage.fhf` (the scan filter that uses them).
 - blocked: the app's model catalogue reaches it from the account/server side; the local APK holds no list of supported Drops models beyond the codename byte. checked: `defpackage.kn3`, `defpackage.nn3`, `defpackage.fhf`; no bundled asset with model names was found in `assets/`.
-- blocked: whether the write characteristic on retail hardware is `…8a96`, `…8a97` or both; the app's generic transport asks for a write characteristic and a notify characteristic from a pair table (`defpackage.zap.h`) and the two versions of the state pair differ only in which of `…8a96`/`…8a97` is the write side. checked: `defpackage.zap.h`, `defpackage.y2d` (uses the first element as the write characteristic and the second pair's element as the notify characteristic), `defpackage.qff` (notifications arrive on `…8a97`), `defpackage.d1d.c` (writes go to the message object's characteristic, `…8a96` for every state message).
+- blocked: the mapping of the observed ATT value handles (`0x000D` write, `0x000A` notify) to `…8a96`/`…8a97` was not decoded from the capture (the app used handles directly; no GATT discovery was in the log). checked: the capture (ATT Write Command to `0x000D`, Handle Value Notification on `0x000A`), `defpackage.zap.h`, `defpackage.y2d`, `defpackage.qff`, `defpackage.d1d.c`.
 
 ## Differences from other projects
 
@@ -38,10 +40,11 @@ Every fact in this package comes from the app.
 
 ## Questions a recording settles
 
-1. Does the earbuds' first response to a plain `GetPropsInfo` carry `auth_required`? A recording of the
-   app connecting once (PairFree's "Record from the official app") answers it and decides whether the
-   NOTA session must be implemented at all.
-2. Which characteristic accepts the write on retail hardware: `…8a96` or `…8a97` (or either).
+1. Answered by the capture: a plain `GetProp` is answered with a plain `get_prop_response`; no
+   `auth_required`, so the NOTA session is not needed on this firmware. Whether an older or newer firmware
+   asks for it is not known.
+2. Partly answered: the write value handle is `0x000D` and the notify one `0x000A`; which UUIDs they map to
+   was not decoded. The question about `…8a96`/`…8a97` stays.
 3. What MTU the earbuds grant. The app asks for 517 through the newer GATT manager
    (`defpackage.vn3`), but the command writer (`defpackage.d1d`) sends whole messages without checking,
    so the granted MTU matters only for the equalizer write.

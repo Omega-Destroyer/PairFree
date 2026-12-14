@@ -49,14 +49,41 @@ which returns a pair of *(characteristic, service)* for a protocol family and ch
 
 For the cherry and blueberry families `zap.h` returns a pair for the state channel only and rejects the others with "Cherry connection supports only the state channel"; the audio and metrics services are advertised by the earbuds (see the #249 report) but this app does not use them for Drops. The rows for those two channels describe the app's generic transport, not traffic it sends to this family.
 
-The three service UUIDs are exactly the three LE services in the PairFree device report for Yandex Дропс
-(issue #249), which is independent confirmation that this is the protocol the earbuds speak.
+The three service UUIDs are exactly the three in the PairFree device report for Yandex Дропс (issue #249,
+which lists SDP services), which is independent confirmation that this is the protocol the earbuds speak.
+The capture below shows them in the earbuds' SDP records over BR/EDR.
 Notifications for the state channel are enabled on `…8a97` by writing the standard CCCD
 (`00002902-0000-1000-8000-00805f9b34fb`) in `a3d.b`, which also enables `…0003` and `ea85aa00-…ee16`.
 
 There is no pairing requirement visible in this path: the app connects, discovers services, enables
 notifications, and starts writing. Classic Bluetooth (A2DP/HFP) is the audio side only and carries no
 control traffic.
+
+## 2a. What the HCI capture shows (2026-12-14)
+
+A btsnoop capture of the official app on the reporter's phone, with the Drops connected and the noise mode
+switched through the app's own buttons, confirms the transport and answers the questions the code left open.
+
+- **The state GATT service is exposed over BR/EDR, not LE.** The earbuds' SDP records carry
+  `14bfa8af-f184-4487-ba10-c23450958a95` with L2CAP PSM `0x001F` (GATT over BR/EDR, the service list in the
+  #249 report is the SDP one), and the app connects the GATT with transport BR/EDR: the enum `defpackage.p1d`
+  is AUTO 0, BREDR 1, LE 2, and `defpackage.fb0` passes that number to `connectGatt`. No LE connection to the
+  earbuds was made; the LE advertising reports are only the scan filter's input (manufacturer data 0x0905).
+- **ATT channel:** host CID `0x004B`, device CID `0x0144`. The state characteristic's value handle is
+  `0x000D` for writes and `0x000A` for notifications. Writes are ATT Write Commands (`0x52`, no response);
+  notifications are Handle Value Notifications (`0x1B`). Every value carries the frame byte: writes were
+  `00` + `Protocol.Request`, notifications `00` + `Protocol.Response`.
+- **No authentication is used by this firmware.** The app sent plain `GetProp{all}`, `GetProp{types}` and
+  `SetProp`; the earbuds answered plain `get_prop_response`, `action_response`, `log_report` and
+  `activation_response`. No response carried `auth_required` (field 16) or `session_start_response` (field 15);
+  no request carried `request_id` (14) or `mac` (100). The NOTA session is not needed.
+- **Observed writes, without the frame byte:** `12 02 10 01` (GetProp all); `12 0B 0A 09 04 02 0B 01 05 08 03 06 09`
+  (GetProp the nine types); `1A 06 0A 04 12 02 08 02`, `…08 03`, `…08 01` (noise mode On, Transparent, Off);
+  `1A140A1222101A0E6F70716A6C6B67666974686E6D65` (SetProp AiVoice keywords 111,112,113,106,108,107,103,102,105,116,104,110,109,101 — the
+  fast-command configuration). TimeSync, Log and Activation requests appear too. The frame byte `00` goes
+  before each.
+- The noise-mode writes went through the app's own buttons (Активно, Прозрачно, Выключено), and the device
+  accepted them: the plain mode is enough to change the setting.
 
 ## 3. Framing
 
@@ -75,13 +102,16 @@ fragmented. The app asks for **MTU 517** (`defpackage.vn3`, `requestMtu(517)`); 
 the older stack must accept at least the messages it is sent (all of them are short: the longest is a
 `SetProp` with an equalizer curve).
 
-Notifications are the reverse: `defpackage.q1q` parses each notification body directly as
-`satelite.Protocol.Response` (no frame byte, no length prefix) — see `q1q` at the call to
-`Protocol.Response.parseFrom`. How a fragmented *device→app* message is reassembled was not found; all
-observed notification paths parse the notification in one piece.
+Notifications use the same framing in the other direction. `defpackage.q1q.c` reads the first byte: on
+`00` it parses the rest of the value as `satelite.Protocol.Response` (`q1q.b`); on `01` it takes the next
+4 bytes as the big-endian total length and starts a buffer (`q1q.a`), and later values (any other first
+byte) are appended until the length is filled. The capture shows only the `00` form, and a notification of
+a long `get_prop_response` (about 700 bytes) arrived whole.
 
-Write type: the default (write with response) everywhere except the metrics channel, which uses write
-without response (`d1d.c`, the `r0d` branch sets write type 1).
+Write type: the state writes in the capture are ATT Write Commands (`0x52`, write without response) to the
+value handle `0x000D`. The app's own `d1d` writer uses the default write type; the newer transport's
+`y2d` writes each chunk of the `00`/`01` frame. The metrics channel uses write without response (`d1d.c`,
+the `r0d` branch sets write type 1).
 
 ## 4. Envelope
 

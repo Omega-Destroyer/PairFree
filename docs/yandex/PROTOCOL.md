@@ -73,6 +73,9 @@ switched through the app's own buttons, confirms the transport and answers the q
   `0x000D` for writes and `0x000A` for notifications. Writes are ATT Write Commands (`0x52`, no response);
   notifications are Handle Value Notifications (`0x1B`). Every value carries the frame byte: writes were
   `00` + `Protocol.Request`, notifications `00` + `Protocol.Response`.
+  A connection after the phone forgot and re-paired the Drops shows the service discovery: declaration
+  handle `0x0009` is `…8a97` with properties `0x10` (notify), value handle `0x000A`; declaration handle
+  `0x000C` is `…8a96` with properties `0x0C` (write, write without response), value handle `0x000D`.
 - **No authentication is used by this firmware.** The app sent plain `GetProp{all}`, `GetProp{types}` and
   `SetProp`; the earbuds answered plain `get_prop_response`, `action_response`, `log_report` and
   `activation_response`. No response carried `auth_required` (field 16) or `session_start_response` (field 15);

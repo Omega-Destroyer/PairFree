@@ -30,7 +30,7 @@ These are in the app and are listed so that a build does not send them. `command
 - blocked: labels for the touch/gesture slots, the equalizer bands, multipoint and in-ear detection are not held by this APK; the app has no screen for them on Drops, and its string table has no keys for them. checked: every `cherry_*` key in `res/values/strings.xml` (listed in `settings.md`), the Compose screens `defpackage.v45` (the four noise modes) and `defpackage.r4t` (the "Алиса в наушниках" informational screen), and the whole `values` folder (the app's default locale is Russian).
 - blocked: which retail product the internal codename `blueberry` (advertisement byte 41) is; the app carries codenames, not marketing names. checked: `defpackage.kn3` (the full table of 39 device types), `defpackage.exl` (the two types the cherry stack accepts), `defpackage.fhf` (the scan filter that uses them).
 - blocked: the app's model catalogue reaches it from the account/server side; the local APK holds no list of supported Drops models beyond the codename byte. checked: `defpackage.kn3`, `defpackage.nn3`, `defpackage.fhf`; no bundled asset with model names was found in `assets/`.
-- blocked: the mapping of the observed ATT value handles (`0x000D` write, `0x000A` notify) to `…8a96`/`…8a97` was not decoded from the capture (the app used handles directly; no GATT discovery was in the log). checked: the capture (ATT Write Command to `0x000D`, Handle Value Notification on `0x000A`), `defpackage.zap.h`, `defpackage.y2d`, `defpackage.qff`, `defpackage.d1d.c`.
+- answered by a fresh re-pair capture (2026-12-14): the GATT discovery shows the state characteristic declarations at `0x0009` and `0x000C`. Value handle `0x000A` is `14bfa8af-f184-4487-ba10-c23450958a97` (properties `0x10`, notify) and value handle `0x000D` is `14bfa8af-f184-4487-ba10-c23450958a96` (properties `0x0C`, write and write without response). checked: the Read By Type responses after the phone forgot and re-paired the Drops; `defpackage.zap.h`, `defpackage.y2d`, `defpackage.qff`, `defpackage.d1d.c`.
 
 ## Differences from other projects
 
@@ -43,8 +43,8 @@ Every fact in this package comes from the app.
 1. Answered by the capture: a plain `GetProp` is answered with a plain `get_prop_response`; no
    `auth_required`, so the NOTA session is not needed on this firmware. Whether an older or newer firmware
    asks for it is not known.
-2. Partly answered: the write value handle is `0x000D` and the notify one `0x000A`; which UUIDs they map to
-   was not decoded. The question about `…8a96`/`…8a97` stays.
+2. Answered by the re-pair capture: value handle `0x000D` is `…8a96` (write, write without response) and
+   `0x000A` is `…8a97` (notify).
 3. What MTU the earbuds grant. The app asks for 517 through the newer GATT manager
    (`defpackage.vn3`), but the command writer (`defpackage.d1d`) sends whole messages without checking,
    so the granted MTU matters only for the equalizer write.

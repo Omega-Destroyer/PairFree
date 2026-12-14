@@ -2982,10 +2982,10 @@
       "models": [
         "QCY Crossky C50i (807A)"
       ],
-      "status": "needs-report",
-      "what": "The 10 s scan for QCY's advert found nothing, so no channel was opened (connection report, 0.23.0, Galaxy Z Fold, Android 17). The model is in the table (jieli_custom). Read 2026-12-03 (QCY 4.0.7): QCY's app also controls every JieLi model over LE after an advert scan under company id 0x521C and never over SPP, so PairFree's route is the app's. Built: the scan lasts up to 20 s and the connection report lists what it saw (adverts under that company id, senders, sizes, vendor ids). UPDATE 2026-12-04 (0.23.1, a second report): the scan now finds the advert, under vendor id 36979 (0x9073) and not 0x521C, and the LE connection opens, but the earbuds have no 0000A001 control service ('gatt: no control service'). The user says the C50i does not work with the QCY app PairFree was read from (4.0.7) and needs a newer one, 'QCY Audio'. So the C50i speaks another protocol on another service, which only that app shows.",
+      "status": "open",
+      "what": "The 10 s scan for QCY's advert found nothing, so no channel was opened (connection report, 0.23.0, Galaxy Z Fold, Android 17). The model is in the table (jieli_custom). Read 2026-12-03 (QCY 4.0.7): QCY's app also controls every JieLi model over LE after an advert scan under company id 0x521C and never over SPP, so PairFree's route is the app's. Built: the scan lasts up to 20 s and the connection report lists what it saw (adverts under that company id, senders, sizes, vendor ids). UPDATE 2026-12-04 (0.23.1, a second report): the scan now finds the advert, under vendor id 36979 (0x9073) and not 0x521C, and the LE connection opens, but the earbuds have no 0000A001 control service ('gatt: no control service'). The user says the C50i does not work with the QCY app PairFree was read from (4.0.7) and needs a newer one, 'QCY Audio'. So the C50i speaks another protocol on another service, which only that app shows. | 2026-12-09 (issue #131): the reporter named the app ('QCY Audio', com.qcy.audio.google) and shared its files through a Drive link (the C50i's own thread); it has to be fetched and read, so this is no longer waiting for a report.",
       "reported": "issue #131, 2026-12-02",
-      "needs": "The APK of the newer QCY app the C50i needs ('QCY Audio': its package name, version and where to get it), so its GATT service and messages can be read; PairFree's reports already show the advert and the missing service.",
+      "needs": "Nothing from the user; the owner fetches the shared QCY Audio files (issue #131) and reads them.",
       "read": [
         {
           "path": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth/QcyFinder.kt",
@@ -3972,7 +3972,7 @@
         "INZONE Buds (WF-G700N)"
       ],
       "status": "needs-report",
-      "what": "Sony's INZONE Buds (WF-G700N, LE-only, LE Audio services 1844, 1846, 184e, 184f; Bluetooth name 'INZONE Buds', no 'Sony' and no model number in it) are not listed: Identify finds no brand ('no brand recognised from its name or services'), and SonyModels has no INZONE or G700 model. The Sony | Sound Connect 13.3.0 sources and resources hold no INZONE, G700 or LE-only INZONE entry, so it is not known whether Sound Connect controls them at all (Sony's INZONE products have their own INZONE Hub app). The user's two bonds (two LE addresses of the one name) also show twice.",
+      "what": "Sony's INZONE Buds (WF-G700N, LE-only, LE Audio services 1844, 1846, 184e, 184f; Bluetooth name 'INZONE Buds', no 'Sony' and no model number in it) are not listed: Identify finds no brand ('no brand recognised from its name or services'), and SonyModels has no INZONE or G700 model. The Sony | Sound Connect 13.3.0 sources and resources hold no INZONE, G700 or LE-only INZONE entry, so it is not known whether Sound Connect controls them at all (Sony's INZONE products have their own INZONE Hub app). The user's two bonds (two LE addresses of the one name) also show twice. | 2026-12-14 (issue #305): the reporter answers that Sony | Sound Connect on their phone does control the INZONE Buds (like the XM5, no LE Audio toggle, fully customisable on-bud controls) and will send a filtered HCI report; the Sound Connect 13.3.0 sources PairFree holds do not name them, so their Sound Connect is probably newer.",
       "reported": "issue #305, 2026-12-08 (PairFree 0.23.1, Galaxy S24 Ultra)",
       "needs": "Whether Sony | Sound Connect on their phone lists the INZONE Buds (a screenshot of its device list or a 'Record from the official app' report from it); if Sound Connect does not, the earbuds' own app and its name and package.",
       "read": [
@@ -5341,6 +5341,73 @@
           "expect": "some"
         }
       ]
+    },
+    {
+      "id": "sony-le-twin-still-listed",
+      "status": "open",
+      "what": "2026-12-14 (issue #128, PairFree 0.24.1, Android 15): the WF-1000XM5 still shows twice on the connect screen after the 0.24.1 filter. Both entries are named WF-1000XM5, both open (two device reports, table set 2, service 956C7B26-D49A-4BA8-B03F-B17D393CB6E2, identical but for one message). Read: BondTwins.withoutLeTwins drops a bond only when Bond.leOnly is true, and Hub.pairedEarbuds sets that from BluetoothDevice.DEVICE_TYPE_LE; it is not known what Android reports for either of this phone's two bonds (a DEVICE_TYPE_DUAL on both would keep both). To do: decide the twin by what the report can show (the bond's services: LE Audio's 1844, 1846, 184e or 184f and none of 110b, 110e; or the two addresses), not by Android's type, and add the user's service lists to BondTwinsTest; ask the user for the 'Missing your earbuds?' style details only if the services do not settle it.",
+      "needs": "Nothing from the user yet.",
+      "brand": "sony",
+      "models": [
+        "WF-1000XM5 and the other set-2 earbuds with LE Audio",
+        "INZONE Buds WF-G700N (issue #305)"
+      ],
+      "reported": "issue #128, comment of 2026-12-14"
+    },
+    {
+      "id": "jbl-tour-pro-3-other-settings-missing-0-24-1",
+      "status": "open",
+      "brand": "jbl",
+      "models": [
+        "JBL Tour Pro 3 (20F2, serial channel, Airoha AB1585)"
+      ],
+      "what": "2026-12-13 (issue #1, PairFree 0.24.1, Android 13): the reporter writes that the other settings still do not show on the Tour Pro 3 and pastes a device report (firmware v6.0.1, chip AB1585_Earbuds, 33 RACE reads answered, among them race.0082, 0080, 0079, 0e17, 0e26, 1101 and 2c83.xx). Not compared yet: which rows each of these answers should show (JblExtras, JblSession) against what the reporter sees; the reporter did not say which settings they expect. To do: list the rows PairFree builds from exactly these answers and say which of JBL's Tour Pro 3 screens are missing; ask for a screenshot of the Device tab if the list matches what is on screen.",
+      "needs": "Which settings the reporter misses compared with JBL's app (names or a screenshot of the Device tab).",
+      "reported": "issue #1, comment of 2026-12-13"
+    },
+    {
+      "id": "soundpeats-air4-pro-touch-controls-do-not-apply",
+      "status": "open",
+      "brand": "soundpeats",
+      "models": [
+        "SOUNDPEATS Air4 Pro (AIR4PRO-BS588R2E 0.1.4, Qualcomm)"
+      ],
+      "what": "2026-12-12 (issue #354, PairFree 0.24.1 SPP, Android 17): the touch controls screen loads (the custom keys read answers: tap L volume down, tap R volume up, double L and R play/pause, triple L game mode, triple R assistant, hold L ANC, hold R next) but a change does not take effect. Battery, noise control and equalizer work, they write. PairFree sends one SET 03 AB per gesture (gesture, action) as PeatsAudio does for the other models (docs/soundpeats/PROTOCOL.md section 3.2). Not read: how PeatsAudio writes a key on the Air4 Pro (a different SET, an order, a read-back or a firmware version that rejects it), and what the earbuds answer to PairFree's SET (the report holds only the last read). To do: read PeatsAudio's custom-key write for this firmware code and compare, and have the reporter record a gesture change with Record from the official app.",
+      "needs": "A recording from PeatsAudio with one gesture changed (Device tab, Record from the official app), and which gesture was changed in PairFree and what the screen shows afterwards.",
+      "reported": "issue #354, 2026-12-12"
+    },
+    {
+      "id": "pixel-buds-2a-channel-drops",
+      "status": "open",
+      "brand": "pixel",
+      "models": [
+        "Google Pixel Buds 2a"
+      ],
+      "what": "2026-12-13 (issue #378, PairFree 0.24.1, Pixel 10 Pro XL, Android 17): the serial channel 25e97ff7-24ce-4c4c-8951-f764a708f7b5 opens and closes six times in 35 s ('closed after 2 s, 515 bytes sent, 1237 received'; later 0 s, 28 and 50 bytes sent; 8 s, 645 sent), the connection report ends 'Failure: lost', and the reporter notes that the firmware (6.144) showed in the app at some point, so some reads were answered. Not read: why the channel closes (PixelSession, Maestro frames) and what the earbuds send before it closes. The 2a is listed as not tested; no device report of it exists.",
+      "needs": "A device report copied from the Device tab while the earbuds are connected (the connection report only shows the failure).",
+      "reported": "issue #378, 2026-12-13"
+    },
+    {
+      "id": "pixel-buds-gen1-socket-fails",
+      "status": "open",
+      "brand": "pixel",
+      "models": [
+        "Google Pixel Buds (first generation, device type 1, presto)"
+      ],
+      "what": "2026-12-14 (issue #379, PairFree 0.24.0, Pixel 6, Android 17): the serial channel 3a046f6d-24d2-7655-6534-0d7ecb759709 fails at once, twice ('read failed, socket might closed or timeout, read ret: -1'). The pair's services hold 1949e969-995a-412b-a0c4-122368f4fa04 and f8d1fbe4-7966-4334-8024-ff96c9330e15 besides the audio ones. Not read: which service the Pixel Buds app 1.0.990706425 opens for device type 1, and whether the phone's 'Pixel Buds' name is the first generation (the 2017 earbuds) or the 2020 model the notes say device type 1 is by elimination (docs/pixel/PROTOCOL.md).",
+      "needs": "Nothing from the user yet.",
+      "reported": "issue #379, 2026-12-14"
+    },
+    {
+      "id": "sennheiser-set-power-state",
+      "status": "open",
+      "brand": "sennheiser",
+      "models": [
+        "Momentum 4 Wireless and the other GAIA v3 products"
+      ],
+      "what": "2026-12-12 (issue #356, a request to switch the headphones' Bluetooth off for a while): Smart Control's command list (E:/Builds/research/sennheiser/catalog-sc-4.9.4.md) holds Control_SetPowerState [0x000a:0x0204] (UINT8 power state, answered by 0x8204); PairFree's tables do not hold it. Not read: whether Smart Control sends it for the Momentum 4, which values it takes (power off, standby, reset) and what the app's screen offers. A power off is allowed as an action behind a confirmation (CLAUDE.md, Hard rules); a Bluetooth-off that the headphones keep after a restart is not known to exist.",
+      "needs": "Nothing from the user.",
+      "reported": "issue #356, 2026-12-12"
     }
   ]
 }

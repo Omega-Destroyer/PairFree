@@ -44,6 +44,7 @@ Want to be on this list? One report from your model helps: see [Help add your mo
 | [@SlimirP](https://github.com/SlimirP) | Soundcore H30i (A3012) | A recording of the Soundcore app with a device report, firmware 01.24 ([#337](https://github.com/Omega-Destroyer/PairFree/issues/337)): the state reply and the equalizer writes for every preset and a custom curve |
 | A user who wrote to the project directly | Bose SoundLink Flex (BC59, a speaker) | A device report, 2026-10-30, the first Bose reading PairFree has |
 | A user who wrote to the project directly | Soundcore AeroClip (A3388) | A device report, 2026-10-29 |
+| [@IrinaKitsune](https://github.com/IrinaKitsune) | SOUNDPEATS Air4 Pro | A device report ([#354](https://github.com/Omega-Destroyer/PairFree/issues/354)): the first Air4 Pro tried with PairFree (firmware AIR4PRO-BS588R2E 0.1.4), with the note that the touch controls do not apply |
 
 The project's own readings come from its owner's SOUNDPEATS H3 and Air5 Pro+ and Soundcore Space A40.
 

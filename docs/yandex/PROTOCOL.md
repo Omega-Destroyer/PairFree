@@ -47,6 +47,8 @@ which returns a pair of *(characteristic, service)* for a protocol family and ch
 | metrics | `664578b6-c390-42d8-956e-c1ae8b646436` | `ea85aa00-e701-4d5d-96b9-f38ae3d7ee16` | notify | `qff` (`c3d.h` → `nj6.e`), `zap.h` |
 | metrics | `664578b6-c390-42d8-956e-c1ae8b646436` | `ea85aa00-e701-4d5d-96b9-f38ae3d7ee17` | write | `zap.h`, `d1d.c` via `c3d.i` |
 
+For the cherry and blueberry families `zap.h` returns a pair for the state channel only and rejects the others with "Cherry connection supports only the state channel"; the audio and metrics services are advertised by the earbuds (see the #249 report) but this app does not use them for Drops. The rows for those two channels describe the app's generic transport, not traffic it sends to this family.
+
 The three service UUIDs are exactly the three LE services in the PairFree device report for Yandex Дропс
 (issue #249), which is independent confirmation that this is the protocol the earbuds speak.
 Notifications for the state channel are enabled on `…8a97` by writing the standard CCCD
@@ -155,14 +157,14 @@ The per-property byte layouts are in `settings.md`; the values in `controls.json
 | 6 | AnswerCall | — | result 1 |
 | 7 | HangCall | — | result 1 |
 | 8 | AssistantPlay | `action` 1 (enum) | result 1 |
-| 9 | FindEarphone | `find_earphone` 1 | result 1 |
+| 9 | FindEarphone | `find_earphone` 1 (enum: FindBoth 0, FindLeft 1, FindRight 2, FindMain 3) | result 1 |
 | 10 | PhoneCall | `number` 1 (string) | result 1 |
 | 11 | GetEarSensorData | `side` 1 | result 1, side 2, ph3_diff 3, ph4_diff 4, ph3_cal 5, ph4_cal 6 |
-| 12 | SetVolumeLevel | `volume_percent` 1 (uint32) | result 1 |
-| 13 | DisconnectBtDevice | `address` 1 (string) | result 1 |
-| 14 | ConnectBtDevice | `address` 1 (string) | result 1 |
-| 15 | ForgetBtDevice | `address` 1 (string) | result 1 |
-| 16 | SyncQuasarConfig | `value` 1 | result 1 |
+| 12 | SetVolumeLevel | `volume_percent` 1 (int32) | result 1 |
+| 13 | DisconnectBtDevice | `address` 1 (bytes) | result 1 |
+| 14 | ConnectBtDevice | `address` 1 (bytes) | result 1 |
+| 15 | ForgetBtDevice | `address` 1 (bytes) | result 1 |
+| 16 | SyncQuasarConfig | `value` 1 (string) | result 1 |
 | 17 | TransmitAudio | `cmd` 1 | result 1, cmd 2 |
 | 18 | TimeSync | `time` 1 (int64) | result 1 |
 | 19 | GetStoredAudioSegment | — | result 1, timestamp 2, size 3, state 4, failure_reason 5 |
@@ -229,13 +231,14 @@ All bytes are the payload written after the frame byte (`00`), so the write to `
 properties exist and with what limits, but **the app never builds it** in this build; `GetProp{all:true}`
 is used instead.
 
-**b. Read three properties (Battery 1, Anc 2, DeviceInfo 5).** `Request{get_prop_request:{types:[2,1,5]}}`:
+**b. Read the nine properties the app asks for on connect.** `Request{get_prop_request:{types:[4,2,11,1,5,8,3,6,9]}}`:
 ```
-12 05 0A 03 02 01 05
+12 0B 0A 09 04 02 0B 01 05 08 03 06 09
 ```
-`12` = field 2, length 5; inside, `0A` = field 1 (types, packed repeated enum), length 3, then the
-values `02 01 05` in the order the app sent them (`defpackage.d1d.c` builds that list for
-`GetStateWithoutBluetoothList`).
+`12` = field 2, length 11; inside, `0A` = field 1 (types, packed repeated enum), length 9, then the
+values `04 02 0B 01 05 08 03 06 09` in the order the app sends them (`defpackage.d1d.c` builds that
+list for `GetStateWithoutBluetoothList`: AiVoice 4, Anc 2, AudioStorageInfo 11, Battery 1, DeviceInfo 5,
+EarDetect 8, Equalizer 3, Gestures 6, Multipoint 9).
 
 **c. Set noise control to On.** `Request{set_prop_request:{values:{anc:{mode:2}}}}`:
 ```

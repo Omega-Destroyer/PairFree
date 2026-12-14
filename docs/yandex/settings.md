@@ -91,15 +91,39 @@ not from a table in the app.
 
 | Field | Number | Type | Meaning |
 |---|---|---|---|
-| auto_start_mode | 1 | enum | when the voice assistant starts listening (`defpackage.p20`: Off, On, WithBuffering, WithSpotterPhrase) |
-| keywords_handle_enabled | 3 | repeated enum | which keywords the earbuds act on (`defpackage.l20`: Unknown, Alice, Yandex, Play, Continue, …) |
+| auto_start_mode | 1 | enum | when the voice assistant starts listening (`defpackage.p20`: Off 0, On 1, WithBuffering 2, WithSpotterPhrase 3) |
+| keywords_handle_enabled | 3 | repeated enum | which keywords the earbuds act on (`defpackage.l20`; the values are not sequential, see the table below) |
 | keywords_notify_enabled | 5 | enum | whether the earbuds announce keyword handling |
 | keywords_handling_temporaly_disabled | 6 | bool | keyword handling temporarily off |
-| keyword_addtional_filtering_mode | 8 | enum | additional keyword filtering (`defpackage.j20`) |
+| keyword_addtional_filtering_mode | 8 | enum | additional keyword filtering (`defpackage.j20`: NoAdditionalFiltering 0, WhenAncOn 1, WhenAncOnAndTransparent 2, AllAncModes 3) |
 
 `AiVoiceMeta` holds `supported_modes` field 1 (repeated enum). The app writes this property for the
-"Алиса в наушниках" feature (string `cherry_lite_alice_title`), which in this build is described on an
-informational screen rather than a switch.
+"Алиса в наушниках" feature (string `cherry_lite_alice_title`): `defpackage.yv8` turns the fast-command
+switches of `defpackage.v7c` into the keyword list and sends it as `SetAiVoice` (`defpackage.t0d`), and
+`defpackage.d1d.c` builds the `SetProp`. The keyword values (`defpackage.l20`) are not sequential:
+
+| Raw | Name |
+|---|---|
+| 0 | Unknown |
+| 1 | ByAppRequest |
+| 100 | Alice |
+| 101 | Yandex |
+| 102 | Play |
+| 103 | Continue |
+| 104 | Stop |
+| 105 | Pause |
+| 106 | Next |
+| 107 | Forward |
+| 108 | Back |
+| 109 | Quieter |
+| 110 | Louder |
+| 111 | Accept |
+| 112 | Hangup |
+| 113 | Reject |
+| 114 | NoiceReductionOn |
+| 115 | NoiceReductionOff |
+| 116 | Enough |
+
 
 ## 5. DeviceInfo (property type 5)
 
@@ -108,7 +132,7 @@ informational screen rather than a switch.
 | Field | Number | Type | Meaning |
 |---|---|---|---|
 | mute | 1 | bool | device muted |
-| timestamp | 2 | int32 | device clock |
+| timestamp | 2 | int64 | device clock |
 | ready_for_ota | 3 | bool | the device accepts a firmware update now |
 | device_parts | 4 | repeated `DevicePartInfo` | one entry per part |
 | master_part | 5 | enum `DevicePart` | LEFT, RIGHT, CASE, MAIN, UNKNOWN |
@@ -117,10 +141,10 @@ informational screen rather than a switch.
 | platform | 8 | enum | device platform |
 | color | 9 | enum | the device's colour code |
 | time_synced | 10 | bool | clock has been set |
-| protocol_version | 11 | int32 | protocol version the device speaks |
+| protocol_version | 11 | uint32 | protocol version the device speaks |
 
-`DevicePartInfo`: `part` 1 (enum `DevicePart`), `device_id` 2 (string), `fw_versions` 3 (repeated
-`PartFwVersion`), `box_state` 4 (enum). `PartFwVersion`: `type` 1 (enum), `version` 2 (string).
+`DevicePartInfo`: `part` 1 (enum `DevicePart`: LEFT, RIGHT, CASE, MAIN, UNKNOWN — proto values 0..4), `device_id` 2 (string),
+`fw_versions` 3 (repeated `PartFwVersion`), `box_state` 4 (enum: BoxUnknown 0, InBoxClosed 1, InBoxOpen 2, OutBox 3). `PartFwVersion`: `type` 1 (enum), `version` 2 (string).
 
 This property is how a build reads the firmware version and the model's own name; the app shows neither
 in the Drops screen of this build.
@@ -159,9 +183,10 @@ triple click and long press, in that field order.
 ## 7. BluetoothDevices (property type 7)
 
 `DeviceState.bluetooth_devices` field 7 → `BluetoothDevicesValue`: `devices` 1 (repeated
-`BluetoothDevice`), `current_device_index` 2 (int32). `BluetoothDevice`: `address` 1 (string), `name` 2
-(string), `state` 3 (enum), `millis_end_connecting` 4 (int64), `millis_smart_app_subscribed` 5 (int64),
-`smart_app_priority` 6 (enum). This is the multipoint peer list.
+`BluetoothDevice`), `current_device_index` 2 (int32). `BluetoothDevice`: `address` 1 (bytes), `name` 2
+(bytes), `state` 3 (enum: Disconnected 0, Connected 1, ActiveAudio 2, ActiveCall 3), `millis_end_connecting` 4
+(uint32), `millis_smart_app_subscribed` 5 (uint32), `smart_app_priority` 6 (enum: Default 0, High 1).
+The addresses and names are bytes, not strings, in the app's schema. This is the multipoint peer list.
 
 ## 8. EarDetect (property type 8)
 
@@ -180,9 +205,9 @@ earbuds' own level.
 
 ## 11. AudioStorageInfo (property type 11)
 
-`DeviceState.audio_storage_info` field 11 → `AudioStorageInfoValue`: `total_bytes` 1 (int64),
-`used_bytes` 2, `free_bytes` 3, `oldest_chunk_timestamp` 4 (int64), `newest_chunk_timestamp` 5 (int64),
-`segments_count` 6 (int32), `audio_bytes` 7 (int64). Voice-recording storage; no screen for it here.
+`DeviceState.audio_storage_info` field 11 → `AudioStorageInfoValue`: `total_bytes` 1 (uint64),
+`used_bytes` 2 (uint64), `free_bytes` 3 (uint64), `oldest_chunk_timestamp` 4 (int64), `newest_chunk_timestamp` 5
+(int64), `segments_count` 6 (int32), `audio_bytes` 7 (uint64). Voice-recording storage; no screen for it here.
 
 ## 12. Speaker (property type 12)
 

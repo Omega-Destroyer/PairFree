@@ -16,10 +16,10 @@
       "status": "inferred"
     },
     {
-      "name": "get_prop_three_types",
-      "input": "Protocol.Request{get_prop_request:{types:[Anc(2), Battery(1), DeviceInfo(5)]}}",
-      "bytes": "12050A03020105",
-      "evidence": "Protocol$GetPropRequest TYPES_FIELD_NUMBER = 1, packed repeated enum; the app's GetStateWithoutBluetoothList list in defpackage.d1d.c holds AiVoice, Anc, AudioStorageInfo, Battery, DeviceInfo, EarDetect, Equalizer, Gestures, Multipoint — the three here are taken from it for a short example",
+      "name": "get_prop_state_list",
+      "input": "Protocol.Request{get_prop_request:{types:[AiVoice(4), Anc(2), AudioStorageInfo(11), Battery(1), DeviceInfo(5), EarDetect(8), Equalizer(3), Gestures(6), Multipoint(9)]}}",
+      "bytes": "120B0A0904020B010508030609",
+      "evidence": "Protocol$GetPropRequest TYPES_FIELD_NUMBER = 1, packed repeated enum; the app's GetStateWithoutBluetoothList list in defpackage.d1d.c holds AiVoice, Anc, AudioStorageInfo, Battery, DeviceInfo, EarDetect, Equalizer, Gestures, Multipoint, in that order, and the 9 bytes here are those values as the app sends them",
       "status": "inferred"
     },
     {

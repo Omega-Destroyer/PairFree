@@ -12155,6 +12155,9 @@
       "transport": "spp",
       "eq_command": "0E01",
       "eq_merge": "onto_classic_bands",
+      "reports": [
+        "data/soundpeats/reports/AIR4PRO-BS588R2E_0.1.4.txt"
+      ],
       "custom_eq_bands": 10,
       "eq": {
         "command": "0E01",

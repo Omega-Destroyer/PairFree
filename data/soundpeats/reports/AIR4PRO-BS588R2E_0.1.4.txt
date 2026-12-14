@@ -1,0 +1,65 @@
+SOUNDPEATS Air4 Pro: firmware AIR4PRO-BS588R2E 0.1.4
+Bluetooth name: SOUNDPEATS Air4 Pro
+Date:           2026-12-12
+Phone:          a user's phone, Android 17 (API 37), PairFree 0.24.1
+Source:         GitHub issue #354, PairFree's device report, unedited. The reporter writes that the battery,
+                noise control and equalizer work, and that changing the touch gestures does not take effect
+                (the settings screen loads, the change does not apply); see data/completeness.json,
+                soundpeats-air4-pro-touch-controls-do-not-apply.
+
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help add support
+for this model. It holds no account, address or other personal data.
+
+Bluetooth name:  SOUNDPEATS Air4 Pro
+Firmware:        AIR4PRO-BS588R2E_20231026_v0.1.4
+Firmware code:   AIR4PRO-BS588R2E
+App:             PairFree 0.24.1 (SPP)
+OS:              Android 17 (API 37)
+Captured:        2026-12-12 10:18 UTC
+
+The app asked the earbuds every read it knows. Each line is the feature,
+its command, the decoded reply and the raw bytes. "no reply" means the
+firmware does not support that read.
+
+firmware_version     0309  'AIR4PRO-BS588R2E_20231026_v0.1.4'       raw=00 41 49 52 34 50 52 4f 2d 42 53 35 38 38 52 32 45 5f 32 30 32 33 31 30 32 36 5f 76 30 2e 31 2e 34
+battery_left         0306  93                                       raw=00 5d
+battery_right        0307  94                                       raw=00 5e
+battery_case         0323  no reply
+anc_mode             0310  1                                        raw=00 01
+anc_level            0324  no reply
+transparency_level   034C  no reply
+anc_env_adaptive     0364  no reply
+game_mode            030E  0                                        raw=00 00
+multipoint           0314  no reply
+ldac                 0338  no reply
+le_audio             0335  no reply
+in_ear_detection     030C  0                                        raw=00 00
+touch_disabled       0312  0                                        raw=00 00
+custom_keys          03AA  tap L -> vol-, tap R -> vol+, double L -> play/pause, double R -> play/pause, triple L -> game mode, triple R -> assistant, hold L -> ANC, hold R -> next raw=00 01 02 02 01 03 03 04 03 05 04 06 08 07 07 08 06
+prompt_volume        0319  0                                        raw=00 00
+auto_shutdown        036E  no reply
+voice_language       0321  0                                        raw=00 00
+dynamic_eq           0331  no reply
+dynamic_bass         033C  no reply
+movie_mode           0327  no reply
+spatial_audio        0357  no reply
+panoramic_sound      0329  no reply
+dolby                0348  no reply
+adaptive_volume      0346  no reply
+personal_volume      0340  no reply
+ear_volume_left      0342  no reply
+ear_volume_right     0343  no reply
+light_effect         030A  no reply
+privacy_mode         036B  no reply
+fall_detection       0355  no reply
+water_drain          0350  no reply
+reset_state          0367  no reply
+find_left            034A  no reply
+find_right           034B  no reply
+earbud_color         0326  no reply
+hearing_protection   034E  no reply
+volume_balance       0375  no reply
+phone_codec          0377  no reply
+gaia_features        0001  00 01 06 07 08 0d

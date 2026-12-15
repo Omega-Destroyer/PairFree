@@ -129,7 +129,7 @@ public class QcyJieliSession(override val model: QcyModel?, advert: QcyAdvert? =
     override fun eqCustom(gains: List<Int>): List<ByteArray>? = inner.eqCustom(gains)?.takeIf { inner.parametricOnly || !customOnly }?.let(::translate)
     override fun eqCustom(gains: List<Int>, tune: List<EqBandTune>): List<ByteArray>? = inner.eqCustom(gains, tune)?.takeIf { inner.parametricOnly }?.let(::translate)
 
-    override fun eqPreset(name: String): List<ByteArray>? = inner.eqPreset(name)?.takeIf { inner.parametricOnly }?.let(::translate)
+    override fun eqPreset(name: String): List<ByteArray>? = inner.eqPreset(name)?.takeIf { inner.parametricOnly || !customOnly }?.let(::translate)
 
     /** The JieLi settings attribute that holds a QCY item on this model, or null when it goes in the custom command. */
     private fun attribute(item: Int): Int? = when (item) {

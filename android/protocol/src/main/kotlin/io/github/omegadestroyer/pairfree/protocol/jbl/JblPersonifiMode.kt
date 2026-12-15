@@ -9,7 +9,15 @@ import io.github.omegadestroyer.pairfree.protocol.SettingChange
  * on protocol 4 the five features 7680 to 7684 (`PersoniFiMode`, `HearingTestMode`, `PersoniFiSetupFlow`, `HearingTestFileSide`,
  * `HearingTestFileFrequency`), a status and level byte each (`StatusLevelSize1Feature`: the value as bit 7, 127 as the level) and the frequency in four bytes.
  */
-internal class JblPersonifiMode(private val p4: Boolean, private val race: Boolean = false) {
+internal class JblPersonifiMode(
+    private val p4: Boolean,
+    private val race: Boolean = false,
+    statusOnly: Boolean = false,
+) {
+    // Live 775NC does not echo A1 id 6. Only gate local playback on a new test-active reply.
+    private val useStatus = statusOnly && !p4 && !race
+    private var pendingHz: Int? = null
+
     /** Whether PersoniFi's curve is on, once the earbuds said. */
     var on: Boolean? = null
         private set
@@ -20,6 +28,7 @@ internal class JblPersonifiMode(private val p4: Boolean, private val race: Boole
      */
     var testStatus: Int? = null
         private set
+    // On status-only devices this is the requested local tone, not a frequency echo.
     var confirmedHz: Int? = null
         private set
 
@@ -46,8 +55,14 @@ internal class JblPersonifiMode(private val p4: Boolean, private val race: Boole
             val size = if (id == ID_HZ) 4 else if (id in 1..5) 1 else return
             if (at + 1 + size > p.size) return
             if (id == ID_ON) on = (p[at + 1].toInt() and 0xFF) == 1
-            if (id == ID_TEST) testStatus = p[at + 1].toInt() and 0xFF
-            if (id == ID_HZ) confirmedHz = (0 until 4).sumOf { (p[at + 1 + it].toInt() and 0xFF) shl (8 * it) }
+            if (id == ID_TEST) {
+                testStatus = p[at + 1].toInt() and 0xFF
+                if (useStatus) {
+                    if (testStatus != 1) confirmedHz = null else if (pendingHz != null) confirmedHz = pendingHz
+                    pendingHz = null
+                }
+            }
+            if (!useStatus && id == ID_HZ) confirmedHz = (0 until 4).sumOf { (p[at + 1 + it].toInt() and 0xFF) shl (8 * it) }
             at += 1 + size
         }
     }
@@ -76,16 +91,31 @@ internal class JblPersonifiMode(private val p4: Boolean, private val race: Boole
         if (key != KEY) null else if (p4) JblP4Packet.get(listOf(FEATURE_MODE)) else if (race) RacePacket(JblRace.PERSONIFI_STATUS_GET) else JblPacket.of(JblCommand.PERSONIFI, READ)
 
     /** The setup flow starts (`pk.e.startPersonifiFlow`) and the hearing test mode goes on, as the wizard's pages before the tones set it (`tk.l`, `tk.w`, `tk.k0`: `setHearingTestStatus(1)`). */
-    fun begin(): List<JblFrame> = write(ID_FLOW to 1, ID_TEST to 1)
+    fun begin(): List<JblFrame> {
+        if (!useStatus) return write(ID_FLOW to 1, ID_TEST to 1)
+        pendingHz = null
+        confirmedHz = null
+        testStatus = null
+        return write(ID_TEST to 1)
+    }
 
     /** A tone starts: which earbud (1 left, 2 right) and its frequency (`sk.q.q2`, sent each time the next tone is due). */
     fun tone(left: Boolean, hz: Int): List<JblFrame> {
         confirmedHz = null
+        if (useStatus) {
+            pendingHz = hz
+            return reads()
+        }
         return write(ID_SIDE to if (left) 1 else 2, ID_HZ to hz)
     }
 
     /** The flow ends (`pk.e.stopPersonifiFlow`) and the hearing test mode is set to 0, as the app does when it finishes or is left. */
-    fun end(): List<JblFrame> = write(ID_TEST to 0, ID_FLOW to 0)
+    fun end(): List<JblFrame> {
+        if (!useStatus) return write(ID_TEST to 0, ID_FLOW to 0)
+        pendingHz = null
+        confirmedHz = null
+        return write(ID_TEST to 0)
+    }
 
     private fun write(vararg pairs: Pair<Int, Int>): List<JblFrame> {
         if (race) {

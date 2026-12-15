@@ -48,4 +48,19 @@ class TextWidthCacheTest {
         width("a")
         assertEquals(4, measured)
     }
+
+    @Test
+    fun aDifferentTypefaceIsMeasuredAgain() {
+        val cache = TextWidthCache(limit = 4)
+        var measured = 0
+        fun width(family: String) = cache.width("ab", Font(12f), 1f, family) {
+            measured++
+            12f
+        }
+
+        width("sans-serif")
+        width("sans-serif")
+        width("Cantarell")
+        assertEquals(2, measured)
+    }
 }

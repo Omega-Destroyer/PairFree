@@ -99,4 +99,63 @@ class LayoutCacheTest {
         assertEquals(1, inner.heightCalls)
         assertEquals(15f, inner.y)
     }
+
+    @Test
+    fun aWidgetIsMeasuredAgainAtAnotherWidthButNotAtTheSame() {
+        val widget = CountingWidget()
+        val ctx = Ctx(CountingCanvas(), theme)
+
+        widget.height(ctx, 100f)
+        widget.height(ctx, 100f)
+        assertEquals(1, widget.heightCalls)
+        widget.height(ctx, 120f)
+        assertEquals(2, widget.heightCalls)
+        widget.height(ctx, 100f)
+        assertEquals(3, widget.heightCalls, "only the last width is kept, never an older answer for it")
+    }
+
+    @Test
+    fun aLabelWrapsAgainAtAnotherWidth() {
+        val ctx = Ctx(CountingCanvas(), theme)
+        val label = Label("one two three four five six seven eight", theme.body)
+
+        val wide = label.height(ctx, 1000f)
+        val narrow = label.height(ctx, 60f)
+        label.place(ctx, 0f, 0f, 1000f)
+
+        assertTrue(narrow > wide, "narrower, more lines")
+        assertEquals(wide, label.h, "placed at the wide width again, the wide height comes back")
+    }
+
+    @Test
+    fun aTreePlacedTwiceFollowsTheSecondPlacement() {
+        val leaf = CountingWidget(10f)
+        val tree = Panel(Column(listOf(leaf)), pad = 4f)
+        val ctx = Ctx(CountingCanvas(), theme)
+
+        tree.place(ctx, 0f, 0f, 100f)
+        tree.place(ctx, 20f, 50f, 100f)
+
+        assertEquals(54f, leaf.y)
+        assertEquals(24f, leaf.x)
+        assertEquals(18f, tree.h)
+    }
+
+    @Test
+    fun theCanvasScaleDefaultsToOne() {
+        assertEquals(1f, CountingCanvas().scale)
+    }
+
+    @Test
+    fun shiftingMovesTheWholeTreeWithoutMeasuringAgain() {
+        val leaf = CountingWidget(10f)
+        val tree = Panel(Column(listOf(leaf)), pad = 4f)
+        tree.place(Ctx(CountingCanvas(), theme), 0f, 0f, 100f)
+
+        tree.shift(30f)
+
+        assertEquals(34f, leaf.y)
+        assertEquals(30f, tree.y)
+        assertEquals(1, leaf.heightCalls)
+    }
 }

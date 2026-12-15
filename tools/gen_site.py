@@ -132,7 +132,8 @@ BRANDS = [
         does=[
             "Battery for each earbud and the case, and noise control with its scenes and strength.",
             "The equalizer, as a curve of your own over the bands the earbuds report.",
-            "What each tap, double tap, triple tap and hold does, game mode, in-ear detection, LDAC, two devices at once and the timed power-off, where the model has them.",
+            "What each tap, double tap, triple tap and hold does, game mode and its sound effects, in-ear detection, LDAC, two devices at once, the timed power-off and turning off after a disconnect, where the model has them.",
+            "The newer rows, on the models whose panel lists them: head control (a nod answers a call, a shake rejects it), AI noise cancelling with what to do for each activity and noise level, spatial audio with head tracking, find my earbuds with the phone's sound, and pairing a new phone.",
             "Both of QCY's protocols: QCY's own, and the one used on JieLi chips.",
         ],
         notes="QCY support is read from QCY's own app. It has not been tried with PairFree yet.",

@@ -846,6 +846,9 @@ object SharedRows {
             "power_off" to ActionConfirm("setting_power_off_body", false),
             "restart" to ActionConfirm("setting_restart_body", false),
         ),
+        behaviours = mapOf(
+            "find_phone" to "find_tone",
+        ),
         informationWords = setOf("codec_in_use"),
     )
 }

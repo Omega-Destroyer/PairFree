@@ -1,4 +1,4 @@
-# OnePlus and OPPO
+# OnePlus, OPPO, realme and DIZO
 
 PairFree is growing into one app for earbuds of several brands, with the same screens for each. OnePlus and OPPO support is new and
 has been tried on two pairs: a user's OnePlus Buds 4 (issue #4) and another's OPPO Enco Buds2 Pro (issue #78, on 0.18.1), both reported as fully
@@ -25,7 +25,9 @@ All of these are written from HeyMelody's code; apart from the two pairs above t
 
 Not yet: the hearing enhancement's ear scan, the bass engine's level, per-ear long-press cycles, personalized noise and zen mode
 (`docs/oneplus/CATALOG_MAPPING.md` says what was checked for each). LE audio is switched by the phone's own Bluetooth stack, not by a setting.
-Debug, firmware, find-my and account commands are never sent. Realme's earbuds are not covered: they need their own app and evidence.
+Debug, firmware, find-my and account commands are never sent.
+
+**realme and DIZO** (58 models of realme Link 5.8.811.2814's TL stack, listed in the table below) are read from the app itself (`docs/oneplus/PROTOCOL.md`, section 14): the same protocol with its own tables for noise control, the equalizer presets and custom equalizers, touch controls, switches, dynamic bass and the volume enhancer. None has been tried on real earbuds yet. The realme Buds Air and Air Neo (Airoha) and the Buds Q family and Wireless Pro (a protocol of their own) are not covered yet; close realme Link first.
 
 ## Help wanted
 

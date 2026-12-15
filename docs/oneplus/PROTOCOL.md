@@ -7,8 +7,7 @@ Research notes, 2026-11-06. A local protocol-core draft is described in [IMPLEME
 No OnePlus or OPPO model is enabled in the app, and no physical device was connected.
 The bundled catalog contains 85 records (53 OPPO, 32 OnePlus), including hidden entries and duplicate
 marketing names. [MODELS.md](MODELS.md) preserves their selected feature and control facts. These are
-research leads, not supported-device claims. Realme needs its own app/model evidence even though public
-projects describe a related protocol.
+research leads, not supported-device claims. Realme and DIZO earbuds are in section 14, read from realme Link.
 
 ## 1. Sources and reproducibility
 
@@ -227,3 +226,33 @@ Read in HeyMelody 117.6.6 (`HighAudioItem`, `HighAudioPreferenceFragment`, `High
 - PairFree reads `0114` and `0123` once, as soon as the capability list shows them, for the models above, and offers the choice on the Sound tab behind a confirmation. The high-resolution byte is taken from the switch row PairFree already has (feature 24).
 
 Not tried on earbuds; the replies in the tests are invented from the parsers above.
+
+
+## 14. realme and DIZO (realme Link 5.8.811.2814), read and built 2026-12-15
+
+Source: realme Link 5.8.811.2814 (the `.apkm` bundle in the Reference APKs folder, RealMe), decompiled outside the repo; `realme_Store` is another app and holds nothing of the earbuds.
+Its "TL" stack is HeyMelody's OPOv1 protocol (class `OPPOv1Wrapper`): the same frame (`AA`, length, control, reserved, then command, sequence, length, payload), the same replies with bit 15 and a status byte, the same capability list.
+The realme earbuds are therefore models of PairFree's OnePlus brand (`data/oneplus/realme.json`, written by `tools/import_realme_link.py` from a decoding done outside the repo; the app's configs and the key that decodes their names stay out of the repo).
+
+**Per model.** 34 plain JSON configs sit in `assets/headsetRusConfig/` (their file names are the device names, encoded with a constant `ConstantEncrypt` key). Each has `androidConfig` (model id, vendor, transport), `productAttr` (neck or true wireless, `noiseControlProtocol`, `customEqFreq`) and `viewItems`, the tree of screens with the key function lists.
+Twenty-four older TL models have no file: `HeadsetLocalRusConfigManager` builds their item lists in code, one list for each family (Cheetah, Titan, WildGoose, Lambo, Storm, Cater, Rock, KFC, Golden, Paris, ParisPro, Python, PythonPlus), picked by name. The Buds Air and Air Neo use Airoha's RACE (vendor LD) and the Buds Q family and Wireless Pro a serial protocol of their own (vendor WM): other protocols, listed in `data/completeness.json` as `realme-airoha-and-serial-families`. Product ids collide in the app (065052 is the T200 Lite and the T02, 066452 the T500 Pro and the T300 Pro), so the Bluetooth name picks the model, not the id.
+
+**Transport.** `BRClientDevice.f0` opens the standard serial port `00001101-0000-1000-8000-00805F9B34FB` when the config's `sppUUIDType` is TYPE_DEFAULT (31 of the 34 files and the older families Cheetah, Titan, WildGoose, Golden, ParisPro, KFC) and the protocol's own `0000079A-D102-11E1-9B23-00025B00A5A5` otherwise (T110, T01, DIZO Buds Z Power, and the other older families). PairFree does the same (`OneplusSpec.paired`; `OneplusModel.selfService`). The opening reads are HeyMelody's, with the vendor id 1946 (`9A 07`) instead of FFFF, and `0108` asks for the buttons 1, 3, 4, 5, 6, 11, 12, 8, 13, 17, 31, 26, 27 and 0 (`PollCommandManager.u`).
+
+| Part | Command | Bytes (from the app's code) |
+| --- | --- | --- |
+| Noise mode | `0404` | `01 type bitmap`: type 1 (STANDARD) or 2 (FREE_STYLE: the Air 3S and the DIZO Buds Z Power); bitmap `1 << index`: off 0, transparency 1, light 2, noise cancelling (deep) 3, medium 4, smart 5 (`O5`: the app's values 2, 4, 8, 1, 16, 32 become 0x01, 0x02, 0x04, 0x08, 0x10, 0x20) |
+| Noise cycle | `0404` | `02 type mask`, the mask a bit for each mode in the cycle (`P5`) |
+| Equalizer preset | `0406` | one byte: 0 Nature Balance, 1 Bass Boost, 2 Clear Vocals, 3 Clear Bass (`T5`); older models: 0 Balanced, 1 Bass Boost+, 2 Bright |
+| Custom equalizer | `0418`, read `0122` | as HeyMelody's section 4; three slots, 62 / 250 / 1000 / 4000 / 8000 / 16000 Hz (100 / 170 / 400 / 4300 / 9500 / 12000 on the Air 5 Pro and Air6 Pro) |
+| Keys | `0401`, read `0108` | `count, (device type, button, action, function)`; left 1, right 2, both 4; button 1 (stem or the single key) or 4 (the neckband's noise button); actions single 1, double 2, triple 3, hold 4; functions as `docs/UPSTREAM.md` lists |
+| Switches | `0403`, read `010D` | `feature id, 0 or 1`: 4 wear detection, 5 power saving, 6 game mode, 7 stereo, 8 auto answer, 9 enhance voices, 11 hearing, 12 personalised noise cancellation, 17 two devices, 24 high quality, 26 wind noise, 27 spatial audio, 29 bass, 38 find my phone, 54 virtual bass |
+| Volume enhancer | `0407`, read `0110` | one byte, 0 or 1 |
+| Bass | `041B`, read `0124` or `012C` | write `min max value` (and the band type 1 to 3 on the three-band screen); `0124` replies `status min max value`, `012C` `status count (min max value type)` |
+| Spatial audio | `041E` | the phone's preferred type, sent as 0 on connecting (1 only on realme phones); not a setting of the earbuds |
+
+What PairFree shows for a model is what its config lists: noise control with its levels, the preset list and the custom equalizers, the touch controls of each earbud (and both, the neckband's key and noise button), the switches, the bass levels, the volume enhancer, the game mode, find my earbuds, the two-device list and the ear tip fit test.
+The Buds Air 7 Pro and later models also have Ask AI and translation key functions, which PairFree writes as the function bytes (31, 26, 27); the AI screens themselves are the phone's (`realme-phone-side-items` in `data/completeness.json`).
+Firmware-dependent items (the app hides some by firmware version) are offered when the earbuds answer the read. Which of the two preset lists the Python family (the Wireless 2 Neo and 2S) takes depends on its firmware; PairFree offers the newer four-preset one.
+
+No realme model has been tried with PairFree. Vendor 1946, the transports and the byte values come from the app's code, not from a recording; the first device report of each family will say whether the earbuds answer as the code says.

@@ -60,6 +60,7 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
     private var mutedRight = false
     private var phones: List<QcyPhone> = emptyList()     // item 4D: the paired phones, and which are connected
     private var pairing = false                          // item 66: pairing a new phone is on
+    private var pairKnown = false                        // the earbuds have answered item 66 or 4D, so they take a pairing write
 
     init {
         advert?.let { battery(byteArrayOf(raw(it.left), raw(it.right), raw(it.case))) }
@@ -87,16 +88,29 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
      * the prompt volume, which QCY's panels list from its server: earbuds without it do not answer.
      */
     private fun items(): List<Int> {
-        val m = model ?: return (UNKNOWN_MODEL_ITEMS + EXTRA_ITEMS + QcyItem.TONE_VOLUME).distinct()
+        val m = model ?: return (UNKNOWN_MODEL_ITEMS + QcyItem.ADAPTIVE_EQ + newerItems(null) + QcyItem.TONE_VOLUME).distinct()
         return buildList {
             add(QcyItem.TONE_VOLUME)
             if (m.anc.isNotEmpty()) add(if (m.anc.all { it.legacy }) QcyItem.NOISE_MODE else QcyItem.ANC_SETTING)
             addAll(m.settings.map { it.item })
             if (m.balance) add(QcyItem.BALANCE)
             if (m.sleepTimer) add(QcyItem.POWER_MANAGER)
-            // The newer rows: earbuds that do not have one ignore it, and the screen shows only what they answer.
-            addAll(EXTRA_ITEMS)
+            // The newer rows, only where the model's panel lists them (data/qcy/devices.json flags; tools/import_qcy_panels.py --flags).
+            addAll(newerItems(m))
         }.distinct()
+    }
+
+    /**
+     * The items of the newer rows (QCY's 4.x panels): what each flag of the model says it has. A model PairFree does not know ([m] null) is asked for all of
+     * them, as for every other item, and shows what it answers.
+     */
+    private fun newerItems(m: QcyModel?): List<Int> = buildList {
+        if (m == null || m.headControl) addAll(listOf(QcyItem.HEAD_ACTION, QcyItem.SENSOR_CONFIG))
+        if (m == null || m.aiAnc) addAll(listOf(QcyItem.AI_ANC, QcyItem.AI_ANC_DEFAULT, QcyItem.AI_ANC_CONFIG))
+        if (m == null || m.spatialAudio) add(QcyItem.SPACE_AUDIO_MODE)
+        if (m == null || m.gameConfig) add(QcyItem.GAME_CONFIG)
+        if (m == null || m.disconnectPower) add(QcyItem.DISCONNECT_POWER)
+        if (m == null || m.phoneList) addAll(listOf(QcyItem.PHONE_INFO, QcyItem.PHONE_STATUS, QcyItem.MULTI_PAIR))
     }
 
     private fun request(item: Int) = GattEnvelope.write(QcyWire.COMMAND_SHORT, QcyPacket.request(item))
@@ -184,7 +198,8 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
 
     private fun entry(e: QcyEntry) {
         if (e.item == QcyItem.PAIR_NAME) return
-        _replies[e.item.toString(16).uppercase().padStart(2, '0')] = e.value.copyOf()
+        // The phone list (4D: each phone's address and name) and a phone's status (4F: its address) are other people's and the user's own phones': they never go in a report.
+        if (e.item !in PRIVATE_ITEMS) _replies[e.item.toString(16).uppercase().padStart(2, '0')] = e.value.copyOf()
         if (e.value.isEmpty()) return
         when (e.item) {
             QcyItem.ANC_SETTING -> if (e.value.size >= 3) noise((e.u8(0) shl 16) or (e.u8(1) shl 8) or e.u8(2))
@@ -200,8 +215,14 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
             QcyItem.AI_ANC -> if (e.value.size >= 5) ai = QcyAiState(e.u8(0), e.u8(1), e.u8(2), e.u8(3), e.u8(4)) else values[e.item] = e.value.copyOf()
             QcyItem.AI_ANC_CONFIG -> parseAi(e.value)?.let { aiConfig = it } ?: run { values[e.item] = e.value.copyOf() }
             QcyItem.AI_ANC_DEFAULT -> parseAi(e.value)?.let { aiDefault = it } ?: run { values[e.item] = e.value.copyOf() }
-            QcyItem.PHONE_INFO -> phones = parsePhones(e.value)
-            QcyItem.MULTI_PAIR -> pairing = e.value.isNotEmpty() && e.u8(0) == 1
+            QcyItem.PHONE_INFO -> {
+                phones = parsePhones(e.value)
+                pairKnown = true
+            }
+            QcyItem.MULTI_PAIR -> {
+                pairing = e.value.isNotEmpty() && e.u8(0) == 1
+                pairKnown = true
+            }
             else -> values[e.item] = e.value.copyOf()
         }
     }
@@ -402,7 +423,7 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
             group(
                 "other", SettingTab.DEVICE,
                 listOfNotNull(
-                    if (model?.touchEnable == true) toggle(QcyItem.SLEEP_MODE, "qcy_touch_controls") else toggle(QcyItem.SLEEP_MODE, "sleep_mode"),
+                    toggle(QcyItem.SLEEP_MODE, "sleep_mode"),
                     toggle(QcyItem.WIND_DETECTION, "wind_detection"),
                     toggle(QcyItem.LED_MODE, "led"),
                     timerRow(),
@@ -411,14 +432,14 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
                 ) + choiceRows(),
             ),
             group("phone_list", SettingTab.DEVICE, deviceRows()),
-            group("qcy_find", SettingTab.DEVICE, findRows()),
+            group("find", SettingTab.DEVICE, findRows()),
             group("qcy_head", SettingTab.CONTROLS, headRows()),
             group(PowerActions.GROUP, SettingTab.DEVICE, listOfNotNull(Setting.Action(PowerActions.POWER_OFF).takeIf { model?.sleepTimer == true })),
         ) + touchGroups()
 
     /** Spatial audio: item 5B's off, fixed and head tracking on the models that answer it, else the older on and off (item 2D). */
     private fun spatialRow(): Setting? {
-        val v = values[QcyItem.SPACE_AUDIO_MODE]?.firstOrNull()?.toInt()?.and(0xFF)
+        val v = values[QcyItem.SPACE_AUDIO_MODE]?.takeIf { model?.spatialAudio != false }?.firstOrNull()?.toInt()?.and(0xFF)
             ?: return toggle(QcyItem.SPATIAL_AUDIO, "spatial_audio")
         val current = when (v) {
             SPATIAL_OFF -> "off"
@@ -430,10 +451,11 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
     }
 
     /**
-     * The AI noise cancelling (items 54 to 56, QCY 4.2.1's aiANC): the switch, then the nine cells of its matrix, one for each
+     * The AI noise cancelling (items 54 to 56, the panel's "AI Scene Noise Cancellation" row; the layout is the contributor's reading of QCY Audio 1.2.3): the switch, then the nine cells of its matrix, one for each
      * activity (standing, walking, running) and noise level (low, medium, high). A cell holds what the earbuds should do there.
      */
     private fun aiRows(): List<Setting> {
+        if (model?.aiAnc == false) return emptyList()
         val state = ai
         val config = aiConfig ?: aiDefault
         if (state == null && config == null) return emptyList()
@@ -448,20 +470,24 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
 
     private fun aiToken(t: QcyAiTarget): String? = when {
         t.mode == AI_OFF -> "off"
-        t.mode == AI_TRANSPARENCY -> {
-            // The matrix stores the same level byte as item 17; the screen names it from the model's own first level.
-            val first = model?.mode(TRANSPARENCY)?.from ?: 1
-            "transparency_${(t.level - first + 1).coerceIn(1, (model?.mode(TRANSPARENCY)?.let { it.to - it.from + 1 } ?: 6))}"
-        }
+        t.mode == AI_TRANSPARENCY -> "transparency_${(t.level - aiFirstLevel() + 1).coerceIn(1, aiLevels())}"
         t.mode == AI_CANCELLING && t.scene == AI_ADAPTIVE -> "adaptive"
         t.mode == AI_CANCELLING -> AI_SCENES.entries.firstOrNull { it.value == t.scene }?.key?.let { "anc_${it}_${t.level + 1}" }
         else -> null
     }
 
+    /**
+     * The value byte of a matrix cell's transparency level 1: the low byte of the model's item 17 range (`from` is the packed mode, scene and value, so 0x030103
+     * starts at 3), never below 1, which is where the panel's AI row starts its transparency (`minLevel` 1, `maxLevel` 6).
+     */
+    private fun aiFirstLevel(): Int = ((model?.mode(TRANSPARENCY)?.from ?: 1) and 0xFF).coerceAtLeast(1)
+
+    /** The transparency levels a matrix cell has: the model's own range from [aiFirstLevel] to the low byte of its `to` (the panel's `maxLevel` 6). */
+    private fun aiLevels(): Int = (((model?.mode(TRANSPARENCY)?.to ?: AI_MAX_LEVEL) and 0xFF) - aiFirstLevel() + 1).coerceIn(1, AI_MAX_LEVEL)
+
     /** The options a matrix cell offers: its transparency strength levels are the model's own, not a fixed six. */
     private fun aiOptions(): List<String> {
-        val levels = model?.mode(TRANSPARENCY)?.let { (it.to - it.from + 1).coerceIn(1, 7) } ?: 6
-        return listOf("off") + (1..levels).map { "transparency_$it" } +
+        return listOf("off") + (1..aiLevels()).map { "transparency_$it" } +
             AI_SCENES.keys.flatMap { scene -> (1..3).map { "anc_${scene}_$it" } }
     }
 
@@ -469,9 +495,8 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
     private fun aiTarget(option: String): QcyAiTarget? = when {
         option == "off" -> QcyAiTarget(0, 0, AI_OFF, 0, 0)
         option == "adaptive" -> QcyAiTarget(0, 0, AI_CANCELLING, AI_ADAPTIVE, 0)
-        option.startsWith("transparency_") -> option.removePrefix("transparency_").toIntOrNull()?.takeIf { it in 1..7 }?.let { level ->
-            val first = model?.mode(TRANSPARENCY)?.from ?: 1
-            QcyAiTarget(0, 0, AI_TRANSPARENCY, 1, first + level - 1)
+        option.startsWith("transparency_") -> option.removePrefix("transparency_").toIntOrNull()?.takeIf { it in 1..aiLevels() }?.let { level ->
+            QcyAiTarget(0, 0, AI_TRANSPARENCY, 1, aiFirstLevel() + level - 1)
         }
         option.startsWith("anc_") -> {
             // The scene name itself can hold an underscore (anti_wind): split before the last one, not before the first.
@@ -485,12 +510,10 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
 
     /** The game mode and its game sound effects (item 4A), as QCY's gameModePro screen sets them. */
     private fun gameRows(): List<Setting> {
+        if (model?.gameConfig == false) return emptyList()
         val v = values[QcyItem.GAME_CONFIG] ?: return emptyList()
-        val game = v.getOrNull(0)?.toInt() == 1
-        return listOfNotNull(
-            Setting.Toggle("qcy_game_mode", game),
-            v.getOrNull(1)?.let { Setting.Toggle("qcy_game_effects", it.toInt() == 1) },
-        )
+        // The game mode itself is the Home tab's quick switch (Command.GAME_MODE, which writes this item); only the effects are a row of their own.
+        return listOfNotNull(v.getOrNull(1)?.let { Setting.Toggle("qcy_game_effects", it.toInt() == 1) })
     }
 
     /**
@@ -498,15 +521,20 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
      * settings; the earbuds only have to be in pairing mode, as QCY's app puts them from its multi-device screen.
      */
     private fun deviceRows(): List<Setting> {
-        if (model?.has("multipoint") != true && values[QcyItem.MULTIPOINT] == null && values[QcyItem.PHONE_INFO] == null) return emptyList()
+        // Only after the earbuds have answered item 66 or 4D, and on a model flagged for them (an unknown model asks, and shows what it answers).
+        if (!pairKnown || model?.phoneList == false) return emptyList()
         return buildList {
             add(Setting.Action("qcy_pair", pairing))
-            add(Setting.Information("qcy_phones_connected", phones.filter { it.connected }.joinToString(", ") { it.name }.ifEmpty { NONE }))
+            // Plain text, one line of names: a name may hold a comma or be "none" and still shows as it is.
+            phones.filter { it.connected }.takeIf { it.isNotEmpty() }?.let { add(Setting.Information("qcy_phones_connected", it.joinToString(", ") { p -> p.name })) }
             if (phones.isNotEmpty()) add(Setting.Information("qcy_phones_paired", phones.joinToString(", ") { it.name }))
         }
     }
 
-    /** Find my earbuds where the phone plays the sound (the panel's findEar row): nothing goes to the earbuds. */
+    /**
+     * Find my earbuds where the phone plays the sound (the panel's "Find headset" row, QCY 4.0.7's LocalMapActivity.playAlarm): nothing goes to the
+     * earbuds. Only on a model whose panel has the row.
+     */
     private fun findRows(): List<Setting> {
         if (model?.findTone != true) return emptyList()
         return buildList {
@@ -520,6 +548,7 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
 
     /** Head control (items 50 and 51): the switch, then what nodding twice and shaking the head do during a call. */
     private fun headRows(): List<Setting> {
+        if (model?.headControl == false) return emptyList()
         val enabled = on(QcyItem.HEAD_ACTION) ?: return emptyList()
         return buildList {
             add(Setting.Toggle("qcy_head_control", enabled))
@@ -532,6 +561,7 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
 
     /** Turns the earbuds off after this many minutes without a connection (item 1F; FFFF never). */
     private fun disconnectPowerRow(): Setting.Choice? {
+        if (model?.disconnectPower == false) return null
         val v = values[QcyItem.DISCONNECT_POWER]?.takeIf { it.size >= 2 } ?: return null
         val minutes = (v[0].toInt() and 0xFF) or ((v[1].toInt() and 0xFF) shl 8)
         val current = if (minutes == DISCONNECT_NEVER) "off" else minutes.toString()
@@ -795,7 +825,6 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
                     "qcy_head_control" -> headSwitch(change.on)
                     "qcy_ai_anc" -> aiSwitch(change.on)
                     "qcy_game_mode", "qcy_game_effects" -> gameSwitch(change.key, change.on) ?: return null
-                    "qcy_touch_controls" -> switch(QcyItem.SLEEP_MODE, change.on)
                     else -> switch(TOGGLES[change.key] ?: return null, change.on)
                 }
             }
@@ -884,13 +913,8 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
         private const val PROMPT_MAX = 100
         private const val SINGLE_BYTE_VOLUME_VENDOR = 16737
 
-        // The rows QCY 4.2.1's app added (its panel's headControl, aiANC, spatialAudio, gameModePro and disconnectPowerOff). A model that does not
-        // have one ignores its request, so only what the earbuds answer is shown.
-        private val EXTRA_ITEMS = listOf(
-            QcyItem.HEAD_ACTION, QcyItem.SENSOR_CONFIG, QcyItem.AI_ANC, QcyItem.AI_ANC_DEFAULT, QcyItem.AI_ANC_CONFIG,
-            QcyItem.SPACE_AUDIO_MODE, QcyItem.GAME_CONFIG, QcyItem.ADAPTIVE_EQ, QcyItem.LDAC, QcyItem.MULTIPOINT,
-            QcyItem.DISCONNECT_POWER, QcyItem.SLEEP_MODE, QcyItem.PHONE_INFO, QcyItem.PHONE_STATUS, QcyItem.MULTI_PAIR,
-        )
+        /** The items a report never keeps (docs/qcy/PROTOCOL.md section 3.1): the paired phones' addresses and names (4D) and a phone's address (4F). */
+        private val PRIVATE_ITEMS = setOf(QcyItem.PHONE_INFO, QcyItem.PHONE_STATUS)
 
         private const val SPATIAL_KEY = "qcy_spatial"
         private val SPATIAL_OPTIONS = listOf("off", "fixed", "head_tracking")
@@ -913,10 +937,10 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
         private const val AI_OFF = 2
         private const val AI_TRANSPARENCY = 3
         private const val AI_ADAPTIVE = 5
+        private const val AI_MAX_LEVEL = 6
         private val AI_SCENES = linkedMapOf("noisy" to 1, "commuting" to 2, "indoor" to 3, "anti_wind" to 4)
 
         private val FIND_MUTE_KEYS = setOf("find_mute_left", "find_mute_right")
-        private const val NONE = "none"
 
         // The timed power off: its row, QCY's off, and the minutes QCY's app lists (EarphonePowerManagerActivity).
         private const val TIMER_KEY = "power_off_timer"

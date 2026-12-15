@@ -132,15 +132,7 @@ class QcyTest {
         val reads = start.map { GattEnvelope.out(it)!! }.filter { it.operation == GattEnvelope.READ }.map { it.short }
         assertEquals(listOf(QcyWire.VERSION_SHORT, QcyWire.BATTERY_SHORT, QcyWire.SETTINGS_SHORT, QcyWire.KEYS_SHORT, QcyWire.EQ_SHORT), reads)
         val asked = start.map { GattEnvelope.out(it)!! }.filter { it.operation == GattEnvelope.WRITE }.map { QcyPacket.parse(it.value).single().u8(0) }
-        assertEquals(
-            listOf(
-                QcyItem.TONE_VOLUME, QcyItem.ANC_SETTING, QcyItem.GAME_MODE, QcyItem.WIND_DETECTION, QcyItem.SLEEP_MODE, QcyItem.LDAC,
-                QcyItem.MULTIPOINT, QcyItem.BALANCE, QcyItem.POWER_MANAGER, QcyItem.HEAD_ACTION, QcyItem.SENSOR_CONFIG, QcyItem.AI_ANC,
-                QcyItem.AI_ANC_DEFAULT, QcyItem.AI_ANC_CONFIG, QcyItem.SPACE_AUDIO_MODE, QcyItem.GAME_CONFIG, QcyItem.ADAPTIVE_EQ,
-                QcyItem.DISCONNECT_POWER, QcyItem.PHONE_INFO, QcyItem.PHONE_STATUS, QcyItem.MULTI_PAIR, QcyItem.MULTI_EQ_2, QcyItem.MAX_EQ_COUNT,
-            ),
-            asked,
-        )
+        assertEquals(listOf(QcyItem.TONE_VOLUME, QcyItem.ANC_SETTING, QcyItem.GAME_MODE, QcyItem.WIND_DETECTION, QcyItem.SLEEP_MODE, QcyItem.LDAC, QcyItem.MULTIPOINT, QcyItem.BALANCE, QcyItem.POWER_MANAGER, QcyItem.DISCONNECT_POWER, QcyItem.MULTI_EQ_2, QcyItem.MAX_EQ_COUNT), asked)
         val s = n70()
         assertTrue(start.all(s::allowed))
         assertFalse(s.allowed(GattEnvelope.write(QcyWire.COMMAND_SHORT, QcyPacket.of(QcyItem.FACTORY_RESET))))
@@ -269,10 +261,10 @@ class QcyTest {
         assertEquals("ff03230100", packet(s.set(Command.LDAC, 0)))
     }
 
+    // The vectors of the next tests are those of grosserknallkopf's pull request #359 (issue #190), read on a MeloBuds N65 with the app he names, unless a
+    // comment says PairFree's own: the saved capture in data/qcy/reports predates these rows, so no capture of ours holds them.
     @Test
-    fun theN65sNewerRowsHeadAiSpatialGameTouchAndDisconnectPower() {
-        // QCY 4.2.1's rows on the N65 (2.0.11), read from the earbuds with PairFree's own probe: head control 01 with nod 1 and shake 2, AI noise
-        // cancelling 1/0/1/3/1, the scenario matrix, spatial audio off, game mode and effects off, touch controls off, and 5 minutes after disconnecting.
+    fun theN65sNewerRowsHeadAiSpatialGameSleepAndDisconnectPower() {
         val s = QcySession(QcyModels.of(32891))
         val ai = "5606010001030101"
         val matrix = "562d" + "0100010102" + "0101010102" + "0102010202" + "0200010101" + "0201010102" + "0202010402" + "0300010400" + "0301010400" + "0302010402"
@@ -291,9 +283,13 @@ class QcyTest {
         assertFalse(aiOptions.contains("transparency_5"), "the N65 takes four transparency levels, not six")
         assertFalse(aiOptions.contains("adaptive"), "QCY's AI matrix has no adaptive target")
         assertEquals("off", (setting(s, "qcy_spatial") as Setting.Choice).value)
-        assertEquals(Setting.Toggle("qcy_game_mode", false), setting(s, "qcy_game_mode"))
+        // The game mode is the Home tab's quick switch; only the effects are a row.
+        assertNull(setting(s, "qcy_game_mode"))
         assertEquals(Setting.Toggle("qcy_game_effects", false), setting(s, "qcy_game_effects"))
-        assertEquals(Setting.Toggle("qcy_touch_controls", false), setting(s, "qcy_touch_controls"))
+        assertEquals(false, (s.state.values[Command.GAME_MODE] as Value.Switch).on)
+        // Item 10 stays the older sleep mode on this model: QCY's panel calls it "Sleeping Mode" (01 on, 02 off), and 02 is off.
+        assertEquals(Setting.Toggle("sleep_mode", false), setting(s, "sleep_mode"))
+        assertNull(setting(s, "qcy_touch_controls"))
         assertEquals("5", (setting(s, "qcy_disconnect_power") as Setting.Choice).value)
 
         assertEquals("ff03500100", packet(s.change(SettingChange.Toggle("qcy_head_control", false))))
@@ -303,29 +299,101 @@ class QcyTest {
         assertEquals("ff0756050202010400", packet(s.change(SettingChange.Choice("qcy_ai_2_2", "anc_anti_wind_1"))))
         assertEquals("ff0756050100030106", packet(s.change(SettingChange.Choice("qcy_ai_1_0", "transparency_4"))))
         assertEquals("ff035b0102", packet(s.change(SettingChange.Choice("qcy_spatial", "fixed"))))
-        assertEquals("ff044a020100", packet(s.change(SettingChange.Toggle("qcy_game_mode", true))))
-        assertEquals("ff03100102", packet(s.change(SettingChange.Toggle("qcy_touch_controls", false))))
+        assertEquals("ff044a020100", packet(s.set(Command.GAME_MODE, 1)))
+        assertEquals("ff044a020101", packet(s.change(SettingChange.Toggle("qcy_game_effects", true))))
+        assertEquals("ff03100101", packet(s.change(SettingChange.Toggle("sleep_mode", true))))
+        assertEquals("ff03100102", packet(s.change(SettingChange.Toggle("sleep_mode", false))))
         assertEquals("ff041f021e00", packet(s.change(SettingChange.Choice("qcy_disconnect_power", "30"))))
     }
 
     @Test
-    fun theN65sPhoneListAndPairingMode() {
-        // Item 4D (PhoneBeanList): a count, then each entry's length, status, address and name. The app puts the buds into pairing mode
-        // with item 66; the new phone pairs in its own Bluetooth settings, no QCY app needed there.
+    fun aTransparencyCellIsReadFromTheLowByteOfTheModelsFirstLevel() {
+        // PairFree's own vectors (review of #359): the N65's item 17 range starts at 0x030103, so a cell holding value 5 is level 3 and value 3 is level 1,
+        // and writing level 3 puts the value 5 back. Before, the packed `from` was subtracted and every transparency cell read as level 1.
         val s = QcySession(QcyModels.of(32891))
+        s.receive(settings("ff2f562d" + "0100030105" + "0101030103" + "0102030106" + "0200010101" + "0201010102" + "0202010402" + "0300010400" + "0301010400" + "0302010402"))
+        assertEquals("transparency_3", (setting(s, "qcy_ai_1_0") as Setting.Choice).value)
+        assertEquals("transparency_1", (setting(s, "qcy_ai_1_1") as Setting.Choice).value)
+        assertEquals("transparency_4", (setting(s, "qcy_ai_1_2") as Setting.Choice).value)
+        assertEquals("ff0756050100030105", packet(s.change(SettingChange.Choice("qcy_ai_1_0", "transparency_3"))))
+        assertEquals("ff0756050101030103", packet(s.change(SettingChange.Choice("qcy_ai_1_1", "transparency_1"))))
+    }
+
+    @Test
+    fun theOtherN65SMatrixStartsWhereItsPanelDoes() {
+        // The 807E has not been tried on earbuds: its transparency range is its panel's (030100 to 030106), and the panel's AI row starts at level 1 and ends at 6.
+        val s = QcySession(QcyModels.of(32894))
+        s.receive(settings("ff2f562d" + "0100030104" + "0101010102" + "0102010202" + "0200010101" + "0201010102" + "0202010402" + "0300010400" + "0301010400" + "0302010402"))
+        val options = (setting(s, "qcy_ai_1_0") as Setting.Choice).options
+        assertTrue(options.contains("transparency_6"))
+        assertFalse(options.contains("transparency_7"))
+        assertEquals("transparency_4", (setting(s, "qcy_ai_1_0") as Setting.Choice).value)
+        assertEquals("ff0756050100030101", packet(s.change(SettingChange.Choice("qcy_ai_1_0", "transparency_1"))))
+    }
+
+    @Test
+    fun theNewerRowsAreAskedOnlyOnTheModelsWhosePanelListsThem() {
+        fun asked(session: QcySession) = session.start().map { GattEnvelope.out(it)!! }.filter { it.operation == GattEnvelope.WRITE }.map { QcyPacket.parse(it.value).single().u8(0) }
+        val newer = listOf(QcyItem.HEAD_ACTION, QcyItem.SENSOR_CONFIG, QcyItem.AI_ANC, QcyItem.AI_ANC_DEFAULT, QcyItem.AI_ANC_CONFIG, QcyItem.SPACE_AUDIO_MODE, QcyItem.GAME_CONFIG, QcyItem.DISCONNECT_POWER, QcyItem.PHONE_INFO, QcyItem.PHONE_STATUS, QcyItem.MULTI_PAIR)
+        // The T7 (19858): its panel has none of the newer rows. The N70's has "Disconnect and power off", so it is asked for item 1F and nothing else of them.
+        val older = asked(QcySession(QcyModels.of(19858)))
+        assertTrue(newer.none { it in older }, "an older model is not asked for rows its panel lacks: $older")
+        val n70 = asked(n70())
+        assertTrue(QcyItem.DISCONNECT_POWER in n70 && (newer - QcyItem.DISCONNECT_POWER).none { it in n70 }, n70.toString())
+        val n65 = asked(QcySession(QcyModels.of(32891)))
+        assertTrue(n65.containsAll(newer), "the N65's panel has them all: $n65")
+        val unknown = asked(QcySession(null))
+        assertTrue(unknown.containsAll(newer), "a model PairFree does not know is asked for everything: $unknown")
+        // The item 1F row is only on a model whose panel lists it (61 models); another model's answer to it shows nothing.
+        val without = QcySession(QcyModels.of(19858))
+        without.receive(settings("ff041f020500"))
+        assertNull(setting(without, "qcy_disconnect_power"))
+    }
+
+    @Test
+    fun thePhoneListAndPairingModeShowOnlyOnceTheEarbudsAnswer() {
+        // The 4D vector is the contributor's. The pairing button waits for an answer to item 66 or 4D, and names with a comma or called "none" stay as they are.
+        val s = QcySession(QcyModels.of(32891))
+        assertNull(setting(s, "qcy_pair"))
+        assertNull(s.change(SettingChange.Press("qcy_pair")))
         s.receive(settings("ff0e4d0c010a02c4aa21edb03c414243"))
         assertEquals("ABC", (setting(s, "qcy_phones_connected") as Setting.Information).value)
         assertEquals(Setting.Action("qcy_pair", false), setting(s, "qcy_pair"))
         assertEquals("ff03660101", packet(s.change(SettingChange.Press("qcy_pair"))))
         assertEquals(Setting.Action("qcy_pair", true), setting(s, "qcy_pair"))
         assertEquals("ff03660100", packet(s.change(SettingChange.Press("qcy_pair"))))
+
+        // Two phones, one called "none" and one "Ann, Bob's": the lines show the names whole.
+        val names = QcySession(QcyModels.of(32891))
+        val none = "6e6f6e65"
+        val comma = "416e6e2c20426f622773"
+        fun entry(status: String, mac: String, name: String) = "%02x".format(7 + name.length / 2) + status + mac + name
+        val list = "02" + entry("02", "c4aa21edb03c", none) + entry("01", "c4aa21edb03d", comma)
+        names.receive(settings("ff" + "%02x".format(2 + list.length / 2) + "4d" + "%02x".format(list.length / 2) + list))
+        assertEquals("none", (setting(names, "qcy_phones_connected") as Setting.Information).value)
+        assertEquals("none, Ann, Bob's", (setting(names, "qcy_phones_paired") as Setting.Information).value)
+    }
+
+    @Test
+    fun theReportNeverKeepsThePairedPhones() {
+        // Items 4D (each phone's address and name) and 4F (an address) are the user's and other people's; the N65's own capture of 4F is masked in data/qcy/reports.
+        val s = QcySession(QcyModels.of(32891))
+        s.receive(settings("ff0e4d0c010a02c4aa21edb03c414243"))
+        s.receive(settings("ff094f07bbfb3403dc3c03"))
+        s.receive(settings("ff03100102"))
+        assertFalse(s.replies.containsKey("4D"), s.replies.keys.toString())
+        assertFalse(s.replies.containsKey("4F"), s.replies.keys.toString())
+        assertTrue(s.replies.containsKey("10"))
+        val jieli = QcyJieliSession(QcyModels.of(32891))
+        assertTrue(jieli.replies.keys.none { it == "4D" || it == "4F" })
     }
 
     @Test
     fun findMyEarbudsIsThePhonesSound() {
-        // The N65's panel has a findEar row (item 4B) but QCY's app sends nothing for it: it plays a looping sound on the phone, as Soundcore's phones do.
+        // The panel's "Find headset" row: QCY's app (4.0.7, LocalMapActivity.playAlarm) plays a looping sound on the phone and sends nothing to the earbuds.
         val s = QcySession(QcyModels.of(32891))
-        assertEquals(Setting.Action("find_phone", false), setting(s, "find_phone"))
+        val find = s.groups.first { it.key == "find" }
+        assertEquals(listOf<Setting>(Setting.Action("find_phone", false)), find.settings)
         assertEquals(emptyList<ByteArray>(), s.change(SettingChange.Press("find_phone")))
         assertEquals(Setting.Action("find_phone", true), setting(s, "find_phone"))
         assertEquals(emptyList<ByteArray>(), s.change(SettingChange.Press("find_phone")))

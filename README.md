@@ -154,7 +154,8 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Dell Audio](docs/devices/dell.md) | 9 | EB525 |
 | [Fairphone](docs/devices/fairbuds.md) | 5 | — |
 | [Moondrop](docs/devices/moondrop.md) | 80 | Space Travel 2, MOONDROP PILL |
-| **Total: 22 brands** | **1139** | **50 tried** |
+| [Yandex](docs/devices/yandex.md) | 1 | — |
+| **Total: 23 brands** | **1140** | **50 tried** |
 <!-- devices-summary:end -->
 
 ## Coming next
@@ -228,6 +229,7 @@ Each brand also has a page on the [web site](https://omega-destroyer.github.io/P
 - [Open-source Moondrop app alternative](https://omega-destroyer.github.io/PairFree/open-source-moondrop-app/)
 - [Open-source HUAWEI AI Life alternative for FreeBuds](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
 - [Open-source HeyMelody alternative for OnePlus and OPPO earbuds](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
+- [Open-source Alice AI alternative](https://omega-destroyer.github.io/PairFree/open-source-yandex-app/)
 <!-- site-links:end -->
 
 ## Is this allowed?

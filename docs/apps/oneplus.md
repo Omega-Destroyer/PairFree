@@ -133,6 +133,7 @@ PairFree controls earbuds of other brands too:
 - [Fairphone](https://omega-destroyer.github.io/PairFree/open-source-fairbuds-app/)
 - [Moondrop](https://omega-destroyer.github.io/PairFree/open-source-moondrop-app/)
 - [Huawei and Honor](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
+- [Yandex](https://omega-destroyer.github.io/PairFree/open-source-yandex-app/)
 
 ---
 

@@ -38,8 +38,7 @@ Airoha, BMAP or the brand serial protocols applies.
 ## What is not covered
 
 - The audio stream itself (proprietary codec traffic), only its heartbeat frames.
-- The other Yandex audio families in the same app (`nota`, `monocle`, `quark` as a device family) and the
-  Yandex speakers in the device-type table.
+- The other Yandex families in the same app: `nota` (the Yandex Pin voice recorder, authenticated through a server-issued owner certificate) and `monocle` have been read since (`PROTOCOL.md` section 2b); the Yandex speakers in the device-type table are held.
 - Any per-model capability table: the app holds codenames, not marketing models, and the model catalogue
   reaches it from the server side (see `OPEN.md`).
 - Whether retail firmware demands the NOTA session. The app starts plaintext and only starts the session

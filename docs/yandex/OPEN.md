@@ -27,7 +27,7 @@ These are in the app and are listed so that a build does not send them. `command
 
 - answered by the HCI capture (2026-12-14): this Drops firmware needs no NOTA session. The app talked GATT over BR/EDR, sent plain `GetProp`/`SetProp` and the earbuds answered plain responses; no `auth_required` (16), no `session_start_response` (15), and no `request_id` (14) or `mac` (100) in any request. checked: the capture, and `defpackage.q1q`/`defpackage.ghg.R` (the plain path the app takes when no session exists). Other firmware may differ.
 - answered: the framing is symmetric. `defpackage.q1q.c` reads the first byte of a notification: `00` means the rest is the whole `Protocol.Response`, `01` means the next 4 bytes are the big-endian total length and the value starts the buffer (`q1q.a`); later values are appended until it is full. checked: `q1q.c`, `q1q.a`, `q1q.b`; the capture shows the `00` form only.
-- blocked: labels for the touch/gesture slots, the equalizer bands, multipoint and in-ear detection are not held by this APK; the app has no screen for them on Drops, and its string table has no keys for them. checked: every `cherry_*` key in `res/values/strings.xml` (listed in `settings.md`), the Compose screens `defpackage.v45` (the four noise modes) and `defpackage.r4t` (the "Алиса в наушниках" informational screen), and the whole `values` folder (the app's default locale is Russian).
+- blocked: labels for the touch/gesture slots, the equalizer bands, multipoint and in-ear detection are not held by this APK; the app has no screen for them on Drops, and its string table has no keys for them. checked: every `cherry_*` key in `res/values/strings.xml` (listed in `settings.md`), the Compose screens `defpackage.v45` (the four noise modes) and `defpackage.r4t` (the "Алиса в наушниках" screen, which holds one switch for the assistant's auto start), and the whole `values` folder (the app's default locale is Russian).
 - blocked: which retail product the internal codename `blueberry` (advertisement byte 41) is; the app carries codenames, not marketing names. checked: `defpackage.kn3` (the full table of 39 device types), `defpackage.exl` (the two types the cherry stack accepts), `defpackage.fhf` (the scan filter that uses them).
 - blocked: the app's model catalogue reaches it from the account/server side; the local APK holds no list of supported Drops models beyond the codename byte. checked: `defpackage.kn3`, `defpackage.nn3`, `defpackage.fhf`; no bundled asset with model names was found in `assets/`.
 - answered by a fresh re-pair capture (2026-12-14): the GATT discovery shows the state characteristic declarations at `0x0009` and `0x000C`. Value handle `0x000A` is `14bfa8af-f184-4487-ba10-c23450958a97` (properties `0x10`, notify) and value handle `0x000D` is `14bfa8af-f184-4487-ba10-c23450958a96` (properties `0x0C`, write and write without response). checked: the Read By Type responses after the phone forgot and re-paired the Drops; `defpackage.zap.h`, `defpackage.y2d`, `defpackage.qff`, `defpackage.d1d.c`.
@@ -52,6 +52,13 @@ Every fact in this package comes from the app.
    screen in the app shows.
 5. The label the app would use for gestures and multipoint on a device that exposes them — none exists
    in this build.
+
+## Answered later (integration, 2026-12-15)
+
+- The fast-command switches have no screen in the app: their configuration is the Yandex account's synced device config (`peripheral_devices`), and the APK holds no label for them. checked: `jil`, `hld`, `fvh.onConfig`, `yv8`, `w7c`, `d1d.c`, the Russian strings and the assets. See `settings.md`, AiVoice.
+- NOTA is the Yandex Pin (a wearable voice recorder), authenticated through an owner certificate from the vendor's server. blocked: server authentication; checked: `lf5`, `fk3`, `imr`, `msk`, `lk3`, `xsk`, `jk3`, `h1s`, `lnd`, `zap.h`. See `PROTOCOL.md` section 2b.
+- Monocle: no product, string or screen. checked: `zap.h`, `it8`, `exl`, `wes`, the resources.
+- The earbuds' answer to `GetPropsInfo`, and to every property PairFree reads but the app never shows (gestures, multipoint, in-ear detection, the equalizer), is not recorded; PairFree builds them from the schema and marks the equalizer unconfirmed.
 
 ## Not covered
 

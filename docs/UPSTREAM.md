@@ -177,3 +177,13 @@ Differences found on 2026-12-09, to be settled by the contributor's reply on the
   the first-generation models have no numeric id and are matched by exact name or alias through the capability asset.
 Not yet reported (the pull request comment asks the contributor to check the transport).
 
+
+## Yandex: contributor research (pull request #272) against the reading of Alice AI 26.33.0
+
+No open-source project for Yandex's earbuds is known, so the check is the contributor's package (and its HCI capture) against the app. The app wins where they differ; the corrections below were made in `docs/yandex/` and `data/yandex/research/` on 2026-12-15 (the owner's review is `E:/Builds/releases/posts-2026-12-11/review-272.md`):
+- **Which channels belong to which family.** The package listed the audio and metrics services as channels of the Drops, and the NOTA audio service as its "state" channel. `zap.h` gives cherry and blueberry the state channel only; the other rows are the older `c3d` helper's. NOTA's own services are an audio channel (`b902d70e-...`) and a metrica channel, and its state channel is the same `14bfa8af-...` service.
+- **What NOTA is.** The Yandex Pin, a wearable voice recorder, authenticated through an owner certificate the app downloads from the vendor's server; it is not a second generation of the earbuds' protocol.
+- **FindEarphone.** The package said `d1d.c` builds it. No class of the app builds it; neither do ConnectBtDevice, DisconnectBtDevice, ForgetBtDevice, AnswerCall, HangCall, GetEarSensorData, SyncQuasarConfig, the embedded-audio and audio-config actions or RebootDevice.
+- **Where the assistant's switches are.** The package said the five fast-command switches had a screen. The screen `r4t` holds one switch (auto start); the switches come from the account's synced device config and the app holds no label for them.
+- **Value tables.** DevicePart is UnknownPart 0, EarphoneLeft 1, EarphoneRight 2, ChargeCase 3, MainDevice 4 (the package listed LEFT, RIGHT, CASE, MAIN, UNKNOWN as 0..4); the platform, colour, logs mode, firmware part type, action result and SetProp status tables were added from the app's enums (`docs/yandex/settings.md`).
+- **Transport.** `routing.json` said `ble`; the capture and the app's `connectGatt` show GATT over BR/EDR for cherry and blueberry; only NOTA uses LE.

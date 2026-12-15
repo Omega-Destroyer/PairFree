@@ -1002,6 +1002,10 @@
     <string name="status_battery_right">D %1$s</string>
     <string name="status_battery_one">Batterie %1$s</string>
     <string name="copy_report">Copier le rapport</string>
+    <string name="report_detail">Détail du rapport</string>
+    <string name="report_detail_concise">Court : ce que les écouteurs ont répondu</string>
+    <string name="report_detail_medium">Avec les étapes de la connexion</string>
+    <string name="report_detail_full">Avec les étapes de la connexion et l\'heure de chaque message envoyé ou reçu (jamais son contenu)</string>
     <string name="report_copied">Rapport copié.</string>
     <string name="copy_connection_report">Copier le rapport de connexion</string>
     <string name="connection_report_copied">Rapport de connexion copié.</string>

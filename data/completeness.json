@@ -2984,8 +2984,8 @@
       "models": [
         "realme Buds Q, Q Qs, Q2, Q2 Neo, DIZO GoPods D, Buds Wireless Pro (VENDOR_WM)"
       ],
-      "status": "blocked",
-      "what": "blocked: realme Link's serial protocol (SimpleSpp) is built (RealmeWmTalk, WmParser, Hmac, driver, rows, 11 test vectors made by a separate Python port) but sends nothing until the handshake key is in WmHandshakeKey.kt: the key is the official app's credential (CLAUDE.md: never commit one) and the only approval seen is a coordinator's relay of the owner's 'use the key', which is not the owner's own word. To switch the family on the owner puts the app's text (the field p of SimpleSpp, 8 characters) into WmHandshakeKey.BYTES with a comment citing the approval and its date; removing that value takes the family out again. Models: Buds Q, Qs, Q2, Q2 Neo, GoPods D, Buds Wireless Pro (docs/oneplus/PROTOCOL.md section 15).",
+      "status": "built",
+      "what": "Built 2026-12-15 (owner's decision: the key is not shipped, the user types it): the serial protocol (RealmeWmTalk, WmParser, Hmac, driver, rows, test vectors) for the Buds Q, Qs, Q2, Q2 Neo, GoPods D and Wireless Pro. The earbuds need the official app's HMAC key; PairFree asks for it in a text row (Home tab until it works, Device tab after), keeps it in the app's settings store (WmKeys: the app's private settings file on Android, PairFree.toml on the desktop), uses it for every earbud of the family, says so when the earbuds refuse it, offers to enter it again or remove it, and scrubs it from reports (ReportPrivacy). Docs: docs/oneplus/PROTOCOL.md section 15.",
       "reported": "realme Link audit, 2026-12-15",
       "read": [
         {
@@ -3003,19 +3003,12 @@
       ],
       "evidence": [
         {
-          "root": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/wm/spplibrary/cmd",
-          "glob": "SimpleSpp\\.java$",
-          "pattern": "device HmacBytes",
-          "expect": "some"
-        },
-        {
           "root": "android/protocol/src/main/kotlin",
-          "glob": "WmHandshakeKey\\.kt$",
-          "pattern": "ByteArray\\(0\\)",
+          "glob": "RealmeWmTalk\\.kt$",
+          "pattern": "KEY_ROW",
           "expect": "some"
         }
-      ],
-      "rule": "keys or credentials"
+      ]
     },
     {
       "id": "realme-personal-noise-test",

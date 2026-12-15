@@ -1,8 +1,10 @@
 package io.github.omegadestroyer.pairfree.protocol.oneplus
 
 import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.ReportPrivacy
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
+import io.github.omegadestroyer.pairfree.protocol.SettingTab
 import io.github.omegadestroyer.pairfree.protocol.Value
 import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -22,7 +24,7 @@ class RealmeWmTalkTest {
     private fun hex(s: String) = s.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
     private fun ByteArray.hex() = joinToString("") { (it.toInt() and 255).toString(16).padStart(2, '0') }
     private fun model(name: String) = OneplusModels.fromName(name)!!
-    private fun talk(name: String, key: ByteArray = this.key) = RealmeWmTalk(model(name), key, { challenge })
+    private fun talk(name: String, key: ByteArray = this.key) = RealmeWmTalk(model(name), key, random = { challenge })
 
     private val deviceHello = "524d560100003100a5608ee6c74a50a5df52f040b3ce5046dde7bcdce43faf4095bf84ed86fc80c8202122232425262728292a2b2c2d2e2f6b1e"
     private val authOk = "524d5602010002000acf7d"
@@ -64,11 +66,59 @@ class RealmeWmTalkTest {
     }
 
     @Test
-    fun withoutTheKeyNothingIsSent() {
+    fun withoutTheKeyNothingIsSentAndTheRowsAskForIt() {
         val t = talk("realme Buds Qs", key = ByteArray(0))
         assertTrue(t.start().isEmpty())
         assertFalse(t.allowed(RealmeWmTalk.INFO_READ))
         assertFalse(t.allowed(WmFrame(RealmeWmTalk.CMD_HELLO, challenge)))
+        val group = t.groups.single()
+        assertEquals(RealmeWmTalk.KEY_GROUP, group.key)
+        assertEquals(SettingTab.HOME, group.tab)
+        assertEquals(Setting.Information(RealmeWmTalk.KEY_STATE, RealmeWmTalk.KEY_NEEDED), group.settings[0])
+        assertEquals(Setting.Text(RealmeWmTalk.KEY_ROW, "", 128), group.settings[1])
+        assertEquals(2, group.settings.size)
+    }
+
+    @Test
+    fun theKeyTheUserTypesStartsTheHandshakeIsKeptAndCanBeRemoved() {
+        var kept: ByteArray? = null
+        val t = RealmeWmTalk(model("realme Buds Qs"), ByteArray(0), { kept = it }, { challenge })
+        val hello = t.change(SettingChange.Choice(RealmeWmTalk.KEY_ROW, "  unit-test-key "))!!.single()
+        assertArrayEquals(key, kept)
+        assertTrue(t.allowed(hello))
+        assertEquals("524d5601000010000102030405060708090a0b0c0d0e0f499a", t.bytes(hello).hex())
+        t.feed(hex(deviceHello))
+        t.feed(hex(authOk))
+        t.takeOutbox()
+        t.feed(hex(info))
+        val keyGroup = t.groups.first { it.key == RealmeWmTalk.KEY_GROUP }
+        assertEquals(SettingTab.DEVICE, keyGroup.tab)
+        assertEquals(Setting.Information(RealmeWmTalk.KEY_STATE, RealmeWmTalk.KEY_STORED), keyGroup.settings[0])
+        assertTrue(keyGroup.settings.any { it is Setting.Action && it.key == RealmeWmTalk.KEY_REMOVE })
+        // removing the key forgets it, empties the rows and sends nothing
+        assertEquals(emptyList<WmFrame>(), t.change(SettingChange.Press(RealmeWmTalk.KEY_REMOVE)))
+        assertEquals(0, kept!!.size)
+        assertEquals(listOf(RealmeWmTalk.KEY_GROUP), t.groups.map { it.key })
+        assertEquals(RealmeWmTalk.KEY_NEEDED, (t.groups.single().settings[0] as Setting.Information).value)
+        assertFalse(t.allowed(RealmeWmTalk.INFO_READ))
+    }
+
+    @Test
+    fun aKeyTheEarbudsRefuseIsReportedAsWrongAndCanBeEnteredAgain() {
+        val t = talk("realme Buds Qs", key = "another-key".encodeToByteArray())
+        t.start()
+        t.feed(hex(deviceHello))
+        val group = t.groups.single()
+        assertEquals(SettingTab.HOME, group.tab)
+        assertEquals(RealmeWmTalk.KEY_WRONG, (group.settings[0] as Setting.Information).value)
+        assertEquals(1, t.change(SettingChange.Choice(RealmeWmTalk.KEY_ROW, "unit-test-key"))!!.size)
+    }
+
+    @Test
+    fun theKeyIsScrubbedFromReports() {
+        talk("realme Buds Qs").start()
+        assertEquals("a [removed] b", ReportPrivacy.scrub("a unit-test-key b"))
+        assertEquals("[removed]", ReportPrivacy.name("unit-test-key"))
     }
 
     @Test
@@ -89,7 +139,7 @@ class RealmeWmTalkTest {
     fun theFamilyOfBudsQsHasKeysBothPressGameModeAndTheTwoSoundSwitches() {
         val t = ready("realme Buds Qs")
         val groups = t.groups.associateBy { it.key }
-        assertEquals(setOf("touch_left", "touch_right", "oneplus_touch_both", "oneplus_bass", "oneplus_enhancer", "oneplus_other"), groups.keys)
+        assertEquals(setOf("oneplus_wm_key", "touch_left", "touch_right", "oneplus_touch_both", "oneplus_bass", "oneplus_enhancer", "oneplus_other"), groups.keys)
         val left = groups.getValue("touch_left").settings.filterIsInstance<Setting.Choice>().associate { it.key to it.value }
         assertEquals(mapOf("touch_double_left" to "play_pause", "touch_triple_left" to "next", "touch_hold_left" to "previous"), left)
         val right = groups.getValue("touch_right").settings.filterIsInstance<Setting.Choice>().associate { it.key to it.value }
@@ -141,7 +191,7 @@ class RealmeWmTalkTest {
         val transparency = Command.ANC_MODE.labels.entries.first { it.value == "transparency" }.key
         assertEquals("524d5604030003020503474f", t.bytes(t.set(Command.ANC_MODE, transparency)!!.single()).hex())
         val groups = t.groups.associateBy { it.key }
-        assertEquals(setOf("noise", "oneplus_wm_fk", "oneplus_wm_anc", "oneplus_wm_sound", "oneplus_enhancer", "oneplus_other"), groups.keys)
+        assertEquals(setOf("oneplus_wm_key", "noise", "oneplus_wm_fk", "oneplus_wm_anc", "oneplus_wm_sound", "oneplus_enhancer", "oneplus_other"), groups.keys)
         val cycle = groups.getValue("noise").settings.filterIsInstance<Setting.Toggle>().associate { it.key to it.on }
         assertEquals(mapOf("cycle_anc" to true, "cycle_off" to true, "cycle_transparency" to true), cycle)
         // turning transparency out of the cycle leaves 1 + 2 = 3; the app keeps at least two modes

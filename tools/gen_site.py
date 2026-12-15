@@ -132,7 +132,8 @@ BRANDS = [
         does=[
             "Battery for each earbud and the case, and noise control with its scenes and strength.",
             "The equalizer, as a curve of your own over the bands the earbuds report.",
-            "What each tap, double tap, triple tap and hold does, game mode, in-ear detection, LDAC, two devices at once and the timed power-off, where the model has them.",
+            "What each tap, double tap, triple tap and hold does, game mode and its sound effects, in-ear detection, LDAC, two devices at once, the timed power-off and turning off after a disconnect, where the model has them.",
+            "The newer rows, on the models whose panel lists them: head control (a nod answers a call, a shake rejects it), AI noise cancelling with what to do for each activity and noise level, spatial audio with head tracking, find my earbuds with the phone's sound, and pairing a new phone.",
             "Both of QCY's protocols: QCY's own, and the one used on JieLi chips.",
         ],
         notes="QCY support is read from QCY's own app. It has not been tried with PairFree yet.",
@@ -265,15 +266,28 @@ BRANDS = [
         notes="Huawei support is read from Huawei's own apps (HUAWEI Audio Connect 2.0.7.390, and AI Life 11.0.2.305 for the oldest models), checked against LibreBuds, HuaweiPods and OpenFreebuds. It has not been tried with PairFree on any product yet.",
     ),
     dict(
-        slug="oneplus", page="oneplus", name="OnePlus and OPPO", app="HeyMelody",
-        title="Open-source HeyMelody alternative for OnePlus and OPPO earbuds",
-        lead="PairFree is a free, open-source Android, Windows and Linux app that controls OnePlus and OPPO earbuds without HeyMelody: no account, no internet access.",
+        slug="oneplus", page="oneplus", name="OnePlus, OPPO and realme", app="HeyMelody and realme Link",
+        title="HeyMelody and realme Link alternative for earbuds",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls OnePlus, OPPO, realme and DIZO earbuds without HeyMelody or realme Link: no account, no internet access.",
         does=[
             "Battery for each earbud and the case.",
-            "Noise control: off, noise cancelling and transparency, on the models that have them.",
-            "The equalizer preset each model offers, and game mode.",
+            "Noise control: off, noise cancelling with its levels and transparency, on the models that have them.",
+            "The equalizer presets each model offers, custom equalizers, touch controls, game mode, dynamic bass and the other switches each model has.",
         ],
-        notes="OnePlus and OPPO support is read from HeyMelody (117.6.6), which controls both brands, and was checked against the official app and against PairFree run on virtual earbuds. It has not been tried on real earbuds yet; more settings are not built yet.",
+        notes="OnePlus and OPPO support is read from HeyMelody (117.6.6) and realme and DIZO support from realme Link (5.8.811.2814), which are the same protocol; both were checked against the official apps, and the OnePlus side against PairFree run on virtual earbuds. None of the realme and DIZO models has been tried on real earbuds yet.",
+    ),
+    dict(
+        slug="yandex", page="yandex", name="Yandex", app="Alice AI",
+        title="Open-source Alice AI alternative",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Yandex Drops without the Alice AI app: no account, no internet access.",
+        does=[
+            "Battery for each earbud and the case.",
+            "Noise control: off, noise cancelling, adaptive and transparency.",
+            "The assistant's auto start, its wake phrase and the voice commands the earbuds act on without the phone.",
+            "Touch controls for each earbud, in-ear detection and connecting to two devices at once.",
+            "The equalizer, when the earbuds name their bands.",
+        ],
+        notes="Yandex support is read from the Alice AI app (26.33.0) and from a recording of it with a pair of Drops, and checked against PairFree run on virtual earbuds. It has not been tried with PairFree on real earbuds yet; most of the settings are built from the messages the app handles, not from a screen of it.",
     ),
 ]
 

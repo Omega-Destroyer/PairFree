@@ -25,7 +25,7 @@ The screens, the device drawings and the widget follow the look you choose:
 
 <p><img src="https://omega-destroyer.github.io/PairFree/screenshots/look-studio-light.png" width="250" alt="The Studio Light look"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/look-material-you.png" width="250" alt="The Material You look"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/look-sketchbook.png" width="250" alt="The Sketchbook look"></p>
 
-It covers 1139 models from 22 brands. Pick yours:
+It covers 1206 models from 23 brands. Pick yours:
 
 - [Open-source SOUNDPEATS app (a PeatsAudio alternative)](https://omega-destroyer.github.io/PairFree/open-source-soundpeats-app/): 88 SOUNDPEATS models
 - [Open-source Soundcore app (for Anker Soundcore earbuds)](https://omega-destroyer.github.io/PairFree/open-source-soundcore-app/): 83 Soundcore models
@@ -48,7 +48,8 @@ It covers 1139 models from 22 brands. Pick yours:
 - [Open-source Fairbuds app alternative](https://omega-destroyer.github.io/PairFree/open-source-fairbuds-app/): 5 Fairphone models
 - [Open-source Moondrop app alternative](https://omega-destroyer.github.io/PairFree/open-source-moondrop-app/): 80 Moondrop models
 - [Open-source HUAWEI AI Life alternative for FreeBuds](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/): 52 Huawei and Honor models
-- [Open-source HeyMelody alternative for OnePlus and OPPO earbuds](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/): 53 OnePlus and OPPO models
+- [HeyMelody and realme Link alternative for earbuds](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/): 119 OnePlus, OPPO and realme models
+- [Open-source Alice AI alternative](https://omega-destroyer.github.io/PairFree/open-source-yandex-app/): 1 Yandex models
 
 ## What it controls
 

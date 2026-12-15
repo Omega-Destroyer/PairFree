@@ -46,6 +46,7 @@ class IdentifyTest {
                     Maker.SKULLCANDY -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyModels.fromName(name)?.name, name)
                     Maker.BASEUS -> assertEquals(model, BaseusModels.fromName(name)?.name, name)
                     Maker.SENNHEISER -> assertEquals(model, SennheiserModels.fromName(name)?.name ?: io.github.omegadestroyer.pairfree.protocol.sennheiser.Gaia2Models.fromName(name)?.name ?: io.github.omegadestroyer.pairfree.protocol.sennheiser.NautilusModels.fromName(name)?.name, name)
+                    Maker.YANDEX -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.yandex.YandexModels.fromName(name)?.name, name)
                     else -> error("no model check for $want")
                 }
             }

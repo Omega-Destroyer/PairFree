@@ -35,7 +35,7 @@
       "id": "altec-lansing-speakers",
       "brand": "altec-lansing",
       "what": "Altec Lansing Bluetooth speakers (HydraMini to SoundRover, 17 models, a BLE service with a write and a notify characteristic, lighting colours and battery): a new vendor and speakers, which are held back. The only source so far is a third party's notes on the app; the Altec Lansing app itself is not among the reference APKs, so nothing can be built from it yet.",
-      "reported": "issue #1 (a posted archive, not used)"
+      "reported": "issue #1 (a posted archive, not used); issue #1 (comments of 2026-11-26 and 2026-12-13: a Hydramotion 2 to test with)"
     },
     {
       "id": "motorola-moto-buds",
@@ -125,7 +125,7 @@
       "id": "kz-brand",
       "brand": "all",
       "what": "KZ Bluetooth adapters (AZ09 and others, with the ZS10 Pro X): not a brand PairFree has.",
-      "reported": "issue #105; pull request #293 (research package for KZAUDIO 1.0.8; the app is also in the Reference APKs folder)"
+      "reported": "issue #105; pull request #293 (research package for KZAUDIO 1.0.8; the app is also in the Reference APKs folder); issue #373 (KZ AZ09)"
     },
     {
       "id": "soundcore-select-4-go",
@@ -137,7 +137,7 @@
       "id": "redmi-xiaomi-earbuds",
       "brand": "all",
       "what": "Xiaomi / Redmi Buds (Redmi Buds 3 Lite, 4 Active, 4 Pro, 5, 5 Pro, 6 Play, 6 Lite, 6 Pro, 8 Lite, 8 Pro): not a brand PairFree has; 'Redmi Buds' is in identify.json's not_ours list. The 4 Pro and 5 Pro show Airoha's RACE service. Xiaomi Earbuds 1.32.0i is in the Reference APKs folder, and a research package for it is open as pull request #296. Redmi Buds 4 Lite (#312, 2026-12-09) lists the service df21fe2c-2515-4fdb-8886-f12c4d67927c and 00001203 (Xiaomi's own); the research package #296 is open, so the issue stays open. Redmi Buds 6 (issue #332, 2026-12-10) lists df21fe2c-2515-4fdb-8886-f12c4d67927c and 99999999-9999-9999-9999-999999999999; the research package #296 is open, so the issue stays open.",
-      "reported": "issues #114 #116 #135; issues #203 #240 #242 #248 #264 #269 (Redmi Buds 6 Play, 6 Lite, 3 Lite, 4 Active; Redmi Buds 4 Pro #198 earlier); issues #151 #188 (Redmi Buds 4 Active, 8 Lite); issues #275 #282 #288 (Redmi Buds 8 Pro, 5, 5 Pro, 2026-12-07); pull request #296 (research package); issue #312 (Redmi Buds 4 Lite); issue #332 (Redmi Buds 6)"
+      "reported": "issues #114 #116 #135; issues #203 #240 #242 #248 #264 #269 (Redmi Buds 6 Play, 6 Lite, 3 Lite, 4 Active; Redmi Buds 4 Pro #198 earlier); issues #151 #188 (Redmi Buds 4 Active, 8 Lite); issues #275 #282 #288 (Redmi Buds 8 Pro, 5, 5 Pro, 2026-12-07); pull request #296 (research package); issue #312 (Redmi Buds 4 Lite); issue #332 (Redmi Buds 6); issues #343 (Redmi Buds 6 Play) and #351 (Redmi Buds 5 Pro), 2026-12-11"
     },
     {
       "id": "boat-earbuds",
@@ -227,7 +227,7 @@
       "id": "unnamed-tws-2026-12-06",
       "brand": "all",
       "what": "Pairs whose names say little and whose reports hold no vendor hint: Signature S680 Airbud (#207), G105 (#220), Ultima Atom 520 Pro (#233), Nirvana Ion (#236), SHKOD AirLits1 Pro (#257), TWS (#261), T13New (#266), R100 Pro (#267: lists Airoha 0099-AABBCCDDEEFF). Added 2026-12-09: R100 Pro again (#313 and #314, 'Pro One R100 Pro': lists Airoha 0099-AABBCCDDEEFF), Raycon Fitness Earbuds (#310: lists Airoha 0099-AABBCCDDEEFF), TWS-19 (#318: standard services only) and BTH-16ANC (#321, renamed by the reporter 'Maginon BTH-16ANC': standard services and 1101 only) and Hama Spirit Calm (#322: standard services only).",
-      "reported": "issues #207 #220 #233 #236 #257 #261 #266 #267; issues #310 #313 #314 #318 #321 #322"
+      "reported": "issues #207 #220 #233 #236 #257 #261 #266 #267; issues #310 #313 #314 #318 #321 #322; issues #348 (1Hora AUT216), #361 (MINISO-M1), #376 (Kaidi KNC4231), #382 (M41), #384 (Twins 955)"
     },
     {
       "id": "soundcore-speakers-held-back",
@@ -240,12 +240,6 @@
       "brand": "all",
       "what": "An iOS (.ipa) version for sideloading users; the owner has no Apple device to test on (his reply of 2026-12-04); the user has an iPhone 15 Pro Max and a paid certificate.",
       "reported": "issue #192"
-    },
-    {
-      "id": "realme-dizo-earbuds",
-      "brand": "realme",
-      "what": "realme and DIZO earbuds (realme Buds Air 5, Air7, Air7 Pro, Air 8, Wireless 3 Neo, Wireless 5 ANC, T100, T200x, T200 Lite, T300, T310, T500 Pro): PairFree takes them for OnePlus ('taken for oneplus, but PairFree cannot control this one') because they share the HeyMelody service 0000079a-d102-11e1-9b23-00025b00a5a5. The realme Link app is not in the Reference APKs folder (realme_Store is another app); QuickBuds' research holds 140 models of the HeyMelody and realme Link lists (E:/Builds/research/quickbuds-2026-12-06, realme_dizo_table.md); a research package for realme Link 5.5.514.6702 is open as pull request #291. Registry: oneplus-realme-buds. Issues #328 (Buds Air7, 0.24.1) and #331 (TechLife Buds T100, 0.24.1) are taken for OnePlus the same way; they stay open while pull request #291 is open.",
-      "reported": "issues #113 #120 #121 #122 #123 #124 #133 #139 #145 #165 #169 #170 #235 #241 #246 #250 #252 #258 #260 #262 #263 #279 #283 #289; pull request #291; issues #328 #331"
     },
     {
       "id": "tozo-earbuds",
@@ -269,7 +263,7 @@
       "id": "honor-choice-earbuds",
       "brand": "honor",
       "what": "HONOR CHOICE Earbuds X7 and X7 Pro: not recognised; probably another maker's product under Honor's Choice label (BES serial service on the X7), not in HUAWEI Audio Connect 2.0.7's product list. Registry: honor-choice-earbuds.",
-      "reported": "issues #277 #286"
+      "reported": "issues #277 #286; issue #367 (X7); the app for the X7 Pro is named in #286: HONOR AI Space 10.63.10.303"
     },
     {
       "id": "noise-alt-buds-s",
@@ -293,7 +287,7 @@
       "id": "apple-try-anyway-unlisted-phones",
       "brand": "apple",
       "what": "AirPods on a phone whose Bluetooth stack is not on LibrePods' list (Android 15 and earlier, other makers): PairFree does not try the L2CAP channel and says it needs Android 17 (owner's choice, 2026-10-15). Two users on Android 14 and 15 (a Samsung A72 and a Xiaomi Mi 8 Pro on an AOSP build) ask for it, one saying the CAPod app works; CAPod's way of reading the AirPods has not been read, so that does not show the channel would open. An option to try anyway is for the owner to decide.",
-      "reported": "issues #281 #304"
+      "reported": "issues #281 #304; issue #372 (a pair named Breaking Air 3, listing Apple's service, on a HONOR phone with Android 16)"
     },
     {
       "id": "soundcore-extra-low-eq-bands",
@@ -305,13 +299,55 @@
       "id": "haylou-n55",
       "brand": "haylou",
       "what": "Haylou N55 headphones (issue #319, 2026-12-09: Bluetooth name 'SyntexHyperSoft-MrFeast', the user says they are Haylou N55; lists the standard services, 1101 and df21fe2c-2515-4fdb-8886-f12c4d67927c, classic and LE): Haylou's app (Haylou Sound) not read.",
-      "reported": "issue #319"
+      "reported": "issue #319; issue #347 (HAYLOU Flowbuds N55)"
     },
     {
       "id": "russian-translation",
       "brand": "all",
-      "what": "A Russian translation of the app (asked in issue #319, 2026-12-09). Translations arrive as a pull request from a translator (docs/TRANSLATING.md); Russian is not among the six languages the app has.",
+      "what": "A Russian translation of the app (asked in issue #319, 2026-12-09). Translations arrive as a pull request from a translator (docs/TRANSLATING.md); Russian is not among the six languages the app has. Russian arrived as pull request #346 and is in PairFree 0.24.2.",
       "reported": "issue #319"
+    },
+    {
+      "id": "ugreen-earbuds",
+      "brand": "ugreen",
+      "what": "UGREEN earbuds (issue #352 Studio Pro, issue #358 EchoBuds Magic): both list only the standard serial and headset services (classic, and LE), no vendor service. UGREEN's app not read.",
+      "reported": "issues #352 and #358"
+    },
+    {
+      "id": "fiitii-hifidots",
+      "brand": "fiitii",
+      "what": "FiiTii HiFiDots (issue #355, Bluetooth name 'HiFiDots'): lists the serial and headset services and four 0000eb04 to eb07-d102-11e1-9b23-00025b00a5a5 services (the d102-11e1 family is Qualcomm's). FiiTii's app not read.",
+      "reported": "issue #355"
+    },
+    {
+      "id": "creative-outlier-air-v3",
+      "brand": "creative",
+      "what": "Creative Outlier Air V3 (issue #357, Bluetooth name 'OutlierAirV3 (...)', classic only, service 9bb9aa1a-0e6e-47f6-ac48-cb86c575ec22). Creative's app (Creative app) not read.",
+      "reported": "issue #357"
+    },
+    {
+      "id": "belkin-soundform-rhythm",
+      "brand": "belkin",
+      "what": "Belkin SoundForm Rhythm ANC (issue #375, classic only, standard services). Belkin's app not read.",
+      "reported": "issue #375"
+    },
+    {
+      "id": "sony-wh-ch510",
+      "brand": "sony",
+      "what": "Sony WH-CH510 headphones (issue #375, comment of 2026-12-13; Bluetooth name 'WH-CH510', standard services only). Not in PairFree's Sony tables, and the Sound Connect 13.3.0 sources hold no CH510 (searched the string), so Sony's app probably does not control them. A Sony model Sound Connect does not list.",
+      "reported": "issue #375"
+    },
+    {
+      "id": "sennheiser-bluetooth-off",
+      "brand": "sennheiser",
+      "what": "A way to switch the Momentum 4's Bluetooth off for a while (privacy) without the physical switch. The vendor-app side (Control_SetPowerState) is the registry item sennheiser-set-power-state; a Bluetooth-off that survives is not in Smart Control as far as read.",
+      "reported": "issue #356"
+    },
+    {
+      "id": "portuguese-brazil-translation",
+      "brand": "all",
+      "what": "A Brazilian Portuguese (pt-rBR) translation of the app (asked in issue #380). Translations arrive as a pull request from a translator (docs/TRANSLATING.md).",
+      "reported": "issue #380"
     }
   ]
 }

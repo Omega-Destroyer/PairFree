@@ -757,6 +757,10 @@
    "device_skullcandy_dime_bud",
    "device_generic_case"
   ],
+  "drops": [
+   "device_yandex_yandex_drops_bud",
+   "device_generic_case"
+  ],
   "dt06": [
    "device_qcy_stem_bud",
    "device_generic_case"
@@ -4484,6 +4488,14 @@
   "wl7024": [
    "device_dell_wl7024_bud",
    null
+  ],
+  "yandex drops": [
+   "device_yandex_yandex_drops_bud",
+   "device_generic_case"
+  ],
+  "яндекс дропс": [
+   "device_yandex_yandex_drops_bud",
+   "device_generic_case"
   ]
  },
  "by_code": {
@@ -7434,6 +7446,10 @@
   "WuQiEngine4": [
    "device_pod_bud",
    "device_pod_case"
+  ],
+  "YANDEX": [
+   "device_yandex_yandex_drops_bud",
+   "device_generic_case"
   ],
   "Z30": [
    "device_1more_q21_bud",

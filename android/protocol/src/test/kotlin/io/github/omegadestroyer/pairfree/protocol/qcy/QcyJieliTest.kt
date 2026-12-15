@@ -306,6 +306,33 @@ class QcyJieliTest {
         assertTrue(newer.start().map(::frame).none { it.opcode == JieliWire.GET_SYS_INFO })
     }
 
+    /**
+     * A preset that is a curve on an older JieLi model's own bands goes as QCY's app sends it (`QCYConnectManager.setEQData`, `JLDeviceImpl.setEQ`): the EQ setting with the
+     * preset's id as the type and every gain 7F, not as the curve the panel draws. The T43 Buds' panel lists Default, Pop, Heavy Bass, Rock, Soft and Classic without ids, so the id is the place from 1.
+     */
+    @Test
+    fun aPresetOfAnOlderJieLiModelGoesAsItsTypeWithGainsOf7F() {
+        val t43 = QcyModels.of(6519)!!
+        val s = QcyJieliSession(t43)
+        s.start()
+        s.receive(answer(JieliWire.GET_SYS_INFO, byteArrayOf(JieliWire.SYS_PUBLIC.toByte()) + RcspFrame.ltv(JieliWire.SYS_EQ, ("ff" + "00".repeat(10)).hexBytes())))
+        assertTrue(s.eq!!.custom)
+        val write = frame(s.eqPreset("Heavy Bass")!!.single())
+        assertEquals(JieliWire.SET_SYS_INFO, write.opcode)
+        assertEquals("ff" + "0c" + "04" + "03" + "7f".repeat(10), hex(write.payload))
+        assertTrue(s.allowed(GattEnvelope.write(JieliWire.WRITE_SHORT, write.bytes())))
+        assertEquals("ff0c0401" + "7f".repeat(10), hex(frame(s.eqPreset("Default")!!.single()).payload))
+        assertEquals("ff0c0406" + "7f".repeat(10), hex(frame(s.eqPreset("Classic")!!.single()).payload))
+        // What the earbuds hold is now one of their presets, not a curve of the user's, and the EQ is read back.
+        assertFalse(s.eq!!.custom)
+        assertEquals(JieliWire.GET_SYS_INFO, s.takeReadBacks().map(::frame).first().opcode)
+        assertNull(s.eqPreset("No such preset"))
+        // A preset with bands of its own is the parametric EQ's, which these earbuds have not answered for: nothing goes out.
+        assertNull(QcyJieliSession(QcyModels.of(6514)!!).eqPreset("Pop"))
+        // The newer models have no JieLi EQ setting.
+        assertNull(QcyJieliSession(ht16).eqPreset("Default"))
+    }
+
     /** A hold the panel does not list is offered when the earbuds' own key table reports the hold keys (issue #35: the T13 ANC2's report holds keys 9 and 10). */
     @Test
     fun aHoldTheEarbudsReportIsOfferedEvenWhenThePanelDoesNotListIt() {

@@ -2113,17 +2113,20 @@ val generateOneplusTables = tasks.register<GenerateOneplusTables>("generateOnepl
     outputDir = layout.buildDirectory.dir("generated/oneplus")
 }
 
-/** The OnePlus and OPPO model table from data/oneplus/devices.json (tools/import_heymelody_catalog.py). */
+/** The OnePlus, OPPO, realme and DIZO model table from data/oneplus/devices.json (tools/import_heymelody_catalog.py) and data/oneplus/realme.json (tools/import_realme_link.py). */
 abstract class GenerateOneplusModels : DefaultTask() {
     @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
     abstract val devicesJson: RegularFileProperty
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
+    abstract val realmeJson: RegularFileProperty
     @get:OutputDirectory abstract val outputDir: DirectoryProperty
 
     @TaskAction
     fun generate() {
         fun str(v: Any?) = "\"" + (v as String).replace("\\", "\\\\").replace("\"", "\\\"").replace("$", "\\$") + "\""
         @Suppress("UNCHECKED_CAST")
-        val devices = (JsonSlurper().parse(devicesJson.get().asFile) as Map<String, Any?>).getValue("devices") as List<Map<String, Any?>>
+        val devices = ((JsonSlurper().parse(devicesJson.get().asFile) as Map<String, Any?>).getValue("devices") as List<Map<String, Any?>>) +
+            ((JsonSlurper().parse(realmeJson.get().asFile) as Map<String, Any?>).getValue("devices") as List<Map<String, Any?>>)
         fun noise(list: Any?): String {
             @Suppress("UNCHECKED_CAST")
             val items = (list as? List<Map<String, Any?>>).orEmpty()
@@ -2131,16 +2134,19 @@ abstract class GenerateOneplusModels : DefaultTask() {
         }
         fun touch(list: Any?): String {
             @Suppress("UNCHECKED_CAST")
-            val items = (list as? List<Map<String, Any?>>).orEmpty().filter { (it["button"] == 1 || it["button"] == 6) && it["functions"] != null }
+            val items = (list as? List<Map<String, Any?>>).orEmpty().filter { (it["button"] == 1 || it["button"] == 6 || it["side"] != null) && it["functions"] != null }
             return items.joinToString(", ", "listOf(", ")") { t ->
                 @Suppress("UNCHECKED_CAST")
                 val fns = (t["functions"] as List<Map<String, Any?>>).filter { it["wire"] != null }.joinToString(", ", "listOf(", ")") { "OneplusFunction(${str(it["key"])}, ${it["wire"]})" }
-                "OneplusTouch(${str(t["gesture"])}, ${t["action_byte"]}, $fns, ${t["button"]})"
+                "OneplusTouch(${str(t["gesture"])}, ${t["action_byte"]}, $fns, ${t["button"]}, ${if (t["side"] != null) t["device_type"] else 0}, ${if (t["side"] != null) str(t["side"]) else "\"\""})"
             }
         }
         val out = StringBuilder("// Generated from data/oneplus/devices.json; do not edit.\npackage io.github.omegadestroyer.pairfree.protocol.oneplus\n\n")
-        out.appendLine("internal val ONEPLUS_MODELS: List<OneplusModel> = listOf(")
-        for (d in devices) {
+        // One function for each dozen models: a single list of all of them is too large for a JVM method.
+        val parts = (devices.size + 11) / 12
+        out.appendLine("internal val ONEPLUS_MODELS: List<OneplusModel> = " + (0 until parts).joinToString(" + ") { "oneplusPart$it()" } + "\n")
+        for ((position, d) in devices.withIndex()) {
+            if (position % 12 == 0) out.appendLine("private fun oneplusPart${position / 12}(): List<OneplusModel> = listOf(")
             @Suppress("UNCHECKED_CAST")
             val eq = d["eq"] as? Map<String, Any?>
             @Suppress("UNCHECKED_CAST")
@@ -2151,10 +2157,10 @@ abstract class GenerateOneplusModels : DefaultTask() {
             val names = (d["names"] as List<String>).joinToString(", ") { str(it) }
             out.appendLine(
                 "    OneplusModel(${str(d["id"])}, ${str(d["name"])}, listOf($names), ${str(d["brand"])}, ${d["hidden"] == true}, " +
-                    "${noise(d["noise"])}, $presets, ${eq?.get("custom") == true}, ${features?.get("gameMode") == 1}, ${touch(d["touch"])}, ${((eq?.get("frequencies") as? List<*>).orEmpty()).joinToString(", ", "listOf(", ")")}, ${eq?.get("slots") ?: 0}, ${d["noise"] != null && ((features?.get("longPressType") as? Number)?.toInt() ?: 0) == 0}, ${((features?.get("spatialTypes") as? List<*>).orEmpty()).joinToString(", ", "listOf(", ")")}, ${features?.get("heyFindDevice") == 1 || features?.get("findDevice") == 1}, ${((d["switches"] as? List<*>).orEmpty()).joinToString(", ", "listOf(", ")")}, ${(d["prompt_volume"] as? Map<*, *>)?.let { "listOf(${it["min"]}, ${it["max"]})" } ?: "emptyList()"}, ${d["tap_level"] == true}, ${d["fit_test"] == true}, ${features?.get("highAudio") == 1}),",
+                    "${noise(d["noise"])}, $presets, ${eq?.get("custom") == true}, ${features?.get("gameMode") == 1}, ${touch(d["touch"])}, ${((eq?.get("frequencies") as? List<*>).orEmpty()).joinToString(", ", "listOf(", ")")}, ${eq?.get("slots") ?: 0}, ${if (d["transport"] != null) d["noise_cycle"] == true else (d["noise"] != null && ((features?.get("longPressType") as? Number)?.toInt() ?: 0) == 0)}, ${((features?.get("spatialTypes") as? List<*>).orEmpty()).joinToString(", ", "listOf(", ")")}, ${features?.get("heyFindDevice") == 1 || features?.get("findDevice") == 1}, ${((d["switches"] as? List<*>).orEmpty()).joinToString(", ", "listOf(", ")")}, ${(d["prompt_volume"] as? Map<*, *>)?.let { "listOf(${it["min"]}, ${it["max"]})" } ?: "emptyList()"}, ${d["tap_level"] == true}, ${d["fit_test"] == true}, ${features?.get("highAudio") == 1}, ${d["transport"] != null}, ${d["transport"] == "tl"}, ${d["noise_write_type"] ?: 1}, ${str(d["bass"] ?: "")}, ${d["volume_enhancer"] == true}),",
             )
+            if (position % 12 == 11 || position == devices.size - 1) out.appendLine(")\n")
         }
-        out.appendLine(")")
         val target = outputDir.get().asFile.resolve("io/github/omegadestroyer/pairfree/protocol/oneplus/OneplusModelTable.kt")
         target.parentFile.mkdirs()
         target.writeText(out.toString())
@@ -2162,6 +2168,7 @@ abstract class GenerateOneplusModels : DefaultTask() {
 }
 val generateOneplusModels = tasks.register<GenerateOneplusModels>("generateOneplusModels") {
     devicesJson = rootProject.layout.projectDirectory.file("../data/oneplus/devices.json")
+    realmeJson = rootProject.layout.projectDirectory.file("../data/oneplus/realme.json")
     outputDir = layout.buildDirectory.dir("generated/oneplus-models")
 }
 

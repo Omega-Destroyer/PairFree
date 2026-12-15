@@ -14,7 +14,7 @@
     "ONEMORE": ["1MORE"],
     "EARFUN": ["EarFun", "ATVEL"],
     "CAMBRIDGE": [],
-    "ONEPLUS": ["OnePlus", "OPPO"],
+    "ONEPLUS": ["OnePlus", "OPPO", "realme", "DIZO"],
     "SENNHEISER": ["Sennheiser"],
     "JABRA": ["Jabra"],
     "SKULLCANDY": ["Skullcandy"],
@@ -24,7 +24,7 @@
     "FAIRBUDS": [],
     "MOONDROP": ["Moondrop"]
   },
-  "not_ours": ["Pixel Watch", "OnePlus Watch", "OnePlus Nord Watch", "OPPO Watch", "Redmi Buds", "Galaxy Watch", "SOUNDPEATS Watch", "Nothing Phone", "CMF Watch", "Knight Buds", "Galaxy Fit", "Galaxy Fit2", "Galaxy Fit3", "Galaxy Ring", "Galaxy Band", "Galaxy Tab", "Galaxy Book", "OPPO Band", "OnePlus Band", "OnePlus Pad", "OPPO Pad", "CMF Phone", "Pixel Tablet", "Pixel Fold"],
+  "not_ours": ["Pixel Watch", "OnePlus Watch", "OnePlus Nord Watch", "OPPO Watch", "Redmi Buds", "Galaxy Watch", "SOUNDPEATS Watch", "Nothing Phone", "CMF Watch", "Knight Buds", "Galaxy Fit", "Galaxy Fit2", "Galaxy Fit3", "Galaxy Ring", "Galaxy Band", "Galaxy Tab", "Galaxy Book", "OPPO Band", "OnePlus Band", "realme Watch", "realme Band", "realme Book", "realme Pad", "realme Pocket", "realme Phone", "DIZO Watch", "DIZO Band", "DIZO Phone", "OnePlus Pad", "OPPO Pad", "CMF Phone", "Pixel Tablet", "Pixel Fold"],
   "names": [
     {"name": "My headphones", "uuids": ["00000000-deca-fade-deca-deafdecacaff", "00001101-0000-1000-8000-00805f9b34fb", "00001108-0000-1000-8000-00805f9b34fb", "0000110b-0000-1000-8000-00805f9b34fb", "0000110e-0000-1000-8000-00805f9b34fb", "0000111e-0000-1000-8000-00805f9b34fb", "9b26d8c0-a8ed-440b-95b0-c4714a518bcc"], "brand": "BOSE", "note": "GitHub issue #324: a Bose QC 45 renamed by its owner listed no service of Bose's app (FEBE, FDD2, Bragi); its BMAP record together with the service 9b26d8c0 identifies it (the real name was not kept in the report)"},
     {"name": "My headphones", "uuids": ["00000000-deca-fade-deca-deafdecacaff", "00001101-0000-1000-8000-00805f9b34fb"], "brand": null, "note": "BMAP's record alone is a Qualcomm default (Sony, Jabra and Skullcandy list it too), so it does not decide"},
@@ -113,6 +113,10 @@
     {"name": "CMF Buds Pro 2", "brand": "NOTHING", "note": "holds Samsung's base name Buds Pro"},
     {"name": "Nothing Ear", "uuids": ["AEAC4A03-DFF5-498F-843A-34487CF133EB", "0000079A-D102-11E1-9B23-00025B00A5A5"], "brand": "NOTHING", "note": "GitHub issue #30: two brands' services on one device are told apart by the name"},
     {"name": "Nothing Ear", "uuids": ["0000079A-D102-11E1-9B23-00025B00A5A5"], "brand": "NOTHING", "note": "GitHub issue #30: OnePlus's service alone does not outweigh another brand's name"},
+    {"name": "realme Buds Air 5 Pro", "brand": "ONEPLUS", "note": "realme Link's model (data/oneplus/realme.json): the realme word is the brand word"},
+    {"name": "realme Buds T110", "uuids": ["0000079A-D102-11E1-9B23-00025B00A5A5"], "brand": "ONEPLUS", "note": "realme Link opens the protocol's own service for this model"},
+    {"name": "DIZO Buds Z Power", "brand": "ONEPLUS"},
+    {"name": "realme Watch 3", "brand": null, "note": "realme's watch, not earbuds"},
     {"name": "OnePlus Buds 4", "uuids": ["0000079A-D102-11E1-9B23-00025B00A5A5"], "brand": "ONEPLUS"},
     {"name": "Nothing Ear (2)", "brand": "NOTHING"},
     {"name": "Ear (2)", "brand": "NOTHING"},

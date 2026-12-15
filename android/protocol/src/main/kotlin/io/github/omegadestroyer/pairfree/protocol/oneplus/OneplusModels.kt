@@ -10,7 +10,16 @@ public data class OneplusPreset(val index: Int, val name: String)
 public data class OneplusFunction(val key: String, val wire: Int)
 
 /** A stem gesture of a model: its key ("single", "double", "triple", "hold"), the button action byte and the functions it may be given. */
-public data class OneplusTouch(val gesture: String, val actionByte: Int, val functions: List<OneplusFunction>, val button: Int = 1)
+public data class OneplusTouch(
+    val gesture: String,
+    val actionByte: Int,
+    val functions: List<OneplusFunction>,
+    val button: Int = 1,
+    /** realme Link's gestures name the device type and side of their key record (`0401`: left 1, right 2, both 4); 0 for HeyMelody's, which are written for each earbud. */
+    val deviceType: Int = 0,
+    /** "left", "right" or "whole" for a realme Link gesture; empty for HeyMelody's, which have a row for each earbud. */
+    val side: String = "",
+)
 
 /**
  * One OnePlus or OPPO earbuds model from HeyMelody's bundled catalog (data/oneplus/devices.json). [id] is the product id the earbuds
@@ -46,6 +55,16 @@ public data class OneplusModel(
     val fitTest: Boolean = false,
     /** True when HeyMelody shows its codec screen for the model (`highAudio` in the catalog): the chosen codec and the high-resolution switch together (`0114`, `0123`, `041A`). */
     val codecChoice: Boolean = false,
+    /** True for a model of realme Link's tables (docs/oneplus/PROTOCOL.md, section 14): its channel is the standard serial port (`1101`) unless [selfService]. */
+    val realme: Boolean = false,
+    /** True when realme Link opens the protocol's own `079A` service for the model (`sppUUIDType` SELF_PROTOCOL) instead of the standard serial port. */
+    val selfService: Boolean = false,
+    /** The type byte of the noise writes: 1, or 2 for the models whose `noiseControlProtocol` is FREE_STYLE (realme Buds Air 3S, DIZO Buds Z Power). */
+    val noiseWriteType: Int = 1,
+    /** The bass screen: "single" (a switch and one level, realme Link's ITEM_DYNAMIC_LOW_SOUND), "bands3" (three levels, ITEM_DYNAMIC_SOUND_EFFECT) or empty. */
+    val bass: String = "",
+    /** True when the model has the volume enhancer screen (`0407`, realme Link's ITEM_SOUND_ENHANCE). */
+    val volumeEnhancer: Boolean = false,
 )
 
 public object OneplusModels {
@@ -65,7 +84,7 @@ public object OneplusModels {
 
     /** The screens' [Model] for [name], or null when no catalog model has it. */
     public fun model(name: String): io.github.omegadestroyer.pairfree.protocol.Model? = fromName(name)?.let {
-        io.github.omegadestroyer.pairfree.protocol.Model(it.name, listOf(it.name), if (it.brand == "OPPO") "OPPO" else "OnePlus", fitKeepsAnc = true, form = io.github.omegadestroyer.pairfree.protocol.Form.EARBUDS)
+        io.github.omegadestroyer.pairfree.protocol.Model(it.name, listOf(it.name), when (it.brand) { "OPPO", "realme", "DIZO" -> it.brand; else -> "OnePlus" }, fitKeepsAnc = true, form = io.github.omegadestroyer.pairfree.protocol.Form.EARBUDS)
     }
 
     private fun normal(s: String) = s.lowercase().replace(Regex("""[^a-z0-9+]+"""), " ").trim()

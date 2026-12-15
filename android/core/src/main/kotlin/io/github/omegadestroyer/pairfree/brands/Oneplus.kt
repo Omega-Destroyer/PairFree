@@ -11,6 +11,8 @@ import io.github.omegadestroyer.pairfree.protocol.oneplus.OneplusModels
 import io.github.omegadestroyer.pairfree.protocol.oneplus.OneplusSession
 import io.github.omegadestroyer.pairfree.protocol.oneplus.OneplusTalk
 import io.github.omegadestroyer.pairfree.protocol.oneplus.OneplusWire
+import io.github.omegadestroyer.pairfree.protocol.oneplus.RealmeAirTalk
+import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
 
 /** OnePlus and OPPO, over HeyMelody's protocol (docs/oneplus/PROTOCOL.md). */
 object OneplusSpec : BrandSpec(Brand.ONEPLUS) {
@@ -27,6 +29,7 @@ object OneplusSpec : BrandSpec(Brand.ONEPLUS) {
     override fun paired(address: String, name: String, uuids: List<String>): Paired? = OneplusModels.fromName(name)?.let { model ->
         val listed = uuids.map { it.uppercase() }
         // realme Link opens the standard serial port for most of its models and the protocol's own service for the rest (BRClientDevice.f0: sppUUIDType).
+        if (model.airoha) return Paired(address, name, Brand.ONEPLUS, AIROHA_SERVICE, model.id)
         val standard = model.realme && !model.selfService && (STANDARD_SERVICE in listed || OneplusWire.SPP_UUID.uppercase() !in listed)
         val service = when {
             standard -> STANDARD_SERVICE
@@ -36,12 +39,15 @@ object OneplusSpec : BrandSpec(Brand.ONEPLUS) {
         Paired(address, name, Brand.ONEPLUS, service, model.id)
     }
 
+    /** Airoha's serial service, which realme Link opens for the Buds Air and Air Neo (`AirohaLink.UUID_AIROHA_SPP`). */
+    private const val AIROHA_SERVICE = "00000000-0000-0000-0099-AABBCCDDEEFF"
     private const val STANDARD_SERVICE = "00001101-0000-1000-8000-00805F9B34FB"
     private const val SECOND_SERVICE = "00001107-D102-11E1-9B23-00025B00A5A5"
 
     override fun model(device: Paired, state: EarbudState): Model? = OneplusModels.model(device.name)
 
-    override fun driver(device: Paired, host: DriverHost): BrandDriver = OneplusDriver(host, device)
+    override fun driver(device: Paired, host: DriverHost): BrandDriver =
+        OneplusModels.byId(device.model ?: "")?.takeIf { it.airoha }?.let { RealmeAirDriver(host, it) } ?: OneplusDriver(host, device)
 }
 
 /**
@@ -75,6 +81,23 @@ class OneplusDriver(host: DriverHost, private val device: Paired) : TalkDriver<B
             appendLine("Model:           ${session.model?.name ?: "not in PairFree's table"}")
             appendLine("Product id:      ${session.productId ?: "unknown"}")
             appendLine("Capability bits: ${session.capabilities?.sorted()?.joinToString(" ") ?: "none yet"}")
+            reportApp(info, phone = true)
+        }
+    }
+}
+
+/** realme Buds Air and Air Neo, over Airoha's RACE ([RealmeAirTalk]): key records, game mode and, on the Air Neo, the two sound switches. */
+class RealmeAirDriver(host: DriverHost, private val model: io.github.omegadestroyer.pairfree.protocol.oneplus.OneplusModel) : TalkDriver<RacePacket, RealmeAirTalk>(host) {
+    override fun talk(opened: ControlLink): RealmeAirTalk = RealmeAirTalk(model)
+
+    override fun report(info: ReportInfo): String? {
+        val current = talk ?: return null
+        return buildString {
+            reportHead(info, bluetoothName = false)
+            appendLine("Brand:           realme (Airoha RACE, realme Link)")
+            appendLine("Model:           ${model.name}")
+            appendLine("Shared values:   ${current.state.values.keys.joinToString()}")
+            appendLine("Settings read:   ${current.groups.flatMap { it.settings }.joinToString { it.key }}")
             reportApp(info, phone = true)
         }
     }

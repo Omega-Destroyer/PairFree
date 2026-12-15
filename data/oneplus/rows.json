@@ -12,6 +12,7 @@
     "op_bass_2": "setting_op_bass_2",
     "op_bass_3": "setting_op_bass_3",
     "op_codec": "setting_op_codec",
+    "op_dynamic_bass": "setting_op_bass_0",
     "op_custom_eq": "setting_op_custom_eq",
     "op_eq_new": "setting_op_eq_new",
     "op_eq_preset": "setting_op_eq_preset",

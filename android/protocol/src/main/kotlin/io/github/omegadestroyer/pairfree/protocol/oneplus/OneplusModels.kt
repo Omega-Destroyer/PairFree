@@ -65,6 +65,10 @@ public data class OneplusModel(
     val bass: String = "",
     /** True when the model has the volume enhancer screen (`0407`, realme Link's ITEM_SOUND_ENHANCE). */
     val volumeEnhancer: Boolean = false,
+    /** True for the Airoha models of realme Link (`headset/ld`: realme Buds Air and Air Neo): RACE over Airoha's serial service, not the OPOv1 protocol ([RealmeAirTalk]). */
+    val airoha: Boolean = false,
+    /** True when the Airoha model has realme Link's dynamic bass switch (the PEQ index, [RealmeAirTalk]). */
+    val dynamicBass: Boolean = false,
 )
 
 public object OneplusModels {
@@ -76,10 +80,13 @@ public object OneplusModels {
     /** The model whose catalog name is the whole Bluetooth [name] or the name with the owner's part around it, longest name first. */
     public fun fromName(name: String?): OneplusModel? {
         val n = normal(name ?: return null)
+        // The Airoha models' names are short ("realme Buds Air"): only the whole name counts, or "realme Buds Air 7" would be taken for it.
         val matches = ALL.flatMap { m -> m.names.map { it to m } }.sortedByDescending { it.first.length }
+        matches.firstOrNull { it.second.airoha && n == normal(it.first) }?.let { return it.second }
+        val matches2 = matches.filter { !it.second.airoha }
         return matches.firstOrNull { name.equals(it.first, ignoreCase = true) }?.second
             ?: matches.firstOrNull { n == normal(it.first) }?.second
-            ?: matches.firstOrNull { n.contains(normal(it.first)) }?.second
+            ?: matches2.firstOrNull { n.contains(normal(it.first)) }?.second
     }
 
     /** The screens' [Model] for [name], or null when no catalog model has it. */

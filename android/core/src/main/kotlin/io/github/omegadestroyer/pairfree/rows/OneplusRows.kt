@@ -43,11 +43,14 @@ object OneplusRows {
             "op_sw_9" to "setting_op_sw_9",
             "op_tap_level" to "setting_op_tap_level",
             "op_volume_enhancer" to "setting_op_volume_enhancer",
+            "op_wm_key" to "setting_op_wm_key",
+            "op_wm_key_state" to "setting_op_wm_key_state",
             "op_wm_sound_effect" to "setting_op_wm_sound_effect",
         ),
         notes = mapOf(
             "op_codec" to "setting_op_codec_note",
             "op_personal_noise_test" to "setting_op_pn_note",
+            "op_wm_key" to "setting_op_wm_key_note",
         ),
         groups = mapOf(
             "oneplus_bass" to "setting_group_op_bass",
@@ -60,6 +63,7 @@ object OneplusRows {
             "oneplus_touch_both" to "setting_group_op_touch_both",
             "oneplus_wm_anc" to "setting_group_op_wm_anc",
             "oneplus_wm_fk" to "setting_group_op_wm_fk",
+            "oneplus_wm_key" to "setting_group_op_wm_key",
             "oneplus_wm_sound" to "setting_group_op_wm_sound",
         ),
         actionStart = mapOf(
@@ -67,6 +71,7 @@ object OneplusRows {
             "op_personal_noise_apply" to "setting_op_pn_apply",
             "op_personal_noise_cancel" to "setting_op_pn_cancel",
             "op_personal_noise_test" to "setting_op_pn_test",
+            "op_wm_key_remove" to "setting_op_wm_key_remove",
         ),
         options = mapOf(
             "t_op_codec" to mapOf(
@@ -114,6 +119,12 @@ object OneplusRows {
                 "fixed" to listOf("op_spatial_fixed"),
                 "head_tracking" to listOf("op_spatial_head"),
             ),
+            "t_op_wm_key_state" to mapOf(
+                "*" to listOf("setting_op_wm_key_needed"),
+                "needed" to listOf("setting_op_wm_key_needed"),
+                "stored" to listOf("setting_op_wm_key_stored"),
+                "wrong" to listOf("setting_op_wm_key_wrong"),
+            ),
             "t_op_wm_sound_effect" to mapOf(
                 "balanced" to listOf("setting_op_wm_se_balanced"),
                 "bass_boost_plus" to listOf("setting_op_wm_se_bass"),
@@ -127,11 +138,15 @@ object OneplusRows {
             "op_noise_mode" to "t_op_noise_mode",
             "op_personal_noise_result" to "t_op_personal_noise_result",
             "op_spatial" to "t_op_spatial",
+            "op_wm_key_state" to "t_op_wm_key_state",
             "op_wm_sound_effect" to "t_op_wm_sound_effect",
         ),
         choiceConfirms = mapOf(
             "op_codec" to ChoiceConfirm("setting_op_codec_body", "setting_op_codec_confirm"),
         ),
-        informationWords = setOf("op_personal_noise_result"),
+        textDialogs = mapOf(
+            "op_wm_key" to TextDialog(hint = "setting_op_wm_key_hint", confirm = "setting_op_wm_key_save"),
+        ),
+        informationWords = setOf("op_personal_noise_result", "op_wm_key_state"),
     )
 }

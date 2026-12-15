@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build-apk:
     name: Build Android Debug APK
@@ -28,7 +31,7 @@ jobs:
         working-directory: android
         run: ./gradlew :app:assembleDebug --no-configuration-cache --stacktrace
       - name: Upload debug APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: pairfree-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk

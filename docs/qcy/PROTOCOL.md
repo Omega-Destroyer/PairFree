@@ -322,7 +322,7 @@ panels are QCY's server data. PairFree asks for both on connecting and uses the 
   the answer, and the earbuds' own notice (opcode `09`), hold the function and attribute 4: the EQ type and ten gains in signed whole dB (`FF` a curve of the
   user's own; QCY's app sends a preset as its type with the gains `7F`). The write is opcode `08`, function `FF`, attribute 4 with eleven bytes: the type, then ten gains
   padded with zeros. It is the only system information write PairFree sends (`QcyJieliSession.allowed`); `QcyJieliTest.theEqOfAnOlderJieLiModelIsJieLisSystemInformation`
-  pins the bytes. Presets go as curves like on the other models. Not tried on earbuds.
+  pins the bytes. A preset that is a curve on the model's own bands goes as QCY's app sends it on these models (`QCYConnectManager.setEQData`, `JLDeviceImpl.setEQ`: a type other than `FF` goes with every gain `7F`): the type is the preset's id, which is its place in the panel's list counted from 1 where the panel gives no `id` (`ControlpanelJSONManager.analyseEQJSON`), the gains ten bytes of `7F`, and the earbuds apply their own preset; the EQ is read back after (`QcyJieliSession.eqPreset`, `QcyJieliTest.aPresetOfAnOlderJieLiModelGoesAsItsTypeWithGainsOf7F`, `QcyPresetFramesTest`). The Sound tab still draws the curve the panel lists for the preset; whether the earbuds' own curve differs (a contributor reports that the T43 Buds' Heavy Bass reads back differently from the panel's curve, PR #404) is for a device report with the earbuds' answer (`sys 4` in the report) to settle. Not tried on earbuds.
 
 None of this has been tried with PairFree; the N70's parametric EQ is OpenQCY's.
 

@@ -332,6 +332,15 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
         return listOf(GattEnvelope.write(QcyWire.EQ_SHORT, byteArrayOf(EQ_CUSTOM.toByte()) + ByteArray(clamped.size) { clamped[it].toByte() }))
     }
 
+    /**
+     * The earbuds were told to apply their own preset of [type] (a JieLi model's older EQ, [QcyJieliSession.eqPreset]): the curve under it is unknown to PairFree, so what
+     * it holds is that type with the gains it had, and the EQ is read back to see what the earbuds say.
+     */
+    internal fun presetTypeSent(type: Int) {
+        graphic = graphic?.let { type to it.second }
+        readBacks += GattEnvelope.read(QcyWire.EQ_SHORT)
+    }
+
     private fun noise(v: Int) {
         noise = v
         when (modeOf(v)) {

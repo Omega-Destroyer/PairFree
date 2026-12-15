@@ -69,7 +69,12 @@ public data class OneplusModel(
     val airoha: Boolean = false,
     /** True when the Airoha model has realme Link's dynamic bass switch (the PEQ index, [RealmeAirTalk]). */
     val dynamicBass: Boolean = false,
-)
+    /** For the serial models of realme Link (`headset/wm`: Buds Q, Qs, Q2, Q2 Neo, GoPods D, Wireless Pro) the family of items, "q", "qs", "q2" or "pro" ([RealmeWmTalk]); empty otherwise. */
+    val wm: String = "",
+) {
+    /** True for the models that only their whole Bluetooth name picks: their names are short and begin the names of others ("realme Buds Q", "realme Buds Q2s"). */
+    val exactName: Boolean get() = airoha || wm.isNotEmpty()
+}
 
 public object OneplusModels {
     public val ALL: List<OneplusModel> get() = ONEPLUS_MODELS
@@ -82,8 +87,8 @@ public object OneplusModels {
         val n = normal(name ?: return null)
         // The Airoha models' names are short ("realme Buds Air"): only the whole name counts, or "realme Buds Air 7" would be taken for it.
         val matches = ALL.flatMap { m -> m.names.map { it to m } }.sortedByDescending { it.first.length }
-        matches.firstOrNull { it.second.airoha && n == normal(it.first) }?.let { return it.second }
-        val matches2 = matches.filter { !it.second.airoha }
+        matches.firstOrNull { it.second.exactName && n == normal(it.first) }?.let { return it.second }
+        val matches2 = matches.filter { !it.second.exactName }
         return matches.firstOrNull { name.equals(it.first, ignoreCase = true) }?.second
             ?: matches.firstOrNull { n == normal(it.first) }?.second
             ?: matches2.firstOrNull { n.contains(normal(it.first)) }?.second
@@ -91,7 +96,7 @@ public object OneplusModels {
 
     /** The screens' [Model] for [name], or null when no catalog model has it. */
     public fun model(name: String): io.github.omegadestroyer.pairfree.protocol.Model? = fromName(name)?.let {
-        io.github.omegadestroyer.pairfree.protocol.Model(it.name, listOf(it.name), when (it.brand) { "OPPO", "realme", "DIZO" -> it.brand; else -> "OnePlus" }, fitKeepsAnc = true, form = io.github.omegadestroyer.pairfree.protocol.Form.EARBUDS)
+        io.github.omegadestroyer.pairfree.protocol.Model(it.name, listOf(it.name), when (it.brand) { "OPPO", "realme", "DIZO" -> it.brand; else -> "OnePlus" }, fitKeepsAnc = true, form = if (it.wm == "pro") io.github.omegadestroyer.pairfree.protocol.Form.HEADPHONES else io.github.omegadestroyer.pairfree.protocol.Form.EARBUDS)
     }
 
     private fun normal(s: String) = s.lowercase().replace(Regex("""[^a-z0-9+]+"""), " ").trim()

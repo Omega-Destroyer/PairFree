@@ -2755,6 +2755,9 @@
     <string name="setting_d1205_nc_mode_note">Manual lets you set the level yourself. Transportation mode targets low-frequency noise such as engines and roads.</string>
     <string name="setting_group_bose_modes">Modes</string>
     <string name="setting_group_op_personal_noise">Personalized noise cancellation</string>
+    <string name="setting_group_op_wm_anc">ANC button</string>
+    <string name="setting_group_op_wm_fk">Multifunction button</string>
+    <string name="setting_group_op_wm_sound">Sound effect</string>
     <string name="setting_hear_guard">Hear guard</string>
     <string name="setting_op_pn_applied">Your personalized noise cancellation profile has been applied</string>
     <string name="setting_op_pn_apply">Use the saved profile</string>
@@ -2767,6 +2770,10 @@
     <string name="setting_op_pn_note">Stop playing video or audio. Perform the test in a slightly noisy environment and stand or sit still. The earbuds make the profile; noise cancellation effects are personalized to your ear canal.</string>
     <string name="setting_op_pn_result">Last test</string>
     <string name="setting_op_pn_test">Start the ear canal test</string>
+    <string name="setting_op_wm_se_balanced">Balanced</string>
+    <string name="setting_op_wm_se_bass">Bass Boost+</string>
+    <string name="setting_op_wm_se_bright">Bright</string>
+    <string name="setting_op_wm_sound_effect">Sound effect</string>
     <string name="setting_sc_alarm_tune">Wake-up tune</string>
     <string name="setting_sc_alarm_tune_bloom">Bloom</string>
     <string name="setting_sc_alarm_tune_explore">Explore</string>

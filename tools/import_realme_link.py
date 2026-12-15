@@ -74,6 +74,9 @@ LEVELS = {
     "ITEM_MEDIUM_REDUCTION": (4, "moderate"),
     "ITEM_LIGHT_REDUCTION": (2, "light"),
     "ITEM_SMART_REDUCTION": (5, "smart"),
+    # The Buds Air 3's two levels (IotHeadsetManager.D: the app's 1 and 8; TLHeadsetConnectionImp.O5 writes them as the wire values 8 and 4, the bits of indices 3 and 2)
+    "ITEM_NOISE_LEVEL_STRONG": (3, "strong"),
+    "ITEM_NOISE_LEVEL_WEAK": (2, "light"),
 }
 # The 0406 values (TLHeadsetConnectionImp.T5 maps the app's 2, 1, 4, 8 to 0, 1, 2, 3; the strings are realme Link's English ones)
 PRESETS4 = [(0, "Nature Balance"), (1, "Bass Boost"), (2, "Clear Vocals"), (3, "Clear Bass")]
@@ -128,7 +131,7 @@ FAMILIES = {
     "WildGoose": [NOISE3, item("GROUP_SOUND_EFFECT", item("GROUP_SOUND_EFFECT_MODE_BASS_ONLY"), item("ITEM_SOUND_ENHANCE")), GAME,
                   item("GROUP_OTHER", item("ITEM_WEAR_DETECT"), item("ITEM_KEY_SETTING"))] + lr([PP, NX, PV, AS, NC, OFF], None, None, (DBL, TRI)),
     "Lambo": [item("GROUP_NOISE_CONTROL", item("GROUP_NOISE_CONTROL_MODE", item("ITEM_NOISE_REDUCTION"), item("ITEM_NOISE_NORMAL"), item("ITEM_NOISE_TRANSPARENT")),
-                   item("GROUP_NOISE_CONTROL_CYCLE", item("ITEM_NOISE_REDUCTION"), item("ITEM_NOISE_NORMAL"), item("ITEM_NOISE_TRANSPARENT")), item("ITEM_NOISE_CONTROL_WIND_NOISE")),
+                   item("GROUP_NOISE_LEVEL", item("ITEM_NOISE_LEVEL_STRONG"), item("ITEM_NOISE_LEVEL_WEAK")), item("GROUP_NOISE_CONTROL_CYCLE", item("ITEM_NOISE_REDUCTION"), item("ITEM_NOISE_NORMAL"), item("ITEM_NOISE_TRANSPARENT")), item("ITEM_NOISE_CONTROL_WIND_NOISE")),
               item("GROUP_SOUND_EFFECT", item("GROUP_SOUND_EFFECT_MODE", item("ITEM_LOW_SOUND_ENHANCE"), item("ITEM_DYNAMIC"), item("ITEM_BRIGHTNESS")), item("ITEM_PERSONALIZATION_HEARING"), item("ITEM_SOUND_ENHANCE"), item("ITEM_DOLBY_ATMOS")),
               GAME, item("GROUP_OTHER", item("ITEM_DOUBLE_DEVICE_CONNECT"), item("ITEM_PERSONALIZED_THEME"), item("ITEM_COMPACTNESS_DETECT"), item("ITEM_WEAR_DETECT"), item("ITEM_AUTO_ANSWER"), item("ITEM_KEY_SETTING")),
               keyset("GROUP_KEY_LEFT", (DBL, TRI), [PP, NX, PV, AS, GM, OFF]), keyset("GROUP_KEY_LEFT", (HOLD,), [PP, NX, PV, AS, NC, GM, OFF]),
@@ -204,7 +207,7 @@ def model(name, cfg):
     types = {"ITEM_NOISE_CLOSE" if t == "ITEM_NOISE_NORMAL" else t for t in types}
     modes = [t for t in ("ITEM_NOISE_REDUCTION", "ITEM_NOISE_CLOSE", "ITEM_NOISE_TRANSPARENT") if t in types]
     if modes:
-        children = [{"index": LEVELS[t][0], "type": LEVELS[t][1]} for t in ("ITEM_SMART_REDUCTION", "ITEM_DEEP_REDUCTION", "ITEM_MEDIUM_REDUCTION", "ITEM_LIGHT_REDUCTION") if t in types]
+        children = [{"index": LEVELS[t][0], "type": LEVELS[t][1]} for t in ("ITEM_SMART_REDUCTION", "ITEM_DEEP_REDUCTION", "ITEM_MEDIUM_REDUCTION", "ITEM_LIGHT_REDUCTION", "ITEM_NOISE_LEVEL_STRONG", "ITEM_NOISE_LEVEL_WEAK") if t in types]
         noise = []
         if "ITEM_NOISE_REDUCTION" in modes:
             noise.append({"index": 3, "type": "noise_cancelling", "children": children})
@@ -292,12 +295,58 @@ def airoha_devices():
         out.append(d)
     return out
 
+# realme Link's serial models (headset/wm, vendor VENDOR_WM): the items come from getOneMoreTwsFunctionList (Buds Q, Qs, Q2, Q2 Neo, GoPods D) and getLotusFunctionList
+# (Buds Wireless Pro); the key functions are the app's five (play or pause, next, previous, assistant, none) and the sound effect values 1, 2 and 4 (ItemFactory).
+WM_SOUND = [(1, "Bass Boost+"), (2, "Balanced"), (4, "Bright")]
+
+
+def wm_devices():
+    out = []
+    fns = [{"key": k, "wire": w} for k, w in LD_FUNCTIONS]
+    both = [{"key": "game_mode", "wire": 7}, {"key": "none", "wire": 0}]
+    anc = [{"key": "switch_device", "wire": 6}, {"key": "game_mode", "wire": 7}, {"key": "none", "wire": 0}]
+
+    def earbuds_touch():
+        touch = []
+        for side, dev in (("left", 1), ("right", 2)):
+            for gesture, action in (("double", 2), ("triple", 3), ("hold", 4)):
+                touch.append({"gesture": gesture, "action_byte": action, "button": 1, "device_type": dev, "side": side, "functions": fns})
+        touch.append({"gesture": "hold_both", "action_byte": 4, "button": 3, "device_type": 3, "side": "whole", "functions": both})
+        return touch
+
+    def neckband_touch():
+        touch = [{"gesture": g, "action_byte": a, "button": 4, "device_type": 3, "side": "fk", "functions": fns} for g, a in (("single", 1), ("double", 2), ("triple", 3), ("hold", 4))]
+        touch += [{"gesture": g, "action_byte": a, "button": 5, "device_type": 3, "side": "anc", "functions": anc} for g, a in (("double", 2), ("triple", 3), ("hold", 4))]
+        return touch
+
+    for name, family, names, brand in (
+        ("realme Buds Q", "q", ["realme Buds Q"], "realme"),
+        ("realme Buds Qs", "qs", ["realme Buds Qs"], "realme"),
+        ("realme Buds Q2", "q2", ["realme Buds Q2"], "realme"),
+        ("realme Buds Q2 Neo", "q2", ["realme Buds Q2 Neo"], "realme"),
+        ("DIZO GoPods D", "q2", ["DIZO GoPods D"], "DIZO"),
+        ("realme Buds Wireless Pro", "pro", ["realme Buds Wireless Pro"], "realme"),
+    ):
+        d = {"id": "wm-" + name.lower().replace(" ", "-"), "name": name, "names": names, "brand": brand, "hidden": False, "transport": "wm", "wm": family, "form": "neckband" if family == "pro" else "tws",
+             "noise_write_type": 1, "touch": neckband_touch() if family == "pro" else earbuds_touch(), "noise_cycle": family == "pro", "features": {"gameMode": 1}}
+        if family == "qs":
+            d["dynamic_bass"] = True
+            d["volume_enhancer"] = True
+        if family in ("q2", "pro"):
+            d["eq"] = {"family": 4, "presets": [{"index": i, "name": n} for i, n in WM_SOUND]}
+        if family == "pro":
+            d["dynamic_bass"] = True
+            d["volume_enhancer"] = True
+            d["noise"] = [{"index": 3, "type": "noise_cancelling", "children": []}, {"index": 0, "type": "off", "children": []}, {"index": 1, "type": "transparency", "children": []}]
+        out.append(d)
+    return out
+
 
 def main():
     src = Path(sys.argv[1])
     cfgs = json.loads(src.read_text(encoding="utf-8"))
     cfgs.update({n: c for n, c in legacy_configs().items() if n not in cfgs})
-    devices = [model(n, c) for n, c in cfgs.items()] + airoha_devices()
+    devices = [model(n, c) for n, c in cfgs.items()] + airoha_devices() + wm_devices()
     out = {
         "_about": "realme and DIZO earbuds from realme Link 5.8.811.2814's bundled per-model configs and its code (docs/oneplus/PROTOCOL.md, section 14): per model the transport, the noise modes with their protocol indices (the wire value is 1 << index), the equalizer presets and custom equalizer, the switches (feature ids written with 0403), the touch gestures with the functions the app allows, and flags for the bass, volume and fit screens. Facts only, written by tools/import_realme_link.py; the app and its files stay outside the repo. Source analysis only: no realme model has been tried with PairFree.",
         "devices": devices,

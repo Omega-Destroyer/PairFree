@@ -44,7 +44,8 @@
     "op_sw_8": "setting_op_sw_8",
     "op_sw_9": "setting_op_sw_9",
     "op_tap_level": "setting_op_tap_level",
-    "op_volume_enhancer": "setting_op_volume_enhancer"
+    "op_volume_enhancer": "setting_op_volume_enhancer",
+    "op_wm_sound_effect": "setting_op_wm_sound_effect"
   },
   "notes": {
     "op_codec": "setting_op_codec_note",
@@ -58,7 +59,10 @@
     "oneplus_peers": "setting_group_peers",
     "oneplus_personal_noise": "setting_group_op_personal_noise",
     "oneplus_sound_switches": "setting_group_sound",
-    "oneplus_touch_both": "setting_group_op_touch_both"
+    "oneplus_touch_both": "setting_group_op_touch_both",
+    "oneplus_wm_anc": "setting_group_op_wm_anc",
+    "oneplus_wm_fk": "setting_group_op_wm_fk",
+    "oneplus_wm_sound": "setting_group_op_wm_sound"
   },
   "action_start": {
     "op_eq_new": "setting_op_eq_new",
@@ -163,6 +167,17 @@
       "head_tracking": [
         "op_spatial_head"
       ]
+    },
+    "t_op_wm_sound_effect": {
+      "bass_boost_plus": [
+        "setting_op_wm_se_bass"
+      ],
+      "balanced": [
+        "setting_op_wm_se_balanced"
+      ],
+      "bright": [
+        "setting_op_wm_se_bright"
+      ]
     }
   },
   "confirm": {
@@ -179,7 +194,8 @@
     "op_noise_level": "t_op_noise_level",
     "op_noise_mode": "t_op_noise_mode",
     "op_personal_noise_result": "t_op_personal_noise_result",
-    "op_spatial": "t_op_spatial"
+    "op_spatial": "t_op_spatial",
+    "op_wm_sound_effect": "t_op_wm_sound_effect"
   },
   "option_prefixes": {},
   "information_words": [
@@ -197,6 +213,13 @@
     "setting_op_pn_fail_quiet": "Test failed. Do not perform the test in an extremely quiet place.",
     "setting_op_pn_fail_fit": "Test failed. Adjust your earbuds so they sit more snugly in your ears or change the ear tip size and try again.",
     "setting_op_pn_fail_wind": "Test failed. Do not perform the test in strong wind.",
-    "setting_op_pn_fail_audio": "Test failed. Do not take phone calls or play audio during the test."
+    "setting_op_pn_fail_audio": "Test failed. Do not take phone calls or play audio during the test.",
+    "setting_op_wm_sound_effect": "Sound effect",
+    "setting_group_op_wm_sound": "Sound effect",
+    "setting_group_op_wm_fk": "Multifunction button",
+    "setting_group_op_wm_anc": "ANC button",
+    "setting_op_wm_se_bass": "Bass Boost+",
+    "setting_op_wm_se_balanced": "Balanced",
+    "setting_op_wm_se_bright": "Bright"
   }
 }

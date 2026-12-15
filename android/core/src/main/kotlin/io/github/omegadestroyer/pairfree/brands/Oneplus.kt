@@ -12,6 +12,8 @@ import io.github.omegadestroyer.pairfree.protocol.oneplus.OneplusSession
 import io.github.omegadestroyer.pairfree.protocol.oneplus.OneplusTalk
 import io.github.omegadestroyer.pairfree.protocol.oneplus.OneplusWire
 import io.github.omegadestroyer.pairfree.protocol.oneplus.RealmeAirTalk
+import io.github.omegadestroyer.pairfree.protocol.oneplus.RealmeWmTalk
+import io.github.omegadestroyer.pairfree.protocol.oneplus.WmFrame
 import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
 
 /** OnePlus and OPPO, over HeyMelody's protocol (docs/oneplus/PROTOCOL.md). */
@@ -30,6 +32,8 @@ object OneplusSpec : BrandSpec(Brand.ONEPLUS) {
         val listed = uuids.map { it.uppercase() }
         // realme Link opens the standard serial port for most of its models and the protocol's own service for the rest (BRClientDevice.f0: sppUUIDType).
         if (model.airoha) return Paired(address, name, Brand.ONEPLUS, AIROHA_SERVICE, model.id)
+        // The serial models (`headset/wm`) open the standard serial port (`SppConnector`: 00001101).
+        if (model.wm.isNotEmpty()) return Paired(address, name, Brand.ONEPLUS, STANDARD_SERVICE, model.id)
         val standard = model.realme && !model.selfService && (STANDARD_SERVICE in listed || OneplusWire.SPP_UUID.uppercase() !in listed)
         val service = when {
             standard -> STANDARD_SERVICE
@@ -47,7 +51,13 @@ object OneplusSpec : BrandSpec(Brand.ONEPLUS) {
     override fun model(device: Paired, state: EarbudState): Model? = OneplusModels.model(device.name)
 
     override fun driver(device: Paired, host: DriverHost): BrandDriver =
-        OneplusModels.byId(device.model ?: "")?.takeIf { it.airoha }?.let { RealmeAirDriver(host, it) } ?: OneplusDriver(host, device)
+        OneplusModels.byId(device.model ?: "")?.let { m ->
+            when {
+                m.airoha -> RealmeAirDriver(host, m)
+                m.wm.isNotEmpty() -> RealmeWmDriver(host, m)
+                else -> null
+            }
+        } ?: OneplusDriver(host, device)
 }
 
 /**
@@ -95,6 +105,23 @@ class RealmeAirDriver(host: DriverHost, private val model: io.github.omegadestro
         return buildString {
             reportHead(info, bluetoothName = false)
             appendLine("Brand:           realme (Airoha RACE, realme Link)")
+            appendLine("Model:           ${model.name}")
+            appendLine("Shared values:   ${current.state.values.keys.joinToString()}")
+            appendLine("Settings read:   ${current.groups.flatMap { it.settings }.joinToString { it.key }}")
+            reportApp(info, phone = true)
+        }
+    }
+}
+
+/** realme Buds Q, Qs, Q2, Q2 Neo, GoPods D and Wireless Pro, over realme Link's serial protocol ([RealmeWmTalk]); silent until the handshake key is added ([io.github.omegadestroyer.pairfree.protocol.oneplus.WmHandshakeKey]). */
+class RealmeWmDriver(host: DriverHost, private val model: io.github.omegadestroyer.pairfree.protocol.oneplus.OneplusModel) : TalkDriver<WmFrame, RealmeWmTalk>(host) {
+    override fun talk(opened: ControlLink): RealmeWmTalk = RealmeWmTalk(model)
+
+    override fun report(info: ReportInfo): String? {
+        val current = talk ?: return null
+        return buildString {
+            reportHead(info, bluetoothName = false)
+            appendLine("Brand:           realme (serial protocol, realme Link)")
             appendLine("Model:           ${model.name}")
             appendLine("Shared values:   ${current.state.values.keys.joinToString()}")
             appendLine("Settings read:   ${current.groups.flatMap { it.settings }.joinToString { it.key }}")

@@ -2757,6 +2757,7 @@
     <string name="setting_group_op_personal_noise">Personalized noise cancellation</string>
     <string name="setting_group_op_wm_anc">ANC button</string>
     <string name="setting_group_op_wm_fk">Multifunction button</string>
+    <string name="setting_group_op_wm_key">Official app\'s key</string>
     <string name="setting_group_op_wm_sound">Sound effect</string>
     <string name="setting_hear_guard">Hear guard</string>
     <string name="setting_op_pn_applied">Your personalized noise cancellation profile has been applied</string>
@@ -2770,6 +2771,15 @@
     <string name="setting_op_pn_note">Stop playing video or audio. Perform the test in a slightly noisy environment and stand or sit still. The earbuds make the profile; noise cancellation effects are personalized to your ear canal.</string>
     <string name="setting_op_pn_result">Last test</string>
     <string name="setting_op_pn_test">Start the ear canal test</string>
+    <string name="setting_op_wm_key">Enter the key</string>
+    <string name="setting_op_wm_key_hint">The official app\'s HMAC key</string>
+    <string name="setting_op_wm_key_needed">The earbuds need the official app\'s HMAC key</string>
+    <string name="setting_op_wm_key_note">These earbuds need the official app\'s HMAC key before they answer. PairFree does not ship it: type it in once. It is kept on this device only, used for every earbud of this family, and never put in a report.</string>
+    <string name="setting_op_wm_key_remove">Remove the stored key</string>
+    <string name="setting_op_wm_key_save">Save the key</string>
+    <string name="setting_op_wm_key_state">Key</string>
+    <string name="setting_op_wm_key_stored">A key is stored on this device</string>
+    <string name="setting_op_wm_key_wrong">The earbuds refused the key: it looks wrong. Enter it again.</string>
     <string name="setting_op_wm_se_balanced">Balanced</string>
     <string name="setting_op_wm_se_bass">Bass Boost+</string>
     <string name="setting_op_wm_se_bright">Bright</string>

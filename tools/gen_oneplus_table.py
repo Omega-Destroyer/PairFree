@@ -1,4 +1,4 @@
-"""Generate the OnePlus and OPPO device page's table from data/oneplus/devices.json (tools/import_heymelody_catalog.py)."""
+"""Generate the OnePlus, OPPO, realme and DIZO device page's table from data/oneplus/devices.json (tools/import_heymelody_catalog.py) and data/oneplus/realme.json (tools/import_realme_link.py)."""
 import json
 from html import escape
 
@@ -11,8 +11,11 @@ VIRTUAL = {"062014": "data/oneplus/emulator_vectors.json"}
 
 
 def models():
-    """The models HeyMelody lists, without the ones its catalog hides from its own list."""
-    return [m for m in json.loads((device_pages.ROOT / "data/oneplus/devices.json").read_text(encoding="utf-8"))["devices"] if not m["hidden"]]
+    """The models HeyMelody lists, without the ones its catalog hides from its own list, and the ones realme Link's configs list."""
+    out = []
+    for name in ("devices.json", "realme.json"):
+        out += [m for m in json.loads((device_pages.ROOT / "data/oneplus" / name).read_text(encoding="utf-8"))["devices"] if not m["hidden"]]
+    return out
 
 
 def reports(model):
@@ -21,7 +24,7 @@ def reports(model):
 
 
 def summary():
-    return {"brand": "OnePlus and OPPO", "models": len(models()), "tested": sorted(m["name"] for m in models() if reports(m))}
+    return {"brand": "OnePlus, OPPO and realme", "models": len(models()), "tested": sorted(m["name"] for m in models() if reports(m))}
 
 
 def features(m):
@@ -34,6 +37,18 @@ def features(m):
         out.append(f"{len(m['eq']['presets'])} equalizer presets")
     if m.get("features", {}).get("gameMode") == 1:
         out.append("game mode")
+    if m.get("transport"):
+        # realme Link's models (docs/oneplus/PROTOCOL.md section 14): what its config for the model holds beyond the above.
+        if m.get("touch"):
+            out.append("touch controls")
+        if m.get("bass"):
+            out.append("dynamic bass")
+        if m.get("eq", {}).get("custom"):
+            out.append("custom equalizer")
+        if m.get("fit_test"):
+            out.append("ear tip fit test")
+        if m.get("switches"):
+            out.append(f"{len(m['switches'])} more switches")
     return "; ".join(out)
 
 
@@ -41,6 +56,8 @@ def table():
     rows = []
     for m in models():
         status = "Not tested"
+        if m.get("transport"):
+            status = "Read from realme Link 5.8.811; not tested"
         if reports(m):
             status = f'<a href="{escape(device_pages.TO_ROOT + reports(m)[0])}">Tested</a> by a user report'
         elif m["id"] in VIRTUAL:

@@ -717,9 +717,6 @@
   "information_word_prefixes": [
     "sc_calibrate_"
   ],
-  "behaviours": {
-    "find_phone": "find_tone"
-  },
   "levels": {
     "sc_volume_limit_db": {
       "kind": "format",

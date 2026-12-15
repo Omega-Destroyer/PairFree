@@ -1,28 +1,26 @@
 package io.github.omegadestroyer.pairfree.protocol
 
 /**
- * How much of the connection log a device report carries. The earbuds' answers are always there; the
- * log is what PairFree and the link said around them, which is long and holds every frame.
+ * How much of the connection log a device report carries. The earbuds' answers are always there (the brand's own
+ * report, which keeps a whole message only when it answers something PairFree reads or writes). The log is what
+ * PairFree and the link said around them. Whatever the level, no message's contents are in it: [ConnectionLog]
+ * keeps a sent or received message as its direction and time only, since a log line cannot tell a private message,
+ * a firmware message or an unasked reply that names other devices from an ordinary one (CLAUDE.md, Android notes).
  */
 public enum class ReportDetail {
     /** What the brand's driver reports: the earbuds' answers, with no connection log. */
     CONCISE,
 
-    /** The driver's report and the connection milestones, without the Bluetooth frames themselves. */
+    /** The driver's report and the connection steps (link, channel, retries), without the messages' times. */
     MEDIUM,
 
-    /** Everything: the driver's report and every line of the connection log. */
+    /** The connection steps and, between them, when each message went out or came in (never what it said). */
     FULL;
 
-    /** True when a connection log line belongs in a report of this detail. */
-    public fun keepsConnectionLine(line: String): Boolean = when (this) {
+    /** True when a log line of this [kind] belongs in a report of this detail. */
+    public fun keeps(kind: ConnectionLog.Kind): Boolean = when (this) {
         CONCISE -> false
-        MEDIUM -> !FRAME_LINE.containsMatchIn(line)
+        MEDIUM -> kind == ConnectionLog.Kind.STEP
         FULL -> true
-    }
-
-    private companion object {
-        /** A sent or received frame, with the "+123 " stamp the connection log puts before it. */
-        val FRAME_LINE = Regex("""^\s*(?:\+\d+\s+)?(?:send|recv)\b""")
     }
 }

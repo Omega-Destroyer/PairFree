@@ -351,9 +351,13 @@ cycles through (at least one stays on), and Reset gestures, each only where the 
 - Maintenance: copy device report, record the EQ from PeatsAudio, factory reset.
 
 Copy device report puts the same information as `tools/probe.py` on the clipboard,
-so anyone can contribute a new model from their phone. It offers three versions: the concise
-report alone, the report with the connection milestones but no Bluetooth frames, or everything
-including every frame. Factory reset asks for confirmation every time. A device report's
+so anyone can contribute a new model from their phone. It offers three versions: the report
+alone, the report with the connection steps, or that with when each message was sent or received.
+The log behind the last two keeps a message as its direction and time and never its contents
+(`ConnectionLog`): a log line cannot tell a private message, a firmware message or an unasked
+reply naming other devices from an ordinary one, so the rules of the report itself (a whole
+message only when it answers something PairFree reads or writes) hold at every level; addresses
+in it are masked and long hex runs withheld. Factory reset asks for confirmation every time. A device report's
 Bluetooth name keeps the model's part and masks the owner's (`ReportPrivacy`): "Tyler's Pixel
 Buds Pro" becomes "XXX's Pixel Buds Pro".
 

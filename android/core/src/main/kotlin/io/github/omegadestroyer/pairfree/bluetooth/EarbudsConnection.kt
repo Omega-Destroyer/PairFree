@@ -13,11 +13,11 @@ import io.github.omegadestroyer.pairfree.brands.ScanNotAllowed
 import io.github.omegadestroyer.pairfree.brands.SoundpeatsDriver
 import io.github.omegadestroyer.pairfree.brands.Transport
 import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.ConnectionLog
 import io.github.omegadestroyer.pairfree.protocol.ConnectionReport
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Maker
 import io.github.omegadestroyer.pairfree.protocol.ReportDetail
-import io.github.omegadestroyer.pairfree.protocol.ReportPrivacy
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import kotlin.time.TimeMark
@@ -140,15 +140,15 @@ class EarbudsConnection(
     private var startedAt: TimeMark = TimeSource.Monotonic.markNow()
     private var opening = false
 
-    // Everything the link and the conversation said, kept after opening so a device report can show why a
-    // channel stayed silent (a release build has no logcat). The links write from their own threads, so the
-    // list is replaced whole each time.
-    private val diagnostics = MutableStateFlow<List<String>>(emptyList())
+    // What the links and the conversation said, kept after opening so a device report can show why a channel stayed
+    // silent (a release build has no logcat). Messages are kept as their direction and time only ([ConnectionLog]).
+    // The links write from their own threads, so the log is replaced whole each time.
+    private val diagnostics = MutableStateFlow(ConnectionLog())
 
     private fun record(line: String) {
         log?.invoke(line)
-        val stamped = "+${startedAt.elapsedNow().inWholeMilliseconds} $line"
-        diagnostics.update { (it + stamped).takeLast(MAX_LOG_LINES) }
+        val ms = startedAt.elapsedNow().inWholeMilliseconds
+        diagnostics.update { it.add(ms, line) }
     }
 
     private fun note(step: String) {
@@ -158,12 +158,12 @@ class EarbudsConnection(
 
     /** The last lines of the link and conversation for a device report, as [detail] allows; empty before a connection. */
     fun diagnosticsReport(detail: ReportDetail): String {
-        val lines = diagnostics.value.takeLast(MAX_REPORT_LINES).filter(detail::keepsConnectionLine)
+        val lines = diagnostics.value.lines(detail, MAX_REPORT_LINES)
         if (lines.isEmpty()) return ""
         return buildString {
             appendLine()
-            appendLine("Connection log (last ${lines.size} lines, milliseconds since the attempt began):")
-            lines.forEach { appendLine("  ${ReportPrivacy.addresses(it)}") }
+            appendLine("Connection log (last ${lines.size} lines, milliseconds since the attempt began; no message contents):")
+            lines.forEach { appendLine("  $it") }
         }
     }
 
@@ -214,7 +214,7 @@ class EarbudsConnection(
         val token = Any()
         attempt = token
         steps.value = emptyList()
-        diagnostics.value = emptyList()
+        diagnostics.value = ConnectionLog()
         startedAt = TimeSource.Monotonic.markNow()
         val spec = Brands[device.brand]
         val driver = spec.driver(device, host)
@@ -388,8 +388,7 @@ class EarbudsConnection(
         /** Longest wait for a fit result before noise control goes back on regardless. */
         const val FIT_WAIT_MS = 20_000L
 
-        /** How many lines of link and conversation log to keep, and how many a device report shows. */
-        const val MAX_LOG_LINES = 300
+        /** How many lines of the connection log a device report shows. */
         const val MAX_REPORT_LINES = 150
     }
 }

@@ -5647,9 +5647,8 @@
       "models": [
         "Yandex Drops"
       ],
-      "status": "open",
-      "what": "The Drops have no device drawing yet (tools/device_art/yandex, assets/devices/yandex, gen_device_art.py's TRACED list): the screens use the generic drawing until one is traced from the product pictures the app itself ships (res/drawable/cherry_*_left.webp, _right, _case_open and _close, in five colours).",
-      "needs": "Tracing; no user input.",
+      "status": "built",
+      "what": "The Drops' earbud drawing is traced (tools/device_art/yandex, assets/devices/yandex, gen_device_art.py's TRACED list) from the left earbud picture the app itself ships (res/drawable/cherry_black_left.webp). The case uses the generic drawing.",
       "read": [],
       "evidence": [],
       "brand": "yandex",

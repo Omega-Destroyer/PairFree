@@ -168,6 +168,7 @@
     "touch_double_right": "setting_touch_double",
     "touch_double_whole": "setting_touch_double",
     "touch_hold": "setting_touch_hold",
+    "touch_hold_both_whole": "setting_op_touch_hold_both",
     "touch_hold_button_left": "setting_button_hold",
     "touch_hold_button_right": "setting_button_hold",
     "touch_hold_button_whole": "setting_button_hold",
@@ -184,6 +185,10 @@
     "touch_hold_roller_whole": "setting_roller_hold",
     "touch_hold_whole": "setting_touch_hold",
     "touch_lock": "setting_touch_lock",
+    "touch_noise_double_whole": "setting_op_noise_button_double",
+    "touch_noise_hold_whole": "setting_op_noise_button_hold",
+    "touch_noise_single_whole": "setting_op_noise_button_single",
+    "touch_noise_triple_whole": "setting_op_noise_button_triple",
     "touch_panel_backlight_off": "setting_touch_panel_backlight_off",
     "touch_single": "setting_touch_single",
     "touch_single_button_left": "setting_button_press",
@@ -966,6 +971,15 @@
       "adjust_volume": [
         "action_volume_control"
       ],
+      "ai_ask": [
+        "action_ai_ask"
+      ],
+      "ai_translate_conversation": [
+        "action_ai_translate_conversation"
+      ],
+      "ai_translate_live": [
+        "action_ai_translate_live"
+      ],
       "anc_off": [
         "setting_cycle_anc_off"
       ],
@@ -1217,11 +1231,16 @@
     "touch_double_left": "t_touch_double_call_case",
     "touch_double_right": "t_touch_double_call_case",
     "touch_double_whole": "t_touch_double_call_case",
+    "touch_hold_both_whole": "t_touch_double_call_case",
     "touch_hold_case": "t_touch_double_call_case",
     "touch_hold_dial": "t_touch_double_call_case",
     "touch_hold_left": "t_touch_double_call_case",
     "touch_hold_right": "t_touch_double_call_case",
     "touch_hold_whole": "t_touch_double_call_case",
+    "touch_noise_double_whole": "t_touch_double_call_case",
+    "touch_noise_hold_whole": "t_touch_double_call_case",
+    "touch_noise_single_whole": "t_touch_double_call_case",
+    "touch_noise_triple_whole": "t_touch_double_call_case",
     "touch_single_case": "t_touch_double_call_case",
     "touch_single_dial": "t_touch_double_call_case",
     "touch_single_left": "t_touch_double_call_case",

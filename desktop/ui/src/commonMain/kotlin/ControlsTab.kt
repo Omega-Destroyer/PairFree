@@ -23,6 +23,9 @@ import io.github.omegadestroyer.pairfree.shell.Side
 import io.github.omegadestroyer.pairfree.shell.deviceArt
 import io.github.omegadestroyer.pairfree.shell.gesture
 
+/** The gestures' actions, sorted once: the table they come from never changes. */
+private val ACTION_IDS = CustomKeys.ACTIONS.keys.sorted()
+
 /** What the Controls tab asks the app for. */
 internal class ControlsCallbacks(
     val set: (Command, IntArray) -> Unit,
@@ -89,7 +92,7 @@ internal class ControlsTab(
         if (hasKeys) {
             parts += sideChooser()
             val gestures = GestureKind.entries.mapNotNull { k -> gesture(k, side)?.takeIf { it in keys }?.let { k to it } }
-            val actionIds = CustomKeys.ACTIONS.keys.sorted()
+            val actionIds = ACTION_IDS
             val rowsOut = mutableListOf<Widget>(label(s.text("taps")))
             gestures.forEachIndexed { i, (k, number) ->
                 if (i > 0) rowsOut += Divider()

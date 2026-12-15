@@ -14,7 +14,7 @@ class TextField(
     key: String,
     onClick: () -> Unit,
 ) : Clickable(key, true, onClick) {
-    override fun height(ctx: Ctx, width: Float) = 36f
+    override fun measure(ctx: Ctx, width: Float) = 36f
 
     override fun draw(ctx: Ctx) {
         val t = ctx.theme
@@ -37,7 +37,7 @@ class TextField(
 /** A value on a line, dragged with the pointer: whole [steps] from [min] to [max]. */
 class Slider(private val value: Int, private val min: Int, private val max: Int, key: String, private val onChange: (Int) -> Unit) :
     Clickable(key, true, {}) {
-    override fun height(ctx: Ctx, width: Float) = 28f
+    override fun measure(ctx: Ctx, width: Float) = 28f
 
     private fun trackLeft() = x + 10f
 
@@ -66,7 +66,7 @@ class Slider(private val value: Int, private val min: Int, private val max: Int,
 
 /** A small round-cornered button with one symbol: the minus and plus beside a slider. */
 class StepButton(private val symbol: String, key: String, enabled: Boolean, onClick: () -> Unit) : Clickable(key, enabled, onClick) {
-    override fun height(ctx: Ctx, width: Float) = 36f
+    override fun measure(ctx: Ctx, width: Float) = 36f
 
     override fun draw(ctx: Ctx) {
         val t = ctx.theme
@@ -81,7 +81,7 @@ class StepButton(private val symbol: String, key: String, enabled: Boolean, onCl
 
 /** A band of the equalizer as a button: its frequency over its gain. */
 class BandCell(private val label: String, private val gain: String, private val selected: Boolean, key: String, onClick: () -> Unit) : Clickable(key, true, onClick) {
-    override fun height(ctx: Ctx, width: Float) = 48f
+    override fun measure(ctx: Ctx, width: Float) = 48f
 
     override fun draw(ctx: Ctx) {
         val t = ctx.theme
@@ -118,7 +118,7 @@ class EqGraph(
     private val left = 32f
     private val top = 10f
 
-    override fun height(ctx: Ctx, width: Float) = 220f
+    override fun measure(ctx: Ctx, width: Float) = 220f
 
     private val n get() = gains.size
 

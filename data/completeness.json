@@ -3693,9 +3693,9 @@
         "Baseus Bowie E18"
       ],
       "status": "needs-report",
-      "what": "The Bowie E18 is not in the Baseus app 2.18.0 catalogue PairFree was read from (data/baseus/catalogue.json, docs/baseus/MODELS.md list no E18), so it is one of the 'taken for baseus, but PairFree cannot control this one' pairs (issue #254, 0.23.0). A newer Baseus app may list it. | 2026-12-09 (issue #254): the reporter named the app that controls it: Baseus on Google Play, package com.baseus.intelligent, version 2.19.0 ('The official Baseus app does not have support for the Bowie E18', they write, so it may not list it either). PairFree has 2.18.0 (X:/Coding/PairFree/PairFree Reference APKs/Baseus). Version 2.19.0 has to be fetched and read. | 2026-12-11: checked: X:/Coding/PairFree/PairFree Reference APKs/Baseus holds the 2.18.0 xapk and the MH1 controller zip only; the mirror 2.18.0 came from refuses a scripted download (browser challenge), so 2.19.0 was not fetched. The app's connect sequence (docs/baseus/TRANSPORT.md) needs the catalogue's UUID triple per model, so an unlisted E18 cannot be opened as a 'generic Baseus device' without inventing the service and opcodes.",
+      "what": "The Bowie E18 is not in the Baseus app 2.18.0 catalogue PairFree was read from (data/baseus/catalogue.json, docs/baseus/MODELS.md list no E18), so it is one of the 'taken for baseus, but PairFree cannot control this one' pairs (issue #254, 0.23.0). A newer Baseus app may list it. | 2026-12-09 (issue #254): the reporter named the app that controls it: Baseus on Google Play, package com.baseus.intelligent, version 2.19.0 ('The official Baseus app does not have support for the Bowie E18', they write, so it may not list it either). PairFree has 2.18.0 (X:/Coding/PairFree/PairFree Reference APKs/Baseus). Version 2.19.0 has to be fetched and read. | 2026-12-11: checked: X:/Coding/PairFree/PairFree Reference APKs/Baseus holds the 2.18.0 xapk and the MH1 controller zip only; the mirror 2.18.0 came from refuses a scripted download (browser challenge), so 2.19.0 was not fetched. The app's connect sequence (docs/baseus/TRANSPORT.md) needs the catalogue's UUID triple per model, so an unlisted E18 cannot be opened as a 'generic Baseus device' without inventing the service and opcodes. | 2026-12-15 (owner: guess the chipset and protocol, then read to test it). Guess: a budget in-ear TWS of 2024 on a Chinese audio SoC of the Bluetrum, Actions or JieLi class (the E5's teardown names a BT8922D, the AirGo AS01's a Bluetrum AB5636D), Bluetooth 5.3, whose Baseus siblings E2, E3, E5, E8, E9, E10, E12, E13, E5x, EX and EZ10 all ride 'BA/AA over GATT' on the 53527aa4 triple with the EarPhoneActivity panel; the report's classic list (serial 1101, A2DP 110b, AVRCP 110e, handsfree 111e) fits any of these chips and names no vendor service. Read of Baseus 2.18.0 (E:/Builds/research/baseus-2026-11-24, re-searched 2026-12-15): the name E18 occurs in no dex string, resource, asset, native library, the app's name gate (DeviceManager.t), its alias map (DEVICE_MAP) or the unauthenticated catalogues saved in server_dump/baseus (ble-config, category-faq, eq-us, in all three regions); the only E-names there are E2, E3, E3 2025, E5, E5x, E8, E9, E10, E12, E13, EX and EZ10. The app holds no generic fallback: an unlisted name gets no panel, and the one chip SDK it carries beyond Baseus' own (Bluetrum's CCSdk, com.bluetrum.*) is used only by the EnerGeek screensaver, and JieLi's (com.jieli.jl_bt_ota) only for CRC and error constants, neither for earbuds. So the guess is neither confirmed nor refuted for the protocol: the app has no E18 entry to confirm a route from, and the reporter says the app (2.19.0) does not support it either, which fits an earbud with no companion app. Public pages (Baseus retailers' listings, 2026-12-15) give Bluetooth 5.3, ENC calls, IPX4, 25 h, touch controls and no app, no chip and no FCC filing.",
       "reported": "issue #254, 2026-12-06",
-      "needs": "The owner fetches the Baseus app 2.19.0 (com.baseus.intelligent, from the Play Store or APKMirror) and searches its model catalogue for the E18; if it does not list it, a recording from the official app is the only source left (the reporter says the official app does not support the E18).",
+      "needs": "A recording from whatever app controls the E18 (the reporter says the Baseus app does not support it): an Android Bluetooth HCI snoop log taken while that app changes a setting, with the app's name and version. If no app controls the E18 at all (the box and manual name none), there is nothing to build beyond the battery that the phone already shows; the owner may then close the issue. Version 2.19.0 of com.baseus.intelligent is still unread, but the reporter has already said it does not list the E18.",
       "read": [
         {
           "path": "X:/Coding/PairFree/PairFree/data/baseus/catalogue.json",
@@ -3704,6 +3704,10 @@
         {
           "path": "X:/Coding/PairFree/PairFree/docs/baseus/MODELS.md",
           "what": "the model table of docs/baseus/MODELS.md has no E18, only the Bowie products of the 2.18.0 catalogue"
+        },
+        {
+          "path": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/base/module_common/manager/DeviceManager.java",
+          "what": "2026-12-15: the name gate t(), the alias map and every E-name test hold E2, E3, E3 2025, E5, E5x, E8, E9, E10, E12, E13, EX and EZ10, never E18; a word search for E18 over all decompiled sources, the dex strings, assets and the server_dump catalogues of the three regions found no model (only exception variables named e18); com.bluetrum.* is used only by the EnerGeek screensaver and com.jieli.jl_bt_ota only for CRC constants"
         }
       ],
       "evidence": [
@@ -5375,6 +5379,50 @@
           "root": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/viewmodel",
           "glob": ".*\\.java$",
           "pattern": "D2\\(\\)\\.x1\\(|A3933DeviceManager\\.I0\\(\\)\\.x1\\(",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "soundcore-ldac-liberty-4-nc",
+      "brand": "soundcore",
+      "models": [
+        "Liberty 4 NC (A3947)",
+        "Space 2 Pro, Space 2 Pro Max (D1406, D1407)",
+        "Liberty 2 Pro+, Liberty Air 2 Pro (A3930, A3951)"
+      ],
+      "status": "built",
+      "what": "Built 2026-12-15: the Liberty 4 NC showed no LDAC switch because its entry skipped the LDAC byte (the second of the three after the touch tone: A3947AnalysisService sets LDAC from it; A3947MoreActivity opens the sound quality screen, which writes 01 FF). The same audit found the Space 2 Pro pair (record 27 bit 2, A3956SoundQualityActivity) and the A3951 family (01 7F read after connecting, 01 FF write) without it. The Liberty 4 NC's game mode is off with LDAC on (ldac_excludes). tools/test_soundcore_feature_audit.py lists every model whose app has an LDAC screen. Not tried on the earbuds except the Liberty 4 NC's state byte, which the user's report (issue #164) decodes as off.",
+      "reported": "the owner, 2026-12-15 (the Liberty 4 NC has no LDAC setting)",
+      "read": [
+        {
+          "path": "E:/Builds/research/decompiled/soundcore-3.3.0/sources/com/oceanwing/devicecmd/manager/l/k/a.java",
+          "what": "A3947AnalysisService.parseCmmBtDeviceInfo2: wear detection, then setLDAC(bArr[i] == 1), then setSupportTwoCnnSwitch, then the 3D effect"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/soundcore-3.3.0/sources/com/oceanwing/soundcore/activity/a3947/A3947MoreActivity.java",
+          "what": "llSoundMode starts A3952SoundQualityActivity; the game mode switch unchecks itself while isLDAC()"
+        },
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/devicecmd/manager/product/d1406/D1406AnalysisService.java",
+          "what": "record 27, first byte: bit 2 is LDAC"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/soundcore-3.3.0/sources/com/oceanwing/soundcore/viewmodel/a3951/A3951MainVM.java",
+          "what": "hasLDAC: A3930 on Android 8 and later, A3951 from firmware 4.00; the app then asks 01 7F (E0(10)) and reads GET_LDAC_STATE"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/decompiled/soundcore-3.3.0/sources/com/oceanwing/devicecmd/manager/l/k",
+          "glob": "a\\.java$",
+          "pattern": "setLDAC",
+          "expect": "some"
+        },
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore",
+          "glob": "SoundcoreSession\\.kt$",
+          "pattern": "ldac_read",
           "expect": "some"
         }
       ]

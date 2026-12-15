@@ -2926,27 +2926,103 @@
       "id": "oneplus-realme-buds",
       "brand": "oneplus",
       "models": [
-        "realme Buds T200x, T310, T500 Pro, Air7 Pro, Air8, Wireless 3 Neo, Wireless 5 ANC, T100, T300, Air7"
+        "58 realme and DIZO models of the TL stack from realme Link 5.8.811.2814 (docs/oneplus/PROTOCOL.md section 14), among them realme Buds T200x, T310, T500 Pro, Air7 Pro, Air8, Air6 Pro, Wireless 3 Neo, Wireless 5 ANC, T100, T110, T01, T300, Air7"
       ],
-      "status": "needs-report",
-      "what": "realme earbuds carry the OPPO service 0000079a-d102-11e1-9b23-00025b00a5a5, so PairFree takes them for OnePlus and then says it cannot control them (ten reports in two days, issues #113, #120 to #124, #133, #139, #145). Whether realme Link (the app of realme's earbuds) speaks the HeyMelody protocol PairFree already has, and which models and features differ, has not been read: the realme Link APK is not in the Reference APKs folder and the agent cannot fetch it.",
-      "reported": "issues #113 #120 #121 #122 #123 #124 #133 #139 #145, 2026-12-01 and 2026-12-02; 2026-12-05 and 2026-12-06: issues #235 (T310), #241 and #246 and #260 and #263 (Air7 Pro), #250 (T100), #252 (T300), #258 and #262 (Air7)",
-      "needs": "The realme Link APK (the app of realme's earbuds) in the Reference APKs folder, or a recording from it of a realme Buds model (PairFree's Record from the official app, or a connection report from 0.24.0): its own model list, feature flags and screens say which of HeyMelody's commands the realme earbuds take.",
+      "status": "built",
+      "what": "realme earbuds carry the OPPO service 0000079a-d102-11e1-9b23-00025b00a5a5, so PairFree took them for OnePlus and then said it could not control them (issues #113, #120 to #124, #133, #139, #145 and the 24 that followed). realme Link 5.8.811.2814 was read on 2026-12-15 (the Reference APKs folder, RealMe): its TL stack is HeyMelody's OPOv1 protocol with its own per-model tables, 34 JSON configs and 24 older models built in code. They are now models of PairFree's OnePlus brand (data/oneplus/realme.json, tools/import_realme_link.py): noise control with the app's wire values, the equalizer presets and custom equalizers, the touch gestures with the app's function bytes, the switches, the bass screens, the volume enhancer, the fit test and the hearing test. The Buds Air, Air Neo (Airoha) and Buds Q family, Wireless Pro (a serial protocol of its own) are other protocols and are listed as their own items.",
+      "reported": "issues #113 #120 #121 #122 #123 #124 #133 #139 #145, 2026-12-01 and 2026-12-02; 2026-12-05 and 2026-12-06: issues #235 (T310), #241 and #246 and #260 and #263 (Air7 Pro), #250 (T100), #252 (T300), #258 and #262 (Air7); pull requests #291 and #374",
       "read": [
         {
-          "path": "E:/Builds/research/decompiled/oneplus/sources/com/oplus/melody/model/repository/earphone/K.java",
-          "what": "HeyMelody 117.6.6 knows a whitelist brand \"realme\" (with a supportSpp flag: realme earbuds that use the same serial link), and treats it differently only for the colour picture and the battery read-out (K.java fillDeviceInfoColor, C0922j updateHeadsetBattery, N.java default colour); the bundled catalog of 85 models holds only the brands oppo and OnePlus, and the realme entries come from a server whitelist, so no model list or feature flags of realme earbuds are in the app"
+          "path": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/tl/TLHeadsetConnectionImp.java",
+          "what": "J3 (the setting types), O5 and P5 (noise write and cycle: the app's 1, 2, 4, 8, 16, 32 become 0x08, 0x01, 0x02, 0x04, 0x10, 0x20), N5 (key write), T5 (the preset byte), n5 (0x041E on connect)"
         },
         {
-          "path": "X:/Coding/PairFree/PairFree Reference APKs/One Plus",
-          "what": "the folder holds HeyMelody 117.6.6 only; no realme Link APK, and the agent cannot download one"
+          "path": "E:/Builds/research/realme-2026-12-15/configs_decoded.json",
+          "what": "the 34 bundled configs, decoded outside the repo: items, key option lists, transports, product attributes"
+        },
+        {
+          "path": "E:/Builds/research/realme-2026-12-15/HLRCM_readable.java",
+          "what": "HeadsetLocalRusConfigManager: the code-built lists of the older models, their vendors (TL, LD, WM) and transports"
         }
       ],
       "evidence": [
         {
-          "root": "E:/Builds/research/decompiled/oneplus/sources/com/oplus/melody/model/repository/earphone",
-          "glob": "K\\.java$",
-          "pattern": "\"realme\"\\.equals",
+          "root": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/tl",
+          "glob": "TLHeadsetConnectionImp\\.java$",
+          "pattern": "setSoundEffect ",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "realme-airoha-and-serial-families",
+      "brand": "oneplus",
+      "models": [
+        "realme Buds Air, Buds Air Neo (VENDOR_LD)",
+        "realme Buds Q, Q Qs, Q2, Q2 Neo, DIZO GoPods D, Buds Wireless Pro (VENDOR_WM)"
+      ],
+      "status": "open",
+      "what": "realme Link opens two other protocols for its oldest models: the Buds Air and Air Neo over Airoha's RACE (its ld package) and the Buds Q family and Wireless Pro over a serial protocol of its own (its wm package, 'SimpleSpp'). PairFree's OnePlus session does not speak them. Their item lists are known (HeadsetLocalRusConfigManager) but the two packages' commands have not been read yet.",
+      "reported": "realme Link audit, 2026-12-15",
+      "read": [
+        {
+          "path": "E:/Builds/research/realme-2026-12-15/HLRCM_readable.java",
+          "what": "getAndroidConfig: VENDOR_LD for the Buds Air and Air Neo, VENDOR_WM for the Buds Q, Qs, Q2, Q2 Neo, GoPods D and Wireless Pro, TL for all others"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/realme-2026-12-15/HLRCM_readable.java",
+          "glob": "HLRCM_readable\\.java$",
+          "pattern": "VENDOR_WM",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "realme-unwired-tl-screens",
+      "brand": "oneplus",
+      "models": [
+        "realme Buds Air 3 (personalised hearing), Air 5 Pro and Air6 Pro and Air7 and later (personalised noise cancellation test), the Buds Air 3 noise levels"
+      ],
+      "status": "open",
+      "what": "Four screens of realme Link are listed in the tables but their command flows have not been read: the personalised hearing item of the Buds Air 3 (ITEM_PERSONALIZATION_HEARING), the personalised noise cancellation test behind feature 12's switch (PersonalizedNoiseReductionResult), the strong and weak noise levels of the Buds Air 3 (ITEM_NOISE_LEVEL_STRONG and WEAK), and the Golden Sound hearing flow for the models that have its item (PairFree's existing hearing test, the HeyMelody one, is offered on their switch 11 but was not compared with the realme Link flow).",
+      "reported": "realme Link audit, 2026-12-15",
+      "read": [
+        {
+          "path": "E:/Builds/research/realme-2026-12-15/HLRCM_readable.java",
+          "what": "getLamboFunctionList names the items; the code behind them was not opened"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/realme-2026-12-15/HLRCM_readable.java",
+          "glob": "HLRCM_readable\\.java$",
+          "pattern": "ITEM_PERSONALIZATION_HEARING",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "realme-phone-side-items",
+      "brand": "oneplus",
+      "models": [
+        "every realme and DIZO model with these items"
+      ],
+      "status": "not-applicable",
+      "what": "Take a photo with the earbuds (ITEM_TAKE_PHOTO), themes (ITEM_PERSONALIZED_THEME), the more menu, Ask AI and AI translate screens (ITEM_AI_ASSIST, ITEM_AI_TRANSLATE: phone features that use the microphone and the server; the key functions that start them are built), Dolby Atmos, Dirac, O-Reality audio and white noise (items that open the phone's own sound settings or another app) are not settings of the earbuds.",
+      "reported": "realme Link audit, 2026-12-15",
+      "read": [
+        {
+          "path": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/utils/ItemFactory.java",
+          "what": "builds each of these items as a jump item to another screen or app; none writes a command to the earbuds"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/utils",
+          "glob": "ItemFactory\\.java$",
+          "pattern": "ITEM_DOLBY_ATMOS",
           "expect": "some"
         }
       ]
@@ -3617,9 +3693,9 @@
         "Baseus Bowie E18"
       ],
       "status": "needs-report",
-      "what": "The Bowie E18 is not in the Baseus app 2.18.0 catalogue PairFree was read from (data/baseus/catalogue.json, docs/baseus/MODELS.md list no E18), so it is one of the 'taken for baseus, but PairFree cannot control this one' pairs (issue #254, 0.23.0). A newer Baseus app may list it. | 2026-12-09 (issue #254): the reporter named the app that controls it: Baseus on Google Play, package com.baseus.intelligent, version 2.19.0 ('The official Baseus app does not have support for the Bowie E18', they write, so it may not list it either). PairFree has 2.18.0 (X:/Coding/PairFree/PairFree Reference APKs/Baseus). Version 2.19.0 has to be fetched and read. | 2026-12-11: checked: X:/Coding/PairFree/PairFree Reference APKs/Baseus holds the 2.18.0 xapk and the MH1 controller zip only; the mirror 2.18.0 came from refuses a scripted download (browser challenge), so 2.19.0 was not fetched. The app's connect sequence (docs/baseus/TRANSPORT.md) needs the catalogue's UUID triple per model, so an unlisted E18 cannot be opened as a 'generic Baseus device' without inventing the service and opcodes.",
+      "what": "The Bowie E18 is not in the Baseus app 2.18.0 catalogue PairFree was read from (data/baseus/catalogue.json, docs/baseus/MODELS.md list no E18), so it is one of the 'taken for baseus, but PairFree cannot control this one' pairs (issue #254, 0.23.0). A newer Baseus app may list it. | 2026-12-09 (issue #254): the reporter named the app that controls it: Baseus on Google Play, package com.baseus.intelligent, version 2.19.0 ('The official Baseus app does not have support for the Bowie E18', they write, so it may not list it either). PairFree has 2.18.0 (X:/Coding/PairFree/PairFree Reference APKs/Baseus). Version 2.19.0 has to be fetched and read. | 2026-12-11: checked: X:/Coding/PairFree/PairFree Reference APKs/Baseus holds the 2.18.0 xapk and the MH1 controller zip only; the mirror 2.18.0 came from refuses a scripted download (browser challenge), so 2.19.0 was not fetched. The app's connect sequence (docs/baseus/TRANSPORT.md) needs the catalogue's UUID triple per model, so an unlisted E18 cannot be opened as a 'generic Baseus device' without inventing the service and opcodes. | 2026-12-15 (owner: guess the chipset and protocol, then read to test it). Guess: a budget in-ear TWS of 2024 on a Chinese audio SoC of the Bluetrum, Actions or JieLi class (the E5's teardown names a BT8922D, the AirGo AS01's a Bluetrum AB5636D), Bluetooth 5.3, whose Baseus siblings E2, E3, E5, E8, E9, E10, E12, E13, E5x, EX and EZ10 all ride 'BA/AA over GATT' on the 53527aa4 triple with the EarPhoneActivity panel; the report's classic list (serial 1101, A2DP 110b, AVRCP 110e, handsfree 111e) fits any of these chips and names no vendor service. Read of Baseus 2.18.0 (E:/Builds/research/baseus-2026-11-24, re-searched 2026-12-15): the name E18 occurs in no dex string, resource, asset, native library, the app's name gate (DeviceManager.t), its alias map (DEVICE_MAP) or the unauthenticated catalogues saved in server_dump/baseus (ble-config, category-faq, eq-us, in all three regions); the only E-names there are E2, E3, E3 2025, E5, E5x, E8, E9, E10, E12, E13, EX and EZ10. The app holds no generic fallback: an unlisted name gets no panel, and the one chip SDK it carries beyond Baseus' own (Bluetrum's CCSdk, com.bluetrum.*) is used only by the EnerGeek screensaver, and JieLi's (com.jieli.jl_bt_ota) only for CRC and error constants, neither for earbuds. So the guess is neither confirmed nor refuted for the protocol: the app has no E18 entry to confirm a route from, and the reporter says the app (2.19.0) does not support it either, which fits an earbud with no companion app. Public pages (Baseus retailers' listings, 2026-12-15) give Bluetooth 5.3, ENC calls, IPX4, 25 h, touch controls and no app, no chip and no FCC filing.",
       "reported": "issue #254, 2026-12-06",
-      "needs": "The owner fetches the Baseus app 2.19.0 (com.baseus.intelligent, from the Play Store or APKMirror) and searches its model catalogue for the E18; if it does not list it, a recording from the official app is the only source left (the reporter says the official app does not support the E18).",
+      "needs": "A recording from whatever app controls the E18 (the reporter says the Baseus app does not support it): an Android Bluetooth HCI snoop log taken while that app changes a setting, with the app's name and version. If no app controls the E18 at all (the box and manual name none), there is nothing to build beyond the battery that the phone already shows; the owner may then close the issue. Version 2.19.0 of com.baseus.intelligent is still unread, but the reporter has already said it does not list the E18.",
       "read": [
         {
           "path": "X:/Coding/PairFree/PairFree/data/baseus/catalogue.json",
@@ -3628,6 +3704,10 @@
         {
           "path": "X:/Coding/PairFree/PairFree/docs/baseus/MODELS.md",
           "what": "the model table of docs/baseus/MODELS.md has no E18, only the Bowie products of the 2.18.0 catalogue"
+        },
+        {
+          "path": "E:/Builds/research/baseus-2026-11-24/vendor/sources/com/base/module_common/manager/DeviceManager.java",
+          "what": "2026-12-15: the name gate t(), the alias map and every E-name test hold E2, E3, E3 2025, E5, E5x, E8, E9, E10, E12, E13, EX and EZ10, never E18; a word search for E18 over all decompiled sources, the dex strings, assets and the server_dump catalogues of the three regions found no model (only exception variables named e18); com.bluetrum.* is used only by the EnerGeek screensaver and com.jieli.jl_bt_ota only for CRC constants"
         }
       ],
       "evidence": [
@@ -5299,6 +5379,50 @@
           "root": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/soundcore/viewmodel",
           "glob": ".*\\.java$",
           "pattern": "D2\\(\\)\\.x1\\(|A3933DeviceManager\\.I0\\(\\)\\.x1\\(",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "soundcore-ldac-liberty-4-nc",
+      "brand": "soundcore",
+      "models": [
+        "Liberty 4 NC (A3947)",
+        "Space 2 Pro, Space 2 Pro Max (D1406, D1407)",
+        "Liberty 2 Pro+, Liberty Air 2 Pro (A3930, A3951)"
+      ],
+      "status": "built",
+      "what": "Built 2026-12-15: the Liberty 4 NC showed no LDAC switch because its entry skipped the LDAC byte (the second of the three after the touch tone: A3947AnalysisService sets LDAC from it; A3947MoreActivity opens the sound quality screen, which writes 01 FF). The same audit found the Space 2 Pro pair (record 27 bit 2, A3956SoundQualityActivity) and the A3951 family (01 7F read after connecting, 01 FF write) without it. The Liberty 4 NC's game mode is off with LDAC on (ldac_excludes). tools/test_soundcore_feature_audit.py lists every model whose app has an LDAC screen. Not tried on the earbuds except the Liberty 4 NC's state byte, which the user's report (issue #164) decodes as off.",
+      "reported": "the owner, 2026-12-15 (the Liberty 4 NC has no LDAC setting)",
+      "read": [
+        {
+          "path": "E:/Builds/research/decompiled/soundcore-3.3.0/sources/com/oceanwing/devicecmd/manager/l/k/a.java",
+          "what": "A3947AnalysisService.parseCmmBtDeviceInfo2: wear detection, then setLDAC(bArr[i] == 1), then setSupportTwoCnnSwitch, then the 3D effect"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/soundcore-3.3.0/sources/com/oceanwing/soundcore/activity/a3947/A3947MoreActivity.java",
+          "what": "llSoundMode starts A3952SoundQualityActivity; the game mode switch unchecks itself while isLDAC()"
+        },
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/devicecmd/manager/product/d1406/D1406AnalysisService.java",
+          "what": "record 27, first byte: bit 2 is LDAC"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/soundcore-3.3.0/sources/com/oceanwing/soundcore/viewmodel/a3951/A3951MainVM.java",
+          "what": "hasLDAC: A3930 on Android 8 and later, A3951 from firmware 4.00; the app then asks 01 7F (E0(10)) and reads GET_LDAC_STATE"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/decompiled/soundcore-3.3.0/sources/com/oceanwing/devicecmd/manager/l/k",
+          "glob": "a\\.java$",
+          "pattern": "setLDAC",
+          "expect": "some"
+        },
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore",
+          "glob": "SoundcoreSession\\.kt$",
+          "pattern": "ldac_read",
           "expect": "some"
         }
       ]

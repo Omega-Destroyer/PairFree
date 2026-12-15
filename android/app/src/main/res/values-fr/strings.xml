@@ -2564,7 +2564,7 @@
     <string name="setting_fairbuds_find_warning">Retirez d\'abord les écouteurs de vos oreilles. Le signal est fort et se répète jusqu\'à ce que vous l\'arrêtiez.</string>
     <string name="setting_fairbuds_environment">Détection de l\'environnement</string>
     <string name="setting_qcy_ai_anc">Réduction de bruit IA</string>
-    <string name="setting_qcy_ai_anc_note">Adapte automatiquement la réduction de bruit selon votre activité et le niveau sonore ambiant. L\'appli QCY appelle cela KI-Geräuschunterdrückung.</string>
+    <string name="setting_qcy_ai_anc_note">Adapte automatiquement la réduction de bruit selon votre activité et le niveau sonore ambiant. L\'appli QCY appelle cela AI Scene Noise Cancellation.</string>
     <string name="setting_qcy_ai_group">Réduction de bruit IA</string>
     <string name="setting_qcy_ai_row">%1$s, %2$s</string>
     <string name="setting_qcy_ai_activity_1">À l\'arrêt</string>
@@ -2589,9 +2589,4 @@
     <string name="setting_qcy_pair_note">Les écouteurs passent en mode association. Associez-les dans les réglages Bluetooth du nouveau téléphone : l\'appli QCY n\'y est pas nécessaire.</string>
     <string name="setting_qcy_phones_connected">Téléphones connectés</string>
     <string name="setting_qcy_phones_paired">Téléphones associés</string>
-    <string name="up_to_three_devices">Jusqu\'à trois appareils</string>
-    <string name="setting_qcy_ai_mode">Mode</string>
-    <string name="setting_qcy_ai_scene">Scène de réduction de bruit</string>
-    <string name="setting_qcy_ai_level">Intensité</string>
-    <string name="setting_qcy_ai_apply">Appliquer</string>
 </resources>

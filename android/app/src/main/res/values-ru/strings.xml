@@ -2675,4 +2675,32 @@
     <string name="setting_hear_guard">Защита слуха</string>
     <string name="setting_sc_full_transparency">Полная прозрачность</string>
     <string name="setting_sc_vocal_mode">Режим вокала</string>
+    <!-- Machine translation (Claude, 2026-12-15) of the QCY rows of pull request #359, for a Russian speaker to read over. -->
+    <string name="setting_qcy_ai_anc">ИИ-шумоподавление</string>
+    <string name="setting_qcy_ai_anc_note">Само меняет шумоподавление в зависимости от того, что вы делаете и насколько шумно вокруг. В приложении QCY это называется AI Scene Noise Cancellation.</string>
+    <string name="setting_qcy_ai_group">ИИ-шумоподавление</string>
+    <string name="setting_qcy_ai_row">%1$s, %2$s</string>
+    <string name="setting_qcy_ai_activity_1">Стою на месте</string>
+    <string name="setting_qcy_ai_activity_2">Иду</string>
+    <string name="setting_qcy_ai_activity_3">Бегу</string>
+    <string name="setting_qcy_ai_noise_0">слабый шум</string>
+    <string name="setting_qcy_ai_noise_1">средний шум</string>
+    <string name="setting_qcy_ai_noise_2">сильный шум</string>
+    <string name="setting_qcy_ai_target">%1$s, уровень %2$d</string>
+    <string name="setting_qcy_disconnect_power">Выключать после отключения</string>
+    <string name="setting_qcy_disconnect_power_note">Наушники выключаются, если так долго нет подключённого устройства. Это не то же самое, что таймер бездействия.</string>
+    <string name="setting_qcy_game_effects">Звуковые эффекты игры</string>
+    <string name="setting_qcy_game_group">Игровой режим</string>
+    <string name="setting_qcy_head_control">Управление головой</string>
+    <string name="setting_qcy_head_control_note">Отвечайте на звонок или отклоняйте его кивком или покачиванием головы. Здесь приложение QCY включает функцию и задаёт два жеста ниже.</string>
+    <string name="setting_qcy_head_nod">Двойной кивок</string>
+    <string name="setting_qcy_head_shake">Покачать головой</string>
+    <string name="setting_qcy_minutes">%1$d мин</string>
+    <string name="setting_qcy_devices_group">Подключённые устройства</string>
+    <string name="setting_qcy_pair_new">Подключить новый телефон</string>
+    <string name="setting_qcy_pair_stop">Остановить подключение</string>
+    <string name="setting_qcy_pair_warning">Режим сопряжения может отключить телефон, которым вы пользуетесь сейчас. Включить его?</string>
+    <string name="setting_qcy_pair_note">Наушники переходят в режим сопряжения. Выполните сопряжение в настройках Bluetooth нового телефона: приложение QCY на нём не нужно.</string>
+    <string name="setting_qcy_phones_connected">Подключённые телефоны</string>
+    <string name="setting_qcy_phones_paired">Сопряжённые телефоны</string>
 </resources>

@@ -15255,6 +15255,390 @@
    ],
    "noise_cycle": false,
    "phone_side": []
+  },
+  {
+   "id": "ld-realme-buds-air",
+   "name": "realme Buds Air",
+   "names": [
+    "realme Buds Air",
+    "realme Buds Air-GFP"
+   ],
+   "brand": "realme",
+   "hidden": false,
+   "transport": "ld",
+   "form": "tws",
+   "noise_write_type": 1,
+   "touch": [
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 2
+      },
+      {
+       "key": "previous",
+       "wire": 3
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 4
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 2
+      },
+      {
+       "key": "previous",
+       "wire": 3
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 4
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 2
+      },
+      {
+       "key": "previous",
+       "wire": 3
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 4
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 2
+      },
+      {
+       "key": "previous",
+       "wire": 3
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 4
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 2
+      },
+      {
+       "key": "previous",
+       "wire": 3
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 4
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 2
+      },
+      {
+       "key": "previous",
+       "wire": 3
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 4
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": false
+  },
+  {
+   "id": "ld-realme-buds-air-neo",
+   "name": "realme Buds Air Neo",
+   "names": [
+    "realme Buds Air Neo"
+   ],
+   "brand": "realme",
+   "hidden": false,
+   "transport": "ld",
+   "form": "tws",
+   "noise_write_type": 1,
+   "touch": [
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 2
+      },
+      {
+       "key": "previous",
+       "wire": 3
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 4
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 2
+      },
+      {
+       "key": "previous",
+       "wire": 3
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 4
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 2
+      },
+      {
+       "key": "previous",
+       "wire": 3
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 4
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 2
+      },
+      {
+       "key": "previous",
+       "wire": 3
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 4
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 2
+      },
+      {
+       "key": "previous",
+       "wire": 3
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 4
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 2
+      },
+      {
+       "key": "previous",
+       "wire": 3
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 4
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": false,
+   "features": {
+    "gameMode": 1
+   },
+   "dynamic_bass": true,
+   "volume_enhancer": true
   }
  ]
 }

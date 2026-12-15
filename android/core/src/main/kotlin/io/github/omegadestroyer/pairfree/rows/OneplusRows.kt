@@ -11,6 +11,7 @@ object OneplusRows {
             "op_bass_3" to "setting_op_bass_3",
             "op_codec" to "setting_op_codec",
             "op_custom_eq" to "setting_op_custom_eq",
+            "op_dynamic_bass" to "setting_op_bass_0",
             "op_eq_new" to "setting_op_eq_new",
             "op_eq_preset" to "setting_op_eq_preset",
             "op_head_motion" to "setting_op_head_answer",

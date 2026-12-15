@@ -275,6 +275,15 @@ BRANDS = [
         ],
         notes="OnePlus and OPPO support is read from HeyMelody (117.6.6), which controls both brands, and was checked against the official app and against PairFree run on virtual earbuds. It has not been tried on real earbuds yet; more settings are not built yet.",
     ),
+    dict(
+        slug="yandex", page="yandex", name="Yandex", app="Alice AI",
+        title="Open-source Alice AI alternative",
+        lead="PairFree is a free, open-source Android and Windows app that controls Yandex earbuds and headphones without the Alice AI app: no account, no internet access.",
+        does=[
+            "SCAFFOLD: what PairFree controls for Yandex.",
+        ],
+        notes="Yandex support is read from the Alice AI app. It has not been tried with PairFree on any product yet.",
+    ),
 ]
 
 QUESTIONS = [

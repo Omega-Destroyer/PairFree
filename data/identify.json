@@ -22,7 +22,8 @@
     "BASEUS": ["Baseus"],
     "DELL": [],
     "FAIRBUDS": [],
-    "MOONDROP": ["Moondrop"]
+    "MOONDROP": ["Moondrop"],
+    "YANDEX": ["Yandex", "Яндекс"]
   },
   "not_ours": ["Pixel Watch", "OnePlus Watch", "OnePlus Nord Watch", "OPPO Watch", "Redmi Buds", "Galaxy Watch", "SOUNDPEATS Watch", "Nothing Phone", "CMF Watch", "Knight Buds", "Galaxy Fit", "Galaxy Fit2", "Galaxy Fit3", "Galaxy Ring", "Galaxy Band", "Galaxy Tab", "Galaxy Book", "OPPO Band", "OnePlus Band", "OnePlus Pad", "OPPO Pad", "CMF Phone", "Pixel Tablet", "Pixel Fold"],
   "names": [

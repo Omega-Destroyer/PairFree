@@ -2485,7 +2485,7 @@
     <string name="eq_default_value">پیش‌فرض: %1$s</string>
     <string name="eq_use_default">بازگشت به پیش‌فرض</string>
     <string name="setting_qcy_ai_anc">حذف نویز هوش مصنوعی</string>
-    <string name="setting_qcy_ai_anc_note">حذف نویز را بر اساس کاری که انجام می‌دهید و بلندی صدای اطراف به‌طور خودکار تغییر می‌دهد. برنامه QCY به آن KI-Geräuschunterdrückung می‌گوید.</string>
+    <string name="setting_qcy_ai_anc_note">حذف نویز را بر اساس کاری که انجام می‌دهید و بلندی صدای اطراف به‌طور خودکار تغییر می‌دهد. برنامه QCY به آن AI Scene Noise Cancellation می‌گوید.</string>
     <string name="setting_qcy_ai_group">حذف نویز هوش مصنوعی</string>
     <string name="setting_qcy_ai_row">%1$s، %2$s</string>
     <string name="setting_qcy_ai_activity_1">ایستاده</string>
@@ -2510,9 +2510,4 @@
     <string name="setting_qcy_pair_note">هدفون به حالت اتصال می‌رود. آن را در تنظیمات بلوتوث گوشی جدید متصل کنید: برنامه QCY روی آن گوشی لازم نیست.</string>
     <string name="setting_qcy_phones_connected">گوشی‌های متصل</string>
     <string name="setting_qcy_phones_paired">گوشی‌های جفت‌شده</string>
-    <string name="up_to_three_devices">تا سه دستگاه</string>
-    <string name="setting_qcy_ai_mode">حالت</string>
-    <string name="setting_qcy_ai_scene">صحنه حذف نویز</string>
-    <string name="setting_qcy_ai_level">شدت</string>
-    <string name="setting_qcy_ai_apply">اعمال</string>
 </resources>

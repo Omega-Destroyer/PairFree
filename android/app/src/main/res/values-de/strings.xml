@@ -2358,7 +2358,7 @@
     <string name="setting_dell_touch_reject_end">Anruf abweisen oder beenden</string>
     <string name="setting_dell_touch_cycle">Geräuschmodi durchschalten</string>
     <string name="setting_qcy_ai_anc">KI-Geräuschunterdrückung</string>
-    <string name="setting_qcy_ai_anc_note">Passt die Geräuschunterdrückung selbst an: anhand deiner Aktivität und der Lautstärke um dich herum. QCYs App nennt das KI-Geräuschunterdrückung.</string>
+    <string name="setting_qcy_ai_anc_note">Passt die Geräuschunterdrückung selbst an: anhand deiner Aktivität und der Lautstärke um dich herum. QCYs App nennt das AI Scene Noise Cancellation.</string>
     <string name="setting_qcy_ai_group">KI-Geräuschunterdrückung</string>
     <string name="setting_qcy_ai_row">%1$s, %2$s</string>
     <string name="setting_qcy_ai_activity_1">Stillstehend</string>
@@ -2383,9 +2383,4 @@
     <string name="setting_qcy_pair_note">Die Ohrhörer gehen in den Kopplungsmodus. Koppel sie in den Bluetooth-Einstellungen des neuen Handys: QCYs App wird dort nicht gebraucht.</string>
     <string name="setting_qcy_phones_connected">Verbundene Handys</string>
     <string name="setting_qcy_phones_paired">Gekoppelte Handys</string>
-    <string name="up_to_three_devices">Bis zu drei Geräte</string>
-    <string name="setting_qcy_ai_mode">Modus</string>
-    <string name="setting_qcy_ai_scene">Szene der Geräuschunterdrückung</string>
-    <string name="setting_qcy_ai_level">Stärke</string>
-    <string name="setting_qcy_ai_apply">Übernehmen</string>
 </resources>

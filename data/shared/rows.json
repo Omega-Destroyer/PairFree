@@ -1448,5 +1448,8 @@
   },
   "strings": {
     "setting_bose_self_voice": "Self voice"
+  },
+  "behaviours": {
+    "find_phone": "find_tone"
   }
 }

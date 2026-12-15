@@ -26,6 +26,7 @@ import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
 import io.github.omegadestroyer.pairfree.protocol.Model
+import io.github.omegadestroyer.pairfree.protocol.ReportDetail
 import io.github.omegadestroyer.pairfree.protocol.Form
 import io.github.omegadestroyer.pairfree.protocol.blockedByLdac
 import io.github.omegadestroyer.pairfree.protocol.offers
@@ -56,8 +57,11 @@ internal fun DeviceScreen(
     var confirmReset by remember { mutableStateOf(false) }
     var ldacDialog by remember { mutableStateOf(false) }
     var copied by remember { mutableStateOf(false) }
+    var choosingReport by remember { mutableStateOf(false) }
     var shownName by remember(device.address) { mutableStateOf(device.shownName) }
     val context = LocalContext.current
+    val clipboard = context.getSystemService(ClipboardManager::class.java)
+    val copyReport = stringResource(R.string.copy_report)
     val c = Look.colors
 
     TabContent {
@@ -194,16 +198,7 @@ internal fun DeviceScreen(
 
         Panel {
             Label(stringResource(R.string.maintenance))
-            val copyReport = stringResource(R.string.copy_report)
-            AppButton(
-                copyReport,
-                {
-                    val clipboard = context.getSystemService(ClipboardManager::class.java)
-                    clipboard?.setPrimaryClip(ClipData.newPlainText(copyReport, actions.deviceReport()))
-                    copied = true
-                },
-                Modifier.fillMaxWidth(),
-            )
+            AppButton(copyReport, { choosingReport = true }, Modifier.fillMaxWidth())
             if (copied) Text(stringResource(R.string.report_copied), style = Look.type.small, color = c.secondaryText)
             AppButton(stringResource(R.string.capture_open), actions::openCapture, Modifier.fillMaxWidth())
             LanguageButton(Modifier.fillMaxWidth())
@@ -241,6 +236,27 @@ internal fun DeviceScreen(
             { picker = null },
         )
         null -> Unit
+    }
+    if (choosingReport) {
+        PickerDialog(
+            stringResource(R.string.report_detail),
+            listOf(ReportDetail.CONCISE, ReportDetail.MEDIUM, ReportDetail.FULL),
+            null,
+            { detail ->
+                stringResource(
+                    when (detail) {
+                        ReportDetail.CONCISE -> R.string.report_detail_concise
+                        ReportDetail.MEDIUM -> R.string.report_detail_medium
+                        ReportDetail.FULL -> R.string.report_detail_full
+                    },
+                )
+            },
+            { detail ->
+                clipboard?.setPrimaryClip(ClipData.newPlainText(copyReport, actions.deviceReport(detail)))
+                copied = true
+            },
+            { choosingReport = false },
+        )
     }
     if (ldacDialog) LdacPhoneDialog { ldacDialog = false }
     if (confirmReset) {

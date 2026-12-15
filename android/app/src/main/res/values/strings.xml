@@ -1075,6 +1075,10 @@
     <string name="status_battery_right">R %1$s</string>
     <string name="status_battery_one">Battery %1$s</string>
     <string name="copy_report">Copy device report</string>
+    <string name="report_detail">Device report detail</string>
+    <string name="report_detail_concise">Short: what the earbuds answered</string>
+    <string name="report_detail_medium">With the connection steps</string>
+    <string name="report_detail_full">With the connection steps and when each message was sent or received (never what it said)</string>
     <string name="report_copied">Copied. Paste it into a device report issue on the project page to help support these earbuds.</string>
     <string name="missing_device">Missing your earbuds?</string>
     <string name="missing_device_pick">Which paired device is missing?</string>

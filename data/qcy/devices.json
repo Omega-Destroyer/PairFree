@@ -26550,7 +26550,7 @@
     },
     {
      "mode": "transparency",
-     "from": "030100",
+     "from": "030103",
      "to": "030106",
      "default": "030104"
     },
@@ -26647,7 +26647,7 @@
    "settings": [
     {
      "item": "10",
-     "setting": "sleep_mode"
+     "setting": "touch_enable"
     },
     {
      "item": "24",
@@ -26683,6 +26683,13 @@
      "11": "noise_control"
     }
    },
+   "touch_enable": true,
+   "find_tone": true,
+   "head_control": true,
+   "ai_anc": true,
+   "spatial_audio": true,
+   "game_config": true,
+   "disconnect_power": true,
    "reports": [
     "data/qcy/reports/N65_807B_2.0.11.txt"
    ],
@@ -27119,7 +27126,7 @@
     },
     {
      "mode": "transparency",
-     "from": "030100",
+     "from": "030103",
      "to": "030106",
      "default": "030104"
     },
@@ -27216,7 +27223,7 @@
    "settings": [
     {
      "item": "10",
-     "setting": "sleep_mode"
+     "setting": "touch_enable"
     },
     {
      "item": "24",
@@ -27258,6 +27265,13 @@
     "24",
     "27"
    ],
+   "touch_enable": true,
+   "find_tone": true,
+   "head_control": true,
+   "ai_anc": true,
+   "spatial_audio": true,
+   "game_config": true,
+   "disconnect_power": true,
    "ldac_excludes_multipoint": true
   },
   {

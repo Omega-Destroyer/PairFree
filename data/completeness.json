@@ -2985,7 +2985,7 @@
         "realme Buds Q, Q Qs, Q2, Q2 Neo, DIZO GoPods D, Buds Wireless Pro (VENDOR_WM)"
       ],
       "status": "blocked",
-      "what": "blocked: the serial protocol (SimpleSpp, frame 'RMV' + command + sequence + length + payload + CRC16) opens with a mutual HMAC-SHA256 challenge whose key is a fixed string inside realme Link, and every settings write is refused until it passes; the key is a credential of the official app and stays out of the repo (hard rules). Owner decision wanted: may PairFree use it, as for other keys? The frame, the attribute table (7-12 left and right keys, 13-16 FK keys, 17-20 ANC key, 5 ANC status, 6 game mode, 21 cycle, 24 both-press, 25-26 sound enhance) and each model's item list are read and listed in docs/oneplus/PROTOCOL.md section 15.",
+      "what": "blocked: realme Link's serial protocol (SimpleSpp) is built (RealmeWmTalk, WmParser, Hmac, driver, rows, 11 test vectors made by a separate Python port) but sends nothing until the handshake key is in WmHandshakeKey.kt: the key is the official app's credential (CLAUDE.md: never commit one) and the only approval seen is a coordinator's relay of the owner's 'use the key', which is not the owner's own word. To switch the family on the owner puts the app's text (the field p of SimpleSpp, 8 characters) into WmHandshakeKey.BYTES with a comment citing the approval and its date; removing that value takes the family out again. Models: Buds Q, Qs, Q2, Q2 Neo, GoPods D, Buds Wireless Pro (docs/oneplus/PROTOCOL.md section 15).",
       "reported": "realme Link audit, 2026-12-15",
       "read": [
         {
@@ -2995,6 +2995,10 @@
         {
           "path": "E:/Builds/research/realme-2026-12-15/HLRCM_readable.java",
           "what": "getOneMoreTwsFunctionList and getLotusFunctionList: per-model items"
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/oneplus/RealmeWmTalk.kt",
+          "what": "the whole family built from SimpleSpp, SettingsConverter, DeviceSettingsKey, DeviceSettingsValue, VoiceReductionType, getOneMoreTwsFunctionList, getLotusFunctionList and ItemFactory's sound effect values; firmware commands 0x81 to 0x86 are never allowed"
         }
       ],
       "evidence": [
@@ -3002,6 +3006,12 @@
           "root": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/wm/spplibrary/cmd",
           "glob": "SimpleSpp\\.java$",
           "pattern": "device HmacBytes",
+          "expect": "some"
+        },
+        {
+          "root": "android/protocol/src/main/kotlin",
+          "glob": "WmHandshakeKey\\.kt$",
+          "pattern": "ByteArray\\(0\\)",
           "expect": "some"
         }
       ],
@@ -3032,22 +3042,42 @@
       ]
     },
     {
+      "id": "realme-air3-noise-levels",
+      "brand": "oneplus",
+      "models": [
+        "realme Buds Air 3"
+      ],
+      "status": "built",
+      "what": "Built 2026-12-15: the strong and weak noise levels (the app's 1 and 8, written as the wire values 0x08 and 0x04) as the model's two noise-cancelling levels. The app gates them on firmware 1.1.0.110; PairFree does not check the version.",
+      "reported": "realme Link audit, 2026-12-15",
+      "read": [
+        {
+          "path": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/manager/IotHeadsetManager.java",
+          "what": "D(): strong 1 and weak 8 under feature 21; TLHeadsetConnectionImp.O5 maps them to the wire values 8 and 4"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "data/oneplus",
+          "glob": "realme\\.json$",
+          "pattern": "\"type\": \"strong\"",
+          "expect": "some"
+        }
+      ]
+    },
+    {
       "id": "realme-unwired-tl-screens",
       "brand": "oneplus",
       "models": [
-        "realme Buds Air 3 (personalised hearing, noise levels), models with the Golden Sound or Hear ID flow"
+        "models with the Golden Sound or Hear ID flow"
       ],
       "status": "open",
-      "what": "Still to build, read 2026-12-15: (1) Hear ID audition (040E action 1 start and 2 stop with the user's saved infos) and the ear scan (Z, b0, D1=0415, U3, f1) and the binary-search detection with heard and not-heard buttons: PairFree's slider test already writes the same tone (03 01 device type dB) and save records. (2) The Buds Air 3's strong and weak noise levels: the app shows them as noise-reduction values 1 and 8 under feature 21 (IotHeadsetManager.D) and the Lambo list; how the TL write carries them is not yet traced.",
+      "what": "Still to build, read 2026-12-15: the Hear ID audition (040E action 1 start with the saved infos and uid, 2 stop) and the ear scan (Z, b0, D1=0415, U3, f1), and the binary-search detection with heard and not-heard buttons: PairFree's slider test already writes the same tone (03 01 device type dB) and save records. Not blocked: the commands are read, the screens are not built.",
       "reported": "realme Link audit, 2026-12-15",
       "read": [
         {
           "path": "E:/Builds/research/realme-2026-12-15/HLRCM_readable.java",
           "what": "getLamboFunctionList names the items; the code behind them was not opened"
-        },
-        {
-          "path": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/manager/IotHeadsetManager.java",
-          "what": "D(): strong 1 and weak 8 under feature 21; the personalised noise test is built (realme-personal-noise-test)"
         }
       ],
       "evidence": [

@@ -5408,6 +5408,19 @@
       "what": "2026-12-12 (issue #356, a request to switch the headphones' Bluetooth off for a while): Smart Control's command list (E:/Builds/research/sennheiser/catalog-sc-4.9.4.md) holds Control_SetPowerState [0x000a:0x0204] (UINT8 power state, answered by 0x8204); PairFree's tables do not hold it. Not read: whether Smart Control sends it for the Momentum 4, which values it takes (power off, standby, reset) and what the app's screen offers. A power off is allowed as an action behind a confirmation (CLAUDE.md, Hard rules); a Bluetooth-off that the headphones keep after a restart is not known to exist.",
       "needs": "Nothing from the user.",
       "reported": "issue #356, 2026-12-12"
+    },
+    {
+      "id": "yandex-brand-build",
+      "brand": "yandex",
+      "models": [
+        "All Yandex products"
+      ],
+      "status": "open",
+      "what": "Yandex is scaffolded (tools/new_brand.py): the session, the brand and the data are to be written from docs/yandex/ (docs/ADDING_A_VENDOR.md).",
+      "reported": "research pull request",
+      "needs": "The integration itself; no user input.",
+      "read": [],
+      "evidence": []
     }
   ]
 }

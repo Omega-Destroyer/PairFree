@@ -27,7 +27,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## OnePlus, OPPO and realme models
 
-PairFree knows 111 OnePlus, OPPO and realme models. Models that have been tried on real earbuds: OPPO Enco Buds2 Pro, OnePlus Buds 4.
+PairFree knows 113 OnePlus, OPPO and realme models. Models that have been tried on real earbuds: OPPO Enco Buds2 Pro, OnePlus Buds 4.
 
 OnePlus and OPPO support is read from HeyMelody (117.6.6) and realme and DIZO support from realme Link (5.8.811.2814), which are the same protocol; both were checked against the official apps, and the OnePlus side against PairFree run on virtual earbuds. None of the realme and DIZO models has been tried on real earbuds yet.
 
@@ -149,6 +149,8 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>DIZO Wireless Pro</td><td><code>legacy-dizo-wireless-pro</code></td><td>battery; 4 equalizer presets; game mode; touch controls; 1 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
 <tr><td>DIZO Wireless Dash</td><td><code>legacy-dizo-wireless-dash</code></td><td>battery; 4 equalizer presets; game mode; touch controls; 1 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
 <tr><td>realme Buds Wireless 2S</td><td><code>050412</code></td><td>battery; 4 equalizer presets; game mode; touch controls; 1 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>realme Buds Air</td><td><code>ld-realme-buds-air</code></td><td>battery; touch controls</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>realme Buds Air Neo</td><td><code>ld-realme-buds-air-neo</code></td><td>battery; game mode; touch controls</td><td>Read from realme Link 5.8.811; not tested</td></tr>
 </table>
 </div>
 

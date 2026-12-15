@@ -272,11 +272,32 @@ def model(name, cfg):
     return d
 
 
+# realme Link's Airoha models (headset/ld, vendor VENDOR_LD): the touch functions are the app's UI values, written as the key records' function strings (docs/oneplus/PROTOCOL.md, section 15).
+LD_FUNCTIONS = [("play_pause", 1), ("next", 2), ("previous", 3), ("voice_assistant", 4), ("none", 0)]
+
+
+def airoha_devices():
+    """realme Buds Air and Air Neo from getAirFunctionList and getAirNeoFunctionList (HeadsetLocalRusConfigManager)."""
+    out = []
+    for name, names, neo in (("realme Buds Air", ["realme Buds Air", "realme Buds Air-GFP"], False), ("realme Buds Air Neo", ["realme Buds Air Neo"], True)):
+        touch = []
+        for side, dev in (("left", 1), ("right", 2)):
+            for gesture, action in (("double", 2), ("triple", 3), ("hold", 4)):
+                touch.append({"gesture": gesture, "action_byte": action, "button": 1, "device_type": dev, "side": side, "functions": [{"key": k, "wire": w} for k, w in LD_FUNCTIONS]})
+        d = {"id": "ld-" + name.lower().replace(" ", "-"), "name": name, "names": names, "brand": "realme", "hidden": False, "transport": "ld", "form": "tws", "noise_write_type": 1, "touch": touch, "noise_cycle": False}
+        if neo:
+            d["features"] = {"gameMode": 1}
+            d["dynamic_bass"] = True
+            d["volume_enhancer"] = True
+        out.append(d)
+    return out
+
+
 def main():
     src = Path(sys.argv[1])
     cfgs = json.loads(src.read_text(encoding="utf-8"))
     cfgs.update({n: c for n, c in legacy_configs().items() if n not in cfgs})
-    devices = [model(n, c) for n, c in cfgs.items()]
+    devices = [model(n, c) for n, c in cfgs.items()] + airoha_devices()
     out = {
         "_about": "realme and DIZO earbuds from realme Link 5.8.811.2814's bundled per-model configs and its code (docs/oneplus/PROTOCOL.md, section 14): per model the transport, the noise modes with their protocol indices (the wire value is 1 << index), the equalizer presets and custom equalizer, the switches (feature ids written with 0403), the touch gestures with the functions the app allows, and flags for the bass, volume and fit screens. Facts only, written by tools/import_realme_link.py; the app and its files stay outside the repo. Source analysis only: no realme model has been tried with PairFree.",
         "devices": devices,

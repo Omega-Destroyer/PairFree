@@ -27,7 +27,7 @@ Not yet: the hearing enhancement's ear scan, the bass engine's level, per-ear lo
 (`docs/oneplus/CATALOG_MAPPING.md` says what was checked for each). LE audio is switched by the phone's own Bluetooth stack, not by a setting.
 Debug, firmware, find-my and account commands are never sent.
 
-**realme and DIZO** (58 models of realme Link 5.8.811.2814's TL stack, listed in the table below) are read from the app itself (`docs/oneplus/PROTOCOL.md`, section 14): the same protocol with its own tables for noise control, the equalizer presets and custom equalizers, touch controls, switches, dynamic bass and the volume enhancer. None has been tried on real earbuds yet. The realme Buds Air and Air Neo (Airoha) and the Buds Q family and Wireless Pro (a protocol of their own) are not covered yet; close realme Link first.
+**realme and DIZO** (58 models of realme Link 5.8.811.2814's TL stack, and the Buds Air and Air Neo over Airoha's RACE, listed in the table below) are read from the app itself (`docs/oneplus/PROTOCOL.md`, section 14): the same protocol with its own tables for noise control, the equalizer presets and custom equalizers, touch controls, switches, dynamic bass and the volume enhancer. None has been tried on real earbuds yet. The Buds Q family and Wireless Pro (a serial protocol of their own, section 15) are not covered: its handshake uses a key inside realme Link, which PairFree does not carry; the owner decides. The personalised noise cancellation test is offered on the models that have it. Not yet: the Hear ID audition and ear scan, and the Buds Air 3's strong and weak noise levels; close realme Link first.
 
 ## Help wanted
 
@@ -155,5 +155,7 @@ Say which phone and Android version you used and which settings worked.
 <tr><td>DIZO Wireless Pro</td><td><code>legacy-dizo-wireless-pro</code></td><td>battery; 4 equalizer presets; game mode; touch controls; 1 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
 <tr><td>DIZO Wireless Dash</td><td><code>legacy-dizo-wireless-dash</code></td><td>battery; 4 equalizer presets; game mode; touch controls; 1 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
 <tr><td>realme Buds Wireless 2S</td><td><code>050412</code></td><td>battery; 4 equalizer presets; game mode; touch controls; 1 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>realme Buds Air</td><td><code>ld-realme-buds-air</code></td><td>battery; touch controls</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>realme Buds Air Neo</td><td><code>ld-realme-buds-air-neo</code></td><td>battery; game mode; touch controls</td><td>Read from realme Link 5.8.811; not tested</td></tr>
 </table>
 <!-- oneplus-table:end -->

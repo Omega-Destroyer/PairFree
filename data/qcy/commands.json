@@ -1,5 +1,5 @@
 {
- "_about": "QCY's own control protocol (docs/qcy/PROTOCOL.md): the Bluetooth LE service and characteristics, and the items a packet carries. Read from QCY's app (com.qcymall.googleearphonesetup 4.0.7, decompiled outside the repo on 2026-10-18; none of its code is here): com.qcymall.qcylibrary (QCYHeadsetClient, DataBean and its item beans) and the earlier copy of the same library in PeatsAudio (data/soundpeats/qcy_commands.json). 24 (multipoint) and 2A (wind detection) are not in QCY's DataBean; they come from QCY's control panels as Quicky (github.com/hui1601/Quicky, facts only) dumped them, and OpenQCY-Desktop (github.com/GiorgioRafael/OpenQCY-Desktop, MIT) read both from a MeloBuds N70. never_send marks resets, pairing, test and firmware traffic, renaming and clock or alarm writes.",
+ "_about": "QCY's own control protocol (docs/qcy/PROTOCOL.md): the Bluetooth LE service and characteristics, and the items a packet carries. Read from QCY's app (com.qcymall.googleearphonesetup 4.0.7, decompiled outside the repo on 2026-10-18; none of its code is here): com.qcymall.qcylibrary (QCYHeadsetClient, DataBean and its item beans) and the earlier copy of the same library in PeatsAudio (data/soundpeats/qcy_commands.json). 24 (multipoint) and 2A (wind detection) are not in QCY's DataBean; they come from QCY's control panels as Quicky (github.com/hui1601/Quicky, facts only) dumped them, and OpenQCY-Desktop (github.com/GiorgioRafael/OpenQCY-Desktop, MIT) read both from a MeloBuds N70. never_send marks resets, pairing, test and firmware traffic, renaming and clock or alarm writes. The newer rows (head control 50/51, AI noise cancelling 54 to 56, spatial audio 5B, game mode 4A, disconnect power 1F, phone list 4D/4F and multi pair 66) are from QCY Audio 1.2.3 (com.qcy.audio.google), decompiled outside the repo on 2026-12-12, and were read from a MeloBuds N65 (2.0.11).",
  "service": "0000A001-0000-1000-8000-00805F9B34FB",
  "company_id": "521C",
  "characteristics": {
@@ -33,7 +33,7 @@
   {"id": "19", "name": "VOICE_LANGUAGE"},
   {"id": "1D", "name": "TONE_VOLUME"},
   {"id": "1E", "name": "TAKE_PHOTO", "never_send": true},
-  {"id": "1F", "name": "STANDBY", "never_send": true},
+  {"id": "1F", "name": "DISCONNECT_POWER", "note": "two bytes, minutes low first, FFFF never: turns the earbuds off after that long disconnected (QCY 4.2.1's disconnectPowerOff)"},
   {"id": "20", "name": "MULTI_EQ"},
   {"id": "22", "name": "MULTI_EQ_2"},
   {"id": "23", "name": "LDAC", "note": "01 on, 02 off"},
@@ -68,6 +68,19 @@
   {"id": "46", "name": "MULTI_EQ_LEFT"},
   {"id": "47", "name": "MULTI_EQ_RIGHT"},
   {"id": "48", "name": "IN_EAR_SENSITIVITY"},
+  {"id": "4A", "name": "GAME_CONFIG", "note": "two bytes: game mode on (01) or off (00), then the game sound effects (01 on, 00 off); QCY 4.2.1's gameModePro"},
+  {"id": "4B", "name": "FIND_EARPHONE", "never_send": true, "note": "the panel's findEar row; QCY's app sends nothing to the earbuds and plays the sound on the phone"},
+  {"id": "4D", "name": "PHONE_INFO", "note": "the paired phones: a count, then each entry's length and status, address and name"},
+  {"id": "4F", "name": "PHONE_STATUS", "note": "a phone's address and status: 10 uploads the list, 11 ends it, 4 connecting"},
+  {"id": "50", "name": "HEAD_ACTION", "note": "01 on, 00 off: head control (QCY 4.2.1's headControl)"},
+  {"id": "51", "name": "SENSOR_CONFIG", "note": "pairs of event (1 nod twice, 2 shake) and action (0 none, 1 answer, 2 reject)"},
+  {"id": "54", "name": "AI_ANC", "note": "status, noise scene, mode, sub scene, value: status 4 is off, 0 detection running, 1 to 3 standing, walking, running"},
+  {"id": "55", "name": "AI_ANC_DEFAULT", "note": "the default scenario matrix: nine times status, noise scene, mode, sub scene, value"},
+  {"id": "56", "name": "AI_ANC_CONFIG", "note": "the scenario matrix in use: nine times status, noise scene, mode, sub scene, value; a write changes one entry"},
+  {"id": "5A", "name": "AI_ANC_PREVIEW", "note": "01 enters, 02 previews a mode, scene and level, 03 leaves; only while QCY's matrix screen is open"},
+  {"id": "5B", "name": "SPACE_AUDIO_MODE", "note": "01 off, 02 fixed, 03 head tracking (QCY 4.2.1's spatialAudio)"},
+  {"id": "65", "name": "BTN_ANC_CONFIG", "note": "the noise modes a button cycles: its id, then triples of mode, scene and value"},
+  {"id": "66", "name": "MULTI_PAIR", "note": "01 starts pairing a new phone, 00 ends it; the outcome comes back on the same item"},
   {"id": "FE", "name": "REQUEST", "note": "one byte: the item to report"}
  ],
  "keys": {

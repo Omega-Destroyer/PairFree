@@ -119,6 +119,7 @@ class AndroidTransport(private val context: Context?, private val adapter: Bluet
         lengthCharacteristic = spec.lengthCharacteristic?.let { UUID.fromString(it) },
         mtuDelayMs = spec.mtuDelayMs,
         discoverFirst = spec.discoverFirst,
+        classic = spec.classic,
     )
 
     override fun envelopeGatt(target: LeTarget, service: String, log: (String) -> Unit): ControlLink =

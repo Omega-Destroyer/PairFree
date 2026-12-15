@@ -209,5 +209,13 @@
     "page": "docs/devices/moondrop.md",
     "slug": "moondrop",
     "table": "gen_moondrop_table"
+  },
+  "yandex": {
+    "maker": "YANDEX",
+    "name": "Yandex",
+    "class": "Yandex",
+    "page": "docs/devices/yandex.md",
+    "slug": "yandex",
+    "table": "gen_yandex_table"
   }
 }

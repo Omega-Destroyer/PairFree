@@ -63,12 +63,16 @@ class GattLink(
      * ([io.github.omegadestroyer.pairfree.brands.GattSpec.discoverFirst]); otherwise the MTU first.
      */
     private val discoverFirst: Boolean = false,
+    /** Connect on the classic radio ([io.github.omegadestroyer.pairfree.brands.GattSpec.classic]) instead of over Bluetooth LE. */
+    private val classic: Boolean = false,
 ) : GattChannel {
     /** The characteristic Sennheiser's pairing steps are written to, and the encrypted one whose read provokes the bond. */
     class Pairing(val characteristic: UUID, val encrypted: UUID)
 
     /** A command service: its UUID, the characteristic the device notifies on, the one PairFree writes to, and the MTU asked for. */
     class Uuids(val service: UUID, val notify: UUID, val write: UUID, val mtu: Int)
+
+    private val transport: Int get() = if (classic) BluetoothDevice.TRANSPORT_BREDR else BluetoothDevice.TRANSPORT_LE
 
     private var gatt: BluetoothGatt? = null
     private var write: BluetoothGattCharacteristic? = null
@@ -228,7 +232,7 @@ class GattLink(
                     gatt.close()
                     main.postDelayed({
                         if (!closed) {
-                            this@GattLink.gatt = device.connectGatt(context, false, this, BluetoothDevice.TRANSPORT_LE)
+                            this@GattLink.gatt = device.connectGatt(context, false, this, transport)
                                 ?: return@postDelayed fail("connectGatt failed")
                         }
                     }, SETTLE_MS)
@@ -550,7 +554,7 @@ class GattLink(
             // Skullcandy's app waits half a second before it connects (`z4.o`, `connectGattWithDevice`).
             if (settle) delay(SETTLE_CONNECT_MS)
             if (closed) throw IOException("closed")
-            gatt = device.connectGatt(context, false, callback, BluetoothDevice.TRANSPORT_LE) ?: throw IOException("connectGatt failed")
+            gatt = device.connectGatt(context, false, callback, transport) ?: throw IOException("connectGatt failed")
             // The link gets its own budget, and what follows (discovery, the MTU, the subscription) another from the moment it is up: a link that took
             // seconds to come up on a slow phone no longer leaves the rest almost no time (issues #140, #327).
             withTimeoutOrNull(CONNECT_MS) { select<Unit> { linkUp.onAwait { }; ready.onAwait { } } } ?: throw IOException("no answer over LE")

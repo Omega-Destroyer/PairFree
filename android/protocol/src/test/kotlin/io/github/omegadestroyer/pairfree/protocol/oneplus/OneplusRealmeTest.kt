@@ -5,6 +5,7 @@ import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotNull
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
@@ -97,5 +98,34 @@ class OneplusRealmeTest {
         assertEquals("0407" to "00", hex(parsed(s.change(SettingChange.Toggle(OneplusSession.ENHANCER_KEY, false))!!.single())))
         s.receive(reply(0x010D, 0, 1, 26, 0))
         assertEquals("0403" to "1a01", hex(parsed(s.change(SettingChange.Toggle("op_sw_26", true))!!.single())))
+    }
+
+    @Test
+    fun thePersonalisedNoiseTestIsStartedAppliedAndCancelledWithCommand0412() {
+        val s = session("realme Buds Air 5 Pro")
+        val sent = s.start().map { parsed(it) }
+        assertEquals("011a", "%04x".format(sent.first { it.command == 0x011A }.command))
+        assertTrue(s.groups.none { it.key == "oneplus_personal_noise" })
+        // 011A answers whether the earbuds keep a profile: status, 1
+        s.receive(reply(0x011A, 0, 1))
+        fun rows() = s.groups.single { it.key == "oneplus_personal_noise" }.settings.map { it.key }
+        assertEquals(listOf(OneplusSession.PERSONAL_TEST_KEY, OneplusSession.PERSONAL_APPLY_KEY), rows())
+        assertEquals("0412" to "02", hex(parsed(s.change(SettingChange.Press(OneplusSession.PERSONAL_APPLY_KEY))!!.single())))
+        assertEquals("0412" to "01", hex(parsed(s.change(SettingChange.Press(OneplusSession.PERSONAL_TEST_KEY))!!.single())))
+        // while the test runs, only cancelling is offered; a second start is refused
+        assertEquals(listOf(OneplusSession.PERSONAL_TEST_KEY, OneplusSession.PERSONAL_CANCEL_KEY), rows())
+        assertNull(s.change(SettingChange.Press(OneplusSession.PERSONAL_TEST_KEY)))
+        assertEquals("0412" to "03", hex(parsed(s.change(SettingChange.Press(OneplusSession.PERSONAL_CANCEL_KEY))!!.single())))
+        // event 11 ends the test: 2 is a fit that is not snug
+        s.change(SettingChange.Press(OneplusSession.PERSONAL_TEST_KEY))
+        s.receive(OneplusPacket(0x0204, 0, byteArrayOf(11, 2)).bytes())
+        val result = s.groups.single { it.key == "oneplus_personal_noise" }.settings.filterIsInstance<Setting.Information>().single()
+        assertEquals("fit", result.value)
+        // the HeyMelody models have none of it
+        val oneplus = OneplusSession(OneplusModels.byId("062014"))
+        oneplus.start()
+        oneplus.receive(reply(0x011A, 0, 1))
+        assertTrue(oneplus.groups.none { it.key == "oneplus_personal_noise" })
+        assertNull(oneplus.change(SettingChange.Press(OneplusSession.PERSONAL_TEST_KEY)))
     }
 }

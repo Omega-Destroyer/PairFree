@@ -19,6 +19,7 @@ object OneplusRows {
             "op_noise_mode" to "noise_control",
             "op_peer_connect" to "setting_op_peer_connect",
             "op_peer_disconnect" to "setting_op_peer_disconnect",
+            "op_personal_noise_result" to "setting_op_pn_result",
             "op_prompt_volume" to "setting_op_prompt_volume",
             "op_spatial" to "setting_op_spatial",
             "op_sw_11" to "setting_op_sw_11",
@@ -45,6 +46,7 @@ object OneplusRows {
         ),
         notes = mapOf(
             "op_codec" to "setting_op_codec_note",
+            "op_personal_noise_test" to "setting_op_pn_note",
         ),
         groups = mapOf(
             "oneplus_bass" to "setting_group_op_bass",
@@ -52,11 +54,15 @@ object OneplusRows {
             "oneplus_enhancer" to "setting_group_op_enhancer",
             "oneplus_head_motion" to "setting_group_head_motion",
             "oneplus_peers" to "setting_group_peers",
+            "oneplus_personal_noise" to "setting_group_op_personal_noise",
             "oneplus_sound_switches" to "setting_group_sound",
             "oneplus_touch_both" to "setting_group_op_touch_both",
         ),
         actionStart = mapOf(
             "op_eq_new" to "setting_op_eq_new",
+            "op_personal_noise_apply" to "setting_op_pn_apply",
+            "op_personal_noise_cancel" to "setting_op_pn_cancel",
+            "op_personal_noise_test" to "setting_op_pn_test",
         ),
         options = mapOf(
             "t_op_codec" to mapOf(
@@ -90,6 +96,14 @@ object OneplusRows {
                 "off" to listOf("action_off"),
                 "transparency" to listOf("anc_transparency"),
             ),
+            "t_op_personal_noise_result" to mapOf(
+                "*" to listOf("setting_op_pn_fail_still"),
+                "applied" to listOf("setting_op_pn_applied"),
+                "audio" to listOf("setting_op_pn_fail_audio"),
+                "fit" to listOf("setting_op_pn_fail_fit"),
+                "quiet" to listOf("setting_op_pn_fail_quiet"),
+                "wind" to listOf("setting_op_pn_fail_wind"),
+            ),
             "t_op_spatial" to mapOf(
                 "*" to listOf("action_off"),
                 "@any" to listOf("{any}"),
@@ -102,10 +116,12 @@ object OneplusRows {
             "op_head_motion" to "t_op_head_motion",
             "op_noise_level" to "t_op_noise_level",
             "op_noise_mode" to "t_op_noise_mode",
+            "op_personal_noise_result" to "t_op_personal_noise_result",
             "op_spatial" to "t_op_spatial",
         ),
         choiceConfirms = mapOf(
             "op_codec" to ChoiceConfirm("setting_op_codec_body", "setting_op_codec_confirm"),
         ),
+        informationWords = setOf("op_personal_noise_result"),
     )
 }

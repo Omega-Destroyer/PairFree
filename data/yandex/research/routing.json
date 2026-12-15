@@ -1,0 +1,56 @@
+{
+  "_about": "How the app finds and routes a Drops device. PairFree cannot read BLE manufacturer data today, so the service UUID is the route a PairFree build should use; both are recorded.",
+  "identification": "The app never matches a Bluetooth name. Its BLE scan callback (defpackage.fhf.onScanResult) keeps a scan result only when the advertisement carries manufacturer-specific data for company id 2309 (0x0905) whose first byte is 23 (cherry) or 41 (blueberry) in the table of defpackage.exl. It then connects to that address by GATT, discovers services and enables notifications on 14bfa8af-f184-4487-ba10-c23450958a97 (state), 65786365-6c70-6f69-6e74-2e636f820003 (audio) and ea85aa00-e701-4d5d-96b9-f38ae3d7ee16 (metrics). The protocol family is chosen from the device-type byte, not from the service list.",
+  "products": [
+    {
+      "name": "Yandex Drops",
+      "kind": "earbuds",
+      "transport": ["ble"],
+      "protocol": "yandex-cherry (protobuf over GATT, satelite.Protocol.Request/Response)",
+      "features": ["battery", "noise control", "equalizer", "gestures", "in-ear detection", "multipoint", "alice voice", "firmware update", "find my earbuds"],
+      "eq_route": "SetProp Equalizer (property type 3): EqualizerValue.points = repeated float gain per band; band frequencies come from EqualizerMeta.point_frequencies. The app has no equalizer screen for Drops in this build.",
+      "identify": {
+        "via": "service",
+        "service": "14bfa8af-f184-4487-ba10-c23450958a95",
+        "characteristics": {
+          "write": "14bfa8af-f184-4487-ba10-c23450958a96",
+          "notify": "14bfa8af-f184-4487-ba10-c23450958a97"
+        },
+        "manufacturer_data": "company id 0x0905, first byte 0x17 (cherry) or 0x29 (blueberry) — what the app itself matches on",
+        "names": ["Яндекс Дропс"]
+      },
+      "evidence": "defpackage.fhf (scan filter), defpackage.zap.h (characteristic and service pairs), defpackage.qff.onCharacteristicChanged (notification routing), defpackage.a3d.b (enabling notifications); the service UUIDs agree with the three LE services in the user's PairFree report, issue #249",
+      "status": "read"
+    },
+    {
+      "name": "cherry",
+      "kind": "earbuds",
+      "transport": ["ble"],
+      "protocol": "yandex-cherry (protobuf over GATT, satelite.Protocol.Request/Response)",
+      "features": ["battery", "noise control", "equalizer", "gestures", "in-ear detection", "multipoint", "alice voice", "firmware update"],
+      "eq_route": "as Yandex Drops",
+      "identify": {
+        "via": "service",
+        "service": "14bfa8af-f184-4487-ba10-c23450958a95",
+        "manufacturer_data": "company id 0x0905, first byte 0x17"
+      },
+      "evidence": "defpackage.kn3, defpackage.exl, defpackage.fhf",
+      "status": "read"
+    },
+    {
+      "name": "blueberry",
+      "kind": "earbuds",
+      "transport": ["ble"],
+      "protocol": "yandex-cherry (protobuf over GATT, satelite.Protocol.Request/Response)",
+      "features": ["battery", "noise control", "equalizer", "gestures", "in-ear detection", "multipoint", "alice voice", "firmware update"],
+      "eq_route": "as Yandex Drops",
+      "identify": {
+        "via": "service",
+        "service": "14bfa8af-f184-4487-ba10-c23450958a95",
+        "manufacturer_data": "company id 0x0905, first byte 0x29"
+      },
+      "evidence": "defpackage.kn3, defpackage.exl, defpackage.fhf",
+      "status": "read"
+    }
+  ]
+}

@@ -69,6 +69,8 @@ public class SoundcoreSession(public val model: String) : FitTest {
         listOfNotNull(if (model == "A3201") SoundcorePacket.build(SoundcoreCommand.EQUALIZER_PRESET, checksum = checksum) else null) +
         // The A3951 family's noise cycle is a reply of its own, not part of the state.
         listOfNotNull(if (layout?.features?.contains(CYCLE_FLAGS) == true) SoundcorePacket.build(SoundcoreCommand.SOUND_MODE_CYCLE_READ, checksum = checksum) else null) +
+        // So is its LDAC: the app asks `01 7F` after connecting (`A3951MainActivity`, firmware 4.00 or later on the A3951, any on the A3930) and the earbuds that do not have it do not answer.
+        listOfNotNull(if (layout?.features?.contains(LDAC_READ) == true) SoundcorePacket.build(SoundcoreCommand.LDAC_STATE, checksum = checksum) else null) +
         // The Sleep A20's and A30's alarm list.
         listOfNotNull(alarms?.let { SoundcorePacket.build(SoundcoreCommand.SLEEP_ALARMS, checksum = checksum) }) +
         listOfNotNull(alarms?.let { SoundcorePacket.build(SoundcoreCommand.SLEEP_SOUND_LIST, checksum = checksum) }) +
@@ -113,8 +115,10 @@ public class SoundcoreSession(public val model: String) : FitTest {
             SoundcoreCommand.WEAR_CALIBRATION, SoundcoreCommand.PERSONAL_ANC_TEST -> return tests.receive(command, body)
             SoundcoreCommand.STATE -> {
                 val l = layout ?: return false
-                val s = SoundcoreState.parse(l, body) ?: return false
-                lastState = cycleFlags?.let { s.withExtra(CYCLE_FIELD, it) } ?: s
+                val parsed = SoundcoreState.parse(l, body) ?: return false
+                // The fields the earbuds send in replies of their own stay across the states.
+                val s = listOfNotNull(cycleFlags?.let { CYCLE_FIELD to it }, ldacRead?.let { LDAC_FIELD to it }).fold(parsed) { acc, (name, value) -> acc.withExtra(name, value) }
+                lastState = s
                 soundModes = s.soundModes
                 val values = buildMap {
                     put(Command.FIRMWARE_VERSION, Value.Text("${model}_${s.firmware ?: "unknown"}"))
@@ -168,12 +172,23 @@ public class SoundcoreSession(public val model: String) : FitTest {
             }
             // Only where the state holds the field: a switch shown from a notice alone cannot be written (the Liberty Buds 2's LDAC did nothing, issue #76).
             SoundcoreCommand.GAMING_MODE_UPDATE -> if (lastState?.flag("gaming_mode") != null) put(Command.GAME_MODE, Value.Switch(body.u8(0) != 0))
-            SoundcoreCommand.LDAC_STATE -> if (lastState?.flag("ldac") != null) put(Command.LDAC, Value.Switch(body.u8(0) != 0))
+            SoundcoreCommand.LDAC_STATE -> {
+                // The A3951 family's LDAC is a reply of its own, not part of the state: kept as a field of it once the earbuds have said.
+                if (layout?.features?.contains(LDAC_READ) == true) {
+                    val value = byteArrayOf(if (body.u8(0) != 0) 1 else 0)
+                    ldacRead = value
+                    lastState = lastState?.withExtra(LDAC_FIELD, value)
+                }
+                if (lastState?.flag("ldac") != null) put(Command.LDAC, Value.Switch(body.u8(0) != 0))
+            }
             // Whether both earbuds are in decides which touch actions apply (SoundcoreButtons).
             SoundcoreCommand.TWS_STATUS -> lastState?.let { s -> lastState = s.with("tws_status", body) }
         }
         return state != before
     }
+
+    /** The LDAC byte of the A3951 family (`01 7F`, `A3951DeviceManager` GET_LDAC_STATE), held for the states that follow. */
+    private var ldacRead: ByteArray? = null
 
     /** The noise cycle of the A3951 family: ANC, transparency and normal, one byte each (`A3951DeviceManager.b0`), kept as the bits [SoundcoreTouch] reads. */
     private var cycleFlags: ByteArray? = null
@@ -1294,6 +1309,8 @@ public class SoundcoreSession(public val model: String) : FitTest {
 
         private const val CYCLE_FLAGS = "ambient_sound_mode_cycle_flags"
         private const val CYCLE_FIELD = "sound_mode_cycle"
+        private const val LDAC_READ = "ldac_read"
+        private const val LDAC_FIELD = "ldac"
 
         private const val POST_SLEEP_AUDIO = "sc_sleep_post_audio"
         private val POST_SLEEP_OPTIONS = listOf("pause", "local")

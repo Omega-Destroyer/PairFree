@@ -87,6 +87,18 @@ its author connected a Bowie EZ10 after the Nearby devices prompt). Nothing else
 2.18.0 catalogue; the reporter's app is `com.baseus.intelligent` 2.19.0, which is not in the reference folder (checked: the folder holds 2.18.0 only; a download from the mirror the 2.18.0
 file came from is refused with a browser challenge, so it was not fetched).
 
+### The Bowie E18, guess and read (issue #254, 2026-12-15)
+
+Guess: a 2024 budget in-ear TWS on a Chinese audio SoC (Bluetrum, Actions or JieLi class; Baseus' E5 teardown names a BT8922D, the AirGo AS01's a Bluetrum AB5636D), Bluetooth 5.3, in the family of
+the E2, E3, E5, E8, E9, E10, E12, E13, E5x, EX and EZ10, which the app drives as `BA`/`AA` over GATT on the `53527aa4` triple with the EarPhoneActivity panel. The report's classic services
+(serial 1101, A2DP 110b, AVRCP 110e, handsfree 111e) fit any of those chips and name no vendor service.
+
+Read (2.18.0, outside the repo): "E18" is in no dex string, resource, asset, native library, in the name gate `DeviceManager.t`, in the alias map or in the saved unauthenticated catalogues of the three
+regions. The app has no fallback for an unlisted name. Its chip SDKs are not for earbuds: Bluetrum's `com.bluetrum.*` serves only the EnerGeek screensaver, and JieLi's `com.jieli.jl_bt_ota` is used for
+CRC and error constants. Result: the guess can be neither confirmed nor refuted, since the app holds nothing for the E18, which fits the reporter's statement that the Baseus app does not support it
+(the E18's retail listings name no app either). Blocked: no source gives the E18's service, opcodes or settings; checked: the whole 2.18.0 app and its catalogues as above, and public listings. Only a
+recording of an app that controls the E18 would settle it (registry item `baseus-bowie-e18-not-in-app`). Sending the E-series' GATT commands to it blind is not done: they would be guesses.
+
 ## Gesture commands
 
 The bundled v1 and v2 choices are indexed by model in the [structured catalogue](../../data/baseus/catalogue.json).

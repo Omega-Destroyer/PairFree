@@ -27,7 +27,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## OnePlus, OPPO and realme models
 
-PairFree knows 87 OnePlus, OPPO and realme models. Models that have been tried on real earbuds: OPPO Enco Buds2 Pro, OnePlus Buds 4.
+PairFree knows 111 OnePlus, OPPO and realme models. Models that have been tried on real earbuds: OPPO Enco Buds2 Pro, OnePlus Buds 4.
 
 OnePlus and OPPO support is read from HeyMelody (117.6.6) and realme and DIZO support from realme Link (5.8.811.2814), which are the same protocol; both were checked against the official apps, and the OnePlus side against PairFree run on virtual earbuds. None of the realme and DIZO models has been tried on real earbuds yet.
 
@@ -125,6 +125,30 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>realme Buds N1</td><td><code>064012</code></td><td>battery; noise control: off, noise cancelling, transparency; 4 equalizer presets; game mode; touch controls; dynamic bass; custom equalizer; ear tip fit test; 5 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
 <tr><td>realme Buds N1 Pro</td><td><code>063812</code></td><td>battery; noise control: off, noise cancelling, transparency; 4 equalizer presets; game mode; touch controls; dynamic bass; custom equalizer; ear tip fit test; 6 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
 <tr><td>DIZO Buds Z Power</td><td><code>dizo-z-power</code></td><td>battery; 3 equalizer presets; game mode; touch controls; 1 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>realme Buds Air 2</td><td><code>legacy-realme-buds-air-2</code></td><td>battery; noise control: off, noise cancelling, transparency; 3 equalizer presets; game mode; touch controls; 2 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>DIZO GoPods</td><td><code>legacy-dizo-gopods</code></td><td>battery; noise control: off, noise cancelling, transparency; 3 equalizer presets; game mode; touch controls; 2 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>realme Buds Air 2 Neo</td><td><code>legacy-realme-buds-air-2-neo</code></td><td>battery; noise control: off, noise cancelling, transparency; 3 equalizer presets; game mode; touch controls; 1 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>realme Buds Q2 TWS</td><td><code>legacy-realme-buds-q2-tws</code></td><td>battery; noise control: off, noise cancelling, transparency; 3 equalizer presets; game mode; touch controls; 1 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>DIZO GoPods Neo</td><td><code>legacy-dizo-gopods-neo</code></td><td>battery; noise control: off, noise cancelling, transparency; 3 equalizer presets; game mode; touch controls; 1 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>realme Buds Air Pro</td><td><code>legacy-realme-buds-air-pro</code></td><td>battery; noise control: off, noise cancelling, transparency; 2 equalizer presets; game mode; touch controls; 1 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>realme Buds Air 3</td><td><code>060812</code></td><td>battery; noise control: off, noise cancelling, transparency; 3 equalizer presets; game mode; touch controls; ear tip fit test; 4 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>realme Buds Air 3 Neo</td><td><code>061812</code></td><td>battery; 3 equalizer presets; game mode; touch controls</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>realme Buds Air 3 Lite</td><td><code>legacy-realme-buds-air-3-lite</code></td><td>battery; 3 equalizer presets; game mode; touch controls</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>realme Buds Q2s</td><td><code>060C12</code></td><td>battery; 3 equalizer presets; game mode; touch controls</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>realme Buds T100</td><td><code>061412</code></td><td>battery; 3 equalizer presets; game mode; touch controls</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>realme TechLife Buds T100</td><td><code>legacy-realme-techlife-buds-t100</code></td><td>battery; 3 equalizer presets; game mode; touch controls</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>realme Buds Q3</td><td><code>legacy-realme-buds-q3</code></td><td>battery; 4 equalizer presets; game mode; touch controls; custom equalizer; 1 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>realme Buds Wireless 2</td><td><code>legacy-realme-buds-wireless-2</code></td><td>battery; noise control: off, noise cancelling, transparency; 3 equalizer presets; game mode; touch controls; 2 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>DIZO Buds Z</td><td><code>legacy-dizo-buds-z</code></td><td>battery; 3 equalizer presets; game mode; touch controls; 1 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>DIZO Buds P</td><td><code>legacy-dizo-buds-p</code></td><td>battery; 3 equalizer presets; game mode; touch controls; 1 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>DIZO Buds Z Pro</td><td><code>legacy-dizo-buds-z-pro</code></td><td>battery; noise control: off, noise cancelling, transparency; 3 equalizer presets; game mode; touch controls; 1 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>realme Buds Wireless 2 Neo</td><td><code>C70A6D</code></td><td>battery; 4 equalizer presets; game mode; touch controls; 1 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>DIZO Wireless</td><td><code>legacy-dizo-wireless</code></td><td>battery; 4 equalizer presets; game mode; touch controls; 1 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>DIZO Wireless Power</td><td><code>legacy-dizo-wireless-power</code></td><td>battery; 4 equalizer presets; game mode; touch controls; 1 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>DIZO Wireless Active</td><td><code>legacy-dizo-wireless-active</code></td><td>battery; 4 equalizer presets; game mode; touch controls; 1 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>DIZO Wireless Pro</td><td><code>legacy-dizo-wireless-pro</code></td><td>battery; 4 equalizer presets; game mode; touch controls; 1 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>DIZO Wireless Dash</td><td><code>legacy-dizo-wireless-dash</code></td><td>battery; 4 equalizer presets; game mode; touch controls; 1 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
+<tr><td>realme Buds Wireless 2S</td><td><code>050412</code></td><td>battery; 4 equalizer presets; game mode; touch controls; 1 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
 </table>
 </div>
 

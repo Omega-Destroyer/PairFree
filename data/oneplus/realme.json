@@ -9026,6 +9026,6235 @@
    ],
    "noise_cycle": false,
    "phone_side": []
+  },
+  {
+   "id": "legacy-realme-buds-air-2",
+   "name": "realme Buds Air 2",
+   "names": [
+    "realme Buds Air 2"
+   ],
+   "brand": "realme",
+   "hidden": false,
+   "transport": "spp",
+   "form": "tws",
+   "noise": [
+    {
+     "index": 3,
+     "type": "noise_cancelling",
+     "children": []
+    },
+    {
+     "index": 0,
+     "type": "off",
+     "children": []
+    },
+    {
+     "index": 1,
+     "type": "transparency",
+     "children": []
+    }
+   ],
+   "noise_write_type": 2,
+   "eq": {
+    "family": 4,
+    "presets": [
+     {
+      "index": 0,
+      "name": "Balanced"
+     },
+     {
+      "index": 1,
+      "name": "Bass Boost+"
+     },
+     {
+      "index": 2,
+      "name": "Bright"
+     }
+    ],
+    "custom": false
+   },
+   "switches": [
+    4,
+    8
+   ],
+   "features": {
+    "gameMode": 1
+   },
+   "volume_enhancer": true,
+   "touch": [
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "both_hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 4,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": true,
+   "phone_side": []
+  },
+  {
+   "id": "legacy-dizo-gopods",
+   "name": "DIZO GoPods",
+   "names": [
+    "DIZO GoPods"
+   ],
+   "brand": "DIZO",
+   "hidden": false,
+   "transport": "spp",
+   "form": "tws",
+   "noise": [
+    {
+     "index": 3,
+     "type": "noise_cancelling",
+     "children": []
+    },
+    {
+     "index": 0,
+     "type": "off",
+     "children": []
+    },
+    {
+     "index": 1,
+     "type": "transparency",
+     "children": []
+    }
+   ],
+   "noise_write_type": 2,
+   "eq": {
+    "family": 4,
+    "presets": [
+     {
+      "index": 0,
+      "name": "Balanced"
+     },
+     {
+      "index": 1,
+      "name": "Bass Boost+"
+     },
+     {
+      "index": 2,
+      "name": "Bright"
+     }
+    ],
+    "custom": false
+   },
+   "switches": [
+    4,
+    8
+   ],
+   "features": {
+    "gameMode": 1
+   },
+   "volume_enhancer": true,
+   "touch": [
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "both_hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 4,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": true,
+   "phone_side": []
+  },
+  {
+   "id": "legacy-realme-buds-air-2-neo",
+   "name": "realme Buds Air 2 Neo",
+   "names": [
+    "realme Buds Air 2 Neo"
+   ],
+   "brand": "realme",
+   "hidden": false,
+   "transport": "spp",
+   "form": "tws",
+   "noise": [
+    {
+     "index": 3,
+     "type": "noise_cancelling",
+     "children": []
+    },
+    {
+     "index": 0,
+     "type": "off",
+     "children": []
+    },
+    {
+     "index": 1,
+     "type": "transparency",
+     "children": []
+    }
+   ],
+   "noise_write_type": 2,
+   "eq": {
+    "family": 4,
+    "presets": [
+     {
+      "index": 0,
+      "name": "Balanced"
+     },
+     {
+      "index": 1,
+      "name": "Bass Boost+"
+     },
+     {
+      "index": 2,
+      "name": "Bright"
+     }
+    ],
+    "custom": false
+   },
+   "switches": [
+    8
+   ],
+   "features": {
+    "gameMode": 1
+   },
+   "volume_enhancer": true,
+   "touch": [
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "both_hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 4,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": true,
+   "phone_side": []
+  },
+  {
+   "id": "legacy-realme-buds-q2-tws",
+   "name": "realme Buds Q2 TWS",
+   "names": [
+    "realme Buds Q2 TWS"
+   ],
+   "brand": "realme",
+   "hidden": false,
+   "transport": "spp",
+   "form": "tws",
+   "noise": [
+    {
+     "index": 3,
+     "type": "noise_cancelling",
+     "children": []
+    },
+    {
+     "index": 0,
+     "type": "off",
+     "children": []
+    },
+    {
+     "index": 1,
+     "type": "transparency",
+     "children": []
+    }
+   ],
+   "noise_write_type": 2,
+   "eq": {
+    "family": 4,
+    "presets": [
+     {
+      "index": 0,
+      "name": "Balanced"
+     },
+     {
+      "index": 1,
+      "name": "Bass Boost+"
+     },
+     {
+      "index": 2,
+      "name": "Bright"
+     }
+    ],
+    "custom": false
+   },
+   "switches": [
+    8
+   ],
+   "features": {
+    "gameMode": 1
+   },
+   "volume_enhancer": true,
+   "touch": [
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "both_hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 4,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": true,
+   "phone_side": []
+  },
+  {
+   "id": "legacy-dizo-gopods-neo",
+   "name": "DIZO GoPods Neo",
+   "names": [
+    "DIZO GoPods Neo"
+   ],
+   "brand": "DIZO",
+   "hidden": false,
+   "transport": "spp",
+   "form": "tws",
+   "noise": [
+    {
+     "index": 3,
+     "type": "noise_cancelling",
+     "children": []
+    },
+    {
+     "index": 0,
+     "type": "off",
+     "children": []
+    },
+    {
+     "index": 1,
+     "type": "transparency",
+     "children": []
+    }
+   ],
+   "noise_write_type": 2,
+   "eq": {
+    "family": 4,
+    "presets": [
+     {
+      "index": 0,
+      "name": "Balanced"
+     },
+     {
+      "index": 1,
+      "name": "Bass Boost+"
+     },
+     {
+      "index": 2,
+      "name": "Bright"
+     }
+    ],
+    "custom": false
+   },
+   "switches": [
+    8
+   ],
+   "features": {
+    "gameMode": 1
+   },
+   "volume_enhancer": true,
+   "touch": [
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "both_hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 4,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": true,
+   "phone_side": []
+  },
+  {
+   "id": "legacy-realme-buds-air-pro",
+   "name": "realme Buds Air Pro",
+   "names": [
+    "realme Buds Air Pro"
+   ],
+   "brand": "realme",
+   "hidden": false,
+   "transport": "spp",
+   "form": "tws",
+   "noise": [
+    {
+     "index": 3,
+     "type": "noise_cancelling",
+     "children": []
+    },
+    {
+     "index": 0,
+     "type": "off",
+     "children": []
+    },
+    {
+     "index": 1,
+     "type": "transparency",
+     "children": []
+    }
+   ],
+   "noise_write_type": 2,
+   "eq": {
+    "family": 4,
+    "presets": [
+     {
+      "index": 0,
+      "name": "Balanced"
+     },
+     {
+      "index": 1,
+      "name": "Bass Boost+"
+     }
+    ],
+    "custom": false
+   },
+   "switches": [
+    4
+   ],
+   "features": {
+    "gameMode": 1
+   },
+   "volume_enhancer": true,
+   "touch": [
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": true,
+   "phone_side": []
+  },
+  {
+   "id": "060812",
+   "name": "realme Buds Air 3",
+   "names": [
+    "realme Buds Air 3"
+   ],
+   "brand": "realme",
+   "hidden": false,
+   "transport": "tl",
+   "form": "tws",
+   "noise": [
+    {
+     "index": 3,
+     "type": "noise_cancelling",
+     "children": []
+    },
+    {
+     "index": 0,
+     "type": "off",
+     "children": []
+    },
+    {
+     "index": 1,
+     "type": "transparency",
+     "children": []
+    }
+   ],
+   "noise_write_type": 1,
+   "eq": {
+    "family": 4,
+    "presets": [
+     {
+      "index": 0,
+      "name": "Balanced"
+     },
+     {
+      "index": 1,
+      "name": "Bass Boost+"
+     },
+     {
+      "index": 2,
+      "name": "Bright"
+     }
+    ],
+    "custom": false
+   },
+   "switches": [
+    4,
+    8,
+    17,
+    26
+   ],
+   "features": {
+    "gameMode": 1
+   },
+   "fit_test": true,
+   "volume_enhancer": true,
+   "touch": [
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "both_hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 4,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": true,
+   "phone_side": [
+    "ITEM_DOLBY_ATMOS",
+    "ITEM_PERSONALIZATION_HEARING",
+    "ITEM_PERSONALIZED_THEME"
+   ]
+  },
+  {
+   "id": "061812",
+   "name": "realme Buds Air 3 Neo",
+   "names": [
+    "realme Buds Air 3 Neo"
+   ],
+   "brand": "realme",
+   "hidden": false,
+   "transport": "tl",
+   "form": "tws",
+   "noise_write_type": 2,
+   "eq": {
+    "family": 4,
+    "presets": [
+     {
+      "index": 0,
+      "name": "Balanced"
+     },
+     {
+      "index": 1,
+      "name": "Bass Boost+"
+     },
+     {
+      "index": 2,
+      "name": "Bright"
+     }
+    ],
+    "custom": false
+   },
+   "features": {
+    "gameMode": 1
+   },
+   "volume_enhancer": true,
+   "touch": [
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "both_hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 4,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": false,
+   "phone_side": []
+  },
+  {
+   "id": "legacy-realme-buds-air-3-lite",
+   "name": "realme Buds Air 3 Lite",
+   "names": [
+    "realme Buds Air 3 Lite"
+   ],
+   "brand": "realme",
+   "hidden": false,
+   "transport": "tl",
+   "form": "tws",
+   "noise_write_type": 2,
+   "eq": {
+    "family": 4,
+    "presets": [
+     {
+      "index": 0,
+      "name": "Balanced"
+     },
+     {
+      "index": 1,
+      "name": "Bass Boost+"
+     },
+     {
+      "index": 2,
+      "name": "Bright"
+     }
+    ],
+    "custom": false
+   },
+   "features": {
+    "gameMode": 1
+   },
+   "volume_enhancer": true,
+   "touch": [
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "both_hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 4,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": false,
+   "phone_side": []
+  },
+  {
+   "id": "060C12",
+   "name": "realme Buds Q2s",
+   "names": [
+    "realme Buds Q2s"
+   ],
+   "brand": "realme",
+   "hidden": false,
+   "transport": "tl",
+   "form": "tws",
+   "noise_write_type": 2,
+   "eq": {
+    "family": 4,
+    "presets": [
+     {
+      "index": 0,
+      "name": "Balanced"
+     },
+     {
+      "index": 1,
+      "name": "Bass Boost+"
+     },
+     {
+      "index": 2,
+      "name": "Bright"
+     }
+    ],
+    "custom": false
+   },
+   "features": {
+    "gameMode": 1
+   },
+   "volume_enhancer": true,
+   "touch": [
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "both_hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 4,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": false,
+   "phone_side": []
+  },
+  {
+   "id": "061412",
+   "name": "realme Buds T100",
+   "names": [
+    "realme Buds T100"
+   ],
+   "brand": "realme",
+   "hidden": false,
+   "transport": "tl",
+   "form": "tws",
+   "noise_write_type": 2,
+   "eq": {
+    "family": 4,
+    "presets": [
+     {
+      "index": 0,
+      "name": "Balanced"
+     },
+     {
+      "index": 1,
+      "name": "Bass Boost+"
+     },
+     {
+      "index": 2,
+      "name": "Bright"
+     }
+    ],
+    "custom": false
+   },
+   "features": {
+    "gameMode": 1
+   },
+   "volume_enhancer": true,
+   "touch": [
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "both_hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 4,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": false,
+   "phone_side": [
+    "ITEM_PERSONALIZED_THEME"
+   ]
+  },
+  {
+   "id": "legacy-realme-techlife-buds-t100",
+   "name": "realme TechLife Buds T100",
+   "names": [
+    "realme TechLife Buds T100"
+   ],
+   "brand": "realme",
+   "hidden": false,
+   "transport": "tl",
+   "form": "tws",
+   "noise_write_type": 2,
+   "eq": {
+    "family": 4,
+    "presets": [
+     {
+      "index": 0,
+      "name": "Balanced"
+     },
+     {
+      "index": 1,
+      "name": "Bass Boost+"
+     },
+     {
+      "index": 2,
+      "name": "Bright"
+     }
+    ],
+    "custom": false
+   },
+   "features": {
+    "gameMode": 1
+   },
+   "volume_enhancer": true,
+   "touch": [
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "both_hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 4,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": false,
+   "phone_side": [
+    "ITEM_PERSONALIZED_THEME"
+   ]
+  },
+  {
+   "id": "legacy-realme-buds-q3",
+   "name": "realme Buds Q3",
+   "names": [
+    "realme Buds Q3"
+   ],
+   "brand": "realme",
+   "hidden": false,
+   "transport": "spp",
+   "form": "tws",
+   "noise_write_type": 2,
+   "eq": {
+    "family": 4,
+    "presets": [
+     {
+      "index": 0,
+      "name": "Nature Balance"
+     },
+     {
+      "index": 1,
+      "name": "Bass Boost"
+     },
+     {
+      "index": 2,
+      "name": "Clear Vocals"
+     },
+     {
+      "index": 3,
+      "name": "Clear Bass"
+     }
+    ],
+    "custom": true,
+    "frequencies": [
+     62,
+     250,
+     1000,
+     4000,
+     8000,
+     16000
+    ],
+    "slots": 3
+   },
+   "switches": [
+    17
+   ],
+   "features": {
+    "gameMode": 1
+   },
+   "volume_enhancer": true,
+   "touch": [
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "volume_up",
+       "wire": 11
+      },
+      {
+       "key": "volume_down",
+       "wire": 12
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "both_hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 4,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": false,
+   "phone_side": [
+    "ITEM_FIND_EARBUDS",
+    "ITEM_PERSONALIZED_THEME",
+    "ITEM_TAKE_PHOTO_ASSIST"
+   ]
+  },
+  {
+   "id": "legacy-realme-buds-wireless-2",
+   "name": "realme Buds Wireless 2",
+   "names": [
+    "realme Buds Wireless 2"
+   ],
+   "brand": "realme",
+   "hidden": false,
+   "transport": "spp",
+   "form": "neck",
+   "noise": [
+    {
+     "index": 3,
+     "type": "noise_cancelling",
+     "children": []
+    },
+    {
+     "index": 0,
+     "type": "off",
+     "children": []
+    },
+    {
+     "index": 1,
+     "type": "transparency",
+     "children": []
+    }
+   ],
+   "noise_write_type": 2,
+   "eq": {
+    "family": 4,
+    "presets": [
+     {
+      "index": 0,
+      "name": "Balanced"
+     },
+     {
+      "index": 1,
+      "name": "Bass Boost+"
+     },
+     {
+      "index": 2,
+      "name": "Bright"
+     }
+    ],
+    "custom": false
+   },
+   "switches": [
+    5,
+    8
+   ],
+   "features": {
+    "gameMode": 1
+   },
+   "volume_enhancer": true,
+   "touch": [
+    {
+     "gesture": "single",
+     "action_byte": 1,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "noise_double",
+     "action_byte": 2,
+     "button": 4,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "noise_triple",
+     "action_byte": 3,
+     "button": 4,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "noise_hold",
+     "action_byte": 4,
+     "button": 4,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": true,
+   "phone_side": [
+    "ITEM_AUTO_POWER_OFF",
+    "ITEM_DOLBY_ATMOS"
+   ]
+  },
+  {
+   "id": "legacy-dizo-buds-z",
+   "name": "DIZO Buds Z",
+   "names": [
+    "DIZO Buds Z"
+   ],
+   "brand": "DIZO",
+   "hidden": false,
+   "transport": "tl",
+   "form": "tws",
+   "noise_write_type": 2,
+   "eq": {
+    "family": 4,
+    "presets": [
+     {
+      "index": 0,
+      "name": "Balanced"
+     },
+     {
+      "index": 1,
+      "name": "Bass Boost+"
+     },
+     {
+      "index": 2,
+      "name": "Bright"
+     }
+    ],
+    "custom": false
+   },
+   "switches": [
+    8
+   ],
+   "features": {
+    "gameMode": 1
+   },
+   "volume_enhancer": true,
+   "touch": [
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "both_hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 4,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": false,
+   "phone_side": []
+  },
+  {
+   "id": "legacy-dizo-buds-p",
+   "name": "DIZO Buds P",
+   "names": [
+    "DIZO Buds P"
+   ],
+   "brand": "DIZO",
+   "hidden": false,
+   "transport": "tl",
+   "form": "tws",
+   "noise_write_type": 2,
+   "eq": {
+    "family": 4,
+    "presets": [
+     {
+      "index": 0,
+      "name": "Balanced"
+     },
+     {
+      "index": 1,
+      "name": "Bass Boost+"
+     },
+     {
+      "index": 2,
+      "name": "Bright"
+     }
+    ],
+    "custom": false
+   },
+   "switches": [
+    8
+   ],
+   "features": {
+    "gameMode": 1
+   },
+   "volume_enhancer": true,
+   "touch": [
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "both_hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 4,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": false,
+   "phone_side": []
+  },
+  {
+   "id": "legacy-dizo-buds-z-pro",
+   "name": "DIZO Buds Z Pro",
+   "names": [
+    "DIZO Buds Z Pro"
+   ],
+   "brand": "DIZO",
+   "hidden": false,
+   "transport": "spp",
+   "form": "tws",
+   "noise": [
+    {
+     "index": 3,
+     "type": "noise_cancelling",
+     "children": []
+    },
+    {
+     "index": 0,
+     "type": "off",
+     "children": []
+    },
+    {
+     "index": 1,
+     "type": "transparency",
+     "children": []
+    }
+   ],
+   "noise_write_type": 2,
+   "eq": {
+    "family": 4,
+    "presets": [
+     {
+      "index": 0,
+      "name": "Balanced"
+     },
+     {
+      "index": 1,
+      "name": "Bass Boost+"
+     },
+     {
+      "index": 2,
+      "name": "Bright"
+     }
+    ],
+    "custom": false
+   },
+   "switches": [
+    8
+   ],
+   "features": {
+    "gameMode": 1
+   },
+   "volume_enhancer": true,
+   "touch": [
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 1,
+     "side": "left",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 2,
+     "side": "right",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "both_hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 4,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "noise_control",
+       "wire": 8
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": true,
+   "phone_side": []
+  },
+  {
+   "id": "C70A6D",
+   "name": "realme Buds Wireless 2 Neo",
+   "names": [
+    "realme Buds Wireless 2 Neo"
+   ],
+   "brand": "realme",
+   "hidden": false,
+   "transport": "tl",
+   "form": "neck",
+   "noise_write_type": 2,
+   "eq": {
+    "family": 4,
+    "presets": [
+     {
+      "index": 0,
+      "name": "Nature Balance"
+     },
+     {
+      "index": 1,
+      "name": "Bass Boost"
+     },
+     {
+      "index": 2,
+      "name": "Clear Vocals"
+     },
+     {
+      "index": 3,
+      "name": "Clear Bass"
+     }
+    ],
+    "custom": false
+   },
+   "switches": [
+    8
+   ],
+   "features": {
+    "gameMode": 1
+   },
+   "volume_enhancer": true,
+   "touch": [
+    {
+     "gesture": "single",
+     "action_byte": 1,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": false,
+   "phone_side": []
+  },
+  {
+   "id": "legacy-dizo-wireless",
+   "name": "DIZO Wireless",
+   "names": [
+    "DIZO Wireless"
+   ],
+   "brand": "DIZO",
+   "hidden": false,
+   "transport": "tl",
+   "form": "neck",
+   "noise_write_type": 2,
+   "eq": {
+    "family": 4,
+    "presets": [
+     {
+      "index": 0,
+      "name": "Nature Balance"
+     },
+     {
+      "index": 1,
+      "name": "Bass Boost"
+     },
+     {
+      "index": 2,
+      "name": "Clear Vocals"
+     },
+     {
+      "index": 3,
+      "name": "Clear Bass"
+     }
+    ],
+    "custom": false
+   },
+   "switches": [
+    8
+   ],
+   "features": {
+    "gameMode": 1
+   },
+   "volume_enhancer": true,
+   "touch": [
+    {
+     "gesture": "single",
+     "action_byte": 1,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": false,
+   "phone_side": []
+  },
+  {
+   "id": "legacy-dizo-wireless-power",
+   "name": "DIZO Wireless Power",
+   "names": [
+    "DIZO Wireless Power"
+   ],
+   "brand": "DIZO",
+   "hidden": false,
+   "transport": "tl",
+   "form": "neck",
+   "noise_write_type": 2,
+   "eq": {
+    "family": 4,
+    "presets": [
+     {
+      "index": 0,
+      "name": "Nature Balance"
+     },
+     {
+      "index": 1,
+      "name": "Bass Boost"
+     },
+     {
+      "index": 2,
+      "name": "Clear Vocals"
+     },
+     {
+      "index": 3,
+      "name": "Clear Bass"
+     }
+    ],
+    "custom": false
+   },
+   "switches": [
+    8
+   ],
+   "features": {
+    "gameMode": 1
+   },
+   "volume_enhancer": true,
+   "touch": [
+    {
+     "gesture": "single",
+     "action_byte": 1,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": false,
+   "phone_side": []
+  },
+  {
+   "id": "legacy-dizo-wireless-active",
+   "name": "DIZO Wireless Active",
+   "names": [
+    "DIZO Wireless Active"
+   ],
+   "brand": "DIZO",
+   "hidden": false,
+   "transport": "tl",
+   "form": "neck",
+   "noise_write_type": 2,
+   "eq": {
+    "family": 4,
+    "presets": [
+     {
+      "index": 0,
+      "name": "Nature Balance"
+     },
+     {
+      "index": 1,
+      "name": "Bass Boost"
+     },
+     {
+      "index": 2,
+      "name": "Clear Vocals"
+     },
+     {
+      "index": 3,
+      "name": "Clear Bass"
+     }
+    ],
+    "custom": false
+   },
+   "switches": [
+    8
+   ],
+   "features": {
+    "gameMode": 1
+   },
+   "volume_enhancer": true,
+   "touch": [
+    {
+     "gesture": "single",
+     "action_byte": 1,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": false,
+   "phone_side": []
+  },
+  {
+   "id": "legacy-dizo-wireless-pro",
+   "name": "DIZO Wireless Pro",
+   "names": [
+    "DIZO Wireless Pro"
+   ],
+   "brand": "DIZO",
+   "hidden": false,
+   "transport": "tl",
+   "form": "neck",
+   "noise_write_type": 2,
+   "eq": {
+    "family": 4,
+    "presets": [
+     {
+      "index": 0,
+      "name": "Nature Balance"
+     },
+     {
+      "index": 1,
+      "name": "Bass Boost"
+     },
+     {
+      "index": 2,
+      "name": "Clear Vocals"
+     },
+     {
+      "index": 3,
+      "name": "Clear Bass"
+     }
+    ],
+    "custom": false
+   },
+   "switches": [
+    8
+   ],
+   "features": {
+    "gameMode": 1
+   },
+   "volume_enhancer": true,
+   "touch": [
+    {
+     "gesture": "single",
+     "action_byte": 1,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": false,
+   "phone_side": []
+  },
+  {
+   "id": "legacy-dizo-wireless-dash",
+   "name": "DIZO Wireless Dash",
+   "names": [
+    "DIZO Wireless Dash"
+   ],
+   "brand": "DIZO",
+   "hidden": false,
+   "transport": "tl",
+   "form": "neck",
+   "noise_write_type": 2,
+   "eq": {
+    "family": 4,
+    "presets": [
+     {
+      "index": 0,
+      "name": "Nature Balance"
+     },
+     {
+      "index": 1,
+      "name": "Bass Boost"
+     },
+     {
+      "index": 2,
+      "name": "Clear Vocals"
+     },
+     {
+      "index": 3,
+      "name": "Clear Bass"
+     }
+    ],
+    "custom": false
+   },
+   "switches": [
+    8
+   ],
+   "features": {
+    "gameMode": 1
+   },
+   "volume_enhancer": true,
+   "touch": [
+    {
+     "gesture": "single",
+     "action_byte": 1,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": false,
+   "phone_side": []
+  },
+  {
+   "id": "050412",
+   "name": "realme Buds Wireless 2S",
+   "names": [
+    "realme Buds Wireless 2S"
+   ],
+   "brand": "realme",
+   "hidden": false,
+   "transport": "tl",
+   "form": "neck",
+   "noise_write_type": 2,
+   "eq": {
+    "family": 4,
+    "presets": [
+     {
+      "index": 0,
+      "name": "Nature Balance"
+     },
+     {
+      "index": 1,
+      "name": "Bass Boost"
+     },
+     {
+      "index": 2,
+      "name": "Clear Vocals"
+     },
+     {
+      "index": 3,
+      "name": "Clear Bass"
+     }
+    ],
+    "custom": false
+   },
+   "switches": [
+    8
+   ],
+   "features": {
+    "gameMode": 1
+   },
+   "volume_enhancer": true,
+   "touch": [
+    {
+     "gesture": "single",
+     "action_byte": 1,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "double",
+     "action_byte": 2,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "triple",
+     "action_byte": 3,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    },
+    {
+     "gesture": "hold",
+     "action_byte": 4,
+     "button": 1,
+     "device_type": 1,
+     "side": "whole",
+     "functions": [
+      {
+       "key": "play_pause",
+       "wire": 1
+      },
+      {
+       "key": "next",
+       "wire": 6
+      },
+      {
+       "key": "previous",
+       "wire": 5
+      },
+      {
+       "key": "voice_assistant",
+       "wire": 3
+      },
+      {
+       "key": "switch_device",
+       "wire": 13
+      },
+      {
+       "key": "game_mode",
+       "wire": 17
+      },
+      {
+       "key": "none",
+       "wire": 0
+      }
+     ]
+    }
+   ],
+   "noise_cycle": false,
+   "phone_side": []
   }
  ]
 }

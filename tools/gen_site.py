@@ -265,15 +265,15 @@ BRANDS = [
         notes="Huawei support is read from Huawei's own apps (HUAWEI Audio Connect 2.0.7.390, and AI Life 11.0.2.305 for the oldest models), checked against LibreBuds, HuaweiPods and OpenFreebuds. It has not been tried with PairFree on any product yet.",
     ),
     dict(
-        slug="oneplus", page="oneplus", name="OnePlus and OPPO", app="HeyMelody",
-        title="Open-source HeyMelody alternative for OnePlus and OPPO earbuds",
-        lead="PairFree is a free, open-source Android, Windows and Linux app that controls OnePlus and OPPO earbuds without HeyMelody: no account, no internet access.",
+        slug="oneplus", page="oneplus", name="OnePlus, OPPO and realme", app="HeyMelody and realme Link",
+        title="HeyMelody and realme Link alternative for earbuds",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls OnePlus, OPPO, realme and DIZO earbuds without HeyMelody or realme Link: no account, no internet access.",
         does=[
             "Battery for each earbud and the case.",
-            "Noise control: off, noise cancelling and transparency, on the models that have them.",
-            "The equalizer preset each model offers, and game mode.",
+            "Noise control: off, noise cancelling with its levels and transparency, on the models that have them.",
+            "The equalizer presets each model offers, custom equalizers, touch controls, game mode, dynamic bass and the other switches each model has.",
         ],
-        notes="OnePlus and OPPO support is read from HeyMelody (117.6.6), which controls both brands, and was checked against the official app and against PairFree run on virtual earbuds. It has not been tried on real earbuds yet; more settings are not built yet.",
+        notes="OnePlus and OPPO support is read from HeyMelody (117.6.6) and realme and DIZO support from realme Link (5.8.811.2814), which are the same protocol; both were checked against the official apps, and the OnePlus side against PairFree run on virtual earbuds. None of the realme and DIZO models has been tried on real earbuds yet.",
     ),
 ]
 

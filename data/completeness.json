@@ -5308,6 +5308,50 @@
       ]
     },
     {
+      "id": "soundcore-ldac-liberty-4-nc",
+      "brand": "soundcore",
+      "models": [
+        "Liberty 4 NC (A3947)",
+        "Space 2 Pro, Space 2 Pro Max (D1406, D1407)",
+        "Liberty 2 Pro+, Liberty Air 2 Pro (A3930, A3951)"
+      ],
+      "status": "built",
+      "what": "Built 2026-12-15: the Liberty 4 NC showed no LDAC switch because its entry skipped the LDAC byte (the second of the three after the touch tone: A3947AnalysisService sets LDAC from it; A3947MoreActivity opens the sound quality screen, which writes 01 FF). The same audit found the Space 2 Pro pair (record 27 bit 2, A3956SoundQualityActivity) and the A3951 family (01 7F read after connecting, 01 FF write) without it. The Liberty 4 NC's game mode is off with LDAC on (ldac_excludes). tools/test_soundcore_feature_audit.py lists every model whose app has an LDAC screen. Not tried on the earbuds except the Liberty 4 NC's state byte, which the user's report (issue #164) decodes as off.",
+      "reported": "the owner, 2026-12-15 (the Liberty 4 NC has no LDAC setting)",
+      "read": [
+        {
+          "path": "E:/Builds/research/decompiled/soundcore-3.3.0/sources/com/oceanwing/devicecmd/manager/l/k/a.java",
+          "what": "A3947AnalysisService.parseCmmBtDeviceInfo2: wear detection, then setLDAC(bArr[i] == 1), then setSupportTwoCnnSwitch, then the 3D effect"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/soundcore-3.3.0/sources/com/oceanwing/soundcore/activity/a3947/A3947MoreActivity.java",
+          "what": "llSoundMode starts A3952SoundQualityActivity; the game mode switch unchecks itself while isLDAC()"
+        },
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/devicecmd/manager/product/d1406/D1406AnalysisService.java",
+          "what": "record 27, first byte: bit 2 is LDAC"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/soundcore-3.3.0/sources/com/oceanwing/soundcore/viewmodel/a3951/A3951MainVM.java",
+          "what": "hasLDAC: A3930 on Android 8 and later, A3951 from firmware 4.00; the app then asks 01 7F (E0(10)) and reads GET_LDAC_STATE"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/decompiled/soundcore-3.3.0/sources/com/oceanwing/devicecmd/manager/l/k",
+          "glob": "a\\.java$",
+          "pattern": "setLDAC",
+          "expect": "some"
+        },
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore",
+          "glob": "SoundcoreSession\\.kt$",
+          "pattern": "ldac_read",
+          "expect": "some"
+        }
+      ]
+    },
+    {
       "id": "soundcore-a20-sleep-scene",
       "brand": "soundcore",
       "models": [

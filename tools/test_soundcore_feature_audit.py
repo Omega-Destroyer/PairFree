@@ -96,6 +96,47 @@ class SoundcoreFeatureAudit(unittest.TestCase):
                 self.assertTrue(m["buttons"].get("groups"), f"{m['model']}: reset without a button group")
 
 
+# The models whose Soundcore app (3.3.0 and 5.0.35) has an LDAC screen: the "sound quality" page (`A3952SoundQualityActivity`, `A3956SoundQualityActivity`,
+# `SoundQualityActivity`, `A3953SoundActivity`, the `SoundModeModel` row of the more screens, the Liberty 4 Pro's and Liberty 5's main screens). A model here
+# must read LDAC: a state field `ldac`, or `ldac_read` for the A3951 family, whose LDAC is a reply of its own (`01 7F`). Found missing on 2026-12-15: the
+# Liberty 4 NC (A3947: `A3947AnalysisService` sets LDAC from the byte after the wear detection byte, `A3947MoreActivity.llSoundMode` opens the
+# screen), the Space 2 Pro and Pro Max (D1406, D1407: record 27 bit 2, `D1406MoreDataProvider` routes `SoundModeModel` to `A3956SoundQualityActivity`),
+# and the Liberty 2 Pro+ and Liberty Air 2 Pro (A3930, A3951: `A3951MainVM.hasLDAC`, `A3951MoreVM.initLdac`, `SoundQualityActivity`).
+# The other models whose analysis service sets LDAC have no screen for it (their code only reads it to grey out game mode or the dual device list).
+APP_OFFERS_LDAC = {
+    "A3035", "A3040", "A3062", "A3871", "A3875", "A3936", "A3947", "A3930", "A3951", "A3952", "A3953", "A3954", "A3957",
+    "D1202", "D1202C", "D1203", "D1204", "D1205", "D1206", "D1402", "D1406", "D1407",
+}
+
+
+class SoundcoreLdacAudit(unittest.TestCase):
+    def test_every_model_whose_app_has_an_ldac_screen_reads_ldac(self):
+        by_model = {m["model"]: m for m in DEVICES}
+        missing = []
+        for code in sorted(APP_OFFERS_LDAC):
+            m = by_model.get(code)
+            if m is None:
+                missing.append(f"{code}: no entry")
+            elif not (has_field(m, "ldac") or "ldac_read" in features(m)):
+                missing.append(f"{code}: the app has an LDAC screen but the entry reads no LDAC (state field ldac, or ldac_read)")
+        self.assertEqual([], missing)
+
+    def test_the_notes_do_not_say_a_model_with_ldac_has_none(self):
+        problems = []
+        for m in DEVICES:
+            if not (has_field(m, "ldac") or "ldac_read" in features(m)):
+                continue
+            for s in sentences(notes_of(m)):
+                if re.search(r"\bno LDAC\b|LDAC (?:is )?not (?:offered|built|read)|does not (?:offer|have) LDAC", s, re.I):
+                    problems.append(f"{m['model']}: {s.strip()[:160]!r}")
+        self.assertEqual([], problems)
+
+    def test_a_model_that_excludes_a_feature_with_ldac_reads_ldac(self):
+        for m in DEVICES:
+            if m.get("ldac_excludes"):
+                self.assertTrue(has_field(m, "ldac") or "ldac_read" in features(m), f"{m['model']}: ldac_excludes without an LDAC state")
+
+
 # State fields that are structure, a read-only value or read through another table, so no row names them.
 STRUCTURAL = {
     "skip", "tws_status", "dual_battery", "dual_battery_level", "dual_firmware", "serial", "firmware", "equalizer", "single_battery",

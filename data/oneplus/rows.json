@@ -7,6 +7,10 @@
   ],
   "complete": true,
   "titles": {
+    "op_bass_0": "setting_op_bass_0",
+    "op_bass_1": "setting_op_bass_1",
+    "op_bass_2": "setting_op_bass_2",
+    "op_bass_3": "setting_op_bass_3",
     "op_codec": "setting_op_codec",
     "op_custom_eq": "setting_op_custom_eq",
     "op_eq_new": "setting_op_eq_new",
@@ -19,28 +23,38 @@
     "op_prompt_volume": "setting_op_prompt_volume",
     "op_spatial": "setting_op_spatial",
     "op_sw_11": "setting_op_sw_11",
+    "op_sw_12": "setting_op_sw_12",
     "op_sw_17": "setting_op_sw_17",
     "op_sw_19": "setting_op_sw_19",
     "op_sw_24": "setting_op_sw_24",
+    "op_sw_26": "setting_op_sw_26",
+    "op_sw_27": "setting_op_sw_27",
     "op_sw_28": "setting_op_sw_28",
     "op_sw_29": "setting_op_sw_29",
+    "op_sw_38": "setting_op_sw_38",
     "op_sw_4": "setting_op_sw_4",
     "op_sw_50": "setting_op_sw_50",
     "op_sw_53": "setting_op_sw_53",
+    "op_sw_54": "setting_op_sw_54",
     "op_sw_55": "setting_op_sw_55",
     "op_sw_58": "setting_op_sw_58",
     "op_sw_59": "setting_op_sw_59",
+    "op_sw_8": "setting_op_sw_8",
     "op_sw_9": "setting_op_sw_9",
-    "op_tap_level": "setting_op_tap_level"
+    "op_tap_level": "setting_op_tap_level",
+    "op_volume_enhancer": "setting_op_volume_enhancer"
   },
   "notes": {
     "op_codec": "setting_op_codec_note"
   },
   "groups": {
+    "oneplus_bass": "setting_group_op_bass",
     "oneplus_codec": "setting_group_codec",
+    "oneplus_enhancer": "setting_group_op_enhancer",
     "oneplus_head_motion": "setting_group_head_motion",
     "oneplus_peers": "setting_group_peers",
-    "oneplus_sound_switches": "setting_group_sound"
+    "oneplus_sound_switches": "setting_group_sound",
+    "oneplus_touch_both": "setting_group_op_touch_both"
   },
   "action_start": {
     "op_eq_new": "setting_op_eq_new"

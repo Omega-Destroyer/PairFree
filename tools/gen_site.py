@@ -275,6 +275,19 @@ BRANDS = [
         ],
         notes="OnePlus and OPPO support is read from HeyMelody (117.6.6) and realme and DIZO support from realme Link (5.8.811.2814), which are the same protocol; both were checked against the official apps, and the OnePlus side against PairFree run on virtual earbuds. None of the realme and DIZO models has been tried on real earbuds yet.",
     ),
+    dict(
+        slug="yandex", page="yandex", name="Yandex", app="Alice AI",
+        title="Open-source Alice AI alternative",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Yandex Drops without the Alice AI app: no account, no internet access.",
+        does=[
+            "Battery for each earbud and the case.",
+            "Noise control: off, noise cancelling, adaptive and transparency.",
+            "The assistant's auto start, its wake phrase and the voice commands the earbuds act on without the phone.",
+            "Touch controls for each earbud, in-ear detection and connecting to two devices at once.",
+            "The equalizer, when the earbuds name their bands.",
+        ],
+        notes="Yandex support is read from the Alice AI app (26.33.0) and from a recording of it with a pair of Drops, and checked against PairFree run on virtual earbuds. It has not been tried with PairFree on real earbuds yet; most of the settings are built from the messages the app handles, not from a screen of it.",
+    ),
 ]
 
 QUESTIONS = [

@@ -194,6 +194,7 @@ internal val ART_BY_NAME: Map<String, DeviceArt> = mapOf(
     "dime 540 anc" to DeviceArt(R.drawable.device_skullcandy_dime_evo_bud, R.drawable.device_generic_case),
     "dime evo" to DeviceArt(R.drawable.device_skullcandy_dime_evo_bud, R.drawable.device_generic_case),
     "dime xt2" to DeviceArt(R.drawable.device_skullcandy_dime_bud, R.drawable.device_generic_case),
+    "drops" to DeviceArt(R.drawable.device_yandex_yandex_drops_bud, R.drawable.device_generic_case),
     "dt06" to DeviceArt(R.drawable.device_qcy_stem_bud, R.drawable.device_generic_case),
     "dt08" to DeviceArt(R.drawable.device_qcy_stem_bud, R.drawable.device_generic_case),
     "dt10" to DeviceArt(R.drawable.device_qcy_open_stem_bud, R.drawable.device_generic_case),
@@ -1126,6 +1127,8 @@ internal val ART_BY_NAME: Map<String, DeviceArt> = mapOf(
     "wi-c100" to DeviceArt(R.drawable.device_sony_neckband_bud, null),
     "wi-sp600n" to DeviceArt(R.drawable.device_sony_neckband_bud, null),
     "wl7024" to DeviceArt(R.drawable.device_dell_wl7024_bud, null),
+    "yandex drops" to DeviceArt(R.drawable.device_yandex_yandex_drops_bud, R.drawable.device_generic_case),
+    "яндекс дропс" to DeviceArt(R.drawable.device_yandex_yandex_drops_bud, R.drawable.device_generic_case),
 )
 
 /** Drawings by per-brand code: a SoundPEATS firmware code, or another brand's model name or number. */
@@ -1867,6 +1870,7 @@ internal val ART_BY_CODE: Map<String, DeviceArt> = mapOf(
     "WUQIMINIHS" to DeviceArt(R.drawable.device_generic_bud, R.drawable.device_generic_case),
     "WuQi7034MXF2" to DeviceArt(R.drawable.device_hook_bud, R.drawable.device_generic_case),
     "WuQiEngine4" to DeviceArt(R.drawable.device_pod_bud, R.drawable.device_pod_case),
+    "YANDEX" to DeviceArt(R.drawable.device_yandex_yandex_drops_bud, R.drawable.device_generic_case),
     "Z30" to DeviceArt(R.drawable.device_1more_q21_bud, R.drawable.device_generic_case),
     "ZKLXAIR5LITE" to DeviceArt(R.drawable.device_air5_lite_bud, R.drawable.device_air5_lite_case),
     "ZKLXBREEZY" to DeviceArt(R.drawable.device_breezy_bud, R.drawable.device_breezy_case),

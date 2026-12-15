@@ -2926,27 +2926,103 @@
       "id": "oneplus-realme-buds",
       "brand": "oneplus",
       "models": [
-        "realme Buds T200x, T310, T500 Pro, Air7 Pro, Air8, Wireless 3 Neo, Wireless 5 ANC, T100, T300, Air7"
+        "58 realme and DIZO models of the TL stack from realme Link 5.8.811.2814 (docs/oneplus/PROTOCOL.md section 14), among them realme Buds T200x, T310, T500 Pro, Air7 Pro, Air8, Air6 Pro, Wireless 3 Neo, Wireless 5 ANC, T100, T110, T01, T300, Air7"
       ],
-      "status": "needs-report",
-      "what": "realme earbuds carry the OPPO service 0000079a-d102-11e1-9b23-00025b00a5a5, so PairFree takes them for OnePlus and then says it cannot control them (ten reports in two days, issues #113, #120 to #124, #133, #139, #145). Whether realme Link (the app of realme's earbuds) speaks the HeyMelody protocol PairFree already has, and which models and features differ, has not been read: the realme Link APK is not in the Reference APKs folder and the agent cannot fetch it.",
-      "reported": "issues #113 #120 #121 #122 #123 #124 #133 #139 #145, 2026-12-01 and 2026-12-02; 2026-12-05 and 2026-12-06: issues #235 (T310), #241 and #246 and #260 and #263 (Air7 Pro), #250 (T100), #252 (T300), #258 and #262 (Air7)",
-      "needs": "The realme Link APK (the app of realme's earbuds) in the Reference APKs folder, or a recording from it of a realme Buds model (PairFree's Record from the official app, or a connection report from 0.24.0): its own model list, feature flags and screens say which of HeyMelody's commands the realme earbuds take.",
+      "status": "built",
+      "what": "realme earbuds carry the OPPO service 0000079a-d102-11e1-9b23-00025b00a5a5, so PairFree took them for OnePlus and then said it could not control them (issues #113, #120 to #124, #133, #139, #145 and the 24 that followed). realme Link 5.8.811.2814 was read on 2026-12-15 (the Reference APKs folder, RealMe): its TL stack is HeyMelody's OPOv1 protocol with its own per-model tables, 34 JSON configs and 24 older models built in code. They are now models of PairFree's OnePlus brand (data/oneplus/realme.json, tools/import_realme_link.py): noise control with the app's wire values, the equalizer presets and custom equalizers, the touch gestures with the app's function bytes, the switches, the bass screens, the volume enhancer, the fit test and the hearing test. The Buds Air, Air Neo (Airoha) and Buds Q family, Wireless Pro (a serial protocol of its own) are other protocols and are listed as their own items.",
+      "reported": "issues #113 #120 #121 #122 #123 #124 #133 #139 #145, 2026-12-01 and 2026-12-02; 2026-12-05 and 2026-12-06: issues #235 (T310), #241 and #246 and #260 and #263 (Air7 Pro), #250 (T100), #252 (T300), #258 and #262 (Air7); pull requests #291 and #374",
       "read": [
         {
-          "path": "E:/Builds/research/decompiled/oneplus/sources/com/oplus/melody/model/repository/earphone/K.java",
-          "what": "HeyMelody 117.6.6 knows a whitelist brand \"realme\" (with a supportSpp flag: realme earbuds that use the same serial link), and treats it differently only for the colour picture and the battery read-out (K.java fillDeviceInfoColor, C0922j updateHeadsetBattery, N.java default colour); the bundled catalog of 85 models holds only the brands oppo and OnePlus, and the realme entries come from a server whitelist, so no model list or feature flags of realme earbuds are in the app"
+          "path": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/tl/TLHeadsetConnectionImp.java",
+          "what": "J3 (the setting types), O5 and P5 (noise write and cycle: the app's 1, 2, 4, 8, 16, 32 become 0x08, 0x01, 0x02, 0x04, 0x10, 0x20), N5 (key write), T5 (the preset byte), n5 (0x041E on connect)"
         },
         {
-          "path": "X:/Coding/PairFree/PairFree Reference APKs/One Plus",
-          "what": "the folder holds HeyMelody 117.6.6 only; no realme Link APK, and the agent cannot download one"
+          "path": "E:/Builds/research/realme-2026-12-15/configs_decoded.json",
+          "what": "the 34 bundled configs, decoded outside the repo: items, key option lists, transports, product attributes"
+        },
+        {
+          "path": "E:/Builds/research/realme-2026-12-15/HLRCM_readable.java",
+          "what": "HeadsetLocalRusConfigManager: the code-built lists of the older models, their vendors (TL, LD, WM) and transports"
         }
       ],
       "evidence": [
         {
-          "root": "E:/Builds/research/decompiled/oneplus/sources/com/oplus/melody/model/repository/earphone",
-          "glob": "K\\.java$",
-          "pattern": "\"realme\"\\.equals",
+          "root": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/tl",
+          "glob": "TLHeadsetConnectionImp\\.java$",
+          "pattern": "setSoundEffect ",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "realme-airoha-and-serial-families",
+      "brand": "oneplus",
+      "models": [
+        "realme Buds Air, Buds Air Neo (VENDOR_LD)",
+        "realme Buds Q, Q Qs, Q2, Q2 Neo, DIZO GoPods D, Buds Wireless Pro (VENDOR_WM)"
+      ],
+      "status": "open",
+      "what": "realme Link opens two other protocols for its oldest models: the Buds Air and Air Neo over Airoha's RACE (its ld package) and the Buds Q family and Wireless Pro over a serial protocol of its own (its wm package, 'SimpleSpp'). PairFree's OnePlus session does not speak them. Their item lists are known (HeadsetLocalRusConfigManager) but the two packages' commands have not been read yet.",
+      "reported": "realme Link audit, 2026-12-15",
+      "read": [
+        {
+          "path": "E:/Builds/research/realme-2026-12-15/HLRCM_readable.java",
+          "what": "getAndroidConfig: VENDOR_LD for the Buds Air and Air Neo, VENDOR_WM for the Buds Q, Qs, Q2, Q2 Neo, GoPods D and Wireless Pro, TL for all others"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/realme-2026-12-15/HLRCM_readable.java",
+          "glob": "HLRCM_readable\\.java$",
+          "pattern": "VENDOR_WM",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "realme-unwired-tl-screens",
+      "brand": "oneplus",
+      "models": [
+        "realme Buds Air 3 (personalised hearing), Air 5 Pro and Air6 Pro and Air7 and later (personalised noise cancellation test), the Buds Air 3 noise levels"
+      ],
+      "status": "open",
+      "what": "Four screens of realme Link are listed in the tables but their command flows have not been read: the personalised hearing item of the Buds Air 3 (ITEM_PERSONALIZATION_HEARING), the personalised noise cancellation test behind feature 12's switch (PersonalizedNoiseReductionResult), the strong and weak noise levels of the Buds Air 3 (ITEM_NOISE_LEVEL_STRONG and WEAK), and the Golden Sound hearing flow for the models that have its item (PairFree's existing hearing test, the HeyMelody one, is offered on their switch 11 but was not compared with the realme Link flow).",
+      "reported": "realme Link audit, 2026-12-15",
+      "read": [
+        {
+          "path": "E:/Builds/research/realme-2026-12-15/HLRCM_readable.java",
+          "what": "getLamboFunctionList names the items; the code behind them was not opened"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/realme-2026-12-15/HLRCM_readable.java",
+          "glob": "HLRCM_readable\\.java$",
+          "pattern": "ITEM_PERSONALIZATION_HEARING",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "realme-phone-side-items",
+      "brand": "oneplus",
+      "models": [
+        "every realme and DIZO model with these items"
+      ],
+      "status": "not-applicable",
+      "what": "Take a photo with the earbuds (ITEM_TAKE_PHOTO), themes (ITEM_PERSONALIZED_THEME), the more menu, Ask AI and AI translate screens (ITEM_AI_ASSIST, ITEM_AI_TRANSLATE: phone features that use the microphone and the server; the key functions that start them are built), Dolby Atmos, Dirac, O-Reality audio and white noise (items that open the phone's own sound settings or another app) are not settings of the earbuds.",
+      "reported": "realme Link audit, 2026-12-15",
+      "read": [
+        {
+          "path": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/utils/ItemFactory.java",
+          "what": "builds each of these items as a jump item to another screen or app; none writes a command to the earbuds"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/utils",
+          "glob": "ItemFactory\\.java$",
+          "pattern": "ITEM_DOLBY_ATMOS",
           "expect": "some"
         }
       ]

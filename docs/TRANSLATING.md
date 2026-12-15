@@ -79,14 +79,14 @@ phone's language again. On Android 13 and later the choice also shows under the 
 <!-- BEGIN LANGUAGES -->
 | Language | File | PairFree's text | Vendor wording |
 |---|---|---|---|
-| English | `values/strings.xml` | 2642 entries | 152 entries |
-| `de` | `values-de/strings.xml` | 89% (2366) | 0% (0) |
-| `fa` | `values-fa/strings.xml` | 86% (2294) | 94% (143) |
-| `fr` | `values-fr/strings.xml` | 89% (2357) | 94% (143) |
-| `ja` | `values-ja/strings.xml` | 92% (2446) | 98% (150) |
-| `ru` | `values-ru/strings.xml` | 90% (2394) | 98% (150) |
-| `tr` | `values-tr/strings.xml` | 82% (2181) | 90% (138) |
-| `zh-rCN` | `values-zh-rCN/strings.xml` | 92% (2450) | 98% (150) |
+| English | `values/strings.xml` | 2638 entries | 152 entries |
+| `de` | `values-de/strings.xml` | 89% (2361) | 0% (0) |
+| `fa` | `values-fa/strings.xml` | 86% (2289) | 94% (143) |
+| `fr` | `values-fr/strings.xml` | 89% (2352) | 94% (143) |
+| `ja` | `values-ja/strings.xml` | 92% (2441) | 98% (150) |
+| `ru` | `values-ru/strings.xml` | 91% (2421) | 98% (150) |
+| `tr` | `values-tr/strings.xml` | 82% (2176) | 90% (138) |
+| `zh-rCN` | `values-zh-rCN/strings.xml` | 92% (2445) | 98% (150) |
 <!-- END LANGUAGES -->
 
 Translators are credited in [CONTRIBUTORS.md](../CONTRIBUTORS.md).

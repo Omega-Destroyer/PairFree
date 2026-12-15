@@ -119,10 +119,12 @@ that item, and the earbuds then report it on `1002`. They also report changes ma
 **List-picking rows (2026-11-13):** panel rows of type 1000 or 111 that give a list: the music mode (item `2E`, cmdid 46: music `01`, gaming `03`, movie `04`; four models) and the touch
 sensitivity (cmdid 51, so item `33`: normal `2D`, medium `26`, high `34`; eight models; QCY's panel says it takes effect after a restart). The value is one byte, read with the request item and
 written as the item with that byte; item `33` is newer than 4.0.7's `DataBean`, so its layout is the panel's (`hasValue`, keys as hex bytes), not code read. `tools/import_qcy_panels.py --choices` adds them.
-The 4.2.1 package is packed (six readable classes). The newer **QCY Audio 1.2.3** (`com.qcy.audio.google`, decompiled outside the repo on
-2026-12-12) is not packed, and its `QCYDeviceManager`, `QCYDeviceImpl`, `QcyEarphoneManager`, `AIAncConfigVM`, `HeadActionConfigVM` and
-`ItemViewGameConfig` give Head Control (80), AI scene noise cancelling (84 to 86), spatial audio (91), gaming (74), disconnect power (31) and
-find my earbuds (75) in full; section 3.1 has what was read.
+The newer QCY app that has these rows (QCY 4.2.1, `com.qcymall.googleearphonesetup`) is packed with 360 Jiagu, and its decompile holds only the loader
+(checked 2026-12-08). The byte layouts of section 3.1 therefore come from **the contributor's reading of QCY Audio 1.2.3** (`com.qcy.audio.google`, classes
+`QCYDeviceManager`, `QCYDeviceImpl`, `QcyEarphoneManager`, `AIAncConfigVM`, `HeadActionConfigVM`, `ItemViewGameConfig`, `MultiConfigVM`): that APK is not in
+PairFree's reference folder (checked 2026-12-15), so nobody here has opened it, and what he read is a source until someone checks it (the open items in `data/completeness.json`
+ask for the APK). The values (the head control events and actions, the AI matrix's activities, noise levels, modes and scenes, spatial audio's three modes,
+the disconnect steps) match the saved N65 panel (`server_dump/qcy/panels/32891.json`), which is QCY's own server data; the panel says nothing of the bytes.
 
 **Switch values:** QCY's app sends each switch's on and off bytes as the model's control panel gives
 them (`SingleSwitchItemView.switchChange` sends the row's `sub_items` bytes as they are). Quicky did not keep those bytes;
@@ -140,7 +142,11 @@ does the same, shows the other switch off at once and reads both back. A MeloBud
 ### 3.1 The rows of QCY Audio 1.2.3 (2026-12-12, issue #190)
 
 Read from `com.qcy.audio.google` 1.2.3 and checked with a MeloBuds N65 (vendor id 807B, firmware 2.0.11) over RCSP's custom command; a read
-is item `FE` with the item to report, as section 3. All nine values below are one byte unless said otherwise.
+is item `FE` with the item to report, as section 3. Every value below is one byte unless said otherwise. A model is asked for one of these rows only when its panel
+has the row (the flags `head_control`, `ai_anc`, `spatial_audio`, `game_config`, `disconnect_power` and `find_tone` of `data/qcy/devices.json`, set by
+`tools/import_qcy_panels.py --flags`: 2, 4, 2, 8, 61 and 180 models); `phone_list` (items `4D`, `4F` and `66`) is set by hand on the two N65s. A model that is
+unknown is asked for everything. The saved N65 capture (`data/qcy/reports/N65_807B_2.0.11.txt`) was taken with PairFree 0.24.0, before these rows were asked, so
+the test vectors for them (`QcyTest`) are the contributor's, from his own earbuds; none is a capture we hold.
 
 | Item | Name | Value |
 |------|------|-------|
@@ -151,10 +157,11 @@ is item `FE` with the item to report, as section 3. All nine values below are on
 | `5A` | AI preview | `01` enters, `03` leaves; `02, mode, scene, level` previews a cell while QCY's matrix screen is open. blocked: a listening preview needs a screen that stays open, and PairFree writes the matrix as rows instead; checked: AIAncConfigActivity and AiAncConfigVM enter preview in `initView` and leave in `onDestroy`, so nothing else sends `5A`. |
 | `5B` | Spatial audio | `01` off, `02` fixed, `03` head tracking. |
 | `4A` | Game mode | two bytes: game mode `01`/`00`, then game sound effects `01`/`00`. QCY's gameModePro screen writes both and reads them back. |
-| `1F` | Disconnect power | minutes without a connection, two bytes low first; `FFFF` never. The old table called this STANDBY and never sent it; QCY's disconnectPowerOff screen offers 5, 10, 30 and 60 minutes. |
-| `10` | Touch controls | on the newer panels this is Gestensteuerung, not sleep mode: `01` on, `02` off. QCY's switch writes `01`/`00`; the earbuds answer `02` for off. |
-| `4D`/`4F` | Phone list and status | the paired phones and the state of pairing a new one (`4D`: a count, then each entry's length, status, address and name; `4F`: a phone's address and status, `10` uploading, `11` done). PairFree shows the names from `4D`. blocked: per-phone connect, disconnect and delete need a device-list screen PairFree does not have; checked: MultiConfigActivity and MultiConfigVM send item `77` (the same number on JieLi) as `[action, mac]`, action 1 connect, 2 delete, 3 disconnect, with `isAdd` true. |
-| `66` | Pair a new phone | `01` starts, `00` ends; the outcome comes back as item `66`. PairFree offers this as a button on the Device tab. The new phone pairs in its own Bluetooth settings; no QCY app is needed on it. |
+| `1F` | Disconnect power | minutes without a connection, two bytes low first; `FFFF` never. The old table called this STANDBY and never sent it; the panels' "Disconnect and power off" row (61 models, the N65s included) offers 5, 10, 30 and 60 minutes and never (`0500`, `0A00`, `1E00`, `3C00`, `FFFF`). Shown only on those models. |
+| `10` | Sleep mode | the panels call it **Sleeping Mode** (96 of them, the N65's too): `FF03100101` on, `FF03100102` off, and "touch control will be banned after Sleeping Mode is activated". So the off byte is `02` and `zero_off` does not apply (the earlier text here, `01`/`00`, was wrong). The contributor reads item 10 as touch controls in QCY Audio 1.2.3 (`01` on, `02` off), which would mean the opposite of the panel; PairFree follows the panel and shows sleep mode (`data/completeness.json`, qcy-n65-item-10-sleep-or-touch). |
+| `4D`/`4F` | Phone list and status | the paired phones and the state of pairing a new one (`4D`: a count, then each entry's length, status, address and name; `4F`: a phone's address and status, `10` uploading, `11` done). PairFree shows the names from `4D` as plain text rows, and neither item goes in a device report (a report holds each phone's address and name otherwise). Per-phone connect, disconnect and delete: item `77` as `[action, mac]`, action 1 connect, 2 delete, 3 disconnect, is the contributor's reading only. blocked: the layout rests on one reading of an app we do not hold; checked: QCY 4.0.7's `DataBean` (no such item), the N65 panel 32891 (no such row) and `data/completeness.json` (qcy-n65-per-phone-connect-delete, which says what to ask for). |
+| `66` | Pair a new phone | `01` starts, `00` ends; the outcome comes back as item `66`. PairFree offers this as a button on the Device tab once the earbuds have answered `66` or `4D`, and asks first (starting pairing mode can drop the phone PairFree is talking over). The new phone pairs in its own Bluetooth settings; no QCY app is needed on it. |
+| `65` | Button noise-mode cycle | the modes a button cycles (its id, then triples of mode, scene and value), the contributor's reading only. blocked: the layout rests on one reading of an app we do not hold; checked: QCY 4.0.7's `DataBean` (no such item), the N65 panel 32891 (no such row) and `data/completeness.json` (qcy-n65-button-anc-cycle, which says what to ask for). |
 
 The **fit test** (`11`) and **find my earbuds** (`75`) are as section 8: the fit test's start is `11 01 01 01`, its result status `02` with the
 left and right fit; find my earbuds has no earbud command at all, and QCY's app plays a looping sound on the phone (`FindEarphonePlayer`, a loud
@@ -198,7 +205,7 @@ QCY's control panels pack each noise state as one number: `mode << 16 | scene <<
     The panels name scenes 1 and 3 the other way round on some models; PairFree goes by each model's
     panel.
   - Mode 2 is off.
-  - Mode 3 (on two models 4) is transparency, with a level in the value (up to seven). The N65's 2.0.11 takes `030103` to `030106` (four levels) and turns noise control off for lower values, so its table starts at `030103` (read on the earbuds, 2026-12-12).
+  - Mode 3 (on two models 4) is transparency, with a level in the value (up to seven). The N65's (807B) 2.0.11 takes `030103` to `030106` (four levels) and turns noise control off for lower values, so its table starts at `030103` (the contributor's reading on his earbuds, 2026-12-12); the 807E has not been tried and keeps its panel's `030100`. The AI matrix's transparency cells hold the value byte, and a cell's level 1 is the low byte of the model's first level (at least 1: the panel's AI row runs 1 to 6).
   - QCY's app sends transparency at scene 1, value 0 as scene 2 (`QCYHeadsetClient.setNoiseMode`).
 - **Older models:** one byte, sent as item `0C`: `0x02` off, `0x41`-`0x43`, `0x51`-`0x53`, `0x61`-`0x63`
   and `0x71` the scenes, `0xA0`-`0xA6` transparency.

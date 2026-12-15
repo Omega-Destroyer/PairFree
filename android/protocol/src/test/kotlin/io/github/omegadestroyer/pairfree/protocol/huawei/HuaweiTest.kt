@@ -238,6 +238,12 @@ class HuaweiTest {
         assertTrue("09=" in line && "393837363534" !in line, "an unrequested field's bytes stay out of the report: $line")
     }
 
+    @Test fun firmwareAcceptsHarmonyOsPrefix() {
+        val glasses = talk("HUAWEI Eyewear 2")
+        glasses.receive(huaweiPacket(0x0107, listOf(HuaweiTlv(7, "HarmonyOS 5.0.0.178(F001H003C90)".encodeToByteArray()))))
+        assertEquals("5.0.0.178", glasses.state.firmware?.version)
+    }
+
     /** data/huawei/test_vectors.json: every frame there is rebuilt byte for byte. */
     @Test fun theVectorFramesAreRebuilt() {
         val frames = Json.parseToJsonElement(repoFile("data/huawei/test_vectors.json").readText()).jsonObject.getValue("frames").jsonArray

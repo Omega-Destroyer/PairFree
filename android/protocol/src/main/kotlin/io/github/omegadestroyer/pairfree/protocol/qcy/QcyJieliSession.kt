@@ -129,13 +129,17 @@ public class QcyJieliSession(override val model: QcyModel?, advert: QcyAdvert? =
     override fun eqCustom(gains: List<Int>): List<ByteArray>? = inner.eqCustom(gains)?.takeIf { inner.parametricOnly || !customOnly }?.let(::translate)
     override fun eqCustom(gains: List<Int>, tune: List<EqBandTune>): List<ByteArray>? = inner.eqCustom(gains, tune)?.takeIf { inner.parametricOnly }?.let(::translate)
 
+    /**
+     * A parametric preset goes as the parametric EQ. One that is a curve on the model's own bands goes as QCY's app sends it on an older JieLi model
+     * (`QCYConnectManager.setEQData`, `JLDeviceImpl.setEQ`): JieLi's EQ setting with the preset's id as the type and every gain `7F`, which the earbuds
+     * take as "the preset of that type". The id is the panel's own where it has one, else the preset's place in its list from 1 (`ControlpanelJSONManager.analyseEQJSON`); no JieLi model's graphic presets carry an `id`, so the place is it.
+     */
     override fun eqPreset(name: String): List<ByteArray>? {
         inner.eqPreset(name)?.takeIf { inner.parametricOnly }?.let { return translate(it) }
-        if (customOnly) return null
-        val index = model?.eq?.presets?.indexOf(name)?.takeIf { it >= 0 } ?: return null
-        val data = ByteArray(11) { 0x7F }
-        data[0] = (index + 1).toByte()
-        return listOf(frame(JieliWire.SET_SYS_INFO, byteArrayOf(JieliWire.SYS_PUBLIC.toByte()) + RcspFrame.ltv(JieliWire.SYS_EQ, data)))
+        if (customOnly || model?.eq?.paramPresets.orEmpty().any { it.name == name }) return null
+        val id = (model?.eq?.presets?.indexOf(name)?.takeIf { it >= 0 } ?: return null) + 1
+        inner.presetTypeSent(id)
+        return listOf(sysSetEq(byteArrayOf(id.toByte()) + ByteArray(PRESET_BANDS) { PRESET_GAIN }))
     }
 
     /** The JieLi settings attribute that holds a QCY item on this model, or null when it goes in the custom command. */
@@ -384,6 +388,8 @@ public class QcyJieliSession(override val model: QcyModel?, advert: QcyAdvert? =
         const val WORK_NORMAL: Byte = 1
         const val WORK_GAME: Byte = 2
         const val KEY_NONE = 127
+        const val PRESET_GAIN: Byte = 0x7F   // the gain QCY's app sends with a preset's type: the earbuds apply their own preset
+        const val PRESET_BANDS = 10          // JieLi's EQ setting holds ten gains
         const val NOISE_GROUP = "noise"
         val STRENGTH_KEYS = setOf("anc_scene_level", "transparency_strength")
 

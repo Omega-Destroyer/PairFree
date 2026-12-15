@@ -2069,7 +2069,7 @@
     <string name="vendor_copenhagen">Copenhagen</string>
     <string name="vendor_detail_clarity">Detail Clarity</string>
     <string name="vendor_tokyo">Tokyo</string>
-    <!-- Fairbuds, Fairbuds 2, Fairbuds XL, Skullcandy -->
+    <!-- Fairbuds, Fairbuds 2, Fairbuds XL, OnePlus, Skullcandy -->
     <string name="vendor_bass_boost">Bass Boost</string>
     <!-- Fairbuds, Soundcore -->
     <string name="vendor_flat">Flat</string>
@@ -2094,7 +2094,9 @@
     <string name="vendor_piano">Piano</string>
     <!-- OnePlus -->
     <string name="vendor_balanced_default">Balanced (Default)</string>
+    <string name="vendor_bass_boost_4">Bass Boost+</string>
     <string name="vendor_bold">Bold</string>
+    <string name="vendor_clear_bass">Clear Bass</string>
     <string name="vendor_clear_vocals_2">Clear vocals</string>
     <string name="vendor_crisp_highs">Crisp highs</string>
     <string name="vendor_dynamic_bass">Dynamic bass</string>
@@ -2119,6 +2121,8 @@
     <string name="vendor_vibrant">Vibrant</string>
     <!-- OnePlus, SOUNDPEATS, Soundcore -->
     <string name="vendor_classic">Classic</string>
+    <!-- OnePlus, Sony -->
+    <string name="vendor_bright">Bright</string>
     <!-- OnePlus, Soundcore -->
     <string name="vendor_clear_vocals">Clear Vocals</string>
     <!-- Pixel Buds -->
@@ -2168,7 +2172,6 @@
     <string name="vendor_artist_collaboration_7">Artist collaboration 7</string>
     <string name="vendor_artist_collaboration_8">Artist collaboration 8</string>
     <string name="vendor_artist_collaboration_9">Artist collaboration 9</string>
-    <string name="vendor_bright">Bright</string>
     <string name="vendor_edm">EDM</string>
     <string name="vendor_excited">Excited</string>
     <string name="vendor_fps_1">FPS 1</string>

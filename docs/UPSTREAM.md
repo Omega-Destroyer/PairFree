@@ -177,3 +177,27 @@ Differences found on 2026-12-09, to be settled by the contributor's reply on the
   the first-generation models have no numeric id and are matched by exact name or alias through the capability asset.
 Not yet reported (the pull request comment asks the contributor to check the transport).
 
+
+## Yandex: contributor research (pull request #272) against the reading of Alice AI 26.33.0
+
+No open-source project for Yandex's earbuds is known, so the check is the contributor's package (and its HCI capture) against the app. The app wins where they differ; the corrections below were made in `docs/yandex/` and `data/yandex/research/` on 2026-12-15 (the owner's review is `E:/Builds/releases/posts-2026-12-11/review-272.md`):
+- **Which channels belong to which family.** The package listed the audio and metrics services as channels of the Drops, and the NOTA audio service as its "state" channel. `zap.h` gives cherry and blueberry the state channel only; the other rows are the older `c3d` helper's. NOTA's own services are an audio channel (`b902d70e-...`) and a metrica channel, and its state channel is the same `14bfa8af-...` service.
+- **What NOTA is.** The Yandex Pin, a wearable voice recorder, authenticated through an owner certificate the app downloads from the vendor's server; it is not a second generation of the earbuds' protocol.
+- **FindEarphone.** The package said `d1d.c` builds it. No class of the app builds it; neither do ConnectBtDevice, DisconnectBtDevice, ForgetBtDevice, AnswerCall, HangCall, GetEarSensorData, SyncQuasarConfig, the embedded-audio and audio-config actions or RebootDevice.
+- **Where the assistant's switches are.** The package said the five fast-command switches had a screen. The screen `r4t` holds one switch (auto start); the switches come from the account's synced device config and the app holds no label for them.
+- **Value tables.** DevicePart is UnknownPart 0, EarphoneLeft 1, EarphoneRight 2, ChargeCase 3, MainDevice 4 (the package listed LEFT, RIGHT, CASE, MAIN, UNKNOWN as 0..4); the platform, colour, logs mode, firmware part type, action result and SetProp status tables were added from the app's enums (`docs/yandex/settings.md`).
+- **Transport.** `routing.json` said `ble`; the capture and the app's `connectGatt` show GATT over BR/EDR for cherry and blueberry; only NOTA uses LE.
+
+## realme Link 5.8.811.2814 against the realme research pull requests (#291, #374) and QuickBuds
+
+Read on 2026-12-15 from the app itself (`E:\Builds\research\realme-2026-12-15`, outside the repo; PairFree's facts are in `docs/oneplus/PROTOCOL.md` section 14).
+QuickBuds (GPL-3.0, facts only) agrees with the app on the noise bits, the preset bytes and the 01, 02, 04, 08, 10, 20 noise values; the two pull requests differ from the app as follows.
+- **Noise values.** The app writes `0404` with the value `1 << index`: off 0x01, transparency 0x02, light 0x04, noise cancelling (deep) 0x08, medium 0x10, smart 0x20 (`TLHeadsetConnectionImp.O5`). Pull request #291's claim that its value 4 is "Normal" was wrong; the cycle write is `0404 02 <type> <mask>` with the type 1, or 2 on the models whose `noiseControlProtocol` is FREE_STYLE.
+- **Equalizer presets.** `0406` takes 0 Nature Balance, 1 Bass Boost, 2 Clear Vocals, 3 Clear Bass (`T5` maps the app's 2, 1, 4, 8 to 0, 1, 2, 3); the older models' three presets are 0 Balanced, 1 Bass Boost+, 2 Bright. The "Bass Boost+, Balanced, Bright, Dynamic" labels of the earlier package are wrong for the newer models. The custom equalizer is HeyMelody's `0418` and `0122`, with 62, 250, 1000, 4000, 8000, 16000 Hz (100, 170, 400, 4300, 9500, 12000 Hz on the Air 5 Pro and Air6 Pro).
+- **Key functions.** The numbers in the packages are the app's item ids; the bytes on the wire are play or pause 1, previous 5, next 6, voice assistant 3, noise control 8, switch device 13, game mode 17, volume up 11, volume down 12, Ask AI 31, face-to-face translation 26, live translation 27, none 0 (`ParamsConverter.A`). The record is device type, button, action, function.
+- **Switches** are `0403` with the feature ids 4 (wear detection), 5 (power saving), 6 (game mode), 7 (stereo), 8 (auto answer), 9 (enhance voices), 11 (hearing), 12 (personalised noise cancellation), 17 (two devices), 24 (high quality), 26 (wind noise), 27 (spatial audio), 29 (bass), 38 (find my phone), 54 (virtual bass), not the ids listed in the earlier package.
+- **0x041E** is the spatial audio type the phone prefers (sent as 0 on connecting; 1 only on realme phones); the on and off of spatial audio is feature 27. The "spatial type 0, 1, 2" of 5.5.514 is not in 5.8.811.
+- **Byte order.** The product id is three bytes, shown reversed (bytes `14 54 06` are 065414); the MTU read sends `00 02` (512, little endian), not `02 00`.
+- **Capability bits.** The app's table (`Protocol.b2`) uses HeyMelody's bit numbers (0: 0105 and so on); the packages' bit numbers were positions in a shortened list.
+- **Transport.** realme Link opens the standard serial port `00001101-0000-1000-8000-00805f9b34fb` for 31 of its 34 bundled models and the protocol's own `0000079a-d102-11e1-9b23-00025b00a5a5` for the T110, the T01 and the DIZO Buds Z Power (`BRClientDevice.f0`, `sppUUIDType`); the older models differ, per family.
+- **Per-model data** that both packages called server-only is in the app: 34 JSON configs and the code-built lists of 24 older models.

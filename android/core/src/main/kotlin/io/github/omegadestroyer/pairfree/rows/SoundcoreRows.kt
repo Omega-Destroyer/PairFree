@@ -468,9 +468,6 @@ object SoundcoreRows {
             "sc_alarm_time" to TextDialog(hint = "setting_baseus_alarm_time_hint", confirm = "setting_baseus_alarm_save", initialValue = true),
             "sc_v20_light_colour" to TextDialog(hint = "setting_sc_v20_colour_hint", confirm = "setting_baseus_alarm_save", initialValue = true),
         ),
-        behaviours = mapOf(
-            "find_phone" to "find_tone",
-        ),
         informationWords = setOf("sc_personal_anc_result"),
         informationWordPrefixes = listOf("sc_calibrate_"),
     )

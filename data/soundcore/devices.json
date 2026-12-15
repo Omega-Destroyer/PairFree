@@ -2174,7 +2174,7 @@
     },
     {
       "model": "A3930",
-      "extra_features": ["ambient_sound_mode_cycle", "ambient_sound_mode_cycle_flags"],
+      "extra_features": ["ambient_sound_mode_cycle", "ambient_sound_mode_cycle_flags", "ldac_read"],
       "names": [
         "Soundcore Liberty 2 Pro+"
       ],
@@ -2963,7 +2963,8 @@
     {
       "model": "A3947",
       "extra_features": ["find_device_phone",
-"personal_anc", "ambient_sound_mode_cycle_tws"],
+"personal_anc", "ambient_sound_mode_cycle_tws", "ldac"],
+      "ldac_excludes": ["game_mode"],
       "names": [
         "Soundcore Liberty 4 NC"
       ],
@@ -3021,7 +3022,9 @@
         ["skip", 1],
         ["gaming_mode", 1],
         ["touch_tone", 1],
-        ["skip", 3],
+        ["skip", 1],
+        ["ldac", 1],
+        ["skip", 1],
         ["surround_sound", 1],
         ["limit_high_volume", 3],
         ["auto_play_pause", 1],
@@ -3214,7 +3217,7 @@
     },
     {
       "model": "A3951",
-      "extra_features": ["a3951_anc_scenes", "a3951_transparency_kinds", "a3951_anc_custom", "ambient_sound_mode_cycle", "ambient_sound_mode_cycle_flags"],
+      "extra_features": ["a3951_anc_scenes", "a3951_transparency_kinds", "a3951_anc_custom", "ambient_sound_mode_cycle", "ambient_sound_mode_cycle_flags", "ldac_read"],
       "names": [
         "Soundcore Liberty Air 2 Pro"
       ],
@@ -7167,6 +7170,10 @@
           1
         ],
         [
+          "ldac",
+          1
+        ],
+        [
           "dual_connections_enabled",
           1
         ],
@@ -7279,6 +7286,12 @@
           27,
           0,
           "bit",
+          2
+        ],
+        [
+          27,
+          0,
+          "bit",
           3
         ],
         [
@@ -7377,6 +7390,10 @@
         ],
         [
           "wearing_detection",
+          1
+        ],
+        [
+          "ldac",
           1
         ],
         [
@@ -7491,6 +7508,12 @@
           1,
           "bit",
           0
+        ],
+        [
+          27,
+          0,
+          "bit",
+          2
         ],
         [
           27,

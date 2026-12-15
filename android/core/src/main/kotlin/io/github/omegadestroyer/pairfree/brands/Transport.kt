@@ -78,6 +78,11 @@ class GattSpec(
      * `GattController.init` for the Airoha ones), instead of the MTU first.
      */
     val discoverFirst: Boolean = false,
+    /**
+     * Open the GATT connection on the classic radio (BR/EDR) instead of Bluetooth LE: Yandex's earbuds list their state service on the classic address and the
+     * Alice AI app connects to it that way (docs/yandex/PROTOCOL.md section 2). Android only; the desktop systems open what they find on the address.
+     */
+    val classic: Boolean = false,
 )
 
 /** A GATT command channel, where each notification is one frame. */

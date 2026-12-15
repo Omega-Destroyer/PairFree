@@ -23,6 +23,9 @@ public object SoundpeatsSettings {
             listOf(Command.PANORAMIC_SOUND, Command.VOLUME_BALANCE, Command.HEARING_PROTECTION, Command.ANC_ENV_ADAPTIVE, Command.SPATIAL_AUDIO_MODE, Command.DOLBY_MODE)
         ).toSet()
 
+    /** The state values [groups] reads: a screen can keep its rows until one of these changes. */
+    public val stateCommands: Set<Command> = ALL + Command.LDAC + Command.FIRMWARE_VERSION + Command.PHONE_CODEC
+
     /** A row's key: the command's id, marked as SOUNDPEATS' so it never meets another brand's row of the same name. */
     public fun key(command: Command): String = "sp_" + command.id
 

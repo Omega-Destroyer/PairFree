@@ -45,7 +45,8 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
     var typing by remember { mutableStateOf<Setting.Text?>(null) }
     var confirmingChoice by remember { mutableStateOf<SettingChange.Choice?>(null) }
     val context = LocalContext.current
-    for (group in groups.filter { it.tab == tab }) {
+    val shown = remember(groups, tab) { groups.filter { it.tab == tab } }
+    for (group in shown) {
         Panel {
             Label(groupTitle(group.key))
             group.settings.forEachIndexed { i, setting ->
@@ -208,7 +209,7 @@ private fun LevelRow(setting: Setting.Level, onChange: (SettingChange) -> Unit) 
     val title = settingTitle(setting.key)
     val note = settingNote(setting.key)
     var open by remember { mutableStateOf(false) }
-    val steps = (setting.min..setting.max).toList()
+    val steps = remember(setting.min, setting.max) { (setting.min..setting.max).toList() }
     if (steps.size <= 5) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {

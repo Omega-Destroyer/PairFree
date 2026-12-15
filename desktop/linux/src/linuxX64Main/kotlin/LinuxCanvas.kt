@@ -7,6 +7,7 @@ import io.github.omegadestroyer.pairfree.linux.gtk.cairo_line_join_t
 import io.github.omegadestroyer.pairfree.linux.gtk.PANGO_SCALE
 import io.github.omegadestroyer.pairfree.linux.gtk.PANGO_WEIGHT_BOLD
 import io.github.omegadestroyer.pairfree.linux.gtk.PANGO_WEIGHT_NORMAL
+import io.github.omegadestroyer.pairfree.linux.gtk.PangoFontDescription
 import io.github.omegadestroyer.pairfree.linux.gtk.PangoLayout
 import io.github.omegadestroyer.pairfree.linux.gtk.PangoRectangle
 import io.github.omegadestroyer.pairfree.linux.gtk.cairo_arc
@@ -33,7 +34,6 @@ import io.github.omegadestroyer.pairfree.linux.gtk.cairo_translate
 import io.github.omegadestroyer.pairfree.linux.gtk.g_object_unref
 import io.github.omegadestroyer.pairfree.linux.gtk.pango_cairo_create_layout
 import io.github.omegadestroyer.pairfree.linux.gtk.pango_cairo_show_layout
-import io.github.omegadestroyer.pairfree.linux.gtk.pango_font_description_free
 import io.github.omegadestroyer.pairfree.linux.gtk.pango_font_description_new
 import io.github.omegadestroyer.pairfree.linux.gtk.pango_font_description_set_absolute_size
 import io.github.omegadestroyer.pairfree.linux.gtk.pango_font_description_set_family
@@ -44,6 +44,7 @@ import io.github.omegadestroyer.pairfree.linux.gtk.pango_layout_set_text
 import io.github.omegadestroyer.pairfree.shell.PathCommand
 import io.github.omegadestroyer.pairfree.ui.Canvas
 import io.github.omegadestroyer.pairfree.ui.Font
+import io.github.omegadestroyer.pairfree.ui.TextWidthCache
 import kotlinx.cinterop.CPointer
 import kotlinx.cinterop.alloc
 import kotlinx.cinterop.cstr
@@ -130,16 +131,21 @@ internal class LinuxCanvas(private val cr: CPointer<cairo_t>) : Canvas {
         cairo_fill(cr)
     }
 
-    /** The layout for [text] in [font]; the caller unreferences it. */
-    private fun layout(text: String, font: Font): CPointer<PangoLayout> {
-        val layout = pango_cairo_create_layout(cr)!!
-        val description = pango_font_description_new()
+    private fun description(font: Font): CPointer<PangoFontDescription> = descriptions.getOrPut(font to sansSerif) {
+        val description = pango_font_description_new()!!
         pango_font_description_set_family(description, if (font.mono) "monospace".cstr else sansSerif.cstr)
         pango_font_description_set_weight(description, if (font.bold) PANGO_WEIGHT_BOLD else PANGO_WEIGHT_NORMAL)
         // Absolute size in the layout's own units: a font of font.size logical pixels, whatever the theme's point size says.
         pango_font_description_set_absolute_size(description, (font.size * PANGO_SCALE).toDouble())
-        pango_layout_set_font_description(layout, description)
-        pango_font_description_free(description)
+        description
+    }
+
+    /** One layout per frame: Pango copies the font and the text into it, so every run of text can reuse it. */
+    private var textLayout: CPointer<PangoLayout>? = null
+
+    private fun layout(text: String, font: Font): CPointer<PangoLayout> {
+        val layout = textLayout ?: pango_cairo_create_layout(cr)!!.also { textLayout = it }
+        pango_layout_set_font_description(layout, description(font))
         pango_layout_set_text(layout, text, -1)
         return layout
     }
@@ -147,14 +153,10 @@ internal class LinuxCanvas(private val cr: CPointer<cairo_t>) : Canvas {
     /** The line box Pango would draw [text] in [font] into, in logical pixels. */
     private fun measure(text: String, font: Font): Extents = memScoped {
         val layout = layout(text, font)
-        try {
-            val logical = alloc<PangoRectangle>()
-            pango_layout_get_extents(layout, null, logical.ptr)
-            // Read the fields here: PangoRectangle lives in this scope's arena, and a struct returned past it dangles.
-            Extents(logical.x, logical.y, logical.width, logical.height)
-        } finally {
-            g_object_unref(layout)
-        }
+        val logical = alloc<PangoRectangle>()
+        pango_layout_get_extents(layout, null, logical.ptr)
+        // Read the fields here: PangoRectangle lives in this scope's arena, and a struct returned past it dangles.
+        Extents(logical.x, logical.y, logical.width, logical.height)
     }
 
     /** Pango's line box for one run of text, copied out of native memory. */
@@ -162,21 +164,31 @@ internal class LinuxCanvas(private val cr: CPointer<cairo_t>) : Canvas {
 
     override fun text(text: String, x: Float, y: Float, font: Font, color: Int) {
         if (text.isEmpty()) return
-        val logical = measure(text, font)
         val layout = layout(text, font)
-        try {
+        memScoped {
+            val logical = alloc<PangoRectangle>()
+            pango_layout_get_extents(layout, null, logical.ptr)
             source(color)
             // Pango draws from the line box's origin, which sits at (logical.x, logical.y) there; the canvas wants the box's top left.
             cairo_move_to(cr, (x - logical.x / PANGO_SCALE).toDouble(), (y - logical.y / PANGO_SCALE).toDouble())
             pango_cairo_show_layout(cr, layout)
-        } finally {
-            g_object_unref(layout)
         }
+    }
+
+    override fun close() {
+        textLayout?.let { g_object_unref(it) }
+        textLayout = null
     }
 
     override fun textWidth(text: String, font: Font): Float {
         if (text.isEmpty()) return 0f
-        return measure(text, font).width / PANGO_SCALE.toFloat()
+        return widths.width(text, font, 1f, sansSerif) { measure(text, font).width / PANGO_SCALE.toFloat() }
+    }
+
+    private companion object {
+        val widths = TextWidthCache()
+        /** Made once: Pango copies one into each layout that uses it. */
+        val descriptions = HashMap<Pair<Font, String>, CPointer<PangoFontDescription>>()
     }
 
     override fun lineHeight(font: Font): Float = font.size * 1.4f

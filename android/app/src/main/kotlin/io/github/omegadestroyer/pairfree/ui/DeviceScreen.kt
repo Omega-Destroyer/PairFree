@@ -74,11 +74,13 @@ internal fun DeviceScreen(
         }
         RenameSection(device, shownName) { shownName = it }
 
-        val connection = listOf(
-            Command.MULTIPOINT to R.string.two_devices,
-            Command.LDAC to R.string.ldac,
-            Command.LE_AUDIO to R.string.le_audio,
-        ).filter { state.offers(it.first, model) }
+        val connection = remember(state, model) {
+            listOf(
+                Command.MULTIPOINT to R.string.two_devices,
+                Command.LDAC to R.string.ldac,
+                Command.LE_AUDIO to R.string.le_audio,
+            ).filter { state.offers(it.first, model) }
+        }
         if (connection.isNotEmpty()) {
             Panel {
                 Label(stringResource(R.string.connection))
@@ -116,8 +118,9 @@ internal fun DeviceScreen(
             }
         }
 
-        val supportsSleepAudio = model?.code == "Baseus Sleep SK1" ||
-            settings.any { group -> group.settings.any { it.key == "baseus_sleep_mode" } }
+        val supportsSleepAudio = remember(model, settings) {
+            model?.code == "Baseus Sleep SK1" || settings.any { group -> group.settings.any { it.key == "baseus_sleep_mode" } }
+        }
         if (localSleep != null && supportsSleepAudio) LocalSleepSound(localSleep)
 
         if (!state.hasFitTest && model?.form != Form.SPEAKER) {
@@ -173,7 +176,7 @@ internal fun DeviceScreen(
             }
         }
 
-        val finds = listOf(Command.FIND_LEFT to Side.LEFT, Command.FIND_RIGHT to Side.RIGHT).filter { state.supports(it.first) }
+        val finds = remember(state) { listOf(Command.FIND_LEFT to Side.LEFT, Command.FIND_RIGHT to Side.RIGHT).filter { state.supports(it.first) } }
         if (finds.isNotEmpty()) {
             Panel {
                 Label(stringResource(R.string.find_earbuds))

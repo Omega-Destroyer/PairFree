@@ -130,6 +130,7 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
         if (model?.bass == "single") add(next(OneplusCommand.BASS))
         if (model?.bass == "bands3") add(next(OneplusCommand.BASS_BANDS))
         if (model?.volumeEnhancer == true) add(next(OneplusCommand.VOLUME_ENHANCER))
+        if (personalNoise) add(next(OneplusCommand.PERSONAL_NOISE_EXISTS))
         if (model?.customSlots?.let { it > 0 } == true) add(next(OneplusCommand.CUSTOM_EQ))
         if (model?.spatialTypes?.isNotEmpty() == true) add(next(OneplusCommand.SPATIAL))
     }
@@ -149,6 +150,7 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
     private fun apply(p: OneplusPacket) {
         if (!p.response) {
             if (p.command == OneplusCommand.EVENT) fitEvent(p.payload)
+            if (p.command == OneplusCommand.EVENT) personalNoiseEvent(p.payload)
             // A noise change pushed by the earbuds (event 3, HeyMelody's NotificationCommandManager): `03, 01, type, bitmap...` is the current mode
             // in CurrentNoiseModeInfo's layout, `03, 02, type, value...` the long press's cycle; both laid out as the 010C reply after its status byte.
             if (p.command == OneplusCommand.EVENT && p.payload.firstOrNull()?.toInt() == NOISE_EVENT) noise(p.payload)
@@ -166,6 +168,7 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
             OneplusCommand.TYPED_NOISE -> noise(d)
             OneplusCommand.EQ_PRESET -> if (d.size >= 2) presetIndex = d[1].toInt() and 0xFF
             OneplusCommand.SWITCHES -> switches(d)
+            OneplusCommand.PERSONAL_NOISE_EXISTS -> if (d.size >= 2) personalExists = d[1].toInt() == 1
             OneplusCommand.KEYS -> keyRecords(d)
             OneplusCommand.CUSTOM_EQ -> customEqs = parseCustomEqs(d, 1) ?: customEqs
             OneplusCommand.SPATIAL -> if (d.size >= 2) spatial = d[1].toInt() and 0xFF
@@ -210,7 +213,7 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
         if (d.size < 2) return
         val count = d[1].toInt() and 0xFF
         if (d.size < 2 + count) return
-        val codes = (0 until count).map { d[2 + it].toInt() and 0xFF }.filter { it in READ_EVENTS }.distinct()
+        val codes = (0 until count).map { d[2 + it].toInt() and 0xFF }.filter { it in READ_EVENTS || (it == PERSONAL_EVENT && personalNoise) }.distinct()
         if (codes.isEmpty()) return
         if (EVENTS_BIT in capabilities.orEmpty()) outbox += next(OneplusCommand.SET_EVENTS, codes.size, *codes.toIntArray())
         else codes.forEach { outbox += next(OneplusCommand.SET_EVENT, it) }
@@ -375,6 +378,32 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
         }
     }
 
+    /** True on the realme models with the personalised noise cancellation switch (feature 12): realme Link's ear canal test (docs/oneplus/PROTOCOL.md, section 15). */
+    private val personalNoise: Boolean get() = model?.realme == true && PERSONAL_FEATURE in model.switches
+
+    private var personalExists: Boolean? = null
+    private var personalResult: Int? = null
+    private var personalTesting = false
+
+    /**
+     * Event 11 (`0204`: `11, result`) ends the ear canal test: 0 is a profile made, 1 to 5 the reasons realme Link tells the user (1 a place too quiet, 2 a fit that is
+     * not snug, 3 wind, 5 sound playing, 4 and the rest movement or noise). The profile now exists after a good result.
+     */
+    private fun personalNoiseEvent(d: ByteArray) {
+        if (!personalNoise || d.size < 2 || d[0].toInt() != PERSONAL_EVENT) return
+        personalResult = d[1].toInt() and 0xFF
+        personalTesting = false
+        if (personalResult == 0) personalExists = true
+    }
+
+    private fun personalNoiseRows(): List<Setting> = buildList {
+        if (!personalNoise || personalExists == null) return@buildList
+        add(Setting.Action(PERSONAL_TEST_KEY, personalTesting))
+        if (personalTesting) add(Setting.Action(PERSONAL_CANCEL_KEY))
+        if (personalExists == true && !personalTesting) add(Setting.Action(PERSONAL_APPLY_KEY))
+        personalResult?.let { add(Setting.Information(PERSONAL_RESULT_KEY, PERSONAL_RESULTS[it] ?: "movement")) }
+    }
+
     /**
      * A notification event (`0204`): event 4 is the fit test's result, `4, type, status, type, status` with device type 1 for the left earbud and 2 for the right
      * and status 1 for a good fit (HeyMelody's `CompactnessDetectionInfo` and `FitDetectionDTO`: it calls anything but 1, 0 and 6 an error and any status but 1 a poor fit).
@@ -486,6 +515,7 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
             switchRows(SettingTab.SOUND).takeIf { it.isNotEmpty() }?.let { SettingGroup("oneplus_sound_switches", SettingTab.SOUND, it) },
             bassRows().takeIf { it.isNotEmpty() }?.let { SettingGroup("oneplus_bass", SettingTab.SOUND, it) },
             volumeEnhancer?.let { SettingGroup("oneplus_enhancer", SettingTab.SOUND, listOf(Setting.Toggle(ENHANCER_KEY, it))) },
+            personalNoiseRows().takeIf { it.isNotEmpty() }?.let { SettingGroup("oneplus_personal_noise", SettingTab.HOME, it) },
             switchRows(SettingTab.DEVICE).takeIf { it.isNotEmpty() }?.let { SettingGroup("oneplus_switches", SettingTab.DEVICE, it) },
             promptVolume?.let { v -> model?.promptVolume?.takeIf { it.size == 2 }?.let { SettingGroup("oneplus_volume", SettingTab.DEVICE, listOf(Setting.Level(PROMPT_KEY, v.coerceIn(it[0], it[1]), it[0], it[1]))) } },
             headMotionRows().takeIf { it.isNotEmpty() }?.let { SettingGroup("oneplus_head_motion", SettingTab.CONTROLS, it) },
@@ -678,6 +708,18 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
             val hires = if ((wire == LDAC || wire == LHDC_NEW) && switchStates[HIRES_ID] == true) 1 else 0
             return listOf(next(OneplusCommand.SET_CODEC, wire, hires, 0))
         }
+        if (change is SettingChange.Press && personalNoise && change.key in setOf(PERSONAL_TEST_KEY, PERSONAL_APPLY_KEY, PERSONAL_CANCEL_KEY)) {
+            // realme Link's `setPersonalizedNoiseReduction` (`0412` with one byte): 1 starts the test, 2 uses the profile the earbuds keep, 3 cancels a running test.
+            val action = when (change.key) {
+                PERSONAL_TEST_KEY -> if (personalTesting) return null else 1
+                PERSONAL_APPLY_KEY -> if (personalTesting || personalExists != true) return null else 2
+                else -> if (!personalTesting) return null else 3
+            }
+            personalTesting = action == 1
+            if (action == 1) personalResult = null
+            if (action == 2) personalResult = 0
+            return listOf(next(OneplusCommand.SET_PERSONAL_NOISE, action))
+        }
         if (change is SettingChange.Press && change.key == FIND_KEY && model?.find == true) {
             // The earbuds play a sound until it is stopped (`0400` with 1 or 0): the Device tab's find button toggles it.
             finding = !finding
@@ -810,6 +852,13 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
         private const val MIN_CYCLE = 2
         private const val FIT_EVENT = 4
         private const val NOISE_EVENT = 3
+        private const val PERSONAL_EVENT = 11
+        private const val PERSONAL_FEATURE = 12
+        public const val PERSONAL_TEST_KEY: String = "op_personal_noise_test"
+        public const val PERSONAL_APPLY_KEY: String = "op_personal_noise_apply"
+        public const val PERSONAL_CANCEL_KEY: String = "op_personal_noise_cancel"
+        public const val PERSONAL_RESULT_KEY: String = "op_personal_noise_result"
+        private val PERSONAL_RESULTS = mapOf(0 to "applied", 1 to "quiet", 2 to "fit", 3 to "wind", 5 to "audio")
         private val READ_EVENTS = setOf(NOISE_EVENT, FIT_EVENT)
         /** Capability bit 22 permits `0205` (docs/oneplus/CAPABILITIES.md). */
         private const val EVENTS_BIT = 22
@@ -833,7 +882,7 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
             OneplusCommand.TYPED_NOISE, OneplusCommand.EQ_PRESET, OneplusCommand.EVENT_LIST, OneplusCommand.SWITCHES,
             OneplusCommand.SET_NOISE, OneplusCommand.SET_EQ_PRESET, OneplusCommand.SET_SWITCH, OneplusCommand.KEYS, OneplusCommand.SET_KEYS, OneplusCommand.CUSTOM_EQ, OneplusCommand.SET_CUSTOM_EQ, OneplusCommand.SPATIAL, OneplusCommand.SET_SPATIAL, OneplusCommand.FIND,
             OneplusCommand.MULTI_CONNECT, OneplusCommand.VOLUME, OneplusCommand.TAP_LEVEL, OneplusCommand.HEAD_MOTION,
-            OneplusCommand.BASS, OneplusCommand.BASS_BANDS, OneplusCommand.SET_BASS, OneplusCommand.VOLUME_ENHANCER, OneplusCommand.SET_VOLUME_ENHANCER, OneplusCommand.CODEC, OneplusCommand.CODEC_LIST, OneplusCommand.SET_CODEC, OneplusCommand.SET_EVENT, OneplusCommand.SET_EVENTS, OneplusCommand.SET_FIT, OneplusCommand.SET_HEARING_STATUS, OneplusCommand.SET_HEARING_DETECT, OneplusCommand.SET_MULTI_CONNECT, OneplusCommand.SET_VOLUME, OneplusCommand.SET_TAP_LEVEL, OneplusCommand.SET_HEAD_MOTION,
+            OneplusCommand.BASS, OneplusCommand.BASS_BANDS, OneplusCommand.SET_BASS, OneplusCommand.VOLUME_ENHANCER, OneplusCommand.SET_VOLUME_ENHANCER, OneplusCommand.PERSONAL_NOISE_EXISTS, OneplusCommand.SET_PERSONAL_NOISE, OneplusCommand.CODEC, OneplusCommand.CODEC_LIST, OneplusCommand.SET_CODEC, OneplusCommand.SET_EVENT, OneplusCommand.SET_EVENTS, OneplusCommand.SET_FIT, OneplusCommand.SET_HEARING_STATUS, OneplusCommand.SET_HEARING_DETECT, OneplusCommand.SET_MULTI_CONNECT, OneplusCommand.SET_VOLUME, OneplusCommand.SET_TAP_LEVEL, OneplusCommand.SET_HEAD_MOTION,
         )
     }
 }

@@ -2955,26 +2955,78 @@
       ]
     },
     {
-      "id": "realme-airoha-and-serial-families",
+      "id": "realme-ld-buds-air",
       "brand": "oneplus",
       "models": [
-        "realme Buds Air, Buds Air Neo (VENDOR_LD)",
-        "realme Buds Q, Q Qs, Q2, Q2 Neo, DIZO GoPods D, Buds Wireless Pro (VENDOR_WM)"
+        "realme Buds Air, Buds Air Neo (VENDOR_LD)"
       ],
-      "status": "open",
-      "what": "realme Link opens two other protocols for its oldest models: the Buds Air and Air Neo over Airoha's RACE (its ld package) and the Buds Q family and Wireless Pro over a serial protocol of its own (its wm package, 'SimpleSpp'). PairFree's OnePlus session does not speak them. Their item lists are known (HeadsetLocalRusConfigManager) but the two packages' commands have not been read yet.",
+      "status": "built",
+      "what": "Built 2026-12-15: RealmeAirTalk speaks realme Link's ld package (Airoha RACE on the 0099-AABBCCDDEEFF service, relay to the other earbud): double, triple and hold keys per earbud, game mode, the Air Neo's dynamic bass and volume enhancer (PEQ index), battery. docs/oneplus/PROTOCOL.md section 15.",
       "reported": "realme Link audit, 2026-12-15",
       "read": [
         {
-          "path": "E:/Builds/research/realme-2026-12-15/HLRCM_readable.java",
-          "what": "getAndroidConfig: VENDOR_LD for the Buds Air and Air Neo, VENDOR_WM for the Buds Q, Qs, Q2, Q2 Neo, GoPods D and Wireless Pro, TL for all others"
+          "path": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/ld",
+          "what": "keys 0A0B/0A0A, game mode 0901/1101, PEQ index 1511/1611, battery 0CD6, relay 0D01, agent side NV F2B5; the SDK's firmware commands are never sent"
         }
       ],
       "evidence": [
         {
-          "root": "E:/Builds/research/realme-2026-12-15/HLRCM_readable.java",
-          "glob": "HLRCM_readable\\.java$",
-          "pattern": "VENDOR_WM",
+          "root": "android/protocol/src/main/kotlin",
+          "glob": "RealmeAirTalk\\.kt$",
+          "pattern": "KEYS_WRITE",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "realme-wm-serial-families",
+      "brand": "oneplus",
+      "models": [
+        "realme Buds Q, Q Qs, Q2, Q2 Neo, DIZO GoPods D, Buds Wireless Pro (VENDOR_WM)"
+      ],
+      "status": "blocked",
+      "what": "blocked: the serial protocol (SimpleSpp, frame 'RMV' + command + sequence + length + payload + CRC16) opens with a mutual HMAC-SHA256 challenge whose key is a fixed string inside realme Link, and every settings write is refused until it passes; the key is a credential of the official app and stays out of the repo (hard rules). Owner decision wanted: may PairFree use it, as for other keys? The frame, the attribute table (7-12 left and right keys, 13-16 FK keys, 17-20 ANC key, 5 ANC status, 6 game mode, 21 cycle, 24 both-press, 25-26 sound enhance) and each model's item list are read and listed in docs/oneplus/PROTOCOL.md section 15.",
+      "reported": "realme Link audit, 2026-12-15",
+      "read": [
+        {
+          "path": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/wm/spplibrary/cmd/SimpleSpp.java",
+          "what": "frame, CRC16, command types, handshake functions and the flag every write checks, settings payload 02 attr value"
+        },
+        {
+          "path": "E:/Builds/research/realme-2026-12-15/HLRCM_readable.java",
+          "what": "getOneMoreTwsFunctionList and getLotusFunctionList: per-model items"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/wm/spplibrary/cmd",
+          "glob": "SimpleSpp\\.java$",
+          "pattern": "device HmacBytes",
+          "expect": "some"
+        }
+      ],
+      "rule": "keys or credentials"
+    },
+    {
+      "id": "realme-personal-noise-test",
+      "brand": "oneplus",
+      "models": [
+        "realme TL models with feature 12 (Air 5 Pro, Air6 Pro, Air7 and later)"
+      ],
+      "status": "built",
+      "what": "Built 2026-12-15: the personalised noise cancellation test (0412 start, use saved profile, cancel; 011A asks whether a profile exists; event 11 reports the result) on the Home tab.",
+      "reported": "realme Link audit, 2026-12-15",
+      "read": [
+        {
+          "path": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/tl",
+          "what": "commands 0412 and 011A, event 11 result codes and tips"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin",
+          "glob": "OneplusSession\\.kt$",
+          "pattern": "PERSONAL_NOISE_EXISTS",
           "expect": "some"
         }
       ]
@@ -2983,15 +3035,19 @@
       "id": "realme-unwired-tl-screens",
       "brand": "oneplus",
       "models": [
-        "realme Buds Air 3 (personalised hearing), Air 5 Pro and Air6 Pro and Air7 and later (personalised noise cancellation test), the Buds Air 3 noise levels"
+        "realme Buds Air 3 (personalised hearing, noise levels), models with the Golden Sound or Hear ID flow"
       ],
       "status": "open",
-      "what": "Four screens of realme Link are listed in the tables but their command flows have not been read: the personalised hearing item of the Buds Air 3 (ITEM_PERSONALIZATION_HEARING), the personalised noise cancellation test behind feature 12's switch (PersonalizedNoiseReductionResult), the strong and weak noise levels of the Buds Air 3 (ITEM_NOISE_LEVEL_STRONG and WEAK), and the Golden Sound hearing flow for the models that have its item (PairFree's existing hearing test, the HeyMelody one, is offered on their switch 11 but was not compared with the realme Link flow).",
+      "what": "Still to build, read 2026-12-15: (1) Hear ID audition (040E action 1 start and 2 stop with the user's saved infos) and the ear scan (Z, b0, D1=0415, U3, f1) and the binary-search detection with heard and not-heard buttons: PairFree's slider test already writes the same tone (03 01 device type dB) and save records. (2) The Buds Air 3's strong and weak noise levels: the app shows them as noise-reduction values 1 and 8 under feature 21 (IotHeadsetManager.D) and the Lambo list; how the TL write carries them is not yet traced.",
       "reported": "realme Link audit, 2026-12-15",
       "read": [
         {
           "path": "E:/Builds/research/realme-2026-12-15/HLRCM_readable.java",
           "what": "getLamboFunctionList names the items; the code behind them was not opened"
+        },
+        {
+          "path": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/manager/IotHeadsetManager.java",
+          "what": "D(): strong 1 and weak 8 under feature 21; the personalised noise test is built (realme-personal-noise-test)"
         }
       ],
       "evidence": [

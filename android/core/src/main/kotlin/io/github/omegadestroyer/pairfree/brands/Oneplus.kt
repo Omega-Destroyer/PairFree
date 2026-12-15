@@ -113,9 +113,9 @@ class RealmeAirDriver(host: DriverHost, private val model: io.github.omegadestro
     }
 }
 
-/** realme Buds Q, Qs, Q2, Q2 Neo, GoPods D and Wireless Pro, over realme Link's serial protocol ([RealmeWmTalk]); silent until the handshake key is added ([io.github.omegadestroyer.pairfree.protocol.oneplus.WmHandshakeKey]). */
+/** realme Buds Q, Qs, Q2, Q2 Neo, GoPods D and Wireless Pro, over realme Link's serial protocol ([RealmeWmTalk]); silent until the user has entered the official app's HMAC key ([WmKeys]). */
 class RealmeWmDriver(host: DriverHost, private val model: io.github.omegadestroyer.pairfree.protocol.oneplus.OneplusModel) : TalkDriver<WmFrame, RealmeWmTalk>(host) {
-    override fun talk(opened: ControlLink): RealmeWmTalk = RealmeWmTalk(model)
+    override fun talk(opened: ControlLink): RealmeWmTalk = RealmeWmTalk(model, WmKeys.get(), WmKeys::put)
 
     override fun report(info: ReportInfo): String? {
         val current = talk ?: return null
@@ -127,5 +127,25 @@ class RealmeWmDriver(host: DriverHost, private val model: io.github.omegadestroy
             appendLine("Settings read:   ${current.groups.flatMap { it.settings }.joinToString { it.key }}")
             reportApp(info, phone = true)
         }
+    }
+}
+
+/**
+ * The key of realme Link's serial handshake, which the user types in once and every earbud of the family then uses. It is the official app's credential and is not in the
+ * repository; it lives only in the settings store of the phone or the computer ([store]: the app's private settings file on Android, `PairFree.toml` on the desktop), is
+ * never logged, and never goes into a report ([io.github.omegadestroyer.pairfree.protocol.ReportPrivacy]).
+ */
+object WmKeys {
+    private const val NAME = "realme_serial_key"
+
+    /** Set by the app at start; without it no key is kept. */
+    var store: io.github.omegadestroyer.pairfree.eq.TextStore? = null
+
+    /** The stored key as bytes; empty when there is none. */
+    fun get(): ByteArray = store?.get(NAME)?.takeIf { it.isNotEmpty() }?.also { io.github.omegadestroyer.pairfree.protocol.ReportPrivacy.addSecret(it) }?.encodeToByteArray() ?: ByteArray(0)
+
+    /** Keeps [key], or forgets it when it is empty. */
+    fun put(key: ByteArray) {
+        store?.put(NAME, key.decodeToString())
     }
 }

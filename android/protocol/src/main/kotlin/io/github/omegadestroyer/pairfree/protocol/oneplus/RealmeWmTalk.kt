@@ -4,6 +4,7 @@ import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Fed
 import io.github.omegadestroyer.pairfree.protocol.Pacing
+import io.github.omegadestroyer.pairfree.protocol.ReportPrivacy
 import io.github.omegadestroyer.pairfree.protocol.SessionTalk
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
@@ -19,13 +20,15 @@ public class WmFrame(public val cmd: Int, public val payload: ByteArray)
 /**
  * realme Buds Q, Qs, Q2, Q2 Neo, DIZO GoPods D and realme Buds Wireless Pro: the serial models of realme Link (`headset/wm`, `SimpleSpp`, docs/oneplus/PROTOCOL.md,
  * section 15). A frame is `52 4D 56`, the command, a sequence byte, the payload's length (two bytes), the payload and a CRC16 of everything before it. The earbuds
- * answer nothing until both sides have proved a shared key by an HMAC-SHA256 of the other's 16 random bytes ([WmHandshakeKey], empty until the owner adds it, so that
- * nothing is sent without it); after that the phone asks for everything (`03 FF FF FF FF`) and writes a setting as command 4 with `02 <attribute> <value>`. The
+ * answer nothing until both sides have proved a shared key by an HMAC-SHA256 of the other's 16 random bytes. The key is the official app's and is not in this
+ * repository: the user types it once (a text row, [KEY_ROW]), the app keeps it and hands it in as [key]; without one nothing is sent. After the handshake the phone asks for everything (`03 FF FF FF FF`) and writes a setting as command 4 with `02 <attribute> <value>`. The
  * firmware commands (0x81 to 0x86) are never sent.
  */
 public class RealmeWmTalk(
     private val model: OneplusModel,
-    private val key: ByteArray = WmHandshakeKey.BYTES,
+    private var key: ByteArray = ByteArray(0),
+    /** Called with the key the user typed, or an empty array when they removed it: the app keeps it for every earbud of the family. */
+    private val keyChanged: (ByteArray) -> Unit = {},
     private val random: () -> ByteArray = { Random.nextBytes(16) },
 ) : SessionTalk<WmFrame>() {
     private val parser = WmParser()
@@ -33,6 +36,7 @@ public class RealmeWmTalk(
     private var challenge: ByteArray? = null
     private var authenticated = false
     private var failed = false
+    private val outboxKeys = mutableListOf<WmFrame>()
     private val attrs = mutableMapOf<Int, Int>()
     private var version: String? = null
     private val outbox = mutableListOf<WmFrame>()
@@ -56,6 +60,7 @@ public class RealmeWmTalk(
 
     override val groups: List<SettingGroup>
         get() = buildList {
+            keyRows().takeIf { it.isNotEmpty() }?.let { add(SettingGroup(KEY_GROUP, if (authenticated && !failed) SettingTab.DEVICE else SettingTab.HOME, it)) }
             if (!ready) return@buildList
             if (pro) cycleRows().takeIf { it.isNotEmpty() }?.let { add(SettingGroup("noise", SettingTab.HOME, it)) }
             val rows = touchKeys.mapNotNull { (rowKey, target) -> choice(rowKey, target.attr, target.table) }
@@ -74,6 +79,13 @@ public class RealmeWmTalk(
             if (model.volumeEnhancer) attrs[ATTR_ENHANCE]?.let { add(SettingGroup("oneplus_enhancer", SettingTab.SOUND, listOf(Setting.Toggle(RealmeAirTalk.ENHANCER_KEY, it == 1)))) }
             attrs[ATTR_GAME]?.let { add(SettingGroup("oneplus_other", SettingTab.DEVICE, listOf(Setting.Toggle("game_mode", it == 1)))) }
         }
+
+    /** The key's rows: what is wrong with it (none yet, or the earbuds refused it), a line to type a new one into and, once there is one, a button to remove it. */
+    private fun keyRows(): List<Setting> = buildList {
+        add(Setting.Information(KEY_STATE, if (key.isEmpty()) KEY_NEEDED else if (failed) KEY_WRONG else KEY_STORED))
+        add(Setting.Text(KEY_ROW, "", KEY_MAX))
+        if (key.isNotEmpty()) add(Setting.Action(KEY_REMOVE))
+    }
 
     private fun choice(rowKey: String, attr: Int, functions: Map<String, Int>): Setting? {
         val v = attrs[attr] ?: return null
@@ -100,11 +112,14 @@ public class RealmeWmTalk(
 
     override fun start(): List<WmFrame> {
         if (key.isEmpty()) {
-            log?.invoke("realme serial handshake key not set: nothing is sent")
+            log?.invoke("realme serial: no key yet, nothing is sent")
             return emptyList()
         }
-        return listOf(WmFrame(CMD_HELLO, random().also { challenge = it }))
+        key.decodeToString().let { ReportPrivacy.addSecret(it) }
+        return listOf(hello())
     }
+
+    private fun hello(): WmFrame = WmFrame(CMD_HELLO, random().also { challenge = it })
 
     override fun poll(): List<WmFrame> = if (authenticated) listOf(INFO_READ) else emptyList()
 
@@ -259,6 +274,8 @@ public class RealmeWmTalk(
     }
 
     override fun change(change: SettingChange): List<WmFrame>? {
+        if (change is SettingChange.Choice && change.key == KEY_ROW) return newKey(change.option.trim())
+        if (change is SettingChange.Press && change.key == KEY_REMOVE) return newKey("")
         if (!ready) return null
         when (change) {
             is SettingChange.Toggle -> when (change.key) {
@@ -284,6 +301,18 @@ public class RealmeWmTalk(
         }
     }
 
+    /** The key the user typed (or none: they removed it): kept by the app, and the handshake starts over with it. Nothing about it goes to a log. */
+    private fun newKey(text: String): List<WmFrame> {
+        key = text.encodeToByteArray()
+        keyChanged(key)
+        if (text.isNotEmpty()) ReportPrivacy.addSecret(text)
+        authenticated = false
+        failed = false
+        attrs.clear()
+        challenge = null
+        return if (key.isEmpty()) emptyList() else listOf(hello())
+    }
+
     /** `02 attribute value` as command 4; the screens show it at once and the earbuds' own state is asked for again a moment later. */
     private fun write(attr: Int, value: Int): List<WmFrame> {
         attrs[attr] = value
@@ -295,6 +324,16 @@ public class RealmeWmTalk(
 
     public companion object {
         public const val SOUND_KEY: String = "op_wm_sound_effect"
+
+        /** The key's rows: a line to type it into, a button to remove it, and what state it is in ([KEY_NEEDED], [KEY_WRONG], [KEY_STORED]). */
+        public const val KEY_ROW: String = "op_wm_key"
+        public const val KEY_REMOVE: String = "op_wm_key_remove"
+        public const val KEY_STATE: String = "op_wm_key_state"
+        public const val KEY_GROUP: String = "oneplus_wm_key"
+        public const val KEY_NEEDED: String = "needed"
+        public const val KEY_WRONG: String = "wrong"
+        public const val KEY_STORED: String = "stored"
+        private const val KEY_MAX = 128
 
         internal const val CMD_HELLO = 1
         internal const val CMD_AUTH = 2

@@ -45,11 +45,14 @@
     "op_sw_9": "setting_op_sw_9",
     "op_tap_level": "setting_op_tap_level",
     "op_volume_enhancer": "setting_op_volume_enhancer",
-    "op_wm_sound_effect": "setting_op_wm_sound_effect"
+    "op_wm_sound_effect": "setting_op_wm_sound_effect",
+    "op_wm_key": "setting_op_wm_key",
+    "op_wm_key_state": "setting_op_wm_key_state"
   },
   "notes": {
     "op_codec": "setting_op_codec_note",
-    "op_personal_noise_test": "setting_op_pn_note"
+    "op_personal_noise_test": "setting_op_pn_note",
+    "op_wm_key": "setting_op_wm_key_note"
   },
   "groups": {
     "oneplus_bass": "setting_group_op_bass",
@@ -62,13 +65,15 @@
     "oneplus_touch_both": "setting_group_op_touch_both",
     "oneplus_wm_anc": "setting_group_op_wm_anc",
     "oneplus_wm_fk": "setting_group_op_wm_fk",
-    "oneplus_wm_sound": "setting_group_op_wm_sound"
+    "oneplus_wm_sound": "setting_group_op_wm_sound",
+    "oneplus_wm_key": "setting_group_op_wm_key"
   },
   "action_start": {
     "op_eq_new": "setting_op_eq_new",
     "op_personal_noise_apply": "setting_op_pn_apply",
     "op_personal_noise_cancel": "setting_op_pn_cancel",
-    "op_personal_noise_test": "setting_op_pn_test"
+    "op_personal_noise_test": "setting_op_pn_test",
+    "op_wm_key_remove": "setting_op_wm_key_remove"
   },
   "options": {
     "t_op_codec": {
@@ -178,6 +183,20 @@
       "bright": [
         "setting_op_wm_se_bright"
       ]
+    },
+    "t_op_wm_key_state": {
+      "*": [
+        "setting_op_wm_key_needed"
+      ],
+      "needed": [
+        "setting_op_wm_key_needed"
+      ],
+      "wrong": [
+        "setting_op_wm_key_wrong"
+      ],
+      "stored": [
+        "setting_op_wm_key_stored"
+      ]
     }
   },
   "confirm": {
@@ -195,11 +214,13 @@
     "op_noise_mode": "t_op_noise_mode",
     "op_personal_noise_result": "t_op_personal_noise_result",
     "op_spatial": "t_op_spatial",
-    "op_wm_sound_effect": "t_op_wm_sound_effect"
+    "op_wm_sound_effect": "t_op_wm_sound_effect",
+    "op_wm_key_state": "t_op_wm_key_state"
   },
   "option_prefixes": {},
   "information_words": [
-    "op_personal_noise_result"
+    "op_personal_noise_result",
+    "op_wm_key_state"
   ],
   "strings": {
     "setting_group_op_personal_noise": "Personalized noise cancellation",
@@ -220,6 +241,22 @@
     "setting_group_op_wm_anc": "ANC button",
     "setting_op_wm_se_bass": "Bass Boost+",
     "setting_op_wm_se_balanced": "Balanced",
-    "setting_op_wm_se_bright": "Bright"
+    "setting_op_wm_se_bright": "Bright",
+    "setting_group_op_wm_key": "Official app's key",
+    "setting_op_wm_key": "Enter the key",
+    "setting_op_wm_key_state": "Key",
+    "setting_op_wm_key_note": "These earbuds need the official app's HMAC key before they answer. PairFree does not ship it: type it in once. It is kept on this device only, used for every earbud of this family, and never put in a report.",
+    "setting_op_wm_key_hint": "The official app's HMAC key",
+    "setting_op_wm_key_save": "Save the key",
+    "setting_op_wm_key_remove": "Remove the stored key",
+    "setting_op_wm_key_needed": "The earbuds need the official app's HMAC key",
+    "setting_op_wm_key_wrong": "The earbuds refused the key: it looks wrong. Enter it again.",
+    "setting_op_wm_key_stored": "A key is stored on this device"
+  },
+  "text_dialogs": {
+    "op_wm_key": {
+      "hint": "setting_op_wm_key_hint",
+      "confirm": "setting_op_wm_key_save"
+    }
   }
 }

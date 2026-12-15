@@ -58,6 +58,20 @@ class OneplusRealmeTest {
     }
 
     @Test
+    fun theBudsAir3HasTheAppsStrongAndWeakNoiseLevels() {
+        // IotHeadsetManager.D lists the levels as the app's 1 (strong) and 8 (weak); TLHeadsetConnectionImp.O5 writes them as the wire values 0x08 and 0x04.
+        val s = session("realme Buds Air 3")
+        s.start()
+        s.receive(reply(0x010C, 0, 1, 1, 0x08))
+        fun write(change: SettingChange) = hex(parsed(s.change(change)!!.single()))
+        val row = rows(s).filterIsInstance<Setting.Choice>().first { it.key == OneplusSession.STRENGTH_KEY }
+        assertEquals(listOf("strong", "light"), row.options)
+        assertEquals("strong", row.value)
+        assertEquals("0404" to "010104", write(SettingChange.Choice(OneplusSession.STRENGTH_KEY, "light")))
+        assertEquals("0404" to "010108", write(SettingChange.Choice(OneplusSession.STRENGTH_KEY, "strong")))
+    }
+
+    @Test
     fun touchKeysAreWrittenWithTheAppsFunctionBytes() {
         val s = session("realme Buds Air 5 Pro")
         s.start()

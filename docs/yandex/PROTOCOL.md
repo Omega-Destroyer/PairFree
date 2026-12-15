@@ -13,7 +13,7 @@ the names are stable for this build only). The app's own log strings (`GattSetup
 
 It is **not** a maker of another chip family (no GAIA, no Airoha RACE, no BMAP). It is Yandex's own
 **protobuf-over-GATT** protocol, called **cherry** inside the app (`com.yandex.cherry.lib.bluetooth...`),
-with a second generation of the same stack the app calls **nota** and a metrics channel it calls **quark**.
+and two more families of the same app that share the envelope: **nota** (Yandex's own wearable voice-recorder pin, a different product, section 2b) and **monocle** (section 2b). `quark` is the name of monocle's second channel, not a device.
 
 - Every request is a serialised `satelite.Protocol.Request` protobuf.
 - Every reply and every notification is a serialised `satelite.Protocol.Response` protobuf.
@@ -47,7 +47,7 @@ which returns a pair of *(characteristic, service)* for a protocol family and ch
 | metrics | `664578b6-c390-42d8-956e-c1ae8b646436` | `ea85aa00-e701-4d5d-96b9-f38ae3d7ee16` | notify | `qff` (`c3d.h` → `nj6.e`), `zap.h` |
 | metrics | `664578b6-c390-42d8-956e-c1ae8b646436` | `ea85aa00-e701-4d5d-96b9-f38ae3d7ee17` | write | `zap.h`, `d1d.c` via `c3d.i` |
 
-For the cherry and blueberry families `zap.h` returns a pair for the state channel only and rejects the others with "Cherry connection supports only the state channel"; the audio and metrics services are advertised by the earbuds (see the #249 report) but this app does not use them for Drops. The rows for those two channels describe the app's generic transport, not traffic it sends to this family.
+Two transports of the app are in this table. The newer one maps a channel to its characteristics in `zap.h` (family and channel enums `pzq` and `i1r`); for the cherry and blueberry families it returns a pair for the **state channel only** and rejects the others with "Cherry connection supports only the state channel". The rows for the audio and metrics services are the older `c3d` connection helper's, which `d1d` still writes the heartbeat and metrics frames through (section 9); none of them is a setting. PairFree opens the state service only.
 
 The three service UUIDs are exactly the three in the PairFree device report for Yandex Дропс (issue #249,
 which lists SDP services), which is independent confirmation that this is the protocol the earbuds speak.
@@ -87,6 +87,22 @@ switched through the app's own buttons, confirms the transport and answers the q
   before each.
 - The noise-mode writes went through the app's own buttons (Активно, Прозрачно, Выключено), and the device
   accepted them: the plain mode is enough to change the setting.
+
+## 2b. The other families in the same app (nota, monocle, blueberry)
+
+`defpackage.zap.h` is the one place that names every family's services, so it settles which channel belongs to which family (checked 2026-12-15 against `pzq`: MONOCLE 0, MONOCLE_LITE 1, NOTA 2, CHERRY 3, BLUEBERRY 4; `i1r` channels AUDIO 0, STATE 1, METRICA 2, QUARK 3; `h1r` WRITE 0, NOTIFY 1):
+
+| Family | State service | Other channels in `zap.h` |
+|---|---|---|
+| cherry (Yandex Drops), blueberry | `14bfa8af-f184-4487-ba10-c23450958a95` (write `...a96`, notify `...a97`) | none ("Cherry connection supports only the state channel") |
+| monocle, monocle lite | the same state service | quark: service `BAAAAAAD-C0DE-FACE-DEAD-BEEFCAFE1234`, write `...1337`, notify `...1248`; audio and metrica rejected ("monocle doesn't support audio protocol channel") |
+| nota | the same state service | audio: service `b902d70e-9ddf-4454-bf5f-a251294ce190`, write `...ce192`, notify `...ce191` (this is an **audio** channel, not the state channel); metrica: service `664578b6-c390-42d8-956e-c1ae8b646436`, write `ea85aa00-e701-4d5d-96b9-f38ae3d7ee17`, notify `...ee16` |
+
+`DeviceInfo.platform` (`it8`) names the family the device reports once it is connected: UnknownPlatform 0, Cherry 23, Nota 36, Monocle 37, MonocleLite 40, Blueberry 41. The device-type byte of the advertisement (`kn3`, 39 types) is the same numbering.
+
+- **Nota is the "Yandex Pin"**, a wearable voice recorder (`nota_*` strings: battery, find device, play sound, firmware, "Jeeves" requests), on Bluetooth LE (`fqj` opens it with the LE default; the cherry path in `pf` uses BR/EDR). It is the only family that authenticates (section 7). Binding it to an account needs an owner certificate the app downloads from Yandex's server (`msk`, path `nota/v1/owner_certificate`; errors "Nota rejected owner binding", "Account has no access to the Nota device"). That is server authentication, which PairFree never performs: blocked, see the registry item `yandex-nota`.
+- **Monocle** has an enum entry, the channel mapping above, a platform value and one log line ("Successfully registered monocle device", `wes`); the app holds no product name, string, screen or control for it. PairFree's session speaks the state service, so a monocle that lists the same service gets the same property reads; nothing is built for it beyond that.
+- **Blueberry** (advertisement byte 41, platform 41) takes the cherry path (`exl`, `fhf`, `zap.h`): the same messages. Which retail product it is, the app does not say.
 
 ## 3. Framing
 
@@ -219,6 +235,10 @@ The per-property byte layouts are in `settings.md`; the values in `controls.json
 `ActionSoundPromptPlayRequest` (sound id 1) exists as a message but is not reachable through this
 `ActionRequest` in this build.
 
+**Which of these the app builds.** A search of every `defpackage` class for the generated request types (2026-12-15) finds a builder for AssistantPlay (the spotter and assistant sounds), TimeSync, the stored-audio and stored-event transfers, TransmitAudio, ResetToDefault, RemoveStoredAudio, SwitchToShippingMode, SetVolumeLevel, PhoneCall, GetStoredAudioSegment, ResetCaseMaxLevel, Play, Pause, Forward and Backward (the last four and SetVolumeLevel and PhoneCall come from the assistant's voice directives, not from a control). FindEarphone, ConnectBtDevice, DisconnectBtDevice, ForgetBtDevice, AnswerCall, HangCall, GetEarSensorData, SyncQuasarConfig, the embedded-audio actions, the audio-config pair and RebootDevice exist in the schema only: no class builds them, so the app never sends them and no reply is known. An earlier version of this package said FindEarphone was built in `d1d.c`; it is not.
+
+Result codes (`wi`, field 1 of every response): Unknown 0, Success 1, Failure 2, InvalidState 3, InvalidValue 4.
+
 ## 7. Session and authentication (NOTA)
 
 The app can talk to a device in two modes: **plain** and **authenticated**. It starts plain.
@@ -243,10 +263,7 @@ The app can talk to a device in two modes: **plain** and **authenticated**. It s
    `AES/GCM/NoPadding` unwrapping of the 32-byte `wrapped_key` under the wrap key. The app holds no
    long-term secret for this beyond the device's own public key; the keys are per device.
 
-**Consequence for PairFree:** commands can be attempted plain first. If the earbuds answer
-`auth_required` (field 16 in the response), the NOTA handshake above is mandatory before any setting can
-be written. Whether the Drops firmware actually demands it is not established from static reading alone
-(see `OPEN.md`).
+**Consequence for PairFree:** the HCI capture (section 2a) shows the Drops firmware answering plain requests, so the cherry session sends plain `GetProp` and `SetProp` and builds no authenticated session. The key derivation above is the nota family's: it needs a binding the app makes with a Yandex-signed owner certificate fetched from the vendor's server (section 2b), which PairFree cannot obtain (hard rule: no vendor server). If other firmware answers `auth_required`, PairFree records it and shows it in the device report (`authentication required: true`); nothing is sent that it cannot seal. The registry item `yandex-auth-firmware` asks for the one recording that would show it.
 
 ## 8. Worked examples
 
@@ -305,3 +322,23 @@ length 2; `08` = field 1 (mode), `02` = On.
    `PropUpdateNotification`.
 4. Write settings as `SetProp` with only the changed properties, and check `SetPropStatus` per property.
 5. Handle `auth_required` with the NOTA session if the device asks for it.
+
+## 11. What PairFree builds (2026-12-15)
+
+`YandexSession` (`android/protocol/.../yandex/`) is one `Talk` over the state service, opened on the classic radio first and over LE next (`brands/Yandex.kt`, `GattSpec.classic`). It sends `GetProp{all}` and `GetPropsInfo` on connecting and a battery `GetProp` every 30 seconds, and accepts only a closed list of messages: the two reads (never type 13, the security key material), a `SetProp` of anc (mode 1..4), the equalizer (as many floats as the earbuds named bands), ai_voice (auto start 0..3, keywords 0 and 100..116, notify 0..2, filtering 0..3), gestures (slots 0..6), ear detection and multipoint, and one action: `TimeSync`, once, when `DeviceInfo.time_synced` says the clock is not set. A message goes out as one frame `00` + protobuf (longer than the MTU is refused); notifications are reassembled from `00` and `01` frames.
+
+| Row | Message | Evidence |
+|---|---|---|
+| noise control (shared) | `SetProp{anc{mode}}`, Off 1, On 2, Transparent 3 | captured (`vectors.json`) |
+| adaptive noise control | `SetProp{anc{mode 4}}`; off goes back to mode 2 | enum `tp0`; mode 4 not captured |
+| Alice in the earbuds | `SetProp{ai_voice{auto_start 1 or 0, keywords as held}}` | `r4t`, `lz6.setSpotterEnabled`; not captured |
+| wake phrase and five command switches | `SetProp{ai_voice{keywords}}` in the order of `yv8` | captured byte for byte |
+| extra filtering, sound on a command | `SetProp{ai_voice{filtering 8 / notify 5}}` | enum names only |
+| touch controls | `SetProp{gestures{left, right, enabled}}`, written whole | schema only; the app reads it (`a7d`) |
+| in-ear detection, two devices at once | `SetProp{ear_detect{enabled}}`, `SetProp{multipoint{mode}}` (On 0, Off 1) | schema only |
+| equalizer | `SetProp{equalizer{points}}` over the bands of `GetPropsInfo` | schema only; shown unconfirmed |
+| paired devices | read only: how many and their state | schema; names and addresses are never shown or reported |
+
+Where the earbuds' reply to any of these differs, the device report's `Last answer to a write` and `Writes the earbuds refused` lines say how (SetPropStatus per property). `authentication required: true` on its first line means the firmware wants the NOTA session (section 7): blocked: the session needs an owner certificate from the vendor's server (server authentication); checked: `msk`, `lk3`, `fk3` and the registry item `yandex-nota-pin`.
+
+Never sent (`data/unused_ids.json`, each with what was checked): firmware (`Ota`), `Activation`, `Log`, `Factory`, `SetHardwareParam`, `ResetToDefault`, `SwitchToShippingMode`, `ResetCaseMaxLevel`, `ForgetBtDevice`, `RemoveStoredAudio`, `RemoveStoredEvents`, `PhoneCall`, `SyncQuasarConfig`, `SessionStart`.

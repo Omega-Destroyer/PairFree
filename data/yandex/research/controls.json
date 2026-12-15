@@ -114,10 +114,39 @@
       "unused_reason": "firmware update traffic is on PairFree's Never send list; the control is recorded so the integrator knows the app has it, not offered"
     },
     {
-      "id": "ctl.alice_fast_commands",
-      "screen": "the fast-command configuration behind «Алиса в наушниках» (cherry_lite_alice_title)",
+      "id": "ctl.alice_toggle",
+      "screen": "the Drops screen of the assistant (defpackage.r4t)",
       "label": "Алиса в наушниках",
       "label_en": "Alice in the earbuds",
+      "note": "description cherry_lite_alice_description: Отвечает на голосовые команды и обращается к вам (Answers voice commands and talks to you)",
+      "kind": "toggle",
+      "read": [
+        "proto.get_prop"
+      ],
+      "write": [
+        "proto.set_prop_ai_voice"
+      ],
+      "layout": "SetProp.values.ai_voice (DeviceState field 4): auto_start_mode (field 1, enum p20: Off 0, On 1) and the keyword list the device holds (field 3). On when the device reports any mode but Unknown or Off.",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "values_en": {
+        "0": "Off",
+        "1": "On"
+      },
+      "models": [
+        "Yandex Drops"
+      ],
+      "defaults": "not stated by the app; the device reports auto_start_mode",
+      "evidence": "defpackage.gbp case 23 (lz6.setSpotterEnabled(Boolean), decompiled with jadx's fallback mode), defpackage.s20 (On/Off), defpackage.t0d, defpackage.d1d.c; strings cherry_lite_alice_title and cherry_lite_alice_description",
+      "status": "read"
+    },
+    {
+      "id": "ctl.alice_fast_commands",
+      "screen": "no screen: the five switches and the phrase come from the Yandex account's synced device config (peripheral_devices) and reach the earbuds through defpackage.w7c",
+      "label": "(no label in the app)",
+      "label_en": "Voice commands the earbuds act on without the phone (calls, track navigation, play and pause, volume, noise control, wake phrase)",
       "kind": "list",
       "read": [
         "proto.get_prop"
@@ -186,8 +215,9 @@
         "Yandex Drops"
       ],
       "defaults": "not stated by the app; the device reports the current values in AiVoiceValue",
-      "evidence": "defpackage.yv8 (the v7c switch groups become keyword lists and are sent as SetAiVoice), defpackage.w7c (FastCommandWorker sends them), defpackage.d1d.c (SetAiVoice branch builds SetProp), satelite.prop.AiVoice$AiVoiceValue, defpackage.s0g and defpackage.l20 (keyword names and numbers)",
-      "status": "read"
+      "evidence": "defpackage.yv8 (the v7c switch groups become keyword lists and are sent as SetAiVoice), defpackage.w7c (FastCommandWorker sends them), defpackage.d1d.c (SetAiVoice branch builds SetProp), satelite.prop.AiVoice$AiVoiceValue, defpackage.s0g and defpackage.l20 (keyword names and numbers); the configuration source is `jil`/`hld`/`fvh.onConfig` (PeripheralDevice config: commandSpotters call/answer, music navigation/playAndPause/volume, noiseCancelling/control, spotter Alisa|Yandex); the Russian strings and the assets hold no label for any of the switches",
+      "status": "read",
+      "note": "Order of the groups in the keyword list (yv8): calls, music navigation, noise control, play and pause, volume, phrase. defpackage.v7c: a calls, b navigation, c play and pause, d volume, e noise control, f phrase."
     }
   ]
 }

@@ -464,7 +464,7 @@
       "name": "Yandex Drops",
       "kind": "earbuds",
       "transport": [
-        "gatt-bredr"
+        "GATT on the classic radio (BR/EDR)"
       ],
       "bluetooth_names": [
         "Яндекс Дропс"

@@ -5415,12 +5415,245 @@
       "models": [
         "All Yandex products"
       ],
-      "status": "open",
-      "what": "Yandex is scaffolded (tools/new_brand.py): the session, the brand and the data are to be written from docs/yandex/ (docs/ADDING_A_VENDOR.md).",
+      "status": "built",
+      "what": "Yandex Drops (and the cherry and blueberry families) built from the Alice AI app 26.33.0 and the contributor's HCI capture, 2026-12-15: protobuf over GATT on the classic radio, battery, noise control with adaptive, the assistant's auto start and fast commands, touch controls, in-ear detection, multipoint, the equalizer where the earbuds name their bands. Not tried on any device.",
       "reported": "research pull request",
-      "needs": "The integration itself; no user input.",
       "read": [],
       "evidence": []
+    },
+    {
+      "id": "yandex-nota-pin",
+      "models": [
+        "Yandex Pin (the nota family)"
+      ],
+      "status": "blocked",
+      "rule": "server authentication",
+      "what": "Nota is Yandex's wearable voice-recorder pin, not earbuds. Its session needs a Yandex-signed owner certificate the app downloads from the vendor's server (path nota/v1/owner_certificate) and an authenticated key exchange; without it the device accepts nothing. PairFree sends nothing to a vendor server.",
+      "read": [
+        {
+          "path": "docs/yandex/PROTOCOL.md",
+          "what": "Sections 2b and 7: the family table from zap.h, the key derivation and the owner binding."
+        },
+        {
+          "path": "E:/Builds/research/review-apks/yandex/jadx/sources/defpackage/msk.java",
+          "what": "The request path of the owner certificate."
+        },
+        {
+          "path": "E:/Builds/research/review-apks/yandex/jadx/sources/defpackage/lk3.java",
+          "what": "The error text when the device rejects the owner binding."
+        },
+        {
+          "path": "E:/Builds/research/review-apks/yandex/jadx/sources/defpackage/fk3.java",
+          "what": "The ECDH secret, the 13-byte device id, the binding nonce and the NOTA-WRAP-K1 and NOTA-CMD-K1 keys."
+        },
+        {
+          "path": "E:/Builds/research/review-apks/yandex/jadx/resources/res/values/strings.xml",
+          "what": "The nota_* strings: battery, find device, play sound, firmware and the pin's recordings; no earbuds feature."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/review-apks/yandex/jadx/sources/defpackage",
+          "glob": "^msk\\.java$",
+          "pattern": "nota/v1/owner_certificate",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/review-apks/yandex/jadx/sources/defpackage",
+          "glob": "^lk3\\.java$",
+          "pattern": "Nota rejected owner binding",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/review-apks/yandex/jadx/sources/defpackage",
+          "glob": "^fk3\\.java$",
+          "pattern": "NOTA-WRAP-K1",
+          "expect": "some"
+        }
+      ],
+      "brand": "yandex",
+      "reported": "research pull request #272 and the brand build, 2026-12-15"
+    },
+    {
+      "id": "yandex-monocle",
+      "models": [
+        "monocle and monocle lite (internal family names)"
+      ],
+      "status": "not-applicable",
+      "what": "The app has no product, string, screen or control for the monocle families: they exist as enum entries, a channel mapping and one log line. PairFree's session already reads the same state service for any device that lists it.",
+      "read": [
+        {
+          "path": "docs/yandex/PROTOCOL.md",
+          "what": "Section 2b: the zap.h channel table and the platform values."
+        },
+        {
+          "path": "E:/Builds/research/review-apks/yandex/jadx/sources/defpackage/zap.java",
+          "what": "Monocle's state and quark channels, no audio or metrica; the only code that names the family's services."
+        },
+        {
+          "path": "E:/Builds/research/review-apks/yandex/jadx/sources/defpackage/wes.java",
+          "what": "The one log string that mentions registering a monocle device."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/review-apks/yandex/jadx/sources/defpackage",
+          "glob": "^zap\\.java$",
+          "pattern": "monocle doesn't support audio protocol channel",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/review-apks/yandex/jadx/sources/defpackage",
+          "glob": "^wes\\.java$",
+          "pattern": "Successfully registered monocle device",
+          "expect": "some"
+        }
+      ],
+      "brand": "yandex",
+      "reported": "research pull request #272 and the brand build, 2026-12-15"
+    },
+    {
+      "id": "yandex-desktop-gatt-bredr",
+      "models": [
+        "All Yandex products on Windows and Linux"
+      ],
+      "status": "needs-report",
+      "what": "The state service lives on the classic radio (GATT over BR/EDR). Android opens it as the Alice AI app does (connectGatt with the classic transport, GattSpec.classic); Windows and Linux open whatever GATT their Bluetooth stack finds on the address, with Windows' Bluetooth LE call, and nobody has tried whether either stack resolves a BR/EDR GATT service.",
+      "needs": "A connection report from a Windows or Linux computer with the Drops paired (the connect screen's failure message, or the Device tab's report), saying whether the state service was found.",
+      "read": [
+        {
+          "path": "desktop/windows/src/mingwX64Main/kotlin/WinRtGatt.kt",
+          "what": "Opens BluetoothLEDevice.FromBluetoothAddressAsync, an LE call."
+        },
+        {
+          "path": "desktop/linux/src/linuxX64Main/kotlin/LinuxGatt.kt",
+          "what": "BlueZ D-Bus: services of the device object, whichever bearer resolved them."
+        },
+        {
+          "path": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands/Yandex.kt",
+          "what": "Tries the classic radio first and Bluetooth LE next."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands",
+          "glob": "^Yandex\\.kt$",
+          "pattern": "classic = true",
+          "expect": "some"
+        }
+      ],
+      "brand": "yandex",
+      "reported": "research pull request #272 and the brand build, 2026-12-15"
+    },
+    {
+      "id": "yandex-auth-firmware",
+      "models": [
+        "Yandex Drops on firmware other than the one captured"
+      ],
+      "status": "needs-report",
+      "what": "The captured Drops firmware answers plain requests. The app starts a session only when a reply carries auth_required (field 16); PairFree records that and says so in the device report, but cannot open the session (yandex-nota-pin). Whether other firmware asks is not known.",
+      "needs": "A device report (Device tab) of any Yandex earbuds that shows 'authentication required: true' on its Messages read line.",
+      "read": [
+        {
+          "path": "docs/yandex/PROTOCOL.md",
+          "what": "Sections 2a and 7: the capture and the plain path the app takes."
+        },
+        {
+          "path": "E:/Builds/research/review-apks/yandex/jadx/sources/defpackage/ghg.java",
+          "what": "The session object treats auth_required as the start of a session; a device that does not ask is never authenticated."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/yandex",
+          "glob": "^YandexSession\\.kt$",
+          "pattern": "authRequired",
+          "expect": "some"
+        }
+      ],
+      "brand": "yandex",
+      "reported": "research pull request #272 and the brand build, 2026-12-15"
+    },
+    {
+      "id": "yandex-unverified-properties",
+      "models": [
+        "Yandex Drops"
+      ],
+      "status": "needs-report",
+      "what": "The touch controls, in-ear detection, multipoint, the assistant's filtering and notify modes and the equalizer are built from the schema's field numbers and enums: the app reads them (GetProp) and has no screen or call that writes them, and the capture holds only the noise mode and the assistant's keyword write. PairFree shows each row only when the earbuds send the property, and marks the equalizer unconfirmed (its gain unit and range come from GetPropsInfo, which the app never sends).",
+      "needs": "A device report (Device tab) and a few words from Drops owners who change these rows in PairFree, saying whether the earbuds follow them; the report's 'Equalizer:' line names the bands and range the earbuds sent.",
+      "read": [
+        {
+          "path": "E:/Builds/research/review-apks/yandex/jadx/sources/defpackage/q1q.java",
+          "what": "Parses every property of a GetProp reply, gestures included; no writer of gestures, ear detection, multipoint or the equalizer exists in the app."
+        },
+        {
+          "path": "E:/Builds/research/review-apks/yandex/jadx/sources/defpackage/a7d.java",
+          "what": "Maps the gestures property to the app's own model; nothing builds a SetProp for it."
+        },
+        {
+          "path": "docs/yandex/settings.md",
+          "what": "The fields and enums of every property."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/review-apks/yandex/jadx/sources/defpackage",
+          "glob": "^a7d\\.java$",
+          "pattern": "getTrippleClick",
+          "expect": "some"
+        },
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/yandex",
+          "glob": "^YandexSession\\.kt$",
+          "pattern": "eqConfirmed",
+          "expect": "some"
+        }
+      ],
+      "brand": "yandex",
+      "reported": "research pull request #272 and the brand build, 2026-12-15"
+    },
+    {
+      "id": "yandex-blueberry-and-model-names",
+      "models": [
+        "blueberry (advertisement byte 41) and every Yandex earbud other than the Drops"
+      ],
+      "status": "needs-report",
+      "what": "The app carries codenames, not product names: blueberry takes the same path as cherry (exl, fhf) and the product behind it is not named. PairFree recognises the Drops by their Bluetooth name (the app's own strings) and any device that lists the state service.",
+      "needs": "The connect screen's Missing your earbuds? report or a device report of any other Yandex earbuds: their Bluetooth name and the DeviceInfo platform on the Device line.",
+      "read": [
+        {
+          "path": "E:/Builds/research/review-apks/yandex/jadx/sources/defpackage/kn3.java",
+          "what": "The 39 device types of the advertisement byte, by codename."
+        },
+        {
+          "path": "E:/Builds/research/review-apks/yandex/jadx/sources/defpackage/exl.java",
+          "what": "The two types the cherry stack accepts: cherry 23 and blueberry 41."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/review-apks/yandex/jadx/sources/defpackage",
+          "glob": "^kn3\\.java$",
+          "pattern": "blueberry",
+          "expect": "some"
+        }
+      ],
+      "brand": "yandex",
+      "reported": "research pull request #272 and the brand build, 2026-12-15"
+    },
+    {
+      "id": "yandex-device-art",
+      "models": [
+        "Yandex Drops"
+      ],
+      "status": "open",
+      "what": "The Drops have no device drawing yet (tools/device_art/yandex, assets/devices/yandex, gen_device_art.py's TRACED list): the screens use the generic drawing until one is traced from the product pictures the app itself ships (res/drawable/cherry_*_left.webp, _right, _case_open and _close, in five colours).",
+      "needs": "Tracing; no user input.",
+      "read": [],
+      "evidence": [],
+      "brand": "yandex",
+      "reported": "research pull request #272 and the brand build, 2026-12-15"
     }
   ]
 }

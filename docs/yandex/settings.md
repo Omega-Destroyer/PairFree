@@ -14,7 +14,8 @@ so the labels are Russian; `label_en` in `controls.json` is a translation for th
 |---|---|---|
 | Drops device card | title "Дропс", device image, left/right/case battery | `cherry_device_title`, `cherry_device_image_description`, `cherry_left_battery_status_icon_description`, `cherry_right_battery_status_icon_description`, `cherry_case_battery_status_icon_description` |
 | "Шумоподавление" section | four noise-control modes with icons | `cherry_anc_title`, `cherry_anc_mode_active`, `cherry_anc_mode_disabled`, `cherry_anc_mode_transparent`, `cherry_anc_mode_adaptive`, list built in `defpackage.v45` |
-| Pairing/onboarding | instructions, permissions, "Подключить" | `cherry_lite_*` strings, screen `defpackage.r4t` |
+| "Алиса в наушниках" | one switch, title `cherry_lite_alice_title` ("Алиса в наушниках"), description `cherry_lite_alice_description` ("Отвечает на голосовые команды и обращается к вам"); it sets `AiVoice.auto_start_mode` (On 1 / Off 0) and sends the keyword list the device holds with it | screen `defpackage.r4t`, `lz6.setSpotterEnabled` (class `defpackage.gbp`, case 23; decompiled with jadx's fallback mode, which gave the assembly of the method) |
+| Pairing/onboarding | instructions, permissions, "Подключить" | `cherry_lite_*` strings |
 | Firmware update | progress "Обновление %1$d%%", "Загружаем прошивку" | `cherry_lite_update_progress`, `cherry_lite_updating`, `cherry_lite_restart` |
 
 There is **no** equalizer, gesture, multipoint, in-ear or volume screen for these earbuds in this build:
@@ -97,10 +98,14 @@ not from a table in the app.
 | keywords_handling_temporaly_disabled | 6 | bool | keyword handling temporarily off |
 | keyword_addtional_filtering_mode | 8 | enum | additional keyword filtering (`defpackage.j20`: NoAdditionalFiltering 0, WhenAncOn 1, WhenAncOnAndTransparent 2, AllAncModes 3) |
 
-`AiVoiceMeta` holds `supported_modes` field 1 (repeated enum). The app writes this property for the
-"Алиса в наушниках" feature (string `cherry_lite_alice_title`): `defpackage.yv8` turns the fast-command
-switches of `defpackage.v7c` into the keyword list and sends it as `SetAiVoice` (`defpackage.t0d`), and
-`defpackage.d1d.c` builds the `SetProp`. The keyword values (`defpackage.l20`) are not sequential:
+`keywords_notify_enabled` (`n20`): KeywordsNotifyOff 0, KeywordsNotifyOn 1, KeywordsNotifyWithStartRecording 2. The app never writes fields 5, 6 or 8; PairFree offers 5 and 8 as rows because the schema names them (their effect is read from the enum names only).
+
+`AiVoiceMeta` holds `supported_modes` field 1 (repeated enum). The app writes this property from two places:
+
+1. **The "Алиса в наушниках" switch** (screen `defpackage.r4t`, `lz6.setSpotterEnabled(Boolean)`): `SetAiVoice(auto_start, keywords)` with `auto_start_mode` On 1 or Off 0 (`s20.c` / `s20.b`) and the keyword list the device state holds (`dv8.m`). The switch shows on when the device reports any mode but Unknown or Off (WithBuffering and WithSpotterPhrase count as on).
+2. **The fast commands** (`defpackage.w7c`, `FastCommandWorker`): `defpackage.yv8` turns the five switches and the phrase of `defpackage.v7c` into the keyword list, in the order calls (Accept 111, Hangup 112, Reject 113), music navigation (Next 106, Back 108, Forward 107), noise control (NoiceReductionOn 114, Off 115), play and pause (Continue 103, Play 102, Pause 105, Enough 116, Stop 104), volume (Louder 110, Quieter 109), then the phrase (Alice 100 or Yandex 101); an empty list becomes the one word Unknown 0; it sends `SetAiVoice(null, list)`, no auto start. **No screen of the app holds these switches**: the configuration comes from the Yandex account's server-synced device config (`peripheral_devices`: `commandSpotters` call/answer, music navigation, play and pause, volume, noise-cancelling control, and `spotter` Alisa or Yandex; read in `jil`, `hld`, `fvh`), and the APK holds no label for any of them (searched the Russian strings and the assets). PairFree therefore words them itself, from the keyword names (data/yandex/rows.json).
+
+The keyword values (`defpackage.l20`) are not sequential:
 
 | Raw | Name |
 |---|---|
@@ -135,7 +140,7 @@ switches of `defpackage.v7c` into the keyword list and sends it as `SetAiVoice` 
 | timestamp | 2 | int64 | device clock |
 | ready_for_ota | 3 | bool | the device accepts a firmware update now |
 | device_parts | 4 | repeated `DevicePartInfo` | one entry per part |
-| master_part | 5 | enum `DevicePart` | LEFT, RIGHT, CASE, MAIN, UNKNOWN |
+| master_part | 5 | enum `DevicePart` (`vs8`) | UnknownPart 0, EarphoneLeft 1, EarphoneRight 2, ChargeCase 3, MainDevice 4 |
 | bluetooth_name | 6 | string | the name the device reports |
 | logs_mode | 7 | enum | logging mode |
 | platform | 8 | enum | device platform |
@@ -143,11 +148,24 @@ switches of `defpackage.v7c` into the keyword list and sends it as `SetAiVoice` 
 | time_synced | 10 | bool | clock has been set |
 | protocol_version | 11 | uint32 | protocol version the device speaks |
 
-`DevicePartInfo`: `part` 1 (enum `DevicePart`: LEFT, RIGHT, CASE, MAIN, UNKNOWN — proto values 0..4), `device_id` 2 (string),
+`DevicePartInfo`: `part` 1 (enum `DevicePart`, `vs8`: UnknownPart 0, EarphoneLeft 1, EarphoneRight 2, ChargeCase 3, MainDevice 4), `device_id` 2 (string),
 `fw_versions` 3 (repeated `PartFwVersion`), `box_state` 4 (enum: BoxUnknown 0, InBoxClosed 1, InBoxOpen 2, OutBox 3). `PartFwVersion`: `type` 1 (enum), `version` 2 (string).
 
 This property is how a build reads the firmware version and the model's own name; the app shows neither
 in the Drops screen of this build.
+
+Value tables read from the app's enums (2026-12-15):
+
+| Field | Enum | Values |
+|---|---|---|
+| `platform` 8 | `it8` / `jt8` | UnknownPlatform 0, Cherry 23, Nota 36, Monocle 37, MonocleLite 40, Blueberry 41 |
+| `color` 9 | `ps8` | UnknownColor 0, Black 1, White 2, Violet 3, Gray 4, Silver 5, Gold 6, Pink 7, Blue 8, Green 9, Orange 10 (the app's own product pictures are black, copper, cyan, violet and white) |
+| `logs_mode` 7 | `dt8` | LogsModeUnknown 0, Uart 1, Bluetooth 2, UartBluetooth 3 |
+| `PartFwVersion.type` 1 | `bt8` | UnknownFirmware 0, Main 1, Npu 2, AncCoef 3, AncGain 4, NetCore 5, ActionsFirmwareManifest 6, Boot 7, Param 8, Recovery 9, System 10, Sdfs 11, ResA 12, ResB 13, Fonts 14, SdfsK 15, Watch 16, Udisk 17, Temp 18, RecoveryNet 19 |
+| `box_state` 4 | `ns8` | BoxUnknown 0, InBoxClosed 1, InBoxOpen 2, OutBox 3 |
+| `SetPropStatus.status` 2 | `w3o` | Unknown 0, Sucessful 1, ReadOnly 2, InvalidValue 3 |
+| `SessionStartResponse.status` | `o3o` | Ok 0, NotBound 1 |
+| `AncValue.level` 3 | `rp0` | LevelUnknown 0, LevelLow 2, LevelHigh 3 (the app has no control for it) |
 
 ## 6. Gestures (property type 6)
 

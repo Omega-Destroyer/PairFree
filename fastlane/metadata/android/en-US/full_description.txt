@@ -35,6 +35,7 @@ Supported brands (models; tried on):
 • Dell: 9 headsets, earbuds and a speakerphone; tried on the EB525
 • Fairphone: Fairbuds, Fairbuds 2 and XL, none tried yet
 • Moondrop: 45 earbuds and headphones, and 19 USB products on Windows, none tried yet
+• Yandex: Yandex Drops, none tried yet
 
 Each is built from the brand's own app, checked against open-source projects and device reports.
 
@@ -50,7 +51,6 @@ What it controls, on the models that have each:
 • Settings only one brand has, such as Sony's speak-to-chat, Bose's listening modes, JBL's TalkThru, Sennheiser's Auracast or the AirPods' Conversation Awareness
 • A status notification with the battery and buttons for noise control and game mode
 • A home screen widget with buttons for noise control choices and EQ profiles
-• Yandex: models, none tried yet
 
 PairFree shows only what your earbuds support. For models not marked as tried, please send a device report (Device tab). Record from the official app saves, on your phone, what the brand's app sends your earbuds, with the address and serial number masked.
 

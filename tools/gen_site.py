@@ -278,11 +278,15 @@ BRANDS = [
     dict(
         slug="yandex", page="yandex", name="Yandex", app="Alice AI",
         title="Open-source Alice AI alternative",
-        lead="PairFree is a free, open-source Android and Windows app that controls Yandex earbuds and headphones without the Alice AI app: no account, no internet access.",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Yandex Drops without the Alice AI app: no account, no internet access.",
         does=[
-            "SCAFFOLD: what PairFree controls for Yandex.",
+            "Battery for each earbud and the case.",
+            "Noise control: off, noise cancelling, adaptive and transparency.",
+            "The assistant's auto start, its wake phrase and the voice commands the earbuds act on without the phone.",
+            "Touch controls for each earbud, in-ear detection and connecting to two devices at once.",
+            "The equalizer, when the earbuds name their bands.",
         ],
-        notes="Yandex support is read from the Alice AI app. It has not been tried with PairFree on any product yet.",
+        notes="Yandex support is read from the Alice AI app (26.33.0) and from a recording of it with a pair of Drops, and checked against PairFree run on virtual earbuds. It has not been tried with PairFree on real earbuds yet; most of the settings are built from the messages the app handles, not from a screen of it.",
     ),
 ]
 

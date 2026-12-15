@@ -149,12 +149,12 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Sennheiser](docs/devices/sennheiser.md) | 29 | Momentum 5 Wireless |
 | [Jabra](docs/devices/jabra.md) | 34 | Jabra Elite 7 Active, Jabra Elite Active 75t |
 | [Skullcandy](docs/devices/skullcandy.md) | 56 | — |
-| [Huawei and Honor](docs/devices/huawei.md) | 52 | — |
+| [Huawei and Honor](docs/devices/huawei.md) | 52 | HUAWEI Eyewear 2 |
 | [Baseus](docs/devices/baseus.md) | 140 | — |
 | [Dell Audio](docs/devices/dell.md) | 9 | EB525 |
 | [Fairphone](docs/devices/fairbuds.md) | 5 | — |
 | [Moondrop](docs/devices/moondrop.md) | 80 | Space Travel 2, MOONDROP PILL |
-| **Total: 22 brands** | **1139** | **49 tried** |
+| **Total: 22 brands** | **1139** | **50 tried** |
 <!-- devices-summary:end -->
 
 ## Coming next

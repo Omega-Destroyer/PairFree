@@ -13,8 +13,12 @@ def products():
     return json.loads((device_pages.ROOT / "data/huawei/devices.json").read_text(encoding="utf-8"))["products"]
 
 
+def reports(product):
+    return [r for r in product.get("reports", []) if (device_pages.ROOT / r).exists()]
+
+
 def summary():
-    return {"brand": "Huawei and Honor", "models": len(products()), "tested": []}
+    return {"brand": "Huawei and Honor", "models": len(products()), "tested": sorted(p["name"] for p in products() if reports(p))}
 
 
 def coverage(product):
@@ -44,9 +48,11 @@ def table():
         evidence = "Bundled APK" if source.startswith("apk") and source != "apk_catalogue" else "Catalogue"
         if "openfreebuds" in source or "capture_reference" in source:
             evidence = "Bundled APK and public research" if source.startswith("apk") else "Public research"
-        status = "Catalogue only" if "report_only" in product["features"] else "Awaiting PairFree hardware test"
-        cells = [product["name"], coverage(product), evidence, status]
-        rows.append("<tr>" + "".join(f"<td>{escape(cell)}</td>" for cell in cells) + "</tr>")
+        found = reports(product)
+        name = f'<a href="{escape(device_pages.TO_ROOT + found[0])}">{escape(product["name"])}</a>' if found else escape(product["name"])
+        status = "Tested" if found else ("Catalogue only" if "report_only" in product["features"] else "Awaiting PairFree hardware test")
+        cells = [name, escape(coverage(product)), escape(evidence), status]
+        rows.append("<tr>" + "".join(f"<td>{cell}</td>" for cell in cells) + "</tr>")
     return "\n".join([START, "<table>", "<tr><th>Model</th><th>PairFree controls</th><th>Evidence</th><th>Status</th></tr>", *rows, "</table>", END])
 
 

@@ -242,12 +242,6 @@
       "reported": "issue #192"
     },
     {
-      "id": "realme-dizo-earbuds",
-      "brand": "realme",
-      "what": "realme and DIZO earbuds (realme Buds Air 5, Air7, Air7 Pro, Air 8, Wireless 3 Neo, Wireless 5 ANC, T100, T200x, T200 Lite, T300, T310, T500 Pro): PairFree takes them for OnePlus ('taken for oneplus, but PairFree cannot control this one') because they share the HeyMelody service 0000079a-d102-11e1-9b23-00025b00a5a5. The realme Link app is not in the Reference APKs folder (realme_Store is another app); QuickBuds' research holds 140 models of the HeyMelody and realme Link lists (E:/Builds/research/quickbuds-2026-12-06, realme_dizo_table.md); a research package for realme Link 5.5.514.6702 is open as pull request #291. Registry: oneplus-realme-buds. Issues #328 (Buds Air7, 0.24.1) and #331 (TechLife Buds T100, 0.24.1) are taken for OnePlus the same way; they stay open while pull request #291 is open.",
-      "reported": "issues #113 #120 #121 #122 #123 #124 #133 #139 #145 #165 #169 #170 #235 #241 #246 #250 #252 #258 #260 #262 #263 #279 #283 #289; pull request #291; issues #328 #331; issues #344 (Buds Air6 Pro), #349 (Buds Air7 Pro), #360 (Buds Wireless 3 Neo), #362 (Buds T01), #364 (Buds T300), #365 (Buds T200x), #366 (Buds Air8 Pro), #381 (Buds Air6 Pro); pull request #374 (a second research package, realme Link 5.8.811.2814)"
-    },
-    {
       "id": "tozo-earbuds",
       "brand": "tozo",
       "what": "TOZO earbuds (NC9 Pro, OpenWear, AeroSound6 Pro): not a brand PairFree has. A research package from TOZO 5.5.1 with replies recorded from an AeroSound6 Pro is open as pull request #300 (BLE advertisement markers WR/WOER, control service 00004d45-0000-1000-8000-00805f9b34fb).",

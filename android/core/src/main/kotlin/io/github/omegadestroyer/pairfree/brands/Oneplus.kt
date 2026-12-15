@@ -14,7 +14,7 @@ import io.github.omegadestroyer.pairfree.protocol.oneplus.OneplusWire
 
 /** OnePlus and OPPO, over HeyMelody's protocol (docs/oneplus/PROTOCOL.md). */
 object OneplusSpec : BrandSpec(Brand.ONEPLUS) {
-    override val officialApp = "HeyMelody"
+    override val officialApp = "HeyMelody or realme Link"
 
     override val rows get() = io.github.omegadestroyer.pairfree.rows.OneplusRows.data
 
@@ -26,10 +26,17 @@ object OneplusSpec : BrandSpec(Brand.ONEPLUS) {
      */
     override fun paired(address: String, name: String, uuids: List<String>): Paired? = OneplusModels.fromName(name)?.let { model ->
         val listed = uuids.map { it.uppercase() }
-        val service = if (OneplusWire.SPP_UUID.uppercase() !in listed && SECOND_SERVICE in listed) SECOND_SERVICE else OneplusWire.SPP_UUID
+        // realme Link opens the standard serial port for most of its models and the protocol's own service for the rest (BRClientDevice.f0: sppUUIDType).
+        val standard = model.realme && !model.selfService && (STANDARD_SERVICE in listed || OneplusWire.SPP_UUID.uppercase() !in listed)
+        val service = when {
+            standard -> STANDARD_SERVICE
+            OneplusWire.SPP_UUID.uppercase() !in listed && SECOND_SERVICE in listed -> SECOND_SERVICE
+            else -> OneplusWire.SPP_UUID
+        }
         Paired(address, name, Brand.ONEPLUS, service, model.id)
     }
 
+    private const val STANDARD_SERVICE = "00001101-0000-1000-8000-00805F9B34FB"
     private const val SECOND_SERVICE = "00001107-D102-11E1-9B23-00025B00A5A5"
 
     override fun model(device: Paired, state: EarbudState): Model? = OneplusModels.model(device.name)

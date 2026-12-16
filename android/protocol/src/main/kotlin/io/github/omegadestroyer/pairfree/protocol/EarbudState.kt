@@ -23,8 +23,8 @@ public data class EarbudState(
     /** Applies one received frame. Frames that are not replies the app understands are ignored. */
     public fun update(frame: Frame): EarbudState {
         if (frame.vendor == Gaia.VENDOR) {
-            FitResult.of(frame)?.let { return copy(fit = it) }
-            gaiaFeaturesOf(frame)?.let { return copy(gaiaFeatures = it) }
+            FitResult.of(frame)?.let { return if (it == fit) this else copy(fit = it) }
+            gaiaFeaturesOf(frame)?.let { return if (it == gaiaFeatures) this else copy(gaiaFeatures = it) }
             return this
         }
         val command = Replies.commandFor(frame) ?: return this
@@ -39,6 +39,7 @@ public data class EarbudState(
         } else {
             null
         }
+        if (values[command] == value && (modeValue == null || (mode != null && values[mode] == Value.Number(modeValue)))) return this
         val next = if (mode != null && modeValue != null) {
             values + mapOf(command to value, mode to Value.Number(modeValue))
         } else {

@@ -15,7 +15,10 @@ class TextWidthCache(private val limit: Int = 4096) {
 
     fun width(text: String, font: Font, scale: Float, measure: () -> Float): Float {
         val key = Key(text, font, scale)
-        widths[key]?.let { return it }
+        widths.remove(key)?.let {
+            widths[key] = it
+            return it
+        }
         val width = measure()
         if (widths.size >= limit) widths.remove(widths.keys.first())
         widths[key] = width

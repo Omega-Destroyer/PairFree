@@ -83,7 +83,22 @@ class GapAuditTest {
         parts += repoFile("$core/eq").walkTopDown().filter { it.extension == "kt" }
         parts += repoFile("$app/ui").walkTopDown().filter { it.extension == "kt" }
         parts += repoFile("android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol").listFiles { f -> f.extension == "kt" }.orEmpty()
-        return parts.joinToString("\n") { it.readText() }
+        return parts.joinToString("\n") { code(it) }
+    }
+
+    private val stringsOrComments = Regex("""("{3}[\s\S]*?"{3}|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])+')|//[^\n]*|/\*[\s\S]*?\*/""")
+
+    /** [source] with its comments blanked: a sentence about an id ("AI noise cancelling") is not a use of it. Strings are kept, so a `//` inside one is no comment. */
+    private fun withoutComments(source: String): String = stringsOrComments.replace(source) { it.groups[1]?.value ?: " " }
+
+    private fun code(file: File): String = withoutComments(file.readText())
+
+    @Test
+    fun commentsDoNotCountAsUse() {
+        val source = "val a = \"http://x\" // AI one\n/* AI two\n   0x43 */ val b = QcyItem.EQ"
+        val left = withoutComments(source)
+        assertTrue("http://x" in left && "QcyItem.EQ" in left, left)
+        assertTrue("AI" !in left && "0x43" !in left, left)
     }
 
     /** The numbers written as hex literals in [text] (`0x0e06`, `0x1C`). */
@@ -125,7 +140,7 @@ class GapAuditTest {
         val (names, dirs) = familyPlace(b, family) ?: return all
         return dirs.joinToString("\n") { dir ->
             repoFile("android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/$dir").walkTopDown()
-                .filter { f -> f.extension == "kt" && names.any { f.name.startsWith(it) } }.joinToString("\n") { it.readText() }
+                .filter { f -> f.extension == "kt" && names.any { f.name.startsWith(it) } }.joinToString("\n") { code(it) }
         }
     }
 
@@ -146,19 +161,21 @@ class GapAuditTest {
 
     @Test
     fun everyFeatureIdIsUsedOrExplained() {
+        val wrong = mutableListOf<String>()
         for (b in brands) {
             val text = handWritten(b)
             val unused = constants(b).filter { id -> !used(b, id, text) }.toSet()
             val entries = (listed[b.key] as? JsonObject)?.keys.orEmpty()
             val missing = unused - entries
             val stale = entries - unused
-            assertTrue(missing.isEmpty(), "${b.key}: ids nobody uses and data/unused_ids.json does not explain (build them, or list them with the reason): ${missing.sorted()}")
-            assertTrue(stale.isEmpty(), "${b.key}: ids listed in data/unused_ids.json that code uses now (delete the entries): ${stale.sorted()}")
+            if (missing.isNotEmpty()) wrong += "${b.key}: ids nobody uses and data/unused_ids.json does not explain (build them, or list them with the reason): ${missing.sorted()}"
+            if (stale.isNotEmpty()) wrong += "${b.key}: ids listed in data/unused_ids.json that code uses now (delete the entries): ${stale.sorted()}"
             for (id in entries) {
                 val reason = (listed[b.key] as JsonObject).getValue(id).jsonPrimitive.content
                 assertTrue(reason.length > 10, "${b.key} $id: say why")
             }
         }
+        assertTrue(wrong.isEmpty(), wrong.joinToString("\n"))
         assertEquals(brands.size, brands.map { it.key }.toSet().size)
     }
 }

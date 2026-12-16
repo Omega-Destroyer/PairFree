@@ -6,12 +6,23 @@ object QcyRows {
     val data = RowData(
         titles = mapOf(
             "qcy_ai_anc" to "setting_qcy_ai_anc",
+            "qcy_btn_adaptive" to "scene_adaptive",
+            "qcy_btn_commuting" to "setting_scene_commuting",
+            "qcy_btn_indoor" to "scene_indoor",
+            "qcy_btn_off" to "anc_off",
+            "qcy_btn_outdoor" to "scene_outdoor",
+            "qcy_btn_transparency" to "anc_transparency",
+            "qcy_btn_voice" to "transparency_voice",
+            "qcy_btn_wind" to "scene_wind",
             "qcy_disconnect_power" to "setting_qcy_disconnect_power",
             "qcy_game_effects" to "setting_qcy_game_effects",
             "qcy_head_control" to "setting_qcy_head_control",
             "qcy_head_nod" to "setting_qcy_head_nod",
             "qcy_head_shake" to "setting_qcy_head_shake",
             "qcy_music_mode" to "setting_qcy_music_mode",
+            "qcy_phone_connect" to "setting_sh_peer_connect",
+            "qcy_phone_delete" to "setting_sh_peer_delete",
+            "qcy_phone_disconnect" to "setting_sh_peer_disconnect",
             "qcy_phones_connected" to "setting_qcy_phones_connected",
             "qcy_phones_paired" to "setting_qcy_phones_paired",
             "qcy_spatial" to "setting_op_spatial",
@@ -28,6 +39,7 @@ object QcyRows {
         groups = mapOf(
             "ai_matrix" to "setting_qcy_ai_group",
             "phone_list" to "setting_qcy_devices_group",
+            "qcy_btn_anc" to "noise_cycle",
             "qcy_game" to "setting_qcy_game_group",
             "qcy_head" to "setting_group_head_motion",
         ),
@@ -67,6 +79,9 @@ object QcyRows {
             "qcy_music_mode" to "t_qcy_music_mode",
             "qcy_spatial" to "t_qcy_spatial",
             "qcy_touch_sensitivity" to "t_qcy_touch_sensitivity",
+        ),
+        choiceConfirms = mapOf(
+            "qcy_phone_delete" to ChoiceConfirm("setting_sh_peer_delete_body({o})", "setting_sh_peer_delete_confirm"),
         ),
         actionConfirms = mapOf(
             "qcy_pair" to ActionConfirm("setting_qcy_pair_warning", true),

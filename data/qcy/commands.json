@@ -79,7 +79,9 @@
   {"id": "56", "name": "AI_ANC_CONFIG", "note": "the scenario matrix in use: nine times status, noise scene, mode, sub scene, value; a write changes one entry"},
   {"id": "5A", "name": "AI_ANC_PREVIEW", "note": "01 enters, 02 previews a mode, scene and level, 03 leaves; only while QCY's matrix screen is open"},
   {"id": "5B", "name": "SPACE_AUDIO_MODE", "note": "01 off, 02 fixed, 03 head tracking (the panel's \"Spatial Audio\" row, values as the panel gives them)"},
-  {"id": "65", "name": "BTN_ANC_CONFIG", "note": "the noise modes a button cycles: its id, then triples of mode, scene and value"},
+  {"id": "65", "name": "BTN_ANC_CONFIG", "note": "the noise modes the noise button cycles through: triples of mode, scene and level, no count; FF FF FF puts the earbuds' own cycle back (QCY Audio 1.2.2 BtnAncCfgVM, BtnANCConfigDataBean; the row is in the A30's panel)"},
+  {"id": "53", "name": "POWER_SAVING", "note": "\"Eco Mode\": 01 on, 00 off (QCY Audio 1.2.2 item 83 powerSavingMode; the old app's panel for the A30 writes 53 01 01 and 53 01 00)"},
+  {"id": "57", "name": "BASS_BOOST", "note": "bass enhancement: 01 on, 00 off (QCY Audio 1.2.2 item 87 bassEnhancement; the old app's panel for the C50i writes 57 01 01 and 57 01 00)"},
   {"id": "66", "name": "MULTI_PAIR", "note": "01 starts pairing a new phone, 00 ends it; the outcome comes back on the same item"},
   {"id": "FE", "name": "REQUEST", "note": "one byte: the item to report"}
  ],

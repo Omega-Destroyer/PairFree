@@ -111,6 +111,12 @@ public class NothingParser {
     public var crcMismatches: Int = 0
         private set
 
+    /**
+     * Frames whose CRC did not match Nothing X's rule (CRC-16/MODBUS over every byte before it, low byte first) but matched one
+     * of the other rules in [matchingVariant], by the rule's name. Empty when every frame matched or none matched any.
+     */
+    public val crcVariantHits: MutableMap<String, Int> = linkedMapOf()
+
     /** Frames taken that set the CRC bit but carried no CRC bytes. */
     public var crcMissing: Int = 0
         private set
@@ -170,6 +176,10 @@ public class NothingParser {
                     val got = u8(total - 2) or (u8(total - 1) shl 8)
                     if (got == NothingFrame.crc16(buf, 0, total - 2)) {
                         crcMatched++
+                    } else if (plausible(control) && (buf.size == total || startsFrame(total)) && matchingVariant(total) != null) {
+                        // A frame whose CRC follows another rule than Nothing X's, that the earbuds may use for their replies.
+                        val name = matchingVariant(total)!!
+                        crcVariantHits[name] = (crcVariantHits[name] ?: 0) + 1
                     } else if (plausible(control)) {
                         // What follows tells the two apart; with fewer than three bytes after the frame it cannot yet be told.
                         if (buf.size > total && buf.size < total + HEADER_LOOK) break
@@ -197,6 +207,53 @@ public class NothingParser {
             buf = buf.copyOfRange(total, buf.size)
         }
         return out
+    }
+
+    /**
+     * Which other CRC rule the frame of [total] bytes at the start of the buffer follows, if any (issues #255, #335 and #341: every frame
+     * of a CMF Buds 2a, Neo and Pro 2 fails Nothing X's rule, which PairFree has copied from `Utils.obtainCrc16` and checked against
+     * frames Nothing X sent). The device report counts the hits, so one report tells which rule the earbuds use.
+     */
+    private fun matchingVariant(total: Int): String? {
+        val body = total - 2
+        val lo = u8(body) or (u8(body + 1) shl 8)
+        val hi = (u8(body) shl 8) or u8(body + 1)
+        val frame = buf.copyOfRange(0, body)
+        fun matches(name: String, crc: Int): String? = when {
+            crc == lo -> name
+            crc == hi -> "$name, high byte first"
+            else -> null
+        }
+        val request = frame.copyOf().also { it[4] = (it[4].toInt() or 0x80).toByte() }
+        val cleared = frame.copyOf().also { it[4] = (it[4].toInt() and 0x7F).toByte() }
+        val requestControl = frame.copyOf().also { it[1] = 0x60; it[2] = 0x01 }
+        val noFsn = frame.copyOfRange(0, 7) + frame.copyOfRange(8, body)
+        return matches("MODBUS without the start byte", NothingFrame.crc16(frame, 1, body))
+            ?: matches("MODBUS with the command's bit 15 set", NothingFrame.crc16(request))
+            ?: matches("MODBUS with the command's bit 15 clear", NothingFrame.crc16(cleared))
+            ?: matches("MODBUS with the request's control field", NothingFrame.crc16(requestControl))
+            ?: matches("MODBUS without the sequence number", NothingFrame.crc16(noFsn))
+            ?: matches("MODBUS over the payload", NothingFrame.crc16(frame, NothingFrame.HEADER, body))
+            ?: matches("ARC (initial 0)", crc16(frame, 0xA001, 0x0000))
+            ?: matches("XMODEM", crc16(frame, 0x1021, 0x0000, reflected = false))
+            ?: matches("CCITT-FALSE", crc16(frame, 0x1021, 0xFFFF, reflected = false))
+            ?: matches("KERMIT", crc16(frame, 0x8408, 0x0000))
+            ?: matches("X-25", crc16(frame, 0x8408, 0xFFFF) xor 0xFFFF)
+            ?: matches("sum of the bytes", frame.sumOf { it.toInt() and 0xFF } and 0xFFFF)
+    }
+
+    private fun crc16(bytes: ByteArray, poly: Int, init: Int, reflected: Boolean = true): Int {
+        var crc = init
+        for (b in bytes) {
+            if (reflected) {
+                crc = crc xor (b.toInt() and 0xFF)
+                repeat(8) { crc = if (crc and 1 != 0) (crc ushr 1) xor poly else crc ushr 1 }
+            } else {
+                crc = crc xor ((b.toInt() and 0xFF) shl 8)
+                repeat(8) { crc = if (crc and 0x8000 != 0) ((crc shl 1) xor poly) and 0xFFFF else (crc shl 1) and 0xFFFF }
+            }
+        }
+        return crc
     }
 
     /** Drops the byte at the start: it began no frame, so the next `55` may. */

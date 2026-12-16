@@ -1373,6 +1373,8 @@ abstract class GeneratePixelTables : DefaultTask() {
         out.appendLine("    /** The plain frames' serial service, on the Pixel Buds (2020) and A-Series. */")
         out.appendLine("    public const val TLV_UUID: String = ${str(tlv["uuid"])}")
         out.appendLine("    public const val TLV_UUID_REVERSED: String = ${str(tlv["uuid_reversed"])}")
+        out.appendLine("    /** The original Pixel Buds' (2017) three services, all listed together (data/pixel/commands.json, first_generation). */")
+        out.appendLine("    public val FIRST_GENERATION_UUIDS: List<String> = ${strings(obj(c["first_generation"])["uuids"])}")
         out.appendLine("    public const val HDLC_CONTROL: Int = ${int(maestro["hdlc_control"])}")
         out.appendLine("    /** The RPC channels to try, each as its HDLC address: source << 6 | target << 10. */")
         @Suppress("UNCHECKED_CAST")

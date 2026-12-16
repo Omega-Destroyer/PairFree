@@ -307,6 +307,24 @@ class PixelTest {
         assertEquals(PixelTransport.TLV, PixelModels.transportOf(listOf(PixelWire.TLV_UUID_REVERSED)))
     }
 
+    /** Issue #379's pair: the original Pixel Buds (2017) list their three services, not the 2020 model's, so they are told apart whatever their name says. */
+    @Test
+    fun theOriginalPixelBudsAreToldApartByTheirThreeServices() {
+        val audio = listOf("00001108-0000-1000-8000-00805f9b34fb", "0000110b-0000-1000-8000-00805f9b34fb", "0000110e-0000-1000-8000-00805f9b34fb", "0000111e-0000-1000-8000-00805f9b34fb")
+        val gen1 = listOf("1949e969-995a-412b-a0c4-122368f4fa04", "81c2e72a-0591-443e-a1ff-05f988593351", "f8d1fbe4-7966-4334-8024-ff96c9330e15")
+        assertTrue(PixelModels.isFirstGeneration(audio + gen1))
+        assertTrue(PixelModels.isFirstGeneration((audio + gen1).map { it.uppercase() }))
+        // As a phone lists a service with its bytes reversed.
+        assertTrue(PixelModels.isFirstGeneration(listOf("04faf468-2312-c4a0-2b41-5a9969e94919", gen1[1], gen1[2].uppercase())))
+        assertFalse(PixelModels.isFirstGeneration(audio + gen1.take(2)))
+        assertFalse(PixelModels.isFirstGeneration(audio))
+        assertFalse(PixelModels.isFirstGeneration(audio + gen1 + PixelWire.TLV_UUID))
+        assertFalse(PixelModels.isFirstGeneration(audio + gen1 + PixelWire.MAESTRO_UUID_REVERSED))
+        assertEquals(PixelTransport.TLV, PixelModels.fromName("Pixel Buds")?.transport, "the name alone still gives the 2020 model")
+        assertEquals(io.github.omegadestroyer.pairfree.protocol.Maker.PIXEL, io.github.omegadestroyer.pairfree.protocol.Identify.maker("Pixel Buds", audio + gen1))
+        assertEquals(io.github.omegadestroyer.pairfree.protocol.Maker.PIXEL, io.github.omegadestroyer.pairfree.protocol.Identify.maker("My earbuds", audio + gen1))
+    }
+
     /** The RPC packets in [messages], decoded. */
     private fun packets(messages: List<ByteArray>) = messages.flatMap { PixelHdlc.Decoder().feed(it) }.mapNotNull { PixelRpcPacket.parse(it.data) }
 

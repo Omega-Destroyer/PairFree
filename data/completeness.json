@@ -3138,9 +3138,9 @@
         "QCY Crossky C50i (807A)"
       ],
       "status": "open",
-      "what": "The 10 s scan for QCY's advert found nothing, so no channel was opened (connection report, 0.23.0, Galaxy Z Fold, Android 17). The model is in the table (jieli_custom). Read 2026-12-03 (QCY 4.0.7): QCY's app also controls every JieLi model over LE after an advert scan under company id 0x521C and never over SPP, so PairFree's route is the app's. Built: the scan lasts up to 20 s and the connection report lists what it saw (adverts under that company id, senders, sizes, vendor ids). UPDATE 2026-12-04 (0.23.1, a second report): the scan now finds the advert, under vendor id 36979 (0x9073) and not 0x521C, and the LE connection opens, but the earbuds have no 0000A001 control service ('gatt: no control service'). The user says the C50i does not work with the QCY app PairFree was read from (4.0.7) and needs a newer one, 'QCY Audio'. So the C50i speaks another protocol on another service, which only that app shows. | 2026-12-09 (issue #131): the reporter named the app ('QCY Audio', com.qcy.audio.google) and shared its files through a Drive link (the C50i's own thread); it has to be fetched and read, so this is no longer waiting for a report.",
+      "what": "The 10 s scan for QCY's advert found nothing, so no channel was opened (connection report, 0.23.0, Galaxy Z Fold, Android 17). The model is in the table (jieli_custom). Read 2026-12-03 (QCY 4.0.7): QCY's app also controls every JieLi model over LE after an advert scan under company id 0x521C and never over SPP, so PairFree's route is the app's. Built: the scan lasts up to 20 s and the connection report lists what it saw (adverts under that company id, senders, sizes, vendor ids). UPDATE 2026-12-04 (0.23.1, a second report): the scan now finds the advert, under vendor id 36979 (0x9073) and not 0x521C, and the LE connection opens, but the earbuds have no 0000A001 control service ('gatt: no control service'). The user says the C50i does not work with the QCY app PairFree was read from (4.0.7) and needs a newer one, 'QCY Audio'. So the C50i speaks another protocol on another service, which only that app shows. | 2026-12-09 (issue #131): the reporter named the app ('QCY Audio', com.qcy.audio.google) and shared its files through a Drive link (the C50i's own thread); it has to be fetched and read, so this is no longer waiting for a report. | 2026-12-15: not read. The only copy of QCY Audio (com.qcy.audio.google) offered is a Google Drive link posted by the reporter in issue #131 (a private person's file share, not a store); an agent does not fetch files from private servers. Reading needs the owner to download it (or the Play Store / APKMirror build of the same package) into Reference APKs\\QCY, then it is read for the C50i's service and protocol.",
       "reported": "issue #131, 2026-12-02",
-      "needs": "Nothing from the user; the owner fetches the shared QCY Audio files (issue #131) and reads them.",
+      "needs": "The owner downloads QCY Audio (com.qcy.audio.google) into Reference APKs\\QCY, or says an agent may fetch the reporter's Drive file.",
       "read": [
         {
           "path": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth/QcyFinder.kt",
@@ -5543,9 +5543,8 @@
     },
     {
       "id": "sony-le-twin-still-listed",
-      "status": "open",
-      "what": "2026-12-14 (issue #128, PairFree 0.24.1, Android 15): the WF-1000XM5 still shows twice on the connect screen after the 0.24.1 filter. Both entries are named WF-1000XM5, both open (two device reports, table set 2, service 956C7B26-D49A-4BA8-B03F-B17D393CB6E2, identical but for one message). Read: BondTwins.withoutLeTwins drops a bond only when Bond.leOnly is true, and Hub.pairedEarbuds sets that from BluetoothDevice.DEVICE_TYPE_LE; it is not known what Android reports for either of this phone's two bonds (a DEVICE_TYPE_DUAL on both would keep both). To do: decide the twin by what the report can show (the bond's services: LE Audio's 1844, 1846, 184e or 184f and none of 110b, 110e; or the two addresses), not by Android's type, and add the user's service lists to BondTwinsTest; ask the user for the 'Missing your earbuds?' style details only if the services do not settle it.",
-      "needs": "Nothing from the user yet.",
+      "status": "built",
+      "what": "2026-12-14 (issue #128, PairFree 0.24.1, Android 15): the WF-1000XM5 still shows twice on the connect screen after the 0.24.1 filter. Both entries are named WF-1000XM5, both open (two device reports, table set 2, service 956C7B26-D49A-4BA8-B03F-B17D393CB6E2, identical but for one message). Read: BondTwins.withoutLeTwins drops a bond only when Bond.leOnly is true, and Hub.pairedEarbuds sets that from BluetoothDevice.DEVICE_TYPE_LE; it is not known what Android reports for either of this phone's two bonds (a DEVICE_TYPE_DUAL on both would keep both). To do: decide the twin by what the report can show (the bond's services: LE Audio's 1844, 1846, 184e or 184f and none of 110b, 110e; or the two addresses), not by Android's type, and add the user's service lists to BondTwinsTest; ask the user for the 'Missing your earbuds?' style details only if the services do not settle it. | 2026-12-15: built. Which bond is the LE side is now decided by the services Android lists as well as its device type: a bond whose services are LE Audio's (1844, 1846, 184e, 184f, 1850, 1853, 1854) and none of the classic audio profiles (A2DP, AVRCP, hands-free, headset) is the LE side (bluetooth/BondTwins.kt isLeSide, used by PairFreeApplication.pairedEarbuds; BondTwinsTest). Unconfirmed on the reporter's phone: if both bonds list the same services and both are typed 'classic and LE', both stay; then the reporter's Android type and services for each bond (the connect screen's unlisted-device report format) settle it.",
       "brand": "sony",
       "models": [
         "WF-1000XM5 and the other set-2 earbuds with LE Audio",
@@ -5566,36 +5565,100 @@
     },
     {
       "id": "soundpeats-air4-pro-touch-controls-do-not-apply",
-      "status": "open",
+      "status": "needs-report",
       "brand": "soundpeats",
       "models": [
         "SOUNDPEATS Air4 Pro (AIR4PRO-BS588R2E 0.1.4, Qualcomm)"
       ],
-      "what": "2026-12-12 (issue #354, PairFree 0.24.1 SPP, Android 17): the touch controls screen loads (the custom keys read answers: tap L volume down, tap R volume up, double L and R play/pause, triple L game mode, triple R assistant, hold L ANC, hold R next) but a change does not take effect. Battery, noise control and equalizer work, they write. PairFree sends one SET 03 AB per gesture (gesture, action) as PeatsAudio does for the other models (docs/soundpeats/PROTOCOL.md section 3.2). Not read: how PeatsAudio writes a key on the Air4 Pro (a different SET, an order, a read-back or a firmware version that rejects it), and what the earbuds answer to PairFree's SET (the report holds only the last read). To do: read PeatsAudio's custom-key write for this firmware code and compare, and have the reporter record a gesture change with Record from the official app.",
-      "needs": "A recording from PeatsAudio with one gesture changed (Device tab, Record from the official app), and which gesture was changed in PairFree and what the screen shows afterwards.",
-      "reported": "issue #354, 2026-12-12"
+      "what": "2026-12-12 (issue #354, PairFree 0.24.1 SPP, Android 17): the touch controls screen loads (the custom keys read answers: tap L volume down, tap R volume up, double L and R play/pause, triple L game mode, triple R assistant, hold L ANC, hold R next) but a change does not take effect. Battery, noise control and equalizer work, they write. PairFree sends one SET 03 AB per gesture (gesture, action) as PeatsAudio does for the other models (docs/soundpeats/PROTOCOL.md section 3.2). Not read: how PeatsAudio writes a key on the Air4 Pro (a different SET, an order, a read-back or a firmware version that rejects it), and what the earbuds answer to PairFree's SET (the report holds only the last read). To do: read PeatsAudio's custom-key write for this firmware code and compare, and have the reporter record a gesture change with Record from the official app. | 2026-12-15 (read SOUNDPEATS 2.5.3): the app writes a gesture exactly as PairFree does: CustomGesturesViewModel.onChangeGesture -> DefaultBluetoothRepositoryImpl.setKeyFunction sends FEATURE_SET_CUSTOM_OPERATION_MAPPING (939 = 0x3AB) with the two bytes [KeyOptionEnum code 1..8, KeyFunctionEnum code 0..8], with no other frame before or after except a read of 0x3AA (updateKeyFunctionMapping), the same transport, 3 s timeout, no per-model variant, and offers every function except ANC when the model has no ANC feature. The codes (tap L/R 1/2 ... hold L/R 7/8; none, vol up/down, play/pause, game mode, previous, next, ANC, assistant 0..8) equal PairFree's. So the app's write cannot differ for the Air4 Pro; the earbuds' refusal or a reply PairFree discards needs a capture.",
+      "needs": "A recording from SOUNDPEATS/PeatsAudio with one gesture changed (Device tab, Record from the official app), and the same change made in PairFree with a device report taken right after.",
+      "reported": "issue #354, 2026-12-12",
+      "read": [
+        {
+          "path": "E:/Builds/research/decompiled/soundpeats-2.5.3/sources/com/xingkeqi/peats/v2/core/data/repository/impl/DefaultBluetoothRepositoryImpl$setKeyFunction$2.java",
+          "what": "writes bArr = {operation byte, function byte} through sendCommand(FEATURE_SET_CUSTOM_OPERATION_MAPPING, ...) and nothing else"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/soundpeats-2.5.3/sources/com/xingkeqi/peats/v2/core/data/repository/impl/DefaultBluetoothRepositoryImpl.java",
+          "what": "sendCommandInternal: ByteUtils.buildDataPacket(featureId, payload), 3000 ms timeout, no per-model branch"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/soundpeats-2.5.3/sources/com/xingkeqi/peats/v2/core/data/model/KeyOptionEnum.java",
+          "what": "gesture codes 0 to 8"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/decompiled/soundpeats-2.5.3/sources/com/xingkeqi/peats/v2/core/bluetooth/model",
+          "glob": "FeatureConstant\\.java$",
+          "pattern": "FEATURE_SET_CUSTOM_OPERATION_MAPPING = 939",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "pixel-buds-2a-channel-drops",
-      "status": "open",
+      "status": "needs-report",
       "brand": "pixel",
       "models": [
         "Google Pixel Buds 2a"
       ],
-      "what": "2026-12-13 (issue #378, PairFree 0.24.1, Pixel 10 Pro XL, Android 17): the serial channel 25e97ff7-24ce-4c4c-8951-f764a708f7b5 opens and closes six times in 35 s ('closed after 2 s, 515 bytes sent, 1237 received'; later 0 s, 28 and 50 bytes sent; 8 s, 645 sent), the connection report ends 'Failure: lost', and the reporter notes that the firmware (6.144) showed in the app at some point, so some reads were answered. Not read: why the channel closes (PixelSession, Maestro frames) and what the earbuds send before it closes. The 2a is listed as not tested; no device report of it exists.",
-      "needs": "A device report copied from the Device tab while the earbuds are connected (the connection report only shows the failure).",
-      "reported": "issue #378, 2026-12-13"
+      "what": "2026-12-13 (issue #378, PairFree 0.24.1, Pixel 10 Pro XL, Android 17): the serial channel 25e97ff7-24ce-4c4c-8951-f764a708f7b5 opens and closes six times in 35 s ('closed after 2 s, 515 bytes sent, 1237 received'; later 0 s, 28 and 50 bytes sent; 8 s, 645 sent), the connection report ends 'Failure: lost', and the reporter notes that the firmware (6.144) showed in the app at some point, so some reads were answered. Not read: why the channel closes (PixelSession, Maestro frames) and what the earbuds send before it closes. The 2a is listed as not tested; no device report of it exists. | 2026-12-15 (read): the reconnect delays are 1, 2, 3, 5 and 8 s (EarbudsConnection.RECONNECT_DELAYS_MS), so six opens in 35 s is the retry ladder, not a hot loop, and each channel closed because the earbuds ended it: after 2 s with 515 bytes sent (the six channel probes, hardware info, the two subscriptions and the reads) and 1237 received, then after 0 s with 28 and 50 bytes (the first probe or two). The app's own Maestro setup (PixelSession.start) is pbpctrl's: probes on every channel, then the family's reads; the Pixel Buds app 1.0.990706425 was read for the 2a (type 9, family Allegro like the Pro 2) and holds no other connect sequence, keep-alive or pacing for it (the app opens the same Maestro service). Nothing in PairFree's pacing explains a close within the first second, and no frame the 2a answered with is saved, so no fix is built.",
+      "needs": "A device report from the Device tab while connected (what the earbuds answered before closing) and, if the Device tab does not stay open, the connection report's full text including each 'closed after' line.",
+      "reported": "issue #378, 2026-12-13",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/pixel/PixelSession.kt",
+          "what": "start(): probes channels 18, 19, 21, 23, 24, 26 one after another, then hardware info, two subscriptions and the family's reads once a channel answers; pacing gap 40 ms, reply wait 1000 ms (PixelTalk)"
+        },
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth/EarbudsConnection.kt",
+          "what": "RECONNECT_DELAYS_MS 1, 2, 3, 5, 8 s after a drop"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/pixel",
+          "glob": "PixelSession\\.kt$",
+          "pattern": "probe channel",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "pixel-buds-gen1-socket-fails",
-      "status": "open",
+      "status": "needs-report",
       "brand": "pixel",
       "models": [
         "Google Pixel Buds (first generation, device type 1, presto)"
       ],
-      "what": "2026-12-14 (issue #379, PairFree 0.24.0, Pixel 6, Android 17): the serial channel 3a046f6d-24d2-7655-6534-0d7ecb759709 fails at once, twice ('read failed, socket might closed or timeout, read ret: -1'). The pair's services hold 1949e969-995a-412b-a0c4-122368f4fa04 and f8d1fbe4-7966-4334-8024-ff96c9330e15 besides the audio ones. Not read: which service the Pixel Buds app 1.0.990706425 opens for device type 1, and whether the phone's 'Pixel Buds' name is the first generation (the 2017 earbuds) or the 2020 model the notes say device type 1 is by elimination (docs/pixel/PROTOCOL.md).",
-      "needs": "Nothing from the user yet.",
-      "reported": "issue #379, 2026-12-14"
+      "what": "2026-12-14 (issue #379, PairFree 0.24.0, Pixel 6, Android 17): the serial channel 3a046f6d-24d2-7655-6534-0d7ecb759709 fails at once, twice ('read failed, socket might closed or timeout, read ret: -1'). The pair's services hold 1949e969-995a-412b-a0c4-122368f4fa04 and f8d1fbe4-7966-4334-8024-ff96c9330e15 besides the audio ones. Not read: which service the Pixel Buds app 1.0.990706425 opens for device type 1, and whether the phone's 'Pixel Buds' name is the first generation (the 2017 earbuds) or the 2020 model the notes say device type 1 is by elimination (docs/pixel/PROTOCOL.md). | 2026-12-15 (read the Pixel Buds app 1.0.990706425): the app has no code for the 2017 first-generation Pixel Buds: its device types are Presto (the 2020 model, whose update notice 'Boost the bass, Attention Alerts, Find My Device' names features the 2017 earbuds lack), Stretto, Allegro, Largo and AG12AG22, and neither of the services the reporter's earbuds list (1949e969-995a-412b-a0c4-122368f4fa04, f8d1fbe4-7966-4334-8024-ff96c9330e15) appears anywhere in the app (code, resources or assets). The 2017 earbuds were set up from the Google Assistant app and Play services' Fast Pair, whose protocol is in none of the sources PairFree holds. The plain-frame service 3a046f6d the 2017 pair lists is the 2020 model's, which the 2017 earbuds do not accept (the socket fails at once).",
+      "needs": "Outside information about the 2017 Pixel Buds' protocol (a published reverse engineering, or a capture of Google's own app for them with the Bluetooth snoop log); no vendor app PairFree holds contains it.",
+      "reported": "issue #379, 2026-12-14",
+      "read": [
+        {
+          "path": "E:/Builds/research/decompiled/pixelbuds-1.0.990706425/resources/res/values/strings.xml",
+          "what": "'presto' names the 2020 model's update notice (bass boost, attention alerts, Find My Device); no string, class or asset names the 2017 earbuds or the two service ids"
+        },
+        {
+          "path": "E:/Builds/research/findings-2026-10-30-pixelbuds.md",
+          "what": "the app's device-type table and transports"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/decompiled/pixelbuds-1.0.990706425/resources/res/values",
+          "glob": "strings\\.xml$",
+          "pattern": "notification_content_presto_mr1",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/pixelbuds-1.0.990706425",
+          "glob": "\\.(java|xml)$",
+          "pattern": "1949e969-995a-412b-a0c4-122368f4fa04",
+          "expect": "none"
+        }
+      ]
     },
     {
       "id": "sennheiser-set-power-state",
@@ -5993,6 +6056,87 @@
           "root": "X:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/qcy",
           "glob": "QcySession\\.kt$",
           "pattern": "aiFirstLevel",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "nothing-cmf-checksum-never-matches",
+      "brand": "nothing",
+      "models": [
+        "CMF Buds 2a",
+        "CMF Buds Neo",
+        "CMF Buds Pro 2"
+      ],
+      "status": "needs-report",
+      "what": "Every frame these earbuds send carries a CRC that PairFree's check rejects (all frames of four reports on 0.24.2: 31 of 31, 16 of 16, 17 of 17, 15 of 15). Nothing X never checks it and PairFree now accepts the frames, so it works, but the checksum is either computed differently for these products (another polynomial, seed or byte range than the Ear (1)'s) or it is not a checksum. Not read: Nothing X's calculateCRC against the bytes of a real frame (the reports hold only the counts and the first four bytes). To do: read Nothing X's CRC code and compare it with NothingParser's; ask for the first frame's bytes only if the code does not settle it. | 2026-12-15 (read): Nothing X 3.10.5 computes the CRC in Message.obtainCrc16 -> Utils.obtainCrc16: CRC-16/MODBUS (polynomial 0xA001 reflected, initial 0xFFFF, no final xor) over start byte, control (2 bytes, low first), command (2), length (2), fsn and payload, written low byte first; the same as NothingFrame.crc16, and PairFree's own sent frames and the saved Nothing X frames in data/nothing/emulator_vectors.json verify against it, as does a Nothing earbuds reply in test_vectors.json. Nothing X never checks a received CRC (checkPacket has no caller). So PairFree's rule is Nothing's; the CMF Buds' replies follow another one or carry no checksum. Built: on a frame that fails the check, NothingParser now tests twelve other rules (without the start byte, with the command's bit 15 set or clear, with the request's control field, without the fsn, over the payload alone, ARC, XMODEM, CCITT-FALSE, KERMIT, X-25, a byte sum, each low or high byte first) and the device report's new 'CRC rule:' line names the one the frames follow.",
+      "reported": "issues #255 #335 #341",
+      "needs": "One new device report from a CMF Buds 2a, Neo or Pro 2 on a build with the 'CRC rule:' line (it names the rule, or is absent when none of the twelve matches; then the first frame's bytes are needed).",
+      "read": [
+        {
+          "path": "E:/Builds/research/nothing-3.10.5/decompiled/sources/com/nothing/protocol/model/Message.java",
+          "what": "obtainCrc16() builds start, control, command, length, fsn and payload into length+8 bytes and hands them to Utils.obtainCrc16; obtainDataPacket() appends it low byte first; checkPacket() compares it and has no caller"
+        },
+        {
+          "path": "E:/Builds/research/nothing-3.10.5/decompiled/sources/com/nothing/base/util/Utils.java",
+          "what": "obtainCrc16: init 65535, polynomial 40961 (0xA001), reflected shift, no final xor, returns the register"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/nothing-3.10.5/decompiled/sources/com/nothing/base/util",
+          "glob": "Utils\\.java$",
+          "pattern": "POLYNOMIAL = 40961",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "nothing-cmf-buds-pro-2-b195-product-id",
+      "brand": "nothing",
+      "models": [
+        "CMF Buds Pro 2"
+      ],
+      "status": "built",
+      "what": "A CMF Buds Pro 2 reports product B195 (firmware 1.0.1.59, PairFree 0.24.2, Windows, issue #341) and PairFree says 'not in PairFree's table'; the table's CMF Buds Pro 2 is B172. Nothing X 3.10.5's decompiled code holds no B195 (searched decompiled/nothing for the string, 2026-12-15). To do: find out what B195 is (a later hardware or a regional edition of the Pro 2: read the app's product table again for a project name or a changed id) and add it with its codename; until then it runs on the generic protocol. | 2026-12-15: B195 is in none of Nothing X 3.10.5's tables (its assets' product list, ear_white_list, the decompiled code: no B195). The user's own report holds the key table the earbuds answer (C018): 15 keys, exactly the CMF Buds Pro 2's B172 and B187 (both earbuds' double, triple, hold and double-hold, and the case dial's single, double, triple, hold, turn and the dial's double and triple during calls). Built: B195 is a model of its own in data/nothing/devices.json with B187's features and gestures (source field says it is inferred from the key table), the user's report is saved as data/nothing/reports/B195_1.0.1.59.txt, and NothingTest checks the touch controls and case dial on its real key table. Unconfirmed on the earbuds: the other features are B187's (the report's noise, battery and bass answers fit).",
+      "reported": "issue #341"
+    },
+    {
+      "id": "nothing-cmf-buds-pro-2-touch-controls",
+      "brand": "nothing",
+      "models": [
+        "CMF Buds Pro 2",
+        "CMF Buds Neo"
+      ],
+      "status": "built",
+      "what": "The reporter of issue #341 (CMF Buds Pro 2, product B195, firmware 1.0.1.59, Windows and Android, 0.24.2) says noise control, transparency, bass boost and the battery levels work, but the touch controls of the earbuds and of the case dial are not offered. The table's B172 has the gestures for the Pro 2 (device 4 is its case dial); the unknown product B195 has none. To do: read Nothing X's gesture tables for the Pro 2 and decide whether B195 can use them (see nothing-cmf-buds-pro-2-b195-product-id). | 2026-12-15: the missing touch controls were B195 not being in the table (no gestures without a model); fixed with the B195 entry, tested on its real key table. The CMF Buds Neo (B193) already has the earbuds' four gestures in the table and its key table answered in its report (issue #335), so its touch controls need no change; whether they show on the screen is for the reporter to say.",
+      "reported": "issue #341"
+    },
+    {
+      "id": "qcy-t13-anc2-renamed-airoha-service",
+      "brand": "qcy",
+      "models": [
+        "QCY T13 ANC 2"
+      ],
+      "status": "needs-report",
+      "what": "2026-12-15 (issue #393, PairFree 0.24.2, Galaxy M12, Android 13): a QCY T13 ANC 2 renamed by its owner ('French Quack') lists only the standard audio services and fe010000-1234-5678-abcd-00805f9b34fb (an Airoha serial alternative that JBL's earbuds list too, Jbl.kt AIROHA_SERIAL_ALT), so no brand is recognised. Earlier T13 ANC2 reports (issue #35) were JieLi, so this unit may be another hardware revision. Not known: whether the original name brings it up as QCY and what its channel does. To do: ask for the original name (rename back in Bluetooth settings) and the device report of it. | 2026-12-15 (read, no change built): QCY's app (4.0.7) never identifies a unit by its classic services or name; it scans for adverts under company id 0x521C and takes the model from the vendor id in the advert (Devicebind.refreshInfoFromAVData), matching the earbuds by the classic address inside the advert (docs/qcy/PROTOCOL.md section 2). A renamed unit can therefore only be recognised by scanning, and PairFree asks for BLUETOOTH_SCAN only when the user opens a device already identified as QCY (owner, 2026-10-18); scanning for every unrecognised paired device is a permission decision the owner has not made. The only other signal, fe010000-1234-5678-abcd-00805f9b34fb, is the Airoha serial alternative that JBL's and Skullcandy's Airoha earbuds list too, so it does not name QCY. Nothing in QCY 4.0.7 uses it (searched).",
+      "reported": "issue #393",
+      "needs": "The user renames the earbuds back (QCY T13 ANC2 / T13 ANC 2) and sends the device report; or the owner decides whether PairFree may scan for QCY's advert for paired devices it cannot place (it would then match the advert's address list).",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/docs/qcy/PROTOCOL.md",
+          "what": "section 2: QCY's app finds earbuds only by BLE adverts under company id 0x521C (vendor id in bytes 0-1, the classic address in bytes 11-16 and 18-23); the classic services and the name are not used"
+        },
+        {
+          "path": "x:/Coding/PairFree/PairFree/data/qcy/devices.json",
+          "what": "QCY T13 ANC2 is a JieLi model (vendor id 4776, report T13ANC2_4776_0.1.0.2.txt), controlled over LE, not Airoha"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/docs/qcy",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "company id `0x521C`",
           "expect": "some"
         }
       ]

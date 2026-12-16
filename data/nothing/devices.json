@@ -2943,6 +2943,10 @@
       }
      ]
     }
+   ],
+   "reports": [
+    "data/nothing/reports/B185_1.0.1.60_0.24.2.txt",
+    "data/nothing/reports/B185_1.0.1.60_windows_0.24.2.txt"
    ]
   },
   {
@@ -3171,6 +3175,236 @@
     }
    ],
    "tried": "nadamas"
+  },
+  {
+   "product_id": "B195",
+   "name": "CMF Buds Pro 2",
+   "codename": "b195",
+   "names": [
+    "CMF Buds Pro 2"
+   ],
+   "kind": "earbuds",
+   "brand": "CMF",
+   "crc": true,
+   "activate": true,
+   "head_tracking": false,
+   "configs": [
+    {
+     "anc": [
+      "high",
+      "mid",
+      "low",
+      "adaptive",
+      "transparency",
+      "off"
+     ],
+     "eq_presets": false,
+     "simple_eq": {
+      "freqLow": 140.0,
+      "qLow": 0.8,
+      "freqPeak": 980.0,
+      "qPeak": 0.7,
+      "freqHigh": 6900.0,
+      "qHigh": 1.0
+     },
+     "bass_boost": true,
+     "spatial_audio": true,
+     "codecs": [
+      "ldac"
+     ],
+     "ear_detection": true,
+     "low_latency": true,
+     "dual_connection": true,
+     "dual_connection_reboot": true,
+     "fit_test": true,
+     "dirac_opteo": true,
+     "default_controls": "0f020102090201030802010716020109010301020903010308030107160301090104010101040102010409020104010301040903010401070104010a01",
+     "gestures": [
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 2,
+       "custom": true,
+       "operations": [
+        2,
+        8,
+        9,
+        11,
+        31,
+        1
+       ],
+       "fixed": [
+        3
+       ],
+       "default": 9
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 3,
+       "custom": true,
+       "operations": [
+        8,
+        9,
+        11,
+        31,
+        1
+       ],
+       "fixed": [
+        4
+       ],
+       "default": 8
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 7,
+       "custom": true,
+       "operations": [
+        10,
+        11,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 22
+      },
+      {
+       "device": 2,
+       "button": 1,
+       "gesture": 9,
+       "custom": true,
+       "operations": [
+        18,
+        19,
+        11,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 1
+      },
+      {
+       "device": 4,
+       "button": 1,
+       "gesture": 1,
+       "custom": true,
+       "operations": [
+        2,
+        9,
+        8,
+        11,
+        17,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 1
+      },
+      {
+       "device": 4,
+       "button": 1,
+       "gesture": 2,
+       "custom": true,
+       "operations": [
+        2,
+        9,
+        8,
+        11,
+        17,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 1
+      },
+      {
+       "device": 4,
+       "button": 9,
+       "gesture": 2,
+       "custom": true,
+       "operations": [
+        3,
+        25,
+        1
+       ],
+       "fixed": [],
+       "default": null
+      },
+      {
+       "device": 4,
+       "button": 1,
+       "gesture": 3,
+       "custom": true,
+       "operations": [
+        2,
+        9,
+        8,
+        11,
+        17,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 1
+      },
+      {
+       "device": 4,
+       "button": 9,
+       "gesture": 3,
+       "custom": true,
+       "operations": [
+        26,
+        1
+       ],
+       "fixed": [],
+       "default": null
+      },
+      {
+       "device": 4,
+       "button": 1,
+       "gesture": 7,
+       "custom": true,
+       "operations": [
+        10,
+        11,
+        17,
+        31,
+        1
+       ],
+       "fixed": [],
+       "default": 1
+      },
+      {
+       "device": 4,
+       "button": 1,
+       "gesture": 10,
+       "custom": true,
+       "operations": [
+        23,
+        1
+       ],
+       "fixed": [],
+       "default": 1
+      },
+      {
+       "device": 4,
+       "button": 1,
+       "gesture": 2,
+       "custom": false,
+       "operations": [],
+       "fixed": [
+        -1
+       ],
+       "default": null
+      }
+     ]
+    }
+   ],
+   "reports": [
+    "data/nothing/reports/B195_1.0.1.59.txt"
+   ],
+   "source": "B195 is in no table of Nothing X 3.10.5 (searched its assets and decompiled code, 2026-12-15). Read from a user's report (issue #341, CMF Buds Pro 2, firmware 1.0.1.59): its touch-control read (C018) lists 15 keys that are exactly the CMF Buds Pro 2's (B172, B187): the earbuds' four gestures, on both earbuds, and the case dial's single, double, triple, hold and turn, plus the dial's double and triple during a call; so the gestures, their operations and the rest of the features are those of B187 until a report or a newer Nothing X says otherwise."
   },
   {
    "product_id": "B170",
@@ -4588,13 +4822,19 @@
       }
      ]
     }
+   ],
+   "reports": [
+    "data/nothing/reports/B193_1.0.1.69_0.24.2.txt"
    ]
   },
   {
    "product_id": "B201",
-   "name": "Nothing (product B201)",
+   "name": "Nothing Ear (3) (B201)",
    "codename": "b201",
    "names": [],
+   "reports": [
+    "data/nothing/reports/B201_1.0.1.68.txt"
+   ],
    "kind": "earbuds",
    "brand": "Nothing",
    "crc": true,

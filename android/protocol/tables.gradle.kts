@@ -325,6 +325,15 @@ abstract class GenerateSoundcoreTables : DefaultTask() {
             @Suppress("UNCHECKED_CAST")
             val gaming = ((d["commands"] as Map<String, Any?>?)?.get("gaming_mode") as String?)?.let { "0x$it" }
                 ?: "SoundcoreCommand.GAMING_MODE"
+            // The other per-model command numbers, by the state field they write (a6611: auto_power_off_prompt).
+            @Suppress("UNCHECKED_CAST")
+            val commandFor = ((d["commands"] as Map<String, Any?>?) ?: emptyMap()).filterKeys { it != "gaming_mode" }
+                .entries.joinToString(", ", ", commandFor = mapOf(", ")") { (k, v) -> "${str(k)} to 0x${v as String}" }
+                .let { if (it.endsWith("mapOf()")) "" else it }
+            @Suppress("UNCHECKED_CAST")
+            val nameServices = ((d["name_services"] as Map<String, Any?>?) ?: emptyMap())
+                .entries.joinToString(", ", ", nameServices = mapOf(", ")") { (k, v) -> "${str(k)} to ${str(v)}" }
+                .let { if (it.endsWith("mapOf()")) "" else it }
             @Suppress("UNCHECKED_CAST")
             val minFirmware = (d["min_firmware"] as Map<String, Any?>? ?: emptyMap())
                 .entries.joinToString(", ", "mapOf(", ")") { (k, v) -> "${str(k)} to ${str(v)}" }
@@ -360,7 +369,7 @@ abstract class GenerateSoundcoreTables : DefaultTask() {
             val stateCommand = (d["state_command"] as String?)?.let { hex ->
                 ", stateCommand = SoundcoreCommand.${(commands.first { it["command"] == hex }["id"] as String).uppercase()}"
             } ?: ""
-            layoutLines += "        SoundcoreLayout(${str(d["model"])}, $fields, ${scale("earbuds")}, ${scale("case")}, $checksum, $uuid, $gaming, $minFirmware, $features, $vendorIds$tlv$tlvPrivate$stateCommand$singleBattery),"
+            layoutLines += "        SoundcoreLayout(${str(d["model"])}, $fields, ${scale("earbuds")}, ${scale("case")}, $checksum, $uuid, $gaming, $minFirmware, $features, $vendorIds$tlv$tlvPrivate$stateCommand$singleBattery$commandFor$nameServices),"
         }
         val chunks = layoutLines.chunked(12)
         chunks.forEachIndexed { i, lines ->
@@ -1070,7 +1079,10 @@ abstract class GenerateJblTables : DefaultTask() {
                     "extras = $extras, smartAudioVideo = $sav, besSmartSwitch = ${d["smart_switch"] == "bes"}, findStatus = ${d["find"] == "status"}, effects = $effects, gestureNoise = ${(d["gesture_noise"] as Number?)?.toInt() ?: 11}, " +
                     "racePush = ${d["push_status"] != false}, names = ${(d["names"] as List<*>? ?: emptyList<Any>()).joinToString(", ", "listOf(", ")") { str(it) }}, eq = $eq, " +
                     "airohaGestures = ${d["airoha_gestures"]?.let { str(it) } ?: "null"}, gestureUll = ${d["gesture_ull"] == true}, " +
-                    "p5Gestures = ${d["p5_gestures"]?.let { str(it) } ?: "null"}, ui4Gestures = ${ui4(d["ui4_gestures"])}),",
+                    "p5Gestures = ${d["p5_gestures"]?.let { str(it) } ?: "null"}, ui4Gestures = ${ui4(d["ui4_gestures"])}, leAudio = ${d["le_audio"] == true}, " +
+                    "ancSubModes = ${(d["anc_sub_modes"] as List<*>? ?: emptyList<Any>()).joinToString(", ", "listOf(", ")") { str(it) }}, " +
+                    "assistants = ${(d["assistants"] as List<*>? ?: emptyList<Any>()).joinToString(", ", "listOf(", ")") { str(it) }}, alexaAfter = ${d["alexa_after"]?.let { str(it) } ?: "null"}, " +
+                    "assistantHeadband = ${d["assistant_headband"] == true}, hotword = ${d["hotword"] == true}),",
             )
         }
         out.appendLine(")")
@@ -1361,6 +1373,8 @@ abstract class GeneratePixelTables : DefaultTask() {
         out.appendLine("    /** The plain frames' serial service, on the Pixel Buds (2020) and A-Series. */")
         out.appendLine("    public const val TLV_UUID: String = ${str(tlv["uuid"])}")
         out.appendLine("    public const val TLV_UUID_REVERSED: String = ${str(tlv["uuid_reversed"])}")
+        out.appendLine("    /** The original Pixel Buds' (2017) three services, all listed together (data/pixel/commands.json, first_generation). */")
+        out.appendLine("    public val FIRST_GENERATION_UUIDS: List<String> = ${strings(obj(c["first_generation"])["uuids"])}")
         out.appendLine("    public const val HDLC_CONTROL: Int = ${int(maestro["hdlc_control"])}")
         out.appendLine("    /** The RPC channels to try, each as its HDLC address: source << 6 | target << 10. */")
         @Suppress("UNCHECKED_CAST")
@@ -1645,6 +1659,8 @@ abstract class GenerateQcyTables : DefaultTask() {
             // The switches whose off byte the panel gives as 00, and LDAC and two devices excluding each other (tools/import_qcy_panels.py --switches).
             val zeroOff = (d["zero_off"] as List<*>?).orEmpty().joinToString(", ", "setOf(", ")") { hex(it) }
             out.appendLine("        zeroOff = $zeroOff, ldacExcludesMultipoint = ${d["ldac_excludes_multipoint"] == true},")
+            out.appendLine("        findTone = ${d["find_tone"] == true}, headControl = ${d["head_control"] == true}, phoneList = ${d["phone_list"] == true},")
+            out.appendLine("        aiAnc = ${d["ai_anc"] == true}, spatialAudio = ${d["spatial_audio"] == true}, gameConfig = ${d["game_config"] == true}, disconnectPower = ${d["disconnect_power"] == true},")
             out.appendLine("    ),")
         }
         out.appendLine(")")
@@ -2101,17 +2117,20 @@ val generateOneplusTables = tasks.register<GenerateOneplusTables>("generateOnepl
     outputDir = layout.buildDirectory.dir("generated/oneplus")
 }
 
-/** The OnePlus and OPPO model table from data/oneplus/devices.json (tools/import_heymelody_catalog.py). */
+/** The OnePlus, OPPO, realme and DIZO model table from data/oneplus/devices.json (tools/import_heymelody_catalog.py) and data/oneplus/realme.json (tools/import_realme_link.py). */
 abstract class GenerateOneplusModels : DefaultTask() {
     @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
     abstract val devicesJson: RegularFileProperty
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
+    abstract val realmeJson: RegularFileProperty
     @get:OutputDirectory abstract val outputDir: DirectoryProperty
 
     @TaskAction
     fun generate() {
         fun str(v: Any?) = "\"" + (v as String).replace("\\", "\\\\").replace("\"", "\\\"").replace("$", "\\$") + "\""
         @Suppress("UNCHECKED_CAST")
-        val devices = (JsonSlurper().parse(devicesJson.get().asFile) as Map<String, Any?>).getValue("devices") as List<Map<String, Any?>>
+        val devices = ((JsonSlurper().parse(devicesJson.get().asFile) as Map<String, Any?>).getValue("devices") as List<Map<String, Any?>>) +
+            ((JsonSlurper().parse(realmeJson.get().asFile) as Map<String, Any?>).getValue("devices") as List<Map<String, Any?>>)
         fun noise(list: Any?): String {
             @Suppress("UNCHECKED_CAST")
             val items = (list as? List<Map<String, Any?>>).orEmpty()
@@ -2119,16 +2138,19 @@ abstract class GenerateOneplusModels : DefaultTask() {
         }
         fun touch(list: Any?): String {
             @Suppress("UNCHECKED_CAST")
-            val items = (list as? List<Map<String, Any?>>).orEmpty().filter { (it["button"] == 1 || it["button"] == 6) && it["functions"] != null }
+            val items = (list as? List<Map<String, Any?>>).orEmpty().filter { (it["button"] == 1 || it["button"] == 6 || it["side"] != null) && it["functions"] != null }
             return items.joinToString(", ", "listOf(", ")") { t ->
                 @Suppress("UNCHECKED_CAST")
                 val fns = (t["functions"] as List<Map<String, Any?>>).filter { it["wire"] != null }.joinToString(", ", "listOf(", ")") { "OneplusFunction(${str(it["key"])}, ${it["wire"]})" }
-                "OneplusTouch(${str(t["gesture"])}, ${t["action_byte"]}, $fns, ${t["button"]})"
+                "OneplusTouch(${str(t["gesture"])}, ${t["action_byte"]}, $fns, ${t["button"]}, ${if (t["side"] != null) t["device_type"] else 0}, ${if (t["side"] != null) str(t["side"]) else "\"\""})"
             }
         }
         val out = StringBuilder("// Generated from data/oneplus/devices.json; do not edit.\npackage io.github.omegadestroyer.pairfree.protocol.oneplus\n\n")
-        out.appendLine("internal val ONEPLUS_MODELS: List<OneplusModel> = listOf(")
-        for (d in devices) {
+        // One function for each dozen models: a single list of all of them is too large for a JVM method.
+        val parts = (devices.size + 11) / 12
+        out.appendLine("internal val ONEPLUS_MODELS: List<OneplusModel> = " + (0 until parts).joinToString(" + ") { "oneplusPart$it()" } + "\n")
+        for ((position, d) in devices.withIndex()) {
+            if (position % 12 == 0) out.appendLine("private fun oneplusPart${position / 12}(): List<OneplusModel> = listOf(")
             @Suppress("UNCHECKED_CAST")
             val eq = d["eq"] as? Map<String, Any?>
             @Suppress("UNCHECKED_CAST")
@@ -2139,10 +2161,10 @@ abstract class GenerateOneplusModels : DefaultTask() {
             val names = (d["names"] as List<String>).joinToString(", ") { str(it) }
             out.appendLine(
                 "    OneplusModel(${str(d["id"])}, ${str(d["name"])}, listOf($names), ${str(d["brand"])}, ${d["hidden"] == true}, " +
-                    "${noise(d["noise"])}, $presets, ${eq?.get("custom") == true}, ${features?.get("gameMode") == 1}, ${touch(d["touch"])}, ${((eq?.get("frequencies") as? List<*>).orEmpty()).joinToString(", ", "listOf(", ")")}, ${eq?.get("slots") ?: 0}, ${d["noise"] != null && ((features?.get("longPressType") as? Number)?.toInt() ?: 0) == 0}, ${((features?.get("spatialTypes") as? List<*>).orEmpty()).joinToString(", ", "listOf(", ")")}, ${features?.get("heyFindDevice") == 1 || features?.get("findDevice") == 1}, ${((d["switches"] as? List<*>).orEmpty()).joinToString(", ", "listOf(", ")")}, ${(d["prompt_volume"] as? Map<*, *>)?.let { "listOf(${it["min"]}, ${it["max"]})" } ?: "emptyList()"}, ${d["tap_level"] == true}, ${d["fit_test"] == true}, ${features?.get("highAudio") == 1}),",
+                    "${noise(d["noise"])}, $presets, ${eq?.get("custom") == true}, ${features?.get("gameMode") == 1}, ${touch(d["touch"])}, ${((eq?.get("frequencies") as? List<*>).orEmpty()).joinToString(", ", "listOf(", ")")}, ${eq?.get("slots") ?: 0}, ${if (d["transport"] != null) d["noise_cycle"] == true else (d["noise"] != null && ((features?.get("longPressType") as? Number)?.toInt() ?: 0) == 0)}, ${((features?.get("spatialTypes") as? List<*>).orEmpty()).joinToString(", ", "listOf(", ")")}, ${features?.get("heyFindDevice") == 1 || features?.get("findDevice") == 1}, ${((d["switches"] as? List<*>).orEmpty()).joinToString(", ", "listOf(", ")")}, ${(d["prompt_volume"] as? Map<*, *>)?.let { "listOf(${it["min"]}, ${it["max"]})" } ?: "emptyList()"}, ${d["tap_level"] == true}, ${d["fit_test"] == true}, ${features?.get("highAudio") == 1}, ${d["transport"] != null}, ${d["transport"] == "tl"}, ${d["noise_write_type"] ?: 1}, ${str(d["bass"] ?: "")}, ${d["volume_enhancer"] == true}, ${d["transport"] == "ld"}, ${d["dynamic_bass"] == true}, ${str(if (d["transport"] == "wm") (d["wm"] ?: "") else "")}, ${d["ear_scan"] == true}, ${str(d["hearing"] ?: "")}),",
             )
+            if (position % 12 == 11 || position == devices.size - 1) out.appendLine(")\n")
         }
-        out.appendLine(")")
         val target = outputDir.get().asFile.resolve("io/github/omegadestroyer/pairfree/protocol/oneplus/OneplusModelTable.kt")
         target.parentFile.mkdirs()
         target.writeText(out.toString())
@@ -2150,6 +2172,7 @@ abstract class GenerateOneplusModels : DefaultTask() {
 }
 val generateOneplusModels = tasks.register<GenerateOneplusModels>("generateOneplusModels") {
     devicesJson = rootProject.layout.projectDirectory.file("../data/oneplus/devices.json")
+    realmeJson = rootProject.layout.projectDirectory.file("../data/oneplus/realme.json")
     outputDir = layout.buildDirectory.dir("generated/oneplus-models")
 }
 
@@ -3113,6 +3136,12 @@ abstract class GenerateMoondropTables : DefaultTask() {
         val legacyGestures = legacy.getValue("gestures") as Map<String, Any?>
         out.appendLine("    public val LEGACY_EARS: Map<Int, String> = mapOf(${legacyEars.entries.joinToString(", ") { "${it.key} to ${str(it.value)}" }})")
         out.appendLine("    public val LEGACY_GESTURES: Map<Int, String> = mapOf(${legacyGestures.entries.joinToString(", ") { "${it.key} to ${str(it.value)}" }})")
+        out.appendLine("    /** The byte of a legacy action that has no gesture. */")
+        out.appendLine("    public const val LEGACY_NONE: Int = ${num(legacy.getValue("none"))}")
+        @Suppress("UNCHECKED_CAST")
+        val legacyOff = legacy.getValue("unavailable") as Map<String, List<String>>
+        out.appendLine("    /** The legacy actions the app offers no row for, by product name. */")
+        out.appendLine("    public val LEGACY_UNAVAILABLE: Map<String, List<String>> = mapOf(${legacyOff.entries.joinToString(", ") { e -> "${str(e.key)} to listOf(${e.value.joinToString(", ") { str(it) }})" }})")
         out.appendLine("    /** DAC gain index to level, by the model's table. */")
         out.appendLine("    public val DAC_GAIN: Map<String, Map<Int, String>> = mapOf(")
         for ((k, v) in dac) {
@@ -3242,4 +3271,85 @@ val generateDellCommandTables = tasks.register<GenerateCommandIds>("generateDell
 val generateFairbudsCommandTables = tasks.register<GenerateCommandIds>("generateFairbudsCommandTables") {
     commands = rootProject.layout.projectDirectory.file("../data/fairbuds/commands.json")
     outputDir = layout.buildDirectory.dir("generated/fairbudsCommands")
+}
+
+/** Writes a brand's wire constants, features, commands and models from data/<brand>/commands.json (written by tools/new_brand.py). */
+abstract class GenerateBrandTables : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val commandsJson: RegularFileProperty
+
+    @get:Input
+    abstract val brandClass: Property<String>
+
+    @get:Input
+    abstract val packageName: Property<String>
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        @Suppress("UNCHECKED_CAST")
+        val data = JsonSlurper().parse(commandsJson.get().asFile) as Map<String, Any?>
+        val b = brandClass.get()
+        fun str(v: Any?) = "\"" + (v as String).replace("\\", "\\\\").replace("\"", "\\\"").replace("$", "\\$") + "\""
+        fun num(v: Any?) = (v as Number).toInt()
+        @Suppress("UNCHECKED_CAST")
+        val wire = (data["wire"] as Map<String, Any?>?) ?: emptyMap()
+        @Suppress("UNCHECKED_CAST")
+        val features = (data["features"] as Map<String, Any?>?) ?: emptyMap()
+        @Suppress("UNCHECKED_CAST")
+        val commands = (data["commands"] as List<Map<String, Any?>>?) ?: emptyList()
+        @Suppress("UNCHECKED_CAST")
+        val models = (data["models"] as List<Map<String, Any?>>?) ?: emptyList()
+        val out = StringBuilder()
+        out.appendLine("// Generated from data/${b.lowercase()}/commands.json by the generate${b}Tables task. Do not edit.")
+        out.appendLine("package ${packageName.get()}")
+        out.appendLine()
+        out.appendLine("public object ${b}Wire {")
+        for ((k, v) in wire) out.appendLine(if (v is String) "    public const val ${k.uppercase()}: String = ${str(v)}" else "    public const val ${k.uppercase()}: Int = ${num(v)}")
+        for ((k, v) in features) out.appendLine("    public const val FEATURE_${k.uppercase()}: Int = ${num(v)}")
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("/** One command: [get] is the read's number (or the only one), [set] the write's, [notification] the number the change is notified with. */")
+        out.appendLine("public class ${b}Command(public val id: String, public val feature: Int, public val get: Int, public val set: Int?, public val notification: Int?)")
+        out.appendLine()
+        out.appendLine("public object ${b}Commands {")
+        out.appendLine("    public val ALL: List<${b}Command> = listOf(")
+        for (c in commands) {
+            val f = c["feature"]
+            val feature = if (f is String) num(features.getValue(f)) else num(f ?: 0)
+            out.appendLine("        ${b}Command(${str(c["id"])}, $feature, ${num(c["command"])}, ${c["set"]?.let { num(it).toString() } ?: "null"}, ${c["notification"]?.let { num(it).toString() } ?: "null"}),")
+        }
+        out.appendLine("    )")
+        for (c in commands) out.appendLine("    public const val ${(c["id"] as String).uppercase().replace(Regex("[^A-Z0-9]"), "_")}: String = ${str(c["id"])}")
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("public class ${b}Model(public val name: String, public val names: List<String>, public val transport: String, public val chip: String, public val kind: String)")
+        out.appendLine()
+        out.appendLine("public object ${b}Models {")
+        out.appendLine("    public val ALL: List<${b}Model> = listOf(")
+        for (m in models) {
+            @Suppress("UNCHECKED_CAST")
+            val names = ((m["bluetooth_names"] as List<String>?) ?: listOf(m["name"] as String)).joinToString(", ", "listOf(", ")") { str(it) }
+            val transport = m["transport"].let { if (it is List<*>) it.firstOrNull() as String? else it as String? } ?: ""
+            out.appendLine("        ${b}Model(${str(m["name"])}, $names, ${str(transport)}, ${str((m["chip"] as String?) ?: "")}, ${str((m["kind"] as String?) ?: "earbuds")}),")
+        }
+        out.appendLine("    )")
+        out.appendLine()
+        out.appendLine("    /** The product whose Bluetooth name is [name] (case and surrounding space do not count), or null. */")
+        out.appendLine("    public fun fromName(name: String): ${b}Model? = ALL.firstOrNull { m -> m.names.any { it.equals(name.trim(), ignoreCase = true) } }")
+        out.appendLine("}")
+        val dir = outputDir.get().asFile.resolve(packageName.get().replace('.', '/'))
+        dir.mkdirs()
+        dir.resolve("${b}Tables.kt").writeText(out.toString())
+    }
+}
+
+val generateYandexTables = tasks.register<GenerateBrandTables>("generateYandexTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/yandex/commands.json")
+    brandClass = "Yandex"
+    packageName = "io.github.omegadestroyer.pairfree.protocol.yandex"
+    outputDir = layout.buildDirectory.dir("generated/yandex")
 }

@@ -40,7 +40,12 @@
     "bose_volume_control": "setting_bose_volume_control",
     "bose_wind_block": "setting_bose_wind_block",
     "bose_button_3": "setting_bose_button_shortcut_side(@right)",
-    "bose_button_4": "setting_bose_button_shortcut_side(@left)"
+    "bose_button_4": "setting_bose_button_shortcut_side(@left)",
+    "bose_mode_new": "setting_bose_mode_new",
+    "bose_mode_rename": "setting_bose_mode_rename",
+    "bose_mode_delete": "setting_bose_mode_delete",
+    "bose_mode_auto": "setting_bose_mode_auto",
+    "bose_mode_anc": "setting_bose_anc"
   },
   "notes": {
     "bose_anc_level": "setting_bose_anc_level_note",
@@ -51,7 +56,10 @@
     "bose_on_head": "setting_bose_on_head_note",
     "bose_teams_button": "setting_bose_teams_button_note",
     "bose_volume": "setting_bose_volume_note",
-    "bose_volume_control": "setting_bose_volume_control_note"
+    "bose_volume_control": "setting_bose_volume_control_note",
+    "bose_mode_new": "setting_bose_mode_new_note",
+    "bose_mode_rename": "setting_bose_mode_rename_note",
+    "bose_mode_auto": "setting_bose_mode_auto_note"
   },
   "options": {
     "t_bose_button_": {
@@ -134,11 +142,48 @@
       "bose_volume_touch": [
         "setting_bose_volume_touch"
       ]
+    },
+    "t_bose_mode_names": {
+      "@any": [
+        "{any}"
+      ],
+      "Commute": [
+        "setting_bose_name_commute"
+      ],
+      "Focus": [
+        "setting_bose_name_focus"
+      ],
+      "Home": [
+        "setting_bose_name_home"
+      ],
+      "Music": [
+        "setting_bose_name_music"
+      ],
+      "Outdoor": [
+        "setting_bose_name_outdoor"
+      ],
+      "Relax": [
+        "setting_bose_name_relax"
+      ],
+      "Run": [
+        "setting_bose_name_run"
+      ],
+      "Walk": [
+        "setting_bose_name_walk"
+      ],
+      "Work": [
+        "setting_bose_name_work"
+      ],
+      "Workout": [
+        "setting_bose_name_workout"
+      ]
     }
   },
   "option_keys": {
     "bose_teams_button": "t_bose_teams_button",
-    "bose_volume_control": "t_bose_volume_control"
+    "bose_volume_control": "t_bose_volume_control",
+    "bose_mode_new": "t_bose_mode_names",
+    "bose_mode_rename": "t_bose_mode_names"
   },
   "option_prefixes": {
     "bose_button_": "t_bose_button_"
@@ -151,7 +196,40 @@
       "bose_peer_delete": {
         "body": "setting_sh_peer_delete_body({o})",
         "confirm": "setting_sh_peer_delete_confirm"
+      },
+      "bose_mode_delete": {
+        "body": "setting_bose_mode_delete_body({o})",
+        "confirm": "setting_bose_mode_delete_confirm"
       }
     }
+  },
+  "strings": {
+    "setting_group_bose_modes": "Modes",
+    "setting_bose_modes_note": "Add a mode, give the current one another name, or clear one you made. Quiet and Aware cannot be changed this way.",
+    "setting_bose_mode_new": "Add a mode",
+    "setting_bose_mode_new_note": "Sets up an empty place for a mode with the name you pick, at noise cancelling level 5, and switches to it.",
+    "setting_bose_mode_rename": "Name of this mode",
+    "setting_bose_mode_rename_note": "Bose offers these names for the modes you make. The headphones keep the name in English.",
+    "setting_bose_mode_delete": "Clear a mode",
+    "setting_bose_mode_delete_body": "%1$s is cleared: its name and its settings are removed from the headphones, and its place is free for a new mode.",
+    "setting_bose_mode_delete_confirm": "Clear",
+    "setting_bose_mode_auto": "Automatic noise cancelling",
+    "setting_bose_mode_auto_note": "Lets the headphones choose the noise cancelling level in this mode.",
+    "setting_bose_name_commute": "Commute",
+    "setting_bose_name_focus": "Focus",
+    "setting_bose_name_home": "Home",
+    "setting_bose_name_music": "Music",
+    "setting_bose_name_outdoor": "Outdoor",
+    "setting_bose_name_relax": "Relax",
+    "setting_bose_name_run": "Run",
+    "setting_bose_name_walk": "Walk",
+    "setting_bose_name_work": "Work",
+    "setting_bose_name_workout": "Workout"
+  },
+  "groups": {
+    "bose_modes": "setting_group_bose_modes"
+  },
+  "group_notes": {
+    "bose_modes": "setting_bose_modes_note"
   }
 }

@@ -36,6 +36,7 @@ EXTRAS = {
     "hi_res": "Hi-Res audio",
     "find_buds": "Find My Buds",
     "gestures": "touch controls",
+    "gestures_old": "touch controls",
     "adaptive_anc": "adaptive noise cancelling",
     "auto_compensation": "auto compensation",
     "low_volume_eq": "low volume EQ",
@@ -53,6 +54,8 @@ EXTRAS = {
     "auracast": "Auracast listening",
     "personifi": "PersoniFi (the hearing test and its switch)",
     "personifi_open": "",
+    "personifi_1": "",
+    "personifi_2": "",
     "le_audio": "LE Audio switch",
     "anc_level": "noise cancelling level",
     "function_button": "function button",
@@ -62,6 +65,7 @@ EXTRAS = {
     "leakage_comp": "leakage compensation",
     "ear_canal_comp": "ear canal compensation",
     "aa_level": "Ambient Aware level",
+    "anc_style": "noise cancelling mode (True Adaptive NC or Everyday)",
     "case_find": "find my case",
     "case_unlock": "the smart case's unlock indicator",
 }
@@ -90,7 +94,13 @@ def settings(m):
         out.append("auto power-off")
     if m.get("auto_play_pause"):
         out.append("pause when taken off")
-    out += [EXTRAS[x] for x in m.get("settings", []) if EXTRAS[x]]
+    for x in m.get("settings", []):
+        if x == "anc_style" and m.get("anc_sub_modes"):
+            out.append("noise cancelling modes (" + ", ".join(s.capitalize() for s in m["anc_sub_modes"]) + ")")
+        elif EXTRAS[x]:
+            out.append(EXTRAS[x])
+    if m.get("assistants"):
+        out.append("voice assistant" + (" and Alexa hot word" if m.get("hotword") else ""))
     # Airoha models' key map (docs/jbl/PROTOCOL.md section 10.1).
     if (m.get("airoha_gestures") or m.get("p5_gestures") or m.get("ui4_gestures")) and "touch controls" not in out:
         out.append("touch controls")

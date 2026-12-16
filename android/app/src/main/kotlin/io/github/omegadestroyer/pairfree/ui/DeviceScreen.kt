@@ -26,6 +26,7 @@ import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
 import io.github.omegadestroyer.pairfree.protocol.Model
+import io.github.omegadestroyer.pairfree.protocol.ReportDetail
 import io.github.omegadestroyer.pairfree.protocol.Form
 import io.github.omegadestroyer.pairfree.protocol.blockedByLdac
 import io.github.omegadestroyer.pairfree.protocol.offers
@@ -56,8 +57,11 @@ internal fun DeviceScreen(
     var confirmReset by remember { mutableStateOf(false) }
     var ldacDialog by remember { mutableStateOf(false) }
     var copied by remember { mutableStateOf(false) }
+    var choosingReport by remember { mutableStateOf(false) }
     var shownName by remember(device.address) { mutableStateOf(device.shownName) }
     val context = LocalContext.current
+    val clipboard = context.getSystemService(ClipboardManager::class.java)
+    val copyReport = stringResource(R.string.copy_report)
     val c = Look.colors
 
     TabContent {
@@ -70,11 +74,13 @@ internal fun DeviceScreen(
         }
         RenameSection(device, shownName) { shownName = it }
 
-        val connection = listOf(
-            Command.MULTIPOINT to R.string.two_devices,
-            Command.LDAC to R.string.ldac,
-            Command.LE_AUDIO to R.string.le_audio,
-        ).filter { state.offers(it.first, model) }
+        val connection = remember(state, model) {
+            listOf(
+                Command.MULTIPOINT to R.string.two_devices,
+                Command.LDAC to R.string.ldac,
+                Command.LE_AUDIO to R.string.le_audio,
+            ).filter { state.offers(it.first, model) }
+        }
         if (connection.isNotEmpty()) {
             Panel {
                 Label(stringResource(R.string.connection))
@@ -112,8 +118,9 @@ internal fun DeviceScreen(
             }
         }
 
-        val supportsSleepAudio = model?.code == "Baseus Sleep SK1" ||
-            settings.any { group -> group.settings.any { it.key == "baseus_sleep_mode" } }
+        val supportsSleepAudio = remember(model, settings) {
+            model?.code == "Baseus Sleep SK1" || settings.any { group -> group.settings.any { it.key == "baseus_sleep_mode" } }
+        }
         if (localSleep != null && supportsSleepAudio) LocalSleepSound(localSleep)
 
         if (!state.hasFitTest && model?.form != Form.SPEAKER) {
@@ -169,7 +176,7 @@ internal fun DeviceScreen(
             }
         }
 
-        val finds = listOf(Command.FIND_LEFT to Side.LEFT, Command.FIND_RIGHT to Side.RIGHT).filter { state.supports(it.first) }
+        val finds = remember(state) { listOf(Command.FIND_LEFT to Side.LEFT, Command.FIND_RIGHT to Side.RIGHT).filter { state.supports(it.first) } }
         if (finds.isNotEmpty()) {
             Panel {
                 Label(stringResource(R.string.find_earbuds))
@@ -194,16 +201,7 @@ internal fun DeviceScreen(
 
         Panel {
             Label(stringResource(R.string.maintenance))
-            val copyReport = stringResource(R.string.copy_report)
-            AppButton(
-                copyReport,
-                {
-                    val clipboard = context.getSystemService(ClipboardManager::class.java)
-                    clipboard?.setPrimaryClip(ClipData.newPlainText(copyReport, actions.deviceReport()))
-                    copied = true
-                },
-                Modifier.fillMaxWidth(),
-            )
+            AppButton(copyReport, { choosingReport = true }, Modifier.fillMaxWidth())
             if (copied) Text(stringResource(R.string.report_copied), style = Look.type.small, color = c.secondaryText)
             AppButton(stringResource(R.string.capture_open), actions::openCapture, Modifier.fillMaxWidth())
             LanguageButton(Modifier.fillMaxWidth())
@@ -241,6 +239,27 @@ internal fun DeviceScreen(
             { picker = null },
         )
         null -> Unit
+    }
+    if (choosingReport) {
+        PickerDialog(
+            stringResource(R.string.report_detail),
+            listOf(ReportDetail.CONCISE, ReportDetail.MEDIUM, ReportDetail.FULL),
+            null,
+            { detail ->
+                stringResource(
+                    when (detail) {
+                        ReportDetail.CONCISE -> R.string.report_detail_concise
+                        ReportDetail.MEDIUM -> R.string.report_detail_medium
+                        ReportDetail.FULL -> R.string.report_detail_full
+                    },
+                )
+            },
+            { detail ->
+                clipboard?.setPrimaryClip(ClipData.newPlainText(copyReport, actions.deviceReport(detail)))
+                copied = true
+            },
+            { choosingReport = false },
+        )
     }
     if (ldacDialog) LdacPhoneDialog { ldacDialog = false }
     if (confirmReset) {

@@ -1,0 +1,930 @@
+{
+ "_about": "Runs of the Soundcore app 5.0.35 libhid_app.so (arm64, under qemu in a Linux container, its libc calls shimmed) driven through its own C++ entry points (init_hid_app, get_next_EQ_params, update_user_feedback, get_user_profile), the profile carried from one test to the next. A policy answers each round by a rule on the two curves heard: H takes the curve with the larger key (its filter count, then its first frequency), L the smaller, T says no difference. pairs are the two curves of each round by the library names, without their order (the library orders them by an unseeded coin); result and level are the profile after the test. The seed is the library randomSeed.",
+ "chains": [
+  {
+   "seed": 11,
+   "sessions": [
+    {
+     "policy": "HLLHHLH",
+     "pairs": [
+      [
+       "Bass",
+       "Flat"
+      ],
+      [
+       "Flat",
+       "Mid"
+      ],
+      [
+       "Flat",
+       "Hi"
+      ],
+      [
+       "Hi",
+       "Hi5"
+      ],
+      [
+       "Hi4",
+       "Hi5"
+      ],
+      [
+       "Hi",
+       "Hi4"
+      ],
+      [
+       "Flat",
+       "Hi"
+      ]
+     ],
+     "result": "Hi4",
+     "level": 1
+    },
+    {
+     "policy": "LLLLLLL",
+     "pairs": [
+      [
+       "Flat",
+       "Hi"
+      ],
+      [
+       "Flat",
+       "Hi"
+      ],
+      [
+       "Bass",
+       "Hi"
+      ],
+      [
+       "Hi",
+       "Hi5"
+      ],
+      [
+       "Hi",
+       "Hi4"
+      ],
+      [
+       "Hi",
+       "Hi5"
+      ],
+      [
+       "Flat",
+       "Hi"
+      ]
+     ],
+     "result": "Hi",
+     "level": 1
+    },
+    {
+     "policy": "LLLLLLL",
+     "pairs": [
+      [
+       "Bass",
+       "Hi"
+      ],
+      [
+       "Bass",
+       "Hi"
+      ],
+      [
+       "Bass",
+       "Hi"
+      ],
+      [
+       "Bass",
+       "Bass5"
+      ],
+      [
+       "Bass",
+       "Bass4"
+      ],
+      [
+       "Bass",
+       "Bass5"
+      ],
+      [
+       "Bass",
+       "Flat"
+      ]
+     ],
+     "result": "Bass",
+     "level": 1
+    },
+    {
+     "policy": "LLLLLLL",
+     "pairs": [
+      [
+       "Bass",
+       "Mid"
+      ],
+      [
+       "Bass",
+       "Flat"
+      ],
+      [
+       "Bass",
+       "Hi"
+      ],
+      [
+       "Bass",
+       "Bass5"
+      ],
+      [
+       "Bass",
+       "Bass4"
+      ],
+      [
+       "Bass",
+       "Bass5"
+      ],
+      [
+       "Bass",
+       "Flat"
+      ]
+     ],
+     "result": "Bass",
+     "level": 3
+    },
+    {
+     "policy": "LLLLLLL",
+     "pairs": [
+      [
+       "Bass",
+       "Mid"
+      ],
+      [
+       "Bass",
+       "Flat"
+      ],
+      [
+       "Bass",
+       "Hi"
+      ],
+      [
+       "Bass",
+       "Bass3"
+      ],
+      [
+       "Bass",
+       "Bass2"
+      ],
+      [
+       "Bass",
+       "Bass3"
+      ],
+      [
+       "Bass",
+       "Flat"
+      ]
+     ],
+     "result": "Bass",
+     "level": 3
+    },
+    {
+     "policy": "LLLLLLL",
+     "pairs": [
+      [
+       "Bass",
+       "Mid"
+      ],
+      [
+       "Bass",
+       "Flat"
+      ],
+      [
+       "Bass",
+       "Hi"
+      ],
+      [
+       "Bass",
+       "Bass3"
+      ],
+      [
+       "Bass",
+       "Bass2"
+      ],
+      [
+       "Bass",
+       "Bass3"
+      ],
+      [
+       "Bass",
+       "Flat"
+      ]
+     ],
+     "result": "Bass",
+     "level": 5
+    },
+    {
+     "policy": "LLLLLLL",
+     "pairs": [
+      [
+       "Bass",
+       "Mid"
+      ],
+      [
+       "Bass",
+       "Flat"
+      ],
+      [
+       "Bass",
+       "Hi"
+      ],
+      [
+       "Bass",
+       "Bass3"
+      ],
+      [
+       "Bass",
+       "Bass2"
+      ],
+      [
+       "Bass",
+       "Bass3"
+      ],
+      [
+       "Bass",
+       "Flat"
+      ]
+     ],
+     "result": "Bass",
+     "level": 7
+    },
+    {
+     "policy": "LLLLLLL",
+     "pairs": [
+      [
+       "Bass",
+       "Mid"
+      ],
+      [
+       "Bass",
+       "Flat"
+      ],
+      [
+       "Bass",
+       "Hi"
+      ],
+      [
+       "Bass",
+       "Bass2"
+      ],
+      [
+       "Bass",
+       "Bass3"
+      ],
+      [
+       "Bass",
+       "Bass3"
+      ],
+      [
+       "Bass",
+       "Flat"
+      ]
+     ],
+     "result": "Bass",
+     "level": 9
+    },
+    {
+     "policy": "TTTTTTT",
+     "pairs": [
+      [
+       "Bass",
+       "Mid"
+      ],
+      [
+       "Bass",
+       "Flat"
+      ],
+      [
+       "Bass",
+       "Mid"
+      ],
+      [
+       "Bass",
+       "Bass2"
+      ],
+      [
+       "Bass",
+       "Bass3"
+      ],
+      [
+       "Bass",
+       "Bass2"
+      ],
+      [
+       "Bass",
+       "Flat"
+      ]
+     ],
+     "result": "Bass",
+     "level": 11
+    }
+   ]
+  },
+  {
+   "seed": 3,
+   "sessions": [
+    {
+     "policy": "LHLHLHL",
+     "pairs": [
+      [
+       "Bass",
+       "Flat"
+      ],
+      [
+       "Bass",
+       "Mid"
+      ],
+      [
+       "Hi",
+       "Mid"
+      ],
+      [
+       "Hi4",
+       "Hi5"
+      ],
+      [
+       "Hi",
+       "Hi4"
+      ],
+      [
+       "Hi",
+       "Hi5"
+      ],
+      [
+       "Flat",
+       "Hi"
+      ]
+     ],
+     "result": "Hi4",
+     "level": 1
+    },
+    {
+     "policy": "HHLLHHL",
+     "pairs": [
+      [
+       "Bass",
+       "Hi"
+      ],
+      [
+       "Hi",
+       "Mid"
+      ],
+      [
+       "Hi",
+       "Mid"
+      ],
+      [
+       "Hi",
+       "Hi5"
+      ],
+      [
+       "Hi4",
+       "Hi5"
+      ],
+      [
+       "Hi4",
+       "Hi5"
+      ],
+      [
+       "Flat",
+       "Hi"
+      ]
+     ],
+     "result": "Hi",
+     "level": 1
+    },
+    {
+     "policy": "HHHHHHH",
+     "pairs": [
+      [
+       "Hi",
+       "Mid"
+      ],
+      [
+       "Hi",
+       "Mid"
+      ],
+      [
+       "Hi",
+       "Mid"
+      ],
+      [
+       "Mid4",
+       "Mid5"
+      ],
+      [
+       "Mid4",
+       "Mid5"
+      ],
+      [
+       "Mid4",
+       "Mid5"
+      ],
+      [
+       "Flat",
+       "Mid5"
+      ]
+     ],
+     "result": "Mid5",
+     "level": 1
+    },
+    {
+     "policy": "LLLLLLL",
+     "pairs": [
+      [
+       "Hi",
+       "Mid"
+      ],
+      [
+       "Hi",
+       "Mid"
+      ],
+      [
+       "Hi",
+       "Mid"
+      ],
+      [
+       "Hi4",
+       "Hi5"
+      ],
+      [
+       "Hi4",
+       "Hi5"
+      ],
+      [
+       "Hi4",
+       "Hi5"
+      ],
+      [
+       "Flat",
+       "Hi5"
+      ]
+     ],
+     "result": "Hi5",
+     "level": 1
+    },
+    {
+     "policy": "HLHLHLH",
+     "pairs": [
+      [
+       "Hi",
+       "Mid"
+      ],
+      [
+       "Hi",
+       "Mid"
+      ],
+      [
+       "Hi",
+       "Mid"
+      ],
+      [
+       "Mid4",
+       "Mid5"
+      ],
+      [
+       "Mid4",
+       "Mid5"
+      ],
+      [
+       "Mid",
+       "Mid5"
+      ],
+      [
+       "Flat",
+       "Mid"
+      ]
+     ],
+     "result": "Mid",
+     "level": 1
+    },
+    {
+     "policy": "HHHLLLH",
+     "pairs": [
+      [
+       "Hi",
+       "Mid"
+      ],
+      [
+       "Hi",
+       "Mid"
+      ],
+      [
+       "Flat",
+       "Mid"
+      ],
+      [
+       "Mid",
+       "Mid4"
+      ],
+      [
+       "Mid",
+       "Mid4"
+      ],
+      [
+       "Mid",
+       "Mid4"
+      ],
+      [
+       "Flat",
+       "Mid"
+      ]
+     ],
+     "result": "Mid",
+     "level": 1
+    },
+    {
+     "policy": "HLHLTLH",
+     "pairs": [
+      [
+       "Bass",
+       "Mid"
+      ],
+      [
+       "Hi",
+       "Mid"
+      ],
+      [
+       "Hi",
+       "Mid"
+      ],
+      [
+       "Mid",
+       "Mid4"
+      ],
+      [
+       "Mid",
+       "Mid4"
+      ],
+      [
+       "Mid",
+       "Mid4"
+      ],
+      [
+       "Flat",
+       "Mid"
+      ]
+     ],
+     "result": "Mid",
+     "level": 3
+    },
+    {
+     "policy": "HHHHHHH",
+     "pairs": [
+      [
+       "Hi",
+       "Mid"
+      ],
+      [
+       "Hi",
+       "Mid"
+      ],
+      [
+       "Bass",
+       "Mid"
+      ],
+      [
+       "Mid2",
+       "Mid3"
+      ],
+      [
+       "Mid2",
+       "Mid3"
+      ],
+      [
+       "Mid",
+       "Mid2"
+      ],
+      [
+       "Flat",
+       "Mid2"
+      ]
+     ],
+     "result": "Mid2",
+     "level": 3
+    },
+    {
+     "policy": "HHHHHHH",
+     "pairs": [
+      [
+       "Flat",
+       "Mid"
+      ],
+      [
+       "Hi",
+       "Mid"
+      ],
+      [
+       "Bass",
+       "Mid"
+      ],
+      [
+       "Mid4",
+       "Mid6"
+      ],
+      [
+       "Mid4",
+       "Mid6"
+      ],
+      [
+       "Mid4",
+       "Mid6"
+      ],
+      [
+       "Flat",
+       "Mid6"
+      ]
+     ],
+     "result": "Mid6",
+     "level": 3
+    }
+   ]
+  },
+  {
+   "seed": 7,
+   "sessions": [
+    {
+     "policy": "HLHLHLH",
+     "pairs": [
+      [
+       "Bass",
+       "Flat"
+      ],
+      [
+       "Flat",
+       "Mid"
+      ],
+      [
+       "Flat",
+       "Hi"
+      ],
+      [
+       "Flat",
+       "Harman"
+      ],
+      [
+       "Harman",
+       "Harman"
+      ],
+      [
+       "Flat",
+       "Harman"
+      ],
+      [
+       "Flat",
+       "Harman"
+      ]
+     ],
+     "result": "Harman",
+     "level": 1
+    },
+    {
+     "policy": "LLHHLLH",
+     "pairs": [
+      [
+       "Bass",
+       "Flat"
+      ],
+      [
+       "Bass",
+       "Flat"
+      ],
+      [
+       "Bass",
+       "Flat"
+      ],
+      [
+       "Harman",
+       "Harman"
+      ],
+      [
+       "Flat",
+       "Harman"
+      ],
+      [
+       "Harman",
+       "Harman"
+      ],
+      [
+       "Flat",
+       "Harman"
+      ]
+     ],
+     "result": "Harman",
+     "level": 1
+    },
+    {
+     "policy": "HHHHHHH",
+     "pairs": [
+      [
+       "Bass",
+       "Flat"
+      ],
+      [
+       "Bass",
+       "Flat"
+      ],
+      [
+       "Flat",
+       "Mid"
+      ],
+      [
+       "Harman",
+       "Harman"
+      ],
+      [
+       "Flat",
+       "Harman"
+      ],
+      [
+       "Harman",
+       "Harman"
+      ],
+      [
+       "Flat",
+       "Harman"
+      ]
+     ],
+     "result": "Harman",
+     "level": 1
+    },
+    {
+     "policy": "HLTHLTH",
+     "pairs": [
+      [
+       "Flat",
+       "Mid"
+      ],
+      [
+       "Flat",
+       "Mid"
+      ],
+      [
+       "Flat",
+       "Mid"
+      ],
+      [
+       "Harman",
+       "Harman"
+      ],
+      [
+       "Flat",
+       "Harman"
+      ],
+      [
+       "Harman",
+       "Harman"
+      ],
+      [
+       "Flat",
+       "Harman"
+      ]
+     ],
+     "result": "Harman",
+     "level": 1
+    },
+    {
+     "policy": "LHLHLHL",
+     "pairs": [
+      [
+       "Flat",
+       "Mid"
+      ],
+      [
+       "Flat",
+       "Hi"
+      ],
+      [
+       "Flat",
+       "Mid"
+      ],
+      [
+       "Harman",
+       "Harman"
+      ],
+      [
+       "Flat",
+       "Harman"
+      ],
+      [
+       "Harman",
+       "Harman"
+      ],
+      [
+       "Flat",
+       "Harman"
+      ]
+     ],
+     "result": "Harman",
+     "level": 1
+    },
+    {
+     "policy": "HHHLLLH",
+     "pairs": [
+      [
+       "Bass",
+       "Flat"
+      ],
+      [
+       "Flat",
+       "Mid"
+      ],
+      [
+       "Flat",
+       "Mid"
+      ],
+      [
+       "Harman",
+       "Harman"
+      ],
+      [
+       "Flat",
+       "Harman"
+      ],
+      [
+       "Harman",
+       "Harman"
+      ],
+      [
+       "Flat",
+       "Harman"
+      ]
+     ],
+     "result": "Harman",
+     "level": 1
+    },
+    {
+     "policy": "TLTLHLH",
+     "pairs": [
+      [
+       "Flat",
+       "Mid"
+      ],
+      [
+       "Flat",
+       "Mid"
+      ],
+      [
+       "Flat",
+       "Mid"
+      ],
+      [
+       "Harman",
+       "Harman"
+      ],
+      [
+       "Flat",
+       "Harman"
+      ],
+      [
+       "Harman",
+       "Harman"
+      ],
+      [
+       "Flat",
+       "Harman"
+      ]
+     ],
+     "result": "Harman",
+     "level": 1
+    },
+    {
+     "policy": "HHLLHHL",
+     "pairs": [
+      [
+       "Flat",
+       "Mid"
+      ],
+      [
+       "Flat",
+       "Mid"
+      ],
+      [
+       "Flat",
+       "Mid"
+      ],
+      [
+       "Harman",
+       "Harman"
+      ],
+      [
+       "Flat",
+       "Harman"
+      ],
+      [
+       "Harman",
+       "Harman"
+      ],
+      [
+       "Flat",
+       "Harman"
+      ]
+     ],
+     "result": "Harman",
+     "level": 1
+    }
+   ]
+  }
+ ]
+}

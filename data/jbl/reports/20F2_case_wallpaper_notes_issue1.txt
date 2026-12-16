@@ -1,0 +1,119 @@
+JBL Tour Pro 3 Smart Case: a contributor's interoperability notes
+Source:  GitHub issue #1, 2026-12-08, written by the user andode from a session with the official JBL Headphones app and a case on firmware 5.7.0 (320 x 200 display). Kept as the contributor wrote it, minus the links. It is not a device report from PairFree, and it is not firmware or vendor code: it describes the case's custom wallpaper upload (a separate Bluetooth LE image service, a restart of the case) and a readback detail of the shortcut layout (RACE 0093, AA A4). The upload is not built (data/completeness.json, jbl-case-custom-screen-saver-upload); the shortcut readback is an open item (jbl-case-shortcut-aa-a4-readback).
+
+Scope and evidence
+------------------
+PairFree already lists ordinary Tour Pro 3 case controls, including picture
+selection and screen timeout. This note covers uploading a NEW custom bitmap,
+which is not the same operation as selecting a stored picture, plus a readback
+detail for shortcut layouts. It is not a firmware update or now-playing protocol.
+
+Model: JBL Tour Pro 3 earbuds (product 0x20F2), Smart Case (product 0x20FD).
+The wallpaper flow below was reconstructed from an official JBL Headphones
+session with an actual case reporting firmware 5.7.0 and a 320 x 200 display.
+The official-app upload prompted for a Bluetooth bond and restarted the case
+on completion. Music's implementation was checked with packet/codec fixtures;
+an independent end-to-end upload from Music is not claimed here. The earbuds'
+firmware version is a separate value. Do not extrapolate this upload format to
+other case firmware, display sizes, or JBL models without their own capture.
+
+1. Get the case identity and open the wallpaper transport
+---------------------------------------------------------
+The normal case-control messages go to the paired EARBUDS on the Airoha
+RACE RFCOMM service 00000000-0000-0000-0099-aabbccddeeff. In the examples,
+RACE requests are 05 5A <u16 LE length> <u16 LE command> <payload>; length
+counts command + payload. Replies normally use type 0x5B. A response payload
+offset below is measured after the 6-byte RACE frame header.
+
+  Read display state (0x0079): 05 5A 02 00 79 00
+    Payload[0] is status (0 = OK), [4] is the active picture slot,
+    [6] is 1 if a custom picture is present, and [7..10] is its CRC32
+    in little-endian byte order. [17..19] is the CASE firmware triple.
+    [21..22] and [23..24] are the width and height, u16 LE.
+
+  Read shortcut/case details (0x0093): 05 5A 06 00 93 00 AA A4 01 01
+    The read can contain a C1 record followed by six case identity bytes.
+    These are used locally for BLE matching, not printed in reports.
+
+  Prepare wallpaper (0x0083): 05 5A 03 00 83 00 01
+    Wait for the 0x5B/0x0083 reply with payload 00 01 before scanning.
+
+Prepare makes the CASE advertise a separate Bluetooth LE endpoint. Its
+advertising address can rotate. Match the data prefix FD 20 followed by the
+six C1 bytes in reverse order. Look in service data for UUID 0xFDDF or, if
+absent, manufacturer data for company 0x0ECB (decimal 3787). Do not connect
+to the first JBL-looking advertisement or use the earbuds' address as the
+case address.
+
+Connect to the matched case and discover:
+  GATT service:   65786365-6c70-6f69-6e74-2e636f6d0000
+  Status notify:  65786365-6c70-6f69-6e74-2e636f6d0001
+  Image write:    65786365-6c70-6f69-6e74-2e636f6d0002
+
+Use the normal OS bond flow and wait for the case to be bonded before enabling
+notifications (CCCD 0x2902, value 01 00) or writing image data. Writes use
+GATT Write Request (with response), one outstanding at a time. Music requests
+ATT MTU 517 and refuses MTU below 505, since the largest value is 502 bytes.
+Music also requires explicit user action, fresh identity and case state, and
+case battery above 20%; the battery cutoff is Music's precaution, not a
+claimed wire-level limit.
+
+2. Encode and send the image (case firmware 5.7.0)
+-------------------------------------------------
+The image data is 142,400 bytes: 320 x 200 RGB565 (128,000 bytes), followed by
+a 120 x 60 RGB565 thumbnail (14,400 bytes). Both are column-major: x from left
+to right, y from bottom to top within each column. Send the high byte of each
+RGB565 pixel first. Compute standard CRC32 over the concatenation. Music
+center-crops to each size; the wire format does not require that crop policy.
+
+Each BLE value is AA F0 <u16 LE body length> <body>. Integer fields below other
+than the RGB565 pixels are little-endian:
+
+  Start body:
+    00 01 03 03 <crc32:4> 04 <142400:4> 05 05 07 00 06 01
+    07 <128000:4> 08 <14400:4>
+    Wait for notification status 01, argument 0.
+
+  Data body:
+    02 <absolute byte offset:4> <up to 493 image bytes>
+    Send up to 20 chunks (9,860 image bytes) before waiting for status 02
+    with the next window offset. Do not treat a GATT write response as a
+    window acknowledgement. Finish after 289 chunks; the last chunk has
+    416 image bytes. Wait for status 03 with argument 141,984: that is the
+    START of the last chunk, not the end of the stream.
+
+  Commit:
+    Full value AA F0 01 00 04. Send only after status 03 and completion of
+    the final GATT write. Wait for status 05, argument 0.
+
+Status values have the form AA F0 06 00 01 <status:1> <argument:4 LE>.
+After commit the case restarts. A commit acknowledgement is not success by
+itself: re-read 0x0079 on the earbuds until the case reports present=1 and the
+CRC32 matches. The active slot is a separate field. Music stops on unexpected
+offsets, rejected writes or timeout rather than automatically retrying.
+
+Synthetic test vector (not a capture): all-black image and thumbnail give
+142,400 zero bytes and CRC32 0x83670926. The complete start value is:
+  AA F0 1D 00 00 01 03 03 26 09 67 83 04 40 2C 02 00
+  05 05 07 00 06 01 07 00 F4 01 00 08 40 38 00 00
+First data prefix: AA F0 F2 01 02 00 00 00 00 (then 493 zero bytes).
+Final data prefix: AA F0 A5 01 02 A0 2A 02 00 (then 416 zero bytes).
+Final verification status: AA F0 06 00 01 03 A0 2A 02 00.
+Commit acknowledgement:   AA F0 06 00 01 05 00 00 00 00.
+
+3. Shortcut layout: echo versus persisted readback
+---------------------------------------------------
+If useful for the existing case-pages implementation: the 0x0093 shortcut
+read above returns payload <status> AA A4 <n> 02 <records>, where n counts
+the 02 plus all records. Most records are <page ID><enabled 0/1>, in screen
+order. C0 carries a three-byte firmware record and C1 carries a six-byte
+identity record; neither is a page. The write inner payload is
+AA A4 <1 + 2*number_of_pages> 00 <all ordered ID/enabled pairs>.
+Keep the same ID set and leave unknown entries intact. The SET echo can
+have the same AA A4 reply opcode but lacks the case metadata; issue the GET
+again and compare the returned ordered pairs before reporting success.
+
+Notifications is page 0x0C, not the case's separate message-notification
+setting. Music permits changing that page with the same SET and readback;
+this particular off/on behavior was fixture-tested only, not confirmed on
+the physical case. Do not infer that other locked pages can be disabled.

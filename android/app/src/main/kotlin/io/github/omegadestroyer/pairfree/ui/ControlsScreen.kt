@@ -74,10 +74,11 @@ internal fun ControlsScreen(
     var side by rememberSaveable { mutableStateOf(Side.LEFT) }
     var editing by remember { mutableStateOf<Pair<GestureKind, Int>?>(null) }
     var confirmReset by remember { mutableStateOf(false) }
-    val keys = state.keys.associate { it.gesture to it.action }
+    val keys = remember(state.keys) { state.keys.associate { it.gesture to it.action } }
     val hasKeys = state.supports(Command.CUSTOM_KEYS)
     val hasTouchSwitch = state.supports(Command.TOUCH_DISABLED)
     val inverted = modelOf(device, state)?.touchInverted == true
+    val art = remember(state.firmware?.code, device.name) { deviceArt(state.firmware?.code, device.name) }
 
     TabContent {
         Text(stringResource(R.string.tab_controls), style = Look.type.title)
@@ -86,11 +87,13 @@ internal fun ControlsScreen(
         }
         if (hasKeys) {
             Physical {
-                PairDrawing(deviceArt(state.firmware?.code, device.name).bud, side)
+                PairDrawing(art.bud, side)
                 Physical { Segmented(Side.entries, side, { sideName(it) }, { side = it }) }
             }
-            val gestures = GestureKind.entries.mapNotNull { kind ->
-                gesture(kind, side)?.takeIf { it in keys }?.let { kind to it }
+            val gestures = remember(side, keys) {
+                GestureKind.entries.mapNotNull { kind ->
+                    gesture(kind, side)?.takeIf { it in keys }?.let { kind to it }
+                }
             }
             Panel {
                 Label(stringResource(R.string.taps))
@@ -153,6 +156,7 @@ private fun SoundcoreControls(device: Paired, state: EarbudState, touch: Soundco
     var editing by remember { mutableStateOf<Pair<SoundcoreButtonGroup, TouchButton>?>(null) }
     var confirmReset by remember { mutableStateOf(false) }
     val twoSides = touch?.groups.orEmpty().any { (_, buttons) -> buttons.any { it.side == TouchSide.RIGHT } }
+    val art = remember(state.firmware?.code, device.name) { deviceArt(state.firmware?.code, device.name) }
 
     TabContent {
         Text(stringResource(R.string.tab_controls), style = Look.type.title)
@@ -162,7 +166,7 @@ private fun SoundcoreControls(device: Paired, state: EarbudState, touch: Soundco
             Text(stringResource(R.string.no_controls), color = Look.colors.secondaryText)
         } else {
             if (twoSides) {
-                PairDrawing(deviceArt(state.firmware?.code, device.name).bud, side)
+                PairDrawing(art.bud, side)
                 Segmented(Side.entries, side, { sideName(it) }, { side = it })
             }
             val wanted = if (side == Side.LEFT) TouchSide.LEFT else TouchSide.RIGHT
@@ -238,7 +242,7 @@ private fun SoundcoreControls(device: Paired, state: EarbudState, touch: Soundco
     }
 }
 
-/** Which noise modes the noise-control touch action cycles through. At least one stays on. */
+/** Which noise modes the noise-control touch action cycles through. At least two stay on, as in the Soundcore app (it lets a mode off only while more than two are on). */
 @Composable
 private fun NoiseCycle(cycle: Set<AmbientMode>, offered: List<AmbientMode>, actions: EarbudsActions) {
     val modes = offered.map { mode ->
@@ -258,7 +262,7 @@ private fun NoiseCycle(cycle: Set<AmbientMode>, offered: List<AmbientMode>, acti
                 stringResource(title),
                 on,
                 { v -> actions.changeTouch { t -> t.noiseCycle?.let { now -> t.setNoiseCycle(if (v) now + mode else now - mode) } } },
-                enabled = !(on && cycle.size == 1),
+                enabled = !(on && cycle.size <= 2),
             )
         }
     }

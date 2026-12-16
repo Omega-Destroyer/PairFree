@@ -55,6 +55,26 @@ Every number of two bytes is low byte first.
 - **fsn:** counts 0 to 253, then starts over (`HeadsetSppConnector.createFsn`).
 - **crc16:** CRC-16/MODBUS (reflected polynomial 0xA001, initial 0xFFFF) over every byte before
   it. Its check value for "123456789" is 0x4B37.
+- **Reading what the earbuds send (2026-12-11, issues #255, #335 and #341):** Nothing X does not check the CRC of anything it receives
+  (`Message.checkPacket` has no caller), and its splitter (`XDefaultParser.getReceiveCommand`) takes a frame that sets the CRC bit but
+  arrived as exactly header and payload (`length + 8` bytes in one read) as one without CRC bytes, and `length + 10` otherwise. nada
+  (written against a CMF Buds 2 Plus) accepts a frame whose CRC does not match, with the comment "some devices have buggy CRC", and
+  nadamas logs the mismatch and goes on. PairFree used to drop every frame whose CRC it could not verify, so CMF Buds that answer with
+  a CRC it did not match looked like earbuds that answer nothing. `NothingParser` now takes a frame when its CRC matches, when it does
+  not but the frame ends where the bytes read end or the next `55` begins, and when the CRC bytes are missing (the next `55` follows the
+  payload, or the read ended exactly after it, as Nothing X takes it). It counts each kind and the device report's `Frames read:` line
+  gives the counts, the bytes skipped and the first four bytes, which tells a CRC that differs from a stream that is not Nothing's
+  at all (a Hands-Free channel answers with AT text, nadamas found). Whether these earbuds send a bad CRC or none is not known: the
+  reports carry byte counts only.
+  **The CRC rule itself (2026-12-15):** Nothing X's `Message.obtainCrc16` calls `Utils.obtainCrc16`: initial 0xFFFF, polynomial 0xA001 reflected, no final xor,
+  over start byte, control, command, length, fsn and payload (every number low byte first), written low byte first. `NothingFrame.crc16` is that, and it
+  verifies the frames Nothing X sent (`data/nothing/emulator_vectors.json`) and a Nothing earbuds reply (`test_vectors.json`). The CMF Buds' replies
+  (four reports, every frame) do not verify, so they follow another rule or carry none. A frame that fails is tested against twelve other rules
+  (`NothingParser.matchingVariant`: without the start byte, the command's bit 15 set or clear, the request's control field, without the fsn, the payload
+  alone, ARC, XMODEM, CCITT-FALSE, KERMIT, X-25, a byte sum, each low or high byte first) and the device report's `CRC rule:` line names the one a report's
+  frames follow. Registry: `nothing-cmf-checksum-never-matches` (needs a report with that line).
+  **B195 (2026-12-15):** a CMF Buds Pro 2 reporting product `B195` (issue #341) is in no Nothing X 3.10.5 table. Its key table answer (`C018`, 15 keys) has
+  exactly the keys of B172 and B187, so `devices.json` lists B195 with B187's features and gestures, marked inferred in its `source`.
 
 ## 3. Session
 
@@ -64,7 +84,7 @@ Every number of two bytes is low byte first.
   - nadamas follows `C001` with `F001` (protocol activated, no payload).
   - PairFree sends `C001` like Nothing X. It sends `F001` only if a reply comes back with
     response code 2 (not activated), and then reads everything again, once.
-- **Opening the channel:** Nothing X (`BaseSppConnector`) opens the serial service by its record, twice, and when that fails opens RFCOMM channel 15 directly (`createRfcommSocket(15)`); PairFree's third attempt does the same (`SppLink`, issue #77: a CMF Buds Pro 2 on a Nothing phone failed both record lookups after about 5 s each). Whether the phone's own earbud integration holds the channel is not known. On Windows (`WinsockLink`) PairFree likewise opens channel 15 directly when Windows' service lookup fails. Issue #255 (CMF Buds 2a, Windows, 0.24.0): the channel opened and no answer came back that PairFree understood; the device report now gives the channel's byte counts, so the next report tells a silent channel from bytes that arrived undecoded.
+- **Opening the channel:** Nothing X (`BaseSppConnector`) opens the serial service by its record, twice, and when that fails opens RFCOMM channel 15 directly (`createRfcommSocket(15)`); PairFree's third attempt does the same (`SppLink`, issue #77: a CMF Buds Pro 2 on a Nothing phone failed both record lookups after about 5 s each). Whether the phone's own earbud integration holds the channel is not known. On Windows (`WinsockLink`) PairFree likewise opens channel 15 directly when Windows' service lookup fails. Issue #255 (CMF Buds 2a, Windows, 0.24.0): the channel opened and no answer came back that PairFree understood. The 0.24.1 reports of #255 (phone 191 bytes sent and 279 received, Windows 131 and 243), #335 (CMF Buds Neo, 81 and 162) and #341 (CMF Buds Pro 2, Windows, 201 and 311) showed bytes arriving at about one frame per read: the earbuds answered and PairFree's frame reader dropped the frames (section 2, reading what the earbuds send).
 - **Timing:** Nothing X sends one command at a time and waits for its reply: 5 s for most,
   1 s for the version read. It leaves 40 ms between writes.
   - PairFree waits up to 1 s per command. A read the earbuds lack gets no reply at all on some
@@ -275,6 +295,9 @@ The owner supplied Nothing X 3.10.5; its Kotlin layer, command table and bundled
 - **The Flutter layer of 3.10.5:** blocked: it is built with Dart 3.13 and blutter cannot read that snapshot format yet; checked: `libapp.so`'s
   symbols (`_kDartSnapshotData` and `_kDartSnapshotText` in one snapshot, where blutter wants the VM and isolate snapshots apart) and blutter's
   latest commit (2026-08-18), which stops at that symbol. Head tracking on the new headphones is decided there (`data/completeness.json`).
+
+- **`ultraBassType`** (3 on the CMF Buds Neo and the Headphone (a), found 2026-12-11 comparing `ear_white_list.json` with `devices.json`): the one table field of 3.10.5 that no row uses. It is
+  absent from 3.4.15, so only the Dart of 3.10.5 names what it turns on. Registry item `nothing-ultra-bass-type` (open): disassemble that `libapp.so` directly, as was done for Moondrop's Dart.
 
 None of this has been tried on earbuds, apart from what the user's Headphone (a) report shows (PairFree 0.12.0's reads answered).
 

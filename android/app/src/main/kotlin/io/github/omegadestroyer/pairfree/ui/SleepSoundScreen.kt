@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -23,6 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.omegadestroyer.pairfree.R
 import io.github.omegadestroyer.pairfree.sleep.SleepUploadUi
 import io.github.omegadestroyer.pairfree.sleep.SleepUploader
@@ -33,9 +33,13 @@ import io.github.omegadestroyer.pairfree.ui.theme.Look
  * screen says first; nothing goes out before the opt-in switch and the confirmation.
  */
 @Composable
-internal fun SleepSoundScreen(address: String, uploader: SleepUploader, onClose: () -> Unit) {
+internal fun SleepSoundScreen(address: String, uploader: SleepUploader, groups: List<io.github.omegadestroyer.pairfree.protocol.SettingGroup>, onClose: () -> Unit) {
     BackHandler(onBack = onClose)
-    val ui by uploader.state.collectAsState()
+    // What the earbuds hold (their own list, `13 01`) corrects what this screen remembers having sent.
+    val earbudSlots = groups.asSequence().flatMap { it.settings }.filterIsInstance<io.github.omegadestroyer.pairfree.protocol.Setting.Information>()
+        .firstOrNull { it.key == io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreSession.SLEEP_SOUND_SLOTS }?.value
+    androidx.compose.runtime.LaunchedEffect(earbudSlots) { earbudSlots?.let { uploader.reconcile(address, it) } }
+    val ui by uploader.state.collectAsStateWithLifecycle()
     var understood by rememberSaveable { mutableStateOf(false) }
     var picked by rememberSaveable { mutableStateOf<Uri?>(null) }
     var name by rememberSaveable { mutableStateOf("") }
@@ -43,7 +47,7 @@ internal fun SleepSoundScreen(address: String, uploader: SleepUploader, onClose:
     var high by rememberSaveable { mutableStateOf(false) }
     // What the confirmation dialog will send: the sound's name and the action.
     var pending by remember { mutableStateOf<Pair<String, () -> Unit>?>(null) }
-    val catalogue by uploader.catalogue.collectAsState()
+    val catalogue by uploader.catalogue.collectAsStateWithLifecycle()
     val c = Look.colors
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {

@@ -21,7 +21,7 @@ import platform.gdiplus.*
  * The toolkit's canvas on GDI+: what the first Windows build draws with. Created for one paint, over a [graphics] whose transform
  * already holds the display's scale; the fonts live as long as the program.
  */
-internal class GdiCanvas(private val graphics: COpaquePointer?, private val scale: Float = 1f) : Canvas {
+internal class GdiCanvas(private val graphics: COpaquePointer?, override val scale: Float = 1f) : Canvas {
     private val saved = ArrayList<UInt>()
 
     init {
@@ -158,33 +158,49 @@ internal class GdiCanvas(private val graphics: COpaquePointer?, private val scal
     }
 }
 
-/** Solid brushes, made once per colour: a frame fills the same few colours again and again. */
+/** Solid brushes, made once per colour: a frame fills the same few colours again and again. Bounded: a colour that animates would otherwise make one for every frame. */
 private object Brushes {
+    private const val LIMIT = 256
     private val cache = HashMap<Int, COpaquePointer?>()
 
-    fun of(color: Int): COpaquePointer? = cache.getOrPut(color) {
-        memScoped {
+    fun of(color: Int): COpaquePointer? {
+        cache[color]?.let { return it }
+        if (cache.size >= LIMIT) {
+            cache.values.forEach { GdipDeleteBrush(it) }
+            cache.clear()
+        }
+        return memScoped {
             val out = alloc<COpaquePointerVar>()
             GdipCreateSolidFill(color.toUInt(), out.ptr)
             out.value
-        }
+        }.also { cache[color] = it }
     }
 }
 
-/** Pens, made once per colour and width, with the toolkit's rounded ends. */
+/**
+ * Pens, made once per colour and width, with the toolkit's rounded ends. Bounded: a device drawing's stroke width follows its scale, which follows the
+ * window while it is dragged larger, so every width is new for a moment.
+ */
 private object Pens {
+    private const val LIMIT = 256
     private data class Key(val color: Int, val width: Float)
 
     private val cache = HashMap<Key, COpaquePointer?>()
 
-    fun of(color: Int, width: Float): COpaquePointer? = cache.getOrPut(Key(color, width)) {
-        memScoped {
+    fun of(color: Int, width: Float): COpaquePointer? {
+        val key = Key(color, width)
+        cache[key]?.let { return it }
+        if (cache.size >= LIMIT) {
+            cache.values.forEach { GdipDeletePen(it) }
+            cache.clear()
+        }
+        return memScoped {
             val out = alloc<COpaquePointerVar>()
             GdipCreatePen1(color.toUInt(), width, UnitWorld, out.ptr)
             GdipSetPenLineCap197819(out.value, LineCapRound, LineCapRound, DashCapRound)
             GdipSetPenLineJoin(out.value, LineJoinRound)
             out.value
-        }
+        }.also { cache[key] = it }
     }
 }
 

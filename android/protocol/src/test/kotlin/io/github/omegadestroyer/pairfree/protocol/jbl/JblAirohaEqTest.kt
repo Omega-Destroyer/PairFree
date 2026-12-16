@@ -100,9 +100,9 @@ class JblAirohaEqTest {
         val coef = sent.first { it.id == JblRace.NV_WRITE && nvKey(it) == 0xE42C }.payload
         assertEquals(4, u16(coef, 2))
         assertEquals(2 + 4 + 4 * (4 + 2 * 103), coef.size)
-        // The curve shows at once; Airoha's PEQ is not read back, so the choice stays on the phone.
+        // The curve shows at once, and the screen follows the PEQ the earbuds report (read a while after connecting).
         assertEquals(JblEqWire.CUSTOM, s.eq?.category)
-        assertFalse(s.model.eq!!.reports)
+        assertTrue(s.model.eq!!.reports)
     }
 
     @Test

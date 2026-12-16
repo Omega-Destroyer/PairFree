@@ -23,7 +23,8 @@ import io.github.omegadestroyer.pairfree.protocol.widget.Sub
 
 /** Nothing and CMF (docs/nothing/PROTOCOL.md). */
 object NothingSpec : BrandSpec(Brand.NOTHING) {
-    override val officialApp = "Nothing X"
+    override val officialApp = "Nothing X"
+
 
     override val rows get() = io.github.omegadestroyer.pairfree.rows.NothingRows.data
 
@@ -81,6 +82,18 @@ class NothingDriver(host: DriverHost, private val device: Paired) : TalkDriver<N
             appendLine("Firmware:        ${session.firmware ?: "unknown"}")
             reportApp(info)
             reportTraffic()
+            // Issues #255, #335 and #341: bytes came back and none were understood. This tells earbuds whose CRC differs (the frames are read anyway) from other streams.
+            talk?.parser?.let { p ->
+                val first = p.firstBytes.joinToString(" ") { (it.toInt() and 0xFF).toString(16).padStart(2, '0') }
+                appendLine(
+                    "Frames read:     ${p.frames} of ${p.received} bytes (${p.crcMismatches} with a CRC that did not match, ${p.crcMissing} without CRC bytes, ${p.skipped} bytes skipped)" +
+                        if (first.isEmpty()) "" else ", starting $first",
+                )
+                // Which other CRC rule the frames that failed Nothing X's follow (one report settles it).
+                if (p.crcVariantHits.isNotEmpty()) {
+                    appendLine("CRC rule:        ${p.crcVariantHits.entries.joinToString("; ") { "${it.value} frames follow: ${it.key}" }}")
+                }
+            }
             appendLine()
             appendLine("The last answer to each read PairFree sent, and the battery and noise events")
             appendLine("(command: payload as hex; empty means the earbuds answered without a value):")

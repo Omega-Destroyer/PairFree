@@ -40,7 +40,8 @@ class OneplusSessionTest {
         assertEquals("OnePlus Buds Pro 2", m.name)
         assertEquals(listOf("Balanced (Default)" to 0, "Bold" to 3, "Clear Vocals" to 2, "Bass" to 1), m.presets.map { it.name to it.index })
         assertEquals(m, OneplusModels.fromName("OnePlus Buds Pro 2"))
-        assertEquals(85, OneplusModels.ALL.size)
+        assertEquals(85, OneplusModels.ALL.count { !it.realme })
+        assertEquals(66, OneplusModels.ALL.count { it.realme })
     }
 
     @Test

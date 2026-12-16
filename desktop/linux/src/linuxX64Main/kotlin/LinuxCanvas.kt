@@ -131,7 +131,7 @@ internal class LinuxCanvas(private val cr: CPointer<cairo_t>) : Canvas {
         cairo_fill(cr)
     }
 
-    private fun description(font: Font): CPointer<PangoFontDescription> = descriptions.getOrPut(font) {
+    private fun description(font: Font): CPointer<PangoFontDescription> = descriptions.getOrPut(font to sansSerif) {
         val description = pango_font_description_new()!!
         pango_font_description_set_family(description, if (font.mono) "monospace".cstr else sansSerif.cstr)
         pango_font_description_set_weight(description, if (font.bold) PANGO_WEIGHT_BOLD else PANGO_WEIGHT_NORMAL)
@@ -182,13 +182,13 @@ internal class LinuxCanvas(private val cr: CPointer<cairo_t>) : Canvas {
 
     override fun textWidth(text: String, font: Font): Float {
         if (text.isEmpty()) return 0f
-        return widths.width(text, font, 1f) { measure(text, font).width / PANGO_SCALE.toFloat() }
+        return widths.width(text, font, 1f, sansSerif) { measure(text, font).width / PANGO_SCALE.toFloat() }
     }
 
     private companion object {
         val widths = TextWidthCache()
         /** Made once: Pango copies one into each layout that uses it. */
-        val descriptions = HashMap<Font, CPointer<PangoFontDescription>>()
+        val descriptions = HashMap<Pair<Font, String>, CPointer<PangoFontDescription>>()
     }
 
     override fun lineHeight(font: Font): Float = font.size * 1.4f

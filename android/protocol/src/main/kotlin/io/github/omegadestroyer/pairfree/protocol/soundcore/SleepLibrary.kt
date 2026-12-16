@@ -56,6 +56,20 @@ public class SleepLibrary(
         slotList += Slot(address, slot, hash, time)
     }
 
+    /**
+     * Forgets what was sent to the slots of [address] that the earbuds no longer hold: [held] maps each slot the earbuds' own list (`13 01`) shows to
+     * the media id in it, and a slot whose sound has another id (changed in the Soundcore app since) or that is missing from the list is dropped.
+     * Returns true when a slot was dropped. An empty [held] changes nothing: an empty list may be a reply PairFree does not read.
+     */
+    public fun reconcile(address: String, held: Map<Int, Long>): Boolean {
+        if (held.isEmpty()) return false
+        val gone = slotList.filter { s ->
+            s.address == address && held[s.slot].let { id -> id == null || find(s.hash)?.mediaId != id }
+        }
+        slotList.removeAll(gone.toSet())
+        return gone.isNotEmpty()
+    }
+
     /** Takes a sound out of the catalogue. The earbuds are not touched; the slots that held it are forgotten. */
     public fun remove(hash: String) {
         entryList.removeAll { it.hash == hash }

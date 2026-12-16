@@ -174,6 +174,31 @@ class JblRaceTest {
         assertEquals(requests.getValue("anc_on_ab1562"), ab1562.set(Command.ANC_MODE, anc("anc"))!!.single().hex())
     }
 
+    /** JBL Wave Beam 2 (AB1562E), issue #317: what its report showed and what JBL's AB1562 code does instead. */
+    @Test
+    fun theAb1562TakesItsOwnForms() {
+        val s = session("JBL Wave Beam 2", "AB1562E")
+        // Noise cancelling is mode 1 on the AB1562 (AirohaAB1562DeviceStatusControl), not 0: the Wave Beam 2 dropped its link with 0.
+        s.reply("anc_changed_to_anc")
+        assertEquals("055a0700060e000a010101", s.set(Command.ANC_MODE, anc("anc"))!!.single().hex())
+        assertEquals("055a0700060e000a090401", s.set(Command.ANC_MODE, anc("transparency"))!!.single().hex())
+        // The firmware is asked for one recipient (MmiStageGetFwVersion) and answers the count, the role, the length and the text.
+        assertTrue(s.takeOutbox().any { it.hex() == "055a0400071c01ff" })
+        assertTrue(s.allowed(RacePacket.of(JblRace.FIRMWARE, 1, 0xFF)))
+        s.receive(RacePacket(JblRace.FIRMWARE, "000100057631323334".hexBytes(), JblRace.TYPE_RESPONSE))
+        assertEquals("JBL Wave Beam 2_v1234", (s.state.values[Command.FIRMWARE_VERSION] as Value.Text).text)
+        // The other earbud's battery is a relayed read, once the destination is known (the report's 0D00 answer 00 00 05 08).
+        assertTrue(s.batteryRequests().none { it.hex().contains("010d0508") }, "no destination yet")
+        s.receive(RacePacket(JblRace.RELAY_DST, "00000508".hexBytes(), JblRace.TYPE_RESPONSE))
+        val relay = "055a0b00010d0508055a0300d60c00"
+        assertTrue(s.batteryRequests().any { it.hex() == relay })
+        assertTrue(s.allowed(s.batteryRequests().first { it.hex() == relay }), "the one relay besides the PEQ's and the touch controls'")
+        assertFalse(s.allowed(RacePacket(JblRace.RELAY, "0508055a0300d70c00".hexBytes())), "any other relay stays refused")
+        s.reply("agent_right")
+        RaceParser().feed("055d0d00010d0508055d0500d60c000058".hexBytes()).forEach { s.receive(it) }
+        assertEquals(Value.Number(88), s.state.values[Command.BATTERY_LEFT], "the other earbud, on the side the agent is not")
+    }
+
     @Test
     fun otherSettings() {
         val s = session("JBL Live Buds 3", "AB1585")

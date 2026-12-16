@@ -187,7 +187,7 @@ internal class ControlsTab(
             modes.forEachIndexed { i, (mode, key) ->
                 if (i > 0) out += Divider()
                 val on = mode in cycle
-                out += switchRow("cycle_$key", Label(s.text(key)), on, enabled = !(on && cycle.size == 1)) { v ->
+                out += switchRow("cycle_$key", Label(s.text(key)), on, enabled = !(on && cycle.size <= 2)) { v ->
                     call.changeTouch { t -> t.noiseCycle?.let { now -> t.setNoiseCycle(if (v) now + mode else now - mode) } }
                 }
             }

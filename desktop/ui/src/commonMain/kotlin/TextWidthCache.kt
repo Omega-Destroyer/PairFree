@@ -5,7 +5,7 @@ package io.github.omegadestroyer.pairfree.ui
  * cairo both measure a string far more slowly than they look one up.
  */
 class TextWidthCache(private val limit: Int = 4096) {
-    private data class Key(val text: String, val font: Font, val scale: Float)
+    private data class Key(val text: String, val font: Font, val scale: Float, val family: String)
 
     private val widths = LinkedHashMap<Key, Float>()
 
@@ -13,12 +13,13 @@ class TextWidthCache(private val limit: Int = 4096) {
         require(limit > 0) { "a cache needs room for at least one width" }
     }
 
-    fun width(text: String, font: Font, scale: Float, measure: () -> Float): Float {
-        val key = Key(text, font, scale)
-        widths.remove(key)?.let {
-            widths[key] = it
-            return it
-        }
+    /**
+     * The width of [text] in [font] at the display's [scale], measured by [measure] only when it is not held. [family] names the typeface a [Font] role
+     * stands for where that can change while the program runs (Linux's sans-serif), so a width measured in another typeface is never reused.
+     */
+    fun width(text: String, font: Font, scale: Float, family: String = "", measure: () -> Float): Float {
+        val key = Key(text, font, scale, family)
+        widths[key]?.let { return it }
         val width = measure()
         if (widths.size >= limit) widths.remove(widths.keys.first())
         widths[key] = width

@@ -39,7 +39,11 @@ class SoundcoreP42iTest {
         assertEquals(Setting.Toggle("sc_wearing_detection", true), rows["sc_wearing_detection"], "offset 215")
         assertEquals(Setting.Toggle("sc_in_ear_tone", true), rows["sc_in_ear_tone"], "offset 216")
         assertEquals("20", (rows["a3954_auto_power_off_duration"] as Setting.Choice).value, "switch 1, index 1 of 10, 20, 30, 60")
-        assertNull(rows["sc_press_sensitivity"], "the app shows it only on firmware 1.77 to 1.99 and 2.77 to 2.99")
+        assertEquals(Setting.Choice("sc_press_sensitivity", "low", listOf("low", "medium", "high")), rows["sc_press_sensitivity"], "the P42i's touch screen always lists it (D1205DataSource.g), whatever the firmware (issue #287, 05.72)")
+        assertEquals(Setting.Toggle("sc_click_sound", true), rows["sc_click_sound"], "offset 224 less one: the byte before game mode")
+        assertEquals(Setting.Toggle("sc_volume_limit", true), rows["sc_volume_limit"], "hearing protection on at 90 dB, offsets 208 to 210")
+        assertEquals(Setting.Level("sc_volume_limit_db", 90, 75, 100), rows["sc_volume_limit_db"])
+        assertEquals(Setting.Toggle("sc_hearing_health", false), rows["sc_hearing_health"])
         assertNull(rows["a3959_wind_noise"], "no wind row on the normal mode")
     }
 
@@ -50,12 +54,49 @@ class SoundcoreP42iTest {
         assertEquals(SoundcoreCommand.SET_SOUND_MODES, 0x0681)
         assertEquals("005f010000" + "00ff00", bodyHex(s.set(Command.ANC_MODE, anc)!!))
         val rows = s.groups.flatMap { it.settings }.associateBy { it.key }
-        assertEquals(Setting.Choice("a3959_nc_mode", "manual", listOf("manual", "adaptive", "multi_scene")), rows["a3959_nc_mode"])
+        assertEquals(Setting.Choice("d1205_nc_mode", "manual", listOf("manual", "transportation")), rows["d1205_nc_mode"])
         assertEquals(Setting.Level("a3959_manual_strength", 5, 1, 5), rows["a3959_manual_strength"])
-        val commuter = s.change(SettingChange.Choice("a3959_nc_mode", "multi_scene"))!!.single()
-        assertEquals("005f010200" + "00ff00", commuter.hex())
+        val commuter = s.change(SettingChange.Choice("d1205_nc_mode", "transportation"))!!.single()
+        assertEquals("005f010200" + "00ff00", commuter.hex(), "kind 2 is the app's Transportation Mode (AncSubMode.Commuter)")
         val gear = s.change(SettingChange.Level("a3959_manual_strength", 2))!!.single()
-        assertEquals("002f010200" + "00ff00", gear.hex(), "the low nibble goes back as 15")
+        assertEquals("002f010000" + "00ff00", gear.hex(), "the low nibble goes back as 15, and a gear is the manual kind")
+    }
+
+    @Test
+    fun adaptiveIsItsOwnModeAndTheUltraKindIsGearFive() {
+        val s = session()
+        assertEquals(Setting.Toggle("d1205_adaptive", false), s.groups.flatMap { it.settings }.first { it.key == "d1205_adaptive" })
+        assertEquals("035f010000" + "00ff00", s.change(SettingChange.Toggle("d1205_adaptive", true))!!.single().hex(), "mode 3 is Adaptive (AmbientSoundEnums.Mode)")
+        val rows = s.groups.flatMap { it.settings }.associateBy { it.key }
+        assertEquals(Setting.Toggle("d1205_adaptive", true), rows["d1205_adaptive"])
+        assertNull(rows["d1205_nc_mode"], "the type is a noise cancelling choice")
+        assertEquals(Setting.Toggle("a3959_wind_noise", false), rows["a3959_wind_noise"], "wind noise reduction is on adaptive too")
+        assertEquals("005f010000" + "00ff00", s.change(SettingChange.Toggle("d1205_adaptive", false))!!.single().hex())
+    }
+
+    @Test
+    fun theNoiseCycleIsTheByteAfterTheButtons() {
+        val s = session()
+        val touch = s.touch!!
+        assertEquals(setOf(AmbientMode.NOISE_CANCELLING, AmbientMode.NORMAL), touch.noiseCycle, "the reply's byte is 0x65: both earbuds in, bits 0 to 3 (noise cancelling and normal)")
+        assertEquals(listOf(AmbientMode.NOISE_CANCELLING, AmbientMode.TRANSPARENCY, AmbientMode.NORMAL, AmbientMode.ADAPTIVE), touch.noiseCycleModes)
+        val three = touch.setNoiseCycle(setOf(AmbientMode.NOISE_CANCELLING, AmbientMode.TRANSPARENCY, AmbientMode.ADAPTIVE))!!
+        assertEquals(listOf(SoundcoreCommand.SOUND_MODE_CYCLE to "6b"), three.packets.map { it.command to it.body.joinToString("") { b -> "%02x".format(b) } }, "both earbuds in: bits 0 to 3, the group of one earbud (bits 4 to 7, here 6: transparency and normal) kept")
+        assertNull(touch.setNoiseCycle(setOf(AmbientMode.NORMAL)), "the app keeps at least two modes in the cycle")
+    }
+
+    @Test
+    fun touchToneTouchLockSpatialAudioAndTheRest() {
+        val s = session()
+        val touch = s.touch!!
+        assertEquals(true, touch.touchTone, "offset 202")
+        assertEquals(true, touch.touchEnabled, "touch lock off")
+        assertEquals("0183" to "01", touch.setTouchTone(true)!!.packets.single().let { "%04x".format(it.command) to it.body.joinToString("") { b -> "%02x".format(b) } })
+        assertEquals("1094" to "01", touch.setTouchEnabled(false)!!.packets.single().let { "%04x".format(it.command) to it.body.joinToString("") { b -> "%02x".format(b) } }, "touch lock: 10 94, 1 locks")
+        assertEquals("018e01", s.change(SettingChange.Toggle("sc_click_sound", true))!!.single().let { "%04x".format(it.command) + it.hex() })
+        assertEquals("208701", s.change(SettingChange.Toggle("sc_hearing_health", true))!!.single().let { "%04x".format(it.command) + it.hex() })
+        val spatial = s.change(SettingChange.Toggle("sc_spatial_audio", true))!!
+        assertEquals("1081" + "010100", spatial.last().let { "%04x".format(it.command) + it.hex() }, "10 81: on, effect 1, mode 0 (SpatialAudioItemModelHandler)")
     }
 
     @Test

@@ -79,7 +79,7 @@ internal fun FitTestScreen(
         delay(NO_RESULT_MS)
         timedOut = true
     }
-    val art = deviceArt(state.firmware?.code, device.name)
+    val art = remember(state.firmware?.code, device.name) { deviceArt(state.firmware?.code, device.name) }
     val c = Look.colors
     // QCY's earbuds measure against a sound the phone plays while the test runs (QcyFitSound); it stops with the test or when the screen closes.
     val context = LocalContext.current

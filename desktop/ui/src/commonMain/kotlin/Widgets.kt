@@ -10,7 +10,9 @@ class Ctx(val canvas: Canvas, val theme: Theme, val hover: String? = null, val p
 /**
  * The toolkit's widgets. A screen builds a tree of them from the current state each time it is drawn (cheap: a screen is some dozens of
  * widgets), the tree is laid out for the width it has and drawn, and its clickable widgets are kept to find what the pointer is over.
- * State that must outlive a frame (scroll, the pointer, a drag) lives in the app, never in a widget.
+ * State that must outlive a frame (scroll, the pointer, a drag) lives in the app, never in a widget. The two big, slow-changing trees (the sidebar and a tab's
+ * setting rows) are kept between frames by [DesktopApp] under a key of everything they were built from (the look, the strings, the state, the canvas's scale);
+ * a widget therefore remembers its measure only for the last width it was asked, which is right as long as the tree is dropped when its key changes.
  */
 abstract class Widget {
     var x = 0f

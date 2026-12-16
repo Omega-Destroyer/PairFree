@@ -7,8 +7,7 @@ Research notes, 2026-11-06. A local protocol-core draft is described in [IMPLEME
 No OnePlus or OPPO model is enabled in the app, and no physical device was connected.
 The bundled catalog contains 85 records (53 OPPO, 32 OnePlus), including hidden entries and duplicate
 marketing names. [MODELS.md](MODELS.md) preserves their selected feature and control facts. These are
-research leads, not supported-device claims. Realme needs its own app/model evidence even though public
-projects describe a related protocol.
+research leads, not supported-device claims. Realme and DIZO earbuds are in section 14, read from realme Link.
 
 ## 1. Sources and reproducibility
 
@@ -203,19 +202,23 @@ feature 11 (`hearingEnhancement`) among their switches offer it on the Sound tab
 
 | Command | Payload |
 |---|---|
-| `040D` (1037) | `2, 1` detection on; `2, 0` detection off |
+| `040D` (1037) | `2, 1` detection on; `2, 0` detection off; `4, 1, id` and `4, 0, id` start and stop the ear scan (id an int, big-endian) |
 | `040E` (1038) | a tone: `3, 1, device, type, dB` (device 1 left or 2 right, type 1 to 6 low to high, dB a signed byte); pause: `4`; audition on: `1, count, points, id (int, big-endian), name`; audition off: `2`; save: `3, count, points (3 bytes each), id, name` |
 | `0403` | `11, 1` the enhancement switch (HeyMelody's generic switch) |
 | `0411` (1041) | restore data: a count, then `type, length (2 bytes), data`; type 1 holds a byte for which of 20 wordings the app showed; PairFree does not send it |
-| `0415` (1045) | the ear scan: mode, then for modes 1 and 3 a little-endian length, the scan data and an int; not built |
+| `0415` (1045) | the ear scan's data: mode (1 audition on, 2 audition off, 3 save), then for modes 1 and 3 a little-endian length, the data and an int (0 for the audition, the test's id for the save) |
+| `0204` event 14 | the ear scan's result: `14, action, length (2 bytes, low first), data, id` |
 | `0116` (278) | request of the filter data: count, points, id; the reply is the curves the app draws; not built |
 
 The test: 12 points, the left earbud's six types then the right one's. The slider has 12 positions, `-55, -49, -41, -35, -25, -19, -11, -5, 3, 7, 13, 17` dB, starting at position 5
-(-19 dB); each move sends that point's tone; Next pauses (`040E 4`) and goes on; when all are done the app sends the audition or save form with a random id and the
-date as the name, and the switch. The earbuds work out the enhancement from the points; the app only draws the curves it asks for with `0116`. The 5-byte tone form and the
-save form share mode 3 and differ in length, as HeyMelody builds them. The ear scan that comes first on models with `earScan` (`0415`) is optional in the app (it
-saves the data only when it has it) and is left out. Unit tests (`OneplusHearingTestTest`) and invented replies only; no OnePlus earbuds, and the earbuds' replies are
-not read.
+(-19 dB); each move sends that point's tone; Next pauses (`040E 4`) and goes on; after the last point detection is turned off. The result screen offers the audition (`040E 1, count,
+points, 0` on, `040E 2` off) and the save (`040E 3, count, points, id, name`, then the switch), with a random id and the date as the name. The earbuds work out the
+enhancement from the points. The curves the app asks for with `0116` only draw the chart on its result screen; PairFree's result step is the audition and the save.
+
+**Ear scan** (models with `earScan` in the catalog, read 2026-12-16 in HeyMelody: `HeadsetCoreService`, `CommandUtil.parseEarScanResult`): before the points the app registers
+for event 14, starts the scan (`040D 4, 1, id`), and when the earbuds send their data stops it (`040D 4, 0, id`) and starts the test. It does not process the data: it sends it
+back with the audition (`0415 1, length, data, 0`, off `0415 2`) and with the save (`0415 3, length, data, id`). PairFree does the same and offers to go on without the scan.
+Unit tests (`OneplusHearingTestTest`) and invented replies only, with no OnePlus earbuds; of the earbuds' replies during the test PairFree acts on event 14 alone.
 
 ## 13. Codec choice (HeyMelody's high-quality audio screen), read and built 2026-12-05
 
@@ -227,3 +230,51 @@ Read in HeyMelody 117.6.6 (`HighAudioItem`, `HighAudioPreferenceFragment`, `High
 - PairFree reads `0114` and `0123` once, as soon as the capability list shows them, for the models above, and offers the choice on the Sound tab behind a confirmation. The high-resolution byte is taken from the switch row PairFree already has (feature 24).
 
 Not tried on earbuds; the replies in the tests are invented from the parsers above.
+
+
+## 14. realme and DIZO (realme Link 5.8.811.2814), read and built 2026-12-15
+
+Source: realme Link 5.8.811.2814 (the `.apkm` bundle in the Reference APKs folder, RealMe), decompiled outside the repo; `realme_Store` is another app and holds nothing of the earbuds.
+Its "TL" stack is HeyMelody's OPOv1 protocol (class `OPPOv1Wrapper`): the same frame (`AA`, length, control, reserved, then command, sequence, length, payload), the same replies with bit 15 and a status byte, the same capability list.
+The realme earbuds are therefore models of PairFree's OnePlus brand (`data/oneplus/realme.json`, written by `tools/import_realme_link.py` from a decoding done outside the repo; the app's configs and the key that decodes their names stay out of the repo).
+
+**Per model.** 34 plain JSON configs sit in `assets/headsetRusConfig/` (their file names are the device names, encoded with a constant `ConstantEncrypt` key). Each has `androidConfig` (model id, vendor, transport), `productAttr` (neck or true wireless, `noiseControlProtocol`, `customEqFreq`) and `viewItems`, the tree of screens with the key function lists.
+Twenty-four older TL models have no file: `HeadsetLocalRusConfigManager` builds their item lists in code, one list for each family (Cheetah, Titan, WildGoose, Lambo, Storm, Cater, Rock, KFC, Golden, Paris, ParisPro, Python, PythonPlus), picked by name. The Buds Air and Air Neo use Airoha's RACE (vendor LD) and the Buds Q family and Wireless Pro a serial protocol of their own (vendor WM): other protocols, read and described in section 15 (registry: `realme-ld-buds-air` built, `realme-wm-serial-families` blocked). Product ids collide in the app (065052 is the T200 Lite and the T02, 066452 the T500 Pro and the T300 Pro), so the Bluetooth name picks the model, not the id.
+
+**Transport.** `BRClientDevice.f0` opens the standard serial port `00001101-0000-1000-8000-00805F9B34FB` when the config's `sppUUIDType` is TYPE_DEFAULT (31 of the 34 files and the older families Cheetah, Titan, WildGoose, Golden, ParisPro, KFC) and the protocol's own `0000079A-D102-11E1-9B23-00025B00A5A5` otherwise (T110, T01, DIZO Buds Z Power, and the other older families). PairFree does the same (`OneplusSpec.paired`; `OneplusModel.selfService`). The opening reads are HeyMelody's, with the vendor id 1946 (`9A 07`) instead of FFFF, and `0108` asks for the buttons 1, 3, 4, 5, 6, 11, 12, 8, 13, 17, 31, 26, 27 and 0 (`PollCommandManager.u`).
+
+| Part | Command | Bytes (from the app's code) |
+| --- | --- | --- |
+| Noise mode | `0404` | `01 type bitmap`: type 1 (STANDARD) or 2 (FREE_STYLE: the Air 3S and the DIZO Buds Z Power); bitmap `1 << index`: off 0, transparency 1, light 2, noise cancelling (deep) 3, medium 4, smart 5 (`O5`: the app's values 2, 4, 8, 1, 16, 32 become 0x01, 0x02, 0x04, 0x08, 0x10, 0x20) |
+| Noise cycle | `0404` | `02 type mask`, the mask a bit for each mode in the cycle (`P5`) |
+| Equalizer preset | `0406` | one byte: 0 Nature Balance, 1 Bass Boost, 2 Clear Vocals, 3 Clear Bass (`T5`); older models: 0 Balanced, 1 Bass Boost+, 2 Bright |
+| Custom equalizer | `0418`, read `0122` | as HeyMelody's section 4; three slots, 62 / 250 / 1000 / 4000 / 8000 / 16000 Hz (100 / 170 / 400 / 4300 / 9500 / 12000 on the Air 5 Pro and Air6 Pro) |
+| Keys | `0401`, read `0108` | `count, (device type, button, action, function)`; left 1, right 2, both 4; button 1 (stem or the single key) or 4 (the neckband's noise button); actions single 1, double 2, triple 3, hold 4; functions as `docs/UPSTREAM.md` lists |
+| Switches | `0403`, read `010D` | `feature id, 0 or 1`: 4 wear detection, 5 power saving, 6 game mode, 7 stereo, 8 auto answer, 9 enhance voices, 11 hearing, 12 personalised noise cancellation, 17 two devices, 24 high quality, 26 wind noise, 27 spatial audio, 29 bass, 38 find my phone, 54 virtual bass |
+| Volume enhancer | `0407`, read `0110` | one byte, 0 or 1 |
+| Bass | `041B`, read `0124` or `012C` | write `min max value` (and the band type 1 to 3 on the three-band screen); `0124` replies `status min max value`, `012C` `status count (min max value type)` |
+| Spatial audio | `041E` | the phone's preferred type, sent as 0 on connecting (1 only on realme phones); not a setting of the earbuds |
+
+What PairFree shows for a model is what its config lists: noise control with its levels, the preset list and the custom equalizers, the touch controls of each earbud (and both, the neckband's key and noise button), the switches, the bass levels, the volume enhancer, the game mode, find my earbuds, the two-device list and the ear tip fit test.
+The Buds Air 7 Pro and later models also have Ask AI and translation key functions, which PairFree writes as the function bytes (31, 26, 27); the AI screens themselves are the phone's (`realme-phone-side-items` in `data/completeness.json`).
+Firmware-dependent items (the app hides some by firmware version) are offered when the earbuds answer the read. Which of the two preset lists the Python family (the Wireless 2 Neo and 2S) takes depends on its firmware; PairFree offers the newer four-preset one.
+
+No realme model has been tried with PairFree. Vendor 1946, the transports and the byte values come from the app's code, not from a recording; the first device report of each family will say whether the earbuds answer as the code says.
+
+## 15. realme Buds Air and Air Neo (Airoha RACE), the Buds Q family (serial), and the personalised noise test, read 2026-12-15
+
+**Buds Air and Air Neo (vendor LD, built).** realme Link's `headset/ld` package sits on Airoha's RACE SDK: frames `05 <type> <len LE16> <id LE16> <payload>` (len = payload + 2; 5A command, 5B response, 5C command without response, 5D indication) over the serial service `00000000-0000-0000-0099-AABBCCDDEEFF`. The phone talks to one earbud; the other is reached with a relay (`0D01`, payload destination type and id, then the whole inner packet; the reply carries two address bytes and an inner packet). `0A00` with `B5 F2 E8 03` reads the NV key F2B5 (reply `00 02`: the agent is the right earbud); `0D00` lists the partner (type 5). Battery `0CD6` payload `00` (level is byte 2 of the reply). Keys: `0A0B` reads the records (8 bytes each), `0A0A` writes three records (events 05 double, 06 triple, 01 hold); functions play/pause `00530008000000`, next `005A0008000000`, previous `005B0008000000`, assistant `00330008000001`, none `000000FFFFFFFF`. Game mode: read `0901` payload `06 00`, write `1101` payload `A4 00` (on) or `A5 00` (off). The Air Neo's dynamic bass and volume enhancer are one PEQ index: write `1511` index 1 (neither), 2 (enhancer), 3 (dynamic bass), 4 (both), read `1611`. PairFree's `RealmeAirTalk` (test vectors in `RealmeAirTalkTest`) never sends the SDK's firmware commands or the app's own default key write.
+
+**Buds Q, Qs, Q2, Q2 Neo, DIZO GoPods D and Wireless Pro (vendor WM, built; the user supplies the official app's HMAC key).** The `wm` package's `SimpleSpp` runs over the standard serial port (`00001101`). Frames are `52 4D 56`, command, sequence, length (2 bytes), payload, CRC16 over every byte before it (the app's own shift-and-xor routine, `WmParser.crc`); the phone sends the sequence it last received plus one. Commands: 1 and 2 the handshake, 3 device information and battery, 4 settings, 5 notifications, 0x81 to 0x86 firmware (never sent). The handshake is mutual: the phone sends 16 random bytes (command 1); the earbuds answer `00`, the HMAC-SHA256 of those bytes, and 16 bytes of their own; the phone checks the HMAC and answers `0A` plus the HMAC of theirs (command 2); the earbuds confirm with `0A` and the phone asks for everything with `03 FF FF FF FF`. The HMAC key is the official app's credential and is not in this repository, in its docs or in any report: the user types it in once (a text row on the Home tab while it is missing or refused, on the Device tab once it works), PairFree keeps it in the app's own settings store, uses it for every earbud of the family, and sends nothing without it. When the earbuds' proof does not match, or they refuse ours, the row says the key looks wrong and the user can enter it again or remove it. The information reply is `00` then records `length, attribute, value...` (the same records arrive as notifications, command 5): 0 firmware version (four bytes), 3 battery (left, right, case; `FF` absent, bit 7 charging), 5 ANC status (1 noise reduction, 2 default, 3 transparency), 6 game mode, 7 to 9 left double, triple and long, 10 to 12 the right earbud's, 13 to 16 the multifunction key's single, double, triple and long, 18 to 20 the ANC key's double, triple and long (17, its single press, is fixed), 21 the ANC cycle (bit 0 noise reduction, bit 1 default, bit 2 transparency), 24 both-earbuds long press (7 game mode, 0 none), 25 the low-sound switch or, on the Q2 family and the Wireless Pro from firmware 2.1.0.33, the sound effect (1 Bass Boost+, 2 Balanced, 4 Bright), 26 sound enhance. A setting is command 4 with `02 <attribute> <value>`; key values are 1 play/pause, 2 next, 3 previous, 4 assistant, 0 none (6 switch device and 7 game mode on the ANC key). Items per family: Q has keys, both-press and game mode; Qs adds the two switches; Q2, Q2 Neo and GoPods D add the sound effect instead; the Wireless Pro has noise control with its cycle, the two key sets, sound effect (or switch), sound enhance and game mode.
+
+**realme Buds Air 3 noise levels (built).** The app's strong (1) and weak (8) levels are written as the wire values 0x08 and 0x04 (`TLHeadsetConnectionImp.O5`), the bits of indices 3 and 2, so the model's noise-cancelling mode has two levels.
+
+**Personalised noise cancellation test (TL models with feature 12, built).** `0412` with one byte: 1 starts the test, 2 uses the saved profile, 3 cancels; `011A` asks whether a profile exists (reply `status, exists`). The result is notification event 11 (`11, result`): 0 success, 1 too noisy, 2 earbuds not snug, 3 wind, 5 audio playing, others movement. Rows on the Home tab (`op_personal_noise_*`).
+
+**The two hearing tests (built 2026-12-16).** Both use feature 11 and the commands of section 12.
+- *Golden Sound* (`ITEM_GOLDEN_HEARING`: Buds Air 5 Pro, Air6 Pro, Air7 Pro, Air8 Pro; `GoldenHearIdDetectingViewModel`): the ear scan first, then a slider over 25 values
+  (`DETECT_VALUE`: -120, -88, -55, -52, -49, -45, -41, -38, -35, -30, -25, -22, -19, -15, -11, -8, -5, -1, 3, 5, 7, 10, 13, 15, 17 dB, starting at -25); the value played is sent with each
+  tone and the nearest of HeyMelody's 12 is saved (`getDetectResultValue`, the lower of two as near).
+- *Hear ID* (`ITEM_PERSONALIZATION_HEARING`: Buds Air 3; `HearIdDetectingViewModel`): no scan. Each point starts at 0 dB and the user answers heard or not heard; the range is -60 to 20 dB
+  and each step is half the last, rounded towards zero, until two levels are within 2 dB at or above 0 and 4 dB below it. The levels found are saved as they are.
+  The app's own audition plays a bundled song; PairFree leaves the music to the user.

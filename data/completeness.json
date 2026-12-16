@@ -6263,6 +6263,7 @@
       ],
       "reported": "found building jbl-club-one-personifi1-wizard",
       "status": "blocked",
+      "rule": "permission the owner has not allowed",
       "what": "blocked: the room noise check before PersoniFi 1's test records from the phone's microphone (jblcontroller.hcs.personiFi NoiseMeasureActivity, EnableMicrophoneActivity), an Android permission (RECORD_AUDIO) the owner has not allowed; checked: PairFree's manifest asks for no RECORD_AUDIO. The screen asks for a quiet place instead.",
       "read": [
         {

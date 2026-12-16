@@ -26191,6 +26191,10 @@
     {
      "item": "27",
      "setting": "dynamic_eq"
+    },
+    {
+     "item": "53",
+     "setting": "power_saving"
     }
    ],
    "touch": {
@@ -26219,7 +26223,8 @@
     "23",
     "24",
     "27",
-    "2A"
+    "2A",
+    "53"
    ],
    "ldac_excludes_multipoint": true,
    "ai_anc": true,
@@ -26711,6 +26716,10 @@
     {
      "item": "09",
      "setting": "game_mode"
+    },
+    {
+     "item": "57",
+     "setting": "bass_boost"
     }
    ],
    "touch": {
@@ -26734,7 +26743,8 @@
     "09",
     "23",
     "24",
-    "40"
+    "40",
+    "57"
    ],
    "ldac_excludes_multipoint": true,
    "disconnect_power": true,
@@ -27287,6 +27297,14 @@
     {
      "item": "27",
      "setting": "dynamic_eq"
+    },
+    {
+     "item": "53",
+     "setting": "power_saving"
+    },
+    {
+     "item": "65",
+     "setting": "btn_anc_cycle"
     }
    ],
    "touch": {
@@ -27315,7 +27333,8 @@
     "23",
     "24",
     "27",
-    "2A"
+    "2A",
+    "53"
    ],
    "ldac_excludes_multipoint": true,
    "ai_anc": true,

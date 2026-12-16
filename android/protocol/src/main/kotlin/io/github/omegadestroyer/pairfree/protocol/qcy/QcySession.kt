@@ -61,6 +61,7 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
     private var phones: List<QcyPhone> = emptyList()     // item 4D: the paired phones, and which are connected
     private var pairing = false                          // item 66: pairing a new phone is on
     private var pairKnown = false                        // the earbuds have answered item 66 or 4D, so they take a pairing write
+    private var phoneActionPending = false               // a connect, disconnect or delete of one phone was sent: its answer (4F) is followed by a read of the list
 
     init {
         advert?.let { battery(byteArrayOf(raw(it.left), raw(it.right), raw(it.case))) }
@@ -218,6 +219,15 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
             QcyItem.PHONE_INFO -> {
                 phones = parsePhones(e.value)
                 pairKnown = true
+            }
+            // A phone's status (4F: its address, then the status, QCY Audio 1.2.2 `PhoneStatusBean`): 10 and 11 are the list being sent and 7 is ignored by QCY's own screen; any other
+            // answer to an action of ours is followed by a read of the list, as `MultiConfigVM.onValueReceive` does.
+            QcyItem.PHONE_STATUS -> {
+                val status = e.value.getOrNull(PHONE_STATUS_AT)?.toInt()?.and(0xFF)
+                if (phoneActionPending && status != null && status !in PHONE_STATUS_IGNORED) {
+                    phoneActionPending = false
+                    outbox += request(QcyItem.PHONE_INFO)
+                }
             }
             QcyItem.MULTI_PAIR -> {
                 pairing = e.value.isNotEmpty() && e.u8(0) == 1
@@ -429,12 +439,15 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
             ),
             group("ai_matrix", SettingTab.HOME, aiRows()),
             group("qcy_game", SettingTab.HOME, gameRows()),
+            group("qcy_btn_anc", SettingTab.DEVICE, btnAncRows()),
             group(
                 "other", SettingTab.DEVICE,
                 listOfNotNull(
                     toggle(QcyItem.SLEEP_MODE, "sleep_mode"),
                     toggle(QcyItem.WIND_DETECTION, "wind_detection"),
                     toggle(QcyItem.LED_MODE, "led"),
+                    toggle(QcyItem.POWER_SAVING, "power_saving"),
+                    toggle(QcyItem.BASS_BOOST, "bass_boost"),
                     timerRow(),
                     disconnectPowerRow(),
                     promptVolumeRow(),
@@ -460,7 +473,7 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
     }
 
     /**
-     * The AI noise cancelling (items 54 to 56, the panel's "AI Scene Noise Cancellation" row; the layout is the contributor's reading of QCY Audio 1.2.3): the switch, then the nine cells of its matrix, one for each
+     * The AI noise cancelling (items 54 to 56, the panel's "AI Scene Noise Cancellation" row; the layout is checked against QCY Audio 1.2.2): the switch, then the nine cells of its matrix, one for each
      * activity (standing, walking, running) and noise level (low, medium, high). A cell holds what the earbuds should do there.
      */
     private fun aiRows(): List<Setting> {
@@ -537,7 +550,61 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
             // Plain text, one line of names: a name may hold a comma or be "none" and still shows as it is.
             phones.filter { it.connected }.takeIf { it.isNotEmpty() }?.let { add(Setting.Information("qcy_phones_connected", it.joinToString(", ") { p -> p.name })) }
             if (phones.isNotEmpty()) add(Setting.Information("qcy_phones_paired", phones.joinToString(", ") { it.name }))
+            // Connect, disconnect and forget one phone (QCY Audio 1.2.2 `MultiConfigVM`: item 4D written as an action and the phone's address). The phones are named in the options.
+            val connecting = phones.any { it.status == PHONE_CONNECTING }
+            val connected = phones.filter { it.connected }
+            val idle = phones.filter { !it.connected && it.status != PHONE_CONNECTING }
+            if (idle.isNotEmpty() && !connecting && connected.size < maxConnectedPhones()) add(Setting.Choice(PHONE_CONNECT_KEY, null, idle.map(::phoneLabel)))
+            if (connected.isNotEmpty() && !connecting) add(Setting.Choice(PHONE_DISCONNECT_KEY, null, connected.map(::phoneLabel)))
+            if (phones.isNotEmpty()) add(Setting.Choice(PHONE_DELETE_KEY, null, phones.map(::phoneLabel)))
         }
+    }
+
+    /** A phone as the rows name it; two phones with one name are told apart by the end of their address. */
+    private fun phoneLabel(p: QcyPhone): String = if (phones.count { it.name == p.name } > 1) "${p.name} (${p.mac.takeLast(5)})" else p.name
+
+    /** The most phones the earbuds hold at once: three, two while LDAC is on (`MultiConfigVM.connectPhone` shows "maximum" past that). */
+    private fun maxConnectedPhones(): Int = if (on(QcyItem.LDAC) == true) 2 else 3
+
+    /** Item 4D as a write: the action (1 connect, 2 delete, 3 disconnect) and the phone's six address bytes, as `QCYDeviceManager.setPhoneBTAction` sends them. */
+    private fun phoneAction(key: String, option: String): ByteArray? {
+        val phone = phones.firstOrNull { phoneLabel(it) == option } ?: return null
+        val action = when (key) {
+            PHONE_CONNECT_KEY -> PHONE_CONNECT
+            PHONE_DISCONNECT_KEY -> PHONE_DISCONNECT
+            PHONE_DELETE_KEY -> PHONE_DELETE
+            else -> return null
+        }
+        val mac = phone.mac.split(':').map { it.toIntOrNull(16) ?: return null }
+        if (mac.size != PHONE_ADDRESS_BYTES) return null
+        phoneActionPending = true
+        readBacks += request(QcyItem.PHONE_INFO)
+        return command(QcyItem.PHONE_INFO, action, *mac.toIntArray())
+    }
+
+    /**
+     * The noise modes the noise button cycles through (item 65, QCY Audio 1.2.2 `BtnAncCfgVM`): the earbuds answer with triples of mode, scene and level, and a write is
+     * the triples the user keeps, in the panel's order, with no count; three 0xFF bytes put the earbuds' own cycle back. One switch per mode of the panel's list.
+     */
+    private fun btnAncRows(): List<Setting> {
+        if (model?.settings?.any { it.item == QcyItem.BTN_ANC_CONFIG } != true) return emptyList()
+        val kept = btnAncKept() ?: return emptyList()
+        return BTN_ANC_MODES.map { (key, triple) -> Setting.Toggle(key, triple in kept) }
+    }
+
+    private fun btnAncKept(): Set<List<Int>>? = values[QcyItem.BTN_ANC_CONFIG]?.takeIf { it.size >= 3 }?.let { v ->
+        (0 until v.size / 3).map { listOf(v[it * 3].toInt() and 0xFF, v[it * 3 + 1].toInt() and 0xFF, v[it * 3 + 2].toInt() and 0xFF) }.toSet()
+    }
+
+    private fun btnAnc(key: String, on: Boolean): ByteArray? {
+        val kept = (btnAncKept() ?: return null).toMutableSet()
+        val triple = BTN_ANC_MODES[key] ?: return null
+        if (on) kept += triple else kept -= triple
+        if (kept.isEmpty()) return null // the cycle needs at least one mode
+        val flat = BTN_ANC_MODES.values.filter { it in kept }.flatten()
+        values[QcyItem.BTN_ANC_CONFIG] = ByteArray(flat.size) { flat[it].toByte() }
+        readBacks += request(QcyItem.BTN_ANC_CONFIG)
+        return command(QcyItem.BTN_ANC_CONFIG, *flat.toIntArray())
     }
 
     /**
@@ -834,6 +901,7 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
                     "qcy_head_control" -> headSwitch(change.on)
                     "qcy_ai_anc" -> aiSwitch(change.on)
                     "qcy_game_mode", "qcy_game_effects" -> gameSwitch(change.key, change.on) ?: return null
+                    in BTN_ANC_MODES -> btnAnc(change.key, change.on) ?: return null
                     else -> switch(TOGGLES[change.key] ?: return null, change.on)
                 }
             }
@@ -879,6 +947,7 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
                     change.key.startsWith("qcy_ai_") && change.key != "qcy_ai_anc" -> aiCell(change.key, change.option) ?: return null
                     change.key == SPATIAL_KEY -> spatial(change.option) ?: return null
                     change.key == DISCONNECT_KEY -> disconnectPower(change.option) ?: return null
+                    change.key in PHONE_KEYS -> phoneAction(change.key, change.option) ?: return null
                     change.key.startsWith("touch_") -> touch(change.key, change.option) ?: return null
                     change.key == TIMER_KEY -> timer(change.option) ?: return null
                     change.key.startsWith(CHOICE_PREFIX) -> choice(change.key, change.option) ?: return null
@@ -924,6 +993,25 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
 
         /** The items a report never keeps (docs/qcy/PROTOCOL.md section 3.1): the paired phones' addresses and names (4D) and a phone's address (4F). */
         private val PRIVATE_ITEMS = setOf(QcyItem.PHONE_INFO, QcyItem.PHONE_STATUS)
+
+        /** The modes of the noise button's list in QCY Audio 1.2.2's panel for the A30 (row `btnAncCfg`): key, then mode, scene and level as the app writes them. */
+        private val BTN_ANC_MODES: Map<String, List<Int>> = linkedMapOf(
+            "qcy_btn_wind" to listOf(1, 4, 0), "qcy_btn_adaptive" to listOf(1, 5, 0), "qcy_btn_outdoor" to listOf(1, 3, 2),
+            "qcy_btn_commuting" to listOf(1, 2, 2), "qcy_btn_indoor" to listOf(1, 1, 2), "qcy_btn_off" to listOf(2, 0, 0),
+            "qcy_btn_transparency" to listOf(3, 1, 4), "qcy_btn_voice" to listOf(3, 2, 0),
+        )
+
+        private const val PHONE_CONNECT_KEY = "qcy_phone_connect"
+        private const val PHONE_DISCONNECT_KEY = "qcy_phone_disconnect"
+        private const val PHONE_DELETE_KEY = "qcy_phone_delete"
+        private val PHONE_KEYS = setOf(PHONE_CONNECT_KEY, PHONE_DISCONNECT_KEY, PHONE_DELETE_KEY)
+        private const val PHONE_CONNECT = 1
+        private const val PHONE_DELETE = 2
+        private const val PHONE_DISCONNECT = 3
+        private const val PHONE_CONNECTING = 4
+        private const val PHONE_ADDRESS_BYTES = 6
+        private const val PHONE_STATUS_AT = 6
+        private val PHONE_STATUS_IGNORED = setOf(7, 10, 11)
 
         private const val SPATIAL_KEY = "qcy_spatial"
         private val SPATIAL_OPTIONS = listOf("off", "fixed", "head_tracking")
@@ -978,6 +1066,7 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
         private val TOGGLES = mapOf(
             "spatial_audio" to QcyItem.SPATIAL_AUDIO, "dynamic_eq" to QcyItem.ADAPTIVE_EQ, "adaptive_volume" to QcyItem.ADAPTIVE_VOLUME,
             "sleep_mode" to QcyItem.SLEEP_MODE, "wind_detection" to QcyItem.WIND_DETECTION, "led" to QcyItem.LED_MODE,
+            "power_saving" to QcyItem.POWER_SAVING, "bass_boost" to QcyItem.BASS_BOOST,
         )
 
         private val READABLE = setOf(QcyWire.VERSION_SHORT, QcyWire.BATTERY_SHORT, QcyWire.SETTINGS_SHORT, QcyWire.KEYS_SHORT, QcyWire.EQ_SHORT)

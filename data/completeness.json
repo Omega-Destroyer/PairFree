@@ -5661,7 +5661,7 @@
         },
         {
           "path": "E:/Builds/research/decompiled/soundpeats-2.5.3/sources/com/xingkeqi/peats/v2/core/data/model/KeyOptionEnum.java",
-          "what": "gesture codes 0 to 8"
+          "what": "gesture codes of KeyOptionEnum: tap, double, triple and hold for left and right are 1 to 8, the same numbers PairFree writes"
         }
       ],
       "evidence": [

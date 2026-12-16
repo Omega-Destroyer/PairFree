@@ -5709,10 +5709,14 @@
       "models": [
         "Google Pixel Buds (first generation, device type 1, presto)"
       ],
-      "what": "2026-12-14 (issue #379, PairFree 0.24.0, Pixel 6, Android 17): the serial channel 3a046f6d-24d2-7655-6534-0d7ecb759709 fails at once, twice ('read failed, socket might closed or timeout, read ret: -1'). The pair's services hold 1949e969-995a-412b-a0c4-122368f4fa04 and f8d1fbe4-7966-4334-8024-ff96c9330e15 besides the audio ones. Not read: which service the Pixel Buds app 1.0.990706425 opens for device type 1, and whether the phone's 'Pixel Buds' name is the first generation (the 2017 earbuds) or the 2020 model the notes say device type 1 is by elimination (docs/pixel/PROTOCOL.md). | 2026-12-15 (read the Pixel Buds app 1.0.990706425): the app has no code for the 2017 first-generation Pixel Buds: its device types are Presto (the 2020 model, whose update notice 'Boost the bass, Attention Alerts, Find My Device' names features the 2017 earbuds lack), Stretto, Allegro, Largo and AG12AG22, and neither of the services the reporter's earbuds list (1949e969-995a-412b-a0c4-122368f4fa04, f8d1fbe4-7966-4334-8024-ff96c9330e15) appears anywhere in the app (code, resources or assets). The 2017 earbuds were set up from the Google Assistant app and Play services' Fast Pair, whose protocol is in none of the sources PairFree holds. The plain-frame service 3a046f6d the 2017 pair lists is the 2020 model's, which the 2017 earbuds do not accept (the socket fails at once).",
-      "needs": "Outside information about the 2017 Pixel Buds' protocol (a published reverse engineering, or a capture of Google's own app for them with the Bluetooth snoop log); no vendor app PairFree holds contains it.",
+      "what": "2026-12-14 (issue #379, PairFree 0.24.0, Pixel 6, Android 17): the serial channel 3a046f6d-24d2-7655-6534-0d7ecb759709 fails at once, twice ('read failed, socket might closed or timeout, read ret: -1'). The pair's services hold 1949e969-995a-412b-a0c4-122368f4fa04 and f8d1fbe4-7966-4334-8024-ff96c9330e15 besides the audio ones. Not read: which service the Pixel Buds app 1.0.990706425 opens for device type 1, and whether the phone's 'Pixel Buds' name is the first generation (the 2017 earbuds) or the 2020 model the notes say device type 1 is by elimination (docs/pixel/PROTOCOL.md). | 2026-12-15 (read the Pixel Buds app 1.0.990706425): the app has no code for the 2017 first-generation Pixel Buds: its device types are Presto (the 2020 model, whose update notice 'Boost the bass, Attention Alerts, Find My Device' names features the 2017 earbuds lack), Stretto, Allegro, Largo and AG12AG22, and neither of the services the reporter's earbuds list (1949e969-995a-412b-a0c4-122368f4fa04, f8d1fbe4-7966-4334-8024-ff96c9330e15) appears anywhere in the app (code, resources or assets). The 2017 earbuds were set up from the Google Assistant app and Play services' Fast Pair, whose protocol is in none of the sources PairFree holds. The plain-frame service 3a046f6d the 2017 pair lists is the 2020 model's, which the 2017 earbuds do not accept (the socket fails at once). | 2026-12-15 (read Google app 8.10.22.16, x86, signed by Google's platform key, whole, with jadx: 30,444 classes, 4 dex files, manifest, resources, native libraries): blocked: the control code is not in it; checked: none of the three services appears anywhere, the app has no Bluetooth socket or GATT code, and no class implements the 'bisto' work interface (search.core.work.m.a) whose proxies are all it holds; what it holds about the earbuds is server flags (Bisto__apollo_configurable_double_tap, Bisto__apollo_ota_*), the MAGIC_PAIR broadcast and an Assistant query trigger (docs/pixel/PROTOCOL.md section 11). Built instead: the 2017 earbuds are told apart by their three services (PixelModels.isFirstGeneration), PairFree no longer opens the 2020 model's channel for them (the fix for the reporter's error) and lists them as not controllable; nothing is sent.",
+      "needs": "A build of the Google app (or the module or app it hands the Bisto work to) that holds the worker for the 2017 earbuds: the base APK of 8.10.22.16 does not, so an older version (7.x, from the Pixel Buds launch in November 2017) or a split or module APK may; or a Bluetooth HCI snoop log of Google's app controlling them (Developer options, Enable Bluetooth HCI snoop log, change the double-tap action, take a bug report). The reporter (issue #379) can send the log.",
       "reported": "issue #379, 2026-12-14",
       "read": [
+        {
+          "path": "E:/Builds/research/pixel-gen1-2026-12-15/jadx/sources/com/google/android/apps/gsa/search/core/work/m/a/a.java",
+          "what": "Google app 8.10.22.16 (the whole app, jadx): the 'bisto' work proxies (a, c, d, e, f here, interface m.a) enqueue an Intent for a worker that no class in the APK implements; the three services, Bluetooth sockets and GATT are absent from every dex file, resource and native library; only Bisto__apollo_* server flags, MAGIC_PAIR and a query trigger name the earbuds"
+        },
         {
           "path": "E:/Builds/research/decompiled/pixelbuds-1.0.990706425/resources/res/values/strings.xml",
           "what": "'presto' names the 2020 model's update notice (bass boost, attention alerts, Find My Device); no string, class or asset names the 2017 earbuds or the two service ids"
@@ -5723,6 +5727,18 @@
         }
       ],
       "evidence": [
+        {
+          "root": "E:/Builds/research/pixel-gen1-2026-12-15/jadx/sources/com/google/android/apps/gsa/search/core/work/m",
+          "glob": "\\.java$",
+          "pattern": "doWorkInternal",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/pixel-gen1-2026-12-15/jadx/sources/com/google/android/apps/gsa",
+          "glob": "\\.java$",
+          "pattern": "81c2e72a-0591-443e-a1ff-05f988593351",
+          "expect": "none"
+        },
         {
           "root": "E:/Builds/research/decompiled/pixelbuds-1.0.990706425/resources/res/values",
           "glob": "strings\\.xml$",

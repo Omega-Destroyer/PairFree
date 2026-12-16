@@ -90,7 +90,7 @@ public object Identify {
             Maker.APPLE -> AppleWire.SERVICE_UUID.lowercase() in list
             Maker.NOTHING -> NothingWire.SERVICE_UUID.lowercase() in list
             Maker.ONEPLUS -> OneplusWire.SPP_UUID.lowercase() in list
-            Maker.PIXEL -> PixelModels.hasService(list)
+            Maker.PIXEL -> PixelModels.hasService(list) || PixelModels.isFirstGeneration(list)
             // Sennheiser's GAIA 3 serial service (its own UUID, not Qualcomm's) and the one that differs in its last letter for GAIA v2: Smart Control opens them.
             Maker.SENNHEISER -> SennheiserWire.CLASSIC_UUID.lowercase() in list || Gaia2Wire.SPP_UUID.lowercase() in list || NautilusWire.SPP_UUID.lowercase() in list
             // The standard serial service, and Airoha's and JieLi's, which other brands' earbuds offer too.

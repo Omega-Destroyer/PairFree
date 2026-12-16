@@ -78,6 +78,24 @@ public object PixelModels {
         }
     }
 
+    /**
+     * True when [uuids] are the original Pixel Buds' (2017): all three of their services (data/pixel/commands.json,
+     * first_generation), in either byte order, and neither control service above. They share the 2020 model's Bluetooth
+     * name, and refuse its channel (issue #379), so the name alone must not pick the 2020 model for them.
+     */
+    public fun isFirstGeneration(uuids: List<String>): Boolean {
+        val list = uuids.map { it.lowercase() }
+        if (transportOf(list) != null) return false
+        return PixelWire.FIRST_GENERATION_UUIDS.all { it in list || reversed(it) in list }
+    }
+
+    /** [uuid] with its 16 bytes in the opposite order, as some phones list a service. */
+    private fun reversed(uuid: String): String {
+        val hex = uuid.replace("-", "")
+        val r = hex.chunked(2).reversed().joinToString("")
+        return "${r.substring(0, 8)}-${r.substring(8, 12)}-${r.substring(12, 16)}-${r.substring(16, 20)}-${r.substring(20)}"
+    }
+
     /** The service UUID to open for [transport]. */
     public fun serviceFor(transport: PixelTransport): String = when (transport) {
         PixelTransport.MAESTRO -> PixelWire.MAESTRO_UUID

@@ -453,7 +453,7 @@ class DesktopApp(
         val strings: DesktopStrings,
         val devices: List<Paired>,
         val current: Paired?,
-        val state: EarbudState,
+        val battery: String?,
         val status: LinkStatus,
         val tab: Tab,
         val update: UpdateState,
@@ -462,12 +462,30 @@ class DesktopApp(
     private var sidebarCache: Widget? = null
     private var sidebarKey: SidebarKey? = null
 
+    private data class SettingsKey(
+        val theme: Theme,
+        val strings: DesktopStrings,
+        val language: String?,
+        val look: String,
+        val closeAction: CloseAction?,
+        val minimizeToTray: Boolean,
+        val startMinimized: Boolean,
+        val checkForUpdates: Boolean?,
+        val update: UpdateState,
+        val settingsPath: String,
+        val canInstallUpdates: Boolean,
+    )
+
+    private var settingsCache: Widget? = null
+    private var settingsKey: SettingsKey? = null
+
     private fun sidebar(theme: Theme): Widget {
         val s = strings
         val state = connection.state.value
         val status = connection.status.value
         val current = device
-        val key = SidebarKey(theme, s, devices, current, state, status, tab, update)
+        val battery = batteryLine(state)
+        val key = SidebarKey(theme, s, devices, current, battery, status, tab, update)
         val cached = sidebarCache
         if (cached != null && key == sidebarKey) return cached
         val cards = devices.map { d ->
@@ -475,7 +493,7 @@ class DesktopApp(
             val lines = mutableListOf<Widget>(Label(d.name, theme.heading))
             if (selected) {
                 lines += Label(linkLine(status), theme.labelFont, if (status is LinkStatus.Connected) theme.label else theme.accent, caps = true)
-                batteryLine(state)?.let { lines += Label(it, theme.small, theme.secondaryText) }
+                battery?.let { lines += Label(it, theme.small, theme.secondaryText) }
             }
             Card(Column(lines, 4f), "device_${d.address}", selected) { select(d) } as Widget
         }
@@ -599,6 +617,20 @@ class DesktopApp(
 
     private fun settingsScreen(theme: Theme): Widget {
         val s = strings
+        val key = SettingsKey(
+            theme,
+            s,
+            settings.language,
+            settings.look,
+            settings.closeAction,
+            settings.minimizeToTray,
+            settings.startMinimized,
+            settings.checkForUpdates,
+            update,
+            host.settingsPath,
+            host.canInstallUpdates,
+        )
+        settingsCache?.takeIf { key == settingsKey }?.let { return it }
         fun label(text: String) = Label(text, theme.labelFont, theme.label, caps = true)
         val tags = DesktopStrings.languages
         val languageNames = tags.map { s.text("language_" + it.replace('-', '_')) }
@@ -650,7 +682,10 @@ class DesktopApp(
                 Label(s.text("desktop_settings_file", host.settingsPath), theme.small, theme.secondaryText),
             ),
             16f,
-        )
+        ).also {
+            settingsCache = it
+            settingsKey = key
+        }
     }
 
     /** The report to paste into an issue: what the earbuds answered, as their brand's driver writes it. */

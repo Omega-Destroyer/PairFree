@@ -374,11 +374,9 @@
     <string name="seal_check_fair">Orta düzeyde yalıtım</string>
     <string name="seal_check_poor">Yetersiz yalıtım</string>
     <string name="seal_check_advice">Yalıtım orta düzeydeyse veya yetersizse kulaklığı yeniden yerleştirin ya da farklı boyutta bir kulaklık ucu deneyin ve kontrolü tekrarlayın. Değerler PairFree\'ye özgüdür; bu nedenle iki kulaklığın sonuçlarını birbiriyle karşılaştırın.</string>
-    <string name="oneplus_hearing_intro">Kulaklıklar, her bir kulaklıkta altı frekans olmak üzere toplam on iki noktada birer ton çalar. Kaydırıcıyı, tonu hâlâ duyabildiğiniz en düşük düzeye getirin ve ardından “İleri”ye dokunun. Sessiz bir yer bulun ve iki kulaklığı da takın. Testin sonunda kulaklıklar işitme iyileştirme ayarınızı oluşturur ve bu ayarı etkinleştirir.</string>
     <string name="oneplus_hearing_point">%1$s kulaklık, %3$d aralığı %2$d</string>
     <string name="oneplus_hearing_listen">Kaydırıcıyı ton artık duyulmayana kadar aşağı indirin, ardından biraz yukarı çıkarın.</string>
     <string name="oneplus_hearing_next">Sonraki</string>
-    <string name="oneplus_hearing_finish">Bitir ve uygula</string>
     <string name="oneplus_hearing_done">Tamamlandı. Kulaklıklarda işitme iyileştirme özelliği etkinleştirildi. Ses sekmesindeki anahtarla bu özelliği kapatabilirsiniz.</string>
     <string name="finder_open">Sesimi bul (A/B)</string>
     <string name="finder_title">Sesimi bul</string>

@@ -402,11 +402,9 @@
     <string name="seal_check_fair">Vedação razoável</string>
     <string name="seal_check_poor">Vedação ruim</string>
     <string name="seal_check_advice">Se a vedação for razoável ou ruim, ajuste o fone ou tente outro tamanho de almofada e execute a verificação de novo. Os níveis são do próprio PairFree, então compare os dois fones entre si.</string>
-    <string name="oneplus_hearing_intro">Os fones tocam um tom para cada um dos doze pontos, seis frequências em cada fone. Mova o controle deslizante até o nível mais baixo em que você ainda ouve o tom e toque em Avançar. Procure um lugar silencioso e coloque os dois fones. No final, os fones calculam o seu realce de audição e ele é ligado.</string>
     <string name="oneplus_hearing_point">Fone %1$s, frequência %2$d de %3$d</string>
     <string name="oneplus_hearing_listen">Abaixe o controle deslizante até o tom sumir e depois suba um pouco.</string>
     <string name="oneplus_hearing_next">Avançar</string>
-    <string name="oneplus_hearing_finish">Concluir e aplicar</string>
     <string name="oneplus_hearing_done">Pronto. Os fones têm o seu realce de audição e ele está ligado; o interruptor da aba Som o desliga.</string>
     <string name="finder_open">Encontrar meu som (A/B)</string>
     <string name="finder_title">Encontrar meu som</string>

@@ -395,11 +395,9 @@
     <string name="seal_check_fair">密閉状態：やや不十分</string>
     <string name="seal_check_poor">密閉状態：不十分</string>
     <string name="seal_check_advice">密閉状態が十分でない場合は、イヤホンの位置を調整するか、別のサイズのイヤーピースを試して、もう一度確認してください。判定はPairFree独自の基準によるものなので、左右のイヤホンを比べる目安にしてください。</string>
-    <string name="oneplus_hearing_intro">イヤホンから、左右それぞれ6種類、計12の音が鳴ります。聞こえる最も小さい音量までスライダーを動かしてから、「次へ」をタップしてください。静かな場所で両方のイヤホンを装着してください。終了時にイヤホンが聴こえに合わせた補正量を計算し、有効にします。</string>
     <string name="oneplus_hearing_point">%1$sのイヤホン、テスト音%2$d／%3$d</string>
     <string name="oneplus_hearing_listen">音が聞こえなくなるまでスライダーを下げてから、少し上げてください。</string>
     <string name="oneplus_hearing_next">次へ</string>
-    <string name="oneplus_hearing_finish">完了して適用</string>
     <string name="oneplus_hearing_done">完了しました。聴こえの補正がイヤホンに保存され、有効になっています。「サウンド」タブのスイッチでオフにできます。</string>
     <string name="finder_open">好みのサウンドを探す（A/B）</string>
     <string name="finder_title">好みのサウンドを探す</string>

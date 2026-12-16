@@ -395,11 +395,9 @@
     <string name="seal_check_fair">密封一般</string>
     <string name="seal_check_poor">密封较差</string>
     <string name="seal_check_advice">密封一般或较差时，调整耳机或换一个耳塞套尺寸，再检测一次。这些等级是 PairFree 自己的标准，请把两只耳机相互比较。</string>
-    <string name="oneplus_hearing_intro">耳机会为十二个点各播放一段音调，每只耳机六个音高。把滑块移到还能听到音调的最轻等级，然后点「下一步」。请找安静的地方并戴上两只耳机。结束后耳机会算出你的听力增强并自动开启。</string>
     <string name="oneplus_hearing_point">%1$s 耳机，第 %2$d 个音高（共 %3$d 个）</string>
     <string name="oneplus_hearing_listen">降低滑块直到音调消失，然后再调高一点。</string>
     <string name="oneplus_hearing_next">下一步</string>
-    <string name="oneplus_hearing_finish">完成并应用</string>
     <string name="oneplus_hearing_done">完成。耳机已保存你的听力增强并已开启；「音效」页的开关可关闭它。</string>
     <string name="finder_open">找到我的声音（A/B）</string>
     <string name="finder_title">找到我的声音</string>

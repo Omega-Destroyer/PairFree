@@ -140,6 +140,13 @@ public data class JblModel(
 public object JblModels {
     public val ALL: List<JblModel> get() = JBL_MODELS
 
+    /**
+     * The model entries that carry [model]'s name. JBL sells some models under one name with different product ids (the Tune 520BT is 20B3 and 20F7, the Tune 530BT
+     * 2162 and 2189, the Endurance Peak 3 two pairs), and the Bluetooth name cannot tell them apart before the earbuds answer, so a search for the earbuds' LE advert
+     * has to take the product id of every entry (issues #325 and #395: a scan counted adverts of the first entry only).
+     */
+    public fun sameName(model: JblModel): List<JblModel> = JBL_MODELS.filter { normal(it.name) == normal(model.name) }.ifEmpty { listOf(model) }
+
     /** The model with product id [pid], or null for one PairFree does not know. */
     public fun of(pid: Int?): JblModel? = JBL_MODELS.firstOrNull { pid != null && pid in it.pids }
 

@@ -653,6 +653,13 @@
     <string name="personifi_waiting">Getting the earbuds ready for this tone…</string>
     <string name="personifi_volume_off">The phone\'s media volume is at 0. Turn it up to a level you can listen at comfortably, then start; PairFree does not change it, as JBL\'s own app does not.</string>
     <string name="personifi_short">That was too short to count. Press again and hold until the tone has faded away.</string>
+    <string name="personifi1_intro">PersoniFi on the Club One: a soft pulsing tone plays in one ear and you turn it down until you can barely hear it, then go on. There are nine pitches for each ear, the left ear first. Find a quiet place, wear the headphones and stop any music or video first. PairFree sets the phone\'s media volume to 60 percent for the test and puts it back after, and sets the headphones\' own output for each tone, as JBL\'s app does. The result is a sound profile of up to four bands.</string>
+    <string name="personifi1_adjust">Turn the tone down until you can barely hear it, then press Next.</string>
+    <string name="personifi1_level">Level %1$d dB</string>
+    <string name="personifi1_softer">Softer</string>
+    <string name="personifi1_louder">Louder</string>
+    <string name="personifi1_next">Next</string>
+    <string name="personifi1_none">No band needs raising: applying it clears the profile the headphones held.</string>
     <string name="personifi_silent">Keep holding until the tone starts; it begins as soon as the earbuds are ready.</string>
     <string name="personifi_problem">The earbuds did not get ready for this tone. They stop the test on a call or when another app takes the sound. Check the connection and press the button again.</string>
     <string name="personifi_back">Back one tone</string>

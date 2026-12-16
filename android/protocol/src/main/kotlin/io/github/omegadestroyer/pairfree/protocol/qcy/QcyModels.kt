@@ -150,6 +150,23 @@ public object QcyModels {
     /** The model that advertises [vendorId], or null. */
     public fun of(vendorId: Int?): QcyModel? = QCY_MODELS.firstOrNull { it.vendorId == vendorId }
 
+    /**
+     * How QCY's app talks to earbuds that advertise [vendorId]: the model's own protocol where PairFree knows it, else the app's rule. QCY Audio 1.2.2
+     * (`QCYDeviceBean.isJLDevice` and `isNewJL`, read 2026-12-15) decides by the vendor id alone: JieLi when `id & 0xF0 == 0x70` or the id is 0x200, and the newer
+     * JieLi (QCY's items in RCSP's custom command only) when `id & 0x8070 == 0x8070`; anything else is QCY's own service. The rule gives every one of the 194
+     * models of `data/qcy/devices.json` the protocol the table holds (`QcyModelsTest`). A model the table lacks, such as the C50i that advertises 0x9073 (issue #131),
+     * is therefore a JieLi model and not one on QCY's own service.
+     */
+    public fun protocolOf(vendorId: Int?): QcyProtocol {
+        if (vendorId == null) return QcyProtocol.QCY
+        of(vendorId)?.let { return it.protocol }
+        return when {
+            (vendorId and NEW_JIELI_MASK) == NEW_JIELI_MASK -> QcyProtocol.JIELI_CUSTOM
+            (vendorId and JIELI_MASK) == JIELI_BITS || vendorId == JIELI_OLD_ID -> QcyProtocol.JIELI
+            else -> QcyProtocol.QCY
+        }
+    }
+
     /** The model with [code] (four hex digits), or null. */
     public fun ofCode(code: String?): QcyModel? = code?.toIntOrNull(16)?.let { v -> QCY_MODELS.firstOrNull { it.vendorId == v } }
 
@@ -175,6 +192,10 @@ public object QcyModels {
         return Model(known?.code ?: n, listOf(known?.name ?: n), FAMILY, fitKeepsAnc = true, form = known?.form ?: form ?: Form.EARBUDS)
     }
 
+    private const val NEW_JIELI_MASK = 0x8070
+    private const val JIELI_MASK = 0xF0
+    private const val JIELI_BITS = 0x70
+    private const val JIELI_OLD_ID = 0x200
     private const val BRAND = "QCY"
     private const val FAMILY = "QCY"
     private const val CODE_DIGITS = 4

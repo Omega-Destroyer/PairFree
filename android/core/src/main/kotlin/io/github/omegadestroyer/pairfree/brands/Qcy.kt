@@ -69,7 +69,8 @@ object QcySpec : BrandSpec(Brand.QCY) {
             transport.findQcy(company, device.address, env.linkLog) ?: throw NotFound()
         }
         driver.found = found
-        val jieli = QcyModels.of(found.advert.vendorId)?.protocol.let { it == QcyProtocol.JIELI || it == QcyProtocol.JIELI_CUSTOM }
+        // A model the table lacks is told as QCY's app tells it, by the vendor id (QcyModels.protocolOf): the C50i that advertises 0x9073 is JieLi's (issue #131).
+        val jieli = QcyModels.protocolOf(found.advert.vendorId).let { it == QcyProtocol.JIELI || it == QcyProtocol.JIELI_CUSTOM }
         val service = if (jieli) JieliWire.SERVICE else QcyWire.SERVICE
         env.note("LE (GATT) service $service")
         return try {

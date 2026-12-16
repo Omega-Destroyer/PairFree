@@ -23,9 +23,13 @@ import io.github.omegadestroyer.pairfree.protocol.SettingTab
  * into QCY items. No authentication is involved: JieLi's (RcspAuth) is in its firmware-update and watch SDKs
  * only, which QCY's app uses for nothing else.
  */
-public class QcyJieliSession(override val model: QcyModel?, advert: QcyAdvert? = null) : QcyControl {
+public class QcyJieliSession(
+    override val model: QcyModel?,
+    advert: QcyAdvert? = null,
+    /** The newer JieLi models, whose settings all travel in the custom command: the model's protocol, or for a model PairFree does not know the app's rule ([QcyModels.protocolOf]). */
+    private val customOnly: Boolean = model?.protocol == QcyProtocol.JIELI_CUSTOM,
+) : QcyControl {
     private val inner = QcySession(model, advert)
-    private val customOnly = model?.protocol == QcyProtocol.JIELI_CUSTOM
     private val jieliNoise = model?.jieliNoise == true
     private var keyTable: Map<Int, Int> = emptyMap()   // the touch controls as last read or written, key to QCY's action number
     private var noiseMode: Int? = null                  // the mode byte of the last noise mode attribute

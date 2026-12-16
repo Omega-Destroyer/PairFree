@@ -92,7 +92,7 @@ STANDARD = {"none": 0, "play_pause": 1, "previous": 2, "next": 3, "voice_assista
 GESTURES = {"touch": "single", "double touch": "double", "triple touch": "triple", "long press": "hold"}
 CLICKS = (("single_click", "touch"), ("double_click", "double touch"), ("three_click", "triple touch"), ("long_press", "long press"))
 NEVER = {"1", "3", "100", "type_4"}  # firmware update, resets, pairing records
-SETTINGS = {6: "in_ear", 9: "game_mode", 16: "sleep_mode", 18: "led", 35: "ldac", 36: "multipoint", 39: "dynamic_eq", 42: "wind_detection", 45: "spatial_audio", 64: "adaptive_volume"}
+SETTINGS = {6: "in_ear", 9: "game_mode", 16: "sleep_mode", 18: "led", 35: "ldac", 36: "multipoint", 39: "dynamic_eq", 42: "wind_detection", 45: "spatial_audio", 64: "adaptive_volume", 83: "power_saving", 87: "bass_boost"}
 
 
 def freq(text):

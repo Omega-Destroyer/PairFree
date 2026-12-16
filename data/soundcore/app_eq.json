@@ -1,0 +1,420 @@
+{
+  "_about": "Whether the Soundcore app 5.0.35 stores an equalizer for each model (docs/soundcore/PROTOCOL.md, 'The equalizer audit'); made by tools/soundcore_app_eq.py from the owner's restored app, checked by tools/test_soundcore_eq_audit.py. Class and method names only.",
+  "models": {
+    "A3004": {
+      "reads_eq": true,
+      "parser": "A3004AnalysisService",
+      "evidence": "A3004AnalysisService calls setCurEqValues"
+    },
+    "A3004C": {
+      "reads_eq": true,
+      "parser": "A3004CAnalysisService",
+      "evidence": "A3004CAnalysisService calls setCurEqValues"
+    },
+    "A3005": {
+      "reads_eq": true,
+      "parser": "A3005AnalysisService",
+      "evidence": "A3005AnalysisService calls setCurEqValues"
+    },
+    "A3012": {
+      "reads_eq": true,
+      "parser": "A3012AnalysisService",
+      "evidence": "A3012AnalysisService calls setCurEqValues"
+    },
+    "A3025": {
+      "reads_eq": true,
+      "parser": "A3025AnalysisService",
+      "evidence": "A3025AnalysisService calls setCurEqValues"
+    },
+    "A3027": {
+      "reads_eq": true,
+      "parser": "A3951DeviceManager",
+      "evidence": "A3951DeviceManager calls setEqCmdMode"
+    },
+    "A3028": {
+      "reads_eq": true,
+      "parser": "A3951DeviceManager",
+      "evidence": "A3951DeviceManager calls setEqCmdMode"
+    },
+    "A3029": {
+      "reads_eq": true,
+      "parser": "A3951DeviceManager",
+      "evidence": "A3951DeviceManager calls setEqCmdMode"
+    },
+    "A3030": {
+      "reads_eq": true,
+      "parser": "A3951DeviceManager",
+      "evidence": "A3951DeviceManager calls setEqCmdMode"
+    },
+    "A3031": {
+      "reads_eq": true,
+      "parser": null,
+      "evidence": "not among the 165 registered keys of 5.0.35; the Vortex is read from Soundcore 2.9.9's A3951 manager, which stores an equalizer"
+    },
+    "A3033": {
+      "reads_eq": true,
+      "parser": "A3951DeviceManager",
+      "evidence": "A3951DeviceManager calls setEqCmdMode"
+    },
+    "A3035": {
+      "reads_eq": true,
+      "parser": "A3035AnalysisService",
+      "evidence": "A3035AnalysisService calls setCurEqValues"
+    },
+    "A3040": {
+      "reads_eq": true,
+      "parser": "A3040AnalysisService",
+      "evidence": "A3040AnalysisService calls setCurEqValues"
+    },
+    "A3045": {
+      "reads_eq": true,
+      "parser": "A3951DeviceManager",
+      "evidence": "A3951DeviceManager calls setEqCmdMode"
+    },
+    "A3062": {
+      "reads_eq": true,
+      "parser": "A3062AnalysisService",
+      "evidence": "A3062AnalysisService calls setCurEqValues"
+    },
+    "A3116": {
+      "reads_eq": true,
+      "parser": "A3116BtDeviceManager",
+      "evidence": "A3116BtDeviceManager calls setEqCmdMode"
+    },
+    "A3201": {
+      "reads_eq": true,
+      "parser": "A3201DeviceManager",
+      "evidence": "A3201DeviceManager calls setEqIndex"
+    },
+    "A3330": {
+      "reads_eq": true,
+      "parser": "A3330AnalysisService",
+      "evidence": "A3330AnalysisService calls setCurEqValues"
+    },
+    "A3331": {
+      "reads_eq": true,
+      "parser": "A3331AnalysisService",
+      "evidence": "A3331AnalysisService calls setCurEqValues"
+    },
+    "A3388": {
+      "reads_eq": true,
+      "parser": "A3388AnalysisService",
+      "evidence": "A3388AnalysisService calls setCurEqValues"
+    },
+    "A3600": {
+      "reads_eq": true,
+      "parser": "A3600AnalysisService",
+      "evidence": "A3600AnalysisService calls setCurEqValues"
+    },
+    "A3850": {
+      "reads_eq": true,
+      "parser": "A3850AnalysisService",
+      "evidence": "A3850AnalysisService calls setCurEqValues"
+    },
+    "A3871": {
+      "reads_eq": true,
+      "parser": "A3871AnalysisService",
+      "evidence": "A3871AnalysisService calls setCurEqValues"
+    },
+    "A3872": {
+      "reads_eq": true,
+      "parser": "A3871AnalysisService",
+      "evidence": "A3871AnalysisService calls setCurEqValues"
+    },
+    "A3873": {
+      "reads_eq": true,
+      "parser": "A3871AnalysisService",
+      "evidence": "A3871AnalysisService calls setCurEqValues"
+    },
+    "A3874": {
+      "reads_eq": true,
+      "parser": "A3874AnalysisService",
+      "evidence": "A3874AnalysisService calls setCurEqValues"
+    },
+    "A3875": {
+      "reads_eq": true,
+      "parser": "A3875AnalysisService",
+      "evidence": "A3875AnalysisService calls setCurEqValues"
+    },
+    "A3876": {
+      "reads_eq": true,
+      "parser": "A3876AnalysisService",
+      "evidence": "A3876AnalysisService calls setCurEqValues"
+    },
+    "A3878": {
+      "reads_eq": true,
+      "parser": "A3878AnalysisService",
+      "evidence": "A3878AnalysisService calls setCurEqValues"
+    },
+    "A3909": {
+      "reads_eq": true,
+      "parser": "A3909DeviceManager",
+      "evidence": "A3909DeviceManager calls setEqCmdMode"
+    },
+    "A3910": {
+      "reads_eq": true,
+      "parser": "A3909DeviceManager",
+      "evidence": "A3909DeviceManager calls setEqCmdMode"
+    },
+    "A3913": {
+      "reads_eq": true,
+      "parser": "A3909DeviceManager",
+      "evidence": "A3909DeviceManager calls setEqCmdMode"
+    },
+    "A3926": {
+      "reads_eq": true,
+      "parser": "A3951DeviceManager",
+      "evidence": "A3951DeviceManager calls setEqCmdMode"
+    },
+    "A3927": {
+      "reads_eq": true,
+      "parser": "A3948AnalysisService",
+      "evidence": "A3948AnalysisService calls setCurEqValues"
+    },
+    "A3930": {
+      "reads_eq": true,
+      "parser": "A3951DeviceManager",
+      "evidence": "A3951DeviceManager calls setEqCmdMode"
+    },
+    "A3931": {
+      "reads_eq": true,
+      "parser": "A3951DeviceManager",
+      "evidence": "A3951DeviceManager calls setEqCmdMode"
+    },
+    "A3933": {
+      "reads_eq": true,
+      "parser": "A3933DeviceManager",
+      "evidence": "A3933DeviceManager calls setCurEqValues"
+    },
+    "A3935": {
+      "reads_eq": true,
+      "parser": "A3951DeviceManager",
+      "evidence": "A3951DeviceManager calls setEqCmdMode"
+    },
+    "A3936": {
+      "reads_eq": true,
+      "parser": "A3936AnalysisService",
+      "evidence": "A3936AnalysisService calls setCurEqValues"
+    },
+    "A3937": {
+      "reads_eq": true,
+      "parser": "A3955AnalysisService",
+      "evidence": "A3955AnalysisService calls setCurEqValues"
+    },
+    "A3939": {
+      "reads_eq": true,
+      "parser": "A3933DeviceManager",
+      "evidence": "A3933DeviceManager calls setCurEqValues"
+    },
+    "A3943": {
+      "reads_eq": true,
+      "parser": "A3948AnalysisService",
+      "evidence": "A3948AnalysisService calls setCurEqValues"
+    },
+    "A3944": {
+      "reads_eq": true,
+      "parser": "A3948AnalysisService",
+      "evidence": "A3948AnalysisService calls setCurEqValues"
+    },
+    "A3945": {
+      "reads_eq": true,
+      "parser": "A3933DeviceManager",
+      "evidence": "A3933DeviceManager calls setCurEqValues"
+    },
+    "A3947": {
+      "reads_eq": true,
+      "parser": "A3947AnalysisService",
+      "evidence": "A3947AnalysisService calls setCurEqValues"
+    },
+    "A3948": {
+      "reads_eq": true,
+      "parser": "A3948AnalysisService",
+      "evidence": "A3948AnalysisService calls setCurEqValues"
+    },
+    "A3949": {
+      "reads_eq": true,
+      "parser": "A3948AnalysisService",
+      "evidence": "A3948AnalysisService calls setCurEqValues"
+    },
+    "A3951": {
+      "reads_eq": true,
+      "parser": "A3951DeviceManager",
+      "evidence": "A3951DeviceManager calls setEqCmdMode"
+    },
+    "A3952": {
+      "reads_eq": true,
+      "parser": "A3952AnalysisService",
+      "evidence": "A3952AnalysisService calls setCurEqValues"
+    },
+    "A3953": {
+      "reads_eq": true,
+      "parser": "A3953AnalysisService",
+      "evidence": "A3953AnalysisService calls setCurEqValues"
+    },
+    "A3954": {
+      "reads_eq": true,
+      "parser": "A3954AnalysisService",
+      "evidence": "A3954AnalysisService calls setCurEqValues"
+    },
+    "A3955": {
+      "reads_eq": true,
+      "parser": "A3955AnalysisService",
+      "evidence": "A3955AnalysisService calls setCurEqValues"
+    },
+    "A3957": {
+      "reads_eq": true,
+      "parser": "A3957AnalysisService",
+      "evidence": "A3957AnalysisService calls setCurEqValues"
+    },
+    "A300B": {
+      "reads_eq": true,
+      "parser": null,
+      "evidence": "not a registered key of 5.0.35 (the Q21i NC is the app's A3004311 family); read as the Q20i's, whose parser stores an equalizer"
+    },
+    "A3958": {
+      "reads_eq": true,
+      "parser": "A3958AnalysisService",
+      "evidence": "A3958AnalysisService calls setCurEqValues"
+    },
+    "A3959": {
+      "reads_eq": true,
+      "parser": "A3958AnalysisService",
+      "evidence": "A3958AnalysisService calls setCurEqValues"
+    },
+    "A3961": {
+      "reads_eq": true,
+      "parser": "A3933DeviceManager",
+      "evidence": "A3933DeviceManager calls setCurEqValues"
+    },
+    "A3968": {
+      "reads_eq": true,
+      "parser": "A3968AnalysisService",
+      "evidence": "A3968AnalysisService calls setCurEqValues"
+    },
+    "A3969": {
+      "reads_eq": true,
+      "parser": null,
+      "evidence": "its registry route names no parser of its own; docs/soundcore/PROTOCOL.md section 14 reads it with the A3948 classes (A3948MainActivity), whose parser stores an equalizer"
+    },
+    "A3982": {
+      "reads_eq": true,
+      "parser": "A3933DeviceManager",
+      "evidence": "A3933DeviceManager calls setCurEqValues"
+    },
+    "A3983": {
+      "reads_eq": true,
+      "parser": "A3933DeviceManager",
+      "evidence": "A3933DeviceManager calls setCurEqValues"
+    },
+    "A3992": {
+      "reads_eq": true,
+      "parser": "A3933DeviceManager",
+      "evidence": "A3933DeviceManager calls setCurEqValues"
+    },
+    "A3993": {
+      "reads_eq": true,
+      "parser": "A3933DeviceManager",
+      "evidence": "A3933DeviceManager calls setCurEqValues"
+    },
+    "A3994": {
+      "reads_eq": true,
+      "parser": "A3994AnalysisService",
+      "evidence": "A3994AnalysisService calls setCurEqValues"
+    },
+    "A6610": {
+      "reads_eq": true,
+      "parser": "A6610AnalysisService",
+      "evidence": "A6610AnalysisService calls setCurEqValues"
+    },
+    "A6611": {
+      "reads_eq": true,
+      "parser": "A6611AnalysisService",
+      "evidence": "A6611AnalysisService calls setCurEqValues"
+    },
+    "D1101": {
+      "reads_eq": true,
+      "parser": "D1101AnalysisService",
+      "evidence": "D1101AnalysisService calls setCurEqValues"
+    },
+    "D1102": {
+      "reads_eq": true,
+      "parser": null,
+      "evidence": "SDK-only registry entry (D1102ProductProfile); the AeroClip 2 Pro's screens are the D1105's, whose parser stores an equalizer"
+    },
+    "D1105": {
+      "reads_eq": true,
+      "parser": "D1105AnalysisService",
+      "evidence": "D1105AnalysisService calls setCurEqValues"
+    },
+    "D1200": {
+      "reads_eq": true,
+      "parser": "D1200AnalysisService",
+      "evidence": "D1200AnalysisService calls setCurEqValues"
+    },
+    "D1202": {
+      "reads_eq": true,
+      "parser": "D1202AnalysisService",
+      "evidence": "D1202AnalysisService calls setCurEqValues"
+    },
+    "D1202C": {
+      "reads_eq": true,
+      "parser": "D1202AnalysisService",
+      "evidence": "D1202AnalysisService calls setCurEqValues"
+    },
+    "D1203": {
+      "reads_eq": true,
+      "parser": "A3956AnalysisService",
+      "evidence": "A3956AnalysisService calls setCurEqValues"
+    },
+    "D1204": {
+      "reads_eq": true,
+      "parser": "A3956AnalysisService",
+      "evidence": "A3956AnalysisService calls setCurEqValues"
+    },
+    "D1205": {
+      "reads_eq": true,
+      "parser": "D1205AnalysisService",
+      "evidence": "D1205AnalysisService calls setCurEqValues"
+    },
+    "D1206": {
+      "reads_eq": true,
+      "parser": "D1206AnalysisService",
+      "evidence": "D1206AnalysisService calls setCurEqValues"
+    },
+    "D1301": {
+      "reads_eq": false,
+      "parser": "D1301AnalysisService",
+      "evidence": "D1301AnalysisService never stores an equalizer"
+    },
+    "D1302": {
+      "reads_eq": false,
+      "parser": null,
+      "evidence": "SDK-only registry entry (D1302ProductProfile); the Sleep Earbuds 4 Pro's app screens are the D1303's, whose parser stores none"
+    },
+    "D1303": {
+      "reads_eq": false,
+      "parser": "D1303AnalysisService",
+      "evidence": "D1303AnalysisService never stores an equalizer"
+    },
+    "D1402": {
+      "reads_eq": true,
+      "parser": "D1402AnalysisService",
+      "evidence": "D1402AnalysisService calls setCurEqValues"
+    },
+    "D1404": {
+      "reads_eq": true,
+      "parser": "D1404AnalysisService",
+      "evidence": "D1404AnalysisService calls setCurEqValues"
+    },
+    "D1406": {
+      "reads_eq": true,
+      "parser": "D1406AnalysisService",
+      "evidence": "D1406AnalysisService calls setCurEqValues"
+    },
+    "D1407": {
+      "reads_eq": true,
+      "parser": "D1406AnalysisService",
+      "evidence": "D1406AnalysisService calls setCurEqValues"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Bluetooth name:  CMF Buds Pro 2
+Brand:           Nothing
+Model:           not in PairFree's table (product B195)
+Firmware:        1.0.1.59
+App:             PairFree 0.24.2
+OS:              Windows
+Captured:        2026-12-14 15:02 UTC
+Channel:         201 bytes sent, 445 received
+Frames read:     15 of 445 bytes (15 with a CRC that did not match, 0 without CRC bytes, 126 bytes skipped), starting 55 60 01 01
+
+The last answer to each read PairFree sent, and the battery and noise events
+(command: payload as hex; empty means the earbuds answered without a value):
+  C001: 31 2e 30 2e 31 0a
+  C01C: 95 b1
+  C042: 31 2e 30 2e 31 2e 35 39
+  C007: 03 02 64 03 64 04 55
+  C01E: 01 05 00 02 01 00
+  C044: 03 00 00 00 80 00 00 00 00 00 00 00 0c 43 cd cc 4c 3f 01 00 00 00 00 00 00 75 44 33 33 33 3f 02 00 00 00 00 00 a0 d7 45 00 00 80 3f
+  C00E: 0a 01 01 07 00 09 00 0a 00 0c 00 0e 00 0f 00 15 00 16 00 18 00
+  C041: 02
+  C04E: 00 05
+  C04F: 00
+  C029: 00
+  C027: 00
+  C050: 06
+  C018: 0f 02 01 02 01 02 01 03 01 02 01 07 01 02 01 09 01 03 01 02 01 03 01 03 01 03 01 07 01 03 01 09 01 04 01 01 09 04 01 02 08 04 01 03 01 04 01 07 01 04 01 0a 01 04 09 02 01 04 09 03 01

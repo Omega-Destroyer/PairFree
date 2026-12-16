@@ -8,14 +8,19 @@ import kotlin.math.abs
  * wizard puts a 750 Hz, 1.5 kHz or 3 kHz tone after it when the result is more than 20 dB from the 1 kHz, 1 kHz and 2 kHz result (`y1`). [openFit] drops the 250 Hz tone from
  * what goes to the library, as the app does on its open-fit models.
  */
-public class JblPersonifiRun(private val openFit: Boolean = false) {
+public class JblPersonifiRun(
+    private val openFit: Boolean = false,
+    private val extraTones: Boolean = true,
+    /** PersoniFi 2.0's wizard (`uj/k.java`): each ear low to high, no extra tones, and the curve of [JblPersonifi2]. */
+    private val version2: Boolean = !extraTones,
+) {
     /** One tone: the ear, its frequency in Hz and, once heard, the level in dB. */
     public class Tone(public val left: Boolean, public val hz: Int) {
         public var level: Float? = null
             internal set
     }
 
-    private val ears = listOf(true, false).associateWith { left -> JblPersonifi.TEST_FREQS.map { Tone(left, it) }.toMutableList() }
+    private val ears = listOf(true, false).associateWith { left -> (if (version2) JblPersonifi2.TEST_FREQS else JblPersonifi.TEST_FREQS).map { Tone(left, it) }.toMutableList() }
 
     /** Every tone of the run in the order it is played, with the extra ones added so far. */
     public val tones: List<Tone> get() = ears.getValue(true) + ears.getValue(false)
@@ -52,6 +57,7 @@ public class JblPersonifiRun(private val openFit: Boolean = false) {
     }
 
     private fun extra(tone: Tone, level: Float) {
+        if (!extraTones || version2) return
         val ear = ears.getValue(tone.left)
         val (extraHz, against) = when (tone.hz) {
             500 -> 750 to 1000
@@ -67,7 +73,7 @@ public class JblPersonifiRun(private val openFit: Boolean = false) {
     public fun curve(): JblPersonifi.Curve? {
         if (!finished) return null
         fun levels(left: Boolean) = ears.getValue(left).filter { it.level != null }.associate { it.hz to it.level!! }
-        return JblPersonifi.curve(levels(true), levels(false), openFit)
+        return if (version2) JblPersonifi2.curve(levels(true), levels(false)) else JblPersonifi.curve(levels(true), levels(false), openFit)
     }
 
     private companion object {

@@ -130,7 +130,7 @@ internal class LinuxCanvas(private val cr: CPointer<cairo_t>) : Canvas {
         cairo_fill(cr)
     }
 
-    private fun description(font: Font): CPointer<PangoFontDescription> = descriptions.getOrPut(font) {
+    private fun description(font: Font): CPointer<PangoFontDescription> = descriptions.getOrPut(font to sansSerif) {
         val description = pango_font_description_new()!!
         pango_font_description_set_family(description, if (font.mono) "monospace".cstr else sansSerif.cstr)
         pango_font_description_set_weight(description, if (font.bold) PANGO_WEIGHT_BOLD else PANGO_WEIGHT_NORMAL)
@@ -161,11 +161,11 @@ internal class LinuxCanvas(private val cr: CPointer<cairo_t>) : Canvas {
     /** Pango's line box for one run of text, copied out of native memory. */
     private data class Extents(val x: Int, val y: Int, val width: Int, val height: Int)
 
-    private data class MetricKey(val text: String, val font: Font)
+    private data class MetricKey(val text: String, val font: Font, val family: String)
 
     /** Measuring is the expensive part of drawing text; the same labels come back frame after frame. */
     private fun extents(text: String, font: Font): Extents {
-        val key = MetricKey(text, font)
+        val key = MetricKey(text, font, sansSerif)
         metrics.remove(key)?.let {
             metrics[key] = it
             return it
@@ -199,7 +199,7 @@ internal class LinuxCanvas(private val cr: CPointer<cairo_t>) : Canvas {
     private companion object {
         val metrics = LinkedHashMap<MetricKey, Extents>()
         /** Made once: Pango copies one into each layout that uses it. */
-        val descriptions = HashMap<Font, CPointer<PangoFontDescription>>()
+        val descriptions = HashMap<Pair<Font, String>, CPointer<PangoFontDescription>>()
     }
 
     override fun lineHeight(font: Font): Float = font.size * 1.4f

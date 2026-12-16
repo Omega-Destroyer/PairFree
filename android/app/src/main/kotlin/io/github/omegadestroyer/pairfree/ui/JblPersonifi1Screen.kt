@@ -26,6 +26,8 @@ import io.github.omegadestroyer.pairfree.R
 import io.github.omegadestroyer.pairfree.brands.PersonifiHost
 import io.github.omegadestroyer.pairfree.hearing.TonePlayer
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblPersonifi1
+import io.github.omegadestroyer.pairfree.protocol.jbl.JblPersonifi1Tuning
+import io.github.omegadestroyer.pairfree.protocol.jbl.JblPersonifi1Tuning.Preference
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblWarble
 import io.github.omegadestroyer.pairfree.ui.theme.Look
 import kotlinx.coroutines.delay
@@ -33,9 +35,13 @@ import kotlinx.coroutines.delay
 /** The media volume JBL's app sets for PersoniFi 1's test (`xs.o.n`). */
 private const val MEDIA_VOLUME = 0.6
 
+/** The custom equalizer's sliders go as far as the Club One's gains do, in dB. */
+private const val OWN_RANGE = 6
+
 /**
  * JBL's PersoniFi 1 hearing test for the Club One (docs/jbl/PROTOCOL.md section 4.14): the headphones' own output is set for each tone, the user turns it down until it can
- * barely be heard. JBL's app also listens for room noise with the microphone first, which PairFree has no permission for.
+ * barely be heard. As in JBL's app, the age and gender can take the test's place, and a tuning can be added to either before it is applied.
+ * JBL's app also listens for room noise with the microphone first, which PairFree has no permission for.
  */
 @Composable
 internal fun JblPersonifi1Screen(host: PersonifiHost, onClose: () -> Unit) {
@@ -48,6 +54,12 @@ internal fun JblPersonifi1Screen(host: PersonifiHost, onClose: () -> Unit) {
     var step by remember { mutableIntStateOf(0) }
     // Bumped after every press of a level button, so the earbuds are sent the new level.
     var level by remember { mutableIntStateOf(0) }
+    // The age and gender instead of the test, and the tuning added to whichever was taken.
+    var profile by remember { mutableStateOf(false) }
+    var age by remember { mutableIntStateOf(30) }
+    var female by remember { mutableStateOf(false) }
+    var preference by remember { mutableStateOf(Preference.NONE) }
+    var own by remember { mutableStateOf(List(JblPersonifi1Tuning.OWN_FREQS.size) { 0 }) }
 
     fun finish() {
         if (started) {
@@ -95,7 +107,7 @@ internal fun JblPersonifi1Screen(host: PersonifiHost, onClose: () -> Unit) {
         }
         val shown = level.let { run.db }
         when {
-            !started && !run.finished -> {
+            !started && !run.finished && !profile -> {
                 Text(stringResource(R.string.personifi1_intro), color = c.secondaryText)
                 if (busy) Text(stringResource(R.string.hearing_test_music), color = c.destructive)
                 AppButton(
@@ -113,8 +125,10 @@ internal fun JblPersonifi1Screen(host: PersonifiHost, onClose: () -> Unit) {
                     Modifier.fillMaxWidth(),
                     primary = true,
                 )
+                Text(stringResource(R.string.personifi1_profile_intro), color = c.secondaryText)
+                AppButton(stringResource(R.string.personifi1_profile), { profile = true }, Modifier.fillMaxWidth())
             }
-            tone != null -> {
+            !profile && tone != null -> {
                 val ear = stringResource(if (tone.left) R.string.personifi_left else R.string.personifi_right)
                 Panel {
                     Text(stringResource(R.string.personifi_tone_of, run.tones.indexOf(tone) + 1, run.tones.size, ear), style = Look.type.number)
@@ -131,10 +145,21 @@ internal fun JblPersonifi1Screen(host: PersonifiHost, onClose: () -> Unit) {
                 AppButton(stringResource(R.string.personifi_back), { run.back(); step++ }, Modifier.fillMaxWidth(), enabled = run.tones.indexOf(tone) > 0)
             }
             else -> {
-                val curve = run.curve()
-                Text(stringResource(R.string.personifi_done), color = c.secondaryText)
-                if (curve != null && curve.left.isEmpty()) Text(stringResource(R.string.personifi1_none), color = c.secondaryText)
-                Panel {
+                val curve = if (profile) JblPersonifi1.profile(age, female) else run.curve()
+                if (profile) {
+                    Panel {
+                        Text(stringResource(R.string.personifi1_age, age), style = Look.type.heading)
+                        AppSlider(age, JblPersonifi1Tuning.MIN_AGE..JblPersonifi1Tuning.MAX_AGE, { age = it; applied = null }, Modifier.fillMaxWidth(), age.toString())
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Chip(stringResource(R.string.personifi1_male), !female, { female = false; applied = null })
+                            Chip(stringResource(R.string.personifi1_female), female, { female = true; applied = null })
+                        }
+                    }
+                } else {
+                    Text(stringResource(R.string.personifi_done), color = c.secondaryText)
+                    if (curve != null && curve.left.isEmpty()) Text(stringResource(R.string.personifi1_none), color = c.secondaryText)
+                }
+                if (!profile) Panel {
                     for (left in listOf(true, false)) {
                         Text(stringResource(if (left) R.string.personifi_left_levels else R.string.personifi_right_levels), color = c.secondaryText)
                         for (t in run.tones.filter { it.left == left }) {
@@ -145,13 +170,44 @@ internal fun JblPersonifi1Screen(host: PersonifiHost, onClose: () -> Unit) {
                         }
                     }
                 }
+                Panel {
+                    Text(stringResource(R.string.personifi1_tuning), style = Look.type.heading)
+                    Text(stringResource(R.string.personifi1_tuning_note), style = Look.type.small, color = c.secondaryText)
+                    for (choice in Preference.entries) {
+                        val name = when (choice) {
+                            Preference.NONE -> R.string.personifi1_tuning_none
+                            Preference.MARTIN_GARRIX -> R.string.personifi1_tuning_garrix
+                            Preference.VINTAGE_CULTURE -> R.string.personifi1_tuning_culture
+                            Preference.TIGERLILY -> R.string.personifi1_tuning_tigerlily
+                            Preference.OWN -> R.string.personifi1_tuning_own
+                        }
+                        Chip(stringResource(name), preference == choice, { preference = choice; applied = null })
+                    }
+                    if (preference == Preference.OWN) {
+                        JblPersonifi1Tuning.OWN_FREQS.forEachIndexed { i, hz ->
+                            Text(stringResource(R.string.hearing_test_tone, hz), color = c.secondaryText)
+                            AppSlider(
+                                own[i],
+                                -OWN_RANGE..OWN_RANGE,
+                                { gain -> own = own.toMutableList().also { it[i] = gain }; applied = null },
+                                Modifier.fillMaxWidth(),
+                                stringResource(R.string.db, signed("%+d".format(own[i]))),
+                            )
+                        }
+                    }
+                }
                 when (applied) {
                     true -> Text(stringResource(R.string.personifi_applied), color = c.accent)
                     false -> Text(stringResource(R.string.personifi_cannot), color = c.destructive)
                     null -> Unit
                 }
                 if (applied != true && curve != null) {
-                    AppButton(stringResource(R.string.personifi_apply), { applied = host.apply(curve) }, Modifier.fillMaxWidth(), primary = true)
+                    AppButton(
+                        stringResource(R.string.personifi_apply),
+                        { applied = host.apply(JblPersonifi1.tuned(curve, preference, own.map { it.toFloat() })) },
+                        Modifier.fillMaxWidth(),
+                        primary = true,
+                    )
                 }
                 AppButton(stringResource(R.string.capture_close), ::leave, Modifier.fillMaxWidth())
             }

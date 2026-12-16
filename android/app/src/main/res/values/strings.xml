@@ -671,6 +671,18 @@
     <string name="personifi1_louder">Louder</string>
     <string name="personifi1_next">Next</string>
     <string name="personifi1_none">No band needs raising: applying it clears the profile the headphones held.</string>
+    <string name="personifi1_profile_intro">You can also skip the test and set PersoniFi from your age and gender, as JBL\'s app offers.</string>
+    <string name="personifi1_profile">Set from age and gender</string>
+    <string name="personifi1_age">Age: %1$d</string>
+    <string name="personifi1_male">Male</string>
+    <string name="personifi1_female">Female</string>
+    <string name="personifi1_tuning">Tuning</string>
+    <string name="personifi1_tuning_note">A sound of your choice, added when you apply. Play some music to compare.</string>
+    <string name="personifi1_tuning_none">None</string>
+    <string name="personifi1_tuning_garrix" translatable="false">Martin Garrix</string>
+    <string name="personifi1_tuning_culture" translatable="false">Vintage Culture</string>
+    <string name="personifi1_tuning_tigerlily" translatable="false">Tigerlily</string>
+    <string name="personifi1_tuning_own">My own</string>
     <string name="personifi_silent">Keep holding until the tone starts; it begins as soon as the earbuds are ready.</string>
     <string name="personifi_problem">The earbuds did not get ready for this tone. They stop the test on a call or when another app takes the sound. Check the connection and press the button again.</string>
     <string name="personifi_back">Back one tone</string>

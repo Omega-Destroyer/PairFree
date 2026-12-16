@@ -233,7 +233,8 @@ public class JblSession(initial: JblModel) {
         val spec = model.eq ?: return false
         var eqCurve = curve.eq()
         // PersoniFi 2.0's wizard sends the calibration the app works out from the design EQ it holds, or -1 when it holds none (`ak.k.b`); 3.0's sends none.
-        if (model.personifiVersion == 2 && spec.calibrate && spec.path != JblEqSpec.Path.CLUB) {
+        // PersoniFi 1 (the Club One, a BES model) does the same (`gn/i0.u`, `AppUtils.getCalib`).
+        if (spec.calibrate && (personifiVersion1 || (model.personifiVersion == 2 && spec.path != JblEqSpec.Path.CLUB))) {
             eqCurve = eqCurve.copy(calibration = designEq?.let { JblCalibration.of(it, eqCurve.bands) } ?: NO_DESIGN_EQ)
         }
         if (spec.path == JblEqSpec.Path.AIROHA) {

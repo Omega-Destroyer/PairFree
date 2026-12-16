@@ -6309,8 +6309,8 @@
         "JBL Club One"
       ],
       "reported": "found building jbl-club-one-personifi1-wizard",
-      "status": "open",
-      "what": "2026-12-16: PersoniFi 1 also has optional personalisation that adds bands to the hearing test's curve (audiopreferences pages, the user profile, xu.t, mu.i and mu.c's persona banks for the Club One, wu.a's profile bands, ku's persona store). Not built: PairFree writes the test's bands alone, which is what the app writes with no preference chosen (mu.c's default bank is empty). To do: read the preference and profile pages and their sample audio, and build the choice."
+      "status": "built",
+      "what": "Built 2026-12-16 from JBL Headphones 5.37.10: the three Stage+ tunings, the custom equalizer's six sliders, the age and gender profile, every band held to -6..6 dB, and the calibration on the write (docs/jbl/PROTOCOL.md section 4.14). Not tried on a Club One. | Earlier: 2026-12-16: PersoniFi 1 also has optional personalisation that adds bands to the hearing test's curve (audiopreferences pages, the user profile, xu.t, mu.i and mu.c's persona banks for the Club One, wu.a's profile bands, ku's persona store). Not built: PairFree writes the test's bands alone, which is what the app writes with no preference chosen (mu.c's default bank is empty). To do: read the preference and profile pages and their sample audio, and build the choice."
     },
     {
       "id": "bose-qc-earbuds-le-boserom-not-recognised",

@@ -23,10 +23,12 @@ class JblLive775Test {
         assertEquals(2, model.personifiVersion)
         val v2 = JblModels.ALL.filter { it.personifiVersion == 2 }
         assertEquals(
-            setOf("JBL CLUB ONE", "JBL TOUR ONE M2", "JBL LIVE FLEX", "JBL TOUR PRO 2", "JBL Live 670NC", "JBL Live 770NC", "JBL Live 675NC", "JBL Live 775NC"),
+            setOf("JBL TOUR ONE M2", "JBL LIVE FLEX", "JBL TOUR PRO 2", "JBL Live 670NC", "JBL Live 770NC", "JBL Live 675NC", "JBL Live 775NC"),
             v2.map { it.name }.toSet(),
         )
         assertTrue(v2.all { it.family == JblModel.Family.DIRECT })
+        // The Club One is a PersoniFi 1 product (its card opens gn.i0.J, not the 2.0 or 3.0 wizard).
+        assertEquals(1, JblModels.ALL.first { it.name == "JBL CLUB ONE" }.personifiVersion)
     }
 
     @Test fun theTestStartsAsTheOfficialAppStartsIt() {

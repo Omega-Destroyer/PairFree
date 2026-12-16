@@ -55,6 +55,8 @@ internal fun JblPersonifiScreen(host: PersonifiHost, onClose: () -> Unit) {
     var holding by remember { mutableStateOf(false) }
     var problem by remember { mutableStateOf(false) }
     var silent by remember { mutableStateOf(false) }
+    var volumeOff by remember { mutableStateOf(false) }
+    var tooShort by remember { mutableStateOf(false) }
     // Bumped after every tone, so the screen follows the run (which is not state).
     var step by remember { mutableIntStateOf(0) }
 
@@ -93,14 +95,19 @@ internal fun JblPersonifiScreen(host: PersonifiHost, onClose: () -> Unit) {
             !started -> {
                 Text(stringResource(R.string.personifi_intro), color = c.secondaryText)
                 if (busy) Text(stringResource(R.string.hearing_test_music), color = c.destructive)
+                if (volumeOff) Text(stringResource(R.string.personifi_volume_off), color = c.destructive)
                 AppButton(
                     stringResource(R.string.hearing_test_start),
                     {
                         if (player.musicActive) {
                             busy = true
+                        } else if (player.volumeOff) {
+                            // JBL's wizards leave the volume to the user and ask for it to be turned up only when it is at 0; they never set it.
+                            busy = false
+                            volumeOff = true
                         } else {
                             busy = false
-                            player.begin()
+                            volumeOff = false
                             host.begin()
                             started = true
                         }
@@ -120,6 +127,7 @@ internal fun JblPersonifiScreen(host: PersonifiHost, onClose: () -> Unit) {
                     stringResource(
                         when {
                             problem -> R.string.personifi_problem
+                            tooShort -> R.string.personifi_short
                             silent -> R.string.personifi_silent
                             waiting -> R.string.personifi_waiting
                             else -> R.string.personifi_listen
@@ -138,6 +146,7 @@ internal fun JblPersonifiScreen(host: PersonifiHost, onClose: () -> Unit) {
                                 onPress = {
                                     problem = false
                                     silent = false
+                                    tooShort = false
                                     holding = true
                                     waiting = true
                                     var startedAt = 0L
@@ -176,8 +185,14 @@ internal fun JblPersonifiScreen(host: PersonifiHost, onClose: () -> Unit) {
                                     if (!done && startedAt != 0L) {
                                         done = true
                                         player.stop()
-                                        run.heard((SystemClock.elapsedRealtime() - startedAt) / 1000)
-                                        step++
+                                        val held = SystemClock.elapsedRealtime() - startedAt
+                                        // A press of a second or less is not a measurement: the wizard does not save it (`uj.k`, `E0`) and plays the tone again.
+                                        if (held > MIN_HOLD_MS) {
+                                            run.heard(held / 1000)
+                                            step++
+                                        } else {
+                                            tooShort = true
+                                        }
                                     } else if (!done) {
                                         // Let go before the tone came: nothing was heard to measure; the next press starts it again.
                                         silent = true
@@ -225,4 +240,7 @@ internal fun JblPersonifiScreen(host: PersonifiHost, onClose: () -> Unit) {
 }
 
 private const val POLL_MS = 100L
+
+/** How long a tone must be heard for the answer to count. */
+private const val MIN_HOLD_MS = 1000L
 private const val READY_WAIT_MS = 4000

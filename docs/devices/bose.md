@@ -36,7 +36,9 @@ What it shows, where the model has it:
   QC Earbuds II and QC Ultra Earbuds the ear tip fit test. Added in 0.18.0 (issue #71, not tried on real headphones): the devices the
   headphones have paired, to connect, disconnect or forget one, and a button that lets another device pair.
 
-Not yet: changing the modes themselves (a wrong write would overwrite your own modes), hearing assistance (a fitted
+Added after 0.24.1 from Bose's mode screens (not tried on real headphones): on a model with user modes, adding a mode (one of Bose's ten names in an empty place), giving a mode you made another name, clearing a mode you made (asked to confirm), and each mode's automatic noise cancelling, immersive audio and noise cancellation switches where the headphones list them. Quiet and Aware cannot be changed.
+
+Not yet: hearing assistance (a fitted
 hearing-aid block), and anything
 Bose's app does through Bose's cloud. PairFree never contacts Bose's servers, so whatever needs
 Bose's sign-in stays out of reach: a model that refuses a change keeps its setting, and PairFree

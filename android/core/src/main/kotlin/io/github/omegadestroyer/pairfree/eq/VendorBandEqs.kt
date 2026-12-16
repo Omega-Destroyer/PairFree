@@ -210,11 +210,9 @@ class SoundcoreNormalizedBandEq(private val spec: SoundcoreNormalizedSpec, priva
     override val eqBandsHz: List<Int> = SoundcoreNormalizedEqualizer.CUSTOM_HZ
     override val eqBaseBands: List<EqBand> = SoundcoreNormalizedEqualizer.CUSTOM_HZ.map { EqBand(it, SoundcoreNormalizedEqualizer.CUSTOM_Q, 0.0) }
 
-    /** Every filter of the write has its own frequency and Q, as the app's presets use. */
-    override val eqTuning: EqTuning = EqTuning()
-
-    override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? =
-        wrap(SoundcoreNormalizedEqualizer.custom(gains, state(), tune))
+    // No eqTuning: where the vendor app has no frequency or Q control the bands stay fixed (owner's rule, 2026-11-29). The write carries a frequency and a Q per
+    // filter, but the app's custom curve is always the eight bands above at Q 0.7 (CmmBtCmdService.j5), and a user's tone test on the Space 2 Pro (issue #276,
+    // 2026-12-08) showed the headphones keep those frequencies and take only the gains. docs/soundcore/PROTOCOL.md, "Frequency and Q".
     override val eqRangeDb: Int = SoundcoreNormalizedEqualizer.RANGE_DB
     override val eqGainStepDb: Double = 0.5
     override val eqPresetNames: List<String> = presets().map { it.name }

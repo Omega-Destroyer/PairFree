@@ -439,23 +439,74 @@ class MoondropSessionTest {
         assertEquals("left_single", rows[0].value)
         assertEquals("none", rows[1].value)
         assertEquals("right_double", rows[2].value)
-        assertEquals(15, rows[0].options.size)
+        assertEquals(16, rows[0].options.size, "the fifteen ear and gesture pairs and nothing")
+        assertEquals("none", rows[0].options.first())
         // Giving the volume-up action the left earbud's long press of three seconds (0x15) keeps the leading byte and the other slots.
         assertEquals(listOf("001d0603 01 11 00 22 15 00 00 00 00 00 00 00".replace(" ", "").let { "001d0203" + "011100221500000000000000" }), s.change(SettingChange.Choice("moondrop_legacy_volume_up", "left_hold3"))!!.map { it.hex() })
         assertEquals(listOf("001d0202"), s.takeReadBacks().map { it.hex() })
         // Both earbuds is 0x30; an assignment that is not an ear and a gesture is refused.
         assertEquals(listOf("001d0203011100223500000000000000"), s.change(SettingChange.Choice("moondrop_legacy_volume_up", "both_hold3"))!!.map { it.hex() })
-        assertNull(s.change(SettingChange.Choice("moondrop_legacy_volume_up", "none")))
+        assertNull(s.change(SettingChange.Choice("moondrop_legacy_volume_up", "left_dance")))
         assertNull(s.change(SettingChange.Choice("moondrop_legacy_dance", "left_single")))
         // The restore button shows once the current set differs from the default and sends the default.
         assertTrue(s.groups.any { it.key == "touch_default" })
         assertEquals(listOf("001d0203011100220000000000000000"), s.change(SettingChange.Press("moondrop_touch_default"))!!.map { it.hex() })
         assertFalse(s.groups.any { it.key == "touch_default" })
+        // Nothing is the byte 0 (the app's own "nothing", issue #104): the first action loses its left single click.
+        assertEquals(listOf("001d0203010000220000000000000000"), s.change(SettingChange.Choice("moondrop_legacy_pause_play", "none"))!!.map { it.hex() })
+        assertEquals("none", (s.groups.first { it.key == "legacy_touch" }.settings.first() as Setting.Choice).value)
         // A product with Touch V2 does not get the legacy rows.
         val v2 = with(0x01, 0x16)
         v2.feed("001d2d02 12 33 00 44 75".bytes())
         v2.feed("001d0302 01 11 00 22 00 00 00 00 00 00 00 00".bytes())
         assertTrue(v2.groups.none { it.key == "legacy_touch" })
+    }
+
+    @Test
+    fun theSpaceTravel2HasNoVolumeActionsInItsLegacyTouch() {
+        // Issue #104: its owner finds no volume control in Moondrop's app and PairFree's two volume actions did nothing.
+        val s = MoondropSession(model)
+        s.feed("000a8300 00 03 03 00".bytes())
+        s.takeOutbox()
+        s.feed("001d0101 00 0101".bytes())
+        s.takeOutbox()
+        s.feed("001d0301 01 11 00 22 00 00 00 00 00 00 00 00".bytes())
+        s.feed("001d0302 01 11 00 22 00 00 00 00 00 00 00 00".bytes())
+        val keys = s.groups.first { it.key == "legacy_touch" }.settings.map { it.key }
+        assertEquals(9, keys.size)
+        assertTrue(keys.none { it.endsWith("volume_up") || it.endsWith("volume_down") })
+        assertNull(s.change(SettingChange.Choice("moondrop_legacy_volume_up", "left_single")))
+        // Another product keeps all eleven.
+        val pill = MoondropSession(MoondropModels.ALL.first { it.name == "MOONDROP PILL" })
+        pill.feed("000a8300 00 03 03 00".bytes())
+        pill.takeOutbox()
+        pill.feed("001d0101 00 0101".bytes())
+        pill.takeOutbox()
+        pill.feed("001d0301 01 11 00 22 00 00 00 00 00 00 00 00".bytes())
+        pill.feed("001d0302 01 11 00 22 00 00 00 00 00 00 00 00".bytes())
+        assertEquals(11, pill.groups.first { it.key == "legacy_touch" }.settings.size)
+    }
+
+    @Test
+    fun theSoundTabOpensWhenTheEqualizerRepliesArrive() {
+        // The Pill's report (issue #108, data/moondrop/reports/PILL_1.6.0.txt): present, six presets, five bands with a pre-gain. The session's eq key stayed null, so the Sound tab never opened.
+        val s = MoondropSession(MoondropModels.ALL.first { it.name == "MOONDROP PILL" })
+        s.feed("000a8300 00 03 03 00".bytes())
+        s.takeOutbox()
+        s.feed("001d0101 00 0501".bytes())
+        s.takeOutbox()
+        assertNull(s.eq)
+        s.feed("001d0b00 01".bytes())
+        s.feed("001d0b01 06 00 01 02 03 04 3f".bytes())
+        s.feed("001d0b02 3f".bytes())
+        s.feed("001d0b04 05".bytes())
+        assertNull(s.eq, "no bands yet")
+        s.takeOutbox()
+        s.feed("001d0b05 0004ff46002d6b330000b405dc8b3300ffbe1bbc30000000b41d700b4f0000001f400b4f000000".bytes())
+        assertTrue(s.bandEq.available)
+        assertEquals(listOf(45, 220, 1000, 3000, 8000).size, s.bandEq.eqBandsHz.size)
+        assertEquals(s.bandEq.eqBandsHz to s.bandEq.eqPresetNames, s.eq)
+        assertEquals("Preset 63", s.bandEq.eqReport!!.preset)
     }
 
     @Test
@@ -483,7 +534,15 @@ class MoondropSessionTest {
         // A name playing: area, name length, name, position, state.
         s.feed(("001d3b32 01 04 " + "7261696e" + " 0000 01").bytes())
         val rows = s.groups.first { it.key == "sleep_sounds" }.settings
-        assertEquals("rain, ocean, wind", (rows.first { it.key == "moondrop_sleep_list" } as Setting.Information).value)
+        val sounds = rows.first { it.key == "moondrop_sleep_list" } as Setting.Choice
+        assertEquals(listOf("rain", "ocean", "wind"), sounds.options)
+        assertEquals("rain", sounds.value)
+        // Playing a sound by name is the app's PLAY_FILE (feature 1d, command 30): the area it is in, the name's length, the name and the library's mode 1;
+        // the area is the header's where the reply has one, else the area that list was asked for (the second list was asked with area 1).
+        assertEquals(listOf("001d3a30 01 04 77696e64 01".replace(" ", "")), s.change(SettingChange.Choice("moondrop_sleep_list", "wind"))!!.map { it.hex() })
+        assertEquals(listOf("001d3a30 00 05 6f6365616e 01".replace(" ", "")), s.change(SettingChange.Choice("moondrop_sleep_list", "ocean"))!!.map { it.hex() })
+        assertEquals(listOf("001d3a32"), s.takeReadBacks().map { it.hex() })
+        assertNull(s.change(SettingChange.Choice("moondrop_sleep_list", "unknown")))
         assertEquals("rain", (rows.first { it.key == "moondrop_sleep_now" } as Setting.Information).value)
         // The two lists are asked for with area 0 and area 1; nothing else of the feature's file commands goes out.
         val asked = MoondropSession(MoondropModels.ALL.first()).let { f ->

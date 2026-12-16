@@ -352,7 +352,23 @@ class DesktopApp(
         invalidate()
     }
 
+    /** The scale the kept widgets were measured at: they are measured again when the window moves to a display of another one. */
+    private var measuredAtScale = 1f
+
     fun render(canvas: Canvas, width: Float, height: Float) {
+        try {
+            draw(canvas, width, height)
+        } finally {
+            canvas.close()
+        }
+    }
+
+    private fun draw(canvas: Canvas, width: Float, height: Float) {
+        if (canvas.scale != measuredAtScale) {
+            measuredAtScale = canvas.scale
+            sidebarCache = null
+            rowsCache = null
+        }
         val theme = theme()
         val ctx = Ctx(canvas, theme, hover, pressed)
         canvas.fillRoundRect(0f, 0f, width, height, 0f, theme.background)
@@ -381,7 +397,6 @@ class DesktopApp(
         hits = clickables
         if (contentHeight > viewHeight) scrollbar(canvas, theme, width, height)
         dialog?.let { hits = drawDialog(ctx, it, width, height) }
-        canvas.close()
     }
 
     /** The open dialog over a dimmed window; returns what can be pressed while it is open. */

@@ -19,6 +19,19 @@ class SoundcoreOtherModelsTest {
     }
 
     @Test
+    fun theLegacyTransparencySwitchByteIsReadAfterTheButtons() {
+        // The Soundcore app's A3909DeviceManager reads it at reply offset 44 (payload 35, after the four button bytes, `y0`); its notification 06 01 repeats it.
+        for (model in listOf("A3909", "A3913")) {
+            val layout = SoundcoreLayout.of(model)!!
+            assertEquals(35, layout.locate("transparency_switch")!!.first)
+            val on = ByteArray(36).also { it[35] = 1 }
+            assertEquals(1, SoundcoreState.parse(layout, on)!!.field("transparency_switch")!![0].toInt())
+            // A reply that ends at the buttons still parses, without the byte.
+            assertEquals(null, SoundcoreState.parse(layout, ByteArray(35))!!.field("transparency_switch"))
+        }
+    }
+
+    @Test
     fun theFrames() {
         val s = session("A3600", "voice_control" to byteArrayOf(0, 2), "stereo_expansion" to byteArrayOf(1, 3))
         assertEquals("0a 81 01 02", s.write(SettingChange.Toggle("sc_voice_commands", true)))

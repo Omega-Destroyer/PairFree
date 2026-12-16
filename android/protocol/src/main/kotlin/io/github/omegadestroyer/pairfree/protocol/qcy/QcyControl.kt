@@ -63,9 +63,13 @@ public interface QcyControl : FitTest {
     public override fun startFitTest(): List<ByteArray>? = null
 
     public companion object {
-        /** The session for [model]'s protocol; QCY's own for a model PairFree does not know. */
-        public fun of(model: QcyModel?, advert: QcyAdvert?): QcyControl = when (model?.protocol) {
-            QcyProtocol.JIELI, QcyProtocol.JIELI_CUSTOM -> QcyJieliSession(model, advert)
+        /**
+         * The session for [model]'s protocol; for a model PairFree does not know, the one QCY's app picks from the advert's vendor id ([QcyModels.protocolOf]):
+         * JieLi's service for the 0x90xx and 0x80xx families, QCY's own for the rest.
+         */
+        public fun of(model: QcyModel?, advert: QcyAdvert?): QcyControl = when (model?.protocol ?: QcyModels.protocolOf(advert?.vendorId)) {
+            QcyProtocol.JIELI -> QcyJieliSession(model, advert, customOnly = false)
+            QcyProtocol.JIELI_CUSTOM -> QcyJieliSession(model, advert, customOnly = true)
             else -> QcySession(model, advert)
         }
     }

@@ -1,0 +1,165 @@
+Soundcore H30i (A3012): a user's recording of the official app and device report, firmware 01.24
+======================================================================
+
+Source:  GitHub issue #337, 2026-12-10, PairFree 0.24.1 on Android 17 (API 37), unedited below (the serial number was already masked by PairFree).
+Note:    the recording shows the app's equalizer write (02 83, 22 bytes: a two-byte preset, ten bytes, ten bytes) for each preset and for custom curves; the dual connections write is 0B 84 and the low battery prompt 10 82 (read from the log, not yet compared in code).
+
+PairFree recording from the official app
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues so this model's controls and
+equalizer can be added. It holds no names, addresses or other personal data.
+
+Model:     soundcore H30i (A3012)
+App:       PairFree 0.24.1
+Phone:     Android 17 (API 37), Nothing A059P
+
+---- What the official app and soundcore H30i (A3012) sent each other (from the Bluetooth log) ----
+0.000 app 0101
+0.025 buds 0101 07 00 30 31 2e XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX 00 00 78 78 78 78 78 78 78 78 78 00 31 00 01 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+56.312 app 0101
+56.671 buds 0101 07 00 30 31 2e XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX 00 00 78 78 78 78 78 78 78 78 78 00 31 00 01 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+57.202 app 0501
+57.305 buds 0501 (66 bytes left out)
+57.311 app 0581
+57.321 buds 0581
+146.854 app 0283 fe fe 78 78 78 78 78 78 78 78 78 78 78 78 78 78 78 78 78 78 78 00
+147.166 buds 0283
+184.864 app 1082 00
+185.172 buds 1082
+194.783 app 1082 01
+195.169 buds 1082
+214.977 app 0B84 01
+215.689 buds 0B84
+215.696 app 0B01
+215.755 buds 0B01 (122 bytes left out)
+216.269 app 0B01
+216.330 buds 0B01 (122 bytes left out)
+229.768 app 0B84 00
+230.680 buds 0B84
+261.791 app 0283 00 00 78 78 78 78 78 78 78 78 78 00 78 78 78 78 78 78 78 78 78 00
+262.166 buds 0283
+284.344 app 0283 01 00 a0 82 8c 8c a0 a0 a0 8c 78 00 7d 76 7b 78 7c 7a 7c 79 78 00
+284.666 buds 0283
+291.464 app 0283 7e 7e a0 96 82 78 78 78 78 78 78 00 7b 7a 78 78 78 78 78 78 78 00
+291.473 buds 0283
+304.393 app 0283 03 00 50 5a 6e 78 78 78 78 78 78 00 75 76 78 78 78 78 78 78 78 00
+304.675 buds 0283
+311.302 app 0283 04 00 96 96 64 64 78 8c 96 a0 78 00 7a 7c 74 77 78 7a 79 7d 78 00
+311.333 buds 0283
+318.869 app 0283 05 00 5a 8c a0 a0 96 8c 78 64 78 00 74 7b 7a 7b 79 7a 78 75 78 00
+319.168 buds 0283
+335.842 app 0283 06 00 8c 5a 6e 82 8c 8c 82 5a 78 00 7c 73 78 78 7a 79 7b 73 78 00
+336.167 buds 0283
+355.805 app 0283 07 00 8c 82 96 96 8c 64 50 46 78 00 7a 77 7b 79 7b 76 76 73 78 00
+356.199 buds 0283
+363.569 app 0283 08 00 96 8c 64 8c 82 8c 96 96 78 00 7a 7b 73 7d 77 7a 7a 7b 78 00
+363.598 buds 0283
+373.474 app 0283 09 00 64 64 6e 78 78 78 64 64 78 00 76 77 77 78 78 79 76 76 78 00
+373.665 buds 0283
+382.385 app 0283 0a 00 8c 96 6e 6e 8c 6e 8c 96 78 00 79 7c 76 76 7d 74 7b 7b 78 00
+382.666 buds 0283
+387.827 app 0283 0b 00 8c 8c 64 64 78 8c 96 a0 78 00 79 7b 75 77 78 7a 79 7d 78 00
+387.854 buds 0283
+395.700 app 0283 0c 00 78 78 64 64 64 78 96 aa 78 00 78 79 76 77 76 78 7a 7e 78 00
+396.165 buds 0283
+405.946 app 0283 0d 00 6e 8c a0 96 78 64 8c 82 78 00 76 7a 7b 7a 78 74 7c 78 78 00
+406.166 buds 0283
+416.118 app 0283 0e 00 78 96 96 8c a0 aa 96 a0 78 00 77 7b 7a 78 7b 7c 78 7d 78 00
+416.166 buds 0283
+424.574 app 0283 0f 00 6e 82 96 96 82 6e 64 5a 78 00 77 79 7a 7a 79 77 77 75 78 00
+424.665 buds 0283
+434.241 app 0283 10 00 b4 8c 64 64 8c 96 96 a0 78 00 7e 79 76 75 7b 7a 79 7d 78 00
+434.698 buds 0283
+448.649 app 0283 11 00 96 8c 6e 6e 82 96 a0 aa 78 00 7a 7a 76 77 79 7a 7a 7e 78 00
+448.699 buds 0283
+456.962 app 0283 12 00 a0 96 82 78 64 5a 50 50 78 00 7b 7a 78 79 76 76 75 74 78 00
+457.165 buds 0283
+464.467 app 0283 13 00 5a 64 82 8c 8c 82 78 5a 78 00 76 76 7a 79 7a 78 79 74 78 00
+464.503 buds 0283
+471.729 app 0283 14 00 64 64 64 6e 82 8c 8c a0 78 00 76 77 77 77 79 7a 78 7d 78 00
+472.165 buds 0283
+487.275 app 0283 15 00 78 78 78 64 5a 50 50 3c 78 00 78 78 79 76 77 75 77 71 78 00
+487.675 buds 0283
+514.480 app 0283 00 00 78 78 78 78 78 78 78 78 78 00 78 78 78 78 78 78 78 78 78 00
+514.666 buds 0283
+527.242 app 0283 fe fe 78 78 78 78 78 78 78 78 78 78 78 78 78 78 78 78 78 78 78 00
+527.666 buds 0283
+543.764 app 0283 fe fe b4 78 78 78 78 78 78 78 78 78 80 74 79 78 78 78 78 78 78 00
+544.166 buds 0283
+552.224 app 0283 fe fe b4 b4 78 78 78 78 78 78 78 78 7c 7e 75 79 78 78 78 78 78 00
+552.665 buds 0283
+560.386 app 0283 fe fe b4 b4 b4 78 78 78 78 78 78 78 7d 7a 7f 75 79 78 78 78 78 00
+560.413 buds 0283
+567.478 app 0283 fe fe b4 b4 b4 b4 78 78 78 78 78 78 7d 7b 7b 7f 75 79 78 78 78 00
+567.670 buds 0283
+574.176 app 0283 fe fe b4 b4 b4 b4 b4 78 78 78 78 78 7d 7b 7c 7a 7f 75 79 78 78 00
+574.206 buds 0283
+584.846 app 0283 fe fe b4 b4 b4 b4 b4 b4 78 78 78 78 7d 7b 7b 7c 7b 7f 75 79 78 00
+585.166 buds 0283
+601.054 app 0283 fe fe b4 b4 b4 b4 b4 b4 b4 78 78 78 7d 7b 7c 7b 7c 7b 7f 75 78 00
+601.165 buds 0283
+620.400 app 0283 fe fe b4 b4 b4 b4 b4 b4 b4 b4 78 78 7d 7b 7c 7c 7c 7c 7c 7e 78 00
+620.669 buds 0283
+635.220 app 0283 fe fe 3c b4 b4 b4 b4 b4 b4 b4 78 78 6e 82 7a 7c 7b 7c 7c 7e 78 00
+635.666 buds 0283
+636.799 app 0283 fe fe 3c 3c b4 b4 b4 b4 b4 b4 78 78 75 6f 82 7a 7c 7b 7c 7e 78 00
+636.830 buds 0283
+640.129 app 0283 fe fe 3c 3c 3c b4 b4 b4 b4 b4 78 78 73 77 6e 82 79 7c 7b 7e 78 00
+640.136 buds 0283
+644.234 app 0283 fe fe 3c 3c 3c 3c b4 b4 b4 b4 78 78 73 74 76 6e 82 7a 7c 7e 78 00
+644.699 buds 0283
+648.192 app 0283 fe fe 3c 3c 3c 3c 3c b4 b4 b4 78 78 73 75 74 77 6e 82 7a 7f 78 00
+648.221 buds 0283
+651.428 app 0283 fe fe 3c 3c 3c 3c 3c 3c b4 b4 78 78 73 75 75 74 76 6e 82 7c 78 00
+651.456 buds 0283
+654.658 app 0283 fe fe 3c 3c 3c 3c 3c 3c 3c b4 78 78 73 75 74 75 74 76 6d 84 78 00
+654.665 buds 0283
+657.882 app 0283 fe fe 3c 3c 3c 3c 3c 3c 3c 3c 78 78 73 75 74 74 74 74 74 72 78 00
+657.891 buds 0283
+666.783 app 0283 fe fe 78 78 78 78 78 78 78 78 78 78 78 78 78 78 78 78 78 78 78 00
+667.192 buds 0283
+682.198 app 0283 fe fe 7f 78 78 78 78 78 78 78 78 78 79 78 78 78 78 78 78 78 78 00
+682.686 buds 0283
+
+---- PairFree's own device report for soundcore H30i (A3012) ----
+Bluetooth name:  soundcore H30i
+Brand:           Soundcore
+Model:           A3012
+Service:         0cf12d31-fac3-4553-bd80-d6832e7b3012
+Firmware:        01.24
+App:             PairFree 0.24.1
+OS:              Android 17 (API 37)
+Captured:        2026-12-10 22:22 UTC
+
+The earbuds' reply to the state request (01 01) (55 bytes, at least 38 bytes expected), as hex:
+07 00 30 31 2e 32 34 XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX fe fe 7f 78 78 78 78 78 78 78 78 78 31 00 01 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+
+---- What I changed in the official app, in order ----
+- Disable low battery prompt, enable low battery prompt. 
+- Enabled Dual connection, disable dual connection. 
+- Set Equalizer preset to Acoustic (it was Anker Signature) and set to:
+    * Bass booster
+    * Bass reducer
+    * Classical
+    * Podcast
+    * Dance
+    * Deep
+    * Electronic
+    * Flat
+    * Hip-Hop
+    * Jazz
+    * Latin
+    * Lounge
+    * Piano
+    * Pop
+    * R&B
+    * Rock
+    * Small Speakers
+    * Spoken Word
+    * Treble Booster
+    * Treble Reducer
+    * Soundcore Signature
+- Custom EQ
+    * Raised all to max
+    * Lowered all to min
+    * Reset

@@ -2,7 +2,6 @@ package io.github.omegadestroyer.pairfree.ui
 
 import io.github.omegadestroyer.pairfree.Languages
 import io.github.omegadestroyer.pairfree.look.Looks
-import androidx.compose.runtime.collectAsState
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.foundation.Canvas
@@ -79,6 +78,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.omegadestroyer.pairfree.R
 import io.github.omegadestroyer.pairfree.ui.theme.Look
 import kotlin.math.abs
@@ -764,7 +764,7 @@ fun LookButton(modifier: Modifier = Modifier) {
     if (Looks.ALL.size < 2) return
     val context = LocalContext.current
     var picking by remember { mutableStateOf(false) }
-    val chosen by Looks.flow(context).collectAsState()
+    val chosen by Looks.flow(context).collectAsStateWithLifecycle()
     AppButton(stringResource(R.string.app_look, stringResource(chosen.name)), { picking = true }, modifier)
     if (picking) {
         PickerDialog(

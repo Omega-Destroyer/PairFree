@@ -1,0 +1,1219 @@
+{
+  "_about": "Derived Bluetooth routes, controller capability candidates and factory EQ descriptors from MIY 2.10.0.1928 and beyerdynamic 3.1. Live responses determine which settings are available. See docs/beyerdynamic.",
+  "products": [
+    {
+      "id": 0,
+      "name": "AMIRON 100",
+      "route": "SPP",
+      "form": "EARBUDS",
+      "aliases": [],
+      "hz": [150, 250, 1000, 4000, 8000],
+      "step": 1,
+      "range": 6,
+      "eq": "BYTE",
+      "keys": "EAR_V1",
+      "features": [
+        "version",
+        "battery",
+        "eq",
+        "name",
+        "assistant",
+        "language",
+        "prompt",
+        "promptTypes",
+        "keys",
+        "anc",
+        "latency",
+        "wear"
+      ],
+      "presets": [
+        {
+          "id": 0,
+          "name": "Off",
+          "gains": [0, 0, 0, 0, 0]
+        },
+        {
+          "id": 9,
+          "name": "Neutral",
+          "gains": [-5, -1, 1, 0, -2]
+        },
+        {
+          "id": 6,
+          "name": "Bass Boost",
+          "gains": [5, 2, 0, 2, 0]
+        },
+        {
+          "id": 7,
+          "name": "Smooth Treble",
+          "gains": [2, 3, 2, -2, -4]
+        },
+        {
+          "id": 8,
+          "name": "Loudness",
+          "gains": [4, 2, -2, 3, 3]
+        },
+        {
+          "id": 10,
+          "name": "Speech",
+          "gains": [-4, 1, 3, 0, -6]
+        }
+      ],
+      "hardware_test": false,
+      "gestureActions": {
+        "0": [1, 0],
+        "1": [1, 7, 4, 0],
+        "2": [1, 7, 4, 3, 0],
+        "3": [5, 6, 0],
+        "32": [1, 0],
+        "33": [1, 7, 4, 0],
+        "34": [1, 7, 4, 2, 0],
+        "35": [5, 6, 0]
+      }
+    },
+    {
+      "id": 1,
+      "name": "VERIO 200",
+      "virtual_test": true,
+      "route": "SDK_STANDARD",
+      "form": "EARBUDS",
+      "aliases": [],
+      "hz": [64, 250, 1000, 4000, 8000],
+      "step": 1,
+      "range": 6,
+      "eq": "BYTE",
+      "keys": "EAR_V1",
+      "features": [
+        "version",
+        "feature",
+        "battery",
+        "eq",
+        "name",
+        "timer",
+        "assistant",
+        "language",
+        "keys",
+        "remaining"
+      ],
+      "presets": [
+        {
+          "id": 0,
+          "name": "Off",
+          "gains": [0, 0, 0, 0, 0]
+        },
+        {
+          "id": 1,
+          "name": "Rock",
+          "gains": [0, 1, -2, 2, 3]
+        },
+        {
+          "id": 2,
+          "name": "Jazz",
+          "gains": [0, 2, 3, 0, 0]
+        },
+        {
+          "id": 3,
+          "name": "Classical",
+          "gains": [0, 2, -2, 2, 2]
+        },
+        {
+          "id": 4,
+          "name": "Pop",
+          "gains": [0, 1, -1, 2, 2]
+        }
+      ],
+      "hardware_test": false,
+      "timers": [0, 15, 30, 60],
+      "gestureActions": {
+        "0": [1, 0],
+        "1": [2, 1, 3, 0],
+        "2": [3, 1, 2, 0],
+        "3": [4, 0],
+        "32": [1, 0],
+        "33": [2, 1, 3, 0],
+        "34": [3, 1, 2, 0],
+        "35": [4, 0]
+      }
+    },
+    {
+      "id": 2,
+      "name": "AMIRON 300",
+      "route": "SPP",
+      "form": "EARBUDS",
+      "aliases": [],
+      "hz": [150, 250, 1000, 4000, 8000],
+      "step": 1,
+      "range": 6,
+      "eq": "BYTE",
+      "keys": "EAR_V2",
+      "features": [
+        "version",
+        "feature",
+        "battery",
+        "eq",
+        "name",
+        "timer",
+        "assistant",
+        "language",
+        "prompt",
+        "promptTypes",
+        "keys",
+        "anc",
+        "wear",
+        "remaining",
+        "ancLevel",
+        "transparency",
+        "wind",
+        "adaptive",
+        "adaptiveLevel",
+        "sidetone",
+        "latency",
+        "codec"
+      ],
+      "presets": [
+        {
+          "id": 0,
+          "name": "Off",
+          "gains": [0, 0, 0, 0, 0]
+        },
+        {
+          "id": 9,
+          "name": "Neutral",
+          "gains": [-5, -1, 1, 0, -2]
+        },
+        {
+          "id": 6,
+          "name": "Bass Boost",
+          "gains": [4.5, 2, 0, 1.5, 0]
+        },
+        {
+          "id": 7,
+          "name": "Smooth Treble",
+          "gains": [2, 2.5, 2, -2, -4]
+        },
+        {
+          "id": 8,
+          "name": "Loudness",
+          "gains": [3.5, 1.5, -1.5, 3, 3]
+        },
+        {
+          "id": 10,
+          "name": "Speech",
+          "gains": [-3.5, 1, 3, 0, -6]
+        }
+      ],
+      "hardware_test": false,
+      "timers": [0, 15, 30, 60, 120],
+      "gestureActions": {
+        "0": [0, 1],
+        "1": [0, 1, 7, 3, 2, 4],
+        "2": [0, 1, 7, 2, 3, 4],
+        "3": [0, 5, 6],
+        "4": [0, 4, 1, 7, 3, 2],
+        "32": [0, 1],
+        "33": [0, 1, 7, 3, 2, 4],
+        "34": [0, 1, 7, 2, 3, 4],
+        "35": [0, 5, 6],
+        "36": [0, 4, 1, 7, 3, 2]
+      }
+    },
+    {
+      "id": 3,
+      "name": "AVENTHO 300",
+      "route": "SDK",
+      "form": "HEADPHONES",
+      "aliases": [],
+      "hz": [80, 250, 1000, 4000, 12000],
+      "step": 0.5,
+      "range": 6,
+      "eq": "MUSIC",
+      "keys": "NONE",
+      "features": [
+        "version",
+        "feature",
+        "battery",
+        "eq",
+        "name",
+        "timer",
+        "assistant",
+        "language",
+        "prompt",
+        "promptTypes",
+        "anc",
+        "ancLevel",
+        "transparency",
+        "adaptive",
+        "adaptiveLevel",
+        "wind",
+        "wear",
+        "dolby",
+        "sidetone",
+        "sidetoneGain",
+        "brightness",
+        "remaining"
+      ],
+      "presets": [
+        {
+          "id": 0,
+          "name": "Off",
+          "gains": [0, 0, 0, 0, 0]
+        },
+        {
+          "id": 9,
+          "name": "Neutral",
+          "gains": [-5, -1, 1, 0, -2]
+        },
+        {
+          "id": 6,
+          "name": "Bass Boost",
+          "gains": [4.5, 2, 0, 1.5, 0]
+        },
+        {
+          "id": 7,
+          "name": "Smooth Treble",
+          "gains": [2, 2.5, 2, -2, -4]
+        },
+        {
+          "id": 8,
+          "name": "Loudness",
+          "gains": [3.5, 1.5, -1.5, 3, 3]
+        },
+        {
+          "id": 10,
+          "name": "Speech",
+          "gains": [-3.5, 1, 3, 0, -6]
+        }
+      ],
+      "presetsV3": [
+        {
+          "id": 0,
+          "name": "Off",
+          "gains": [0, 0, 0, 0, 0]
+        },
+        {
+          "id": 9,
+          "name": "Neutral",
+          "gains": [-4.5, -0.5, 0, 0, -3]
+        },
+        {
+          "id": 6,
+          "name": "Bass Boost",
+          "gains": [4.5, -2, 0, 0, 0]
+        },
+        {
+          "id": 7,
+          "name": "Smooth Treble",
+          "gains": [-2, 2, 2, -2, -4]
+        },
+        {
+          "id": 8,
+          "name": "Loudness",
+          "gains": [3, 1.5, -2, 1.5, 2]
+        },
+        {
+          "id": 10,
+          "name": "Speech",
+          "gains": [-6, 1, 2, -1, -6]
+        }
+      ],
+      "hardware_test": false,
+      "timers": [15, 30, 60, 120, 360, 0]
+    },
+    {
+      "id": 4,
+      "name": "AVENTHO 200",
+      "virtual_test": true,
+      "route": "SDK",
+      "form": "HEADPHONES",
+      "aliases": [],
+      "hz": [63, 150, 500, 2000, 4000],
+      "step": 0.5,
+      "range": 6,
+      "eq": "SHORT",
+      "keys": "NONE",
+      "features": [
+        "version",
+        "feature",
+        "battery",
+        "eq",
+        "name",
+        "timer",
+        "assistant",
+        "language",
+        "prompt",
+        "promptTypes",
+        "anc",
+        "ancLevel",
+        "transparency",
+        "led",
+        "latency",
+        "wear",
+        "le",
+        "sidetone",
+        "remaining"
+      ],
+      "presets": [
+        {
+          "id": 0,
+          "name": "Off",
+          "gains": [0, 0, 0, 0, 0]
+        },
+        {
+          "id": 6,
+          "name": "Bass Boost",
+          "gains": [4, 1.5, 0, 0, 0]
+        },
+        {
+          "id": 7,
+          "name": "Smooth Treble",
+          "gains": [-2, -0.5, 1.5, -1, -3]
+        },
+        {
+          "id": 8,
+          "name": "Loudness",
+          "gains": [3, 1, -3, -1.5, 1.5]
+        },
+        {
+          "id": 9,
+          "name": "Neutral",
+          "gains": [-4, -1.5, 0, 0, -1]
+        },
+        {
+          "id": 10,
+          "name": "Speech",
+          "gains": [-6, 1, 2, 2, 0]
+        }
+      ],
+      "hardware_test": false,
+      "timers": [10, 30, 60, 120, 360, 0]
+    },
+    {
+      "id": 5,
+      "name": "AVENTHO 100",
+      "route": "SDK",
+      "form": "HEADPHONES",
+      "aliases": [],
+      "hz": [62, 125, 500, 2000, 4000],
+      "step": 0.5,
+      "range": 6,
+      "eq": "SHORT",
+      "keys": "MFB",
+      "features": [
+        "version",
+        "feature",
+        "battery",
+        "eq",
+        "name",
+        "timer",
+        "assistant",
+        "language",
+        "prompt",
+        "promptTypes",
+        "keys",
+        "anc",
+        "ancLevel",
+        "transparency",
+        "led",
+        "latency",
+        "sidetone",
+        "remaining"
+      ],
+      "presets": [
+        {
+          "id": 0,
+          "name": "Off",
+          "gains": [0, 0, 0, 0, 0]
+        },
+        {
+          "id": 9,
+          "name": "Neutral",
+          "gains": [-4, -1.5, 0, 0, -1]
+        },
+        {
+          "id": 6,
+          "name": "Bass Boost",
+          "gains": [4, 1.5, 0, 0, 0]
+        },
+        {
+          "id": 7,
+          "name": "Smooth Treble",
+          "gains": [-2, -0.5, 1.5, -1, -3]
+        },
+        {
+          "id": 8,
+          "name": "Loudness",
+          "gains": [3, 1, -3, -1.5, 1.5]
+        },
+        {
+          "id": 10,
+          "name": "Speech",
+          "gains": [-6, 1, 2, 2, 0]
+        }
+      ],
+      "hardware_test": false,
+      "timers": [15, 30, 60, 120, 360, 0],
+      "gestureActions": {
+        "0": [1, 0],
+        "1": [2, 3, 4, 0],
+        "2": [3, 2, 4, 0],
+        "3": [4, 2, 3, 0]
+      }
+    },
+    {
+      "id": 6,
+      "name": "AMIRON 200",
+      "route": "SPP",
+      "form": "EARBUDS",
+      "aliases": [],
+      "hz": [150, 250, 1000, 4000, 8000],
+      "step": 1,
+      "range": 6,
+      "eq": "BYTE",
+      "keys": "EAR_V2",
+      "features": [
+        "version",
+        "feature",
+        "battery",
+        "eq",
+        "name",
+        "timer",
+        "assistant",
+        "language",
+        "prompt",
+        "promptTypes",
+        "keys",
+        "remaining"
+      ],
+      "presets": [
+        {
+          "id": 0,
+          "name": "Off",
+          "gains": [0, 0, 0, 0, 0]
+        },
+        {
+          "id": 9,
+          "name": "Neutral",
+          "gains": [-1, -1, -0.5, -2, 0]
+        },
+        {
+          "id": 6,
+          "name": "Bass Boost",
+          "gains": [2.5, 2, 0, -0.5, 0.5]
+        },
+        {
+          "id": 7,
+          "name": "Smooth Treble",
+          "gains": [0, 0, 0.5, -3, -3]
+        },
+        {
+          "id": 8,
+          "name": "Loudness",
+          "gains": [2.5, 2.5, 2.25, -0.7, 0.7]
+        },
+        {
+          "id": 10,
+          "name": "Speech",
+          "gains": [0.75, 0.5, -1, -2, -3]
+        }
+      ],
+      "hardware_test": false,
+      "timers": [0, 15, 30, 60, 120],
+      "gestureActions": {
+        "0": [0, 1],
+        "1": [0, 1, 3, 2, 4],
+        "3": [0, 5, 6],
+        "4": [0, 4, 1, 3, 2],
+        "32": [0, 1],
+        "33": [0, 1, 3, 2, 4],
+        "35": [0, 5, 6],
+        "36": [0, 4, 1, 3, 2]
+      }
+    },
+    {
+      "id": 7,
+      "name": "AMIRON ZERO",
+      "virtual_test": true,
+      "route": "SPP",
+      "form": "EARBUDS",
+      "aliases": [
+        "AMIRON 0"
+      ],
+      "hz": [150, 250, 1000, 4000, 8000],
+      "step": 0.05,
+      "range": 6,
+      "eq": "SHORT",
+      "keys": "EAR_V2",
+      "features": [
+        "version",
+        "feature",
+        "battery",
+        "eq",
+        "name",
+        "timer",
+        "assistant",
+        "language",
+        "prompt",
+        "promptTypes",
+        "keys",
+        "wear",
+        "remaining"
+      ],
+      "presets": [
+        {
+          "id": 0,
+          "name": "Off",
+          "gains": [0, 0, 0, 0, 0]
+        },
+        {
+          "id": 6,
+          "name": "Bass Boost",
+          "gains": [2.7, 3.25, 0.5, 0, 0]
+        },
+        {
+          "id": 7,
+          "name": "Smooth Treble",
+          "gains": [0, 0, -0.5, -3, -4]
+        },
+        {
+          "id": 8,
+          "name": "Loudness",
+          "gains": [2.25, 2.5, 1.5, 0, 0]
+        },
+        {
+          "id": 9,
+          "name": "Neutral",
+          "gains": [-1, -0.75, 0.5, -1.5, -2.75]
+        },
+        {
+          "id": 16,
+          "name": "Podcast",
+          "gains": [-1, -0.75, 1.25, 0.25, 0]
+        }
+      ],
+      "hardware_test": false,
+      "timers": [0, 10, 30, 60, 120],
+      "gestureActions": {
+        "1": [1, 0],
+        "2": [3, 1, 2, 4, 0],
+        "33": [1, 0],
+        "34": [2, 1, 3, 4, 0]
+      }
+    },
+    {
+      "id": 8,
+      "name": "MMX 150 wireless",
+      "route": "SPP",
+      "form": "HEADPHONES",
+      "aliases": [
+        "MMX 150"
+      ],
+      "hz": [32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 16000],
+      "step": 0.5,
+      "range": 6,
+      "eq": "SHORT",
+      "keys": "MFB",
+      "features": [
+        "version",
+        "feature",
+        "battery",
+        "eq",
+        "name",
+        "timer",
+        "language",
+        "prompt",
+        "promptTypes",
+        "keys",
+        "promptVolume",
+        "sidetone",
+        "sidetoneGain",
+        "remaining"
+      ],
+      "presets": [
+        {
+          "id": 0,
+          "name": "Off",
+          "gains": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        },
+        {
+          "id": 9,
+          "name": "Neutral",
+          "gains": [-5, -4, -3, 0, 0, 0, 0, 0, -2, -2]
+        },
+        {
+          "id": 6,
+          "name": "Bass Boost",
+          "gains": [4, 4, 4, -1, 0, 0, 0, 0, 0, 0]
+        },
+        {
+          "id": 7,
+          "name": "Smooth Treble",
+          "gains": [0, 0, 0, 0, 0, 0, -1, -3, -3, -3]
+        },
+        {
+          "id": 8,
+          "name": "Loudness",
+          "gains": [3, 3, 3, 0, 0, 0, 0.5, 2.5, 2, 2]
+        },
+        {
+          "id": 10,
+          "name": "Speech",
+          "gains": [-3, -3, -3, 1, 3, 3, 1, -2, -3, -4]
+        },
+        {
+          "id": 11,
+          "name": "Shooting",
+          "gains": [-3, -1, 0, 1, 2, 3, 3, 4, 4, 3]
+        },
+        {
+          "id": 12,
+          "name": "Battle Royale",
+          "gains": [-2, -1, 0, 1, 2, 3, 3, 3.5, 4, 2.5]
+        },
+        {
+          "id": 13,
+          "name": "Adventure",
+          "gains": [1.5, 1, 0, 0.5, 0, 0.5, 1, 1.5, 1, 0.5]
+        },
+        {
+          "id": 14,
+          "name": "Racing",
+          "gains": [3, 2, 1, 0.5, 0, -0.5, -1, -1, -0.5, 0]
+        },
+        {
+          "id": 15,
+          "name": "Strategy",
+          "gains": [-1, -0.5, 0, 0.5, 1.5, 2.5, 2, 1.5, 1, 1]
+        }
+      ],
+      "hardware_test": false,
+      "timers": [0, 10, 30, 60, 120, 360],
+      "gestureActions": {
+        "0": [1, 2, 3, 9, 0],
+        "1": [2, 1, 3, 9, 0],
+        "2": [3, 1, 2, 9, 0],
+        "3": [9, 1, 2, 3, 0]
+      }
+    },
+    {
+      "id": 9,
+      "name": "MMX 230 wireless",
+      "route": "SDK",
+      "form": "HEADPHONES",
+      "aliases": [
+        "MMX 230"
+      ],
+      "hz": [32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 16000],
+      "step": 0.5,
+      "range": 6,
+      "eq": "SHORT",
+      "keys": "MFB",
+      "features": [
+        "version",
+        "feature",
+        "battery",
+        "eq",
+        "name",
+        "timer",
+        "assistant",
+        "language",
+        "prompt",
+        "promptTypes",
+        "keys",
+        "anc",
+        "ancLevel",
+        "transparency",
+        "led",
+        "latency",
+        "sidetone",
+        "remaining"
+      ],
+      "presets": [
+        {
+          "id": 0,
+          "name": "Off",
+          "gains": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        },
+        {
+          "id": 9,
+          "name": "Neutral",
+          "gains": [-5, -4, -3, 0, 0, 0, 0, 0, -2, -2]
+        },
+        {
+          "id": 6,
+          "name": "Bass Boost",
+          "gains": [4, 4, 4, -1, 0, 0, 0, 0, 0, 0]
+        },
+        {
+          "id": 7,
+          "name": "Smooth Treble",
+          "gains": [0, 0, 0, 0, 0, 0, -1, -3, -3, -3]
+        },
+        {
+          "id": 8,
+          "name": "Loudness",
+          "gains": [3, 3, 3, 0, 0, 0, 0.5, 2.5, 2, 2]
+        },
+        {
+          "id": 10,
+          "name": "Speech",
+          "gains": [-3, -3, -3, 1, 3, 3, 1, -2, -3, -4]
+        },
+        {
+          "id": 11,
+          "name": "Shooting",
+          "gains": [-3, -1, 0, 1, 2, 3, 3, 4, 4, 3]
+        },
+        {
+          "id": 12,
+          "name": "Battle Royale",
+          "gains": [-2, -1, 0, 1, 2, 3, 3, 3.5, 4, 2.5]
+        },
+        {
+          "id": 13,
+          "name": "Adventure",
+          "gains": [1.5, 1, 0, 0.5, 0, 0.5, 1, 1.5, 1, 0.5]
+        },
+        {
+          "id": 14,
+          "name": "Racing",
+          "gains": [3, 2, 1, 0.5, 0, -0.5, -1, -1, -0.5, 0]
+        },
+        {
+          "id": 15,
+          "name": "Strategy",
+          "gains": [-1, -0.5, 0, 0.5, 1.5, 2.5, 2, 1.5, 1, 1]
+        },
+        {
+          "id": 17,
+          "name": "Competitive",
+          "gains": [-2, -1, 0, -1, 2, 2, 0, 1, 2, 4]
+        }
+      ],
+      "hardware_test": false,
+      "timers": [10, 30, 60, 120, 360, 0],
+      "gestureActions": {
+        "0": [1, 0],
+        "1": [2, 3, 4, 0],
+        "2": [3, 2, 4, 0],
+        "3": [4, 2, 3, 0]
+      }
+    },
+    {
+      "id": 12,
+      "name": "AVENTHO Y",
+      "route": "SPP",
+      "form": "HEADPHONES",
+      "aliases": [],
+      "hz": [32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 16000],
+      "step": 0.5,
+      "range": 6,
+      "eq": "SHORT",
+      "keys": "MFB",
+      "features": [
+        "version",
+        "feature",
+        "battery",
+        "eq",
+        "name",
+        "timer",
+        "assistant",
+        "language",
+        "prompt",
+        "promptTypes",
+        "keys",
+        "anc",
+        "ancLevel",
+        "transparency",
+        "led",
+        "latency",
+        "sidetone",
+        "remaining"
+      ],
+      "presets": [
+        {
+          "id": 0,
+          "name": "Off",
+          "gains": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        },
+        {
+          "id": 6,
+          "name": "Bass Boost",
+          "gains": [1, 3, 3, -4, 0, 0, 0, 0, 0, 0]
+        },
+        {
+          "id": 8,
+          "name": "Loudness",
+          "gains": [0, 2.5, 2, -3, 0, 0, 0, 2, 2, 2]
+        },
+        {
+          "id": 9,
+          "name": "Neutral",
+          "gains": [-4, -3, -2, 0, 0, 0, -3, -3, -2, 0]
+        },
+        {
+          "id": 7,
+          "name": "Smooth Treble",
+          "gains": [0, 0, 0, 0, 0, 0, -1.5, -2.5, -4, -6]
+        },
+        {
+          "id": 10,
+          "name": "Speech",
+          "gains": [-6, -5, -5, 2, 0, -0.5, 1, -1, -4, -6]
+        }
+      ],
+      "hardware_test": false,
+      "timers": [10, 30, 60, 120, 360, 0],
+      "gestureActions": {
+        "0": [1, 0],
+        "1": [2, 3, 4, 0],
+        "2": [3, 2, 4, 0],
+        "3": [4, 2, 3, 0]
+      }
+    },
+    {
+      "id": 13,
+      "name": "MMX 100 wireless",
+      "route": "SPP",
+      "form": "HEADPHONES",
+      "aliases": [
+        "MMX 100"
+      ],
+      "hz": [32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 16000],
+      "step": 0.5,
+      "range": 4,
+      "eq": "SHORT",
+      "keys": "MFB",
+      "features": [
+        "version",
+        "feature",
+        "battery",
+        "eq",
+        "name",
+        "timer",
+        "assistant",
+        "language",
+        "prompt",
+        "promptTypes",
+        "keys",
+        "led",
+        "latency",
+        "remaining"
+      ],
+      "presets": [
+        {
+          "id": 0,
+          "name": "Off",
+          "gains": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        },
+        {
+          "id": 9,
+          "name": "Neutral",
+          "gains": [-1, -3, -2, 1, 0, 1, 0, -1, -3, -2]
+        },
+        {
+          "id": 6,
+          "name": "Bass Boost",
+          "gains": [1, 3, 3, -3, 0, 0, 0, 0, 0, 0]
+        },
+        {
+          "id": 7,
+          "name": "Smooth Treble",
+          "gains": [0, 0, 0, 0, 0, 1, -2, -3, -4, -4]
+        },
+        {
+          "id": 8,
+          "name": "Loudness",
+          "gains": [1, 2, 2, -2, 0, -1, 0, 2, 2, 1]
+        },
+        {
+          "id": 10,
+          "name": "Speech",
+          "gains": [-4, -4, -4, 1, 3, 0, 2, -2, -4, -4]
+        },
+        {
+          "id": 11,
+          "name": "Shooting",
+          "gains": [-3, -1, 0, 1, 2, 3, 3, 4, 4, 3]
+        },
+        {
+          "id": 12,
+          "name": "Battle Royale",
+          "gains": [-2, -1, 0, 1, 2, 3, 3, 3.5, 4, 2.5]
+        },
+        {
+          "id": 13,
+          "name": "Adventure",
+          "gains": [1.5, 1, 0, 0.5, 0, 0.5, 1, 1.5, 1, 0.5]
+        },
+        {
+          "id": 14,
+          "name": "Racing",
+          "gains": [1, 3, 1, 0.5, 0, -0.5, -1, -1, -0.5, 0]
+        },
+        {
+          "id": 15,
+          "name": "Strategy",
+          "gains": [-1, -0.5, 0, 0.5, 1.5, 2.5, 2, 1.5, 1, 1]
+        }
+      ],
+      "presetsExtra": [
+        {
+          "id": 17,
+          "name": "Competitive"
+        }
+      ],
+      "hardware_test": false,
+      "timers": [10, 30, 60, 120, 360, 0],
+      "gestureActions": {
+        "0": [1, 0],
+        "1": [2, 3, 4, 0],
+        "2": [3, 2, 4, 0],
+        "3": [4, 2, 3, 0]
+      }
+    },
+    {
+      "id": 16,
+      "name": "MMX 130 wireless",
+      "route": "SPP",
+      "form": "HEADPHONES",
+      "aliases": [
+        "MMX 130"
+      ],
+      "hz": [32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 16000],
+      "step": 0.5,
+      "range": 4,
+      "eq": "SHORT",
+      "keys": "MFB",
+      "features": [
+        "version",
+        "feature",
+        "battery",
+        "eq",
+        "name",
+        "timer",
+        "assistant",
+        "language",
+        "prompt",
+        "promptTypes",
+        "keys",
+        "led",
+        "latency",
+        "remaining"
+      ],
+      "presets": [
+        {
+          "id": 0,
+          "name": "Off",
+          "gains": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        },
+        {
+          "id": 9,
+          "name": "Neutral",
+          "gains": [-1, -3, -2, 1, 0, 1, 0, -1, -3, -2]
+        },
+        {
+          "id": 6,
+          "name": "Bass Boost",
+          "gains": [1, 3, 3, -3, 0, 0, 0, 0, 0, 0]
+        },
+        {
+          "id": 7,
+          "name": "Smooth Treble",
+          "gains": [0, 0, 0, 0, 0, 1, -2, -3, -4, -4]
+        },
+        {
+          "id": 8,
+          "name": "Loudness",
+          "gains": [1, 2, 2, -2, 0, -1, 0, 2, 2, 1]
+        },
+        {
+          "id": 10,
+          "name": "Speech",
+          "gains": [-4, -4, -4, 1, 3, 0, 2, -2, -4, -4]
+        },
+        {
+          "id": 11,
+          "name": "Shooting",
+          "gains": [-3, -1, 0, 1, 2, 3, 3, 4, 4, 3]
+        },
+        {
+          "id": 12,
+          "name": "Battle Royale",
+          "gains": [-2, -1, 0, 1, 2, 3, 3, 3.5, 4, 2.5]
+        },
+        {
+          "id": 13,
+          "name": "Adventure",
+          "gains": [1.5, 1, 0, 0.5, 0, 0.5, 1, 1.5, 1, 0.5]
+        },
+        {
+          "id": 14,
+          "name": "Racing",
+          "gains": [1, 3, 1, 0.5, 0, -0.5, -1, -1, -0.5, 0]
+        },
+        {
+          "id": 15,
+          "name": "Strategy",
+          "gains": [-1, -0.5, 0, 0.5, 1.5, 2.5, 2, 1.5, 1, 1]
+        }
+      ],
+      "presetsExtra": [
+        {
+          "id": 17,
+          "name": "Competitive"
+        }
+      ],
+      "hardware_test": false,
+      "timers": [10, 30, 60, 120, 360, 0],
+      "gestureActions": {
+        "0": [1, 0],
+        "1": [2, 3, 4, 0],
+        "2": [3, 2, 4, 0],
+        "3": [4, 2, 3, 0]
+      }
+    },
+    {
+      "id": 101,
+      "name": "Amiron wireless",
+      "virtual_test": true,
+      "route": "LEGACY",
+      "form": "HEADPHONES",
+      "aliases": [
+        "Amiron"
+      ],
+      "gates": {
+        "prompt": 1056,
+        "groups": 1058,
+        "led": 1056,
+        "brightness": 1056,
+        "assistant": 1057,
+        "eq": 1315,
+        "sidetone": 1315
+      },
+      "hardware_test": false
+    },
+    {
+      "id": 102,
+      "name": "Aventho wireless",
+      "virtual_test": true,
+      "route": "LEGACY",
+      "form": "HEADPHONES",
+      "aliases": [
+        "Aventho"
+      ],
+      "gates": {
+        "prompt": 1046,
+        "groups": 1047,
+        "led": 1046,
+        "brightness": 1047,
+        "assistant": 1047,
+        "eq": 1315,
+        "sidetone": 1315
+      },
+      "hardware_test": false
+    },
+    {
+      "id": 103,
+      "name": "Blue BYRD",
+      "route": "LEGACY",
+      "form": "HEADPHONES",
+      "aliases": [],
+      "gates": {
+        "prompt": 1004,
+        "language": 1004,
+        "led": 1004,
+        "brightness": 1004,
+        "assistant": 1005,
+        "codec": 1004
+      },
+      "hardware_test": false
+    },
+    {
+      "id": 104,
+      "name": "LAGOON ANC",
+      "route": "LEGACY",
+      "form": "HEADPHONES",
+      "aliases": [
+        "Lagoon"
+      ],
+      "gates": {
+        "prompt": 130,
+        "groups": 1018,
+        "language": 130,
+        "led": 130,
+        "color": 1009,
+        "assistant": 1014,
+        "eq": 1315,
+        "sidetone": 1315,
+        "gyro": 1018,
+        "codec": 130
+      },
+      "hardware_test": false
+    },
+    {
+      "id": 105,
+      "name": "XELENTO wireless",
+      "route": "LEGACY",
+      "form": "HEADPHONES",
+      "aliases": [
+        "Xelento"
+      ],
+      "gates": {
+        "prompt": 1054,
+        "groups": 1068,
+        "led": 1054,
+        "brightness": 1056,
+        "assistant": 1068,
+        "eq": 1069,
+        "sidetone": 1069,
+        "codec": 1055
+      },
+      "hardware_test": false
+    },
+    {
+      "id": 1,
+      "name": "Blue BYRD (2nd gen.)",
+      "route": "BHP",
+      "form": "HEADPHONES",
+      "aliases": [
+        "Blue BYRD 2",
+        "Blue BYRD (2nd generation)"
+      ],
+      "gates": {},
+      "hardware_test": false
+    },
+    {
+      "id": 2,
+      "name": "Blue BYRD ANC (2nd gen.)",
+      "route": "BHP",
+      "form": "HEADPHONES",
+      "aliases": [
+        "Blue BYRD ANC",
+        "Blue BYRD ANC (2nd generation)"
+      ],
+      "gates": {},
+      "hardware_test": false
+    },
+    {
+      "id": 3,
+      "name": "XELENTO wireless (2nd gen.)",
+      "route": "BHP",
+      "form": "HEADPHONES",
+      "aliases": [
+        "Xelento 2 wireless",
+        "Xelento wireless (2nd generation)"
+      ],
+      "gates": {},
+      "hardware_test": false
+    },
+    {
+      "id": 4,
+      "name": "Free BYRD",
+      "virtual_test": true,
+      "route": "BHP",
+      "form": "EARBUDS",
+      "aliases": [],
+      "gates": {},
+      "hardware_test": false
+    }
+  ]
+}

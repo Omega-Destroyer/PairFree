@@ -77,6 +77,16 @@ class GattSpec(
     val lengthCharacteristic: String? = null,
     /** Wait this long after the link comes up before asking for the MTU (Sony's app sleeps 1 s, then 50 ms). */
     val mtuDelayMs: Long = 0,
+    /**
+     * Discover the services as soon as the link is up, then ask for the high connection priority and the MTU (JBL's app, `BleDevice` for the BES models, Airoha's
+     * `GattController.init` for the Airoha ones), instead of the MTU first.
+     */
+    val discoverFirst: Boolean = false,
+    /**
+     * Open the GATT connection on the classic radio (BR/EDR) instead of Bluetooth LE: Yandex's earbuds list their state service on the classic address and the
+     * Alice AI app connects to it that way (docs/yandex/PROTOCOL.md section 2). Android only; the desktop systems open what they find on the address.
+     */
+    val classic: Boolean = false,
 )
 
 /** A GATT command channel, where each notification is one frame. */
@@ -125,6 +135,9 @@ interface Transport {
     /** True when the device paired at [address] is an LE-only device (JBL's Airoha models paired over LE Audio). */
     fun isLeOnly(address: String): Boolean
 
+    /** The services the system lists for the device paired at [address] (lower case UUIDs), or null where it cannot say. */
+    fun serviceUuids(address: String): List<String>? = null
+
     /** True when the phone has the earbuds at [address] connected on the LE Audio profile, false when not, null when that cannot be told (also on systems without the profile). */
     fun leAudioConnected(address: String): Boolean? = null
 
@@ -150,6 +163,12 @@ interface Transport {
 
     /** The AirPods' channel (classic L2CAP), where [opensAppleChannel]. */
     fun appleChannel(address: String, log: (String) -> Unit): ControlLink
+
+    /** The LE address a scan found earlier for the earbuds paired at [address] (their LE side is not on the classic address), or null. */
+    fun rememberedLe(address: String): String? = null
+
+    /** Keeps [leAddress], where a scan found the LE side of the earbuds paired at [address], for the next time they are opened. */
+    fun rememberLe(address: String, leAddress: String) {}
 
     /** Scans for the LE side of a JBL [model] paired at [address] (docs/jbl/PROTOCOL.md section 3); null when it is not found. */
     suspend fun findJbl(model: JblModel, address: String, log: (String) -> Unit): LeTarget?

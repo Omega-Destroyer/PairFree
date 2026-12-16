@@ -24,6 +24,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
 /**
@@ -40,6 +41,11 @@ class NoiseTileService : TileService() {
         watching?.cancel()
         watching = scope.launch {
             combine(hub.connection.status, hub.connection.state) { status, state -> status to state }
+                .distinctUntilChanged { old, new ->
+                    old.first == new.first &&
+                        old.second.number(Command.ANC_MODE) == new.second.number(Command.ANC_MODE) &&
+                        old.second.supports(Command.ANC_MODE) == new.second.supports(Command.ANC_MODE)
+                }
                 .collect { (status, state) -> render(status, state) }
         }
     }

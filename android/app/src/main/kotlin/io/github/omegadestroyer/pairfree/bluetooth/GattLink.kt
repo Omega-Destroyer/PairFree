@@ -16,8 +16,10 @@ import io.github.omegadestroyer.pairfree.brands.GattStartupQuery
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
@@ -56,12 +58,21 @@ class GattLink(
     private val lengthCharacteristic: UUID? = null,
     /** How long to wait after the link comes up before asking for the MTU. */
     private val mtuDelayMs: Long = 0,
+    /**
+     * Discover the services as soon as the link is up, then ask for the high connection priority and the MTU, as JBL's app does
+     * ([io.github.omegadestroyer.pairfree.brands.GattSpec.discoverFirst]); otherwise the MTU first.
+     */
+    private val discoverFirst: Boolean = false,
+    /** Connect on the classic radio ([io.github.omegadestroyer.pairfree.brands.GattSpec.classic]) instead of over Bluetooth LE. */
+    private val classic: Boolean = false,
 ) : GattChannel {
     /** The characteristic Sennheiser's pairing steps are written to, and the encrypted one whose read provokes the bond. */
     class Pairing(val characteristic: UUID, val encrypted: UUID)
 
     /** A command service: its UUID, the characteristic the device notifies on, the one PairFree writes to, and the MTU asked for. */
     class Uuids(val service: UUID, val notify: UUID, val write: UUID, val mtu: Int)
+
+    private val transport: Int get() = if (classic) BluetoothDevice.TRANSPORT_BREDR else BluetoothDevice.TRANSPORT_LE
 
     private var gatt: BluetoothGatt? = null
     private var write: BluetoothGattCharacteristic? = null
@@ -100,6 +111,16 @@ class GattLink(
     private var retries = 0
     private var refreshed = false
 
+    /** The link came up (the first time): the budget for the rest of the opening starts here. */
+    private val linkUp = CompletableDeferred<Unit>()
+
+    /** True once Android answered the discovery, whatever it found. */
+    @Volatile private var servicesSeen = false
+    private var discoverWatch: Runnable? = null
+
+    /** What goes on after the MTU answer where the services were discovered first ([discoverFirst]). */
+    private var afterMtu: (() -> Unit)? = null
+
     @Suppress("MissingPermission")
     private fun discover(gatt: BluetoothGatt): Boolean {
         if (!discovering) {
@@ -107,12 +128,43 @@ class GattLink(
                 // The app waits 2 s on a bonded device, 0.8 s otherwise, before it discovers (z4, the plugin's `s4`); discovering at once never answered on a Crusher Evo.
                 discovering = true
                 val wait = if (device.bondState == BluetoothDevice.BOND_BONDED) SETTLE_BONDED_MS else SETTLE_MS
-                main.postDelayed({ if (!closed && !gatt.discoverServices()) fail("could not discover services") }, wait)
+                main.postDelayed({ if (!closed) startDiscovery(gatt) }, wait)
             } else {
                 discovering = gatt.discoverServices()
+                if (discovering) watchDiscovery(gatt, 0)
             }
         }
         return discovering
+    }
+
+    @Suppress("MissingPermission")
+    private fun startDiscovery(gatt: BluetoothGatt) {
+        if (gatt.discoverServices()) watchDiscovery(gatt, 0) else fail("could not discover services")
+    }
+
+    /**
+     * Android never called back after the discovery on some phones (issues #96, #140, #327: the link up, then silence until PairFree's own
+     * timeout). Airoha's SDK in JBL's app times each GATT task out after 5 s and repeats it twice (`GattTask`), and Skullcandy's app
+     * refreshes Android's cache: after [DISCOVER_MS] without an answer the discovery is asked again, the second time after a cache refresh.
+     */
+    @Suppress("MissingPermission")
+    private fun watchDiscovery(gatt: BluetoothGatt, attempt: Int) {
+        discoverWatch?.let(main::removeCallbacks)
+        val check = Runnable {
+            if (closed || servicesSeen) return@Runnable
+            if (attempt >= DISCOVER_RETRIES) {
+                log?.invoke("gatt: no answer to the service discovery")
+                return@Runnable
+            }
+            log?.invoke("gatt: no services after ${DISCOVER_MS / 1000} s, discovering again (${attempt + 1})")
+            if (attempt == DISCOVER_RETRIES - 1 && !refreshed && refreshCache(gatt)) {
+                refreshed = true
+                log?.invoke("gatt: cache refreshed")
+            }
+            if (!gatt.discoverServices()) fail("could not discover services") else watchDiscovery(gatt, attempt + 1)
+        }
+        discoverWatch = check
+        main.postDelayed(check, DISCOVER_MS)
     }
 
     @Suppress("MissingPermission")
@@ -133,6 +185,16 @@ class GattLink(
         }
     }
 
+    private fun bondName(): String = try {
+        when (device.bondState) {
+            BluetoothDevice.BOND_BONDED -> "bonded"
+            BluetoothDevice.BOND_BONDING -> "bonding"
+            else -> "not bonded"
+        }
+    } catch (_: SecurityException) {
+        "unknown"
+    }
+
     /** Android's own GATT cache of the device, refreshed by reflection as the app's `resetGATT` does; false when this system has no such call. */
     private fun refreshCache(gatt: BluetoothGatt): Boolean = try {
         gatt.javaClass.getMethod("refresh").invoke(gatt) as? Boolean ?: false
@@ -146,8 +208,11 @@ class GattLink(
             when {
                 newState == BluetoothProfile.STATE_CONNECTED && status == BluetoothGatt.GATT_SUCCESS -> {
                     // Logged so that a connection report tells a link that never came up from one that came up and went quiet (issue #96).
-                    log?.invoke("gatt: link up")
-                    if (mtuDelayMs > 0) {
+                    log?.invoke("gatt: link up (bond state ${bondName()})")
+                    linkUp.complete(Unit)
+                    if (discoverFirst) {
+                        discover(gatt)
+                    } else if (mtuDelayMs > 0) {
                         // Sony's app sleeps before it asks for the MTU.
                         discovering = true
                         main.postDelayed({
@@ -159,15 +224,15 @@ class GattLink(
                         askMtu(gatt)
                     }
                 }
-                // The app retries a status 133 (Android's generic connection failure) up to three times before it gives up.
-                settle && status == GATT_ERROR_133 && retries < SETTLE_RETRIES && !closed -> {
+                // Both vendors' apps retry a status 133 (Android's generic connection failure) up to three times before they give up (Skullcandy's `n3`, Airoha's tasks).
+                status == GATT_ERROR_133 && retries < SETTLE_RETRIES && !closed -> {
                     retries++
                     log?.invoke("gatt: status 133, retry $retries")
                     discovering = false
                     gatt.close()
                     main.postDelayed({
                         if (!closed) {
-                            this@GattLink.gatt = device.connectGatt(context, false, this, BluetoothDevice.TRANSPORT_LE)
+                            this@GattLink.gatt = device.connectGatt(context, false, this, transport)
                                 ?: return@postDelayed fail("connectGatt failed")
                         }
                     }, SETTLE_MS)
@@ -181,12 +246,18 @@ class GattLink(
             log?.invoke("mtu $mtu (status $status)")
             if (status == BluetoothGatt.GATT_SUCCESS) this@GattLink.mtu = mtu
             mtuSilent?.let(main::removeCallbacks)
+            if (discoverFirst) {
+                afterMtu?.also { afterMtu = null }?.invoke()
+                return
+            }
             if (!discover(gatt)) fail("could not discover services")
         }
 
         @Suppress("MissingPermission")
         override fun onServicesDiscovered(gatt: BluetoothGatt, status: Int) {
             if (write != null) return
+            servicesSeen = status == BluetoothGatt.GATT_SUCCESS && gatt.services.isNotEmpty()
+            discoverWatch?.let(main::removeCallbacks)
             log?.invoke("gatt: ${gatt.services.size} services (status $status)")
             // Baseus' app takes some models' channel as the first service's first two characteristics (GattUuids.FIRST_SERVICE).
             if (uuids.service == FIRST) {
@@ -219,8 +290,30 @@ class GattLink(
             metadata = startupQuery?.let {
                 gatt.getService(UUID.fromString(it.service))?.getCharacteristic(UUID.fromString(it.characteristic))
             }
+            if (!discoverFirst) return continueOpening(gatt)
+            // JBL's app: the high connection priority, then the MTU, once the services are there; the MTU's answer goes on.
+            gatt.requestConnectionPriority(BluetoothGatt.CONNECTION_PRIORITY_HIGH)
+            afterMtu = { continueOpening(gatt) }
+            if (!gatt.requestMtu(uuids.mtu)) {
+                log?.invoke("gatt: mtu request refused")
+                afterMtu = null
+                continueOpening(gatt)
+            } else {
+                val silent = Runnable {
+                    if (!closed) {
+                        log?.invoke("gatt: no mtu answer, going on")
+                        afterMtu?.also { afterMtu = null }?.invoke()
+                    }
+                }
+                mtuSilent = silent
+                main.postDelayed(silent, MTU_MS)
+            }
+        }
+
+        @Suppress("MissingPermission")
+        private fun continueOpening(gatt: BluetoothGatt) {
             // Sony reads how long a write may be before it subscribes.
-            val lengthChar = lengthCharacteristic?.let { service.getCharacteristic(it) }
+            val lengthChar = lengthCharacteristic?.let { commandService?.getCharacteristic(it) }
             if (lengthChar != null) {
                 phase = Phase.LENGTH_READ
                 if (gatt.readCharacteristic(lengthChar)) return
@@ -459,8 +552,17 @@ class GattLink(
     override suspend fun connect() {
         try {
             if (closed) throw IOException("closed")
-            gatt = device.connectGatt(context, false, callback, BluetoothDevice.TRANSPORT_LE) ?: throw IOException("connectGatt failed")
-            withTimeoutOrNull(if (pairing != null) CONNECT_MS + BOND_MS else CONNECT_MS) { ready.await() } ?: throw IOException("no answer over LE")
+            // Skullcandy's app waits half a second before it connects (`z4.o`, `connectGattWithDevice`).
+            if (settle) delay(SETTLE_CONNECT_MS)
+            if (closed) throw IOException("closed")
+            gatt = device.connectGatt(context, false, callback, transport) ?: throw IOException("connectGatt failed")
+            // The link gets its own budget, and what follows (discovery, the MTU, the subscription) another from the moment it is up: a link that took
+            // seconds to come up on a slow phone no longer leaves the rest almost no time (issues #140, #327).
+            withTimeoutOrNull(CONNECT_MS) { select<Unit> { linkUp.onAwait { }; ready.onAwait { } } } ?: throw IOException("no answer over LE")
+            withTimeoutOrNull(if (pairing != null) SETUP_MS + BOND_MS else SETUP_MS) { ready.await() } ?: run {
+                log?.invoke("gatt: link up, but the channel did not open within ${SETUP_MS / 1000} s")
+                throw IOException("no answer over LE")
+            }
         } catch (e: Throwable) {
             close()
             throw e
@@ -509,6 +611,7 @@ class GattLink(
     override fun close() {
         closed = true
         mtuSilent?.let(main::removeCallbacks)
+        discoverWatch?.let(main::removeCallbacks)
         val g = gatt
         gatt = null
         try {
@@ -542,8 +645,15 @@ class GattLink(
         /** How long an LE connection may take before PairFree gives up on it. */
         const val CONNECT_MS = 10_000L
 
+        /** How long the rest of the opening may take once the link is up. */
+        const val SETUP_MS = 15_000L
+
         /** How long the MTU request may go unanswered before service discovery starts without it. */
         private const val MTU_MS = 3_000L
+
+        /** How long a service discovery may go unanswered before it is asked again, and how many times (Airoha's `GattTask`: 5 s, two repeats). */
+        private const val DISCOVER_MS = 5_000L
+        private const val DISCOVER_RETRIES = 2
 
         /** Sennheiser's pairing steps (the app's `RESET_REQ` and `USER_ACTION_REQUIRED_REQ`) and how long the bonding may take. */
         private const val PAIRING_RESET = 0
@@ -556,6 +666,7 @@ class GattLink(
         private const val SETTLE_SUBSCRIBE_MS = 1_000L
         private const val SETTLE_NOTIFY_MS = 600L
         private const val SETTLE_RETRIES = 3
+        private const val SETTLE_CONNECT_MS = 500L
         private const val GATT_ERROR_133 = 133
 
         private const val DEFAULT_CHUNK = 17

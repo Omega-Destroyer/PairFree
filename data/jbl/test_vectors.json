@@ -49,7 +49,7 @@
       {"name": "anc_on_ab1568", "hex": "055a0600060e000a0100"},
       {"name": "ambient_aware_ab1568", "hex": "055a0600060e000a0904"},
       {"name": "talk_thru_ab155x", "hex": "055a0500060e000a06"},
-      {"name": "anc_on_ab1562", "hex": "055a0700060e000a010001"},
+      {"name": "anc_on_ab1562", "hex": "055a0700060e000a010101"},
       {"name": "anc_off_ab1562", "hex": "055a0500060e000b01"},
       {"name": "auto_off_read_ab1568", "hex": "055a0400832c0100"},
       {"name": "auto_off_on_30_ab1568", "hex": "055a0800822c010001000807"},

@@ -28,7 +28,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## Soundcore models
 
-PairFree knows 83 Soundcore models. Models that have been tried on real earbuds: AeroClip, Liberty 4 NC, Life Tune, Tune, Life Tune XR, P30i, R50i NC, Q20I, Sleep A20, Space A40, soundcore P42i.
+PairFree knows 83 Soundcore models. Models that have been tried on real earbuds: AeroClip, Liberty 4 NC, Life Tune, Tune, Life Tune XR, P30i, R50i NC, Q20I, Sleep A20, Space A40, soundcore H30i, soundcore P42i.
 
 Soundcore support is built on OpenSCQ30, the open-source Soundcore app by Kyle Scheuing (GPL-3.0-or-later), and checked against recordings from real earbuds.
 
@@ -39,7 +39,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <div style="overflow-x:auto">
 83 models. What each model has, and where each setting sits in its replies, comes from <a href="https://github.com/Oppzippy/OpenSCQ30">OpenSCQ30</a> (commit <code>bc77a29</code>, 2026-09-26), the open-source Soundcore app by Kyle Scheuing, checked against the Soundcore app's own code (version 2.9.9, 3.3.0, the last one that can be read) where it has the model, plus what PairFree confirmed on the earbuds.
 
-<b>Tested</b> (8): tried on the earbuds with PairFree. <b>Checked</b> (41): PairFree reads every reply from the model that OpenSCQ30's tests hold, most of them from its users' bug reports, or reads the reply as the Soundcore app's own code does. <b>Not tested</b>: read from OpenSCQ30's code alone. <b>Report only</b>: the Soundcore app lists it, but nothing gives its layout yet; PairFree finds it and offers a device report, and shows no settings. A device report from any of these helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
+<b>Tested</b> (9): tried on the earbuds with PairFree. <b>Checked</b> (41): PairFree reads every reply from the model that OpenSCQ30's tests hold, most of them from its users' bug reports, or reads the reply as the Soundcore app's own code does. <b>Not tested</b>: read from OpenSCQ30's code alone. <b>Report only</b>: the Soundcore app lists it, but nothing gives its layout yet; PairFree finds it and offers a device report, and shows no settings. A device report from any of these helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
 
 ✅ the model has it. — it does not, as far as OpenSCQ30 knows. PairFree shows battery, noise control, two devices, LDAC, game mode, touch controls and touch tone on every model that has them, and the equalizer: its column says Tested (recorded from the Soundcore app on the owner's earbuds), Recorded (recorded from the Soundcore app on a user's earbuds), Checked (OpenSCQ30's tests hold the exact packet) or Not tested (OpenSCQ30's code alone). Touch controls say the same of their writes. The other columns are not in PairFree yet.
 
@@ -65,14 +65,14 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>soundcore C40i</td><td>A3331</td><td>Not tested</td><td>Each earbud, case</td><td>—</td><td>✅ Not tested</td><td>—</td><td>✅ Checked</td><td>✅</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✅</td><td>—</td></tr>
 <tr><td>C50i</td><td>D1101</td><td>Checked</td><td>Each earbud</td><td>—</td><td>✅ Not tested</td><td>—</td><td>✅ Not tested</td><td>✅</td><td>✅</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✅</td></tr>
 <tr><td>Frames</td><td>A3600</td><td>Not tested</td><td>One</td><td>—</td><td>✅ Not tested</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td>soundcore H30i</td><td>A3012</td><td>Not tested</td><td>One</td><td>—</td><td>✅ Not tested</td><td>—</td><td>—</td><td>✅</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>soundcore H30i</td><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/soundcore/reports/A3012_01.24_recording.txt">A3012</a></td><td>Tested</td><td>One</td><td>—</td><td>✅ Recorded</td><td>—</td><td>—</td><td>✅</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td>soundcore K20i</td><td>A3994</td><td>Not tested</td><td>Each earbud</td><td>—</td><td>✅ Not tested</td><td>—</td><td>✅ Not tested</td><td>—</td><td>—</td><td>✅</td><td>—</td><td>—</td><td>✅</td><td>✅</td></tr>
 <tr><td>Liberty 2</td><td>A3913</td><td>Checked</td><td>Each earbud</td><td>—</td><td>✅ Not tested</td><td>—</td><td>✅ Not tested</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td>Liberty 2 Pro</td><td>A3909</td><td>Checked</td><td>Each earbud</td><td>—</td><td>✅ Not tested</td><td>—</td><td>✅ Not tested</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td>Liberty 2 Pro+</td><td>A3930</td><td>Checked</td><td>Each earbud</td><td>✅</td><td>✅ Not tested</td><td>✅</td><td>✅ Not tested</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td>Liberty 3 Pro</td><td>A3952</td><td>Checked</td><td>Each earbud, case</td><td>✅</td><td>✅ Not tested</td><td>✅</td><td>✅ Not tested</td><td>—</td><td>✅</td><td>—</td><td>—</td><td>✅</td><td>✅</td><td>✅</td></tr>
 <tr><td>Liberty 4</td><td>A3953</td><td>Checked</td><td>Each earbud, case</td><td>✅</td><td>✅ Not tested</td><td>—</td><td>✅ Not tested</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>—</td><td>✅</td></tr>
-<tr><td>Liberty 4 NC</td><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/soundcore/reports/A3947_04.88.txt">A3947</a></td><td>Tested</td><td>Each earbud, case</td><td>✅</td><td>✅ Checked</td><td>—</td><td>✅ Not tested</td><td>—</td><td>—</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td></tr>
+<tr><td>Liberty 4 NC</td><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/soundcore/reports/A3947_04.88.txt">A3947</a></td><td>Tested</td><td>Each earbud, case</td><td>✅</td><td>✅ Checked</td><td>—</td><td>✅ Not tested</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td></tr>
 <tr><td>Liberty 4 Pro</td><td>A3954</td><td>Checked</td><td>Each earbud, case</td><td>✅</td><td>✅ Checked</td><td>—</td><td>✅ Not tested</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>—</td><td>✅</td></tr>
 <tr><td>Liberty 5</td><td>A3957</td><td>Checked</td><td>Each earbud, case</td><td>✅</td><td>✅ Not tested</td><td>—</td><td>✅ Not tested</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>✅</td></tr>
 <tr><td>soundcore Liberty 5 Pro</td><td>D1203</td><td>Not tested</td><td>Each earbud, case</td><td>✅</td><td>✅ Not tested</td><td>—</td><td>✅ Not tested</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✅</td><td>—</td></tr>
@@ -86,7 +86,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>Life Dot 2 NC, Life Dot 2 XR</td><td>A3931</td><td>Checked</td><td>Each earbud</td><td>✅</td><td>✅ Not tested</td><td>—</td><td>✅ Not tested</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✅</td><td>✅</td></tr>
 <tr><td>Life Dot 2S, Liberty Neo 2</td><td>A3926</td><td>Checked</td><td>Each earbud</td><td>—</td><td>✅ Not tested</td><td>✅</td><td>✅ Checked</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td>Life Dot 3i, Dot 3i</td><td>A3982</td><td>Checked</td><td>Each earbud, case</td><td>✅</td><td>✅ Not tested</td><td>—</td><td>✅ Not tested</td><td>—</td><td>—</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>—</td></tr>
-<tr><td>Life NC</td><td>A3201</td><td>Not tested</td><td>One</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Life NC</td><td>A3201</td><td>Not tested</td><td>One</td><td>—</td><td>✅ Not tested</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td>Life Note 3</td><td>A3933</td><td>Checked</td><td>Each earbud, case</td><td>✅</td><td>✅ Not tested</td><td>—</td><td>✅ Not tested</td><td>—</td><td>—</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>—</td></tr>
 <tr><td>Life Note 3i, Note 3i</td><td>A3983</td><td>Checked</td><td>Each earbud, case</td><td>✅</td><td>✅ Not tested</td><td>—</td><td>✅ Not tested</td><td>—</td><td>—</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>—</td></tr>
 <tr><td>Life Note 3S</td><td>A3945</td><td>Checked</td><td>Each earbud, case</td><td>—</td><td>✅ Not tested</td><td>—</td><td>✅ Not tested</td><td>—</td><td>—</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>—</td></tr>
@@ -105,7 +105,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>P31i</td><td>D1202</td><td>Not tested</td><td>Each earbud, case</td><td>✅</td><td>✅ Checked</td><td>—</td><td>✅ Not tested</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>—</td><td>✅</td><td>✅</td></tr>
 <tr><td>P40i</td><td>A3955</td><td>Checked</td><td>Each earbud, case</td><td>✅</td><td>✅ Checked</td><td>—</td><td>✅ Not tested</td><td>✅</td><td>—</td><td>—</td><td>✅</td><td>—</td><td>✅</td><td>✅</td></tr>
 <tr><td>soundcore P41i</td><td>A3937</td><td>Not tested</td><td>Each earbud, case</td><td>✅</td><td>✅ Not tested</td><td>—</td><td>✅ Not tested</td><td>✅</td><td>—</td><td>—</td><td>✅</td><td>—</td><td>✅</td><td>✅</td></tr>
-<tr><td>soundcore P42i</td><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/soundcore/reports/D1205_05.72.txt">D1205</a></td><td>Tested</td><td>Each earbud, case</td><td>✅</td><td>✅ Not tested</td><td>—</td><td>✅ Not tested</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>—</td><td>—</td></tr>
+<tr><td>soundcore P42i</td><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/soundcore/reports/D1205_05.72.txt">D1205</a></td><td>Tested</td><td>Each earbud, case</td><td>✅</td><td>✅ Not tested</td><td>—</td><td>✅ Not tested</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>—</td></tr>
 <tr><td>Q11i</td><td>A3005</td><td>Checked</td><td>One</td><td>—</td><td>✅ Not tested</td><td>—</td><td>—</td><td>✅</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✅</td></tr>
 <tr><td>Q20I</td><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/soundcore/reports/A3004_05.08.txt">A3004</a></td><td>Tested</td><td>One</td><td>✅</td><td>✅ Recorded</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td>soundcore Q20i Plus</td><td>A3004C</td><td>Not tested</td><td>One</td><td>—</td><td>✅ Not tested</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
@@ -114,7 +114,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>soundcore R50i VI</td><td>A3969</td><td>Not tested</td><td>Each earbud</td><td>—</td><td>✅ Not tested</td><td>—</td><td>✅ Not tested</td><td>—</td><td>—</td><td>✅</td><td>—</td><td>—</td><td>✅</td><td>—</td></tr>
 <tr><td>R60i NC</td><td>D1202C</td><td>Checked</td><td>Each earbud, case</td><td>✅</td><td>✅ Not tested</td><td>—</td><td>✅ Not tested</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>—</td><td>✅</td><td>✅</td></tr>
 <tr><td>Sleep A10</td><td>A6610</td><td>Checked</td><td>Each earbud</td><td>—</td><td>✅ Not tested</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-<tr><td>Sleep A20</td><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/soundcore/reports/A6611_03.22.txt">A6611</a></td><td>Tested</td><td>Each earbud, case</td><td>—</td><td>✅ Recorded</td><td>—</td><td>✅ Recorded</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Sleep A20</td><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/soundcore/reports/A6611_03.22.txt">A6611</a></td><td>Tested</td><td>Each earbud, case</td><td>—</td><td>✅ Recorded</td><td>—</td><td>✅ Recorded</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✅</td><td>—</td></tr>
 <tr><td>Sleep A30, Sleep A30 Special</td><td>D1301</td><td>Checked</td><td>Each earbud</td><td>✅</td><td>—</td><td>—</td><td>✅ Not tested</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
 <tr><td>Space A40</td><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/soundcore/reports/A3936_06.43.txt">A3936</a></td><td>Tested</td><td>Each earbud, case</td><td>✅</td><td>✅ Tested</td><td>✅</td><td>✅ Tested</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td></tr>
 <tr><td>Space One, soundcore CS 30Q</td><td>A3035</td><td>Checked</td><td>One</td><td>✅</td><td>✅ Checked</td><td>—</td><td>✅ Not tested</td><td>✅</td><td>✅</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✅</td></tr>
@@ -169,7 +169,8 @@ PairFree controls earbuds of other brands too:
 - [Fairphone](https://omega-destroyer.github.io/PairFree/open-source-fairbuds-app/)
 - [Moondrop](https://omega-destroyer.github.io/PairFree/open-source-moondrop-app/)
 - [Huawei and Honor](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
-- [OnePlus and OPPO](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
+- [OnePlus, OPPO and realme](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
+- [Yandex](https://omega-destroyer.github.io/PairFree/open-source-yandex-app/)
 
 ---
 

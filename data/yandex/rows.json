@@ -1,0 +1,143 @@
+{
+  "brand": "yandex",
+  "class": "Yandex",
+  "prefix": [
+    "yandex_"
+  ],
+  "complete": true,
+  "strings": {
+    "setting_yandex_adaptive": "Adaptive noise control",
+    "setting_yandex_alice": "Alice in the earbuds",
+    "setting_yandex_alice_note": "Answers voice commands and talks to you.",
+    "setting_yandex_phrase": "Wake phrase",
+    "setting_yandex_phrase_alice": "Alice",
+    "setting_yandex_phrase_yandex": "Yandex",
+    "setting_yandex_calls": "Answer and end calls by voice",
+    "setting_yandex_navigation": "Skip tracks by voice",
+    "setting_yandex_noise_voice": "Noise control by voice",
+    "setting_yandex_playback": "Play and pause by voice",
+    "setting_yandex_volume": "Volume by voice",
+    "setting_yandex_filter": "Extra filtering of voice commands",
+    "setting_yandex_filter_off": "Off",
+    "setting_yandex_filter_anc": "While noise cancelling is on",
+    "setting_yandex_filter_anc_transparency": "While cancelling or transparency is on",
+    "setting_yandex_filter_all": "In every noise mode",
+    "setting_yandex_notify": "Sound when a command is heard",
+    "setting_yandex_notify_off": "Off",
+    "setting_yandex_notify_on": "On",
+    "setting_yandex_notify_with_recording": "On, and start recording",
+    "setting_yandex_touch": "Touch controls",
+    "setting_yandex_single": "Single tap",
+    "setting_yandex_double": "Double tap",
+    "setting_yandex_triple": "Triple tap",
+    "setting_yandex_long": "Press and hold",
+    "setting_yandex_gesture_disabled": "Nothing",
+    "setting_yandex_gesture_play_pause": "Play or pause",
+    "setting_yandex_gesture_previous": "Previous track",
+    "setting_yandex_gesture_next": "Next track",
+    "setting_yandex_gesture_assistant": "Voice assistant",
+    "setting_yandex_gesture_anc_switch": "Switch noise control",
+    "setting_yandex_ear_detect": "In-ear detection",
+    "setting_yandex_multipoint": "Connect to two devices at once",
+    "setting_yandex_peer": "Paired device %1$d",
+    "setting_yandex_peer_disconnected": "Not connected",
+    "setting_yandex_peer_connected": "Connected",
+    "setting_yandex_peer_audio": "Playing audio",
+    "setting_yandex_peer_call": "In a call",
+    "setting_yandex_group_alice": "Alice",
+    "setting_yandex_group_voice": "Voice commands",
+    "setting_yandex_group_wearing": "Wearing and connections",
+    "setting_yandex_group_peers": "Devices the earbuds know"
+  },
+  "titles": {
+    "yandex_adaptive": "setting_yandex_adaptive",
+    "yandex_alice": "setting_yandex_alice",
+    "yandex_phrase": "setting_yandex_phrase",
+    "yandex_calls": "setting_yandex_calls",
+    "yandex_navigation": "setting_yandex_navigation",
+    "yandex_noise_voice": "setting_yandex_noise_voice",
+    "yandex_playback": "setting_yandex_playback",
+    "yandex_volume": "setting_yandex_volume",
+    "yandex_filter": "setting_yandex_filter",
+    "yandex_notify": "setting_yandex_notify",
+    "yandex_touch": "setting_yandex_touch",
+    "yandex_gesture_left_single": "setting_yandex_single",
+    "yandex_gesture_left_double": "setting_yandex_double",
+    "yandex_gesture_left_triple": "setting_yandex_triple",
+    "yandex_gesture_left_long": "setting_yandex_long",
+    "yandex_gesture_right_single": "setting_yandex_single",
+    "yandex_gesture_right_double": "setting_yandex_double",
+    "yandex_gesture_right_triple": "setting_yandex_triple",
+    "yandex_gesture_right_long": "setting_yandex_long",
+    "yandex_ear_detect": "setting_yandex_ear_detect",
+    "yandex_multipoint": "setting_yandex_multipoint"
+  },
+  "title_prefixes": {
+    "yandex_peer_": "setting_yandex_peer({tail+1})"
+  },
+  "notes": {
+    "yandex_alice": "setting_yandex_alice_note"
+  },
+  "groups": {
+    "yandex_alice": "setting_yandex_group_alice",
+    "yandex_voice": "setting_yandex_group_voice",
+    "yandex_wearing": "setting_yandex_group_wearing",
+    "yandex_peers": "setting_yandex_group_peers"
+  },
+  "group_notes": {},
+  "options": {
+    "t_yandex_phrase": {
+      "alice": ["setting_yandex_phrase_alice"],
+      "yandex": ["setting_yandex_phrase_yandex"]
+    },
+    "t_yandex_filter": {
+      "off": ["setting_yandex_filter_off"],
+      "anc": ["setting_yandex_filter_anc"],
+      "anc_transparency": ["setting_yandex_filter_anc_transparency"],
+      "all": ["setting_yandex_filter_all"]
+    },
+    "t_yandex_notify": {
+      "off": ["setting_yandex_notify_off"],
+      "on": ["setting_yandex_notify_on"],
+      "with_recording": ["setting_yandex_notify_with_recording"]
+    },
+    "t_yandex_gesture": {
+      "disabled": ["setting_yandex_gesture_disabled"],
+      "play_pause": ["setting_yandex_gesture_play_pause"],
+      "previous": ["setting_yandex_gesture_previous"],
+      "next": ["setting_yandex_gesture_next"],
+      "assistant": ["setting_yandex_gesture_assistant"],
+      "anc_switch": ["setting_yandex_gesture_anc_switch"]
+    },
+    "t_yandex_peer": {
+      "disconnected": ["setting_yandex_peer_disconnected"],
+      "connected": ["setting_yandex_peer_connected"],
+      "audio": ["setting_yandex_peer_audio"],
+      "call": ["setting_yandex_peer_call"]
+    }
+  },
+  "option_keys": {
+    "yandex_phrase": "t_yandex_phrase",
+    "yandex_filter": "t_yandex_filter",
+    "yandex_notify": "t_yandex_notify"
+  },
+  "option_prefixes": {
+    "yandex_gesture_": "t_yandex_gesture",
+    "yandex_peer_": "t_yandex_peer"
+  },
+  "action_start": {},
+  "action_stop": {},
+  "levels": {},
+  "links": {},
+  "information_words": [],
+  "information_word_prefixes": [
+    "yandex_peer_"
+  ],
+  "behaviours": {},
+  "text_dialogs": {},
+  "confirm": {
+    "choices": {},
+    "actions": {},
+    "harmless": []
+  }
+}

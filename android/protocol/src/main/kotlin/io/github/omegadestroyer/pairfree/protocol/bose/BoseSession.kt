@@ -62,6 +62,7 @@ public class BoseSession : FitTest {
     private var button: ByteArray? = null
     private var spatial: Int? = null
     private var currentMode: Int? = null
+    private var notificationsAsked = false      // the push registration (9.2) was sent on this channel
     private var settingsConfig: ByteArray? = null
     private val modes = mutableMapOf<Int, Mode>()
     private val outbox = mutableListOf<BosePacket>()
@@ -181,6 +182,7 @@ public class BoseSession : FitTest {
                 productId = (p.u8(0) shl 8) or p.u8(1)
                 variant = p.u8(2)
             }
+            BoseFunction.PRODUCT_INFO_ALL_FBLOCKS -> enableNotifications(p)
             BoseFunction.PRODUCT_INFO_FIRMWARE_VERSION -> firmware = p.decodeToString().trim { it <= ' ' }.ifEmpty { null }
             BoseFunction.STATUS_BATTERY_LEVEL -> battery(p)
             BoseFunction.SETTINGS_VOICE_PROMPTS -> if (p.isNotEmpty()) voicePrompts = p.u8(0)
@@ -231,6 +233,36 @@ public class BoseSession : FitTest {
             BoseFunction.DEVICE_MANAGEMENT_CONNECT, BoseFunction.DEVICE_MANAGEMENT_DISCONNECT, BoseFunction.DEVICE_MANAGEMENT_REMOVE_DEVICE ->
                 outbox += BosePacket.get(BoseFunction.DEVICE_MANAGEMENT_LIST_DEVICES)
         }
+    }
+
+    /**
+     * Asks the headphones to push what changes on them, as Bose's app does on connecting (`BluetoothCapableConnectionService`, `D0`): Notification's NotificationByFblock (9.2) SETGET,
+     * the mask Enable (1), then the bit set of the function blocks the app wants (Status, Settings, ProductInfo, DeviceManagement, AudioManagement, Authentication, Vpa, AudioModes
+     * and Notification) that the device lists in its 0.2 reply, one bit per block number, most significant byte first and only as long as its highest bit needs (4 bytes with AudioModes).
+     * Without it a mode changed with the headphones' button reaches the screen only on the next poll (issue #106). Sent once, and only to a device that lists Notification.
+     */
+    private fun enableNotifications(listed: ByteArray) {
+        if (notificationsAsked || listed.isEmpty()) return
+        val device = blockBits(listed)
+        if (NOTIFICATION_BLOCK !in device) return
+        val wanted = device intersect PUSHED_BLOCKS
+        notificationsAsked = true
+        outbox += BosePacket(BoseFunction.NOTIFICATION_BY_FBLOCK, BoseOperator.SETGET, byteArrayOf(NOTIFY_ENABLE.toByte()) + blockMask(wanted))
+    }
+
+    /** The block numbers set in [p], Bose's `BitSetUtil.fromByteArray`: the last byte holds blocks 0 to 7. */
+    private fun blockBits(p: ByteArray): Set<Int> = buildSet {
+        for (i in 0 until p.size * 8) if (p[p.size - 1 - i / 8].toInt() and (1 shl (i % 8)) != 0) add(i)
+    }
+
+    /** The payload bytes of a set of blocks, Bose's `createNotificationByFBlockPacketPayload`: big-endian, as long as the highest block needs (1, 2, 4 or 8 bytes), two zero bytes for none. */
+    private fun blockMask(blocks: Set<Int>): ByteArray {
+        if (blocks.isEmpty()) return ByteArray(2)
+        val length = (blocks.max() + 8) / 8
+        val width = when { length <= 1 -> 1; length == 2 -> 2; length <= 4 -> 4; else -> 8 }
+        val out = ByteArray(width)
+        for (b in blocks) out[width - 1 - b / 8] = (out[width - 1 - b / 8].toInt() or (1 shl (b % 8))).toByte()
+        return out
     }
 
     /**
@@ -905,6 +937,12 @@ public class BoseSession : FitTest {
     private fun ByteArray.u8(at: Int): Int = this[at].toInt() and 0xFF
 
     public companion object {
+        private const val NOTIFICATION_BLOCK = 9
+        private const val NOTIFY_ENABLE = 1
+
+        /** The function blocks Bose's app asks to be told about (`WhitelistedBmapFunctionBlocks.NOTIFICATION_FBLOCKS`): ProductInfo, Settings, Status, DeviceManagement, AudioManagement, Notification, Vpa, Authentication, AudioModes. */
+        private val PUSHED_BLOCKS = setOf(2, 1, 0, 4, 5, 18, 16, 31, NOTIFICATION_BLOCK)
+
         /** Control's Power state for off (Bose's PowerState.Off). */
         private const val POWER_OFF = 0
 

@@ -285,7 +285,6 @@
     "BoseFunction.HEART_RATE_USER_INFO": "blocked: fitness sensor data and the Frames' motion sensors: readings, no settings; checked: HeartRate*, AugmentedReality* packets",
     "BoseFunction.HEART_RATE_VO2": "blocked: fitness sensor data and the Frames' motion sensors: readings, no settings; checked: HeartRate*, AugmentedReality* packets",
     "BoseFunction.HEART_RATE_WORKOUT_INFO": "blocked: fitness sensor data and the Frames' motion sensors: readings, no settings; checked: HeartRate*, AugmentedReality* packets",
-    "BoseFunction.NOTIFICATION_BY_FBLOCK": "blocked: function block listings and notification registration the app uses to discover what exists; PairFree reads what it needs by name; checked: Notification*, *FBlockInfo*, *GetAll* packets",
     "BoseFunction.NOTIFICATION_BY_FUNCTION": "blocked: function block listings and notification registration the app uses to discover what exists; PairFree reads what it needs by name; checked: Notification*, *FBlockInfo*, *GetAll* packets",
     "BoseFunction.NOTIFICATION_FBLOCK_INFO": "blocked: function block listings and notification registration the app uses to discover what exists; PairFree reads what it needs by name; checked: Notification*, *FBlockInfo*, *GetAll* packets",
     "BoseFunction.NOTIFICATION_RESET": "never sent or private: firmware, reset, serial, diagnostics, identity (hard rules; see the brand's PROTOCOL.md)",

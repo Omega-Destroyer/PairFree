@@ -1004,6 +1004,11 @@ since 0.18.1 (commit e3ef33e8, 2026-11-27, "equalizers for twelve more models"),
 compared)", written when the layout was added on 2026-11-15. The 2026-12-10 triage read that sentence, not the `eq` entry beside it, and opened the registry item
 `soundcore-a3012-h30i-equalizer`. The page `docs/devices/soundcore.md` had the Equalizer column ticked ("Not tested") all along.
 
+**The H30i's Home tab said "Reading the earbuds" for ever (issue #337, 0.24.2).** The state reply of the user's H30i is read whole (battery `07 00`, firmware `01.24`, a Signature curve, the colour and the two switches; `SoundcoreReportTest`
+runs it through the Sound tab's report and gets the Signature preset), but its layout had no battery scale, so no battery was shown and the Home tab, which says "Reading the earbuds" while it has no battery to draw, never stopped. The app's
+`A3012AnalysisService.e1` reads the level at byte 9 (clamped to 0 to 9 by `U`) and the charging flag after it; `A3012ProductModel` does not override `getMaxBatteryLevelForPercent` (default 10), so the scale is 10 from offset 1 and `07` is 80 %
+(inferred: the app's `BatteryView` is stubbed in the restored code, checked: `A3012ProductModel`, `ProductModel`, `A3012MainActivity`, `A3012AnalysisService`). A test now fails for any layout that holds a battery level and no scale. The test found the same gap in the Space 2 (D1402) and the D1404, D1406 and D1407: each product class says `isSupportBatteryPercent` true and none overrides `getMaxBatteryLevelForPercent`, so they get the same scale of 10 from offset 1 (read: the four `D14xxProductModel` classes).
+
 **Why the earlier sweeps missed it, and the check that now catches it.** The sweeps of 2026-11-27 (`soundcore-missing-eq`, the app's command table) compared PairFree's code with the
 app's code, but nothing compared the model's *description* with the code: the sentence in `notes` and the registry text are free text no test read. Two checks replace that.
 `tools/soundcore_app_eq.py` reads, for every model, the app's own state parser (the restored 5.0.35 `AnalysisService`, or the older `DeviceManager`) and records in

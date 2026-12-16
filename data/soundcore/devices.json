@@ -180,8 +180,14 @@
         ["dual_connections_enabled", 1],
         ["low_battery_prompt", 1]
       ],
-      "notes": "Read from the Soundcore app 5.0.35 (A3012AnalysisService.e1) and confirmed by a user's recording of the Soundcore app (issue #337): the level and charging, the firmware, the serial, the equalizer block (an index and ten bytes), the colour, the dual connections switch (0B 84) and the low battery prompt (10 82). Its command service overrides only the equalizer write (q6: the Bass Booster is sent as 7E 7E), so the two switches use the shared writes. The equalizer is the Q20i's (02 83, one curve and its correction, the A3005's presets), offered since 0.18.1 and now confirmed. No battery scale is shown: the parser does not give one.",
-      "kind": "headphones"
+      "notes": "Read from the Soundcore app 5.0.35 (A3012AnalysisService.e1) and confirmed by a user's recording of the Soundcore app (issue #337): the level and charging, the firmware, the serial, the equalizer block (an index and ten bytes), the colour, the dual connections switch (0B 84) and the low battery prompt (10 82). Its command service overrides only the equalizer write (q6: the Bass Booster is sent as 7E 7E), so the two switches use the shared writes. The equalizer is the Q20i's (02 83, one curve and its correction, the A3005's presets), offered since 0.18.1 and now confirmed. The battery is the level 0 to 9 (A3012AnalysisService.e1 byte 9, clamped to 9 by U) and the charging flag after it; the scale is 10 from offset 1 (the product class A3012ProductModel does not override getMaxBatteryLevelForPercent, whose default is 10; a user's H30i sent 7, which a scale of 5 would have dropped, so the Home tab said 'Reading the earbuds' for ever, issue #337). Inferred, not seen on the app's screen: the app's battery view is not readable in the restored code (BatteryView is stubbed).",
+      "kind": "headphones",
+      "battery": {
+        "earbuds": {
+          "max": 10,
+          "offset": 1
+        }
+      }
     },
     {
       "model": "A3025",
@@ -7023,6 +7029,12 @@
     },
     {
       "model": "D1402",
+      "battery": {
+        "earbuds": {
+          "max": 10,
+          "offset": 1
+        }
+      },
       "extra_features": [
         "wear_calibration"
       ],
@@ -7093,6 +7105,12 @@
     },
     {
       "model": "D1404",
+      "battery": {
+        "earbuds": {
+          "max": 10,
+          "offset": 1
+        }
+      },
       "names": [
         "Anker soundcore Q31i",
         "soundcore Q31i"
@@ -7119,6 +7137,12 @@
     },
     {
       "model": "D1406",
+      "battery": {
+        "earbuds": {
+          "max": 10,
+          "offset": 1
+        }
+      },
       "names": [
         "Anker Space 2 Pro"
       ],
@@ -7342,6 +7366,12 @@
     },
     {
       "model": "D1407",
+      "battery": {
+        "earbuds": {
+          "max": 10,
+          "offset": 1
+        }
+      },
       "names": [
         "Anker Space 2 Pro Max"
       ],

@@ -53,6 +53,14 @@ class IdentifyTest {
         }
     }
 
+    /** A brand word is a whole word of the name: one glued to other letters is no brand's, unless the table lists that word (BoseRom, issue #400). */
+    @Test
+    fun brandWordsAreWholeWords() {
+        assertEquals(Maker.BOSE, Identify.maker("LE-BoseRom", emptyList()))
+        assertEquals(Maker.BOSE, Identify.maker("Bose QC Earbuds", emptyList()))
+        for (name in listOf("Sonya", "Nothingness", "JBLX", "Boser", "QCYZ")) assertEquals(null, Identify.maker(name, emptyList()), name)
+    }
+
     /** Every Skullcandy product, with the brand word in front, is Skullcandy's (its own names are too generic to stand alone: Mod, Rail, Dime). */
     @Test
     fun everySkullcandyProductWithItsBrandWord() {

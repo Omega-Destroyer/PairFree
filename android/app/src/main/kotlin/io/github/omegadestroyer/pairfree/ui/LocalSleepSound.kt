@@ -6,7 +6,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -15,6 +14,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.omegadestroyer.pairfree.R
 import io.github.omegadestroyer.pairfree.sleep.LocalSleepPlayback
 import io.github.omegadestroyer.pairfree.ui.theme.Look
@@ -42,7 +42,7 @@ internal fun rememberLocalSleepSelection(): LocalSleepSelection {
 @Composable
 internal fun LocalSleepSound(selection: LocalSleepSelection) {
     val context = LocalContext.current
-    val state by LocalSleepPlayback.state.collectAsState()
+    val state by LocalSleepPlayback.state.collectAsStateWithLifecycle()
     val busy = state == LocalSleepPlayback.State.PLAYING || state == LocalSleepPlayback.State.PREPARING
     var minutes by rememberSaveable { mutableIntStateOf(30) }
     var pickingTime by rememberSaveable { mutableStateOf(false) }

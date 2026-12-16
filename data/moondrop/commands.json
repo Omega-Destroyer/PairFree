@@ -252,6 +252,12 @@
       "note": "PLAYBACK_SWITCH: switch u8 0/1; the reply is the switch state and the play state"
     },
     {
+      "id": "playback_play",
+      "feature": "audio_storage",
+      "command": 48,
+      "note": "PLAY_FILE (the app's vp.PLAY_FILE): area u8, name length u8, the name in UTF-8 (at most 240 bytes), playback mode u8. The app's white noise library item sends mode 1 (the Dart closure at 0xb17dd4 calls the builder at 0x10993cc with 1; the 'play device audio' path at 0x1099284 sends 0); no label names the mode, so PairFree sends the library's 1 and reads the play state back"
+    },
+    {
       "id": "playback_stop",
       "feature": "audio_storage",
       "command": 49,
@@ -408,6 +414,12 @@
         "noise_cancelling_on",
         "noise_cancelling_off"
       ],
+      "none": 0,
+      "none_note": "An action with no gesture is the byte 0: the app's reading names ear 0 UNKNOWN and gesture 0 UNDIFINED (gg1.a, nm1), the write of its page (hx4, default branch) sends the whole array with 0xFF for each slot to keep, so the byte for 'nothing' is not 0xFF, and the Space Travel 2's owner (issue #104, 2026-12-09) sees 'nothing' in the app for an unassigned action. Not tried on earbuds.",
+      "unavailable": {
+        "Space Travel 2": ["volume_up", "volume_down"]
+      },
+      "unavailable_note": "Actions the app offers no row for on a product: the Space Travel 2's owner finds no volume control in the app and PairFree's two volume actions did nothing (issue #104, 2026-12-09). The page's own rule (a flag set by an event of the Dart side, which hides the two volume keys) is not traced, so only this product is listed.",
       "ears": {
         "16": "left",
         "32": "right",
@@ -425,6 +437,8 @@
   "models": [
     {
       "name": "Space Travel 2",
+      "tested": true,
+      "tested_note": "Tried by a user on 2026-12-09 (issues #104 and #316, PairFree 0.24.1): almost everything works (battery, the touch controls, its other rows), but the legacy touch lacked 'nothing' and offered volume actions the app does not.",
       "bluetooth_names": [
         "Space Travel 2"
       ],
@@ -643,6 +657,8 @@
     },
     {
       "name": "MOONDROP PILL",
+      "tested": true,
+      "tested_note": "Tried by a user on 2026-12-05 and 2026-12-09 (issue #108, PairFree 0.24.0): battery accurate and touch controls respond; the Sound tab did not open (fixed 2026-12-11).",
       "bluetooth_names": [
         "MOONDROP PILL"
       ],

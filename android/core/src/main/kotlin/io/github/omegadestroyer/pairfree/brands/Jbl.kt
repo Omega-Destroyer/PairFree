@@ -27,19 +27,24 @@ import io.github.omegadestroyer.pairfree.protocol.jbl.JblSession
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblTalk
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblWallClock
 import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
+import io.github.omegadestroyer.pairfree.protocol.jbl.JblAdvertRule
 import kotlinx.io.IOException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 
 /** JBL (docs/jbl/PROTOCOL.md). */
 object JblSpec : BrandSpec(Brand.JBL) {
-    override val officialApp = "JBL Headphones"
+    override val officialApp = "JBL Headphones"
+
 
 
     override val rows get() = io.github.omegadestroyer.pairfree.rows.JblRows.data
 
     /** JBL's LE models may need a scan to be found (docs/jbl/PROTOCOL.md section 3). */
     override val needsScan: Boolean get() = true
+
+    /** A renamed pair is placed by the advert that carries its address (docs/DESIGN.md, Finding the earbuds). */
+    override val placeByAdvert get() = JblAdvertRule
 
     override fun eqNote(device: Paired): EqNote = EqNote.JBL
 
@@ -65,6 +70,11 @@ object JblSpec : BrandSpec(Brand.JBL) {
     /**
      * The classic serial channel, or for JBL's LE models GATT, first on the classic address, where the Tune Flex 2's LE
      * side answers (JblTray), else on the LE device a scan finds (docs/jbl/PROTOCOL.md section 3).
+     *
+     * The Airoha models with an LE Audio control class (the Tune 670NC and 770NC, the Tour Pro 3) are opened as JBL's app opens them
+     * (`gi.a.w`, `hh.g.n`): over Airoha's LE service when the pairing is LE Audio, which is what the app finds in the LE Audio profile's
+     * connected devices (`AirohaConnector` with `GattLinkParam`'s defaults: discover, connection priority high, MTU 517, subscribe), else over the
+     * serial link (docs/jbl/PROTOCOL.md section 10).
      */
     override suspend fun open(env: OpenEnv, device: Paired, driver: BrandDriver): ControlLink {
         val model = modelOf(device)
@@ -73,12 +83,23 @@ object JblSpec : BrandSpec(Brand.JBL) {
         val airoha = model?.family == JblModel.Family.AIROHA
         // Airoha earbuds paired over LE Audio are an LE device: JBL's app reaches them over Airoha's LE service at that
         // address, whatever the model's usual connection (docs/jbl/PROTOCOL.md section 10).
-        if (airoha && transport.hasLe && transport.isLeOnly(device.address)) {
-            env.note("Airoha's LE service on the LE address")
-            return env.hold(transport.gatt(transport.at(device.address), GattSpec(GattUuids.AIROHA), env.linkLog)).apply { connect() }
+        if (airoha && transport.hasLe) {
+            val leOnly = transport.isLeOnly(device.address)
+            if (leOnly || (model?.leAudio == true && transport.leAudioConnected(device.address) == true)) {
+                env.note(if (leOnly) "Airoha's LE service on the LE address" else "Airoha's LE service, the LE Audio profile has the earbuds connected")
+                try {
+                    return env.hold(transport.gatt(transport.at(device.address), GattSpec(GattUuids.AIROHA, discoverFirst = true), env.linkLog)).apply { connect() }
+                } catch (e: IOException) {
+                    if (leOnly) throw e
+                    env.log?.invoke("Airoha's LE service: ${e.message}")
+                    env.note("failed: ${ConnectionReport.describe(e)}")
+                    currentCoroutineContext().ensureActive()
+                }
+            }
         }
         if (model?.gatt != true || !transport.hasLe) {
-            val uuid = if (airoha) JblRace.SPP_UUID else device.service ?: Wire.SPP_UUID
+            if (airoha) return openAirohaSerial(env, device, model)
+            val uuid = device.service ?: Wire.SPP_UUID
             env.note("serial channel $uuid")
             return env.hold(transport.serial(device.address, uuid, env.linkLog)).apply { connect() }
         }
@@ -86,8 +107,20 @@ object JblSpec : BrandSpec(Brand.JBL) {
         // the raw characteristic, and mode 3 writes the phone's name checksum to it first.
         val rawNotify = model.security == 1 || model.security == 3
         val preamble = if (model.security == 3) hostNameCrc(transport.hostName()) else null
-        val spec = GattSpec(if (airoha) GattUuids.AIROHA else GattUuids.HARMAN, rawNotify = rawNotify, rawPreamble = preamble)
+        val spec = GattSpec(if (airoha) GattUuids.AIROHA else GattUuids.HARMAN, rawNotify = rawNotify, rawPreamble = preamble, discoverFirst = true)
         fun gatt(target: LeTarget) = env.hold(transport.gatt(target, spec, env.linkLog))
+        // Earbuds whose LE side is not on the classic address were found by a scan before: that address first, so the 10 s the classic address would take to say nothing are not spent each time (issue #368).
+        val remembered = transport.rememberedLe(device.address)?.takeIf { !it.equals(device.address, ignoreCase = true) }
+        if (remembered != null) {
+            try {
+                env.note("LE (GATT) on the address a scan found before")
+                return gatt(transport.at(remembered)).apply { connect() }
+            } catch (e: IOException) {
+                env.log?.invoke("LE on the address found before: ${e.message}")
+                env.note("failed: ${ConnectionReport.describe(e)}")
+                currentCoroutineContext().ensureActive()
+            }
+        }
         try {
             env.note("LE (GATT) on the classic address, security mode ${model.security}")
             return gatt(transport.at(device.address)).apply { connect() }
@@ -99,8 +132,63 @@ object JblSpec : BrandSpec(Brand.JBL) {
         if (!transport.mayScan) throw ScanNotAllowed()
         val found = transport.findJbl(model, device.address, env.linkLog) ?: throw IOException("not found over LE")
         env.note("LE (GATT) on the address the scan found")
-        return gatt(found).apply { connect() }
+        return gatt(found).apply { connect() }.also { transport.rememberLe(device.address, found.address) }
     }
+
+    /**
+     * Airoha's serial link: the service JBL's app builds it on (`UuidTable.AIROHA_SPP_UUID`), and for a pair that lists JieLi's serial service
+     * ([JIELI_SERIAL], the Tune 770NC's pair of issue #247) and not that one, that one first, with the other as the next try. The LE Audio models whose serial link does not open are tried over Airoha's LE service on the paired address
+     * last, as the app does for an LE Audio pairing.
+     */
+    private suspend fun openAirohaSerial(env: OpenEnv, device: Paired, model: JblModel?): ControlLink {
+        val transport = env.transport
+        val listed = transport.serviceUuids(device.address)?.map { it.lowercase() }
+        val standard = JblRace.SPP_UUID
+        val uuids = serialCandidates(listed, standard)
+        var failure: IOException? = null
+        for (uuid in uuids) {
+            env.note("serial channel $uuid")
+            try {
+                return env.hold(transport.serial(device.address, uuid, env.linkLog)).apply { connect() }
+            } catch (e: IOException) {
+                currentCoroutineContext().ensureActive()
+                failure = e
+                env.log?.invoke("serial channel $uuid: ${e.message}")
+                env.note("failed: ${ConnectionReport.describe(e)}")
+            }
+        }
+        if (model?.leAudio == true && transport.hasLe) {
+            env.note("Airoha's LE service on the paired address")
+            try {
+                return env.hold(transport.gatt(transport.at(device.address), GattSpec(GattUuids.AIROHA, discoverFirst = true), env.linkLog)).apply { connect() }
+            } catch (e: IOException) {
+                currentCoroutineContext().ensureActive()
+                env.note("failed: ${ConnectionReport.describe(e)}")
+                failure = failure ?: e
+            }
+        }
+        throw failure ?: IOException("no serial channel")
+    }
+
+    /** The serial services to try, in order, given the services the pair lists (lower case; null when the system does not say). */
+    internal fun serialCandidates(listed: List<String>?, standard: String): List<String> {
+        val std = standard.lowercase()
+        if (listed == null) return listOf(standard)
+        val hasStd = std in listed
+        val hasAlt = JIELI_SERIAL in listed
+        return when {
+            hasStd && hasAlt -> listOf(standard, JIELI_SERIAL)
+            hasAlt -> listOf(JIELI_SERIAL, standard)
+            else -> listOf(standard)
+        }
+    }
+
+    /**
+     * JieLi's default custom serial service (`SppManager.UUID_DEFAULT_CUSTOM` of JieLi's firmware-update SDK, bundled by QCY's, 1MORE's,
+     * Baseus' and SOUNDPEATS' apps; JBL's app does not name it). The Tune 770NC pair of issue #247 lists it and not `0099-AABBCCDDEEFF`, which
+     * suggests that unit is not the Airoha hardware JBL's app expects; that RACE would be answered on it is a guess.
+     */
+    private const val JIELI_SERIAL = "fe010000-1234-5678-abcd-00805f9b34fb"
 
     /** The checksum of this phone's Bluetooth name, as JBL's security mode 3 writes it (JblAdvert's CRC-16/ARC, low byte first). */
     private fun hostNameCrc(name: String?): ByteArray? {
@@ -146,6 +234,9 @@ class JblDriver(host: DriverHost, private val device: Paired) : TalkDriver<JblFr
         }
         return object : PersonifiHost {
             override val openFit get() = session.personifiOpenFit
+            override val extraTones get() = session.personifiExtraTones
+            override val version1 get() = session.personifiVersion1
+            override fun volume(left: Boolean, value: Float) { session.personifiVolume(left, value); go() }
             override fun begin() { session.personifiBegin(); go() }
             override fun tone(left: Boolean, hz: Int) { session.personifiTone(left, hz); go() }
             override val readyHz get() = session.personifiReadyHz
@@ -159,7 +250,8 @@ class JblDriver(host: DriverHost, private val device: Paired) : TalkDriver<JblFr
     override fun eqSource(device: Paired, model: Model?): EqSource? {
         val session = session ?: return null
         val spec = session.model.eq
-        if (spec?.written != true || (spec.reports && session.eq == null)) return null
+        // The Airoha PEQ is read some time after connecting (a battery poll starts it); until then the screen shows the EQ as not known.
+        if (spec?.written != true || (spec.reports && spec.path != JblEqSpec.Path.AIROHA && session.eq == null)) return null
         val band = JblBandEq(session)
         val target = BandEqTarget(band)
         return EqSource(session, target.layout, target) { current -> this.session?.eq?.let { band.report(it) }?.let { target.reportedAs(it, current) } }

@@ -1,0 +1,477 @@
+{
+  "_about": "The commands of Yandex's own protobuf-over-GATT protocol (the app calls the family 'cherry'; docs/yandex/PROTOCOL.md), read from the Yandex Alice AI app 26.33.0 (the full record, with each class that was read, is data/yandex/research/commands.json). 'command' is the protobuf field number in satelite.Protocol.Request (request), in satelite.Props.DeviceState (property: also the GetProp type), in satelite.action.Action.ActionRequest (action) or in satelite.Protocol.Response (response); 'set' is the field the write uses. Only the first six properties are written by PairFree's rows; the others are read, or never sent (data/unused_ids.json). Nothing here was tried on earbuds: the six captured requests in data/yandex/research/vectors.json come from the research contributor's HCI log.",
+  "wire": {
+    "service": "14bfa8af-f184-4487-ba10-c23450958a95",
+    "write": "14bfa8af-f184-4487-ba10-c23450958a96",
+    "notify": "14bfa8af-f184-4487-ba10-c23450958a97",
+    "mtu": 517,
+    "company_id": 2309,
+    "family_cherry": 23,
+    "family_blueberry": 41,
+    "request_get_props_info": 1,
+    "request_get_prop": 2,
+    "request_set_prop": 3,
+    "request_action": 8,
+    "action_time_sync": 18,
+    "response_get_props_info": 1,
+    "response_get_prop": 2,
+    "response_set_prop": 3,
+    "response_prop_notification": 4,
+    "response_auth_required": 16,
+    "platform_cherry": 23,
+    "platform_nota": 36,
+    "platform_monocle": 37,
+    "platform_monocle_lite": 40,
+    "platform_blueberry": 41
+  },
+  "features": {
+    "request": 1,
+    "property": 2,
+    "action": 3,
+    "response": 4
+  },
+  "commands": [
+    {
+      "id": "request_get_props_info",
+      "feature": "request",
+      "command": 1,
+      "set": 1,
+      "note": "Request field 1"
+    },
+    {
+      "id": "request_get_prop",
+      "feature": "request",
+      "command": 2,
+      "set": 2,
+      "note": "Request field 2"
+    },
+    {
+      "id": "request_set_prop",
+      "feature": "request",
+      "command": 3,
+      "set": 3,
+      "note": "Request field 3"
+    },
+    {
+      "id": "request_ota",
+      "feature": "request",
+      "command": 5,
+      "set": 5,
+      "note": "Request field 5"
+    },
+    {
+      "id": "request_activation",
+      "feature": "request",
+      "command": 6,
+      "set": 6,
+      "note": "Request field 6"
+    },
+    {
+      "id": "request_log",
+      "feature": "request",
+      "command": 7,
+      "set": 7,
+      "note": "Request field 7"
+    },
+    {
+      "id": "request_action",
+      "feature": "request",
+      "command": 8,
+      "set": 8,
+      "note": "Request field 8"
+    },
+    {
+      "id": "request_get_hardware",
+      "feature": "request",
+      "command": 9,
+      "set": 9,
+      "note": "Request field 9"
+    },
+    {
+      "id": "request_set_hardware",
+      "feature": "request",
+      "command": 10,
+      "set": 10,
+      "note": "Request field 10"
+    },
+    {
+      "id": "request_session_start",
+      "feature": "request",
+      "command": 11,
+      "set": 11,
+      "note": "Request field 11"
+    },
+    {
+      "id": "request_factory",
+      "feature": "request",
+      "command": 13,
+      "set": 13,
+      "note": "Request field 13"
+    },
+    {
+      "id": "prop_battery",
+      "feature": "property",
+      "command": 1,
+      "set": 1,
+      "notification": 1,
+      "note": "DeviceState field 1; GetProp type 1"
+    },
+    {
+      "id": "prop_anc",
+      "feature": "property",
+      "command": 2,
+      "set": 2,
+      "notification": 2,
+      "note": "DeviceState field 2; GetProp type 2"
+    },
+    {
+      "id": "prop_equalizer",
+      "feature": "property",
+      "command": 3,
+      "set": 3,
+      "notification": 3,
+      "note": "DeviceState field 3; GetProp type 3"
+    },
+    {
+      "id": "prop_ai_voice",
+      "feature": "property",
+      "command": 4,
+      "set": 4,
+      "notification": 4,
+      "note": "DeviceState field 4; GetProp type 4"
+    },
+    {
+      "id": "prop_device_info",
+      "feature": "property",
+      "command": 5,
+      "notification": 5,
+      "note": "DeviceState field 5; GetProp type 5"
+    },
+    {
+      "id": "prop_gestures",
+      "feature": "property",
+      "command": 6,
+      "set": 6,
+      "notification": 6,
+      "note": "DeviceState field 6; GetProp type 6"
+    },
+    {
+      "id": "prop_bluetooth_devices",
+      "feature": "property",
+      "command": 7,
+      "notification": 7,
+      "note": "DeviceState field 7; GetProp type 7"
+    },
+    {
+      "id": "prop_ear_detect",
+      "feature": "property",
+      "command": 8,
+      "set": 8,
+      "notification": 8,
+      "note": "DeviceState field 8; GetProp type 8"
+    },
+    {
+      "id": "prop_multipoint",
+      "feature": "property",
+      "command": 9,
+      "set": 9,
+      "notification": 9,
+      "note": "DeviceState field 9; GetProp type 9"
+    },
+    {
+      "id": "prop_music_volume",
+      "feature": "property",
+      "command": 10,
+      "notification": 10,
+      "note": "DeviceState field 10; GetProp type 10"
+    },
+    {
+      "id": "prop_audio_storage_info",
+      "feature": "property",
+      "command": 11,
+      "notification": 11,
+      "note": "DeviceState field 11; GetProp type 11"
+    },
+    {
+      "id": "prop_speaker",
+      "feature": "property",
+      "command": 12,
+      "notification": 12,
+      "note": "DeviceState field 12; GetProp type 12"
+    },
+    {
+      "id": "prop_security",
+      "feature": "property",
+      "command": 13,
+      "notification": 13,
+      "note": "DeviceState field 13; GetProp type 13"
+    },
+    {
+      "id": "action_play",
+      "feature": "action",
+      "command": 1,
+      "set": 1,
+      "note": "ActionRequest field 1"
+    },
+    {
+      "id": "action_pause",
+      "feature": "action",
+      "command": 2,
+      "set": 2,
+      "note": "ActionRequest field 2"
+    },
+    {
+      "id": "action_forward",
+      "feature": "action",
+      "command": 3,
+      "set": 3,
+      "note": "ActionRequest field 3"
+    },
+    {
+      "id": "action_backward",
+      "feature": "action",
+      "command": 4,
+      "set": 4,
+      "note": "ActionRequest field 4"
+    },
+    {
+      "id": "action_reset_to_default",
+      "feature": "action",
+      "command": 5,
+      "set": 5,
+      "note": "ActionRequest field 5"
+    },
+    {
+      "id": "action_answer_call",
+      "feature": "action",
+      "command": 6,
+      "set": 6,
+      "note": "ActionRequest field 6"
+    },
+    {
+      "id": "action_hang_call",
+      "feature": "action",
+      "command": 7,
+      "set": 7,
+      "note": "ActionRequest field 7"
+    },
+    {
+      "id": "action_assistant_play",
+      "feature": "action",
+      "command": 8,
+      "set": 8,
+      "note": "ActionRequest field 8"
+    },
+    {
+      "id": "action_find_earphone",
+      "feature": "action",
+      "command": 9,
+      "set": 9,
+      "note": "ActionRequest field 9"
+    },
+    {
+      "id": "action_phone_call",
+      "feature": "action",
+      "command": 10,
+      "set": 10,
+      "note": "ActionRequest field 10"
+    },
+    {
+      "id": "action_get_ear_sensor_data",
+      "feature": "action",
+      "command": 11,
+      "set": 11,
+      "note": "ActionRequest field 11"
+    },
+    {
+      "id": "action_set_volume_level",
+      "feature": "action",
+      "command": 12,
+      "set": 12,
+      "note": "ActionRequest field 12"
+    },
+    {
+      "id": "action_disconnect_bt_device",
+      "feature": "action",
+      "command": 13,
+      "set": 13,
+      "note": "ActionRequest field 13"
+    },
+    {
+      "id": "action_connect_bt_device",
+      "feature": "action",
+      "command": 14,
+      "set": 14,
+      "note": "ActionRequest field 14"
+    },
+    {
+      "id": "action_forget_bt_device",
+      "feature": "action",
+      "command": 15,
+      "set": 15,
+      "note": "ActionRequest field 15"
+    },
+    {
+      "id": "action_sync_quasar_config",
+      "feature": "action",
+      "command": 16,
+      "set": 16,
+      "note": "ActionRequest field 16"
+    },
+    {
+      "id": "action_transmit_audio",
+      "feature": "action",
+      "command": 17,
+      "set": 17,
+      "note": "ActionRequest field 17"
+    },
+    {
+      "id": "action_time_sync",
+      "feature": "action",
+      "command": 18,
+      "set": 18,
+      "note": "ActionRequest field 18"
+    },
+    {
+      "id": "action_get_stored_audio_segment",
+      "feature": "action",
+      "command": 19,
+      "set": 19,
+      "note": "ActionRequest field 19"
+    },
+    {
+      "id": "action_transmit_stored_audio",
+      "feature": "action",
+      "command": 20,
+      "set": 20,
+      "note": "ActionRequest field 20"
+    },
+    {
+      "id": "action_remove_stored_audio",
+      "feature": "action",
+      "command": 21,
+      "set": 21,
+      "note": "ActionRequest field 21"
+    },
+    {
+      "id": "action_reset_case_max_level",
+      "feature": "action",
+      "command": 23,
+      "set": 23,
+      "note": "ActionRequest field 23"
+    },
+    {
+      "id": "action_switch_to_shipping_mode",
+      "feature": "action",
+      "command": 24,
+      "set": 24,
+      "note": "ActionRequest field 24"
+    },
+    {
+      "id": "action_get_embedded_audio_count",
+      "feature": "action",
+      "command": 25,
+      "set": 25,
+      "note": "ActionRequest field 25"
+    },
+    {
+      "id": "action_get_embedded_audio_info",
+      "feature": "action",
+      "command": 26,
+      "set": 26,
+      "note": "ActionRequest field 26"
+    },
+    {
+      "id": "action_play_embedded_audio",
+      "feature": "action",
+      "command": 27,
+      "set": 27,
+      "note": "ActionRequest field 27"
+    },
+    {
+      "id": "action_get_audio_config",
+      "feature": "action",
+      "command": 28,
+      "set": 28,
+      "note": "ActionRequest field 28"
+    },
+    {
+      "id": "action_set_audio_config",
+      "feature": "action",
+      "command": 29,
+      "set": 29,
+      "note": "ActionRequest field 29"
+    },
+    {
+      "id": "action_reboot_device",
+      "feature": "action",
+      "command": 30,
+      "set": 30,
+      "note": "ActionRequest field 30"
+    },
+    {
+      "id": "action_transmit_stored_events",
+      "feature": "action",
+      "command": 31,
+      "set": 31,
+      "note": "ActionRequest field 31"
+    },
+    {
+      "id": "action_remove_stored_events",
+      "feature": "action",
+      "command": 32,
+      "set": 32,
+      "note": "ActionRequest field 32"
+    },
+    {
+      "id": "response_prop_notification",
+      "feature": "response",
+      "command": 4,
+      "notification": 4,
+      "note": "Response field 4"
+    },
+    {
+      "id": "response_ancs_notification",
+      "feature": "response",
+      "command": 9,
+      "notification": 9,
+      "note": "Response field 9"
+    },
+    {
+      "id": "response_event",
+      "feature": "response",
+      "command": 12,
+      "notification": 12,
+      "note": "Response field 12"
+    },
+    {
+      "id": "response_session_start_response",
+      "feature": "response",
+      "command": 15,
+      "notification": 15,
+      "note": "Response field 15"
+    },
+    {
+      "id": "response_auth_required",
+      "feature": "response",
+      "command": 16,
+      "notification": 16,
+      "note": "Response field 16"
+    }
+  ],
+  "models": [
+    {
+      "name": "Yandex Drops",
+      "kind": "earbuds",
+      "transport": [
+        "GATT on the classic radio (BR/EDR)"
+      ],
+      "bluetooth_names": [
+        "Яндекс Дропс"
+      ],
+      "chip": "",
+      "tested": false,
+      "note": "The name is the Bluetooth name in the user's report (issue #249) and the app's own strings (cherry_device_title, iot_location_permission_description_details). The app holds no product table: the family is the advertisement's manufacturer data (company 0x0905, first byte 0x17 cherry or 0x29 blueberry) and DeviceInfo.platform (Cherry 23, Blueberry 41)."
+    }
+  ]
+}

@@ -39,7 +39,13 @@ internal class JblHarmanKit(private val model: JblModel, private val clock: () -
     internal val leAudio = if (has(LE_AUDIO)) JblLeAudio(model.family == JblModel.Family.P4, model.family == JblModel.Family.AIROHA) else null
 
     // PersoniFi's switch and the messages around its hearing test (A1, or protocol 4's features 7680 to 7684).
-    internal val personifi = if (has(PERSONIFI)) JblPersonifiMode(model.family == JblModel.Family.P4, model.family == JblModel.Family.AIROHA) else null
+    internal val personifi = if (has(PERSONIFI)) {
+        JblPersonifiMode(
+            p4 = model.family == JblModel.Family.P4,
+            race = model.family == JblModel.Family.AIROHA,
+            statusOnly = model.pids == listOf(0x2124), // Live 775NC, observed on 1.4.0
+        )
+    } else null
 
     fun raceReads(): List<JblFrame> = kr?.reads().orEmpty() + (if (kr != null) personifi?.reads().orEmpty() + leAudio?.reads().orEmpty() else emptyList())
     fun raceHandles(id: Int): Boolean = kr?.handles(id) == true || (personifi != null && id in PERSONIFI_RACE) || (leAudio != null && id == JblRace.HM_PASSTHROUGH)

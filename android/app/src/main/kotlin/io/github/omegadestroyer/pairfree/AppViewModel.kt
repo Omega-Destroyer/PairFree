@@ -286,11 +286,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
     /** Paired devices that are not listed, read when the user asks about one that is missing. */
     fun unlistedDevices() = hub.unlistedDevices()
 
+    /** Scans for the adverts that place renamed earbuds (needs BLUETOOTH_SCAN, asked by the screen); the number placed, or null when it could not run. */
+    suspend fun scanForRenamed(): Int? = hub.scanForRenamed().also { refreshPaired() }
+
     fun unlistedReport(missing: Hub.Unlisted): String {
         val app = getApplication<Application>()
         val version = app.packageManager.getPackageInfo(app.packageName, 0).versionName
         val phone = "${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})"
-        return UnlistedReport.text(missing.device, missing.verdict, "PairFree $version", phone, ISSUES)
+        return UnlistedReport.text(missing.device, missing.verdict, "PairFree $version", phone, ISSUES, hub.lastScan?.text())
     }
 
     /**

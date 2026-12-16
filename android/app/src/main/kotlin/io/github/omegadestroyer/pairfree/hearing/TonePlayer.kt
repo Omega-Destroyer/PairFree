@@ -31,6 +31,9 @@ class TonePlayer(context: Context) {
     val bluetoothOutput: Boolean
         get() = audio.getDevices(AudioManager.GET_DEVICES_OUTPUTS).any { it.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP || it.type == BLE_HEADSET }
 
+    /** True while the phone's media volume is at 0, where no tone can be heard (JBL's wizards ask for it to be turned up first, `pls_turn_up_volume`). */
+    val volumeOff: Boolean get() = audio.getStreamVolume(AudioManager.STREAM_MUSIC) <= 0
+
     fun begin() {
         if (savedVolume == null) savedVolume = audio.getStreamVolume(AudioManager.STREAM_MUSIC)
         audio.setStreamVolume(AudioManager.STREAM_MUSIC, audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC), 0)

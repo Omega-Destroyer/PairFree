@@ -113,4 +113,31 @@ class JblPersonifi1Test {
         assertEquals("aa4703010200", frames.last())
         assertTrue(frames.size > 2)
     }
+
+    @Test
+    fun aTuningGoesBeforeTheTestsBandsAndEveryGainIsHeldToSixDb() {
+        val test = JblPersonifi1.curve(all(20f), all(20f))
+        val tuned = JblPersonifi1.tuned(test, JblPersonifi1Tuning.Preference.MARTIN_GARRIX)
+        assertEquals(6 + test.left.size, tuned.left.size)
+        assertEquals(124.5, tuned.left.first().freq)
+        // Martin Garrix's 11817 Hz band is -9.9 dB in the app's table.
+        assertEquals(-6.0, tuned.left[5].gain)
+        assertEquals(test.left.map { it.freq }, tuned.left.drop(6).map { it.freq })
+        assertEquals(test.left.size, JblPersonifi1.tuned(test, JblPersonifi1Tuning.Preference.NONE).left.size)
+        // Flat sliders are no tuning; any one of them brings all six.
+        assertEquals(test.left.size, JblPersonifi1.tuned(test, JblPersonifi1Tuning.Preference.OWN, List(6) { 0f }).left.size)
+        val own = JblPersonifi1.tuned(test, JblPersonifi1Tuning.Preference.OWN, listOf(2f, 0f, 0f, 0f, 0f, 0f)).left.take(6)
+        assertEquals(listOf(64.0, 200.0, 600.0, 1800.0, 5600.0, 12000.0), own.map { it.freq })
+        assertEquals(listOf(0.45, 0.5, 0.5, 0.5, 0.5, 0.5), own.map { it.q })
+    }
+
+    @Test
+    fun theAgeAndGenderGiveOneBandWithinTheTablesAges() {
+        val young = JblPersonifi1.profile(5, false).left.single()
+        assertEquals(12000.0, young.freq)
+        assertEquals(0.038947, young.gain)
+        val old = JblPersonifi1.profile(99, false).left.single()
+        assertEquals(2000.0, old.freq)
+        assertEquals(8.0, old.gain)
+    }
 }

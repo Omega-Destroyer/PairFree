@@ -473,7 +473,7 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
     }
 
     /**
-     * The AI noise cancelling (items 54 to 56, the panel's "AI Scene Noise Cancellation" row; the layout is the contributor's reading of QCY Audio 1.2.3): the switch, then the nine cells of its matrix, one for each
+     * The AI noise cancelling (items 54 to 56, the panel's "AI Scene Noise Cancellation" row; the layout is checked against QCY Audio 1.2.2): the switch, then the nine cells of its matrix, one for each
      * activity (standing, walking, running) and noise level (low, medium, high). A cell holds what the earbuds should do there.
      */
     private fun aiRows(): List<Setting> {

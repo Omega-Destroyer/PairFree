@@ -386,11 +386,9 @@
     <string name="seal_check_fair">Étanchéité moyenne</string>
     <string name="seal_check_poor">Mauvaise étanchéité</string>
     <string name="seal_check_advice">Pour une étanchéité moyenne ou mauvaise, ajustez l’écouteur ou essayez une autre taille d’embout et relancez la vérification. Les niveaux sont propres à PairFree, comparez donc les deux écouteurs entre eux.</string>
-    <string name="oneplus_hearing_intro">Les écouteurs jouent une tonalité pour chacun des douze points, six hauteurs dans chaque écouteur. Déplacez le curseur au niveau le plus bas auquel vous entendez encore la tonalité, puis appuyez sur Suivant. Trouvez un endroit calme et mettez les deux écouteurs. À la fin, les écouteurs calculent votre amélioration auditive et l’activent.</string>
     <string name="oneplus_hearing_point">Écouteur %1$s, hauteur %2$d sur %3$d</string>
     <string name="oneplus_hearing_listen">Baissez le curseur jusqu’à ce que la tonalité disparaisse, puis remontez-le un peu.</string>
     <string name="oneplus_hearing_next">Suivant</string>
-    <string name="oneplus_hearing_finish">Terminer et appliquer</string>
     <string name="oneplus_hearing_done">Terminé. Les écouteurs ont votre amélioration auditive et elle est activée ; le commutateur de l’onglet Son la désactive.</string>
     <string name="finder_open">Ouvrir la localisation</string>
     <string name="finder_title">Localiser les écouteurs</string>

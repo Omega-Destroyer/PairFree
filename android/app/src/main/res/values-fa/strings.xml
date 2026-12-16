@@ -322,11 +322,9 @@
     <string name="seal_check_fair">چفت‌شدگی متوسط</string>
     <string name="seal_check_poor">چفت‌شدگی ضعیف</string>
     <string name="seal_check_advice">در صورت متوسط یا ضعیف بودن چفت‌شدگی، ایرباد را در گوش تنظیم کنید یا سایز دیگری از سری سیلیکونی را امتحان کرده و دوباره بررسی را انجام دهید. این سطوح مربوط به خود PairFree است، بنابراین دو ایرباد را با یکدیگر مقایسه کنید.</string>
-    <string name="oneplus_hearing_intro">ایربادها برای دوازده نقطه (شش فرکانس در هر ایرباد) یک صدای بوق پخش می‌کنند. نوار لغزنده را به آرام‌ترین سطحی ببرید که هنوز صدای بوق را می‌شنوید، سپس روی «بعدی» بزنید. به یک مکان ساکت بروید و هر دو ایرباد را در گوش بگذارید. در پایان، ایربادها تنظیمات تقویت شنوایی شما را محاسبه کرده و آن را روشن می‌کنند.</string>
     <string name="oneplus_hearing_point">ایرباد %1$s، فرکانس %2$d از %3$d</string>
     <string name="oneplus_hearing_listen">نوار لغزنده را آن‌قدر پایین بیاورید تا صدای بوق محو شود، سپس کمی آن را بالا ببرید.</string>
     <string name="oneplus_hearing_next">بعدی</string>
-    <string name="oneplus_hearing_finish">پایان و اعمال</string>
     <string name="oneplus_hearing_done">تمام شد. پروفایل تقویت شنوایی شما در ایربادها ذخیره و فعال شد؛ از طریق کلید موجود در زبانه «صدا» می‌توانید آن را خاموش کنید.</string>
     <string name="finder_open">یافتن صدای دلخواه من (A/B)</string>
     <string name="finder_title">یافتن صدای دلخواه من</string>

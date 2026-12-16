@@ -394,11 +394,9 @@
     <string name="seal_check_fair">Среднее прилегание</string>
     <string name="seal_check_poor">Плохое прилегание</string>
     <string name="seal_check_advice">При среднем или плохом прилегании поправьте наушник или попробуйте амбушюр другого размера и повторите проверку. Уровни у PairFree свои, поэтому сравнивайте наушники друг с другом.</string>
-    <string name="oneplus_hearing_intro">Наушники играют тон на каждой из двенадцати точек, по шесть частот в каждом наушнике. Двигайте ползунок до самого тихого уровня, на котором вы ещё слышите тон, и нажимайте «Далее». Найдите тихое место и наденьте оба наушника. В конце наушники рассчитают ваше улучшение слуха и включат его.</string>
     <string name="oneplus_hearing_point">%1$s наушник, частота %2$d из %3$d</string>
     <string name="oneplus_hearing_listen">Опускайте ползунок, пока тон не исчезнет, потом немного поднимите.</string>
     <string name="oneplus_hearing_next">Далее</string>
-    <string name="oneplus_hearing_finish">Завершить и применить</string>
     <string name="oneplus_hearing_done">Готово. Наушники получили ваше улучшение слуха, и оно включено; переключатель на вкладке «Звук» выключает его.</string>
     <string name="finder_open">Найти свой звук (A/B)</string>
     <string name="finder_title">Найти свой звук</string>

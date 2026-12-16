@@ -107,7 +107,28 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
     public fun hearingTest(name: String): OneplusHearingTest? {
         if (model?.switches?.contains(OneplusHearingTest.ENHANCEMENT_FEATURE) != true) return null
         val uid = kotlin.random.Random.nextInt(1, Int.MAX_VALUE)
-        return OneplusHearingTest({ command, payload -> next(command, *payload) }, uid, name)
+        val kind = when (model?.hearing) {
+            "ask" -> OneplusHearingTest.Kind.ASK
+            "realme" -> OneplusHearingTest.Kind.FINE_SLIDER
+            else -> OneplusHearingTest.Kind.SLIDER
+        }
+        return OneplusHearingTest({ command, payload -> next(command, *payload) }, uid, name, kind, model?.earScan == true) { scans[uid] }
+    }
+
+    /** The ear scans the earbuds have sent (notification event 14), by the id of the test that asked. */
+    private val scans = mutableMapOf<Int, ByteArray>()
+
+    /**
+     * Event 14 (`0204`: `14, action, length (two bytes, low first), data, id (big-endian)`) is the ear scan's result (HeyMelody's and realme Link's
+     * `parseEarScanResult`). The data is kept as it came: the apps send it back untouched.
+     */
+    private fun earScanEvent(d: ByteArray) {
+        if (d.size < 8 || d[0].toInt() != EAR_SCAN_EVENT) return
+        val length = (d[2].toInt() and 0xFF) or ((d[3].toInt() and 0xFF) shl 8)
+        if (length == 0 || d.size < 4 + length + 4) return
+        var uid = 0
+        for (i in 0 until 4) uid = (uid shl 8) or (d[4 + length + i].toInt() and 0xFF)
+        scans[uid] = d.copyOfRange(4, 4 + length)
     }
 
     /** The reads that open the conversation, in order. The vendor id is FFFF as HeyMelody sends it on every profile. */
@@ -151,6 +172,7 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
         if (!p.response) {
             if (p.command == OneplusCommand.EVENT) fitEvent(p.payload)
             if (p.command == OneplusCommand.EVENT) personalNoiseEvent(p.payload)
+            if (p.command == OneplusCommand.EVENT) earScanEvent(p.payload)
             // A noise change pushed by the earbuds (event 3, HeyMelody's NotificationCommandManager): `03, 01, type, bitmap...` is the current mode
             // in CurrentNoiseModeInfo's layout, `03, 02, type, value...` the long press's cycle; both laid out as the 010C reply after its status byte.
             if (p.command == OneplusCommand.EVENT && p.payload.firstOrNull()?.toInt() == NOISE_EVENT) noise(p.payload)
@@ -853,6 +875,7 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
         private const val FIT_EVENT = 4
         private const val NOISE_EVENT = 3
         private const val PERSONAL_EVENT = 11
+        private const val EAR_SCAN_EVENT = 14
         private const val PERSONAL_FEATURE = 12
         public const val PERSONAL_TEST_KEY: String = "op_personal_noise_test"
         public const val PERSONAL_APPLY_KEY: String = "op_personal_noise_apply"
@@ -882,7 +905,7 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
             OneplusCommand.TYPED_NOISE, OneplusCommand.EQ_PRESET, OneplusCommand.EVENT_LIST, OneplusCommand.SWITCHES,
             OneplusCommand.SET_NOISE, OneplusCommand.SET_EQ_PRESET, OneplusCommand.SET_SWITCH, OneplusCommand.KEYS, OneplusCommand.SET_KEYS, OneplusCommand.CUSTOM_EQ, OneplusCommand.SET_CUSTOM_EQ, OneplusCommand.SPATIAL, OneplusCommand.SET_SPATIAL, OneplusCommand.FIND,
             OneplusCommand.MULTI_CONNECT, OneplusCommand.VOLUME, OneplusCommand.TAP_LEVEL, OneplusCommand.HEAD_MOTION,
-            OneplusCommand.BASS, OneplusCommand.BASS_BANDS, OneplusCommand.SET_BASS, OneplusCommand.VOLUME_ENHANCER, OneplusCommand.SET_VOLUME_ENHANCER, OneplusCommand.PERSONAL_NOISE_EXISTS, OneplusCommand.SET_PERSONAL_NOISE, OneplusCommand.CODEC, OneplusCommand.CODEC_LIST, OneplusCommand.SET_CODEC, OneplusCommand.SET_EVENT, OneplusCommand.SET_EVENTS, OneplusCommand.SET_FIT, OneplusCommand.SET_HEARING_STATUS, OneplusCommand.SET_HEARING_DETECT, OneplusCommand.SET_MULTI_CONNECT, OneplusCommand.SET_VOLUME, OneplusCommand.SET_TAP_LEVEL, OneplusCommand.SET_HEAD_MOTION,
+            OneplusCommand.BASS, OneplusCommand.BASS_BANDS, OneplusCommand.SET_BASS, OneplusCommand.VOLUME_ENHANCER, OneplusCommand.SET_VOLUME_ENHANCER, OneplusCommand.PERSONAL_NOISE_EXISTS, OneplusCommand.SET_PERSONAL_NOISE, OneplusCommand.CODEC, OneplusCommand.CODEC_LIST, OneplusCommand.SET_CODEC, OneplusCommand.SET_EVENT, OneplusCommand.SET_EVENTS, OneplusCommand.SET_FIT, OneplusCommand.SET_HEARING_STATUS, OneplusCommand.SET_HEARING_DETECT, OneplusCommand.SET_EAR_SCAN, OneplusCommand.SET_MULTI_CONNECT, OneplusCommand.SET_VOLUME, OneplusCommand.SET_TAP_LEVEL, OneplusCommand.SET_HEAD_MOTION,
         )
     }
 }

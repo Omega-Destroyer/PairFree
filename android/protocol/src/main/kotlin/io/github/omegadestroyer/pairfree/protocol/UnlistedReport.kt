@@ -17,7 +17,7 @@ public object UnlistedReport {
     )
 
     /** [verdict] says why the device is not listed. */
-    public fun text(device: Device, verdict: String, app: String, phone: String, issues: String): String = listOf(
+    public fun text(device: Device, verdict: String, app: String, phone: String, issues: String, scan: String? = null): String = listOf(
         "PairFree report of a paired device it does not list",
         "Paste this whole report into a new issue at",
         "$issues to help find out why, or to ask for the model.",
@@ -29,6 +29,8 @@ public object UnlistedReport {
         "Type:            ${device.type}",
         "Its services:    ${device.services.map { it.lowercase() }.sorted().joinToString().ifEmpty { "none known to Android" }}",
         "Why not listed:  $verdict",
+        // What the scan for renamed earbuds saw, counts only (AdvertScanSummary): tells no adverts from adverts of another address.
+        "Scan:            ${scan ?: "not run"}",
         "App:             $app",
         "Phone:           $phone",
     ).joinToString("\n", postfix = "\n")

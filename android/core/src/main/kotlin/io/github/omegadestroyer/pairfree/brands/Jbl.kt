@@ -27,6 +27,7 @@ import io.github.omegadestroyer.pairfree.protocol.jbl.JblSession
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblTalk
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblWallClock
 import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
+import io.github.omegadestroyer.pairfree.protocol.jbl.JblAdvertRule
 import kotlinx.io.IOException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -41,6 +42,9 @@ object JblSpec : BrandSpec(Brand.JBL) {
 
     /** JBL's LE models may need a scan to be found (docs/jbl/PROTOCOL.md section 3). */
     override val needsScan: Boolean get() = true
+
+    /** A renamed pair is placed by the advert that carries its address (docs/DESIGN.md, Finding the earbuds). */
+    override val placeByAdvert get() = JblAdvertRule
 
     override fun eqNote(device: Paired): EqNote = EqNote.JBL
 

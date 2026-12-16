@@ -39,6 +39,10 @@ tried on a MeloBuds N70. The model list and what each model offers come from QCY
 [Quicky](https://github.com/hui1601/Quicky) by hui1601 recorded it. None of QCY's code is in PairFree.
 `docs/qcy/PROTOCOL.md` describes the protocol.
 
+## Renamed earbuds
+
+QCY earbuds renamed in Android's Bluetooth settings, or by QCY's own app, can carry a name that says nothing. If PairFree does not list yours, open the connect screen, tap **Missing your earbuds?** and then **Find renamed earbuds by scanning**. PairFree asks for the permission to find nearby devices then (never used for your location), listens for your earbuds' Bluetooth adverts for about ten seconds, as QCY's app does, and lists the pair under the name you gave it. Take the earbuds out of the case and keep them near the phone while it looks.
+
 ## Help wanted
 
 A device report from any QCY model helps:

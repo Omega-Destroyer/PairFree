@@ -361,11 +361,9 @@
     <string name="seal_check_fair">Mittlere Dichtung</string>
     <string name="seal_check_poor">Schlechte Dichtung</string>
     <string name="seal_check_advice">Bei einer mittleren oder schlechten Dichtung: Richte den Ohrhörer neu aus oder probiere eine andere Ohrstück-Größe und prüfe erneut. Die Stufen stammen von PairFree, vergleiche deshalb die beiden Ohrhörer miteinander.</string>
-    <string name="oneplus_hearing_intro">Die Ohrhörer spielen an zwölf Punkten je einen Ton, sechs Tonhöhen pro Ohrhörer. Verschiebe den Regler auf die leiseste Stufe, bei der du den Ton noch hörst, und tippe dann auf Weiter. Suche einen ruhigen Ort und setze beide Ohrhörer ein. Am Ende berechnen die Ohrhörer deine Hörverbesserung und schalten sie ein.</string>
     <string name="oneplus_hearing_point">Ohrhörer %1$s, Tonhöhe %2$d von %3$d</string>
     <string name="oneplus_hearing_listen">Senke den Regler, bis der Ton verschwindet, und hebe ihn dann etwas an.</string>
     <string name="oneplus_hearing_next">Weiter</string>
-    <string name="oneplus_hearing_finish">Abschließen und anwenden</string>
     <string name="oneplus_hearing_done">Fertig. Die Ohrhörer haben deine Hörverbesserung gespeichert, und sie ist eingeschaltet; der Schalter im Reiter „Klang“ schaltet sie aus.</string>
     <string name="finder_open">Meinen Klang finden (A/B)</string>
     <string name="finder_title">Meinen Klang finden</string>

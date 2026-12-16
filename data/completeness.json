@@ -3064,8 +3064,8 @@
       "models": [
         "models with the Golden Sound or Hear ID flow"
       ],
-      "status": "open",
-      "what": "Still to build, read 2026-12-15: the Hear ID audition (040E action 1 start with the saved infos and uid, 2 stop) and the ear scan (Z, b0, D1=0415, U3, f1), and the binary-search detection with heard and not-heard buttons: PairFree's slider test already writes the same tone (03 01 device type dB) and save records. Not blocked: the commands are read, the screens are not built.",
+      "status": "built",
+      "what": "Built 2026-12-16 from realme Link 5.8.811.2814 (and HeyMelody 117.6.6 for the scan): the audition and save step on every model with the hearing test, the ear scan (040D 4, event 14, 0415) on realme's four Golden Sound models and HeyMelody's 32 models with earScan, realme's own 25-step slider, and Hear ID's heard or not heard search on the Buds Air 3 (docs/oneplus/PROTOCOL.md sections 12 and 14). Source analysis only: untried on earbuds. | Earlier: Still to build, read 2026-12-15: the Hear ID audition (040E action 1 start with the saved infos and uid, 2 stop) and the ear scan (Z, b0, D1=0415, U3, f1), and the binary-search detection with heard and not-heard buttons: PairFree's slider test already writes the same tone (03 01 device type dB) and save records. Not blocked: the commands are read, the screens are not built.",
       "reported": "realme Link audit, 2026-12-15",
       "read": [
         {

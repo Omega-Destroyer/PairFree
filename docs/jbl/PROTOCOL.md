@@ -501,6 +501,22 @@ swings about 11 % either way about ten times a second; 3 dB quieter for each sec
 scale: 250 Hz -0.5, 500 -14, 750 -17, 1000 -20, 1500 -19, 2000 -18.5, 3000 -17, 4000 -15.5, 6000 -20, 8000 -11.5, 10000 -7.5, 12000 -2.5. PairFree makes its own tone to that description (`JblWarble`) and ships none of the files.
 Phone volume is set to the top for the test, as PairFree's other hearing tests do (`TonePlayer.begin`); how the app handles volume belongs to the wizard's other pages, listed as open below.
 
+**PersoniFi 2.0 and 3.0** (2026-12-15, issues #401 and #402, a Live 775NC; read in JBL Headphones 5.37.10, checked against a trace of 5.38.2). JBL's app has two hearing test wizards and the product list picks one:
+`AppUtils.isSupportPersonifi3` is true only where the product's `personifiConfig.personifiVersion` is 3, and the default is 2 (`cn.u`). The Live Flex, Live 670NC, 675NC, 770NC and 775NC have no version in their `personifiConfig`
+and the Club One, Tour One M2 and Tour Pro 2 have no `personifiConfig` at all, so they run the 2.0 wizard (`uj.k`, the pages in `vj`); every other model with the card is version 3 (`sk.q`, this section above). The 2.0 wizard
+tests the nine frequencies only (250 Hz, 500 Hz, 1, 2, 4, 6, 8, 10 and 12 kHz, left ear then right, no extra 750 Hz, 1.5 kHz and 3 kHz tones) and tells the earbuds the tone with a test file number, `A1` id 4 with 1 to 9 in that
+order (`uj.k.a2`; the right ear's tones use the same numbers again, `Q1`), never the side and the frequency (ids 5 and 6) and never the setup flow: the pages before the tones write the hearing test mode on (`aaa103000201`, id 2 = 1; `vj.n.I1`,
+`vj.s.q1`), the wizard waits for an answer carrying a file number from 1 to 9 (`uj.k` `handleMessage` polls every 500 ms; the answer's number is only checked to be in range), and leaving or finishing writes the test mode 0
+(`aaa103000200`). Its curve is not the 3.0 library's: `uj.k.k2` builds 16 bands with `gj.b` (`fj.f`, `fj.h`, `hj.g`) and the design curve's calibration (`ak.k.a`), which PairFree has not ported; until it is, the curve PairFree writes for these
+eight models is the 3.0 library's (registry `jbl-personifi2-curve`). The Live 775NC's trace (issue #401, firmware 1.4.0) fits: PairFree 0.24.1 wrote the test and flow on, then the side and frequency, and the headset answered with the flow at 0
+(`aaa103020300`) and never a frequency; JBL's app wrote the test mode only and read the status (`aaa10101`, answered `aaa1050201010201`). PairFree now sends the 2.0 messages on those eight models (`JblPersonifiMode` with `fileTones`, devices.json
+setting `personifi_2`, `JblModel.personifiVersion`): the file number and a status read for each tone, and a tone counts as ready when an answer carries a file number from 1 to 9, or the status answer after the write says the test is still on (the
+trace shows the status answer; the file echo of 5.37.10 is not in it, and 5.38.2's own code was not available to read, only 5.37.10's). Pull request #403 did the second half for that one model with a per-product-id flag. The headset's file
+numbers were never seen answered, so this is not tried on a headset. Why every tone ran to its end (#402), not settled: the app's strings tell the user to "Adjust the volume to a level that you can barely hear the tone" (`press_next_on_threshold`, `formal_listening_demo_text_2`) and
+that "We will manage the volume during the test" (`manage_volume`), and no code of the wizards sets the phone's media volume (`com.jbl.personifi3.newui.base.a` only reacts to it reaching 0), so the user's own level before the test decides where
+the 3 dB a second fade drops out of hearing. PairFree sets the phone to the top for the test (`TonePlayer.begin`), which keeps the whole fade audible; the likely cause, not proven (the pages that use those strings were not traced to their code
+and the headset's output was not measured). Open: `jbl-personifi-volume-threshold-page`.
+
 **What PairFree builds** (all 30 models with the card): `JblPersonifiRun` (the order of the tones, the extra ones, the scale), `JblWarble`, the screen
 (`JblPersonifiScreen`: hold while the tone is heard, let go when it is gone; the seconds held give the level, `caldB`; a tone that plays out counts as heard to the end; a button back one tone), the write and the switch. Never tried on JBL earbuds.
 

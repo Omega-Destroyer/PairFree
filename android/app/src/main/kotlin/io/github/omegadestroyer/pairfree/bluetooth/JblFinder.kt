@@ -71,8 +71,9 @@ class JblFinder(private val adapter: BluetoothAdapter, private val log: ((String
                 val data = record.getManufacturerSpecificData(JblAdvert.COMPANY) ?: record.getServiceData(HARMAN_SERVICE) ?: return
                 seen++
                 val found = result.device
-                if (JblAdvert.pid(data)?.let { it in model.pids } == true) ours++
-                val score = if (found.address.equals(address, ignoreCase = true) && JblAdvert.pid(data)?.let { it in model.pids } == true) {
+                val oursNow = JblAdvert.isModel(data, model)
+                if (oursNow) ours++
+                val score = if (found.address.equals(address, ignoreCase = true) && oursNow) {
                     SAME_ADDRESS
                 } else {
                     JblAdvert.score(data, model, address, phoneName)

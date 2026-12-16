@@ -24,6 +24,9 @@ public object JblAdvert {
         return crc
     }
 
+    /** Whether [data]'s product id is one of the entries of [model]'s name. */
+    public fun isModel(data: ByteArray, model: JblModel): Boolean = pid(data)?.let { id -> JblModels.sameName(model).any { id in it.pids } } == true
+
     /** The product id an advert carries, or null when it is too short. */
     public fun pid(data: ByteArray): Int? = data.u16(0)
 
@@ -34,8 +37,10 @@ public object JblAdvert {
      * connected to this phone, which is how JBL's app accepts such an advert; else 0.
      */
     public fun score(data: ByteArray, model: JblModel, address: String, phoneName: String?): Int {
-        if (pid(data)?.let { it in model.pids } != true) return 0
-        val fields = if (model.family == JblModel.Family.P4) p5(data) else Fields(data.u16(SOURCE_1), data.u16(SOURCE_2), data.u16(ADDRESS_CRC))
+        val advertPid = pid(data) ?: return 0
+        // The entry of the model's name whose product id this is (two entries share a name on the Tune 520BT and 530BT and the Endurance Peak 3).
+        val entry = JblModels.sameName(model).firstOrNull { advertPid in it.pids } ?: return 0
+        val fields = if (entry.family == JblModel.Family.P4) p5(data) else Fields(data.u16(SOURCE_1), data.u16(SOURCE_2), data.u16(ADDRESS_CRC))
         val mac = macBytes(address)
         if (mac != null && fields.addressCrc == crc16(mac)) return 2
         val name = phoneName?.takeIf { it.isNotEmpty() }?.encodeToByteArray() ?: return 0

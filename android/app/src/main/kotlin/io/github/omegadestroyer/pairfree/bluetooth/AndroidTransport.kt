@@ -128,6 +128,14 @@ class AndroidTransport(private val context: Context?, private val adapter: Bluet
     override fun appleChannel(address: String, log: (String) -> Unit): ControlLink =
         AppleLink(adapter ?: throw IOException("no Bluetooth adapter"), remote(address), log)
 
+    private val leAddresses by lazy { context?.getSharedPreferences("le_addresses", Context.MODE_PRIVATE) }
+
+    override fun rememberedLe(address: String): String? = leAddresses?.getString(address.uppercase(), null)
+
+    override fun rememberLe(address: String, leAddress: String) {
+        leAddresses?.edit()?.putString(address.uppercase(), leAddress.uppercase())?.apply()
+    }
+
     override suspend fun findJbl(model: JblModel, address: String, log: (String) -> Unit): LeTarget? =
         adapter?.let { JblFinder(it, log).find(model, address) }?.let(::Target)
 

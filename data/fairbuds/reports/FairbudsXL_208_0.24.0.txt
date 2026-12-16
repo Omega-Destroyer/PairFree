@@ -1,0 +1,16 @@
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Bluetooth name:  Fairbuds XL
+Brand:           Fairphone
+Model:           Fairbuds XL
+Variant:         FAIRBUDS_XL_V2
+Firmware:        208
+Battery:         5/-/-
+EQ:              unknown
+Settings read:   fairbuds_led, voice_guidance
+App:             PairFree 0.24.0
+OS:              Android 17 (API 37)
+Captured:        2026-12-14 21:18 UTC

@@ -6165,25 +6165,14 @@
       "models": [
         "QCY T13 ANC 2"
       ],
-      "status": "needs-report",
-      "what": "2026-12-15 (issue #393, PairFree 0.24.2, Galaxy M12, Android 13): a QCY T13 ANC 2 renamed by its owner ('French Quack') lists only the standard audio services and fe010000-1234-5678-abcd-00805f9b34fb (an Airoha serial alternative that JBL's earbuds list too, Jbl.kt AIROHA_SERIAL_ALT), so no brand is recognised. Earlier T13 ANC2 reports (issue #35) were JieLi, so this unit may be another hardware revision. Not known: whether the original name brings it up as QCY and what its channel does. To do: ask for the original name (rename back in Bluetooth settings) and the device report of it. | 2026-12-15 (read, no change built): QCY's app (4.0.7) never identifies a unit by its classic services or name; it scans for adverts under company id 0x521C and takes the model from the vendor id in the advert (Devicebind.refreshInfoFromAVData), matching the earbuds by the classic address inside the advert (docs/qcy/PROTOCOL.md section 2). A renamed unit can therefore only be recognised by scanning, and PairFree asks for BLUETOOTH_SCAN only when the user opens a device already identified as QCY (owner, 2026-10-18); scanning for every unrecognised paired device is a permission decision the owner has not made. The only other signal, fe010000-1234-5678-abcd-00805f9b34fb, is the Airoha serial alternative that JBL's and Skullcandy's Airoha earbuds list too, so it does not name QCY. Nothing in QCY 4.0.7 uses it (searched).",
+      "status": "built",
+      "what": "2026-12-15 (issue #393, PairFree 0.24.2, Galaxy M12, Android 13): a QCY T13 ANC 2 renamed by its owner ('French Quack') lists only the standard audio services and fe010000-1234-5678-abcd-00805f9b34fb (an Airoha serial alternative that JBL's earbuds list too, Jbl.kt AIROHA_SERIAL_ALT), so no brand is recognised. Earlier T13 ANC2 reports (issue #35) were JieLi, so this unit may be another hardware revision. Not known: whether the original name brings it up as QCY and what its channel does. To do: ask for the original name (rename back in Bluetooth settings) and the device report of it. | 2026-12-15 (read, no change built): QCY's app (4.0.7) never identifies a unit by its classic services or name; it scans for adverts under company id 0x521C and takes the model from the vendor id in the advert (Devicebind.refreshInfoFromAVData), matching the earbuds by the classic address inside the advert (docs/qcy/PROTOCOL.md section 2). A renamed unit can therefore only be recognised by scanning, and PairFree asks for BLUETOOTH_SCAN only when the user opens a device already identified as QCY (owner, 2026-10-18); scanning for every unrecognised paired device is a permission decision the owner has not made. The only other signal, fe010000-1234-5678-abcd-00805f9b34fb, is the Airoha serial alternative that JBL's and Skullcandy's Airoha earbuds list too, so it does not name QCY. Nothing in QCY 4.0.7 uses it (searched). | 2026-12-15 (built, owner's decision to scan for renamed devices wherever the vendor's app supports renaming): BrandSpec.placeByAdvert gives an AdvertRule (QcyAdvertRule: company id 0x521C, the paired address in the advert, the model from its vendor id; JblAdvertRule too), AdvertPlacer matches (AdvertPlacementTest, synthetic adverts, labelled), and the connect screen's Missing your earbuds? has Find renamed earbuds by scanning, which asks for BLUETOOTH_SCAN at that moment and stores the placement per address. The unit of #393 is placed by its advert's vendor id, so its original name is not needed; whether its LE side then answers is for the user's next report.",
       "reported": "issue #393",
-      "needs": "The user renames the earbuds back (QCY T13 ANC2 / T13 ANC 2) and sends the device report; or the owner decides whether PairFree may scan for QCY's advert for paired devices it cannot place (it would then match the advert's address list).",
-      "read": [
-        {
-          "path": "x:/Coding/PairFree/PairFree/docs/qcy/PROTOCOL.md",
-          "what": "section 2: QCY's app finds earbuds only by BLE adverts under company id 0x521C (vendor id in bytes 0-1, the classic address in bytes 11-16 and 18-23); the classic services and the name are not used"
-        },
-        {
-          "path": "x:/Coding/PairFree/PairFree/data/qcy/devices.json",
-          "what": "QCY T13 ANC2 is a JieLi model (vendor id 4776, report T13ANC2_4776_0.1.0.2.txt), controlled over LE, not Airoha"
-        }
-      ],
       "evidence": [
         {
-          "root": "x:/Coding/PairFree/PairFree/docs/qcy",
-          "glob": "PROTOCOL\\.md$",
-          "pattern": "company id `0x521C`",
+          "root": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin",
+          "glob": "AdvertPlacement\\.kt$",
+          "pattern": "class AdvertPlacer",
           "expect": "some"
         }
       ]

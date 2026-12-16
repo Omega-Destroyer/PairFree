@@ -757,6 +757,10 @@
    "device_skullcandy_dime_bud",
    "device_generic_case"
   ],
+  "drops": [
+   "device_yandex_yandex_drops_bud",
+   "device_generic_case"
+  ],
   "dt06": [
    "device_qcy_stem_bud",
    "device_generic_case"
@@ -2311,6 +2315,10 @@
   ],
   "momentum tw 5": [
    "device_sennheiser_momentum_tw_4_bud",
+   "device_generic_case"
+  ],
+  "moondrop space travel 2": [
+   "device_moondrop_space_travel_2_bud",
    "device_generic_case"
   ],
   "msport1": [
@@ -4205,6 +4213,10 @@
    "device_wings2_bud",
    "device_wings2_case"
   ],
+  "space travel 2": [
+   "device_moondrop_space_travel_2_bud",
+   "device_generic_case"
+  ],
   "speak2 75": [
    "device_jabra_speak2_75_bud",
    null
@@ -4476,6 +4488,14 @@
   "wl7024": [
    "device_dell_wl7024_bud",
    null
+  ],
+  "yandex drops": [
+   "device_yandex_yandex_drops_bud",
+   "device_generic_case"
+  ],
+  "яндекс дропс": [
+   "device_yandex_yandex_drops_bud",
+   "device_generic_case"
   ]
  },
  "by_code": {
@@ -7215,6 +7235,10 @@
    "device_soundcore_stem_bud",
    "device_soundcore_stem_case"
   ],
+  "Space Travel 2": [
+   "device_moondrop_space_travel_2_bud",
+   "device_generic_case"
+  ],
   "T2": [
    "device_popclip_bud",
    "device_generic_case"
@@ -7422,6 +7446,10 @@
   "WuQiEngine4": [
    "device_pod_bud",
    "device_pod_case"
+  ],
+  "YANDEX": [
+   "device_yandex_yandex_drops_bud",
+   "device_generic_case"
   ],
   "Z30": [
    "device_1more_q21_bud",

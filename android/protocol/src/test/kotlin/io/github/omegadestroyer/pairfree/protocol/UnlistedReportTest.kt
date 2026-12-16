@@ -25,4 +25,14 @@ class UnlistedReportTest {
         assertTrue("Android class:   not given" in text)
         assertTrue("Its services:    none known to Android" in text)
     }
+
+    @Test
+    fun theScanForRenamedEarbudsIsInTheReport() {
+        val device = UnlistedReport.Device("French Quack", "AA:BB:CC:DD:EE:FF", 0x0400, 0x240404, "classic", emptyList())
+        assertTrue("Scan:            not run" in UnlistedReport.text(device, "v", "a", "p", "i"))
+        val summary = AdvertScanSummary(3, 1, setOf(24), mapOf(Maker.QCY to 3), 0, emptySet())
+        val text = UnlistedReport.text(device, "v", "a", "p", "i", summary.text())
+        assertTrue("Scan:            scanned for renamed earbuds: 3 adverts from 1 sender, sizes [24], per brand qcy 3" in text)
+        assertFalse("AA:BB:CC:DD" in text)
+    }
 }

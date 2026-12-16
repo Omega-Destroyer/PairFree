@@ -44,11 +44,38 @@ public class SoundcoreSession(public val model: String) : FitTest {
     private val neck: SoundcoreNeck? = if (layout?.features?.contains(SoundcoreHealth.FEATURE) == true) SoundcoreNeck() else null
     private val health: SoundcoreHealth? = if (layout?.features?.contains(SoundcoreHealth.FEATURE) == true) SoundcoreHealth() else null
     private val dongle: SoundcoreDongle? = if (layout?.features?.contains(SoundcoreDongle.FEATURE) == true) SoundcoreDongle() else null
+    /**
+     * The sounds the Sleep A20 and A30 hold, from `13 01` (Soundcore 5.0.35 `Cmm2BtAnalysisRDService.J2`): a count, then each sound's slot, media id
+     * (eight bytes, little-endian) and kind, then the slot playing and whether it plays. Null until the earbuds have answered.
+     */
+    public var sleepSounds: List<SleepSound>? = null
+        private set
+
+    /** One sound on the earbuds: its slot, its media id and its kind (the app reads 0 as 2). */
+    public data class SleepSound(val slot: Int, val mediaId: Long, val kind: Int)
+
+    private val alarms: SoundcoreAlarms? = if (layout?.features?.contains(SoundcoreAlarms.FEATURE) == true) SoundcoreAlarms(model) else null
+
+    /** The Sleep A30's auto stop timer, from its own reply (`15 03`). */
+    private val autoStop: SoundcoreAutoStop? = if (layout?.features?.contains(SoundcoreAutoStop.FEATURE) == true) SoundcoreAutoStop() else null
+
+    /** The slot of the sound the Sleep A20 or A30 has chosen and whether it plays, from the end of the sound list (`13 01`). */
+    private var soundSlot: Int? = null
+    private var soundPlaying: Boolean = false
 
     /** The requests for the lists the earbuds keep besides their state: the paired devices, and the VR P10's dongles. */
     public fun requestLists(): List<ByteArray> = listOfNotNull(if (listsPeers) requestPeers() else null) +
         // The Life NC's equalizer preset is not in its state: it is asked for by itself.
         listOfNotNull(if (model == "A3201") SoundcorePacket.build(SoundcoreCommand.EQUALIZER_PRESET, checksum = checksum) else null) +
+        // The A3951 family's noise cycle is a reply of its own, not part of the state.
+        listOfNotNull(if (layout?.features?.contains(CYCLE_FLAGS) == true) SoundcorePacket.build(SoundcoreCommand.SOUND_MODE_CYCLE_READ, checksum = checksum) else null) +
+        // So is its LDAC: the app asks `01 7F` after connecting (`A3951MainActivity`, firmware 4.00 or later on the A3951, any on the A3930) and the earbuds that do not have it do not answer.
+        listOfNotNull(if (layout?.features?.contains(LDAC_READ) == true) SoundcorePacket.build(SoundcoreCommand.LDAC_STATE, checksum = checksum) else null) +
+        // The Sleep A20's and A30's alarm list.
+        listOfNotNull(alarms?.let { SoundcorePacket.build(SoundcoreCommand.SLEEP_ALARMS, checksum = checksum) }) +
+        listOfNotNull(alarms?.let { SoundcorePacket.build(SoundcoreCommand.SLEEP_SOUND_LIST, checksum = checksum) }) +
+        // The Sleep A30's auto stop timer is a reply of its own, not part of the state.
+        listOfNotNull(autoStop?.let { SoundcorePacket.build(SoundcoreCommand.SLEEP_TIMER, checksum = checksum) }) +
         if (dongle == null) emptyList() else listOf(SoundcoreCommand.DONGLE_INFO, SoundcoreCommand.DONGLE_LOW_POWER_STATE).map { SoundcorePacket.build(it, checksum = checksum) }
     private val tests = SoundcoreTests(layout?.features ?: emptySet())
 
@@ -67,6 +94,11 @@ public class SoundcoreSession(public val model: String) : FitTest {
      */
     public fun receive(packet: SoundcorePacket): Boolean {
         val body = packet.body
+        // An empty alarm list is an empty body.
+        if (packet.command == SoundcoreCommand.SLEEP_ALARMS) return alarms?.receive(body) == true
+        if (packet.command == SoundcoreCommand.SLEEP_SOUND_LIST && alarms != null) return receiveSleepSounds(body)
+        if (packet.command == SoundcoreCommand.SLEEP_TIMER && autoStop != null) return autoStop.receive(body)
+        if (packet.command == SoundcoreCommand.SOUND_MODE_CYCLE_READ && layout?.features?.contains(CYCLE_FLAGS) == true) return receiveCycleFlags(body)
         if (body.isEmpty()) return false
         val before = state
         // The Life NC asks for its state with `01 09` ([SoundcoreCommand.DEVICE_INFO]) and answers under it.
@@ -83,7 +115,9 @@ public class SoundcoreSession(public val model: String) : FitTest {
             SoundcoreCommand.WEAR_CALIBRATION, SoundcoreCommand.PERSONAL_ANC_TEST -> return tests.receive(command, body)
             SoundcoreCommand.STATE -> {
                 val l = layout ?: return false
-                val s = SoundcoreState.parse(l, body) ?: return false
+                val parsed = SoundcoreState.parse(l, body) ?: return false
+                // The fields the earbuds send in replies of their own stay across the states.
+                val s = listOfNotNull(cycleFlags?.let { CYCLE_FIELD to it }, ldacRead?.let { LDAC_FIELD to it }).fold(parsed) { acc, (name, value) -> acc.withExtra(name, value) }
                 lastState = s
                 soundModes = s.soundModes
                 val values = buildMap {
@@ -138,11 +172,105 @@ public class SoundcoreSession(public val model: String) : FitTest {
             }
             // Only where the state holds the field: a switch shown from a notice alone cannot be written (the Liberty Buds 2's LDAC did nothing, issue #76).
             SoundcoreCommand.GAMING_MODE_UPDATE -> if (lastState?.flag("gaming_mode") != null) put(Command.GAME_MODE, Value.Switch(body.u8(0) != 0))
-            SoundcoreCommand.LDAC_STATE -> if (lastState?.flag("ldac") != null) put(Command.LDAC, Value.Switch(body.u8(0) != 0))
+            SoundcoreCommand.LDAC_STATE -> {
+                // The A3951 family's LDAC is a reply of its own, not part of the state: kept as a field of it once the earbuds have said.
+                if (layout?.features?.contains(LDAC_READ) == true) {
+                    val value = byteArrayOf(if (body.u8(0) != 0) 1 else 0)
+                    ldacRead = value
+                    lastState = lastState?.withExtra(LDAC_FIELD, value)
+                }
+                if (lastState?.flag("ldac") != null) put(Command.LDAC, Value.Switch(body.u8(0) != 0))
+            }
             // Whether both earbuds are in decides which touch actions apply (SoundcoreButtons).
             SoundcoreCommand.TWS_STATUS -> lastState?.let { s -> lastState = s.with("tws_status", body) }
         }
         return state != before
+    }
+
+    /** The LDAC byte of the A3951 family (`01 7F`, `A3951DeviceManager` GET_LDAC_STATE), held for the states that follow. */
+    private var ldacRead: ByteArray? = null
+
+    /** The noise cycle of the A3951 family: ANC, transparency and normal, one byte each (`A3951DeviceManager.b0`), kept as the bits [SoundcoreTouch] reads. */
+    private var cycleFlags: ByteArray? = null
+
+    private fun receiveCycleFlags(body: ByteArray): Boolean {
+        if (body.size < 3) return false
+        val bits = (if (body[0].toInt() == 1) 1 else 0) or (if (body[1].toInt() == 1) 2 else 0) or (if (body[2].toInt() == 1) 4 else 0)
+        val value = byteArrayOf(bits.toByte())
+        val changed = cycleFlags?.contentEquals(value) != true
+        cycleFlags = value
+        lastState = lastState?.withExtra(CYCLE_FIELD, value)
+        return changed
+    }
+
+    private fun receiveSleepSounds(body: ByteArray): Boolean {
+        val count = body.firstOrNull()?.toInt()?.and(0xFF) ?: return false
+        if (body.size < 1 + count * 10 + 2) return false
+        val list = (0 until count).map { i ->
+            val at = 1 + i * 10
+            val id = (0 until 8).fold(0L) { v, k -> v or ((body[at + 1 + k].toLong() and 0xFF) shl (8 * k)) }
+            SleepSound(body[at].toInt() and 0xFF, id, (body[at + 9].toInt() and 0xFF).let { if (it == 0) 2 else it })
+        }
+        // After the sounds: the slot chosen and whether it plays (`Cmm2BtAnalysisRDService.J2`).
+        val end = 1 + count * 10
+        val slot = body[end].toInt() and 0xFF
+        val playing = (body[end + 1].toInt() and 0xFF) == 1
+        val changed = list != sleepSounds || slot != soundSlot || playing != soundPlaying
+        sleepSounds = list
+        soundSlot = slot
+        soundPlaying = playing
+        return changed
+    }
+
+    /** The sounds on the earbuds as rows, for the Device tab and the sleep sound screen ([SLEEP_SOUND_SLOTS] holds "1: 0000…; 2: …"). */
+    private fun sleepSoundRows(): List<SettingGroup> {
+        val list = sleepSounds ?: return emptyList()
+        val s = lastState
+        val slots = list.map { (it.slot + 1).toString() }
+        return listOf(SettingGroup("sc_sleep_sounds", SettingTab.DEVICE, buildList {
+            add(Setting.Information("sc_sleep_sound_count", list.size.toString()))
+            add(Setting.Information(SLEEP_SOUND_SLOTS, list.joinToString("; ") { "${it.slot + 1}: ${it.mediaId.toULong().toString(16).uppercase().padStart(16, '0')}" }))
+            if (list.isNotEmpty()) {
+                // Play one of the sounds held on the earbuds, or stop (`13 02`), and the volume they play at (`13 05`).
+                val playing = soundSlot?.plus(1)?.toString()?.takeIf { soundPlaying && it in slots } ?: OFF
+                add(Setting.Choice(SLEEP_PLAY, playing, listOf(OFF) + slots))
+            }
+            s?.takeIf { it.layout.has(SLEEP_VOLUME_FIELD) }?.byte(SLEEP_VOLUME_FIELD)?.let { add(Setting.Level(SLEEP_VOLUME, it.coerceIn(0, 100), 0, 100)) }
+            // The sound the Sleep A20 changes to once it has detected you asleep (`15 87`).
+            if (list.isNotEmpty() && s?.layout?.has(SMART_SWITCH_FIELD) == true) {
+                val held = s.byte(SMART_SWITCH_FIELD)?.plus(1)?.toString()?.takeIf { it in slots }
+                add(Setting.Choice(SMART_SWITCH, held, slots))
+            }
+        }))
+    }
+
+    private fun sleepSoundChange(s: SoundcoreState, change: SettingChange): List<SoundcorePacket>? {
+        val list = sleepSounds ?: return null
+        when {
+            change is SettingChange.Choice && change.key == SLEEP_PLAY -> {
+                if (change.option == OFF) {
+                    val slot = soundSlot ?: return null
+                    soundPlaying = false
+                    return listOf(SoundcorePacket(SoundcoreCommand.SLEEP_SOUND_PLAY, byteArrayOf(slot.toByte(), 0)))
+                }
+                val slot = change.option.toIntOrNull()?.minus(1)?.takeIf { n -> list.any { it.slot == n } } ?: return null
+                soundSlot = slot
+                soundPlaying = true
+                return listOf(SoundcorePacket(SoundcoreCommand.SLEEP_SOUND_PLAY, byteArrayOf(slot.toByte(), 1)))
+            }
+            change is SettingChange.Level && change.key == SLEEP_VOLUME -> {
+                if (!s.layout.has(SLEEP_VOLUME_FIELD) || change.value !in 0..100) return null
+                lastState = s.with(SLEEP_VOLUME_FIELD, byteArrayOf(change.value.toByte()))
+                return listOf(SoundcorePacket(SoundcoreCommand.SLEEP_SOUND_VOLUME, byteArrayOf(change.value.toByte())))
+            }
+            change is SettingChange.Choice && change.key == SMART_SWITCH -> {
+                if (!s.layout.has(SMART_SWITCH_FIELD)) return null
+                val slot = change.option.toIntOrNull()?.minus(1)?.takeIf { n -> list.any { it.slot == n } } ?: return null
+                lastState = s.with(SMART_SWITCH_FIELD, byteArrayOf(slot.toByte()))
+                return listOf(SoundcorePacket(SoundcoreCommand.SMART_SWITCH_SOUND, byteArrayOf(slot.toByte())))
+            }
+        }
+        return null
     }
 
     /** Starts the ear tip fit test on the models whose manager in Soundcore 2.9.9 has it; the result arrives as a packet. */
@@ -228,12 +356,13 @@ public class SoundcoreSession(public val model: String) : FitTest {
         get() {
             val s = lastState ?: return emptyList()
             val find = findRows()
-            val switches = SWITCHES.mapNotNull { switchRow(s, it) } + listOfNotNull(pressRow(s), maxVolumeRow(s), balanceRow(s), doublePressRow(s), holdRow(s), languageRow(s), surroundRow(s), sensorRow(s)) + lightRows(s)
-            val rows = listOfNotNull(sleepTimerRow(s)) + A30_FLAGS.filter { it.home.not() }.mapNotNull { flagRow(s, it) } +
+            val switches = SWITCHES.mapNotNull { switchRow(s, it) } + listOfNotNull(pressRow(s), maxVolumeRow(s), balanceRow(s), doublePressRow(s), holdRow(s), languageRow(s), surroundRow(s), sensorRow(s)) + lightRows(s) + SoundcoreMore.deviceRows(s)
+            val rows = listOfNotNull(sleepTimerRow(s)) + autoStop?.rows().orEmpty() + A30_FLAGS.filter { it.home.not() }.mapNotNull { flagRow(s, it) } + listOfNotNull(postSleepRow(s)) +
                 listOfNotNull(listeningRow(s, A30_LISTENING_MODE), listeningRow(s, A30_DEFAULT_LISTENING_MODE))
             val home = A30_FLAGS.filter { it.home }.mapNotNull { flagRow(s, it) } + listOfNotNull(listeningRow(s, A30_LISTENING_MODE))
             return listOfNotNull(
                 if (switches.isEmpty()) null else SettingGroup("sc_device", SettingTab.DEVICE, switches),
+                SoundcoreMore.lights(s).takeIf { it.isNotEmpty() }?.let { SettingGroup(SoundcoreMore.LIGHTS_GROUP, SettingTab.DEVICE, it) },
                 if (home.isEmpty()) null else SettingGroup("sleep_sound", SettingTab.HOME, home),
                 if (rows.filterNot { it in home }.isEmpty()) null else SettingGroup("sleep", SettingTab.DEVICE, rows.filterNot { it in home }),
                 (a3954SoundRows(s) ?: a3959SoundRows(s) ?: a3951SoundRows(s))?.takeIf { it.isNotEmpty() }?.let { SettingGroup("noise", SettingTab.HOME, it) },
@@ -243,6 +372,8 @@ public class SoundcoreSession(public val model: String) : FitTest {
                 SoundcoreHearingId.rows(model, s).takeIf { it.isNotEmpty() }?.let { SettingGroup("sc_hear_id", SettingTab.SOUND, it) },
                 lifeNcPreset?.let { SettingGroup("sc_life_nc", SettingTab.SOUND, listOf(Setting.Choice(LIFE_NC_EQ, LIFE_NC_PRESETS.getOrNull(it), LIFE_NC_PRESETS))) },
                 peerRows().takeIf { it.isNotEmpty() }?.let { SettingGroup("sc_peers", SettingTab.DEVICE, it) },
+                *(alarms?.groups().orEmpty()).toTypedArray(),
+                *sleepSoundRows().toTypedArray(),
                 dongle?.rows()?.takeIf { it.isNotEmpty() }?.let { SettingGroup("sc_dongle", SettingTab.DEVICE, it) },
                 if (lastState != null) health?.rows()?.let { SettingGroup("sc_health", SettingTab.DEVICE, it) } else null,
                 if (model != "A6610") null else SettingGroup("sc_player", SettingTab.DEVICE, SoundcoreSleepPlayer.rows(s) +
@@ -333,11 +464,15 @@ public class SoundcoreSession(public val model: String) : FitTest {
         val kind = b.u8(3)
         val anc = ambient == 0
         if (D1205_MODES in s.layout.features) {
-            // The P42i's home page (`D1205AmbientSoundConfig.h`): noise cancelling with its manual gears 1 to 5 or commuter, wind noise reduction on
-            // noise cancelling, adaptive and transparency, and the hear guard switch on transparency; it has no adaptive level and no scenes.
+            // The P42i's home page (`D1205AmbientSoundConfig.h`, `AmbientSoundConverter`): the app lists four modes, Normal, Noise cancelling, Adaptive (mode 3) and
+            // Transparency. Noise cancelling has Manual with its five gears or the Transportation mode (kind 2, low-frequency noise); kind 1, "Ultra", is shown as
+            // manual gear 5 (`foldUltraIntoManualGear5`). Wind noise reduction is on noise cancelling, adaptive and transparency, the hear guard switch on
+            // transparency; it has no adaptive level and no scenes. The shared control has no adaptive, so it is a switch here.
+            val ultra = kind == 1
             return listOfNotNull(
-                if (anc) Setting.Choice("a3959_nc_mode", A3959_KINDS.getOrNull(kind), A3959_KINDS) else null,
-                if (anc && kind == 0) Setting.Level("a3959_manual_strength", (b.u8(1) shr 4).coerceIn(1, 5), 1, 5) else null,
+                Setting.Toggle(D1205_ADAPTIVE, ambient == 3),
+                if (anc) Setting.Choice(D1205_KIND, if (kind == 2) "transportation" else "manual", D1205_KINDS) else null,
+                if (anc && kind != 2) Setting.Level("a3959_manual_strength", if (ultra) 5 else (b.u8(1) shr 4).coerceIn(1, 5), 1, 5) else null,
                 if (ambient == 1) Setting.Toggle("a3959_hear_guard", b.u8(2) == 1) else null,
                 if (ambient <= 1 || ambient == 3) Setting.Toggle("a3959_wind_noise", b.u8(4) and 1 != 0) else null,
             )
@@ -353,19 +488,27 @@ public class SoundcoreSession(public val model: String) : FitTest {
 
     /** The write for a change to one of [a3959SoundRows]: the seven bytes as the earbuds reported them with the one field changed. */
     private fun a3959Change(s: SoundcoreState, change: SettingChange): List<SoundcorePacket>? {
-        if (!hasModesBlock(s.layout.features) || !change.key.startsWith("a3959_")) return null
-        val bytes = s.field("sound_modes")?.takeIf { it.size >= 7 } ?: return null
+        if (!hasModesBlock(s.layout.features) || !(change.key.startsWith("a3959_") || (D1205_MODES in s.layout.features && change.key.startsWith("d1205_")))) return null
+        val bytes = s.field("sound_modes")?.takeIf { it.size >= 7 }?.copyOf() ?: return null
         when (change) {
             is SettingChange.Choice -> when (change.key) {
+                // The P42i's transportation mode is kind 2; manual is kind 0 (kind 1, ultra, is manual gear 5 in the app's screens).
+                D1205_KIND -> bytes[3] = D1205_KINDS.indexOf(change.option).takeIf { it >= 0 }?.let { if (it == 1) 2 else 0 }?.toByte() ?: return null
                 "a3959_nc_mode" -> bytes[3] = A3959_KINDS.indexOf(change.option).takeIf { it >= 0 }?.toByte() ?: return null
                 "a3959_scene" -> bytes[6] = A3959_SCENES.indexOf(change.option).takeIf { it >= 0 }?.toByte() ?: return null
                 else -> return null
             }
             is SettingChange.Level -> when (change.key) {
-                "a3959_manual_strength" -> bytes[1] = ((change.value.coerceIn(1, 5) shl 4) or (bytes.u8(1) and 15)).toByte()
+                "a3959_manual_strength" -> {
+                    bytes[1] = ((change.value.coerceIn(1, 5) shl 4) or (bytes.u8(1) and 15)).toByte()
+                    // A gear is the manual kind; the app writes the ultra kind back as manual gear 5 (`AmbientSoundConverter.a`).
+                    if (D1205_MODES in s.layout.features) bytes[3] = 0
+                }
                 else -> return null
             }
             is SettingChange.Toggle -> when {
+                // The adaptive mode is mode 3 (`AmbientSoundEnums.Mode.Adaptive`); off goes back to noise cancelling.
+                change.key == D1205_ADAPTIVE && D1205_MODES in s.layout.features -> bytes[0] = (if (change.on) 3 else 0).toByte()
                 change.key == "a3959_wind_noise" -> bytes[4] = (if (change.on) 1 else 0).toByte()
                 change.key == "a3959_hear_guard" && D1205_MODES in s.layout.features -> bytes[2] = (if (change.on) 1 else 0).toByte()
                 else -> return null
@@ -373,9 +516,15 @@ public class SoundcoreSession(public val model: String) : FitTest {
             else -> return null
         }
         normalizeModes(bytes, s.layout.features)
-        lastState = s.with("sound_modes", bytes)
+        // The P42i's wind noise reduction and spatial audio exclude each other: turning wind noise on turns spatial audio off first.
+        val spatial = s.field("spatial_audio")?.copyOf()
+        val spatialOff = if (D1205_MODES in s.layout.features && change is SettingChange.Toggle && change.key == "a3959_wind_noise" && change.on && spatial != null && spatial.u8(0) == 1) {
+            spatial[0] = 0
+            SoundcorePacket(SoundcoreCommand.SPATIAL_AUDIO, byteArrayOf(0, 1, 0))
+        } else null
+        lastState = (if (spatialOff != null && spatial != null) s.with("spatial_audio", spatial) else s).with("sound_modes", bytes)
         soundModes = bytes.copyOf()
-        return listOf(SoundcorePacket(SoundcoreCommand.SET_SOUND_MODES, bytes))
+        return listOfNotNull(spatialOff, SoundcorePacket(SoundcoreCommand.SET_SOUND_MODES, bytes))
     }
 
     /**
@@ -499,23 +648,47 @@ public class SoundcoreSession(public val model: String) : FitTest {
         if (w.key == "sc_auto_power_off" && listOf(A3959_MODES, AUTO_OFF_DURATIONS, AUTO_OFF_LONG).any { it in s.layout.features }) null
         // A switch only the indexed models have (no command of its own) is not shown elsewhere.
         else if (w.index != null && INDEXED_SWITCHES !in s.layout.features) null
-        else if (s.layout.has(w.field) && s.flag(w.field) != null) Setting.Toggle(w.key, s.flag(w.field) == true) else null
+        else if (s.layout.has(w.field) && s.flag(w.field) != null) {
+            val blocked = switchBlocked(s, w)
+            Setting.Toggle(w.key, s.flag(w.field) == true && !(blocked && w.key == "sc_wind_noise_detection"), !blocked)
+        } else null
+
+    /** True while another setting rules the switch out: Dolby Audio with LDAC on, wind noise detection in normal mode. */
+    private fun switchBlocked(s: SoundcoreState, w: Switch): Boolean = when (w.key) {
+        "sc_dolby_audio" -> s.flag("ldac") == true
+        "sc_wind_noise_detection" -> s.ambientMode == AmbientMode.NORMAL
+        else -> false
+    }
 
     /**
      * The press sensitivity, set with both earbuds connected (the app's screen): five levels from softest (0) to firmest (4) on the A3953, or low (0),
-     * medium and high (2) on the Liberty Buds 2, where the app shows it only on firmware 1.77 to 1.99 and 2.77 to 2.99 (`D1206MoreDataProvider`).
+     * medium and high (2) on the Liberty Buds 2, where the app shows it only on firmware 1.77 to 1.99 and 2.77 to 2.99 (`D1206MoreDataProvider.isSupportPressSens`,
+     * which gates [PRESS_FIRMWARE]). The P42i has the same three levels and no such gate: its touch screen always lists "Touch sensitivity"
+     * (`D1205DataSource.g`, the route `a3957PressSensActivity`), and the same range test in `D1205MoreDataProvider` is never called (issue #287, firmware 05.72).
      */
     private fun pressRow(s: SoundcoreState): Setting? {
         val v = s.field("press_sensitivity")?.takeIf { it.isNotEmpty() }?.u8(0) ?: return null
         val levels = pressLevels(s)
-        if (levels === PRESS_LEVELS_3) {
-            val version = s.firmware?.replace(".", "")?.toIntOrNull() ?: return null
-            if (v !in levels.indices || (version !in 177..199 && version !in 277..299)) return null
+        if (levels !== PRESS_LEVELS) {
+            if (v !in levels.indices) return null
+            if (PRESS_FIRMWARE in s.layout.features) {
+                val version = s.firmware?.replace(".", "")?.toIntOrNull() ?: return null
+                if (version !in 177..199 && version !in 277..299) return null
+            }
+            // The Liberty 5 (`A3957VersionUtils.a`): from 3.88 on a firmware whose hundreds are odd, from 4.88 on one whose hundreds are even.
+            if (PRESS_A3957 in s.layout.features) {
+                val version = s.firmware?.replace(".", "")?.toIntOrNull() ?: return null
+                if (version < (if ((version / 100) % 2 != 0) 388 else 488)) return null
+            }
         }
         return Setting.Choice(PRESS_SENSITIVITY, levels.getOrNull(v), levels)
     }
 
-    private fun pressLevels(s: SoundcoreState): List<String> = if (PRESS_3 in s.layout.features) PRESS_LEVELS_3 else PRESS_LEVELS
+    private fun pressLevels(s: SoundcoreState): List<String> = when {
+        PRESS_3 in s.layout.features -> PRESS_LEVELS_3
+        PRESS_2 in s.layout.features -> PRESS_LEVELS_2
+        else -> PRESS_LEVELS
+    }
 
     /** The Space 2 Pro pair's noise button pressed twice (`D1406CustomM`): nothing, or powerful bass. */
     private fun doublePressRow(s: SoundcoreState): Setting? {
@@ -657,6 +830,13 @@ public class SoundcoreSession(public val model: String) : FitTest {
         return s.flag(f.field)?.let { Setting.Toggle(f.key, it) }
     }
 
+    /** What the Sleep A30 does with the audio once it detects you asleep: pause it or play the sounds held on the earbuds (`15 85`, OpenSCQ30's `PostSleepAudio`). */
+    private fun postSleepRow(s: SoundcoreState): Setting? {
+        if ("d1301_auto_switch_once_asleep" !in s.layout.features) return null
+        val v = s.field("post_sleep_audio")?.takeIf { it.isNotEmpty() }?.u8(0) ?: return null
+        return Setting.Choice(POST_SLEEP_AUDIO, POST_SLEEP_OPTIONS.getOrNull(v), POST_SLEEP_OPTIONS)
+    }
+
     /** The Sleep A30's listening mode, or the one it starts in: Bluetooth audio, or the audio held on the earbuds. */
     private fun listeningRow(s: SoundcoreState, c: A30Choice): Setting? {
         if (c.feature !in s.layout.features) return null
@@ -683,6 +863,14 @@ public class SoundcoreSession(public val model: String) : FitTest {
         }
         return listOf(packet)
     }
+
+    /** A HearID 5 curve [curve] being tried ([SoundcoreHearId5.TRIAL]) or kept ([SoundcoreHearId5.KEPT]), or null where the earbuds have no HearID 5. */
+    public fun hearId5Write(curve: List<SoundcoreFilter>, hearIdState: Int, time: Long): List<SoundcorePacket>? =
+        if (SoundcoreHearId5.supports(model)) listOf(SoundcoreHearId5.write(model, lastState, curve, hearIdState, time)) else null
+
+    /** Leaves a HearID 5 test without keeping anything. */
+    public fun hearId5Leave(time: Long): List<SoundcorePacket>? =
+        if (SoundcoreHearId5.supports(model)) listOf(SoundcoreHearId5.leave(model, lastState, time)) else null
 
     /** Tells the earbuds a hearing test ([SoundcoreHearingSpec]) starts or has ended (`03 83`). */
     public fun hearingTest(running: Boolean): List<SoundcorePacket> =
@@ -751,6 +939,10 @@ public class SoundcoreSession(public val model: String) : FitTest {
             lastState = next
             return listOf(packet)
         }
+        if (change.key.startsWith("sc_alarm")) return alarms?.change(change)
+        if (change.key == SLEEP_PLAY || change.key == SLEEP_VOLUME || change.key == SMART_SWITCH) return sleepSoundChange(s, change)
+        if (change.key == SoundcoreAutoStop.TOGGLE || change.key == SoundcoreAutoStop.MINUTES) return autoStop?.change(change)
+        SoundcoreMore.change(s, change)?.let { lastState = it.state; return it.packets }
         health?.change(change)?.let { return it }
         neck?.change(change)?.let { return it }
         if (change.key.startsWith("sc_dongle_")) return dongle?.change(change)
@@ -786,16 +978,39 @@ public class SoundcoreSession(public val model: String) : FitTest {
                 return listOf(SoundcorePacket(f.second, body))
             }
             SWITCHES.firstOrNull { it.key == change.key }?.let { w ->
-                if (switchRow(s, w) == null) return null
+                if (switchRow(s, w) == null || switchBlocked(s, w)) return null
                 val held = s.field(w.field) ?: return null
                 val body = held.copyOf().also { it[0] = if (change.on) 1 else 0 }
                 lastState = s.with(w.field, body)
+                // The P42i's spatial audio is `10 81` with the switch, the effect (1, fixed) and sound mode 0
+                // (`SpatialAudioItemModelHandler`: `j7(isChecked, effectMode, "D1205" ? 0 : soundMode)`); it and wind noise reduction exclude each other
+                // (`showAntiWindSpatialMutexDialog`), so turning it on turns wind noise off first.
+                if (D1205_MODES in s.layout.features && w.field == "spatial_audio") {
+                    val packets = mutableListOf<SoundcorePacket>()
+                    val modes = s.field("sound_modes")?.takeIf { it.size >= 7 }?.copyOf()
+                    if (change.on && modes != null && modes.u8(4) and 1 != 0) {
+                        modes[4] = 0
+                        normalizeModes(modes, s.layout.features)
+                        lastState = lastState?.with("sound_modes", modes)
+                        soundModes = modes.copyOf()
+                        packets += SoundcorePacket(SoundcoreCommand.SET_SOUND_MODES, modes)
+                    }
+                    packets += SoundcorePacket(w.command, byteArrayOf(body[0], 1, 0))
+                    return packets
+                }
                 return listOf(SoundcorePacket(w.command, if (w.index != null) byteArrayOf(w.index.toByte(), body[0]) else body))
             }
             val f = A30_FLAGS.firstOrNull { it.key == change.key } ?: return null
             if (flagRow(s, f) == null) return null
             lastState = s.with(f.field, byteArrayOf(if (change.on) 1 else 0))
-            return listOf(SoundcorePacket(f.command, byteArrayOf(if (change.on) 1 else 0)))
+            return listOf(SoundcorePacket(s.layout.commandFor[f.field] ?: f.command, byteArrayOf(if (change.on) 1 else 0)))
+        }
+        if (change is SettingChange.Choice && change.key == POST_SLEEP_AUDIO) {
+            if (postSleepRow(s) == null) return null
+            val v = POST_SLEEP_OPTIONS.indexOf(change.option).takeIf { it >= 0 } ?: return null
+            lastState = s.with("post_sleep_audio", byteArrayOf(v.toByte()))
+            // The timer fields are left alone with FF, as the Soundcore app does (OpenSCQ30 `set_post_sleep_audio`).
+            return listOf(SoundcorePacket(SoundcoreCommand.SET_SLEEP_TIMER, byteArrayOf(-1, -1, -1, v.toByte())))
         }
         if (change is SettingChange.Choice && change.key == PRESS_SENSITIVITY) {
             val v = pressLevels(s).indexOf(change.option).takeIf { it >= 0 && pressRow(s) != null } ?: return null
@@ -946,6 +1161,9 @@ public class SoundcoreSession(public val model: String) : FitTest {
         private const val A3959_MODES = "a3959_sound_modes"
         private const val D1202_MODES = "d1202_sound_modes"
         private const val D1205_MODES = "d1205_sound_modes"
+        private const val D1205_ADAPTIVE = "d1205_adaptive"
+        private const val D1205_KIND = "d1205_nc_mode"
+        private val D1205_KINDS = listOf("manual", "transportation")
         private val A3959_KINDS = listOf("manual", "adaptive", "multi_scene")
         private val A3959_SCENES = listOf("transport", "outdoor", "indoor")
         private const val A3951_SCENES = "a3951_anc_scenes"
@@ -961,7 +1179,14 @@ public class SoundcoreSession(public val model: String) : FitTest {
         private const val PRESS_SENSITIVITY = "sc_press_sensitivity"
         private val PRESS_LEVELS = listOf("softest", "soft", "normal", "firm", "firmest")
         private val PRESS_LEVELS_3 = listOf("low", "medium", "high")
+        private val PRESS_LEVELS_2 = listOf("default", "sensitive")
         private const val PRESS_3 = "press_sensitivity_3"
+        /** The Liberty Buds' app (D1200) offers two levels, default and sensitive, on the same firmware ranges. */
+        private const val PRESS_2 = "press_sensitivity_2"
+        /** The Liberty 5's app shows its three levels only on newer firmware. */
+        private const val PRESS_A3957 = "press_sensitivity_a3957"
+        /** The model's app shows the three-level press sensitivity only on some firmware (the Liberty Buds 2). */
+        private const val PRESS_FIRMWARE = "press_sensitivity_firmware"
         private const val DOUBLE_PRESS = "sc_nc_double_press"
         private val DOUBLE_PRESS_OPTIONS = listOf("none", "bass")
         private const val HOLD = "sc_mfb_hold"
@@ -1012,8 +1237,20 @@ public class SoundcoreSession(public val model: String) : FitTest {
         private class Switch(val key: String, val field: String, val command: Int, val index: Int? = null)
         private val SWITCHES = listOf(
             Switch("sc_wearing_detection", "wearing_detection", SoundcoreCommand.WEARING_DETECTION),
+            // The Space One's and the Liberty 4 NC's "auto play and pause" is the same `01 81` the other models call wear detection (`A3035WearDetectionVM`, `A3947MoreVM`).
+            Switch("sc_auto_play_pause", "auto_play_pause", SoundcoreCommand.WEARING_DETECTION),
+            // The Sport X10's wind noise detection (`A3961MoreVM`): off while the earbuds are in normal mode, which the app greys out.
+            Switch("sc_wind_noise_detection", "wind_noise_detection", SoundcoreCommand.WIND_NOISE_DETECTION),
+            // The Space One Pro's Dolby Audio is the 3D sound switch `02 86` (`A3062SoundDataProvider`), not available with LDAC on.
+            Switch("sc_dolby_audio", "dolby_audio", SoundcoreCommand.SURROUND_SOUND),
+            // The P40i's and P41i's personalised noise cancelling, after its test (`A3955AncViewModel.i`).
+            Switch("sc_personal_anc_switch", "anc_personalized", SoundcoreCommand.PERSONAL_ANC_SWITCH),
             Switch("sc_side_tone", "side_tone", SoundcoreCommand.SIDE_TONE),
             Switch("sc_in_ear_tone", "in_ear_tone", SoundcoreCommand.IN_EAR_TONE),
+            // OpenSCQ30 names it the wearing tone on the A3947, A3952, A3957 and D1200; the app writes it as the in-ear tone (`CmmBtCmdService.t0`, A3947PromptVoiceActivity, A3952VoicePromptActivity).
+            Switch("sc_wearing_tone", "wearing_tone", SoundcoreCommand.IN_EAR_TONE),
+            Switch("sc_click_sound", "click_sound", SoundcoreCommand.CLICK_SOUND),
+            Switch("sc_hearing_health", "hearing_health", SoundcoreCommand.HEARING_HEALTH),
             Switch("sc_bass_up", "bass_up", SoundcoreCommand.BASS_UP),
             Switch("sc_spatial_audio", "spatial_audio", SoundcoreCommand.SPATIAL_AUDIO),
             Switch("sc_low_battery_prompt", "low_battery_prompt", SoundcoreCommand.LOW_BATTERY_PROMPT),
@@ -1055,11 +1292,28 @@ public class SoundcoreSession(public val model: String) : FitTest {
             A30Flag("sleep_listening_mode_prompt", "listening_mode_prompt", "d1301_listening_mode_prompt", SoundcoreCommand.SET_LISTENING_MODE_PROMPT, false),
             A30Flag("sleep_auto_power_off_prompt", "auto_power_off_prompt", "d1301_auto_power_off_prompt", SoundcoreCommand.SET_AUTO_POWER_OFF_PROMPT, false),
             A30Flag("sleep_calls_during_bluetooth", "incoming_calls_during_bluetooth", "d1301_incoming_calls_during_bluetooth_mode", SoundcoreCommand.SET_INCOMING_CALLS_DURING_BLUETOOTH, false),
+            A30Flag("sc_sleep_auto_switch", "auto_switch_once_asleep", "d1301_auto_switch_once_asleep", SoundcoreCommand.AUTO_SWITCH_ONCE_ASLEEP, false),
         )
         private val A30_LISTENING_MODE = A30Choice("sleep_listening_mode", "listening_mode", "d1301_listening_mode", SoundcoreCommand.SET_LISTENING_MODE)
         private val A30_DEFAULT_LISTENING_MODE = A30Choice("sleep_default_listening_mode", "default_listening_mode", "d1301_listening_mode", SoundcoreCommand.SET_DEFAULT_LISTENING_MODE)
         private val A30_MODES = listOf("bluetooth", "local")
         private val SPATIAL_MODES = listOf("fixed", "head_tracking", "podcast", "movie", "gaming")
+
+        /** The Information row that lists the slots of the sounds on the earbuds, for the sleep sound screen to compare with what it sent. */
+        public const val SLEEP_SOUND_SLOTS: String = "sc_sleep_sound_slots"
+        private const val SLEEP_PLAY = "sc_sleep_play"
+        private const val SLEEP_VOLUME = "sc_sleep_volume"
+        private const val SMART_SWITCH = "sc_smart_switch_sound"
+        private const val SLEEP_VOLUME_FIELD = "sleep_volume"
+        private const val SMART_SWITCH_FIELD = "smart_music_index"
+
+        private const val CYCLE_FLAGS = "ambient_sound_mode_cycle_flags"
+        private const val CYCLE_FIELD = "sound_mode_cycle"
+        private const val LDAC_READ = "ldac_read"
+        private const val LDAC_FIELD = "ldac"
+
+        private const val POST_SLEEP_AUDIO = "sc_sleep_post_audio"
+        private val POST_SLEEP_OPTIONS = listOf("pause", "local")
 
         public const val FIND: String = "find"
         public const val FIND_PHONE: String = "find_phone"

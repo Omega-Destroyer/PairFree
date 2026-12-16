@@ -54,10 +54,10 @@ public data class JblEqSpec(
 
     /**
      * True when PairFree reads back the EQ the earbuds hold. The older BES classes' reply names no preset (every write goes
-     * as the user's preset index), so JBL's app keeps the choice on the phone, and so does PairFree; on Airoha's PEQ
-     * PairFree does not read the curve back yet and keeps the choice on the phone too.
+     * as the user's preset index), so JBL's app keeps the choice on the phone, and so does PairFree. On Airoha's PEQ the session reads the group in use and its curve
+     * a while after connecting (docs/jbl/PROTOCOL.md section 11.2).
      */
-    public val reports: Boolean get() = path != Path.CMD41 && path != Path.CLUB && path != Path.AIROHA
+    public val reports: Boolean get() = path != Path.CMD41 && path != Path.CLUB
 }
 
 /**

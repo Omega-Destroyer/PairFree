@@ -118,6 +118,20 @@ public data class QcyModel(
     val ldacExcludesMultipoint: Boolean = false,
     /** The EQ goes as SOUNDPEATS' full curve on the EQ characteristic, type 00 (docs/soundpeats/PROTOCOL.md section 10.5). */
     val soundpeatsEq: Boolean = false,
+    /** The panel's findEar row: the phone plays the sound, as QCY's app sends nothing to the earbuds. */
+    val findTone: Boolean = false,
+    /** The panel's headControl row: item 50 on or off, the nod and shake actions in item 51. */
+    val headControl: Boolean = false,
+    /** The panel's aiANC row: item 54, its scenario matrices in items 55/56 and its preview in 5A. */
+    val aiAnc: Boolean = false,
+    /** The panel's spatialAudio row: item 5B, 01 off, 02 fixed, 03 head tracking. */
+    val spatialAudio: Boolean = false,
+    /** The panel's gameModePro row: item 4A, game mode and game sound effects. */
+    val gameConfig: Boolean = false,
+    /** The panel's disconnectPowerOff row: item 1F, minutes until the earbuds turn off after disconnecting. */
+    val disconnectPower: Boolean = false,
+    /** The paired-phone list and pairing a new phone (items 4D, 4F and 66): set by hand on the N65, the one model they were read and captured on (issue #190). */
+    val phoneList: Boolean = false,
 ) {
     /** The vendor id as four hex digits, as PairFree's tables and reports name the model. */
     val code: String get() = vendorId.toString(16).uppercase().padStart(4, '0')
@@ -135,6 +149,23 @@ public object QcyModels {
 
     /** The model that advertises [vendorId], or null. */
     public fun of(vendorId: Int?): QcyModel? = QCY_MODELS.firstOrNull { it.vendorId == vendorId }
+
+    /**
+     * How QCY's app talks to earbuds that advertise [vendorId]: the model's own protocol where PairFree knows it, else the app's rule. QCY Audio 1.2.2
+     * (`QCYDeviceBean.isJLDevice` and `isNewJL`, read 2026-12-15) decides by the vendor id alone: JieLi when `id & 0xF0 == 0x70` or the id is 0x200, and the newer
+     * JieLi (QCY's items in RCSP's custom command only) when `id & 0x8070 == 0x8070`; anything else is QCY's own service. The rule gives every one of the 194
+     * models of `data/qcy/devices.json` the protocol the table holds (`QcyModelsTest`). A model the table lacks, such as the C50i that advertises 0x9073 (issue #131),
+     * is therefore a JieLi model and not one on QCY's own service.
+     */
+    public fun protocolOf(vendorId: Int?): QcyProtocol {
+        if (vendorId == null) return QcyProtocol.QCY
+        of(vendorId)?.let { return it.protocol }
+        return when {
+            (vendorId and NEW_JIELI_MASK) == NEW_JIELI_MASK -> QcyProtocol.JIELI_CUSTOM
+            (vendorId and JIELI_MASK) == JIELI_BITS || vendorId == JIELI_OLD_ID -> QcyProtocol.JIELI
+            else -> QcyProtocol.QCY
+        }
+    }
 
     /** The model with [code] (four hex digits), or null. */
     public fun ofCode(code: String?): QcyModel? = code?.toIntOrNull(16)?.let { v -> QCY_MODELS.firstOrNull { it.vendorId == v } }
@@ -161,6 +192,10 @@ public object QcyModels {
         return Model(known?.code ?: n, listOf(known?.name ?: n), FAMILY, fitKeepsAnc = true, form = known?.form ?: form ?: Form.EARBUDS)
     }
 
+    private const val NEW_JIELI_MASK = 0x8070
+    private const val JIELI_MASK = 0xF0
+    private const val JIELI_BITS = 0x70
+    private const val JIELI_OLD_ID = 0x200
     private const val BRAND = "QCY"
     private const val FAMILY = "QCY"
     private const val CODE_DIGITS = 4

@@ -1,0 +1,21 @@
+Fairphone Fairbuds 2: a user's device report after the wind detection fix
+Source:  GitHub issue #138, 2026-12-09, PairFree 0.24.1 on Android 16 (API 36), firmware v0.4.3.
+Note:    taken after re-enabling the wind detection toggle in ANC and in transparency mode, which works in 0.24.1: the 'Wind/environment replies' now end in 01 (they ended in 00 in the 0.24.0 report). The user confirmed the toggle works, tested with a hair dryer.
+
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Bluetooth name:  Fairbuds 2
+Brand:           Fairphone
+Model:           Fairbuds 2
+Variant:         FAIRBUDS_V2
+Firmware:        v0.4.3
+Battery:         100/100/90
+EQ:              BandEqReport(preset=Default, gains=null, gainsDb=null, tune=null)
+Settings read:   anc_level, wind_detection, sh_find_left, sh_find_right, fairbuds_find_both
+Wind/environment replies (type status data): 5d 00 00 01; 5d 00 00 01; 5d 00 00 01; 5d 00 00 01; 5d 00 00 01; 5d 00 00 01
+App:             PairFree 0.24.1
+OS:              Android 16 (API 36)
+Captured:        2026-12-09 05:03 UTC

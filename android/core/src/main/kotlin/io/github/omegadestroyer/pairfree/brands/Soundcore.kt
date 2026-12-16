@@ -18,6 +18,9 @@ import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreCaseClock
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreCaseSpec
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreCaseTalk
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreEqSpec
+import io.github.omegadestroyer.pairfree.protocol.soundcore.HearId5Profile
+import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreFilter
+import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreHearId5
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreHearingResult
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreHearingSpec
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreLayout
@@ -52,7 +55,9 @@ object SoundcoreSpec : BrandSpec(Brand.SOUNDCORE) {
 
     override fun eqNote(device: Paired): EqNote = EqNote.SOUNDCORE_UNCHECKED
 
-    override fun ownHearingTest(device: Paired): OwnHearingTest? = SoundcoreHearingSpec.of(device.model)?.let { OwnHearingTest.Soundcore(it) }
+    override fun ownHearingTest(device: Paired): OwnHearingTest? =
+        SoundcoreHearingSpec.of(device.model)?.let { OwnHearingTest.Soundcore(it) }
+            ?: if (SoundcoreHearId5.supports(device.model)) OwnHearingTest.SoundcoreHearId5 else null
 
     override fun paired(address: String, name: String, uuids: List<String>): Paired? =
         SoundcoreModels.identify(name, uuids)?.let { Paired(address, name, Brand.SOUNDCORE, it.service, it.model) }
@@ -182,6 +187,33 @@ class SoundcoreDriver(host: DriverHost, private val device: Paired) : TalkDriver
         host.extra.value = session.lastState
         if (rows) host.settings.value = session.groups + caseTalk?.groups.orEmpty()
         host.eq(EqEvent.REPORT)
+    }
+
+    /**
+     * The open channel's part in a HearID 5 test, or null where the earbuds have none. [load] and [store] hold the profile as text on the phone,
+     * one per pair of earbuds.
+     */
+    fun hearId5(load: () -> String?, store: (String) -> Unit): SoundcoreHearId5Host? {
+        if (!SoundcoreHearId5.supports(device.model) || talk == null) return null
+        fun write(packets: List<SoundcorePacket>?): Boolean {
+            val talk = talk ?: return false
+            if (packets == null || !send(talk, talk.written(talk.session.frames(packets)))) return false
+            shown(talk.session)
+            return true
+        }
+        return object : SoundcoreHearId5Host {
+            override val profile: HearId5Profile? get() = HearId5Profile.decode(load())
+            override fun preview(curve: List<SoundcoreFilter>): Boolean =
+                write(talk?.session?.hearId5Write(curve, SoundcoreHearId5.TRIAL, Clock.System.now().epochSeconds))
+            override fun keep(curve: List<SoundcoreFilter>, profile: HearId5Profile): Boolean {
+                val sent = write(talk?.session?.hearId5Write(curve, SoundcoreHearId5.KEPT, profile.savedAt))
+                if (sent) store(profile.encode())
+                return sent
+            }
+            override fun leave() {
+                write(talk?.session?.hearId5Leave(Clock.System.now().epochSeconds))
+            }
+        }
     }
 
     /** The open channel's part in a hearing test, or null where the earbuds have none. */

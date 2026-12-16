@@ -171,6 +171,8 @@ def entry(r, strings):
         e["tap_level"] = True
     if f.get("fitDetection"):
         e["fit_test"] = True
+    if f.get("earScan") and f.get("hearingEnhancement"):
+        e["ear_scan"] = True
     return e
 
 

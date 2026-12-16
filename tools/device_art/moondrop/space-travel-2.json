@@ -1,0 +1,26 @@
+{
+ "name": "Space Travel 2",
+ "names": [
+  "Space Travel 2",
+  "MOONDROP Space Travel 2"
+ ],
+ "codes": [
+  "Space Travel 2"
+ ],
+ "source": "Traced from the Space Travel 2 banner picture the Moondrop app shows for it (the left earbud, public CDN), not in the repo.",
+ "bud": {
+  "kind": "bud",
+  "body": "227,79 243,82 258,92 268,109 269,128 264,141 257,151 232,171 232,266 199,267 196,264 196,184 175,180 162,170 153,153 154,139 162,123 194,91 197,82",
+  "holes": [
+   "207,238 223,238 226,241 226,256 223,259 207,259 204,256 204,241"
+  ],
+  "accent": [
+   "208,102 222,102 224,104 224,222 222,224 208,224 206,222 206,104"
+  ],
+  "axis": [
+   214,
+   110
+  ]
+ },
+ "case": "generic"
+}

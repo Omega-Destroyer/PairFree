@@ -30,6 +30,7 @@ import io.github.omegadestroyer.pairfree.protocol.LoggedReads
 import io.github.omegadestroyer.pairfree.protocol.Model
 import io.github.omegadestroyer.pairfree.protocol.Models
 import io.github.omegadestroyer.pairfree.protocol.RecordingReport
+import io.github.omegadestroyer.pairfree.protocol.ReportDetail
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.VendorRecording
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreButtons
@@ -262,6 +263,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
 
     override fun soundcoreHearing() = (connection.driver as? io.github.omegadestroyer.pairfree.brands.SoundcoreDriver)?.hearing()
 
+    /** HearID 5 keeps what a test settled on the phone, for each pair of earbuds. */
+    override fun soundcoreHearId5(): io.github.omegadestroyer.pairfree.brands.SoundcoreHearId5Host? {
+        val address = connectedDevice()?.address ?: return null
+        val key = "soundcore_hearid5_$address"
+        return (connection.driver as? io.github.omegadestroyer.pairfree.brands.SoundcoreDriver)?.hearId5({ prefs.getString(key, null) }, { prefs.edit { putString(key, it) } })
+    }
+
     private val sleepUploader = io.github.omegadestroyer.pairfree.sleep.SleepUploader(app, viewModelScope, adapter)
 
     override fun sleepUploader() = sleepUploader
@@ -278,11 +286,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
     /** Paired devices that are not listed, read when the user asks about one that is missing. */
     fun unlistedDevices() = hub.unlistedDevices()
 
+    /** Scans for the adverts that place renamed earbuds (needs BLUETOOTH_SCAN, asked by the screen); the number placed, or null when it could not run. */
+    suspend fun scanForRenamed(): Int? = hub.scanForRenamed().also { refreshPaired() }
+
     fun unlistedReport(missing: Hub.Unlisted): String {
         val app = getApplication<Application>()
         val version = app.packageManager.getPackageInfo(app.packageName, 0).versionName
         val phone = "${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})"
-        return UnlistedReport.text(missing.device, missing.verdict, "PairFree $version", phone, ISSUES)
+        return UnlistedReport.text(missing.device, missing.verdict, "PairFree $version", phone, ISSUES, hub.lastScan?.text())
     }
 
     /**
@@ -300,13 +311,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
      * The device report to paste into an issue: what the earbuds answered, as their brand's driver writes it
      * ([io.github.omegadestroyer.pairfree.brands.BrandDriver.report]). Before a driver has anything of its own, SOUNDPEATS' form.
      */
-    override fun deviceReport(): String {
+    override fun deviceReport(detail: ReportDetail): String {
         val app = getApplication<Application>()
         val version = app.packageManager.getPackageInfo(app.packageName, 0).versionName
         val device = (connection.status.value as? LinkStatus.Connected)?.device
         val date = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm 'UTC'").format(LocalDateTime.now(ZoneOffset.UTC))
         val info = ReportInfo(device, version, date, ISSUES, connection.platform)
-        return connection.driver?.report(info) ?: SoundpeatsDriver.plainReport(info, connection.lastReplies, connection.state.value)
+        val report = connection.driver?.report(info) ?: SoundpeatsDriver.plainReport(info, connection.lastReplies, connection.state.value)
+        return report + connection.diagnosticsReport(detail)
     }
 
     private val _capture = MutableStateFlow<Capture>(Capture.Closed)
@@ -451,7 +463,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
         val device = (connection.status.value as? LinkStatus.Connected)?.device ?: return null
         val index = done.vendor.indexOfFirst { pairedFor(it)?.address == device.address }
         if (index < 0) return null
-        val lines = deviceReport().lines()
+        val lines = deviceReport(ReportDetail.CONCISE).lines()
         return done.vendorNames[index] to lines.drop(lines.indexOfFirst(String::isEmpty) + 1).dropLastWhile(String::isEmpty)
     }
 

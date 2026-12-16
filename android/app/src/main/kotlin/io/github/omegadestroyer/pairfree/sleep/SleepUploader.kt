@@ -73,6 +73,20 @@ class SleepUploader(private val app: Application, private val scope: CoroutineSc
 
     private fun containerFile(hash: String) = File(folder, "$hash.bin")
 
+    /**
+     * Compares what the earbuds say they hold (`13 01`, one row of the session's sleep sounds: "1: 000000000000ABCD; 2: ...") with what was sent to
+     * each slot, and forgets the slots the Soundcore app or another phone has changed since.
+     */
+    fun reconcile(address: String, slots: String) {
+        val held = slots.split(';').mapNotNull { part ->
+            val (n, id) = part.trim().split(':', limit = 2).takeIf { it.size == 2 } ?: return@mapNotNull null
+            val slot = n.trim().toIntOrNull()?.minus(1) ?: return@mapNotNull null
+            val media = id.trim().toULongOrNull(16)?.toLong() ?: return@mapNotNull null
+            slot to media
+        }.toMap()
+        if (library.reconcile(address, held)) save()
+    }
+
     /** Takes a sound out of the catalogue and the phone's storage. The earbuds are not touched. */
     fun forget(hash: String) {
         library.remove(hash)

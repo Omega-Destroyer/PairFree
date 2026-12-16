@@ -24,6 +24,9 @@ public object JblAdvert {
         return crc
     }
 
+    /** Whether [data]'s product id is one of the entries of [model]'s name. */
+    public fun isModel(data: ByteArray, model: JblModel): Boolean = pid(data)?.let { id -> JblModels.sameName(model).any { id in it.pids } } == true
+
     /** The product id an advert carries, or null when it is too short. */
     public fun pid(data: ByteArray): Int? = data.u16(0)
 
@@ -34,14 +37,24 @@ public object JblAdvert {
      * connected to this phone, which is how JBL's app accepts such an advert; else 0.
      */
     public fun score(data: ByteArray, model: JblModel, address: String, phoneName: String?): Int {
-        if (pid(data)?.let { it in model.pids } != true) return 0
-        val fields = if (model.family == JblModel.Family.P4) p5(data) else Fields(data.u16(SOURCE_1), data.u16(SOURCE_2), data.u16(ADDRESS_CRC))
+        val advertPid = pid(data) ?: return 0
+        // The entry of the model's name whose product id this is (two entries share a name on the Tune 520BT and 530BT and the Endurance Peak 3).
+        val entry = JblModels.sameName(model).firstOrNull { advertPid in it.pids } ?: return 0
+        val fields = if (entry.family == JblModel.Family.P4) p5(data) else Fields(data.u16(SOURCE_1), data.u16(SOURCE_2), data.u16(ADDRESS_CRC))
         val mac = macBytes(address)
         if (mac != null && fields.addressCrc == crc16(mac)) return 2
         val name = phoneName?.takeIf { it.isNotEmpty() }?.encodeToByteArray() ?: return 0
         // JBL's app compares the CRC of the name's first 31 bytes and of its first 50.
         val crcs = setOf(crc16(name, NAME_SHORT), crc16(name, NAME_LONG))
         return if (fields.source1 in crcs || fields.source2 in crcs) 1 else 0
+    }
+
+    /** True when the advert [data] is a known JBL product's and carries the CRC of the classic [address] (its own, not a phone's). */
+    public fun carriesAddress(data: ByteArray, address: String): Boolean {
+        val entry = JblModels.of(pid(data)) ?: return false
+        val fields = if (entry.family == JblModel.Family.P4) p5(data) else Fields(data.u16(SOURCE_1), data.u16(SOURCE_2), data.u16(ADDRESS_CRC))
+        val mac = macBytes(address) ?: return false
+        return fields.addressCrc != null && fields.addressCrc == crc16(mac)
     }
 
     /** The name CRCs and the address CRC an advert carries, where it has them. */
@@ -81,4 +94,20 @@ public object JblAdvert {
     private const val NAME_LONG = 50
     private const val MAC_BYTES = 6
     private const val HEX = 16
+}
+
+/**
+ * JBL's rule for placing a renamed pair (docs/jbl/PROTOCOL.md section 3): a Harman advert whose product id is a known JBL model's and that
+ * carries the CRC of the paired classic address. The CRC is 16 bits, so the product id must be known too; a phone's name CRC is never taken.
+ */
+public object JblAdvertRule : io.github.omegadestroyer.pairfree.protocol.AdvertRule {
+    override val maker: io.github.omegadestroyer.pairfree.protocol.Maker get() = io.github.omegadestroyer.pairfree.protocol.Maker.JBL
+    override val company: Int get() = JblAdvert.COMPANY
+    override fun carries(data: ByteArray, address: String): Boolean = JblAdvert.carriesAddress(data, address)
+    override fun modelName(data: ByteArray, address: String): String? {
+        if (!carries(data, address)) return null
+        val model = JblModels.of(JblAdvert.pid(data)) ?: return null
+        // The name must find the model again (two entries share a name on some models; the product id tells them apart once connected).
+        return model.name.takeIf { JblModels.fromName(it)?.let { m -> JblModels.sameName(m).any { s -> s.name == model.name } } == true }
+    }
 }

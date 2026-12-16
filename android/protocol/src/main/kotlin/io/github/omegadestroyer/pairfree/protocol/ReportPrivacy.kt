@@ -12,17 +12,27 @@ public object ReportPrivacy {
      * A name the owner typed in full ("Tyler Buds") cannot be told from a model name and stays.
      */
     public fun name(name: String): String {
-        var out = addresses(name)
+        var out = scrub(addresses(name))
         out = OWNER_FIRST.replace(out) { "XXX${it.groupValues[1]}s " }
         out = OWNER_LAST.replace(out) { " ${it.groupValues[1]} XXX" }
         return SAMSUNG_DIGITS.replace(out, "(xxxx)")
     }
 
+    private val secrets = mutableSetOf<String>()
+
+    /** Remembers [secret], a value the user typed that must never appear in a report (the realme serial key): [scrub] removes it. */
+    public fun addSecret(secret: String) {
+        if (secret.length >= 4) secrets += secret
+    }
+
+    /** [text] with every remembered secret replaced. */
+    public fun scrub(text: String): String = secrets.fold(text) { t, s -> t.replace(s, "[removed]") }
+
     /** [text] with the last three bytes of any Bluetooth address in it as XX, as data/soundpeats/reports/README.md asks. */
-    public fun addresses(text: String): String = ADDRESS.replace(text) { m ->
+    public fun addresses(text: String): String = scrub(text).let { ADDRESS.replace(it) { m ->
         val sep = m.groupValues[1]
         m.value.split(sep).take(3).joinToString(sep) + List(3) { "${sep}XX" }.joinToString("")
-    }
+    } }
 
     // English "Tyler's" (any apostrophe), and the forms Apple and Samsung use in other languages.
     private val OWNER_FIRST = Regex("""^.+?(['’`])s\s+""")

@@ -11,7 +11,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ReadOnlyComposable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -27,6 +26,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.omegadestroyer.pairfree.R
 import io.github.omegadestroyer.pairfree.look.LookSpec
 import io.github.omegadestroyer.pairfree.look.Looks
@@ -223,7 +223,7 @@ object Look {
 @Composable
 fun LookTheme(look: LookSpec? = null, content: @Composable () -> Unit) {
     val context = LocalContext.current
-    val chosen by Looks.flow(context).collectAsState()
+    val chosen by Looks.flow(context).collectAsStateWithLifecycle()
     val spec = look ?: chosen
     val night = isSystemInDarkTheme()
     // The configuration is a key: a new wallpaper or dark mode changes the system colours without changing the look.

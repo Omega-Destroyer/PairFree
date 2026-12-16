@@ -23,6 +23,7 @@ import io.github.omegadestroyer.pairfree.protocol.hearing.HearingTable
 import io.github.omegadestroyer.pairfree.protocol.hearing.HearingTables
 import io.github.omegadestroyer.pairfree.eq.EqState
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
+import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
 import io.github.omegadestroyer.pairfree.shell.SettingWords
 import io.github.omegadestroyer.pairfree.shell.APP_VERSION
@@ -247,9 +248,29 @@ class DesktopApp(
         changed = { invalidate() },
     )
 
-    /** The brand's own settings for [tab], as panels. */
-    private fun rows(tab: SettingTab, theme: Theme): List<Widget> =
-        SettingRows(connection.settings.value, tab, SettingWords(strings), strings, theme, rowState, rowCallbacks).panels()
+    private data class RowsKey(
+        val tab: SettingTab,
+        val groups: List<SettingGroup>,
+        val theme: Theme,
+        val strings: DesktopStrings,
+        val expanded: String?,
+        val pending: Map<String, Int>,
+    )
+
+    private var rowsCache: List<Widget>? = null
+    private var rowsKey: RowsKey? = null
+
+    /** The brand's own settings for [tab], as panels, rebuilt only when what they show changes. */
+    private fun rows(tab: SettingTab, theme: Theme): List<Widget> {
+        val groups = connection.settings.value
+        val key = RowsKey(tab, groups, theme, strings, rowState.expanded, rowState.pending.toMap())
+        val cached = rowsCache
+        if (cached != null && key == rowsKey) return cached
+        return SettingRows(groups, tab, SettingWords(strings), strings, theme, rowState, rowCallbacks).panels().also {
+            rowsCache = it
+            rowsKey = key
+        }
+    }
     private var eqMessage: String? = null
     private var dialog: Dialog? = null
 
@@ -278,9 +299,21 @@ class DesktopApp(
     /** Strings follow the settings. */
     private var strings = DesktopStrings(settings.language)
 
+    private var themeCache: Theme? = null
+    private var themeLook: String? = null
+    private var themeNight = false
+    private var themeAccent = 0
+
     private fun theme(): Theme {
         val sys = system()
-        return Theme(DesktopLook.byId(settings.look), sys.night, SystemTones(sys.accent))
+        val cached = themeCache
+        if (cached != null && themeLook == settings.look && themeNight == sys.night && themeAccent == sys.accent) return cached
+        return Theme(DesktopLook.byId(settings.look), sys.night, SystemTones(sys.accent)).also {
+            themeCache = it
+            themeLook = settings.look
+            themeNight = sys.night
+            themeAccent = sys.accent
+        }
     }
 
     /**
@@ -311,19 +344,35 @@ class DesktopApp(
         invalidate()
     }
 
+    /** The scale the kept widgets were measured at: they are measured again when the window moves to a display of another one. */
+    private var measuredAtScale = 1f
+
     fun render(canvas: Canvas, width: Float, height: Float) {
+        try {
+            draw(canvas, width, height)
+        } finally {
+            canvas.close()
+        }
+    }
+
+    private fun draw(canvas: Canvas, width: Float, height: Float) {
+        if (canvas.scale != measuredAtScale) {
+            measuredAtScale = canvas.scale
+            sidebarCache = null
+            rowsCache = null
+        }
         val theme = theme()
         val ctx = Ctx(canvas, theme, hover, pressed)
         canvas.fillRoundRect(0f, 0f, width, height, 0f, theme.background)
         val sideWidth = min(216f, width * 0.3f)
-        val all = mutableListOf<Widget>()
+        val clickables = mutableListOf<Clickable>()
 
         val side = sidebar(theme)
         side.place(ctx, 16f, 16f, sideWidth - 32f)
         canvas.fillRoundRect(0f, 0f, sideWidth, height, 0f, theme.panel)
         canvas.line(sideWidth - 0.5f, 0f, sideWidth - 0.5f, height, theme.outline, 1f)
         side.draw(ctx)
-        side.collect(all)
+        side.collect(clickables)
 
         val contentX = sideWidth + 24f
         val contentW = max(200f, width - contentX - 24f)
@@ -335,8 +384,9 @@ class DesktopApp(
         canvas.pushClip(sideWidth, 0f, width - sideWidth, height)
         content.draw(ctx)
         canvas.popClip()
-        content.collect(all)
-        hits = all.filterIsInstance<Clickable>().filter { it.enabled }
+        content.collect(clickables)
+        clickables.removeAll { !it.enabled }
+        hits = clickables
         if (contentHeight > viewHeight) scrollbar(canvas, theme, width, height)
         dialog?.let { hits = drawDialog(ctx, it, width, height) }
     }
@@ -353,11 +403,11 @@ class DesktopApp(
         val box = Panel(Column(parts, 14f), 20f)
         val w = min(420f, width - 48f)
         box.place(ctx, (width - w) / 2f, 0f, w)
-        box.place(ctx, (width - w) / 2f, max(24f, (height - box.h) / 2f), w)
+        box.shift(max(24f, (height - box.h) / 2f))
         box.draw(ctx)
-        val all = mutableListOf<Widget>()
-        box.collect(all)
-        return all.filterIsInstance<Clickable>()
+        val clickables = mutableListOf<Clickable>()
+        box.collect(clickables)
+        return clickables
     }
 
     private fun closeDialog() {
@@ -413,11 +463,28 @@ class DesktopApp(
         else -> strings.text("connecting")
     }
 
+    private data class SidebarKey(
+        val theme: Theme,
+        val strings: DesktopStrings,
+        val devices: List<Paired>,
+        val current: Paired?,
+        val state: EarbudState,
+        val status: LinkStatus,
+        val tab: Tab,
+        val update: UpdateState,
+    )
+
+    private var sidebarCache: Widget? = null
+    private var sidebarKey: SidebarKey? = null
+
     private fun sidebar(theme: Theme): Widget {
         val s = strings
         val state = connection.state.value
         val status = connection.status.value
         val current = device
+        val key = SidebarKey(theme, s, devices, current, state, status, tab, update)
+        val cached = sidebarCache
+        if (cached != null && key == sidebarKey) return cached
         val cards = devices.map { d ->
             val selected = d.address == current?.address
             val lines = mutableListOf<Widget>(Label(d.name, theme.heading))
@@ -434,7 +501,10 @@ class DesktopApp(
             listOf(Label("PairFree", theme.title), Spacer(8f), Column(cards, 8f), Spacer(8f), Column(tabs, 6f), Spacer(8f), Label("v$APP_VERSION", theme.labelFont, theme.label)) +
                 (if (update is UpdateState.Available) listOf<Widget>(Button(s.text("desktop_update_sidebar"), "sidebar_update", primary = true) { tab = Tab.SETTINGS; scroll = 0f; invalidate() }) else emptyList()),
             6f,
-        )
+        ).also {
+            sidebarCache = it
+            sidebarKey = key
+        }
     }
 
     private fun batteryLine(state: EarbudState): String? {

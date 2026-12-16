@@ -1,0 +1,31 @@
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Bluetooth name:  JBL Wave Buds 2
+Brand:           JBL
+Model:           JBL Wave Buds 2 (product 2100, Bluetooth LE)
+Firmware:        2.9.0
+App:             PairFree 0.24.2
+OS:              Android 16 (API 36)
+Captured:        2026-12-14 14:47 UTC
+
+The last answer to each of PairFree's reads (command, with the status type or feature id:
+payload as hex; the device info's name and address are blanked):
+  12: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 21 00 64 00 00 00 00 00 00 02 09 00 f2 64 ff ff db 10 00 00
+  06.02: 00 21
+  06.05: 02 09 00
+  06.0b: 01 1e 00
+  06.1a: 00 ff
+  06.1b: 00 64
+  06.1c: 00 3d
+  25: 01 00 00 64 64 00 3d 68 10 db 10 02 0a
+  91: 12 01 00 02 00 03 00
+  80: 02 00 01 2e 00 18 01 ff ff
+  93: 05 01
+  a8: 02 01 01 02 67
+  98: 02 01 01
+  a5: 02 01 01
+  77: 02 06 0d 07 04 08 00 0c a1 09 0a 0a 05 0b 06 0e a1
+  a2.e6: 04 e6 00 00 80 bf 30 00 00 00 00 00 00 00 00 0a 01 00 00 c0 40 00 00 00 42 0a 01 00 00 c0 40 00 00 80 42 0a 01 00 00 c0 40 00 00 fa 42 0a 01 00 00 00 00 00 00 7a 43 0a 01 00 00 40 40 00 00 fa 43 0a 01 00 00 80 40 00 00 7a 44 0a 01 00 00 80 bf 00 00 fa 44 0a 01 00 00 40 40 00 00 7a 45 0a 01 00 00 80 40 00 00 fa 45 0a 01 00 00 80 40 00 00 7a 46 0a

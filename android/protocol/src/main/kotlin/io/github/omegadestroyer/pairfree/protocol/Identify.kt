@@ -34,9 +34,11 @@ import io.github.omegadestroyer.pairfree.protocol.sony.SonyWire
 import io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyModels
 import io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyServices
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreModels
+import io.github.omegadestroyer.pairfree.protocol.yandex.YandexModels
+import io.github.omegadestroyer.pairfree.protocol.yandex.YandexWire
 
 /** The brands PairFree controls. */
-public enum class Maker { SOUNDPEATS, SOUNDCORE, SAMSUNG, SONY, BOSE, JBL, APPLE, NOTHING, PIXEL, QCY, ONEMORE, EARFUN, CAMBRIDGE, ONEPLUS, SENNHEISER, JABRA, SKULLCANDY, HUAWEI, BASEUS, DELL, FAIRBUDS, MOONDROP }
+public enum class Maker { SOUNDPEATS, SOUNDCORE, SAMSUNG, SONY, BOSE, JBL, APPLE, NOTHING, PIXEL, QCY, ONEMORE, EARFUN, CAMBRIDGE, ONEPLUS, SENNHEISER, JABRA, SKULLCANDY, HUAWEI, BASEUS, DELL, FAIRBUDS, MOONDROP, YANDEX }
 
 /**
  * Which brand a paired device is, from what Android keeps for it: its Bluetooth name and the services it lists
@@ -88,13 +90,15 @@ public object Identify {
             Maker.APPLE -> AppleWire.SERVICE_UUID.lowercase() in list
             Maker.NOTHING -> NothingWire.SERVICE_UUID.lowercase() in list
             Maker.ONEPLUS -> OneplusWire.SPP_UUID.lowercase() in list
-            Maker.PIXEL -> PixelModels.hasService(list)
+            Maker.PIXEL -> PixelModels.hasService(list) || PixelModels.isFirstGeneration(list)
             // Sennheiser's GAIA 3 serial service (its own UUID, not Qualcomm's) and the one that differs in its last letter for GAIA v2: Smart Control opens them.
             Maker.SENNHEISER -> SennheiserWire.CLASSIC_UUID.lowercase() in list || Gaia2Wire.SPP_UUID.lowercase() in list || NautilusWire.SPP_UUID.lowercase() in list
             // The standard serial service, and Airoha's and JieLi's, which other brands' earbuds offer too.
             // Skullcandy's own serial services: the AT one its Airoha earbuds list and Bragi's RPC one (docs/skullcandy/PROTOCOL.md section 9).
             Maker.SKULLCANDY -> SkullcandyServices.AT.lowercase() in list || SkullcandyServices.RPC.lowercase() in list
             Maker.SOUNDPEATS, Maker.JBL, Maker.QCY, Maker.ONEMORE, Maker.EARFUN, Maker.CAMBRIDGE, Maker.JABRA, Maker.HUAWEI, Maker.BASEUS, Maker.DELL, Maker.FAIRBUDS, Maker.MOONDROP -> false
+            // Yandex's state service (the same one a Drops earbud lists over GATT on the classic radio, docs/yandex/PROTOCOL.md section 2).
+            Maker.YANDEX -> YandexWire.SERVICE.lowercase() in list
         }
     }
 
@@ -120,11 +124,12 @@ public object Identify {
         Maker.SENNHEISER -> SennheiserModels.fromName(name) != null || Gaia2Models.fromName(name) != null || NautilusModels.fromName(name) != null
         // Galaxy Buds names hold "Galaxy"; Bose's "Bose"; the Beats that speak B2P are known by name.
         Maker.APPLE -> AppleModels.b2p(name) != null || AppleModels.bcd(name) != null
+        Maker.YANDEX -> YandexModels.fromName(name) != null
         Maker.SAMSUNG, Maker.BOSE -> false
     }
 
-    /** The name's words, upper case: letters, digits and +, split at anything else. */
-    private fun words(s: String): List<String> = s.uppercase().split(Regex("[^A-Z0-9+]+")).filter { it.isNotEmpty() }
+    /** The name's words, upper case: letters (Latin and Cyrillic), digits and +, split at anything else. */
+    private fun words(s: String): List<String> = s.uppercase().split(Regex("[^A-Z0-9+\u0400-\u04FF]+")).filter { it.isNotEmpty() }
 
     private fun containsPhrase(words: List<String>, phrase: List<String>): Boolean =
         phrase.isNotEmpty() && (0..words.size - phrase.size).any { i -> phrase.indices.all { words[i + it] == phrase[it] } }

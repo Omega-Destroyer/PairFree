@@ -36,7 +36,7 @@
       "modes": ["anc"],
       "auto_off": "v1",
       "config": "jbl_club_one.json",
-      "settings": ["personifi", "personifi_2", "function_button", "touch_panel"],
+      "settings": ["personifi", "personifi_1", "function_button", "touch_panel"],
       "assistants": ["phone", "google", "alexa"],
       "eq": {
         "path": "club",

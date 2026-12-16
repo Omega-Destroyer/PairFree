@@ -3481,12 +3481,12 @@
       "evidence": []
     },
     {
+      "id": "moondrop-single-button-legacy-touch",
       "brand": "moondrop",
       "status": "built",
       "reported": "brand build, 2026-12-04",
       "read": [],
       "evidence": [],
-      "id": "moondrop-single-button-legacy-touch",
       "models": [
         "Moondrop earbuds with the legacy touch (feature 0x01)"
       ],
@@ -3494,6 +3494,7 @@
       "needs": ""
     },
     {
+      "id": "moondrop-model-routes",
       "brand": "moondrop",
       "status": "needs-report",
       "reported": "brand build, 2026-12-04",
@@ -3515,7 +3516,6 @@
           "expect": "some"
         }
       ],
-      "id": "moondrop-model-routes",
       "models": [
         "Moondrop earbuds other than the Space Travel 2"
       ],
@@ -3523,6 +3523,7 @@
       "needs": "A device report from the Device tab of any Moondrop product (its name and the GAIA features it lists), or the connect screen's Missing your earbuds? report."
     },
     {
+      "id": "moondrop-eq-other-routes",
       "brand": "moondrop",
       "status": "not-applicable",
       "reported": "brand build, 2026-12-04",
@@ -3550,7 +3551,6 @@
           "expect": "some"
         }
       ],
-      "id": "moondrop-eq-other-routes",
       "models": [
         "Space Travel 2 Ultra"
       ],
@@ -3558,12 +3558,12 @@
       "needs": "Following the list's consumer in libapp.so (work/flutter-lite); no user input."
     },
     {
+      "id": "moondrop-gaia-remaining",
       "brand": "moondrop",
       "status": "built",
       "reported": "brand build, 2026-12-04",
       "read": [],
       "evidence": [],
-      "id": "moondrop-gaia-remaining",
       "models": [
         "Moondrop (GAIA models)"
       ],
@@ -3571,12 +3571,12 @@
       "needs": "Following the Voice Settings page's list through the localisation getters and the white noise page's play call in libapp.so for the index order, the playback mode and the upload's index and area; no user input."
     },
     {
+      "id": "moondrop-usb-dacs",
       "brand": "moondrop",
       "status": "open",
       "reported": "brand build, 2026-12-04",
       "read": [],
       "evidence": [],
-      "id": "moondrop-usb-dacs",
       "models": [
         "Moondrop USB DACs and wired IEMs (34 catalogue rows: SPV, Synopsys, Comture, Jiu, JieLi USB)"
       ],
@@ -3584,9 +3584,9 @@
       "needs": "The Synopsys link and sessions and the Comture control transfers are code from the research; JieLi USB needs reading the app."
     },
     {
+      "id": "moondrop-single-button-gaia-0x27",
       "brand": "moondrop",
       "reported": "owner's review, 2026-12-04",
-      "id": "moondrop-single-button-gaia-0x27",
       "models": [
         "Moondrop earbuds with GAIA feature 0x27"
       ],
@@ -6215,21 +6215,22 @@
         "JBL Live 775NC"
       ],
       "reported": "issue #402",
-      "status": "open",
-      "what": "[fix/jbl-huawei] 2026-12-15, read: neither wizard (uj.k, sk.q) sets the phone's media volume; the app's strings send the user to a page that says to adjust the volume to a level where the tone can barely be heard ('press_next_on_threshold', 'formal_listening_demo_text_2') and say 'We will manage the volume during the test' ('manage_volume'). PairFree sets the phone to its maximum for the test (TonePlayer.begin) and has no such page, so a 36 dB fade stays audible to its end: the likely cause of #402, not proven (the code behind those strings was not traced and nothing was measured). To do: read the pages that use those strings (the layouts and fragments of com.jbl.personifi2 and personifi3) and how the volume reaches the earbuds (PersoniFiVolumeRequest, CmdGen.generatePersoniFiVolumeCmd, gn.i0.I), build the page, and stop forcing the volume to the top. See jbl-personifi-volume-threshold-page."
+      "status": "built",
+      "what": "[fix/jbl-huawei] 2026-12-15, read: neither wizard (uj.k, sk.q) sets the phone's media volume; the app's strings send the user to a page that says to adjust the volume to a level where the tone can barely be heard ('press_next_on_threshold', 'formal_listening_demo_text_2') and say 'We will manage the volume during the test' ('manage_volume'). PairFree sets the phone to its maximum for the test (TonePlayer.begin) and has no such page, so a 36 dB fade stays audible to its end: the likely cause of #402, not proven (the code behind those strings was not traced and nothing was measured). To do: read the pages that use those strings (the layouts and fragments of com.jbl.personifi2 and personifi3) and how the volume reaches the earbuds (PersoniFiVolumeRequest, CmdGen.generatePersoniFiVolumeCmd, gn.i0.I), build the page, and stop forcing the volume to the top. See jbl-personifi-volume-threshold-page. | [fix/jbl-personifi2] 2026-12-15: cause found by reading the wizards: PairFree forced the phone's media volume to the maximum for the test (TonePlayer.begin), so the 3 dB a second fade (40 dB down to 1 dB over 14 s) stayed audible to its end and every tone scored the same; JBL's wizards leave the volume at the user's level. Fixed (the volume is no longer touched; a press of a second or less is not counted). Not confirmed on a headset: ask the reporter of #402 to run it again in the version with this change."
     },
     {
+      "id": "jbl-personifi-volume-threshold-page",
       "brand": "jbl",
       "models": [
         "JBL Live 775NC",
         "every JBL model with the hearing test"
       ],
-      "status": "open",
-      "what": "2026-12-15 (issue #402): the volume page before the tones (the user lowers the volume until the tone can barely be heard; strings press_next_on_threshold, formal_listening_demo_text_2, manage_volume in JBL Headphones 5.37.10) is not built, and PairFree sets the phone's volume to the maximum, so the hearing test scores every tone as heard to the end. Not read yet: the page's code and what it sends to the earbuds (PersoniFiVolumeRequest, CmdGen.generatePersoniFiVolumeCmd, gn.i0.I, gn.n.U1). Part of jbl-live-775nc-personifi-tones-never-stop.",
-      "reported": "issue #402",
-      "id": "jbl-personifi-volume-threshold-page"
+      "status": "built",
+      "what": "2026-12-15 (issue #402): the volume page before the tones (the user lowers the volume until the tone can barely be heard; strings press_next_on_threshold, formal_listening_demo_text_2, manage_volume in JBL Headphones 5.37.10) is not built, and PairFree sets the phone's volume to the maximum, so the hearing test scores every tone as heard to the end. Not read yet: the page's code and what it sends to the earbuds (PersoniFiVolumeRequest, CmdGen.generatePersoniFiVolumeCmd, gn.i0.I, gn.n.U1). Part of jbl-live-775nc-personifi-tones-never-stop. | [fix/jbl-personifi2] 2026-12-15, read in 5.37.10: the volume threshold page (press_next_on_threshold, formal_listening_demo_text_2, manage_volume) is not part of the 2.0 or 3.0 wizards. Its layouts (fragment_hearing_test, activity_hearing_test, activity_hearingtest_instructions) are inflated only by jblcontroller.hcs.personiFi (HearingTestActivity, HearingTestInstructionsActivity), which the Club One's card opens (PersoniFiCard.onClick, gn.i0.J). What the 2.0 and 3.0 wizards do about volume: nothing but ask for audio focus and, when the media volume is 0, show 'please turn up or reset the volume' (reset sets step 1); ak.i.g (volume as a fraction of the maximum) has no caller there. Built to match: PairFree no longer sets the phone's volume to the top (JblPersonifiScreen does not call TonePlayer.begin), asks for it to be turned up when it is 0, and does not count a press of a second or less (uj.k E0). The Club One's own page and the earbuds' output level (PersoniFiVolumeRequest) are the new open item jbl-club-one-personifi1-wizard.",
+      "reported": "issue #402"
     },
     {
+      "id": "jbl-personifi2-curve",
       "brand": "jbl",
       "models": [
         "JBL Live Flex",
@@ -6241,10 +6242,9 @@
         "JBL Tour One M2",
         "JBL Tour Pro 2"
       ],
-      "status": "open",
-      "what": "2026-12-15 (found reading the 775NC's wizard for issue #401): PersoniFi 2.0's wizard (uj.k.k2) does not put the 3.0 library's curve (calCompensation, which JblPersonifi ports) on the earbuds. It builds 16 bands itself: HearingTestBandProvider (gj.b, gj.a: gains from the levels, the minimum over both ears, fj.i, mj.a's tables, fj.h's configuration, hj.g's bands, ij.b's UI config), sets bands 6 and 15 to type 2 Q 1 gain 2 when every gain is 0 and bands 0 and 9 to gain 0, and writes it as EQSettings2 category 201 with the calibration against the stored design EQ (ak.k.a and b). PairFree writes the 3.0 library's curve for these eight models. To do: read gj, fj, hj, ij, mj and ak.k and port them, with test vectors from the app's own code run outside the repo as for JblPersonifi.",
-      "reported": "found reading issue #401",
-      "id": "jbl-personifi2-curve"
+      "status": "built",
+      "what": "2026-12-15 (found reading the 775NC's wizard for issue #401): PersoniFi 2.0's wizard (uj.k.k2) does not put the 3.0 library's curve (calCompensation, which JblPersonifi ports) on the earbuds. It builds 18 bands itself: HearingTestBandProvider (gj.b, gj.a: gains from the levels, the minimum over both ears, fj.i, mj.a's tables, fj.h's configuration, hj.g's bands, ij.b's UI config), sets bands 6 and 15 to type 2 Q 1 gain 2 when every gain is 0 and bands 0 and 9 to gain 0, and writes it as EQSettings2 category 201 with the calibration against the stored design EQ (ak.k.a and b). PairFree writes the 3.0 library's curve for these eight models. To do: read gj, fj, hj, ij, mj and ak.k and port them, with test vectors from the app's own code run outside the repo as for JblPersonifi. | [fix/jbl-personifi2] 2026-12-15: ported to JblPersonifi2 from JBL Headphones 5.37.10 (gj.b, gj.a, fj.b tables u and v, mj.a, fj.i, uj.k.k2, ak.k.a and b). It is 18 bands (nine per ear), not 16: gain 0.6 x (level - reference - minLoss) kept in 0..9 (6 and 8 kHz without minLoss), Q 1/2/2/2/3/4/5/6/1, a 2 dB 8 kHz shelf for an ear with no gain, bands 0 and 9 set to 0, left and right gain 0, calibration of the stored design EQ or -1 (JblSession.personifiApply, JblCalibration) on the paths that carry one. Test vectors in JblPersonifi2Test are worked by hand from the tables (the app was not run: unlike the 3.0 library, this is plain Kotlin arithmetic with no native code to run). The Club One is not one of the eight: it is a PersoniFi 1 product (see jbl-club-one-personifi1-wizard) and is marked personifi_1 in the data; the other seven run this curve. Not tried on earbuds.",
+      "reported": "found reading issue #401"
     },
     {
       "id": "jbl-wave-buds-2-slow-connect",
@@ -6255,6 +6255,16 @@
       "reported": "issues #327 #368",
       "status": "built",
       "what": "[fix/jbl-huawei] 2026-12-15: no timings exist (the user's device report is an idle snapshot, and no connection report of a slow open was posted). Read: every open of an earbud whose LE side is not on the classic address (the Wave Buds 2: 'scan found the earbuds') first spent CONNECT_MS (10 s) on the classic address before it scanned, then 5 to 10 s on the scan and the opening. Built: the LE address a scan found is kept for the classic address (AndroidTransport.rememberLe, in the app's private 'le_addresses' preferences, never backed up) and tried first the next time (JblSpec.open; if it no longer answers the classic address and the scan follow as before), so only the first open of a pair pays the 10 s; JblOpenTest.earbudsWhoseLeSideIsOffTheClassicAddressAreOpenedOnTheAddressAScanFoundBefore. Not seen on a phone; a connection report of a slow open from 0.24.3 or later (it lists each step with its time) would show the rest."
+    },
+    {
+      "id": "jbl-club-one-personifi1-wizard",
+      "brand": "jbl",
+      "models": [
+        "JBL Club One"
+      ],
+      "reported": "found settling issue #402",
+      "status": "open",
+      "what": "[fix/jbl-personifi2] 2026-12-15, found while settling #402: the JBL Club One's PersoniFi card opens the PersoniFi 1 wizard (gn.i0.J, package jblcontroller.hcs.personiFi: microphone noise measurement, a volume threshold page, HearingTestActivity with its own tone manager, user profile, result), not the 2.0 (uj.k) or 3.0 (sk.q) one, and it sets the earbuds' own output level per ear with PersoniFiVolumeRequest (xs.j; CmdGen.generatePersoniFiVolumeCmd: kind IGNORE/VALID/RESET plus a float for each ear). PairFree runs the Club One with the 3.0 behaviour (personifi_1 in data/jbl/devices.json, personifiVersion 1), which is a guess for that model. To do: read jblcontroller.hcs.personiFi (formaltest/HearingTestActivity, noise, xs.o volume manager, vt test mode, gn.i0) and its band calculation, and build it. Not read yet beyond the entry points and the volume command."
     }
   ]
 }

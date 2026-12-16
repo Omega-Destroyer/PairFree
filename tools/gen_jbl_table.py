@@ -54,6 +54,7 @@ EXTRAS = {
     "auracast": "Auracast listening",
     "personifi": "PersoniFi (the hearing test and its switch)",
     "personifi_open": "",
+    "personifi_1": "",
     "personifi_2": "",
     "le_audio": "LE Audio switch",
     "anc_level": "noise cancelling level",

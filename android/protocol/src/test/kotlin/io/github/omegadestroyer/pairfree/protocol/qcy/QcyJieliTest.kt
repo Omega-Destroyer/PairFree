@@ -356,4 +356,47 @@ class QcyJieliTest {
         plain.receive(answer(JieliWire.ADV_GET, RcspFrame.ltv(JieliWire.ADV_KEY_SETTINGS, ("010101" + "020101").hexBytes())))
         assertTrue(plain.groups.flatMap { it.settings }.none { it.key.startsWith("touch_hold") })
     }
+
+    /**
+     * Issue #131: a QCY Crossky C50i advertises vendor id 0x9073, which the table lacks, and PairFree opened QCY's own service A001 on it ("no control service"). QCY Audio 1.2.2
+     * (`QCYDeviceBean.isJLDevice` and `isNewJL`) tells JieLi's service from QCY's own by the id alone, and the id 0x9073 is the newer JieLi.
+     */
+    @Test
+    fun anAdvertThatTheTableLacksIsToldByTheAppsRule() {
+        val data = ByteArray(24)
+        data[0] = 0x90.toByte()
+        data[1] = 0x73
+        data[5] = 80
+        data[6] = 81
+        val advert = QcyAdvert.parse(data)!!
+        assertEquals(0x9073, advert.vendorId)
+        assertNull(QcyModels.of(0x9073))
+        assertEquals(QcyProtocol.JIELI_CUSTOM, QcyModels.protocolOf(0x9073))
+        val control = QcyControl.of(null, advert)
+        assertTrue(control is QcyJieliSession)
+        assertEquals(JieliWire.SERVICE, control.service)
+        // It asks for everything, as for any model it does not know, and in the newer JieLi's way: the settings are QCY's items in the custom command.
+        val asked = control.start().map(::frame).filter { it.command && it.opcode == JieliWire.CUSTOM }
+            .flatMap { QcyPacket.parse(it.payload).map { entry -> if (entry.item == QcyItem.REQUEST) entry.u8(0) else entry.item } }
+        assertTrue(asked.containsAll(listOf(QcyItem.ANC_SETTING, QcyItem.PHONE_INFO, QcyItem.GAME_CONFIG)), asked.toString())
+        // QCY's own service for an id of neither family, and the older JieLi's for 0x4Dx7x.
+        assertEquals(QcyProtocol.QCY, QcyModels.protocolOf(0x5D40 + 0x1000))
+        assertEquals(QcyProtocol.JIELI, QcyModels.protocolOf(0x1B73))
+        assertEquals(QcyProtocol.JIELI, QcyModels.protocolOf(0x200))
+        assertEquals(QcyProtocol.QCY, QcyModels.protocolOf(null))
+    }
+
+    /** The app's rule, written again here, gives every model of the table the protocol the table holds: the rule is the table's own source, so a model it lacks is told alike. */
+    @Test
+    fun theAppsRuleAgreesWithEveryModelOfTheTable() {
+        for (m in QcyModels.ALL) {
+            val id = m.vendorId
+            val rule = when {
+                (id and 0x8070) == 0x8070 -> QcyProtocol.JIELI_CUSTOM
+                (id and 0xF0) == 0x70 || id == 0x200 -> QcyProtocol.JIELI
+                else -> QcyProtocol.QCY
+            }
+            assertEquals(rule, m.protocol, "${m.name} ${m.code}")
+        }
+    }
 }

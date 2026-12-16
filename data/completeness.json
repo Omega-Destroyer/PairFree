@@ -3137,14 +3137,21 @@
       "models": [
         "QCY Crossky C50i (807A)"
       ],
-      "status": "open",
-      "what": "The 10 s scan for QCY's advert found nothing, so no channel was opened (connection report, 0.23.0, Galaxy Z Fold, Android 17). The model is in the table (jieli_custom). Read 2026-12-03 (QCY 4.0.7): QCY's app also controls every JieLi model over LE after an advert scan under company id 0x521C and never over SPP, so PairFree's route is the app's. Built: the scan lasts up to 20 s and the connection report lists what it saw (adverts under that company id, senders, sizes, vendor ids). UPDATE 2026-12-04 (0.23.1, a second report): the scan now finds the advert, under vendor id 36979 (0x9073) and not 0x521C, and the LE connection opens, but the earbuds have no 0000A001 control service ('gatt: no control service'). The user says the C50i does not work with the QCY app PairFree was read from (4.0.7) and needs a newer one, 'QCY Audio'. So the C50i speaks another protocol on another service, which only that app shows. | 2026-12-09 (issue #131): the reporter named the app ('QCY Audio', com.qcy.audio.google) and shared its files through a Drive link (the C50i's own thread); it has to be fetched and read, so this is no longer waiting for a report. | 2026-12-15: not read. The only copy of QCY Audio (com.qcy.audio.google) offered is a Google Drive link posted by the reporter in issue #131 (a private person's file share, not a store); an agent does not fetch files from private servers. Reading needs the owner to download it (or the Play Store / APKMirror build of the same package) into Reference APKs\\QCY, then it is read for the C50i's service and protocol.",
+      "status": "built",
+      "what": "Built 2026-12-15 (issue #131): QCY Audio 1.2.2 (com.qcy.audio.google, base.apk SHA-256 857018dabe11d18c25f2807c528c2c6037c81bdee75af047020495d59aee2d0c; fetched from the reporter's Drive link with the owner's permission) shows why. The C50i of the reports advertises vendor id 0x9073 (36979), which no table of PairFree or of the app holds (the app asks QCY's server). The app's own rule (QCYDeviceBean): (id & 0xF0) == 0x70 or id == 0x200 is a JieLi model, and (id & 0x8070) == 0x8070 a JieLi model with custom commands only (service A002): 0x9073 is one. PairFree took an unknown id for QCY's own service A001, which the earbuds lack (the 'no control service' of the report). Now QcyModels.protocolOf applies the app's rule to an id the table lacks (and the rule agrees with the protocol of all 194 models of the table), so the C50i connects as a JieLi custom-command model and asks for everything. The scan itself was fixed earlier (up to 20 s, report of what was seen). The app also scans company ids 0x071E and 0x522C besides 0x521C; PairFree scans 0x521C (and 0x522C for the SOUNDPEATS Capsule). The 0x9073 model has no panel PairFree holds (the app downloads it), so its rows are what the earbuds answer; a model entry waits for a device report. | earlier: The 10 s scan for QCY's advert found nothing, so no channel was opened (connection report, 0.23.0, Galaxy Z Fold, Android 17). The model is in the table (jieli_custom). Read 2026-12-03 (QCY 4.0.7): QCY's app also controls every JieLi model over LE after an advert scan under company id 0x521C and never over SPP, so PairFree's route is the app's. Built: the scan lasts up to 20 s and the connection report lists what it saw (adverts under that company id, senders, sizes, vendor ids). UPDATE 2026-12-04 (0.23.1, a second report): the scan now finds the advert, under vendor id 36979 (0x9073) and not 0x521C, and the LE connection opens, but the earbuds have no 0000A001 control service ('gatt: no control service'). The user says the C50i does not work with the QCY app PairFree was read from (4.0.7) and needs a newer one, 'QCY Audio'. So the C50i speaks another protocol on another service, which only that app shows. | 2026-12-09 (issue #131): the reporter named the app ('QCY Audio', com.qcy.audio.google) and shared its files through a Drive link (the C50i's own thread); it has to be fetched and read, so this is no longer waiting for a report. | 2026-12-15: not read. The only copy of QCY Audio (com.qcy.audio.google) offered is a Google Drive link posted by the reporter in issue #131 (a private person's file share, not a store); an agent does not fetch files from private servers. Reading needs the owner to download it (or the Play Store / APKMirror build of the same package) into Reference APKs\\QCY, then it is read for the C50i's service and protocol.",
       "reported": "issue #131, 2026-12-02",
-      "needs": "The owner downloads QCY Audio (com.qcy.audio.google) into Reference APKs\\QCY, or says an agent may fetch the reporter's Drive file.",
       "read": [
         {
-          "path": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth/QcyFinder.kt",
-          "what": "the scan reports 'scan found nothing' when no QCY advert (company 0x521C) arrives in its time"
+          "path": "E:/Builds/research/qcy-audio-1.2.2/src/sources/com/qcy/audio/../../../com/qcymall/qcydevicelibrary/bean/QCYDeviceBean.java",
+          "what": "isJLDevice and isNewJL: the id rule for the route"
+        },
+        {
+          "path": "E:/Builds/research/qcy-audio-1.2.2/src/sources",
+          "what": "jadx output of the base.apk of QCY Audio 1.2.2"
+        },
+        {
+          "path": "X:/Coding/PairFree/PairFree/android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth/QcyFinder.kt",
+          "what": "the scan reports 'scan found nothing' when no QCY advert arrives in its time"
         }
       ],
       "evidence": [
@@ -3152,6 +3159,12 @@
           "root": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin",
           "glob": "QcyFinder\\.kt$",
           "pattern": "scan found nothing",
+          "expect": "some"
+        },
+        {
+          "root": "X:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/qcy",
+          "glob": "QcyModels\\.kt$",
+          "pattern": "fun protocolOf",
           "expect": "some"
         }
       ]
@@ -3957,7 +3970,7 @@
     {
       "id": "qcy-n65-head-tracking-adaptive-sound",
       "status": "built",
-      "what": "Built 2026-12-15, merge of pull request #359 (grosserknallkopf, issue #190): item 5B, off, fixed or head tracking (the panel's Spatial Audio row, cmdid 91: the N65s). | earlier: The QCY app shows head tracking / adaptive sound for the N65 (is it on, a switch); PairFree has no row for it. Not read yet: which item or command carries it in QCY's app 4.0.7 for this model (807B) and whether the N65's control panel lists it. | 2026-12-08: the code that writes these items (cmd ids 74/80/84/91) is only in QCY 4.2.1, which is packed (360 Jiagu: the decompile holds the StubApp loader and 6 files); QCY 4.0.7 has none of them and panel 32891 gives ids and values, not byte layouts. Packing is not a blocker: unpack it at run time as was done for Soundcore (E:\\Builds\research\\SOUNDCORE-unpacker-2026-11-19) and read it.",
+      "what": "Built 2026-12-15, merge of pull request #359 (grosserknallkopf, issue #190): item 5B, off, fixed or head tracking (the panel's Spatial Audio row, cmdid 91: the N65s). | earlier: The QCY app shows head tracking / adaptive sound for the N65 (is it on, a switch); PairFree has no row for it. Not read yet: which item or command carries it in QCY's app 4.0.7 for this model (807B) and whether the N65's control panel lists it. | 2026-12-08: the code that writes these items (cmd ids 74/80/84/91) is only in QCY 4.2.1, which is packed (360 Jiagu: the decompile holds the StubApp loader and 6 files); QCY 4.0.7 has none of them and panel 32891 gives ids and values, not byte layouts. Packing is not a blocker: unpack it at run time as was done for Soundcore (E:\\Builds\research\\SOUNDCORE-unpacker-2026-11-19) and read it. | 2026-12-15: verified against QCY Audio 1.2.2's code (HeadActionConfigVM, AiAncConfigVM, SpatialAudioVM): the layouts are the app's.",
       "brand": "qcy",
       "models": [
         "QCY MeloBuds N65 (807B, firmware 2.0.11)"
@@ -3967,7 +3980,7 @@
     {
       "id": "qcy-n65-nod-shake-calls",
       "status": "built",
-      "what": "Built 2026-12-15, merge of pull request #359 (grosserknallkopf, issue #190): head control (item 50) and what a nod and a shake do (item 51), as rows on the Controls tab of the models whose panel has the Head Control row (cmdid 80: the N65s). Values match the panel (nod twice 1, shake 2; answer 1, reject 2, none 0); the byte layout is the contributor's reading of QCY Audio 1.2.3. | earlier: Answer a call by nodding and reject it by shaking the head (a setting of the QCY app on the N65); PairFree has no row. Not read yet in QCY's app. | 2026-12-08: the code that writes these items (cmd ids 74/80/84/91) is only in QCY 4.2.1, which is packed (360 Jiagu: the decompile holds the StubApp loader and 6 files); QCY 4.0.7 has none of them and panel 32891 gives ids and values, not byte layouts. Packing is not a blocker: unpack it at run time as was done for Soundcore (E:\\Builds\research\\SOUNDCORE-unpacker-2026-11-19) and read it.",
+      "what": "Built 2026-12-15, merge of pull request #359 (grosserknallkopf, issue #190): head control (item 50) and what a nod and a shake do (item 51), as rows on the Controls tab of the models whose panel has the Head Control row (cmdid 80: the N65s). Values match the panel (nod twice 1, shake 2; answer 1, reject 2, none 0); the byte layout is checked against QCY Audio 1.2.2 (2026-12-15). | earlier: Answer a call by nodding and reject it by shaking the head (a setting of the QCY app on the N65); PairFree has no row. Not read yet in QCY's app. | 2026-12-08: the code that writes these items (cmd ids 74/80/84/91) is only in QCY 4.2.1, which is packed (360 Jiagu: the decompile holds the StubApp loader and 6 files); QCY 4.0.7 has none of them and panel 32891 gives ids and values, not byte layouts. Packing is not a blocker: unpack it at run time as was done for Soundcore (E:\\Builds\research\\SOUNDCORE-unpacker-2026-11-19) and read it. | 2026-12-15: verified against QCY Audio 1.2.2's code (HeadActionConfigVM, AiAncConfigVM, SpatialAudioVM): the layouts are the app's.",
       "brand": "qcy",
       "models": [
         "QCY MeloBuds N65 (807B, firmware 2.0.11)"
@@ -3977,7 +3990,7 @@
     {
       "id": "qcy-n65-scenario-noise-matrix",
       "status": "built",
-      "what": "Built 2026-12-15, merge of pull request #359 (grosserknallkopf, issue #190): item 54 (the switch), 55 and 56 (the nine cells, activity by noise level) as nine rows with the usual picker, on the models whose panel has the AI Scene Noise Cancellation row (cmdid 84: four models). Values match the panel; a transparency cell is read from the low byte of the model's first level. | earlier: The N65's scenario noise scheme in QCY's app: activity (walking, running, standing) by noise level (quiet, medium, loud), each with an action (transparency, a stronger ANC); PairFree offers none. devices.json holds the N65's adaptive/noisy/commuting/indoor/anti-wind scenes of noise cancelling (item 17) but not this matrix. Not read yet in QCY's app (item and layout). | 2026-12-08: the code that writes these items (cmd ids 74/80/84/91) is only in QCY 4.2.1, which is packed (360 Jiagu: the decompile holds the StubApp loader and 6 files); QCY 4.0.7 has none of them and panel 32891 gives ids and values, not byte layouts. Packing is not a blocker: unpack it at run time as was done for Soundcore (E:\\Builds\research\\SOUNDCORE-unpacker-2026-11-19) and read it.",
+      "what": "Built 2026-12-15, merge of pull request #359 (grosserknallkopf, issue #190): item 54 (the switch), 55 and 56 (the nine cells, activity by noise level) as nine rows with the usual picker, on the models whose panel has the AI Scene Noise Cancellation row (cmdid 84: four models). Values match the panel; a transparency cell is read from the low byte of the model's first level. | earlier: The N65's scenario noise scheme in QCY's app: activity (walking, running, standing) by noise level (quiet, medium, loud), each with an action (transparency, a stronger ANC); PairFree offers none. devices.json holds the N65's adaptive/noisy/commuting/indoor/anti-wind scenes of noise cancelling (item 17) but not this matrix. Not read yet in QCY's app (item and layout). | 2026-12-08: the code that writes these items (cmd ids 74/80/84/91) is only in QCY 4.2.1, which is packed (360 Jiagu: the decompile holds the StubApp loader and 6 files); QCY 4.0.7 has none of them and panel 32891 gives ids and values, not byte layouts. Packing is not a blocker: unpack it at run time as was done for Soundcore (E:\\Builds\research\\SOUNDCORE-unpacker-2026-11-19) and read it. | 2026-12-15: verified against QCY Audio 1.2.2's code (HeadActionConfigVM, AiAncConfigVM, SpatialAudioVM): the layouts are the app's.",
       "brand": "qcy",
       "models": [
         "QCY MeloBuds N65 (807B, firmware 2.0.11)"
@@ -3986,14 +3999,31 @@
     },
     {
       "id": "qcy-n65-anc-strength-finer",
-      "status": "open",
-      "what": "The user says the app's noise cancelling level is adjustable much more finely than in PairFree on the N65. PairFree offers the scenes in devices.json (anc entries 010100 to 01ffff for 807E and the same family for 807B). Not read yet: the app's strength control and its item bytes for this model. | 2026-12-08: the code that writes these items (cmd ids 74/80/84/91) is only in QCY 4.2.1, which is packed (360 Jiagu: the decompile holds the StubApp loader and 6 files); QCY 4.0.7 has none of them and panel 32891 gives ids and values, not byte layouts. Packing is not a blocker: unpack it at run time as was done for Soundcore (E:\\Builds\research\\SOUNDCORE-unpacker-2026-11-19) and read it. | 2026-12-15: not covered by the merge of #359: the AI matrix picks scenes and levels per cell, but item 17's own finer steps (the panel's 010100 to 01ffff and 030100 to 030106) are still the scenes and levels devices.json lists. Item 17 of 4.0.7 is fully read (QCYHeadsetClient); what the N65's app writes with its strength slider is in neither 4.0.7 nor the panel.",
-      "needs": "Unpack QCY 4.2.1 (virtual run in the emulator, as for Soundcore's packed app) and read the writes of these items, then build them.",
+      "status": "built",
+      "what": "Settled 2026-12-15 by reading QCY Audio 1.2.2 (QCYDeviceImpl.setNoiseSense, the strength slider of each mode, panels function_ht21_*_dev.json): the app writes item 0x17 as [mode, scene, level] with the slider between the panel's minLevel and maxLevel of that scene: noise cancelling scenes 0 to 2 (outdoor, commuting, indoor; anti-wind and adaptive have none), transparency 1 to 6. PairFree's rows (anc_scene_level, transparency_strength) write the same triples over the same ranges, so nothing finer exists in the app; the 'much more finely' the user saw is the transparency slider's six steps. The voice switch of the transparency mode (voiceCmdId 0x030100) writes level 0 of the transparency mode. | earlier: The user says the app's noise cancelling level is adjustable much more finely than in PairFree on the N65. PairFree offers the scenes in devices.json (anc entries 010100 to 01ffff for 807E and the same family for 807B). Not read yet: the app's strength control and its item bytes for this model. | 2026-12-08: the code that writes these items (cmd ids 74/80/84/91) is only in QCY 4.2.1, which is packed (360 Jiagu: the decompile holds the StubApp loader and 6 files); QCY 4.0.7 has none of them and panel 32891 gives ids and values, not byte layouts. Packing is not a blocker: unpack it at run time as was done for Soundcore (E:\\Builds\research\\SOUNDCORE-unpacker-2026-11-19) and read it. | 2026-12-15: not covered by the merge of #359: the AI matrix picks scenes and levels per cell, but item 17's own finer steps (the panel's 010100 to 01ffff and 030100 to 030106) are still the scenes and levels devices.json lists. Item 17 of 4.0.7 is fully read (QCYHeadsetClient); what the N65's app writes with its strength slider is in neither 4.0.7 nor the panel.",
       "brand": "qcy",
       "models": [
         "QCY MeloBuds N65 (807B, firmware 2.0.11)"
       ],
-      "reported": "issue #190 (comment of 2026-12-05 and 2026-12-06)"
+      "reported": "issue #190 (comment of 2026-12-05 and 2026-12-06)",
+      "read": [
+        {
+          "path": "E:/Builds/research/qcy-audio-1.2.2/apk/res/raw/function_ht21_208_32891_dev.json",
+          "what": "scene levels and ranges"
+        },
+        {
+          "path": "E:/Builds/research/qcy-audio-1.2.2/src/sources/com/qcymall/qcydevicelibrary",
+          "what": "QCYDeviceImpl.setNoiseSense writes [0x17, 3, mode, scene, level]"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "X:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/qcy",
+          "glob": "QcySession\\.kt$",
+          "pattern": "transparency_strength",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "qcy-n65-adaptive-eq-not-kept",
@@ -5981,9 +6011,8 @@
     },
     {
       "id": "qcy-n65-per-phone-connect-delete",
-      "status": "needs-report",
-      "what": "Connect, disconnect and delete each paired phone from PairFree (QCY Audio's multi-device screen sends item 77 as [action, address]: 1 connect, 2 delete, 3 disconnect, per the contributor's reading). PairFree lists the phones from item 4D and starts pairing with item 66, but has no per-phone actions. A missing screen is not the reason (a row per phone with the usual picker would do): the layout of item 77 and its answer rest on one reading of an app that PairFree's reference folder does not hold.",
-      "needs": "The QCY Audio app (com.qcy.audio.google, 1.2.3 or later) as an APK, to read MultiConfigActivity and MultiConfigVM; or a masked capture of its multi-device screen connecting, disconnecting and deleting a phone on the N65 (item 77 and what 4D and 4F answer).",
+      "status": "built",
+      "what": "Built 2026-12-15: QCY Audio 1.2.2 (MultiConfigVM, QCYDeviceManager.setPhoneBTAction) writes the per-phone actions to item 0x4D (decimal 77, which the contributor wrote as '77'), data [action, address six bytes]: 1 connect, 2 delete, 3 disconnect, as the contributor read. 4D reads the count, then entries [length][status, address, name]; 4F answers address and status (10 and 11 are the list being sent, 7 is ignored, 0 and 2 are a failed connect, the rest are done and the app reads 4D again). The app's rules are kept: no connect while a phone is connecting (status 4), at most three phones connected, two while LDAC is on. PairFree has the three rows (qcy_phone_connect, _disconnect, _delete) on every model that shows the phone list, with test vectors. Item 66 (pairing a new phone) is not in 1.2.2, so it stays the contributor's reading of 1.2.3. | earlier: Connect, disconnect and delete each paired phone from PairFree (QCY Audio's multi-device screen sends item 77 as [action, address]: 1 connect, 2 delete, 3 disconnect, per the contributor's reading). PairFree lists the phones from item 4D and starts pairing with item 66, but has no per-phone actions. A missing screen is not the reason (a row per phone with the usual picker would do): the layout of item 77 and its answer rest on one reading of an app that PairFree's reference folder does not hold.",
       "brand": "qcy",
       "models": [
         "QCY MeloBuds N65 (807B, firmware 2.0.11)"
@@ -5991,38 +6020,27 @@
       "reported": "pull request #359 (review 2026-12-15)",
       "read": [
         {
-          "path": "E:/Builds/research/decompiled/qcy/sources/com/qcymall/qcylibrary/dataBean/DataBean.java",
-          "what": "QCY 4.0.7's list of item ids (CMDID_*) ends at 72; it has no 4A, 4D, 4F, 50, 51, 54 to 56, 5A, 5B, 65, 66 or 77, and no class for them"
+          "path": "E:/Builds/research/qcy-audio-1.2.2/src/sources/com/qcy/audio/vm/MultiConfigVM.java",
+          "what": "the actions, the status handling and the rules"
         },
         {
-          "path": "X:/Coding/PairFree/PairFree/server_dump/qcy/panels/32891.json",
-          "what": "the N65's saved panel lists Head Control, AI Scene Noise Cancellation, Spatial Audio, Gaming mode and Disconnect power by item and values, with no row for a per-phone device list or a button noise-mode cycle"
-        },
-        {
-          "path": "X:/Coding/PairFree/PairFree/docs/qcy/PROTOCOL.md",
-          "what": "section 3.1 holds the contributor's reading of QCY Audio 1.2.3 (MultiConfigVM, BtnANCConfigDataBean); the APK itself is not in the reference folder, so those layouts are not checked here"
+          "path": "E:/Builds/research/qcy-audio-1.2.2/src/sources/com/qcymall/qcydevicelibrary",
+          "what": "QCYDeviceManager.setPhoneBTAction, PhoneBeanList, PhoneStatusBean"
         }
       ],
       "evidence": [
         {
           "root": "X:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/qcy",
           "glob": "QcySession\\.kt$",
-          "pattern": "PHONE_INFO",
+          "pattern": "fun phoneAction",
           "expect": "some"
-        },
-        {
-          "root": "E:/Builds/research/decompiled/qcy/sources",
-          "glob": "\\.java$",
-          "pattern": "MultiConfigActivity|BtnANCConfig",
-          "expect": "none"
         }
       ]
     },
     {
       "id": "qcy-n65-button-anc-cycle",
-      "status": "needs-report",
-      "what": "The noise modes a button press cycles through (item 65, BtnANCConfigDataBean in QCY Audio 1.2.3: the button's id, then triples of mode, scene and value, per the contributor's reading). The N65's panel (32891) has no such row and 4.0.7 has no such item, so only the app can give the layout; PairFree's touch rows already offer 'ANC mode' as a button action.",
-      "needs": "The QCY Audio app (com.qcy.audio.google, 1.2.3 or later) as an APK, to read BtnANCConfigDataBean and its screen; or a masked capture of item 65 read and written on the N65 while the app changes which modes the button cycles.",
+      "status": "built",
+      "what": "Built 2026-12-15: QCY Audio 1.2.2 (BtnAncCfgVM, BtnANCConfigDataBean) reads and writes item 0x65 (decimal 101) as triples of mode, scene and level with no count; FF FF FF resets. Its row (btnAncCfg) is in the app's panel for the A30 (32893) only, with eight modes (anti-wind 1,4,0, adaptive 1,5,0, outdoor 1,3,2, commuting 1,2,2, indoor 1,1,2, off 2,0,0, transparency 3,1,4, voice 3,2,0), so PairFree shows one switch per mode on the A30 (flag btn_anc_cycle: setting item 65). The N65 panels (32891, 32894, bundled and saved) have no such row, so the N65 does not get it until a report shows its earbuds answer item 65. | earlier: The noise modes a button press cycles through (item 65, BtnANCConfigDataBean in QCY Audio 1.2.3: the button's id, then triples of mode, scene and value, per the contributor's reading). The N65's panel (32891) has no such row and 4.0.7 has no such item, so only the app can give the layout; PairFree's touch rows already offer 'ANC mode' as a button action.",
       "brand": "qcy",
       "models": [
         "QCY MeloBuds N65 (807B, firmware 2.0.11)"
@@ -6030,38 +6048,28 @@
       "reported": "pull request #359 (review 2026-12-15)",
       "read": [
         {
-          "path": "E:/Builds/research/decompiled/qcy/sources/com/qcymall/qcylibrary/dataBean/DataBean.java",
-          "what": "QCY 4.0.7's list of item ids (CMDID_*) ends at 72; it has no 4A, 4D, 4F, 50, 51, 54 to 56, 5A, 5B, 65, 66 or 77, and no class for them"
+          "path": "E:/Builds/research/qcy-audio-1.2.2/src/sources/com/qcy/audio/vm/BtnAncCfgVM.java",
+          "what": "write, reset and read of item 65"
         },
         {
-          "path": "X:/Coding/PairFree/PairFree/server_dump/qcy/panels/32891.json",
-          "what": "the N65's saved panel lists Head Control, AI Scene Noise Cancellation, Spatial Audio, Gaming mode and Disconnect power by item and values, with no row for a per-phone device list or a button noise-mode cycle"
-        },
-        {
-          "path": "X:/Coding/PairFree/PairFree/docs/qcy/PROTOCOL.md",
-          "what": "section 3.1 holds the contributor's reading of QCY Audio 1.2.3 (MultiConfigVM, BtnANCConfigDataBean); the APK itself is not in the reference folder, so those layouts are not checked here"
+          "path": "E:/Builds/research/qcy-audio-1.2.2/apk/res/raw/function_ht22_208_32893.json",
+          "what": "the A30 panel row btnAncCfg and its sub items; the N65 panels function_ht21_*_dev.json have none"
         }
       ],
       "evidence": [
         {
           "root": "X:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/qcy",
           "glob": "QcySession\\.kt$",
-          "pattern": "PHONE_INFO",
+          "pattern": "fun btnAnc",
           "expect": "some"
-        },
-        {
-          "root": "E:/Builds/research/decompiled/qcy/sources",
-          "glob": "\\.java$",
-          "pattern": "MultiConfigActivity|BtnANCConfig",
-          "expect": "none"
         }
       ]
     },
     {
       "id": "qcy-n65-item-10-sleep-or-touch",
       "status": "needs-report",
-      "what": "Item 10 on the N65: the panel (32891 and the 95 other panels that list it) calls it Sleeping Mode (01 on, 02 off, touch controls banned while on), and PairFree shows it as sleep mode. The contributor reads it as touch controls in QCY Audio 1.2.3 (01 on, 02 off), which would be the opposite for the user. His capture holds 10: 02 with the earbuds in use.",
-      "needs": "On the N65, write sleep mode on from PairFree (item 10 = 01) and say whether touch stops answering and whether it comes back on writing 02; or the QCY Audio screen that sends item 10, with its title.",
+      "what": "Item 10 on the N65: the panel (32891 and the 95 other panels that list it) calls it Sleeping Mode (01 on, 02 off, touch controls banned while on), and PairFree shows it as sleep mode. The contributor reads it as touch controls in QCY Audio 1.2.3 (01 on, 02 off), which would be the opposite for the user. His capture holds 10: 02 with the earbuds in use. | 2026-12-15, read in QCY Audio 1.2.2: its panels list item 0x10 as touchEnable (gesture control): TouchBTNVM.setTouchEnable writes 01 or 00 and reads 01 as touch enabled. The older app's panels call the same item Sleeping Mode (01 on, 02 off, touch banned while on). So the two vendor sources disagree on what 01 means, and the contributor's capture holds 02 with the earbuds in use. PairFree keeps the older panel's reading (sleep mode).",
+      "needs": "On the N65, write sleep mode on from PairFree (item 10 = 01) and say whether touch stops answering and whether it comes back on writing 02 (or 00); the apps disagree, only the earbuds settle it.",
       "brand": "qcy",
       "models": [
         "QCY MeloBuds N65 (807B, firmware 2.0.11)"
@@ -6069,16 +6077,12 @@
       "reported": "pull request #359 (review 2026-12-15)",
       "read": [
         {
-          "path": "E:/Builds/research/decompiled/qcy/sources/com/qcymall/qcylibrary/dataBean/DataBean.java",
-          "what": "QCY 4.0.7's list of item ids (CMDID_*) ends at 72; it has no 4A, 4D, 4F, 50, 51, 54 to 56, 5A, 5B, 65, 66 or 77, and no class for them"
+          "path": "E:/Builds/research/qcy-audio-1.2.2/src/sources/com/qcy/audio/vm/TouchBTNVM.java",
+          "what": "setTouchEnable and getBoolAttributeValue(16): item 16 is touchEnable in QCY Audio 1.2.2"
         },
         {
           "path": "X:/Coding/PairFree/PairFree/server_dump/qcy/panels/32891.json",
-          "what": "the N65's saved panel lists Head Control, AI Scene Noise Cancellation, Spatial Audio, Gaming mode and Disconnect power by item and values, with no row for a per-phone device list or a button noise-mode cycle"
-        },
-        {
-          "path": "X:/Coding/PairFree/PairFree/docs/qcy/PROTOCOL.md",
-          "what": "section 3.1 holds the contributor's reading of QCY Audio 1.2.3 (MultiConfigVM, BtnANCConfigDataBean); the APK itself is not in the reference folder, so those layouts are not checked here"
+          "what": "the saved panel calls item 10 Sleeping Mode (01 on, 02 off)"
         }
       ],
       "evidence": [
@@ -6093,7 +6097,7 @@
     {
       "id": "qcy-n65-matrix-transparency-range",
       "status": "needs-report",
-      "what": "The AI matrix's transparency range on the N65 (807B): the panel's AI row says levels 1 to 6, the earbuds on firmware 2.0.11 take 3 to 6 on item 17 (the contributor's finding), and PairFree offers 3 to 6 in the matrix too, from the first level of item 17. Whether the matrix takes 1 and 2 is not known; the panel's firmware range ends at 2.0.7.",
+      "what": "The AI matrix's transparency range on the N65 (807B): the panel's AI row says levels 1 to 6, the earbuds on firmware 2.0.11 take 3 to 6 on item 17 (the contributor's finding), and PairFree offers 3 to 6 in the matrix too, from the first level of item 17. Whether the matrix takes 1 and 2 is not known; the panel's firmware range ends at 2.0.7. | 2026-12-15, read in QCY Audio 1.2.2: the app's bundled panels for the N65 (function_ht21_*_dev.json) give transparency the levels 1 to 6 (default 4) as the panel does and its matrix editor offers the same slider; the app has no firmware-dependent limit, so the 3 to 6 of firmware 2.0.11 is the earbuds' own behaviour and no source but the contributor's report gives it.",
       "needs": "On the N65 (firmware 2.0.11), write an AI matrix cell with transparency value 1 or 2 (item 56) and say whether the earbuds keep it; or the same cell as QCY Audio writes it with its lowest strength.",
       "brand": "qcy",
       "models": [
@@ -6102,16 +6106,12 @@
       "reported": "pull request #359 (review 2026-12-15)",
       "read": [
         {
-          "path": "E:/Builds/research/decompiled/qcy/sources/com/qcymall/qcylibrary/dataBean/DataBean.java",
-          "what": "QCY 4.0.7's list of item ids (CMDID_*) ends at 72; it has no 4A, 4D, 4F, 50, 51, 54 to 56, 5A, 5B, 65, 66 or 77, and no class for them"
+          "path": "E:/Builds/research/qcy-audio-1.2.2/apk/res/raw/function_ht21_208_32891_dev.json",
+          "what": "transparency minLevel 1, maxLevel 6, levelID 4 (default)"
         },
         {
-          "path": "X:/Coding/PairFree/PairFree/server_dump/qcy/panels/32891.json",
-          "what": "the N65's saved panel lists Head Control, AI Scene Noise Cancellation, Spatial Audio, Gaming mode and Disconnect power by item and values, with no row for a per-phone device list or a button noise-mode cycle"
-        },
-        {
-          "path": "X:/Coding/PairFree/PairFree/docs/qcy/PROTOCOL.md",
-          "what": "section 3.1 holds the contributor's reading of QCY Audio 1.2.3 (MultiConfigVM, BtnANCConfigDataBean); the APK itself is not in the reference folder, so those layouts are not checked here"
+          "path": "E:/Builds/research/qcy-audio-1.2.2/src/sources/com/qcy/audio/vm/AiAncConfigVM.java",
+          "what": "the matrix write (item 56 [activity, noise, mode, scene, level]) and preview (item 5A)"
         }
       ],
       "evidence": [
@@ -6310,6 +6310,27 @@
       "reported": "found building jbl-club-one-personifi1-wizard",
       "status": "open",
       "what": "2026-12-16: PersoniFi 1 also has optional personalisation that adds bands to the hearing test's curve (audiopreferences pages, the user profile, xu.t, mu.i and mu.c's persona banks for the Club One, wu.a's profile bands, ku's persona store). Not built: PairFree writes the test's bands alone, which is what the app writes with no preference chosen (mu.c's default bank is empty). To do: read the preference and profile pages and their sample audio, and build the choice."
+    },
+    {
+      "id": "qcy-audio-122-other-items",
+      "brand": "qcy",
+      "models": [
+        "QCY MeloBuds A30 (32893, 32886)",
+        "QCY Crossky C50i (807A)"
+      ],
+      "status": "built",
+      "what": "2026-12-15, QCY Audio 1.2.2 function_all.json lists these ids: 83 powerSavingMode (Eco Mode, on 53 01 01, off 53 01 00: built for the A30 as power_saving), 87 bassEnhancement (on 57 01 01 off 57 01 00: built for the C50i's panel as bass_boost). Others listed there that no panel PairFree holds uses: 88 hearingSafety, 92 voiceDetection, 93 disconnectWarn, 95 privacyModePro, 96 leAudio, 99 thxEq, 100 dialoguePerception, 57 whiteNoise, 45 spaceAudio, 44 inEarCheck, 51 touchSensitivity; the app takes each model's rows from QCY's server panel, which holds none of them for the models PairFree has panels for, so they are listed here and not built (the server panels of newer models are not fetched).",
+      "reported": "issue #131 (research 2026-12-15)",
+      "read": [
+        {
+          "path": "E:/Builds/research/qcy-audio-1.2.2/apk/res/raw/function_all.json",
+          "what": "the ids and names of every function of the app"
+        },
+        {
+          "path": "X:/Coding/PairFree/PairFree/server_dump/qcy/panels",
+          "what": "the saved panels: only 83 and 87 appear"
+        }
+      ]
     }
   ]
 }

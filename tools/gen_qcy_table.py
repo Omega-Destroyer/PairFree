@@ -52,7 +52,7 @@ def noise(model):
 
 NAMES = {"music_mode": "sound mode (music, gaming, movie)", "touch_sensitivity": "touch sensitivity", "game_mode": "game mode", "sleep_mode": "sleep mode",
          "in_ear": "in-ear detection", "ldac": "LDAC", "multipoint": "two devices", "wind_detection": "wind detection", "spatial_audio": "spatial audio",
-         "dynamic_eq": "dynamic EQ", "adaptive_volume": "adaptive volume", "led": "status light"}
+         "dynamic_eq": "dynamic EQ", "adaptive_volume": "adaptive volume", "led": "status light", "power_saving": "Eco Mode", "bass_boost": "bass boost", "btn_anc_cycle": "noise button cycle"}
 
 
 def features(model):

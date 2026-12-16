@@ -375,6 +375,51 @@ class QcyTest {
     }
 
     @Test
+    fun aPhoneIsConnectedDisconnectedAndDeletedByItem4DAsQcyAudioSendsIt() {
+        // QCY Audio 1.2.2 (MultiConfigVM, QCYDeviceManager.setPhoneBTAction): item 4D, action (1 connect, 2 delete, 3 disconnect), the phone's six address bytes in list order.
+        val s = QcySession(QcyModels.of(32891))
+        fun entry(status: String, mac: String, name: String) = "%02x".format(7 + name.length / 2) + status + mac + name
+        val list = "02" + entry("02", "c4aa21edb03c", "414243") + entry("01", "c4aa21edb03d", "416e6e")
+        s.receive(settings("ff" + "%02x".format(2 + list.length / 2) + "4d" + "%02x".format(list.length / 2) + list))
+        assertEquals(listOf("Ann"), (setting(s, "qcy_phone_connect") as Setting.Choice).options)
+        assertEquals(listOf("ABC"), (setting(s, "qcy_phone_disconnect") as Setting.Choice).options)
+        assertEquals(listOf("ABC", "Ann"), (setting(s, "qcy_phone_delete") as Setting.Choice).options)
+        assertEquals("ff094d0701c4aa21edb03d", packet(s.change(SettingChange.Choice("qcy_phone_connect", "Ann"))))
+        assertEquals("ff094d0703c4aa21edb03c", packet(s.change(SettingChange.Choice("qcy_phone_disconnect", "ABC"))))
+        assertEquals("ff094d0702c4aa21edb03d", packet(s.change(SettingChange.Choice("qcy_phone_delete", "Ann"))))
+        assertNull(s.change(SettingChange.Choice("qcy_phone_delete", "nobody")))
+        // A phone that is connecting (status 4) blocks connecting another; three connected phones are the most.
+        val busy = QcySession(QcyModels.of(32891))
+        val l2 = "02" + entry("04", "c4aa21edb03c", "414243") + entry("01", "c4aa21edb03d", "416e6e")
+        busy.receive(settings("ff" + "%02x".format(2 + l2.length / 2) + "4d" + "%02x".format(l2.length / 2) + l2))
+        assertNull(setting(busy, "qcy_phone_connect"))
+    }
+
+    @Test
+    fun theNoiseButtonsCycleIsWrittenAsTriplesAndEcoAndBassAreSwitches() {
+        // QCY Audio 1.2.2 (BtnAncCfgVM): item 65 is the triples of mode, scene and level, no count. Its row is in the A30's panel (32893) only.
+        val a30 = QcySession(QcyModels.of(32893))
+        assertNull(setting(a30, "qcy_btn_off"))
+        a30.receive(settings("ff0865" + "06" + "010400" + "020000"))
+        assertEquals(Setting.Toggle("qcy_btn_wind", true), setting(a30, "qcy_btn_wind"))
+        assertEquals(Setting.Toggle("qcy_btn_off", true), setting(a30, "qcy_btn_off"))
+        assertEquals(Setting.Toggle("qcy_btn_transparency", false), setting(a30, "qcy_btn_transparency"))
+        assertEquals("ff0b65" + "09" + "010400" + "020000" + "030104", packet(a30.change(SettingChange.Toggle("qcy_btn_transparency", true))))
+        assertEquals("ff0865" + "06" + "020000" + "030104", packet(a30.change(SettingChange.Toggle("qcy_btn_wind", false))))
+        assertEquals("ff0565" + "03" + "030104", packet(a30.change(SettingChange.Toggle("qcy_btn_off", false))))
+        assertNull(a30.change(SettingChange.Toggle("qcy_btn_transparency", false)), "the cycle keeps one mode at least")
+        assertNull(setting(QcySession(QcyModels.of(32891)), "qcy_btn_off"))
+        // Eco Mode (item 53, the A30) and bass boost (item 57, the C50i): 01 on, 00 off.
+        a30.receive(settings("ff03530101"))
+        assertEquals(Setting.Toggle("power_saving", true), setting(a30, "power_saving"))
+        assertEquals("ff03530100", packet(a30.change(SettingChange.Toggle("power_saving", false))))
+        val c50i = QcySession(QcyModels.of(32890))
+        c50i.receive(settings("ff03570100"))
+        assertEquals(Setting.Toggle("bass_boost", false), setting(c50i, "bass_boost"))
+        assertEquals("ff03570101", packet(c50i.change(SettingChange.Toggle("bass_boost", true))))
+    }
+
+    @Test
     fun theReportNeverKeepsThePairedPhones() {
         // Items 4D (each phone's address and name) and 4F (an address) are the user's and other people's; the N65's own capture of 4F is masked in data/qcy/reports.
         val s = QcySession(QcyModels.of(32891))

@@ -187,6 +187,9 @@ public class JblSession(initial: JblModel) {
     /** True on the open-fit models, whose 250 Hz tone the library does not get. */
     public val personifiOpenFit: Boolean get() = JblHarmanKit.PERSONIFI_OPEN in model.extras
 
+    /** False on PersoniFi 2.0's models, whose wizard (`uj.k`) tests the nine frequencies only, with no extra tone between them. */
+    public val personifiExtraTones: Boolean get() = extras.kit.personifi?.fileTests != true
+
     /** The frequency of the tone the earbuds have ready, once they said (the wizard waits for the one it asked for); null until then. */
     public val personifiReadyHz: Int? get() = extras.kit.personifi?.confirmedHz
 

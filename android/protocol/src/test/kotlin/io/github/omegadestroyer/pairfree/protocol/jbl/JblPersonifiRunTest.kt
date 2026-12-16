@@ -84,8 +84,26 @@ class JblPersonifiRunTest {
     }
 
     @Test
-    fun theHarmanModelsSendA1() {
+    fun thePersoniFi2ModelsSendTheFileNumber() {
+        // PersoniFi 2.0 (the product list's models without personifiVersion 3): no setup flow, a test file for each tone (uj.k), and only the test mode at the end.
         val s = JblSession(model("JBL LIVE FLEX"))
+        assertEquals(2, s.model.personifiVersion)
+        s.personifiBegin()
+        assertEquals(listOf("aaa10300" + "0201"), s.takeEqWrite().map { it.text() })
+        s.personifiTone(left = true, hz = 1000)
+        assertEquals(listOf("aaa10300" + "0403", "aaa10101"), s.takeEqWrite().map { it.text() })
+        s.personifiTone(left = false, hz = 12000)
+        assertEquals(listOf("aaa10300" + "0409", "aaa10101"), s.takeEqWrite().map { it.text() })
+        s.personifiEnd()
+        assertEquals(listOf("aaa10300" + "0200"), s.takeEqWrite().map { it.text() })
+        assertFalse(s.personifiExtraTones)
+    }
+
+    @Test
+    fun theHarmanModelsSendA1() {
+        val s = JblSession(model("JBL Tune Beam 2"))
+        assertEquals(3, s.model.personifiVersion)
+        assertTrue(s.personifiExtraTones)
         assertTrue(s.personifiTest)
         assertTrue(s.start().any { it is JblPacket && it.command == JblCommand.PERSONIFI && it.sub == 1 })
         s.personifiBegin()

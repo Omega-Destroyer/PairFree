@@ -130,6 +130,7 @@ A language is one file ([docs/TRANSLATING.md](docs/TRANSLATING.md)). Translators
 | [@yura04](https://github.com/yura04) | JBL Wave Beam 2 | A device report (AB1562E) and four faults: no case battery, one earbud's battery, a garbled firmware line and noise cancelling that disconnects the earbuds ([#317](https://github.com/Omega-Destroyer/PairFree/issues/317)) |
 | [@andode](https://github.com/andode) | JBL Tour Pro 3 Smart Case | Interoperability notes on the case's custom wallpaper upload and the shortcut readback (AA A4) from a session with JBL's app ([#1](https://github.com/Omega-Destroyer/PairFree/issues/1)) |
 | [@vishvijwani](https://github.com/vishvijwani) | Soundcore Space 2 Pro | A tone test showing the headphones keep the equalizer's original band frequencies when the centre frequency is changed ([#276](https://github.com/Omega-Destroyer/PairFree/issues/276)) |
+| [@tczank](https://github.com/tczank) | HUAWEI Eyewear 2 | A read-only device report (firmware 5.0.0.178, from Linux) and the fix for its "HarmonyOS 5.0.0.178(...)" firmware line ([#392](https://github.com/Omega-Destroyer/PairFree/pull/392)) |
 
 ## And the projects PairFree learns from
 

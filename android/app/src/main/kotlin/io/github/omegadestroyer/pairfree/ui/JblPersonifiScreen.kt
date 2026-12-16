@@ -46,7 +46,7 @@ import kotlinx.coroutines.launch
 internal fun JblPersonifiScreen(host: PersonifiHost, onClose: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val run = remember { JblPersonifiRun(host.openFit) }
+    val run = remember { JblPersonifiRun(host.openFit, host.extraTones) }
     val player = remember { TonePlayer(context) }
     var started by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }

@@ -105,6 +105,18 @@ object JblSpec : BrandSpec(Brand.JBL) {
         val preamble = if (model.security == 3) hostNameCrc(transport.hostName()) else null
         val spec = GattSpec(if (airoha) GattUuids.AIROHA else GattUuids.HARMAN, rawNotify = rawNotify, rawPreamble = preamble, discoverFirst = true)
         fun gatt(target: LeTarget) = env.hold(transport.gatt(target, spec, env.linkLog))
+        // Earbuds whose LE side is not on the classic address were found by a scan before: that address first, so the 10 s the classic address would take to say nothing are not spent each time (issue #368).
+        val remembered = transport.rememberedLe(device.address)?.takeIf { !it.equals(device.address, ignoreCase = true) }
+        if (remembered != null) {
+            try {
+                env.note("LE (GATT) on the address a scan found before")
+                return gatt(transport.at(remembered)).apply { connect() }
+            } catch (e: IOException) {
+                env.log?.invoke("LE on the address found before: ${e.message}")
+                env.note("failed: ${ConnectionReport.describe(e)}")
+                currentCoroutineContext().ensureActive()
+            }
+        }
         try {
             env.note("LE (GATT) on the classic address, security mode ${model.security}")
             return gatt(transport.at(device.address)).apply { connect() }
@@ -116,7 +128,7 @@ object JblSpec : BrandSpec(Brand.JBL) {
         if (!transport.mayScan) throw ScanNotAllowed()
         val found = transport.findJbl(model, device.address, env.linkLog) ?: throw IOException("not found over LE")
         env.note("LE (GATT) on the address the scan found")
-        return gatt(found).apply { connect() }
+        return gatt(found).apply { connect() }.also { transport.rememberLe(device.address, found.address) }
     }
 
     /**
@@ -218,6 +230,7 @@ class JblDriver(host: DriverHost, private val device: Paired) : TalkDriver<JblFr
         }
         return object : PersonifiHost {
             override val openFit get() = session.personifiOpenFit
+            override val extraTones get() = session.personifiExtraTones
             override fun begin() { session.personifiBegin(); go() }
             override fun tone(left: Boolean, hz: Int) { session.personifiTone(left, hz); go() }
             override val readyHz get() = session.personifiReadyHz

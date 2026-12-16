@@ -196,7 +196,7 @@ internal fun ConnectedScreen(
                     onHearingTest = if (samsungHearing || qcyHearing != null || jblPersonifi != null || soundcoreHearing != null || oneplusTest != null || hearing != null) ({ hearingTest = true }) else null,
                     onFinder = if (eq != null && eq.target.hasCustom) ({ finder = true }) else null,
                 )
-                Tab.CONTROLS -> ControlsScreen(device, state, actions, touch, settings)
+                Tab.CONTROLS -> ControlsScreen(device, state, actions, touch, settings, model)
                 Tab.DEVICE -> DeviceScreen(device, state, model, actions, settings, status, { fitTest = true }, { sealCheck = true }, if (uploader != null) ({ sleepSounds = true }) else null, localSleep)
             }
         }

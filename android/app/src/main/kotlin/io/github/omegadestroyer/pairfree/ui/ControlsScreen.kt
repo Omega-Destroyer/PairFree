@@ -31,6 +31,7 @@ import io.github.omegadestroyer.pairfree.bluetooth.Paired
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.CustomKeys
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
+import io.github.omegadestroyer.pairfree.protocol.Model
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
 import io.github.omegadestroyer.pairfree.protocol.soundcore.AmbientMode
@@ -54,6 +55,7 @@ internal fun ControlsScreen(
     actions: EarbudsActions,
     touch: SoundcoreTouch? = null,
     settings: List<SettingGroup> = emptyList(),
+    model: Model? = null,
 ) {
     val kind = Brands[device.brand].controls
     if (kind == Controls.SOUNDCORE) {
@@ -77,7 +79,7 @@ internal fun ControlsScreen(
     val keys = state.keys.associate { it.gesture to it.action }
     val hasKeys = state.supports(Command.CUSTOM_KEYS)
     val hasTouchSwitch = state.supports(Command.TOUCH_DISABLED)
-    val inverted = modelOf(device, state)?.touchInverted == true
+    val inverted = (model ?: modelOf(device, state))?.touchInverted == true
 
     TabContent {
         Text(stringResource(R.string.tab_controls), style = Look.type.title)

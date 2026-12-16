@@ -65,7 +65,7 @@
       "id": "epos-headsets",
       "brand": "all",
       "what": "EPOS headsets (EPOS C20).",
-      "reported": "issue #95; issue #245 (EPOS C20 lists Sennheiser Communications service 1ddce62a-ecb1-4455-8153-0743c87aec9f, so PairFree says taken for sennheiser); pull request #295 (research package for EPOS Connect 2.5.0)"
+      "reported": "issue #95; issue #245 (EPOS C20 lists Sennheiser Communications service 1ddce62a-ecb1-4455-8153-0743c87aec9f, so PairFree says taken for sennheiser); pull request #295 (research package for EPOS Connect 2.5.0); issue #397 (EPOS IMPACT 1060 ANC, Sennheiser Communications service, 2026-12-15)"
     },
     {
       "id": "aukey-earbuds",
@@ -137,7 +137,7 @@
       "id": "redmi-xiaomi-earbuds",
       "brand": "all",
       "what": "Xiaomi / Redmi Buds (Redmi Buds 3 Lite, 4 Active, 4 Pro, 5, 5 Pro, 6 Play, 6 Lite, 6 Pro, 8 Lite, 8 Pro): not a brand PairFree has; 'Redmi Buds' is in identify.json's not_ours list. The 4 Pro and 5 Pro show Airoha's RACE service. Xiaomi Earbuds 1.32.0i is in the Reference APKs folder, and a research package for it is open as pull request #296. Redmi Buds 4 Lite (#312, 2026-12-09) lists the service df21fe2c-2515-4fdb-8886-f12c4d67927c and 00001203 (Xiaomi's own); the research package #296 is open, so the issue stays open. Redmi Buds 6 (issue #332, 2026-12-10) lists df21fe2c-2515-4fdb-8886-f12c4d67927c and 99999999-9999-9999-9999-999999999999; the research package #296 is open, so the issue stays open.",
-      "reported": "issues #114 #116 #135; issues #203 #240 #242 #248 #264 #269 (Redmi Buds 6 Play, 6 Lite, 3 Lite, 4 Active; Redmi Buds 4 Pro #198 earlier); issues #151 #188 (Redmi Buds 4 Active, 8 Lite); issues #275 #282 #288 (Redmi Buds 8 Pro, 5, 5 Pro, 2026-12-07); pull request #296 (research package); issue #312 (Redmi Buds 4 Lite); issue #332 (Redmi Buds 6); issues #343 (Redmi Buds 6 Play) and #351 (Redmi Buds 5 Pro), 2026-12-11"
+      "reported": "issues #114 #116 #135; issues #203 #240 #242 #248 #264 #269 (Redmi Buds 6 Play, 6 Lite, 3 Lite, 4 Active; Redmi Buds 4 Pro #198 earlier); issues #151 #188 (Redmi Buds 4 Active, 8 Lite); issues #275 #282 #288 (Redmi Buds 8 Pro, 5, 5 Pro, 2026-12-07); pull request #296 (research package); issue #312 (Redmi Buds 4 Lite); issue #332 (Redmi Buds 6); issues #343 (Redmi Buds 6 Play) and #351 (Redmi Buds 5 Pro), 2026-12-11; issue #396 (Redmi Buds 3 Lite, 2026-12-15)"
     },
     {
       "id": "boat-earbuds",
@@ -149,7 +149,7 @@
       "id": "mivi-hoco-acwo-onn-generic",
       "brand": "all",
       "what": "Mivi DuoPods D3, HOCO ES78, EQ10 Plus and EQ22 ANC, Borofone BW93, REMAX TWS-28, ACwO DwOTS 717 Pro and Muze, onn. True Wireless ENC, QS-T41, BW-CXR: not brands PairFree has; most show only the standard audio services (the HOCO EQ22 ANC and Borofone BW93 add the service fe010000-1234-5678-abcd-00805f9b34fb), so probably no vendor app or protocol to read. N35 (TWSN35, issue #339) and GOBOULT Buds Z40 Pro V2.0 (issue #326) list only standard audio services; Pthyrin J6PRO (issue #340) lists the standard ones and fe010000-1234-5678-abcd-00805f9b34fb.",
-      "reported": "issues #117 #119 #129 #136 #137 #141 #143; issue #268 (HOCO EQ10 Plus); issues #273 (HOCO EQ22 ANC), #274 (Borofone BW93), #306 (REMAX TWS-28); issues #326 #339 #340"
+      "reported": "issues #117 #119 #129 #136 #137 #141 #143; issue #268 (HOCO EQ10 Plus); issues #273 (HOCO EQ22 ANC), #274 (Borofone BW93), #306 (REMAX TWS-28); issues #326 #339 #340; discussion #118 (GOBOULT, 2026-12-15)"
     },
     {
       "id": "denon-perl-pro",
@@ -185,7 +185,7 @@
       "id": "marshall-minor-iv",
       "brand": "marshall",
       "what": "Marshall Minor IV earbuds (Airoha 0099-AABBCCDDEEFF and 5052494d-2dab-0341-6972-6f6861424c45): Marshall Bluetooth app not read. Marshall MAJOR IV headphones (issue #320: classic only, lists only the standard audio services, no vendor service) are the same brand and not read either.",
-      "reported": "issue #232; issue #320 (MAJOR IV, 2026-12-09)"
+      "reported": "issue #232; issue #320 (MAJOR IV, 2026-12-09); discussion #118 (Marshall Major IV and V, 2026-12-14)"
     },
     {
       "id": "razer-opus-x",
@@ -215,7 +215,7 @@
       "id": "iqoo-vivo-tws-1e",
       "brand": "vivo",
       "what": "iQOO TWS 1e and vivo TWS 4 (vivo; services 00000837-d102-11e1-9b23-00025b00a5a5 family, the TWS 4 with LE Audio services 1844, 184e, 184f): vivo/iQOO app not read.",
-      "reported": "issue #227; issue #280 (vivo TWS 4)"
+      "reported": "issue #227; issue #280 (vivo TWS 4); issue #407 (iQOO Buds, services 00000837 and 8486eb04 of the same family, 2026-12-15)"
     },
     {
       "id": "yandex-drops",
@@ -245,7 +245,7 @@
       "id": "tozo-earbuds",
       "brand": "tozo",
       "what": "TOZO earbuds (NC9 Pro, OpenWear, AeroSound6 Pro): not a brand PairFree has. A research package from TOZO 5.5.1 with replies recorded from an AeroSound6 Pro is open as pull request #300 (BLE advertisement markers WR/WOER, control service 00004d45-0000-1000-8000-00805f9b34fb).",
-      "reported": "issues #182 #191 #298; pull request #300"
+      "reported": "issues #182 #191 #298; pull request #300; issue #386 (TOZO-A1, only the standard audio services, 2026-12-14)"
     },
     {
       "id": "teufel-airy-tws",
@@ -263,7 +263,7 @@
       "id": "honor-choice-earbuds",
       "brand": "honor",
       "what": "HONOR CHOICE Earbuds X7 and X7 Pro: not recognised; probably another maker's product under Honor's Choice label (BES serial service on the X7), not in HUAWEI Audio Connect 2.0.7's product list. Registry: honor-choice-earbuds.",
-      "reported": "issues #277 #286; issue #367 (X7); the app for the X7 Pro is named in #286: HONOR AI Space 10.63.10.303"
+      "reported": "issues #277 #286; issue #367 (X7); the app for the X7 Pro is named in #286: HONOR AI Space 10.63.10.303; issue #387 (HONOR CHOICE Earbuds Clip, only the standard audio services, 2026-12-14)"
     },
     {
       "id": "noise-alt-buds-s",
@@ -299,7 +299,7 @@
       "id": "haylou-n55",
       "brand": "haylou",
       "what": "Haylou N55 headphones (issue #319, 2026-12-09: Bluetooth name 'SyntexHyperSoft-MrFeast', the user says they are Haylou N55; lists the standard services, 1101 and df21fe2c-2515-4fdb-8886-f12c4d67927c, classic and LE): Haylou's app (Haylou Sound) not read.",
-      "reported": "issue #319; issue #347 (HAYLOU Flowbuds N55)"
+      "reported": "issue #319; issue #347 (HAYLOU Flowbuds N55); discussion #118 (Haylou FlowBuds N55, again, 2026-12-14)"
     },
     {
       "id": "russian-translation",
@@ -348,6 +348,36 @@
       "brand": "all",
       "what": "A Brazilian Portuguese (pt-rBR) translation of the app (asked in issue #380). Translations arrive as a pull request from a translator (docs/TRANSLATING.md).",
       "reported": "issue #380"
+    },
+    {
+      "id": "jlab-go-sport-plus",
+      "brand": "all",
+      "what": "JLab earbuds (JLab GO Sport+; services: the standard audio ones and df21fe2c-2515-4fdb-8886-f12c4d67927c, which Airoha chips and JBL's earbuds list too): not a brand PairFree has; JLab's own app (JLab Audio) not read.",
+      "reported": "issue #399"
+    },
+    {
+      "id": "audeon-he-029a",
+      "brand": "all",
+      "what": "Audeon Earbuds (Bluetooth name HE-029A, only the standard audio services): not a brand PairFree has; the maker's app is not known.",
+      "reported": "issue #406"
+    },
+    {
+      "id": "earbuds-x7i-unnamed",
+      "brand": "all",
+      "what": "'Earbuds X7i' (name only; services: the standard audio ones with two 00000000-0000-1000-8000-00805f9b34fb entries, as on the HONOR CHOICE X7 and other BES-based earbuds; phone Infinix X6827): maker not known.",
+      "reported": "issue #385"
+    },
+    {
+      "id": "mono-sound-toggle",
+      "brand": "all",
+      "what": "A switch for mono sound that goes on with one earbud in and back to stereo with both: not a vendor app's setting. Android has its own mono audio setting in Accessibility; a switch driven by the earbuds' in-ear state would need a per-brand wear event.",
+      "reported": "issue #390"
+    },
+    {
+      "id": "linux-arm64-build",
+      "brand": "all",
+      "what": "A Linux build for aarch64 (Fedora Asahi): Kotlin/Native has no aarch64 host, so it needs cross compiling from an x86_64 CI job with an aarch64 sysroot and GTK 4, BlueZ, GIO and cairo headers; the reporter offers to test a workflow_dispatch build (issue #388). A diag binary would smoke test SDP and RFCOMM.",
+      "reported": "issue #388"
     }
   ]
 }

@@ -137,9 +137,9 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Samsung Galaxy Buds](docs/devices/samsung.md) | 16 | Buds3 Pro |
 | [Sony](docs/devices/sony.md) | 24 | WF-1000XM5, WF-1000XM6, WF-C500 |
 | [Bose](docs/devices/bose.md) | 22 | QC Ultra 2 HP, QuietComfort Headphones |
-| [JBL](docs/devices/jbl.md) | 112 | Endurance Peak 4, Live Buds 3, TUNE BUDS, Tour Pro 3, Wave Beam 2 |
+| [JBL](docs/devices/jbl.md) | 112 | Endurance Peak 4, Live Buds 3, TUNE BUDS, Tour Pro 3, Wave Beam 2, Wave Buds 2 |
 | [AirPods and Beats](docs/devices/apple.md) | 30 | AirPods Max 2, AirPods Pro 2 (USB-C), AirPods Pro 3 |
-| [Nothing and CMF](docs/devices/nothing.md) | 26 | CMF Buds Pro 2, Nothing Ear, Nothing Ear (3) (B201), Nothing Ear (open), Nothing Headphone (1), Nothing Headphone (a) |
+| [Nothing and CMF](docs/devices/nothing.md) | 26 | CMF Buds 2a, CMF Buds Neo, CMF Buds Pro 2, Nothing Ear, Nothing Ear (3) (B201), Nothing Ear (open), Nothing Headphone (1), Nothing Headphone (a) |
 | [Google Pixel Buds](docs/devices/pixel.md) | 5 | Pixel Buds Pro |
 | [QCY](docs/devices/qcy.md) | 194 | QCY H3 Pro, QCY MeloBuds N65, QCY MeloBuds Pro, QCY T13 ANC2, QCY T18 |
 | [1MORE](docs/devices/1more.md) | 48 | — |
@@ -155,7 +155,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Fairphone](docs/devices/fairbuds.md) | 5 | — |
 | [Moondrop](docs/devices/moondrop.md) | 80 | Space Travel 2, MOONDROP PILL |
 | [Yandex](docs/devices/yandex.md) | 1 | — |
-| **Total: 23 brands** | **1208** | **52 tried** |
+| **Total: 23 brands** | **1208** | **55 tried** |
 <!-- devices-summary:end -->
 
 ## Coming next

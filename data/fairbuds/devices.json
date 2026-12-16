@@ -38,7 +38,8 @@
       "name": "Fairbuds XL",
       "variant": "Second generation",
       "protocol": "GAIA v2 serial",
-      "controls": "Headphone battery, firmware, presets, custom EQ with frequency and Q, indicator light and voice prompts"
+      "controls": "Headphone battery, firmware, presets, custom EQ with frequency and Q, indicator light and voice prompts",
+      "reports": ["data/fairbuds/reports/FairbudsXL_208_0.24.0.txt"]
     }
   ]
 }

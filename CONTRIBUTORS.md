@@ -132,6 +132,11 @@ A language is one file ([docs/TRANSLATING.md](docs/TRANSLATING.md)). Translators
 | [@andode](https://github.com/andode) | JBL Tour Pro 3 Smart Case | Interoperability notes on the case's custom wallpaper upload and the shortcut readback (AA A4) from a session with JBL's app ([#1](https://github.com/Omega-Destroyer/PairFree/issues/1)) |
 | [@vishvijwani](https://github.com/vishvijwani) | Soundcore Space 2 Pro | A tone test showing the headphones keep the equalizer's original band frequencies when the centre frequency is changed ([#276](https://github.com/Omega-Destroyer/PairFree/issues/276)) |
 | [@tczank](https://github.com/tczank) | HUAWEI Eyewear 2 | A read-only device report (firmware 5.0.0.178, from Linux) and the fix for its "HarmonyOS 5.0.0.178(...)" firmware line ([#392](https://github.com/Omega-Destroyer/PairFree/pull/392)) |
+| [@Codertech67](https://github.com/Codertech67) | JBL Wave Buds 2 | A device report on firmware 2.9.0 over Bluetooth LE, after the connection fix ([#327](https://github.com/Omega-Destroyer/PairFree/issues/327)) |
+| [@dicer](https://github.com/dicer) | Fairphone Fairbuds XL | A device report (second generation, firmware 208) ([#57](https://github.com/Omega-Destroyer/PairFree/issues/57)) |
+| [@Poetic266quiz](https://github.com/Poetic266quiz) | CMF Buds 2a | Two device reports on firmware 1.0.1.60, from Windows and an Android phone, taken after the checksum fix ([#255](https://github.com/Omega-Destroyer/PairFree/issues/255)) |
+| [@r1sh73](https://github.com/r1sh73) | CMF Buds Neo | A device report on firmware 1.0.1.69 after the checksum fix, the first Neo answers PairFree read ([#335](https://github.com/Omega-Destroyer/PairFree/issues/335)) |
+| [@Forgitusername](https://github.com/Forgitusername) | JBL Live 775NC | A side by side trace of JBL's app and PairFree around the first Personi-Fi hearing test tone, showing that the headset does not echo the frequency, and a proposed change ([#401](https://github.com/Omega-Destroyer/PairFree/issues/401), [#402](https://github.com/Omega-Destroyer/PairFree/issues/402), [#403](https://github.com/Omega-Destroyer/PairFree/pull/403)) |
 
 ## And the projects PairFree learns from
 

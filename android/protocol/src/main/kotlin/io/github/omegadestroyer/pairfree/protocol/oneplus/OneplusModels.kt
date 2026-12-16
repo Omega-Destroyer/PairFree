@@ -71,6 +71,10 @@ public data class OneplusModel(
     val dynamicBass: Boolean = false,
     /** For the serial models of realme Link (`headset/wm`: Buds Q, Qs, Q2, Q2 Neo, GoPods D, Wireless Pro) the family of items, "q", "qs", "q2" or "pro" ([RealmeWmTalk]); empty otherwise. */
     val wm: String = "",
+    /** True when the hearing test begins with the ear scan (`earScan` in HeyMelody's catalog; every model with realme Link's Golden Sound). */
+    val earScan: Boolean = false,
+    /** How the hearing test asks: empty for HeyMelody's slider, "realme" for realme Link's finer slider, "ask" for its heard or not heard Hear ID. */
+    val hearing: String = "",
 ) {
     /** True for the models that only their whole Bluetooth name picks: their names are short and begin the names of others ("realme Buds Q", "realme Buds Q2s"). */
     val exactName: Boolean get() = airoha || wm.isNotEmpty()

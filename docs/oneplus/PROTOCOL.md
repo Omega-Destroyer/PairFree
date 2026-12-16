@@ -202,19 +202,23 @@ feature 11 (`hearingEnhancement`) among their switches offer it on the Sound tab
 
 | Command | Payload |
 |---|---|
-| `040D` (1037) | `2, 1` detection on; `2, 0` detection off |
+| `040D` (1037) | `2, 1` detection on; `2, 0` detection off; `4, 1, id` and `4, 0, id` start and stop the ear scan (id an int, big-endian) |
 | `040E` (1038) | a tone: `3, 1, device, type, dB` (device 1 left or 2 right, type 1 to 6 low to high, dB a signed byte); pause: `4`; audition on: `1, count, points, id (int, big-endian), name`; audition off: `2`; save: `3, count, points (3 bytes each), id, name` |
 | `0403` | `11, 1` the enhancement switch (HeyMelody's generic switch) |
 | `0411` (1041) | restore data: a count, then `type, length (2 bytes), data`; type 1 holds a byte for which of 20 wordings the app showed; PairFree does not send it |
-| `0415` (1045) | the ear scan: mode, then for modes 1 and 3 a little-endian length, the scan data and an int; not built |
+| `0415` (1045) | the ear scan's data: mode (1 audition on, 2 audition off, 3 save), then for modes 1 and 3 a little-endian length, the data and an int (0 for the audition, the test's id for the save) |
+| `0204` event 14 | the ear scan's result: `14, action, length (2 bytes, low first), data, id` |
 | `0116` (278) | request of the filter data: count, points, id; the reply is the curves the app draws; not built |
 
 The test: 12 points, the left earbud's six types then the right one's. The slider has 12 positions, `-55, -49, -41, -35, -25, -19, -11, -5, 3, 7, 13, 17` dB, starting at position 5
-(-19 dB); each move sends that point's tone; Next pauses (`040E 4`) and goes on; when all are done the app sends the audition or save form with a random id and the
-date as the name, and the switch. The earbuds work out the enhancement from the points; the app only draws the curves it asks for with `0116`. The 5-byte tone form and the
-save form share mode 3 and differ in length, as HeyMelody builds them. The ear scan that comes first on models with `earScan` (`0415`) is optional in the app (it
-saves the data only when it has it) and is left out. Unit tests (`OneplusHearingTestTest`) and invented replies only; no OnePlus earbuds, and the earbuds' replies are
-not read.
+(-19 dB); each move sends that point's tone; Next pauses (`040E 4`) and goes on; after the last point detection is turned off. The result screen offers the audition (`040E 1, count,
+points, 0` on, `040E 2` off) and the save (`040E 3, count, points, id, name`, then the switch), with a random id and the date as the name. The earbuds work out the
+enhancement from the points. The curves the app asks for with `0116` only draw the chart on its result screen; PairFree's result step is the audition and the save.
+
+**Ear scan** (models with `earScan` in the catalog, read 2026-12-16 in HeyMelody: `HeadsetCoreService`, `CommandUtil.parseEarScanResult`): before the points the app registers
+for event 14, starts the scan (`040D 4, 1, id`), and when the earbuds send their data stops it (`040D 4, 0, id`) and starts the test. It does not process the data: it sends it
+back with the audition (`0415 1, length, data, 0`, off `0415 2`) and with the save (`0415 3, length, data, id`). PairFree does the same and offers to go on without the scan.
+Unit tests (`OneplusHearingTestTest`) and invented replies only, with no OnePlus earbuds; of the earbuds' replies during the test PairFree acts on event 14 alone.
 
 ## 13. Codec choice (HeyMelody's high-quality audio screen), read and built 2026-12-05
 
@@ -267,4 +271,10 @@ No realme model has been tried with PairFree. Vendor 1946, the transports and th
 
 **Personalised noise cancellation test (TL models with feature 12, built).** `0412` with one byte: 1 starts the test, 2 uses the saved profile, 3 cancels; `011A` asks whether a profile exists (reply `status, exists`). The result is notification event 11 (`11, result`): 0 success, 1 too noisy, 2 earbuds not snug, 3 wind, 5 audio playing, others movement. Rows on the Home tab (`op_personal_noise_*`).
 
-Still to build (registry `realme-unwired-tl-screens`): the Hear ID audition and ear scan.
+**The two hearing tests (built 2026-12-16).** Both use feature 11 and the commands of section 12.
+- *Golden Sound* (`ITEM_GOLDEN_HEARING`: Buds Air 5 Pro, Air6 Pro, Air7 Pro, Air8 Pro; `GoldenHearIdDetectingViewModel`): the ear scan first, then a slider over 25 values
+  (`DETECT_VALUE`: -120, -88, -55, -52, -49, -45, -41, -38, -35, -30, -25, -22, -19, -15, -11, -8, -5, -1, 3, 5, 7, 10, 13, 15, 17 dB, starting at -25); the value played is sent with each
+  tone and the nearest of HeyMelody's 12 is saved (`getDetectResultValue`, the lower of two as near).
+- *Hear ID* (`ITEM_PERSONALIZATION_HEARING`: Buds Air 3; `HearIdDetectingViewModel`): no scan. Each point starts at 0 dB and the user answers heard or not heard; the range is -60 to 20 dB
+  and each step is half the last, rounded towards zero, until two levels are within 2 dB at or above 0 and 4 dB below it. The levels found are saved as they are.
+  The app's own audition plays a bundled song; PairFree leaves the music to the user.

@@ -56,6 +56,7 @@ SWITCH_ITEMS = {
     "ITEM_AUTO_ANSWER": 8,
     "ITEM_NOISE_CONTROL_STRENGTHEN_VOICE": 9,
     "ITEM_GOLDEN_HEARING": 11,
+    "ITEM_PERSONALIZATION_HEARING": 11,
     "ITEM_NOISE_CONTROL_PERSONALIZATION": 12,
     "ITEM_DOUBLE_DEVICE_CONNECT_CONFIG": 17,
     "ITEM_DOUBLE_DEVICE_CONNECT": 17,
@@ -84,7 +85,7 @@ PRESETS3 = [(0, "Balanced"), (1, "Bass Boost+"), (2, "Bright")]
 DEFAULT_FREQS = [62, 250, 1000, 4000, 8000, 16000]
 # Items that open another screen on the phone, a store or another app, or are not a setting of the earbuds (listed in the doc, never written)
 PHONE_SIDE = {
-    "ITEM_TAKE_PHOTO", "ITEM_TAKE_PHOTO_ASSIST", "ITEM_PERSONALIZATION_HEARING", "ITEM_AUTO_POWER_OFF", "ITEM_FIND_EARBUDS", "ITEM_PERSONALIZED_THEME", "ITEM_DOLBY_ATMOS", "ITEM_DIRAC", "ITEM_OREALITY_AUDIO",
+    "ITEM_TAKE_PHOTO", "ITEM_TAKE_PHOTO_ASSIST", "ITEM_AUTO_POWER_OFF", "ITEM_FIND_EARBUDS", "ITEM_PERSONALIZED_THEME", "ITEM_DOLBY_ATMOS", "ITEM_DIRAC", "ITEM_OREALITY_AUDIO",
     "ITEM_WHITE_NOISE", "ITEM_AI_ASSIST", "ITEM_AI_TRANSLATE", "ITEM_GESTURE_OPERATION", "ITEM_BRIGHTNESS_PLACEHOLDER",
 }
 
@@ -234,6 +235,12 @@ def model(name, cfg):
     switches = sorted({SWITCH_ITEMS[t] for t in types if t in SWITCH_ITEMS})
     if switches:
         d["switches"] = switches
+    # The two hearing tests (docs/oneplus/PROTOCOL.md section 14): Golden Sound is a slider after an ear scan, Hear ID asks "heard it?"
+    if "ITEM_GOLDEN_HEARING" in types:
+        d["hearing"] = "realme"
+        d["ear_scan"] = True
+    elif "ITEM_PERSONALIZATION_HEARING" in types:
+        d["hearing"] = "ask"
     features = {}
     if "ITEM_GAME_MODE" in types:
         features["gameMode"] = 1

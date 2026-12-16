@@ -83,15 +83,7 @@
   },
   {
    "file": "docs/oneplus/PROTOCOL.md",
-   "line": "| `0415` (1045) | the ear scan: mode, then for modes 1 and 3 a little-endian length, the scan data and an int; not built |"
-  },
-  {
-   "file": "docs/oneplus/PROTOCOL.md",
    "line": "| `0116` (278) | request of the filter data: count, points, id; the reply is the curves the app draws; not built |"
-  },
-  {
-   "file": "docs/oneplus/PROTOCOL.md",
-   "line": "not read."
   },
   {
    "file": "docs/pixel/PROTOCOL.md",

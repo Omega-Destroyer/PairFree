@@ -1851,6 +1851,8 @@
     26,
     27
    ],
+   "hearing": "realme",
+   "ear_scan": true,
    "features": {
     "gameMode": 1,
     "heyFindDevice": 1
@@ -2712,6 +2714,8 @@
     26,
     27
    ],
+   "hearing": "realme",
+   "ear_scan": true,
    "features": {
     "gameMode": 1,
     "heyFindDevice": 1
@@ -3271,6 +3275,8 @@
     27,
     38
    ],
+   "hearing": "realme",
+   "ear_scan": true,
    "features": {
     "gameMode": 1,
     "heyFindDevice": 1
@@ -3925,6 +3931,8 @@
     27,
     38
    ],
+   "hearing": "realme",
+   "ear_scan": true,
    "features": {
     "gameMode": 1,
     "heyFindDevice": 1
@@ -10858,9 +10866,11 @@
    "switches": [
     4,
     8,
+    11,
     17,
     26
    ],
+   "hearing": "ask",
    "features": {
     "gameMode": 1
    },
@@ -11114,7 +11124,6 @@
    "noise_cycle": true,
    "phone_side": [
     "ITEM_DOLBY_ATMOS",
-    "ITEM_PERSONALIZATION_HEARING",
     "ITEM_PERSONALIZED_THEME"
    ]
   },

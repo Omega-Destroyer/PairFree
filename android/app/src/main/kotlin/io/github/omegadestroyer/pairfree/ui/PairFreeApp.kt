@@ -26,6 +26,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -221,6 +223,43 @@ private fun MissingDevice(vm: AppViewModel) {
         Modifier.fillMaxWidth(),
     )
     result?.let { Text(it, style = Look.type.small, color = Look.colors.secondaryText) }
+    // A pair whose name tells nothing is placed by the adverts its brand's own app reads (docs/DESIGN.md, Finding the earbuds). The permission is asked for
+    // here, when the user chooses to scan, and nowhere else.
+    val scope = rememberCoroutineScope()
+    var scanning by remember { mutableStateOf(false) }
+    var scanResult by remember { mutableStateOf<String?>(null) }
+    val nothingFound = stringResource(R.string.scan_renamed_none)
+    val failed = stringResource(R.string.scan_renamed_failed)
+    val denied = stringResource(R.string.scan_renamed_denied)
+    val found = stringResource(R.string.scan_renamed_found)
+    fun run() {
+        scanning = true
+        scanResult = null
+        scope.launch {
+            val placed = vm.scanForRenamed()
+            scanResult = when {
+                placed == null -> failed
+                placed == 0 -> nothingFound
+                else -> found
+            }
+            scanning = false
+        }
+    }
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) run() else scanResult = denied
+    }
+    Text(stringResource(R.string.scan_renamed_hint), style = Look.type.small, color = Look.colors.secondaryText)
+    AppButton(
+        stringResource(if (scanning) R.string.scan_renamed_scanning else R.string.scan_renamed),
+        {
+            if (!scanning) {
+                if (ContextCompat.checkSelfPermission(context, Manifest.permission.BLUETOOTH_SCAN) == PackageManager.PERMISSION_GRANTED) run()
+                else permission.launch(Manifest.permission.BLUETOOTH_SCAN)
+            }
+        },
+        Modifier.fillMaxWidth(),
+    )
+    scanResult?.let { Text(it, style = Look.type.small, color = Look.colors.secondaryText) }
     offered?.let { devices ->
         PickerDialog(
             title = stringResource(R.string.missing_device_pick),

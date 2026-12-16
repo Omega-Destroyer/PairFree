@@ -495,6 +495,9 @@ interface PersonifiHost {
     /** True on the open-fit models. */
     val openFit: Boolean
 
+    /** False on the models whose wizard tests the nine frequencies only (PersoniFi 2.0). */
+    val extraTones: Boolean get() = true
+
     /** The setup flow starts. */
     fun begin()
 

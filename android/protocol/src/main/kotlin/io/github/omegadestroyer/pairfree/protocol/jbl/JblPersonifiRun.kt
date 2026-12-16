@@ -8,7 +8,7 @@ import kotlin.math.abs
  * wizard puts a 750 Hz, 1.5 kHz or 3 kHz tone after it when the result is more than 20 dB from the 1 kHz, 1 kHz and 2 kHz result (`y1`). [openFit] drops the 250 Hz tone from
  * what goes to the library, as the app does on its open-fit models.
  */
-public class JblPersonifiRun(private val openFit: Boolean = false) {
+public class JblPersonifiRun(private val openFit: Boolean = false, private val extraTones: Boolean = true) {
     /** One tone: the ear, its frequency in Hz and, once heard, the level in dB. */
     public class Tone(public val left: Boolean, public val hz: Int) {
         public var level: Float? = null
@@ -52,6 +52,7 @@ public class JblPersonifiRun(private val openFit: Boolean = false) {
     }
 
     private fun extra(tone: Tone, level: Float) {
+        if (!extraTones) return
         val ear = ears.getValue(tone.left)
         val (extraHz, against) = when (tone.hz) {
             500 -> 750 to 1000

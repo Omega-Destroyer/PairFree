@@ -29,15 +29,20 @@ public data class EarbudState(
         }
         val command = Replies.commandFor(frame) ?: return this
         val value = Replies.decode(command, frame.payload) ?: return this
-        var next = values + (command to value)
         // The spatial audio and Dolby switches' replies carry the effect's mode as a third byte: [status, switch, mode] (SOUNDPEATS 2.5.3
         // updateSpaceStatusFromPayload; Music 1, Movie 2). With the switch on and no mode byte the app shows Music.
         val mode = when (command) { Command.SPATIAL_AUDIO -> Command.SPATIAL_AUDIO_MODE; Command.DOLBY -> Command.DOLBY_MODE; else -> null }
-        if (mode != null && (value as? Value.Switch)?.on == true) {
+        val modeValue = if (mode != null && (value as? Value.Switch)?.on == true) {
             val p = frame.payload
             val byte = if (p.size >= 3 && p[0].toInt() == 0) p[2].toInt() and 0xFF else null
-            val m = byte?.takeIf { it in 1..2 } ?: (values[mode] as? Value.Number)?.value ?: 1
-            next = next + (mode to Value.Number(m))
+            byte?.takeIf { it in 1..2 } ?: (values[mode] as? Value.Number)?.value ?: 1
+        } else {
+            null
+        }
+        val next = if (mode != null && modeValue != null) {
+            values + mapOf(command to value, mode to Value.Number(modeValue))
+        } else {
+            values + (command to value)
         }
         return copy(values = next)
     }
@@ -47,8 +52,13 @@ public data class EarbudState(
     /** True when the earbuds have a fit test: the GAIA feature on Qualcomm models, or by model ([fitTest]). */
     public val hasFitTest: Boolean get() = fitTest || gaiaFeatures?.contains(Gaia.FIT_FEATURE) == true
 
+    /** Decoded once: screens read it several times per recomposition. */
+    private val firmwareValue: FirmwareVersion? by lazy {
+        (values[Command.FIRMWARE_VERSION] as? Value.Text)?.let { FirmwareVersion(it.text) }
+    }
+
     public val firmware: FirmwareVersion?
-        get() = (values[Command.FIRMWARE_VERSION] as? Value.Text)?.let { FirmwareVersion(it.text) }
+        get() = firmwareValue
 
     /** Battery levels in percent, whatever scale the earbuds report in; see [battery] for the scale. */
     public val batteryLeft: Int? get() = battery(Command.BATTERY_LEFT)?.percent

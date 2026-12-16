@@ -143,7 +143,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Google Pixel Buds](docs/devices/pixel.md) | 5 | Pixel Buds Pro |
 | [QCY](docs/devices/qcy.md) | 194 | QCY H3 Pro, QCY MeloBuds N65, QCY MeloBuds Pro, QCY T13 ANC2, QCY T18 |
 | [1MORE](docs/devices/1more.md) | 48 | — |
-| [EarFun](docs/devices/earfun.md) | 26 | — |
+| [EarFun](docs/devices/earfun.md) | 27 | — |
 | [Cambridge Audio](docs/devices/cambridge.md) | 8 | — |
 | [OnePlus, OPPO and realme](docs/devices/oneplus.md) | 119 | OPPO Enco Buds2 Pro, OnePlus Buds 4 |
 | [Sennheiser](docs/devices/sennheiser.md) | 29 | Momentum 5 Wireless |
@@ -155,7 +155,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Fairphone](docs/devices/fairbuds.md) | 5 | — |
 | [Moondrop](docs/devices/moondrop.md) | 80 | Space Travel 2, MOONDROP PILL |
 | [Yandex](docs/devices/yandex.md) | 1 | — |
-| **Total: 23 brands** | **1206** | **50 tried** |
+| **Total: 23 brands** | **1207** | **50 tried** |
 <!-- devices-summary:end -->
 
 ## Coming next

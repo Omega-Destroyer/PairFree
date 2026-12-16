@@ -178,6 +178,43 @@ class BoseTest {
     }
 
     @Test
+    fun theHeadphonesAreAskedToPushChangesAsBosesAppAsksAndThePushedModeShowsAtOnce() {
+        // Issue #106. Bose's app (BluetoothCapableConnectionService) answers the block list by enabling notifications for the blocks it wants among those listed: 9.2 SETGET, 01, the bit set.
+        val s = BoseSession()
+        // blocks 0 ProductInfo, 1 Settings, 2 Status, 4 DeviceManagement, 5 AudioManagement, 7 Control, 9 Notification, 31 AudioModes (Control is not asked for)
+        s.receive(status(BoseFunction.PRODUCT_INFO_ALL_FBLOCKS, "800002b7"))
+        val ask = s.takeOutbox().single()
+        assertEquals(BoseFunction.NOTIFICATION_BY_FBLOCK, ask.function)
+        assertEquals(BoseOperator.SETGET, ask.operator)
+        assertEquals("0180000237", ask.payload.joinToString("") { "%02x".format(it) })
+        assertTrue(s.allowed(ask))
+        // asked once per channel
+        s.receive(status(BoseFunction.PRODUCT_INFO_ALL_FBLOCKS, "800002b7"))
+        assertTrue(s.takeOutbox().isEmpty())
+        // fewer blocks, fewer bytes (the highest block 9 needs two)
+        val small = BoseSession()
+        small.receive(status(BoseFunction.PRODUCT_INFO_ALL_FBLOCKS, "0207"))
+        assertEquals("010207", small.takeOutbox().single().payload.joinToString("") { "%02x".format(it) })
+        // a device without the Notification block is not asked
+        val none = BoseSession()
+        none.receive(status(BoseFunction.PRODUCT_INFO_ALL_FBLOCKS, "0007"))
+        assertTrue(none.takeOutbox().isEmpty())
+        // the pushed 31.3 (unasked, a STATUS) moves the mode row to the new mode at once: the QuietComfort Headphones' four modes of issue #106
+        fun config(index: Int, prompt: Int, flags: Int, level: Int, wind: Int) =
+            byteArrayOf(index.toByte(), 0, prompt.toByte(), 0, 0, 1) + "Mode $index".encodeToByteArray().copyOf(32) + byteArrayOf(0, 0, 0, flags.toByte(), level.toByte(), 0, 0, 0, wind.toByte())
+        val q = BoseSession()
+        q.receive(status(BoseFunction.PRODUCT_INFO_PRODUCT_ID_VARIANTS, "407501"))
+        q.receive(status(BoseFunction.AUDIO_MODES_CAPABILITIES, "0804000000"))
+        for (m in listOf(config(0, 1, 0x00, 0, 0), config(1, 2, 0x00, 10, 0), config(2, 8, 0x09, 0, 1), config(3, 14, 0x09, 10, 0))) q.receive(BosePacket(BoseFunction.AUDIO_MODES_MODE_CONFIG, BoseOperator.STATUS, m))
+        q.receive(status(BoseFunction.AUDIO_MODES_CURRENT_MODE, "03"))
+        val three = setting(q, "audio_mode") as Setting.Choice
+        q.receive(status(BoseFunction.AUDIO_MODES_CURRENT_MODE, "00"))
+        val zero = setting(q, "audio_mode") as Setting.Choice
+        assertTrue(three.value != null && zero.value != null && three.value != zero.value, "$three then $zero")
+        assertEquals(three.options, zero.options)
+    }
+
+    @Test
     fun readsTheUltra2AsCaptured() {
         val s = ultra2()
         assertEquals(0x4082, s.productId)
@@ -489,6 +526,16 @@ class BoseTest {
         // a device with the standard port keeps it, even when it lists BMAP too, and so does one that lists neither
         assertEquals(null, BoseService.forServices(earbuds + "00001101-0000-1000-8000-00805F9B34FB"))
         assertEquals(null, BoseService.forServices(emptyList()))
+    }
+
+    @Test
+    fun theLeBoseRomEarbudsOfIssue400AreBosesAndOpenBmap() {
+        // issue #400: services of the report (BMAP and two of the earbuds' own; none of FEBE, FDD2, Bragi, no serial port)
+        val uuids = listOf("00000000-deca-fade-deca-deafdecacaff", "0000eb03-d102-11e1-9b23-00025b00a5a5", "85dbf2f9-73e3-43f5-a129-971b91c72f1e")
+        assertEquals(io.github.omegadestroyer.pairfree.protocol.Maker.BOSE, io.github.omegadestroyer.pairfree.protocol.Identify.maker("LE-BoseRom", uuids))
+        assertEquals(io.github.omegadestroyer.pairfree.protocol.Maker.BOSE, io.github.omegadestroyer.pairfree.protocol.Identify.maker("LE-BoseRom", emptyList()))
+        // with no standard serial port the channel opens on BMAP's service, as for the earbuds of issue #69
+        assertEquals("00000000-deca-fade-deca-deafdecacaff", BoseService.forServices(uuids))
     }
 
     @Test

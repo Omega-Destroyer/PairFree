@@ -5,7 +5,7 @@
     "SOUNDCORE": ["soundcore"],
     "SAMSUNG": ["Galaxy", "Samsung"],
     "SONY": ["Sony"],
-    "BOSE": ["Bose"],
+    "BOSE": ["Bose", "BoseRom"],
     "JBL": ["JBL"],
     "APPLE": ["AirPods"],
     "NOTHING": ["Nothing", "CMF"],
@@ -29,6 +29,7 @@
   "names": [
     {"name": "My headphones", "uuids": ["00000000-deca-fade-deca-deafdecacaff", "00001101-0000-1000-8000-00805f9b34fb", "00001108-0000-1000-8000-00805f9b34fb", "0000110b-0000-1000-8000-00805f9b34fb", "0000110e-0000-1000-8000-00805f9b34fb", "0000111e-0000-1000-8000-00805f9b34fb", "9b26d8c0-a8ed-440b-95b0-c4714a518bcc"], "brand": "BOSE", "note": "GitHub issue #324: a Bose QC 45 renamed by its owner listed no service of Bose's app (FEBE, FDD2, Bragi); its BMAP record together with the service 9b26d8c0 identifies it (the real name was not kept in the report)"},
     {"name": "My headphones", "uuids": ["00000000-deca-fade-deca-deafdecacaff", "00001101-0000-1000-8000-00805f9b34fb"], "brand": null, "note": "BMAP's record alone is a Qualcomm default (Sony, Jabra and Skullcandy list it too), so it does not decide"},
+    {"name": "LE-BoseRom", "uuids": ["00000000-deca-fade-deca-deafdecacaff", "0000eb03-d102-11e1-9b23-00025b00a5a5", "85dbf2f9-73e3-43f5-a129-971b91c72f1e"], "brand": "BOSE", "note": "GitHub issue #400: a Bose QuietComfort Earbuds whose Bluetooth name is LE-BoseRom (class 0x0418); the name splits into words LE and BOSEROM, so the brand word Bose did not match; BoseRom is now one of Bose's brand words (a whole word, so no other brand's names change), and its services (BMAP and two of its own, none of FEBE, FDD2 or Bragi) do not decide"},
     {"name": "Space Travel 2", "brand": "MOONDROP", "model": "Space Travel 2"},
     {"name": "MOONDROP Pudding", "brand": "MOONDROP", "model": "MOONDROP Pudding"},
     {"name": "Moondrop Golden Ages 2", "brand": "MOONDROP", "model": "Moondrop Golden Ages 2"},

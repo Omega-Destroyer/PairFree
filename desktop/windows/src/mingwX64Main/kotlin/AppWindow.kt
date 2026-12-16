@@ -62,12 +62,23 @@ private const val CLASS_NAME = "PairFreeWindow"
 private const val WM_RUN: UInt = 0x8005u
 private val pendingRuns = kotlin.concurrent.AtomicReference<List<() -> Unit>>(emptyList())
 
+/** 1 while a redraw message is waiting, so a burst of state changes asks for one frame. */
+private val redrawPending = kotlin.concurrent.AtomicInt(0)
+
+/** The animation timer, and the interval it is armed with (0 when it is off). */
+private const val TIMER_ID: ULong = 1uL
+
 private fun runOnUi(block: () -> Unit) {
     while (true) {
         val old = pendingRuns.value
         if (pendingRuns.compareAndSet(old, old + block)) break
     }
     PostMessageW(State.window, WM_RUN, 0u, 0)
+}
+
+private fun requestRedraw() {
+    if (!redrawPending.compareAndSet(0, 1)) return
+    PostMessageW(State.window, WM_REDRAW, 0u, 0)
 }
 
 /** The window's state: Windows calls back into plain functions, so what they need is kept here. */
@@ -91,6 +102,27 @@ private object State {
     /** The system's colours, kept between frames: reading them means two registry lookups. */
     var colors: SystemColors? = null
     var colorsAsked: TimeMark? = null
+
+    /** The interval the animation timer is armed with; 0 when it is off. */
+    var timerInterval = 0
+}
+
+/** Runs the animation timer only while a page moves and the window is really on screen. */
+private fun syncTimer() {
+    val window = State.window ?: return
+    val app = State.app
+    val wanted = if (app != null && app.animating && IsWindowVisible(window) != 0 && IsIconic(window) == 0) {
+        app.frameDelayMs.coerceAtLeast(16)
+    } else {
+        0
+    }
+    if (wanted == State.timerInterval) return
+    if (wanted == 0) {
+        if (State.timerInterval != 0) KillTimer(window, TIMER_ID)
+    } else {
+        SetTimer(window, TIMER_ID, wanted.toUInt(), null)
+    }
+    State.timerInterval = wanted
 }
 
 private inline fun <reified F : Function<*>> user32(name: String): CPointer<CFunction<F>>? =
@@ -226,6 +258,7 @@ private fun showWindow(window: HWND?) {
     ShowWindow(window, SW_SHOW)
     if (IsIconic(window) != 0) ShowWindow(window, SW_RESTORE)
     SetForegroundWindow(window)
+    syncTimer()
 }
 
 private fun saveBounds(window: HWND?) {
@@ -251,7 +284,13 @@ private fun onClose(window: HWND?) {
         }
     }
     saveBounds(window)
-    if (action == CloseAction.TRAY) ShowWindow(window, SW_HIDE) else DestroyWindow(window)
+    if (action == CloseAction.TRAY) {
+        State.app?.windowHidden()
+        ShowWindow(window, SW_HIDE)
+        syncTimer()
+    } else {
+        DestroyWindow(window)
+    }
 }
 
 private fun windowProc(window: HWND?, message: UInt, w: WPARAM, l: LPARAM): LRESULT {
@@ -264,12 +303,24 @@ private fun windowProc(window: HWND?, message: UInt, w: WPARAM, l: LPARAM): LRES
             InvalidateRect(window, null, 0)
             return 0
         }
-        WM_REDRAW -> { updateTray(); InvalidateRect(window, null, 0); return 0 }
+        WM_REDRAW -> {
+            redrawPending.value = 0
+            updateTray()
+            InvalidateRect(window, null, 0)
+            syncTimer()
+            return 0
+        }
         WM_SIZE.toUInt() -> {
-            if (w.toInt() == SIZE_MINIMIZED && State.settings?.minimizeToTray == true) { ShowWindow(window, SW_HIDE); return 0 }
+            if (w.toInt() == SIZE_MINIMIZED && State.settings?.minimizeToTray == true) {
+                State.app?.windowHidden()
+                ShowWindow(window, SW_HIDE)
+                syncTimer()
+                return 0
+            }
             State.width = (l.toInt() and 0xFFFF)
             State.height = ((l.toInt() shr 16) and 0xFFFF)
             InvalidateRect(window, null, 0)
+            syncTimer()
             return 0
         }
         WM_MOUSEMOVE.toUInt() -> {
@@ -302,7 +353,13 @@ private fun windowProc(window: HWND?, message: UInt, w: WPARAM, l: LPARAM): LRES
         }
         WM_TRAY -> {
             when ((l.toInt() and 0xFFFF).toUInt()) {
-                WM_LBUTTONUP.toUInt() -> if (IsWindowVisible(window) != 0 && IsIconic(window) == 0) ShowWindow(window, SW_HIDE) else showWindow(window)
+                WM_LBUTTONUP.toUInt() -> if (IsWindowVisible(window) != 0 && IsIconic(window) == 0) {
+                    State.app?.windowHidden()
+                    ShowWindow(window, SW_HIDE)
+                    syncTimer()
+                } else {
+                    showWindow(window)
+                }
                 WM_RBUTTONUP.toUInt() -> showMenu(window)
             }
             return 0
@@ -328,7 +385,11 @@ private fun windowProc(window: HWND?, message: UInt, w: WPARAM, l: LPARAM): LRES
             return 0
         }
         WM_TIMER.toUInt() -> {
-            if (app?.animating == true) InvalidateRect(window, null, 0)
+            if (app?.animating == true && IsWindowVisible(window) != 0 && IsIconic(window) == 0) {
+                InvalidateRect(window, null, 0)
+            } else {
+                syncTimer()
+            }
             return 0
         }
         WM_SHOW_APP -> { showWindow(window); return 0 }
@@ -384,7 +445,6 @@ fun runAppWindow(settings: DesktopSettings, settingsPath: String, create: (io.gi
     val window = CreateWindowExW(0u, name, "PairFree".wcstr.ptr, WS_OVERLAPPEDWINDOW.toUInt(), wx, wy, ww, wh, null, null, instance, null)
     State.window = window
     State.settings = settings
-    SetTimer(window, 1u, 50u, null)
     trayCall(NIM_ADD.convert())
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val host = object : io.github.omegadestroyer.pairfree.ui.Host {
@@ -445,10 +505,11 @@ fun runAppWindow(settings: DesktopSettings, settingsPath: String, create: (io.gi
             ShellExecuteW(null, "open", url, null, null, SW_SHOWNORMAL)
         }
     }
-    State.app = create(host) { PostMessageW(window, WM_REDRAW, 0u, 0) }
+    State.app = create(host) { requestRedraw() }
     State.app?.started()
     ShowWindow(window, if (settings.startMinimized) (if (settings.minimizeToTray) SW_HIDE else SW_SHOWMINNOACTIVE) else SW_SHOW)
     UpdateWindow(window)
+    syncTimer()
     val msg = alloc<MSG>()
     while (GetMessageW(msg.ptr, null, 0u, 0u) > 0) {
         TranslateMessage(msg.ptr)

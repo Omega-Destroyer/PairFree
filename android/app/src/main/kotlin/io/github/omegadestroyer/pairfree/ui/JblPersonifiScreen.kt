@@ -44,6 +44,10 @@ import kotlinx.coroutines.launch
  */
 @Composable
 internal fun JblPersonifiScreen(host: PersonifiHost, onClose: () -> Unit) {
+    if (host.version1) {
+        JblPersonifi1Screen(host, onClose)
+        return
+    }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val run = remember { JblPersonifiRun(host.openFit, host.extraTones) }

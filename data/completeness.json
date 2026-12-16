@@ -6252,8 +6252,48 @@
         "JBL Club One"
       ],
       "reported": "found settling issue #402",
+      "status": "built",
+      "what": "[fix/jbl-personifi2] 2026-12-15, found while settling #402: the JBL Club One's PersoniFi card opens the PersoniFi 1 wizard (gn.i0.J, package jblcontroller.hcs.personiFi: microphone noise measurement, a volume threshold page, HearingTestActivity with its own tone manager, user profile, result), not the 2.0 (uj.k) or 3.0 (sk.q) one, and it sets the earbuds' own output level per ear with PersoniFiVolumeRequest (xs.j; CmdGen.generatePersoniFiVolumeCmd: kind IGNORE/VALID/RESET plus a float for each ear). PairFree runs the Club One with the 3.0 behaviour (personifi_1 in data/jbl/devices.json, personifiVersion 1), which is a guess for that model. To do: read jblcontroller.hcs.personiFi (formaltest/HearingTestActivity, noise, xs.o volume manager, vt test mode, gn.i0) and its band calculation, and build it. Not read yet beyond the entry points and the volume command. | [fix/jbl-club-one-pf1] 2026-12-16: built from 5.37.10 (JblPersonifi1, JblPersonifi1Screen, JblPersonifi1Test): test modes AA 47, the 60 % media volume, the earbuds' output per tone AA 4A with mt.b's starting values, the step buttons of HearingTestActivity, the bands of nt.a and xu.p held to -6..6, category 201 by the 40/41 transfer, PersoniFi on. The room noise check and the persona personalisation are their own items. Not tried on a Club One."
+    },
+    {
+      "id": "jbl-club-one-personifi1-noise-check",
+      "brand": "jbl",
+      "models": [
+        "JBL Club One"
+      ],
+      "reported": "found building jbl-club-one-personifi1-wizard",
+      "status": "blocked",
+      "what": "blocked: the room noise check before PersoniFi 1's test records from the phone's microphone (jblcontroller.hcs.personiFi NoiseMeasureActivity, EnableMicrophoneActivity), an Android permission (RECORD_AUDIO) the owner has not allowed; checked: PairFree's manifest asks for no RECORD_AUDIO. The screen asks for a quiet place instead.",
+      "read": [
+        {
+          "path": "E:/Builds/research/decompiled/jbl/sources/jblcontroller/hcs/personiFi/ui/hearingtest/noise/NoiseMeasureActivity.java",
+          "what": "the noise check page, with EnableMicrophoneActivity asking for the microphone"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/app/src/main",
+          "glob": "AndroidManifest\\.xml$",
+          "pattern": "RECORD_AUDIO",
+          "expect": "none"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/jbl/sources/jblcontroller/hcs/personiFi/ui/hearingtest/noise",
+          "glob": "\\.java$",
+          "pattern": "class NoiseMeasureActivity",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "jbl-club-one-personifi1-audio-preference",
+      "brand": "jbl",
+      "models": [
+        "JBL Club One"
+      ],
+      "reported": "found building jbl-club-one-personifi1-wizard",
       "status": "open",
-      "what": "[fix/jbl-personifi2] 2026-12-15, found while settling #402: the JBL Club One's PersoniFi card opens the PersoniFi 1 wizard (gn.i0.J, package jblcontroller.hcs.personiFi: microphone noise measurement, a volume threshold page, HearingTestActivity with its own tone manager, user profile, result), not the 2.0 (uj.k) or 3.0 (sk.q) one, and it sets the earbuds' own output level per ear with PersoniFiVolumeRequest (xs.j; CmdGen.generatePersoniFiVolumeCmd: kind IGNORE/VALID/RESET plus a float for each ear). PairFree runs the Club One with the 3.0 behaviour (personifi_1 in data/jbl/devices.json, personifiVersion 1), which is a guess for that model. To do: read jblcontroller.hcs.personiFi (formaltest/HearingTestActivity, noise, xs.o volume manager, vt test mode, gn.i0) and its band calculation, and build it. Not read yet beyond the entry points and the volume command."
+      "what": "2026-12-16: PersoniFi 1 also has optional personalisation that adds bands to the hearing test's curve (audiopreferences pages, the user profile, xu.t, mu.i and mu.c's persona banks for the Club One, wu.a's profile bands, ku's persona store). Not built: PairFree writes the test's bands alone, which is what the app writes with no preference chosen (mu.c's default bank is empty). To do: read the preference and profile pages and their sample audio, and build the choice."
     },
     {
       "id": "qcy-audio-122-other-items",

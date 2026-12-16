@@ -372,7 +372,7 @@ a connection failed. Addresses keep only their first three bytes, and no serial 
 A paired device that is not in the list at all has no connection to report, so the connect screen has a Missing your earbuds? button (issues
 #95 and #103): the user picks one of the paired devices that are not listed, and what Android says about it is copied (`UnlistedReport`): its
 own Bluetooth name with the owner's part masked, the first three bytes of its address, class, type, cached services, why PairFree left it out,
-and the phone. Nothing is sent to the device. Screens call a device by the name the user gave it in Android (`Paired.shownName`); every
+and the phone, and what the scan for renamed earbuds saw (below, Finding the earbuds). Nothing is sent to the device. Screens call a device by the name the user gave it in Android (`Paired.shownName`); every
 report and the identification use the device's own.
 
 ### Settings only one brand has
@@ -549,6 +549,33 @@ Android's device class is a last, coarse filter (`BrandSpec.listedForClass`), th
 were dropped one issue at a time): audio/video, and a missing, uncategorised (0x1F00) or miscellaneous (0x0000) class, which Android gives many
 earbuds, are listed; phones, computers, wearables (a Galaxy Fit3 is 0x0704) and peripherals are not. A non-earbud product that Android files as
 uncategorised goes in `not_ours`.
+
+**Renamed earbuds (owner, 2026-12-15, issue #393: a QCY T13 ANC 2 called "French Quack", whose services were only the standard ones and
+Airoha's serial alternative).** The name and the services can say nothing, because the user renamed the earbuds, or the vendor's app did. Where the
+vendor's own app does not find its earbuds by name or service but by their Bluetooth LE adverts, PairFree may do the same, for any device that
+supports renaming. It is one mechanism, driven by data in the brand's own file: `BrandSpec.placeByAdvert` gives an `AdvertRule` (the company
+id the adverts carry, "does this advert carry the paired address", "which model does it name"), and `AdvertPlacer` in the protocol module does
+the matching, with no Bluetooth in it. It never runs by itself: on the connect screen, under Missing your earbuds?, the button **Find renamed earbuds by
+scanning** asks for `BLUETOOTH_SCAN` at that moment (declared `neverForLocation`; never at start-up), scans for about 10 s (`AdvertScanner`, stops
+early once every unlisted device is placed), and matches each advert to the paired devices that no brand claimed. A device placed is stored per address
+(`placed_by_advert` in the settings), listed from then on without a scan, and shown under the name the user gave it; its own name is replaced by the
+model's name, which is what the brand's code reads, and a device that Identify recognises later is no longer looked up. Two models for one address
+place nothing. The device report of an unlisted device has a `Scan:` line with counts, sizes and company ids only (never an address, and the
+bytes of an advert whose model is unknown only as their first four), so "no adverts" and "adverts of another address" can be told apart.
+Which brands' apps place by advert (read 2026-12-15, evidence in each brand's PROTOCOL):
+
+| Brand | By advert | How |
+|-------|-----------|-----|
+| QCY | built | company id `0x521C`; the paired classic address inside the advert (bytes 11-16, or the other earbud's 18-23); the model from the vendor id (docs/qcy/PROTOCOL.md section 2, QCY 4.0.7) |
+| JBL | built | Harman's company id `0x0ECB`; a product id of a known JBL model and the CRC of the paired classic address (the app's own comparison, docs/jbl/PROTOCOL.md section 3); a phone's name CRC is never taken, and the 16-bit CRC needs the known product id beside it |
+| SOUNDPEATS (Capsule3 Pro, QCY-built) | not built | the same QCY advert under SOUNDPEATS' company id; the brand is SOUNDPEATS' with QCY's protocol, and its name carries "SOUNDPEATS", so it needs no placing; add a rule if a renamed one is reported |
+| Yandex | no | the app scans company id `0x0905` for the device type, but the advert does not carry the classic address (docs/yandex/PROTOCOL.md section 2); its state service on the classic radio already identifies it |
+| Sennheiser | no | Smart Control Plus identifies a product from Sonova's advertisement data, which holds no classic address that was read; Sennheiser's serial services identify the classic ones |
+| Skullcandy, Moondrop, Baseus, Sony, others | no | the apps match by name or by service; their LE scans look for the model name (`findNamedLe`), not for a paired address |
+
+Windows and Linux: not built. Their LE layers (`windows` module's Windows Runtime LE, `desktop/linux` BlueZ) connect to GATT devices and subscribe;
+neither has an advert scan in the shared `Transport`, and the desktop apps list paired devices by the system's own names. A rule is plain
+protocol code, so a desktop scan only needs to feed `AdvertPlacer` adverts; it waits for a report from a desktop user with a renamed pair.
 
 ## Outside the app
 

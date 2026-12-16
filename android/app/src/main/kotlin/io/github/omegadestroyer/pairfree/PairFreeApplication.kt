@@ -48,6 +48,11 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONException
+import org.json.JSONObject
+import io.github.omegadestroyer.pairfree.bluetooth.AdvertScanner
+import io.github.omegadestroyer.pairfree.protocol.AdvertPlacement
+import io.github.omegadestroyer.pairfree.protocol.AdvertScanSummary
+import io.github.omegadestroyer.pairfree.protocol.Maker
 import java.util.TimeZone
 
 /** The app process; it holds the [Hub] the screens and the status notification share. */
@@ -173,6 +178,49 @@ class Hub(private val app: Application) {
             .sortedBy { it.shownName }
     }
 
+    /**
+     * Devices a scan placed (docs/DESIGN.md, Finding the earbuds, "Renamed earbuds"): per address the brand and the model's name, kept
+     * so later launches list them without scanning. Only a placement the user asked for is stored.
+     */
+    private fun placedOf(address: String): AdvertPlacement? = try {
+        JSONObject(prefs.getString(KEY_PLACED, "{}")).optJSONObject(address.uppercase())
+            ?.let { o -> Maker.entries.firstOrNull { it.name == o.getString("maker") }?.let { AdvertPlacement(it, o.getString("name")) } }
+    } catch (_: JSONException) {
+        null
+    }
+
+    private fun storePlaced(placed: Map<String, AdvertPlacement>) {
+        val all = try {
+            JSONObject(prefs.getString(KEY_PLACED, "{}"))
+        } catch (_: JSONException) {
+            JSONObject()
+        }
+        for ((address, p) in placed) all.put(address.uppercase(), JSONObject().put("maker", p.maker.name).put("name", p.name))
+        prefs.edit { putString(KEY_PLACED, all.toString()) }
+    }
+
+    /** The last scan for renamed earbuds, summarised without addresses for the report; null before one ran. */
+    var lastScan: AdvertScanSummary? = null
+        private set
+
+    /**
+     * Scans for the adverts of the unlisted paired devices' brands and places each device an advert names; the result is stored. Needs
+     * BLUETOOTH_SCAN, which the caller asked for. Returns how many devices were placed, or null when the scan could not run.
+     */
+    @SuppressLint("MissingPermission") // the caller checked both
+    suspend fun scanForRenamed(): Int? {
+        if (!hasPermission() || adapter?.isEnabled != true) return null
+        if (ContextCompat.checkSelfPermission(app, Manifest.permission.BLUETOOTH_SCAN) != PackageManager.PERMISSION_GRANTED) return null
+        val unplaced = unlistedDevices().filter { it.verdict == NO_BRAND }.map { it.device.address }
+        if (unplaced.isEmpty()) return 0
+        val rules = Brands.ALL.mapNotNull { it.placeByAdvert }
+        val log = if (app.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) { line: String -> Log.d(LOG_TAG, line); Unit } else null
+        val outcome = AdvertScanner(adapter, log).scan(rules, unplaced) ?: return null
+        lastScan = outcome.summary
+        storePlaced(outcome.placed)
+        return outcome.placed.size
+    }
+
     /** A paired device PairFree does not list, as the connect screen offers it and as Android describes it (issues #95 and #103). */
     data class Unlisted(val shownName: String, val device: UnlistedReport.Device, val verdict: String)
 
@@ -222,12 +270,26 @@ class Hub(private val app: Application) {
         // The brand first (Identify, data/identify.json), then that brand's own code picks the model and the
         // service to open ([io.github.omegadestroyer.pairfree.brands.BrandSpec.paired]); a brand's earbuds it cannot
         // control (Sony's LE side, 1MORE's Tuya models, EarFun's on other chips) drop out there.
-        val spec = Identify.maker(name, uuids)?.let { Brands[it] } ?: return null to "no brand recognised from its name or services"
+        val spec = Identify.maker(name, uuids)?.let { Brands[it] } ?: return listPlaced(d, uuids)
         val major = d.bluetoothClass?.majorDeviceClass
         val brand = spec.brand.name.lowercase()
         if (!spec.listedForClass(major)) return null to "taken for $brand, but Android classes it as 0x%04x (${classWord(major)}), not as audio".format(major ?: 0)
         val paired = spec.paired(d.address, name, uuids) ?: return null to "taken for $brand, but PairFree cannot control this one"
         return paired.copy(alias = d.alias?.takeIf { it.isNotBlank() && it != name }) to ""
+    }
+
+    /**
+     * A device its name and services do not place, placed earlier by a scan of the brands' adverts: its own name is replaced by the model's, which
+     * the brand's code reads, and what Android shows for it (the name the user gave) is kept as the alias. Else it is not listed.
+     */
+    @SuppressLint("MissingPermission") // the callers checked
+    private fun listPlaced(d: BluetoothDevice, uuids: List<String>): Pair<Paired?, String> {
+        val placed = placedOf(d.address) ?: return null to NO_BRAND
+        val spec = Brands[placed.maker]
+        val major = d.bluetoothClass?.majorDeviceClass
+        if (!spec.listedForClass(major)) return null to "placed as ${placed.maker.name.lowercase()} by a scan, but Android classes it as 0x%04x, not as audio".format(major ?: 0)
+        val paired = spec.paired(d.address, placed.name, uuids) ?: return null to "placed as ${placed.maker.name.lowercase()} by a scan, but PairFree cannot control this one"
+        return paired.copy(alias = (d.alias ?: d.name)?.takeIf { it.isNotBlank() && it != placed.name }) to ""
     }
 
     /** When the current channel opened, on [snoopClockMs]; null while none is open. */
@@ -298,6 +360,8 @@ class Hub(private val app: Application) {
         const val LOG_TAG = "PairFree"
         private const val GOOGLE_ASSISTANT = "com.google.android.googlequicksearchbox"
         private const val KEY_OWN_SESSIONS = "own_sessions"
+        private const val KEY_PLACED = "placed_by_advert"
+        private const val NO_BRAND = "no brand recognised from its name or services"
 
         /** Frames this close to PairFree's own session count as its own. */
         private const val OWN_MARGIN_MS = 1_500L

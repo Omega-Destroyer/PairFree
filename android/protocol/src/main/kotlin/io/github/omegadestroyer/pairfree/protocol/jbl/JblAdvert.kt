@@ -49,6 +49,14 @@ public object JblAdvert {
         return if (fields.source1 in crcs || fields.source2 in crcs) 1 else 0
     }
 
+    /** True when the advert [data] is a known JBL product's and carries the CRC of the classic [address] (its own, not a phone's). */
+    public fun carriesAddress(data: ByteArray, address: String): Boolean {
+        val entry = JblModels.of(pid(data)) ?: return false
+        val fields = if (entry.family == JblModel.Family.P4) p5(data) else Fields(data.u16(SOURCE_1), data.u16(SOURCE_2), data.u16(ADDRESS_CRC))
+        val mac = macBytes(address) ?: return false
+        return fields.addressCrc != null && fields.addressCrc == crc16(mac)
+    }
+
     /** The name CRCs and the address CRC an advert carries, where it has them. */
     private class Fields(val source1: Int?, val source2: Int?, val addressCrc: Int?)
 
@@ -86,4 +94,20 @@ public object JblAdvert {
     private const val NAME_LONG = 50
     private const val MAC_BYTES = 6
     private const val HEX = 16
+}
+
+/**
+ * JBL's rule for placing a renamed pair (docs/jbl/PROTOCOL.md section 3): a Harman advert whose product id is a known JBL model's and that
+ * carries the CRC of the paired classic address. The CRC is 16 bits, so the product id must be known too; a phone's name CRC is never taken.
+ */
+public object JblAdvertRule : io.github.omegadestroyer.pairfree.protocol.AdvertRule {
+    override val maker: io.github.omegadestroyer.pairfree.protocol.Maker get() = io.github.omegadestroyer.pairfree.protocol.Maker.JBL
+    override val company: Int get() = JblAdvert.COMPANY
+    override fun carries(data: ByteArray, address: String): Boolean = JblAdvert.carriesAddress(data, address)
+    override fun modelName(data: ByteArray, address: String): String? {
+        if (!carries(data, address)) return null
+        val model = JblModels.of(JblAdvert.pid(data)) ?: return null
+        // The name must find the model again (two entries share a name on some models; the product id tells them apart once connected).
+        return model.name.takeIf { JblModels.fromName(it)?.let { m -> JblModels.sameName(m).any { s -> s.name == model.name } } == true }
+    }
 }

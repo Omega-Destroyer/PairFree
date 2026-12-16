@@ -540,8 +540,8 @@ whole fade audible whatever the user hears: the cause of #402 (every tone held t
   4 kHz and the ones above are each scaled down when their gains add to more than 8 dB; each within the product's `eqGainRange` (-6 to 6); type 1, Q 1. The same curve for both ears.
 - The write is category 201 by the Club One's EQ transfer (`40` slot, then `41`), left and right gain 0, then PersoniFi on, `AA 47 03 01 02 00`. No band means an empty curve, as the app writes.
 
-Not built of the app's wizard: the room noise check before the test (`NoiseMeasureActivity`: it records from the microphone, a permission PairFree does not have), and the optional personalisation that adds bands of its own (the audio preference
-pages and the user profile: `mu.i`'s persona banks, `wu.a`; with none chosen the app's default persona is empty, so the result is the test's bands alone).
+Left out of the app's wizard. blocked: the room noise check before the test records from the microphone, an Android permission the owner has not allowed; checked: `NoiseMeasureActivity` and `EnableMicrophoneActivity`, and PairFree's manifest, which asks for no `RECORD_AUDIO`.
+The optional personalisation that adds bands of its own (the audio preference pages and the user profile) is still to be built, registry `jbl-club-one-personifi1-audio-preference`; checked: `mu.i`'s persona banks and `mu.c`, whose default persona for the Club One is empty, so with none chosen the app's result is the test's bands alone; the preference pages themselves were not read.
 
 **What PairFree builds** (all 30 models with the card; the Club One as above): `JblPersonifiRun` (the order of the tones, the extra ones, the scale), `JblWarble`, the screen
 (`JblPersonifiScreen`: hold while the tone is heard, let go when it is gone; the seconds held give the level, `caldB`; a tone that plays out counts as heard to the end; a press of a second or less is not counted; a button back one tone), the write and the switch. Never tried on JBL earbuds.

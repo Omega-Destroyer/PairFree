@@ -103,10 +103,7 @@
     "class": "Earfun",
     "page": "docs/devices/earfun.md",
     "slug": "earfun",
-    "table": "gen_earfun_table",
-    "deviations": {
-      "registry_item": "predates the check (2026-12-04); not investigated"
-    }
+    "table": "gen_earfun_table"
   },
   "cambridge": {
     "maker": "CAMBRIDGE",

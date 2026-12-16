@@ -347,6 +347,13 @@ abstract class BrandSpec(val brand: Brand) {
     /** True when finding the earbuds may take an LE scan, so the permission is asked for when the user opens them. */
     open val needsScan: Boolean get() = false
 
+    /**
+     * How an advert of the brand's own earbuds places a paired device whose name tells nothing, as the vendor's app finds them (owner,
+     * 2026-12-15, issue #393; docs/DESIGN.md, Finding the earbuds). Null where the brand's app does not match adverts to the paired address.
+     * The scan runs only when the user asks for it on the connect screen ("Find renamed earbuds"), never for a device already placed.
+     */
+    open val placeByAdvert: io.github.omegadestroyer.pairfree.protocol.AdvertRule? get() = null
+
     /** True when this device may need the scan: by default the brand's [needsScan]; Sennheiser's only for the products Smart Control opens over LE. */
     open fun needsScan(device: Paired): Boolean = needsScan
 

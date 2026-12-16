@@ -25,6 +25,7 @@ import io.github.omegadestroyer.pairfree.protocol.qcy.QcyTalk
 import io.github.omegadestroyer.pairfree.protocol.qcy.QcyWire
 import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
 import io.github.omegadestroyer.pairfree.protocol.widget.Sub
+import io.github.omegadestroyer.pairfree.protocol.qcy.QcyAdvertRule
 import kotlinx.io.IOException
 
 /** QCY (docs/qcy/PROTOCOL.md), and SOUNDPEATS' QCY-built models, which come here from [SoundpeatsSpec] with `soldAs`. */
@@ -38,6 +39,9 @@ object QcySpec : BrandSpec(Brand.QCY) {
 
     /** QCY's earbuds are always found by a scan (docs/qcy/PROTOCOL.md section 2). */
     override val needsScan: Boolean get() = true
+
+    /** A renamed pair is placed by the advert that carries its address (docs/DESIGN.md, Finding the earbuds). */
+    override val placeByAdvert get() = QcyAdvertRule
 
     override fun eqNote(device: Paired): EqNote = EqNote.QCY
 

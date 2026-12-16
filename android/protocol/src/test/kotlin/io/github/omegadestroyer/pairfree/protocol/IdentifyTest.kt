@@ -98,4 +98,11 @@ class IdentifyTest {
         }
         assertEquals(emptyList<String>(), wrong)
     }
+
+    /** Issue #393: a renamed T13 ANC 2 lists only the standard services and Airoha's serial alternative, so no brand claims it; the scan for renamed earbuds (AdvertPlacementTest) places it. */
+    @Test
+    fun aRenamedQcyWithOnlyStandardServicesIsNotClaimed() {
+        val services = listOf("0000110b-0000-1000-8000-00805f9b34fb", "0000111e-0000-1000-8000-00805f9b34fb", "fe010000-1234-5678-abcd-00805f9b34fb")
+        assertEquals(null, Identify.maker("French Quack", services))
+    }
 }

@@ -108,7 +108,7 @@ public data class JblModel(
      * `AppUtils.isSupportPersonifi3`): 3 sends the side and frequency of each tone, 2 the number of its test file (docs/jbl/PROTOCOL.md section 4.14).
      * Held as the `personifi_2` entry of the model's settings: one more constructor argument in the generated table overflows the JVM's limit on a class initializer.
      */
-    public val personifiVersion: Int get() = if ("personifi_2" in extras) 2 else 3
+    public val personifiVersion: Int get() = if ("personifi_1" in extras) 1 else if ("personifi_2" in extras) 2 else 3
 
     /**
      * How the model's settings go: one command each ([DIRECT]), Harman's feature records, command 06

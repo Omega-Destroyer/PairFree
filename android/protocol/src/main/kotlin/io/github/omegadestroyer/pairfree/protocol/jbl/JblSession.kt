@@ -212,7 +212,11 @@ public class JblSession(initial: JblModel) {
     public fun personifiApply(curve: JblPersonifi.Curve): Boolean {
         if (!personifiTest) return false
         val spec = model.eq ?: return false
-        val eqCurve = curve.eq()
+        var eqCurve = curve.eq()
+        // PersoniFi 2.0's wizard sends the calibration the app works out from the design EQ it holds, or -1 when it holds none (`ak.k.b`); 3.0's sends none.
+        if (model.personifiVersion == 2 && spec.calibrate && spec.path != JblEqSpec.Path.CLUB) {
+            eqCurve = eqCurve.copy(calibration = designEq?.let { JblCalibration.of(it, eqCurve.bands) } ?: NO_DESIGN_EQ)
+        }
         if (spec.path == JblEqSpec.Path.AIROHA) {
             // MmiStage_SetPersoniFiEQ: the band count, the left gain in hundredths of a dB (four bytes), each band's type, frequency, gain and Q in hundredths, and with 24 bands the right gain.
             eqOut = listOf(RacePacket(JblRace.PERSONIFI_EQ_SET, JblPersonifiMode.raceEq(eqCurve))) + extras.kit.personifi?.change(SettingChange.Toggle(JblPersonifiMode.KEY, true)).orEmpty()

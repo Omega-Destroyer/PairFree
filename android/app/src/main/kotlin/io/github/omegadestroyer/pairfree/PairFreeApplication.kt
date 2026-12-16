@@ -24,6 +24,7 @@ import io.github.omegadestroyer.pairfree.bluetooth.androidPlatform
 import io.github.omegadestroyer.pairfree.bluetooth.LinkStatus
 import io.github.omegadestroyer.pairfree.bluetooth.Bond
 import io.github.omegadestroyer.pairfree.bluetooth.Paired
+import io.github.omegadestroyer.pairfree.bluetooth.isLeSide
 import io.github.omegadestroyer.pairfree.bluetooth.withoutLeTwins
 import io.github.omegadestroyer.pairfree.eq.EqOpener
 import io.github.omegadestroyer.pairfree.eq.PrefsTextStore
@@ -167,7 +168,7 @@ class Hub(private val app: Application) {
     fun pairedEarbuds(): List<Paired> {
         if (!hasPermission() || adapter?.isEnabled != true) return emptyList()
         return adapter.bondedDevices
-            .mapNotNull { d -> listing(d).first?.let { Bond(it, d.type == BluetoothDevice.DEVICE_TYPE_LE) } }
+            .mapNotNull { d -> listing(d).first?.let { Bond(it, isLeSide(d.type == BluetoothDevice.DEVICE_TYPE_LE, d.uuids.orEmpty().map { u -> u.uuid.toString() })) } }
             .withoutLeTwins()
             .sortedBy { it.shownName }
     }

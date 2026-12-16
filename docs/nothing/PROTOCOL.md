@@ -66,6 +66,15 @@ Every number of two bytes is low byte first.
   gives the counts, the bytes skipped and the first four bytes, which tells a CRC that differs from a stream that is not Nothing's
   at all (a Hands-Free channel answers with AT text, nadamas found). Whether these earbuds send a bad CRC or none is not known: the
   reports carry byte counts only.
+  **The CRC rule itself (2026-12-15):** Nothing X's `Message.obtainCrc16` calls `Utils.obtainCrc16`: initial 0xFFFF, polynomial 0xA001 reflected, no final xor,
+  over start byte, control, command, length, fsn and payload (every number low byte first), written low byte first. `NothingFrame.crc16` is that, and it
+  verifies the frames Nothing X sent (`data/nothing/emulator_vectors.json`) and a Nothing earbuds reply (`test_vectors.json`). The CMF Buds' replies
+  (four reports, every frame) do not verify, so they follow another rule or carry none. A frame that fails is tested against twelve other rules
+  (`NothingParser.matchingVariant`: without the start byte, the command's bit 15 set or clear, the request's control field, without the fsn, the payload
+  alone, ARC, XMODEM, CCITT-FALSE, KERMIT, X-25, a byte sum, each low or high byte first) and the device report's `CRC rule:` line names the one a report's
+  frames follow. Registry: `nothing-cmf-checksum-never-matches` (needs a report with that line).
+  **B195 (2026-12-15):** a CMF Buds Pro 2 reporting product `B195` (issue #341) is in no Nothing X 3.10.5 table. Its key table answer (`C018`, 15 keys) has
+  exactly the keys of B172 and B187, so `devices.json` lists B195 with B187's features and gestures, marked inferred in its `source`.
 
 ## 3. Session
 

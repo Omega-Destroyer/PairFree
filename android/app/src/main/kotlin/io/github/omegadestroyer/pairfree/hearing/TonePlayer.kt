@@ -39,6 +39,31 @@ class TonePlayer(context: Context) {
         audio.setStreamVolume(AudioManager.STREAM_MUSIC, audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC), 0)
     }
 
+    /** Sets the media volume to [fraction] of its top for a test that plays at a fixed volume (JBL's PersoniFi 1 puts it at 0.6); [end] puts it back. */
+    fun beginAt(fraction: Double) {
+        if (savedVolume == null) savedVolume = audio.getStreamVolume(AudioManager.STREAM_MUSIC)
+        audio.setStreamVolume(AudioManager.STREAM_MUSIC, (audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC) * fraction).toInt(), 0)
+    }
+
+    /** [playWarble] with the same samples over and over until [stop]. */
+    fun playWarbleLoop(mono: FloatArray, left: Boolean) {
+        stop()
+        val frames = mono.size
+        if (frames == 0) return
+        val samples = FloatArray(frames * 2)
+        for (i in 0 until frames) samples[2 * i + if (left) 0 else 1] = mono[i]
+        val t = AudioTrack.Builder()
+            .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
+            .setAudioFormat(AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_FLOAT).setSampleRate(WARBLE_RATE).setChannelMask(AudioFormat.CHANNEL_OUT_STEREO).build())
+            .setTransferMode(AudioTrack.MODE_STATIC)
+            .setBufferSizeInBytes(samples.size * Float.SIZE_BYTES)
+            .build()
+        t.write(samples, 0, samples.size, AudioTrack.WRITE_BLOCKING)
+        t.setLoopPoints(0, frames, -1)
+        track = t
+        t.play()
+    }
+
     fun end() {
         stop()
         savedVolume?.let { audio.setStreamVolume(AudioManager.STREAM_MUSIC, it, 0) }

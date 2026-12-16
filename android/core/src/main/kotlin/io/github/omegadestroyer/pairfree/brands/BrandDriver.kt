@@ -505,6 +505,12 @@ interface PersonifiHost {
     /** False on the models whose wizard tests the nine frequencies only (PersoniFi 2.0). */
     val extraTones: Boolean get() = true
 
+    /** True on the Club One, whose test is PersoniFi 1's: the earbuds' output level is set for each tone and the user answers with buttons. */
+    val version1: Boolean get() = false
+
+    /** PersoniFi 1: the earbuds' output level (0 to 1) for the tone in one ear. */
+    fun volume(left: Boolean, value: Float) {}
+
     /** The setup flow starts. */
     fun begin()
 

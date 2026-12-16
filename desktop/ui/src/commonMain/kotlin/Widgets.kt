@@ -85,10 +85,16 @@ class Label(
 
     private fun shown() = if (caps) text.uppercase() else text
 
-    private fun wrap(ctx: Ctx, width: Float): Pair<List<String>, List<Float>> {
+    private fun wrap(ctx: Ctx, width: Float): Wrapped {
         val f = font ?: ctx.theme.body
+        val shown = shown()
+        val key = WrapKey(shown, f, width, align)
+        wraps.remove(key)?.let {
+            wraps[key] = it
+            return it
+        }
         val out = mutableListOf<String>()
-        for (paragraph in shown().split('\n')) {
+        for (paragraph in shown.split('\n')) {
             var line = ""
             for (word in paragraph.split(' ')) {
                 val tryLine = if (line.isEmpty()) word else "$line $word"
@@ -103,14 +109,17 @@ class Label(
         }
         // Only aligned lines need their width again when drawn; START lines draw from x.
         val widths = if (align == Align.START) emptyList() else out.map { ctx.canvas.textWidth(it, f) }
-        return out to widths
+        val wrapped = Wrapped(out, widths)
+        if (wraps.size >= 512) wraps.remove(wraps.keys.first())
+        wraps[key] = wrapped
+        return wrapped
     }
 
     private fun linesFor(ctx: Ctx, width: Float): List<String> {
         if (width != linesWidth) {
-            val (wrapped, widths) = wrap(ctx, width)
-            lines = wrapped
-            lineWidths = widths
+            val wrapped = wrap(ctx, width)
+            lines = wrapped.lines
+            lineWidths = wrapped.widths
             linesWidth = width
         }
         return lines
@@ -141,6 +150,15 @@ class Label(
             }
             ctx.canvas.text(line, lx, y + i * lh, f, c)
         }
+    }
+
+    private data class WrapKey(val text: String, val font: Font, val width: Float, val align: Align)
+
+    private data class Wrapped(val lines: List<String>, val widths: List<Float>)
+
+    private companion object {
+        /** The same labels are built again on every frame; keep the wrapping, not just the width of each line. */
+        val wraps = LinkedHashMap<WrapKey, Wrapped>()
     }
 }
 

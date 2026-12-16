@@ -44,7 +44,6 @@ import io.github.omegadestroyer.pairfree.linux.gtk.pango_layout_set_text
 import io.github.omegadestroyer.pairfree.shell.PathCommand
 import io.github.omegadestroyer.pairfree.ui.Canvas
 import io.github.omegadestroyer.pairfree.ui.Font
-import io.github.omegadestroyer.pairfree.ui.TextWidthCache
 import kotlinx.cinterop.CPointer
 import kotlinx.cinterop.alloc
 import kotlinx.cinterop.cstr
@@ -162,17 +161,29 @@ internal class LinuxCanvas(private val cr: CPointer<cairo_t>) : Canvas {
     /** Pango's line box for one run of text, copied out of native memory. */
     private data class Extents(val x: Int, val y: Int, val width: Int, val height: Int)
 
+    private data class MetricKey(val text: String, val font: Font)
+
+    /** Measuring is the expensive part of drawing text; the same labels come back frame after frame. */
+    private fun extents(text: String, font: Font): Extents {
+        val key = MetricKey(text, font)
+        metrics.remove(key)?.let {
+            metrics[key] = it
+            return it
+        }
+        val box = measure(text, font)
+        if (metrics.size >= 4096) metrics.remove(metrics.keys.first())
+        metrics[key] = box
+        return box
+    }
+
     override fun text(text: String, x: Float, y: Float, font: Font, color: Int) {
         if (text.isEmpty()) return
+        val box = extents(text, font)
         val layout = layout(text, font)
-        memScoped {
-            val logical = alloc<PangoRectangle>()
-            pango_layout_get_extents(layout, null, logical.ptr)
-            source(color)
-            // Pango draws from the line box's origin, which sits at (logical.x, logical.y) there; the canvas wants the box's top left.
-            cairo_move_to(cr, (x - logical.x / PANGO_SCALE).toDouble(), (y - logical.y / PANGO_SCALE).toDouble())
-            pango_cairo_show_layout(cr, layout)
-        }
+        source(color)
+        // Pango draws from the line box's origin, which sits at (logical.x, logical.y) there; the canvas wants the box's top left.
+        cairo_move_to(cr, (x - box.x / PANGO_SCALE).toDouble(), (y - box.y / PANGO_SCALE).toDouble())
+        pango_cairo_show_layout(cr, layout)
     }
 
     override fun close() {
@@ -182,11 +193,11 @@ internal class LinuxCanvas(private val cr: CPointer<cairo_t>) : Canvas {
 
     override fun textWidth(text: String, font: Font): Float {
         if (text.isEmpty()) return 0f
-        return widths.width(text, font, 1f) { measure(text, font).width / PANGO_SCALE.toFloat() }
+        return extents(text, font).width / PANGO_SCALE.toFloat()
     }
 
     private companion object {
-        val widths = TextWidthCache()
+        val metrics = LinkedHashMap<MetricKey, Extents>()
         /** Made once: Pango copies one into each layout that uses it. */
         val descriptions = HashMap<Font, CPointer<PangoFontDescription>>()
     }

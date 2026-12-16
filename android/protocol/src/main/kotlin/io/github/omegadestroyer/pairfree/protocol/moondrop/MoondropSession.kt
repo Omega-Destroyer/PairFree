@@ -43,7 +43,8 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
     private var ancMode: String? = null
     private var ancCycle: ByteArray? = null
     private var playing: Boolean? = null
-    private val sounds = linkedSetOf<String>()
+    private val sounds = linkedMapOf<String, Int>()   // each sound's name and the storage area it is in
+    private val listAreas = ArrayDeque<Int>()          // the areas whose file list was asked for, oldest first, to tell which one a reply is of
     private var playingName: String? = null
     private var volume: Int? = null
     private var minutes: Int? = null
@@ -65,6 +66,9 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
 
     /** The equalizer the earbuds report, once they have said it is there ([MoondropEq.available]). */
     public val bandEq: MoondropEq by lazy { MoondropEq(this) }
+
+    /** What the Sound tab opens over: the bands and presets once the equalizer is there, so the screen opens when the replies arrive (the Pill's report, issue #108, showed no equalizer because this stayed null). */
+    override val eq: Any? get() = if (bandEq.available) bandEq.eqBandsHz to bandEq.eqPresetNames else null
 
     /** The GAIA family the negotiation reported, or null before the answer; 3 is the one that has the plugins. */
     public var family: Int? = null
@@ -234,8 +238,12 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             }
             id(MoondropCommands.PLAYBACK_STOP).get -> playing = false
             id(MoondropCommands.PLAYBACK_LIST).get -> {
-                val list = MoondropFileList.decode(p) ?: return false
-                if (!sounds.addAll(list.map { it.name })) return false
+                val (list, header) = MoondropFileList.listing(p) ?: return false
+                val asked = listAreas.removeFirstOrNull()
+                val area = header ?: asked ?: 0
+                var added = false
+                for (entry in list) if (sounds.put(entry.name, area) != area) added = true
+                if (!added) return false
             }
             id(MoondropCommands.PLAYBACK_VOLUME).get -> if (p.size == 1) volume = (p[0].toInt() and 0xFF).coerceAtMost(100) else return false
             id(MoondropCommands.PLAYBACK_TIME).get -> if (p.isNotEmpty()) minutes = p[0].toInt() and 0xFF else return false
@@ -412,6 +420,9 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         return true
     }
 
+    /** The actions the app shows no row for on this product (data/moondrop/commands.json, tables.legacy.unavailable). */
+    private fun legacyUnavailable(): List<String> = MoondropTables.LEGACY_UNAVAILABLE[model?.name].orEmpty()
+
     private fun legacySlot(array: ByteArray, action: Int): Int = array[action + array.size - LEGACY_ACTIONS_SIZE].toInt() and 0xFF
 
     /** "left_single", "both_hold3"... for a slot's byte, or "none" when it names no ear and gesture. */
@@ -422,6 +433,8 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
     }
 
     private fun legacyByte(option: String): Int? {
+        // An action with no gesture is the byte the table names (the app's own "nothing", issue #104).
+        if (option == LEGACY_NONE_OPTION) return MoondropTables.LEGACY_NONE
         val (ear, gesture) = option.split("_").takeIf { it.size == 2 } ?: return null
         val e = MoondropTables.LEGACY_EARS.entries.firstOrNull { it.value == ear }?.key ?: return null
         val g = MoondropTables.LEGACY_GESTURES.entries.firstOrNull { it.value == gesture }?.key ?: return null
@@ -430,7 +443,9 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
 
     private fun changeLegacy(change: SettingChange.Choice): List<ByteArray>? {
         val now = legacyNow ?: return null
-        val action = MoondropTables.LEGACY_ACTIONS.indexOf(change.key.removePrefix(LEGACY_PREFIX)).takeIf { it >= 0 } ?: return null
+        val name = change.key.removePrefix(LEGACY_PREFIX)
+        if (name in legacyUnavailable()) return null
+        val action = MoondropTables.LEGACY_ACTIONS.indexOf(name).takeIf { it >= 0 } ?: return null
         val byte = legacyByte(change.option) ?: return null
         val next = now.copyOf()
         next[action + now.size - LEGACY_ACTIONS_SIZE] = byte.toByte()
@@ -446,8 +461,11 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
     private fun legacyGroups(): List<SettingGroup> {
         val now = legacyNow ?: return emptyList()
         if (touch != null) return emptyList()
-        val options = listOf("left", "right", "both").flatMap { ear -> listOf("single", "double", "triple", "hold1", "hold3").map { "${ear}_$it" } }
-        val rows = MoondropTables.LEGACY_ACTIONS.mapIndexed { i, name -> Setting.Choice(LEGACY_PREFIX + name, legacyAssignment(legacySlot(now, i)), options) }
+        val options = listOf(LEGACY_NONE_OPTION) + listOf("left", "right", "both").flatMap { ear -> listOf("single", "double", "triple", "hold1", "hold3").map { "${ear}_$it" } }
+        val off = legacyUnavailable()
+        val rows = MoondropTables.LEGACY_ACTIONS.mapIndexedNotNull { i, name ->
+            if (name in off) null else Setting.Choice(LEGACY_PREFIX + name, legacyAssignment(legacySlot(now, i)), options)
+        }
         return buildList {
             add(SettingGroup("legacy_touch", SettingTab.CONTROLS, rows))
             val default = legacyDefault
@@ -507,7 +525,10 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             add(request(MoondropCommands.PLAYBACK_STATUS))
             add(request(MoondropCommands.PLAYBACK_VOLUME))
             add(request(MoondropCommands.PLAYBACK_TIME))
-            for (area in 0..1) add(request(MoondropCommands.PLAYBACK_LIST, area))
+            for (area in 0..1) {
+                listAreas.addLast(area)
+                add(request(MoondropCommands.PLAYBACK_LIST, area))
+            }
         }
         if (MoondropWire.FEATURE_EQ in features) {
             add(request(MoondropCommands.EQ_PRESENT))
@@ -628,6 +649,15 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
                 readBacks = listOf(request(MoondropCommands.PLAYBACK_STATUS))
                 listOf(request(MoondropCommands.PLAYBACK_SWITCH, if (change.on) 1 else 0))
             }
+            // PLAY_FILE as the white noise library's item sends it (docs/moondrop/PROTOCOL.md section 14): the area, the name's length, the name, the mode 1.
+            change is SettingChange.Choice && change.key == KEY_SLEEP_LIST -> {
+                val area = sounds[change.option] ?: return null
+                val name = change.option.encodeToByteArray()
+                if (name.size > MAX_SOUND_NAME) return null
+                playingName = change.option
+                readBacks = listOf(request(MoondropCommands.PLAYBACK_STATUS))
+                listOf(MoondropPacket.request(command(MoondropCommands.PLAYBACK_PLAY).feature, command(MoondropCommands.PLAYBACK_PLAY).get, byteArrayOf(area.toByte(), name.size.toByte()) + name + byteArrayOf(PLAY_MODE.toByte())).raw())
+            }
             change is SettingChange.Press && change.key == KEY_SLEEP_NEXT -> listOf(request(MoondropCommands.PLAYBACK_NEXT))
             change is SettingChange.Press && change.key == KEY_SLEEP_PREVIOUS -> listOf(request(MoondropCommands.PLAYBACK_PREVIOUS))
             change is SettingChange.Press && change.key == KEY_SLEEP_STOP -> listOf(request(MoondropCommands.PLAYBACK_STOP))
@@ -649,7 +679,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             playing?.let { add(Setting.Toggle(KEY_SLEEP_PLAYING, it)) }
             volume?.let { add(Setting.Level(KEY_SLEEP_VOLUME, it, 0, 100)) }
             minutes?.let { add(Setting.Level(KEY_SLEEP_MINUTES, it, 0, 255)) }
-            if (sounds.isNotEmpty()) add(Setting.Information(KEY_SLEEP_LIST, sounds.joinToString(", ")))
+            if (sounds.isNotEmpty()) add(Setting.Choice(KEY_SLEEP_LIST, playingName?.takeIf { it in sounds }, sounds.keys.toList()))
             playingName?.let { add(Setting.Information(KEY_SLEEP_NOW, it)) }
             if (playing != null) {
                 add(Setting.Action(KEY_SLEEP_PREVIOUS))
@@ -774,12 +804,15 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         public const val KEY_TOUCH_DEFAULT: String = "moondrop_touch_default"
         public const val TOUCH_PREFIX: String = "moondrop_touch_"
         public const val LEGACY_PREFIX: String = "moondrop_legacy_"
+        private const val LEGACY_NONE_OPTION = "none"
         public const val SETTING_PREFIX: String = "moondrop_"
         public const val FIND_PREFIX: String = "moondrop_find_"
         public const val CYCLE_PREFIX: String = "moondrop_anc_cycle_"
         public const val KEY_PROMPT: String = "moondrop_prompt_tone"
         public const val KEY_PROMPT_VOLUME: String = "moondrop_prompt_volume"
         public const val SLEEP_PREFIX: String = "moondrop_sleep_"
+        private const val MAX_SOUND_NAME = 240
+        private const val PLAY_MODE = 1
         public const val KEY_SLEEP_PLAYING: String = "moondrop_sleep_playing"
         public const val KEY_SLEEP_VOLUME: String = "moondrop_sleep_volume"
         public const val KEY_SLEEP_MINUTES: String = "moondrop_sleep_minutes"

@@ -103,10 +103,7 @@
     "class": "Earfun",
     "page": "docs/devices/earfun.md",
     "slug": "earfun",
-    "table": "gen_earfun_table",
-    "deviations": {
-      "registry_item": "predates the check (2026-12-04); not investigated"
-    }
+    "table": "gen_earfun_table"
   },
   "cambridge": {
     "maker": "CAMBRIDGE",
@@ -209,5 +206,13 @@
     "page": "docs/devices/moondrop.md",
     "slug": "moondrop",
     "table": "gen_moondrop_table"
+  },
+  "yandex": {
+    "maker": "YANDEX",
+    "name": "Yandex",
+    "class": "Yandex",
+    "page": "docs/devices/yandex.md",
+    "slug": "yandex",
+    "table": "gen_yandex_table"
   }
 }

@@ -40,12 +40,14 @@ import kotlinx.coroutines.delay
  */
 @Composable
 internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange: (SettingChange) -> Unit) {
-    var picking by remember { mutableStateOf<Setting.Choice?>(null) }
+    // The open picker holds the row's key, not the row: the choice shown selected is the earbuds' current one, also when it changes while the picker is open (issue #106: the headphones' own button).
+    var picking by remember { mutableStateOf<String?>(null) }
     var confirming by remember { mutableStateOf<String?>(null) }
     var typing by remember { mutableStateOf<Setting.Text?>(null) }
     var confirmingChoice by remember { mutableStateOf<SettingChange.Choice?>(null) }
     val context = LocalContext.current
-    for (group in groups.filter { it.tab == tab }) {
+    val shown = remember(groups, tab) { groups.filter { it.tab == tab } }
+    for (group in shown) {
         Panel {
             Label(groupTitle(group.key))
             group.settings.forEachIndexed { i, setting ->
@@ -61,7 +63,7 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
                     is Setting.Choice -> ValueRow(
                         settingTitle(setting.key),
                         setting.value?.let { optionName(setting.key, it) } ?: stringResource(R.string.unknown),
-                        { picking = setting },
+                        { picking = setting.key },
                         note = settingNote(setting.key),
                     )
                     is Setting.Text -> ValueRow(
@@ -148,7 +150,7 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
             destructive = true,
         )
     }
-    picking?.let { choice ->
+    picking?.let { key -> groups.firstOrNull { g -> g.tab == tab && g.settings.any { it.key == key } }?.settings?.firstOrNull { it.key == key } as? Setting.Choice }?.let { choice ->
         PickerDialog(
             title = settingTitle(choice.key),
             options = choice.options,
@@ -208,7 +210,7 @@ private fun LevelRow(setting: Setting.Level, onChange: (SettingChange) -> Unit) 
     val title = settingTitle(setting.key)
     val note = settingNote(setting.key)
     var open by remember { mutableStateOf(false) }
-    val steps = (setting.min..setting.max).toList()
+    val steps = remember(setting.min, setting.max) { (setting.min..setting.max).toList() }
     if (steps.size <= 5) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {

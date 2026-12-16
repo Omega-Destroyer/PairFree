@@ -1964,7 +1964,8 @@
     28,
     29
    ],
-   "fit_test": true
+   "fit_test": true,
+   "ear_scan": true
   },
   {
    "id": "062410",
@@ -3080,7 +3081,8 @@
     28,
     29
    ],
-   "fit_test": true
+   "fit_test": true,
+   "ear_scan": true
   },
   {
    "id": "063410",
@@ -3397,7 +3399,8 @@
     28,
     29
    ],
-   "fit_test": true
+   "fit_test": true,
+   "ear_scan": true
   },
   {
    "id": "063810",
@@ -3783,7 +3786,8 @@
     19,
     24
    ],
-   "fit_test": true
+   "fit_test": true,
+   "ear_scan": true
   },
   {
    "id": "063C14",
@@ -4020,7 +4024,8 @@
     28,
     29
    ],
-   "fit_test": true
+   "fit_test": true,
+   "ear_scan": true
   },
   {
    "id": "064010",
@@ -4456,7 +4461,8 @@
     28,
     29
    ],
-   "fit_test": true
+   "fit_test": true,
+   "ear_scan": true
   },
   {
    "id": "064410",
@@ -4824,7 +4830,8 @@
     24,
     29
    ],
-   "fit_test": true
+   "fit_test": true,
+   "ear_scan": true
   },
   {
    "id": "064810",
@@ -5465,7 +5472,8 @@
     11,
     17,
     29
-   ]
+   ],
+   "ear_scan": true
   },
   {
    "id": "065010",
@@ -5823,11 +5831,14 @@
     11,
     17,
     29
-   ]
+   ],
+   "ear_scan": true
   },
   {
    "id": "065414",
-   "reports": ["data/oneplus/reports/OnePlusBuds4_065414_0.11.1.txt"],
+   "reports": [
+    "data/oneplus/reports/OnePlusBuds4_065414_0.11.1.txt"
+   ],
    "name": "OnePlus Buds 4",
    "names": [
     "OnePlus Buds 4"
@@ -6101,7 +6112,8 @@
     "min": 1,
     "max": 10
    },
-   "fit_test": true
+   "fit_test": true,
+   "ear_scan": true
   },
   {
    "id": "065810",
@@ -6636,7 +6648,8 @@
     17,
     24
    ],
-   "fit_test": true
+   "fit_test": true,
+   "ear_scan": true
   },
   {
    "id": "066010",
@@ -6836,7 +6849,8 @@
     17,
     24
    ],
-   "fit_test": true
+   "fit_test": true,
+   "ear_scan": true
   },
   {
    "id": "066054",
@@ -7286,7 +7300,8 @@
     "min": 2,
     "max": 10
    },
-   "fit_test": true
+   "fit_test": true,
+   "ear_scan": true
   },
   {
    "id": "066810",
@@ -7514,7 +7529,8 @@
     28,
     29
    ],
-   "fit_test": true
+   "fit_test": true,
+   "ear_scan": true
   },
   {
    "id": "066814",
@@ -7777,7 +7793,8 @@
     "min": 2,
     "max": 10
    },
-   "fit_test": true
+   "fit_test": true,
+   "ear_scan": true
   },
   {
    "id": "066C10",
@@ -8310,7 +8327,8 @@
     "min": 1,
     "max": 10
    },
-   "fit_test": true
+   "fit_test": true,
+   "ear_scan": true
   },
   {
    "id": "067410",
@@ -8591,7 +8609,8 @@
     24,
     28
    ],
-   "fit_test": true
+   "fit_test": true,
+   "ear_scan": true
   },
   {
    "id": "067414",
@@ -8849,7 +8868,8 @@
    "prompt_volume": {
     "min": 2,
     "max": 10
-   }
+   },
+   "ear_scan": true
   },
   {
    "id": "067810",
@@ -9323,7 +9343,8 @@
     "min": 1,
     "max": 10
    },
-   "fit_test": true
+   "fit_test": true,
+   "ear_scan": true
   },
   {
    "id": "067C10",
@@ -9548,11 +9569,14 @@
     17,
     24
    ],
-   "fit_test": true
+   "fit_test": true,
+   "ear_scan": true
   },
   {
    "id": "068010",
-   "reports": ["data/oneplus/reports/OPPOEncoBuds2Pro_068010_0.18.1.txt"],
+   "reports": [
+    "data/oneplus/reports/OPPOEncoBuds2Pro_068010_0.18.1.txt"
+   ],
    "name": "OPPO Enco Buds2 Pro",
    "names": [
     "OPPO Enco Buds2 Pro"
@@ -10325,7 +10349,8 @@
     "min": 1,
     "max": 10
    },
-   "fit_test": true
+   "fit_test": true,
+   "ear_scan": true
   },
   {
    "id": "069010",
@@ -10518,7 +10543,8 @@
    "switches": [
     11,
     17
-   ]
+   ],
+   "ear_scan": true
   },
   {
    "id": "069850",
@@ -10937,7 +10963,8 @@
     17,
     24
    ],
-   "fit_test": true
+   "fit_test": true,
+   "ear_scan": true
   },
   {
    "id": "06A010",
@@ -11130,7 +11157,8 @@
    "switches": [
     11,
     17
-   ]
+   ],
+   "ear_scan": true
   },
   {
    "id": "06A450",
@@ -12531,7 +12559,8 @@
     "min": 1,
     "max": 10
    },
-   "fit_test": true
+   "fit_test": true,
+   "ear_scan": true
   },
   {
    "id": "06C010",
@@ -12810,7 +12839,8 @@
     "min": 1,
     "max": 10
    },
-   "fit_test": true
+   "fit_test": true,
+   "ear_scan": true
   },
   {
    "id": "06C410",
@@ -13074,7 +13104,8 @@
     "min": 2,
     "max": 10
    },
-   "fit_test": true
+   "fit_test": true,
+   "ear_scan": true
   },
   {
    "id": "06C810",
@@ -13333,7 +13364,8 @@
    "prompt_volume": {
     "min": 2,
     "max": 10
-   }
+   },
+   "ear_scan": true
   },
   {
    "id": "06D810",
@@ -13594,7 +13626,8 @@
     "min": 1,
     "max": 10
    },
-   "fit_test": true
+   "fit_test": true,
+   "ear_scan": true
   },
   {
    "id": "06E010",
@@ -14214,7 +14247,8 @@
    "prompt_volume": {
     "min": 2,
     "max": 10
-   }
+   },
+   "ear_scan": true
   },
   {
    "id": "06EC10",
@@ -14547,7 +14581,8 @@
     "min": 1,
     "max": 10
    },
-   "fit_test": true
+   "fit_test": true,
+   "ear_scan": true
   },
   {
    "id": "06F010",
@@ -14740,7 +14775,8 @@
    "switches": [
     11,
     17
-   ]
+   ],
+   "ear_scan": true
   },
   {
    "id": "06F450",

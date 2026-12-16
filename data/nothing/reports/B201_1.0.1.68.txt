@@ -1,0 +1,29 @@
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Bluetooth name:  Nothing Ear (3)
+Brand:           Nothing
+Model:           Nothing (product B201) (product B201)
+Firmware:        1.0.1.68
+App:             PairFree 0.24.1
+OS:              Android 16 (API 36)
+Captured:        2026-12-10 19:20 UTC
+Channel:         151 bytes sent, 291 received
+
+The last answer to each read PairFree sent, and the battery and noise events
+(command: payload as hex; empty means the earbuds answered without a value):
+  C001: 31 2e 30 2e 30 0a
+  C01C: 01 b2
+  C042: 31 2e 30 2e 31 2e 36 38
+  C007: 01 03 64
+  C01E: 01 05 00 02 01 00
+  C01F: 00
+  C044: 03 00 00 00 80 01 00 00 00 00 00 00 75 44 33 33 33 3f 02 00 00 00 00 00 80 54 45 00 00 80 3f 00 00 00 80 c0 00 00 0c 43 cd cc 4c 3f 00 00 00 00 00 00 00 00 00 f3 06 42 96 de a5 30 4a 59 20 2a 00 02 09 4d 00 44 00 50 00 80 00 01 00 00 00 2d cb da c9 b9 3e 59 20 b8 3e 59 20 fd fe 8b 5e 10 d2 00 5e a8 70 31 58 40 ca 88 07 ca a5
+  C00E: 09 01 01 02 01 07 01 09 01 0a 01 0b 00 0e 01 12 01 15 01
+  C041: 02
+  C04E: 01 02
+  C04F: 00 00
+  C029: 02
+  C027: 00

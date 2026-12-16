@@ -23,7 +23,7 @@ import kotlinx.io.IOException
 import kotlin.time.Instant
 
 object BaseusSpec : BrandSpec(Brand.BASEUS) {
-    override val officialApp = "Baseus"
+    override val officialApp = "Baseus"
 
     override val rows get() = io.github.omegadestroyer.pairfree.rows.BaseusRows.data
 
@@ -32,6 +32,7 @@ object BaseusSpec : BrandSpec(Brand.BASEUS) {
     override val mayHaveNoise = true
 
     private fun product(device: Paired): BaseusProduct? = BaseusModels.fromName(device.model ?: device.name)
+    override fun needsScan(device: Paired): Boolean = product(device)?.transport == BaseusTransport.GATT
 
     override fun eqNote(device: Paired): EqNote = if (BaseusMh1Talk.matches(device.name)) EqNote.BASEUS else EqNote.UNAVAILABLE
 
@@ -77,7 +78,8 @@ object BaseusSpec : BrandSpec(Brand.BASEUS) {
         }
         openGatt(transport.at(device.address))?.let { return it }
         if (transport.mayScan) {
-            val found = transport.findNamedLe(product.model.names, device.address, env.linkLog)
+            val leNames = product.model.names.flatMap { listOf(it, "Baseus $it", it.removePrefix("Baseus ").trim()) }.distinct()
+            val found = transport.findNamedLe(leNames, device.address, env.linkLog)
             if (found != null) openGatt(found)?.let { return it }
         }
         throw failure ?: IOException("No Baseus control service was found for ${product.name}")

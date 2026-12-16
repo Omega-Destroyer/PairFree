@@ -43,7 +43,7 @@ internal class JblHarmanKit(private val model: JblModel, private val clock: () -
         JblPersonifiMode(
             p4 = model.family == JblModel.Family.P4,
             race = model.family == JblModel.Family.AIROHA,
-            statusOnly = model.pids == listOf(0x2124), // Live 775NC, observed on 1.4.0
+            fileTones = model.family == JblModel.Family.DIRECT && model.personifiVersion < 3, // PersoniFi 2.0 (section 4.14)
         )
     } else null
 

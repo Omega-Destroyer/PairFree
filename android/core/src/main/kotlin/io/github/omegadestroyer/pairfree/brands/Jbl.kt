@@ -218,6 +218,7 @@ class JblDriver(host: DriverHost, private val device: Paired) : TalkDriver<JblFr
         }
         return object : PersonifiHost {
             override val openFit get() = session.personifiOpenFit
+            override val extraTones get() = session.personifiExtraTones
             override fun begin() { session.personifiBegin(); go() }
             override fun tone(left: Boolean, hz: Int) { session.personifiTone(left, hz); go() }
             override val readyHz get() = session.personifiReadyHz

@@ -104,6 +104,13 @@ public data class JblModel(
     public val p5GestureList: List<JblP5Gesture> get() = p5Gestures?.let { JBL_P5_GESTURES[it] }.orEmpty()
 
     /**
+     * The generation of PersoniFi's hearing test JBL's app runs for the model (`personifiConfig.personifiVersion` of the product list, 2 when it has none;
+     * `AppUtils.isSupportPersonifi3`): 3 sends the side and frequency of each tone, 2 the number of its test file (docs/jbl/PROTOCOL.md section 4.14).
+     * Held as the `personifi_2` entry of the model's settings: one more constructor argument in the generated table overflows the JVM's limit on a class initializer.
+     */
+    public val personifiVersion: Int get() = if ("personifi_2" in extras) 2 else 3
+
+    /**
      * How the model's settings go: one command each ([DIRECT]), Harman's feature records, command 06
      * ([FEATURE]), JBL's protocol 4 ([P4]), or Airoha's RACE commands ([AIROHA], docs/jbl/PROTOCOL.md section 10).
      */

@@ -138,4 +138,18 @@ public object JblPersonifi1 {
         }
         return Curve(0.0, bands, emptyList())
     }
+
+    /**
+     * What is written: the tuning's bands followed by the correction's (the test's, or the user profile's one band), every gain held to the
+     * earbuds' range (`xu.t.a` and `c`, then `AppUtils.getLimitedGain` in `gn/i0.u`).
+     */
+    public fun tuned(correction: Curve, preference: JblPersonifi1Tuning.Preference, own: List<Float> = emptyList()): Curve {
+        val all = (JblPersonifi1Tuning.bands(preference, own) + correction.left).map {
+            Band(it.type, it.gain.coerceIn(-GAIN_LIMIT, GAIN_LIMIT), it.freq, it.q)
+        }
+        return Curve(0.0, all, emptyList())
+    }
+
+    /** The correction from the age and gender instead of a test. */
+    public fun profile(age: Int, female: Boolean): Curve = Curve(0.0, listOf(JblPersonifi1Tuning.profileBand(age, female)), emptyList())
 }

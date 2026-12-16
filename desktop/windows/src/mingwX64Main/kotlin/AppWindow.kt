@@ -278,8 +278,8 @@ private fun onClose(window: HWND?) {
     if (settings != null && settings.closeAction == null) {
         val answer = MessageBoxW(window, State.app?.closeQuestion ?: "", "PairFree", (MB_YESNOCANCEL or MB_ICONQUESTION).convert())
         when (answer) {
-            IDYES -> { action = CloseAction.TRAY; settings?.closeAction = CloseAction.TRAY }
-            IDNO -> { action = CloseAction.EXIT; settings?.closeAction = CloseAction.EXIT }
+            IDYES -> { action = CloseAction.TRAY; settings.closeAction = CloseAction.TRAY }
+            IDNO -> { action = CloseAction.EXIT; settings.closeAction = CloseAction.EXIT }
             else -> return
         }
     }
@@ -347,7 +347,7 @@ private fun windowProc(window: HWND?, message: UInt, w: WPARAM, l: LPARAM): LRES
         }
         WM_DPICHANGED.toUInt() -> {
             State.scale = (w.toInt() and 0xFFFF) / 96f
-            val r = l.toLong().toCPointer<RECT>()?.pointed
+            val r = l.toCPointer<RECT>()?.pointed
             if (r != null) SetWindowPos(window, null, r.left, r.top, r.right - r.left, r.bottom - r.top, (SWP_NOZORDER or SWP_NOACTIVATE).convert())
             return 0
         }

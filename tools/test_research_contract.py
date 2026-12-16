@@ -99,5 +99,53 @@ class ResearchContract(unittest.TestCase):
         self.assertIn("check_research.py", text)
 
 
+class ResearchGaps(unittest.TestCase):
+    """The gaps the realme package showed (owner, 2026-12-09): they are warnings, so the contributor's model is asked for them."""
+
+    def warnings(self, **changes):
+        return [i["message"] for i in package(**changes).items if i["severity"] == "warn"]
+
+    def test_models_without_product_ids_or_features_are_asked_for(self):
+        w = self.warnings()
+        self.assertTrue(any("product_ids" in m for m in w), w)
+        self.assertTrue(any("features" in m for m in w), w)
+
+    def test_a_model_with_ids_and_features_is_not(self):
+        model = {"name": "Acme One", "kind": "earbuds", "bluetooth_names": ["Acme One"], "product_ids": ["010203"], "features": ["noise", "eq"], **EVIDENCE}
+        w = self.warnings(**{"models.json": {"models": [model]}})
+        self.assertFalse(any("product_ids" in m or "features" in m for m in w), w)
+
+    def test_a_runtime_product_id_is_accepted_with_its_source(self):
+        model = {"name": "Acme One", "kind": "earbuds", "bluetooth_names": ["Acme One"], "product_id_source": "read from 0x0103 at run time", "features": ["noise", "eq"], **EVIDENCE}
+        self.assertFalse(any("product_ids" in m for m in self.warnings(**{"models.json": {"models": [model]}})))
+
+    def test_an_inferred_value_table_is_asked_to_be_read(self):
+        controls = json.loads(json.dumps(VALID["controls.json"]))
+        controls["controls"][0]["status"] = "inferred"
+        self.assertTrue(any("inferred" in m for m in self.warnings(**{"controls.json": controls})))
+
+    def test_a_routed_family_that_is_not_described_is_asked_for(self):
+        routing = json.loads(json.dumps(VALID["routing.json"]))
+        routing["products"].append({"name": "Acme Old", "transport": ["classic"], "protocol": "acme-simple", "identify": {"via": "name"}, **EVIDENCE})
+        w = self.warnings(**{"routing.json": routing})
+        self.assertTrue(any("acme-simple" in m for m in w), w)
+        self.assertFalse(any("acme-simple" in m for m in self.warnings(**{"routing.json": routing, "OPEN.md": "- blocked: acme-simple framing; checked: the app holds only its name\n"})))
+
+    def test_findings_and_commands_must_agree_on_the_count(self):
+        self.assertTrue(any("commands" in m for m in self.warnings(**{"FINDINGS.md": "# Acme\n\n22 commands were read.\n"})))
+
+    def test_a_pull_requests_layout_is_read_from_docs_and_data(self):
+        root = Path(tempfile.mkdtemp())
+        research = root / "data" / "acme" / "research"
+        docs = root / "docs" / "acme"
+        research.mkdir(parents=True)
+        docs.mkdir(parents=True)
+        for name, content in VALID.items():
+            target = docs if name.endswith(".md") else research
+            (target / name).write_text(content if isinstance(content, str) else json.dumps(content), encoding="utf-8")
+        files, _ = cr.load(research, None)
+        self.assertEqual([], cr.check(files).errors)
+
+
 if __name__ == "__main__":
     unittest.main()

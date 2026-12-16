@@ -78,4 +78,33 @@ class SoundpeatsSettingsTest {
         assertNull(SoundpeatsSettings.change(SettingChange.Toggle("sp_factory_reset", true)), "only the rows it builds")
         assertNull(SoundpeatsSettings.change(SettingChange.Toggle("dynamic_bass", true)), "another brand's row")
     }
+
+    /**
+     * The Connected screen keeps its SOUNDPEATS rows until one of [SoundpeatsSettings.stateCommands] changes. A command the rows read that is not in
+     * the set would leave them stale (the codec in use was one): no other command's value may change what [SoundpeatsSettings.groups] returns.
+     */
+    @Test
+    fun theRowsReadNothingOutsideTheKeptSet() {
+        val base = mapOf(
+            Command.DYNAMIC_BASS to Value.Switch(true),
+            Command.PANORAMIC_SOUND to Value.Number(2),
+            Command.LDAC to Value.Switch(true),
+            Command.FIRMWARE_VERSION to Value.Text("FW"),
+        )
+        val models = listOf(null) + Models.ALL.take(40)
+        for (model in models) {
+            val before = SoundpeatsSettings.groups(EarbudState(base), model)
+            for (command in Command.entries.filter { it !in SoundpeatsSettings.stateCommands }) {
+                for (value in listOf(Value.Switch(true), Value.Switch(false), Value.Number(1), Value.Number(7))) {
+                    val after = SoundpeatsSettings.groups(EarbudState(base + (command to value)), model)
+                    assertEquals(before, after, "${command.name} = $value changes the rows of ${model?.code}, so it belongs in stateCommands")
+                }
+            }
+        }
+    }
+
+    @Test
+    fun theCodecInUseIsInTheKeptSet() {
+        assertTrue(Command.PHONE_CODEC in SoundpeatsSettings.stateCommands)
+    }
 }

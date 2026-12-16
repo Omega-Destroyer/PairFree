@@ -1,0 +1,38 @@
+Moondrop Space Travel 2: a user's device report
+Source:  GitHub issue #316, 2026-12-09, PairFree 0.24.1 on Android 17 (API 37), firmware 1.6.0, GAIA family 3, serial (RFCOMM) channel.
+Note:    the first Space Travel 2 that PairFree answered (issues #104 and #239 on 0.24.0 had no answer); its feature list holds 1 (the legacy touch), 8 and 16 but no Touch V2, V3 or V4 and no ANC feature. The payloads of 1:1 and 1:2 are left out here as they may hold a serial.
+
+Bluetooth name:  Space Travel 2
+Brand:           Moondrop
+Model:           Space Travel 2
+GAIA family:     3
+Firmware:        1.6.0
+Features:        5:v1, 1:v1, 0:v2, 8:v1, 15:v1, 16:v1, 20:v1, 21:v1, 13:v1, 14:v1
+App:             PairFree 0.24.1
+OS:              Android 17 (API 37)
+Captured:        2026-12-09 13:31 UTC
+Channel:         serial (RFCOMM)
+Bytes received:  408 (31 messages read), starting ff040004
+Last sent:       ff010001001d100401 ff010000001d1003 ff010001001d100402 ff010002001d1a010102 ff010000001d1003
+
+The last answer to each command PairFree read (feature:command: payload as hex):
+  000a:8300: 00040301
+  0:1: 0005010101000208010f011001140115010d010e01
+  0:7: 
+  0:0: 0301
+  0:4: 53706163652054726176656c2032
+  0:5: 312e362e30
+  13:0: 0102
+  8:2: 03360100
+  8:3: 01010000
+  15:1: 00
+  14:1: 013200
+  1:1: (left out: may hold a serial)
+  1:2: (left out: may hold a serial)
+  5:0: 01
+  5:1: 0600010203043f
+  5:2: 3f
+  5:4: 05
+  20:1: 00
+  13:1: 01320232
+  5:5: 0004fe3e002f0ab80000000bf508000000000fa0166600000000140b4f00000000140b4f000000

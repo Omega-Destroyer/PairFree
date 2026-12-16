@@ -11,6 +11,7 @@ models that are missing; existing entries are never touched.
 --check  compare what this script makes of the models both lists hold with data/qcy/devices.json, and report the differences
 --write  add the missing models
 --switches  set zero_off (switches whose panel writes off as 00) and ldac_excludes_multipoint on the models that have them
+--flags     set head_control, ai_anc, spatial_audio, game_config, disconnect_power and find_tone on the models whose panel has the row
 
 Derived facts only: no picture links, no ids of QCY's server records. Raw replies stay in server_dump/.
 """
@@ -91,7 +92,7 @@ STANDARD = {"none": 0, "play_pause": 1, "previous": 2, "next": 3, "voice_assista
 GESTURES = {"touch": "single", "double touch": "double", "triple touch": "triple", "long press": "hold"}
 CLICKS = (("single_click", "touch"), ("double_click", "double touch"), ("three_click", "triple touch"), ("long_press", "long press"))
 NEVER = {"1", "3", "100", "type_4"}  # firmware update, resets, pairing records
-SETTINGS = {6: "in_ear", 9: "game_mode", 16: "sleep_mode", 18: "led", 35: "ldac", 36: "multipoint", 39: "dynamic_eq", 42: "wind_detection", 45: "spatial_audio", 64: "adaptive_volume"}
+SETTINGS = {6: "in_ear", 9: "game_mode", 16: "sleep_mode", 18: "led", 35: "ldac", 36: "multipoint", 39: "dynamic_eq", 42: "wind_detection", 45: "spatial_audio", 64: "adaptive_volume", 83: "power_saving", 87: "bass_boost"}
 
 
 def freq(text):
@@ -345,6 +346,24 @@ def switch_facts(panel):
     return sorted(zero), exclusive
 
 
+# The panel rows of the newer 4.x app that are not switches or lists, by the item they carry (cmdid, decimal): the flag each sets in data/qcy/devices.json.
+# Item 10 (cmdid 16) is "Sleeping Mode" on every panel that lists it (96 of them, the N65's included): there is no separate touch-controls flag.
+FLAG_CMDIDS = {80: "head_control", 84: "ai_anc", 91: "spatial_audio", 74: "game_config", 31: "disconnect_power"}
+FLAG_TYPE = {3: "find_tone"}  # the "Find headset" row (type 3): QCY's app plays a looping sound on the phone and sends nothing to the earbuds
+
+
+def flags(panel):
+    """The newer rows a panel lists, as the flags the session reads: it asks for an item only on a model whose panel has the row."""
+    out = set()
+    for l in (panel.get("data") or {}).get("controlPanel", {}).get("layouts", []):
+        cmd = l.get("cmdid")
+        if isinstance(cmd, int) and cmd in FLAG_CMDIDS and l.get("type") != 4:
+            out.add(FLAG_CMDIDS[cmd])
+        if l.get("type") in FLAG_TYPE:
+            out.add(FLAG_TYPE[l["type"]])
+    return out
+
+
 def name(title):
     t = re.sub(r"[^\x20-\x7e]", " ", title).strip()
     t = re.sub(r"\s+", " ", t)
@@ -476,6 +495,20 @@ def main():
                     excl += 1
         DEVICES.write_text(json.dumps(data, indent=1, ensure_ascii=False) + chr(10), encoding="utf-8", newline=chr(10))
         print("off as 00 on", zeroed, "models; LDAC and two devices exclusive on", excl)
+    if "--flags" in sys.argv:
+        # Sets the newer rows' flags from the panels, leaving every other field as it is; a flag the panel does not carry is removed.
+        counts = {}
+        for v, d in have.items():
+            if v in prods and panel(v):
+                made = flags(panel(v))
+                for flag in list(FLAG_CMDIDS.values()) + list(FLAG_TYPE.values()):
+                    if flag in made:
+                        d[flag] = True
+                        counts[flag] = counts.get(flag, 0) + 1
+                    else:
+                        d.pop(flag, None)
+        DEVICES.write_text(json.dumps(data, indent=1, ensure_ascii=False) + chr(10), encoding="utf-8", newline=chr(10))
+        print("flags set:", counts)
     if "--write" in sys.argv and new:
         data["devices"] = sorted(data["devices"] + new, key=lambda d: d["vendor_id"])
         about = data["_about"]

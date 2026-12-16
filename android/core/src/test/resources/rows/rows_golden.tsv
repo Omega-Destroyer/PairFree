@@ -8958,6 +8958,7 @@ G	sc_player	setting_sc_player
 T	sc_power_off_tone	setting_sc_power_off_tone
 T	sc_press_sensitivity	setting_sc_press_sensitivity
 OD	sc_press_sensitivity	setting_sc_press_firmest
+O	sc_press_sensitivity	default	setting_sc_press_default
 O	sc_press_sensitivity	firm	setting_sc_press_firm
 O	sc_press_sensitivity	high	setting_sc_press_high
 O	sc_press_sensitivity	low	setting_sc_press_low

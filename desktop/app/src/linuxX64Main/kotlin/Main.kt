@@ -48,6 +48,7 @@ fun main(args: Array<String>) {
         val scope = CoroutineScope(newSingleThreadContext("pairfree") + SupervisorJob())
         val transport = LinuxTransport()
         val connection = EarbudsConnection(scope, transport, LinuxTransport.platform)
+        io.github.omegadestroyer.pairfree.brands.WmKeys.store = settings
         val equalizer = Equalizer(settings, scope, { frames -> connection.sendEq(frames) }, { DesktopStrings(settings.language).text("eq_imported_name") })
         val opener = EqOpener(connection, equalizer, scope)
         val app = DesktopApp(connection, equalizer, settings, host, ::linuxSystemColors, invalidate) { block -> scope.launch { block() } }

@@ -183,6 +183,34 @@ class QcyJieliTest {
     }
 
     @Test
+    fun theN65sNewRowsGoInTheCustomCommand() {
+        // The N65 is a newer JieLi model (`jieli_custom`): head control, AI noise cancelling, the matrix, spatial audio, game mode and
+        // disconnect power all travel as QCY's items inside RCSP's custom command, not as JieLi attributes.
+        val n65 = QcyModels.of(32891)!!
+        val s = QcyJieliSession(n65)
+        val frames = s.start().map(::frame)
+        val asked = frames.filter { it.command && it.opcode == JieliWire.CUSTOM }
+            .flatMap { QcyPacket.parse(it.payload).map { entry -> if (entry.item == QcyItem.REQUEST) entry.u8(0) else entry.item } }
+        assertTrue(asked.containsAll(listOf(QcyItem.HEAD_ACTION, QcyItem.AI_ANC, QcyItem.AI_ANC_CONFIG, QcyItem.SPACE_AUDIO_MODE, QcyItem.GAME_CONFIG)), frames.joinToString { "${it.opcode}/${it.payload.size}" })
+        s.receive(answer(JieliWire.CUSTOM, "500101".hexBytes()))
+        val write = frame(s.change(SettingChange.Toggle("qcy_head_control", false))!!.single())
+        assertEquals(JieliWire.CUSTOM, write.opcode)
+        assertArrayEquals("500100".hexBytes(), write.payload)
+    }
+
+    @Test
+    fun theN65TransparencyStrengthIsQcysItem17() {
+        // The JieLi noise-mode attribute has a strength slider only on the models whose panel gives one; the N65's transparency
+        // strength is QCY's item 17. The earbuds take 030103 to 030106 (four steps), so 030104 is level 2 and level 4 is 030106.
+        val s = QcyJieliSession(QcyModels.of(32891))
+        s.receive(answer(JieliWire.CUSTOM, "1703030104".hexBytes()))
+        assertEquals(Setting.Level("transparency_strength", 2, 1, 4), s.groups.flatMap { it.settings }.first { it.key == "transparency_strength" })
+        val write = frame(s.change(SettingChange.Level("transparency_strength", 4))!!.single())
+        assertEquals(JieliWire.CUSTOM, write.opcode)
+        assertArrayEquals("1703030106".hexBytes(), write.payload)
+    }
+
+    @Test
     fun noiseControlInTheCustomCommand() {
         val s = QcyJieliSession(ht16)
         assertEquals(QcyProtocol.JIELI_CUSTOM, ht16.protocol)
@@ -278,6 +306,33 @@ class QcyJieliTest {
         assertTrue(newer.start().map(::frame).none { it.opcode == JieliWire.GET_SYS_INFO })
     }
 
+    /**
+     * A preset that is a curve on an older JieLi model's own bands goes as QCY's app sends it (`QCYConnectManager.setEQData`, `JLDeviceImpl.setEQ`): the EQ setting with the
+     * preset's id as the type and every gain 7F, not as the curve the panel draws. The T43 Buds' panel lists Default, Pop, Heavy Bass, Rock, Soft and Classic without ids, so the id is the place from 1.
+     */
+    @Test
+    fun aPresetOfAnOlderJieLiModelGoesAsItsTypeWithGainsOf7F() {
+        val t43 = QcyModels.of(6519)!!
+        val s = QcyJieliSession(t43)
+        s.start()
+        s.receive(answer(JieliWire.GET_SYS_INFO, byteArrayOf(JieliWire.SYS_PUBLIC.toByte()) + RcspFrame.ltv(JieliWire.SYS_EQ, ("ff" + "00".repeat(10)).hexBytes())))
+        assertTrue(s.eq!!.custom)
+        val write = frame(s.eqPreset("Heavy Bass")!!.single())
+        assertEquals(JieliWire.SET_SYS_INFO, write.opcode)
+        assertEquals("ff" + "0c" + "04" + "03" + "7f".repeat(10), hex(write.payload))
+        assertTrue(s.allowed(GattEnvelope.write(JieliWire.WRITE_SHORT, write.bytes())))
+        assertEquals("ff0c0401" + "7f".repeat(10), hex(frame(s.eqPreset("Default")!!.single()).payload))
+        assertEquals("ff0c0406" + "7f".repeat(10), hex(frame(s.eqPreset("Classic")!!.single()).payload))
+        // What the earbuds hold is now one of their presets, not a curve of the user's, and the EQ is read back.
+        assertFalse(s.eq!!.custom)
+        assertEquals(JieliWire.GET_SYS_INFO, s.takeReadBacks().map(::frame).first().opcode)
+        assertNull(s.eqPreset("No such preset"))
+        // A preset with bands of its own is the parametric EQ's, which these earbuds have not answered for: nothing goes out.
+        assertNull(QcyJieliSession(QcyModels.of(6514)!!).eqPreset("Pop"))
+        // The newer models have no JieLi EQ setting.
+        assertNull(QcyJieliSession(ht16).eqPreset("Default"))
+    }
+
     /** A hold the panel does not list is offered when the earbuds' own key table reports the hold keys (issue #35: the T13 ANC2's report holds keys 9 and 10). */
     @Test
     fun aHoldTheEarbudsReportIsOfferedEvenWhenThePanelDoesNotListIt() {
@@ -300,5 +355,48 @@ class QcyJieliTest {
         plain.start()
         plain.receive(answer(JieliWire.ADV_GET, RcspFrame.ltv(JieliWire.ADV_KEY_SETTINGS, ("010101" + "020101").hexBytes())))
         assertTrue(plain.groups.flatMap { it.settings }.none { it.key.startsWith("touch_hold") })
+    }
+
+    /**
+     * Issue #131: a QCY Crossky C50i advertises vendor id 0x9073, which the table lacks, and PairFree opened QCY's own service A001 on it ("no control service"). QCY Audio 1.2.2
+     * (`QCYDeviceBean.isJLDevice` and `isNewJL`) tells JieLi's service from QCY's own by the id alone, and the id 0x9073 is the newer JieLi.
+     */
+    @Test
+    fun anAdvertThatTheTableLacksIsToldByTheAppsRule() {
+        val data = ByteArray(24)
+        data[0] = 0x90.toByte()
+        data[1] = 0x73
+        data[5] = 80
+        data[6] = 81
+        val advert = QcyAdvert.parse(data)!!
+        assertEquals(0x9073, advert.vendorId)
+        assertNull(QcyModels.of(0x9073))
+        assertEquals(QcyProtocol.JIELI_CUSTOM, QcyModels.protocolOf(0x9073))
+        val control = QcyControl.of(null, advert)
+        assertTrue(control is QcyJieliSession)
+        assertEquals(JieliWire.SERVICE, control.service)
+        // It asks for everything, as for any model it does not know, and in the newer JieLi's way: the settings are QCY's items in the custom command.
+        val asked = control.start().map(::frame).filter { it.command && it.opcode == JieliWire.CUSTOM }
+            .flatMap { QcyPacket.parse(it.payload).map { entry -> if (entry.item == QcyItem.REQUEST) entry.u8(0) else entry.item } }
+        assertTrue(asked.containsAll(listOf(QcyItem.ANC_SETTING, QcyItem.PHONE_INFO, QcyItem.GAME_CONFIG)), asked.toString())
+        // QCY's own service for an id of neither family, and the older JieLi's for 0x4Dx7x.
+        assertEquals(QcyProtocol.QCY, QcyModels.protocolOf(0x5D40 + 0x1000))
+        assertEquals(QcyProtocol.JIELI, QcyModels.protocolOf(0x1B73))
+        assertEquals(QcyProtocol.JIELI, QcyModels.protocolOf(0x200))
+        assertEquals(QcyProtocol.QCY, QcyModels.protocolOf(null))
+    }
+
+    /** The app's rule, written again here, gives every model of the table the protocol the table holds: the rule is the table's own source, so a model it lacks is told alike. */
+    @Test
+    fun theAppsRuleAgreesWithEveryModelOfTheTable() {
+        for (m in QcyModels.ALL) {
+            val id = m.vendorId
+            val rule = when {
+                (id and 0x8070) == 0x8070 -> QcyProtocol.JIELI_CUSTOM
+                (id and 0xF0) == 0x70 || id == 0x200 -> QcyProtocol.JIELI
+                else -> QcyProtocol.QCY
+            }
+            assertEquals(rule, m.protocol, "${m.name} ${m.code}")
+        }
     }
 }

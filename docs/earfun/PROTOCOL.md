@@ -233,6 +233,11 @@ picks a picture, and the fast pair switch is a lab feature: each is in `data/unu
 
 ## 9. Other chips
 
+**Free Pro 2 (issue #398, 2026-12-15).** A user's EarFun Free Pro 2 lists Airoha's serial service (`0099-AABBCCDDEEFF`) and is recognised as EarFun's; it is in `data/earfun/devices.json` as a model PairFree does not cover yet.
+blocked: EarFun Audio 20.1.61 holds no Free Pro 2: its `DeviceType` has 33 products and none is a Free Pro 2 (the Free Pro 3 is `TW400`), no resource or class names it, and the only trace is a background scan filter for a
+Bluetooth name `EarFun Free Pro272` in `BtEngine.startBackgroundScan`; checked: every class of the decompiled app (`DeviceType`, `BtEngine`, `BuildConfig`, the layouts), the only EarFun APK in the reference folder, and the other brands' folders for the model.
+What it takes: an older EarFun app that lists the Free Pro 2 (its parser would be the Airoha one the Air uses, `AirohaProtocolParser`) or a recording of one with the earbuds.
+
 EarFun's app speaks other chips' own protocols to the remaining models: Airoha's RACE (the Air,
 `AirohaProtocolParser`; the Air Pro SV's own commands, `TW306`), WUQI's (`WuqiProtocolParser`: Air 2, Air Pro 2,
 ATVEL Tune S5 Pro), ZhongKe's (Free 1S, and some Free 2S) and BES's (Wave Pro, ATVEL Tune Pro Q7). Covering

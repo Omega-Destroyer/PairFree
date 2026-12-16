@@ -70,7 +70,7 @@ class QcyBandEq(private val session: QcyControl, eq: QcyEq) : BandEq {
 
     /** A preset goes to the earbuds as the curve it is, through the same write as the user's own curve (whole dB, within the model's range). */
     override fun eqPresetFrames(name: String): List<ByteArray>? =
-        curves[name]?.let { c -> session.eqCustom(c.map { it.roundToInt().coerceIn(-eqRangeDb, eqRangeDb) }) } ?: session.eqPreset(name)
+        session.eqPreset(name) ?: curves[name]?.let { c -> session.eqCustom(c.map { it.roundToInt().coerceIn(-eqRangeDb, eqRangeDb) }) }
     override fun eqCustomFrames(gains: List<Int>): List<ByteArray>? = session.eqCustom(gains)
 
     /** What [eq] says the earbuds hold; null while they hold one of QCY's presets, whose curve is unknown, or another band set. */

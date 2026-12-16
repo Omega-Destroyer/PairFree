@@ -93,6 +93,14 @@ class JblHarmanKit4Test {
         assertEquals(Setting.Toggle("jbl_case_page_equalizer", false, true), setting(s, "jbl_case_page_equalizer"))
         assertEquals(set(8065, 0xC0), s.change(SettingChange.Toggle("jbl_case_page_equalizer", true))!!.single())
         assertNull(setting(s, "jbl_case_page_timer"))
+
+        // The pages past 24-hour time that FeatureShortcut names: the case clock (8082), volume control (8083) and audio source (8084), read and written the same way.
+        s.receive(reply("921f0100c0" + "931f010040" + "941f0100c0"))
+        assertEquals(Setting.Toggle("jbl_case_page_clock", true, true), setting(s, "jbl_case_page_clock"))
+        assertEquals(Setting.Toggle("jbl_case_page_volume", false, true), setting(s, "jbl_case_page_volume"))
+        assertEquals(Setting.Toggle("jbl_case_page_audio_source", true, true), setting(s, "jbl_case_page_audio_source"))
+        assertEquals(set(8083, 0xC0), s.change(SettingChange.Toggle("jbl_case_page_volume", true))!!.single())
+        assertEquals(set(8084, 0x40), s.change(SettingChange.Toggle("jbl_case_page_audio_source", false))!!.single())
     }
 
     @Test

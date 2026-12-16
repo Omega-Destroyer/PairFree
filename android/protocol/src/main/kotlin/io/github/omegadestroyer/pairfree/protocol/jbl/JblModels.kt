@@ -74,6 +74,27 @@ public data class JblModel(
      * classic address can take nine seconds to refuse the LE link while its advert answers at once.
      */
     val scanFirst: Boolean = false,
+    /**
+     * Airoha models whose control class in JBL's app is an LE Audio one (`u3.lea`, the product list's `@lea`; devices.json le_audio): the app
+     * opens Airoha's LE service at the address the LE Audio profile lists for them, and the serial link only when the pairing is not LE Audio
+     * (`gi.a.w`; docs/jbl/PROTOCOL.md section 10).
+     */
+    val leAudio: Boolean = false,
+    /**
+     * The noise cancelling modes JBL's old Home screen lists beyond plain on and off (the product list's `dashboardModel.ancSubMode`: everyday, travel, active, adaptive; devices.json
+     * anc_sub_modes). Empty on models without that pop-up. Command 91's sub-modes on the Harman models, noise cancelling's sports filter on the Club Pro+ (docs/jbl/PROTOCOL.md section 4.4).
+     */
+    val ancSubModes: List<String> = emptyList(),
+    /**
+     * The voice assistants JBL's page offers the model (phone, google, alexa; devices.json assistants; the dashboard's `VoiceAssistantCard`, Alexa left out where `js.a` and
+     * `gs.e` leave it out), and for the two models whose Alexa depends on the firmware the version it must be newer than (alexa_after). Empty without the card.
+     */
+    val assistants: List<String> = emptyList(),
+    val alexaAfter: String? = null,
+    /** The headphones whose product entry has a customized gesture page: choosing an assistant writes the right side's playback set (docs/jbl/PROTOCOL.md section 4.20). */
+    val assistantHeadband: Boolean = false,
+    /** The models whose control class has the hot word mode (`AppUtils.isSupportHotwordMode`, not Airoha): choosing Alexa turns it on, and it has a switch (command 92). */
+    val hotword: Boolean = false,
 ) {
     /** [ui4Gestures] by side and set: the actions of tap, double tap, triple tap and hold, null where the set leaves the gesture alone. */
     public val ui4Sets: Map<String, Map<String, List<Int?>>> get() = ui4Gestures?.split('|')?.associate { side ->
@@ -86,6 +107,13 @@ public data class JblModel(
 
     /** The gestures of the customized button page, each a protocol 4 feature (docs/jbl/PROTOCOL.md section 6.1). */
     public val p5GestureList: List<JblP5Gesture> get() = p5Gestures?.let { JBL_P5_GESTURES[it] }.orEmpty()
+
+    /**
+     * The generation of PersoniFi's hearing test JBL's app runs for the model (`personifiConfig.personifiVersion` of the product list, 2 when it has none;
+     * `AppUtils.isSupportPersonifi3`): 3 sends the side and frequency of each tone, 2 the number of its test file (docs/jbl/PROTOCOL.md section 4.14).
+     * Held as the `personifi_2` entry of the model's settings: one more constructor argument in the generated table overflows the JVM's limit on a class initializer.
+     */
+    public val personifiVersion: Int get() = if ("personifi_1" in extras) 1 else if ("personifi_2" in extras) 2 else 3
 
     /**
      * How the model's settings go: one command each ([DIRECT]), Harman's feature records, command 06
@@ -116,6 +144,13 @@ public data class JblModel(
 /** Every JBL model PairFree knows, and how a paired device is recognised as one. */
 public object JblModels {
     public val ALL: List<JblModel> get() = JBL_MODELS
+
+    /**
+     * The model entries that carry [model]'s name. JBL sells some models under one name with different product ids (the Tune 520BT is 20B3 and 20F7, the Tune 530BT
+     * 2162 and 2189, the Endurance Peak 3 two pairs), and the Bluetooth name cannot tell them apart before the earbuds answer, so a search for the earbuds' LE advert
+     * has to take the product id of every entry (issues #325 and #395: a scan counted adverts of the first entry only).
+     */
+    public fun sameName(model: JblModel): List<JblModel> = JBL_MODELS.filter { normal(it.name) == normal(model.name) }.ifEmpty { listOf(model) }
 
     /** The model with product id [pid], or null for one PairFree does not know. */
     public fun of(pid: Int?): JblModel? = JBL_MODELS.firstOrNull { pid != null && pid in it.pids }

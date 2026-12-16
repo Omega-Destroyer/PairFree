@@ -11,6 +11,10 @@ import io.github.omegadestroyer.pairfree.shell.DesktopStrings
 import io.github.omegadestroyer.pairfree.shell.LabelWords
 import io.github.omegadestroyer.pairfree.shell.Side
 
+/** The prompt language and auto-shutdown codes, sorted once: their tables never change. */
+private val VOICE_LANGUAGE_CODES = Command.VOICE_LANGUAGE.labels.keys.sorted()
+private val AUTO_SHUTDOWN_CODES = Command.AUTO_SHUTDOWN.labels.keys.sorted()
+
 /** What the Device tab asks the app for. */
 internal class DeviceCallbacks(
     val set: (Command, IntArray) -> Unit,
@@ -125,14 +129,14 @@ internal class DeviceTab(
             }
             if (language != null) {
                 if (volume) out += Divider()
-                val codes = Command.VOICE_LANGUAGE.labels.keys.sorted()
+                val codes = VOICE_LANGUAGE_CODES
                 out += choiceRow(rowState, "prompt_language", Label(s.text("prompt_language")), words.languageName(language), codes.map(words::languageName), codes.indexOf(language).takeIf { it >= 0 }, theme, call.changed) {
                     call.set(Command.VOICE_LANGUAGE, intArrayOf(codes[it]))
                 }
             }
             if (shutdown != null) {
                 if (volume || language != null) out += Divider()
-                val codes = Command.AUTO_SHUTDOWN.labels.keys.sorted()
+                val codes = AUTO_SHUTDOWN_CODES
                 out += choiceRow(rowState, "auto_shutdown", Label(s.text("auto_shutdown")), words.shutdownName(shutdown), codes.map(words::shutdownName), codes.indexOf(shutdown).takeIf { it >= 0 }, theme, call.changed) {
                     call.set(Command.AUTO_SHUTDOWN, intArrayOf(codes[it]))
                 }

@@ -240,6 +240,24 @@ class JblTest {
         assertEquals(0, JblAdvert.score(advert(0x210C, 0, crc), m, mac, "Pixel 9"))
     }
 
+    @Test
+    fun anAdvertOfASiblingEntryOfTheSameNameIsTheModelsToo() {
+        // Issues #325 and #395: the Tune 520BT is two entries (20B3 and 20F7) with one name; the paired device's name finds the first, and a scan that took its product id alone
+        // saw "0 adverts with this model's product id" for a unit whose id is the second.
+        val first = model("JBL Tune 520BT")
+        assertEquals(listOf(0x20B3), first.pids)
+        val mac = "12:34:56:78:9A:BC"
+        val crc = JblAdvert.crc16(JblAdvert.macBytes(mac)!!)
+        fun advert(pid: Int) = byteArrayOf(pid.toByte(), (pid shr 8).toByte(), 1, 0, 0, 0, 0, crc.toByte(), (crc shr 8).toByte(), 0)
+        assertEquals(2, JblAdvert.score(advert(0x20F7), first, mac, null))
+        assertEquals(2, JblAdvert.score(advert(0x20B3), first, mac, null))
+        assertTrue(JblAdvert.isModel(advert(0x20F7), first))
+        assertFalse(JblAdvert.isModel(advert(0x210E), first))
+        assertEquals(0, JblAdvert.score(advert(0x210E), first, mac, null))
+        // Every pair of entries that share a name.
+        assertEquals(setOf("JBL Tune 520BT", "JBL Tune 530BT", "JBL Endurance Peak 3"), JblModels.ALL.groupBy { it.name }.filterValues { it.size > 1 }.keys)
+    }
+
     /** A protocol 4 answer as JBL's app reads it: identifier, command, one packet, length, status 0, then [records]. */
     private fun p4Reply(command: Int, records: String): ByteArray {
         val payload = "0000$records".hexBytes()

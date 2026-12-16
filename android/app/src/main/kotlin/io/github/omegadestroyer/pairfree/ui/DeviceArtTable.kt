@@ -194,6 +194,7 @@ internal val ART_BY_NAME: Map<String, DeviceArt> = mapOf(
     "dime 540 anc" to DeviceArt(R.drawable.device_skullcandy_dime_evo_bud, R.drawable.device_generic_case),
     "dime evo" to DeviceArt(R.drawable.device_skullcandy_dime_evo_bud, R.drawable.device_generic_case),
     "dime xt2" to DeviceArt(R.drawable.device_skullcandy_dime_bud, R.drawable.device_generic_case),
+    "drops" to DeviceArt(R.drawable.device_yandex_yandex_drops_bud, R.drawable.device_generic_case),
     "dt06" to DeviceArt(R.drawable.device_qcy_stem_bud, R.drawable.device_generic_case),
     "dt08" to DeviceArt(R.drawable.device_qcy_stem_bud, R.drawable.device_generic_case),
     "dt10" to DeviceArt(R.drawable.device_qcy_open_stem_bud, R.drawable.device_generic_case),
@@ -583,6 +584,7 @@ internal val ART_BY_NAME: Map<String, DeviceArt> = mapOf(
     "momentum tw 3" to DeviceArt(R.drawable.device_sennheiser_momentum_tw_3_bud, R.drawable.device_generic_case),
     "momentum tw 4" to DeviceArt(R.drawable.device_sennheiser_momentum_tw_4_bud, R.drawable.device_generic_case),
     "momentum tw 5" to DeviceArt(R.drawable.device_sennheiser_momentum_tw_4_bud, R.drawable.device_generic_case),
+    "moondrop space travel 2" to DeviceArt(R.drawable.device_moondrop_space_travel_2_bud, R.drawable.device_generic_case),
     "msport1" to DeviceArt(R.drawable.device_sennheiser_momentum_sport_bud, R.drawable.device_generic_case),
     "msport1 black" to DeviceArt(R.drawable.device_sennheiser_momentum_sport_bud, R.drawable.device_generic_case),
     "msport1 graphite" to DeviceArt(R.drawable.device_sennheiser_momentum_sport_bud, R.drawable.device_generic_case),
@@ -1056,6 +1058,7 @@ internal val ART_BY_NAME: Map<String, DeviceArt> = mapOf(
     "soundpeats truengine 3 se" to DeviceArt(R.drawable.device_truengine3se_bud, R.drawable.device_generic_case),
     "soundpeats truengine 3se" to DeviceArt(R.drawable.device_truengine3se_bud, R.drawable.device_generic_case),
     "soundpeats wings2" to DeviceArt(R.drawable.device_wings2_bud, R.drawable.device_wings2_case),
+    "space travel 2" to DeviceArt(R.drawable.device_moondrop_space_travel_2_bud, R.drawable.device_generic_case),
     "speak2 75" to DeviceArt(R.drawable.device_jabra_speak2_75_bud, null),
     "sport true wireless" to DeviceArt(R.drawable.device_sennheiser_cx_sport_tw_bud, R.drawable.device_generic_case),
     "t0003" to DeviceArt(R.drawable.device_huawei_freebuds_pro_2_bud, R.drawable.device_generic_case),
@@ -1124,6 +1127,8 @@ internal val ART_BY_NAME: Map<String, DeviceArt> = mapOf(
     "wi-c100" to DeviceArt(R.drawable.device_sony_neckband_bud, null),
     "wi-sp600n" to DeviceArt(R.drawable.device_sony_neckband_bud, null),
     "wl7024" to DeviceArt(R.drawable.device_dell_wl7024_bud, null),
+    "yandex drops" to DeviceArt(R.drawable.device_yandex_yandex_drops_bud, R.drawable.device_generic_case),
+    "яндекс дропс" to DeviceArt(R.drawable.device_yandex_yandex_drops_bud, R.drawable.device_generic_case),
 )
 
 /** Drawings by per-brand code: a SoundPEATS firmware code, or another brand's model name or number. */
@@ -1812,6 +1817,7 @@ internal val ART_BY_CODE: Map<String, DeviceArt> = mapOf(
     "Soundcore Sleep A20" to DeviceArt(R.drawable.device_soundcore_sleep_bud, R.drawable.device_soundcore_sleep_case),
     "Soundcore Sport X10" to DeviceArt(R.drawable.device_soundcore_x20_bud, R.drawable.device_soundcore_x20_case),
     "Soundcore VR P10" to DeviceArt(R.drawable.device_soundcore_stem_bud, R.drawable.device_soundcore_stem_case),
+    "Space Travel 2" to DeviceArt(R.drawable.device_moondrop_space_travel_2_bud, R.drawable.device_generic_case),
     "T2" to DeviceArt(R.drawable.device_popclip_bud, R.drawable.device_generic_case),
     "T28" to DeviceArt(R.drawable.device_sonic_bud, R.drawable.device_generic_case),
     "T28Pro" to DeviceArt(R.drawable.device_sonic_bud, R.drawable.device_generic_case),
@@ -1864,6 +1870,7 @@ internal val ART_BY_CODE: Map<String, DeviceArt> = mapOf(
     "WUQIMINIHS" to DeviceArt(R.drawable.device_generic_bud, R.drawable.device_generic_case),
     "WuQi7034MXF2" to DeviceArt(R.drawable.device_hook_bud, R.drawable.device_generic_case),
     "WuQiEngine4" to DeviceArt(R.drawable.device_pod_bud, R.drawable.device_pod_case),
+    "YANDEX" to DeviceArt(R.drawable.device_yandex_yandex_drops_bud, R.drawable.device_generic_case),
     "Z30" to DeviceArt(R.drawable.device_1more_q21_bud, R.drawable.device_generic_case),
     "ZKLXAIR5LITE" to DeviceArt(R.drawable.device_air5_lite_bud, R.drawable.device_air5_lite_case),
     "ZKLXBREEZY" to DeviceArt(R.drawable.device_breezy_bud, R.drawable.device_breezy_case),

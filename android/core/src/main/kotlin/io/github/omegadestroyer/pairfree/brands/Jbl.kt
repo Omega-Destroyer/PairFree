@@ -136,9 +136,8 @@ object JblSpec : BrandSpec(Brand.JBL) {
     }
 
     /**
-     * Airoha's serial link: the service JBL's app builds it on (`UuidTable.AIROHA_SPP_UUID`), and for a pair that lists the other serial
-     * service Airoha firmware also offers ([AIROHA_SERIAL_ALT], the Tune 770NC's, issue #247) and not that one, that one first, with the
-     * other as the next try. The LE Audio models whose serial link does not open are tried over Airoha's LE service on the paired address
+     * Airoha's serial link: the service JBL's app builds it on (`UuidTable.AIROHA_SPP_UUID`), and for a pair that lists JieLi's serial service
+     * ([JIELI_SERIAL], the Tune 770NC's pair of issue #247) and not that one, that one first, with the other as the next try. The LE Audio models whose serial link does not open are tried over Airoha's LE service on the paired address
      * last, as the app does for an LE Audio pairing.
      */
     private suspend fun openAirohaSerial(env: OpenEnv, device: Paired, model: JblModel?): ControlLink {
@@ -176,19 +175,20 @@ object JblSpec : BrandSpec(Brand.JBL) {
         val std = standard.lowercase()
         if (listed == null) return listOf(standard)
         val hasStd = std in listed
-        val hasAlt = AIROHA_SERIAL_ALT in listed
+        val hasAlt = JIELI_SERIAL in listed
         return when {
-            hasStd && hasAlt -> listOf(standard, AIROHA_SERIAL_ALT)
-            hasAlt -> listOf(AIROHA_SERIAL_ALT, standard)
+            hasStd && hasAlt -> listOf(standard, JIELI_SERIAL)
+            hasAlt -> listOf(JIELI_SERIAL, standard)
             else -> listOf(standard)
         }
     }
 
     /**
-     * The other serial service some Airoha firmware lists (the Tune 770NC's pair lists it and not `0099-AABBCCDDEEFF`; no vendor app names it, so
-     * that RACE runs over it is an inference, tried only after the first fails or when the standard one is not listed).
+     * JieLi's default custom serial service (`SppManager.UUID_DEFAULT_CUSTOM` of JieLi's firmware-update SDK, bundled by QCY's, 1MORE's,
+     * Baseus' and SOUNDPEATS' apps; JBL's app does not name it). The Tune 770NC pair of issue #247 lists it and not `0099-AABBCCDDEEFF`, which
+     * suggests that unit is not the Airoha hardware JBL's app expects; that RACE would be answered on it is a guess.
      */
-    private const val AIROHA_SERIAL_ALT = "fe010000-1234-5678-abcd-00805f9b34fb"
+    private const val JIELI_SERIAL = "fe010000-1234-5678-abcd-00805f9b34fb"
 
     /** The checksum of this phone's Bluetooth name, as JBL's security mode 3 writes it (JblAdvert's CRC-16/ARC, low byte first). */
     private fun hostNameCrc(name: String?): ByteArray? {

@@ -65,7 +65,7 @@ earbuds by scanning (`BleScanManager`):
   owner allowed for QCY on 2026-10-18, as for JBL. It is asked for only when a QCY device is opened,
   declared `neverForLocation`, and the scan ends when the earbuds are found.
 - **A renamed pair (2026-12-15, issue #393):** QCY's app identifies earbuds only by the advert (vendor id, address), never by the name or the
-  classic services, so a pair renamed by the user, or one that lists only the standard services and Airoha's serial alternative `fe010000`
+  classic services, so a pair renamed by the user, or one that lists only the standard services and JieLi's serial service `fe010000`
   (a QCY T13 ANC 2 called "French Quack"), is not recognised from the paired list. PairFree places it the same way: on the connect screen, Missing your
   earbuds?, Find renamed earbuds by scanning (asks for `BLUETOOTH_SCAN` then, never earlier) scans under `0x521C` for about 10 s and takes the
   model from the vendor id of the advert that carries the paired address (`QcyAdvertRule`); the result is kept per address. The test adverts are

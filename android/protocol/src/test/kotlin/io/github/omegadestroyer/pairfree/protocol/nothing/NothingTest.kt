@@ -237,6 +237,19 @@ class NothingTest {
         assertEquals(3, split.crcMismatches)
     }
 
+    /** Frames whose CRC follows another rule are read, and the parser names the rule so a device report settles which one the earbuds use. */
+    @Test
+    fun aCrcOfAnotherRuleIsNamed() {
+        val parser = NothingParser()
+        val noStart = wire(NothingCommand.GET_DEVICE_MODEL, "85b1") { NothingFrame.crc16(it, 1, it.size) }
+        val requestCmd = wire(NothingCommand.GET_HOST_VERSION_DEVICE, hex("1.0.1.74".encodeToByteArray())) {
+            NothingFrame.crc16(it.copyOf().also { b -> b[4] = (b[4].toInt() or 0x80).toByte() })
+        }
+        assertEquals(2, parser.feed(noStart + requestCmd).size)
+        assertEquals(mapOf("MODBUS without the start byte" to 1, "MODBUS with the command's bit 15 set" to 1), parser.crcVariantHits)
+        assertEquals(0, parser.crcMismatches)
+    }
+
     /** A frame that sets the CRC bit but arrives as exactly header and payload is one without CRC bytes, as Nothing X's splitter takes it. */
     @Test
     fun repliesThatSetTheCrcBitWithoutCrcBytesAreStillRead() {
@@ -619,6 +632,24 @@ class NothingTest {
         cmf.receive(reply(NothingCommand.GET_KEY_CONFIGURATION, "04060a0701060a010b0605012306010716"))
         assertEquals(Setting.Choice("touch_single_slider_whole", "bass_boost", listOf("bass_boost", "treble_boost")), setting(cmf, "touch_single_slider_whole"))
         assertEquals("0106050124", hex(cmf.change(SettingChange.Choice("touch_single_slider_whole", "treble_boost"))!!.single().payload))
+    }
+
+    /**
+     * Issue #341: a CMF Buds Pro 2 that reports product B195, which Nothing X 3.10.5 does not list, answered the key table (its device
+     * report's C018) and PairFree offered no touch controls. B195's table is B187's, as its 15 keys are.
+     */
+    @Test
+    fun cmfBudsPro2WithProductB195HasTheTouchControlsAndTheCaseDial() {
+        val s = session("B195", "1.0.1.59")
+        assertEquals("CMF Buds Pro 2", s.model?.name)
+        s.receive(reply(NothingCommand.GET_KEY_CONFIGURATION,
+            "0f02010201020103010201070102010901030102010301030103010701030109010401010904010208040103010401070104010a010409020104090301"))
+        assertTrue(s.groups.any { it.key == "touch_left" } && s.groups.any { it.key == "touch_right" })
+        assertEquals(
+            listOf("touch_single_dial", "touch_double_dial", "touch_double_call_dial", "touch_triple_dial", "touch_triple_call_dial", "touch_hold_dial", "touch_turn_dial"),
+            s.groups.first { it.key == "touch_dial" }.settings.map { it.key },
+        )
+        assertEquals("0104010a17", hex(s.change(SettingChange.Choice("touch_turn_dial", "volume_control"))!!.single().payload))
     }
 
     @Test

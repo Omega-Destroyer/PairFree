@@ -263,7 +263,7 @@ BRANDS = [
             "Touch, pinch and swipe controls, wear detection, low latency, two devices at once and the paired devices.",
             "The newer models' spatial audio, head gestures, find my earbuds, rest reminders and case prompt sounds.",
         ],
-        notes="Huawei support is read from Huawei's own apps (HUAWEI Audio Connect 2.0.7.390, and AI Life 11.0.2.305 for the oldest models), checked against LibreBuds, HuaweiPods and OpenFreebuds. It has not been tried with PairFree on any product yet.",
+        notes="Huawei support is read from Huawei's own apps (HUAWEI Audio Connect 2.0.7.390, and AI Life 11.0.2.305 for the oldest models), checked against LibreBuds, HuaweiPods and OpenFreebuds. A HUAWEI Eyewear 2 has been tried with PairFree on Linux (reads and device report); the other models have not been tried yet.",
     ),
     dict(
         slug="oneplus", page="oneplus", name="OnePlus, OPPO and realme", app="HeyMelody and realme Link",

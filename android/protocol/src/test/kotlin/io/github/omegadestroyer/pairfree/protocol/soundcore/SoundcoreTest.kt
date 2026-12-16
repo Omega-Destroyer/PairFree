@@ -1478,6 +1478,21 @@ class SoundcoreSleepA20Test {
         )
     }
 
+    /**
+     * GitHub issue #337, 0.24.2: the H30i's own state reply (battery 07, firmware 01.24, serial masked, a Signature curve, the switches) gave no battery, so the Home tab
+     * showed "Reading the earbuds" for ever: its layout had no scale. A reply that holds a battery needs a scale for it, for every model.
+     */
+    @Test
+    fun theH30isBatteryIsReadAndEveryLayoutWithOneHasAScale() {
+        val session = SoundcoreSession("A3012")
+        val reply = "070030312e323400000000000000000000000000000000" + "00007878787878787878780031" + "0001" + "ff".repeat(17)
+        assertTrue(session.receive(SoundcorePacket(SoundcoreCommand.STATE, reply.hexBytes())))
+        assertEquals(BatteryLevel(8, 10), session.state.battery(Command.BATTERY_LEFT), "07 is the level 8 of 10 (sent as 0 to 9)")
+        assertEquals(80, session.state.battery(Command.BATTERY_LEFT)!!.percent)
+        val without = SoundcoreLayout.ALL.filter { l -> l.battery == null && listOf("dual_battery", "dual_battery_level", "single_battery", "single_battery_charging_first", "battery_level").any(l::has) }.map { it.model }
+        assertEquals(emptyList<String>(), without, "a state that holds a battery level and no scale to read it by")
+    }
+
     @Test
     fun rebuildsTheRecordedTouchWrites() {
         val steps = rec.getValue("buttons").jsonArray.map { it.jsonObject }

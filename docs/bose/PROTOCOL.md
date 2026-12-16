@@ -148,7 +148,13 @@ to 10 (most ambient sound). PairFree shows cancellation strength, with 10 as the
   after the button (issue #106, `data/bose/reports/4075_1.0.6_after_mode_button.txt`) holds four modes, Quiet and Aware with flags `00`, a mode with flags `09` and wind `01` (no slider in Bose's app,
   the owner's screenshots) and one with flags `09` and wind `00` (slider). Bit 3 of the flags (`anrWindToggleMutable` in the app's `AudioModesModeConfigResponse`) lets the wind block change:
   PairFree shows it as a switch of the mode and writes the same 31.6 SETGET with the wind byte changed (not tried on headphones; the app's packet, `C12046gd7`, carries `windBlockToggleEnabled`).
-- **Following a change made on the headphones:** the second report of issue #106, taken after changing the mode with the headphones' button, reads 31.3 `00` where the first read `03`, so the
+- **Pushed changes (built 2026-12-15, issue #106):** Bose's app asks the headphones to push what changes: on connecting, once its block list (0.2) is in, it sends Notification's
+  NotificationByFblock (9.2) SETGET with the mask Enable (`01`) and the bit set of the function blocks it wants among those the device lists (`BluetoothCapableConnectionService`,
+  `WhitelistedBmapFunctionBlocks.NOTIFICATION_FBLOCKS`: ProductInfo 0, Settings 1, Status 2, DeviceManagement 4, AudioManagement 5, Authentication 18, Vpa 16, AudioModes 31, Notification 9; the payload is
+  `FBlockNotificationKt.createNotificationByFBlockPacketPayload`: the bits most significant byte first, as many bytes as the highest block needs, 4 with AudioModes). PairFree sends the same
+  (`BoseSession.enableNotifications`, only to a device whose list holds block 9, once per channel), so a mode changed with the button should arrive as an unasked 31.3 STATUS at once;
+  the 30 s read stays as the fallback. Not tried on headphones (the 4075's reply to 9.2 is not recorded). The open Mode picker also follows the push now: it read its row once, when tapped.
+- **Following a change made on the headphones (earlier, kept):** the second report of issue #106, taken after changing the mode with the headphones' button, reads 31.3 `00` where the first read `03`, so the
   new mode reaches PairFree either by a push (the app handles any `AudioModesCurrentModeResponse` the same way, asked or not) or by a read. Whether the headphones push it is not known, so the polled
   reads (every 30 s with the battery) include 31.3 once the mode is known (`BoseSession.batteryRequests`): the switch follows within one round. Not tried on headphones.
 - **Mode at start (31.4):** Bose's app has no screen for it and never writes it, so PairFree shows none. The persistence toggle (31.5) is a Settings row

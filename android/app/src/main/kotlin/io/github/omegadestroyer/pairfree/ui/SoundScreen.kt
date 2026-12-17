@@ -316,11 +316,11 @@ private fun bandLabel(key: String, short: Boolean): String = stringResource(
 @Composable
 internal fun dbText(db: Int): String = dbText(db.toDouble())
 
-/** A gain in dB with its sign: whole numbers as they are, half steps with one decimal ("+1.5"). */
+/** A signed gain in dB, including the hundredths used by finer EQ steps. */
 @Composable
 internal fun dbText(db: Double): String {
     val n = kotlin.math.abs(db)
-    val number = if (n == kotlin.math.floor(n)) n.toInt().toString() else "%.1f".format(java.util.Locale.ROOT, n)
+    val number = "%.2f".format(java.util.Locale.ROOT, n).trimEnd('0').trimEnd('.')
     return stringResource(
         R.string.db,
         when {

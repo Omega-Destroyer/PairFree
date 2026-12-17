@@ -35,6 +35,12 @@ class UpdatesTest {
     }
 
     @Test
+    fun aLinuxReleaseOnArm64FindsItsOwnTarball() {
+        assertEquals("PairFree-0.24.0-linux-aarch64.tar.gz", Updates.linuxProgramName("0.24.0", "aarch64"))
+        assertEquals("PairFree-0.24.0-linux-x86_64.tar.gz", Updates.linuxProgramName("0.24.0"))
+    }
+
+    @Test
     fun aReleaseWithoutTheProgramStillReadsAndAnswerThatIsNoReleaseDoesNot() {
         assertNull(Updates.parseLatest("""{"tag_name":"v0.15.0","assets":[]}""")!!.programUrl)
         assertNull(Updates.parseLatest("""{"message":"Not Found"}"""))

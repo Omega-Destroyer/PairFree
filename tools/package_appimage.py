@@ -356,20 +356,24 @@ def update_information(repository: str | None = None, arch: str = "x86_64") -> s
 
 
 def package(program: pathlib.Path, version: str, out: pathlib.Path, linuxdeploy: pathlib.Path, appimagetool: pathlib.Path,
-            repository: str | None = None) -> pathlib.Path:
+            repository: str | None = None, arch: str = "x86_64") -> pathlib.Path:
     if not program.is_file():
         raise SystemExit(f"program not found: {program}")
     out.mkdir(parents=True, exist_ok=True)
-    target = out / f"PairFree-{version}-linux-x86_64.AppImage"
-    appdir = out / f"PairFree-{version}.AppDir"
+    target = out / f"PairFree-{version}-linux-{arch}.AppImage"
+    appdir = out / f"PairFree-{version}-{arch}.AppDir"
     deploy(program, appdir, linuxdeploy)
     copy_gtk_data(appdir)
+    components = copy_licenses(appdir)
     if target.exists():
         target.unlink()
     zsync = target.with_name(target.name + ".zsync")
     if zsync.exists():
         zsync.unlink()
-    run([appimagetool, "--no-appstream", "-u", update_information(repository), appdir, target], cwd=out)
+    run([appimagetool, "--no-appstream", "-u", update_information(repository, arch), appdir, target], cwd=out)
+    write_sbom(out, version, arch, components)
+    shutil.copy2(appdir / "usr" / "share" / "licenses" / "pairfree" / "THIRD-PARTY.md",
+                 out / f"PairFree-{version}-linux-{arch}.THIRD-PARTY.md")
     return target
 
 

@@ -230,5 +230,13 @@
     "page": "docs/devices/teufel.md",
     "slug": "teufel",
     "table": "gen_teufel_table"
+  },
+  "motorola": {
+    "maker": "MOTOROLA",
+    "name": "Motorola",
+    "class": "Motorola",
+    "page": "docs/devices/motorola.md",
+    "slug": "motorola",
+    "table": "gen_motorola_table"
   }
 }

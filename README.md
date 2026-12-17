@@ -157,7 +157,8 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Yandex](docs/devices/yandex.md) | 1 | — |
 | [Beyerdynamic](docs/devices/beyerdynamic.md) | 22 | — |
 | [Teufel](docs/devices/teufel.md) | 24 | — |
-| **Total: 25 brands** | **1254** | **55 tried** |
+| [Motorola](docs/devices/motorola.md) | 8 | — |
+| **Total: 26 brands** | **1262** | **55 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model
@@ -222,6 +223,7 @@ Each brand also has a page on the [web site](https://omega-destroyer.github.io/P
 - [Open-source Alice AI alternative](https://omega-destroyer.github.io/PairFree/open-source-yandex-app/)
 - [Open-source Beyerdynamic app alternative](https://omega-destroyer.github.io/PairFree/open-source-beyerdynamic-app/)
 - [Open-source Teufel Go alternative](https://omega-destroyer.github.io/PairFree/open-source-teufel-app/)
+- [Open-source Moto Buds alternative](https://omega-destroyer.github.io/PairFree/open-source-motorola-app/)
 <!-- site-links:end -->
 
 ## Is this allowed?
@@ -248,7 +250,7 @@ be read promptly and anything that is your protected material will be removed. A
 PairFree will use it and credit you.
 
 PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing (and its
-CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic or Teufel.
+CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic, Teufel or Motorola.
 
 ## Credits
 

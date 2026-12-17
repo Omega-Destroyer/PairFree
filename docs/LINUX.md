@@ -30,6 +30,20 @@ and left to install it itself), then copies PairFree to `~/.local` with an icon 
 `sudo apt-get install -y ...` (Debian, Ubuntu), `sudo dnf install -y ...` (or `yum`) or `sudo pacman -S --noconfirm --needed ...`, as root. Say no, or
 use `--no-deps`, and no package is touched; the command is printed so you can run it yourself.
 
+**The AppImage needs nothing installed.** `PairFree-<version>-linux-x86_64.AppImage` from the [releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest)
+carries GTK 4, BlueZ, Cairo and the rest of the libraries the program links to, so it runs on a distribution without the development packages. Make it
+executable and run it:
+
+```
+chmod +x PairFree-<version>-linux-x86_64.AppImage
+./PairFree-<version>-linux-x86_64.AppImage
+```
+
+It is built on Ubuntu 22.04, so it needs glibc 2.35 or newer; the tarball is the choice for a system older than that. The AppImage is not sandboxed: it
+uses the system's BlueZ service and writes its settings to `~/.config/pairfree/`. Gear Lever and AppImageUpdate can update it from the `.zsync` file
+published beside it. PairFree's own **Install and restart** button cannot replace a running AppImage, so the About screen points at the release page
+there instead.
+
 The same installer runs from the upstream repository without unpacking anything first:
 
 ```
@@ -66,6 +80,18 @@ Then run it from the repository root:
 ```
 
 `:app:linkReleaseExecutableLinuxX64` makes the optimised one, in `releaseExecutable/` beside it.
+
+The AppImage is made from that executable with `tools/package_appimage.py`; build it on the oldest distribution the release supports, because the
+bundled libraries must not need a newer glibc:
+
+```
+python tools/package_appimage.py \
+  desktop/app/build/bin/linuxX64/releaseExecutable/PairFree.kexe 0.30.0 out
+```
+
+The script downloads pinned `linuxdeploy` and `appimagetool` releases (or uses `--linuxdeploy` and `--appimagetool`), bundles GTK 4's schemas, the
+Adwaita PNG icons and GdkPixbuf's loaders, and writes `PairFree-<version>-linux-x86_64.AppImage` plus its `.zsync`. It needs `libgdk-pixbuf2.0-bin` for
+`gdk-pixbuf-query-loaders`. It also uses Pillow for the icon, as the tarball's packager does. CI's `appimage` job does this on Ubuntu 22.04 and checks that the extracted program has no missing library.
 
 The Linux tests need the same headers, plus the multiarch include folder on Debian and Ubuntu (Kotlin/Native's clang does not search it by itself):
 
@@ -105,12 +131,15 @@ What is not there yet:
 
 ## Updates
 
-On the first run PairFree asks once whether it may look for updates on GitHub; **Check now** in About always asks again. It reads the latest
+On the first run PairFree asks once whether it may look for updates on GitHub; **Check now** in About always asks again. In the tarball, it reads the latest
 release from `api.github.com`, downloads `PairFree-<version>-linux-x86_64.tar.gz` and its `.sig`, checks the signature against the release key
 carried in the program, and replaces only the program beside the running copy. The tarball must have the release layout, `PairFree-<version>/PairFree`;
 any other layout is refused. Settings in `$XDG_CONFIG_HOME/pairfree/PairFree.toml` are not touched, and the program restarts itself.
 
-The swap needs write access to the program's folder. A copy in `/usr/bin` or `/usr/local/bin` owned by root cannot be replaced from the window;
+An AppImage is mounted read-only, so PairFree does not offer **Install and restart** there: Gear Lever or AppImageUpdate installs the next AppImage from
+the `.zsync` file, and the About screen's **Open the release page** button is the manual route. The update check still reads the latest version.
+
+For the tarball, the swap needs write access to the program's folder. A copy in `/usr/bin` or `/usr/local/bin` owned by root cannot be replaced from the window;
 use the installer or get the new version from the [releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest) yourself. The check
 needs `curl` or `wget`, `tar` and `openssl`, the same tools the installer uses. If one is missing, PairFree says why and leaves the release page
 available.

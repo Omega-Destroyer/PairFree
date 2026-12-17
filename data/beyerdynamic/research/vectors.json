@@ -1,0 +1,179 @@
+{
+  "vectors": [
+    {
+      "name": "legacy SPP discover services",
+      "input": "SPP read command 55 00 06 00 00 AA",
+      "bytes": "5500060000aa",
+      "evidence": "bd/headphone/spp/SppService.java FETCH_SERVICES; SppInterface.java",
+      "status": "read"
+    },
+    {
+      "name": "legacy SPP read property assuming service id 04",
+      "input": "read subproperty service assuming runtime-discovered service id 04: request bytes 55 00 06 04 00 AA (length 6, service id 04, sub-read 00, trailer AA); response payload starts with 55 <len u16 BE> ... and dropFirstByte removes first (serviceId) and last (AA) bytes",
+      "bytes": "5500060400aa",
+      "evidence": "bd/headphone/spp/SppInterface.java readCommand/readPayload lines 152-165; ExtensionsKt.java:116-119 dropFirstByte copyOfRange(bytes,1,length-1); service id discovered at runtime by SppServiceRecord",
+      "status": "inferred"
+    },
+    {
+      "name": "legacy SPP write EQ Bass boost enabled assuming service id 04",
+      "input": "universal subproperty payload 00 0D 09 (subproperty id 13, state Bass boost enabled); total length = value.length + 5 = 8; frame 55 00 08 04 00 0D 09 AA",
+      "bytes": "55000804000d09aa",
+      "evidence": "bd/headphone/spp/SppService.java writeCommand lines 137-151 (55 high len low len serviceId value AA); LegacyProperty.SubProperty.Equalizer getBytes; service id runtime",
+      "status": "inferred"
+    },
+    {
+      "name": "legacy BLE universal read EQ id 13",
+      "input": "00 00 + id 000D",
+      "bytes": "0000000d",
+      "evidence": "bd/headphone/LegacyHeadphoneDevice.java readProperty; LegacyProperty.SubProperty.Read",
+      "status": "read"
+    },
+    {
+      "name": "legacy BLE universal write EQ Bass boost enabled",
+      "input": "subproperty id 000D + state 09",
+      "bytes": "000d09",
+      "evidence": "bd/headphone/LegacyHeadphoneDevice.java writeProperty; LegacyProperty.SubProperty.Equalizer (id 13)",
+      "status": "read"
+    },
+    {
+      "name": "legacy BLE universal write LED brightness high",
+      "input": "subproperty id 0007 + u16 BE 0FFF",
+      "bytes": "00070fff",
+      "evidence": "LegacyProperty.SubProperty.LEDBrightness getBytes HIGH=4095",
+      "status": "read"
+    },
+    {
+      "name": "GAIA v1 BHP read version info",
+      "input": "GAIA v1 wrapper vendor 2E50 command word 0x0000 (BHP READ_VERSION_INFO cmd 0) with BeyerMessage chunk_id_read=0 payload 18 00; frame: FF 01 00 len=2 vendor 2E 50 word 00 00 payload 18 00",
+      "bytes": "ff0100022e5000001800",
+      "evidence": "BhpInteractor.java:237-242 wrap uses new GaiaV1Message(cmd, gaiaVersion default 1, VENDOR_BHP 2E50, null, BeyerMessage, 10); GaiaV1Message frame; BhpProtos BeyerMessage chunk_id_read=0 is 18 00",
+      "status": "read"
+    },
+    {
+      "name": "GAIA v3 BHP read version info",
+      "input": "GAIA v3 vendor 001D feature 64 COMMAND PDU type 0 word=0x8000=0x8000|cmd 0; length 2 payload BeyerMessage 18 00; response word would be 0x8100 (type 2) by formula (64<<9)|(2<<7)|0",
+      "bytes": "ff030002001d80001800",
+      "evidence": "BhpInteractor.java:237-240 wrap; GaiaV3Message.java; GaiaV3Command word; BhpProtos BeyerMessage 18 00",
+      "status": "read"
+    },
+    {
+      "name": "GAIA v3 framework get supported features",
+      "input": "feature 0 command 1 word 0001 no payload",
+      "bytes": "ff030000001d0001",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureFramework.java; GaiaV3Command(0,1); GaiaV3Message serializer",
+      "status": "inferred"
+    },
+    {
+      "name": "modern custom SPP discovery probe",
+      "input": "GET_DEVICE_TYPE command 0 word 0x2200 empty payload",
+      "bytes": "ff0400002e502200",
+      "evidence": "p274w5.C serializer; main PROTOCOL cross-check; p274w5.H GET_DEVICE_TYPE=0",
+      "status": "read"
+    },
+    {
+      "name": "modern synthetic AMIRON 300 discovery response",
+      "input": "response packet type 2 word 0x2300 payload 02",
+      "bytes": "ff0400012e50230002",
+      "evidence": "main PROTOCOL synthetic response; p044d6.l/u probe; p194p5.EnumC3166t AMIRON 300 id 2",
+      "status": "inferred"
+    },
+    {
+      "name": "modern register notification listeners",
+      "input": "REGISTER_NOTIFICATION_LISTENERS command 1 word 0x2201 payload 11",
+      "bytes": "ff0400012e50220111",
+      "evidence": "p274w5.C SET serializer for REGISTER_NOTIFICATION_LISTENERS payload 0x11; p274w5.E frame word 0x2200|type<<7|id",
+      "status": "read"
+    },
+    {
+      "name": "modern GET_ANC_MODE",
+      "input": "GET_ANC_MODE command 96 0x60 word 0x2260 empty payload",
+      "bytes": "ff0400002e502260",
+      "evidence": "p274w5.H GET_ANC_MODE=96; p274w5.C GET payload empty; modern frame codec",
+      "status": "read"
+    },
+    {
+      "name": "modern SET_ANC_MODE transparency",
+      "input": "SET_ANC_MODE command 97 0x61 word 0x2261 payload 01",
+      "bytes": "ff0400012e50226101",
+      "evidence": "p274w5.H SET_ANC_MODE=97; p274w5.C serializer 1 byte EnumC3135d transparency=1",
+      "status": "read"
+    },
+    {
+      "name": "modern SET_EQ_MODE bass boost bank 6",
+      "input": "SET_EQ_MODE command 69 0x45 word 0x2245 payload 06 (bank 6; app label is Bass)",
+      "bytes": "ff0400012e50224506",
+      "evidence": "p274w5.H SET_EQ_MODE=69; p274w5.C serializer 1 byte bank id",
+      "status": "read"
+    },
+    {
+      "name": "modern SET_USER_EQ_CONFIGURATION int16 +1.5 and -1.5 dB",
+      "input": "SET_USER_EQ_CONFIGURATION command 71 0x47; gains +1.5 dB = +90 (60 units/dB) = 00 5A, -1.5 dB = -90 = FF A6; payload 00 5A FF A6",
+      "bytes": "ff0400042e502247005affa6",
+      "evidence": "p274w5.C int16 BE gains at 60 units/dB; p274w5.H SET_USER_EQ_CONFIGURATION=71",
+      "status": "read"
+    },
+    {
+      "name": "modern SET_CUSTOM_KEY V2 right double tap next track",
+      "input": "target Right=1, pattern double=1 -> byte0=(1<<5)|1=0x21; action Next Track=2",
+      "bytes": "ff0400022e50225a2102",
+      "evidence": "p274w5.H SET_CUSTOM_KEY=90; p274w5.C V2 serializer (target<<5)|pattern + action; p194p5 enums",
+      "status": "read"
+    },
+    {
+      "name": "modern SET_CUSTOM_KEY V1 sample",
+      "input": "left single None=1 / left long Assistant=0 -> 0x10; left double Next=0 / left triple Previous=0 -> 0x00; right single Play=0 / right long Assistant=0 -> 0x00; right double Previous=2 / right triple Next=2 -> 0x22",
+      "bytes": "ff0400042e50225a10000022",
+      "evidence": "p274w5.H SET_CUSTOM_KEY=90; p274w5.C V1 serializer; p194p5 enums p/EnumC3818k/EnumC3812e/t; A5.C0074i0 V1 serializer",
+      "status": "read"
+    },
+    {
+      "name": "AVENTHO 300 Music Processing band 2 -1.5 dB",
+      "input": "inner payload start=02 end=02 gain int16 BE FF A6 (-90 at 1/60 dB); vendor 001D feature 05 command 06 (frame not included)",
+      "bytes": "0202ffa6",
+      "evidence": "D6.G6 controller and D6.C0233a3 band setter; p007a6 Music Processing; main SETTINGS cross-check",
+      "status": "read"
+    },
+    {
+      "name": "BHP read version inner protobuf",
+      "input": "BeyerMessage field 3 chunk_id_read = 0 (tag 0x18 varint 0x00)",
+      "bytes": "1800",
+      "evidence": "bhp.proto BeyerMessage oneof payload chunk_id_read = 3; GaiaV3FeatureBHP; BhpProtosExtensionsKt.BeyerMessage()",
+      "status": "read"
+    },
+    {
+      "name": "GAIA v1 GET_API_VERSION request",
+      "input": "GAIA v1 request version 1, length 0, vendor 000A, word 0x0300, no payload: FF 01 00 00 00 0A 03 00",
+      "bytes": "ff010000000a0300",
+      "evidence": "GaiaV1Message.java frame construction; GaiaMessage.java GET_API_VERSION 0x0300; GaiaData handshake",
+      "status": "read"
+    },
+    {
+      "name": "GAIA v1 GET_API_VERSION successful response (inferred)",
+      "input": "response word 0x8300 (0x8000 response bit | 0x0300), length 2 = status 00 + API version 03: FF 01 00 02 00 0A 83 00 00 03",
+      "bytes": "ff010002000a83000003",
+      "evidence": "GaiaV1Message.java parse: status at index 8 only when word response bit set, payload after; serializer orders FF version 00 length vendor word status/payload; response bytes inferred from serializer structure, not observed on wire",
+      "status": "inferred"
+    },
+    {
+      "name": "GAIA v3 BHP read settings",
+      "input": "vendor 001D feature 64 COMMAND type 0 command 2 READ_SETTINGS word=0x8000|2=0x8002; length 2 payload BeyerMessage 18 00",
+      "bytes": "ff030002001d80021800",
+      "evidence": "BhpInteractor.wrap command 2 with default BeyerMessage chunk_id_read=0 (18 00); GaiaV3Command word=(64<<9)|(type<<7)|cmd; GaiaV3Message serializer",
+      "status": "read"
+    },
+    {
+      "name": "GAIA v3 BHP read status",
+      "input": "vendor 001D feature 64 COMMAND type 0 command 21 READ_STATUS (0x15) word=0x8000|0x15=0x8015; length 2 payload BeyerMessage 18 00",
+      "bytes": "ff030002001d80151800",
+      "evidence": "BhpInteractor.wrap command 21; GaiaV3Command word; GaiaV3Message serializer",
+      "status": "read"
+    },
+    {
+      "name": "GAIA v3 BHP read version response type 2 (inferred)",
+      "input": "response PDU type 2 for command 0: word=(64<<9)|(2<<7)|0=0x8100; length 2 covers only payload (no status/error byte in RESPONSE), payload BeyerMessage sample 18 00",
+      "bytes": "ff030002001d81001800",
+      "evidence": "GaiaV3Message.java PDU types COMMAND0 NOTIFICATION1 RESPONSE2 ERROR3; error byte only ERROR type 3 at index8 included length; serializer does not insert error into RESPONSE",
+      "status": "inferred"
+    }
+  ]
+}

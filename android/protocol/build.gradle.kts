@@ -27,6 +27,7 @@ val dataDir: Directory = rootProject.layout.projectDirectory.dir("../data/soundp
 
 kotlin.sourceSets.main {
     kotlin.srcDir(tasks.named("generateYandexTables"))
+    kotlin.srcDir(tasks.named("generateBeyerdynamicTables"))
     kotlin.srcDir(tasks.named("generateDellModels"))
     kotlin.srcDir(tasks.named("generateDellCommandTables"))
     kotlin.srcDir(tasks.named("generateFairbudsCommandTables"))
@@ -71,6 +72,7 @@ tasks.test {
     useJUnitPlatform()
     inputs.dir(dataDir).withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.dir(rootProject.layout.projectDirectory.dir("../data/soundcore")).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir(rootProject.layout.projectDirectory.dir("../data/beyerdynamic")).withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.dir(rootProject.layout.projectDirectory.dir("../data/samsung")).withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.dir(rootProject.layout.projectDirectory.dir("../data/sony")).withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.dir(rootProject.layout.projectDirectory.dir("../data/bose")).withPathSensitivity(PathSensitivity.RELATIVE)

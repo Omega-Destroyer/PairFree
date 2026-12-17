@@ -1,0 +1,1803 @@
+{
+  "controls": [
+    {
+      "id": "legacy.voice_prompts",
+      "screen": "Voice prompts",
+      "label": "Voice prompts",
+      "kind": "toggle",
+      "read": [
+        "legacy.prop.voice_prompts_state.read"
+      ],
+      "write": [
+        "legacy.prop.voice_prompts_state.write"
+      ],
+      "layout": "Universal subproperty ID 2 + 1 byte: 00 02 <00|01> (BLE payload; over SPP wrapped as 55 <len> <serviceId> 00 02 <value> AA); reply 00 02 <value>",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "defaults": "device-reported",
+      "evidence": "MIY strings.xml:1184 view_information_settings_label_voiceprompt = \"Voice prompts\"; LegacyProperty.SubProperty.VoicePromptsState (id 2, BooleanSubProperty)",
+      "status": "read",
+      "values": {
+        "1": "On",
+        "0": "Off"
+      }
+    },
+    {
+      "id": "legacy.voice_prompts_language",
+      "screen": "Language",
+      "label": "Language",
+      "kind": "choice",
+      "read": [
+        "legacy.prop.voice_prompts_language.read"
+      ],
+      "write": [
+        "legacy.prop.voice_prompts_language.write"
+      ],
+      "layout": "Universal subproperty ID 3 + 1 byte: 00 03 <slot>. Read parser maps 0 English, 1 German, 2/3 to Custom1/Custom2 enum names (UI strings only English/German). Write bug in VoicePromptsLanguage.getBytes: English->0, Custom1->2, Custom2->3, German branch uses continue leaving default 0, so German writes 00 03 00 (LegacyProperty.VoicePromptsLanguage, getValue/getBytes).",
+      "models": [
+        "Blue Byrd",
+        "Lagoon ANC"
+      ],
+      "defaults": "device-reported",
+      "evidence": "MIY strings.xml voiceprompt_language_english/german; LegacyProperty.SubProperty.VoicePromptsLanguage (id 3) getValue/getBytes",
+      "status": "read",
+      "values": {
+        "0": "English",
+        "1": "German",
+        "2": "Custom1",
+        "3": "Custom2"
+      }
+    },
+    {
+      "id": "legacy.led_brightness",
+      "screen": "LED Brightness",
+      "label": "LED Brightness",
+      "kind": "choice",
+      "read": [
+        "legacy.prop.led_brightness.read"
+      ],
+      "write": [
+        "legacy.prop.led_brightness.write"
+      ],
+      "layout": "Universal subproperty ID 7 + u16 BE: 00 07 <hi lo>. Read thresholds: >=4095 high, 1023..4094 medium, <1023 low. Write canonical: high=4095 (0F FF), medium=1023 (03 FF), low=100 (00 64). App labels are the strings settings_led_brightness_high/medium/low = \"high\"/\"medium\"/\"low\".",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "defaults": "device-reported",
+      "evidence": "MIY strings.xml settings_label_led_brightness -> settings_led_brightness, settings_led_brightness_low/medium/high; LegacyProperty.SubProperty.LEDBrightness (id 7)",
+      "status": "read",
+      "values": {
+        "4095": "high",
+        "1023": "medium",
+        "100": "low"
+      }
+    },
+    {
+      "id": "legacy.lightguide_color",
+      "screen": "Default color LGS",
+      "label": "Default color LGS",
+      "kind": "text",
+      "read": [
+        "legacy.prop.lightguide_color.read"
+      ],
+      "write": [
+        "legacy.prop.lightguide_color.write"
+      ],
+      "layout": "Universal subproperty ID 8 + 3 RGB bytes: 00 08 <R><G><B> (5 bytes payload) / SPP frame 55 <len> <serviceId> 00 08 R G B AA; read reply 00 08 <R><G><B>. 24-bit RGB; app stores (R<<16)|(G<<8)|B and sends ColorHelper.getRgbBytes.",
+      "models": [
+        "Lagoon ANC"
+      ],
+      "defaults": "Ex-works orange (MIY string settings_led_color_description)",
+      "evidence": "MIY strings.xml settings_led_color = \"Default color LGS\", settings_led_color_description; LegacyProperty.SubProperty.LightGuideSystemColor (id 8); capabilities.json Lagoon ANC LightGuideSystemColor 1009",
+      "status": "read"
+    },
+    {
+      "id": "legacy.voice_prompt_groups",
+      "screen": "Activated voice prompts",
+      "label": "Activated voice prompts",
+      "kind": "list",
+      "read": [
+        "legacy.prop.voice_prompts_group.read"
+      ],
+      "write": [
+        "legacy.prop.voice_prompts_group.write"
+      ],
+      "layout": "Universal subproperty ID 11 + 1 bitmask byte: 00 0B <mask>. Bits: 0x01 Power on/off, 0x02 Battery level, 0x04 Bluetooth® connection, 0x08 Audio Codec, 0x10 ANC Mode. Capability gate: VoicePromptsGroup (Amiron wireless 1058, Aventho wireless 1047, Lagoon ANC 1018, Xelento wireless 1068).",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "defaults": "device-reported",
+      "evidence": "MIY strings.xml voiceprompts_groups, voice_groups_*; LegacyProperty.SubProperty.VoicePromptsGroup (id 11); assets/capabilities.json; MetaDataRepository.capabilitiesFor VoicePromptsGroup",
+      "status": "read",
+      "values": {
+        "1": "Power on/off",
+        "2": "Battery level",
+        "4": "Bluetooth® connection",
+        "8": "Audio Codec",
+        "16": "ANC Mode"
+      }
+    },
+    {
+      "id": "legacy.personal_assistant",
+      "screen": "Personal assistant",
+      "label": "Personal assistant",
+      "kind": "toggle",
+      "read": [
+        "legacy.prop.assistant_state.read"
+      ],
+      "write": [
+        "legacy.prop.assistant_state.write"
+      ],
+      "layout": "Universal subproperty ID 9 + 1 boolean byte: 00 09 <00|01>. Wire semantics: read true (01) -> UI Enabled/On, false (00) -> UI Disabled/Off; write UI On -> Boolean true -> wire 01, UI Off -> false -> wire 00. LegacyHeadphoneRepository uses internal UI constants VA_ENABLED=0 / VA_DISABLED=1 and toVaId(!b) to invert its UI arg before writing the Boolean, not the wire polarity.",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "defaults": "device-reported",
+      "evidence": "MIY strings.xml personal_assistent / settings_label_personal_assistant; LegacyProperty.SubProperty.AssistantState (id 9, BooleanSubProperty); LegacyHeadphoneRepository write switch AssistantState, constants VA_ENABLED/VA_DISABLED and toVaId",
+      "status": "read",
+      "values": {
+        "1": "On",
+        "0": "Off"
+      }
+    },
+    {
+      "id": "legacy.sidetone_enable",
+      "screen": "Sidetone",
+      "label": "Sidetone",
+      "kind": "toggle",
+      "read": [
+        "legacy.prop.sidetone_gain.read"
+      ],
+      "write": [
+        "legacy.prop.sidetone_enable.write"
+      ],
+      "layout": "LegacyHeadphoneRepository write branch SidetoneEnable writes Integer value 6 for On and 0 for Off through BdProperty.SidetoneEnable -> LegacyProperty.SubProperty.SidetoneGain (universal subproperty 12): payload 00 0C 06 (On) / 00 0C 00 (Off). Read path uses LEGACY SidetoneGain subproperty 12 (00 0C <byte>) and maps any nonzero byte to On. Capability Sidetone (Amiron/Aventho/Lagoon/Xelento; not Blue Byrd).",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "defaults": "device-reported",
+      "evidence": "MIY strings.xml sidetone; LegacyHeadphoneRepository.java write switch SidetoneEnable (Integer 6 true / 0 false) and read mapping ((Integer) it)!=0; LegacyProperty.SubProperty.SidetoneGain (id 12); assets/capabilities.json Sidetone",
+      "status": "read",
+      "values": {
+        "6": "On",
+        "0": "Off"
+      }
+    },
+    {
+      "id": "legacy.touch_sensitivity",
+      "screen": "Touch controls",
+      "label": "Touch controls",
+      "kind": "level",
+      "read": [
+        "legacy.prop.touch_sensitivity.read"
+      ],
+      "write": [
+        "legacy.prop.touch_sensitivity.write"
+      ],
+      "layout": "Dedicated characteristic TOUCH_SENSITIVITY 6264546f-7563-6853-656e-736500000000, 1 byte validated 0..100 (percent). Screen title touch_presets_title = \"Touch controls\"; tab home_tab_title_touch = \"Touch\"; slider captions touch_view_left_sensibility_label \"Min.\" (left) and touch_view_right_sensibility_label \"Max.\" (right); description string view_touch_description. App class gate: TouchSettingsFragmentModel.getHasTouchSensitivity is (headphone instanceof Amiron)||(headphone instanceof Aventho)||(headphone instanceof LagoonAnc).",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Lagoon ANC"
+      ],
+      "defaults": "device-reported",
+      "evidence": "MIY strings.xml touch_presets_title, home_tab_title_touch, touch_view_left_sensibility_label, touch_view_right_sensibility_label, view_touch_description; TouchSettingsFragmentModel.java:316-318,378-380; LegacyProperty.TouchSensitivityPercentage validates 0..100",
+      "status": "read",
+      "min": 0,
+      "max": 100,
+      "unit": "percent"
+    },
+    {
+      "id": "legacy.equalizer",
+      "screen": "Equalizer",
+      "label": "Equalizer",
+      "kind": "eq",
+      "read": [
+        "legacy.prop.equalizer.read"
+      ],
+      "write": [
+        "legacy.prop.equalizer.write"
+      ],
+      "layout": "Universal subproperty ID 13 + 1 state byte: 00 0D <state>; SPP frame 55 <len> <serviceId> 00 0D <state> AA. State decode: enabled when (byte>>3)==1 and preset=low3 bits; enabled false or preset 0 -> Original. State encode: ((enabled && preset != Original) ? 1 : 0) << 3 | presetIndex, so Original -> 00, enabled Bass=09, Warm=0A, Smooth treble=0B, V-shape=0C, Speech=0D. Writer maps Original and HiFi to index 0. Capability Equalizer 1315 gates Amiron/Aventho/Lagoon/Xelento (not Blue Byrd).",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "defaults": "Original (equalizer off)",
+      "evidence": "MIY strings.xml equalizer, eq_preset_* (Original, Bass boost, Warm, Smooth treble, V-shape, Speech, Brilliance); LegacyProperty.SubProperty.Equalizer (id 13) getValue/getBytes; assets/capabilities.json Equalizer",
+      "status": "read",
+      "values": {
+        "00": "Original",
+        "09": "Bass boost",
+        "0A": "Warm",
+        "0B": "Smooth treble",
+        "0C": "V-shape",
+        "0D": "Speech"
+      }
+    },
+    {
+      "id": "legacy.sound_dosage",
+      "screen": "Sound dosage",
+      "label": "Sound dosage",
+      "kind": "info",
+      "read": [
+        "legacy.prop.earpatron.read"
+      ],
+      "write": [],
+      "layout": "Dedicated characteristic 62644570-5265-6164-5065-726300000000 (EARPATRON_PERCENTAGE); 2-byte u16 BE value / 16384.0; maximum 3.999939. Capability EarPatronPercentage is in LegacyHeadphoneRepository.ASSUMED_CAPABILITIES (granted from app assumption, not capabilities.json).",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "defaults": "read-only display",
+      "evidence": "MIY strings.xml home_screen_earpatron_sounddosis = \"Sound dosage\", home_screen_earpatron_tab_info_description; LegacyProperty.EarPatronPercentage; LegacyHeadphoneRepository.ASSUMED_CAPABILITIES",
+      "status": "read"
+    },
+    {
+      "id": "legacy.hearing_profile_enable",
+      "screen": "Sound Personalization",
+      "label": "Sound Personalization",
+      "kind": "toggle",
+      "read": [
+        "legacy.prop.mimi_enable.read"
+      ],
+      "write": [
+        "legacy.prop.mimi_enable.write"
+      ],
+      "layout": "Dedicated characteristic MIMI_DSP_STATE (62644d69-6d69-4473-704f6e4f66660000), 1 byte 0/1. Capability MimiEnable is separate, not in capabilities.json list; LegacyHeadphoneRepository handles MimiEnable dedicated characteristic.",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "defaults": "device-reported",
+      "evidence": "MIY strings.xml:671 mimi_profile_navigation_title = \"Sound Personalization\"; LegacyProperty.MimiEnable; GATTCharacteristic.MIMI_DSP_STATE; LegacyHeadphoneRepository write switch MimiEnable",
+      "status": "read",
+      "values": {
+        "1": "On",
+        "0": "Off"
+      }
+    },
+    {
+      "id": "legacy.hearing_profile_intensity",
+      "screen": "Sound Personalization",
+      "label": "Intensity",
+      "kind": "level",
+      "read": [
+        "legacy.prop.mimi_intensity.read"
+      ],
+      "write": [
+        "legacy.prop.mimi_intensity.write"
+      ],
+      "layout": "Dedicated characteristic MIMI_DSP_RATIO (62644d69-6d69-5261-7469-6f0000000000), 2-byte u16 BE / 32767 clamped 0..1. LegacyHeadphoneRepository write converts float x via toDspValue(round(x*0.8,2)) -> u16; read converts via toDspPercent(round(v/0.8,2)). Slider label mimi_profile_finetuning_intensity_slider_label = \"Intensity\".",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "defaults": "device-reported",
+      "evidence": "MIY strings.xml:667 mimi_profile_finetuning_intensity_slider_label = \"Intensity\"; LegacyProperty.MimiIntensity; LegacyHeadphoneRepository.toDspValue/toDspPercent lines 661-667; LegacyHeadphoneRepository.ASSUMED_CAPABILITIES MimiIntensity",
+      "status": "read",
+      "min": 0,
+      "max": 32767,
+      "unit": "u16 BE / 32767 = 0..1"
+    },
+    {
+      "id": "bhp.anc_mode",
+      "screen": "ANC Mode",
+      "label": "ANC Mode",
+      "kind": "choice",
+      "read": [
+        "bhp.21.read_status"
+      ],
+      "write": [
+        "bhp.03.write_settings"
+      ],
+      "layout": "BeyerSettings field 13 anc_mode enum (bhp.proto AncModes MODE_OFF=0, MODE_TRANSPARENCY=1, MODE_ANC=2); offered only when settings metadata advertises the enum bits. Label ANC Mode from MIY settings_label_anc_mode -> voice_groups_anc; value labels Off/Transparent/On from MIY anc strings.",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)"
+      ],
+      "defaults": "device-reported",
+      "evidence": "MIY strings.xml settings_label_anc_mode -> voice_groups_anc = \"ANC Mode\", anc_off/anc_transparent/anc_on; bhp.proto BeyerSettings.AncModes; BhpProtosExtensionsKt AncModes<->AncMode",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "Transparent",
+        "2": "On"
+      }
+    },
+    {
+      "id": "bhp.equalizer_bank",
+      "screen": "Equalizer",
+      "label": "Equalizer",
+      "kind": "eq",
+      "read": [
+        "bhp.02.read_settings"
+      ],
+      "write": [
+        "bhp.03.write_settings"
+      ],
+      "layout": "BeyerSettings field 10 eq_bank enum 0..6: 0 Original, 1 Bass boost, 2 Warm, 3 Smooth treble, 4 V-shape, 5 Speech, 6 Brilliance; metadata field 10 enum bitmask gates offered values. Labels from MIY eq_preset_* strings.",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "defaults": "Original (equalizer off)",
+      "evidence": "MIY strings.xml eq_preset_original, eq_preset_bass_boost, eq_preset_warm, eq_preset_smooth_treble, eq_preset_v_shape, eq_preset_speech, eq_preset_brilliance; bhp.proto BeyerSettings.UserEQBank field 10",
+      "status": "read",
+      "values": {
+        "0": "Original",
+        "1": "Bass boost",
+        "2": "Warm",
+        "3": "Smooth treble",
+        "4": "V-shape",
+        "5": "Speech",
+        "6": "Brilliance"
+      }
+    },
+    {
+      "id": "bhp.custom_eq",
+      "screen": "Equalizer",
+      "label": "Configuration",
+      "kind": "eq",
+      "read": [
+        "bhp.26.read_eq"
+      ],
+      "write": [
+        "bhp.27.write_eq"
+      ],
+      "layout": "Equalizer configuration screen title strings equalizer_config_title = \"Configuration\"; settings entry string settings_label_custom_equalizer = \"Custom\". BeyerMessage field 18 BeyerCustomEq with field 1 repeated packed int32 gains in 1/60 dB; range, step and band centers come from BeyerSettingsMetaInfo field 26 (CustomEq).",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "defaults": "device-reported",
+      "evidence": "MIY strings.xml equalizer_config_title = \"Configuration\", settings_label_custom_equalizer = \"Custom\"; bhp.proto BeyerMessage field 18 BeyerCustomEq, BeyerSettingsMetaInfo field 26; BhpHeadphoneRepository WRITE_EQ/READ_EQ",
+      "status": "read"
+    },
+    {
+      "id": "bhp.voice_prompts",
+      "screen": "Voice prompts",
+      "label": "Voice prompts",
+      "kind": "toggle",
+      "read": [
+        "bhp.02.read_settings"
+      ],
+      "write": [
+        "bhp.03.write_settings"
+      ],
+      "layout": "BeyerSettings field 4 vp_global_disable INVERTED boolean: wire 0 = voice prompts enabled (UI On), wire 1 = disabled (UI Off). UI label view_information_settings_label_voiceprompt = \"Voice prompts\".",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "defaults": "device-reported",
+      "evidence": "MIY strings.xml view_information_settings_label_voiceprompt = \"Voice prompts\"; bhp.proto BeyerSettings field 4 vp_global_disable [default=false]; BhpProtosExtensionsKt settings mapping",
+      "status": "read",
+      "values": {
+        "0": "On",
+        "1": "Off"
+      }
+    },
+    {
+      "id": "bhp.voice_prompt_language",
+      "screen": "Language",
+      "label": "Language",
+      "kind": "choice",
+      "read": [
+        "bhp.02.read_settings"
+      ],
+      "write": [
+        "bhp.03.write_settings"
+      ],
+      "layout": "BeyerSettings field 2 vp_language_slot (VoicePromptLanguageSlot SLOT_0=0 English, SLOT_1=1 German); label voiceprompts_language = \"Language\".",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "defaults": "device-reported",
+      "evidence": "MIY strings.xml voiceprompts_language = \"Language\", voiceprompt_language_english/german; bhp.proto VoicePromptLanguageSlot; BhpProtosExtensionsKt asBdProperty/toBhpVpSlot",
+      "status": "read",
+      "values": {
+        "0": "English",
+        "1": "German"
+      }
+    },
+    {
+      "id": "bhp.voice_prompt_groups",
+      "screen": "Activated voice prompts",
+      "label": "Activated voice prompts",
+      "kind": "list",
+      "read": [
+        "bhp.02.read_settings"
+      ],
+      "write": [
+        "bhp.03.write_settings"
+      ],
+      "layout": "BeyerSettings field 8 vp_group_disable is a protobuf message of bool disable flags, not a bitmask: battery=field 2 (default false), connect_state=field 3 (default false), audio_codec=field 4 (default true), anc_transparency=field 5 (default false); reserved 1/6/7. Each bool true means that group is disabled; MIY toBhpVpGroup writes all four explicitly and parses them back to the enabled set. Labels: Battery level, Bluetooth® connection, Audio Codec, ANC Mode.",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "defaults": "device-reported",
+      "evidence": "MIY strings.xml voiceprompts_groups, voice_groups_* (\"Bluetooth® connection\"); bhp.proto BeyerSettings.VpGroupDisable fields 2-5 defaults; BhpProtosExtensionsKt toBhpVpGroup",
+      "status": "read",
+      "values": {
+        "2": "Battery level",
+        "3": "Bluetooth® connection",
+        "4": "Audio Codec",
+        "5": "ANC Mode"
+      }
+    },
+    {
+      "id": "bhp.sidetone",
+      "screen": "Sidetone",
+      "label": "Sidetone",
+      "kind": "toggle",
+      "read": [
+        "bhp.02.read_settings"
+      ],
+      "write": [
+        "bhp.03.write_settings"
+      ],
+      "layout": "BeyerSettings field 9 sidetone_enable boolean (1 On, 0 Off). Label MIY sidetone = \"Sidetone\".",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "defaults": "device-reported",
+      "evidence": "MIY strings.xml sidetone = \"Sidetone\"; bhp.proto BeyerSettings field 9 sidetone_enable [default=false]",
+      "status": "read",
+      "values": {
+        "1": "On",
+        "0": "Off"
+      }
+    },
+    {
+      "id": "bhp.led_brightness",
+      "screen": "LED Brightness",
+      "label": "LED Brightness",
+      "kind": "choice",
+      "read": [
+        "bhp.02.read_settings"
+      ],
+      "write": [
+        "bhp.03.write_settings"
+      ],
+      "layout": "BeyerSettings field 3 led_dimming enum LEVEL_0..LEVEL_9 (0..9). Read map (BhpProtosExtensionsKt.getLedBrightnessLevel lines 499-509): LEVEL_0/1 -> high, LEVEL_2/3/4 -> medium, LEVEL_5..9 -> low. Write map (toBhpLedDimming lines 511-524): low -> LEVEL_0 (0), medium -> LEVEL_2 (2), high -> LEVEL_5 (5). App labels are strings settings_led_brightness_high/medium/low = \"high\"/\"medium\"/\"low\".",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "defaults": "device-reported",
+      "evidence": "MIY strings.xml settings_label_led_brightness = \"LED Brightness\", settings_led_brightness_low/medium/high; BhpProtosExtensionsKt.java:499-524 getLedBrightnessLevel/toBhpLedDimming; bhp.proto field 3 led_dimming",
+      "status": "read",
+      "values": {
+        "0": "high",
+        "1": "high",
+        "2": "medium",
+        "3": "medium",
+        "4": "medium",
+        "5": "low",
+        "6": "low",
+        "7": "low",
+        "8": "low",
+        "9": "low"
+      }
+    },
+    {
+      "id": "bhp.multipoint",
+      "screen": "Multi point mode",
+      "label": "Multi point mode",
+      "kind": "choice",
+      "read": [
+        "bhp.02.read_settings"
+      ],
+      "write": [
+        "bhp.03.write_settings"
+      ],
+      "layout": "BeyerSettings field 21 multipoint_mode: 0 Single, 1 Multi, 2 Barge-in. Label MIY settings_label_multi_point = \"Multi point mode\"; value strings settings_multi_point_single/multi/barge_in = \"Single\"/\"Multi\"/\"Barge-in\".",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "defaults": "device-reported",
+      "evidence": "MIY strings.xml settings_label_multi_point = \"Multi point mode\", settings_multi_point_single/multi/barge_in; bhp.proto BeyerSettings field 21 multipoint_mode",
+      "status": "read",
+      "values": {
+        "0": "Single",
+        "1": "Multi",
+        "2": "Barge-in"
+      }
+    },
+    {
+      "id": "bhp.enhancement_mode",
+      "screen": "Enhancement Mode",
+      "label": "Enhancement Mode",
+      "kind": "toggle",
+      "read": [
+        "bhp.02.read_settings"
+      ],
+      "write": [
+        "bhp.03.write_settings"
+      ],
+      "layout": "BeyerSettings field 12 enhancement_mode_enable boolean, default true",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "defaults": "true (bhp.proto default)",
+      "evidence": "bhp.proto BeyerSettings.enhancement_mode_enable; MIY strings settings_label_enhancement_mode",
+      "status": "read",
+      "values": {
+        "1": "On",
+        "0": "Off"
+      }
+    },
+    {
+      "id": "bhp.gaming_mode",
+      "screen": "Gaming Mode",
+      "label": "Gaming Mode",
+      "kind": "toggle",
+      "read": [
+        "bhp.02.read_settings"
+      ],
+      "write": [
+        "bhp.03.write_settings"
+      ],
+      "layout": "BeyerSettings field 14 gaming_mode_enable boolean",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "defaults": "device-reported",
+      "evidence": "bhp.proto BeyerSettings.gaming_mode_enable; MIY strings settings_label_gaming_mode",
+      "status": "read",
+      "values": {
+        "1": "On",
+        "0": "Off"
+      }
+    },
+    {
+      "id": "bhp.auto_shutdown_anc",
+      "screen": "Auto Power-Off ANC",
+      "label": "Auto Power-Off ANC",
+      "kind": "toggle",
+      "read": [
+        "bhp.02.read_settings"
+      ],
+      "write": [
+        "bhp.03.write_settings"
+      ],
+      "layout": "BeyerSettings field 19 auto_shutdown_for_anc_modes_enable boolean [default=false]. Label MIY settings_label_auto_shutdown_anc = \"Auto Power-Off ANC\".",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "defaults": "device-reported",
+      "evidence": "MIY strings.xml settings_label_auto_shutdown_anc = \"Auto Power-Off ANC\"; bhp.proto BeyerSettings field 19",
+      "status": "read",
+      "values": {
+        "1": "On",
+        "0": "Off"
+      }
+    },
+    {
+      "id": "bhp.auto_shutdown",
+      "screen": "Automatic Shutdown",
+      "label": "Automatic Shutdown",
+      "kind": "choice",
+      "read": [
+        "bhp.02.read_settings"
+      ],
+      "write": [
+        "bhp.03.write_settings"
+      ],
+      "layout": "BeyerSettings field 20 auto_shutdown_timeout_minutes uint32. Read map (BhpProtosExtensionsKt.autoShutdown lines 312-322): 0 -> Off, 1..5 -> Fast, 6..15 -> Medium, >15 -> Slow. Write map (lines 324-343): Off=0, Fast=5, Medium=15, Slow=30. App labels: Off/Fast/Medium/Slow from settings_auto_shutdown_* strings; label settings_label_auto_shutdown = \"Automatic Shutdown\".",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "defaults": "device-reported",
+      "evidence": "MIY strings.xml settings_label_auto_shutdown = \"Automatic Shutdown\"; BhpProtosExtensionsKt.java:312-343 autoShutdown get/set; bhp.proto BeyerSettings field 20",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "5": "Fast",
+        "15": "Medium",
+        "30": "Slow"
+      }
+    },
+    {
+      "id": "bhp.auto_pause_out_of_ear",
+      "screen": "Out-Of-Ear Auto-Pause",
+      "label": "Out-Of-Ear Auto-Pause",
+      "kind": "toggle",
+      "read": [
+        "bhp.02.read_settings"
+      ],
+      "write": [
+        "bhp.03.write_settings"
+      ],
+      "layout": "BeyerSettings field 22 auto_pause_out_of_ear_disable INVERTED boolean: wire 0 = enabled (UI On), wire 1 = disabled (UI Off). Label MIY settings_label_tws_auto_pause = \"Out-Of-Ear Auto-Pause\".",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "defaults": "device-reported",
+      "evidence": "MIY strings.xml settings_label_tws_auto_pause = \"Out-Of-Ear Auto-Pause\"; bhp.proto BeyerSettings field 22 auto_pause_out_of_ear_disable [default=false]",
+      "status": "read",
+      "values": {
+        "0": "On",
+        "1": "Off"
+      }
+    },
+    {
+      "id": "bhp.gesture_map",
+      "screen": "Touch controls",
+      "label": "Touch controls",
+      "kind": "gesture_map",
+      "read": [
+        "bhp.22.read_input_pattern_config_meta_info",
+        "bhp.23.read_input_pattern_config"
+      ],
+      "write": [
+        "bhp.24.write_input_pattern_config"
+      ],
+      "layout": "InputPatternConfig entries: repeated field 1; each entry pattern(1), tws_side_filter(2), state_mask(3), event(4). Screen title touch_presets_title = \"Touch controls\"; tab home_tab_title_touch = \"Touch\"; presets Complete/Focus/Custom (touch_presets_*); side filter labels Both/Left/Right; MIY sets next_entry_offset_ix, do_commit on last chunk, config_app_identifier and is_custom_config; preserve entries outside edit. Pattern wire 3 and 4 both display as the single app label \"tap & hold\" (wire 3 = long press MFB_LP, wire 4 = repeat while held MFB_LP_REPEAT).",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "defaults": "Complete preset (touch_presets_name_default), with Focus on-the-go and Custom presets present in records",
+      "evidence": "MIY strings.xml touch_presets_title = \"Touch controls\", home_tab_title_touch = \"Touch\", touch_presets_tap1x \"tap 1 x\", tap2x \"tap 2 x\", tap3x \"tap 3 x\", tap1x_and_hold \"tap & hold\", tap2x_and_hold \"tap 2 x & hold\", touch_presets_action_*; bhp.proto InputPatternConfig; BhpHeadphoneRepository input pattern read/write",
+      "status": "read",
+      "slots": [
+        {
+          "label": "tap 1 x",
+          "wire": 0
+        },
+        {
+          "label": "tap 2 x",
+          "wire": 1
+        },
+        {
+          "label": "tap 3 x",
+          "wire": 2
+        },
+        {
+          "label": "tap & hold",
+          "wire": 3,
+          "role": "long press (MFB_LP)"
+        },
+        {
+          "label": "tap & hold",
+          "wire": 4,
+          "role": "repeat while held (MFB_LP_REPEAT)"
+        },
+        {
+          "label": "tap 2 x & hold",
+          "wire": 6
+        }
+      ],
+      "actions": {
+        "0": "-",
+        "1": "Play/Pause",
+        "2": "Next track",
+        "3": "Previous track",
+        "4": "Volume up",
+        "5": "Volume down",
+        "6": "Accept Call",
+        "7": "Reject Call",
+        "8": "End/reject call",
+        "9": "Cycle Call",
+        "10": "Voice assistant",
+        "11": "Abort Assistant",
+        "12": "ANC mode"
+      }
+    },
+    {
+      "id": "modern.anc_mode",
+      "screen": "ANC Mode",
+      "label": "ANC Mode",
+      "kind": "choice",
+      "read": [
+        "modern.get_anc_mode"
+      ],
+      "write": [
+        "modern.set_anc_mode"
+      ],
+      "layout": "SET_ANC_MODE 1 byte EnumC3135d serialized value; GET reply first byte",
+      "models": [
+        "AMIRON 100",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AVENTHO Y",
+        "MMX 230 wireless"
+      ],
+      "defaults": "device-reported",
+      "evidence": "p194p5.EnumC3135d; ed.d label helpers; current strings anc_off/transparency/anc_mode",
+      "status": "read",
+      "values": {
+        "0": "ANC Off",
+        "1": "Transparency",
+        "2": "ANC On"
+      }
+    },
+    {
+      "id": "modern.anc_on_mode",
+      "screen": "ANC Mode",
+      "label": "Adaptive",
+      "kind": "choice",
+      "read": [
+        "modern.get_anc_on_mode"
+      ],
+      "write": [
+        "modern.set_anc_on_mode"
+      ],
+      "layout": "SET_ANC_ON_MODE 1 byte EnumC3141g serialized value: 0 Non Adaptive, 1 Adaptive",
+      "models": [
+        "AMIRON 300"
+      ],
+      "defaults": "device-reported",
+      "evidence": "p194p5.EnumC3141g; current strings adaptive/non_adaptive",
+      "status": "read",
+      "values": {
+        "0": "Non Adaptive",
+        "1": "Adaptive"
+      }
+    },
+    {
+      "id": "modern.eq_mode",
+      "screen": "Equalizer",
+      "label": "Equalizer",
+      "kind": "eq",
+      "read": [
+        "modern.get_eq_mode"
+      ],
+      "write": [
+        "modern.set_eq_mode"
+      ],
+      "layout": "SET_EQ_MODE 1 byte bank id; GET reply first byte bank id; bank 5 is the user EQ bank whose UI label is dynamic \"My EQ %d\" (eq_mode_user_new_name) under \"My EQs\" (my_eqs); other labels are current strings.xml preset names.",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "defaults": "device-reported",
+      "evidence": "current 3.1 strings.xml equalizer = \"Equalizer\", my_eqs = \"My EQs\", eq_mode_user_new_name = \"My EQ %d\", preset names; p107i3.K.h0 EQ bank label mapping; p274w5.C serializer/parser",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "Rock",
+        "2": "Jazz",
+        "3": "Classical",
+        "4": "Pop",
+        "5": "My EQ",
+        "6": "Bass",
+        "7": "Smooth",
+        "8": "Loudness",
+        "9": "Neutral",
+        "10": "Speech",
+        "11": "Shooting Games",
+        "12": "Battle Royale Games",
+        "13": "Adventure Games",
+        "14": "Racing Games",
+        "15": "Strategy Games",
+        "16": "Podcast",
+        "17": "Competitive Games"
+      }
+    },
+    {
+      "id": "modern.custom_eq_5band",
+      "screen": "Equalizer",
+      "label": "My EQ",
+      "kind": "eq",
+      "read": [
+        "modern.get_user_eq_configuration"
+      ],
+      "write": [
+        "modern.set_user_eq_configuration"
+      ],
+      "layout": "Gain vector in model band order; formats: VERIO 200/AMIRON 100/AMIRON 200/AMIRON 300 signed int8 whole dB; AMIRON ZERO/AVENTHO 100/AVENTHO 200/AVENTHO Y/MMX 100/130/150/230 signed int16 BE at 60 units/dB; band centers per model in models.json; app slider ranges ±4 or ±6 dB and steps per model",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "defaults": "factory curve flat (Off/zeroes); reference curves per model listed in PROTOCOL.md",
+      "evidence": "current 3.1 strings.xml equalizer, my_eqs \"My EQs\", eq_mode_user_new_name \"My EQ %d\", add_my_eq \"Add my EQ\"; p274w5.C SET_USER_EQ_CONFIGURATION serialization; controller classes",
+      "status": "read"
+    },
+    {
+      "id": "modern.custom_eq_aventho300",
+      "screen": "Equalizer",
+      "label": "My EQ",
+      "kind": "eq",
+      "read": [
+        "modern.get_user_eq_configuration"
+      ],
+      "write": [
+        "modern.set_user_eq_configuration"
+      ],
+      "layout": "AVENTHO 300 controller has separate per-band setter through Qualcomm Music Processing vendor 001D feature 05 command 06: payload startIndex,endIndex (zero-based byte each) + signed int16 BE gain in 1/60 dB; band 2 at -1.5 dB = 02 02 FF A6; bank selector still uses SET_EQ_MODE",
+      "models": [
+        "AVENTHO 300"
+      ],
+      "defaults": "device-reported",
+      "evidence": "current 3.1 strings.xml my_eqs/eq_mode_user_new_name; D6.G6 controller; D6.C0233a3 band setter; p007a6 Music Processing; p274w5.C user EQ serialization",
+      "status": "read"
+    },
+    {
+      "id": "modern.low_latency",
+      "screen": "Low Latency",
+      "label": "Low Latency",
+      "kind": "choice",
+      "read": [
+        "modern.get_low_latency_mode"
+      ],
+      "write": [
+        "modern.set_low_latency_mode"
+      ],
+      "layout": "SET_LOW_LATENCY_MODE 1 byte EnumC3177y0 serialized value; GET reply first byte; labels rendered by ed.d.k",
+      "models": [
+        "AMIRON 100",
+        "AMIRON 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "MMX 100 wireless",
+        "MMX 130 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y"
+      ],
+      "defaults": "device-reported",
+      "evidence": "p194p5.EnumC3177y0; ed.d.k; current strings low_latency_mode/music_mode/gaming_mode",
+      "status": "read",
+      "values": {
+        "0": "Music Mode",
+        "1": "Gaming Mode"
+      }
+    },
+    {
+      "id": "modern.led_brightness",
+      "screen": "LED Brightness",
+      "label": "LED Brightness",
+      "kind": "choice",
+      "read": [
+        "modern.get_led_brightness"
+      ],
+      "write": [
+        "modern.set_led_brightness"
+      ],
+      "layout": "SET_LED_BRIGHTNESS 1 byte EnumC3169u0 serialized value; GET reply first byte; label helper ed.d.N",
+      "models": [
+        "AVENTHO 300"
+      ],
+      "defaults": "device-reported",
+      "evidence": "p194p5.EnumC3169u0; ed.d.N; current strings led_brightness / very_dark / moderate / bright",
+      "status": "read",
+      "values": {
+        "0": "Dark",
+        "1": "Moderate",
+        "2": "Bright"
+      }
+    },
+    {
+      "id": "modern.bluetooth_led",
+      "screen": "Bluetooth LED",
+      "label": "Bluetooth LED",
+      "kind": "toggle",
+      "read": [
+        "modern.get_bluetooth_led_mode"
+      ],
+      "write": [
+        "modern.set_bluetooth_led_mode"
+      ],
+      "layout": "SET_BLUETOOTH_LED_MODE 1 byte EnumC3176y serialized value; GET reply first byte",
+      "models": [
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "defaults": "device-reported",
+      "evidence": "p194p5.EnumC3176y; ed.d.L; current strings bluetooth_led_description",
+      "status": "read",
+      "values": {
+        "0": "On",
+        "1": "Off"
+      }
+    },
+    {
+      "id": "modern.auto_shutdown",
+      "screen": "Auto Shutdown",
+      "label": "Auto Shutdown",
+      "kind": "level",
+      "read": [
+        "modern.get_auto_shutdown_time"
+      ],
+      "write": [
+        "modern.set_auto_shutdown_time"
+      ],
+      "layout": "SET_AUTO_SHUTDOWN_TIME: 1 byte when minutes <=255, else 2 bytes BE [high, low]; GET reply duration",
+      "models": [
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "defaults": "Never (0) shown by string auto_power_off_never; app offers model durations from controller state",
+      "evidence": "p274w5.C serializer for SET_AUTO_SHUTDOWN_TIME; ed.d.K; current strings auto_power_off/never/minutes",
+      "status": "read",
+      "min": 0,
+      "max": 65535,
+      "unit": "minutes (0 = Never)"
+    },
+    {
+      "id": "modern.device_name",
+      "screen": "Device name",
+      "label": "Device name",
+      "kind": "text",
+      "read": [
+        "modern.get_device_name"
+      ],
+      "write": [
+        "modern.set_device_name"
+      ],
+      "layout": "SET_DEVICE_NAME: UTF-8 bytes; UI rejects empty and limits under 32 characters; device warns it reboots after changing the name",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "defaults": "device-reported",
+      "evidence": "p274w5.C serializer; current strings device_name/device_name_empty_error_message/device_name_length_error_message/device_name_reboot_warning",
+      "status": "read"
+    },
+    {
+      "id": "modern.voice_assistant",
+      "screen": "Voice Assistant",
+      "label": "Voice Assistant",
+      "kind": "choice",
+      "read": [
+        "modern.get_selected_voice_assistant"
+      ],
+      "write": [
+        "modern.set_selected_voice_assistant"
+      ],
+      "layout": "SET_SELECTED_VOICE_ASSISTANT 1 byte Q0 serialized value; GET reply byte",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "defaults": "device-reported",
+      "evidence": "p194p5.Q0 serialized values; current strings voice_assistant; controller feature strings",
+      "status": "read",
+      "values": {
+        "0": "Default",
+        "1": "None"
+      }
+    },
+    {
+      "id": "modern.prompt_language",
+      "screen": "Prompt language",
+      "label": "Prompt language",
+      "kind": "choice",
+      "read": [
+        "modern.get_prompt_language"
+      ],
+      "write": [
+        "modern.set_prompt_language"
+      ],
+      "layout": "SET_PROMPT_LANGUAGE 1 byte M0 serialized value: 1 Chinese, 2 English, 3 German; current strings note language change reboots device",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "defaults": "device-reported",
+      "evidence": "p194p5.M0; ed.d.Q; current strings prompt_language/voice_prompts_reboot_required",
+      "status": "read",
+      "values": {
+        "1": "Chinese",
+        "2": "English",
+        "3": "German"
+      }
+    },
+    {
+      "id": "modern.voice_prompts_state",
+      "screen": "Voice Prompts",
+      "label": "Voice Prompts",
+      "kind": "toggle",
+      "read": [
+        "modern.get_prompt_sound_state"
+      ],
+      "write": [
+        "modern.set_prompt_sound_state"
+      ],
+      "layout": "SET_PROMPT_SOUND_STATE 1 byte O0 serialized value: 0 On, 1 Off",
+      "models": [
+        "AMIRON 100",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "defaults": "device-reported",
+      "evidence": "p194p5.O0; ed.d.P; current strings voice_prompts / state_*",
+      "status": "read",
+      "values": {
+        "0": "On",
+        "1": "Off"
+      }
+    },
+    {
+      "id": "modern.enabled_prompts_v1",
+      "screen": "Voice Prompts",
+      "label": "Voice Prompts",
+      "kind": "list",
+      "read": [
+        "modern.get_enabled_voice_prompts"
+      ],
+      "write": [
+        "modern.set_enabled_voice_prompts"
+      ],
+      "layout": "Payload first byte 00 then repeated entry byte (type<<2)|status; type y enum 0..16; status Z0 ON=0/OFF=1",
+      "models": [
+        "AMIRON 100",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "defaults": "device-reported",
+      "evidence": "p194p5.y/Z0; p000a/G5.j prompt label mapping; current strings voice_prompt_types_description_v1",
+      "status": "read",
+      "values": {
+        "0": "Power Off",
+        "1": "Power On",
+        "2": "Battery Low",
+        "3": "ANC On",
+        "4": "Transparency",
+        "5": "ANC Off",
+        "6": "Pairing",
+        "7": "Connected",
+        "8": "Volume Up Max",
+        "9": "Volume Down Min",
+        "10": "Ringtone",
+        "11": "Single Tap",
+        "12": "Double Tap",
+        "13": "Triple Tap",
+        "14": "Ear Connected",
+        "15": "Double Tap and Hold",
+        "16": "Disconnected"
+      }
+    },
+    {
+      "id": "modern.enabled_prompts_v2",
+      "screen": "Voice Prompts",
+      "label": "Voice Prompts",
+      "kind": "list",
+      "read": [
+        "modern.get_enabled_voice_prompts"
+      ],
+      "write": [
+        "modern.set_enabled_voice_prompts"
+      ],
+      "layout": "Payload first byte 00 then repeated entry byte (type<<2)|status; type A enum 1..9; status Z0 ON=0/OFF=1",
+      "models": [
+        "VERIO 200"
+      ],
+      "defaults": "device-reported",
+      "evidence": "p194p5.A/Z0; p000a/G5.j prompt label mapping; current strings voice_prompt_types_description_v2",
+      "status": "read",
+      "values": {
+        "1": "Power ON/OFF",
+        "2": "Battery State",
+        "3": "Bluetooth Connection",
+        "4": "ANC Mode",
+        "5": "Audio Codec",
+        "6": "Connection",
+        "7": "Transparency",
+        "8": "Sidetone",
+        "9": "Microphone"
+      }
+    },
+    {
+      "id": "modern.sidetone",
+      "screen": "Sidetone",
+      "label": "Sidetone",
+      "kind": "toggle",
+      "read": [
+        "modern.get_sidetone_mode"
+      ],
+      "write": [
+        "modern.set_sidetone_mode"
+      ],
+      "layout": "SET_SIDETONE_MODE 1 byte U0 serialized value: 0 On, 1 Off",
+      "models": [
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y"
+      ],
+      "defaults": "device-reported",
+      "evidence": "p194p5.U0; ed.d.P; current strings sidetone / sidetone_description",
+      "status": "read",
+      "values": {
+        "0": "On",
+        "1": "Off"
+      }
+    },
+    {
+      "id": "modern.wearing_detection",
+      "screen": "Wearing Detection",
+      "label": "Wearing Detection",
+      "kind": "toggle",
+      "read": [
+        "modern.get_wearing_detection_config"
+      ],
+      "write": [
+        "modern.set_wearing_detection_config"
+      ],
+      "layout": "Packed byte: (stateValue & 3) | (function.serializedValue << 2); state e1 ON=0/OFF=1; function g1 enum AUTO_PAUSE_PLAY_MUSIC=0, AUTO_HANG_UP_CALL=1, AUTO_DISABLE_TOUCHPAD=2, AUTO_PLAY_PAUSE_MUSIC=3, others 4..6 in p194p5.g1; each config byte encodes one state/function pair. UI strings: wearing_detection_header \"Wearing Detection\", wearing_detection_description, turn_off_touchpad_automatically \"Turn Off Touchpad automatically\".",
+      "models": [
+        "AMIRON 100",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AMIRON ZERO"
+      ],
+      "defaults": "device-reported",
+      "evidence": "current 3.1 strings.xml wearing_detection / wearing_detection_header / wearing_detection_description / wearing_detection_description_headset / turn_off_touchpad_automatically; p194p5.e1/g1; p274w5.C serializer/parser",
+      "status": "read",
+      "values": {
+        "0": "On",
+        "1": "Off"
+      }
+    },
+    {
+      "id": "modern.prompt_volume",
+      "screen": "Voice Prompts",
+      "label": "Voice Prompts volume",
+      "kind": "level",
+      "read": [
+        "modern.get_voice_prompts_volume_level"
+      ],
+      "write": [
+        "modern.set_voice_prompts_volume_level"
+      ],
+      "layout": "1 unsigned byte volume value; slider bounds come from device/controller state",
+      "models": [
+        "MMX 150 wireless"
+      ],
+      "defaults": "device-reported",
+      "evidence": "p274w5.C serializer GET/SET_VOICE_PROMPTS_VOLUME_LEVEL; controller T6.K4 feature 'voice prompts volume'",
+      "status": "read",
+      "min": 0,
+      "max": 255,
+      "unit": "unsigned byte level"
+    },
+    {
+      "id": "modern.sidetone_gain",
+      "screen": "Sidetone",
+      "label": "Sidetone level",
+      "kind": "level",
+      "read": [
+        "modern.get_sidetone_gain"
+      ],
+      "write": [
+        "modern.set_sidetone_gain"
+      ],
+      "layout": "1 unsigned byte level; slider bounds come from device/controller state",
+      "models": [
+        "AVENTHO 300",
+        "MMX 150 wireless"
+      ],
+      "defaults": "device-reported",
+      "evidence": "p274w5.C serializer GET/SET_SIDETONE_GAIN; controllers D6.G6 and T6.K4",
+      "status": "read",
+      "min": 0,
+      "max": 255,
+      "unit": "unsigned byte level"
+    },
+    {
+      "id": "modern.dolby_atmos",
+      "screen": "Dolby",
+      "label": "Dolby",
+      "kind": "list",
+      "read": [
+        "modern.get_dolby_atmos_config"
+      ],
+      "write": [
+        "modern.set_dolby_atmos_config"
+      ],
+      "layout": "Packed byte per feature: (status & 3) | (feature << 2); features EnumC3144h0: STEREO_VIRTUALIZER 0, HEADTRACKER 1, LWH_ENABLE 2, REVERB_AMOUNT 3, RIR_ENABLE 4, HOP_ENABLE 5, IHT_WD_ENABLE 6; status EnumC3140f0: OFF 0, ON 1, ON_DAX2 2. Labels: screen string dolby = \"Dolby\"; descriptions spatializer_description and head_tracking_description; ed.d.M renders status OFF->\"Off\", ON->\"On\", third branch ON_DAX2 uses another resource (not resolved)",
+      "models": [
+        "AVENTHO 300"
+      ],
+      "defaults": "device-reported",
+      "evidence": "current 3.1 strings.xml dolby = \"Dolby\", spatializer_description, head_tracking_description; p194p5.EnumC3140f0/EnumC3144h0; p274w5.C serializer/parser; ed.d.M lines 257-281",
+      "status": "read",
+      "values": {
+        "0": "STEREO_VIRTUALIZER",
+        "1": "HEADTRACKER",
+        "2": "LWH_ENABLE",
+        "3": "REVERB_AMOUNT",
+        "4": "RIR_ENABLE",
+        "5": "HOP_ENABLE",
+        "6": "IHT_WD_ENABLE"
+      }
+    },
+    {
+      "id": "modern.audio_codec_ldac",
+      "screen": "Audio Codec",
+      "label": "Audio Codec",
+      "kind": "list",
+      "read": [
+        "modern.get_audio_codecs_configurations"
+      ],
+      "write": [
+        "modern.set_audio_codecs_configurations"
+      ],
+      "layout": "Packed byte: (status & 3) | (feature << 2); status EnumC3151l ON=0, OFF=1; LDAC feature EnumC3155n serialized value 0",
+      "models": [
+        "AMIRON 300"
+      ],
+      "defaults": "device-reported",
+      "evidence": "p194p5.EnumC3151l/EnumC3155n; p274w5.C serializer/parser; current strings audio_codec",
+      "status": "read",
+      "values": {
+        "0": "On",
+        "1": "Off"
+      }
+    },
+    {
+      "id": "modern.custom_keys_v1",
+      "screen": "Touch Guide",
+      "label": "Touch Guide",
+      "kind": "gesture_map",
+      "read": [
+        "modern.get_custom_key"
+      ],
+      "write": [
+        "modern.set_custom_key"
+      ],
+      "layout": "V1 payload 4 bytes: [(leftSingle<<4)|leftLong, (leftDouble<<4)|leftTriple, (rightSingle<<4)|rightLong, (rightDouble<<4)|rightTriple]; action values are per-gesture enums, low nibble pair order as listed; slots labels from current gesture strings",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200"
+      ],
+      "defaults": "device-reported",
+      "evidence": "p274w5.C SET_CUSTOM_KEY serializer V1 branches; A5.C0074i0 constructs V1 serializer for N4; p194p5 enums p/EnumC3818k/EnumC3812e/t; current strings gesture labels",
+      "status": "read",
+      "slots": [
+        {
+          "label": "Left Single Tap",
+          "position": "byte0 high nibble",
+          "pair": "single"
+        },
+        {
+          "label": "Left Hold 2s",
+          "position": "byte0 low nibble",
+          "pair": "long"
+        },
+        {
+          "label": "Left Double Tap",
+          "position": "byte1 high nibble",
+          "pair": "double"
+        },
+        {
+          "label": "Left Triple Tap",
+          "position": "byte1 low nibble",
+          "pair": "triple"
+        },
+        {
+          "label": "Right Single Tap",
+          "position": "byte2 high nibble",
+          "pair": "single"
+        },
+        {
+          "label": "Right Hold 2s",
+          "position": "byte2 low nibble",
+          "pair": "long"
+        },
+        {
+          "label": "Right Double Tap",
+          "position": "byte3 high nibble",
+          "pair": "double"
+        },
+        {
+          "label": "Right Triple Tap",
+          "position": "byte3 low nibble",
+          "pair": "triple"
+        }
+      ],
+      "actions": {
+        "single.0": "Play/Pause",
+        "single.1": "None",
+        "long.0": "Voice Assistant",
+        "long.1": "None",
+        "long.2": "Volume Up",
+        "long.3": "Volume Down",
+        "double.0": "Next Track",
+        "double.1": "Play/Pause",
+        "double.2": "Previous Track",
+        "double.3": "None",
+        "double.4": "Voice Assistant",
+        "double.5": "Switch ANC Mode",
+        "triple.0": "Previous Track",
+        "triple.1": "Play/Pause",
+        "triple.2": "Next Track",
+        "triple.3": "None",
+        "triple.4": "Voice Assistant",
+        "triple.5": "Switch ANC Mode"
+      }
+    },
+    {
+      "id": "modern.custom_keys_v2_earbud",
+      "screen": "Touch Guide",
+      "label": "Touch Guide",
+      "kind": "gesture_map",
+      "read": [
+        "modern.get_custom_key"
+      ],
+      "write": [
+        "modern.set_custom_key"
+      ],
+      "layout": "V2 payload two bytes per assignment: byte0=(target<<5)|pattern, byte1=action serialized value; earbud targets Left=0, Right=1; payload order follows the assignment map iterated by serializer; slot pair_byte0 shows byte0 value Slot labels are composed from exact current strings: side (Left/Right/MFB/Volume+/Volume-) + gesture (Single Tap/Double Tap/Triple Tap/Hold 2s/Single Press +\\nLongPress/Double Press +\\nLong Press/Four Tap).",
+      "models": [
+        "AMIRON 300",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "AVENTHO 300"
+      ],
+      "defaults": "device-reported",
+      "evidence": "p274w5.C SET_CUSTOM_KEY V2 serializer; p194p5.H/J/F enums; current strings gesture labels/sides",
+      "status": "read",
+      "slots": [
+        {
+          "label": "Left Single Tap",
+          "target": 0,
+          "pattern": 0,
+          "pair_byte0": 0
+        },
+        {
+          "label": "Left Double Tap",
+          "target": 0,
+          "pattern": 1,
+          "pair_byte0": 1
+        },
+        {
+          "label": "Left Triple Tap",
+          "target": 0,
+          "pattern": 2,
+          "pair_byte0": 2
+        },
+        {
+          "label": "Left Hold 2s",
+          "target": 0,
+          "pattern": 3,
+          "pair_byte0": 3
+        },
+        {
+          "label": "Left Single Press +\nLongPress",
+          "target": 0,
+          "pattern": 4,
+          "pair_byte0": 4
+        },
+        {
+          "label": "Left Double Press +\nLong Press",
+          "target": 0,
+          "pattern": 5,
+          "pair_byte0": 5
+        },
+        {
+          "label": "Left Four Tap",
+          "target": 0,
+          "pattern": 6,
+          "pair_byte0": 6
+        },
+        {
+          "label": "Right Single Tap",
+          "target": 1,
+          "pattern": 0,
+          "pair_byte0": 32
+        },
+        {
+          "label": "Right Double Tap",
+          "target": 1,
+          "pattern": 1,
+          "pair_byte0": 33
+        },
+        {
+          "label": "Right Triple Tap",
+          "target": 1,
+          "pattern": 2,
+          "pair_byte0": 34
+        },
+        {
+          "label": "Right Hold 2s",
+          "target": 1,
+          "pattern": 3,
+          "pair_byte0": 35
+        },
+        {
+          "label": "Right Single Press +\nLongPress",
+          "target": 1,
+          "pattern": 4,
+          "pair_byte0": 36
+        },
+        {
+          "label": "Right Double Press +\nLong Press",
+          "target": 1,
+          "pattern": 5,
+          "pair_byte0": 37
+        },
+        {
+          "label": "Right Four Tap",
+          "target": 1,
+          "pattern": 6,
+          "pair_byte0": 38
+        }
+      ],
+      "actions": {
+        "0": "None",
+        "1": "Play/Pause",
+        "2": "Next Track",
+        "3": "Previous Track",
+        "4": "Voice Assistant",
+        "5": "Volume Up",
+        "6": "Volume Down",
+        "7": "Switch ANC Mode",
+        "8": "Transparency\non/off",
+        "9": "Switch Audio Source"
+      }
+    },
+    {
+      "id": "modern.custom_keys_v2_headset",
+      "screen": "Touch Guide",
+      "label": "Touch Guide",
+      "kind": "gesture_map",
+      "read": [
+        "modern.get_custom_key"
+      ],
+      "write": [
+        "modern.set_custom_key"
+      ],
+      "layout": "V2 payload two bytes per assignment: byte0=(target<<5)|pattern, byte1=action serialized value; headset targets MFB=0, Volume+=1, Volume-=2; payload order follows the assignment map; slot pair_byte0 shows byte0 value Slot labels are composed from exact current strings: side (Left/Right/MFB/Volume+/Volume-) + gesture (Single Tap/Double Tap/Triple Tap/Hold 2s/Single Press +\\nLongPress/Double Press +\\nLong Press/Four Tap).",
+      "models": [
+        "AVENTHO 100",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "defaults": "device-reported",
+      "evidence": "p274w5.C SET_CUSTOM_KEY V2 serializer; controllers W5/K4/C1744c6/C0661p6/R4/O4 touch control feature; p194p5.H/J/F enums; current strings gesture labels/sides",
+      "status": "read",
+      "slots": [
+        {
+          "label": "MFB Single Tap",
+          "target": 0,
+          "pattern": 0,
+          "pair_byte0": 0
+        },
+        {
+          "label": "MFB Double Tap",
+          "target": 0,
+          "pattern": 1,
+          "pair_byte0": 1
+        },
+        {
+          "label": "MFB Triple Tap",
+          "target": 0,
+          "pattern": 2,
+          "pair_byte0": 2
+        },
+        {
+          "label": "MFB Hold 2s",
+          "target": 0,
+          "pattern": 3,
+          "pair_byte0": 3
+        },
+        {
+          "label": "MFB Single Press +\nLongPress",
+          "target": 0,
+          "pattern": 4,
+          "pair_byte0": 4
+        },
+        {
+          "label": "MFB Double Press +\nLong Press",
+          "target": 0,
+          "pattern": 5,
+          "pair_byte0": 5
+        },
+        {
+          "label": "MFB Four Tap",
+          "target": 0,
+          "pattern": 6,
+          "pair_byte0": 6
+        },
+        {
+          "label": "Volume+ Single Tap",
+          "target": 1,
+          "pattern": 0,
+          "pair_byte0": 32
+        },
+        {
+          "label": "Volume+ Double Tap",
+          "target": 1,
+          "pattern": 1,
+          "pair_byte0": 33
+        },
+        {
+          "label": "Volume+ Triple Tap",
+          "target": 1,
+          "pattern": 2,
+          "pair_byte0": 34
+        },
+        {
+          "label": "Volume+ Hold 2s",
+          "target": 1,
+          "pattern": 3,
+          "pair_byte0": 35
+        },
+        {
+          "label": "Volume+ Single Press +\nLongPress",
+          "target": 1,
+          "pattern": 4,
+          "pair_byte0": 36
+        },
+        {
+          "label": "Volume+ Double Press +\nLong Press",
+          "target": 1,
+          "pattern": 5,
+          "pair_byte0": 37
+        },
+        {
+          "label": "Volume+ Four Tap",
+          "target": 1,
+          "pattern": 6,
+          "pair_byte0": 38
+        },
+        {
+          "label": "Volume- Single Tap",
+          "target": 2,
+          "pattern": 0,
+          "pair_byte0": 64
+        },
+        {
+          "label": "Volume- Double Tap",
+          "target": 2,
+          "pattern": 1,
+          "pair_byte0": 65
+        },
+        {
+          "label": "Volume- Triple Tap",
+          "target": 2,
+          "pattern": 2,
+          "pair_byte0": 66
+        },
+        {
+          "label": "Volume- Hold 2s",
+          "target": 2,
+          "pattern": 3,
+          "pair_byte0": 67
+        },
+        {
+          "label": "Volume- Single Press +\nLongPress",
+          "target": 2,
+          "pattern": 4,
+          "pair_byte0": 68
+        },
+        {
+          "label": "Volume- Double Press +\nLong Press",
+          "target": 2,
+          "pattern": 5,
+          "pair_byte0": 69
+        },
+        {
+          "label": "Volume- Four Tap",
+          "target": 2,
+          "pattern": 6,
+          "pair_byte0": 70
+        }
+      ],
+      "actions": {
+        "0": "None",
+        "1": "Play/Pause",
+        "2": "Next Track",
+        "3": "Previous Track",
+        "4": "Voice Assistant",
+        "5": "Volume Up",
+        "6": "Volume Down",
+        "7": "Switch ANC Mode",
+        "8": "Transparency\non/off",
+        "9": "Switch Audio Source"
+      }
+    },
+    {
+      "id": "modern.le_configs",
+      "screen": "LE",
+      "label": "LE",
+      "kind": "list",
+      "read": [
+        "modern.get_le_configs"
+      ],
+      "write": [
+        "modern.set_le_configs"
+      ],
+      "layout": "SET_LE_CONFIGS 1 byte packed configuration bits: fields C3165s0 googleFastPair and leAudio, each EnumC3173w0 ON=0 / OFF=1; serializer p274w5.C lines 2272-2285 sets bit0 = (googleFastPair==OFF) and bit1 = (leAudio==OFF); parser lines 875-908 reads bit0 and bit1 back into the two enum fields. Labels: ed.d.I renders ON/OFF; string google_fast_pair = \"Google Fast Pair\", google_fast_pair_tips notes the device reboots and cannot use Google Fast Pair simultaneously with LE Audio.",
+      "models": [
+        "AVENTHO 200"
+      ],
+      "defaults": "device-reported",
+      "evidence": "current 3.1 p194p5.C3165s0, EnumC3173w0 ON=0/OFF=1; p274w5.C serializer lines 2272-2285, parser lines 875-908; ed.d.I; current strings.xml google_fast_pair, google_fast_pair_tips",
+      "status": "read",
+      "values": {
+        "0": "ON",
+        "1": "OFF"
+      }
+    },
+    {
+      "id": "legacy.pause_audio_auto",
+      "screen": "Settings",
+      "label": "Pause audio automatically",
+      "kind": "toggle",
+      "read": [
+        "legacy.prop.gyro_state.read"
+      ],
+      "write": [
+        "legacy.prop.gyro_state.write"
+      ],
+      "layout": "Universal subproperty ID 10 + 1 boolean byte: 00 0A <00|01> (Off=0, On=1); read reply 00 0A <byte>. Lagoon ANC only (capabilities.json Lagoon ANC GyroTrackerOnOff 1018). BdPropertyExtensionsKt.getLabel case 5 (GyroSensorState) returns settings_label_pause_audio; getIcon case 5 returns ic_switch_pause_audio.",
+      "models": [
+        "Lagoon ANC"
+      ],
+      "defaults": "device-reported",
+      "evidence": "MIY strings.xml:999 settings_label_pause_audio -> strings.xml:1018 settings_pause_audio = \"Pause audio automatically\"; BdPropertyExtensionsKt.java:112-113 getLabel case 5; LegacyProperty.SubProperty.GyroSensorState (id 10, BooleanSubProperty); assets/capabilities.json Lagoon ANC GyroTrackerOnOff 1018; MetaDataRepository.capabilitiesFor GyroSensorState",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    }
+  ]
+}

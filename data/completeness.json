@@ -4321,16 +4321,6 @@
       "reported": "issue #108, 2026-12-05 and 2026-12-09"
     },
     {
-      "id": "beyerdynamic-integration",
-      "brand": "beyerdynamic",
-      "models": [
-        "22 Beyerdynamic model routes of MIY 2.10.0.1928 and the newer app"
-      ],
-      "status": "open",
-      "what": "The owner's research and integration of Beyerdynamic (MIY 2.10.0.1928 and the newer controller app: legacy property protocol, BHP over GAIA v1 and v3/v4, GAIA SDK models; 22 routes, virtually tested on an emulator) is in docs/beyerdynamic and data/beyerdynamic on main since 2026-12-09, but its code is still on the branch brand/beyerdynamic (40 files, based on main of 2026-11-30: before the data-driven rows, data/brands.json and the wiring tests). To do: port it to current main as a brand (data/beyerdynamic/rows.json and its strings, data/brands.json, identify.json words, Brand enum, the generated tables, device art, the device page and site entry, the gap audit), with the add-vendor workflow, then cross-check against the contributor research in pull request #294.",
-      "reported": "owner's branch, 2026-11-30; merged as research 2026-12-09"
-    },
-    {
       "id": "jbl-wave-beam-2-other-earbud-battery",
       "brand": "jbl",
       "models": [
@@ -6403,6 +6393,357 @@
           "root": "X:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/qcy",
           "glob": "QcySession\\.kt$",
           "pattern": "POWER_SAVING",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "beyerdynamic-integration",
+      "brand": "beyerdynamic",
+      "models": [
+        "22 Beyerdynamic model routes of MIY 2.10.0.1928 and beyerdynamic 3.1"
+      ],
+      "status": "built",
+      "what": "The Beyerdynamic integration is ported to current main (data-driven rows in data/beyerdynamic/rows.json, data/brands.json, identify.json, Brand enum/spec/driver, generated tables and pages, device page and site entry) and cross-checked against the finished research package in data/beyerdynamic/research: legacy property (5), BHP over GAIA (4) and modern custom SPP/GAIA SDK (13) with rows, labels, confirmations, EQ and test vectors.",
+      "reported": "owner's branch / pull request #294 research; integrated 2026-12-17"
+    },
+    {
+      "id": "beyerdynamic-control-routes",
+      "brand": "beyerdynamic",
+      "models": [
+        "22 named models in MIY 2.10.0.1928 and beyerdynamic 3.1"
+      ],
+      "status": "built",
+      "what": "Shared Android and Windows driver: legacy property, BHP over GAIA, modern custom SPP, modern GAIA SDK and VERIO 200 standard SPP fallback; battery and firmware readback, preset and custom EQ (including AVENTHO 300 Music Processing band writes), app-derived button choices, firmware-gated settings, confirmations before restarting settings and device reporting.",
+      "reported": "Beyerdynamic integration, 2026-11-30; cross-checked 2026-12-17"
+    },
+    {
+      "id": "beyerdynamic-aventho300-music-eq",
+      "brand": "beyerdynamic",
+      "models": [
+        "AVENTHO 300"
+      ],
+      "status": "built",
+      "what": "AVENTHO 300's separate per-band equalizer write (Qualcomm Music Processing vendor 001D feature 05 command 06, inner payload start/end plus signed int16 BE gain in 1/60 dB) is built and framed in the standard GAIA v3 vendor-plugin wrapper FF 03 00 04 00 1D 0A 06 ...; test vector 02 02 FF A6. The outer wrapper is inferred from the app's shared music path and needs hardware confirmation.",
+      "reported": "cross-check of pull request #294 research, 2026-12-17"
+    },
+    {
+      "id": "beyerdynamic-mimi-profiles",
+      "brand": "beyerdynamic",
+      "models": [
+        "MIY models with Mimi"
+      ],
+      "status": "blocked",
+      "rule": "server authentication",
+      "what": "MIY obtains a new fitted Mimi profile through an authenticated SDK request (the user's bearer token), then installs the returned payload through legacy properties or chunked BHP. PairFree implements existing profile enable/intensity settings and the documented transport; no server was contacted.",
+      "reported": "Beyerdynamic integration, 2026-11-30",
+      "read": [
+        {
+          "path": "data/beyerdynamic/research/OPEN.md",
+          "what": "Records that new Mimi personalisation presets require the user's authenticated Mimi account and bearer token; existing profile settings and the wire transport are documented."
+        },
+        {
+          "path": "data/beyerdynamic/research/commands.json",
+          "what": "The legacy Mimi preset/profile/checksum entries and BHP commands 10..15 carry unused_reason saying installation requires a server-fitted preset from the authenticated Mimi service."
+        },
+        {
+          "path": "data/beyerdynamic/research/FINDINGS.md",
+          "what": "States that the Mimi hearing flow requires the user's authenticated account and is a hard-rule blocker; no vendor server was contacted."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "data/beyerdynamic/research",
+          "glob": "commands[.]json$",
+          "pattern": "authenticated Mimi service|server-fitted preset",
+          "expect": "some"
+        },
+        {
+          "root": "data/beyerdynamic/research",
+          "glob": "OPEN.md$",
+          "pattern": "bearer token",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "beyerdynamic-aventho-200-keys",
+      "brand": "beyerdynamic",
+      "models": [
+        "AVENTHO 200"
+      ],
+      "status": "needs-report",
+      "what": "The public app listing mentions custom keys. The reference 3.1 APK's AVENTHO 200 adapter supplies wearing detection and latency but lacks the gesture/mapping editor interface, and the key read/write layout for it is not in the APK.",
+      "reported": "Beyerdynamic integration, 2026-11-30",
+      "needs": "A newer official app build with the AVENTHO 200 key editor, or its 0x59/0x5A mapping read and write captured from a real AVENTHO 200.",
+      "read": [
+        {
+          "path": "docs/beyerdynamic/SETTINGS.md",
+          "what": "Notes that AVENTHO 200 needs evidence for the gesture feature, and that its 3.1 settings adapter p314z6.B6 supplies wearing detection and latency controls and lacks the editor's action and mapping interfaces."
+        },
+        {
+          "path": "data/beyerdynamic/research/OPEN.md",
+          "what": "OPEN.md says the hidden and missing current-app controls require a paired-device report or newer vendor build; it records what classes were opened."
+        },
+        {
+          "path": "data/beyerdynamic/research/settings.md",
+          "what": "Lists AVENTHO 200's modern controls (EQ, low latency, Bluetooth LED, shutdown, name, assistant, prompt language, prompts, sidetone, LE configs) without any custom-key mapping row."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/beyerdynamic",
+          "glob": "SETTINGS[.]md$",
+          "pattern": "p314z6[.]B6|AVENTHO 200 needs evidence",
+          "expect": "some"
+        },
+        {
+          "root": "data/beyerdynamic/research",
+          "glob": "settings[.]md$",
+          "pattern": "AVENTHO 200",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "beyerdynamic-lagoon-anc-controls",
+      "brand": "beyerdynamic",
+      "models": [
+        "Lagoon ANC"
+      ],
+      "status": "needs-report",
+      "what": "The contributor package listed noise cancelling and transparency for Lagoon ANC. The MIY 2.10 app has no ANC or transparency property, payload or labelled control for it (LegacyProperty.invoke throws for AncMode, the write switch has no branch, the capability asset has no AncMode key). PairFree offers the controls the app exposes and sends no ANC write.",
+      "reported": "cross-check of pull request #294 research, 2026-12-17",
+      "needs": "A recording of MIY 2.10 with a real Lagoon ANC over SPP 00001101 and BLE compatibility while opening the noise-control screen, or vendor confirmation of the wire command and value table, to show whether an undocumented ANC/transparency write exists.",
+      "read": [
+        {
+          "path": "data/beyerdynamic/research/OPEN.md",
+          "what": "OPEN.md records that LegacyProperty.invoke throws UnsupportedOperationException for AncMode and ordinals 1..30, LegacyHeadphoneRepository.write has no ANC branch, and capabilities.json's Lagoon ANC entry has no AncMode key."
+        },
+        {
+          "path": "data/beyerdynamic/research/commands.json",
+          "what": "commands.json lists legacy.prop.anc_unsupported with the finding that the legacy property protocol has no ANC command, and no legacy ANC read/write entry."
+        },
+        {
+          "path": "docs/beyerdynamic/PROTOCOL.md",
+          "what": "Documents the legacy property subproperties and says legacy has no ANC or transparency property; the app exposes none for Lagoon ANC."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "data/beyerdynamic/research",
+          "glob": "commands[.]json$",
+          "pattern": "legacy[.]prop[.]anc_unsupported",
+          "expect": "some"
+        },
+        {
+          "root": "data/beyerdynamic/research",
+          "glob": "OPEN.md$",
+          "pattern": "Lagoon ANC noise cancelling",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "beyerdynamic-hidden-modern-models",
+      "brand": "beyerdynamic",
+      "models": [
+        "XELENTO TWS (id 10)",
+        "XELENTO 1010 (id 11)",
+        "AVENTHO Y LEATHER (id 14)"
+      ],
+      "status": "needs-report",
+      "what": "beyerdynamic 3.1's product-id enum names these three entries, but no controller class or feature factory in the APK references them, so there is no feature list, label table or write to build. No device entry is offered for them.",
+      "reported": "cross-check of pull request #294 research, 2026-12-17",
+      "needs": "A paired-device report or newer official app build for XELENTO TWS (id 10), XELENTO 1010 (id 11) or AVENTHO Y LEATHER (id 14) showing its controller features and read/write layout.",
+      "read": [
+        {
+          "path": "data/beyerdynamic/research/OPEN.md",
+          "what": "OPEN.md records that no controller class or feature factory in app 3.1 references ids 10, 11 or 14, after reading the product enum, controller factory and all 13 controller classes; id 15 is unassigned."
+        },
+        {
+          "path": "data/beyerdynamic/research/models.json",
+          "what": "models.json marks XELENTO TWS, XELENTO 1010 and AVENTHO Y LEATHER as hidden product-id enum entries with no controller class in the 3.1 build."
+        },
+        {
+          "path": "docs/beyerdynamic/MODELS.md",
+          "what": "The model matrix lists these ids separately as unresolved control behavior with no controller in the APK."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "data/beyerdynamic/research",
+          "glob": "OPEN.md$",
+          "pattern": "XELENTO TWS.*XELENTO 1010.*AVENTHO Y LEATHER",
+          "expect": "some"
+        },
+        {
+          "root": "docs/beyerdynamic",
+          "glob": "MODELS[.]md$",
+          "pattern": "XELENTO TWS \\(10\\)",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "beyerdynamic-modern-anc-level-and-color",
+      "brand": "beyerdynamic",
+      "models": [
+        "beyerdynamic 3.1 models (ANC/transparency level commands)",
+        "AVENTHO 300 color display"
+      ],
+      "status": "needs-report",
+      "what": "The current app's serializers/parsers define ANC level (non-adaptive), transparency gain, wind-noise detection mode, adaptive ANC level read and earbuds color read/write, but no controller or screen in the APK calls them and the APK has no labels, slider bounds or color palette for them. They stay out of PairFree's allowed list.",
+      "reported": "cross-check of pull request #294 research, 2026-12-17",
+      "needs": "A screen recording/UI trace of the official app with a real supported model showing the labels, slider limits and color options for ANC level, transparency gain, wind-noise mode, adaptive level and earbuds color (or a device report with the app's values).",
+      "read": [
+        {
+          "path": "data/beyerdynamic/research/OPEN.md",
+          "what": "OPEN.md records that command ids, serializers and read/write directions are read in p274w5.C/H, controllers and label helpers, but labelled UI value tables, slider bounds and the colour palette were not found in the APK."
+        },
+        {
+          "path": "data/beyerdynamic/research/commands.json",
+          "what": "commands.json holds modern.get_non_adaptive_anc_level / set, get_anc_transparency_gain / set, get_anc_wind_noise_detection_mode / set, get_adaptive_anc_level and get/set_earbuds_color with unused_reason explaining the missing UI labels and bounds."
+        },
+        {
+          "path": "docs/beyerdynamic/PROTOCOL.md",
+          "what": "Lists the current-app command ids and states which commands have serializers only and no controller/UI bounds, so they are not sent."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "data/beyerdynamic/research",
+          "glob": "commands[.]json$",
+          "pattern": "modern[.]get_non_adaptive_anc_level",
+          "expect": "some"
+        },
+        {
+          "root": "data/beyerdynamic/research",
+          "glob": "commands[.]json$",
+          "pattern": "modern[.]set_earbuds_color",
+          "expect": "some"
+        },
+        {
+          "root": "data/beyerdynamic/research",
+          "glob": "OPEN.md$",
+          "pattern": "modern[.]set_earbuds_color",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "beyerdynamic-physical-confirmation",
+      "brand": "beyerdynamic",
+      "models": [
+        "all 22 Beyerdynamic model routes"
+      ],
+      "status": "needs-report",
+      "what": "No Beyerdynamic model has been tried on any device yet. Protocol routes, settings, labels and write formats come from the decompiled apps and the contributor research; only synthetic emulator peers were run, so real replies (especially GAIA v1/v3 framing, BHP metadata gates, legacy service discovery and firmware ranges) need hardware confirmation.",
+      "reported": "Beyerdynamic integration, 2026-11-30; status 2026-12-17",
+      "needs": "A device report or connection report from a real Beyerdynamic model (copy device report / Copy connection report in PairFree) and ideally a recording of the official app showing which settings read and write as expected.",
+      "read": [
+        {
+          "path": "docs/beyerdynamic/MODELS.md",
+          "what": "States that no Beyerdynamic model has been tried on any device yet and that the virtual test record covers synthetic peers only."
+        },
+        {
+          "path": "docs/beyerdynamic/VIRTUAL_TESTING.md",
+          "what": "Records synthetic Bluetooth peer sessions on an Android emulator and says physical firmware acceptance remains unverified."
+        },
+        {
+          "path": "docs/devices/beyerdynamic.md",
+          "what": "The user-facing device page says no Beyerdynamic model has been tried on any device yet and the table marks routes as app-derived or virtual."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/beyerdynamic",
+          "glob": "MODELS[.]md$",
+          "pattern": "tried on any device",
+          "expect": "some"
+        },
+        {
+          "root": "docs/devices",
+          "glob": "beyerdynamic[.]md$",
+          "pattern": "tried on any device",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "beyerdynamic-firmware-update",
+      "brand": "beyerdynamic",
+      "models": [
+        "all Beyerdynamic models with GAIA or modern firmware commands"
+      ],
+      "status": "blocked",
+      "rule": "firmware",
+      "what": "The apps carry GAIA VM-upgrade / DFU and modern OTA firmware-update commands. PairFree never sends firmware-update traffic (hard rule); those commands are marked never_send in the research package and rejected by the closed allowed lists.",
+      "reported": "Beyerdynamic integration, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/beyerdynamic/PROTOCOL.md",
+          "what": "The never-send section lists GAIA VM upgrade/firmware/DFU commands and modern.ota.firmware_update as never sent, and says PairFree's allowed list is closed."
+        },
+        {
+          "path": "data/beyerdynamic/research/OPEN.md",
+          "what": "OPEN.md lists the 28 never_send entries including gaia.v3.fw.06 and every gaia.v3.dfu command/notification and modern.ota.firmware_update."
+        },
+        {
+          "path": "data/beyerdynamic/research/FINDINGS.md",
+          "what": "FINDINGS.md records that no firmware, factory reset, reboot or power-off traffic was sent or generated."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/beyerdynamic",
+          "glob": "PROTOCOL[.]md$",
+          "pattern": "firmware-update, reboot or power-off traffic",
+          "expect": "some"
+        },
+        {
+          "root": "data/beyerdynamic/research",
+          "glob": "OPEN.md$",
+          "pattern": "gaia[.]v3[.]dfu",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "beyerdynamic-factory-reset-and-power-off",
+      "brand": "beyerdynamic",
+      "models": [
+        "all Beyerdynamic models with reset or power commands"
+      ],
+      "status": "blocked",
+      "rule": "factory reset",
+      "what": "The apps carry legacy factory reset, BHP factory reset (6), immediate power off (7), Mimi/EarPatron reset and input-pattern reset, and modern factory reset (0x5D) and reset usage statistics (0x21). PairFree never sends factory reset or power-off traffic; those commands are never_send and rejected by the closed allowed lists.",
+      "reported": "Beyerdynamic integration, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/beyerdynamic/PROTOCOL.md",
+          "what": "The never-send section lists legacy and BHP factory reset, BHP immediate power off, BHP reset commands and modern factory_reset / reset_usage_statistics as never sent."
+        },
+        {
+          "path": "data/beyerdynamic/research/OPEN.md",
+          "what": "OPEN.md lists the 28 never_send entries including legacy.prop.factory_reset.write, bhp.06.factory_reset, bhp.07.immediate_poweroff, modern.reset_usage_statistics and modern.factory_reset."
+        },
+        {
+          "path": "data/beyerdynamic/research/FINDINGS.md",
+          "what": "FINDINGS.md records that no factory reset, reboot, power off or firmware traffic was sent or generated."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/beyerdynamic",
+          "glob": "PROTOCOL[.]md$",
+          "pattern": "never sends factory reset",
+          "expect": "some"
+        },
+        {
+          "root": "data/beyerdynamic/research",
+          "glob": "OPEN.md$",
+          "pattern": "bhp[.]06[.]factory_reset",
           "expect": "some"
         }
       ]

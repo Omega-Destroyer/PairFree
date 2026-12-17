@@ -80,7 +80,7 @@ class LinuxTransport : Transport {
         LinuxRfcommLink(address, uuid, log)
 
     /**
-     * The paired earbuds BlueZ reports, refreshed on every call: the app polls this while it runs. None when BlueZ does not
+     * The paired earbuds BlueZ reports, refreshed on every call. None when BlueZ does not
      * answer (no system bus, or bluetoothd stopped or not installed), which [isOn] shows as Bluetooth off.
      */
     fun devices(): List<Paired> = (try {
@@ -88,6 +88,14 @@ class LinuxTransport : Transport {
     } catch (_: IOException) {
         emptyList()
     }) + MoondropHidraw.devices()
+
+    /**
+     * Calls [onChange] whenever BlueZ changes its object list. Blocks: run it on an IO thread and read [devices] from another one,
+     * because the callback runs inside GLib's main loop and must not wait on a synchronous D-Bus call.
+     */
+    fun watchDevices(onChange: () -> Unit) {
+        LinuxBluetooth().watch(onChange)
+    }
 
     override fun usb(address: String): ControlLink = MoondropHidraw.open(address)
 

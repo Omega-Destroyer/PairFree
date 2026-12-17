@@ -2068,7 +2068,7 @@
     <string name="vendor_hi_fi_live">Hi-Fi Live</string>
     <string name="vendor_human_voice_enhancement">Human Voice Enhancement</string>
     <string name="vendor_voice_of_nature">Voice of Nature</string>
-    <!-- Baseus, EarFun, JBL, Sennheiser, Sony, Soundcore, beyerdynamic -->
+    <!-- Baseus, EarFun, JBL, KZ, Sennheiser, Sony, Soundcore, beyerdynamic -->
     <string name="vendor_jazz">Jazz</string>
     <!-- Baseus, Soundcore -->
     <string name="vendor_powerful_bass">Powerful Bass</string>
@@ -2080,7 +2080,6 @@
     <string name="vendor_bass_reducer_2">Bass Reducer 2</string>
     <string name="vendor_bass_reducer_3">Bass Reducer 3</string>
     <string name="vendor_blues">Blues</string>
-    <string name="vendor_country">Country</string>
     <string name="vendor_hip_hop_3">Hip-Hop</string>
     <string name="vendor_hits">Hits</string>
     <string name="vendor_metal">Metal</string>
@@ -2094,9 +2093,11 @@
     <string name="vendor_treble_reducer_3">Treble Reducer 3</string>
     <string name="vendor_vocal_attenuation">Vocal Attenuation</string>
     <string name="vendor_vocal_enhancement">Vocal Enhancement</string>
-    <!-- EarFun, JBL, SOUNDPEATS, Sennheiser, Sony, Soundcore, beyerdynamic -->
+    <!-- EarFun, JBL, KZ, SOUNDPEATS, Sennheiser, Sony, Soundcore, beyerdynamic -->
     <string name="vendor_rock">Rock</string>
-    <!-- EarFun, Sennheiser -->
+    <!-- EarFun, KZ -->
+    <string name="vendor_country">Country</string>
+    <!-- EarFun, KZ, Sennheiser -->
     <string name="vendor_natural">Natural</string>
     <!-- EarFun, Sennheiser, Sony, Soundcore -->
     <string name="vendor_dance">Dance</string>
@@ -2136,6 +2137,8 @@
     <string name="vendor_off">Off</string>
     <!-- JBL, Soundcore -->
     <string name="vendor_piano">Piano</string>
+    <!-- KZ -->
+    <string name="vendor_custom">Custom</string>
     <!-- OnePlus -->
     <string name="vendor_balanced_default">Balanced (Default)</string>
     <string name="vendor_bass_boost_4">Bass Boost+</string>
@@ -3110,6 +3113,43 @@
     <string name="setting_group_op_wm_key">Official app\'s key</string>
     <string name="setting_group_op_wm_sound">Sound effect</string>
     <string name="setting_hear_guard">Hear guard</string>
+    <string name="setting_kz_charging_case">Charging case charging</string>
+    <string name="setting_kz_charging_left">Left earbud charging</string>
+    <string name="setting_kz_charging_right">Right earbud charging</string>
+    <string name="setting_kz_device_name">Device name</string>
+    <string name="setting_kz_group_device">Device settings</string>
+    <string name="setting_kz_group_noise_modes">Noise control options</string>
+    <string name="setting_kz_group_noise_modes_note">The modes the earbuds\' noise control cycles through. At least two must stay on.</string>
+    <string name="setting_kz_group_playback">Playback</string>
+    <string name="setting_kz_high">High</string>
+    <string name="setting_kz_hint_volume">Prompt tone volume</string>
+    <string name="setting_kz_key_left_double">Left earbud: double tap</string>
+    <string name="setting_kz_key_left_single">Left earbud: single tap</string>
+    <string name="setting_kz_key_right_double">Right earbud: double tap</string>
+    <string name="setting_kz_key_right_single">Right earbud: single tap</string>
+    <string name="setting_kz_language">Language</string>
+    <string name="setting_kz_led_all_off">All lights off</string>
+    <string name="setting_kz_led_blue">Solid blue</string>
+    <string name="setting_kz_led_blue_flash">Blue flashing</string>
+    <string name="setting_kz_led_connected">LED: connected</string>
+    <string name="setting_kz_led_disconnected">LED: disconnected</string>
+    <string name="setting_kz_led_red">Solid red</string>
+    <string name="setting_kz_led_red_blue_fast">Red and blue alternating, fast</string>
+    <string name="setting_kz_led_red_blue_slow">Red and blue alternating, slow</string>
+    <string name="setting_kz_led_red_flash">Red flashing</string>
+    <string name="setting_kz_led_unpaired">LED: unpaired</string>
+    <string name="setting_kz_noise_level">Noise reduction level</string>
+    <string name="setting_kz_noise_mode">Noise mode</string>
+    <string name="setting_kz_note_find">The earbuds beep loudly: take them out of your ears first.</string>
+    <string name="setting_kz_note_in_ear">The value the earbuds report. The app has no setting to change it.</string>
+    <string name="setting_kz_note_language">The language the earbuds report. The app has no setting to change it.</string>
+    <string name="setting_kz_note_name">The name other devices see when they search for the earbuds.</string>
+    <string name="setting_kz_note_noise_level">The level of the noise mode in use, from 0 to its maximum.</string>
+    <string name="setting_kz_paused">Paused</string>
+    <string name="setting_kz_playback_state">Playback state</string>
+    <string name="setting_kz_playing">Playing</string>
+    <string name="setting_kz_prompt_tone">Prompt tones</string>
+    <string name="setting_kz_volume">Volume</string>
     <string name="setting_op_pn_applied">Your personalized noise cancellation profile has been applied</string>
     <string name="setting_op_pn_apply">Use the saved profile</string>
     <string name="setting_op_pn_cancel">Cancel the test</string>

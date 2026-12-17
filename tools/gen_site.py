@@ -325,6 +325,17 @@ BRANDS = [
         ],
         notes="Motorola support is read from the Moto Buds app (2.001.01.24): eight Moto Buds models over Motorola's MIPP PDU protocol on classic Bluetooth. Audio Share, Moto AI, Live translation, Ambient sounds, Crystal Talk, Find Hub and the guided gesture tutorial steps are not built; firmware update is never sent. It has not been tried with PairFree on any product yet.",
     ),
+    dict(
+        slug="kz", page="kz", name="KZ", app="KZ Audio",
+        title="Open-source KZ Audio alternative",
+        lead="PairFree is a free, open-source Android and Windows app that controls KZ earbuds and headphones without the KZ Audio app: no account, no internet access.",
+        does=[
+            "Battery of each earbud and the case, and noise control: off, noise cancelling, transparency and, over GAIA v1/v2, adaptive and wind modes, with the level of the current mode.",
+            "Equalizer: seven presets and a custom curve on ten bands over JieLi RCSP (presets Natural, Rock, Pop, Classical, Jazz, Country and Custom), or the user equalizer over the earbuds' own bands on GAIA v3; high and bass, volume and prompt volume.",
+            "Left and right button actions on JieLi, playback controls, find headphones and prompt tone on GAIA v1/v2, device name, microphone channel, game mode, dual connection, in-ear detection, LED settings, language, charging state and firmware version.",
+        ],
+        notes="KZ support is read from the KZ Audio app (1.0.8): KZ Carol and KZ Carol Pro, over JieLi RCSP or Qualcomm GAIA. The app's JieLi native authentication layer, the vendor server's product tables, GAIA v1/v2 tables the app does not name and the GAIA v3 ANC plugin are not built; firmware update, factory reset and reboot are never sent. It has not been tried with PairFree on any product yet.",
+    ),
 ]
 
 QUESTIONS = [

@@ -8281,9 +8281,17 @@
       "models": [
         "Liberty 5 Pro (D1203, D1204) and the other models on the a3956 action set"
       ],
-      "status": "open",
-      "what": "2026-12-17 (issue #342, Liberty 5 Pro, current build): the touch control assignment for the long press ('tap and hold') shows 'code x04' where the Soundcore app says 'cycle ambient sound modes'. data/soundcore/button_actions.json's a3956 set holds 0, 1, 2, 3, 5, 6, 8, 10 and 11 and no 4, while the shared common set names 4 'ambient_sound_mode'; the earbuds probably store 4 for it (not confirmed in the app). Not read yet: the app's action list for these models (the A3956 data source and the strings the cycle entry uses) to settle the number, the label and which presses offer it. Read it, add the action to the set with the app's label, and test that a stored 4 is shown by name.",
-      "reported": "issue #342, comment of 2026-12-17"
+      "status": "built",
+      "what": "Built 2026-12-17 (issue #342): the Liberty 5 Pro pair's double, triple and long presses list action 4, named ambient_sound_mode (\"Ambient Sound\"): the app's A3956DataSource.k adds `btnAnc` (custom_trans, DeviceInfoUtil.t gives 4, label a3951_ambient_sound_title, 'Ambient Sound') on every press but the single one, and the stored value 4 reads back as it (DeviceInfoUtil.r: 4 is custom_trans). The user's report that x04 cycles between ambient modes agrees. Action 8 stays in the set as OpenSCQ30 lists it; the app's list for these models does not offer it. Not tried on earbuds.",
+      "reported": "issue #342, comment of 2026-12-17",
+      "evidence": [
+        {
+          "root": "data/soundcore",
+          "glob": "^button_actions\\.json$",
+          "pattern": "\\[4, \"ambient_sound_mode\"\\],\\s+\\[5, \"voice_assistant\"\\],\\s+\\[6, \"play_pause\"\\],\\s+\\[8, \"noise_canceling\"\\]",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "soundcore-d1203-find-case-and-press-sensitivity",
@@ -8291,9 +8299,23 @@
       "models": [
         "Liberty 5 Pro (D1203, D1204)"
       ],
-      "status": "open",
-      "what": "2026-12-17 (issue #342): the user asks for 'find my case' and the touch (press) sensitivity on the Liberty 5 Pro. devices.json's D1203 notes say its switches whose screens were not read are not offered and the case's own channel (D1203-Box) is not used beyond soundcore-case-channels' address, clock and version. Read the A3956 screens of the Soundcore app (5.0.35: the more/settings page and the case page) for a find-the-case action and a press sensitivity control, with their commands and the firmware gates, then build them or write the blocker with what was opened.",
-      "reported": "issue #342, comment of 2026-12-17"
+      "status": "built",
+      "what": "Built 2026-12-17 (issue #342). Touch sensitivity: A3956AnalysisService reads record 58 into pressSensitivityValue (255 means none) and A3956DataSource.g lists the screen only when it is not 255; the screen's three levels (A3956MoreDataProvider.getPressSensDataList: 2 High, 1 Medium, 0 Low) are written with 04 85 (CmmBtCmdService.H, Cmm2CmdData.Z0). PairFree reads record 58 on D1203 and D1204 and offers the row as the Liberty Buds 2's. Find my case: the app's find screen (FindDevice3956Activity, FindDevice3956ViewModel.x) sends 10 89 with three bytes (left, right, case) on the case's own channel (BoxBleDeviceManager.I2 for the D1203, BoxSppDeviceManager.c1 for the D1204); PairFree's case session (SoundcoreCaseTalk) offers a press row that sends 0 0 1 and 0 0 0 on it, for the two cases. Neither tried on earbuds or a case; the case row needs the case paired as the earbuds' case address says.",
+      "reported": "issue #342, comment of 2026-12-17",
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore",
+          "glob": "^SoundcoreCase\\.kt$",
+          "pattern": "FIND_DEVICE",
+          "expect": "some"
+        },
+        {
+          "root": "data/soundcore",
+          "glob": "^devices\\.json$",
+          "pattern": "\\[58, 0, \"opt\"\\]",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "soundcore-d1203-eq-frequency-q-removed",
@@ -8302,7 +8324,7 @@
         "Liberty 5 Pro (D1203, D1204)"
       ],
       "status": "needs-report",
-      "what": "2026-12-17 (issue #342): the user says an update removed the Q values from the Liberty 5 Pro's equalizer and they can no longer set the frequency they set before. That was the change of soundcore-space-2-pro-low-eq-frequency (Space 2 Pro, issue #276: a tone test showed the headphones ignore the frequency in the write) applied to every parametric (03 8A) model in 0.24.2. Fixed after the report: frequency and Q are offered again on the earbuds (Liberty 5 Pro and Pro Max, AeroClip 2 and 2 Pro, P42i, Liberty Buds 2, Q31i) and stay fixed on the Space 2 Pro and Pro Max (SoundcoreNormalizedBandEq.FIXED_BANDS, tested by onlyTheSpace2ProPairHasFixedParametricBands). What is still unknown is whether a Liberty 5 Pro's firmware applies the frequency it is given: no tone test on it exists, only the user's statement that it worked.",
+      "what": "2026-12-17 (issue #342): the user says an update removed the Q values from the Liberty 5 Pro's equalizer and they can no longer set the frequency they set before. That was the change of soundcore-space-2-pro-low-eq-frequency (Space 2 Pro, issue #276: a tone test showed the headphones ignore the frequency in the write) applied to every parametric (03 8A) model in 0.24.2. Fixed after the report: frequency and Q are offered again on every parametric model except the Space 2 Pro (SoundcoreNormalizedBandEq.FIXED_BANDS, tested by onlyTheSpace2ProHasFixedParametricBands); a model a user reports as ignoring it is added one at a time (owner, 2026-12-17). What is still unknown is whether a Liberty 5 Pro's firmware applies the frequency it is given: no tone test on it exists, only the user's statement that it worked.",
       "needs": "A tone test on a Liberty 5 Pro with the control back (PairFree 0.30.1 or later): set one band's frequency far from its default (for example 100 Hz to 30 Hz or 1.6 kHz to 5 kHz), play a sweep or a tone at both frequencies and say which one the band acts on. If the earbuds keep the app's frequencies, the model joins FIXED_BANDS with that result as proof.",
       "reported": "issue #342, comment of 2026-12-17",
       "read": [
@@ -8312,7 +8334,7 @@
         },
         {
           "path": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/eq/VendorBandEqs.kt",
-          "what": "SoundcoreNormalizedBandEq: eqTuning on unless the model is in FIXED_BANDS (D1406, D1407)"
+          "what": "SoundcoreNormalizedBandEq: eqTuning on unless the model is in FIXED_BANDS (D1406)"
         }
       ],
       "evidence": [

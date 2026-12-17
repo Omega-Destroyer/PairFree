@@ -3186,6 +3186,8 @@
     <string name="setting_sc_auto_play_pause">Auto play and pause</string>
     <string name="setting_sc_auto_stop">Stop the audio after a time</string>
     <string name="setting_sc_auto_stop_minutes">Playing time</string>
+    <string name="setting_sc_case_find">Find my case</string>
+    <string name="setting_sc_case_find_start">Make the case beep</string>
     <string name="setting_sc_click_sound">Single tap prompt tone</string>
     <string name="setting_sc_dolby_audio">Dolby Audio</string>
     <string name="setting_sc_full_transparency">Fully transparent</string>

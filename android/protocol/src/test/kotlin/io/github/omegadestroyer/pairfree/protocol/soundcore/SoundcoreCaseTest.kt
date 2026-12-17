@@ -69,11 +69,24 @@ class SoundcoreCaseTest {
         assertFalse(talk.allowed(SoundcorePacket.build(0x1875, ByteArray(0))))
     }
 
+    /** Issue #342: the Liberty 5 Pro's and Pro Max's cases report their firmware and can be made to beep (`10 89`, left, right, case; the app's find screen). */
     @Test
-    fun theLibertyCasesOnlyReport() {
-        val talk = SoundcoreCaseTalk("D1203", clock)
-        talk.feed(reply(record(27, 0, 0, 0, 0, 0xFF), record(9, '1'.code)))
-        assertEquals(listOf(SoundcoreCaseTalk.FIRMWARE), talk.groups.single().settings.map { it.key })
-        assertNull(talk.change(SettingChange.Toggle("sc_case_notifications", true)))
+    fun theLibertyCasesReportAndBeep() {
+        for (model in listOf("D1203", "D1204")) {
+            val talk = SoundcoreCaseTalk(model, clock)
+            assertTrue(talk.groups.isEmpty(), "nothing before the case has answered")
+            talk.feed(reply(record(27, 0, 0, 0, 0, 0xFF), record(9, '1'.code)))
+            assertEquals(listOf(SoundcoreCaseTalk.FIRMWARE, SoundcoreCaseTalk.FIND), talk.groups.single().settings.map { it.key }, model)
+            assertNull(talk.change(SettingChange.Toggle("sc_case_notifications", true)))
+            val on = talk.change(SettingChange.Press(SoundcoreCaseTalk.FIND))!!.single()
+            assertTrue(talk.allowed(on))
+            assertArrayEquals(byteArrayOf(0, 0, 1), body(on), model)
+            assertEquals(true, (talk.groups.single().settings.last() as Setting.Action).active)
+            assertArrayEquals(byteArrayOf(0, 0, 0), body(talk.change(SettingChange.Press(SoundcoreCaseTalk.FIND))!!.single()), model)
+        }
+        // The Sleep Earbuds 4 Pro's case has no such row.
+        val sleep = SoundcoreCaseTalk("D1302", clock)
+        sleep.feed(reply(record(27, 0, 0, 0, 0, 0xFF), record(9, '1'.code)))
+        assertNull(sleep.groups.single().settings.firstOrNull { it.key == SoundcoreCaseTalk.FIND })
     }
 }

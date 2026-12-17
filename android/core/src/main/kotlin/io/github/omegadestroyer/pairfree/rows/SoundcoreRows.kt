@@ -70,6 +70,7 @@ object SoundcoreRows {
             "sc_case_biosync" to "setting_sc_case_biosync",
             "sc_case_charging_reminder" to "setting_sc_case_charging_reminder",
             "sc_case_data_sync" to "setting_sc_case_data_sync",
+            "sc_case_find" to "setting_sc_case_find",
             "sc_case_firmware" to "setting_sc_case_firmware",
             "sc_case_low_battery" to "setting_sc_case_low_battery",
             "sc_case_noise_alert" to "setting_sc_case_noise_alert",
@@ -197,6 +198,7 @@ object SoundcoreRows {
             "sc_calibrate_neck" to "setting_sc_calibrate_neck",
             "sc_calibrate_table" to "setting_sc_calibrate_table",
             "sc_calibrate_worn" to "setting_sc_calibrate_worn",
+            "sc_case_find" to "setting_sc_case_find_start",
             "sc_dongle_disconnect" to "setting_sc_dongle_disconnect",
             "sc_hear_id_delete" to "setting_sc_hear_id_delete",
             "sc_neck_clear" to "setting_sc_neck_clear",
@@ -212,6 +214,7 @@ object SoundcoreRows {
             "sc_calibrate_neck" to "setting_sc_calibrating",
             "sc_calibrate_table" to "setting_sc_calibrating",
             "sc_calibrate_worn" to "setting_sc_calibrating",
+            "sc_case_find" to "setting_find_stop",
             "sc_personal_anc" to "setting_sc_personal_anc_cancel",
         ),
         actionStopPrefixes = mapOf(

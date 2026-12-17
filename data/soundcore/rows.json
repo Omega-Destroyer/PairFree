@@ -57,6 +57,7 @@
     "sc_case_biosync": "setting_sc_case_biosync",
     "sc_case_charging_reminder": "setting_sc_case_charging_reminder",
     "sc_case_data_sync": "setting_sc_case_data_sync",
+    "sc_case_find": "setting_sc_case_find",
     "sc_case_firmware": "setting_sc_case_firmware",
     "sc_case_low_battery": "setting_sc_case_low_battery",
     "sc_case_noise_alert": "setting_sc_case_noise_alert",
@@ -193,6 +194,7 @@
     "sc_calibrate_neck": "setting_sc_calibrate_neck",
     "sc_calibrate_table": "setting_sc_calibrate_table",
     "sc_calibrate_worn": "setting_sc_calibrate_worn",
+    "sc_case_find": "setting_sc_case_find_start",
     "sc_dongle_disconnect": "setting_sc_dongle_disconnect",
     "sc_hear_id_delete": "setting_sc_hear_id_delete",
     "sc_neck_clear": "setting_sc_neck_clear",
@@ -209,6 +211,7 @@
     "sc_calibrate_neck": "setting_sc_calibrating",
     "sc_calibrate_table": "setting_sc_calibrating",
     "sc_calibrate_worn": "setting_sc_calibrating",
+    "sc_case_find": "setting_find_stop",
     "sc_personal_anc": "setting_sc_personal_anc_cancel"
   },
   "options": {
@@ -753,6 +756,8 @@
     "d1205_transportation_mode": "Transportation mode",
     "setting_d1205_nc_mode_note": "Manual lets you set the level yourself. Transportation mode targets low-frequency noise such as engines and roads.",
     "setting_hear_guard": "Hear guard",
+    "setting_sc_case_find": "Find my case",
+    "setting_sc_case_find_start": "Make the case beep",
     "setting_sc_alarm_tune": "Wake-up tune",
     "setting_sc_alarm_tune_bloom": "Bloom",
     "setting_sc_alarm_tune_explore": "Explore",

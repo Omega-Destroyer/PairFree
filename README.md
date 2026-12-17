@@ -158,18 +158,6 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | **Total: 23 brands** | **1208** | **55 tried** |
 <!-- devices-summary:end -->
 
-## Coming next
-
-Brands PairFree does not support yet, in the order they are planned:
-
-1. Motorola (Moto Buds)
-2. Technics
-3. Beyerdynamic
-4. EPOS
-5. AUKEY
-
-If you own a pair and want to help test one, [open an issue](https://github.com/Omega-Destroyer/PairFree/issues).
-
 ## Help add your model
 
 Own earbuds or headphones that are not marked as tried? One report from you adds your model for everyone. A **device report** is a short text listing what your

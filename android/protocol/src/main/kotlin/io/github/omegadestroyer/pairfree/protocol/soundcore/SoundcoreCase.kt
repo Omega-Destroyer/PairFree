@@ -51,6 +51,7 @@ public class SoundcoreCaseTalk(private val model: String, private val clock: () 
     private var raw: ByteArray? = null
     private var wrote = false
     private val sleepCase = model == "D1302"
+    private var finding = false
 
     override val state: EarbudState = EarbudState()
     override val pacing: Pacing = Pacing()
@@ -120,10 +121,16 @@ public class SoundcoreCaseTalk(private val model: String, private val clock: () 
                 for ((key, id, agreed) in AGREED) if (bit(agreed) == true) bit(id)?.let { rows += Setting.Toggle(key, it) }
                 sound()?.let { rows += Setting.Toggle(SOUND, it[0] == 1.toByte()) }
             }
+            // The Liberty 5 Pro's and Pro Max's cases beep on `10 89` (`FindDevice3956ViewModel.x`; the app's find screen lists the case beside the earbuds).
+            if (!sleepCase && raw != null) rows += Setting.Action(FIND, finding)
             return if (rows.isEmpty()) emptyList() else listOf(SettingGroup(GROUP, SettingTab.DEVICE, rows))
         }
 
     override fun change(change: SettingChange): List<ByteArray>? {
+        if (change is SettingChange.Press && change.key == FIND && !sleepCase && raw != null) {
+            finding = !finding
+            return listOf(frame(SoundcoreCommand.FIND_DEVICE, byteArrayOf(0, 0, if (finding) 1 else 0)))
+        }
         if (change !is SettingChange.Toggle || !sleepCase) return null
         if (change.key == SOUND) {
             val s = sound() ?: return null
@@ -168,6 +175,7 @@ public class SoundcoreCaseTalk(private val model: String, private val clock: () 
         public const val PREFIX: String = "sc_case_"
         public const val FIRMWARE: String = "sc_case_firmware"
         public const val SOUND: String = "sc_case_sound"
+        public const val FIND: String = "sc_case_find"
         private const val VERSION_RECORD = 9
         private const val SWITCHES_RECORD = 27
         private const val SOUND_RECORD = 98
@@ -184,6 +192,6 @@ public class SoundcoreCaseTalk(private val model: String, private val clock: () 
             "sc_case_noise_alert" to 38,
         )
         private val AGREED = listOf(Agreed("sc_case_biosync", 39, 50), Agreed("sc_case_sleep_check", 40, 51))
-        private val ALLOWED get() = setOf(SoundcoreCommand.STATE, SoundcoreCommand.SLEEP_CLOCK, SoundcoreCommand.FUNCTION_SWITCH, SoundcoreCommand.CASE_SOUND)
+        private val ALLOWED get() = setOf(SoundcoreCommand.STATE, SoundcoreCommand.SLEEP_CLOCK, SoundcoreCommand.FUNCTION_SWITCH, SoundcoreCommand.CASE_SOUND, SoundcoreCommand.FIND_DEVICE)
     }
 }

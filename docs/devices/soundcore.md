@@ -10,7 +10,7 @@ the AeroClip and the Sleep A20 by users, the Sleep A20 with a recording of the S
 other settings come next.
 
 On the models with Soundcore's newer parametric equalizer (the Liberty 5 Pro, AeroClip 2 and the like) each band's frequency and Q (width) can
-also be changed on the earbuds (not on the Space 2 Pro and Pro Max, whose headphones ignore them: issue #276). Not yet confirmed by a tone test on the earbuds.
+also be changed on the earbuds (not on the Space 2 Pro, whose headphones ignore them: issue #276). A Liberty 5 Pro's owner reports it working; no tone test has confirmed it on a model other than the Space 2 Pro, where it does not work.
 
 On the Space A40, Liberty Air 2 Pro, Liberty 2 Pro+, Liberty 2 Pro, Liberty 2, Liberty Air 2, Liberty 3 Pro, Liberty 4, Liberty 4 NC, Space One, Space Q45,
 Space One Pro, Space 2, P40i and Sport X20 the Sound tab also runs Soundcore's HearID hearing test and puts the result on the
@@ -21,7 +21,7 @@ rounds in which you compare two sound profiles over your own music; it settles o
 on earbuds.
 
 The charging cases of the Liberty 5 Pro, Liberty 5 Pro Max and Sleep Earbuds 4 Pro are reached over their own Bluetooth link: PairFree sets their clock, and
-on the Sleep Earbuds 4 Pro's shows its notification and sleep switches and pauses its sound. It has not been tried on a case.
+on the Sleep Earbuds 4 Pro's shows its notification and sleep switches and pauses its sound, and on the Liberty 5 Pro and Pro Max's offers "Find my case" (the case beeps). It has not been tried on a case. The Liberty 5 Pro and Pro Max also offer the touch sensitivity (low, medium, high) where the earbuds report it, and the tap and hold choice "ambient sound" (cycle the ambient modes).
 
 The noise-control button's cycle (which of noise cancelling, transparency, normal and, on the Liberty 5 Pro pair, Liberty Buds 2 and P42i, adaptive it goes through; two at least, as in the Soundcore app) is on the Controls tab of the Liberty 5 Pro and Pro Max, the P42i, the P31i and R60i NC, the Liberty 4 and 4 NC and the Life Dot 3i, Note 3i, A3i and P3i, besides the models that had it. The P42i shows Adaptive as its own switch, noise cancelling as Manual or Transportation mode, touch tone, touch lock, the single tap prompt tone, spatial audio, the hearing protection limit and hearing health monitoring, and touch sensitivity on every firmware. None of this has been tried on earbuds.
 

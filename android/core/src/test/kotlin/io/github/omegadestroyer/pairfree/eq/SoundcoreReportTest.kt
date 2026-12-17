@@ -28,12 +28,12 @@ class SoundcoreReportTest {
         assertEquals(List(8) { 0.0 }, reported.gains)
     }
 
-    /** Issues #276 and #342: the Space 2 Pro pair's headphones ignore a band's frequency and Q, so those stay fixed; the parametric earbuds are tuned freely. */
+    /** Issues #276 and #342: the Space 2 Pro's headphones ignore a band's frequency and Q, so those stay fixed; every other parametric model is tuned until a report says otherwise. */
     @Test
-    fun onlyTheSpace2ProPairHasFixedParametricBands() {
+    fun onlyTheSpace2ProHasFixedParametricBands() {
         for (spec in SoundcoreNormalizedSpec.ALL) {
             val tuning = SoundcoreNormalizedBandEq(spec, { null }, true).eqTuning
-            if (spec.model in listOf("D1406", "D1407")) assertNull(tuning, spec.model) else assertNotNull(tuning, spec.model)
+            if (spec.model in listOf("D1406")) assertNull(tuning, spec.model) else assertNotNull(tuning, spec.model)
         }
     }
 }

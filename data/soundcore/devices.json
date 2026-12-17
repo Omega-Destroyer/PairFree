@@ -6000,7 +6000,8 @@
         "indexed_switches",
         "indexed_dual_connections",
         "ambient_sound_mode_cycle_tws",
-        "ambient_sound_mode_cycle_adaptive"
+        "ambient_sound_mode_cycle_adaptive",
+        "press_sensitivity_3"
       ],
       "names": [
         "soundcore Liberty 5 Pro"
@@ -6045,9 +6046,10 @@
         ["low_battery_prompt", 1],
         ["in_ear_tone", 1],
         ["auto_power_off", 2],
-        ["case_address", 6]
+        ["case_address", 6],
+        ["press_sensitivity", 1]
       ],
-      "notes": "Read from the Soundcore app 5.0.35 (A3956AnalysisService.e1 and A3956CmdService, which the Liberty 5 Pro and its twin share; records 1 to 27 and 36 to 46 are the Liberty Buds 2's). It answers the state request in tag, length and value records (docs/soundcore/PROTOCOL.md section 14), which PairFree turns into the fixed body `state` describes (`tlv`). The battery levels are read but not shown: the app clamps them (0 to 100) and the scale is not in its code, so a device report settles it. Not tried on the earbuds. Shown: the noise mode (the service's own seven-byte write: mode, automation, transparency option, the two level bytes as the earbuds report them, two multi-scene bytes) and the touch controls (`04 8C`, with the actions the model's data source lists, translate and ask or answer among them). Not offered: the switches whose screens were not read, and the case's own channel (D1203-Box, D1204-Box). The equalizer is the `03 8A` parametric format (docs/soundcore/PROTOCOL.md section 14): a preset sends its command position and its filters from the app's table, a custom curve eight peaking filters at 100 Hz to 12.8 kHz. The write is rebuilt from the app's code and not tried on the earbuds. ",
+      "notes": "Read from the Soundcore app 5.0.35 (A3956AnalysisService.e1 and A3956CmdService, which the Liberty 5 Pro and its twin share; records 1 to 27 and 36 to 46 are the Liberty Buds 2's). It answers the state request in tag, length and value records (docs/soundcore/PROTOCOL.md section 14), which PairFree turns into the fixed body `state` describes (`tlv`). The battery levels are read but not shown: the app clamps them (0 to 100) and the scale is not in its code, so a device report settles it. Not tried on the earbuds. Shown: the noise mode (the service's own seven-byte write: mode, automation, transparency option, the two level bytes as the earbuds report them, two multi-scene bytes) and the touch controls (`04 8C`, with the actions the model's data source lists, translate and ask or answer among them). The touch sensitivity (record 58, three levels, `04 85`) is offered where the earbuds report it. Not offered: the switches whose screens were not read. The case's own channel (D1203-Box, D1204-Box) gives its software version, sets its clock and has a find-my-case button (`10 89`). The equalizer is the `03 8A` parametric format (docs/soundcore/PROTOCOL.md section 14): a preset sends its command position and its filters from the app's table, a custom curve eight peaking filters at 100 Hz to 12.8 kHz. The write is rebuilt from the app's code and not tried on the earbuds. ",
       "tlv": [
         [1, 0, 1],
         [2, 0, 1],
@@ -6092,7 +6094,8 @@
         [26, 0, "bit", 1],
         [26, 0, "bit", 3],
         [25, 0, 2],
-        [41, 0, 6]
+        [41, 0, 6],
+        [58, 0, "opt"]
       ],
       "tlv_private": [7, 41],
       "buttons": {
@@ -6135,7 +6138,8 @@
         "indexed_switches",
         "indexed_dual_connections",
         "ambient_sound_mode_cycle_tws",
-        "ambient_sound_mode_cycle_adaptive"
+        "ambient_sound_mode_cycle_adaptive",
+        "press_sensitivity_3"
       ],
       "names": [
         "soundcore Liberty 5 Pro Max"
@@ -6180,9 +6184,10 @@
         ["low_battery_prompt", 1],
         ["in_ear_tone", 1],
         ["auto_power_off", 2],
-        ["case_address", 6]
+        ["case_address", 6],
+        ["press_sensitivity", 1]
       ],
-      "notes": "Read from the Soundcore app 5.0.35 (A3956AnalysisService.e1 and A3956CmdService, which the Liberty 5 Pro Max and its twin share; records 1 to 27 and 36 to 46 are the Liberty Buds 2's). It answers the state request in tag, length and value records (docs/soundcore/PROTOCOL.md section 14), which PairFree turns into the fixed body `state` describes (`tlv`). The battery levels are read but not shown: the app clamps them (0 to 100) and the scale is not in its code, so a device report settles it. Not tried on the earbuds. Shown: the noise mode (the service's own seven-byte write: mode, automation, transparency option, the two level bytes as the earbuds report them, two multi-scene bytes) and the touch controls (`04 8C`, with the actions the model's data source lists, translate and ask or answer among them). Not offered: the switches whose screens were not read, and the case's own channel (D1203-Box, D1204-Box). The equalizer is the `03 8A` parametric format (docs/soundcore/PROTOCOL.md section 14): a preset sends its command position and its filters from the app's table, a custom curve eight peaking filters at 100 Hz to 12.8 kHz. The write is rebuilt from the app's code and not tried on the earbuds. ",
+      "notes": "Read from the Soundcore app 5.0.35 (A3956AnalysisService.e1 and A3956CmdService, which the Liberty 5 Pro Max and its twin share; records 1 to 27 and 36 to 46 are the Liberty Buds 2's). It answers the state request in tag, length and value records (docs/soundcore/PROTOCOL.md section 14), which PairFree turns into the fixed body `state` describes (`tlv`). The battery levels are read but not shown: the app clamps them (0 to 100) and the scale is not in its code, so a device report settles it. Not tried on the earbuds. Shown: the noise mode (the service's own seven-byte write: mode, automation, transparency option, the two level bytes as the earbuds report them, two multi-scene bytes) and the touch controls (`04 8C`, with the actions the model's data source lists, translate and ask or answer among them). The touch sensitivity (record 58, three levels, `04 85`) is offered where the earbuds report it. Not offered: the switches whose screens were not read. The case's own channel (D1203-Box, D1204-Box) gives its software version, sets its clock and has a find-my-case button (`10 89`). The equalizer is the `03 8A` parametric format (docs/soundcore/PROTOCOL.md section 14): a preset sends its command position and its filters from the app's table, a custom curve eight peaking filters at 100 Hz to 12.8 kHz. The write is rebuilt from the app's code and not tried on the earbuds. ",
       "tlv": [
         [1, 0, 1],
         [2, 0, 1],
@@ -6227,7 +6232,8 @@
         [26, 0, "bit", 1],
         [26, 0, "bit", 3],
         [25, 0, 2],
-        [41, 0, 6]
+        [41, 0, 6],
+        [58, 0, "opt"]
       ],
       "tlv_private": [7, 41],
       "buttons": {

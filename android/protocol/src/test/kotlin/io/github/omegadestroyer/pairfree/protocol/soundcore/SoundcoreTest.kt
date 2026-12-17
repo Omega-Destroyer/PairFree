@@ -936,6 +936,18 @@ class SoundcoreEqualizerTest {
         }
     }
 
+    /** Issue #342: a Liberty 5 Pro's long press stored as 4 showed as "code x04". The app offers `custom_trans` (4, "Ambient Sound") on every press but the single one (`A3956DataSource.k`). */
+    @Test
+    fun theLibertyBuds5ProNamesTheAmbientSoundAction() {
+        for (model in listOf("D1203", "D1204")) {
+            val presses = SoundcoreButtonSpec.of(model)!!.groups.first().presses
+            for (press in listOf(TouchPress.DOUBLE, TouchPress.TRIPLE, TouchPress.LONG)) {
+                assertEquals("ambient_sound_mode", presses.getValue(press).actions.firstOrNull { it.id == 4 }?.name, "$model $press")
+            }
+            assertEquals(null, presses.getValue(TouchPress.SINGLE).actions.firstOrNull { it.id == 4 }, "$model single")
+        }
+    }
+
     @Test
     fun rebuildsTheA40sRecordedWrites() {
         // The Soundcore app's own writes, recorded from the owner's Space A40.

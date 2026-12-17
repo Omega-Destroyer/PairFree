@@ -120,6 +120,7 @@
       [1, "volume_down"],
       [2, "previous_song"],
       [3, "next_song"],
+      [4, "ambient_sound_mode"],
       [5, "voice_assistant"],
       [6, "play_pause"],
       [8, "noise_canceling"],

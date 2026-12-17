@@ -550,6 +550,7 @@ object Brands {
             QcySpec, OneMoreSpec, EarfunSpec, CambridgeSpec, OneplusSpec, SennheiserSpec, JabraSpec, SkullcandySpec, HuaweiSpec, BaseusSpec, DellSpec, FairbudsSpec, MoondropSpec,
             YandexSpec, BeyerdynamicSpec,
             TeufelSpec,
+            MotorolaSpec,
         )
     }
 

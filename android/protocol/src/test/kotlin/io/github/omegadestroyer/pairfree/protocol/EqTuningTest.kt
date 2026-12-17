@@ -5,6 +5,8 @@ import io.github.omegadestroyer.pairfree.protocol.earfun.EarfunSession
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblEq
 import io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreModels
 import io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreSession
+import io.github.omegadestroyer.pairfree.protocol.motorola.MotorolaModels
+import io.github.omegadestroyer.pairfree.protocol.motorola.MotorolaSession
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreNormalizedEqualizer
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotEquals
@@ -57,6 +59,18 @@ class EqTuningTest {
             val tuned = OneMoreSession(model).eqCustom(gains, tune)!!.last().payload
             assertEquals(hex(listOf(plain)), hex(listOf(tuned)))
             assertNotEquals(hex(listOf(plain)), hex(listOf(OneMoreSession(model).eqCustom(gains, tune.moved())!!.last().payload)))
+        }
+    }
+
+    @Test
+    fun motorolasOwnBandsGiveTheSameBytes() {
+        for (model in MotorolaModels.ALL) {
+            val bands = MotorolaSession(model).eqBandsHz
+            val gains = List(bands.size) { if (it % 2 == 0) 1.0 else -2.0 }
+            val tune = MotorolaSession(model).eqBaseBands.map { EqBandTune(it.hz, it.q) }
+            val plain = hex(MotorolaSession(model).eqCustomFramesDb(gains, 0)!!)
+            assertEquals(plain, hex(MotorolaSession(model).eqTunedFrames(gains, tune, 0)!!), model.name)
+            assertNotEquals(plain, hex(MotorolaSession(model).eqTunedFrames(gains, tune.moved(), 0)!!), model.name)
         }
     }
 

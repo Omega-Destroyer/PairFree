@@ -80,7 +80,8 @@
     "BEYERDYNAMIC": [
       "beyerdynamic"
     ],
-    "TEUFEL": ["Teufel"]
+    "TEUFEL": ["Teufel"],
+    "MOTOROLA": ["moto"]
   },
   "not_ours": [
     "Pixel Watch",

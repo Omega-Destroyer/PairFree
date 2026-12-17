@@ -90,7 +90,8 @@ python tools/package_appimage.py \
 ```
 
 The script downloads pinned `linuxdeploy` and `appimagetool` releases (or uses `--linuxdeploy` and `--appimagetool`), bundles GTK 4's schemas, the
-Adwaita PNG icons and GdkPixbuf's loaders, and writes `PairFree-<version>-linux-x86_64.AppImage` plus its `.zsync`. It needs `libgdk-pixbuf2.0-bin` for
+Adwaita PNG icons and GdkPixbuf's loaders, and writes `PairFree-<version>-linux-x86_64.AppImage` plus its `.zsync`. The update information points at
+`GITHUB_REPOSITORY` (or `--repo owner/name`), so a fork's build updates from the fork rather than from upstream. It needs `libgdk-pixbuf2.0-bin` for
 `gdk-pixbuf-query-loaders`. It also uses Pillow for the icon, as the tarball's packager does. CI's `appimage` job does this on Ubuntu 22.04 and checks that the extracted program has no missing library.
 
 The Linux tests need the same headers, plus the multiarch include folder on Debian and Ubuntu (Kotlin/Native's clang does not search it by itself):

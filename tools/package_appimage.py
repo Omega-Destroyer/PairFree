@@ -23,7 +23,7 @@ import urllib.request
 import package_linux
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-UPDATE_INFORMATION = "gh-releases-zsync|Omega-Destroyer|PairFree|latest|PairFree-*-linux-x86_64.AppImage.zsync"
+DEFAULT_REPOSITORY = "Omega-Destroyer/PairFree"
 APPDIR_PLACEHOLDER = "/__PAIRFREE_APPDIR__"
 
 # Pinned so a release build uses the same tools twice. linuxdeploy has no versioned release after 1-alpha-20251107-1; use that, not continuous.
@@ -186,7 +186,20 @@ def copy_gdk_pixbuf_loaders(appdir: pathlib.Path) -> None:
     (target.parent / "loaders.cache").write_text(cache, encoding="utf-8", newline="\n")
 
 
-def package(program: pathlib.Path, version: str, out: pathlib.Path, linuxdeploy: pathlib.Path, appimagetool: pathlib.Path) -> pathlib.Path:
+def update_information(repository: str | None = None) -> str:
+    """Builds the zsync URL for this repository, so a fork's AppImage does not update from upstream."""
+    repository = repository or os.environ.get("GITHUB_REPOSITORY") or DEFAULT_REPOSITORY
+    try:
+        owner, name = repository.split("/", 1)
+    except ValueError as error:
+        raise SystemExit(f"repository must be owner/name, not {repository!r}") from error
+    if not owner or not name or "/" in name:
+        raise SystemExit(f"repository must be owner/name, not {repository!r}")
+    return f"gh-releases-zsync|{owner}|{name}|latest|PairFree-*-linux-x86_64.AppImage.zsync"
+
+
+def package(program: pathlib.Path, version: str, out: pathlib.Path, linuxdeploy: pathlib.Path, appimagetool: pathlib.Path,
+            repository: str | None = None) -> pathlib.Path:
     if not program.is_file():
         raise SystemExit(f"program not found: {program}")
     out.mkdir(parents=True, exist_ok=True)
@@ -199,7 +212,7 @@ def package(program: pathlib.Path, version: str, out: pathlib.Path, linuxdeploy:
     zsync = target.with_name(target.name + ".zsync")
     if zsync.exists():
         zsync.unlink()
-    run([appimagetool, "--no-appstream", "-u", UPDATE_INFORMATION, appdir, target], cwd=out)
+    run([appimagetool, "--no-appstream", "-u", update_information(repository), appdir, target], cwd=out)
     return target
 
 
@@ -210,11 +223,12 @@ def main(argv=None) -> int:
     parser.add_argument("out", type=pathlib.Path)
     parser.add_argument("--linuxdeploy", type=pathlib.Path)
     parser.add_argument("--appimagetool", type=pathlib.Path)
+    parser.add_argument("--repo", help="owner/name whose releases the update information points at; defaults to GITHUB_REPOSITORY")
     parser.add_argument("--tools", type=pathlib.Path, default=cache_dir(), help="where downloaded tools are kept")
     args = parser.parse_args(argv)
     linuxdeploy = tool("linuxdeploy", args.linuxdeploy, args.tools)
     appimagetool = tool("appimagetool", args.appimagetool, args.tools)
-    target = package(args.program, args.version, args.out, linuxdeploy, appimagetool)
+    target = package(args.program, args.version, args.out, linuxdeploy, appimagetool, args.repo)
     print(target)
     zsync = target.with_name(target.name + ".zsync")
     if zsync.exists():

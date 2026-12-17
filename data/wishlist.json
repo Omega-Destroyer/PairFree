@@ -137,7 +137,7 @@
       "id": "redmi-xiaomi-earbuds",
       "brand": "all",
       "what": "Xiaomi / Redmi Buds (Redmi Buds 3 Lite, 4 Active, 4 Pro, 5, 5 Pro, 6 Play, 6 Lite, 6 Pro, 8 Lite, 8 Pro): not a brand PairFree has; 'Redmi Buds' is in identify.json's not_ours list. The 4 Pro and 5 Pro show Airoha's RACE service. Xiaomi Earbuds 1.32.0i is in the Reference APKs folder, and a research package for it is open as pull request #296. Redmi Buds 4 Lite (#312, 2026-12-09) lists the service df21fe2c-2515-4fdb-8886-f12c4d67927c and 00001203 (Xiaomi's own); the research package #296 is open, so the issue stays open. Redmi Buds 6 (issue #332, 2026-12-10) lists df21fe2c-2515-4fdb-8886-f12c4d67927c and 99999999-9999-9999-9999-999999999999; the research package #296 is open, so the issue stays open.",
-      "reported": "issues #114 #116 #135; issues #203 #240 #242 #248 #264 #269 (Redmi Buds 6 Play, 6 Lite, 3 Lite, 4 Active; Redmi Buds 4 Pro #198 earlier); issues #151 #188 (Redmi Buds 4 Active, 8 Lite); issues #275 #282 #288 (Redmi Buds 8 Pro, 5, 5 Pro, 2026-12-07); pull request #296 (research package); issue #312 (Redmi Buds 4 Lite); issue #332 (Redmi Buds 6); issues #343 (Redmi Buds 6 Play) and #351 (Redmi Buds 5 Pro), 2026-12-11; issue #396 (Redmi Buds 3 Lite, 2026-12-15)"
+      "reported": "issues #114 #116 #135; issues #203 #240 #242 #248 #264 #269 (Redmi Buds 6 Play, 6 Lite, 3 Lite, 4 Active; Redmi Buds 4 Pro #198 earlier); issues #151 #188 (Redmi Buds 4 Active, 8 Lite); issues #275 #282 #288 (Redmi Buds 8 Pro, 5, 5 Pro, 2026-12-07); pull request #296 (research package); issue #312 (Redmi Buds 4 Lite); issue #332 (Redmi Buds 6); issues #343 (Redmi Buds 6 Play) and #351 (Redmi Buds 5 Pro), 2026-12-11; issue #396 (Redmi Buds 3 Lite, 2026-12-15); issue #412 (Redmi Buds 6, only 0000fd2d, 2026-12-16)"
     },
     {
       "id": "boat-earbuds",
@@ -263,7 +263,7 @@
       "id": "honor-choice-earbuds",
       "brand": "honor",
       "what": "HONOR CHOICE Earbuds X7 and X7 Pro: not recognised; probably another maker's product under Honor's Choice label (BES serial service on the X7), not in HUAWEI Audio Connect 2.0.7's product list. Registry: honor-choice-earbuds.",
-      "reported": "issues #277 #286; issue #367 (X7); the app for the X7 Pro is named in #286: HONOR AI Space 10.63.10.303; issue #387 (HONOR CHOICE Earbuds Clip, only the standard audio services, 2026-12-14)"
+      "reported": "issues #277 #286; issue #367 (X7); the app for the X7 Pro is named in #286: HONOR AI Space 10.63.10.303; issue #387 (HONOR CHOICE Earbuds Clip, only the standard audio services, 2026-12-14); issue #385 (Earbuds X7i: the reporter says they work with HONOR AI Space, com.hihonor.magichome, 2026-12-16)"
     },
     {
       "id": "noise-alt-buds-s",
@@ -371,13 +371,49 @@
       "id": "mono-sound-toggle",
       "brand": "all",
       "what": "A switch for mono sound that goes on with one earbud in and back to stereo with both: not a vendor app's setting. Android has its own mono audio setting in Accessibility; a switch driven by the earbuds' in-ear state would need a per-brand wear event.",
-      "reported": "issue #390"
+      "reported": "issue #390; a second user in the thread (2026-12-17) wants it automatic, by one earbud in the case or both out, and working with the app closed"
     },
     {
       "id": "linux-arm64-build",
       "brand": "all",
       "what": "A Linux build for aarch64 (Fedora Asahi): Kotlin/Native has no aarch64 host, so it needs cross compiling from an x86_64 CI job with an aarch64 sysroot and GTK 4, BlueZ, GIO and cairo headers; the reporter offers to test a workflow_dispatch build (issue #388). A diag binary would smoke test SDP and RFCOMM.",
       "reported": "issue #388"
+    },
+    {
+      "id": "x08-unbranded",
+      "brand": "all",
+      "what": "'X08' (issue #409, PairFree 0.24.1, Galaxy S24 Ultra-class phone, Android 17): classic, only the standard audio services (1101, 110b, 110e, 111e); no maker or app named.",
+      "reported": "issue #409"
+    },
+    {
+      "id": "sleve-air-one-anc",
+      "brand": "all",
+      "what": "'Sleve Air One Anc' (issue #410, PairFree 0.24.2, Xiaomi, Android 15; the user writes Sleeve): classic, the standard audio services and fe010000-1234-5678-abcd-00805f9b34fb, which is JieLi's default custom serial service (registry jbl-tune-670nc-770nc-serial-route), so the chip is probably JieLi; maker and app not named.",
+      "reported": "issue #410"
+    },
+    {
+      "id": "lava-probuds-t12",
+      "brand": "all",
+      "what": "LAVA Probuds T12 (issue #414, vivo V2543, Android 16, PairFree 0.24.1): classic, the standard audio services and fe010000-1234-5678-abcd-00805f9b34fb (JieLi's default custom serial service); LAVA's app not named. Requested under LAVA in vendor-requests.",
+      "reported": "issue #414"
+    },
+    {
+      "id": "eppfun-dx08-pro",
+      "brand": "all",
+      "what": "Eppfun DX08 Pro (issue #418, motorola razr fold, Android 16, PairFree 0.24.1): classic and LE, the standard audio services, battery 180f and LE Audio's 1844, 184e and 184f; Eppfun's app not named.",
+      "reported": "issue #418"
+    },
+    {
+      "id": "kz-sora",
+      "brand": "kz",
+      "what": "KZ Sora (issue #426, nubia NX733J, Android 16, PairFree 0.24.2): classic, only the standard audio services. KZ Audio 1.0.8 bundles only the Carol and Carol Pro (registry kz-model-binding-and-transport), so the Sora's app is unknown; ask which app the user controls it with.",
+      "reported": "issue #426"
+    },
+    {
+      "id": "automation-on-connect-actions",
+      "brand": "all",
+      "what": "Events with actions (for example 'on connect, turn noise control off'; issue #415, JBL Wave Beam 2, where one earbud in use switches to ambient aware): not a vendor app's setting. PairFree has no automation rules; the home screen widget and notification buttons are manual.",
+      "reported": "issue #415"
     }
   ]
 }

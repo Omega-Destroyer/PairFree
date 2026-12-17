@@ -139,6 +139,7 @@ A language is one file ([docs/TRANSLATING.md](docs/TRANSLATING.md)). Translators
 | [@Forgitusername](https://github.com/Forgitusername) | JBL Live 775NC | A side by side trace of JBL's app and PairFree around the first Personi-Fi hearing test tone, showing that the headset does not echo the frequency, and a proposed change ([#401](https://github.com/Omega-Destroyer/PairFree/issues/401), [#402](https://github.com/Omega-Destroyer/PairFree/issues/402), [#403](https://github.com/Omega-Destroyer/PairFree/pull/403)) |
 | [@hannesriehl](https://github.com/hannesriehl) | Teufel (research) | A research package for Teufel Go 1.20 ([pull request #193](https://github.com/Omega-Destroyer/PairFree/pull/193)) |
 | [@YoannDev90](https://github.com/YoannDev90) | Beyerdynamic (research) | A research package for MIY 2.10.0.1928 and the beyerdynamic 3.1 app ([pull request #294](https://github.com/Omega-Destroyer/PairFree/pull/294)), used as a cross-check against the research on main |
+| [@YoannDev90](https://github.com/YoannDev90) | Motorola (research) | A research package for the Moto Buds app 2.001.01.24 ([pull request #292](https://github.com/Omega-Destroyer/PairFree/pull/292)) |
 
 ## And the projects PairFree learns from
 

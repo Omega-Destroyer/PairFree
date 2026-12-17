@@ -1,0 +1,269 @@
+{
+  "brand": "motorola",
+  "class": "Motorola",
+  "prefix": [
+    "motorola_"
+  ],
+  "complete": true,
+  "strings": {
+    "motorola_group_noise": "Noise Control",
+    "motorola_group_sound": "Sound",
+    "motorola_group_device": "Device settings",
+    "motorola_group_gestures": "Gestures",
+    "motorola_group_head_gestures": "Head gestures",
+    "motorola_group_find": "Ring my earbuds",
+    "motorola_title_noise_mode": "Noise Control",
+    "motorola_title_spatial_audio": "Spatial Audio",
+    "motorola_title_hi_res": "Hi-Res Mode",
+    "motorola_title_low_latency": "Low Latency Mode",
+    "motorola_title_volume_boost": "Volume boost",
+    "motorola_title_auto_volume": "Auto Volume",
+    "motorola_title_case_recording": "Case recording",
+    "motorola_title_bass_enhancement": "Bass Enhancement",
+    "motorola_title_leakage_compensation": "Leakage Compensation",
+    "motorola_title_device_name": "Device Name",
+    "motorola_title_dual_connection": "Dual connection",
+    "motorola_title_in_ear_detection": "In-ear Detection",
+    "motorola_title_sound_recognition": "Sound recognition",
+    "motorola_title_max_volume_protection": "Maximum volume protection",
+    "motorola_title_boost_voice": "Voice enhancement",
+    "motorola_title_conversation_awareness": "Conversation awareness",
+    "motorola_title_conversation_timeout": "Own voice detection timeout",
+    "motorola_title_le_audio": "LE Audio",
+    "motorola_note_hi_res": "Play audio in high resolution",
+    "motorola_note_low_latency": "Minimize latency for improved gaming",
+    "motorola_note_volume_boost": "Increase the maximum volume for a more powerful sound",
+    "motorola_note_auto_volume": "Automatically boost volume when it's noisy and lower it when it's quiet",
+    "motorola_note_case_recording": "To record audio, double-press the case button with both buds inside",
+    "motorola_note_bass_enhancement": "Amplify the low-frequency components of audio, creating a more pronounced and powerful bass effect",
+    "motorola_note_leakage_compensation": "Compensate for acoustic leakage to maintain rich and consistent sound quality",
+    "motorola_note_dual_connection": "Allows to connect to a second device",
+    "motorola_note_in_ear_detection": "Automatically play audio when earbuds are in and pause when removed.",
+    "motorola_note_sound_recognition": "Your earbuds listen for important sounds and alert you when they happen.",
+    "motorola_note_max_volume_protection": "Maximum volume protection softens sudden sharp sounds, like dishes dropping, so they don't hurt your ears.",
+    "motorola_note_conversation_awareness": "Lower media volume and background noise when you start speaking with other people",
+    "motorola_note_conversation_timeout": "How long transparency remains active once your own voice is detected.",
+    "motorola_note_le_audio": "Switching to LE Audio... Please wait about 10 seconds. Please turn off LE Audio to enable this feature.",
+    "motorola_note_find": "To protect your hearing, don’t use this feature while wearing your earbuds",
+    "motorola_adaptive_hearing_desc": "Customize Active Noise Cancelling to fit your environment",
+    "motorola_enable_hi_res": "The High-Res mode operates on a high bitrate setting, which conflicts with the Low Latency Mode. If you want to continue enable Hi-res mode, we will turn off the Low Latency Mode automatically.",
+    "motorola_hi_res_dialog_disabled": "Turning off this mode will disconnect your earbuds and reconnect them.",
+    "motorola_enable_low_latency": "The Low Latency Mode operates on a low bitrate setting, which conflicts with the high-Res mode. If you want to continue enable Low Latency Mode, we will turn off the High-Res mode automatically.",
+    "motorola_gaming_mode_content": "Minimize latency for an improved gaming experience. This feature is automatically turned off when your earbuds are disconnected.",
+    "motorola_le_audio_confirm": "Switching to LE Audio... Please wait about 10 seconds.",
+    "motorola_case_recording_confirm": "Disable Dual connection to enable Case recording. Case recording activates the buds' microphone, which conflicts with Dual connection since both paired devices can't use the mic at the same time.",
+    "motorola_reset_equalizer_message": "Reset all equalizer settings for this device?",
+    "motorola_reset_gesture_title": "Are you sure you want to reset gestures?",
+    "motorola_reset": "Reset",
+    "motorola_cancel": "Cancel",
+    "motorola_ok": "OK",
+    "motorola_done": "Done",
+    "motorola_stop": "Stop",
+    "motorola_seconds": "%1$d s",
+    "motorola_device_name_hint": "Device Name",
+    "motorola_action_adaptive_hearing": "Adaptive hearing",
+    "motorola_action_view_tutorial": "View Tutorial",
+    "motorola_action_ring_left": "Ring left",
+    "motorola_action_ring_right": "Ring right",
+    "motorola_opt_off": "Off",
+    "motorola_opt_on": "On",
+    "motorola_opt_spatial_head_tracking": "On | Head tracking",
+    "motorola_opt_transparency": "Transparency",
+    "motorola_opt_adaptive": "Adaptive",
+    "motorola_opt_noise_cancellation": "Noise Cancellation",
+    "motorola_opt_play_pause": "Play / Pause",
+    "motorola_opt_previous": "Previous",
+    "motorola_opt_next": "Next",
+    "motorola_opt_volume_up": "Volume up",
+    "motorola_opt_volume_down": "Volume down",
+    "motorola_opt_none": "None",
+    "motorola_opt_voice_assistant": "Voice Assistant",
+    "motorola_opt_moto_ai": "Moto AI",
+    "motorola_opt_noise_anc_toggle": "Noise Control (ANC on/off)",
+    "motorola_opt_noise_transparency_toggle": "Noise Control (Transparency on/off)",
+    "motorola_opt_noise_anc_transparency": "Noise Control (ANC/Transparency)",
+    "motorola_opt_noise_all": "Noise Control (all modes)",
+    "motorola_opt_audio_share": "Audio Share",
+    "motorola_opt_live_translation": "Launch Live translation",
+    "motorola_opt_accept_call": "Accept Call",
+    "motorola_opt_decline_call": "Decline call",
+    "motorola_slot_single_tap_left": "Single tap on left",
+    "motorola_slot_single_tap_right": "Single tap on right",
+    "motorola_slot_double_tap_left": "Double tap on left",
+    "motorola_slot_double_tap_right": "Double tap on right",
+    "motorola_slot_triple_tap_left": "Triple tap on left",
+    "motorola_slot_triple_tap_right": "Triple tap on right",
+    "motorola_slot_single_press_left": "Single press on left",
+    "motorola_slot_single_press_right": "Single press on right",
+    "motorola_slot_double_press_left": "Double press on left",
+    "motorola_slot_double_press_right": "Double press on right",
+    "motorola_slot_triple_press_left": "Triple press on left",
+    "motorola_slot_triple_press_right": "Triple press on right",
+    "motorola_slot_long_press_left": "Press and hold on left",
+    "motorola_slot_long_press_right": "Press and hold on right",
+    "motorola_slot_both_long": "Long-press on both earbuds",
+    "motorola_slot_head_up_down": "Up and down",
+    "motorola_slot_head_side_to_side": "Side to side"
+  },
+  "titles": {
+    "motorola_noise_mode": "motorola_title_noise_mode",
+    "motorola_spatial_audio": "motorola_title_spatial_audio",
+    "motorola_hi_res": "motorola_title_hi_res",
+    "motorola_low_latency": "motorola_title_low_latency",
+    "motorola_volume_boost": "motorola_title_volume_boost",
+    "motorola_auto_volume": "motorola_title_auto_volume",
+    "motorola_case_recording": "motorola_title_case_recording",
+    "motorola_bass_enhancement": "motorola_title_bass_enhancement",
+    "motorola_leakage_compensation": "motorola_title_leakage_compensation",
+    "motorola_device_name": "motorola_title_device_name",
+    "motorola_dual_connection": "motorola_title_dual_connection",
+    "motorola_in_ear_detection": "motorola_title_in_ear_detection",
+    "motorola_sound_recognition": "motorola_title_sound_recognition",
+    "motorola_max_volume_protection": "motorola_title_max_volume_protection",
+    "motorola_boost_voice": "motorola_title_boost_voice",
+    "motorola_conversation_awareness": "motorola_title_conversation_awareness",
+    "motorola_conversation_timeout": "motorola_title_conversation_timeout",
+    "motorola_le_audio": "motorola_title_le_audio",
+    "motorola_gesture_left_single_tap": "motorola_slot_single_tap_left",
+    "motorola_gesture_right_single_tap": "motorola_slot_single_tap_right",
+    "motorola_gesture_left_double_tap": "motorola_slot_double_tap_left",
+    "motorola_gesture_right_double_tap": "motorola_slot_double_tap_right",
+    "motorola_gesture_left_triple_tap": "motorola_slot_triple_tap_left",
+    "motorola_gesture_right_triple_tap": "motorola_slot_triple_tap_right",
+    "motorola_gesture_left_single_press": "motorola_slot_single_press_left",
+    "motorola_gesture_right_single_press": "motorola_slot_single_press_right",
+    "motorola_gesture_left_double_press": "motorola_slot_double_press_left",
+    "motorola_gesture_right_double_press": "motorola_slot_double_press_right",
+    "motorola_gesture_left_triple_press": "motorola_slot_triple_press_left",
+    "motorola_gesture_right_triple_press": "motorola_slot_triple_press_right",
+    "motorola_gesture_left_long_press": "motorola_slot_long_press_left",
+    "motorola_gesture_right_long_press": "motorola_slot_long_press_right",
+    "motorola_gesture_both_long": "motorola_slot_both_long",
+    "motorola_head_up_down": "motorola_slot_head_up_down",
+    "motorola_head_side_to_side": "motorola_slot_head_side_to_side"
+  },
+  "notes": {
+    "motorola_hi_res": "motorola_note_hi_res",
+    "motorola_low_latency": "motorola_note_low_latency",
+    "motorola_volume_boost": "motorola_note_volume_boost",
+    "motorola_auto_volume": "motorola_note_auto_volume",
+    "motorola_case_recording": "motorola_note_case_recording",
+    "motorola_bass_enhancement": "motorola_note_bass_enhancement",
+    "motorola_leakage_compensation": "motorola_note_leakage_compensation",
+    "motorola_dual_connection": "motorola_note_dual_connection",
+    "motorola_in_ear_detection": "motorola_note_in_ear_detection",
+    "motorola_sound_recognition": "motorola_note_sound_recognition",
+    "motorola_max_volume_protection": "motorola_note_max_volume_protection",
+    "motorola_conversation_awareness": "motorola_note_conversation_awareness",
+    "motorola_conversation_timeout": "motorola_note_conversation_timeout",
+    "motorola_le_audio": "motorola_note_le_audio"
+  },
+  "groups": {
+    "motorola_noise": "motorola_group_noise",
+    "motorola_sound": "motorola_group_sound",
+    "motorola_device": "motorola_group_device",
+    "motorola_gestures": "motorola_group_gestures",
+    "motorola_head_gestures": "motorola_group_head_gestures",
+    "motorola_find": "motorola_group_find"
+  },
+  "group_notes": {
+    "motorola_find": "motorola_note_find"
+  },
+  "options": {
+    "motorola_noise_modes": {
+      "off": "motorola_opt_off",
+      "transparency": "motorola_opt_transparency",
+      "adaptive": "motorola_opt_adaptive",
+      "anc": "motorola_opt_noise_cancellation"
+    },
+    "motorola_spatial_modes": {
+      "off": "motorola_opt_off",
+      "on": "motorola_opt_on",
+      "head_tracking": "motorola_opt_spatial_head_tracking"
+    },
+    "motorola_gesture_actions": {
+      "off": "motorola_opt_off",
+      "play_pause": "motorola_opt_play_pause",
+      "previous": "motorola_opt_previous",
+      "next": "motorola_opt_next",
+      "volume_up": "motorola_opt_volume_up",
+      "volume_down": "motorola_opt_volume_down",
+      "none": "motorola_opt_none",
+      "voice_assistant": "motorola_opt_voice_assistant",
+      "moto_ai": "motorola_opt_moto_ai",
+      "noise_anc_toggle": "motorola_opt_noise_anc_toggle",
+      "noise_transparency_toggle": "motorola_opt_noise_transparency_toggle",
+      "noise_anc_transparency": "motorola_opt_noise_anc_transparency",
+      "noise_all": "motorola_opt_noise_all",
+      "audio_share": "motorola_opt_audio_share",
+      "live_translation": "motorola_opt_live_translation"
+    },
+    "motorola_head_actions": {
+      "off": "motorola_opt_off",
+      "accept_call": "motorola_opt_accept_call",
+      "decline_call": "motorola_opt_decline_call"
+    }
+  },
+  "option_prefixes": {
+    "motorola_gesture_": "motorola_gesture_actions",
+    "motorola_head_": "motorola_head_actions",
+    "motorola_noise_": "motorola_noise_modes",
+    "motorola_spatial_": "motorola_spatial_modes"
+  },
+  "levels": {
+    "motorola_conversation_timeout": {
+      "kind": "format",
+      "name": "motorola_seconds"
+    }
+  },
+  "action_start": {
+    "motorola_adaptive_hearing": "motorola_action_adaptive_hearing",
+    "motorola_eq_reset": "motorola_reset",
+    "motorola_gesture_tutorial": "motorola_action_view_tutorial",
+    "motorola_gesture_reset": "motorola_reset",
+    "motorola_find_left": "motorola_action_ring_left",
+    "motorola_find_right": "motorola_action_ring_right"
+  },
+  "action_stop": {
+    "motorola_adaptive_hearing": "motorola_cancel",
+    "motorola_gesture_tutorial": "motorola_done",
+    "motorola_find_left": "motorola_stop",
+    "motorola_find_right": "motorola_stop"
+  },
+  "text_dialogs": {
+    "motorola_device_name": {
+      "hint": "motorola_device_name_hint",
+      "confirm": "motorola_done",
+      "initial_value": true
+    }
+  },
+  "confirm": {
+    "choices": {
+      "motorola_hi_res": {
+        "body": "{last:on=motorola_enable_hi_res;off=motorola_hi_res_dialog_disabled}",
+        "confirm": "motorola_ok"
+      },
+      "motorola_low_latency": {
+        "body": "{last:on=motorola_enable_low_latency;off=motorola_gaming_mode_content}",
+        "confirm": "motorola_ok"
+      },
+      "motorola_le_audio": {
+        "body": "motorola_le_audio_confirm",
+        "confirm": "motorola_ok"
+      },
+      "motorola_case_recording": {
+        "body": "motorola_case_recording_confirm",
+        "confirm": "motorola_ok"
+      }
+    },
+    "actions": {
+      "motorola_eq_reset": {
+        "body": "motorola_reset_equalizer_message"
+      },
+      "motorola_gesture_reset": {
+        "body": "motorola_reset_gesture_title"
+      }
+    },
+    "harmless": []
+  }
+}

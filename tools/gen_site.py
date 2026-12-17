@@ -313,6 +313,18 @@ BRANDS = [
         ],
         notes="Teufel support is read from the Teufel Go app (1.20): GAIA v3, GAIA v1 and Airoha RACE over classic Bluetooth. The ten Teufel speakers in the app are recorded and held as future work, and Mimi personalisation profiles and the Mimi hearing test need Mimi's servers. It has not been tried with PairFree on any product yet.",
     ),
+    dict(
+        slug="motorola", page="motorola", name="Motorola", app="Moto Buds",
+        title="Open-source Moto Buds alternative",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Motorola Moto Buds earbuds without the Moto Buds app: no account, no internet access.",
+        does=[
+            "Battery of each earbud and the case, and noise control: off, transparency, adaptive and noise cancelling, with adaptive hearing where the model has it.",
+            "The equalizer with Brilliant treble, Bass boost, Vocal boost and Balanced presets, a custom curve with your own frequencies and Q, and Reset.",
+            "Spatial audio with head tracking, Hi-Res Mode, Low Latency Mode, Volume boost, Auto Volume, Bass Enhancement and Leakage Compensation.",
+            "Gestures for each earbud, incl. the both-earbuds long press and head gestures, dual connection, case recording, LE Audio, in-ear detection, sound recognition, maximum volume protection, voice enhancement, conversation awareness, the fit test and find my earbuds.",
+        ],
+        notes="Motorola support is read from the Moto Buds app (2.001.01.24): eight Moto Buds models over Motorola's MIPP PDU protocol on classic Bluetooth. Audio Share, Moto AI, Live translation, Ambient sounds, Crystal Talk, Find Hub and the guided gesture tutorial steps are not built; firmware update is never sent. It has not been tried with PairFree on any product yet.",
+    ),
 ]
 
 QUESTIONS = [

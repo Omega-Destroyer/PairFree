@@ -97,4 +97,12 @@ class GtkData(unittest.TestCase):
 class UpdateInformation(unittest.TestCase):
     def test_points_at_the_release_asset_that_appimagetool_writes(self):
         self.assertEqual("gh-releases-zsync|Omega-Destroyer|PairFree|latest|PairFree-*-linux-x86_64.AppImage.zsync",
-                         package_appimage.UPDATE_INFORMATION)
+                         package_appimage.update_information("Omega-Destroyer/PairFree"))
+
+    def test_follows_the_repository_that_builds_the_appimage(self):
+        self.assertEqual("gh-releases-zsync|YoannDev90|PairFree|latest|PairFree-*-linux-x86_64.AppImage.zsync",
+                         package_appimage.update_information("YoannDev90/PairFree"))
+
+    def test_rejects_a_repository_without_an_owner(self):
+        with self.assertRaises(SystemExit):
+            package_appimage.update_information("PairFree")

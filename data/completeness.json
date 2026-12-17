@@ -7566,6 +7566,583 @@
         }
       ],
       "needs": "A screen recording or screenshots of the official app's LE Audio screen on a feature 128 model (moto buds 2 ultra) showing the visible title and dialog wording."
+    },
+    {
+      "id": "kz-brand-build",
+      "brand": "kz",
+      "models": [
+        "All KZ products"
+      ],
+      "status": "built",
+      "what": "KZ Carol and KZ Carol Pro over JieLi RCSP and Qualcomm GAIA v1/v2/v3: sessions, equalizers, rows, driver, routes, data, docs and pages are built (KzJieLiTalk, KzGaiaTalk, KzSpec, data/kz/rows.json).",
+      "reported": "research pull request #293"
+    },
+    {
+      "id": "kz-hardware-confirmation",
+      "brand": "kz",
+      "models": [
+        "KZ Carol",
+        "KZ Carol Pro"
+      ],
+      "status": "needs-report",
+      "what": "No KZ earbud has been tried on any device yet: transport, reply status bytes and visible effects of every setting come from the decompiled app and hand-computed vectors.",
+      "reported": "KZ integration audit, 2026-12-17",
+      "needs": "A PairFree connection and device report from a KZ Carol or KZ Carol Pro owner naming the protocol that answered (JieLi RCSP or Qualcomm GAIA v1/v2/v3), the route that opened and whether each setting changed the earbuds.",
+      "read": [
+        {
+          "path": "docs/kz/AGENTS.md",
+          "what": "States that no KZ earbud has been tried on any device and lists what the first device report must settle."
+        },
+        {
+          "path": "docs/kz/OPEN.md",
+          "what": "Records the transport, status bytes, model binding and equalizer range as device-only questions with what was checked."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/kz",
+          "glob": "Kz.*Talk\\.kt$",
+          "pattern": "class KzJieLiTalk|class KzGaiaTalk",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "kz-jieli-authentication",
+      "brand": "kz",
+      "models": [
+        "KZ Carol",
+        "KZ Carol Pro"
+      ],
+      "status": "blocked",
+      "rule": "keys or credentials",
+      "what": "KZ Audio's JieLi RCSP channel runs a native authentication handshake (libjl_bluetooth.so/libjl_enc.so with RcspAuth) before RCSP; PairFree sends the RCSP frames without reproducing that vendor key handshake.",
+      "reported": "KZ integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/kz/OPEN.md",
+          "what": "Describes RcspAuth's frames and native key calls and that no key material or native algorithm was copied into the repo."
+        },
+        {
+          "path": "docs/kz/PROTOCOL.md",
+          "what": "Records the JieLi transport and authentication section and the SDK native library evidence."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/kz",
+          "glob": "OPEN\\.md$",
+          "pattern": "libjl_bluetooth|RcspAuth",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "kz-firmware-update",
+      "brand": "kz",
+      "models": [
+        "KZ Carol",
+        "KZ Carol Pro"
+      ],
+      "status": "blocked",
+      "rule": "firmware",
+      "what": "KZ Audio's app holds JieLi OTA opcodes 225-232 and the composite immediate-name reboot path, plus GAIA v1/v2 upgrade commands 4/1600/1601/1602 and v3 UPGRADE feature 6; PairFree never sends firmware or upgrade traffic.",
+      "reported": "KZ integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/kz/PROTOCOL.md",
+          "what": "Lists the JieLi and GAIA upgrade and reboot commands in the NEVER_SEND list."
+        },
+        {
+          "path": "docs/kz/AGENTS.md",
+          "what": "States that firmware/OTA traffic and the reboot composite path are never sent and that allowed lists are closed."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/kz",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "VM_UPGRADE_CONNECT|OTA opcodes",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "kz-factory-reset",
+      "brand": "kz",
+      "models": [
+        "KZ Carol",
+        "KZ Carol Pro"
+      ],
+      "status": "blocked",
+      "rule": "factory reset",
+      "what": "JieLi factory restore (CMD_EXTRA_CUSTOM opcode 255 raw 03 05) and GAIA v1/v2 SET_RESTORE_TO_FACTORY_SETTINGS 773 are present in the app and never sent by PairFree.",
+      "reported": "KZ integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/kz/PROTOCOL.md",
+          "what": "Records the JieLi custom command 255 factory restore row and GAIA command 773 as never-send."
+        },
+        {
+          "path": "docs/kz/OPEN.md",
+          "what": "Notes the vendor restore and upgrade paths are excluded from the allowed lists."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/kz",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "SET_RESTORE_TO_FACTORY_SETTINGS",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "kz-vendor-server-product-tables",
+      "brand": "kz",
+      "models": [
+        "KZ Carol",
+        "KZ Carol Pro"
+      ],
+      "status": "blocked",
+      "rule": "decision the owner has reserved",
+      "what": "KZ Audio's ProductUtil can fetch product JSON from the vendor HTTP API for per-product labels and capabilities; PairFree uses only the app's bundled product assets and contacts no server.",
+      "reported": "KZ integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/kz/OPEN.md",
+          "what": "Describes the Dart HTTP API base, ProductCacheManager/ProductUtil selection and the bundled asset fallback; no server was requested."
+        },
+        {
+          "path": "docs/kz/PROTOCOL.md",
+          "what": "Records the vendor server and bundled asset tables in the scope section."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/kz",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "ProductCacheManager|43\\.139\\.126\\.111",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "kz-jieli-button-labels-and-product-config",
+      "brand": "kz",
+      "models": [
+        "KZ Carol",
+        "KZ Carol Pro"
+      ],
+      "status": "needs-report",
+      "what": "JieLi button actions, functions and LED labels are taken from the bundled ac693x/ac697x product assets; the app can also show labels from a server product JSON chosen by vid/uid/pid, which is not available offline.",
+      "reported": "KZ integration audit, 2026-12-17",
+      "needs": "A device report and screenshots of KZ Audio's button settings and LED rows on a real Carol or Carol Pro unit, including the vid/uid/pid shown in a PairFree device report, to confirm the offered actions and labels.",
+      "read": [
+        {
+          "path": "docs/kz/OPEN.md",
+          "what": "Lists the bundled key_function/LED tables and the server product JSON fallback as a device-only question."
+        },
+        {
+          "path": "docs/kz/PROTOCOL.md",
+          "what": "Records ParseHelper.parseADVInfo attr2 triples and the bundled asset table labels."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/kz",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "key_function|ProductCacheManager",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "kz-jieli-in-ear-attr8",
+      "brand": "kz",
+      "models": [
+        "KZ Carol",
+        "KZ Carol Pro"
+      ],
+      "status": "needs-report",
+      "what": "JieLi in-ear detection is shown read-only from ADV attr8; the app's parser reads the outer LTV length byte by mistake, so PairFree reads the value byte and the meaning is unconfirmed until a device reports it.",
+      "reported": "KZ integration audit, 2026-12-17",
+      "needs": "A device report of a Carol or Carol Pro with in-ear detection shown in the KZ Audio app and the raw ADV attr8 bytes, or the value reported with the earbuds in and out of the ear.",
+      "read": [
+        {
+          "path": "docs/kz/OPEN.md",
+          "what": "Records the ParseHelper.parseADVInfo case 8 length-byte bug and that PairFree reads the value byte as an inference."
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/kz/KzJieLiTalk.kt",
+          "what": "Parses RCSP_ADV_ATTR_8 into the read-only inEar value row and sends no in-ear setter."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/kz",
+          "glob": "KzJieLiTalk\\.kt$",
+          "pattern": "RCSP_ADV_ATTR_8",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "kz-jieli-eq-high-bass-bounds",
+      "brand": "kz",
+      "models": [
+        "KZ Carol",
+        "KZ Carol Pro"
+      ],
+      "status": "needs-report",
+      "what": "The JieLi equalizer uses attr12 presets when reported and the app's cached curves otherwise; the high and bass sliders are limited to -12..12 although the app wrapper sets no Java bound.",
+      "reported": "KZ integration audit, 2026-12-17",
+      "needs": "A recording or device report of KZ Audio changing EQ presets, custom bands, High and Bass on a Carol or Carol Pro, showing whether attr12 is reported, whether default preset curves apply and the actual gain range.",
+      "read": [
+        {
+          "path": "docs/kz/OPEN.md",
+          "what": "Records the JieLi equalizer table, the app's -12 defaults and the missing write bounds as a device-only question."
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/kz/KzJieLiTalk.kt",
+          "what": "Uses RCSP_HIGH_BASS_LIMIT for the slider range, attr12 gains when reported, and mode 6 for custom curves."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/kz",
+          "glob": "KzJieLiTalk\\.kt$",
+          "pattern": "RCSP_HIGH_BASS_LIMIT",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "kz-gaia-v12-language",
+      "brand": "kz",
+      "models": [
+        "KZ Carol",
+        "KZ Carol Pro"
+      ],
+      "status": "needs-report",
+      "what": "GAIA v1/v2 HINT_LANGUAGE 850/851 is forwarded by KZ Audio as a one-byte integer with no value mapping in its Java layer; PairFree does not offer the Language Settings row.",
+      "reported": "KZ integration audit, 2026-12-17",
+      "needs": "A recording of KZ Audio changing Language Settings (English, Chinese and any other listed) on a GAIA v1/v2 unit, showing the byte written to 850 and the reply from 851.",
+      "read": [
+        {
+          "path": "docs/kz/OPEN.md",
+          "what": "Lists HINT_LANGUAGE 850/851 among the raw integer tables with no Java mapping."
+        },
+        {
+          "path": "docs/kz/settings.md",
+          "what": "Records the research row and that the GAIA language row is not built because the values are unmapped."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/kz",
+          "glob": "OPEN\\.md$",
+          "pattern": "HINT_LANGUAGE|Language Settings",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "kz-gaia-v12-audio-info",
+      "brand": "kz",
+      "models": [
+        "KZ Carol",
+        "KZ Carol Pro"
+      ],
+      "status": "needs-report",
+      "what": "GAIA v1/v2 AUDIO_INFO 814/815 is forwarded by KZ Audio as a one-byte integer with no value mapping in its Java layer; PairFree does not offer the Sound quality selection row.",
+      "reported": "KZ integration audit, 2026-12-17",
+      "needs": "A recording of KZ Audio changing Sound quality selection on a GAIA v1/v2 unit, showing the integer written to 814 and read from 815 for each label.",
+      "read": [
+        {
+          "path": "docs/kz/OPEN.md",
+          "what": "Lists AUDIO_INFO 814/815 among the raw integer tables with no Java mapping."
+        },
+        {
+          "path": "docs/kz/settings.md",
+          "what": "Records the qualcomm_audio_info research row and the unmapped integer values."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/kz",
+          "glob": "OPEN\\.md$",
+          "pattern": "AUDIO_INFO 814/815|Sound quality selection",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "kz-gaia-v12-audio-effect",
+      "brand": "kz",
+      "models": [
+        "KZ Carol",
+        "KZ Carol Pro"
+      ],
+      "status": "needs-report",
+      "what": "GAIA v1/v2 AUDIO_EFFECT 852/853 is forwarded by KZ Audio as a one-byte integer with no value mapping in its Java layer; PairFree does not offer the Sound effect switch row.",
+      "reported": "KZ integration audit, 2026-12-17",
+      "needs": "A recording of KZ Audio selecting each Sound effect (Standard sound effects, Bass enhancement, Vocal enhancement, High resolution) on a GAIA v1/v2 unit, showing the byte written to 852 and read from 853.",
+      "read": [
+        {
+          "path": "docs/kz/OPEN.md",
+          "what": "Lists AUDIO_EFFECT 852/853 among the raw integer tables with no Java mapping."
+        },
+        {
+          "path": "docs/kz/settings.md",
+          "what": "Records the qualcomm_audio_effect research row and Dart labels without integer values."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/kz",
+          "glob": "OPEN\\.md$",
+          "pattern": "AUDIO_EFFECT 852/853|Sound effect switch",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "kz-gaia-v12-call-control",
+      "brand": "kz",
+      "models": [
+        "KZ Carol",
+        "KZ Carol Pro"
+      ],
+      "status": "needs-report",
+      "what": "GAIA v1/v2 CONTROL 849 is write-only in KZ Audio and forwards one integer byte with no value mapping; PairFree does not offer the Call adjustment row.",
+      "reported": "KZ integration audit, 2026-12-17",
+      "needs": "A recording of KZ Audio using Call adjustment on a GAIA v1/v2 unit, showing the integer sent to command 849 for each action.",
+      "read": [
+        {
+          "path": "docs/kz/OPEN.md",
+          "what": "Lists CONTROL 849 among the raw integer tables with no Java mapping."
+        },
+        {
+          "path": "docs/kz/settings.md",
+          "what": "Records the qualcomm_call_control research row with write-only command 849."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/kz",
+          "glob": "OPEN\\.md$",
+          "pattern": "CONTROL 849|Call adjustment",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "kz-gaia-v12-key-setting",
+      "brand": "kz",
+      "models": [
+        "KZ Carol",
+        "KZ Carol Pro"
+      ],
+      "status": "needs-report",
+      "what": "GAIA v1/v2 KEY_SETTING 778/779 forwards a raw byte array with no layout in KZ Audio's Java layer; PairFree does not offer this button setting.",
+      "reported": "KZ integration audit, 2026-12-17",
+      "needs": "A recording of KZ Audio changing Button settings on a GAIA v1/v2 unit, showing the raw bytes written to 778 and read from 779.",
+      "read": [
+        {
+          "path": "docs/kz/OPEN.md",
+          "what": "Lists KEY_SETTING 778/779 as a raw byte setting with no parser in the app."
+        },
+        {
+          "path": "docs/kz/settings.md",
+          "what": "Records the qualcomm_key_setting research row with raw byte array payload."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/kz",
+          "glob": "OPEN\\.md$",
+          "pattern": "KEY_SETTING 778/779|qualcomm_key_setting",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "kz-gaia-v12-find-device-values",
+      "brand": "kz",
+      "models": [
+        "KZ Carol",
+        "KZ Carol Pro"
+      ],
+      "status": "needs-report",
+      "what": "Find headphones on GAIA v1/v2 is built as an action sending 1 to start and 0 to stop to command 818 and reading 819; KZ Audio forwards an integer with no value table.",
+      "reported": "KZ integration audit, 2026-12-17",
+      "needs": "A recording of KZ Audio's Find headphones pressed and stopped on a GAIA v1/v2 unit, showing the integer bytes written to 818 and read from 819.",
+      "read": [
+        {
+          "path": "docs/kz/OPEN.md",
+          "what": "Notes the find action sends the inferred 0/1 values and asks for a recording."
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/kz/KzGaiaTalk.kt",
+          "what": "Builds the find action with GAIA_V1V2_CMD_818 payload 1/0 and read-back 819."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/kz",
+          "glob": "KzGaiaTalk\\.kt$",
+          "pattern": "GAIA_V1V2_CMD_818",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "kz-gaia-v3-eq-gain-range",
+      "brand": "kz",
+      "models": [
+        "KZ Carol",
+        "KZ Carol Pro"
+      ],
+      "status": "needs-report",
+      "what": "The GAIA v3 user equalizer encodes gains as (dB*60) in signed 16 bits and PairFree offers 0.5 dB steps over a ±12 dB range; band frequencies and Q are shown read-only because command 6 writes gains only.",
+      "reported": "KZ integration audit, 2026-12-17",
+      "needs": "A recording or screenshots of KZ Audio's equalizer on a GAIA v3 unit showing the slider range and step, the preset list and the BandInfo frequencies and Q.",
+      "read": [
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/kz/KzGaiaTalk.kt",
+          "what": "Defines eqGainStepDb = 0.5, range ±12 and encodes gains with GAIA_V3_GAIN_SCALE."
+        },
+        {
+          "path": "docs/kz/OPEN.md",
+          "what": "Records BandInfo.formatGain and the inferred screen range and step."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/kz",
+          "glob": "KzGaiaTalk\\.kt$",
+          "pattern": "eqGainStepDb|GAIA_V3_GAIN_SCALE",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "kz-gaia-v3-anc-plugin",
+      "brand": "kz",
+      "models": [
+        "KZ Carol",
+        "KZ Carol Pro"
+      ],
+      "status": "not-applicable",
+      "what": "KZ Audio bundles the GAIA v3 ANC plugin (feature 2) in its SDK but its qualcomm_re method channel exposes no ANC plugin method or screen; PairFree sends no feature 2 command.",
+      "reported": "KZ integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/kz/PROTOCOL.md",
+          "what": "Records V3ANCPlugin commands and notifications and that the KZ wrapper calls no ANC plugin method."
+        },
+        {
+          "path": "docs/kz/OPEN.md",
+          "what": "States PairFree sends no feature 2 ANC command because the KZ app exposes none."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/kz",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "V3ANCPlugin",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "kz-jieli-sdk-only-adaptive-and-double-connection",
+      "brand": "kz",
+      "models": [
+        "KZ Carol",
+        "KZ Carol Pro"
+      ],
+      "status": "not-applicable",
+      "what": "The JieLi SDK defines attr21 AdaptiveData and attr27 DoubleConnectionState, but KZ Audio's jie_li method channel calls neither; PairFree builds neither (GAIA v1/v2 voice mode 3 and dual connection are built).",
+      "reported": "KZ integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/kz/OPEN.md",
+          "what": "Records attr21/attr27 as SDK-only with no jie_li method calling them."
+        },
+        {
+          "path": "docs/kz/PROTOCOL.md",
+          "what": "Describes sysinfo attr21 AdaptiveData and attr27 DoubleConnectionState as SDK-only in the wrapper."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/kz",
+          "glob": "OPEN\\.md$",
+          "pattern": "attr21|AdaptiveData|DoubleConnectionState",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "kz-jieli-led-write",
+      "brand": "kz",
+      "models": [
+        "KZ Carol",
+        "KZ Carol Pro"
+      ],
+      "status": "not-applicable",
+      "what": "KZ Audio's JieLi screen shows LED settings read-only; HandsetManager exposes no LED setter and MethodChannelImpl has no LED method although the SDK can build attr7; PairFree shows the reported pairs read-only.",
+      "reported": "KZ integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/kz/OPEN.md",
+          "what": "Records that the SDK light builders exist but HandsetManager and MethodChannelImpl expose no LED write."
+        },
+        {
+          "path": "docs/kz/settings.md",
+          "what": "Records that PairFree shows the JieLi LED rows read-only with no LED write."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/kz",
+          "glob": "OPEN\\.md$",
+          "pattern": "buildSetLightControlInfoCmd|LED settings read-only",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "kz-model-binding-and-transport",
+      "brand": "kz",
+      "models": [
+        "KZ Carol",
+        "KZ Carol Pro"
+      ],
+      "status": "needs-report",
+      "what": "KZ Audio binds neither bundled protocol stack to a model name; PairFree tries JieLi RCSP and Qualcomm GAIA over serial and Bluetooth LE and needs a report to know which stack and route each unit uses.",
+      "reported": "KZ integration audit, 2026-12-17",
+      "needs": "A PairFree connection and device report from a KZ Carol or KZ Carol Pro owner naming the route and protocol that answered and the device's vid/uid/pid.",
+      "read": [
+        {
+          "path": "docs/kz/OPEN.md",
+          "what": "Explains that both stacks are bundled without model binding and PairFree tries both routes."
+        },
+        {
+          "path": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands/Kz.kt",
+          "what": "Tries JieLi and GAIA routes in order and records the answered protocol and route in the device report."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands",
+          "glob": "Kz\\.kt$",
+          "pattern": "ROUTE_JIELI_SERIAL",
+          "expect": "some"
+        }
+      ]
     }
   ]
 }

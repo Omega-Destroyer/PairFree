@@ -1,0 +1,220 @@
+{
+  "brand": "teufel",
+  "class": "Teufel",
+  "prefix": [
+    "teufel_"
+  ],
+  "complete": true,
+  "strings": {
+    "setting_teufel_group_noise": "Noise Control",
+    "setting_teufel_group_sound": "Sound",
+    "setting_teufel_group_device": "Device Settings",
+    "setting_teufel_group_touch": "Touch Controls",
+    "setting_teufel_noise_mode": "Noise Mode",
+    "setting_teufel_adaptive_anc": "Adaptive Noise Canceling",
+    "setting_teufel_anc_level": "ANC Level",
+    "setting_teufel_anc_button_transparency": "ANC Button: Transparency",
+    "setting_teufel_anc_button_low": "ANC Button: Low",
+    "setting_teufel_anc_button_mid": "ANC Button: Medium",
+    "setting_teufel_anc_button_high": "ANC Button: High",
+    "setting_teufel_dynamic_bass": "Dynamic Bass",
+    "setting_teufel_dynamore": "Dynamore",
+    "setting_teufel_pad_x": "Bass / Treble",
+    "setting_teufel_pad_y": "Mid",
+    "setting_teufel_mimi_enabled": "Mimi Profile",
+    "setting_teufel_mimi_intensity": "Mimi Intensity",
+    "setting_teufel_auto_off": "Auto-Off Timer",
+    "setting_teufel_system_sounds": "System Sounds",
+    "setting_teufel_voice_assistant": "Voice Assistant",
+    "setting_teufel_auto_play": "Auto Play",
+    "setting_teufel_touch_both": "Enable Touch Controls",
+    "setting_teufel_touch_left": "Enable Left Touch Controls",
+    "setting_teufel_touch_right": "Enable Right Touch Controls",
+    "setting_teufel_touch_slider": "Volume Slider",
+    "setting_teufel_touch_left_single": "Left Single Tap",
+    "setting_teufel_touch_left_double": "Left Double Tap",
+    "setting_teufel_touch_left_triple": "Left Triple Tap",
+    "setting_teufel_touch_left_hold": "Left Tap + Hold for 1.5 s",
+    "setting_teufel_touch_right_single": "Right Single Tap",
+    "setting_teufel_touch_right_double": "Right Double Tap",
+    "setting_teufel_touch_right_triple": "Right Triple Tap",
+    "setting_teufel_touch_right_hold": "Right Tap + Hold for 1.5 s",
+    "setting_teufel_call_left_single": "Left Single Tap Call",
+    "setting_teufel_call_left_double": "Left Double Tap Call",
+    "setting_teufel_call_left_triple": "Left Triple Tap Call",
+    "setting_teufel_call_right_single": "Right Single Tap Call",
+    "setting_teufel_call_right_double": "Right Double Tap Call",
+    "setting_teufel_call_right_triple": "Right Triple Tap Call",
+    "setting_teufel_noise_off": "Off",
+    "setting_teufel_noise_anc": "Noise Cancelling",
+    "setting_teufel_noise_transparency": "Transparency",
+    "setting_teufel_noise_conversation": "Conversation",
+    "setting_teufel_level_low": "Low",
+    "setting_teufel_level_mid": "Medium",
+    "setting_teufel_level_high": "High",
+    "setting_teufel_autooff_never": "Never",
+    "setting_teufel_autooff_m5": "5 Minutes",
+    "setting_teufel_autooff_m10": "10 Minutes",
+    "setting_teufel_autooff_m15": "15 Minutes",
+    "setting_teufel_autooff_m30": "30 Minutes",
+    "setting_teufel_autooff_h1": "1 Hour",
+    "setting_teufel_autooff_h3": "3 Hours",
+    "setting_teufel_touch_none": "None",
+    "setting_teufel_touch_play_pause": "Play/Pause",
+    "setting_teufel_touch_next": "Next Track",
+    "setting_teufel_touch_previous": "Previous Track",
+    "setting_teufel_touch_anc_toggle": "ANC/Transparency/Off Toggle",
+    "setting_teufel_touch_voice_assistant": "Voice Assistant",
+    "setting_teufel_touch_transparency": "Transparency Mode",
+    "setting_teufel_touch_dynamore": "Dynamore",
+    "setting_teufel_touch_va_toggle": "Voice Assistant On/Off",
+    "setting_teufel_touch_anc_onoff": "Active Noise Cancelling On/Off",
+    "setting_teufel_touch_transparency_onoff": "Transparency Mode On/Off",
+    "setting_teufel_touch_volume_up": "Volume Up",
+    "setting_teufel_touch_volume_down": "Volume Down",
+    "setting_teufel_call_none": "None",
+    "setting_teufel_call_accept_end": "Accept / End Call",
+    "setting_teufel_call_reject": "Reject Call",
+    "setting_teufel_percent_value": "%1$s%%",
+    "setting_teufel_charging": "Charging",
+    "setting_teufel_charging_yes": "Charging",
+    "setting_teufel_charging_no": "Not charging",
+    "setting_teufel_color": "Product Colour",
+    "setting_teufel_color_value": "ID %1$d"
+  },
+  "titles": {
+    "teufel_noise_mode": "setting_teufel_noise_mode",
+    "teufel_adaptive_anc": "setting_teufel_adaptive_anc",
+    "teufel_anc_level": "setting_teufel_anc_level",
+    "teufel_anc_button_transparency": "setting_teufel_anc_button_transparency",
+    "teufel_anc_button_low": "setting_teufel_anc_button_low",
+    "teufel_anc_button_mid": "setting_teufel_anc_button_mid",
+    "teufel_anc_button_high": "setting_teufel_anc_button_high",
+    "teufel_dynamic_bass": "setting_teufel_dynamic_bass",
+    "teufel_dynamore": "setting_teufel_dynamore",
+    "teufel_pad_x": "setting_teufel_pad_x",
+    "teufel_pad_y": "setting_teufel_pad_y",
+    "teufel_mimi_enabled": "setting_teufel_mimi_enabled",
+    "teufel_mimi_intensity": "setting_teufel_mimi_intensity",
+    "teufel_auto_off": "setting_teufel_auto_off",
+    "teufel_system_sounds": "setting_teufel_system_sounds",
+    "teufel_voice_assistant": "setting_teufel_voice_assistant",
+    "teufel_auto_play": "setting_teufel_auto_play",
+    "teufel_touch_both": "setting_teufel_touch_both",
+    "teufel_touch_left": "setting_teufel_touch_left",
+    "teufel_touch_right": "setting_teufel_touch_right",
+    "teufel_touch_slider": "setting_teufel_touch_slider",
+    "teufel_touch_left_single": "setting_teufel_touch_left_single",
+    "teufel_touch_left_double": "setting_teufel_touch_left_double",
+    "teufel_touch_left_triple": "setting_teufel_touch_left_triple",
+    "teufel_touch_left_hold": "setting_teufel_touch_left_hold",
+    "teufel_touch_right_single": "setting_teufel_touch_right_single",
+    "teufel_touch_right_double": "setting_teufel_touch_right_double",
+    "teufel_touch_right_triple": "setting_teufel_touch_right_triple",
+    "teufel_touch_right_hold": "setting_teufel_touch_right_hold",
+    "teufel_call_left_single": "setting_teufel_call_left_single",
+    "teufel_call_left_double": "setting_teufel_call_left_double",
+    "teufel_call_left_triple": "setting_teufel_call_left_triple",
+    "teufel_call_right_single": "setting_teufel_call_right_single",
+    "teufel_call_right_double": "setting_teufel_call_right_double",
+    "teufel_call_right_triple": "setting_teufel_call_right_triple"
+  },
+  "groups": {
+    "teufel_noise": "setting_teufel_group_noise",
+    "teufel_sound": "setting_teufel_group_sound",
+    "teufel_device": "setting_teufel_group_device",
+    "teufel_touch": "setting_teufel_group_touch"
+  },
+  "options": {
+    "teufel_noise_modes": {
+      "off": "setting_teufel_noise_off",
+      "anc": "setting_teufel_noise_anc",
+      "transparency": "setting_teufel_noise_transparency",
+      "conversation": "setting_teufel_noise_conversation"
+    },
+    "teufel_anc_levels": {
+      "low": "setting_teufel_level_low",
+      "mid": "setting_teufel_level_mid",
+      "high": "setting_teufel_level_high"
+    },
+    "teufel_auto_off_opts": {
+      "never": "setting_teufel_autooff_never",
+      "m5": "setting_teufel_autooff_m5",
+      "m10": "setting_teufel_autooff_m10",
+      "m15": "setting_teufel_autooff_m15",
+      "m30": "setting_teufel_autooff_m30",
+      "h1": "setting_teufel_autooff_h1",
+      "h3": "setting_teufel_autooff_h3"
+    },
+    "teufel_touch_actions": {
+      "none": "setting_teufel_touch_none",
+      "play_pause": "setting_teufel_touch_play_pause",
+      "next": "setting_teufel_touch_next",
+      "previous": "setting_teufel_touch_previous",
+      "anc_toggle": "setting_teufel_touch_anc_toggle",
+      "voice_assistant": "setting_teufel_touch_voice_assistant",
+      "transparency": "setting_teufel_touch_transparency",
+      "dynamore": "setting_teufel_touch_dynamore",
+      "va_toggle": "setting_teufel_touch_va_toggle",
+      "anc_onoff": "setting_teufel_touch_anc_onoff",
+      "transparency_onoff": "setting_teufel_touch_transparency_onoff",
+      "volume_up": "setting_teufel_touch_volume_up",
+      "volume_down": "setting_teufel_touch_volume_down"
+    },
+    "teufel_call_actions": {
+      "none": "setting_teufel_call_none",
+      "accept_end": "setting_teufel_call_accept_end",
+      "reject": "setting_teufel_call_reject"
+    },
+    "teufel_charging_opts": {
+      "yes": "setting_teufel_charging_yes",
+      "no": "setting_teufel_charging_no"
+    },
+    "teufel_color_opts": {
+      "#": [
+        "setting_teufel_color_value({n})"
+      ]
+    }
+  },
+  "option_keys": {
+    "teufel_noise_mode": "teufel_noise_modes",
+    "teufel_anc_level": "teufel_anc_levels",
+    "teufel_auto_off": "teufel_auto_off_opts",
+    "teufel_charging": "teufel_charging_opts",
+    "teufel_color": "teufel_color_opts"
+  },
+  "option_prefixes": {
+    "teufel_touch_": "teufel_touch_actions",
+    "teufel_call_": "teufel_call_actions"
+  },
+  "levels": {
+    "teufel_pad_x": {
+      "kind": "format",
+      "name": "setting_teufel_percent_value"
+    },
+    "teufel_pad_y": {
+      "kind": "format",
+      "name": "setting_teufel_percent_value"
+    },
+    "teufel_mimi_intensity": {
+      "kind": "format",
+      "name": "setting_teufel_percent_value"
+    }
+  },
+  "notes": {},
+  "group_notes": {},
+  "action_start": {},
+  "action_stop": {},
+  "links": {},
+  "information_words": [
+    "teufel_charging",
+    "teufel_color"
+  ],
+  "behaviours": {},
+  "text_dialogs": {},
+  "confirm": {
+    "choices": {},
+    "actions": {},
+    "harmless": []
+  }
+}

@@ -39,6 +39,8 @@ import io.github.omegadestroyer.pairfree.protocol.huawei.HuaweiModels
 import io.github.omegadestroyer.pairfree.protocol.huawei.HuaweiTalk
 import io.github.omegadestroyer.pairfree.protocol.moondrop.MoondropModels
 import io.github.omegadestroyer.pairfree.protocol.moondrop.MoondropSession
+import io.github.omegadestroyer.pairfree.protocol.teufel.TeufelModels
+import io.github.omegadestroyer.pairfree.protocol.teufel.teufelTalk
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -286,6 +288,7 @@ class ConversationTest {
         opensAsItsSessionSays("Fairbuds") { FairbudsTwsTalk() }
         opensAsItsSessionSays("Fairbuds 2") { Fairbuds2Talk() }
         opensAsItsSessionSays("Fairbuds XL") { FairbudsXlTalk() }
+        for (model in TeufelModels.ALL.filter { it.built }) opensAsItsSessionSays("Teufel ${model.name}") { teufelTalk(model)!! }
     }
 
     @Test

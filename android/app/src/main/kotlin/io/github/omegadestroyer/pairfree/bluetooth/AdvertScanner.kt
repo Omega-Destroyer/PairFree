@@ -42,7 +42,8 @@ class AdvertScanner(private val adapter: BluetoothAdapter, private val log: ((St
         }
         // A rule that reads whole records (EarFun's) needs every advert, so the scan is not narrowed then.
         val filters = if (rules.any { it.raw }) emptyList() else rules.map { it.company }.distinct().map { ScanFilter.Builder().setManufacturerData(it, ByteArray(0), ByteArray(0)).build() }
-        val settings = ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY).build()
+        // A one-off renamed-earbuds scan does not need the radio at low latency; balance battery against a few extra seconds.
+        val settings = ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_BALANCED).build()
         log?.invoke("scanning for renamed earbuds")
         scanner.startScan(filters, settings, callback)
         try {

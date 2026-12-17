@@ -7024,6 +7024,548 @@
           "expect": "some"
         }
       ]
+    },
+    {
+      "id": "motorola-brand-build",
+      "brand": "motorola",
+      "models": [
+        "All Motorola products"
+      ],
+      "status": "built",
+      "what": "Motorola Moto Buds integrated over Motorola MIPP PDU (classic SPP): MotorolaCodec and MotorolaSession with feature probe, all app settings rows (ANC, sound, fit test, gestures, device settings, LE Audio), 5/10-band equalizer with frequency/Q tuning, conflict confirmations, closed allowed list, driver and rows, tests and docs; not tried on any device.",
+      "reported": "research pull request #292 and brand build, 2026-12-17",
+      "needs": "The integration itself; no user input.",
+      "read": [],
+      "evidence": []
+    },
+    {
+      "id": "motorola-hardware-confirmation",
+      "brand": "motorola",
+      "models": [
+        "all eight bundled Moto Buds models"
+      ],
+      "status": "needs-report",
+      "what": "No Moto Buds model has been tried on a device: the session and every row come from the vendor app and the contributor package only.",
+      "reported": "Motorola integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/devices/motorola.md",
+          "what": "Device page states that no Motorola model has been tried on any device and lists what is shown."
+        },
+        {
+          "path": "docs/motorola/OPEN.md",
+          "what": "Open questions require a recording of the app with real earbuds to confirm readback values."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/motorola",
+          "glob": "OPEN\\.md$",
+          "pattern": "real earbuds",
+          "expect": "some"
+        },
+        {
+          "root": "docs/devices",
+          "glob": "motorola\\.md$",
+          "pattern": "not tried on any device",
+          "expect": "some"
+        }
+      ],
+      "needs": "A PairFree connection report and device report for each model (Bluetooth name, model and firmware shown on the Device tab), and which settings changed on screen; a recording from the official app helps confirm readbacks."
+    },
+    {
+      "id": "motorola-firmware-update",
+      "brand": "motorola",
+      "models": [
+        "all eight bundled Moto Buds models"
+      ],
+      "status": "blocked",
+      "what": "Firmware update runs on a separate OTA SPP service and is subject to the firmware hard rule; no firmware PDU opcode is built or sent.",
+      "reported": "Motorola integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/motorola/PROTOCOL.md",
+          "what": "Section 1.1 records the separate OTA UUID and that firmware is NEVER_SEND."
+        },
+        {
+          "path": "docs/motorola/FINDINGS.md",
+          "what": "Never send section lists firmware OTA service and absent firmware PDU opcode."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/motorola",
+          "glob": "FINDINGS\\.md$",
+          "pattern": "66666666-6666-6666-6666-666666666666",
+          "expect": "some"
+        }
+      ],
+      "rule": "firmware"
+    },
+    {
+      "id": "motorola-factory-reset-power-off",
+      "brand": "motorola",
+      "models": [
+        "all eight bundled Moto Buds models"
+      ],
+      "status": "not-applicable",
+      "what": "The vendor app has no factory reset, reboot or power-off control on the earbud protocol; no such opcode exists in its table and PairFree never sends one.",
+      "reported": "Motorola integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/motorola/OPEN.md",
+          "what": "Never send section records that no factory reset, reboot or power-off opcode exists in the app opcode tables."
+        },
+        {
+          "path": "docs/motorola/PROTOCOL.md",
+          "what": "Opcode and config tables have no factory reset, reboot or power-off entry."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/motorola",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "no factory reset, reboot or power-off opcode",
+          "expect": "some"
+        },
+        {
+          "root": "data/motorola/research",
+          "glob": "commands\\.json$",
+          "pattern": "factory_reset|power_off|reboot",
+          "expect": "none"
+        }
+      ]
+    },
+    {
+      "id": "motorola-gatt-kmp-ble",
+      "brand": "motorola",
+      "models": [
+        "all eight bundled Moto Buds models"
+      ],
+      "status": "needs-report",
+      "what": "The Bluetooth LE GATT transport, MIPP seven-step handshake and kmp_ble selection are live code in the app but no bundled row uses them.",
+      "reported": "Motorola integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/motorola/OPEN.md",
+          "what": "Blocker records that no bundled features row sets transport_type kmp_ble and the cache file is not in the APK."
+        },
+        {
+          "path": "docs/motorola/PROTOCOL.md",
+          "what": "Sections 1.2 and 2 document GATT UUIDs, characteristics and the handshake steps."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/motorola",
+          "glob": "OPEN\\.md$",
+          "pattern": "kmp_ble",
+          "expect": "some"
+        }
+      ],
+      "needs": "A device report or the app cache file buds_features.json from a phone showing a row with transport_type kmp_ble, plus a Bluetooth HCI capture or app recording of the handshake for the public-key and address-auth bytes."
+    },
+    {
+      "id": "motorola-gatt-model-registry",
+      "brand": "motorola",
+      "models": [
+        "all eight bundled Moto Buds models"
+      ],
+      "status": "blocked",
+      "what": "The GATT handshake accepts only four model ids whose anti-spoofing public keys are model data; keys and credentials are never reproduced.",
+      "reported": "Motorola integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/motorola/OPEN.md",
+          "what": "MIPP ModelRegistry coverage blocker names the four accepted ids and that their keys are not reproduced."
+        },
+        {
+          "path": "docs/motorola/PROTOCOL.md",
+          "what": "Section 2 records ModelRegistry ids and that the key values are not reproduced."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/motorola",
+          "glob": "OPEN\\.md$",
+          "pattern": "ModelRegistry",
+          "expect": "some"
+        }
+      ],
+      "rule": "keys or credentials"
+    },
+    {
+      "id": "motorola-ra8001-1",
+      "brand": "motorola",
+      "models": [
+        "all eight bundled Moto Buds models"
+      ],
+      "status": "needs-report",
+      "what": "MotoBudsModel declares RA8001-1 (UKE_FCNT) but the app bundles no features row, UUID, feature list or route for it.",
+      "reported": "Motorola integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/motorola/OPEN.md",
+          "what": "RA8001-1 blocker records the enum entry and the absence of any bundled row, UUID or route."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/motorola",
+          "glob": "OPEN\\.md$",
+          "pattern": "RA8001-1",
+          "expect": "some"
+        }
+      ],
+      "needs": "A newer app features config or cache row for RA8001-1 (model id, UUID, feature list), or a device report with its Bluetooth name and the app cache from a phone that shows it."
+    },
+    {
+      "id": "motorola-fmd-config-opcodes",
+      "brand": "motorola",
+      "models": [
+        "all eight bundled Moto Buds models"
+      ],
+      "status": "needs-report",
+      "what": "FMD config read/write opcodes 1536/1537 have no UI caller and their read and write layouts differ; Find Hub itself is phone-side.",
+      "reported": "Motorola integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/motorola/OPEN.md",
+          "what": "FMD config blocker records the mismatched read/write layouts and absence of a caller."
+        },
+        {
+          "path": "docs/motorola/settings.md",
+          "what": "Find Hub row records the local preference and Google Find Hub launch with no wire write."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/motorola",
+          "glob": "OPEN\\.md$",
+          "pattern": "FMD config opcodes 1536/1537",
+          "expect": "some"
+        }
+      ],
+      "needs": "A Bluetooth HCI trace or app recording showing an FMD 1536 read and 1537 write against real earbuds, to tell which layout the firmware expects."
+    },
+    {
+      "id": "motorola-find-hub",
+      "brand": "motorola",
+      "models": [
+        "all eight bundled Moto Buds models"
+      ],
+      "status": "not-applicable",
+      "what": "Find Hub is a phone-side local preference that opens Google Find Hub; the app has no earbud wire write for it.",
+      "reported": "Motorola integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/motorola/settings.md",
+          "what": "Find Hub control row records local preference FMD_TOGGLED and Google Find Hub package with no wire write."
+        },
+        {
+          "path": "docs/motorola/OPEN.md",
+          "what": "FMD config blocker confirms no UI caller of opcodes 1536/1537."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/motorola",
+          "glob": "settings\\.md$",
+          "pattern": "Find Hub",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "motorola-ear-canal-518",
+      "brand": "motorola",
+      "models": [
+        "all eight bundled Moto Buds models"
+      ],
+      "status": "not-applicable",
+      "what": "The app has no ear canal control calling set opcode 518; adaptive hearing writes use opcode 515 and 519 is parsed only as a notification.",
+      "reported": "Motorola integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/motorola/OPEN.md",
+          "what": "Ear canal set opcode blocker records no caller of opcode 518 in the app."
+        },
+        {
+          "path": "docs/motorola/PROTOCOL.md",
+          "what": "Config table and command table mark type 19 as no caller."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/motorola",
+          "glob": "OPEN\\.md$",
+          "pattern": "Ear canal set opcode 518",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "motorola-opcodes-13-14",
+      "brand": "motorola",
+      "models": [
+        "all eight bundled Moto Buds models"
+      ],
+      "status": "not-applicable",
+      "what": "Opcodes 13 and 14 exist only as unreferenced constants in BudsPacket with no name, payload layout, parser or sender, so the app has no such control.",
+      "reported": "Motorola integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/motorola/OPEN.md",
+          "what": "Opcodes 13 and 14 blocker records constants with no name map entry or sender."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/motorola",
+          "glob": "OPEN\\.md$",
+          "pattern": "Opcodes 13 and 14",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "motorola-account-nonce",
+      "brand": "motorola",
+      "models": [
+        "all eight bundled Moto Buds models"
+      ],
+      "status": "blocked",
+      "what": "Read random nonce (15) and read account key (16) are account/key messages with no UI caller; the account key is a credential and is never read or sent.",
+      "reported": "Motorola integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/motorola/OPEN.md",
+          "what": "pdu:15/pdu:16 blocker records no screen or DeviceClientImpl caller and that they remain unused ids."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/motorola",
+          "glob": "OPEN\\.md$",
+          "pattern": "pdu:15",
+          "expect": "some"
+        }
+      ],
+      "rule": "keys or credentials"
+    },
+    {
+      "id": "motorola-diagnostic-traffic",
+      "brand": "motorola",
+      "models": [
+        "all eight bundled Moto Buds models"
+      ],
+      "status": "not-applicable",
+      "what": "Diagnostic log collection and checkpoint opcodes 1280-1283 and 1792-1794 are connection/diagnostic flows with no user-facing control in the app.",
+      "reported": "Motorola integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/motorola/PROTOCOL.md",
+          "what": "Section 6 and command table mark log collection and checkpoint opcodes as diagnostic with no UI control."
+        },
+        {
+          "path": "docs/motorola/OPEN.md",
+          "what": "Never send section keeps diagnostic traffic out of normal writes."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/motorola",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "diagnostics 1280-1283/1792-1794 are never sent",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "motorola-audio-sharing",
+      "brand": "motorola",
+      "models": [
+        "all eight bundled Moto Buds models"
+      ],
+      "status": "needs-report",
+      "what": "Audio Share opcodes 2560-2562 need a broadcastId, name and code from the phone's broadcast-audio configuration, which the app receives from the phone and does not store, so PairFree has no source for a valid payload.",
+      "reported": "Motorola integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/motorola/OPEN.md",
+          "what": "Audio Share payload source blocker records the opcodes and phone broadcast-audio configuration source."
+        },
+        {
+          "path": "docs/motorola/settings.md",
+          "what": "Audio Share control rows give action bytes and payload layout from PduParser.a."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/motorola",
+          "glob": "OPEN\\.md$",
+          "pattern": "Audio Share payload source",
+          "expect": "some"
+        }
+      ],
+      "needs": "A Bluetooth HCI capture or official-app recording of starting, joining and stopping Audio Share on Moto Buds 2 plus or 2 ultra, showing the real broadcastId, name and code payload bytes."
+    },
+    {
+      "id": "motorola-phone-side-moto-ai-live-translation",
+      "brand": "motorola",
+      "models": [
+        "all eight bundled Moto Buds models"
+      ],
+      "status": "not-applicable",
+      "what": "Moto AI and Live translation are phone-side custom AT broadcasts/activities (BVRA=1, TRNS=1) with no earbud PDU control; their gesture assignments are built.",
+      "reported": "Motorola integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/motorola/settings.md",
+          "what": "Moto AI row records custom AT broadcast and no PDU opcode; gesture table includes action 18 Live translation."
+        },
+        {
+          "path": "docs/motorola/FINDINGS.md",
+          "what": "Feature table lists custom AT commands for Moto AI and Live translation in the app asset."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/motorola",
+          "glob": "settings\\.md$",
+          "pattern": "Moto AI|Live translation",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "motorola-ambient-sounds",
+      "brand": "motorola",
+      "models": [
+        "all eight bundled Moto Buds models"
+      ],
+      "status": "not-applicable",
+      "what": "Ambient sounds are phone-side playback through AmbientSoundService with no PDU opcode; the app has no earbud control for them.",
+      "reported": "Motorola integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/motorola/settings.md",
+          "what": "Ambient sounds row records phone-side playback presets and no PDU opcode."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/motorola",
+          "glob": "settings\\.md$",
+          "pattern": "Ambient sounds",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "motorola-crystal-talk",
+      "brand": "motorola",
+      "models": [
+        "all eight bundled Moto Buds models"
+      ],
+      "status": "not-applicable",
+      "what": "Crystal Talk is a phone-side preference stored in the phone app; the app has no wire path (config type 22 maps to error 65535).",
+      "reported": "Motorola integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/motorola/settings.md",
+          "what": "Crystal Talk row records the phone preference and no wire write path."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/motorola",
+          "glob": "settings\\.md$",
+          "pattern": "Crystal Talk",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "motorola-case-recording-journal",
+      "brand": "motorola",
+      "models": [
+        "all eight bundled Moto Buds models"
+      ],
+      "status": "not-applicable",
+      "what": "Case recording trigger launches the phone Journal or audio recorder activity via custom AT (RECORD=1); the earbud case recording toggle itself is built.",
+      "reported": "Motorola integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/motorola/FINDINGS.md",
+          "what": "moto buds loop row records the RECORD=1 custom AT targeting the Motorola journal activity."
+        },
+        {
+          "path": "docs/motorola/settings.md",
+          "what": "Case recording row gives the built PDU 792/793 toggle."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/motorola",
+          "glob": "FINDINGS\\.md$",
+          "pattern": "com\\.motorola\\.journal",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "motorola-gesture-guided-tutorial",
+      "brand": "motorola",
+      "models": [
+        "all eight bundled Moto Buds models"
+      ],
+      "status": "not-applicable",
+      "what": "The guided gesture tutorial screens write phone-side onboarding steps (unit 255) and the app demo state; PairFree builds only the demo start/stop action and gesture rows, not the phone tutorial screens.",
+      "reported": "Motorola integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/motorola/settings.md",
+          "what": "Gestures row records View Tutorial writing unit 255 at opcode 258 and demo state 260."
+        },
+        {
+          "path": "docs/motorola/PROTOCOL.md",
+          "what": "Section 6.5 records tutorial accepted action/index pairs and demo state."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/motorola",
+          "glob": "settings\\.md$",
+          "pattern": "View Tutorial",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "motorola-le-audio-screen-titles",
+      "brand": "motorola",
+      "models": [
+        "all eight bundled Moto Buds models"
+      ],
+      "status": "needs-report",
+      "what": "The decompiled sources lack the LeAudioFragment body: opcodes 1034/1035/1040 are built with the LE Audio label, but the full screen title and dialog wording need a recording.",
+      "reported": "Motorola integration audit, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/motorola/OPEN.md",
+          "what": "LE Audio screen fragment blocker records missing class body and strings used for labels."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/motorola",
+          "glob": "OPEN\\.md$",
+          "pattern": "LE Audio screen fragment",
+          "expect": "some"
+        }
+      ],
+      "needs": "A screen recording or screenshots of the official app's LE Audio screen on a feature 128 model (moto buds 2 ultra) showing the visible title and dialog wording."
     }
   ]
 }

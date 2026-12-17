@@ -1,0 +1,403 @@
+{
+  "identification": "The app identifies a Moto Buds model from (1) the advertised BLE manufacturer-specific data ID 8 (4 or 11 bytes): three model bytes form XT<byte0><byte1>-<byte2>, byte3 is colour id, byte4 is capability (16 SPP, 17 BLE-SPP, 1 BLE) and bytes 5..10 hold the device address (not reproduced); (2) the bonded/connected service UUID first 8 hex digits matching a row UUID prefix in assets/buds_features.json, with the next colour/group variation selected by exact UUID match or first variation fallback; (3) a lowercase Bluetooth-name substring match against row_market_name, prc_market_name, dolby_tuning_name or internal_name. FeaturesConfigManager.d maps service UUID and colour to ModelRegistry/DeviceVariation; AndroidBudsBluetoothManager.a chooses SPP unless the bundled row says transport_type kmp_ble (no bundled row does).",
+  "products": [
+    {
+      "name": "moto buds loop",
+      "kind": "earbuds",
+      "transport": [
+        "classic",
+        "ble"
+      ],
+      "protocol": "Motorola MIPP PDU",
+      "features": [
+        "101 moto_ai_trigger",
+        "102 case_recording",
+        "116 in_ear",
+        "121 ring_buds",
+        "111 auto_volume",
+        "110 game_mode",
+        "114 crystal_talk",
+        "120 dual_connection",
+        "115 fmd",
+        "122 fw_logging",
+        "123 fw_analytics"
+      ],
+      "eq_route": "PDU 768-774; custom set 63; 10 bands (47, 234, 469, 844, 1313, 2250, 3750, 5813, 9000, 13875 Hz)",
+      "identify": {
+        "via": "service",
+        "service_uuids": [
+          "192d0100-4899-11ee-be56-0242ac120002",
+          "192d0101-4899-11ee-be56-0242ac120002",
+          "192d0102-4899-11ee-be56-0242ac120002",
+          "fc9d9fe0-4899-11ee-be56-0242ac120002",
+          "00009fe0-4899-11ee-be56-0242ac120002"
+        ],
+        "names": [
+          "moto buds loop",
+          "moto buds Clip",
+          "moto oboe",
+          "oboe"
+        ],
+        "manufacturer_data_id": 8,
+        "product_id": "XT2545-1"
+      },
+      "route_note": "Bundled row selects classic SPP/RFCOMM because transport_type is absent from every bundled row. AndroidBudsBluetoothManager.a selects GATT only when the row matched from the bundled asset has transport_type == kmp_ble; see OPEN.md for the unbundled/cache case.",
+      "evidence": "assets/buds_features.json row; FeaturesConfigManager.d/f; AndroidBudsBluetoothManager.a; DeviceVariation; DashboardFragment; DeviceClientImpl.addDevice",
+      "status": "read"
+    },
+    {
+      "name": "moto buds 2 plus",
+      "kind": "earbuds",
+      "transport": [
+        "classic",
+        "ble"
+      ],
+      "protocol": "Motorola MIPP PDU",
+      "features": [
+        "101 moto_ai_trigger",
+        "104 active_noise_cancellation",
+        "118 danger_detection",
+        "119 audio_sharing",
+        "103 live_translation",
+        "116 in_ear",
+        "117 fit_test",
+        "121 ring_buds",
+        "106 spatial_audio",
+        "109 hi_res",
+        "110 game_mode",
+        "112 bass_enhancement",
+        "114 crystal_talk",
+        "120 dual_connection",
+        "115 fmd",
+        "122 fw_logging",
+        "123 fw_analytics"
+      ],
+      "eq_route": "PDU 768-774; custom set 63; 10 bands (47, 234, 469, 844, 1313, 2250, 3750, 5813, 9000, 13875 Hz)",
+      "identify": {
+        "via": "service",
+        "service_uuids": [
+          "1a290100-4899-11ee-be56-0242ac120002",
+          "1a290101-4899-11ee-be56-0242ac120002",
+          "1a290102-4899-11ee-be56-0242ac120002",
+          "fc9d9fe0-4899-11ee-be56-0242ac120002",
+          "00009fe0-4899-11ee-be56-0242ac120002"
+        ],
+        "names": [
+          "moto buds 2 plus",
+          "moto buds 2 Pro",
+          "bass"
+        ],
+        "manufacturer_data_id": 8,
+        "product_id": "XT2641-1"
+      },
+      "route_note": "Bundled row selects classic SPP/RFCOMM because transport_type is absent from every bundled row. AndroidBudsBluetoothManager.a selects GATT only when the row matched from the bundled asset has transport_type == kmp_ble; see OPEN.md for the unbundled/cache case.",
+      "evidence": "assets/buds_features.json row; FeaturesConfigManager.d/f; AndroidBudsBluetoothManager.a; DeviceVariation; DashboardFragment; DeviceClientImpl.addDevice",
+      "status": "read"
+    },
+    {
+      "name": "moto buds 2",
+      "kind": "earbuds",
+      "transport": [
+        "classic",
+        "ble"
+      ],
+      "protocol": "Motorola MIPP PDU",
+      "features": [
+        "101 moto_ai_trigger",
+        "104 active_noise_cancellation",
+        "116 in_ear",
+        "117 fit_test",
+        "121 ring_buds",
+        "109 hi_res",
+        "110 game_mode",
+        "112 bass_enhancement",
+        "113 volume_boost",
+        "114 crystal_talk",
+        "120 dual_connection",
+        "115 fmd",
+        "122 fw_logging",
+        "123 fw_analytics"
+      ],
+      "eq_route": "PDU 768-774; custom set 63; 10 bands (47, 234, 469, 844, 1313, 2250, 3750, 5813, 9000, 13875 Hz)",
+      "identify": {
+        "via": "service",
+        "service_uuids": [
+          "1a2b0100-4899-11ee-be56-0242ac120002",
+          "1a2b0101-4899-11ee-be56-0242ac120002",
+          "1a2b0102-4899-11ee-be56-0242ac120002",
+          "1a2b0103-4899-11ee-be56-0242ac120002",
+          "fc9d9fe0-4899-11ee-be56-0242ac120002",
+          "00009fe0-4899-11ee-be56-0242ac120002"
+        ],
+        "names": [
+          "moto buds 2",
+          "uke"
+        ],
+        "manufacturer_data_id": 8,
+        "product_id": "XT2643-1"
+      },
+      "route_note": "Bundled row selects classic SPP/RFCOMM because transport_type is absent from every bundled row. AndroidBudsBluetoothManager.a selects GATT only when the row matched from the bundled asset has transport_type == kmp_ble; see OPEN.md for the unbundled/cache case.",
+      "evidence": "assets/buds_features.json row; FeaturesConfigManager.d/f; AndroidBudsBluetoothManager.a; DeviceVariation; DashboardFragment; DeviceClientImpl.addDevice",
+      "status": "read"
+    },
+    {
+      "name": "Moto Buds",
+      "kind": "earbuds",
+      "transport": [
+        "classic",
+        "ble"
+      ],
+      "protocol": "Motorola MIPP PDU",
+      "features": [
+        "104 active_noise_cancellation",
+        "116 in_ear",
+        "117 fit_test",
+        "121 ring_buds",
+        "109 hi_res",
+        "110 game_mode",
+        "112 bass_enhancement",
+        "113 volume_boost",
+        "114 crystal_talk",
+        "120 dual_connection",
+        "105 adaptive_hearing"
+      ],
+      "eq_route": "PDU 768-774; custom set 63; 10 bands (47, 234, 469, 844, 1313, 2250, 3750, 5813, 9000, 13875 Hz)",
+      "identify": {
+        "via": "service",
+        "service_uuids": [
+          "182b0100-4899-11ee-be56-0242ac120002",
+          "182b0101-4899-11ee-be56-0242ac120002",
+          "182b0102-4899-11ee-be56-0242ac120002",
+          "182b0103-4899-11ee-be56-0242ac120002",
+          "fc9d9fe0-4899-11ee-be56-0242ac120002",
+          "00009fe0-4899-11ee-be56-0242ac120002"
+        ],
+        "names": [
+          "Moto Buds",
+          "guitar"
+        ],
+        "manufacturer_data_id": 8,
+        "product_id": "XT2443-1"
+      },
+      "route_note": "Bundled row selects classic SPP/RFCOMM because transport_type is absent from every bundled row. AndroidBudsBluetoothManager.a selects GATT only when the row matched from the bundled asset has transport_type == kmp_ble; see OPEN.md for the unbundled/cache case.",
+      "evidence": "assets/buds_features.json row; FeaturesConfigManager.d/f; AndroidBudsBluetoothManager.a; DeviceVariation; DashboardFragment; DeviceClientImpl.addDevice",
+      "status": "read"
+    },
+    {
+      "name": "moto buds bass",
+      "kind": "earbuds",
+      "transport": [
+        "classic",
+        "ble"
+      ],
+      "protocol": "Motorola MIPP PDU",
+      "features": [
+        "104 active_noise_cancellation",
+        "116 in_ear",
+        "117 fit_test",
+        "121 ring_buds",
+        "109 hi_res",
+        "110 game_mode",
+        "112 bass_enhancement",
+        "113 volume_boost",
+        "114 crystal_talk",
+        "120 dual_connection",
+        "105 adaptive_hearing"
+      ],
+      "eq_route": "PDU 768-774; custom set 63; 10 bands (47, 234, 469, 844, 1313, 2250, 3750, 5813, 9000, 13875 Hz)",
+      "identify": {
+        "via": "service",
+        "service_uuids": [
+          "182b0104-4899-11ee-be56-0242ac120002",
+          "182b0105-4899-11ee-be56-0242ac120002",
+          "182b0106-4899-11ee-be56-0242ac120002",
+          "fc9d9fe0-4899-11ee-be56-0242ac120002",
+          "00009fe0-4899-11ee-be56-0242ac120002"
+        ],
+        "names": [
+          "moto buds bass",
+          "moto buds",
+          "guitar25"
+        ],
+        "manufacturer_data_id": 8,
+        "product_id": "XT2443-1"
+      },
+      "route_note": "Bundled row selects classic SPP/RFCOMM because transport_type is absent from every bundled row. AndroidBudsBluetoothManager.a selects GATT only when the row matched from the bundled asset has transport_type == kmp_ble; see OPEN.md for the unbundled/cache case.",
+      "evidence": "assets/buds_features.json row; FeaturesConfigManager.d/f; AndroidBudsBluetoothManager.a; DeviceVariation; DashboardFragment; DeviceClientImpl.addDevice",
+      "status": "read"
+    },
+    {
+      "name": "Moto Buds +",
+      "kind": "earbuds",
+      "transport": [
+        "classic",
+        "ble"
+      ],
+      "protocol": "Motorola MIPP PDU",
+      "features": [
+        "104 active_noise_cancellation",
+        "116 in_ear",
+        "117 fit_test",
+        "121 ring_buds",
+        "106 spatial_audio",
+        "109 hi_res",
+        "110 game_mode",
+        "112 bass_enhancement",
+        "113 volume_boost",
+        "114 crystal_talk",
+        "120 dual_connection"
+      ],
+      "eq_route": "PDU 768-774; custom set 63; 10 bands (47, 234, 469, 844, 1313, 2250, 3750, 5813, 9000, 13875 Hz)",
+      "identify": {
+        "via": "service",
+        "service_uuids": [
+          "18290100-4899-11ee-be56-0242ac120002",
+          "18290101-4899-11ee-be56-0242ac120002",
+          "fc9d9fe0-4899-11ee-be56-0242ac120002",
+          "00009fe0-4899-11ee-be56-0242ac120002"
+        ],
+        "names": [
+          "Moto Buds +",
+          "moto buds+",
+          "flute"
+        ],
+        "manufacturer_data_id": 8,
+        "product_id": "XT2441-1"
+      },
+      "route_note": "Bundled row selects classic SPP/RFCOMM because transport_type is absent from every bundled row. AndroidBudsBluetoothManager.a selects GATT only when the row matched from the bundled asset has transport_type == kmp_ble; see OPEN.md for the unbundled/cache case.",
+      "evidence": "assets/buds_features.json row; FeaturesConfigManager.d/f; AndroidBudsBluetoothManager.a; DeviceVariation; DashboardFragment; DeviceClientImpl.addDevice",
+      "status": "read"
+    },
+    {
+      "name": "moto buds 2 ultra",
+      "kind": "earbuds",
+      "transport": [
+        "classic",
+        "ble"
+      ],
+      "protocol": "Motorola MIPP PDU",
+      "features": [
+        "101 moto_ai_trigger",
+        "103 live_translation",
+        "104 active_noise_cancellation",
+        "106 spatial_audio",
+        "107 head_tracking",
+        "108 default_equaliser",
+        "109 hi_res",
+        "110 game_mode",
+        "112 bass_enhancement",
+        "113 volume_boost",
+        "114 crystal_talk",
+        "115 fmd",
+        "116 in_ear",
+        "117 fit_test",
+        "118 danger_detection",
+        "119 audio_sharing",
+        "120 dual_connection",
+        "121 ring_buds",
+        "122 fw_logging",
+        "123 fw_analytics",
+        "124 leakage_compensation",
+        "125 max_volume_protection",
+        "126 boost_voice_strongly",
+        "128 le_audio",
+        "129 ambient_sound"
+      ],
+      "eq_route": "PDU 768-774; custom set 63; 5 bands (100, 300, 1000, 3000, 10000 Hz) only on moto buds 2 ultra (XT2645-1, Violin); 10 bands on the other models",
+      "identify": {
+        "via": "service",
+        "service_uuids": [
+          "1a2d0100-4899-11ee-be56-0242ac120002",
+          "1a2d0101-4899-11ee-be56-0242ac120002",
+          "fc9d9fe0-4899-11ee-be56-0242ac120002",
+          "00009fe0-4899-11ee-be56-0242ac120002"
+        ],
+        "names": [
+          "moto buds 2 ultra",
+          "violin"
+        ],
+        "manufacturer_data_id": 8,
+        "product_id": "XT2645-1"
+      },
+      "route_note": "Bundled row selects classic SPP/RFCOMM because transport_type is absent from every bundled row. AndroidBudsBluetoothManager.a selects GATT only when the row matched from the bundled asset has transport_type == kmp_ble; see OPEN.md for the unbundled/cache case.",
+      "evidence": "assets/buds_features.json row; FeaturesConfigManager.d/f; AndroidBudsBluetoothManager.a; DeviceVariation; DashboardFragment; DeviceClientImpl.addDevice",
+      "status": "read"
+    },
+    {
+      "name": "moto buds 2 fusion",
+      "kind": "earbuds",
+      "transport": [
+        "classic",
+        "ble"
+      ],
+      "protocol": "Motorola MIPP PDU",
+      "features": [
+        "101 moto_ai_trigger",
+        "104 active_noise_cancellation",
+        "116 in_ear",
+        "117 fit_test",
+        "121 ring_buds",
+        "109 hi_res",
+        "110 game_mode",
+        "112 bass_enhancement",
+        "113 volume_boost",
+        "114 crystal_talk",
+        "120 dual_connection",
+        "115 fmd",
+        "122 fw_logging",
+        "123 fw_analytics"
+      ],
+      "eq_route": "PDU 768-774; custom set 63; 10 bands (47, 234, 469, 844, 1313, 2250, 3750, 5813, 9000, 13875 Hz)",
+      "identify": {
+        "via": "service",
+        "service_uuids": [
+          "1a2b0200-4899-11ee-be56-0242ac120002",
+          "1a2b0201-4899-11ee-be56-0242ac120002",
+          "1a2b0202-4899-11ee-be56-0242ac120002",
+          "fc9d9fe0-4899-11ee-be56-0242ac120002",
+          "00009fe0-4899-11ee-be56-0242ac120002"
+        ],
+        "names": [
+          "moto buds 2 fusion",
+          "uke_lite"
+        ],
+        "manufacturer_data_id": 8,
+        "product_id": "XT2643-2"
+      },
+      "route_note": "Bundled row selects classic SPP/RFCOMM because transport_type is absent from every bundled row. AndroidBudsBluetoothManager.a selects GATT only when the row matched from the bundled asset has transport_type == kmp_ble; see OPEN.md for the unbundled/cache case.",
+      "evidence": "assets/buds_features.json row; FeaturesConfigManager.d/f; AndroidBudsBluetoothManager.a; DeviceVariation; DashboardFragment; DeviceClientImpl.addDevice",
+      "status": "read"
+    }
+  ],
+  "services": {
+    "classic_spp_default": "fc9d9fe0-4899-11ee-be56-0242ac120002",
+    "classic_spp_ota": "66666666-6666-6666-6666-666666666666 (firmware update only, NEVER_SEND)",
+    "ble_services": [
+      "fc9d9fe0-4899-11ee-be56-0242ac120002",
+      "00009fe0-4899-11ee-be56-0242ac120002",
+      "fc9d9fef-4899-11ee-be56-0242ac120002",
+      "66666666-6666-6666-6666-666666666666"
+    ],
+    "ble_notify": [
+      "fc9d9ff1-4899-11ee-be56-0242ac120002",
+      "00009ff1-4899-11ee-be56-0242ac120002",
+      "fc9d9ff3-4899-11ee-be56-0242ac120002",
+      "00009ff3-4899-11ee-be56-0242ac120002",
+      "fc9d9fff-4899-11ee-be56-0242ac120002",
+      "77777777-7777-7777-7777-777777777777"
+    ],
+    "ble_write": [
+      "fc9d9ff0-4899-11ee-be56-0242ac120002",
+      "00009ff0-4899-11ee-be56-0242ac120002",
+      "fc9d9ff2-4899-11ee-be56-0242ac120002",
+      "00009ff2-4899-11ee-be56-0242ac120002",
+      "fc9d9fff-4899-11ee-be56-0242ac120002",
+      "77777777-7777-7777-7777-777777777777"
+    ],
+    "cccd": "00002902-0000-1000-8000-00805f9b34fb",
+    "gatt_default_write_characteristic": "fc9d9ff2-4899-11ee-be56-0242ac120002",
+    "gatt_short_write_characteristic_handshake": "fc9d9ff0-4899-11ee-be56-0242ac120002"
+  },
+  "status": "read",
+  "evidence": "assets/buds_features.json; FeaturesConfigManager.d/f; AndroidBudsBluetoothManager.a; AndroidBudsSppTransport; AndroidBudsGattTransport; MippHandshakeHandler; BluetoothUtils.f; DeviceClientImpl.addDevice"
+}

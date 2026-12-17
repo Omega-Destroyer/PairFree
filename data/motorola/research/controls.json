@@ -1,0 +1,1005 @@
+{
+  "controls": [
+    {
+      "id": "battery",
+      "screen": "Home",
+      "label": "Battery",
+      "kind": "info",
+      "read": [
+        "pdu:5",
+        "pdu:9"
+      ],
+      "write": [],
+      "layout": "Three bytes left, right, case: 0xFF absent; bit7 charge flag; low 7 bits percentage capped at 100. Notification opcode 9 repeats opcode 5 layout.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "BudsProxy.k opcodes 5/9; BatteryInfo; ChargeStatus; low_battery_notification_description_text",
+      "status": "read"
+    },
+    {
+      "id": "firmware_version",
+      "screen": "More / Device details",
+      "label": "Firmware version",
+      "kind": "info",
+      "read": [
+        "pdu:0",
+        "pdu:4"
+      ],
+      "write": [],
+      "layout": "Profile version from opcode 0; firmware version string and hardware version bytes from opcode 4 HardwareInfo (bytes 87..93).",
+      "models": "all",
+      "defaults": "",
+      "evidence": "HardwareInfo; BudsProxy.k opcode 4; MoreFragment; fw_current_version",
+      "status": "read"
+    },
+    {
+      "id": "device_name",
+      "screen": "Device details",
+      "label": "Device Name",
+      "kind": "text",
+      "read": [
+        "pdu:3"
+      ],
+      "write": [
+        "pdu:7"
+      ],
+      "layout": "Read opcode 3 returns NUL-terminated UTF-8 name. Write opcode 7 sends the new name as UTF-8 bytes without a NUL terminator (StringsKt.s -> getBytes UTF-8; BudsDetailedInfoViewModel.Z line 2230 q(7, bytes)).",
+      "models": "all",
+      "defaults": "",
+      "evidence": "BudsDetailedInfoViewModel.Z; AndroidBudsClient.setName; MoreFragment buds_details_device_name",
+      "status": "read"
+    },
+    {
+      "id": "anc_mode",
+      "screen": "Noise Control",
+      "label": "Noise Control",
+      "kind": "choice",
+      "read": [
+        "pdu:512"
+      ],
+      "write": [
+        "pdu:513"
+      ],
+      "layout": "Wire is 2 bytes: byte0 mode, byte1 type. Layout order in layout_anc.xml is Off, Transparency, Adaptive, Noise Cancellation. Read mapping in z2 case 21: mode0 Off; mode1 type1 Adaptive else Noise Cancellation; mode2 Transparency (type 0 and 4 both shown Transparency). Writes from setupANCSetting: Off 00 00, Adaptive 01 01, Noise Cancellation 01 03, Transparency 02 00.",
+      "models": [
+        "moto buds 2 plus",
+        "moto buds 2",
+        "Moto Buds",
+        "moto buds bass",
+        "Moto Buds +",
+        "moto buds 2 ultra",
+        "moto buds 2 fusion"
+      ],
+      "defaults": "No default write; UI reflects the earbuds readback.",
+      "evidence": "BudsDetailFragment.setupANCSetting lines 813-822; z2 case 21 lines 355-420; BudsSession.q; NoiseConfig; layout_anc.xml RadioGroup order",
+      "status": "read",
+      "values": {
+        "0000": "Off",
+        "0101": "Adaptive",
+        "0103": "Noise Cancellation",
+        "0200": "Transparency"
+      },
+      "app_values": {
+        "Off": "00 00",
+        "Adaptive": "01 01",
+        "Noise Cancellation": "01 03",
+        "Transparency": "02 00"
+      },
+      "display_order": [
+        "Off",
+        "Transparency",
+        "Adaptive",
+        "Noise Cancellation"
+      ],
+      "read_state_note": "Read state 02 04 is displayed as Transparency."
+    },
+    {
+      "id": "anc_type",
+      "screen": "Noise Control",
+      "label": "Noise Control",
+      "kind": "choice",
+      "read": [
+        "pdu:512"
+      ],
+      "write": [
+        "pdu:513"
+      ],
+      "layout": "Second byte of the same two-byte ANC payload. Not an independent UI option: the four radio buttons write fixed pairs. Read type meaning by mode: mode0 type0 Off; mode1 type1 Adaptive, type3 Noise Cancellation (other type values with mode1 display Noise Cancellation); mode2 type0 or type4 Transparency. Wire raw values listed are the second byte; labels apply with the matching mode (0 with mode0 Off, 0 with mode2 Transparency, 1 mode1 Adaptive, 3 mode1 Noise Cancellation, 4 mode2 Transparency).",
+      "models": [
+        "moto buds 2 plus",
+        "moto buds 2",
+        "Moto Buds",
+        "moto buds bass",
+        "Moto Buds +",
+        "moto buds 2 ultra",
+        "moto buds 2 fusion"
+      ],
+      "defaults": "Written only together with anc_mode pairs.",
+      "evidence": "BudsDetailFragment.setupANCSetting; BudsSession.q; NoiseConfig; z2 case 21",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "Adaptive",
+        "3": "Noise Cancellation",
+        "4": "Transparency"
+      }
+    },
+    {
+      "id": "equalizer",
+      "screen": "Equalizer",
+      "label": "Equalizer",
+      "kind": "choice",
+      "read": [
+        "pdu:768",
+        "pdu:769",
+        "pdu:770"
+      ],
+      "write": [
+        "pdu:771"
+      ],
+      "layout": "Read present flag opcode 768, available sets opcode 769, selected set opcode 770. Write opcode 771 one byte preset id. SoundsFragment.T maps set ids 1..4, 63; default flat preset is 4 (Balanced). Value 0 shown as Off in assistant/device-state mapping; sound screen offers presets 1..4 and 63 Manual.",
+      "models": "all",
+      "defaults": "Balanced (4). Reset dialog resets to preset 4 with zero gains.",
+      "evidence": "SoundsFragment.T lines 2807-2822; EqualizerViewModel constants lines 64-68; EqualizerFragment.s0 line 59; EqualizerFragment reset lines 243-338; DeviceStateAppFunctions off mapping",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "Brilliant treble",
+        "2": "Bass boost",
+        "3": "Vocal boost",
+        "4": "Balanced",
+        "63": "Manual"
+      }
+    },
+    {
+      "id": "equalizer_bands",
+      "screen": "Equalizer",
+      "label": "Manual",
+      "kind": "eq",
+      "read": [
+        "pdu:772",
+        "pdu:773"
+      ],
+      "write": [
+        "pdu:774"
+      ],
+      "layout": "App queries band count 772 and user set 773, writes 774. Payload: byte0 set number 63; left gain float LE; right gain float LE; numBands int LE (5 or 10); per band 16 bytes: type int LE default 16777216, gain float LE, frequency float LE, Q float LE default 0.75. Parser clamps gains +/-10 for 5 bands, +/-3 for 10 bands. 5-band frequencies (XT2645-1/Violin only): 100,300,1000,3000,10000 Hz. 10-band frequencies: 47,234,469,844,1313,2250,3750,5813,9000,13875 Hz. Default user set left=-8.0, right=-8.0.",
+      "models": [
+        "moto buds 2 ultra"
+      ],
+      "defaults": "Flat gains 0.0 dB; Q 0.75; left/right gain -8.0; set 63; 5 bands 100..10000 Hz; gains limited +/-10 dB.",
+      "evidence": "DeviceClientImpl parser lines 1005-1025; BudsProxy.f lines 1196-1212; BudsSession.r lines 1036-1110; EqualiserBandUnit.e/f; BudsProxy.l violin check",
+      "status": "read"
+    },
+    {
+      "id": "equalizer_bands_10band",
+      "screen": "Equalizer",
+      "label": "Manual",
+      "kind": "eq",
+      "read": [
+        "pdu:772",
+        "pdu:773"
+      ],
+      "write": [
+        "pdu:774"
+      ],
+      "layout": "Same opcodes and payload as above; 10-band frequency list 47,234,469,844,1313,2250,3750,5813,9000,13875 Hz. Gains clamped +/-3 dB on read. Set 63; default left/right gain -8.0, Q 0.75, type 16777216.",
+      "models": [
+        "moto buds loop",
+        "moto buds 2 plus",
+        "moto buds 2",
+        "Moto Buds",
+        "moto buds bass",
+        "Moto Buds +",
+        "moto buds 2 fusion"
+      ],
+      "defaults": "Flat gains 0.0 dB; Q 0.75; left/right gain -8.0; set 63; 10 bands listed above; gains limited +/-3 dB.",
+      "evidence": "DeviceClientImpl parser lines 1005-1025; BudsProxy.f; BudsSession.r; EqualiserBandUnit.f",
+      "status": "read"
+    },
+    {
+      "id": "equalizer_reset",
+      "screen": "Equalizer",
+      "label": "Reset",
+      "kind": "action",
+      "read": [],
+      "write": [
+        "pdu:771",
+        "pdu:774"
+      ],
+      "layout": "Menu item menu_reset_equalizer opens dialog menu_reset_equalizer_message; positive calls EqualizerViewModel.s(4) (Balanced preset) and refreshes; writes preset 4 via opcode 771 and zero-gain user config via opcode 774 when gain data exists.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "EqualizerFragment lines 243-275; EqualizerViewModel.s; SoundsFragment.T",
+      "status": "read"
+    },
+    {
+      "id": "spatial_audio",
+      "screen": "Spatial Audio",
+      "label": "Spatial Audio",
+      "kind": "choice",
+      "read": [
+        "pdu:778"
+      ],
+      "write": [
+        "pdu:779"
+      ],
+      "layout": "Two wire bytes: byte0 enabled flag, byte1 head-tracking flag. Read maps (1,0)->1 On, (1,1)->2 On | Head tracking, else 0 Off. Write maps 0->00 00, 1->01 00, 2->01 01.",
+      "models": [
+        "moto buds 2 plus",
+        "Moto Buds +",
+        "moto buds 2 ultra"
+      ],
+      "defaults": "State 2 Head tracking available only on moto buds 2 ultra (feature 107); feature 106 Spatial Audio gates the other models.",
+      "evidence": "BudsProxy parser/r SpatialAudioConfig; DolbyUtil.d; SoundsFragment lines 2911-2925; spatial_audio_content; headtracking; on_title",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On",
+        "2": "On | Head tracking"
+      }
+    },
+    {
+      "id": "hi_res",
+      "screen": "Hi-Res Mode",
+      "label": "Hi-Res Mode",
+      "kind": "toggle",
+      "read": [
+        "pdu:780"
+      ],
+      "write": [
+        "pdu:781"
+      ],
+      "layout": "One byte state 0/1; read accepts 2-byte support/state or 1-byte state. Enabling Hi-Res conflicts with Low Latency Mode: dialog enable_hi_res turns Low Latency off.",
+      "models": [
+        "moto buds 2 plus",
+        "moto buds 2",
+        "Moto Buds",
+        "moto buds bass",
+        "Moto Buds +",
+        "moto buds 2 ultra",
+        "moto buds 2 fusion"
+      ],
+      "defaults": "",
+      "evidence": "BudsProxy parser HiResConfig; BudsProxy.s(10,state); hi_res_title; enable_hi_res; hi_res_content",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "low_latency",
+      "screen": "Low Latency Mode",
+      "label": "Low Latency Mode",
+      "kind": "toggle",
+      "read": [
+        "pdu:782"
+      ],
+      "write": [
+        "pdu:783"
+      ],
+      "layout": "One byte state 0/1. Enabling conflicts with Hi-Res Mode: dialog enable_low_latency turns Hi-Res off.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "BudsProxy parser/r case 782; BudsProxy.s(11,state); gaming_mode_title; enable_low_latency; low_latency_mode_content",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "volume_boost",
+      "screen": "Volume boost",
+      "label": "Volume boost",
+      "kind": "toggle",
+      "read": [
+        "pdu:787"
+      ],
+      "write": [
+        "pdu:788"
+      ],
+      "layout": "One byte state 0/1. Visible only when model feature_list has 113 volume_boost AND opcode 12 channel id indicates India SKU (value 1).",
+      "models": [
+        "moto buds 2",
+        "Moto Buds",
+        "moto buds bass",
+        "Moto Buds +",
+        "moto buds 2 ultra",
+        "moto buds 2 fusion"
+      ],
+      "defaults": "",
+      "evidence": "BudsDetailedInfoViewModel Z India SKU field and channel id parse; BudsFeatureManager.f ordinal 10; SoundsFragment lines 437-451; volume_boost_title",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "auto_volume",
+      "screen": "Auto Volume",
+      "label": "Auto Volume",
+      "kind": "toggle",
+      "read": [
+        "pdu:790"
+      ],
+      "write": [
+        "pdu:791"
+      ],
+      "layout": "One byte state 0/1.",
+      "models": [
+        "moto buds loop"
+      ],
+      "defaults": "",
+      "evidence": "BudsProxy parser case 790; BudsProxy.s(25,state); auto_volume; auto_volume_content",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "bass_enhancement",
+      "screen": "Bass Enhancement",
+      "label": "Bass Enhancement",
+      "kind": "toggle",
+      "read": [
+        "pdu:796"
+      ],
+      "write": [
+        "pdu:797"
+      ],
+      "layout": "One byte state 0/1.",
+      "models": [
+        "moto buds 2 plus",
+        "moto buds 2",
+        "Moto Buds",
+        "moto buds bass",
+        "Moto Buds +",
+        "moto buds 2 ultra",
+        "moto buds 2 fusion"
+      ],
+      "defaults": "",
+      "evidence": "BudsProxy parser case 796; BudsProxy.s(30,state); bass_enhancement; bass_enhancement_content",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "leakage_compensation",
+      "screen": "Leakage Compensation",
+      "label": "Leakage Compensation",
+      "kind": "toggle",
+      "read": [
+        "pdu:799"
+      ],
+      "write": [
+        "pdu:800"
+      ],
+      "layout": "One byte state 0/1.",
+      "models": [
+        "moto buds 2 ultra"
+      ],
+      "defaults": "",
+      "evidence": "BudsProxy parser case 799; BudsProxy.s(42,state); leakage_compensation_title",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "dual_connection",
+      "screen": "Dual connection",
+      "label": "Dual connection",
+      "kind": "toggle",
+      "read": [
+        "pdu:1030"
+      ],
+      "write": [
+        "pdu:1031"
+      ],
+      "layout": "Write payload is 2 bytes: support byte (cached support else default 1) then state 0/1. Read parses support/state. Conflicts: cannot enable Case recording while Dual connection is on; dialog strings title_case_recording_enable_dialog and desc_case_recording_enable_dialog; enabling Dual connection while Case recording on presents title_dual_conn_enable_with_case_recording_enabled_dialog; Moto AI conflicts use title_moto_ai_enable_dialog and title_dual_conn_enable_with_moto_ai_enabled_dialog.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "BudsProxy.s lines 1747-1773; BudsProxy parser 1030/1039; DeviceClientImpl.D type 13; BudsDetailFragment setupDualConnectionSetting; dual_connection_subtitle",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "case_recording",
+      "screen": "Case recording",
+      "label": "Case recording",
+      "kind": "toggle",
+      "read": [
+        "pdu:792"
+      ],
+      "write": [
+        "pdu:793"
+      ],
+      "layout": "One byte state 0/1. Only shown for moto buds loop (feature 102) and only when IoT service supports_moto_gestures plus journal or audiorecorder action support is present. Double-press case button with both buds inside records (case_recording_subtitle).",
+      "models": [
+        "moto buds loop"
+      ],
+      "defaults": "",
+      "evidence": "BudsFeatureManager.f ordinal 16; BudsProxy parser case 792; BudsProxy.s(27,state); CaseRecordingFragment; case_recording_title",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "in_ear_detection",
+      "screen": "In-ear Detection",
+      "label": "In-ear Detection",
+      "kind": "toggle",
+      "read": [
+        "pdu:1026"
+      ],
+      "write": [
+        "pdu:1027"
+      ],
+      "layout": "One byte state 0/1. Notification 1028 carries left/right in-ear status bytes; 1037 repeats state.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "BudsProxy parser case 1026/1037; BudsProxy.s(5,state); in_ear_detection_header; in_ear_detection_content",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "adaptive_hearing",
+      "screen": "Adaptive hearing",
+      "label": "Adaptive hearing",
+      "kind": "action",
+      "read": [
+        "pdu:514"
+      ],
+      "write": [
+        "pdu:515"
+      ],
+      "layout": "Status read opcode 514: byte0 state, byte1 schemePresent. Write opcode 515 one byte state: 1 use/start profile, 0 off/cancel. Flows: scheme absent dialog adaptive_title_scheme_absent/adaptive_message_scheme_absent with Start test/Cancel; progress adaptive_title_test_progress; scheme present adaptive_title_scheme_present with Use profile/Test again; pass adaptive_title_pass; fail dialogs adaptive_title_result_fail and adaptive_title_result_fail_noise. Ear canal result notification 519 byte0=1 success.",
+      "models": [
+        "Moto Buds",
+        "moto buds bass"
+      ],
+      "defaults": "",
+      "evidence": "BudsDetailFragment setupEarCanalTest lines 900-930 and w0/v0 lines 1630-1725; BudsDetailedInfoViewModel.S/V lines 2106-2180; BudsProxy parser 514/519; adaptive_hearing; adaptive_hearing_desc_string",
+      "status": "read"
+    },
+    {
+      "id": "sound_recognition",
+      "screen": "Sound recognition",
+      "label": "Sound recognition",
+      "kind": "toggle",
+      "read": [
+        "pdu:520"
+      ],
+      "write": [
+        "pdu:521"
+      ],
+      "layout": "One byte state 0/1; support from supported-config list configId 22. Card label danger_detection_title / use_sound_recognition is Sound recognition; description danger_detection_page_subcontent.",
+      "models": [
+        "moto buds 2 plus",
+        "moto buds 2 ultra"
+      ],
+      "defaults": "",
+      "evidence": "BudsDetailedInfoViewModel.M line 2022; DangerDetectionFragment; PduParser.g(37)=520/521; danger_detection_title",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "conversation_awareness",
+      "screen": "Conversation awareness",
+      "label": "Conversation awareness",
+      "kind": "toggle",
+      "read": [
+        "pdu:529"
+      ],
+      "write": [
+        "pdu:530"
+      ],
+      "layout": "Wire bytes: byte0 state 0/1, byte1 own-voice duration seconds, byte2 other-voice duration seconds. Write sends 1 byte when durations absent, 2 bytes when own duration >0, 3 bytes when both >0. Support byte from supported-config list configId 26. Description conversation_awareness_desc.",
+      "models": [
+        "moto buds 2 ultra"
+      ],
+      "defaults": "",
+      "evidence": "BudsProxy parser case 529/531; BudsProxy.r ConversationAwarenessConfig; BudsDetailFragment lines 944-975; PduParser.payloadToConfigs type 26; conversation_awareness",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "conversation_awareness_own_voice_timeout",
+      "screen": "Conversation awareness",
+      "label": "Own voice detection timeout",
+      "kind": "level",
+      "read": [
+        "pdu:529"
+      ],
+      "write": [
+        "pdu:530"
+      ],
+      "layout": "Wire byte1 is own-voice duration in seconds. App SeekBar max=3 (progress 0..14 in layout clamp; displayed seconds = clamp(progress,0,14)+6): read maps byte1 d in 6..20 to progress d-6, so UI choices display 6, 7, 8, 9 seconds. Write listener sets state byte0 and byte1=displayed seconds; byte2 other duration is preserved from cached config. Other-voice duration maps 15->0, 30->1, 45->2, 60->3 in UI state and is not directly edited by this SeekBar.",
+      "models": [
+        "moto buds 2 ultra"
+      ],
+      "defaults": "Displayed choices start at 6 seconds (progress 0); app formula clamp(progress,0,14)+6.",
+      "evidence": "layout_connected_device_section.xml sb_own_voice android:max=3; BudsDetailFragment lines 944-975; BudsDetailedInfoViewModel lines 1469-1485; BudsProxy.r ConversationAwarenessConfig; own_voice_detection_timeout_title/desc",
+      "status": "read",
+      "min": 6,
+      "max": 9,
+      "unit": "seconds"
+    },
+    {
+      "id": "max_volume_protection",
+      "screen": "More",
+      "label": "Maximum volume protection",
+      "kind": "toggle",
+      "read": [
+        "pdu:523"
+      ],
+      "write": [
+        "pdu:524"
+      ],
+      "layout": "One byte state 0/1. Info dialog title maximum_volume_protection_info_dialog_title \"Soften sharp sounds\"; message maximum_volume_protection_info_dialog_message; turning off toast max_volume_protection_disabled_toast.",
+      "models": [
+        "moto buds 2 ultra"
+      ],
+      "defaults": "",
+      "evidence": "BudsDetailedInfoViewModel; BudsProxy parser case 523; PduParser.g(39)=523/524; maximum_volume_protection",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "boost_voice_strongly",
+      "screen": "More",
+      "label": "Voice enhancement",
+      "kind": "toggle",
+      "read": [
+        "pdu:526"
+      ],
+      "write": [
+        "pdu:527"
+      ],
+      "layout": "One byte state 0/1.",
+      "models": [
+        "moto buds 2 ultra"
+      ],
+      "defaults": "",
+      "evidence": "BudsProxy parser case 526; PduParser.g(40)=526/527; boost_voice_strongly",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "fit_test",
+      "screen": "Fit test",
+      "label": "Fit test",
+      "kind": "action",
+      "read": [
+        "pdu:1025"
+      ],
+      "write": [
+        "pdu:1024"
+      ],
+      "layout": "Write opcode 1024 one byte: 1 start, 0 cancel. Notification 1025 two bytes: byte0 left, byte1 right. FitTestFragment maps failure kind 1 failure_left_text, 2 failure_right_text, 3 failure_both_text; both pass fit_test_pass_text. Strings: start_fit_test, fit_test_insert_buds, fit_test_running, try_again, done.",
+      "models": [
+        "moto buds 2 plus",
+        "moto buds 2",
+        "Moto Buds",
+        "moto buds bass",
+        "Moto Buds +",
+        "moto buds 2 ultra",
+        "moto buds 2 fusion"
+      ],
+      "defaults": "",
+      "evidence": "BudsDetailedInfoViewModel.Y line 2194 and fit listener lines 1225-1265; FitTestFragment; BudsProxy parser FitConfig; fit_test_title",
+      "status": "read"
+    },
+    {
+      "id": "find_my_earbuds",
+      "screen": "Ring my earbuds",
+      "label": "Ring my earbuds",
+      "kind": "action",
+      "read": [
+        "pdu:1038"
+      ],
+      "write": [
+        "pdu:1029"
+      ],
+      "layout": "Write opcode 1029 two bytes: left byte (1 ring, 0 stop), right byte (1 ring, 0 stop). Buttons ring_left \"Ring left\", ring_right \"Ring right\". Notification 1038 reports ringing state. Warning strings: find_my_earbuds_info and in_ear_warning_ring_buds.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "FindMyBudsFragment click handlers lines 150-330/388-391; BudsSession.s; BudsProxy.r FindDeviceConfig; find_my_earbuds_title",
+      "status": "read"
+    },
+    {
+      "id": "le_audio",
+      "screen": "LE Audio",
+      "label": "LE Audio",
+      "kind": "toggle",
+      "read": [
+        "pdu:1034"
+      ],
+      "write": [
+        "pdu:1035"
+      ],
+      "layout": "Read opcode 1034 two bytes support/state; write opcode 1035 one byte state 0/1. Caution string le_audio_enable_caution_message \"Please turn off LE Audio to enable this feature\"; profile switch dialogs le_audio_profile_change_message_title/content. App checks Android SDK >=33 LE Audio support and buds feature 128.",
+      "models": [
+        "moto buds 2 ultra"
+      ],
+      "defaults": "",
+      "evidence": "BudsProxy parser/s LeAudioConfig; BudsDetailedInfoViewModel lines 670-687/762-779/818-835; le_audio_enable_caution_message; PduParser.g(9)=1034/1035",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "gestures_tap",
+      "screen": "Gestures",
+      "label": "Gestures",
+      "kind": "gesture_map",
+      "read": [
+        "pdu:256",
+        "pdu:257"
+      ],
+      "write": [
+        "pdu:258",
+        "pdu:260"
+      ],
+      "layout": "Gesture map variant 0 (Tap): slots byte1 in payload {unit,index,action}; read all via 256 (left/right arrays), read one via 257, write 258; demo mode 260 and notification 261. UI slots enabled by gestures.types: variant 0 uses indices 1,2,3 (Double Tap, Triple Tap, Press and hold); some rows add index6 Long-press on both earbuds. Unit 0 left, 1 right; both-buds combined write is sent per unit. Action labels from GestureAction Companion.a.",
+      "models": [
+        "moto buds 2",
+        "Moto Buds",
+        "moto buds bass",
+        "Moto Buds +",
+        "moto buds 2 fusion"
+      ],
+      "defaults": "Press-and-hold slot 3 default: on TWS the allowed list is [10 Noise Control, 7, 8, 9]; if no AI available default action is 4 Voice Assistant; if AI feature enabled with IoT supports_moto_gestures and Quantum/Moto AI preference present, default is 15 Moto AI. GestureRepositoryImpl.a writes left slot 3 when absent or not in allowed set and writes right slot 3 to the first allowed value; changing default may disable Dual connection.",
+      "evidence": "BudsProxy toggle parser lines 318-345/1116-1125; BudsSession.t lines 1115-1128; GestureControlsFragment lines 347-360; GestureAction Companion.a; GestureRepositoryImpl.a lines 62-118; BudsFeatureManager.h; gesture variants in buds_features.json",
+      "status": "read",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Single Tap"
+        },
+        {
+          "index": 1,
+          "label": "Double Tap"
+        },
+        {
+          "index": 2,
+          "label": "Triple Tap"
+        },
+        {
+          "index": 3,
+          "label": "Press and hold"
+        },
+        {
+          "index": 4,
+          "label": "Up and down"
+        },
+        {
+          "index": 5,
+          "label": "Side to side"
+        },
+        {
+          "index": 6,
+          "label": "Long-press on both earbuds"
+        }
+      ],
+      "actions": {
+        "0": "Off",
+        "1": "Play / Pause",
+        "2": "Previous",
+        "3": "Next",
+        "4": "Voice Assistant",
+        "5": "None",
+        "6": "None",
+        "7": "Noise Control",
+        "8": "Noise Control",
+        "9": "Noise Control",
+        "10": "Noise Control",
+        "11": "Volume up",
+        "12": "Volume down",
+        "13": "Off",
+        "14": "Off",
+        "15": "Moto AI",
+        "16": "Off",
+        "17": "Audio Share",
+        "18": "Launch Live translation"
+      }
+    },
+    {
+      "id": "gestures_press",
+      "screen": "Gestures",
+      "label": "Gestures",
+      "kind": "gesture_map",
+      "read": [
+        "pdu:256",
+        "pdu:257"
+      ],
+      "write": [
+        "pdu:258",
+        "pdu:260"
+      ],
+      "layout": "Gesture map variant 1 (Press): payload {unit,index,action}; same opcodes. Variant 1 uses indices 0..6: 0 Single press, 1 Double press, 2 Triple press, 3 Press and hold, 4 Up and down (head nod), 5 Side to side (shake), 6 Long-press on both earbuds. Some rows omit head gestures 4/5 or slot 6 per gestures.types. Actions head gesture slots 4/5 use 0 Off, 5 Accept Call, 6 Decline call in GestureNodControlsViewModel; standard slots use the full table below; head gesture slots use the separate head_gestures control actions 0 Off, 5 Accept Call, 6 Decline call.",
+      "models": [
+        "moto buds loop",
+        "moto buds 2 plus",
+        "moto buds 2 ultra"
+      ],
+      "defaults": "Both-long slot 6 (when enabled): default 18 Launch Live translation if Audio Share not supported or dynamic AT handled; otherwise 17 Audio Share. Press-and-hold slot 3 default for OWS is AI action 15 or Voice Assistant 4, allowed list single AI action; TWS allowed list [10,7,8,9].",
+      "evidence": "BudsProxy toggle parser/serializer; BudsSession.t; GestureControlsFragment titles; GestureAction Companion.a; GestureNodControlsViewModel; GestureRepositoryImpl.a; BudsFeatureManager.i; gestures.types in buds_features.json",
+      "status": "read",
+      "slots": [
+        {
+          "index": 0,
+          "label": "Single press"
+        },
+        {
+          "index": 1,
+          "label": "Double press"
+        },
+        {
+          "index": 2,
+          "label": "Triple press"
+        },
+        {
+          "index": 3,
+          "label": "Press and hold"
+        },
+        {
+          "index": 4,
+          "label": "Up and down"
+        },
+        {
+          "index": 5,
+          "label": "Side to side"
+        },
+        {
+          "index": 6,
+          "label": "Long-press on both earbuds"
+        }
+      ],
+      "actions": {
+        "0": "Off",
+        "1": "Play / Pause",
+        "2": "Previous",
+        "3": "Next",
+        "4": "Voice Assistant",
+        "5": "None",
+        "6": "None",
+        "7": "Noise Control",
+        "8": "Noise Control",
+        "9": "Noise Control",
+        "10": "Noise Control",
+        "11": "Volume up",
+        "12": "Volume down",
+        "13": "Off",
+        "14": "Off",
+        "15": "Moto AI",
+        "16": "Off",
+        "17": "Audio Share",
+        "18": "Launch Live translation"
+      }
+    },
+    {
+      "id": "head_gestures",
+      "screen": "Head gestures",
+      "label": "Head gestures",
+      "kind": "gesture_map",
+      "read": [
+        "pdu:256",
+        "pdu:257"
+      ],
+      "write": [
+        "pdu:258"
+      ],
+      "layout": "Slots 4 Up and down, 5 Side to side in payload {unit,index,action}. Actions for head-gesture screen: 0 Off, 5 Accept Call, 6 Decline call. Subtitle gesture_nod_subtitle. Writes use primary earbud unit (0 or 1) and index 4 or 5.",
+      "models": [
+        "moto buds loop",
+        "moto buds 2 ultra"
+      ],
+      "defaults": "",
+      "evidence": "GestureNodFragment line 153; GestureNodControlsViewModel lines 63/880-1045; GestureNodControlsViewModel.resetGestureSettings; head_gesture_title",
+      "status": "read",
+      "slots": [
+        {
+          "index": 4,
+          "label": "Up and down"
+        },
+        {
+          "index": 5,
+          "label": "Side to side"
+        }
+      ],
+      "actions": {
+        "0": "Off",
+        "5": "Accept Call",
+        "6": "Decline call"
+      }
+    },
+    {
+      "id": "gesture_tutorial",
+      "screen": "Gestures",
+      "label": "View Tutorial",
+      "kind": "action",
+      "read": [
+        "pdu:259"
+      ],
+      "write": [
+        "pdu:258",
+        "pdu:260"
+      ],
+      "layout": "View Tutorial starts demo mode with opcode 260 payload {1} (stop {0}); tutorial writes use unit 255 with opcode 258 {255,index,action}; notification 261 reports unit 255/index/action. Tutorial accepts actions [1,7,5,6,18] and rejects index 2; allowed pairs: action1 index0/1, action5 index4, action6 index5, action7 index3, action18 index6. Titles: view_tutorial_title, view_tutorial_sub_title, gesture_tutorial_subtitle, btn_start_gesture_tutorials, try_again_gesture_tutorials, gesture_tutorial_exit.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "GestureTutorialsViewModel lines 165-172/202; BudsSession.t unit 255; BudsProxy demo state; views strings",
+      "status": "read"
+    },
+    {
+      "id": "gesture_reset",
+      "screen": "Head gestures",
+      "label": "Reset",
+      "kind": "action",
+      "read": [],
+      "write": [
+        "pdu:258"
+      ],
+      "layout": "Reset dialog reset_gesture_title positive reset_gesture_positive Cancel cancel_title. Head-gesture reset sends ToggleUnit(253,4,253) twice (two writes of payload fd 04 fd) per GestureNodControlsViewModel resetGestureSettings; notifications with unit/id 253 or 254 trigger reset state in BudsDetailedInfoViewModel.",
+      "models": [
+        "moto buds loop",
+        "moto buds 2 ultra"
+      ],
+      "defaults": "",
+      "evidence": "GestureNodControlsViewModel$resetGestureSettings$1$1 lines 75/87; BudsDetailedInfoViewModel reset handling line 1018; GestureControlsFragment reset lines 881-889",
+      "status": "read"
+    },
+    {
+      "id": "audio_sharing",
+      "screen": "Audio Share",
+      "label": "Share your audio",
+      "kind": "action",
+      "read": [
+        "pdu:2561"
+      ],
+      "write": [
+        "pdu:2560"
+      ],
+      "layout": "Opcode 2560 payload via PduParser.a: action byte (0 disconnect/stop, 1 share/connect, 2 join), 3-byte big-endian broadcastId, nameLen byte, UTF-8 name, codeLen byte, code bytes. Read/notification 2561/2562 return status byte0 (0/1/2 else -1), broadcastId bytes1..3, nameLen byte4, name, codeLen, code. Strings: audio_share_title, as_sharer_title, audio_sharing_in_progress.",
+      "models": [
+        "moto buds 2 plus",
+        "moto buds 2 ultra"
+      ],
+      "defaults": "",
+      "evidence": "PduParser.a; DeviceClientImpl.a/b/g; BudsDetailedInfoViewModel.K lines 1969-1995; BudsProxy parser audio sharing",
+      "status": "read"
+    },
+    {
+      "id": "audio_sharing_join",
+      "screen": "Audio Share",
+      "label": "Join an audio stream",
+      "kind": "action",
+      "read": [
+        "pdu:2561"
+      ],
+      "write": [
+        "pdu:2560"
+      ],
+      "layout": "Join action byte 2 sent via PduParser.a(2, cfg) with broadcastId/name/code; UI titles audio_join_title \"Join Audio Share\", join_audio_title \"Join an audio stream\", stop_sharing_message.",
+      "models": [
+        "moto buds 2 plus",
+        "moto buds 2 ultra"
+      ],
+      "defaults": "",
+      "evidence": "BudsDetailedInfoViewModel.K; PduParser.a; strings audio_join_title/join_audio_title",
+      "status": "read"
+    },
+    {
+      "id": "crystal_talk",
+      "screen": "Device details",
+      "label": "Crystal Talk",
+      "kind": "toggle",
+      "read": [],
+      "write": [],
+      "layout": "Phone-side preference only in this build: TwsBudsInterfaceImpl.h handles config type 22 by storing crystal_talk_toggle_map in MotoBudsPreferencesManager and notifying CrystalTalkStatusProvider; no DeviceClientImpl/BudsSession wire write exists for config type 22 and PduParser.g type 22 returns 65535. Label crystalTalk_title, subtitle crystalTalk_subtitle.",
+      "models": "all",
+      "defaults": "",
+      "evidence": "TwsBudsInterfaceImpl lines 70-210; CrystalTalkStatusProvider; MotoBudsPreferencesManager.u line 222; PduParser.g type 22 -> 65535; crystalTalk_title",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "moto_ai",
+      "screen": "More",
+      "label": "Moto AI",
+      "kind": "info",
+      "read": [],
+      "write": [],
+      "layout": "Phone-side invocation: custom_at BVRA=1 sends broadcast action com.motorola.buds.ACTION_TRIGGER_MOTO_AI in package com.motorola.motobuds when feature 101 is enabled; gesture action 15 Moto AI can invoke the runtime title (Moto AI / Motorola QIRA / Lenovo QIRA). No BudsProxy PDU opcode for Moto AI; config types 28/29 return 65535.",
+      "models": [
+        "moto buds loop",
+        "moto buds 2 plus",
+        "moto buds 2",
+        "moto buds 2 ultra",
+        "moto buds 2 fusion"
+      ],
+      "defaults": "",
+      "evidence": "assets/buds_features.json custom_at_commands; BudsFeatureManager; GestureAction.MotoAi; PduParser.g types 28/29; moto_ai_title",
+      "status": "read"
+    },
+    {
+      "id": "ambient_sounds",
+      "screen": "More",
+      "label": "Ambient sounds",
+      "kind": "choice",
+      "read": [],
+      "write": [],
+      "layout": "Phone-side playback via AmbientSoundService and Compose AmbientSoundFragmentKt; no BudsProxy PDU opcode. Preset strings ambient_sound_preset_rain Rain, _forest Forest, _ocean Ocean, _fire Fire, _night Night, _off Off; timers 15/30/45/60/90. Feature 129 only.",
+      "models": [
+        "moto buds 2 ultra"
+      ],
+      "defaults": "",
+      "evidence": "AmbientSoundFragmentKt; Asset bridge; ambient_sound_title; ambient_sound_desc; feature 129",
+      "status": "read",
+      "values": {
+        "rain": "Rain",
+        "forest": "Forest",
+        "ocean": "Ocean",
+        "fire": "Fire",
+        "night": "Night",
+        "off": "Off"
+      }
+    },
+    {
+      "id": "find_hub",
+      "screen": "More",
+      "label": "Find Hub",
+      "kind": "toggle",
+      "read": [],
+      "write": [],
+      "layout": "Phone-side switch and launch of Google Find Hub package com.google.android.apps.adm; FMD_TOGGLED stored in local preferences; no wire write found in this build. Protocol parser/opcodes 1536/1537 exist but have no UI caller. Strings fmd_title \"Find Hub\", fmd_hub_subtitle.",
+      "models": [
+        "moto buds loop",
+        "moto buds 2 plus",
+        "moto buds 2",
+        "moto buds 2 ultra",
+        "moto buds 2 fusion"
+      ],
+      "defaults": "",
+      "evidence": "FindMyDeviceFragment lines 75-90; BudsProxy parser FmdValuesConfig; PduParser.g(24); fmd_title",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    }
+  ]
+}

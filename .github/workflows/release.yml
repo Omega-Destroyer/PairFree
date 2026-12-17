@@ -191,8 +191,8 @@ jobs:
       - name: Verify checksums, signatures, SBOM, licenses and update information
         run: |
           cd verify
-          for sums in SHA256SUMS-*; do sha256sum -c "$sums"; done
-          for appimage in *.AppImage; do
+          for sums in ./SHA256SUMS-*; do sha256sum -c "$sums"; done
+          for appimage in ./*.AppImage; do
             test "$(stat -c%s "$appimage.sig")" -eq 64
             python ../tools/release_signing.py verify "$appimage"
             test -s "$appimage.zsync"
@@ -201,6 +201,6 @@ jobs:
             readelf -p .upd_info "$appimage" | grep -F "gh-releases-zsync|${GITHUB_REPOSITORY}|"
             readelf -p .upd_info "$appimage" | grep -F "PairFree-*-linux-${arch}.AppImage.zsync"
           done
-          for f in *.cdx.json; do python3 -m json.tool "$f" > /dev/null; done
-          grep -q '"bomFormat": "CycloneDX"' *.cdx.json
-          grep -q 'Third-party software' *.THIRD-PARTY.md
+          for f in ./*.cdx.json; do python3 -m json.tool "$f" > /dev/null; done
+          grep -q '"bomFormat": "CycloneDX"' ./*.cdx.json
+          grep -q 'Third-party software' ./*.THIRD-PARTY.md

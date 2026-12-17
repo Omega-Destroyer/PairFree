@@ -19,6 +19,7 @@ import kotlinx.io.files.SystemFileSystem
 import kotlin.concurrent.AtomicInt
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
+import platform.posix.getenv
 import platform.posix.readlink
 
 private var darkAsked: TimeMark? = null
@@ -63,6 +64,9 @@ internal fun programPath(): String? = memScoped {
     buffer[length.toInt()] = 0
     buffer.toKString()
 }
+
+/** True when the AppImage runtime started this copy; its files are read-only, so an AppImage manager updates it. */
+internal fun runningFromAppImage(): Boolean = getenv("APPIMAGE") != null
 
 private val restartAfterUpdate = AtomicInt(0)
 

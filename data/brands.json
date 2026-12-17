@@ -222,5 +222,13 @@
     "page": "docs/devices/beyerdynamic.md",
     "slug": "beyerdynamic",
     "table": "gen_beyerdynamic_table"
+  },
+  "teufel": {
+    "maker": "TEUFEL",
+    "name": "Teufel",
+    "class": "Teufel",
+    "page": "docs/devices/teufel.md",
+    "slug": "teufel",
+    "table": "gen_teufel_table"
   }
 }

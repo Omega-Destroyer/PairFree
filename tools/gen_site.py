@@ -301,6 +301,18 @@ BRANDS = [
         ],
         notes="Beyerdynamic support is read from MIY 2.10.0.1928 and the newer beyerdynamic app: the legacy property protocol, BHP over GAIA v1 and v3/v4, and the newer controller protocol. It has not been tried on any device yet.",
     ),
+    dict(
+        slug="teufel", page="teufel", name="Teufel", app="Teufel Go",
+        title="Open-source Teufel Go alternative",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Teufel earbuds and headphones without the Teufel Go app: no account, no internet access.",
+        does=[
+            "Battery, charging and noise control: off, noise cancelling and transparency, with conversation mode, adaptive noise cancelling and the ANC level and button where the model has them.",
+            "The EQ pad with its named points on the GAIA and RACE models that have it, and the REAL BLUE PRO 2's three-band equalizer and presets; dynamic bass, Dynamore and Mimi Profile on/off and intensity where the model has them.",
+            "Touch controls for each earbud, including the call gestures and the ANC button; the auto-off timer, two devices at once, smart pause, system sounds, voice assistant and auto play.",
+            "The product colour and firmware version, shown read-only.",
+        ],
+        notes="Teufel support is read from the Teufel Go app (1.20): GAIA v3, GAIA v1 and Airoha RACE over classic Bluetooth. The ten Teufel speakers in the app are recorded and held as future work, and Mimi personalisation profiles and the Mimi hearing test need Mimi's servers. It has not been tried with PairFree on any product yet.",
+    ),
 ]
 
 QUESTIONS = [

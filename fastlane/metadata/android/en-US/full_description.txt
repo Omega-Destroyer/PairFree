@@ -37,6 +37,7 @@ Supported brands (models; tried on):
 • Moondrop: 45 earbuds and headphones, and 19 USB products on Windows, none tried yet
 • Yandex: Yandex Drops, none tried yet
 • Beyerdynamic: 22 models, none tried yet
+• Teufel: 24 models (14 earbuds and headphones, 10 speakers recorded), none tried yet
 
 Each is built from the brand's own app, checked against open-source projects and device reports.
 
@@ -59,4 +60,4 @@ Close the brand's own app before using PairFree: only one app can control the ea
 
 Thanks to everyone who sent device reports: CONTRIBUTORS.md on GitHub.
 
-PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing, Google, QCY, 1MORE, EarFun, Cambridge Audio, OnePlus, OPPO, Sennheiser, Jabra, Skullcandy, Huawei, Baseus, Dell, Fairphone, Moondrop, Yandex or Beyerdynamic.
+PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing, Google, QCY, 1MORE, EarFun, Cambridge Audio, OnePlus, OPPO, Sennheiser, Jabra, Skullcandy, Huawei, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic or Teufel.

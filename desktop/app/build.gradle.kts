@@ -58,16 +58,30 @@ kotlin {
         }
     }
 
+    linuxArm64 {
+        binaries {
+            executable {
+                entryPoint = "io.github.omegadestroyer.pairfree.app.main"
+                baseName = "PairFree"
+                linkerOpts("-Wl,--allow-shlib-undefined", "-Wl,--as-needed", "-L/usr/lib64", "-L/usr/lib",
+                    *(if (gtkLibraryDir.isNotEmpty()) arrayOf("-L$gtkLibraryDir") else emptyArray()))
+            }
+        }
+    }
+
     sourceSets {
         val mingwX64Main by getting {
             dependencies {
                 implementation(project(":windows"))
             }
         }
-        val linuxX64Main by getting {
-            dependencies {
-                implementation(project(":linux"))
-            }
+        val linuxMain by creating {
+            dependsOn(commonMain.get())
+        }
+        val linuxX64Main by getting { dependsOn(linuxMain) }
+        val linuxArm64Main by getting { dependsOn(linuxMain) }
+        linuxMain.dependencies {
+            implementation(project(":linux"))
         }
     }
 }

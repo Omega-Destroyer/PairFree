@@ -21,6 +21,8 @@ import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 import platform.posix.getenv
 import platform.posix.readlink
+import platform.posix.uname
+import platform.posix.utsname
 
 private var darkAsked: TimeMark? = null
 private var dark = true
@@ -67,6 +69,16 @@ internal fun programPath(): String? = memScoped {
 
 /** True when the AppImage runtime started this copy; its files are read-only, so an AppImage manager updates it. */
 internal fun runningFromAppImage(): Boolean = getenv("APPIMAGE") != null
+
+/** The machine name the release assets use: x86_64 or aarch64. */
+internal fun linuxArch(): String = memScoped {
+    val info = alloc<utsname>()
+    if (uname(info.ptr) != 0) return@memScoped "x86_64"
+    when (val machine = info.machine.toKString()) {
+        "arm64" -> "aarch64"
+        else -> machine
+    }
+}
 
 private val restartAfterUpdate = AtomicInt(0)
 

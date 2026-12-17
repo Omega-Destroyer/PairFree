@@ -19,11 +19,11 @@ data class ReleaseInfo(
 
 /**
  * The desktop apps' update check (docs/DESKTOP.md, section 6): the only thing PairFree contacts is GitHub's release API
- * (`https://api.github.com/repos/Omega-Destroyer/PairFree/releases/latest`) and the files of the release it names, asked for
+ * (`https://api.github.com/repos/<owner>/<name>/releases/latest`) and the files of the release it names, asked for
  * only when the user allowed it. Nothing about the user or the earbuds is sent.
  */
 object Updates {
-    const val LATEST_URL = "https://api.github.com/repos/Omega-Destroyer/PairFree/releases/latest"
+    const val LATEST_URL = "https://api.github.com/repos/$UPDATE_REPOSITORY/releases/latest"
 
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
 
@@ -31,7 +31,7 @@ object Updates {
     fun programName(extension: String = "exe") = "PairFree.$extension"
 
     /** The Linux release's tarball, whose name carries the version. */
-    fun linuxProgramName(version: String) = "PairFree-$version-linux-x86_64.tar.gz"
+    fun linuxProgramName(version: String, arch: String = "x86_64") = "PairFree-$version-linux-$arch.tar.gz"
 
     /** Reads GitHub's answer for the latest release, or null when it is not one. [extension] is the program's file type on this system. */
     fun parseLatest(text: String, extension: String = "exe"): ReleaseInfo? =
@@ -47,7 +47,7 @@ object Updates {
         val tag = (root["tag_name"] as? JsonPrimitive)?.content ?: return null
         val version = tag.removePrefix("v")
         if (!Regex("\\d+\\.\\d+\\.\\d+").matches(version)) return null
-        val page = (root["html_url"] as? JsonPrimitive)?.content ?: "https://github.com/Omega-Destroyer/PairFree/releases/latest"
+        val page = (root["html_url"] as? JsonPrimitive)?.content ?: "https://github.com/$UPDATE_REPOSITORY/releases/latest"
         val assets = (root["assets"] as? JsonArray).orEmpty().mapNotNull { it as? JsonObject }
         fun urlOf(name: String) = assets.firstOrNull { (it["name"] as? JsonPrimitive)?.content == name }?.let { (it["browser_download_url"] as? JsonPrimitive)?.content }
         val name = assetName(version)

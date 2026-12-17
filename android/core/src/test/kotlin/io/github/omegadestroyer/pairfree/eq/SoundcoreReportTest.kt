@@ -1,6 +1,9 @@
 package io.github.omegadestroyer.pairfree.eq
 
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreEqSpec
+import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreNormalizedSpec
+import org.junit.jupiter.api.Assertions.assertNotNull
+import org.junit.jupiter.api.Assertions.assertNull
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreLayout
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreState
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -23,5 +26,14 @@ class SoundcoreReportTest {
         val reported = target.reportedAs(report, emptyList())!!
         assertEquals(target.layout.bands.size, reported.gains.size)
         assertEquals(List(8) { 0.0 }, reported.gains)
+    }
+
+    /** Issues #276 and #342: the Space 2 Pro pair's headphones ignore a band's frequency and Q, so those stay fixed; the parametric earbuds are tuned freely. */
+    @Test
+    fun onlyTheSpace2ProPairHasFixedParametricBands() {
+        for (spec in SoundcoreNormalizedSpec.ALL) {
+            val tuning = SoundcoreNormalizedBandEq(spec, { null }, true).eqTuning
+            if (spec.model in listOf("D1406", "D1407")) assertNull(tuning, spec.model) else assertNotNull(tuning, spec.model)
+        }
     }
 }

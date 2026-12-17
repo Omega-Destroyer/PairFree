@@ -1,5 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol.soundcore
 
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
+
 /** One filter of a parametric preset: the type byte the earbuds take, the gain in dB, the centre frequency in Hz and the Q. */
 public data class SoundcoreFilter(val type: Int, val gainDb: Float, val hz: Float, val q: Float)
 
@@ -89,12 +91,13 @@ public object SoundcoreNormalizedEqualizer {
         SoundcorePacket(SoundcoreCommand.EQ_NORMALIZED, body(preset.command, hearIdState(state), hearIdTime(state), preset.filters))
 
     /**
-     * The packet that sets a custom curve of [gainsDb], one per [CUSTOM_HZ] band (missing bands are flat). The bands' frequencies and Q are the app's
-     * (`CmmBtCmdService.j5`) and are not the user's to change: the Space 2 Pro's headphones keep them whatever the write says (issue #276).
+     * The packet that sets a custom curve of [gainsDb], one per [CUSTOM_HZ] band (missing bands are flat). The app's own bands are [CUSTOM_HZ] at [CUSTOM_Q]
+     * (`CmmBtCmdService.j5`); [tune] gives the user's own frequency and Q per band, which the Space 2 Pro's headphones ignore (issue #276).
      */
-    public fun custom(gainsDb: List<Double>, state: SoundcoreState?): SoundcorePacket {
+    public fun custom(gainsDb: List<Double>, state: SoundcoreState?, tune: List<EqBandTune>? = null): SoundcorePacket {
         val filters = CUSTOM_HZ.mapIndexed { i, hz ->
-            SoundcoreFilter(1, (gainsDb.getOrElse(i) { 0.0 }).toFloat(), hz.toFloat(), CUSTOM_Q.toFloat())
+            val band = tune?.getOrNull(i)
+            SoundcoreFilter(1, (gainsDb.getOrElse(i) { 0.0 }).toFloat(), (band?.hz ?: hz).toFloat(), (band?.q ?: CUSTOM_Q).toFloat())
         }
         return SoundcorePacket(SoundcoreCommand.EQ_NORMALIZED, body(CUSTOM, hearIdState(state), hearIdTime(state), filters))
     }

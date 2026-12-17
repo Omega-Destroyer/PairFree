@@ -8302,8 +8302,8 @@
         "Liberty 5 Pro (D1203, D1204)"
       ],
       "status": "needs-report",
-      "what": "2026-12-17 (issue #342): the user says an update removed the Q values from the Liberty 5 Pro's equalizer and they can no longer set the frequency they set before. That is the change of soundcore-space-2-pro-low-eq-frequency (Space 2 Pro, issue #276: a tone test showed the headphones ignore the frequency in the write and keep the app's eight bands) applied to every parametric (03 8A) model, because the app's only custom curve writer (CmmBtCmdService.j5) sends fixed frequencies at Q 0.7. Whether the Liberty 5 Pro's firmware also keeps its own bands is not known: no Liberty 5 Pro tone test exists.",
-      "needs": "A tone test on a Liberty 5 Pro with a build that still had the frequency control (PairFree 0.24.2 or earlier): set one band's frequency far from its default (for example 100 Hz to 30 Hz or 1.6 kHz to 5 kHz), play a sweep or a tone at both frequencies and say which one the band acts on. If the earbuds follow the frequency, the control comes back for the Liberty 5 Pro only.",
+      "what": "2026-12-17 (issue #342): the user says an update removed the Q values from the Liberty 5 Pro's equalizer and they can no longer set the frequency they set before. That was the change of soundcore-space-2-pro-low-eq-frequency (Space 2 Pro, issue #276: a tone test showed the headphones ignore the frequency in the write) applied to every parametric (03 8A) model in 0.24.2. Fixed after the report: frequency and Q are offered again on the earbuds (Liberty 5 Pro and Pro Max, AeroClip 2 and 2 Pro, P42i, Liberty Buds 2, Q31i) and stay fixed on the Space 2 Pro and Pro Max (SoundcoreNormalizedBandEq.FIXED_BANDS, tested by onlyTheSpace2ProPairHasFixedParametricBands). What is still unknown is whether a Liberty 5 Pro's firmware applies the frequency it is given: no tone test on it exists, only the user's statement that it worked.",
+      "needs": "A tone test on a Liberty 5 Pro with the control back (PairFree 0.30.1 or later): set one band's frequency far from its default (for example 100 Hz to 30 Hz or 1.6 kHz to 5 kHz), play a sweep or a tone at both frequencies and say which one the band acts on. If the earbuds keep the app's frequencies, the model joins FIXED_BANDS with that result as proof.",
       "reported": "issue #342, comment of 2026-12-17",
       "read": [
         {
@@ -8311,8 +8311,8 @@
           "what": "j5 (the custom curve writer for the parametric models) sends type 1 at 100, 200, 400, 800, 1600, 3200, 6400 and 12800 Hz with Q 0.7"
         },
         {
-          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore/SoundcoreNormalizedEq.kt",
-          "what": "the comment at the custom curve says the bands are fixed for these models (issue #276)"
+          "path": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/eq/VendorBandEqs.kt",
+          "what": "SoundcoreNormalizedBandEq: eqTuning on unless the model is in FIXED_BANDS (D1406, D1407)"
         }
       ],
       "evidence": [
@@ -8323,9 +8323,9 @@
           "expect": "some"
         },
         {
-          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore",
-          "glob": "SoundcoreNormalizedEq\\.kt$",
-          "pattern": "issue #276",
+          "root": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/eq",
+          "glob": "VendorBandEqs\\.kt$",
+          "pattern": "FIXED_BANDS",
           "expect": "some"
         }
       ]

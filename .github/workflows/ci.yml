@@ -164,6 +164,59 @@ jobs:
       - name: Native Linux tests
         run: ./android/gradlew -p desktop :linux:linuxX64Test --no-configuration-cache --stacktrace
 
+  appimage:
+    name: Linux AppImage
+    timeout-minutes: 60
+    runs-on: ubuntu-22.04
+    env:
+      CPATH: /usr/include/x86_64-linux-gnu:/usr/include
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Install GTK 4, BlueZ and the AppImage tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-4-dev libbluetooth-dev pkg-config build-essential libcairo2-dev libglib2.0-dev libgdk-pixbuf2.0-bin adwaita-icon-theme file zsync xvfb python3-pil
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ hashFiles('android/gradle/libs.versions.toml', 'desktop/**/*.gradle.kts') }}
+          restore-keys: konan-${{ runner.os }}-
+      - name: Build the release program
+        run: ./android/gradlew -p desktop :app:linkReleaseExecutableLinuxX64 --no-configuration-cache --stacktrace
+      - name: Package the AppImage
+        run: |
+          version=$(sed -n 's/.*versionName = "\([^"]*\)".*/\1/p' android/app/build.gradle.kts | head -n 1)
+          python tools/package_appimage.py \
+            desktop/app/build/bin/linuxX64/releaseExecutable/PairFree.kexe "$version" out
+      - name: Check the bundle and start it
+        run: |
+          appimage=$(ls out/*.AppImage)
+          "$appimage" --appimage-extract > /dev/null
+          test -x squashfs-root/AppRun
+          if LD_LIBRARY_PATH="$PWD/squashfs-root/usr/lib" ldd squashfs-root/usr/bin/PairFree | grep 'not found'; then
+            exit 1
+          fi
+          code=0
+          APPIMAGE_EXTRACT_AND_RUN=1 timeout 15 xvfb-run -a "$appimage" > appimage.log 2>&1 || code=$?
+          if [ "$code" -ne 124 ]; then
+            cat appimage.log
+            exit 1
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: PairFree-AppImage
+          path: |
+            out/*.AppImage
+            out/*.zsync
+          if-no-files-found: error
+
   windows:
     name: Desktop tests (Windows)
     timeout-minutes: 45

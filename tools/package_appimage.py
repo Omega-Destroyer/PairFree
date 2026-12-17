@@ -370,7 +370,8 @@ def package(program: pathlib.Path, version: str, out: pathlib.Path, linuxdeploy:
     zsync = target.with_name(target.name + ".zsync")
     if zsync.exists():
         zsync.unlink()
-    run([appimagetool, "--no-appstream", "-u", update_information(repository, arch), appdir, target], cwd=out)
+    run([appimagetool, "--no-appstream", "-u", update_information(repository, arch),
+         appdir.resolve(), target.resolve()], cwd=out)
     write_sbom(out, version, arch, components)
     shutil.copy2(appdir / "usr" / "share" / "licenses" / "pairfree" / "THIRD-PARTY.md",
                  out / f"PairFree-{version}-linux-{arch}.THIRD-PARTY.md")

@@ -61,6 +61,14 @@ val cairoIncludeDir = if (isLinuxHost && buildsLinuxModule) {
 } else {
     ""
 }
+val gtkLibraryDir = if (isLinuxHost && buildsLinuxModule) {
+    providers.exec {
+        commandLine("pkg-config", "--variable=libdir", "gtk4")
+        isIgnoreExitValue = true
+    }.standardOutput.asText.get().trim()
+} else {
+    ""
+}
 val gtkIncludeFlags = listOfNotNull(cairoIncludeDir.takeIf(String::isNotEmpty)?.let { "-I$it" }) +
     if (isLinuxHost && buildsLinuxModule) {
         providers.exec {
@@ -85,6 +93,7 @@ kotlin {
             binaries.all {
                 if (gioLibraryDir.isNotEmpty()) linkerOpts("-L$gioLibraryDir")
                 if (bluezLibraryDir.isNotEmpty()) linkerOpts("-L$bluezLibraryDir")
+                if (gtkLibraryDir.isNotEmpty()) linkerOpts("-L$gtkLibraryDir")
                 // Two host-linker accommodations, both needed to build and run anything on this system:
                 //
                 // - The Kotlin/Native toolchain resolves -lc against its bundled glibc 2.19 stubs, while the

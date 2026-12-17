@@ -4395,7 +4395,7 @@
         "HONOR CHOICE Earbuds X7 Pro"
       ],
       "status": "needs-report",
-      "what": "HONOR CHOICE earbuds are not recognised ('no brand recognised from its name or services'): the name has the word HONOR but not FreeBuds, FlyPods or another of the Huawei words in data/identify.json, and the X7 lists BES's serial service 66666666-6666-6666-6666-666666666666 and 8a482a08-5507-42ac-b673-a88df48b3fc7, no Huawei service. HUAWEI Audio Connect 2.0.7's product list (data/huawei/devices.json, 52 products, three HONOR ones: FlyPods 3, Magic Earbuds, Earbuds 2 Lite) has no Choice model, so they are probably another maker's product under Honor's Choice label with an app of its own. | 2026-12-09 (issue #286): the reporter uses 'HONOR AI Space', version 10.63.10.303, for the HONOR CHOICE Earbuds X7 Pro; its package name was not given (not read). That app is not in the reference APK folder.",
+      "what": "HONOR CHOICE earbuds are not recognised ('no brand recognised from its name or services'): the name has the word HONOR but not FreeBuds, FlyPods or another of the Huawei words in data/identify.json, and the X7 lists BES's serial service 66666666-6666-6666-6666-666666666666 and 8a482a08-5507-42ac-b673-a88df48b3fc7, no Huawei service. HUAWEI Audio Connect 2.0.7's product list (data/huawei/devices.json, 52 products, three HONOR ones: FlyPods 3, Magic Earbuds, Earbuds 2 Lite) has no Choice model, so they are probably another maker's product under Honor's Choice label with an app of its own. | 2026-12-09 (issue #286): the reporter uses 'HONOR AI Space', version 10.63.10.303, for the HONOR CHOICE Earbuds X7 Pro; its package name was given on 2026-12-16 (issue #385, an Earbuds X7i): com.hihonor.magichome on Google Play, still not read (the app is not in the reference APK folder). That app is not in the reference APK folder.",
       "reported": "issues #277 and #286, 2026-12-07",
       "needs": "The owner fetches HONOR AI Space (version 10.63.10.303 or newer; Play Store or the APK mirrors) and reads its earbuds module and the Choice earbuds' protocol; the reporter has not named the package.",
       "read": [
@@ -8239,6 +8239,128 @@
           "root": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands",
           "glob": "Kz\\.kt$",
           "pattern": "ROUTE_JIELI_SERIAL",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "oneplus-notification-widget-tile-noise-button",
+      "brand": "oneplus",
+      "models": [
+        "OnePlus Nord Buds 4 Pro and every OnePlus/OPPO/realme model whose noise modes come from the model table"
+      ],
+      "status": "built",
+      "what": "2026-12-17 (issue #416, PairFree 0.24.2, OnePlus Nord Buds 4 Pro 066814, firmware 158.158.105, Android 14): the status notification's noise-mode button did nothing while the Home tab's noise control worked. Read: StatusService.nextNoise takes the choices from WidgetOptions.noiseChoicesOrNull, which asks the brand's BrandSpec.noiseOffline; OneplusSpec did not override it and the default is emptyList() ('the model has none'), so the list was shorter than two and the button returned at once; the home screen widget and the quick settings tile read the same list and had the same gap on every OnePlus/OPPO/realme model. Built on fix/sweep-2026-12-17: OneplusSpec.noiseOffline gives off, noise cancelling and transparency from the model's own noise table (OneplusModels), mayHaveNoise is true, and the models on realme's Airoha or serial stacks (their modes only the earbuds report) answer null so the choices cached at the last connection are used. OneplusNoiseChoicesTest covers the Nord Buds 4 Pro. Not tried on earbuds; the adaptive and other sub-modes of the Buds 4 family are not offered by the notification button (it cycles the three shared modes, as for every brand).",
+      "reported": "issue #416, 2026-12-16",
+      "read": [
+        {
+          "path": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands/BrandDriver.kt",
+          "what": "BrandSpec.noiseOffline defaults to emptyList() and mayHaveNoise to false"
+        },
+        {
+          "path": "android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/status/StatusService.kt",
+          "what": "nextNoise returns when fewer than two choices are offered"
+        },
+        {
+          "path": "android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/widget/WidgetOptions.kt",
+          "what": "noiseChoicesOrNull uses the brand's answer first, the cache only when it is null"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands",
+          "glob": "Oneplus\\.kt$",
+          "pattern": "override fun noiseOffline",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "soundcore-d1203-long-press-action-04-label",
+      "brand": "soundcore",
+      "models": [
+        "Liberty 5 Pro (D1203, D1204) and the other models on the a3956 action set"
+      ],
+      "status": "open",
+      "what": "2026-12-17 (issue #342, Liberty 5 Pro, current build): the touch control assignment for the long press ('tap and hold') shows 'code x04' where the Soundcore app says 'cycle ambient sound modes'. data/soundcore/button_actions.json's a3956 set holds 0, 1, 2, 3, 5, 6, 8, 10 and 11 and no 4, while the shared common set names 4 'ambient_sound_mode'; the earbuds probably store 4 for it (not confirmed in the app). Not read yet: the app's action list for these models (the A3956 data source and the strings the cycle entry uses) to settle the number, the label and which presses offer it. Read it, add the action to the set with the app's label, and test that a stored 4 is shown by name.",
+      "reported": "issue #342, comment of 2026-12-17"
+    },
+    {
+      "id": "soundcore-d1203-find-case-and-press-sensitivity",
+      "brand": "soundcore",
+      "models": [
+        "Liberty 5 Pro (D1203, D1204)"
+      ],
+      "status": "open",
+      "what": "2026-12-17 (issue #342): the user asks for 'find my case' and the touch (press) sensitivity on the Liberty 5 Pro. devices.json's D1203 notes say its switches whose screens were not read are not offered and the case's own channel (D1203-Box) is not used beyond soundcore-case-channels' address, clock and version. Read the A3956 screens of the Soundcore app (5.0.35: the more/settings page and the case page) for a find-the-case action and a press sensitivity control, with their commands and the firmware gates, then build them or write the blocker with what was opened.",
+      "reported": "issue #342, comment of 2026-12-17"
+    },
+    {
+      "id": "soundcore-d1203-eq-frequency-q-removed",
+      "brand": "soundcore",
+      "models": [
+        "Liberty 5 Pro (D1203, D1204)"
+      ],
+      "status": "needs-report",
+      "what": "2026-12-17 (issue #342): the user says an update removed the Q values from the Liberty 5 Pro's equalizer and they can no longer set the frequency they set before. That is the change of soundcore-space-2-pro-low-eq-frequency (Space 2 Pro, issue #276: a tone test showed the headphones ignore the frequency in the write and keep the app's eight bands) applied to every parametric (03 8A) model, because the app's only custom curve writer (CmmBtCmdService.j5) sends fixed frequencies at Q 0.7. Whether the Liberty 5 Pro's firmware also keeps its own bands is not known: no Liberty 5 Pro tone test exists.",
+      "needs": "A tone test on a Liberty 5 Pro with a build that still had the frequency control (PairFree 0.24.2 or earlier): set one band's frequency far from its default (for example 100 Hz to 30 Hz or 1.6 kHz to 5 kHz), play a sweep or a tone at both frequencies and say which one the band acts on. If the earbuds follow the frequency, the control comes back for the Liberty 5 Pro only.",
+      "reported": "issue #342, comment of 2026-12-17",
+      "read": [
+        {
+          "path": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/devicecmd/manager/cmmbt2/CmmBtCmdService.java",
+          "what": "j5 (the custom curve writer for the parametric models) sends type 1 at 100, 200, 400, 800, 1600, 3200, 6400 and 12800 Hz with Q 0.7"
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore/SoundcoreNormalizedEq.kt",
+          "what": "the comment at the custom curve says the bands are fixed for these models (issue #276)"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/SOUNDCORE-unpacker-2026-11-19/fresh-run/decompiled/sources/com/oceanwing/devicecmd/manager/cmmbt2",
+          "glob": "CmmBtCmdService\\.java$",
+          "pattern": "SendCmdDataBean j5\\(",
+          "expect": "some"
+        },
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore",
+          "glob": "SoundcoreNormalizedEq\\.kt$",
+          "pattern": "issue #276",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "earfun-air-pro-4-renamed-not-listed",
+      "brand": "earfun",
+      "models": [
+        "EarFun Air Pro 4 (TW600)"
+      ],
+      "status": "open",
+      "what": "2026-12-17 (issue #428, PairFree 0.24.2, Galaxy S26 Ultra class phone, Android 17): an EarFun Air Pro 4 renamed by its owner ('XXX's Backup Buds', class 0x0418) is 'not listed: no brand recognised from its name or services'. Its services: 1101, 110b, 110e, 111e, 180f, 0000eb04, eb05, eb06 and eb07 (all -d102-11e1-9b23-00025b00a5a5) and df21fe2c-2515-4fdb-8886-f12c4d67927c. data/earfun/devices.json has the Air Pro 4 as a Qualcomm (GAIA) model matched by Bluetooth name only (EarFun's app matches the product id of the LE advert), and none of these services is used by Identify; the same four eb04 to eb07 services were on FiiTii HiFiDots (issue #355). To read: EarFun Audio (Reference APKs, Earfun) for where eb04 to eb07 and df21fe2c are used and how it finds an earbud whose name was changed, then add a service or advert based match (an entry in names in data/identify.json is for names; a service match goes in EarFun's matcher) with the user's list in a test.",
+      "reported": "issue #428, 2026-12-17"
+    },
+    {
+      "id": "jbl-endurance-peak-3-no-answer-over-le",
+      "brand": "jbl",
+      "models": [
+        "JBL Endurance Peak 3 (2083, 2084, 212A, 212B)"
+      ],
+      "status": "needs-report",
+      "what": "2026-12-16 (issue #411, PairFree 0.24.1, Galaxy S25-class phone, Android 17): connection report: the classic socket fails at once, the GATT attempt on the classic address gets no answer for 10 s and the scan finds nothing ('not found over LE'). The earbuds list 66666666-6666-6666-6666-666666666666, 8a482a08-5507-42ac-b673-a88df48b3fc7, 81c2e72a and f8d1fbe4 (BES platform). The table holds two Endurance Peak 3 entries under one name (pids 2083 and 2084, 212A and 212B); the 0.24.1 scan took only the first entry's ids, the cause found for the Tune 520BT (registry jbl-le-no-answer-xiaomi-reports: JblAdvert.score and JblFinder now take the ids of every entry of the name, JblModels.sameName, built after 0.24.2 and in 0.30.0). Not confirmed that this is the cause for this unit: the report lists no advert counts.",
+      "needs": "A connection report from PairFree 0.30.0 (Copy connection report on the connect screen), which prints how many Harman adverts the scan saw and how many carried the model's product id.",
+      "reported": "issue #411, 2026-12-16",
+      "read": [
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/jbl/JblModels.kt",
+          "what": "sameName gives every entry that shares a model's name; the Endurance Peak 3 has two entries with different product ids"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/jbl",
+          "glob": "JblModels\\.kt$",
+          "pattern": "fun sameName",
           "expect": "some"
         }
       ]

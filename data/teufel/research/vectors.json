@@ -1,0 +1,207 @@
+{
+  "vendor": "Teufel",
+  "app_version": "1.20 (versionCode 11834)",
+  "note": "All entries are hand-built from the read builders and parsers; none is recorded. GAIA vectors include the XOR checksum of every preceding byte; RACE frames have no checksum. RACE canonical ids are written little-endian on the wire (e.g. canonical EE18 -> 18 EE, canonical 0CD6 -> D6 0C).",
+  "vectors": [
+    {
+      "name": "gaia1_battery_read_qualcomm",
+      "input": "vendor 000A, command 0302, empty payload",
+      "bytes": "FF 01 01 00 00 0A 03 02 F4",
+      "evidence": "e8.r.P1 builder, e8.C1383a.a reader, g8.C1693c.a checksum; PROTOCOL.md section 2.1",
+      "status": "read",
+      "status_note": "hand-built from the read frame layout; not recorded; XOR checksum recomputed by the review script"
+    },
+    {
+      "name": "gaia1_register_battery_events_headphones",
+      "input": "vendor 000A, command 4001, payload 8A",
+      "bytes": "FF 01 01 01 00 0A 40 01 8A 3F",
+      "evidence": "e8.r.P1, e8.C1383a.a, g8.C1693c.a; PROTOCOL.md section 2.1",
+      "status": "read",
+      "status_note": "hand-built from the read frame layout; not recorded; XOR checksum recomputed by the review script"
+    },
+    {
+      "name": "gaia1_noise_control_anc",
+      "input": "vendor 2CC2, command 0817, payload 01 (Noise Cancelling)",
+      "bytes": "FF 01 01 01 2C C2 08 17 01 0E",
+      "evidence": "AbstractC1465n3 / e8.r.P1; commands.json gaia1:2CC2:0817; PROTOCOL.md section 2.1",
+      "status": "read",
+      "status_note": "hand-built from the read frame layout; not recorded; XOR checksum recomputed by the review script"
+    },
+    {
+      "name": "gaia1_auto_off_30min_qualcomm",
+      "input": "vendor 000A, command 0109, payload 00 07 08 (timer 0, 1800 s big-endian)",
+      "bytes": "FF 01 01 03 00 0A 01 09 00 07 08 F1",
+      "evidence": "e8.r.P1, b6.C0909g.R; commands.json gaia1:000A:0109; PROTOCOL.md section 2.1",
+      "status": "read",
+      "status_note": "hand-built from the read frame layout; not recorded; XOR checksum recomputed by the review script"
+    },
+    {
+      "name": "gaia1_speaker_master_volume_30",
+      "input": "vendor 2CC2, command 0867, payload 1E (30)",
+      "bytes": "FF 01 01 01 2C C2 08 67 1E 61",
+      "evidence": "e8.r.P1; commands.json actions:2CC2:0867; PROTOCOL.md section 2.1",
+      "status": "read",
+      "status_note": "hand-built from the read frame layout; not recorded; XOR checksum recomputed by the review script"
+    },
+    {
+      "name": "gaia1_speaker_master_volume_ack",
+      "input": "vendor 2CC2, command 8867 (ack), payload 00 success",
+      "bytes": "FF 01 01 01 2C C2 88 67 00 FF",
+      "evidence": "e8.C1383a.a ack handling; PROTOCOL.md section 2.1",
+      "status": "read",
+      "status_note": "hand-built from the read frame layout; not recorded; XOR checksum recomputed by the review script"
+    },
+    {
+      "name": "gaia1_speaker_master_volume_event_40",
+      "input": "vendor 2CC2, command 4003, payload 85 28 (event 85 master volume 40)",
+      "bytes": "FF 01 01 02 2C C2 40 03 85 28 FD",
+      "evidence": "AbstractC1465n3.O1 event parser, d8.e1; PROTOCOL.md section 2.1",
+      "status": "read",
+      "status_note": "hand-built from the read frame layout; not recorded; XOR checksum recomputed by the review script"
+    },
+    {
+      "name": "gaia1_ra2_battery_read_via_tunnel",
+      "input": "vendor 2CC2, command 0851, payload 03 02 00 (inner command 0302, argument 00)",
+      "bytes": "FF 01 01 03 2C C2 08 51 03 02 00 4A",
+      "evidence": "AbstractC1465n3 tunnel; commands.json gaia1:2CC2:0851, gaia1:2CC2:0302; PROTOCOL.md section 2.1",
+      "status": "read",
+      "status_note": "hand-built from the read frame layout; not recorded; XOR checksum recomputed by the review script"
+    },
+    {
+      "name": "gaia1_anc_button_low_mid_transparency",
+      "input": "vendor 2CC2, command 081B, payload 01 03 (transparency mask 01, ANC mask 03 = Low and Mid)",
+      "bytes": "FF 01 01 02 2C C2 08 1B 01 03 02",
+      "evidence": "AbstractC1465n3.W1, d8.d.a; commands.json gaia1:2CC2:081B; settings.md ANC Button",
+      "status": "read",
+      "status_note": "hand-built from the read frame layout; not recorded; XOR checksum recomputed by the review script"
+    },
+    {
+      "name": "gaia3_battery_read",
+      "input": "vendor 2CC2, feature 0x20 command 0x3C, empty payload",
+      "bytes": "FF 03 01 00 2C C2 40 3C 6F",
+      "evidence": "e8.r.P1 GAIA3 branch, e8.C1383a.a; commands.json gaia3:2CC2:20:3C; PROTOCOL.md section 3.2",
+      "status": "read",
+      "status_note": "hand-built from the read frame layout; not recorded; XOR checksum recomputed by the review script"
+    },
+    {
+      "name": "gaia3_noise_control_anc",
+      "input": "vendor 2CC2, feature 0x20 command 0x16, payload 01",
+      "bytes": "FF 03 01 01 2C C2 40 16 01 45",
+      "evidence": "e8.r.P1, e8.I4; commands.json gaia3:2CC2:20:16; PROTOCOL.md section 3.2",
+      "status": "read",
+      "status_note": "hand-built from the read frame layout; not recorded; XOR checksum recomputed by the review script"
+    },
+    {
+      "name": "gaia3_noise_control_read",
+      "input": "vendor 2CC2, feature 0x20 command 0x15, empty payload",
+      "bytes": "FF 03 01 00 2C C2 40 15 46",
+      "evidence": "e8.r.P1, e8.I4; commands.json gaia3:2CC2:20:15; PROTOCOL.md section 3.2",
+      "status": "read",
+      "status_note": "hand-built from the read frame layout; not recorded; XOR checksum recomputed by the review script"
+    },
+    {
+      "name": "gaia3_adaptive_anc_on",
+      "input": "vendor 2CC2, feature 0x20 command 0x19, payload 01",
+      "bytes": "FF 03 01 01 2C C2 40 19 01 4A",
+      "evidence": "e8.r.P1, e8.I4; commands.json gaia3:2CC2:20:19; PROTOCOL.md section 3.2",
+      "status": "read",
+      "status_note": "hand-built from the read frame layout; not recorded; XOR checksum recomputed by the review script"
+    },
+    {
+      "name": "gaia3_auto_off_900s",
+      "input": "vendor 2CC2, feature 0x20 command 0x27, payload 03 84 (900 big-endian)",
+      "bytes": "FF 03 01 02 2C C2 40 27 03 84 F1",
+      "evidence": "e8.r.P1, e8.I4; commands.json gaia3:2CC2:20:27; PROTOCOL.md section 3.2",
+      "status": "read",
+      "status_note": "hand-built from the read frame layout; not recorded; XOR checksum recomputed by the review script"
+    },
+    {
+      "name": "gaia3_touch_left_double_next_track",
+      "input": "vendor 2CC2, feature 0x20 command 0x1F, payload 00 01 02 (side left, gesture double tap, action next track)",
+      "bytes": "FF 03 01 03 2C C2 40 1F 00 01 02 4C",
+      "evidence": "e8.r.P1, e8.I4; commands.json gaia3:2CC2:20:1F; controls.json g3_touch_media; PROTOCOL.md section 3.2",
+      "status": "read",
+      "status_note": "hand-built from the read frame layout; not recorded; XOR checksum recomputed by the review script"
+    },
+    {
+      "name": "gaia3_smart_pause_both",
+      "input": "vendor 2CC2, feature 0x20 command 0x50, payload 02 (both earbuds)",
+      "bytes": "FF 03 01 01 2C C2 40 50 02 00",
+      "evidence": "e8.r.P1, e8.I4; commands.json gaia3:2CC2:20:50; PROTOCOL.md section 3.2",
+      "status": "read",
+      "status_note": "hand-built from the read frame layout; not recorded; XOR checksum recomputed by the review script"
+    },
+    {
+      "name": "gaia3_eq_pad_neutral",
+      "input": "vendor 2CC2, feature 0x20 command 0x2A, 24-byte payload 03 00 00 A1 01 5F 00 00 04 00 A2 0B B8 00 00 0B 33 A3 29 04 00 00 04 00 (pad point 0.5,0.5: master 0; band1 117 Hz 0 dB Q 0.25; band2 1000 Hz 0 dB Q 0.70; band3 3500 Hz 0 dB Q 0.25)",
+      "bytes": "FF 03 01 18 2C C2 40 2A 03 00 00 A1 01 5F 00 00 04 00 A2 0B B8 00 00 0B 33 A3 29 04 00 00 04 00 3A",
+      "evidence": "e8.r.P1, e8.I4; p7.r pad algorithm; PROTOCOL.md sections 3.2, 5",
+      "status": "read",
+      "status_note": "hand-built from the read frame layout; not recorded; XOR checksum recomputed by the review script"
+    },
+    {
+      "name": "gaia3_eq_pad_025_025",
+      "input": "vendor 2CC2, feature 0x20 command 0x2A, 24-byte payload 03 FF 88 A1 00 F9 00 5A 04 00 A2 08 CA 00 78 07 99 A3 29 04 FF A6 04 00 (pad point 0.25,0.25: master -2 dB; band1 83 Hz +1.5 dB; band2 750 Hz +2 dB Q 0.475; band3 3500 Hz -1.5 dB)",
+      "bytes": "FF 03 01 18 2C C2 40 2A 03 FF 88 A1 00 F9 00 5A 04 00 A2 08 CA 00 78 07 99 A3 29 04 FF A6 04 00 46",
+      "evidence": "e8.r.P1, e8.I4; p7.r pad algorithm; PROTOCOL.md sections 3.2, 5",
+      "status": "read",
+      "status_note": "hand-built from the read frame layout; not recorded; XOR checksum recomputed by the review script"
+    },
+    {
+      "name": "race_airy_tws_2_noise_cancelling_on",
+      "input": "type 5A, id 18 EE (canonical EE18 SET_NOISE_CONTROL_MODE), payload 01",
+      "bytes": "05 5A 03 00 18 EE 01",
+      "evidence": "p216r8/e.java / d.java big-endian id write; p164n7/q.java:430-446; commands.json race:EE18; PROTOCOL.md section 4",
+      "status": "read",
+      "status_note": "hand-built from the read RACE frame layout; no checksum; not recorded"
+    },
+    {
+      "name": "race_t3_left_double_tap_volume_up",
+      "input": "type 5A, id 13 EE (canonical EE13 SET_KEY_MEDIA_FUNCTION), payload 00 02 07 (left, double tap, volume up)",
+      "bytes": "05 5A 05 00 13 EE 00 02 07",
+      "evidence": "controls.json r_t3_touch_media; commands.json race:EE13; A7.k0/A7.m0/A7.o0; PROTOCOL.md section 4",
+      "status": "read",
+      "status_note": "hand-built from the read RACE frame layout; no checksum; not recorded"
+    },
+    {
+      "name": "race_battery_read_local",
+      "input": "type 5A, id D6 0C (canonical 0CD6 GET_BATTERY_LEVEL), payload 00",
+      "bytes": "05 5A 03 00 D6 0C 00",
+      "evidence": "commands.json race:0CD6; Y0.A; PROTOCOL.md section 4",
+      "status": "read",
+      "status_note": "hand-built from the read RACE frame layout; no checksum; not recorded"
+    },
+    {
+      "name": "race_auto_off_1800s",
+      "input": "type 5A, id 02 EE (canonical EE02 SET_AUTO_OFF), payload 08 07 (1800 little-endian)",
+      "bytes": "05 5A 04 00 02 EE 08 07",
+      "evidence": "commands.json race:EE02; n7.r; PROTOCOL.md section 4",
+      "status": "read",
+      "status_note": "hand-built from the read RACE frame layout; no checksum; not recorded"
+    },
+    {
+      "name": "race_relay_battery_read_peer_02",
+      "input": "type 5A, id 01 0D (canonical 0D01 RELAY_COMMAND), payload 05 02 + inner frame 05 5A 03 00 D6 0C 00 (AWS_PEER=05, peer id 02 chosen as an example, inner GET_BATTERY_LEVEL)",
+      "bytes": "05 5A 0B 00 01 0D 05 02 05 5A 03 00 D6 0C 00",
+      "evidence": "Y0.Y builds [AWS_PEER=5][peer id][inner frame] and sends it with md.d.p(RELAY_NOTIFICATION); Y0.p0, C1135p3; commands.json race:0D01; PROTOCOL.md section 4",
+      "status": "read",
+      "status_note": "hand-built from the read RACE relay layout; no checksum; not recorded"
+    },
+    {
+      "name": "race_get_available_destination",
+      "input": "type 5A, id 00 0D (canonical 0D00 GET_AVAILABLE_DESTINATION), empty payload",
+      "bytes": "05 5A 02 00 00 0D",
+      "evidence": "commands.json race:0D00; Y0.y, r8.C3023b.a; PROTOCOL.md section 4",
+      "status": "read",
+      "status_note": "hand-built from the read RACE frame layout; no checksum; not recorded"
+    },
+    {
+      "name": "race_noise_control_filter_id_anc",
+      "input": "type 5A, id 06 0E (canonical 0E06 SET_ANC), payload 00 0A 01 01 01 (REAL BLUE TWS 2 ANC on)",
+      "bytes": "05 5A 07 00 06 0E 00 0A 01 01 01",
+      "evidence": "commands.json race:0E06; Y0.q0; PROTOCOL.md section 4",
+      "status": "read",
+      "status_note": "hand-built from the read RACE frame layout; no checksum; not recorded"
+    }
+  ]
+}

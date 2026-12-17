@@ -104,6 +104,7 @@ PairFree controls earbuds of other brands too:
 - [Huawei and Honor](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
 - [OnePlus, OPPO and realme](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
 - [Yandex](https://omega-destroyer.github.io/PairFree/open-source-yandex-app/)
+- [Teufel](https://omega-destroyer.github.io/PairFree/open-source-teufel-app/)
 
 ---
 

@@ -28,6 +28,7 @@ val dataDir: Directory = rootProject.layout.projectDirectory.dir("../data/soundp
 kotlin.sourceSets.main {
     kotlin.srcDir(tasks.named("generateYandexTables"))
     kotlin.srcDir(tasks.named("generateBeyerdynamicTables"))
+    kotlin.srcDir(tasks.named("generateTeufelTables"))
     kotlin.srcDir(tasks.named("generateDellModels"))
     kotlin.srcDir(tasks.named("generateDellCommandTables"))
     kotlin.srcDir(tasks.named("generateFairbudsCommandTables"))
@@ -81,6 +82,7 @@ tasks.test {
     inputs.dir(rootProject.layout.projectDirectory.dir("../data/oneplus")).withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.dir(rootProject.layout.projectDirectory.dir("../data/nothing")).withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.dir(rootProject.layout.projectDirectory.dir("../data/yandex")).withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.dir(rootProject.layout.projectDirectory.dir("../data/teufel")).withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.dir(rootProject.layout.projectDirectory.dir("../data/sennheiser")).withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.dir(rootProject.layout.projectDirectory.dir("../data/moondrop")).withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.dir(rootProject.layout.projectDirectory.dir("../data/jabra")).withPathSensitivity(PathSensitivity.RELATIVE)

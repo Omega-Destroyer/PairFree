@@ -1,0 +1,2950 @@
+{
+  "vendor": "Teufel",
+  "app_version": "1.20 (versionCode 11834)",
+  "note": "Raw values are the bytes on the wire unless noted; models are the exact names of models.json. Evidence names the app string resource and the app class/method that builds or parses each command.",
+  "controls": [
+    {
+      "id": "g3_battery",
+      "screen": "Dashboard",
+      "label": "Battery level at %1$s%%",
+      "kind": "info",
+      "read": [
+        "gaia3:2CC2:20:3C"
+      ],
+      "write": [],
+      "layout": "Response payload [left %][right %], 255 = unknown; command 60 / 0x3C.",
+      "models": [
+        "AIRY TWS PRO"
+      ],
+      "evidence": "strings.xml dashboard_battery_content_description 'Battery level at %1$s%%'; gaia3:2CC2:20:3C: e8.I4.s; AbstractC1465n3.k1; z7.J (case 1); z7.W0 (connection states); unsolicited notification gaia3:2CC2:20:3C:notification",
+      "status": "read"
+    },
+    {
+      "id": "g3_charging",
+      "screen": "Dashboard",
+      "label": "Charging …",
+      "kind": "info",
+      "read": [],
+      "write": [],
+      "layout": "No read command; unsolicited notification Qualcomm basic feature 0 id 0: payload [0] == 1 charger connected else disconnected.",
+      "models": [
+        "AIRY TWS PRO"
+      ],
+      "evidence": "strings.xml dashboard_charging 'Charging …'; commands.json gaia3:001D:00:00:notification: AbstractC1465n3.z1 -> d8.C1255D ChargerConnected / d8.C1256E ChargerDisconnected (vendor not checked by the app; 001D is the vendor of the app's other basic-feature packets, I4.F/U)",
+      "status": "read"
+    },
+    {
+      "id": "g3_noise_control",
+      "screen": "Dashboard",
+      "label": "Noise Control",
+      "kind": "choice",
+      "read": [
+        "gaia3:2CC2:20:15"
+      ],
+      "write": [
+        "gaia3:2CC2:20:16"
+      ],
+      "layout": "Set payload [mode u8]; get response [mode u8]. Values are the wire byte.",
+      "values": {
+        "00": "Off",
+        "01": "Noise Cancelling",
+        "02": "Transparency"
+      },
+      "models": [
+        "AIRY TWS PRO"
+      ],
+      "notes": "App lists Off, Noise Cancelling, Transparency (no Conversation on this family: BaseNoiseControl off/ANC/transparency, v7.C3249o(false)).",
+      "evidence": "strings.xml dashboard_noise_control 'Noise Control', noise_control_mode_off 'Off', noise_control_mode_anc 'Noise Cancelling', noise_control_mode_transparency 'Transparency'; gaia3:2CC2:20:15: e8.I4.A; AbstractC1465n3.s1; z7.H (case 1, i); gaia3:2CC2:20:16: e8.I4.Q; AbstractC1465n3.F2; z7.H (case 1, a/c/f)",
+      "status": "read"
+    },
+    {
+      "id": "g3_adaptive_anc",
+      "screen": "Dashboard",
+      "label": "Adaptive Noise Canceling",
+      "kind": "toggle",
+      "read": [
+        "gaia3:2CC2:20:18"
+      ],
+      "write": [
+        "gaia3:2CC2:20:19"
+      ],
+      "layout": "Set payload [level u8]: 00 off, 01 on; get response [level].",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "AIRY TWS PRO"
+      ],
+      "notes": "Feature AdaptiveAnc maps 01 = adaptive on, anything else off (z7.C4009y0).",
+      "evidence": "strings.xml noise_control_mode_adaptive_anc_title 'Adaptive Noise Canceling'; gaia3:2CC2:20:18: e8.I4.o; AbstractC1465n3.g1; z7.C4009y0.a; gaia3:2CC2:20:19: e8.I4.L; AbstractC1465n3.A2; z7.C4009y0.b",
+      "status": "read"
+    },
+    {
+      "id": "g3_touch_left",
+      "screen": "Touch Controls",
+      "label": "Enable Left Touch Controls",
+      "kind": "toggle",
+      "read": [
+        "gaia3:2CC2:20:1E"
+      ],
+      "write": [
+        "gaia3:2CC2:20:1C",
+        "gaia3:2CC2:20:1D"
+      ],
+      "layout": "State payload/response [side u8]: 00 left, 01 right, 02 volume sliders. Enable command 1C, disable command 1D, each [side]. Get state 1E returns [01] enabled.",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "AIRY TWS PRO"
+      ],
+      "notes": "Side 00 = left earbud; writes 20:1C (enable) / 20:1D (disable) with payload 00.",
+      "evidence": "strings.xml touch_controls_left_touch 'Enable Left Touch Controls'; gaia3:2CC2:20:1E: e8.I4.y; AbstractC1465n3.q1; A7.r.f; gaia3:2CC2:20:1C: e8.I4.k; AbstractC1465n3.K; A7.r.d (variant 1); gaia3:2CC2:20:1D: e8.I4.d; AbstractC1465n3.r; A7.r.e",
+      "status": "read"
+    },
+    {
+      "id": "g3_touch_right",
+      "screen": "Touch Controls",
+      "label": "Enable Right Touch Controls",
+      "kind": "toggle",
+      "read": [
+        "gaia3:2CC2:20:1E"
+      ],
+      "write": [
+        "gaia3:2CC2:20:1C",
+        "gaia3:2CC2:20:1D"
+      ],
+      "layout": "Same as left with side 01.",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "AIRY TWS PRO"
+      ],
+      "notes": "Side 01 = right earbud.",
+      "evidence": "strings.xml touch_controls_right_touch 'Enable Right Touch Controls'; gaia3:2CC2:20:1E: e8.I4.y; AbstractC1465n3.q1; A7.r.f; gaia3:2CC2:20:1C: e8.I4.k; AbstractC1465n3.K; A7.r.d (variant 1); gaia3:2CC2:20:1D: e8.I4.d; AbstractC1465n3.r; A7.r.e",
+      "status": "read"
+    },
+    {
+      "id": "g3_touch_slider",
+      "screen": "Device settings",
+      "label": "Volume Slider",
+      "kind": "toggle",
+      "read": [
+        "gaia3:2CC2:20:1E"
+      ],
+      "write": [
+        "gaia3:2CC2:20:1C",
+        "gaia3:2CC2:20:1D"
+      ],
+      "layout": "Same commands with side 02 = volume sliders. App only allows the change when both earbuds are connected (dashboard_no_second_earpiece_touch_slider_*).",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "AIRY TWS PRO"
+      ],
+      "notes": "Label in Touch Controls UI is touch_controls_touch_airy_tws_pro_slider / subtitle device_settings_touch_slider_subtitle \"Allow volume control on touch slider\".",
+      "evidence": "strings.xml device_settings_touch_slider_title 'Volume Slider', touch_controls_touch_airy_tws_pro_slider 'Volume Slider'; gaia3:2CC2:20:1E: e8.I4.y; AbstractC1465n3.q1; A7.r.f; gaia3:2CC2:20:1C: e8.I4.k; AbstractC1465n3.K; A7.r.d (variant 1); gaia3:2CC2:20:1D: e8.I4.d; AbstractC1465n3.r; A7.r.e",
+      "status": "read"
+    },
+    {
+      "id": "g3_touch_media",
+      "screen": "Touch Controls",
+      "label": "Touch Controls",
+      "kind": "gesture_map",
+      "read": [
+        "gaia3:2CC2:20:20"
+      ],
+      "write": [
+        "gaia3:2CC2:20:1F"
+      ],
+      "layout": "Set payload [side u8][gesture u8][action u8]; get payload/response [side u8][gesture u8] -> [action u8]. side: 00 left, 01 right. gesture: 00 single tap, 01 double tap, 02 triple tap, 03 press and hold.",
+      "slots": [
+        {
+          "side": 0,
+          "side_label": "Left",
+          "gesture": 0,
+          "label": "Single Tap",
+          "payload_offset": "byte 0 side = 00, byte 1 gesture = 00"
+        },
+        {
+          "side": 0,
+          "side_label": "Left",
+          "gesture": 1,
+          "label": "Double Tap",
+          "payload_offset": "byte 0 side = 00, byte 1 gesture = 01"
+        },
+        {
+          "side": 0,
+          "side_label": "Left",
+          "gesture": 2,
+          "label": "Triple Tap",
+          "payload_offset": "byte 0 side = 00, byte 1 gesture = 02"
+        },
+        {
+          "side": 0,
+          "side_label": "Left",
+          "gesture": 3,
+          "label": "Tap + Hold for 1.5 s",
+          "payload_offset": "byte 0 side = 00, byte 1 gesture = 03"
+        },
+        {
+          "side": 1,
+          "side_label": "Right",
+          "gesture": 0,
+          "label": "Single Tap",
+          "payload_offset": "byte 0 side = 01, byte 1 gesture = 00"
+        },
+        {
+          "side": 1,
+          "side_label": "Right",
+          "gesture": 1,
+          "label": "Double Tap",
+          "payload_offset": "byte 0 side = 01, byte 1 gesture = 01"
+        },
+        {
+          "side": 1,
+          "side_label": "Right",
+          "gesture": 2,
+          "label": "Triple Tap",
+          "payload_offset": "byte 0 side = 01, byte 1 gesture = 02"
+        },
+        {
+          "side": 1,
+          "side_label": "Right",
+          "gesture": 3,
+          "label": "Tap + Hold for 1.5 s",
+          "payload_offset": "byte 0 side = 01, byte 1 gesture = 03"
+        }
+      ],
+      "actions": {
+        "00": "None",
+        "01": "Play/Pause",
+        "02": "Next Track",
+        "03": "Previous Track",
+        "04": "Anc/Transparency/Off Toggle",
+        "05": "Voice Assistant"
+      },
+      "models": [
+        "AIRY TWS PRO"
+      ],
+      "notes": "Enums A7.EnumC0007g sides 0 left/1 right/2 volume sliders, A7.EnumC0005e gestures 0 single/1 double/2 triple/3 press-hold, A7.EnumC0009i actions. Screen R7/C0485d4 uses gesture labels touch_controls_action_single_tap \"Single Tap\", _double_tap \"Double Tap\", _triple_tap \"Triple Tap\", _press_hold \"Tap + Hold for 1.5 s\"; side headings touch_controls_left \"Left\", touch_controls_right \"Right\". Option order is the screen list order.",
+      "actions_order": [
+        "Play/Pause",
+        "Previous Track",
+        "Next Track",
+        "Anc/Transparency/Off Toggle",
+        "Voice Assistant",
+        "None"
+      ],
+      "ui_actions_evidence": "p000a.a.F option list (0x668 Play/Pause, 0x669 Previous Track, 0x666 Next Track, 0x663 Anc/Transparency/Off Toggle, 0x664 Voice Assistant, 0x667 None); S1.a.w(t0) maps the same six; enum A7.EnumC0009i",
+      "versions": [
+        {
+          "feature": "AiryTwsProTouchControls (v7.C3243i)",
+          "models": [
+            "AIRY TWS PRO"
+          ],
+          "actions": {
+            "00": "None",
+            "01": "Play/Pause",
+            "02": "Next Track",
+            "03": "Previous Track",
+            "04": "Anc/Transparency/Off Toggle",
+            "05": "Voice Assistant"
+          }
+        }
+      ],
+      "evidence": "strings.xml touch_controls_action_single_tap/_double_tap/_triple_tap/_press_hold, touch_controls_media_*; gaia3:2CC2:20:20: e8.I4.x; AbstractC1465n3.p1; A7.r.b; gaia3:2CC2:20:1F: e8.I4.P; AbstractC1465n3.E2; A7.r.a; enums A7.EnumC0007g/EnumC0005e/EnumC0009i; labels p000a.a.F, A7.EnumC0009i; screen R7/C0485d4",
+      "status": "read"
+    },
+    {
+      "id": "g3_system_sounds",
+      "screen": "Device settings",
+      "label": "System Sounds",
+      "kind": "toggle",
+      "read": [
+        "gaia3:2CC2:20:25"
+      ],
+      "write": [
+        "gaia3:2CC2:20:23",
+        "gaia3:2CC2:20:24"
+      ],
+      "layout": "Empty payload; get response [01] = on. Disable command 23, enable command 24.",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "AIRY TWS PRO"
+      ],
+      "notes": "SoundIcons feature not inverted for this model (v7.Z(null,3)).",
+      "evidence": "strings.xml device_settings_sound_icon 'System Sounds'; gaia3:2CC2:20:25: e8.I4.C; AbstractC1465n3.u1; z7.C3941o1.b; v7.Z(null,3); gaia3:2CC2:20:23: e8.I4.R(true) (id = true ? 35 : 36); AbstractC1465n3.G2(true) from z7.C3941o1.c, which q7.F7 calls as \"Disable Sound Icon\"; gaia3:2CC2:20:24: e8.I4.R(false); AbstractC1465n3.G2(false) from z7.C3941o1.d",
+      "status": "read"
+    },
+    {
+      "id": "g3_auto_off",
+      "screen": "Device settings",
+      "label": "Auto-Off Timer",
+      "kind": "choice",
+      "read": [
+        "gaia3:2CC2:20:26"
+      ],
+      "write": [
+        "gaia3:2CC2:20:27"
+      ],
+      "layout": "Seconds as u16 big-endian; value in seconds. UI list order: 5 min, 10 min, 15 min, 30 min, 1 hour, 3 hours, Never (R.array.auto_off_timer_array).",
+      "values": {
+        "0": "Never",
+        "300": "5 min",
+        "600": "10 min",
+        "900": "15 min",
+        "1800": "30 min",
+        "3600": "1 hour",
+        "10800": "3 hours"
+      },
+      "models": [
+        "AIRY TWS PRO"
+      ],
+      "evidence": "strings.xml device_settings_auto_off_timer 'Auto-Off Timer', array/auto_off_timer_array; gaia3:2CC2:20:26: e8.I4.q; AbstractC1465n3.i1; z7.F0 (case 0, a); gaia3:2CC2:20:27: e8.I4.N; AbstractC1465n3.C2; z7.F0 (case 0, b); v7.C3246l",
+      "status": "read"
+    },
+    {
+      "id": "g3_multipoint",
+      "screen": "Device settings",
+      "label": "Multipoint Connection",
+      "kind": "toggle",
+      "read": [
+        "gaia3:2CC2:20:48"
+      ],
+      "write": [
+        "gaia3:2CC2:20:46",
+        "gaia3:2CC2:20:47"
+      ],
+      "layout": "Empty payload; enable command 46, disable command 47; get returns [01] = on.",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "AIRY TWS PRO"
+      ],
+      "evidence": "strings.xml device_settings_multipoint 'Multipoint Connection'; gaia3:2CC2:20:48: e8.I4.z; AbstractC1465n3.r1; z7.C3887h1 (case 0, c); gaia3:2CC2:20:46: e8.I4.l; AbstractC1465n3.L; z7.C3887h1 (case 0, b); gaia3:2CC2:20:47: e8.I4.e; AbstractC1465n3.s; z7.C3887h1 (case 0, a)",
+      "status": "read"
+    },
+    {
+      "id": "g3_smart_pause",
+      "screen": "Device settings",
+      "label": "Smart pause",
+      "kind": "toggle",
+      "read": [
+        "gaia3:2CC2:20:51"
+      ],
+      "write": [
+        "gaia3:2CC2:20:50"
+      ],
+      "layout": "Set payload [mode u8]: 00 off, 02 both earbuds. The switch writes only 00 or 02; value 01 (single earbud) is defined (o8.y / v7.g0) but never written by the UI. Get response [mode].",
+      "values": {
+        "00": "Off",
+        "02": "On"
+      },
+      "models": [
+        "AIRY TWS PRO"
+      ],
+      "notes": "Subtitle device_settings_smart_pause_tws_subtitle \"Automatic pause when both earbuds are removed\".",
+      "evidence": "strings.xml device_settings_smart_pause 'Smart pause', device_settings_smart_pause_tws_subtitle; gaia3:2CC2:20:51: e8.I4.D; AbstractC1465n3.v1; z7.C3947p0 (case 1, a); q7.I8; gaia3:2CC2:20:50: e8.I4.S; AbstractC1465n3.H2; z7.C3947p0 (case 1, b)",
+      "status": "read"
+    },
+    {
+      "id": "g3_eq_pad",
+      "screen": "Sound",
+      "label": "Sound",
+      "kind": "eq",
+      "read": [
+        "gaia3:2CC2:20:29"
+      ],
+      "write": [
+        "gaia3:2CC2:20:2A"
+      ],
+      "layout": "Get payload [group<<4 | band] with group 10 (always A1/A2/A3). Set payload 24 bytes: 03, master s16 BE x60, then 3 x ([0xA0|band][frequency u16 BE x3][gain s16 BE x60][Q u16 BE x4096]). Pad point (x,y) both 0..1 maps through PROTOCOL.md section 5.",
+      "models": [
+        "AIRY TWS PRO"
+      ],
+      "notes": "Named pad points (p7.w): Neutral (0.5,0.5), Bass boost (0,0.5), Treble boost (1,0.5), Podcast (0.8,0.15625), Techno (0.15,0.875), Pop (0.55,0.1875), Rock (0.2,0.15625), Classic (0.8,0.78125). The app writes EQ only while music plays (AudioManager.isMusicActive).",
+      "evidence": "strings.xml eq_explorer_title 'Sound'; gaia3:2CC2:20:29: e8.I4.v (log \"getV3CustomSingleEQ\"); AbstractC1465n3.n1; z7.C3862e0.c/d; converter AbstractC1053c1.M; gaia3:2CC2:20:2A: e8.I4.O; AbstractC1465n3.D2; z7.C3862e0.f; converter AbstractC1053c1.d0; p7.r.d",
+      "status": "read"
+    },
+    {
+      "id": "g3_firmware",
+      "screen": "Device settings",
+      "label": "Firmware Version",
+      "kind": "info",
+      "read": [
+        "gaia3:2CC2:20:52"
+      ],
+      "write": [],
+      "layout": "Response >= 10 bytes: vendor id, product id, product version (u16 BE each), then 4 version bytes; screen shows bytes 7.8.9.",
+      "models": [
+        "AIRY TWS PRO"
+      ],
+      "evidence": "strings.xml device_settings_firmware_version 'Firmware Version'; gaia3:2CC2:20:52: e8.I4.t (log \"getV3BluetoothFirmwareVersion\"); AbstractC1465n3.l1; z7.Q0 (case 0); d8.C1303n, d8.C1304n0",
+      "status": "read"
+    },
+    {
+      "id": "g3_color",
+      "screen": "Device settings",
+      "label": "Product Color",
+      "kind": "info",
+      "read": [
+        "gaia3:2CC2:20:60"
+      ],
+      "write": [],
+      "layout": "Response [colour id]; ids in models.json colours (colours are display assets).",
+      "models": [
+        "AIRY TWS PRO"
+      ],
+      "evidence": "strings.xml device_settings_device_color 'Product Color'; gaia3:2CC2:20:60: e8.I4.u; AbstractC1465n3.m1; z7.S0 (case 0); q7.S4; v7.z0.a",
+      "status": "read"
+    },
+    {
+      "id": "g1_battery",
+      "screen": "Dashboard",
+      "label": "Battery level at %1$s%%",
+      "kind": "info",
+      "read": [
+        "gaia1:000A:0302"
+      ],
+      "write": [],
+      "layout": "GET_BATTERY_LEVEL returns u16; REAL BLUE PRO value is percent, others millivolts mapped by per-model tables (commands.json). Event 8A registered with 000A:4001 8A; event 01..254 is read as is.",
+      "models": [
+        "AIRY SPORTS",
+        "REAL BLUE",
+        "REAL BLUE IN",
+        "REAL BLUE NC",
+        "REAL BLUE PRO",
+        "SUPREME IN",
+        "SUPREME ON"
+      ],
+      "evidence": "strings.xml dashboard_battery_content_description; gaia1:000A:0302: `b6.C0909g.D`; `z7.M2.e`; notification gaia1:event:8A",
+      "status": "read"
+    },
+    {
+      "id": "g1_charging",
+      "screen": "Dashboard",
+      "label": "Charging …",
+      "kind": "info",
+      "read": [],
+      "write": [],
+      "layout": "No read command; charger event 09 (registered with 000A:4001 09): [09, 01] = charger connected, else disconnected.",
+      "models": [
+        "AIRY SPORTS",
+        "REAL BLUE",
+        "REAL BLUE IN",
+        "REAL BLUE NC",
+        "REAL BLUE PRO",
+        "SUPREME IN",
+        "SUPREME ON"
+      ],
+      "evidence": "strings.xml dashboard_charging; commands.json gaia1:event:09: e8.AbstractC1465n3.O1 (event parser), d8.e1 (event ids)",
+      "status": "read"
+    },
+    {
+      "id": "g1_noise_control",
+      "screen": "Dashboard",
+      "label": "Noise Control",
+      "kind": "choice",
+      "read": [
+        "gaia1:2CC2:0816"
+      ],
+      "write": [
+        "gaia1:2CC2:0817"
+      ],
+      "layout": "Set payload [mode u8]; get response [mode u8]. Values are the wire byte.",
+      "values": {
+        "00": "Off",
+        "01": "Noise Cancelling",
+        "02": "Transparency"
+      },
+      "models": [
+        "REAL BLUE NC",
+        "REAL BLUE PRO"
+      ],
+      "notes": "No Conversation mode in this family (C3249o(false)).",
+      "evidence": "strings.xml dashboard_noise_control 'Noise Control', noise_control_mode_off 'Off', noise_control_mode_anc 'Noise Cancelling', noise_control_mode_transparency 'Transparency'; gaia1:2CC2:0816: `AbstractC1465n3.y0`, `d8.s.a`; `z7.H` mode 0 `i`; gaia1:2CC2:0817: `AbstractC1465n3.k2`; `z7.H.a/c/f`",
+      "status": "read"
+    },
+    {
+      "id": "g1_anc_level",
+      "screen": "Dashboard",
+      "label": "Active Noise Cancelling",
+      "kind": "choice",
+      "read": [
+        "gaia1:2CC2:0819"
+      ],
+      "write": [
+        "gaia1:2CC2:081A"
+      ],
+      "layout": "Set payload [level u8]; get response [level]. Values are the wire byte.",
+      "values": {
+        "00": "Low",
+        "01": "Medium",
+        "02": "High"
+      },
+      "models": [
+        "REAL BLUE PRO"
+      ],
+      "notes": "Labels noise_control_advanced_anc_low_label \"Low\", _mid_label \"Medium\", _high_label \"High\"; title noise_control_advanced_anc \"Active Noise Cancelling\".",
+      "evidence": "strings.xml noise_control_advanced_anc 'Active Noise Cancelling', noise_control_advanced_anc_low_label/_mid_label/_high_label; gaia1:2CC2:0819: `AbstractC1465n3.U`; `z7.v` mode 0 `a`; map `n7.e.f24111a`; gaia1:2CC2:081A: `AbstractC1465n3.V1`; `z7.v.b`",
+      "status": "read"
+    },
+    {
+      "id": "g1_anc_button",
+      "screen": "Device settings",
+      "label": "ANC Button",
+      "kind": "list",
+      "read": [
+        "gaia1:2CC2:081C"
+      ],
+      "write": [
+        "gaia1:2CC2:081B"
+      ],
+      "layout": "Set payload [transparency mask u8][ANC mask u8]: bit 0 = level 1 (Low), bit 1 = level 2 (Mid), bit 2 = level 3 (High), for each mask. Empty selection is refused by the app. Get response is the same two masks.",
+      "values": {
+        "transparency": "Transparency",
+        "anc_low": "ANC Low",
+        "anc_mid": "ANC Mid",
+        "anc_high": "ANC High"
+      },
+      "models": [
+        "REAL BLUE PRO"
+      ],
+      "notes": "Checkbox labels anc_button_transparency \"Transparency\", anc_button_anc_low \"ANC Low\", anc_button_anc_mid \"ANC Mid\", anc_button_anc_high \"ANC High\"; header anc_button_header \"Choose which modes to cycle through.\"; example Low + Mid + Transparency = 01 03.",
+      "evidence": "strings.xml anc_button_title 'ANC Button', anc_button_anc_low/_anc_mid/_anc_high/_transparency; gaia1:2CC2:081C: `AbstractC1465n3.V`, decoder `d8.d.b`; `z7.y.a`; gaia1:2CC2:081B: `AbstractC1465n3.W1`, encoder `d8.d.a`; `z7.y` mode 0 `b`; labels `nb.AbstractC2336F`",
+      "status": "read"
+    },
+    {
+      "id": "g1_dynamore",
+      "screen": "Dashboard",
+      "label": "Dynamore",
+      "kind": "toggle",
+      "read": [
+        "gaia1:2CC2:080E"
+      ],
+      "write": [
+        "gaia1:2CC2:080C",
+        "gaia1:2CC2:080D"
+      ],
+      "layout": "Empty payload; enable command 080C, disable command 080D; get returns on/off; event 88 carries [88, bool].",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "REAL BLUE PRO"
+      ],
+      "evidence": "strings.xml dashboard_dynamore 'Dynamore'; gaia1:2CC2:080E: `AbstractC1465n3.e0`; `z7.Y.c`; gaia1:2CC2:080C: `AbstractC1465n3.A`; `z7.Y.a`; gaia1:2CC2:080D: `AbstractC1465n3.h`; `z7.Y.f`",
+      "status": "read"
+    },
+    {
+      "id": "g1_smart_pause",
+      "screen": "Device settings",
+      "label": "Smart pause",
+      "kind": "toggle",
+      "read": [
+        "gaia1:2CC2:0804"
+      ],
+      "write": [
+        "gaia1:2CC2:0802",
+        "gaia1:2CC2:0803"
+      ],
+      "layout": "Empty payload; enable command 0802, disable command 0803; get returns boolean.",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "REAL BLUE PRO",
+        "SUPREME ON"
+      ],
+      "notes": "Subtitle device_settings_smart_pause_subtitle \"Automatic pause when the headphones are removed\".",
+      "evidence": "strings.xml device_settings_smart_pause 'Smart pause', device_settings_smart_pause_subtitle; gaia1:2CC2:0804: `AbstractC1465n3.z0`; `z7.k0.c`; gaia1:2CC2:0802: `AbstractC1465n3.F`; `z7.k0` mode 0 `b`; gaia1:2CC2:0803: `AbstractC1465n3.m`; `z7.k0.a`",
+      "status": "read"
+    },
+    {
+      "id": "g1_voice_assistant",
+      "screen": "Device settings",
+      "label": "Voice assistant",
+      "kind": "toggle",
+      "read": [
+        "gaia1:2CC2:0807"
+      ],
+      "write": [
+        "gaia1:2CC2:0805",
+        "gaia1:2CC2:0806"
+      ],
+      "layout": "Empty payload; enable command 0805, disable command 0806.",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "AIRY SPORTS",
+        "REAL BLUE IN",
+        "REAL BLUE PRO",
+        "SUPREME IN",
+        "SUPREME ON"
+      ],
+      "evidence": "strings.xml device_settings_voice_assistant 'Voice assistant'; gaia1:2CC2:0807: `AbstractC1465n3.x1`; `z7.v0.c`; gaia1:2CC2:0805: `AbstractC1465n3.O`; `z7.v0` mode 0 `b`; gaia1:2CC2:0806: `AbstractC1465n3.v`; `z7.v0.a`",
+      "status": "read"
+    },
+    {
+      "id": "g1_auto_play",
+      "screen": "Device settings",
+      "label": "Auto Play",
+      "kind": "toggle",
+      "read": [
+        "gaia1:2CC2:080B"
+      ],
+      "write": [
+        "gaia1:2CC2:0809",
+        "gaia1:2CC2:080A"
+      ],
+      "layout": "Empty payload; enable command 0809, disable command 080A.",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "AIRY SPORTS",
+        "REAL BLUE IN",
+        "SUPREME IN"
+      ],
+      "evidence": "strings.xml device_settings_auto_play 'Auto Play'; gaia1:2CC2:080B: `AbstractC1465n3.W`; `z7.C.c`; gaia1:2CC2:0809: `AbstractC1465n3.x`; `z7.C` mode 0 `b`; gaia1:2CC2:080A: `AbstractC1465n3.e`; `z7.C.a`",
+      "status": "read"
+    },
+    {
+      "id": "g1_auto_off",
+      "screen": "Device settings",
+      "label": "Auto-Off Timer",
+      "kind": "choice",
+      "read": [
+        "gaia1:000A:0189"
+      ],
+      "write": [
+        "gaia1:000A:0109"
+      ],
+      "layout": "Set payload [00 timer id][seconds u16] (big-endian seconds after timer id); get payload [00], response [00][seconds u16]. Value must be in 0..10800, else the call fails before sending, then clamped.",
+      "values": {
+        "0": "Never",
+        "300": "5 min",
+        "600": "10 min",
+        "900": "15 min",
+        "1800": "30 min",
+        "3600": "1 hour",
+        "10800": "3 hours"
+      },
+      "models": [
+        "AIRY SPORTS",
+        "REAL BLUE",
+        "REAL BLUE IN",
+        "REAL BLUE NC",
+        "REAL BLUE PRO",
+        "SUPREME IN",
+        "SUPREME ON"
+      ],
+      "evidence": "strings.xml device_settings_auto_off_timer 'Auto-Off Timer', array/auto_off_timer_array; gaia1:000A:0189: `b6.C0909g.B`, matcher `e8.p3` case 0; `z7.F0` mode 1 `a`; gaia1:000A:0109: `b6.C0909g.R`; `z7.F0` mode 1 `b`; `n7.r.f24149a`",
+      "status": "read"
+    },
+    {
+      "id": "g1_system_sounds",
+      "screen": "Device settings",
+      "label": "System Sounds",
+      "kind": "toggle",
+      "read": [
+        "gaia1:2CC2:082A"
+      ],
+      "write": [
+        "gaia1:2CC2:0828",
+        "gaia1:2CC2:0829"
+      ],
+      "layout": "Empty payload; disable command 0828, enable command 0829; get returns status. On REAL BLUE, REAL BLUE IN, REAL BLUE NC and REAL BLUE PRO the app inverts the read value (v7.Z(null,2): 01 = off).",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "REAL BLUE",
+        "REAL BLUE IN",
+        "REAL BLUE NC",
+        "REAL BLUE PRO",
+        "ROCKSTER AIR 2"
+      ],
+      "notes": "Models REAL BLUE, REAL BLUE IN, REAL BLUE NC, REAL BLUE PRO invert the read status; ROCKSTER AIR 2 events only, accessed through tunnel 2CC2:0851.",
+      "evidence": "strings.xml device_settings_sound_icon 'System Sounds'; gaia1:2CC2:082A: `AbstractC1465n3.I0` + `R7.B3` case 1; `v7.Z`; tunnel `da.f.E`; gaia1:2CC2:0828: `AbstractC1465n3.n`; `z7.U5.c`; tunnel `da.f.p` (`z7.B2.c`); gaia1:2CC2:0829: `AbstractC1465n3.G`; `z7.U5.d`; tunnel `da.f.r` (`z7.B2.d`)",
+      "status": "read"
+    },
+    {
+      "id": "g1_dynamic_bass",
+      "screen": "Sound",
+      "label": "Dynamic Bass",
+      "kind": "toggle",
+      "read": [
+        "gaia1:2CC2:0848"
+      ],
+      "write": [
+        "gaia1:2CC2:0846",
+        "gaia1:2CC2:0847"
+      ],
+      "layout": "Empty payload; enable command 0846, disable command 0847.",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "REAL BLUE PRO"
+      ],
+      "evidence": "strings.xml dynamic_bass_title 'Dynamic Bass'; gaia1:2CC2:0848: `AbstractC1465n3.d0`; `z7.P.c`; gaia1:2CC2:0846: `AbstractC1465n3.z` / `g`; `z7.P` mode 0 `b`/`a`; gaia1:2CC2:0847: `AbstractC1465n3.z` / `g`; `z7.P` mode 0 `b`/`a`",
+      "status": "read"
+    },
+    {
+      "id": "g1_eq_pad",
+      "screen": "Sound",
+      "label": "Sound",
+      "kind": "eq",
+      "read": [
+        "gaia1:000A:0294",
+        "gaia1:000A:029A"
+      ],
+      "write": [
+        "gaia1:000A:0214",
+        "gaia1:000A:021A",
+        "gaia1:000A:021B"
+      ],
+      "layout": "GAIA v1 000A (Qualcomm vendor). Write sequence: 0214 [01] custom (if not already custom), 021A [param id 0101][master gain u16 dB x60][00], 021B group [count u16] then count x ([param id u16][value u16]) then [00 00]. Parameter id = 0x0100 | band<<4 | type (type 1 frequency Hz x3, 2 gain dB x60 signed, 3 Q x4096). Pad point maps through PROTOCOL.md section 5; fixed extras in settings.md (SUPREME IN bands 4 and 5).",
+      "models": [
+        "AIRY SPORTS",
+        "REAL BLUE",
+        "REAL BLUE IN",
+        "REAL BLUE NC",
+        "REAL BLUE PRO",
+        "SUPREME IN",
+        "SUPREME ON"
+      ],
+      "notes": "Named pad points same as G3 (PROTOCOL.md section 5). The app writes EQ only while music is playing (p7.r).",
+      "evidence": "strings.xml eq_explorer_title 'Sound'; gaia1:000A:0294: `b6.C0909g.F`; `z7.e0.b`; gaia1:000A:029A: `b6.C0909g.G` (master), `b6.C0909g.H` (band), conversions `AbstractC1053c1.M`; gaia1:000A:0214: `b6.C0909g.S`; `z7.e0.e`; `p7.r.j`; gaia1:000A:021A: `b6.C0909g.T`; `z7.e0.f`; gaia1:000A:021B: `b6.C0909g.U`, conversions `AbstractC1053c1.d0`",
+      "status": "read"
+    },
+    {
+      "id": "g1_firmware",
+      "screen": "Device settings",
+      "label": "Firmware Version",
+      "kind": "info",
+      "read": [
+        "gaia1:000A:0304",
+        "gaia1:2CC2:0856"
+      ],
+      "write": [],
+      "layout": "000A:0304 returns the Bluetooth firmware version (all headphones and ROCKSTER AIR 2 per the command table); 2CC2:0856 [00 DSP / 01 MCU] for ROCKSTER AIR 2.",
+      "models": [
+        "AIRY SPORTS",
+        "REAL BLUE",
+        "REAL BLUE IN",
+        "REAL BLUE NC",
+        "REAL BLUE PRO",
+        "SUPREME IN",
+        "SUPREME ON",
+        "ROCKSTER AIR 2"
+      ],
+      "evidence": "strings.xml device_settings_firmware_version 'Firmware Version'; gaia1:000A:0304: `b6.C0909g.E`; `z7.m0` modes 0/1; `n7.x.c`; `v7.q0.toString`; gaia1:2CC2:0856: direct `AbstractC1465n3.k0`; tunnel `da.f.x` + `e8.s` case 14; `z7.F1`, `z7.l2`",
+      "status": "read"
+    },
+    {
+      "id": "g1_color",
+      "screen": "Device settings",
+      "label": "Product Color",
+      "kind": "info",
+      "read": [
+        "gaia1:2CC2:0900"
+      ],
+      "write": [],
+      "layout": "Response [colour id]; colours in models.json.",
+      "models": [
+        "ROCKSTER AIR 2"
+      ],
+      "evidence": "strings.xml device_settings_device_color 'Product Color'; gaia1:2CC2:0900: `da.f.s` (`e8.s` case 24) <- `z7.S0` mode 1; direct `AbstractC1465n3.a0`",
+      "status": "read"
+    },
+    {
+      "id": "g1_ra2_volume",
+      "screen": "Dashboard",
+      "label": "none shown (volume slider; quick guide word Volume)",
+      "kind": "level",
+      "read": [
+        "gaia1:2CC2:0866"
+      ],
+      "write": [
+        "gaia1:2CC2:0867"
+      ],
+      "layout": "Read response [volume u8]; set payload [volume u8]. Sent through the MCU tunnel 2CC2:0851 [inner id u16 BE][arguments]; 0867 has no range declared in the app (C3217I(null)).",
+      "min": 0,
+      "max": 255,
+      "unit": "raw u8 value (no range declared in the app; carried in tunnel 2CC2:0851)",
+      "models": [
+        "ROCKSTER AIR 2"
+      ],
+      "evidence": "strings.xml quick_guide_supreme_on_03_volume_header 'Volume' (the app has no text beside the dashboard slider); gaia1:2CC2:0866: `da.f.y` (`e8.s` case 25) <- `z7.j2` mode 0 `a`; gaia1:2CC2:0867: `da.f.S` <- `z7.j2.c`; direct `AbstractC1465n3.e2`; tunnel gaia1:2CC2:0851",
+      "status": "read"
+    },
+    {
+      "id": "g1_ra2_eco",
+      "screen": "Dashboard",
+      "label": "ECO Mode",
+      "kind": "toggle",
+      "read": [
+        "gaia1:2CC2:0832"
+      ],
+      "write": [
+        "gaia1:2CC2:0830",
+        "gaia1:2CC2:0831"
+      ],
+      "layout": "Empty payload; enable 0830, disable 0831; through tunnel 2CC2:0851.",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "ROCKSTER AIR 2"
+      ],
+      "evidence": "strings.xml dashboard_eco_mode 'ECO Mode'; gaia1:2CC2:0832: `da.f.v` (K4 case 2) <- `v4.b.l` <- `z7.b6.a`; gaia1:2CC2:0830: `da.f.q` / `da.f.o` <- `v4.b` case 17 `h`/`f` <- `z7.b6.d`; gaia1:2CC2:0831: `da.f.q` / `da.f.o` <- `v4.b` case 17 `h`/`f` <- `z7.b6.d`",
+      "status": "read"
+    },
+    {
+      "id": "g1_ra2_party_tws",
+      "screen": "Dashboard",
+      "label": "Party Link Stereo",
+      "kind": "action",
+      "read": [
+        "gaia1:2CC2:0906"
+      ],
+      "write": [
+        "gaia1:2CC2:0904",
+        "gaia1:2CC2:0905"
+      ],
+      "layout": "0904 start stereo link, 0905 stop (end stereo link); through tunnel 2CC2:0851 (inner payload 00). 0906 reads the state.",
+      "models": [
+        "ROCKSTER AIR 2"
+      ],
+      "notes": "Labels party_link_tws_title \"Party Link Stereo\", party_link_tws_end \"End stereo link\", dashboard_party_tws_on \"Stereo On\".",
+      "evidence": "strings.xml party_link_tws_title 'Party Link Stereo', party_link_tws_end 'End stereo link'; gaia1:2CC2:0906: `da.f.B` (`e8.s` case 13 -> `b5.AbstractC0901a.B`); gaia1:2CC2:0904: `da.f.V/W` <- `z7.u2` mode 0 `f/g`; gaia1:2CC2:0905: `da.f.V/W` <- `z7.u2` mode 0 `f/g`",
+      "status": "read"
+    },
+    {
+      "id": "g1_ra2_party_channel",
+      "screen": "Dashboard",
+      "label": "Left / Right / Swap",
+      "kind": "choice",
+      "read": [
+        "gaia1:2CC2:0907"
+      ],
+      "write": [
+        "gaia1:2CC2:0908"
+      ],
+      "layout": "Read returns channel; set payload [channel u8]: 00 left, 01 right, 02 mono (app swap reads the channel and writes the opposite; mono does not swap).",
+      "values": {
+        "00": "Left",
+        "01": "Right",
+        "02": "Mono"
+      },
+      "models": [
+        "ROCKSTER AIR 2"
+      ],
+      "notes": "UI labels party_link_tws_left \"Left\", party_link_tws_right \"Right\", party_link_tws_swap \"Swap\"; Mono is the enum value for non-stereo and is not offered as a button in the stereo setup.",
+      "evidence": "strings.xml party_link_tws_left 'Left', party_link_tws_right 'Right', party_link_tws_swap 'Swap'; gaia1:2CC2:0907: `da.f.A/T`, `d8.l0`; gaia1:2CC2:0908: `da.f.A/T`, `d8.l0`",
+      "status": "read"
+    },
+    {
+      "id": "g1_ra2_charging",
+      "screen": "Dashboard",
+      "label": "Charging …",
+      "kind": "info",
+      "read": [
+        "gaia1:2CC2:0857"
+      ],
+      "write": [],
+      "layout": "Read response bool, through tunnel 2CC2:0851.",
+      "models": [
+        "ROCKSTER AIR 2"
+      ],
+      "evidence": "strings.xml dashboard_charging; gaia1:2CC2:0857: `AbstractC1465n3.Q0`; `da.f.G` (K4 case 0) <- `z7.D1` mode 0 `c`",
+      "status": "read"
+    },
+    {
+      "id": "g1_ra2_battery",
+      "screen": "Dashboard",
+      "label": "Battery level at %1$s%%",
+      "kind": "info",
+      "read": [
+        "gaia1:2CC2:0302"
+      ],
+      "write": [],
+      "layout": "GET_BATTERY_LEVEL; reply u16 read from tunnel result[0] (500 ms timeout); through MCU tunnel 2CC2:0851.",
+      "models": [
+        "ROCKSTER AIR 2"
+      ],
+      "evidence": "strings.xml dashboard_battery_content_description; gaia1:2CC2:0302: `AbstractC1465n3.N0`; tunnel `da.f.F`",
+      "status": "read"
+    },
+    {
+      "id": "g1_ra2_internal_battery",
+      "screen": "Dashboard",
+      "label": "none shown (internal battery attached status)",
+      "kind": "info",
+      "read": [
+        "gaia1:2CC2:085F"
+      ],
+      "write": [],
+      "layout": "085F GET_INTERNAL_BATTERY (through tunnel 2CC2:0851); event 9A internal battery attached.",
+      "models": [
+        "ROCKSTER AIR 2"
+      ],
+      "evidence": "gaia1:2CC2:085F: `da.f.I` (`e8.s` case 27) <- `z7.c2` mode 0; notification gaia1:event:9A",
+      "status": "read"
+    },
+    {
+      "id": "g1_ra2_external_battery",
+      "screen": "Dashboard",
+      "label": "External Power Source attached",
+      "kind": "info",
+      "read": [
+        "gaia1:2CC2:0860"
+      ],
+      "write": [],
+      "layout": "0860 GET_EXTERNAL_BATTERY (through tunnel 2CC2:0851); event 9B external battery attached.",
+      "models": [
+        "ROCKSTER AIR 2"
+      ],
+      "evidence": "strings.xml dashboard_external_battery_attached 'External Power Source attached'; gaia1:2CC2:0860: `da.f.H` (`e8.s` case 21) <- `z7.X1` mode 0",
+      "status": "read"
+    },
+    {
+      "id": "g1_ra2_eq_bass",
+      "screen": "Sound",
+      "label": "Bass",
+      "kind": "level",
+      "read": [
+        "gaia1:2CC2:090D"
+      ],
+      "write": [
+        "gaia1:2CC2:090F"
+      ],
+      "layout": "Band 00. Read payload [00]; reply through tunnel result[1] signed byte / 10 dB (direct reply payload[1] / 10 integer division). Write tunnel payload [00][gain x 10 signed byte][00 00 00 00]; direct [00][gain]. Range -10..+10 dB (tunnel clamps).",
+      "min": -10,
+      "max": 10,
+      "unit": "dB (wire signed byte = trunc(dB x 10), step 0.1 dB; sent through tunnel 2CC2:0851)",
+      "models": [
+        "ROCKSTER AIR 2"
+      ],
+      "evidence": "strings.xml eq_bars_bass 'Bass'; gaia1:2CC2:090D: `da.f.u` (`e8.s` case 12); `AbstractC1465n3.h0`; gaia1:2CC2:090F: `da.f.R`; `AbstractC1465n3.Z1`; feature `v7.C3209A`",
+      "status": "read"
+    },
+    {
+      "id": "g1_ra2_eq_treble",
+      "screen": "Sound",
+      "label": "Treble",
+      "kind": "level",
+      "read": [
+        "gaia1:2CC2:090D"
+      ],
+      "write": [
+        "gaia1:2CC2:090F"
+      ],
+      "layout": "Band 01 (two-band RA2). Range -10..+10 dB; same commands as bass; through tunnel 2CC2:0851.",
+      "min": -10,
+      "max": 10,
+      "unit": "dB (wire signed byte = trunc(dB x 10), step 0.1 dB; sent through tunnel 2CC2:0851)",
+      "models": [
+        "ROCKSTER AIR 2"
+      ],
+      "evidence": "strings.xml eq_bars_treble 'Treble'; gaia1:2CC2:090D: `da.f.u` (`e8.s` case 12); `AbstractC1465n3.h0`; gaia1:2CC2:090F: `da.f.R`; `AbstractC1465n3.Z1`; feature `v7.C3209A`",
+      "status": "read"
+    },
+    {
+      "id": "g1_touch_left",
+      "screen": "Touch Controls",
+      "label": "Enable Left Touch Controls",
+      "kind": "toggle",
+      "read": [
+        "gaia1:2CC2:0821"
+      ],
+      "write": [
+        "gaia1:2CC2:081F",
+        "gaia1:2CC2:0820"
+      ],
+      "layout": "Side payload [side u8]: 00 left, 01 right. Enable command 081F, disable command 0820; get state 0821 returns boolean.",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "REAL BLUE PRO"
+      ],
+      "evidence": "strings.xml touch_controls_left_touch 'Enable Left Touch Controls'; gaia1:2CC2:0821: `AbstractC1465n3.o0`; `A7.r.f`; gaia1:2CC2:081F: `AbstractC1465n3.D`; `A7.r` mode 0 `d`; gaia1:2CC2:0820: `AbstractC1465n3.k`; `A7.r.e`",
+      "status": "read"
+    },
+    {
+      "id": "g1_touch_right",
+      "screen": "Touch Controls",
+      "label": "Enable Right Touch Controls",
+      "kind": "toggle",
+      "read": [
+        "gaia1:2CC2:0821"
+      ],
+      "write": [
+        "gaia1:2CC2:081F",
+        "gaia1:2CC2:0820"
+      ],
+      "layout": "Same as left with side 01.",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "REAL BLUE PRO"
+      ],
+      "evidence": "strings.xml touch_controls_right_touch 'Enable Right Touch Controls'; gaia1:2CC2:0821: `AbstractC1465n3.o0`; `A7.r.f`; gaia1:2CC2:081F: `AbstractC1465n3.D`; `A7.r` mode 0 `d`; gaia1:2CC2:0820: `AbstractC1465n3.k`; `A7.r.e`",
+      "status": "read"
+    },
+    {
+      "id": "g1_touch_media",
+      "screen": "Touch Controls",
+      "label": "Touch Controls",
+      "kind": "gesture_map",
+      "read": [
+        "gaia1:2CC2:0823"
+      ],
+      "write": [
+        "gaia1:2CC2:0822"
+      ],
+      "layout": "Set payload [side u8][gesture u8][action u8]; get payload/response [side][gesture] -> [action]. side: 00 left, 01 right. gesture: 01 single tap, 02 double tap, 03 triple tap.",
+      "slots": [
+        {
+          "side": 0,
+          "side_label": "Left",
+          "gesture": 1,
+          "label": "Single Tap",
+          "payload_offset": "byte 0 side = 00, byte 1 gesture = 01"
+        },
+        {
+          "side": 0,
+          "side_label": "Left",
+          "gesture": 2,
+          "label": "Double Tap",
+          "payload_offset": "byte 0 side = 00, byte 1 gesture = 02"
+        },
+        {
+          "side": 0,
+          "side_label": "Left",
+          "gesture": 3,
+          "label": "Triple Tap",
+          "payload_offset": "byte 0 side = 00, byte 1 gesture = 03"
+        },
+        {
+          "side": 1,
+          "side_label": "Right",
+          "gesture": 1,
+          "label": "Single Tap",
+          "payload_offset": "byte 0 side = 01, byte 1 gesture = 01"
+        },
+        {
+          "side": 1,
+          "side_label": "Right",
+          "gesture": 2,
+          "label": "Double Tap",
+          "payload_offset": "byte 0 side = 01, byte 1 gesture = 02"
+        },
+        {
+          "side": 1,
+          "side_label": "Right",
+          "gesture": 3,
+          "label": "Triple Tap",
+          "payload_offset": "byte 0 side = 01, byte 1 gesture = 03"
+        }
+      ],
+      "actions": {
+        "00": "None",
+        "01": "Play / Pause",
+        "02": "Next Track",
+        "03": "Previous Track",
+        "05": "Transparency Mode",
+        "06": "Dynamore"
+      },
+      "models": [
+        "REAL BLUE PRO"
+      ],
+      "notes": "Enums A7.g0 (gestures 1 single, 2 double, 3 triple), A7.c0 (sides 0 left, 1 right), A7.i0 (actions 0 NONE, 1 PLAY_PAUSE, 2 NEXT, 3 PREVIOUS, 4 START_STOP_VOICE_ASSISTANT, 5 AWARE_TOGGLE, 6 DYNAMORE). Raw 04 is accepted by handler A7.r but the RBP screen option list p017b5.a.l does not offer it and no real_blue_pro media string is defined for it; action values recorded here are the six the screen offers.",
+      "actions_order": [
+        "None",
+        "Transparency Mode",
+        "Dynamore",
+        "Play / Pause",
+        "Previous Track",
+        "Next Track"
+      ],
+      "ui_actions_evidence": "RBP screen AbstractC0856h1.p (R7/r4) labels via AbstractC0856h1.z(t0): None 0x677, Play / Pause 0x678, Next Track 0x676, Previous Track 0x679, Transparency Mode 0x674, Dynamore 0x675; alternative screen R7/m4 calls p017b5.a.r. Option list p017b5.a.l has headers Sound and Playback.",
+      "versions": [
+        {
+          "feature": "RealBlueProTouchControls (media)",
+          "models": [
+            "REAL BLUE PRO"
+          ],
+          "gestures": {
+            "01": "Single Tap",
+            "02": "Double Tap",
+            "03": "Triple Tap"
+          },
+          "actions": {
+            "00": "None",
+            "01": "Play / Pause",
+            "02": "Next Track",
+            "03": "Previous Track",
+            "05": "Transparency Mode",
+            "06": "Dynamore"
+          },
+          "enum_only": {
+            "04": "START_STOP_VOICE_ASSISTANT"
+          }
+        }
+      ],
+      "evidence": "strings.xml touch_controls_real_blue_pro_media_*; gaia1:2CC2:0823: `AbstractC1465n3.n0`; `A7.r.b`; gaia1:2CC2:0822: `AbstractC1465n3.b2`; `A7.r.a`; enums `A7.g0/c0/i0`; screen AbstractC0856h1.z/p",
+      "status": "read"
+    },
+    {
+      "id": "g1_touch_calls",
+      "screen": "Touch Controls",
+      "label": "Calls",
+      "kind": "gesture_map",
+      "read": [
+        "gaia1:2CC2:0825"
+      ],
+      "write": [
+        "gaia1:2CC2:0824"
+      ],
+      "layout": "Set payload [side u8][gesture u8][call action u8]; get payload/response [side][gesture] -> [action]. Same side and gesture values as the media touch map.",
+      "slots": [
+        {
+          "side": 0,
+          "side_label": "Left",
+          "gesture": 1,
+          "label": "Single Tap",
+          "payload_offset": "byte 0 side = 00, byte 1 gesture = 01"
+        },
+        {
+          "side": 0,
+          "side_label": "Left",
+          "gesture": 2,
+          "label": "Double Tap",
+          "payload_offset": "byte 0 side = 00, byte 1 gesture = 02"
+        },
+        {
+          "side": 0,
+          "side_label": "Left",
+          "gesture": 3,
+          "label": "Triple Tap",
+          "payload_offset": "byte 0 side = 00, byte 1 gesture = 03"
+        },
+        {
+          "side": 1,
+          "side_label": "Right",
+          "gesture": 1,
+          "label": "Single Tap",
+          "payload_offset": "byte 0 side = 01, byte 1 gesture = 01"
+        },
+        {
+          "side": 1,
+          "side_label": "Right",
+          "gesture": 2,
+          "label": "Double Tap",
+          "payload_offset": "byte 0 side = 01, byte 1 gesture = 02"
+        },
+        {
+          "side": 1,
+          "side_label": "Right",
+          "gesture": 3,
+          "label": "Triple Tap",
+          "payload_offset": "byte 0 side = 01, byte 1 gesture = 03"
+        }
+      ],
+      "actions": {
+        "00": "None",
+        "01": "Accept / End Call",
+        "02": "Reject Call"
+      },
+      "models": [
+        "REAL BLUE PRO"
+      ],
+      "notes": "Enum A7.e0 (call actions). Screen labels from AbstractC0856h1.y (R7/r4); p017b5.a.b lists the same three with \"Accept/End Call\" and \"Reject Calls\".",
+      "actions_order": [
+        "None",
+        "Accept / End Call",
+        "Reject Call"
+      ],
+      "ui_actions_evidence": "RBP call screen (AbstractC0856h1.y(p0)): None 0x672, Accept / End Call 0x671, Reject Call 0x673; header Calls 0x65d; alternative p017b5.a.b labels None 0x65f, Accept/End Call 0x65e, Reject Calls 0x660.",
+      "versions": [
+        {
+          "feature": "RealBlueProTouchControls (calls)",
+          "models": [
+            "REAL BLUE PRO"
+          ],
+          "gestures": {
+            "01": "Single Tap",
+            "02": "Double Tap",
+            "03": "Triple Tap"
+          },
+          "actions": {
+            "00": "None",
+            "01": "Accept / End Call",
+            "02": "Reject Call"
+          }
+        }
+      ],
+      "evidence": "strings.xml touch_controls_real_blue_pro_call_* and touch_controls_calls; gaia1:2CC2:0825: `AbstractC1465n3.m0`; `A7.r.c`; gaia1:2CC2:0824: `AbstractC1465n3.a2`; `A7.r.g`; enum `A7.e0`; screen AbstractC0856h1.y",
+      "status": "read"
+    },
+    {
+      "id": "g1_mimi_toggle",
+      "screen": "Mimi",
+      "label": "Mimi Profile",
+      "kind": "toggle",
+      "read": [
+        "gaia1:000A:5012"
+      ],
+      "write": [
+        "gaia1:000A:5011"
+      ],
+      "layout": "Set payload [01 on / 00 off]; get returns active state.",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "REAL BLUE PRO"
+      ],
+      "notes": "Vendor 000A (Qualcomm).",
+      "evidence": "strings.xml device_settings_mimi_title 'Mimi Profile'; gaia1:000A:5012: `Y7.G.r` <- `u0`; `z7.g0.b`; gaia1:000A:5011: `Y7.G.G` <- `AbstractC1465n3.g2`",
+      "status": "read"
+    },
+    {
+      "id": "g1_mimi_intensity",
+      "screen": "Mimi",
+      "label": "Intensity",
+      "kind": "level",
+      "read": [
+        "gaia1:000A:5014"
+      ],
+      "write": [
+        "gaia1:000A:5013"
+      ],
+      "layout": "Set payload [intensity u16] = round-down(intensity x 32767), intensity 0.0..1.0; get response same scale.",
+      "min": 0,
+      "max": 1,
+      "unit": "fraction 0.0..1.0 (wire u16 = floor(intensity x 32767))",
+      "models": [
+        "REAL BLUE PRO"
+      ],
+      "evidence": "strings.xml mimi_profile_finetuning_intensity_slider_label 'Intensity'; gaia1:000A:5014: `Y7.G.x`, consumer near `Y7.G` line 1255; gaia1:000A:5013: `Y7.G.w` -> `h2` -> `Y7.G.H`",
+      "status": "read"
+    },
+    {
+      "id": "g1_mimi_profile",
+      "screen": "Mimi",
+      "label": "Mimi Profile (personalization preset)",
+      "kind": "action",
+      "read": [],
+      "write": [
+        "gaia1:000A:5017",
+        "gaia1:000A:501B"
+      ],
+      "layout": "5017 sends the opaque preset id bytes from the Mimi SDK; 501B sends the preset payload in two parts: [01] + first 98 bytes, then [02] + the rest.",
+      "models": [
+        "REAL BLUE PRO"
+      ],
+      "status_note": "preset bytes come from Mimi SDK/server; the app only forwards them",
+      "evidence": "strings.xml device_settings_mimi_title; gaia1:000A:5017: `Y7.G.o` -> `i2` -> `Y7.G.I`; gaia1:000A:501B: `Y7.G.J` <- `j2`",
+      "status": "read"
+    },
+    {
+      "id": "r_battery",
+      "screen": "Dashboard",
+      "label": "Battery level at %1$s%%",
+      "kind": "info",
+      "read": [
+        "race:0CD6"
+      ],
+      "write": [],
+      "layout": "Request payload 00. Reply byte 2 = level (5B/5D); headphones NC3/P2 and earbuds AT2/AS2/T2/T3; TWS earbuds also read the peer by relay 0D01. Notifications EE8A (headphones, byte 1) and EE8B (TWS, byte 1 and 2).",
+      "models": [
+        "AIRY TWS 2",
+        "AIRY SPORTS TWS 2",
+        "REAL BLUE TWS 2",
+        "REAL BLUE TWS 3",
+        "REAL BLUE NC 3",
+        "REAL BLUE PRO 2"
+      ],
+      "evidence": "strings.xml dashboard_battery_content_description; race:0CD6: `Y0.A`, `Y0.W`, `Y0.a0`, `Y0.z`, `Y0.B`",
+      "status": "read"
+    },
+    {
+      "id": "r_charging",
+      "screen": "Dashboard",
+      "label": "Charging …",
+      "kind": "info",
+      "read": [
+        "race:EE29"
+      ],
+      "write": [],
+      "layout": "Read response boolean (byte 1); notification EE99 5D boolean byte 1 == 1.",
+      "models": [
+        "REAL BLUE NC 3",
+        "REAL BLUE PRO 2"
+      ],
+      "evidence": "strings.xml dashboard_charging; race:EE29: `Y0.F`, `z7.D1`",
+      "status": "read"
+    },
+    {
+      "id": "r_noise_control",
+      "screen": "Dashboard",
+      "label": "Noise Control",
+      "kind": "choice",
+      "read": [
+        "race:EE17"
+      ],
+      "write": [
+        "race:EE18"
+      ],
+      "layout": "Set payload [mode u8]; get response [mode u8]. Values are the wire byte. Value 03 is sent only for REAL BLUE NC 3; the other four models use 00,01,02.",
+      "values": {
+        "00": "Off",
+        "01": "Noise Cancelling",
+        "02": "Transparency",
+        "03": "Conversation"
+      },
+      "models": [
+        "AIRY SPORTS TWS 2",
+        "AIRY TWS 2",
+        "REAL BLUE NC 3",
+        "REAL BLUE PRO 2",
+        "REAL BLUE TWS 3"
+      ],
+      "notes": "Notification EE81 5D carries the same mode. REAL BLUE TWS 2 uses the separate Airoha 0E06/0901 control (r_t2_noise).",
+      "evidence": "strings.xml dashboard_noise_control, noise_control_mode_off/_anc/_transparency/_conversation; race:EE17: `Y0.T`, `z7.H` case 2; race:EE18: `Y0.G0`, `z7.H` (case 2 = `H(o8.z)`, smali `v7/c.smali` ~1183/1213), `z7.C3936n3`, `z7.C3921l3` (T3 = plain case 2)",
+      "status": "read"
+    },
+    {
+      "id": "r_t2_noise",
+      "screen": "Dashboard",
+      "label": "Noise Control",
+      "kind": "choice",
+      "read": [
+        "race:0901"
+      ],
+      "write": [
+        "race:0E06"
+      ],
+      "layout": "Read: 0901 GET_PARAMETER with payload 05 00 (module 0005 ANC); reply byte 3 = Airoha filter id (0 off, 1 ANC filter 1, 9 passthrough 1). Write: 0E06 SET_ANC with the fixed payloads shown as values.",
+      "values": {
+        "00 0A 01 01 01": "Noise Cancelling",
+        "00 0A 09 04 01": "Transparency",
+        "00 0B 01": "Off"
+      },
+      "models": [
+        "REAL BLUE TWS 2"
+      ],
+      "notes": "The app writes fixed payloads rather than a mode byte. Read replies use Airoha filter ids; map 1 to Noise Cancelling and 9 to Transparency.",
+      "evidence": "strings.xml dashboard_noise_control, noise_control_mode_*; race:0901: `Y0.s`, `Y0.I`, `z7.C3862e0.b`; race:0E06: `Y0.q0`, `Y0.s0`, `Y0.r0`; handler `z7.H` case 3 (`H(q8.m)`, smali `v7/c.smali` ~1166)",
+      "status": "read"
+    },
+    {
+      "id": "r_adaptive_anc",
+      "screen": "Dashboard",
+      "label": "Adaptive Noise Canceling",
+      "kind": "toggle",
+      "read": [
+        "race:EE40"
+      ],
+      "write": [
+        "race:EE41"
+      ],
+      "layout": "Read response boolean; set payload 00 off / 01 on.",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "REAL BLUE PRO 2"
+      ],
+      "evidence": "strings.xml noise_control_mode_adaptive_anc_title 'Adaptive Noise Canceling'; race:EE40: `Y0.t`, `z7.C4009y0`; race:EE41: `Y0.t0`",
+      "status": "read"
+    },
+    {
+      "id": "r_auto_off",
+      "screen": "Device settings",
+      "label": "Auto-Off Timer",
+      "kind": "choice",
+      "read": [
+        "race:EE01"
+      ],
+      "write": [
+        "race:EE02"
+      ],
+      "layout": "Set payload: seconds, 2 bytes little-endian. UI list order: 5 min, 10 min, 15 min, 30 min, 1 hour, 3 hours, Never (R.array.auto_off_timer_array); the Never item is removed when supportsDisabling is false (T2). Reply parser offset differs by model (OPEN.md).",
+      "values": {
+        "0": "Never",
+        "300": "5 min",
+        "600": "10 min",
+        "900": "15 min",
+        "1800": "30 min",
+        "3600": "1 hour",
+        "10800": "3 hours"
+      },
+      "models": [
+        "AIRY TWS 2",
+        "AIRY SPORTS TWS 2",
+        "REAL BLUE TWS 2",
+        "REAL BLUE TWS 3",
+        "REAL BLUE NC 3",
+        "REAL BLUE PRO 2"
+      ],
+      "notes": "Range 0..10800 seconds (v7.C3246l, w0(0..10800)); on TWS models the write is also relayed to the peer.",
+      "evidence": "strings.xml device_settings_auto_off_timer 'Auto-Off Timer', array/auto_off_timer_array; race:EE01: `Y0.v` (headphones), `Y0.V`+`Y0.Z`+`Y0.d0` (TWS), `z7.S2`; race:EE02: `Y0.d`, `Y0.v0`, `Y0.H0`, `Y0.I0`, `Y0.u0`, `q7.K`, `q7.I`, `R7.A` (smali check of the drop-last)",
+      "status": "read"
+    },
+    {
+      "id": "r_smart_pause",
+      "screen": "Device settings",
+      "label": "Smart pause",
+      "kind": "toggle",
+      "read": [
+        "race:EE05"
+      ],
+      "write": [
+        "race:EE03",
+        "race:EE04"
+      ],
+      "layout": "Empty payload; enable EE03, disable EE04; get returns boolean.",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "REAL BLUE PRO 2"
+      ],
+      "notes": "Subtitle device_settings_smart_pause_subtitle \"Automatic pause when the headphones are removed\".",
+      "evidence": "strings.xml device_settings_smart_pause 'Smart pause'; race:EE05: `Y0.U`; race:EE03: `Y0.p`, `z7.C3910k0`; race:EE04: `Y0.i`",
+      "status": "read"
+    },
+    {
+      "id": "r_smart_pause_tws",
+      "screen": "Device settings",
+      "label": "Smart pause",
+      "kind": "toggle",
+      "read": [
+        "race:EE1E"
+      ],
+      "write": [
+        "race:EE1D"
+      ],
+      "layout": "Set payload [mode u8]: 00 off, 02 both earbuds. The switch writes only 00 or 02; 01 (single earbud) exists in enum o8.y but is not written by the UI. Get response [mode].",
+      "values": {
+        "00": "Off",
+        "02": "On"
+      },
+      "models": [
+        "REAL BLUE TWS 3"
+      ],
+      "notes": "Subtitle device_settings_smart_pause_tws_subtitle \"Automatic pause when both earbuds are removed\".",
+      "evidence": "strings.xml device_settings_smart_pause 'Smart pause', device_settings_smart_pause_tws_subtitle; race:EE1E: `Y0.f0`; race:EE1D: `Y0.J0`, `z7.C3947p0`, `q7.R7` (BOTH), `q7.I7` (OFF)",
+      "status": "read"
+    },
+    {
+      "id": "r_multipoint",
+      "screen": "Device settings",
+      "label": "Multipoint Connection",
+      "kind": "toggle",
+      "read": [
+        "race:EE0B"
+      ],
+      "write": [
+        "race:EE09",
+        "race:EE0A"
+      ],
+      "layout": "Empty payload; enable EE09, disable EE0A; get returns boolean.",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "AIRY SPORTS TWS 2",
+        "AIRY TWS 2",
+        "REAL BLUE TWS 3",
+        "REAL BLUE NC 3",
+        "REAL BLUE PRO 2"
+      ],
+      "evidence": "strings.xml device_settings_multipoint 'Multipoint Connection'; race:EE0B: `Y0.S`; race:EE09: `Y0.o`, `z7.C3887h1`; race:EE0A: `Y0.h`",
+      "status": "read"
+    },
+    {
+      "id": "r_system_sounds",
+      "screen": "Device settings",
+      "label": "System Sounds",
+      "kind": "toggle",
+      "read": [
+        "race:EE23"
+      ],
+      "write": [
+        "race:EE20",
+        "race:EE21"
+      ],
+      "layout": "Empty payload; disable EE20, enable EE21; get returns boolean.",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "REAL BLUE NC 3",
+        "REAL BLUE PRO 2"
+      ],
+      "evidence": "strings.xml device_settings_sound_icon 'System Sounds'; race:EE23: `Y0.c0`; race:EE20: `Y0.j`, `z7.C3941o1`; race:EE21: `Y0.q`",
+      "status": "read"
+    },
+    {
+      "id": "r_voice_assistant",
+      "screen": "Device settings",
+      "label": "Voice assistant",
+      "kind": "toggle",
+      "read": [
+        "race:EE28"
+      ],
+      "write": [
+        "race:EE26",
+        "race:EE27"
+      ],
+      "layout": "Empty payload; enable EE26, disable EE27; get returns boolean.",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "REAL BLUE NC 3",
+        "REAL BLUE PRO 2"
+      ],
+      "evidence": "strings.xml device_settings_voice_assistant 'Voice assistant'; race:EE28: `Y0.h0`; race:EE26: `Y0.r`, `z7.C3988v0`; race:EE27: `Y0.k`",
+      "status": "read"
+    },
+    {
+      "id": "r_dynamic_bass",
+      "screen": "Sound",
+      "label": "Dynamic Bass",
+      "kind": "toggle",
+      "read": [
+        "race:EE42"
+      ],
+      "write": [
+        "race:EE43"
+      ],
+      "layout": "Read response boolean; set payload 00 off / 01 on.",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "REAL BLUE PRO 2"
+      ],
+      "evidence": "strings.xml dynamic_bass_title 'Dynamic Bass'; race:EE42: `Y0.H`, `z7.P`; race:EE43: `Y0.f`, `Y0.m`",
+      "status": "read"
+    },
+    {
+      "id": "r_color",
+      "screen": "Device settings",
+      "label": "Product Color",
+      "kind": "info",
+      "read": [
+        "race:EE1F"
+      ],
+      "write": [],
+      "layout": "Response [colour id]; offset read differs (byte 0, OPEN.md); colours in models.json.",
+      "models": [
+        "AIRY TWS 2",
+        "AIRY SPORTS TWS 2",
+        "REAL BLUE TWS 2",
+        "REAL BLUE TWS 3",
+        "REAL BLUE NC 3",
+        "REAL BLUE PRO 2"
+      ],
+      "evidence": "strings.xml device_settings_device_color 'Product Color'; race:EE1F: `Y0.G`, `z7.L`",
+      "status": "read"
+    },
+    {
+      "id": "r_firmware",
+      "screen": "Device settings",
+      "label": "Firmware Version",
+      "kind": "info",
+      "read": [
+        "race:1C07",
+        "race:EE4E"
+      ],
+      "write": [],
+      "layout": "1C07 payload 00 for headphones (NC3, P2), 01 FF for TWS (local, relayed to peer); reply 5D only, bytes 1.. version text. EE4E GET_MCU_VERSION payload 01 (MCU) for REAL BLUE PRO 2.",
+      "models": [
+        "AIRY TWS 2",
+        "AIRY SPORTS TWS 2",
+        "REAL BLUE TWS 2",
+        "REAL BLUE TWS 3",
+        "REAL BLUE NC 3",
+        "REAL BLUE PRO 2"
+      ],
+      "evidence": "strings.xml device_settings_firmware_version 'Firmware Version'; race:1C07: `Y0.C`, `Y0.X`, `Y0.b0`, `Y0.D`, `Y0.E`, `z7.C4012y3`; race:EE4E: `Y0.L`, `z7.C3920l2`, `Sa.o.n0/I0`",
+      "status": "read"
+    },
+    {
+      "id": "r_eq_pad",
+      "screen": "Sound",
+      "label": "Sound",
+      "kind": "eq",
+      "read": [
+        "race:0901",
+        "race:0A00"
+      ],
+      "write": [
+        "race:0900",
+        "race:0E03",
+        "race:0A01",
+        "race:0A03",
+        "race:09FD"
+      ],
+      "layout": "Pad point maps through PROTOCOL.md section 5, snapped to the model coefficient grid; write sequence (settings.md Sound, RACE EQ write): AS2 0A01 EF10 (18 bytes); 0E03 00 02 00 00 00 + 420-byte asset blob; 0A03 424 + 0A01 F27C/E42C (02 00 00 00 + blob); 0A03 185 + 0A01 EF00 (185 bytes: 01, master x100 int32 LE, 10 bands x 18 bytes); 0A03 6 + 09FD 00 7C F2 (or 00 2C E4 for exact name REAL BLUE NC 3); 0A03 14 + 0A01 F234 subset. 0900 writes PEQ group: default 1, custom 3 AT2/AS2, 4 NC3, 2 T2/T3. 0901 payload 00 00 reads PEQ group. On TWS each NV step is relayed to the peer first via 0D01.",
+      "models": [
+        "AIRY SPORTS TWS 2",
+        "AIRY TWS 2",
+        "REAL BLUE TWS 2",
+        "REAL BLUE TWS 3",
+        "REAL BLUE NC 3"
+      ],
+      "notes": "Read-back 0A00 EF00 length 1000: master int32 LE at payload byte 3 divided by 100; bands start byte 9 in 18-byte steps. Named pad points same as G3. Coefficients are vendor assets; PairFree must generate its own (OPEN.md item 21).",
+      "evidence": "strings.xml eq_explorer_title 'Sound'; race:0901: `Y0.s`, `Y0.I`, `z7.C3862e0.b`; race:0900: `Y0.y0`, `z7.C3862e0.a/e`; race:0E03: `Y0.z0`; race:0A01: `Y0.z0`, `Y0.k0`, `Y0.x0`; race:0A03: `Y0.o0`, `n7.q.w`; race:09FD: `Y0.k0`; race:0A00: `Y0.J`, `Y0.u`",
+      "status": "read"
+    },
+    {
+      "id": "r_p2_eq_bass",
+      "screen": "Sound",
+      "label": "Bass",
+      "kind": "level",
+      "read": [
+        "race:EE24"
+      ],
+      "write": [
+        "race:EE25"
+      ],
+      "layout": "Read payload [band 00]; reply byte 2 = gain signed byte x0.1 dB. Write payload [band 00][gain signed byte = (dB x10) truncated]; clamp -6..+6 dB.",
+      "min": -6,
+      "max": 6,
+      "unit": "dB (wire signed byte = trunc(dB x 10), step 0.1 dB)",
+      "models": [
+        "REAL BLUE PRO 2"
+      ],
+      "evidence": "strings.xml eq_bars_bass 'Bass'; race:EE24: `Y0.K`, `z7.G3`, `t7.C3112f`; race:EE25: `Y0.A0`",
+      "status": "read"
+    },
+    {
+      "id": "r_p2_eq_mids",
+      "screen": "Sound",
+      "label": "Mid",
+      "kind": "level",
+      "read": [
+        "race:EE24"
+      ],
+      "write": [
+        "race:EE25"
+      ],
+      "layout": "Band 01 in the same command; range -6..+6 dB.",
+      "min": -6,
+      "max": 6,
+      "unit": "dB (wire signed byte = trunc(dB x 10), step 0.1 dB)",
+      "models": [
+        "REAL BLUE PRO 2"
+      ],
+      "evidence": "strings.xml eq_bars_mids 'Mid'; race:EE24: `Y0.K`, `z7.G3`, `t7.C3112f`; race:EE25: `Y0.A0`",
+      "status": "read"
+    },
+    {
+      "id": "r_p2_eq_treble",
+      "screen": "Sound",
+      "label": "Treble",
+      "kind": "level",
+      "read": [
+        "race:EE24"
+      ],
+      "write": [
+        "race:EE25"
+      ],
+      "layout": "Band 02 in the same command; range -6..+6 dB.",
+      "min": -6,
+      "max": 6,
+      "unit": "dB (wire signed byte = trunc(dB x 10), step 0.1 dB)",
+      "models": [
+        "REAL BLUE PRO 2"
+      ],
+      "evidence": "strings.xml eq_bars_treble 'Treble'; race:EE24: `Y0.K`, `z7.G3`, `t7.C3112f`; race:EE25: `Y0.A0`",
+      "status": "read"
+    },
+    {
+      "id": "r_as2_touch_toggle",
+      "screen": "Device settings",
+      "label": "Touch Controls",
+      "kind": "toggle",
+      "read": [
+        "race:EE12"
+      ],
+      "write": [
+        "race:EE10",
+        "race:EE11"
+      ],
+      "layout": "Side payload [02] = left and right earbuds together (AS2 BasicTouchControls side enum A7.EnumC0003c value 2 LEFT_EAR_AND_RIGHT_EAR_CUPS). Enable EE10, disable EE11; get state EE12 returns boolean.",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "AIRY SPORTS TWS 2"
+      ],
+      "notes": "AS2 has no per-ear action editor: A7.C methods throw \"Not implemented yet.\".",
+      "evidence": "strings.xml device_settings_toggle_touch_controls_title 'Touch Controls'; race:EE12: `Y0.O`, `A7.C.f`, `A7.L.f`; race:EE10: `Y0.n`, `A7.C.d`, `A7.L.d`; race:EE11: `Y0.g`, `A7.C.e`, `A7.L.e`",
+      "status": "read"
+    },
+    {
+      "id": "r_t3_touch_left",
+      "screen": "Touch Controls",
+      "label": "Enable Left Touch Controls",
+      "kind": "toggle",
+      "read": [
+        "race:EE12"
+      ],
+      "write": [
+        "race:EE10",
+        "race:EE11"
+      ],
+      "layout": "Side 00 left; enable EE10, disable EE11; get EE12.",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "REAL BLUE TWS 3"
+      ],
+      "evidence": "strings.xml touch_controls_left_touch 'Enable Left Touch Controls'; race:EE12: `Y0.O`, `A7.C.f`, `A7.L.f`; race:EE10: `Y0.n`, `A7.C.d`, `A7.L.d`; race:EE11: `Y0.g`, `A7.C.e`, `A7.L.e`",
+      "status": "read"
+    },
+    {
+      "id": "r_t3_touch_right",
+      "screen": "Touch Controls",
+      "label": "Enable Right Touch Controls",
+      "kind": "toggle",
+      "read": [
+        "race:EE12"
+      ],
+      "write": [
+        "race:EE10",
+        "race:EE11"
+      ],
+      "layout": "Side 01 right; enable EE10, disable EE11; get EE12.",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "REAL BLUE TWS 3"
+      ],
+      "evidence": "strings.xml touch_controls_right_touch 'Enable Right Touch Controls'; race:EE12: `Y0.O`, `A7.C.f`, `A7.L.f`; race:EE10: `Y0.n`, `A7.C.d`, `A7.L.d`; race:EE11: `Y0.g`, `A7.C.e`, `A7.L.e`",
+      "status": "read"
+    },
+    {
+      "id": "r_t3_touch_media",
+      "screen": "Touch Controls",
+      "label": "Touch Controls",
+      "kind": "gesture_map",
+      "read": [
+        "race:EE14"
+      ],
+      "write": [
+        "race:EE13"
+      ],
+      "layout": "Set payload [side u8][gesture u8][action u8]; get [side][gesture] -> [action]. side: 00 left, 01 right. gesture: 01 single tap, 02 double tap, 03 triple tap.",
+      "slots": [
+        {
+          "side": 0,
+          "side_label": "Left",
+          "gesture": 1,
+          "label": "Single Tap",
+          "payload_offset": "byte 0 side = 00, byte 1 gesture = 01"
+        },
+        {
+          "side": 0,
+          "side_label": "Left",
+          "gesture": 2,
+          "label": "Double Tap",
+          "payload_offset": "byte 0 side = 00, byte 1 gesture = 02"
+        },
+        {
+          "side": 0,
+          "side_label": "Left",
+          "gesture": 3,
+          "label": "Triple Tap",
+          "payload_offset": "byte 0 side = 00, byte 1 gesture = 03"
+        },
+        {
+          "side": 1,
+          "side_label": "Right",
+          "gesture": 1,
+          "label": "Single Tap",
+          "payload_offset": "byte 0 side = 01, byte 1 gesture = 01"
+        },
+        {
+          "side": 1,
+          "side_label": "Right",
+          "gesture": 2,
+          "label": "Double Tap",
+          "payload_offset": "byte 0 side = 01, byte 1 gesture = 02"
+        },
+        {
+          "side": 1,
+          "side_label": "Right",
+          "gesture": 3,
+          "label": "Triple Tap",
+          "payload_offset": "byte 0 side = 01, byte 1 gesture = 03"
+        }
+      ],
+      "actions": {
+        "00": "None",
+        "01": "Play/Pause",
+        "02": "Next Track",
+        "03": "Previous Track",
+        "04": "Voice Assistant On/Off",
+        "05": "Active Noise Cancelling On/Off",
+        "06": "Transparency Mode On/Off",
+        "07": "Volume Up",
+        "08": "Volume Down"
+      },
+      "models": [
+        "REAL BLUE TWS 3"
+      ],
+      "notes": "Enums A7.k0 gestures (1 single, 2 double, 3 triple, 4 MIDDLE_PRESS), A7.m0 sides 0/1, A7.o0 actions. The T3 handler A7.L rejects MIDDLE_PRESS and call options (\"Not available in Real Blue TWS 3\"); gesture 4 is not a slot on T3. Volume Up/Down are not offered for Triple Tap in the UI.",
+      "actions_order": [
+        "None",
+        "Play/Pause",
+        "Next Track",
+        "Previous Track",
+        "Voice Assistant On/Off",
+        "Active Noise Cancelling On/Off",
+        "Transparency Mode On/Off",
+        "Volume Up",
+        "Volume Down"
+      ],
+      "ui_actions_evidence": "T3 screen p045d5.f.q(t0): None 0x667, Play/Pause 0x668, Next Track 0x666, Previous Track 0x669, Active Noise Cancelling On/Off 0x66a, Transparency Mode On/Off 0x66b, Voice Assistant On/Off 0x66c, Volume Down 0x66d, Volume Up 0x66e; enum A7.o0 actions 0..8; AbstractC0828c1.k hides Volume Up/Down when gesture is Triple Tap.",
+      "versions": [
+        {
+          "feature": "RealBlueTws3TouchControls",
+          "models": [
+            "REAL BLUE TWS 3"
+          ],
+          "gestures": {
+            "01": "Single Tap",
+            "02": "Double Tap",
+            "03": "Triple Tap"
+          },
+          "actions": {
+            "00": "None",
+            "01": "Play/Pause",
+            "02": "Next Track",
+            "03": "Previous Track",
+            "04": "Voice Assistant On/Off",
+            "05": "Active Noise Cancelling On/Off",
+            "06": "Transparency Mode On/Off",
+            "07": "Volume Up",
+            "08": "Volume Down"
+          }
+        }
+      ],
+      "evidence": "strings.xml touch_controls_media_real_blue_tws_3_*; race:EE14: `Y0.N`, `A7.L.b`; race:EE13: `Y0.C0`, `A7.L.a`; screen p045d5.f.q, AbstractC0828c1.k",
+      "status": "read"
+    },
+    {
+      "id": "r_p2_touch_media",
+      "screen": "Touch Controls",
+      "label": "Touch Controls",
+      "kind": "gesture_map",
+      "read": [
+        "race:EE14"
+      ],
+      "write": [
+        "race:EE13"
+      ],
+      "layout": "Set payload [side u8][gesture u8][action u8]; get [side][gesture] -> [action]. side: 00 left, 01 right. gesture: 01 single tap, 02 double tap.",
+      "slots": [
+        {
+          "side": 0,
+          "side_label": "Left",
+          "gesture": 1,
+          "label": "Single Tap",
+          "payload_offset": "byte 0 side = 00, byte 1 gesture = 01"
+        },
+        {
+          "side": 0,
+          "side_label": "Left",
+          "gesture": 2,
+          "label": "Double Tap",
+          "payload_offset": "byte 0 side = 00, byte 1 gesture = 02"
+        },
+        {
+          "side": 1,
+          "side_label": "Right",
+          "gesture": 1,
+          "label": "Single Tap",
+          "payload_offset": "byte 0 side = 01, byte 1 gesture = 01"
+        },
+        {
+          "side": 1,
+          "side_label": "Right",
+          "gesture": 2,
+          "label": "Double Tap",
+          "payload_offset": "byte 0 side = 01, byte 1 gesture = 02"
+        }
+      ],
+      "actions": {
+        "00": "None",
+        "01": "Play/Pause",
+        "02": "Next Track",
+        "03": "Previous Track",
+        "04": "Voice Assistant",
+        "05": "Transparency Mode"
+      },
+      "models": [
+        "REAL BLUE PRO 2"
+      ],
+      "notes": "Action labels use the app shared touch_controls_media_* strings (None, Play/Pause, Next Track, Previous Track, Transparency Mode; Voice Assistant is the ATP/voice resource and has no P2-specific string). The P2 enum/handler table above is read; the P2 screen itself is absent in 1.20, so its exact displayed labels and gesture restrictions are not confirmed by a P2 screen.",
+      "actions_order": [
+        "None",
+        "Play/Pause",
+        "Next Track",
+        "Previous Track",
+        "Voice Assistant",
+        "Transparency Mode"
+      ],
+      "ui_actions_evidence": "P2 handler A7.L case 0 (P2) uses enum A7.a0: NONE 0, PLAY_PAUSE 1, NEXT_TRACK 2, PREVIOUS_TRACK 3, START_STOP_VOICE_ASSISTANT 4, AWARE_TOGGLE 5; enum A7.U gestures 1 single, 2 double; A7.Y sides 0/1.",
+      "versions": [
+        {
+          "feature": "RealBluePro2TouchControls",
+          "models": [
+            "REAL BLUE PRO 2"
+          ],
+          "gestures": {
+            "01": "Single Tap",
+            "02": "Double Tap"
+          },
+          "actions": {
+            "00": "None",
+            "01": "Play/Pause",
+            "02": "Next Track",
+            "03": "Previous Track",
+            "04": "Voice Assistant",
+            "05": "Transparency Mode"
+          }
+        }
+      ],
+      "blocked": "blocked: v1.20 has the P2 touch handler (p261v7.C1938c lines 420-421 map feature V to A7.L(g(),0)) but no P2 branch in the settings screen R7.K0, so no P2 touch-control screen is shown in 1.20; checked: R7.K0 branches only W (RBP), X (T3), C1946i (ATP) and C1953p (AS2).",
+      "evidence": "strings.xml touch_controls_media_*; race:EE14: `Y0.N`, `A7.L.b`; race:EE13: `Y0.C0`, `A7.L.a`; handler p261v7.C1938c; enum A7.a0, A7.U, A7.Y",
+      "status": "read"
+    },
+    {
+      "id": "r_p2_touch_calls",
+      "screen": "Touch Controls",
+      "label": "Calls",
+      "kind": "gesture_map",
+      "read": [
+        "race:EE16"
+      ],
+      "write": [
+        "race:EE15"
+      ],
+      "layout": "Set payload [side u8][gesture u8][call action u8]; get [side][gesture] -> [action]. Same side/gesture slots as P2 media (00/01, gestures 01/02).",
+      "slots": [
+        {
+          "side": 0,
+          "side_label": "Left",
+          "gesture": 1,
+          "label": "Single Tap",
+          "payload_offset": "byte 0 side = 00, byte 1 gesture = 01"
+        },
+        {
+          "side": 0,
+          "side_label": "Left",
+          "gesture": 2,
+          "label": "Double Tap",
+          "payload_offset": "byte 0 side = 00, byte 1 gesture = 02"
+        },
+        {
+          "side": 1,
+          "side_label": "Right",
+          "gesture": 1,
+          "label": "Single Tap",
+          "payload_offset": "byte 0 side = 01, byte 1 gesture = 01"
+        },
+        {
+          "side": 1,
+          "side_label": "Right",
+          "gesture": 2,
+          "label": "Double Tap",
+          "payload_offset": "byte 0 side = 01, byte 1 gesture = 02"
+        }
+      ],
+      "actions": {
+        "00": "None",
+        "01": "Accept / End Call",
+        "02": "Reject Call"
+      },
+      "models": [
+        "REAL BLUE PRO 2"
+      ],
+      "notes": "Touch-control call labels are the shared resource strings; no P2-specific call string exists. T3 and RACE earbuds without a call feature have no call action.",
+      "actions_order": [
+        "None",
+        "Accept / End Call",
+        "Reject Call"
+      ],
+      "ui_actions_evidence": "P2 call handler A7.L case 0 encodes via Y0.B0 and A7.W call enum: NONE 0, ACCEPT_END_CALL 1, REJECT_CALL 2; labels from touch_controls_calls_accept_end \"Accept/End Call\", touch_controls_calls_none \"None\", touch_controls_calls_reject \"Reject Calls\".",
+      "versions": [
+        {
+          "feature": "RealBluePro2TouchControls (calls)",
+          "models": [
+            "REAL BLUE PRO 2"
+          ],
+          "gestures": {
+            "01": "Single Tap",
+            "02": "Double Tap"
+          },
+          "actions": {
+            "00": "None",
+            "01": "Accept / End Call",
+            "02": "Reject Call"
+          }
+        }
+      ],
+      "blocked": "blocked: no P2 touch-control screen branch in R7.K0 in v1.20 (see r_p2_touch_media); checked: R7.K0 and p261v7.C1938c; handler A7.L case 0 -> Y0.B0 / A7.W.",
+      "evidence": "strings.xml touch_controls_calls, touch_controls_calls_accept_end/_none/_reject; race:EE16: `Y0.M`, `A7.L.c`; race:EE15: `Y0.B0`, `Y0.B`; `A7.L.a` case 0 (P2 -> a0), `A7.L.b` case 0 (Y0.N reads a0); `A7/L.i(1)` rejects MIDDLE_PRESS for T3; screen p261v7.C1938c",
+      "status": "read"
+    },
+    {
+      "id": "r_p2_mimi_toggle",
+      "screen": "Mimi",
+      "label": "Mimi Profile",
+      "kind": "toggle",
+      "read": [
+        "race:EE34"
+      ],
+      "write": [
+        "race:EE35"
+      ],
+      "layout": "Read response boolean (byte 1); set payload 00 off / 01 on.",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "REAL BLUE PRO 2"
+      ],
+      "evidence": "strings.xml device_settings_mimi_title 'Mimi Profile'; race:EE34: `Y0.P`, `z7.P3`, `b6.C0909g.q`; race:EE35: `Y0.D0`, `b6.C0909g.i`",
+      "status": "read"
+    },
+    {
+      "id": "r_p2_mimi_intensity",
+      "screen": "Mimi",
+      "label": "Intensity",
+      "kind": "level",
+      "read": [
+        "race:EE37"
+      ],
+      "write": [
+        "race:EE36"
+      ],
+      "layout": "Set payload [u8 intensity x 100] (intensity 0.0..1.0); get response byte 1 = intensity x 100.",
+      "min": 0,
+      "max": 1,
+      "unit": "fraction 0.0..1.0 (wire u8 = intensity x 100)",
+      "models": [
+        "REAL BLUE PRO 2"
+      ],
+      "evidence": "strings.xml mimi_profile_finetuning_intensity_slider_label 'Intensity'; race:EE37: `Y0.R`, `b6.C0909g.u`; race:EE36: `Y0.E0`, `b6.C0909g.w`",
+      "status": "read"
+    },
+    {
+      "id": "r_p2_mimi_preset",
+      "screen": "Mimi",
+      "label": "Mimi Profile (personalization preset)",
+      "kind": "action",
+      "read": [],
+      "write": [
+        "race:EE38"
+      ],
+      "layout": "Payload = base64-decoded PersonalizationPreset.payload from the Mimi SDK followed by the preset id hex-decoded to bytes.",
+      "models": [
+        "REAL BLUE PRO 2"
+      ],
+      "status_note": "preset bytes come from Mimi SDK/server; the app forwards them",
+      "evidence": "strings.xml device_settings_mimi_title; race:EE38: `Y0.F0`, `b6.C0909g.o`, `n8.C2288B.a`",
+      "status": "read"
+    },
+    {
+      "id": "r_p2_mimi_hearing_test",
+      "screen": "Mimi",
+      "label": "Mimi hearing test",
+      "kind": "action",
+      "read": [
+        "race:EE4F",
+        "race:EE39"
+      ],
+      "write": [
+        "race:EE50",
+        "race:EE51"
+      ],
+      "layout": "EE4F reads whether absolute volume is supported (boolean byte 1); EE39 GET_MIMI_FITTING reads the fitting value (reply >= 2, byte 1 = fitting value int); EE50 starts and EE51 stops the hearing test, empty payload, reply byte 1 returned as int. Notification EE3A 5D pauses the test.",
+      "models": [
+        "REAL BLUE PRO 2"
+      ],
+      "evidence": "strings.xml mimi_flow_setup_volumeadjustment_mt_header 'Select a volume that is loud yet comfortable'; race:EE4F: `Y0.j0`, `b6.C0909g.v`; race:EE50: `Y0.K0`, `b6.C0909g.k`; race:EE51: `Y0.L0`, `b6.C0909g.g`",
+      "status": "read"
+    },
+    {
+      "id": "spk_battery",
+      "screen": "Dashboard",
+      "label": "Battery level at %1$s%%",
+      "kind": "info",
+      "read": [
+        "actions:2CC2:0302"
+      ],
+      "write": [],
+      "layout": "Request empty; reply u16 big-endian; event 8A 1 byte.",
+      "models": [
+        "MOTIV GO 2",
+        "MYND",
+        "ROCKSTER 2",
+        "ROCKSTER CROSS 2",
+        "F x T ROCKSTER CROSS 2",
+        "ROCKSTER EDGE",
+        "ROCKSTER GO 2",
+        "ROCKSTER NEO",
+        "F x T ROCKSTER NEO"
+      ],
+      "evidence": "strings.xml dashboard_battery_content_description; actions:2CC2:0302: n3.N0 (C1490s case 0 = 2 bytes at offset 1), z7.D1 variant 2",
+      "status": "read"
+    },
+    {
+      "id": "spk_charging",
+      "screen": "Dashboard",
+      "label": "Charging …",
+      "kind": "info",
+      "read": [
+        "actions:2CC2:0857"
+      ],
+      "write": [],
+      "layout": "Read response boolean; event 09 [09, 00/01].",
+      "models": [
+        "MOTIV GO 2",
+        "MYND",
+        "ROCKSTER 2",
+        "ROCKSTER CROSS 2",
+        "F x T ROCKSTER CROSS 2",
+        "ROCKSTER EDGE",
+        "ROCKSTER GO 2",
+        "ROCKSTER NEO",
+        "F x T ROCKSTER NEO"
+      ],
+      "evidence": "strings.xml dashboard_charging; actions:2CC2:0857: n3.Q0 (n3.Q)",
+      "status": "read"
+    },
+    {
+      "id": "spk_volume",
+      "screen": "Dashboard",
+      "label": "none shown (volume slider; quick_guide_*_volume_header = Volume)",
+      "kind": "level",
+      "read": [
+        "actions:2CC2:0866"
+      ],
+      "write": [
+        "actions:2CC2:0867"
+      ],
+      "layout": "Read response [volume u8]; set payload [volume u8]. MYND, ROCKSTER CROSS 2, ROCKSTER EDGE, ROCKSTER GO 2, ROCKSTER NEO declare range 0..100; MOTIV GO 2 declares MasterVolume(null), no range in code. Event 85 carries [85, volume].",
+      "min": 0,
+      "max": 100,
+      "unit": "slider value 0..100 (MOTIV GO 2 declares no range)",
+      "models": [
+        "MOTIV GO 2",
+        "MYND",
+        "ROCKSTER 2",
+        "ROCKSTER CROSS 2",
+        "F x T ROCKSTER CROSS 2",
+        "ROCKSTER EDGE",
+        "ROCKSTER GO 2",
+        "ROCKSTER NEO",
+        "F x T ROCKSTER NEO"
+      ],
+      "notes": "Dashboard slider shows no text label; the app strings name it Volume in the quick guides.",
+      "evidence": "strings.xml quick_guide_airy_sports_04_volume_header 'Volume'; actions:2CC2:0866: n3.r0 (parser n3.R = byte 1), z7.C3904j2 variant 1; actions:2CC2:0867: n3.e2 (range check + clamp to model range, then 1 byte)",
+      "status": "read"
+    },
+    {
+      "id": "spk_mute",
+      "screen": "Dashboard",
+      "label": "none shown (mute icon)",
+      "kind": "toggle",
+      "read": [
+        "actions:2CC2:0876"
+      ],
+      "write": [
+        "actions:2CC2:0877"
+      ],
+      "layout": "Read response state; set payload 00 not muted / 01 muted; event 86 [86, state].",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "MYND",
+        "ROCKSTER CROSS 2",
+        "F x T ROCKSTER CROSS 2",
+        "ROCKSTER NEO",
+        "F x T ROCKSTER NEO"
+      ],
+      "notes": "Mute is shown as an icon on the dashboard with no text label; raw 00 = not muted, 01 = muted.",
+      "evidence": "actions:2CC2:0876: n3.a1, e8.C1490s case 9, d8.EnumC1323x, z7.C3938n5; actions:2CC2:0877: n3.v2",
+      "status": "read"
+    },
+    {
+      "id": "spk_source",
+      "screen": "Dashboard",
+      "label": "Input source",
+      "kind": "choice",
+      "read": [
+        "actions:2CC2:0880"
+      ],
+      "write": [
+        "actions:2CC2:0881"
+      ],
+      "layout": "Set payload 2 bytes big-endian: [00, source code]. Read response u8. Values below are source codes (second payload byte). ROCKSTER EDGE XLR/Instrument button sends 01 (same code as AUX; OPEN.md item 36). ROCKSTER NEO and F x T NEO use LINE_IN_1 1 / LINE_IN_2 2 (p164n7.q.e, p271w7.G/H) but the NEO feature set does not enable Source.",
+      "values": {
+        "00": "Bluetooth",
+        "01": "AUX",
+        "02": "USB"
+      },
+      "models": [
+        "MOTIV GO 2",
+        "MYND",
+        "ROCKSTER CROSS 2",
+        "F x T ROCKSTER CROSS 2",
+        "ROCKSTER EDGE",
+        "ROCKSTER GO 2"
+      ],
+      "notes": "Labels dashboard_audio_input_source_bluetooth \"Bluetooth\", _aux \"AUX\", _usb \"USB\". The NEO family uses _line_1 \"Line 1\" (01) and _line_2 \"Line 2\" (02) per p164n7.q.e, but no NEO model enables the Source feature.",
+      "evidence": "strings.xml dashboard_audio_input_sources_title 'Input source', dashboard_audio_input_source_bluetooth/_aux/_usb; actions:2CC2:0880: n3.K0 (n3.R), q7.F, n7.q.e; actions:2CC2:0881: n3.p2 (confirmed in fallback bytecode: 2-byte array, BE write), code from n7.q.C",
+      "status": "read"
+    },
+    {
+      "id": "spk_party_broadcast",
+      "screen": "Dashboard",
+      "label": "Party Link",
+      "kind": "toggle",
+      "read": [
+        "actions:2CC2:0903"
+      ],
+      "write": [
+        "actions:2CC2:0901",
+        "actions:2CC2:0902"
+      ],
+      "layout": "Start 0901, stop 0902, status 0903 (empty payloads); event 92 [92, 00/01].",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "MOTIV GO 2",
+        "MYND",
+        "ROCKSTER 2",
+        "ROCKSTER CROSS 2",
+        "F x T ROCKSTER CROSS 2",
+        "ROCKSTER EDGE",
+        "ROCKSTER GO 2",
+        "ROCKSTER NEO",
+        "F x T ROCKSTER NEO"
+      ],
+      "notes": "Title party_link_title / dashboard_party_link_broadcast_title \"Party Link\"; start screen text party_link_party_on_header \"The party is on\", close button party_link_party_on_close \"End party\"; subtitle \"Connect up to 100 speakers\".",
+      "evidence": "strings.xml party_link_title 'Party Link', party_link_party_on_close 'End party'; actions:2CC2:0903: n3.A0 (C1490s case 3); actions:2CC2:0901: n3.J2, z7.F5; actions:2CC2:0902: n3.N2",
+      "status": "read"
+    },
+    {
+      "id": "spk_party_tws",
+      "screen": "Dashboard",
+      "label": "Party Link Stereo",
+      "kind": "action",
+      "read": [
+        "actions:2CC2:0906"
+      ],
+      "write": [
+        "actions:2CC2:0904",
+        "actions:2CC2:0905"
+      ],
+      "layout": "0904 start stereo link, 0905 stop; 0906 status (event 8D 5D: 0 off, 1 pairing, 2 connected). Labels party_link_tws_title \"Party Link Stereo\", party_link_tws_end \"End stereo link\".",
+      "models": [
+        "MOTIV GO 2",
+        "ROCKSTER 2",
+        "ROCKSTER CROSS 2",
+        "F x T ROCKSTER CROSS 2",
+        "ROCKSTER EDGE",
+        "ROCKSTER GO 2",
+        "ROCKSTER NEO",
+        "F x T ROCKSTER NEO"
+      ],
+      "evidence": "strings.xml party_link_tws_title 'Party Link Stereo', party_link_tws_end 'End stereo link'; actions:2CC2:0906: n3.D0, Ac.C0058s case 24, b5.AbstractC0901a.B, d8.C1302m0; actions:2CC2:0904: n3.K2, z7.C3983u2 variant 1; actions:2CC2:0905: n3.O2",
+      "status": "read"
+    },
+    {
+      "id": "spk_party_channel",
+      "screen": "Dashboard",
+      "label": "Left / Right / Swap",
+      "kind": "choice",
+      "read": [
+        "actions:2CC2:0907"
+      ],
+      "write": [
+        "actions:2CC2:0908"
+      ],
+      "layout": "Read returns channel; set payload [channel u8]: 00 left, 01 right, 02 mono. Swap reads the channel and writes the opposite; 02 mono does not swap. Models with supportsSwappingChannels: MOTIV GO 2, CROSS 2, EDGE, GO 2.",
+      "values": {
+        "00": "Left",
+        "01": "Right",
+        "02": "Mono"
+      },
+      "models": [
+        "MOTIV GO 2",
+        "ROCKSTER CROSS 2",
+        "F x T ROCKSTER CROSS 2",
+        "ROCKSTER EDGE",
+        "ROCKSTER GO 2"
+      ],
+      "notes": "Labels party_link_tws_left \"Left\", party_link_tws_right \"Right\", party_link_tws_swap \"Swap\"; Mono is the enum value for non-stereo.",
+      "evidence": "strings.xml party_link_tws_left 'Left', party_link_tws_right 'Right', party_link_tws_swap 'Swap'; actions:2CC2:0907: n3.B0, Ac.C0058s case 23, d8.EnumC1300l0; actions:2CC2:0908: n3.l2; swap logic q7.C2693k6: read channel, write the opposite, MONO = no swap",
+      "status": "read"
+    },
+    {
+      "id": "spk_dynamore",
+      "screen": "Dashboard",
+      "label": "Dynamore",
+      "kind": "toggle",
+      "read": [
+        "actions:2CC2:080E"
+      ],
+      "write": [
+        "actions:2CC2:080C",
+        "actions:2CC2:080D"
+      ],
+      "layout": "Empty payload; enable 080C, disable 080D; event 88 [88, 00/01].",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "MOTIV GO 2",
+        "ROCKSTER GO 2"
+      ],
+      "evidence": "strings.xml dashboard_dynamore 'Dynamore'; actions:2CC2:080E: n3.e0; actions:2CC2:080C: n3.A / n3.h, z7.Y; actions:2CC2:080D: n3.A / n3.h, z7.Y",
+      "status": "read"
+    },
+    {
+      "id": "spk_eco",
+      "screen": "Dashboard",
+      "label": "ECO Mode",
+      "kind": "toggle",
+      "read": [
+        "actions:2CC2:0832"
+      ],
+      "write": [
+        "actions:2CC2:0830",
+        "actions:2CC2:0831"
+      ],
+      "layout": "Empty payload; enable 0830, disable 0831; event 89 [89, 00/01].",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "MOTIV GO 2",
+        "MYND",
+        "ROCKSTER GO 2"
+      ],
+      "evidence": "strings.xml dashboard_eco_mode 'ECO Mode'; actions:2CC2:0832: n3.i0 (n3.Q), v4.b l; actions:2CC2:0830: n3.B (e8.r), v4.b case 18 h; actions:2CC2:0831: n3.i, v4.b f",
+      "status": "read"
+    },
+    {
+      "id": "spk_eq_bass",
+      "screen": "Sound",
+      "label": "Bass",
+      "kind": "level",
+      "read": [
+        "actions:2CC2:090D"
+      ],
+      "write": [
+        "actions:2CC2:090F"
+      ],
+      "layout": "Band 00. Read payload [band u8]; reply signed byte = gain x10 (app divides by 10 with integer division). Write payload [band u8][signed gain = round-toward-zero(dB x10)]. Range clamp: MOTIV GO 2, MYND, CROSS 2, GO 2 +-6 dB; ROCKSTER EDGE, ROCKSTER NEO +-10 dB.",
+      "min": -10,
+      "max": 10,
+      "unit": "dB (wire signed byte = trunc(dB x 10); model clamp +-6 or +-10 dB)",
+      "defaults": {
+        "nominal": 0
+      },
+      "models": [
+        "MOTIV GO 2",
+        "MYND",
+        "ROCKSTER CROSS 2",
+        "F x T ROCKSTER CROSS 2",
+        "ROCKSTER EDGE",
+        "ROCKSTER GO 2",
+        "ROCKSTER NEO",
+        "F x T ROCKSTER NEO"
+      ],
+      "evidence": "strings.xml eq_bars_bass 'Bass'; actions:2CC2:090D: n3.h0 (fallback bytecode shows int division); reply status byte is not checked here; actions:2CC2:090F: n3.Z1 (range check + clamp to model range, then 2 bytes)",
+      "status": "read"
+    },
+    {
+      "id": "spk_eq_treble",
+      "screen": "Sound",
+      "label": "Treble",
+      "kind": "level",
+      "read": [
+        "actions:2CC2:090D"
+      ],
+      "write": [
+        "actions:2CC2:090F"
+      ],
+      "layout": "Band 01 (two-band models). Range +-6 dB (MOTIV GO 2, MYND, CROSS 2, GO 2) or +-10 dB (ROCKSTER EDGE).",
+      "min": -10,
+      "max": 10,
+      "unit": "dB (wire signed byte = trunc(dB x 10); model clamp +-6 or +-10 dB)",
+      "models": [
+        "MOTIV GO 2",
+        "MYND",
+        "ROCKSTER CROSS 2",
+        "F x T ROCKSTER CROSS 2",
+        "ROCKSTER EDGE",
+        "ROCKSTER GO 2"
+      ],
+      "evidence": "strings.xml eq_bars_treble 'Treble'; actions:2CC2:090D: n3.h0 (fallback bytecode shows int division); reply status byte is not checked here; actions:2CC2:090F: n3.Z1 (range check + clamp to model range, then 2 bytes)",
+      "status": "read"
+    },
+    {
+      "id": "spk_eq_mids",
+      "screen": "Sound",
+      "label": "Mid",
+      "kind": "level",
+      "read": [
+        "actions:2CC2:090D"
+      ],
+      "write": [
+        "actions:2CC2:090F"
+      ],
+      "layout": "Band 01 (three-band models ROCKSTER NEO and F x T NEO). Range +-10 dB.",
+      "min": -10,
+      "max": 10,
+      "unit": "dB (wire signed byte = trunc(dB x 10), step 0.1 dB)",
+      "models": [
+        "ROCKSTER NEO",
+        "F x T ROCKSTER NEO"
+      ],
+      "evidence": "strings.xml eq_bars_mids 'Mid'; actions:2CC2:090D: n3.h0 (fallback bytecode shows int division); reply status byte is not checked here; actions:2CC2:090F: n3.Z1 (range check + clamp to model range, then 2 bytes)",
+      "status": "read"
+    },
+    {
+      "id": "spk_eq_treble_neo",
+      "screen": "Sound",
+      "label": "Treble",
+      "kind": "level",
+      "read": [
+        "actions:2CC2:090D"
+      ],
+      "write": [
+        "actions:2CC2:090F"
+      ],
+      "layout": "Band 02 (three-band models ROCKSTER NEO and F x T NEO). Range +-10 dB.",
+      "min": -10,
+      "max": 10,
+      "unit": "dB (wire signed byte = trunc(dB x 10), step 0.1 dB)",
+      "models": [
+        "ROCKSTER NEO",
+        "F x T ROCKSTER NEO"
+      ],
+      "evidence": "strings.xml eq_bars_treble 'Treble'; actions:2CC2:090D: n3.h0 (fallback bytecode shows int division); reply status byte is not checked here; actions:2CC2:090F: n3.Z1 (range check + clamp to model range, then 2 bytes)",
+      "status": "read"
+    },
+    {
+      "id": "spk_sound_mode",
+      "screen": "Sound",
+      "label": "Sound",
+      "kind": "choice",
+      "read": [
+        "actions:2CC2:086E"
+      ],
+      "write": [
+        "actions:2CC2:086D"
+      ],
+      "layout": "Set payload [mode u8]; read returns mode; event 95 [95, mode]. Enum d8.EnumC1024r0 for ROCKSTER 2, CROSS 2 and NEO: 00 STANDARD, 01 USER_EQ, 02 OUTDOOR, 03 ECO. ROCKSTER EDGE uses two values: 00 STANDARD, 01 OUTDOOR (EnumC1021p0) and is listed separately.",
+      "values": {
+        "00": "Neutral",
+        "01": "Custom",
+        "02": "Outdoor",
+        "03": "ECO"
+      },
+      "models": [
+        "ROCKSTER 2",
+        "ROCKSTER CROSS 2",
+        "F x T ROCKSTER CROSS 2",
+        "ROCKSTER NEO",
+        "F x T ROCKSTER NEO"
+      ],
+      "notes": "Tile labels from eq_bars_neutral \"Neutral\", eq_bars_custom \"Custom\", eq_bars_preset_outdoor \"Outdoor\", eq_bars_eco \"ECO\" (p000a.a.n0 maps enum p189p7.b NEUTRAL/CUSTOM/OUTDOOR/ECO to these resources).",
+      "evidence": "strings.xml eq_bars_neutral/_custom/_preset_outdoor/_eco; actions:2CC2:086E: n3.J0 (C1490s case 1), z7.C3844b6 case 0, d8.D0.a; actions:2CC2:086D: n3.o2",
+      "status": "read"
+    },
+    {
+      "id": "spk_sound_mode_edge",
+      "screen": "Sound",
+      "label": "Sound",
+      "kind": "choice",
+      "read": [
+        "actions:2CC2:086E"
+      ],
+      "write": [
+        "actions:2CC2:086D"
+      ],
+      "layout": "Set payload [mode u8]: 00 STANDARD, 01 OUTDOOR (d8.EnumC1021p0); read returns mode; event 95.",
+      "values": {
+        "00": "Neutral",
+        "01": "Outdoor"
+      },
+      "models": [
+        "ROCKSTER EDGE"
+      ],
+      "notes": "ROCKSTER EDGE has no ECO or USER_EQ sound-mode value.",
+      "evidence": "strings.xml eq_bars_neutral 'Neutral', eq_bars_preset_outdoor 'Outdoor'; actions:2CC2:086E: n3.J0 (C1490s case 1), z7.C3844b6 case 0, d8.D0.a; actions:2CC2:086D: n3.o2",
+      "status": "read"
+    },
+    {
+      "id": "spk_led_brightness",
+      "screen": "Device settings",
+      "label": "LED Brightness",
+      "kind": "level",
+      "read": [
+        "actions:2CC2:0840"
+      ],
+      "write": [
+        "actions:2CC2:0841"
+      ],
+      "layout": "Read response [u8]; set payload [u8], range checked and clamped per model. Allowed UI values per model: MOTIV GO 2 {0, 8, 36, 85}; ROCKSTER 2 {2, 6, 24, 100}; ROCKSTER CROSS 2 {0, 25, 50, 100}; ROCKSTER NEO {3, 15, 100}; MYND, ROCKSTER EDGE, ROCKSTER GO 2 0..100.",
+      "min": 0,
+      "max": 100,
+      "unit": "brightness step (model-specific discrete values listed in layout)",
+      "models": [
+        "MOTIV GO 2",
+        "MYND",
+        "ROCKSTER 2",
+        "ROCKSTER CROSS 2",
+        "F x T ROCKSTER CROSS 2",
+        "ROCKSTER EDGE",
+        "ROCKSTER GO 2",
+        "ROCKSTER NEO",
+        "F x T ROCKSTER NEO"
+      ],
+      "evidence": "strings.xml device_settings_led_brightness_title 'LED Brightness'; actions:2CC2:0840: n3.p0, z7.C3883g5; actions:2CC2:0841: n3.c2 (range check + clamp)",
+      "status": "read"
+    },
+    {
+      "id": "spk_auto_off",
+      "screen": "Device settings",
+      "label": "Auto-Off Timer",
+      "kind": "choice",
+      "read": [
+        "actions:2CC2:0189"
+      ],
+      "write": [
+        "actions:2CC2:0109"
+      ],
+      "layout": "Set payload [seconds u16 big-endian]. UI list order: 5 min, 10 min, 15 min, 30 min, 1 hour, 3 hours, Never (R.array.auto_off_timer_array). MYND and ROCKSTER EDGE declare range 0..10800; others declare no range in code.",
+      "values": {
+        "0": "Never",
+        "300": "5 min",
+        "600": "10 min",
+        "900": "15 min",
+        "1800": "30 min",
+        "3600": "1 hour",
+        "10800": "3 hours"
+      },
+      "models": [
+        "MOTIV GO 2",
+        "MYND",
+        "ROCKSTER CROSS 2",
+        "F x T ROCKSTER CROSS 2",
+        "ROCKSTER EDGE",
+        "ROCKSTER GO 2",
+        "ROCKSTER NEO",
+        "F x T ROCKSTER NEO"
+      ],
+      "evidence": "strings.xml device_settings_auto_off_timer 'Auto-Off Timer', array/auto_off_timer_array; actions:2CC2:0189: n3.M0 (C1490s case 5), z7.F0 variant 2; actions:2CC2:0109: n3.q2; UI values n7.r: 300, 600, 900, 1800, 3600, 10800, 0 = never (R.array.auto_off_timer_array); My/Ed declare 0..10800",
+      "status": "read"
+    },
+    {
+      "id": "spk_system_sounds",
+      "screen": "Device settings",
+      "label": "System Sounds",
+      "kind": "toggle",
+      "read": [
+        "actions:2CC2:082A"
+      ],
+      "write": [
+        "actions:2CC2:0828",
+        "actions:2CC2:0829"
+      ],
+      "layout": "Empty payload; disable 0828, enable 0829. On MYND and ROCKSTER CROSS 2 the app inverts the read value (v7.Z(null,2): 01 = off).",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "MOTIV GO 2",
+        "MYND",
+        "ROCKSTER 2",
+        "ROCKSTER CROSS 2",
+        "F x T ROCKSTER CROSS 2",
+        "ROCKSTER EDGE",
+        "ROCKSTER GO 2",
+        "ROCKSTER NEO",
+        "F x T ROCKSTER NEO"
+      ],
+      "notes": "Affected inverted-read models: MYND, ROCKSTER CROSS 2, F x T ROCKSTER CROSS 2; other speakers are not inverted.",
+      "evidence": "strings.xml device_settings_sound_icon 'System Sounds'; actions:2CC2:082A: n3.I0 + R7.B3 case 1; v7.Z(null,2) on My, C2; actions:2CC2:0828: n3.n / n3.G, z7.U5; actions:2CC2:0829: n3.n / n3.G, z7.U5",
+      "status": "read"
+    },
+    {
+      "id": "spk_multipoint",
+      "screen": "Device settings",
+      "label": "Multipoint Connection",
+      "kind": "toggle",
+      "read": [
+        "actions:2CC2:084E"
+      ],
+      "write": [
+        "actions:2CC2:084C",
+        "actions:2CC2:084D"
+      ],
+      "layout": "Empty payload; enable 084C, disable 084D; get returns status.",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "MOTIV GO 2",
+        "MYND",
+        "ROCKSTER EDGE",
+        "ROCKSTER GO 2",
+        "ROCKSTER NEO",
+        "F x T ROCKSTER NEO"
+      ],
+      "evidence": "strings.xml device_settings_multipoint 'Multipoint Connection'; actions:2CC2:084E: n3.x0; actions:2CC2:084C: n3.E / n3.l, z7.C3887h1 variant 2; actions:2CC2:084D: n3.E / n3.l, z7.C3887h1 variant 2",
+      "status": "read"
+    },
+    {
+      "id": "spk_color",
+      "screen": "Device settings",
+      "label": "Product Color",
+      "kind": "info",
+      "read": [
+        "actions:2CC2:0900"
+      ],
+      "write": [],
+      "layout": "Response colour id; colour table in models.json; speakers also take the colour id from LE manufacturer data.",
+      "models": [
+        "MOTIV GO 2",
+        "MYND",
+        "ROCKSTER 2",
+        "ROCKSTER CROSS 2",
+        "F x T ROCKSTER CROSS 2",
+        "ROCKSTER EDGE",
+        "ROCKSTER GO 2",
+        "ROCKSTER NEO",
+        "F x T ROCKSTER NEO"
+      ],
+      "evidence": "strings.xml device_settings_device_color 'Product Color'; actions:2CC2:0900: n3.a0, z7.L, q7.S4",
+      "status": "read"
+    },
+    {
+      "id": "spk_firmware",
+      "screen": "Device settings",
+      "label": "Firmware Version",
+      "kind": "info",
+      "read": [
+        "actions:2CC2:0304",
+        "actions:2CC2:0856"
+      ],
+      "write": [],
+      "layout": "0304 returns Bluetooth firmware version text (ASCII); 0856 [00 DSP / 01 MCU] returns version for MYND, ROCKSTER 2, ROCKSTER NEO (+ F x T) DSP and MYND/ROCKSTER 2/EDGE/NEO MCU.",
+      "models": [
+        "MOTIV GO 2",
+        "MYND",
+        "ROCKSTER 2",
+        "ROCKSTER CROSS 2",
+        "F x T ROCKSTER CROSS 2",
+        "ROCKSTER EDGE",
+        "ROCKSTER GO 2",
+        "ROCKSTER NEO",
+        "F x T ROCKSTER NEO"
+      ],
+      "evidence": "strings.xml device_settings_firmware_version 'Firmware Version'; actions:2CC2:0304: n3.P0 (Ac.C0058s case 22 drops the status byte, US-ASCII = xc.AbstractC3594a.f30249b), z7.Q0 variant 1, q7.W4.a; actions:2CC2:0856: n3.k0, z7.F1 variant 1, z7.C3920l2 variant 2, n7.x.d/f, q7.W4.a",
+      "status": "read"
+    },
+    {
+      "id": "spk_battery_friendly",
+      "screen": "Device settings",
+      "label": "Battery-friendly Charging",
+      "kind": "toggle",
+      "read": [
+        "actions:2CC2:0912"
+      ],
+      "write": [
+        "actions:2CC2:0910",
+        "actions:2CC2:0911"
+      ],
+      "layout": "Empty payload; enable 0910, disable 0911; event 98 [98, 00/01].",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "MYND"
+      ],
+      "notes": "Limits maximum charge level to 90% (battery_charging_explanation_degradation).",
+      "evidence": "strings.xml battery_charging_title 'Battery-friendly Charging'; actions:2CC2:0912: n3.Y; actions:2CC2:0910: n3.y / n3.f, z7.C4006x4; actions:2CC2:0911: n3.y / n3.f, z7.C4006x4",
+      "status": "read"
+    },
+    {
+      "id": "spk_battery_capacity",
+      "screen": "Device settings",
+      "label": "Battery Capacity",
+      "kind": "info",
+      "read": [
+        "actions:2CC2:0913"
+      ],
+      "write": [],
+      "layout": "Response off1-2 signed int16 BE current capacity, off3-4 signed int16 BE maximum capacity; screen shows current*100/maximum %.",
+      "models": [
+        "MYND"
+      ],
+      "evidence": "strings.xml battery_capacity_title 'Battery Capacity'; actions:2CC2:0913: n3.X, e8.C1490s case 7",
+      "status": "read"
+    },
+    {
+      "id": "spk_panel_lock",
+      "screen": "Device settings",
+      "label": "Lock User Interface on Product",
+      "kind": "toggle",
+      "read": [
+        "actions:2CC2:0854"
+      ],
+      "write": [
+        "actions:2CC2:0855"
+      ],
+      "layout": "Read status; set payload [00 unlocked / 01 locked]; event 83 [83, state].",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "ROCKSTER 2",
+        "ROCKSTER EDGE"
+      ],
+      "notes": "Dashboard shows dashboard_user_interface_locked \"Top controls locked\" when locked. Ordinary command, but only send on a deliberate user action (OPEN.md Never send note).",
+      "evidence": "strings.xml device_settings_user_panel_locked 'Lock User Interface on Product'; actions:2CC2:0854: n3.c1, Ac.C0058s case 25, d8.O0, z7.C6; actions:2CC2:0855: n3.x2",
+      "status": "read"
+    },
+    {
+      "id": "spk_internal_battery",
+      "screen": "Dashboard",
+      "label": "none shown (internal battery attached status)",
+      "kind": "info",
+      "read": [
+        "actions:2CC2:085F"
+      ],
+      "write": [],
+      "layout": "Read response u8: 0 detached, 1 attached; event 9A [9A, u8].",
+      "models": [
+        "ROCKSTER 2",
+        "ROCKSTER NEO",
+        "F x T ROCKSTER NEO"
+      ],
+      "evidence": "actions:2CC2:085F: n3.Y0, z7.C3848c2 variant 1, z7.C3989v1; notification actions:2CC2:event:9A",
+      "status": "read"
+    },
+    {
+      "id": "spk_source_mute",
+      "screen": "Source Mute",
+      "label": "Microphone Input",
+      "kind": "toggle",
+      "read": [
+        "actions:2CC2:0870"
+      ],
+      "write": [
+        "actions:2CC2:0871"
+      ],
+      "layout": "ROCKSTER 2 source codes (A0): 0 Bluetooth, 1 AUX, 2 Instrument, 3 Microphone. The screen uses source 03 (Microphone): read payload [03], reply byte 1 00 NOT_MUTED / 01 MUTED; set payload [03][00/01]; event 93 [93, source, state].",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "ROCKSTER 2"
+      ],
+      "notes": "Screen title source_mute_title \"Source Mute\"; row title source_mute_row_title_format \"%1$s Input\" with source_mute_default_mic_label \"Microphone\" gives \"Microphone Input\". Raw 00 = not muted, 01 = muted. Starting Party Link requires the microphone input to be off (dashboard_switch_off_mic_for_party_link_*).",
+      "evidence": "strings.xml source_mute_title 'Source Mute', source_mute_default_mic_label 'Microphone'; actions:2CC2:0870: n3.b1, e8.C1490s case 4, z7.v6; actions:2CC2:0871: n3.w2",
+      "status": "read"
+    },
+    {
+      "id": "spk_voice_clarity",
+      "screen": "Source Mute",
+      "label": "Voice Clarity Mode",
+      "kind": "toggle",
+      "read": [
+        "actions:2CC2:0875"
+      ],
+      "write": [
+        "actions:2CC2:0873",
+        "actions:2CC2:0874"
+      ],
+      "layout": "Empty payload; enable 0873, disable 0874; event 94 [94, state].",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "ROCKSTER 2"
+      ],
+      "notes": "Switch on the microphone/source-mute screen (q7.N9 toggleVoiceClarity).",
+      "evidence": "strings.xml source_mute_voice_clarity_title 'Voice Clarity Mode'; actions:2CC2:0875: n3.d1, d8.Q0; actions:2CC2:0873: n3.P / n3.w, z7.K6; actions:2CC2:0874: n3.P / n3.w, z7.K6",
+      "status": "read"
+    },
+    {
+      "id": "spk_dmx_status",
+      "screen": "DMX Light Show",
+      "label": "DMX Light Show",
+      "kind": "toggle",
+      "read": [
+        "actions:2CC2:0941"
+      ],
+      "write": [
+        "actions:2CC2:0942"
+      ],
+      "layout": "Read status; set payload [00 DISABLED / 01 ENABLED]; event A0 [A0, u8].",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "ROCKSTER 2"
+      ],
+      "notes": "Titles device_settings_dmx_light_show_title / dmx_light_show_title \"DMX Light Show\"; dmx_light_control \"Light Control\".",
+      "evidence": "strings.xml dmx_light_show_title 'DMX Light Show', dmx_light_control 'Light Control'; actions:2CC2:0941: n3.V0 / n3.u2, z7.H4, d8.EnumC1287f; actions:2CC2:0942: n3.V0 / n3.u2, z7.H4, d8.EnumC1287f",
+      "status": "read"
+    },
+    {
+      "id": "spk_dmx_effect",
+      "screen": "DMX Light Show",
+      "label": "Effect",
+      "kind": "choice",
+      "read": [
+        "actions:2CC2:0943"
+      ],
+      "write": [
+        "actions:2CC2:0944"
+      ],
+      "layout": "Set payload [effect u8]; read effect; event A1 [A1, u8].",
+      "values": {
+        "00": "Lively",
+        "01": "Mellow"
+      },
+      "models": [
+        "ROCKSTER 2"
+      ],
+      "notes": "Labels dmx_effect_light_organ \"Lively\" (enum LIGHT_ORGAN 0), dmx_effect_mellow_moods \"Mellow\" (enum MELLOW_MOODS 1); screen section dmx_effect \"Effect\".",
+      "evidence": "strings.xml dmx_effect 'Effect', dmx_effect_light_organ 'Lively', dmx_effect_mellow_moods 'Mellow'; actions:2CC2:0943: n3.U0 / n3.t2, d8.EnumC1299l; actions:2CC2:0944: n3.U0 / n3.t2, d8.EnumC1299l",
+      "status": "read"
+    },
+    {
+      "id": "spk_dmx_colors",
+      "screen": "DMX Light Show",
+      "label": "Color Themes",
+      "kind": "choice",
+      "read": [
+        "actions:2CC2:0945"
+      ],
+      "write": [
+        "actions:2CC2:0946"
+      ],
+      "layout": "Set payload [preset u8]: 00..03 light-organ presets 1-4, 16..19 (0x10-0x13) mellow presets 5-8; read preset; event A2 [A2, u8].",
+      "values": {
+        "00": "Color Theme 1",
+        "01": "Color Theme 2",
+        "02": "Color Theme 3",
+        "03": "Color Theme 4",
+        "10": "Color Theme 5",
+        "11": "Color Theme 6",
+        "12": "Color Theme 7",
+        "13": "Color Theme 8"
+      },
+      "models": [
+        "ROCKSTER 2"
+      ],
+      "notes": "Screen section dmx_colors \"Color Themes\". The screen draws each theme as a colour swatch (R7.Y0, p168nb.F); the app resources contain no text labels for the eight themes, so these are numbered placeholders with the enum names LIGHT_ORGAN_COLOR_PRESET_1..4 (0..3) and MELLOW_MODES_COLOR_PRESET_5..8 (16..19).",
+      "evidence": "strings.xml dmx_colors 'Color Themes'; actions:2CC2:0945: n3.S0 / n3.r2, d8.EnumC1291h; actions:2CC2:0946: n3.S0 / n3.r2, d8.EnumC1291h; enums d8.EnumC1004h; screen R7.Y0",
+      "status": "read"
+    },
+    {
+      "id": "spk_dmx_shuffle",
+      "screen": "DMX Light Show",
+      "label": "Cycle through Color Themes",
+      "kind": "toggle",
+      "read": [
+        "actions:2CC2:0947"
+      ],
+      "write": [
+        "actions:2CC2:0948"
+      ],
+      "layout": "Read status; set payload [00/01]; event A3 [A3, u8].",
+      "values": {
+        "00": "Off",
+        "01": "On"
+      },
+      "models": [
+        "ROCKSTER 2"
+      ],
+      "notes": "Subtitle dmx_shuffle_colors_subtitle \"Color Theme changes every 15 minutes\".",
+      "evidence": "strings.xml dmx_shuffle_colors 'Cycle through Color Themes'; actions:2CC2:0947: n3.T0 / n3.s2, d8.EnumC1295j; actions:2CC2:0948: n3.T0 / n3.s2, d8.EnumC1295j",
+      "status": "read"
+    }
+  ]
+}

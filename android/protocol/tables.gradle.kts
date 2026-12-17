@@ -3425,3 +3425,134 @@ val generateBeyerdynamicTables = tasks.register<GenerateBeyerdynamicTables>("gen
     outputDir = layout.buildDirectory.dir("generated/beyerdynamic")
 }
 
+/** Teufel's commands, wire constants and model table from data/teufel/commands.json. */
+abstract class GenerateTeufelTables : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val commandsJson: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun writeTables() {
+        val data = JsonSlurper().parse(commandsJson.get().asFile) as Map<*, *>
+        fun quote(value: Any?) = groovy.json.JsonOutput.toJson(value)
+        fun list(values: Any?) = (values as? List<*>).orEmpty()
+        fun num(value: Any?): String = when (value) {
+            is Number -> if (value.toDouble() == Math.rint(value.toDouble()) && Math.abs(value.toDouble()) < 9e15) value.toLong().toString() else value.toDouble().toString()
+            else -> "0"
+        }
+        fun float(value: Any?): String = (value as? Number)?.toFloat()?.let { if (it == it.toLong().toFloat()) "${it.toLong()}.0f" else "${it}f" } ?: "0.0f"
+        fun double(value: Any?): String = (value as? Number)?.toDouble()?.let { if (it == it.toLong().toDouble()) "${it.toLong()}.0" else it.toString() } ?: "0.0"
+        val out = StringBuilder()
+        out.appendLine("// Generated from data/teufel/commands.json by the generateTeufelTables task. Do not edit.")
+        out.appendLine("package io.github.omegadestroyer.pairfree.protocol.teufel")
+        out.appendLine()
+        out.appendLine("import io.github.omegadestroyer.pairfree.protocol.Form")
+        out.appendLine()
+        out.appendLine("public object TeufelWire {")
+        (data["wire"] as Map<*, *>).forEach { (k, v) ->
+            if (v is String) out.appendLine("    public const val $k: String = ${quote(v)}")
+            else out.appendLine("    public const val $k: Int = ${num(v)}")
+        }
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("public object TeufelCommands {")
+        list(data["commands"]).forEach { entry ->
+            val c = entry as Map<*, *>
+            out.appendLine("    public const val ${c["const"]}: Int = ${num(c["value"])}")
+        }
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("public data class TeufelPadPoint(public val name: String, public val x: Float, public val y: Float)")
+        out.appendLine("public data class TeufelExtraBand(public val gainDb: Double, public val hz: Int, public val q: Double)")
+        out.appendLine("public data class TeufelPadSpec(")
+        out.appendLine("    public val baseDb: Double, public val bassMin: Int, public val bassMax: Int, public val piecewiseBass: Boolean,")
+        out.appendLine("    public val midMax: Int, public val trebleMin: Int, public val trebleMax: Int,")
+        out.appendLine("    public val independent: Boolean, public val headroom: Boolean, public val negativeHeadroom: Boolean,")
+        out.appendLine("    public val extras: List<TeufelExtraBand>,")
+        out.appendLine(")")
+        out.appendLine("public data class TeufelBandTuning(public val gainDb: Double, public val q: Double, public val hz: Int)")
+        out.appendLine("public data class TeufelP2Preset(public val name: String, public val gains: List<Double>)")
+        out.appendLine("public data class TeufelModel(")
+        out.appendLine("    public val name: String,")
+        out.appendLine("    public val names: List<String>,")
+        out.appendLine("    public val family: TeufelFamily,")
+        out.appendLine("    public val form: Form,")
+        out.appendLine("    public val built: Boolean,")
+        out.appendLine("    public val features: Set<TeufelFeature>,")
+        out.appendLine("    public val colours: List<Int>,")
+        out.appendLine("    public val transport: String,")
+        out.appendLine("    public val pad: TeufelPadSpec?,")
+        out.appendLine("    public val tuning: List<TeufelBandTuning>,")
+        out.appendLine("    public val customGroup: Int,")
+        out.appendLine("    public val p2Presets: List<TeufelP2Preset>,")
+        out.appendLine("    public val batteryTable: TeufelBatteryTable,")
+        out.appendLine(")")
+        out.appendLine()
+        out.appendLine("public object TeufelTables {")
+        val tables = data["tables"] as Map<*, *>
+        val autoOff = list(tables["AUTO_OFF"]).joinToString(", ") { entry ->
+            val pair = entry as List<*>
+            "Pair(${quote(pair[0])}, ${num(pair[1])})"
+        }
+        out.appendLine("    public val AUTO_OFF: List<Pair<String, Int>> = listOf($autoOff)")
+        val points = list(tables["PAD_POINTS"]).joinToString(", ") { entry ->
+            val p = entry as List<*>
+            "TeufelPadPoint(${quote(p[0])}, ${float(p[1])}, ${float(p[2])})"
+        }
+        out.appendLine("    public val PAD_POINTS: List<TeufelPadPoint> = listOf($points)")
+        tables.forEach { (name, value) ->
+            if (name == "AUTO_OFF" || name == "PAD_POINTS") return@forEach
+            val entries = (value as Map<*, *>).entries.joinToString(", ") { (option, code) -> "${num(code)} to ${quote(option)}" }
+            out.appendLine("    public val $name: Map<Int, String> = mapOf($entries)")
+        }
+        val colours = list(data["colours"]).joinToString(", ") { entry ->
+            val c = entry as Map<*, *>
+            "${num(c["id"])} to ${quote("c" + num(c["id"]))}"
+        }
+        out.appendLine("    public val COLOUR_OPTIONS: Map<Int, String> = mapOf($colours)")
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("public object TeufelModels {")
+        out.appendLine("    public val ALL: List<TeufelModel> = listOf(")
+        list(data["models"]).forEach { entry ->
+            val m = entry as Map<*, *>
+            val names = list(m["names"]).joinToString(", ", "listOf(", ")") { quote(it) }
+            val features = list(m["features"]).joinToString(", ", "setOf(", ")") { "TeufelFeature.$it" }
+            val cols = list(m["colours"]).joinToString(", ", "listOf(", ")") { num(it) }
+            val pad = m["pad"] as? Map<*, *>
+            val padText = if (pad == null) "null" else {
+                val extras = list(pad["extras"]).joinToString(", ", "listOf(", ")") { e ->
+                    val x = e as Map<*, *>
+                    "TeufelExtraBand(${double(x["gainDb"])}, ${num(x["hz"])}, ${double(x["q"])})"
+                }
+                "TeufelPadSpec(${double(pad["baseDb"])}, ${num(pad["bassMin"])}, ${num(pad["bassMax"])}, ${pad["piecewiseBass"]}, " +
+                    "${num(pad["midMax"])}, ${num(pad["trebleMin"])}, ${num(pad["trebleMax"])}, ${pad["independent"]}, ${pad["headroom"]}, ${pad["negativeHeadroom"]}, $extras)"
+            }
+            val tuning = list(m["tuning"]).joinToString(", ", "listOf(", ")") { e ->
+                val x = e as Map<*, *>
+                "TeufelBandTuning(${double(x["gainDb"])}, ${double(x["q"])}, ${num(x["hz"])})"
+            }
+            val presets = (m["p2Presets"] as? Map<*, *>)?.entries?.joinToString(", ", "listOf(", ")") { (name, gains) ->
+                val g = list(gains).joinToString(", ") { double(it) }
+                "TeufelP2Preset(${quote(name)}, listOf($g))"
+            } ?: "emptyList()"
+            out.appendLine("        TeufelModel(${quote(m["name"])}, $names, TeufelFamily.${(m["family"] as String).uppercase()}, Form.${m["form"]}, ${m["built"]}, $features, $cols, ${quote(m["transport"])}, $padText, $tuning, ${num(m["customGroup"] ?: 0)}, $presets, TeufelBatteryTable.${m["batteryTable"] ?: "DEFAULT"}),")
+        }
+        out.appendLine("    )")
+        out.appendLine()
+        out.appendLine("    /** The product whose Bluetooth name is [name] (case and surrounding space do not count), or null. */")
+        out.appendLine("    public fun fromName(name: String): TeufelModel? = ALL.firstOrNull { m -> m.names.any { it.equals(name.trim(), ignoreCase = true) } }")
+        out.appendLine("}")
+        val dir = outputDir.get().asFile.resolve("io/github/omegadestroyer/pairfree/protocol/teufel")
+        dir.mkdirs()
+        dir.resolve("TeufelTables.kt").writeText(out.toString())
+    }
+}
+
+val generateTeufelTables = tasks.register<GenerateTeufelTables>("generateTeufelTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/teufel/commands.json")
+    outputDir = layout.buildDirectory.dir("generated/teufel")
+}

@@ -15,14 +15,36 @@ import io.github.omegadestroyer.pairfree.protocol.oneplus.RealmeAirTalk
 import io.github.omegadestroyer.pairfree.protocol.oneplus.RealmeWmTalk
 import io.github.omegadestroyer.pairfree.protocol.oneplus.WmFrame
 import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
+import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
 
 /** OnePlus and OPPO, over HeyMelody's protocol (docs/oneplus/PROTOCOL.md). */
 object OneplusSpec : BrandSpec(Brand.ONEPLUS) {
-    override val officialApp = "HeyMelody or realme Link"
+    override val officialApp = "HeyMelody or realme Link"
 
     override val rows get() = io.github.omegadestroyer.pairfree.rows.OneplusRows.data
 
     override fun eqNote(device: Paired): EqNote = EqNote.ONEPLUS
+
+    override val mayHaveNoise: Boolean get() = true
+
+    /**
+     * The noise choices from the model's own table (issue #416: the notification's, the widget's and the tile's noise button did nothing on a Nord Buds 4 Pro,
+     * because this brand gave none and the default is "the model has none"). Models on realme's Airoha or serial stacks, whose modes only the earbuds report, say null
+     * and are left to the choices cached from the last connection.
+     */
+    override fun noiseOffline(device: Paired): List<NoiseChoice>? {
+        val model = OneplusModels.byId(device.model ?: "") ?: OneplusModels.fromName(device.name) ?: return null
+        if (model.airoha || model.wm.isNotEmpty()) return null
+        val kinds = model.noise.map { it.type }.toSet()
+        val cancelling = "noise_cancelling" in kinds
+        val transparency = "transparency" in kinds
+        return when {
+            cancelling && transparency -> three()
+            cancelling -> listOf(OFF, NoiseChoice("anc"))
+            transparency -> listOf(OFF, NoiseChoice("transparency"))
+            else -> emptyList()
+        }
+    }
 
     /**
      * HeyMelody's app allows two services (`WhitelistRepositoryServerImpl`): the protocol's `079A`, else `00001107`, which is all some earbuds list (the Enco Buds2 Pro,

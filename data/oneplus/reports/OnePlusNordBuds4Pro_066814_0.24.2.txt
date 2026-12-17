@@ -1,0 +1,14 @@
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Brand:           OnePlus / OPPO (HeyMelody protocol)
+Model:           OnePlus Nord Buds 4 Pro
+Product id:      066814
+Capability bits: 0 1 2 3 4 5 6 7 8 9 10 12 13 14 17 20 22 25 27 29 30 31 34 37 38 41 42 43 48 49 50 56 57 58 59 63
+App:             PairFree 0.24.2
+OS:              Android 14 (API 34, realme, build UKQ1.230924.001)
+Captured:        2026-12-16 15:30 UTC
+
+(issue #416, CEBRIGTX; firmware 158.158.105 as shown in the HeyMelody app. Other settings work, the status notification's noise button does nothing.)

@@ -1,0 +1,70 @@
+[
+  {
+    "name": "KZ Carol",
+    "kind": "earbuds",
+    "bluetooth_names": [
+      "Carol"
+    ],
+    "product_ids": [],
+    "product_id_source": "Runtime device fields: TargetInfo attr10 (ATTR_TYPE_VID_AND_PID) and ADV attr6 (ADV_TYPE_PRODUCT_MESSAGE) carry vid, uid and pid as 16-bit big-endian fields (ParseHelper.parseTargetInfo case 10 and parseADVInfo case 6); ProductUtil/ProductCacheManager selects the product config by (vid, uid, pid) and the sdkType fallback asset. No static product ids are bundled for this model.",
+    "chip": "JieLi RCSP via com.yj.jie_li wrapper over bundled JieLi SDK (libjl_bluetooth.so/libjl_enc.so); Qualcomm GAIA plugin com.yj.qualcomm_re also bundled, no model binding in APK",
+    "features": [
+      "battery status and charging bits",
+      "noise modes Close/Noise reduction/Transparency with per-mode 16-bit levels",
+      "seven equalizer presets and ten-band custom equalizer",
+      "high and bass gain",
+      "find headphones sound",
+      "device name read and non-immediate write",
+      "button settings (Left/Right, Single Tap/Double Tap action, function labels from bundled product asset)",
+      "work mode (Normal Mode/Gaming Mode)",
+      "mic channel (Automatic/Always Left Ear/Always Right Ear)",
+      "in-ear detection read",
+      "LED settings read",
+      "volume read and write",
+      "Qualcomm GAIA V1/V2 custom info and V3 music processing exposed by bundled qualcomm_re plugin (binding to this model not established in APK)"
+    ],
+    "evidence": [
+      "assets/jiLi/carol/1.jpg..13.jpg listed in Flutter AssetManifest and Dart string pool label Carol",
+      "assets/ac693x_headset_json.txt and assets/ac697x_headset_json.txt bundled product tables key_settings/key_action/key_function/key_num/work_mode/mic_channel/led_settings",
+      "com.jieli.bluetooth.tool.ParseHelper parseTargetInfo/parseADVInfo/parseADVInfo product attributes",
+      "com.yj.jie_li.MethodChannelImpl method switch",
+      "com.yj.qualcomm_re.MethodCallHandlerImpl method switch"
+    ],
+    "status": "read",
+    "note": "No Krio model exists in the APK; only Carol and Carol Pro asset folders and Dart labels are present."
+  },
+  {
+    "name": "KZ Carol Pro",
+    "kind": "earbuds",
+    "bluetooth_names": [
+      "Carol Pro"
+    ],
+    "product_ids": [],
+    "product_id_source": "Runtime device fields: TargetInfo attr10 (ATTR_TYPE_VID_AND_PID) and ADV attr6 (ADV_TYPE_PRODUCT_MESSAGE) carry vid, uid and pid as 16-bit big-endian fields (ParseHelper.parseTargetInfo case 10 and parseADVInfo case 6); ProductUtil/ProductCacheManager selects the product config by (vid, uid, pid) and the sdkType fallback asset. No static product ids are bundled for this model.",
+    "chip": "JieLi RCSP via com.yj.jie_li wrapper over bundled JieLi SDK (libjl_bluetooth.so/libjl_enc.so); Qualcomm GAIA plugin com.yj.qualcomm_re also bundled, no model binding in APK",
+    "features": [
+      "battery status and charging bits",
+      "noise modes Close/Noise reduction/Transparency with per-mode 16-bit levels",
+      "seven equalizer presets and ten-band custom equalizer",
+      "high and bass gain",
+      "find headphones sound",
+      "device name read and non-immediate write",
+      "button settings (Left/Right, Single Tap/Double Tap action, function labels from bundled product asset)",
+      "work mode (Normal Mode/Gaming Mode)",
+      "mic channel (Automatic/Always Left Ear/Always Right Ear)",
+      "in-ear detection read",
+      "LED settings read",
+      "volume read and write",
+      "Qualcomm GAIA V1/V2 custom info and V3 music processing exposed by bundled qualcomm_re plugin (binding to this model not established in APK)"
+    ],
+    "evidence": [
+      "assets/jiLi/carol_pro/1.jpg..14.jpg listed in Flutter AssetManifest and Dart string pool label Carol Pro",
+      "assets/ac693x_headset_json.txt and assets/ac697x_headset_json.txt bundled product tables key_settings/key_action/key_function/key_num/work_mode/mic_channel/led_settings",
+      "com.jieli.bluetooth.tool.ParseHelper parseTargetInfo/parseADVInfo product attributes",
+      "com.yj.jie_li.MethodChannelImpl method switch",
+      "com.yj.qualcomm_re.MethodCallHandlerImpl method switch"
+    ],
+    "status": "read",
+    "note": "The extra carol_pro/14.jpg compared with carol/13.jpg is the only model-specific asset difference."
+  }
+]

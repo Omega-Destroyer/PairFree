@@ -551,6 +551,7 @@ object Brands {
             YandexSpec, BeyerdynamicSpec,
             TeufelSpec,
             MotorolaSpec,
+            KzSpec,
         )
     }
 

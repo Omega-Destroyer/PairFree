@@ -80,6 +80,7 @@ internal object VendorNames {
         "Copenhagen" to R.string.vendor_copenhagen,
         "Country" to R.string.vendor_country,
         "Crisp highs" to R.string.vendor_crisp_highs,
+        "Custom" to R.string.vendor_custom,
         "Dance" to R.string.vendor_dance,
         "Deep" to R.string.preset_name_deep,
         "Deep 1" to R.string.preset_name_deep_1,

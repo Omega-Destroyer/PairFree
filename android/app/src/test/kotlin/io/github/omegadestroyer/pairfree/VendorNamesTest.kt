@@ -79,6 +79,7 @@ class VendorNamesTest {
         vendor.add("Baseus", io.github.omegadestroyer.pairfree.protocol.baseus.BaseusMh1Talk().eqPresetNames)
         vendor.add("Baseus", io.github.omegadestroyer.pairfree.protocol.baseus.BaseusSleepTalk().eqPresetNames)
         vendor.add("beyerdynamic", io.github.omegadestroyer.pairfree.protocol.beyerdynamic.BeyerModels.presetNames)
+        vendor.add("KZ", io.github.omegadestroyer.pairfree.protocol.kz.KzTables.EQ_PRESET_NAMES)
         vendor.keys.removeAll(own.keys)
     }
 

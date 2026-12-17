@@ -1,0 +1,95 @@
+{
+  "identification": "Two transport stacks are bundled. JieLi path: com.yj.jie_li plugin method channel jie_li starts a filtered BLE scan through RCSPController.startBleScan(30000) using BluetoothOption scanFilterData JLAISDK and default bleScanStrategy 1 (JieLi 29-byte hash advertisement accepted first, then flag-filtered advertisement requiring flagContent JLAISDK and pairedFlag 0 or matching phone virtual address); service UUID 0000ae00-0000-1000-8000-00805f9b34fb, write characteristic 0000ae01-0000-1000-8000-00805f9b34fb, notification characteristic 0000ae02-0000-1000-8000-00805f9b34fb; BTRcspHelper connects classic profile to EDR address carried in the BLE advertisement when deviceType is 2 or 3, otherwise uses connectWay/address, and then opens RCSP over the connection with SPP UUID 00001101-0000-1000-8000-00805f9b34fb as SDK default. No Bluetooth device name matching is done. Qualcomm path: com.yj.qualcomm_re plugin method channel qualcomm_re runs Android discovery including classic discovery and GATT, but CentralManager.getConnectedDevice only calls connect for an already system-connected CLASSIC device, then TransportManagerImpl uses RfcommClient UUIDs SPP 00001101-0000-1000-8000-00805f9b34fb or GAIA legacy 00001107-d102-11e1-9b23-00025b00a5a5, or LeGattClient service 00001100-d102-11e1-9b23-00025b00a5a5 with command characteristic 00001101-d102-11e1-9b23-00025b00a5a5, response characteristic 00001102-d102-11e1-9b23-00025b00a5a5 and data characteristic 00001103-d102-11e1-9b23-00025b00a5a5. Product config is selected at runtime by TargetInfo attr10 / ADV attr6 vid uid pid and ProductUtil sdkType fallback assets; Flutter assets list only carol and carol_pro folders. Protocol families in this package: jieli-rcsp and qualcomm-gaia.",
+  "products": [
+    {
+      "name": "KZ Carol",
+      "kind": "earbuds",
+      "transport": [
+        "ble",
+        "classic"
+      ],
+      "protocol": "jieLi-rcsp",
+      "identify": {
+        "via": "service",
+        "service_uuid": "0000ae00-0000-1000-8000-00805f9b34fb",
+        "write_uuid": "0000ae01-0000-1000-8000-00805f9b34fb",
+        "notify_uuid": "0000ae02-0000-1000-8000-00805f9b34fb",
+        "advertisement_filter": "JLAISDK flag content in manufacturer data or 29-byte JieLi hash manufacturer data with company id; paired flag or phone virtual address; no device name filter",
+        "classic_spp_uuid": "00001101-0000-1000-8000-00805f9b34fb",
+        "bluetooth_name": "Carol"
+      },
+      "features": [
+        "battery",
+        "noise_mode",
+        "noise_level",
+        "equalizer_preset",
+        "equalizer_custom",
+        "high_gain",
+        "bass_gain",
+        "find_device",
+        "device_name",
+        "button_settings",
+        "work_mode",
+        "mic_channel",
+        "in_ear_detection",
+        "led_settings",
+        "volume"
+      ],
+      "eq_route": "rcsp:get_sys_info_attr4_attr12_set_sys_info_attr4",
+      "evidence": [
+        "assets/jiLi/carol/ folder and AssetManifest; Dart string Carol",
+        "com.jieli.bluetooth.bean.BluetoothOption createDefaultOption UUID_SERVICE/UUID_WRITE/UUID_NOTIFICATION and scanFilterData JLAISDK",
+        "com.yj.jie_li.state.DeviceConnectState.startScan; com.jieli.bluetooth.impl.BluetoothDiscovery.filterDevice; com.jieli.bluetooth.utils.ParseDataUtil.isFilterBleDevice",
+        "com.jieli.bluetooth.manager.bluetooth.rcsp.BTRcspHelper.connectDeviceByMessage",
+        "com.yj.jie_li.manager.CentralManager; com.jieli.bluetooth.constant.BluetoothConstant UUID_SPP"
+      ],
+      "status": "inferred",
+      "note": "Transport, scan filter, UUIDs and command layouts are read from code; association of the Carol asset/model name with the JieLi plugin path is inferred from bundled assets and plugin architecture. Runtime product ids come from the device. Qualcomm GAIA plugin is also bundled with no model binding in APK."
+    },
+    {
+      "name": "KZ Carol Pro",
+      "kind": "earbuds",
+      "transport": [
+        "ble",
+        "classic"
+      ],
+      "protocol": "jieLi-rcsp",
+      "identify": {
+        "via": "service",
+        "service_uuid": "0000ae00-0000-1000-8000-00805f9b34fb",
+        "write_uuid": "0000ae01-0000-1000-8000-00805f9b34fb",
+        "notify_uuid": "0000ae02-0000-1000-8000-00805f9b34fb",
+        "advertisement_filter": "JLAISDK flag content in manufacturer data or 29-byte JieLi hash manufacturer data with company id; paired flag or phone virtual address; no device name filter",
+        "classic_spp_uuid": "00001101-0000-1000-8000-00805f9b34fb",
+        "bluetooth_name": "Carol Pro"
+      },
+      "features": [
+        "battery",
+        "noise_mode",
+        "noise_level",
+        "equalizer_preset",
+        "equalizer_custom",
+        "high_gain",
+        "bass_gain",
+        "find_device",
+        "device_name",
+        "button_settings",
+        "work_mode",
+        "mic_channel",
+        "in_ear_detection",
+        "led_settings",
+        "volume"
+      ],
+      "eq_route": "rcsp:get_sys_info_attr4_attr12_set_sys_info_attr4",
+      "evidence": [
+        "assets/jiLi/carol_pro/ folder and AssetManifest; Dart string Carol Pro",
+        "com.jieli.bluetooth.bean.BluetoothOption createDefaultOption UUID_SERVICE/UUID_WRITE/UUID_NOTIFICATION and scanFilterData JLAISDK",
+        "com.yj.jie_li.state.DeviceConnectState.startScan; com.jieli.bluetooth.impl.BluetoothDiscovery.filterDevice; com.jieli.bluetooth.utils.ParseDataUtil.isFilterBleDevice",
+        "com.jieli.bluetooth.manager.bluetooth.rcsp.BTRcspHelper.connectDeviceByMessage",
+        "com.yj.jie_li.manager.CentralManager; com.jieli.bluetooth.constant.BluetoothConstant UUID_SPP"
+      ],
+      "status": "inferred",
+      "note": "Transport, scan filter, UUIDs and command layouts are read from code; association of the Carol Pro asset/model name with the JieLi plugin path is inferred from bundled assets and plugin architecture. Runtime product ids come from the device. Qualcomm GAIA plugin is also bundled with no model binding in APK."
+    }
+  ]
+}

@@ -1,0 +1,3969 @@
+[
+  {
+    "id": "rcsp:cmd_1",
+    "name": "CMD_DATA",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 1 (CMD_DATA); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_DATA=1",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_DATA is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 1
+  },
+  {
+    "id": "rcsp:cmd_2",
+    "name": "CMD_GET_TARGET_FEATURE_MAP",
+    "direction": "read",
+    "payload": "JieLi RCSP opcode 2 (CMD_GET_TARGET_FEATURE_MAP); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_GET_TARGET_FEATURE_MAP=2",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_GET_TARGET_FEATURE_MAP is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 2
+  },
+  {
+    "id": "rcsp:cmd_3",
+    "name": "CMD_GET_TARGET_INFO",
+    "direction": "read",
+    "payload": "JieLi RCSP command 3 GET_TARGET_INFO; frame fe dc ba c0 03 00 06 01 ff ff ff ff 00 ef requests every target attribute with GetTargetInfoParam [mask u32 BE = 0xffffffff][platform u8 = 0x00].",
+    "values": {},
+    "reply": "Response flags 0x00, body [status u8][sequence u8][LTV attributes len/type/value...]; ParseHelper.parseTargetInfo decodes types 0-20 and 31.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_GET_TARGET_INFO=3",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "opcode": 3
+  },
+  {
+    "id": "rcsp:cmd_4",
+    "name": "CMD_RECEIVE_SPEECH_START",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 4 (CMD_RECEIVE_SPEECH_START); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_RECEIVE_SPEECH_START=4",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_RECEIVE_SPEECH_START is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 4
+  },
+  {
+    "id": "rcsp:cmd_5",
+    "name": "CMD_RECEIVE_SPEECH_STOP",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 5 (CMD_RECEIVE_SPEECH_STOP); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_RECEIVE_SPEECH_STOP=5",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_RECEIVE_SPEECH_STOP is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 5
+  },
+  {
+    "id": "rcsp:cmd_6",
+    "name": "CMD_DISCONNECT_CLASSIC_BLUETOOTH",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 6 (CMD_DISCONNECT_CLASSIC_BLUETOOTH); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_DISCONNECT_CLASSIC_BLUETOOTH=6",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_DISCONNECT_CLASSIC_BLUETOOTH is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 6
+  },
+  {
+    "id": "rcsp:cmd_7",
+    "name": "CMD_GET_SYS_INFO",
+    "direction": "read",
+    "payload": "JieLi RCSP command 7 GET_SYS_INFO; body [sequence u8][function u8 = 0xff public][mask u32 BE]; masks used: battery 0x00000001, volume 0x00000002, device info 0x00000004, EQ value 0x00000010, light 0x00000080, high/bass 0x00000800, EQ preset 0x00001000, EQ preset+value 0x00001010, current voice mode 0x00002000, all voice modes 0x00004000, adaptive ANC 0x00200000, double connection 0x08000000.",
+    "values": {},
+    "reply": "Response flags 0x00, body [status u8][sequence u8][LTV attrs len/type/value...]; RcspDataHandler.parsePublicData decodes attribute types 0-27.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_GET_SYS_INFO=7",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "opcode": 7
+  },
+  {
+    "id": "rcsp:cmd_8",
+    "name": "CMD_SET_SYS_INFO",
+    "direction": "write",
+    "payload": "JieLi RCSP command 8 SET_SYS_INFO; body [sequence u8][function u8 = 0xff public][AttrBean len/type/data...]; AttrBean length byte = data length + 1, type byte = attribute id, then data.",
+    "values": {},
+    "reply": "Response flags 0x00, body [status u8][sequence u8][optional LTV]; status 0 success.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_SET_SYS_INFO=8",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "opcode": 8
+  },
+  {
+    "id": "rcsp:cmd_9",
+    "name": "CMD_SYS_INFO_AUTO_UPDATE",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 9 (CMD_SYS_INFO_AUTO_UPDATE); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_SYS_INFO_AUTO_UPDATE=9",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_SYS_INFO_AUTO_UPDATE is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 9
+  },
+  {
+    "id": "rcsp:cmd_10",
+    "name": "CMD_PHONE_CALL_REQUEST",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 10 (CMD_PHONE_CALL_REQUEST); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_PHONE_CALL_REQUEST=10",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_PHONE_CALL_REQUEST is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 10
+  },
+  {
+    "id": "rcsp:cmd_11",
+    "name": "CMD_SWITCH_DEVICE_REQUEST",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 11 (CMD_SWITCH_DEVICE_REQUEST); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_SWITCH_DEVICE_REQUEST=11",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_SWITCH_DEVICE_REQUEST is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 11
+  },
+  {
+    "id": "rcsp:cmd_12",
+    "name": "CMD_START_FILE_BROWSE",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 12 (CMD_START_FILE_BROWSE); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_START_FILE_BROWSE=12",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_START_FILE_BROWSE is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 12
+  },
+  {
+    "id": "rcsp:cmd_13",
+    "name": "CMD_STOP_FILE_BROWSE",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 13 (CMD_STOP_FILE_BROWSE); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_STOP_FILE_BROWSE=13",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_STOP_FILE_BROWSE is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 13
+  },
+  {
+    "id": "rcsp:cmd_14",
+    "name": "CMD_FUNCTION",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 14 (CMD_FUNCTION); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_FUNCTION=14",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_FUNCTION is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 14
+  },
+  {
+    "id": "rcsp:cmd_15",
+    "name": "CMD_LRC_GET_START",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 15 (CMD_LRC_GET_START); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_LRC_GET_START=15",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_LRC_GET_START is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 15
+  },
+  {
+    "id": "rcsp:cmd_16",
+    "name": "CMD_LRC_GET_STOP",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 16 (CMD_LRC_GET_STOP); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_LRC_GET_STOP=16",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_LRC_GET_STOP is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 16
+  },
+  {
+    "id": "rcsp:cmd_17",
+    "name": "CMD_LRC_PUSH_START_TTS",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 17 (CMD_LRC_PUSH_START_TTS); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_LRC_PUSH_START_TTS=17",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_LRC_PUSH_START_TTS is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 17
+  },
+  {
+    "id": "rcsp:cmd_18",
+    "name": "CMD_START_PERIPHERALS_SCAN",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 18 (CMD_START_PERIPHERALS_SCAN); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_START_PERIPHERALS_SCAN=18",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_START_PERIPHERALS_SCAN is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 18
+  },
+  {
+    "id": "rcsp:cmd_19",
+    "name": "CMD_UPDATE_PERIPHERALS_RESULT",
+    "direction": "notification",
+    "payload": "JieLi RCSP opcode 19 (CMD_UPDATE_PERIPHERALS_RESULT); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_UPDATE_PERIPHERALS_RESULT=19",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_UPDATE_PERIPHERALS_RESULT is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 19
+  },
+  {
+    "id": "rcsp:cmd_20",
+    "name": "CMD_STOP_PERIPHERALS_SCAN",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 20 (CMD_STOP_PERIPHERALS_SCAN); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_STOP_PERIPHERALS_SCAN=20",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_STOP_PERIPHERALS_SCAN is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 20
+  },
+  {
+    "id": "rcsp:cmd_22",
+    "name": "CMD_START_FILE_TRANSFER",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 22 (CMD_START_FILE_TRANSFER); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_START_FILE_TRANSFER=22",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_START_FILE_TRANSFER is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 22
+  },
+  {
+    "id": "rcsp:cmd_23",
+    "name": "CMD_STOP_FILE_TRANSFER",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 23 (CMD_STOP_FILE_TRANSFER); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_STOP_FILE_TRANSFER=23",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_STOP_FILE_TRANSFER is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 23
+  },
+  {
+    "id": "rcsp:cmd_24",
+    "name": "CMD_NOTIFY_FILE_TRANSFER_OP",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 24 (CMD_NOTIFY_FILE_TRANSFER_OP); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_NOTIFY_FILE_TRANSFER_OP=24",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_NOTIFY_FILE_TRANSFER_OP is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 24
+  },
+  {
+    "id": "rcsp:cmd_25",
+    "name": "CMD_SEARCH_DEVICE",
+    "direction": "write",
+    "payload": "JieLi RCSP command 25 CMD_SEARCH_DEVICE; SearchDevParam 6 bytes [type u8][op u8][timeout u16 BE seconds][way u8][player u8]: type 1 starts with op 1 and timeout 60 s and way selected by playFlag, type 2 with op 0 stops; local RingHandler plays 60000 ms.",
+    "values": {},
+    "reply": "Response flags 0x00, body [status u8][sequence u8]; status 0 starts the local ring for 60000 ms.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_SEARCH_DEVICE=25",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "opcode": 25
+  },
+  {
+    "id": "rcsp:cmd_26",
+    "name": "CMD_EXTERNAL_FLASH_IO_CTRL",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 26 (CMD_EXTERNAL_FLASH_IO_CTRL); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_EXTERNAL_FLASH_IO_CTRL=26",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_EXTERNAL_FLASH_IO_CTRL is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 26
+  },
+  {
+    "id": "rcsp:cmd_27",
+    "name": "CMD_START_LARGE_FILE_TRANSFER",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 27 (CMD_START_LARGE_FILE_TRANSFER); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_START_LARGE_FILE_TRANSFER=27",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_START_LARGE_FILE_TRANSFER is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 27
+  },
+  {
+    "id": "rcsp:cmd_28",
+    "name": "CMD_STOP_LARGE_FILE_TRANSFER",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 28 (CMD_STOP_LARGE_FILE_TRANSFER); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_STOP_LARGE_FILE_TRANSFER=28",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_STOP_LARGE_FILE_TRANSFER is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 28
+  },
+  {
+    "id": "rcsp:cmd_29",
+    "name": "CMD_LARGE_FILE_TRANSFER_OP",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 29 (CMD_LARGE_FILE_TRANSFER_OP); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_LARGE_FILE_TRANSFER_OP=29",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_LARGE_FILE_TRANSFER_OP is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 29
+  },
+  {
+    "id": "rcsp:cmd_30",
+    "name": "CMD_CANCEL_LARGE_FILE_TRANSFER",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 30 (CMD_CANCEL_LARGE_FILE_TRANSFER); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_CANCEL_LARGE_FILE_TRANSFER=30",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_CANCEL_LARGE_FILE_TRANSFER is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 30
+  },
+  {
+    "id": "rcsp:cmd_31",
+    "name": "CMD_FILE_BROWSE_DELETE",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 31 (CMD_FILE_BROWSE_DELETE); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_FILE_BROWSE_DELETE=31",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "never_send": true,
+    "opcode": 31
+  },
+  {
+    "id": "rcsp:cmd_32",
+    "name": "CMD_LARGE_FILE_TRANSFER_GET_NAME",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 32 (CMD_LARGE_FILE_TRANSFER_GET_NAME); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_LARGE_FILE_TRANSFER_GET_NAME=32",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_LARGE_FILE_TRANSFER_GET_NAME is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 32
+  },
+  {
+    "id": "rcsp:cmd_33",
+    "name": "CMD_NOTIFY_PREPARE_ENV",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 33 (CMD_NOTIFY_PREPARE_ENV); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_NOTIFY_PREPARE_ENV=33",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_NOTIFY_PREPARE_ENV is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 33
+  },
+  {
+    "id": "rcsp:cmd_34",
+    "name": "CMD_FORMAT_DEVICE",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 34 (CMD_FORMAT_DEVICE); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_FORMAT_DEVICE=34",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "never_send": true,
+    "opcode": 34
+  },
+  {
+    "id": "rcsp:cmd_35",
+    "name": "CMD_DELETE_FILE_BY_NAME",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 35 (CMD_DELETE_FILE_BY_NAME); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_DELETE_FILE_BY_NAME=35",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "never_send": true,
+    "opcode": 35
+  },
+  {
+    "id": "rcsp:cmd_36",
+    "name": "CMD_READ_FILE_FROM_DEVICE",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 36 (CMD_READ_FILE_FROM_DEVICE); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_READ_FILE_FROM_DEVICE=36",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_READ_FILE_FROM_DEVICE is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 36
+  },
+  {
+    "id": "rcsp:cmd_37",
+    "name": "CMD_RTC_EXPAND",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 37 (CMD_RTC_EXPAND); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_RTC_EXPAND=37",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_RTC_EXPAND is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 37
+  },
+  {
+    "id": "rcsp:cmd_49",
+    "name": "CMD_QUERY_CONNECTED_PHONE_BT_INFO",
+    "direction": "read",
+    "payload": "JieLi RCSP opcode 49 (CMD_QUERY_CONNECTED_PHONE_BT_INFO); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_QUERY_CONNECTED_PHONE_BT_INFO=49",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_QUERY_CONNECTED_PHONE_BT_INFO is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 49
+  },
+  {
+    "id": "rcsp:cmd_192",
+    "name": "CMD_ADV_SETTINGS",
+    "direction": "write",
+    "payload": "JieLi RCSP command 192 CMD_ADV_SETTINGS (ADV settings); body [sequence u8][LTV payload len/type/value...]; LTV length byte includes the type byte; types are ADV attr ids 0-10.",
+    "values": {},
+    "reply": "Response flags 0x00, body [status u8][sequence u8][optional LTV]; status 0 success.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_ADV_SETTINGS=192",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "opcode": 192
+  },
+  {
+    "id": "rcsp:cmd_193",
+    "name": "CMD_ADV_GET_INFO",
+    "direction": "read",
+    "payload": "JieLi RCSP command 193 CMD_ADV_GET_INFO; body [sequence u8][mask u32 BE]; mask 0xffffffff requests all ADV attributes.",
+    "values": {},
+    "reply": "Response flags 0x00, body [status u8][sequence u8][LTV attrs len/type/value...]; ParseHelper.parseADVInfo decodes types 0-10.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_ADV_GET_INFO=193",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "opcode": 193
+  },
+  {
+    "id": "rcsp:cmd_194",
+    "name": "CMD_ADV_DEVICE_NOTIFY",
+    "direction": "notification",
+    "payload": "JieLi RCSP opcode 194 (CMD_ADV_DEVICE_NOTIFY); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_ADV_DEVICE_NOTIFY=194",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_ADV_DEVICE_NOTIFY is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 194
+  },
+  {
+    "id": "rcsp:cmd_195",
+    "name": "CMD_ADV_NOTIFY_SETTINGS",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 195 (CMD_ADV_NOTIFY_SETTINGS); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_ADV_NOTIFY_SETTINGS=195",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_ADV_NOTIFY_SETTINGS is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 195
+  },
+  {
+    "id": "rcsp:cmd_196",
+    "name": "CMD_ADV_DEV_REQUEST_OPERATION",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 196 (CMD_ADV_DEV_REQUEST_OPERATION); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_ADV_DEV_REQUEST_OPERATION=196",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_ADV_DEV_REQUEST_OPERATION is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 196
+  },
+  {
+    "id": "rcsp:cmd_208",
+    "name": "CMD_NOTIFY_DEVICE_APP_INFO",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 208 (CMD_NOTIFY_DEVICE_APP_INFO); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_NOTIFY_DEVICE_APP_INFO=208",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_NOTIFY_DEVICE_APP_INFO is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 208
+  },
+  {
+    "id": "rcsp:cmd_209",
+    "name": "CMD_SETTINGS_COMMUNICATION_MTU",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 209 (CMD_SETTINGS_COMMUNICATION_MTU); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_SETTINGS_COMMUNICATION_MTU=209",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_SETTINGS_COMMUNICATION_MTU is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 209
+  },
+  {
+    "id": "rcsp:cmd_210",
+    "name": "CMD_RECEIVE_SPEECH_CANCEL",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 210 (CMD_RECEIVE_SPEECH_CANCEL); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_RECEIVE_SPEECH_CANCEL=210",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_RECEIVE_SPEECH_CANCEL is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 210
+  },
+  {
+    "id": "rcsp:cmd_212",
+    "name": "CMD_GET_DEV_MD5",
+    "direction": "read",
+    "payload": "JieLi RCSP opcode 212 (CMD_GET_DEV_MD5); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_GET_DEV_MD5=212",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_GET_DEV_MD5 is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 212
+  },
+  {
+    "id": "rcsp:cmd_213",
+    "name": "CMD_GET_LOW_LATENCY_SETTINGS",
+    "direction": "read",
+    "payload": "JieLi RCSP opcode 213 (CMD_GET_LOW_LATENCY_SETTINGS); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_GET_LOW_LATENCY_SETTINGS=213",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_GET_LOW_LATENCY_SETTINGS is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 213
+  },
+  {
+    "id": "rcsp:cmd_214",
+    "name": "CMD_GET_EXTERNAL_FLASH_MSG",
+    "direction": "read",
+    "payload": "JieLi RCSP opcode 214 (CMD_GET_EXTERNAL_FLASH_MSG); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_GET_EXTERNAL_FLASH_MSG=214",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_GET_EXTERNAL_FLASH_MSG is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 214
+  },
+  {
+    "id": "rcsp:cmd_216",
+    "name": "CMD_SET_DEVICE_STORAGE",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 216 (CMD_SET_DEVICE_STORAGE); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_SET_DEVICE_STORAGE=216",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_SET_DEVICE_STORAGE is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 216
+  },
+  {
+    "id": "rcsp:cmd_225",
+    "name": "CMD_OTA_GET_DEVICE_UPDATE_FILE_INFO_OFFSET",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 225 (CMD_OTA_GET_DEVICE_UPDATE_FILE_INFO_OFFSET); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_OTA_GET_DEVICE_UPDATE_FILE_INFO_OFFSET=225",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "never_send": true,
+    "opcode": 225
+  },
+  {
+    "id": "rcsp:cmd_226",
+    "name": "CMD_OTA_INQUIRE_DEVICE_IF_CAN_UPDATE",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 226 (CMD_OTA_INQUIRE_DEVICE_IF_CAN_UPDATE); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_OTA_INQUIRE_DEVICE_IF_CAN_UPDATE=226",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "never_send": true,
+    "opcode": 226
+  },
+  {
+    "id": "rcsp:cmd_227",
+    "name": "CMD_OTA_ENTER_UPDATE_MODE",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 227 (CMD_OTA_ENTER_UPDATE_MODE); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_OTA_ENTER_UPDATE_MODE=227",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "never_send": true,
+    "opcode": 227
+  },
+  {
+    "id": "rcsp:cmd_228",
+    "name": "CMD_OTA_EXIT_UPDATE_MODE",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 228 (CMD_OTA_EXIT_UPDATE_MODE); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_OTA_EXIT_UPDATE_MODE=228",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "never_send": true,
+    "opcode": 228
+  },
+  {
+    "id": "rcsp:cmd_229",
+    "name": "CMD_OTA_SEND_FIRMWARE_UPDATE_BLOCK",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 229 (CMD_OTA_SEND_FIRMWARE_UPDATE_BLOCK); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_OTA_SEND_FIRMWARE_UPDATE_BLOCK=229",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "never_send": true,
+    "opcode": 229
+  },
+  {
+    "id": "rcsp:cmd_230",
+    "name": "CMD_OTA_GET_DEVICE_REFRESH_FIRMWARE_STATUS",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 230 (CMD_OTA_GET_DEVICE_REFRESH_FIRMWARE_STATUS); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_OTA_GET_DEVICE_REFRESH_FIRMWARE_STATUS=230",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "never_send": true,
+    "opcode": 230
+  },
+  {
+    "id": "rcsp:cmd_231",
+    "name": "CMD_REBOOT_DEVICE",
+    "direction": "write",
+    "payload": "JieLi RCSP command 231 CMD_REBOOT_DEVICE; RebootDeviceParam one byte: 0 reboot, 1 shutdown (CommandBuilder.buildRebootCmd/buildShutdownCmd). NEVER_SEND.",
+    "values": {},
+    "reply": "Response flags 0x00, body [status u8][sequence u8] if any.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_REBOOT_DEVICE=231",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "never_send": true,
+    "opcode": 231
+  },
+  {
+    "id": "rcsp:cmd_232",
+    "name": "CMD_OTA_NOTIFY_UPDATE_CONTENT_SIZE",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 232 (CMD_OTA_NOTIFY_UPDATE_CONTENT_SIZE); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_OTA_NOTIFY_UPDATE_CONTENT_SIZE=232",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "never_send": true,
+    "opcode": 232
+  },
+  {
+    "id": "rcsp:cmd_240",
+    "name": "CMD_CUSTOM",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 240 (CMD_CUSTOM); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_CUSTOM=240",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_CUSTOM is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 240
+  },
+  {
+    "id": "rcsp:cmd_241",
+    "name": "CMD_PHONE_NUMBER_PLAY_MODE",
+    "direction": "write",
+    "payload": "JieLi RCSP opcode 241 (CMD_PHONE_NUMBER_PLAY_MODE); frame flags 0xc0 for request with response; body starts with sequence byte, then opcode-specific parameters as defined by the JieLi SDK command builders. No KZ MethodChannel method sends this opcode.",
+    "values": {},
+    "reply": "RCSP response flags 0x00, body [status u8][sequence u8][opcode-specific data if any].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_PHONE_NUMBER_PLAY_MODE=241",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "unused_reason": "CMD_PHONE_NUMBER_PLAY_MODE is defined in the bundled JieLi SDK and listed in Command.getValidCommandList; no KZ jie_li MethodChannel method or Flutter screen sends it (checked MethodChannelImpl method switch).",
+    "opcode": 241
+  },
+  {
+    "id": "rcsp:cmd_255",
+    "name": "CMD_EXTRA_CUSTOM",
+    "direction": "write",
+    "payload": "JieLi RCSP command 255 CMD_EXTRA_CUSTOM; CustomManager.setCustomCommand(RESTORE_TO_FACTORY_SETTINGS) sends raw 03 05 through CommandBuilder.buildCustomCmd in CustomCmd with CustomParam. NEVER_SEND.",
+    "values": {},
+    "reply": "Response flags 0x00, body [status u8][sequence u8] if any.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.jieli.bluetooth.constant.Command (jadx:com/jieli/bluetooth/constant/Command.java) and com.jieli.bluetooth.tool.ParseHelper/RcspDataHandler: Command.java line with CMD_EXTRA_CUSTOM=255",
+      "com.jieli.bluetooth.utils.CommandBuilder / com.jieli.bluetooth.tool.ParseHelper"
+    ],
+    "status": "read",
+    "never_send": true,
+    "opcode": 255
+  },
+  {
+    "id": "rcsp:composite_set_device_name_immediate_reboot",
+    "name": "set_device_name_immediate_reboot",
+    "direction": "write",
+    "payload": "HandsetManager.changeDeviceName(name, immediately=true): SetADVInfo attr1 device name LTV followed by BaseManager.rebootDevice sending rcsp:cmd_231 REBOOT_DEVICE. NEVER_SEND.",
+    "values": {},
+    "reply": "SetADVResponse status 0 then reboot acknowledgement if any.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.yj.jie_li.manager.cmd.handset.HandsetManager.changeDeviceName",
+      "com.yj.jie_li.manager.cmd.base.BaseManager.rebootDevice",
+      "com.jieli.bluetooth.utils.CommandBuilder.buildRebootCmd"
+    ],
+    "status": "read",
+    "never_send": true
+  },
+  {
+    "id": "rcsp:sysinfo_attr_0",
+    "name": "SYS_INFO_ATTR_BATTERY",
+    "direction": "read",
+    "payload": "one byte battery level 0..100; RcspDataHandler.parsePublicData calls BatteryInfo(byteToInt(attrData[0])).",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read"
+  },
+  {
+    "id": "rcsp:sysinfo_attr_1",
+    "name": "SYS_INFO_ATTR_VOLUME",
+    "direction": "read",
+    "payload": "one byte current volume; GET_SYS_INFO mask is 0x00000002 (buildGetVolumeCmd); SET_SYS_INFO attr1 data one byte target volume.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read"
+  },
+  {
+    "id": "rcsp:sysinfo_attr_2",
+    "name": "SYS_INFO_ATTR_DEVICE_STORAGE",
+    "direction": "read",
+    "payload": "device storage/status bits and 4-byte handler counters as parsed by RcspDataHandler attr2; not used by KZ wrapper.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "SYS_INFO_ATTR_DEVICE_STORAGE is parsed by the bundled JieLi SDK; KZ jie_li MethodChannel exposes no method reading or writing this attribute."
+  },
+  {
+    "id": "rcsp:sysinfo_attr_3",
+    "name": "SYS_INFO_ATTR_ERR",
+    "direction": "read",
+    "payload": "error attribute; RcspDataHandler default no-op for type 3.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "SYS_INFO_ATTR_ERR is parsed by the bundled JieLi SDK; KZ jie_li MethodChannel exposes no method reading or writing this attribute."
+  },
+  {
+    "id": "rcsp:sysinfo_attr_4",
+    "name": "SYS_INFO_ATTR_EQ",
+    "direction": "read",
+    "payload": "EQ value: byte0 has dynamic flag bit7 and preset mode bits0-6; if dynamic bit7 set byte1 is gain count and following bytes are signed gains; else bytes1..10 are ten signed band gains. SET_SYS_INFO attr4 writes this type.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read"
+  },
+  {
+    "id": "rcsp:sysinfo_attr_5",
+    "name": "SYS_INFO_ATTR_FILE_TYPE",
+    "direction": "read",
+    "payload": "file format string parsed by RcspDataHandler attr5; not used by KZ wrapper.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "SYS_INFO_ATTR_FILE_TYPE is parsed by the bundled JieLi SDK; KZ jie_li MethodChannel exposes no method reading or writing this attribute."
+  },
+  {
+    "id": "rcsp:sysinfo_attr_6",
+    "name": "SYS_INFO_ATTR_CUR_MODE_TYPE",
+    "direction": "read",
+    "payload": "current function/mode byte parsed by RcspDataHandler attr6; not used by KZ wrapper.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "SYS_INFO_ATTR_CUR_MODE_TYPE is parsed by the bundled JieLi SDK; KZ jie_li MethodChannel exposes no method reading or writing this attribute."
+  },
+  {
+    "id": "rcsp:sysinfo_attr_7",
+    "name": "SYS_INFO_ATTR_LIGHT",
+    "direction": "read",
+    "payload": "LED control: byte0 bits0-1 switch state, bits2-3 light mode, bytes1-3 color, byte4 twinkle mode, byte5 twinkle frequency, byte6 scene, bytes7-8 hue BE, byte9 saturation, byte10 luminance; CommandBuilder.buildGetLightControlInfoCmd mask 0x00000080 and buildSetLightControlInfoCmd attr7.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "SYS_INFO_ATTR_LIGHT is parsed by the bundled JieLi SDK; KZ jie_li MethodChannel exposes no method reading or writing this attribute."
+  },
+  {
+    "id": "rcsp:sysinfo_attr_8",
+    "name": "SYS_INFO_ATTR_FM_TX",
+    "direction": "read",
+    "payload": "frequency broadcast value /10.0 from bytes as parsed by RcspDataHandler attr8; not used by KZ wrapper.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "SYS_INFO_ATTR_FM_TX is parsed by the bundled JieLi SDK; KZ jie_li MethodChannel exposes no method reading or writing this attribute."
+  },
+  {
+    "id": "rcsp:sysinfo_attr_9",
+    "name": "SYS_INFO_ATTR_EMITTER_MODE",
+    "direction": "read",
+    "payload": "peripheral emitter mode byte parsed by RcspDataHandler attr9; not used by KZ wrapper.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "SYS_INFO_ATTR_EMITTER_MODE is parsed by the bundled JieLi SDK; KZ jie_li MethodChannel exposes no method reading or writing this attribute."
+  },
+  {
+    "id": "rcsp:sysinfo_attr_10",
+    "name": "SYS_INFO_ATTR_EMITTER_CONNECT_STATUS",
+    "direction": "read",
+    "payload": "emitter status byte0 plus optional 6-byte address in bytes1-6 parsed by RcspDataHandler attr10; not used by KZ wrapper.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "SYS_INFO_ATTR_EMITTER_CONNECT_STATUS is parsed by the bundled JieLi SDK; KZ jie_li MethodChannel exposes no method reading or writing this attribute."
+  },
+  {
+    "id": "rcsp:sysinfo_attr_11",
+    "name": "SYS_INFO_ATTR_HIGH_AND_BASS",
+    "direction": "read",
+    "payload": "8 bytes: bytes0-3 signed 32-bit big-endian bass, bytes4-7 signed 32-bit big-endian high (intToBigBytes(bass) then intToBigBytes(high)); SET_SYS_INFO attr11 writes same layout; defaults in UI -12/-12.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read"
+  },
+  {
+    "id": "rcsp:sysinfo_attr_12",
+    "name": "SYS_INFO_ATTR_EQ_PRESET_VALUE",
+    "direction": "read",
+    "payload": "EQ preset block: byte0 count N; next N u16 BE frequencies; then seven entries each [mode byte with bit7 dynamic][N signed gain bytes]. Default cache EqCacheUtil has seven presets modes 0-6 on DEFAULT_EQ_FREQS 31,63,125,250,500,1000,2000,4000,8000,16000.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read"
+  },
+  {
+    "id": "rcsp:sysinfo_attr_13",
+    "name": "SYS_INFO_ATTR_CURRENT_NOISE_MODE",
+    "direction": "read",
+    "payload": "9 bytes: mode u8 (0 close,1 denoise,2 transparent; VoiceMode.isValidMode), leftMax u16 BE, rightMax u16 BE, leftCurVal u16 BE, rightCurVal u16 BE. SET_SYS_INFO attr13 writes same 9-byte VoiceMode.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read"
+  },
+  {
+    "id": "rcsp:sysinfo_attr_14",
+    "name": "SYS_INFO_ATTR_ALL_NOISE_MODE",
+    "direction": "read",
+    "payload": "byte count then count 9-byte VoiceMode structures; GET_SYS_INFO mask 0x00004000; BaseManager.convertItemList orders 3 modes as [1,0,2] and 2 modes with first 0 as [second,0].",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read"
+  },
+  {
+    "id": "rcsp:sysinfo_attr_15",
+    "name": "SYS_INFO_ATTR_PHONE_STATUS",
+    "direction": "read",
+    "payload": "phone status byte parsed by RcspDataHandler attr15; not used by KZ wrapper.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "SYS_INFO_ATTR_PHONE_STATUS is parsed by the bundled JieLi SDK; KZ jie_li MethodChannel exposes no method reading or writing this attribute."
+  },
+  {
+    "id": "rcsp:sysinfo_attr_16",
+    "name": "SYS_INFO_ATTR_FIXED_LEN_DATA_FUN",
+    "direction": "read",
+    "payload": "fixed-length data bytes selected by type constants 0-4 parsed by RcspDataHandler attr16; not used by KZ wrapper.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "SYS_INFO_ATTR_FIXED_LEN_DATA_FUN is parsed by the bundled JieLi SDK; KZ jie_li MethodChannel exposes no method reading or writing this attribute."
+  },
+  {
+    "id": "rcsp:sysinfo_attr_17",
+    "name": "SYS_INFO_ATTR_SOUND_CARD_EQ_FREQ",
+    "direction": "read",
+    "payload": "sound-card EQ frequencies: count byte then count u16 BE; not used by KZ wrapper.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "SYS_INFO_ATTR_SOUND_CARD_EQ_FREQ is parsed by the bundled JieLi SDK; KZ jie_li MethodChannel exposes no method reading or writing this attribute."
+  },
+  {
+    "id": "rcsp:sysinfo_attr_18",
+    "name": "SYS_INFO_ATTR_SOUND_CARD_EQ_GAIN",
+    "direction": "read",
+    "payload": "sound-card EQ gains: length byte then signed gain bytes; not used by KZ wrapper.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "SYS_INFO_ATTR_SOUND_CARD_EQ_GAIN is parsed by the bundled JieLi SDK; KZ jie_li MethodChannel exposes no method reading or writing this attribute."
+  },
+  {
+    "id": "rcsp:sysinfo_attr_19",
+    "name": "SYS_INFO_ATTR_SOUND_CARD",
+    "direction": "read",
+    "payload": "sound-card status block parsed by RcspDataHandler attr19; not used by KZ wrapper.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "SYS_INFO_ATTR_SOUND_CARD is parsed by the bundled JieLi SDK; KZ jie_li MethodChannel exposes no method reading or writing this attribute."
+  },
+  {
+    "id": "rcsp:sysinfo_attr_20",
+    "name": "SYS_INFO_ATTR_HEARING_ASSIST",
+    "direction": "read",
+    "payload": "hearing assist block: attrData[0] command 80 or 83, bytes1-2 payload length u16 BE; command 80 has version, channels and u16 BE frequencies, command 83 has left/right status bits; not used by KZ wrapper.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "SYS_INFO_ATTR_HEARING_ASSIST is parsed by the bundled JieLi SDK; KZ jie_li MethodChannel exposes no method reading or writing this attribute."
+  },
+  {
+    "id": "rcsp:sysinfo_attr_21",
+    "name": "SYS_INFO_ATTR_ADAPTIVE_ANC",
+    "direction": "read",
+    "payload": "3-byte AdaptiveData: isOn byte (1 on,0 off), state byte, code byte; AdaptiveData.toRawData/parseRawData; CommandBuilder.buildGetAdaptiveDataCmd mask 0x00200000 and buildSetAdaptiveDataCmd attr21. KZ jie_li MethodChannel exposes no adaptive ANC method.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "SYS_INFO_ATTR_ADAPTIVE_ANC is parsed by the bundled JieLi SDK; KZ jie_li MethodChannel exposes no method reading or writing this attribute."
+  },
+  {
+    "id": "rcsp:sysinfo_attr_22",
+    "name": "SYS_INFO_ATTR_SMART_NO_PICK",
+    "direction": "read",
+    "payload": "smart no-pick attribute parsed by SmartNoPick; not used by KZ wrapper.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "SYS_INFO_ATTR_SMART_NO_PICK is parsed by the bundled JieLi SDK; KZ jie_li MethodChannel exposes no method reading or writing this attribute."
+  },
+  {
+    "id": "rcsp:sysinfo_attr_23",
+    "name": "SYS_INFO_ATTR_SCENE_DENOISE",
+    "direction": "read",
+    "payload": "scene denoise attribute; not used by KZ wrapper.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "SYS_INFO_ATTR_SCENE_DENOISE is parsed by the bundled JieLi SDK; KZ jie_li MethodChannel exposes no method reading or writing this attribute."
+  },
+  {
+    "id": "rcsp:sysinfo_attr_24",
+    "name": "SYS_INFO_ATTR_WIND_NOISE_DETECTION",
+    "direction": "read",
+    "payload": "wind noise detection attribute parsed by WindNoiseDetection; not used by KZ wrapper.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "SYS_INFO_ATTR_WIND_NOISE_DETECTION is parsed by the bundled JieLi SDK; KZ jie_li MethodChannel exposes no method reading or writing this attribute."
+  },
+  {
+    "id": "rcsp:sysinfo_attr_25",
+    "name": "SYS_INFO_ATTR_VOCAL_BOOSTER",
+    "direction": "read",
+    "payload": "vocal booster attribute; not used by KZ wrapper.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "SYS_INFO_ATTR_VOCAL_BOOSTER is parsed by the bundled JieLi SDK; KZ jie_li MethodChannel exposes no method reading or writing this attribute."
+  },
+  {
+    "id": "rcsp:sysinfo_attr_26",
+    "name": "SYS_INFO_ATTR_AI",
+    "direction": "read",
+    "payload": "AI attribute; RcspDataHandler default no-op; not used by KZ wrapper.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "SYS_INFO_ATTR_AI is parsed by the bundled JieLi SDK; KZ jie_li MethodChannel exposes no method reading or writing this attribute."
+  },
+  {
+    "id": "rcsp:sysinfo_attr_27",
+    "name": "SYS_INFO_ATTR_DOUBLE_CONNECT",
+    "direction": "read",
+    "payload": "DoubleConnectionState: version u8, isOn u8 if present, optional 6-byte device address; CommandBuilder mask 0x08000000; not used by KZ wrapper.",
+    "values": {},
+    "reply": "Attribute value inside GET_SYS_INFO response or SET_SYS_INFO request for this attribute type.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.RcspDataHandler.parsePublicData",
+      "com.jieli.bluetooth.utils.CommandBuilder",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "SYS_INFO_ATTR_DOUBLE_CONNECT is parsed by the bundled JieLi SDK; KZ jie_li MethodChannel exposes no method reading or writing this attribute."
+  },
+  {
+    "id": "rcsp:adv_attr_0",
+    "name": "ADV_TYPE_BATTERY_QUANTITY",
+    "direction": "read",
+    "payload": "up to three bytes left/right/case; each byte bit7 charging flag and bits0-6 quantity 0..100; fewer bytes mean absent components.",
+    "values": {},
+    "reply": "Attribute returned in GET_ADV_INFO response; SET_ADV_INFO writes same type/value LTV.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseADVInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode",
+      "com.jieli.bluetooth.utils.ParseDataUtil.packLTVPacket"
+    ],
+    "status": "read"
+  },
+  {
+    "id": "rcsp:adv_attr_1",
+    "name": "ADV_TYPE_DEVICE_NAME",
+    "direction": "read",
+    "payload": "UTF-8 device name string.",
+    "values": {},
+    "reply": "Attribute returned in GET_ADV_INFO response; SET_ADV_INFO writes same type/value LTV.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseADVInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode",
+      "com.jieli.bluetooth.utils.ParseDataUtil.packLTVPacket"
+    ],
+    "status": "read"
+  },
+  {
+    "id": "rcsp:adv_attr_2",
+    "name": "ADV_TYPE_KEY_SETTINGS",
+    "direction": "read",
+    "payload": "repeated triples [keyNum][action][function]; ParseHelper.parseKeySettings requires value length at least 3 and multiple of 3.",
+    "values": {},
+    "reply": "Attribute returned in GET_ADV_INFO response; SET_ADV_INFO writes same type/value LTV.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseADVInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode",
+      "com.jieli.bluetooth.utils.ParseDataUtil.packLTVPacket"
+    ],
+    "status": "read"
+  },
+  {
+    "id": "rcsp:adv_attr_3",
+    "name": "ADV_TYPE_LED_SETTINGS",
+    "direction": "read",
+    "payload": "repeated pairs [scene][effect]; ParseHelper.parseLedSettings requires length at least 2.",
+    "values": {},
+    "reply": "Attribute returned in GET_ADV_INFO response; SET_ADV_INFO writes same type/value LTV.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseADVInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode",
+      "com.jieli.bluetooth.utils.ParseDataUtil.packLTVPacket"
+    ],
+    "status": "read"
+  },
+  {
+    "id": "rcsp:adv_attr_4",
+    "name": "ADV_TYPE_MIC_CHANNEL_SETTINGS",
+    "direction": "read",
+    "payload": "one byte mic channel id.",
+    "values": {},
+    "reply": "Attribute returned in GET_ADV_INFO response; SET_ADV_INFO writes same type/value LTV.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseADVInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode",
+      "com.jieli.bluetooth.utils.ParseDataUtil.packLTVPacket"
+    ],
+    "status": "read"
+  },
+  {
+    "id": "rcsp:adv_attr_5",
+    "name": "ADV_TYPE_WORK_MODE",
+    "direction": "read",
+    "payload": "one byte work mode id.",
+    "values": {},
+    "reply": "Attribute returned in GET_ADV_INFO response; SET_ADV_INFO writes same type/value LTV.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseADVInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode",
+      "com.jieli.bluetooth.utils.ParseDataUtil.packLTVPacket"
+    ],
+    "status": "read"
+  },
+  {
+    "id": "rcsp:adv_attr_6",
+    "name": "ADV_TYPE_PRODUCT_MESSAGE",
+    "direction": "read",
+    "payload": "vid u16 BE bytes0-1, uid u16 BE bytes2-3, pid u16 BE bytes4-5 (CHexConver.bytesToInt(b0,b1) big-endian); both 6-byte and shorter forms require at least 6 bytes in parseADVInfo.",
+    "values": {},
+    "reply": "Attribute returned in GET_ADV_INFO response; SET_ADV_INFO writes same type/value LTV.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseADVInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode",
+      "com.jieli.bluetooth.utils.ParseDataUtil.packLTVPacket"
+    ],
+    "status": "read",
+    "unused_reason": "Decoded internally for ProductUtil product lookup; no KZ screen control reads this attribute directly."
+  },
+  {
+    "id": "rcsp:adv_attr_7",
+    "name": "ADV_TYPE_CONNECTED_TIME",
+    "direction": "read",
+    "payload": "connected-time attribute; ParseHelper.parseADVInfo has no case 7 and falls through to default.",
+    "values": {},
+    "reply": "Attribute returned in GET_ADV_INFO response; SET_ADV_INFO writes same type/value LTV.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseADVInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode",
+      "com.jieli.bluetooth.utils.ParseDataUtil.packLTVPacket"
+    ],
+    "status": "read",
+    "unused_reason": "ParseHelper.parseADVInfo has no case for type 7; no KZ method uses connected time."
+  },
+  {
+    "id": "rcsp:adv_attr_8",
+    "name": "ADV_TYPE_IN_EAR_CHECK",
+    "direction": "read",
+    "payload": "in-ear check attribute; ParseHelper.parseADVInfo case 8 calls byteToInt(paramData[0]) on the outer length byte rather than the value byte bArr[0].",
+    "values": {},
+    "reply": "Attribute returned in GET_ADV_INFO response; SET_ADV_INFO writes same type/value LTV.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseADVInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode",
+      "com.jieli.bluetooth.utils.ParseDataUtil.packLTVPacket"
+    ],
+    "status": "read"
+  },
+  {
+    "id": "rcsp:adv_attr_9",
+    "name": "ADV_TYPE_LANGUAGE",
+    "direction": "read",
+    "payload": "UTF-8 language string.",
+    "values": {},
+    "reply": "Attribute returned in GET_ADV_INFO response; SET_ADV_INFO writes same type/value LTV.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseADVInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode",
+      "com.jieli.bluetooth.utils.ParseDataUtil.packLTVPacket"
+    ],
+    "status": "read",
+    "unused_reason": "Decoded by ParseHelper.parseADVInfo; KZ jie_li MethodChannel exposes no language setter for this ADV attribute."
+  },
+  {
+    "id": "rcsp:adv_attr_10",
+    "name": "ADV_TYPE_ANC_MODE_LIST",
+    "direction": "read",
+    "payload": "4-byte big-endian bitmask (ParseHelper.bytesToInt(bArr,0,4)); ParseHelper iterates bits 0-31 and returns each enabled mode index as byte values, used for selected voice modes set.",
+    "values": {},
+    "reply": "Attribute returned in GET_ADV_INFO response; SET_ADV_INFO writes same type/value LTV.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseADVInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode",
+      "com.jieli.bluetooth.utils.ParseDataUtil.packLTVPacket"
+    ],
+    "status": "read",
+    "unused_reason": "KZ MethodChannelImpl exposes setSelectedVoiceModes(list) sending attr10 bitmask, but the Flutter label-to-bit mapping is not present in the Java layer."
+  },
+  {
+    "id": "rcsp:target_attr_0",
+    "name": "ATTR_TYPE_PROTOCOL_VERSION",
+    "direction": "read",
+    "payload": "probe protocol version byte split into high/low nibbles by ParseHelper.parseTargetInfo as V_x.y.",
+    "values": {},
+    "reply": "LTV attribute inside GET_TARGET_INFO response; LTV length byte counts type and value.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseTargetInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "ATTR_TYPE_PROTOCOL_VERSION is decoded inside GET_TARGET_INFO response by ParseHelper.parseTargetInfo; no KZ screen control uses it separately."
+  },
+  {
+    "id": "rcsp:target_attr_1",
+    "name": "ATTR_TYPE_POWER_UP_SYS_INFO",
+    "direction": "read",
+    "payload": "power-up info: quantity byte, volume byte, max volume byte, optional supportVolumeSync byte bit0 (DeviceInfo maxVol).",
+    "values": {},
+    "reply": "LTV attribute inside GET_TARGET_INFO response; LTV length byte counts type and value.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseTargetInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "ATTR_TYPE_POWER_UP_SYS_INFO is decoded inside GET_TARGET_INFO response by ParseHelper.parseTargetInfo; no KZ screen control uses it separately."
+  },
+  {
+    "id": "rcsp:target_attr_2",
+    "name": "ATTR_TYPE_EDR_ADDR",
+    "direction": "read",
+    "payload": "6-byte EDR address plus optional profile byte and status byte; ParseHelper sets TargetInfo EDR fields.",
+    "values": {},
+    "reply": "LTV attribute inside GET_TARGET_INFO response; LTV length byte counts type and value.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseTargetInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "ATTR_TYPE_EDR_ADDR is decoded inside GET_TARGET_INFO response by ParseHelper.parseTargetInfo; no KZ screen control uses it separately."
+  },
+  {
+    "id": "rcsp:target_attr_3",
+    "name": "ATTR_TYPE_PLATFORM",
+    "direction": "read",
+    "payload": "platform byte0 plus license string when length > 8.",
+    "values": {},
+    "reply": "LTV attribute inside GET_TARGET_INFO response; LTV length byte counts type and value.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseTargetInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "ATTR_TYPE_PLATFORM is decoded inside GET_TARGET_INFO response by ParseHelper.parseTargetInfo; no KZ screen control uses it separately."
+  },
+  {
+    "id": "rcsp:target_attr_4",
+    "name": "ATTR_TYPE_FUNCTION_INFO",
+    "direction": "read",
+    "payload": "functionMask u32 BE bytes0-3, curFunction byte4, optional capability byte5 bits offlineShow1, USB2, SD0 4, SD1 8, hideNetRadio 16.",
+    "values": {},
+    "reply": "LTV attribute inside GET_TARGET_INFO response; LTV length byte counts type and value.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseTargetInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "ATTR_TYPE_FUNCTION_INFO is decoded inside GET_TARGET_INFO response by ParseHelper.parseTargetInfo; no KZ screen control uses it separately."
+  },
+  {
+    "id": "rcsp:target_attr_5",
+    "name": "ATTR_TYPE_FIRMWARE_INFO",
+    "direction": "read",
+    "payload": "two bytes BE version int; formatted V_<bits12-15>.<bits8-11>.<bits4-7>.<bits0-3>.",
+    "values": {},
+    "reply": "LTV attribute inside GET_TARGET_INFO response; LTV length byte counts type and value.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseTargetInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read"
+  },
+  {
+    "id": "rcsp:target_attr_6",
+    "name": "ATTR_TYPE_SDK_TYPE",
+    "direction": "read",
+    "payload": "SDK type byte0; values 2 ac693x, 4 ac697x, 5 ac696x, 6 ac696x_tws, 7 ac695x sound card, 10 manifest headset, 11 manifest soundbox; also volume-sync ordering.",
+    "values": {},
+    "reply": "LTV attribute inside GET_TARGET_INFO response; LTV length byte counts type and value.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseTargetInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "ATTR_TYPE_SDK_TYPE is decoded inside GET_TARGET_INFO response by ParseHelper.parseTargetInfo; no KZ screen control uses it separately."
+  },
+  {
+    "id": "rcsp:target_attr_7",
+    "name": "ATTR_TYPE_UBOOT_VERSION",
+    "direction": "read",
+    "payload": "uboot version two bytes BE or string.",
+    "values": {},
+    "reply": "LTV attribute inside GET_TARGET_INFO response; LTV length byte counts type and value.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseTargetInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "ATTR_TYPE_UBOOT_VERSION is decoded inside GET_TARGET_INFO response by ParseHelper.parseTargetInfo; no KZ screen control uses it separately."
+  },
+  {
+    "id": "rcsp:target_attr_8",
+    "name": "ATTR_TYPE_SUPPORT_DOUBLE_BACKUP",
+    "direction": "read",
+    "payload": "byte0 doubleBackup==1, byte1 needBootLoader==1, byte2 singleBackupOtaWay.",
+    "values": {},
+    "reply": "LTV attribute inside GET_TARGET_INFO response; LTV length byte counts type and value.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseTargetInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "ATTR_TYPE_SUPPORT_DOUBLE_BACKUP is decoded inside GET_TARGET_INFO response by ParseHelper.parseTargetInfo; no KZ screen control uses it separately."
+  },
+  {
+    "id": "rcsp:target_attr_9",
+    "name": "ATTR_TYPE_MANDATORY_UPGRADE_FLAG",
+    "direction": "read",
+    "payload": "byte0 mandatoryUpgradeFlag, byte1 requestOtaFlag, byte2 expandMode.",
+    "values": {},
+    "reply": "LTV attribute inside GET_TARGET_INFO response; LTV length byte counts type and value.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseTargetInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "ATTR_TYPE_MANDATORY_UPGRADE_FLAG is decoded inside GET_TARGET_INFO response by ParseHelper.parseTargetInfo; no KZ screen control uses it separately."
+  },
+  {
+    "id": "rcsp:target_attr_10",
+    "name": "ATTR_TYPE_VID_AND_PID",
+    "direction": "read",
+    "payload": "length at least 4: pid u16 BE bytes2-3; length at least 6: vid u16 BE bytes0-1 and uid u16 BE bytes4-5; 4-byte form uses JL_VID and uid bytes0-1; CHexConver.bytesToInt(b0,b1) is big-endian.",
+    "values": {},
+    "reply": "LTV attribute inside GET_TARGET_INFO response; LTV length byte counts type and value.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseTargetInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "ATTR_TYPE_VID_AND_PID is decoded inside GET_TARGET_INFO response by ParseHelper.parseTargetInfo; no KZ screen control uses it separately."
+  },
+  {
+    "id": "rcsp:target_attr_11",
+    "name": "ATTR_TYPE_AUTH_KEY",
+    "direction": "read",
+    "payload": "auth key string parsed into TargetInfo; no key value is included in this package.",
+    "values": {},
+    "reply": "LTV attribute inside GET_TARGET_INFO response; LTV length byte counts type and value.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseTargetInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "ATTR_TYPE_AUTH_KEY is decoded inside GET_TARGET_INFO response by ParseHelper.parseTargetInfo; no KZ screen control uses it separately."
+  },
+  {
+    "id": "rcsp:target_attr_12",
+    "name": "ATTR_TYPE_PROJECT_CODE",
+    "direction": "read",
+    "payload": "project code string.",
+    "values": {},
+    "reply": "LTV attribute inside GET_TARGET_INFO response; LTV length byte counts type and value.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseTargetInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "ATTR_TYPE_PROJECT_CODE is decoded inside GET_TARGET_INFO response by ParseHelper.parseTargetInfo; no KZ screen control uses it separately."
+  },
+  {
+    "id": "rcsp:target_attr_13",
+    "name": "ATTR_TYPE_PROTOCOL_MTU",
+    "direction": "read",
+    "payload": "sendMtu u16 BE bytes0-1, recvMtu u16 BE bytes2-3.",
+    "values": {},
+    "reply": "LTV attribute inside GET_TARGET_INFO response; LTV length byte counts type and value.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseTargetInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "ATTR_TYPE_PROTOCOL_MTU is decoded inside GET_TARGET_INFO response by ParseHelper.parseTargetInfo; no KZ screen control uses it separately."
+  },
+  {
+    "id": "rcsp:target_attr_14",
+    "name": "ATTR_TYPE_ALLOW_CONNECT",
+    "direction": "read",
+    "payload": "allow-connect flag byte0.",
+    "values": {},
+    "reply": "LTV attribute inside GET_TARGET_INFO response; LTV length byte counts type and value.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseTargetInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "ATTR_TYPE_ALLOW_CONNECT is decoded inside GET_TARGET_INFO response by ParseHelper.parseTargetInfo; no KZ screen control uses it separately."
+  },
+  {
+    "id": "rcsp:target_attr_16",
+    "name": "ATTR_TYPE_NAME",
+    "direction": "read",
+    "payload": "device name string (deprecated constant).",
+    "values": {},
+    "reply": "LTV attribute inside GET_TARGET_INFO response; LTV length byte counts type and value.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseTargetInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "ATTR_TYPE_NAME is decoded inside GET_TARGET_INFO response by ParseHelper.parseTargetInfo; no KZ screen control uses it separately."
+  },
+  {
+    "id": "rcsp:target_attr_17",
+    "name": "ATTR_TYPE_CONNECT_BLE_ONLY",
+    "direction": "read",
+    "payload": "bleOnly byte0==1 and optional 6-byte BLE address bytes1-6.",
+    "values": {},
+    "reply": "LTV attribute inside GET_TARGET_INFO response; LTV length byte counts type and value.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseTargetInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "ATTR_TYPE_CONNECT_BLE_ONLY is decoded inside GET_TARGET_INFO response by ParseHelper.parseTargetInfo; no KZ screen control uses it separately."
+  },
+  {
+    "id": "rcsp:target_attr_18",
+    "name": "ATTR_TYPE_PERIPHERALS_SUPPORT",
+    "direction": "read",
+    "payload": "high nibble emitter status, low nibble emitter support==1.",
+    "values": {},
+    "reply": "LTV attribute inside GET_TARGET_INFO response; LTV length byte counts type and value.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseTargetInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "ATTR_TYPE_PERIPHERALS_SUPPORT is decoded inside GET_TARGET_INFO response by ParseHelper.parseTargetInfo; no KZ screen control uses it separately."
+  },
+  {
+    "id": "rcsp:target_attr_19",
+    "name": "ATTR_TYPE_DEV_SUPPORT_FUNC",
+    "direction": "read",
+    "payload": "capability bytes: byte0 bits MD5 0, GameMode 1, SearchDevice 2, SoundCard 3, BanEq 4, ExternalFlashTransfer 5, SupportAnc 6; byte1 bits HearingAssist 0, AdaptiveANC 1, SmartNoPick 3, SceneDenoising 4, WindNoiseDetection 5, VocalBooster 6, DoubleConnection 7.",
+    "values": {},
+    "reply": "LTV attribute inside GET_TARGET_INFO response; LTV length byte counts type and value.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseTargetInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "ATTR_TYPE_DEV_SUPPORT_FUNC is decoded inside GET_TARGET_INFO response by ParseHelper.parseTargetInfo; no KZ screen control uses it separately."
+  },
+  {
+    "id": "rcsp:target_attr_20",
+    "name": "ATTR_TYPE_RECODE_FILE_TRANSFER",
+    "direction": "read",
+    "payload": "record/transfer attribute; ParseHelper ignores value.",
+    "values": {},
+    "reply": "LTV attribute inside GET_TARGET_INFO response; LTV length byte counts type and value.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseTargetInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "ATTR_TYPE_RECODE_FILE_TRANSFER is decoded inside GET_TARGET_INFO response by ParseHelper.parseTargetInfo; no KZ screen control uses it separately."
+  },
+  {
+    "id": "rcsp:target_attr_31",
+    "name": "ATTR_TYPE_CUSTOM_VER",
+    "direction": "read",
+    "payload": "custom version message string.",
+    "values": {},
+    "reply": "LTV attribute inside GET_TARGET_INFO response; LTV length byte counts type and value.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "com.jieli.bluetooth.tool.ParseHelper.parseTargetInfo",
+      "com.jieli.bluetooth.constant.AttrAndFunCode"
+    ],
+    "status": "read",
+    "unused_reason": "ATTR_TYPE_CUSTOM_VER is decoded inside GET_TARGET_INFO response by ParseHelper.parseTargetInfo; no KZ screen control uses it separately."
+  },
+  {
+    "id": "gaia_v1v2:cmd_768",
+    "name": "GET_API_VERSION",
+    "direction": "read",
+    "payload": "No payload; vendor 0x000A, command 0x0300; V2ApiVersionFetcher request.",
+    "values": {},
+    "reply": "Acknowledgement/response command 0x8000|768; payload byte0 status, then protocolVersion byte1, apiMajor byte2, apiMinor byte3.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 768,
+    "unused_reason": "Defined in bundled SDK; no KZ MethodChannel method or Flutter screen sends or reads it."
+  },
+  {
+    "id": "gaia_v1v2:cmd_777",
+    "name": "GET_FIRMWARE_VERSION",
+    "direction": "read",
+    "payload": "No payload; GET_FIRMWARE_VERSION=0x0309.",
+    "values": {},
+    "reply": "Response command 0x8000|777; payload byte0 status, remaining bytes UTF-8 firmware string.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 777
+  },
+  {
+    "id": "gaia_v1v2:cmd_778",
+    "name": "SET_KEY_SETTING",
+    "direction": "write",
+    "payload": "Raw byte array payload passed from Flutter setKeySetting data argument; noAckParameters; SET_KEY_SETTING=0x030A.",
+    "values": {},
+    "reply": "No acknowledgement requested.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 778
+  },
+  {
+    "id": "gaia_v1v2:cmd_779",
+    "name": "GET_KEY_SETTING",
+    "direction": "read",
+    "payload": "No payload; GET_KEY_SETTING=0x030B.",
+    "values": {},
+    "reply": "Response command 0x8000|779; payload byte0 status, remaining bytes raw key-setting array.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 779
+  },
+  {
+    "id": "gaia_v1v2:cmd_786",
+    "name": "SET_GAME_MODE",
+    "direction": "write",
+    "payload": "One byte: 1 on, 0 off; noAckParameters.",
+    "values": {},
+    "reply": "No acknowledgement requested; device may send response/ack 0x8000|786.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 786
+  },
+  {
+    "id": "gaia_v1v2:cmd_787",
+    "name": "GET_GAME_MODE",
+    "direction": "read",
+    "payload": "No payload.",
+    "values": {},
+    "reply": "Response command 0x8000|787; payload byte0 status, byte1 1 on else 0.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 787
+  },
+  {
+    "id": "gaia_v1v2:cmd_788",
+    "name": "SET_VOICE_MODE",
+    "direction": "write",
+    "payload": "One byte VoiceMode ordinal: 0 normal, 1 ANC, 2 transparent, 3 adaptiveAnc, 4 activeWindNoiseCancellation; SET_VOICE_MODE=0x0314.",
+    "values": {},
+    "reply": "No acknowledgement requested.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 788
+  },
+  {
+    "id": "gaia_v1v2:cmd_789",
+    "name": "GET_VOICE_MODE",
+    "direction": "read",
+    "payload": "No payload; GET_VOICE_MODE=0x0315.",
+    "values": {},
+    "reply": "Response command 0x8000|789; payload byte0 status, byte1 VoiceMode ordinal; CustomRepositoryImpl accepts 0..4 and rejects 5 or larger.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 789
+  },
+  {
+    "id": "gaia_v1v2:cmd_800",
+    "name": "SET_VOICE_HINT",
+    "direction": "write",
+    "payload": "One byte: 1 on, 0 off; SET_VOICE_HINT=0x0320.",
+    "values": {},
+    "reply": "No acknowledgement requested.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 800
+  },
+  {
+    "id": "gaia_v1v2:cmd_801",
+    "name": "GET_VOICE_HINT",
+    "direction": "read",
+    "payload": "No payload; GET_VOICE_HINT=0x0321.",
+    "values": {},
+    "reply": "Response command 0x8000|801; payload byte0 status, byte1 1 on else 0.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 801
+  },
+  {
+    "id": "gaia_v1v2:cmd_802",
+    "name": "SET_LAST_SONG",
+    "direction": "write",
+    "payload": "No payload; SET_LAST_SONG=0x0322.",
+    "values": {},
+    "reply": "No acknowledgement requested.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 802
+  },
+  {
+    "id": "gaia_v1v2:cmd_803",
+    "name": "SET_NEXT_SONG",
+    "direction": "write",
+    "payload": "No payload; SET_NEXT_SONG=0x0323.",
+    "values": {},
+    "reply": "No acknowledgement requested.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 803
+  },
+  {
+    "id": "gaia_v1v2:cmd_804",
+    "name": "SET_MUSIC_STATE",
+    "direction": "write",
+    "payload": "No payload; SET_MUSIC_STATE=0x0324; toggles play/pause.",
+    "values": {},
+    "reply": "No acknowledgement requested.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 804
+  },
+  {
+    "id": "gaia_v1v2:cmd_805",
+    "name": "GET_MUSIC_STATE",
+    "direction": "read",
+    "payload": "No payload; GET_MUSIC_STATE=0x0325.",
+    "values": {},
+    "reply": "Response command 0x8000|805; payload byte0 status, byte1 1 playing else 0.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 805
+  },
+  {
+    "id": "gaia_v1v2:cmd_806",
+    "name": "GET_CARRY_TWO_DEVICES",
+    "direction": "read",
+    "payload": "No payload; GET_CARRY_TWO_DEVICES=0x0326.",
+    "values": {},
+    "reply": "Response command 0x8000|806; payload byte0 status, byte1 1 on else 0.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 806
+  },
+  {
+    "id": "gaia_v1v2:cmd_807",
+    "name": "SET_CARRY_TWO_DEVICES",
+    "direction": "write",
+    "payload": "One byte: 1 on, 0 off; SET_CARRY_TWO_DEVICES=0x0327.",
+    "values": {},
+    "reply": "No acknowledgement requested.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 807
+  },
+  {
+    "id": "gaia_v1v2:cmd_814",
+    "name": "SET_AUDIO_INFO",
+    "direction": "write",
+    "payload": "One byte integer passed from Flutter setAudioInfo; SET_AUDIO_INFO=0x032E.",
+    "values": {},
+    "reply": "No acknowledgement requested.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 814
+  },
+  {
+    "id": "gaia_v1v2:cmd_815",
+    "name": "GET_AUDIO_INFO",
+    "direction": "read",
+    "payload": "No payload; GET_AUDIO_INFO=0x032F.",
+    "values": {},
+    "reply": "Response command 0x8000|815; payload byte0 status, byte1 audio-info value.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 815
+  },
+  {
+    "id": "gaia_v1v2:cmd_818",
+    "name": "SET_FIND_DEVICE",
+    "direction": "write",
+    "payload": "One byte integer passed from Flutter setFindDevice; SET_FIND_DEVICE=0x0332.",
+    "values": {},
+    "reply": "No acknowledgement requested.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 818
+  },
+  {
+    "id": "gaia_v1v2:cmd_819",
+    "name": "GET_FIND_DEVICE",
+    "direction": "read",
+    "payload": "No payload; GET_FIND_DEVICE=0x0333.",
+    "values": {},
+    "reply": "Response command 0x8000|819; payload byte0 status, byte1 find-device value.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 819
+  },
+  {
+    "id": "gaia_v1v2:cmd_824",
+    "name": "SET_HINT_VOLUME",
+    "direction": "write",
+    "payload": "One byte integer passed from Flutter setHintVolume; SET_HINT_VOLUME=0x0338.",
+    "values": {},
+    "reply": "No acknowledgement requested.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 824
+  },
+  {
+    "id": "gaia_v1v2:cmd_825",
+    "name": "GET_HINT_VOLUME",
+    "direction": "read",
+    "payload": "No payload; GET_HINT_VOLUME=0x0339.",
+    "values": {},
+    "reply": "Response command 0x8000|825; payload byte0 status, byte1 hint-volume byte.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 825
+  },
+  {
+    "id": "gaia_v1v2:cmd_848",
+    "name": "GET_PLAY_STATE",
+    "direction": "read",
+    "payload": "No payload; GET_PLAY_STATE=0x0350; V1V2QTILPlugin.set(PLAY_STATE) logs unsupported and returns false.",
+    "values": {},
+    "reply": "Response command 0x8000|848; payload byte0 status, byte1 1 playing else 0.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 848
+  },
+  {
+    "id": "gaia_v1v2:cmd_849",
+    "name": "SET_CONTROL",
+    "direction": "write",
+    "payload": "One byte integer passed from Flutter setControl; SET_CONTROL=0x0351.",
+    "values": {},
+    "reply": "No acknowledgement requested.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 849
+  },
+  {
+    "id": "gaia_v1v2:cmd_850",
+    "name": "SET_HINT_LANGUAGE",
+    "direction": "write",
+    "payload": "One byte integer passed from Flutter setHintLanguage lang; SET_HINT_LANGUAGE=0x0352.",
+    "values": {},
+    "reply": "No acknowledgement requested.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 850
+  },
+  {
+    "id": "gaia_v1v2:cmd_851",
+    "name": "GET_HINT_LANGUAGE",
+    "direction": "read",
+    "payload": "No payload; GET_HINT_LANGUAGE=0x0353.",
+    "values": {},
+    "reply": "Response command 0x8000|851; payload byte0 status, byte1 hint-language code.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 851
+  },
+  {
+    "id": "gaia_v1v2:cmd_852",
+    "name": "SET_AUDIO_EFFECT",
+    "direction": "write",
+    "payload": "One byte integer passed from Flutter setAudioEffect value; SET_AUDIO_EFFECT=0x0354.",
+    "values": {},
+    "reply": "No acknowledgement requested.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 852
+  },
+  {
+    "id": "gaia_v1v2:cmd_853",
+    "name": "GET_AUDIO_EFFECT",
+    "direction": "read",
+    "payload": "No payload; GET_AUDIO_EFFECT=0x0355.",
+    "values": {},
+    "reply": "Response command 0x8000|853; payload byte0 status, byte1 audio-effect value.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "vendor": 10,
+    "command": 853
+  },
+  {
+    "id": "gaia_v1v2:cmd_773",
+    "name": "SET_RESTORE_TO_FACTORY_SETTINGS",
+    "direction": "write",
+    "payload": "No payload; SET_RESTORE_TO_FACTORY_SETTINGS=0x0305; V1V2QTILPlugin.set sends empty data with noAckParameters. NEVER_SEND.",
+    "values": {},
+    "reply": "No acknowledgement requested.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "never_send": true,
+    "vendor": 10,
+    "command": 773
+  },
+  {
+    "id": "gaia_v1v2:cmd_1600",
+    "name": "VM_UPGRADE_CONNECT",
+    "direction": "write",
+    "payload": "Upgrade connection command; sent only by setUpgradeModeOn after SET_DATA_ENDPOINT_MODE. NEVER_SEND.",
+    "values": {},
+    "reply": "Upgrade callback responses 1600/1601/1602.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "never_send": true,
+    "vendor": 10,
+    "command": 1600
+  },
+  {
+    "id": "gaia_v1v2:cmd_1601",
+    "name": "VM_UPGRADE_DISCONNECT",
+    "direction": "write",
+    "payload": "Upgrade disconnect command; sent by setUpgradeModeOn(false). NEVER_SEND.",
+    "values": {},
+    "reply": "Upgrade callback responses.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "never_send": true,
+    "vendor": 10,
+    "command": 1601
+  },
+  {
+    "id": "gaia_v1v2:cmd_1602",
+    "name": "VM_UPGRADE_CONTROL",
+    "direction": "write",
+    "payload": "Upgrade control/data command. NEVER_SEND.",
+    "values": {},
+    "reply": "Upgrade callback responses.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "never_send": true,
+    "vendor": 10,
+    "command": 1602
+  },
+  {
+    "id": "gaia_v1v2:cmd_16385",
+    "name": "REGISTER_NOTIFICATION",
+    "direction": "write",
+    "payload": "Command 0x4001; registerNotification(UPGRADE) calls sendPacket(16385, 18): payload one byte 18 (VMU_PACKET event id).",
+    "values": {},
+    "reply": "Notification registration acknowledgement / events.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "unused_reason": "Internal notification registration of upgrade events; no KZ screen control sends it.",
+    "vendor": 10,
+    "command": 16385
+  },
+  {
+    "id": "gaia_v1v2:cmd_16386",
+    "name": "CANCEL_NOTIFICATION",
+    "direction": "write",
+    "payload": "Command 0x4002; cancelNotification(UPGRADE) calls sendPacket(16386, 18): payload one byte 18.",
+    "values": {},
+    "reply": "Acknowledgement if any.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "unused_reason": "Internal notification cancellation; no KZ screen control sends it.",
+    "vendor": 10,
+    "command": 16386
+  },
+  {
+    "id": "gaia_v1v2:cmd_16513",
+    "name": "GET_NOTIFICATION",
+    "direction": "read",
+    "payload": "Command 0x4081; no payload.",
+    "values": {},
+    "reply": "Notification-related response if any.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "unused_reason": "Defined in V1V2QTILPlugin.COMMANDS; no KZ wrapper method sends it.",
+    "vendor": 10,
+    "command": 16513
+  },
+  {
+    "id": "gaia_v1v2:cmd_4",
+    "name": "SET_DATA_ENDPOINT_MODE",
+    "direction": "write",
+    "payload": "Command 0x0004; sent only inside V1V2QTILPlugin.setUpgradeModeOn before VM_UPGRADE_CONNECT. NEVER_SEND.",
+    "values": {},
+    "reply": "None expected.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin COMMANDS and fetch/set switch, V1V2Plugin, V1V2Packet"
+    ],
+    "status": "read",
+    "never_send": true,
+    "vendor": 10,
+    "command": 4
+  },
+  {
+    "id": "gaia_v1v2:event18",
+    "name": "VMU_PACKET",
+    "direction": "notification",
+    "payload": "V1V2 notification/event command 0x4003 with payload byte0 event id 18 (EVENTS.VMU_PACKET); V1V2QTILPlugin.onNotification checks event==18 and acknowledges with SUCCESS.",
+    "values": {},
+    "reply": "Acknowledgement with SUCCESS status; payload forwarded to UpgradeHelper.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V1V2QTILPlugin onNotification, V1V2Packet 0x4003"
+    ],
+    "status": "read",
+    "unused_reason": "Upgrade event notification; firmware/upgrade flow only; never sent.",
+    "never_send": true
+  },
+  {
+    "id": "gaia_v3_basic:cmd_0",
+    "name": "GET_GAIA_VERSION",
+    "direction": "read",
+    "payload": "Empty payload; feature 0 type COMMAND command 0 -> 16-bit command value 0x0000.",
+    "values": {},
+    "reply": "Response feature 0 type RESPONSE command 0; payload GaiaVersionData.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3BasicPlugin COMMANDS and fetch/set/start methods; V3Command bit encoding feature0 vendor29"
+    ],
+    "status": "read",
+    "unused_reason": "GAIA V3 basic plugin runs connection/version setup inside the bundled SDK; KZ qualcomm_re MethodChannel exposes no screen control for this command.",
+    "vendor": 29,
+    "feature": 0,
+    "command": 0
+  },
+  {
+    "id": "gaia_v3_basic:cmd_1",
+    "name": "GET_SUPPORTED_FEATURES",
+    "direction": "read",
+    "payload": "Empty payload; command value 0x0001.",
+    "values": {},
+    "reply": "Response payload feature bitmap.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3BasicPlugin COMMANDS and fetch/set/start methods; V3Command bit encoding feature0 vendor29"
+    ],
+    "status": "read",
+    "unused_reason": "GAIA V3 basic plugin runs connection/version setup inside the bundled SDK; KZ qualcomm_re MethodChannel exposes no screen control for this command.",
+    "vendor": 29,
+    "feature": 0,
+    "command": 1
+  },
+  {
+    "id": "gaia_v3_basic:cmd_2",
+    "name": "GET_SUPPORTED_FEATURES_NEXT",
+    "direction": "read",
+    "payload": "Empty payload; command value 0x0002.",
+    "values": {},
+    "reply": "Response payload next feature bitmap.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3BasicPlugin COMMANDS and fetch/set/start methods; V3Command bit encoding feature0 vendor29"
+    ],
+    "status": "read",
+    "unused_reason": "GAIA V3 basic plugin runs connection/version setup inside the bundled SDK; KZ qualcomm_re MethodChannel exposes no screen control for this command.",
+    "vendor": 29,
+    "feature": 0,
+    "command": 2
+  },
+  {
+    "id": "gaia_v3_basic:cmd_3",
+    "name": "GET_SERIAL_NUMBER",
+    "direction": "read",
+    "payload": "Empty payload; command value 0x0003.",
+    "values": {},
+    "reply": "Response payload serial string bytes.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3BasicPlugin COMMANDS and fetch/set/start methods; V3Command bit encoding feature0 vendor29"
+    ],
+    "status": "read",
+    "unused_reason": "GAIA V3 basic plugin runs connection/version setup inside the bundled SDK; KZ qualcomm_re MethodChannel exposes no screen control for this command.",
+    "vendor": 29,
+    "feature": 0,
+    "command": 3
+  },
+  {
+    "id": "gaia_v3_basic:cmd_4",
+    "name": "GET_VARIANT",
+    "direction": "read",
+    "payload": "Empty payload; command value 0x0004.",
+    "values": {},
+    "reply": "Response payload variant bytes.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3BasicPlugin COMMANDS and fetch/set/start methods; V3Command bit encoding feature0 vendor29"
+    ],
+    "status": "read",
+    "unused_reason": "GAIA V3 basic plugin runs connection/version setup inside the bundled SDK; KZ qualcomm_re MethodChannel exposes no screen control for this command.",
+    "vendor": 29,
+    "feature": 0,
+    "command": 4
+  },
+  {
+    "id": "gaia_v3_basic:cmd_5",
+    "name": "GET_APPLICATION_VERSION",
+    "direction": "read",
+    "payload": "Empty payload; command value 0x0005.",
+    "values": {},
+    "reply": "Response payload application version bytes.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3BasicPlugin COMMANDS and fetch/set/start methods; V3Command bit encoding feature0 vendor29"
+    ],
+    "status": "read",
+    "unused_reason": "GAIA V3 basic plugin runs connection/version setup inside the bundled SDK; KZ qualcomm_re MethodChannel exposes no screen control for this command.",
+    "vendor": 29,
+    "feature": 0,
+    "command": 5
+  },
+  {
+    "id": "gaia_v3_basic:cmd_7",
+    "name": "REGISTER_NOTIFICATION",
+    "direction": "write",
+    "payload": "One byte feature value; V3BasicPlugin.registerNotification sends sendPacket(7, featureValue); command value 0x0007.",
+    "values": {},
+    "reply": "Response feature 0 type RESPONSE command 7.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3BasicPlugin COMMANDS and fetch/set/start methods; V3Command bit encoding feature0 vendor29"
+    ],
+    "status": "read",
+    "unused_reason": "GAIA V3 basic plugin runs connection/version setup inside the bundled SDK; KZ qualcomm_re MethodChannel exposes no screen control for this command.",
+    "vendor": 29,
+    "feature": 0,
+    "command": 7
+  },
+  {
+    "id": "gaia_v3_basic:cmd_8",
+    "name": "CANCEL_NOTIFICATION",
+    "direction": "write",
+    "payload": "One byte feature value; command value 0x0008.",
+    "values": {},
+    "reply": "Response command 8 if any.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3BasicPlugin COMMANDS and fetch/set/start methods; V3Command bit encoding feature0 vendor29"
+    ],
+    "status": "read",
+    "unused_reason": "GAIA V3 basic plugin runs connection/version setup inside the bundled SDK; KZ qualcomm_re MethodChannel exposes no screen control for this command.",
+    "vendor": 29,
+    "feature": 0,
+    "command": 8
+  },
+  {
+    "id": "gaia_v3_basic:cmd_9",
+    "name": "DATA_TRANSFER_SETUP",
+    "direction": "write",
+    "payload": "Payload TransferSetup bytes; upgrade data transfer path; command value 0x0009.",
+    "values": {},
+    "reply": "Response TransferSetupResponse.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3BasicPlugin COMMANDS and fetch/set/start methods; V3Command bit encoding feature0 vendor29"
+    ],
+    "status": "read",
+    "unused_reason": "GAIA V3 basic plugin runs connection/version setup inside the bundled SDK; KZ qualcomm_re MethodChannel exposes no screen control for this command.",
+    "never_send": true,
+    "vendor": 29,
+    "feature": 0,
+    "command": 9
+  },
+  {
+    "id": "gaia_v3_basic:cmd_10",
+    "name": "DATA_TRANSFER_GET",
+    "direction": "read",
+    "payload": "Payload offset/size fields; command value 0x000A.",
+    "values": {},
+    "reply": "Response transfer data.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3BasicPlugin COMMANDS and fetch/set/start methods; V3Command bit encoding feature0 vendor29"
+    ],
+    "status": "read",
+    "unused_reason": "GAIA V3 basic plugin runs connection/version setup inside the bundled SDK; KZ qualcomm_re MethodChannel exposes no screen control for this command.",
+    "never_send": true,
+    "vendor": 29,
+    "feature": 0,
+    "command": 10
+  },
+  {
+    "id": "gaia_v3_basic:cmd_12",
+    "name": "GET_TRANSPORT_INFORMATION",
+    "direction": "read",
+    "payload": "One byte protocol information value; command value 0x000C.",
+    "values": {},
+    "reply": "Response transport information.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3BasicPlugin COMMANDS and fetch/set/start methods; V3Command bit encoding feature0 vendor29"
+    ],
+    "status": "read",
+    "unused_reason": "GAIA V3 basic plugin runs connection/version setup inside the bundled SDK; KZ qualcomm_re MethodChannel exposes no screen control for this command.",
+    "vendor": 29,
+    "feature": 0,
+    "command": 12
+  },
+  {
+    "id": "gaia_v3_basic:cmd_13",
+    "name": "SET_TRANSPORT_PARAMETER",
+    "direction": "write",
+    "payload": "5 bytes TransportInformation [protocolInfo u8][value u32 BE]; onStarted version>=2 sends protocolInfo 7 value 4 -> payload 07 00 00 00 04; command value 0x000D.",
+    "values": {},
+    "reply": "Response if any.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3BasicPlugin COMMANDS and fetch/set/start methods; V3Command bit encoding feature0 vendor29"
+    ],
+    "status": "read",
+    "unused_reason": "GAIA V3 basic plugin runs connection/version setup inside the bundled SDK; KZ qualcomm_re MethodChannel exposes no screen control for this command.",
+    "vendor": 29,
+    "feature": 0,
+    "command": 13
+  },
+  {
+    "id": "gaia_v3_basic:cmd_14",
+    "name": "GET_USER_FEATURE",
+    "direction": "read",
+    "payload": "Empty payload when version >= 3; command value 0x000E.",
+    "values": {},
+    "reply": "Response user feature data.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3BasicPlugin COMMANDS and fetch/set/start methods; V3Command bit encoding feature0 vendor29"
+    ],
+    "status": "read",
+    "unused_reason": "GAIA V3 basic plugin runs connection/version setup inside the bundled SDK; KZ qualcomm_re MethodChannel exposes no screen control for this command.",
+    "vendor": 29,
+    "feature": 0,
+    "command": 14
+  },
+  {
+    "id": "gaia_v3_basic:cmd_15",
+    "name": "GET_USER_FEATURE_NEXT",
+    "direction": "read",
+    "payload": "Empty payload; command value 0x000F.",
+    "values": {},
+    "reply": "Response next user feature data.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3BasicPlugin COMMANDS and fetch/set/start methods; V3Command bit encoding feature0 vendor29"
+    ],
+    "status": "read",
+    "unused_reason": "GAIA V3 basic plugin runs connection/version setup inside the bundled SDK; KZ qualcomm_re MethodChannel exposes no screen control for this command.",
+    "vendor": 29,
+    "feature": 0,
+    "command": 15
+  },
+  {
+    "id": "gaia_v3_basic:cmd_16",
+    "name": "GET_DEVICE_BLUETOOTH_ADDRESS",
+    "direction": "read",
+    "payload": "Empty payload when version >= 4; command value 0x0010.",
+    "values": {},
+    "reply": "Response 6-byte address.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3BasicPlugin COMMANDS and fetch/set/start methods; V3Command bit encoding feature0 vendor29"
+    ],
+    "status": "read",
+    "unused_reason": "GAIA V3 basic plugin runs connection/version setup inside the bundled SDK; KZ qualcomm_re MethodChannel exposes no screen control for this command.",
+    "vendor": 29,
+    "feature": 0,
+    "command": 16
+  },
+  {
+    "id": "gaia_v3_basic:cmd_17",
+    "name": "GET_SYSTEM_INFORMATION",
+    "direction": "read",
+    "payload": "4 zero bytes when version >= 5; command value 0x0011.",
+    "values": {},
+    "reply": "Response system information.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3BasicPlugin COMMANDS and fetch/set/start methods; V3Command bit encoding feature0 vendor29"
+    ],
+    "status": "read",
+    "unused_reason": "GAIA V3 basic plugin runs connection/version setup inside the bundled SDK; KZ qualcomm_re MethodChannel exposes no screen control for this command.",
+    "vendor": 29,
+    "feature": 0,
+    "command": 17
+  },
+  {
+    "id": "gaia_v3_basic:ntf_0",
+    "name": "CHARGER_STATUS",
+    "direction": "notification",
+    "payload": "Feature 0 type NOTIFICATION command 0 payload byte charger status; V3BasicPlugin.onNotification command 0 publishes charger status.",
+    "values": {},
+    "reply": "Notification only.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3BasicPlugin onNotification"
+    ],
+    "status": "read",
+    "unused_reason": "Notification from bundled V3BasicPlugin; not a KZ screen control.",
+    "vendor": 29,
+    "feature": 0,
+    "command": 0
+  },
+  {
+    "id": "gaia_v3_basic:ntf_1",
+    "name": "CROSS_UPDATE_REQUIRED",
+    "direction": "notification",
+    "payload": "Feature 0 type NOTIFICATION command 1 payload 6 bytes three u16 BE; V3BasicPlugin.onNotification command 1 upgrade required check.",
+    "values": {},
+    "reply": "Notification only.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3BasicPlugin onNotification"
+    ],
+    "status": "read",
+    "unused_reason": "Upgrade-related notification; no KZ screen control; never send upgrade traffic.",
+    "vendor": 29,
+    "feature": 0,
+    "command": 1
+  },
+  {
+    "id": "gaia_v3_music:cmd_0",
+    "name": "GET_EQ_STATE",
+    "direction": "read",
+    "payload": "Empty payload; feature 5 command 0 -> command value (5<<9)|0 = 0x0A00.",
+    "values": {},
+    "reply": "Response feature5 type RESPONSE command0; payload byte EQState 0 NOT_PRESENT, 1 PRESENT.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3MusicProcessingPlugin COMMANDS/fetch/setUserSetGains/selectSet; V3Command encoding feature5 vendor29"
+    ],
+    "status": "read",
+    "vendor": 29,
+    "feature": 5,
+    "command": 0
+  },
+  {
+    "id": "gaia_v3_music:cmd_1",
+    "name": "GET_AVAILABLE_EQ_PRE_SETS",
+    "direction": "read",
+    "payload": "Empty payload; value 0x0A01.",
+    "values": {},
+    "reply": "Response payload [count u8][preset values u8...].",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3MusicProcessingPlugin COMMANDS/fetch/setUserSetGains/selectSet; V3Command encoding feature5 vendor29"
+    ],
+    "status": "read",
+    "vendor": 29,
+    "feature": 5,
+    "command": 1
+  },
+  {
+    "id": "gaia_v3_music:cmd_2",
+    "name": "GET_EQ_SET",
+    "direction": "read",
+    "payload": "Empty payload; value 0x0A02.",
+    "values": {},
+    "reply": "Response payload preset value byte; PreSet OFF 0, USER 63, PRE_SET other.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3MusicProcessingPlugin COMMANDS/fetch/setUserSetGains/selectSet; V3Command encoding feature5 vendor29"
+    ],
+    "status": "read",
+    "vendor": 29,
+    "feature": 5,
+    "command": 2
+  },
+  {
+    "id": "gaia_v3_music:cmd_3",
+    "name": "SET_EQ_SET",
+    "direction": "write",
+    "payload": "One byte PreSet value: 0 OFF, 63 USER, otherwise preset; command value 0x0A03.",
+    "values": {},
+    "reply": "Response/notification if any.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3MusicProcessingPlugin COMMANDS/fetch/setUserSetGains/selectSet; V3Command encoding feature5 vendor29"
+    ],
+    "status": "read",
+    "vendor": 29,
+    "feature": 5,
+    "command": 3
+  },
+  {
+    "id": "gaia_v3_music:cmd_4",
+    "name": "GET_USER_SET_NUMBER_OF_BANDS",
+    "direction": "read",
+    "payload": "Empty payload; value 0x0A04.",
+    "values": {},
+    "reply": "Response payload band count byte.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3MusicProcessingPlugin COMMANDS/fetch/setUserSetGains/selectSet; V3Command encoding feature5 vendor29"
+    ],
+    "status": "read",
+    "vendor": 29,
+    "feature": 5,
+    "command": 4
+  },
+  {
+    "id": "gaia_v3_music:cmd_5",
+    "name": "GET_USER_SET_CONFIGURATION",
+    "direction": "read",
+    "payload": "Two bytes [start u8][end u8]; value 0x0A05; chunk size (maxPayload-2)/7.",
+    "values": {},
+    "reply": "Response payload [start][end] then 7-byte BandInfo per band: frequency u16 BE, Q u16 BE (q/4096), filter u8 (0 BYPASS,1 LOW_PASS_1,2 HIGH_PASS_1,3 ALL_PASS_1,4 LOW_SHELF_1,5 HIGH_SHELF_1,6 TILT_1,7 LOW_PASS_2,8 HIGH_PASS_2,9 ALL_PASS_2,10 LOW_SHELF_2,11 HIGH_SHELF_2,12 TILT_2,13 PARAMETRIC_EQUALIZER), gain sint16 BE (/60.0).",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3MusicProcessingPlugin COMMANDS/fetch/setUserSetGains/selectSet; V3Command encoding feature5 vendor29"
+    ],
+    "status": "read",
+    "vendor": 29,
+    "feature": 5,
+    "command": 5
+  },
+  {
+    "id": "gaia_v3_music:cmd_6",
+    "name": "SET_USER_SET_CONFIGURATION",
+    "direction": "write",
+    "payload": "Bytes [start u8][end u8] then two-byte signed BE gains for each band; BandInfo.formatGain(d) = (int)(d*60.0); value 0x0A06.",
+    "values": {},
+    "reply": "Response/notification if any.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3MusicProcessingPlugin COMMANDS/fetch/setUserSetGains/selectSet; V3Command encoding feature5 vendor29"
+    ],
+    "status": "read",
+    "vendor": 29,
+    "feature": 5,
+    "command": 6
+  },
+  {
+    "id": "gaia_v3_music:ntf_0",
+    "name": "EQ_STATE_CHANGE",
+    "direction": "notification",
+    "payload": "payload one byte EQState 0 NOT_PRESENT or 1 PRESENT.",
+    "values": {},
+    "reply": "Notification only.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3MusicProcessingPlugin onNotification"
+    ],
+    "status": "read",
+    "unused_reason": "EQ_STATE_CHANGE is a V3MusicProcessingPlugin notification; KZ qualcomm_re wrapper does not expose a screen control subscription for it.",
+    "vendor": 29,
+    "feature": 5,
+    "command": 0
+  },
+  {
+    "id": "gaia_v3_music:ntf_1",
+    "name": "EQ_SET_CHANGE",
+    "direction": "notification",
+    "payload": "payload one byte preset value.",
+    "values": {},
+    "reply": "Notification only.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3MusicProcessingPlugin onNotification"
+    ],
+    "status": "read",
+    "unused_reason": "EQ_SET_CHANGE is a V3MusicProcessingPlugin notification; KZ qualcomm_re wrapper does not expose a screen control subscription for it.",
+    "vendor": 29,
+    "feature": 5,
+    "command": 1
+  },
+  {
+    "id": "gaia_v3_music:ntf_2",
+    "name": "USER_EQ_BAND_CHANGE",
+    "direction": "notification",
+    "payload": "payload count byte then changed band indices.",
+    "values": {},
+    "reply": "Notification only.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3MusicProcessingPlugin onNotification"
+    ],
+    "status": "read",
+    "unused_reason": "USER_EQ_BAND_CHANGE is a V3MusicProcessingPlugin notification; KZ qualcomm_re wrapper does not expose a screen control subscription for it.",
+    "vendor": 29,
+    "feature": 5,
+    "command": 2
+  },
+  {
+    "id": "gaia_v3_anc:cmd_1",
+    "name": "GET_ANC_STATE",
+    "direction": "read",
+    "payload": "Empty payload; feature2 command1 -> value 0x0401.",
+    "values": {},
+    "reply": "Response payload byte ANCState 0 disable, 1 enable.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3ANCPlugin fetchANCInfo/setANCInfo; V3Command encoding feature2 vendor29"
+    ],
+    "status": "read",
+    "unused_reason": "V3ANCPlugin is bundled in the Qualcomm GAIA SDK; KZ qualcomm_re MethodChannel exposes no ANC plugin method calling it.",
+    "vendor": 29,
+    "feature": 2,
+    "command": 1
+  },
+  {
+    "id": "gaia_v3_anc:cmd_2",
+    "name": "SET_ANC_STATE",
+    "direction": "write",
+    "payload": "One byte ANCState 0 disable, 1 enable; value 0x0402.",
+    "values": {},
+    "reply": "Response if any.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3ANCPlugin fetchANCInfo/setANCInfo; V3Command encoding feature2 vendor29"
+    ],
+    "status": "read",
+    "unused_reason": "V3ANCPlugin is bundled in the Qualcomm GAIA SDK; KZ qualcomm_re MethodChannel exposes no ANC plugin method calling it.",
+    "vendor": 29,
+    "feature": 2,
+    "command": 2
+  },
+  {
+    "id": "gaia_v3_anc:cmd_3",
+    "name": "GET_NUM_ANC_MODES",
+    "direction": "read",
+    "payload": "Empty payload; value 0x0403.",
+    "values": {},
+    "reply": "Response payload mode count byte.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3ANCPlugin fetchANCInfo/setANCInfo; V3Command encoding feature2 vendor29"
+    ],
+    "status": "read",
+    "unused_reason": "V3ANCPlugin is bundled in the Qualcomm GAIA SDK; KZ qualcomm_re MethodChannel exposes no ANC plugin method calling it.",
+    "vendor": 29,
+    "feature": 2,
+    "command": 3
+  },
+  {
+    "id": "gaia_v3_anc:cmd_4",
+    "name": "GET_CURRENT_ANC_MODE",
+    "direction": "read",
+    "payload": "Empty payload; value 0x0404.",
+    "values": {},
+    "reply": "Response payload current mode byte.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3ANCPlugin fetchANCInfo/setANCInfo; V3Command encoding feature2 vendor29"
+    ],
+    "status": "read",
+    "unused_reason": "V3ANCPlugin is bundled in the Qualcomm GAIA SDK; KZ qualcomm_re MethodChannel exposes no ANC plugin method calling it.",
+    "vendor": 29,
+    "feature": 2,
+    "command": 4
+  },
+  {
+    "id": "gaia_v3_anc:cmd_5",
+    "name": "SET_ANC_MODE",
+    "direction": "write",
+    "payload": "One byte mode index; value 0x0405.",
+    "values": {},
+    "reply": "Response if any.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3ANCPlugin fetchANCInfo/setANCInfo; V3Command encoding feature2 vendor29"
+    ],
+    "status": "read",
+    "unused_reason": "V3ANCPlugin is bundled in the Qualcomm GAIA SDK; KZ qualcomm_re MethodChannel exposes no ANC plugin method calling it.",
+    "vendor": 29,
+    "feature": 2,
+    "command": 5
+  },
+  {
+    "id": "gaia_v3_anc:cmd_6",
+    "name": "GET_CONFIGURED_LEAKTHROUGH_GAIN",
+    "direction": "read",
+    "payload": "Empty payload; value 0x0406.",
+    "values": {},
+    "reply": "Response payload gain byte 0..255.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3ANCPlugin fetchANCInfo/setANCInfo; V3Command encoding feature2 vendor29"
+    ],
+    "status": "read",
+    "unused_reason": "V3ANCPlugin is bundled in the Qualcomm GAIA SDK; KZ qualcomm_re MethodChannel exposes no ANC plugin method calling it.",
+    "vendor": 29,
+    "feature": 2,
+    "command": 6
+  },
+  {
+    "id": "gaia_v3_anc:cmd_7",
+    "name": "SET_LEAKTHROUGH_GAIN",
+    "direction": "write",
+    "payload": "One byte Gain value (clamped at 0 in Gain constructor, maximum constant 255); value 0x0407.",
+    "values": {},
+    "reply": "Response if any.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3ANCPlugin fetchANCInfo/setANCInfo; V3Command encoding feature2 vendor29"
+    ],
+    "status": "read",
+    "unused_reason": "V3ANCPlugin is bundled in the Qualcomm GAIA SDK; KZ qualcomm_re MethodChannel exposes no ANC plugin method calling it.",
+    "vendor": 29,
+    "feature": 2,
+    "command": 7
+  },
+  {
+    "id": "gaia_v3_anc:ntf_0",
+    "name": "ANC_STATE_CHANGE",
+    "direction": "notification",
+    "payload": "payload byte ANCState 0/1.",
+    "values": {},
+    "reply": "Notification only.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3ANCPlugin onNotification"
+    ],
+    "status": "read",
+    "unused_reason": "V3ANCPlugin notification; KZ qualcomm_re wrapper exposes no ANC subscription.",
+    "vendor": 29,
+    "feature": 2,
+    "command": 0
+  },
+  {
+    "id": "gaia_v3_anc:ntf_1",
+    "name": "ANC_MODE_CHANGE",
+    "direction": "notification",
+    "payload": "payload mode byte.",
+    "values": {},
+    "reply": "Notification only.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3ANCPlugin onNotification"
+    ],
+    "status": "read",
+    "unused_reason": "V3ANCPlugin notification; KZ qualcomm_re wrapper exposes no ANC subscription.",
+    "vendor": 29,
+    "feature": 2,
+    "command": 1
+  },
+  {
+    "id": "gaia_v3_anc:ntf_2",
+    "name": "ANC_LEAKTHROUGH_GAIN_CHANGE",
+    "direction": "notification",
+    "payload": "payload gain byte.",
+    "values": {},
+    "reply": "Notification only.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3ANCPlugin onNotification"
+    ],
+    "status": "read",
+    "unused_reason": "V3ANCPlugin notification; KZ qualcomm_re wrapper exposes no ANC subscription.",
+    "vendor": 29,
+    "feature": 2,
+    "command": 2
+  },
+  {
+    "id": "gaia_v3_anc:ntf_3",
+    "name": "V2_ADAPTIVE_ANC_STATE",
+    "direction": "notification",
+    "payload": "payload [earbudPos u8 0 LEFT,1 RIGHT][state u8 0 DISABLED,1 ENABLED].",
+    "values": {},
+    "reply": "Notification only.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3ANCPlugin onNotification"
+    ],
+    "status": "read",
+    "unused_reason": "V3ANCPlugin notification; KZ qualcomm_re wrapper exposes no ANC subscription.",
+    "vendor": 29,
+    "feature": 2,
+    "command": 3
+  },
+  {
+    "id": "gaia_v3_anc:ntf_4",
+    "name": "V2_ADAPTED_ANC_GAIN",
+    "direction": "notification",
+    "payload": "payload [earbudPos u8 0 LEFT,1 RIGHT][gain u8].",
+    "values": {},
+    "reply": "Notification only.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3ANCPlugin onNotification"
+    ],
+    "status": "read",
+    "unused_reason": "V3ANCPlugin notification; KZ qualcomm_re wrapper exposes no ANC subscription.",
+    "vendor": 29,
+    "feature": 2,
+    "command": 4
+  },
+  {
+    "id": "gaia_v3_custom:task_777",
+    "name": "GET_FIRMWARE_VERSION_V3_CUSTOM",
+    "direction": "read",
+    "payload": "V3CustomPlugin.fetch(FIRMWARE_VERSION) calls inherited sendPacket(777); V3Command encodes feature15 (15<<9=0x1E00) OR command 777 (0x0309) = 0x2109, which sets feature bits beyond 7-bit field and command bits 25 rather than 777; no onResponse handler is overridden in V3CustomPlugin.",
+    "values": {},
+    "reply": "V3CustomPlugin sends through V3Plugin frame [001d][2109]; no KZ response handler.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3CustomPlugin, V3Command, V3QTILPlugin vendor10 feature15"
+    ],
+    "status": "read",
+    "unused_reason": "V3CustomPlugin is bundled SDK and not called by KZ qualcomm_re wrapper; its command encoding overflows the V3 command bit fields.",
+    "vendor": 10,
+    "feature": 15,
+    "command": 777
+  },
+  {
+    "id": "gaia_v3_custom:task_787",
+    "name": "GET_GAME_MODE_V3_CUSTOM",
+    "direction": "read",
+    "payload": "V3CustomPlugin.fetch(GAME_MODE) calls sendPacket(787); V3Command value = feature15 0x1E00 OR 0x0313 = 0x2113; no V3CustomPlugin response handler overrides.",
+    "values": {},
+    "reply": "V3CustomPlugin sends through V3Plugin frame [001d][2113]; no KZ response handler.",
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "screen": "",
+    "evidence": [
+      "apk classes.dex com.qualcomm.qti.gaiaclient.core.gaia.* and com.yj.qualcomm_re.MethodCallHandlerImpl: V3CustomPlugin, V3Command, V3QTILPlugin vendor10 feature15"
+    ],
+    "status": "read",
+    "unused_reason": "V3CustomPlugin is bundled SDK and not called by KZ qualcomm_re wrapper; its command encoding overflows the V3 command bit fields.",
+    "vendor": 10,
+    "feature": 15,
+    "command": 787
+  }
+]

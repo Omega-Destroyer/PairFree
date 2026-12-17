@@ -194,7 +194,7 @@ jobs:
         run: |
           version=$(sed -n 's/.*versionName = "\([^"]*\)".*/\1/p' android/app/build.gradle.kts | head -n 1)
           python tools/package_appimage.py \
-            desktop/app/build/bin/linuxX64/releaseExecutable/PairFree.kexe "$version" out
+            desktop/app/build/bin/linuxX64/releaseExecutable/PairFree.kexe "$version" out --arch x86_64
       - name: Check the bundle and start it
         run: |
           appimage=$(ls out/*.AppImage)
@@ -203,6 +203,10 @@ jobs:
           if LD_LIBRARY_PATH="$PWD/squashfs-root/usr/lib" ldd squashfs-root/usr/bin/PairFree | grep 'not found'; then
             exit 1
           fi
+          python tools/check_glibc.py squashfs-root --max 2.35
+          test -s "$appimage.zsync"
+          test -s "out/$(basename "${appimage%.AppImage}").cdx.json"
+          test -s "out/$(basename "${appimage%.AppImage}").THIRD-PARTY.md"
           code=0
           APPIMAGE_EXTRACT_AND_RUN=1 timeout 15 xvfb-run -a "$appimage" > appimage.log 2>&1 || code=$?
           if [ "$code" -ne 124 ]; then
@@ -215,6 +219,8 @@ jobs:
           path: |
             out/*.AppImage
             out/*.zsync
+            out/*.cdx.json
+            out/*.THIRD-PARTY.md
           if-no-files-found: error
 
   windows:

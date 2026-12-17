@@ -86,13 +86,30 @@ bundled libraries must not need a newer glibc:
 
 ```
 python tools/package_appimage.py \
-  desktop/app/build/bin/linuxX64/releaseExecutable/PairFree.kexe 0.30.0 out
+  desktop/app/build/bin/linuxX64/releaseExecutable/PairFree.kexe 0.30.0 out --arch x86_64
 ```
 
 The script downloads pinned `linuxdeploy` and `appimagetool` releases (or uses `--linuxdeploy` and `--appimagetool`), bundles GTK 4's schemas, the
-Adwaita PNG icons and GdkPixbuf's loaders, and writes `PairFree-<version>-linux-x86_64.AppImage` plus its `.zsync`. The update information points at
-`GITHUB_REPOSITORY` (or `--repo owner/name`), so a fork's build updates from the fork rather than from upstream. It needs `libgdk-pixbuf2.0-bin` for
-`gdk-pixbuf-query-loaders`. It also uses Pillow for the icon, as the tarball's packager does. CI's `appimage` job does this on Ubuntu 22.04 and checks that the extracted program has no missing library.
+Adwaita PNG icons and GdkPixbuf's loaders, copies the copyright files of every bundled Debian package into `usr/share/licenses/pairfree`, and writes
+`PairFree-<version>-linux-x86_64.AppImage`, its `.zsync`, a CycloneDX SBOM and `THIRD-PARTY.md`. `--arch aarch64` builds the ARM64 AppImage, with
+`desktop/app/build/bin/linuxArm64/releaseExecutable/PairFree.kexe`; the update information and the file name carry that architecture. The update
+information points at `GITHUB_REPOSITORY` (or `--repo owner/name`), so a fork's build updates from the fork rather than from upstream. It needs
+`libgdk-pixbuf2.0-bin` for `gdk-pixbuf-query-loaders`, `zsync` for `zsyncmake`, and Pillow for the icon. It refuses to finish without a `.zsync`:
+an AppImage without one cannot be updated.
+
+`tools/check_glibc.py squashfs-root --max 2.35` checks the extracted bundle. CI's `appimage` job does this on Ubuntu 22.04 and checks that the
+extracted program has no missing library; the release workflow also starts the AppImage under Xvfb and in a minimal Ubuntu 22.04 container.
+
+## Releasing an AppImage
+Pushing a tag such as `v0.31.0` runs `.github/workflows/release.yml`. It builds x86_64 on `ubuntu-22.04` and ARM64 on `ubuntu-22.04-arm`, packages
+both AppImages, checks the glibc baseline and the update header, signs each AppImage with the release key, writes per-architecture `SHA256SUMS`,
+and publishes the AppImage, `.zsync`, `.sig`, SBOM and license files on the GitHub release. The final job downloads those published files again and
+verifies the checksums, the ECDSA signature against the key in `desktop/shell/.../UpdateKeyData.kt`, the `.upd_info` header and the SBOM.
+
+The signing key is the repository secret `PAIRFREE_RELEASE_KEY` (the PEM that `tools/release_signing.py keygen --private ...` made). A tag build
+without it fails before publishing. Keep the private key out of the repository and keep a backup: losing it means a new public key and a new
+release. `PAIRFREE_UPDATE_REPOSITORY=owner/name` overrides the repository the built program checks for updates; GitHub Actions sets it from
+`GITHUB_REPOSITORY` automatically, so a fork's binaries look at the fork's releases.
 
 The Linux tests need the same headers, plus the multiarch include folder on Debian and Ubuntu (Kotlin/Native's clang does not search it by itself):
 

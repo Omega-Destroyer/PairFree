@@ -164,7 +164,7 @@ key exists in the main file, and a string that names the phone or Android must h
 
 ### 6. Updates (requirement 9)
 
-- First run asks once; "Check now" is always in About. Only `api.github.com/repos/Omega-Destroyer/PairFree/releases/latest` and that release's
+- First run asks once; "Check now" is always in About. Only `api.github.com/repos/<owner>/<name>/releases/latest` (the repository the build came from) and that release's
   assets are contacted, through the system's own HTTPS (WinHTTP, NSURLSession) or, on Linux, `curl`/`wget`: no network library in the program. Android stays without internet.
 - The download is checked against a signature made with a release key of the owner's (public half in the program) before anything is replaced.
 - The Linux installer (`tools/install_linux.sh`, `docs/LINUX.md`) has its own network use, apart from the update check: run without an unpacked release

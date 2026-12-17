@@ -22,7 +22,6 @@ import urllib.request
 
 import package_linux
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEFAULT_REPOSITORY = "Omega-Destroyer/PairFree"
 APPDIR_PLACEHOLDER = "/__PAIRFREE_APPDIR__"
 

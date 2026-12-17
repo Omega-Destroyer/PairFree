@@ -81,6 +81,16 @@ class EqTuningTest {
         assertEquals(1007f, JblEq.custom(gains, tune = JblEq.BANDS_HZ.map { EqBandTune(it + 7, 2.5) })[5].hz)
     }
 
+    /** The earbuds' own bands give the bytes the app writes; moved bands change them (issue #342, restored after 0.24.2). */
+    @Test
+    fun soundcoresParametricOwnBandsGiveTheSameBytes() {
+        val gains = List(SoundcoreNormalizedEqualizer.CUSTOM_HZ.size) { 0.5 }
+        val tune = SoundcoreNormalizedEqualizer.CUSTOM_HZ.map { EqBandTune(it, SoundcoreNormalizedEqualizer.CUSTOM_Q) }
+        val plain = SoundcoreNormalizedEqualizer.custom(gains, null).body
+        assertEquals(hex(listOf(plain)), hex(listOf(SoundcoreNormalizedEqualizer.custom(gains, null, tune).body)))
+        assertNotEquals(hex(listOf(plain)), hex(listOf(SoundcoreNormalizedEqualizer.custom(gains, null, tune.moved()).body)))
+    }
+
     /**
      * Soundcore's parametric write carries a frequency and a Q per filter, but the app's custom curve is always the eight bands at Q 0.7 and the Space 2 Pro's
      * headphones ignore other frequencies (issue #276), so the custom curve's bands are fixed: every filter is at its own frequency and Q.

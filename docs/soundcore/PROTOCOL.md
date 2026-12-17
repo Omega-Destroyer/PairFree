@@ -753,7 +753,7 @@ Git). What PairFree took from it, and what it did to the models and to pull requ
   (`data/soundcore/eq_filters.json`: Soundcore Signature, Clear Vocals, Powerful Bass, Soothing Calm, and Balanced where the model has it); the Liberty 5 Pro
   pair's list depends on the firmware (3.48 to 3.98, 4.48 to 4.98, 5.48 to 5.98 and 6.48 to 6.98 list Balanced at position 0 and the Signature at 4). A
   custom curve is position 0xFEFE with up to eight peaking filters (type 1, Q 0.7) at 100, 200, 400, 800, 1600, 3200, 6400 and 12800 Hz whose gains
-  are the curve's (the app writes exactly these bands, `CmmBtCmdService.j5`, and the user cannot move them: see "Frequency and Q" below); PairFree offers -6 to 6 dB in half steps (the app's own HearID curve limit is 7 dB less one; the custom screen's range is in the app's
+  are the curve's (the app writes exactly these bands, `CmmBtCmdService.j5`; PairFree lets the user move them on the earbuds, not on the Space 2 Pro pair: see "Frequency and Q" below); PairFree offers -6 to 6 dB in half steps (the app's own HearID curve limit is 7 dB less one; the custom screen's range is in the app's
   native screen code). The earbuds report the position they hold (record 11), so a preset shows by name; a custom curve's gains are not in the reply.
   Left out: the AeroClip 2's "volume booster" (position 30), whose table holds values (type 0xFD, and -3, 2 and 4 in the gain, frequency and Q columns)
   that look like another structure. Bytes are pinned by `theNormalisedEqualizerWritesTheAppsBytes`, which rebuilds the Liberty Buds 2's signature and
@@ -1024,9 +1024,10 @@ user's eight gains and the constant frequencies 100, 200, 400, 800, 1600, 3200, 
 `m6`, which lays the points out, is reached only from there and from the HearID screens (`A3956HearIdPreferenceVM`, `A3875HearId5PreferenceVM`). The app has no control for a
 frequency or a Q anywhere on these models' screens (`NormalizeSoundEffectsActivity`, `CustomEQActivity`, `D1406MainVM`). The user's tone test (a band moved from 100 to 30 Hz at Q 2:
 a 100 Hz tone still moves by the gain, a 30 Hz tone does not) shows the Space 2 Pro's firmware applies the gains at its own fixed frequencies and ignores the ones in the write. So
-PairFree no longer offers frequency and Q for the parametric models (`SoundcoreNormalizedBandEq` has no `eqTuning`): the owner's rule for earbuds whose app has none (Jabra's bands),
-and `docs/DESIGN.md` says so. The other parametric models (Liberty 5 Pro pair, AeroClip 2 and 2 Pro, P42i, Liberty Buds 2, Q31i, Space 2 Pro Max) share the writer and are treated
-the same: nothing says their firmware would take another frequency, and the app never sends one. Every other Soundcore equalizer (`02 83`, `02 81`, `03 87` and the rest) writes
+PairFree 0.24.2 therefore stopped offering frequency and Q for all nine parametric models, which was too wide: only the Space 2 Pro was tested. **Corrected after issue #342:** a Liberty 5 Pro's owner
+reported the frequency and Q working before 0.24.2 (not measured by a tone test), so `SoundcoreNormalizedBandEq.eqTuning` is back for the earbuds (Liberty 5 Pro and Pro Max, AeroClip 2 and 2 Pro, P42i,
+Liberty Buds 2, Q31i) and stays off only for the Space 2 Pro and Pro Max (`FIXED_BANDS`, the headphones the tone test covered; the Pro Max is the same product line and untested). The earbuds' owners are asked for the
+same tone test; if one ignores the frequency, that model joins `FIXED_BANDS` with the result as proof. The app never sends another frequency, so for the earbuds it is unknown, not shown, whether their firmware applies it. Every other Soundcore equalizer (`02 83`, `02 81`, `03 87` and the rest) writes
 gains at the earbuds' own bands, with no frequency in the write at all, so none ever offered tuning. The presets of the parametric models keep their own frequencies and Qs: they are the
 app's, sent as the app sends them.
 

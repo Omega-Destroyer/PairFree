@@ -260,7 +260,7 @@ change. Where the earbuds keep whatever bands they were last given (QCY, Skullca
 written with all of them, preset curves included. Jabra's app has no flat curve of its own (it writes back whatever the earbuds report, and its device
 definitions give only ranges: 20 Hz to 20 kHz, Q 0.25 to 8), so Jabra's bands stay fixed.
 
-Soundcore's bands stay fixed too (owner's rule, 2026-12-11, from issue #276): the parametric `03 8A` write carries a frequency and a Q per filter, but the Soundcore app's custom curve is always its eight bands (100 Hz to 12.8 kHz, Q 0.7; `CmmBtCmdService.j5`) and a tone test on the Space 2 Pro showed the headphones keep those frequencies and take only the gains. Every other Soundcore equalizer sends gains at the earbuds' own fixed bands.
+Soundcore's parametric `03 8A` write carries a frequency and a Q per filter, and the earbuds with it (Liberty 5 Pro and Pro Max, AeroClip 2 and 2 Pro, P42i, Liberty Buds 2, Q31i) may be tuned: the Soundcore app's own custom curve is always its eight bands (100 Hz to 12.8 kHz, Q 0.7; `CmmBtCmdService.j5`), but a Liberty 5 Pro's owner used the tuning before 0.24.2 (issue #342). A tone test on the Space 2 Pro (issue #276) showed those headphones keep the app's frequencies and take only the gains, so the Space 2 Pro and Pro Max (`SoundcoreNormalizedBandEq.FIXED_BANDS`) stay fixed. Every other Soundcore equalizer sends gains at the earbuds' own fixed bands.
 
 
 - A frequency stays between 20 Hz and 20 kHz and between the neighbouring bands, so the bands keep their order. It is typed into a box under the gain.

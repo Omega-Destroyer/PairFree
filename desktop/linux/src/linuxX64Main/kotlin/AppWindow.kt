@@ -316,7 +316,9 @@ private class LinuxHost(
 
     override fun runOnUi(work: () -> Unit) = io.github.omegadestroyer.pairfree.linux.runOnUi(work)
 
-    override val canInstallUpdates: Boolean get() = io.github.omegadestroyer.pairfree.shell.UpdateKey.present
+    override val canInstallUpdates: Boolean get() = io.github.omegadestroyer.pairfree.shell.UpdateKey.present && !runningFromAppImage()
+
+    override val updatesManagedExternally: Boolean get() = runningFromAppImage()
 
     override val canCheckUpdates: Boolean get() = true
 

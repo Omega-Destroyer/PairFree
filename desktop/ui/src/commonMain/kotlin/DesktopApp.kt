@@ -80,6 +80,9 @@ interface Host {
     /** True when this copy has a key to check a downloaded update with, so it may install one. */
     val canInstallUpdates: Boolean
 
+    /** True when an AppImage manager, not PairFree, installs this copy's updates. */
+    val updatesManagedExternally: Boolean get() = false
+
     /** False where this system's version cannot ask for the latest release yet, so the first run does not offer it. */
     val canCheckUpdates: Boolean get() = true
 
@@ -790,6 +793,8 @@ class DesktopApp(
                 rows += Label(s.text("desktop_update_available", u.release.version), theme.body, theme.accent)
                 if (host.canInstallUpdates && u.release.programUrl != null && u.release.signatureUrl != null) {
                     rows += Button(s.text("desktop_update_install"), "install_update", primary = true) { installUpdate(u.release) }
+                } else if (host.updatesManagedExternally) {
+                    rows += Label(s.text("desktop_update_appimage"), theme.small, theme.secondaryText)
                 } else if (!host.canInstallUpdates) {
                     rows += Label(s.text("desktop_update_no_key"), theme.small, theme.secondaryText)
                 }

@@ -19,6 +19,8 @@ public data class EarbudState(
     val fitSound: Boolean = false,
     /** Shared noise modes a known model supports, or null to use the platform's default choices. */
     val noiseModeValues: List<Int>? = null,
+    /** Product name read from the accessory when its protocol reports a model identity. */
+    val modelName: String? = null,
 ) {
     /** Applies one received frame. Frames that are not replies the app understands are ignored. */
     public fun update(frame: Frame): EarbudState {

@@ -289,6 +289,18 @@ BRANDS = [
         ],
         notes="Yandex support is read from the Alice AI app (26.33.0) and from a recording of it with a pair of Drops, and checked against PairFree run on virtual earbuds. It has not been tried with PairFree on real earbuds yet; most of the settings are built from the messages the app handles, not from a screen of it.",
     ),
+    dict(
+        slug="beyerdynamic", page="beyerdynamic", name="Beyerdynamic", app="beyerdynamic and MIY",
+        title="Open-source Beyerdynamic app alternative",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Beyerdynamic headphones and earbuds without the beyerdynamic and MIY apps: no account, no internet access.",
+        does=[
+            "Battery for each earbud and the case, and noise control with its strength, adaptive mode, transparency level and wind noise reduction where the model has them.",
+            "The equalizer: the model's presets and a curve of your own, with its band gains from the app's own tables.",
+            "Voice prompts with their language and volume, sidetone, low-latency mode, LED brightness, auto power-off, wearing detection, LE Audio and Dolby spatial sound with head tracking where the model has them.",
+            "Button assignments, as MIY or the beyerdynamic app lists them for the product, and the lighter MIY settings: Mimi personalization and the EarPatron listening monitor.",
+        ],
+        notes="Beyerdynamic support is read from MIY 2.10.0.1928 and the newer beyerdynamic app: the legacy property protocol, BHP over GAIA v1 and v3/v4, and the newer controller protocol. It has not been tried on any device yet.",
+    ),
 ]
 
 QUESTIONS = [
@@ -296,7 +308,7 @@ QUESTIONS = [
         "Is there an open-source app for my earbuds?",
         "Yes, for the brands above. PairFree is one open-source app (GPL-3.0) that talks directly to the earbuds over Bluetooth, "
         "so one app can replace the Soundcore, Bose Music, JBL Headphones, Sony Sound Connect, Galaxy Wearable, Nothing X, PeatsAudio, "
-        "QCY, 1MORE, EarFun, Melomania, Sennheiser Smart Control, Jabra Sound+, Skullcandy, HUAWEI AI Life and HeyMelody apps, on Android, on Windows and on Linux.",
+        "QCY, 1MORE, EarFun, Melomania, Sennheiser Smart Control, Jabra Sound+, Skullcandy, HUAWEI AI Life and HeyMelody, beyerdynamic and MIY apps, on Android, on Windows and on Linux.",
     ),
     (
         "Does it work without an account or internet?",

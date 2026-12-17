@@ -3353,3 +3353,75 @@ val generateYandexTables = tasks.register<GenerateBrandTables>("generateYandexTa
     packageName = "io.github.omegadestroyer.pairfree.protocol.yandex"
     outputDir = layout.buildDirectory.dir("generated/yandex")
 }
+
+/** Beyerdynamic's live model IDs, controller options and EQ reference vectors. */
+abstract class GenerateBeyerdynamicTables : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val devices: RegularFileProperty
+
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val commands: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun writeTables() {
+        val json = JsonSlurper()
+        val deviceData = json.parse(devices.get().asFile) as Map<*, *>
+        val commandData = json.parse(commands.get().asFile) as Map<*, *>
+        fun quote(value: Any?) = groovy.json.JsonOutput.toJson(value)
+        fun list(values: Any?) = (values as? List<*>).orEmpty()
+        fun strings(values: Any?) = list(values).joinToString(", ", transform = ::quote)
+        fun presets(values: List<*>) = values.joinToString(", ") { entry ->
+            val preset = entry as Map<*, *>
+            val gains = list(preset["gains"]).joinToString(", ") { (it as Number).toDouble().toString() }
+            "BeyerPreset(${preset["id"]}, ${quote(preset["name"])}, listOf($gains))"
+        }
+        val result = buildString {
+            appendLine("// Generated from data/beyerdynamic by generateBeyerdynamicTables.")
+            appendLine("package io.github.omegadestroyer.pairfree.protocol.beyerdynamic")
+            appendLine()
+            appendLine("import io.github.omegadestroyer.pairfree.protocol.Form")
+            appendLine()
+            for ((objectName, key) in listOf("BeyerUuid" to "uuids", "BeyerCmd" to "commands")) {
+                appendLine("internal object $objectName {")
+                (commandData[key] as Map<*, *>).forEach { (name, value) ->
+                    appendLine("    const val $name = ${if (value is String) quote(value) else value}")
+                }
+                appendLine("}")
+                appendLine()
+            }
+            val models = list(deviceData["products"])
+            for ((index, entry) in models.withIndex()) {
+                val row = entry as Map<*, *>
+                val gates = (row["gates"] as? Map<*, *>).orEmpty().entries.joinToString(", ") { (key, value) -> "${quote(key)} to $value" }
+                appendLine("private fun product$index() = BeyerProduct(")
+                appendLine("    ${row["id"]}, ${quote(row["name"])}, BeyerRoute.${row["route"]}, Form.${row["form"]}, listOf(${strings(row["aliases"])}),")
+                appendLine("    gates = mapOf($gates), hz = listOf(${list(row["hz"]).joinToString(", ")}), step = ${(row["step"] as? Number)?.toDouble() ?: 1.0}, range = ${row["range"] ?: 6},")
+                appendLine("    eq = BeyerEqFormat.${row["eq"] ?: "BYTE"}, keys = BeyerKeys.${row["keys"] ?: "NONE"}, features = setOf(${strings(row["features"])}),")
+                appendLine("    presets = listOf(${presets(list(row["presets"]) + list(row["presetsExtra"]))}),")
+                appendLine("    presetsV3 = listOf(${presets(list(row["presetsV3"]))}),")
+                appendLine("    timers = listOf(${list(row["timers"]).joinToString(", ")}),")
+                val gestures = (row["gestureActions"] as? Map<*, *>).orEmpty().entries.joinToString(", ") { (key, values) ->
+                    "$key to listOf(${list(values).joinToString(", ")})"
+                }
+                appendLine("    gestureActions = mapOf($gestures),")
+                appendLine(")")
+            }
+            appendLine("internal val BEYER_PRODUCTS: List<BeyerProduct> = listOf(${models.indices.joinToString(", ") { "product$it()" }})")
+        }
+        val target = outputDir.get().asFile.resolve("io/github/omegadestroyer/pairfree/protocol/beyerdynamic/BeyerTables.kt")
+        target.parentFile.mkdirs()
+        target.writeText(result)
+    }
+}
+
+val generateBeyerdynamicTables = tasks.register<GenerateBeyerdynamicTables>("generateBeyerdynamicTables") {
+    devices = rootProject.layout.projectDirectory.file("../data/beyerdynamic/devices.json")
+    commands = rootProject.layout.projectDirectory.file("../data/beyerdynamic/commands.json")
+    outputDir = layout.buildDirectory.dir("generated/beyerdynamic")
+}
+

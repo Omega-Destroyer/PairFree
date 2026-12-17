@@ -93,6 +93,59 @@ object QcyRowFormat : RowFormatter {
     }
 }
 
+/**
+ * Beyerdynamic's button rows are keyed by the side, press and call state the controller reports (`by_key_<side>_<press>` and
+ * `by_bhp_key_<side>_<press>_<states>_<index>`), and its auto-off choices by minutes (`by_timer_<minutes>`).
+ */
+object BeyerRowFormat : RowFormatter {
+    override fun title(key: String, words: RowWords): Word? {
+        val bhp = key.startsWith("by_bhp_key_")
+        if (!bhp && !key.startsWith("by_key_")) return null
+        val parts = key.removePrefix(if (bhp) "by_bhp_key_" else "by_key_").split('_')
+        val location = when (parts.firstOrNull()) {
+            "left" -> Word("setting_by_left")
+            "right" -> Word("setting_by_right")
+            "mfb" -> Word("setting_by_mfb")
+            "plus" -> Word("setting_by_plus")
+            "minus" -> Word("setting_by_minus")
+            "any" -> Word("setting_by_any")
+            else -> return null
+        }
+        val press = if (bhp) when (parts.getOrNull(1)) {
+            "0" -> Word("setting_by_tap1")
+            "1" -> Word("setting_by_tap2")
+            "2" -> Word("setting_by_tap3")
+            "3", "4" -> Word("setting_by_tap_hold")
+            "6" -> Word("setting_by_tap2_hold")
+            else -> return null
+        } else when (parts.getOrNull(1)) {
+            "0" -> Word("setting_by_single")
+            "1" -> Word("setting_by_double")
+            "2" -> Word("setting_by_triple")
+            "3" -> Word("setting_by_hold")
+            "4" -> Word("setting_by_single_hold")
+            "5" -> Word("setting_by_double_hold")
+            "6" -> Word("setting_by_quad")
+            else -> return null
+        }
+        val mask = parts.getOrNull(2)?.toIntOrNull() ?: 0
+        val states = listOf(
+            0 to "setting_by_incoming", 1 to "setting_by_active_call",
+            2 to "setting_by_second_call", 3 to "setting_by_two_calls",
+            5 to "setting_by_music", 6 to "setting_by_idle", 7 to "setting_by_disconnected",
+        ).filter { (bit, _) -> mask and (1 shl bit) != 0 }.map { Word(it.second) }
+        val joined = states.reduceRight { state, rest -> Word("setting_by_gesture_join", listOf(state, rest)) }
+        return if (states.isEmpty()) Word("setting_by_gesture", listOf(location, press))
+        else Word("setting_by_gesture_state", listOf(location, press, joined))
+    }
+
+    override fun option(key: String, option: String, words: RowWords): List<Word>? {
+        if (!key.startsWith("by_") || !option.startsWith("by_timer_")) return null
+        val minutes = option.substringAfterLast('_').toIntOrNull() ?: return null
+        return listOf(if (minutes == 0) Word("setting_by_off") else Word("setting_by_minutes", listOf(minutes)))
+    }
+}
+
 /** Baseus's gesture rows are keyed by button and press number (`baseus_gesture_<button>_<press>`), and its ANC cycle rows by two numbers. */
 object BaseusRowFormat : RowFormatter {
     override fun title(key: String, words: RowWords): Word? = if (key.startsWith("baseus_gesture_")) gesture(key) else null

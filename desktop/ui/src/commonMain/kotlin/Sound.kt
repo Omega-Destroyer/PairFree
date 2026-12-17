@@ -13,7 +13,6 @@ import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.EqTuning
 import io.github.omegadestroyer.pairfree.shell.DesktopStrings
 import kotlin.math.abs
-import kotlin.math.floor
 import kotlin.math.roundToInt
 
 /** What the Sound screen asks the app for, beyond the equalizer's own actions. */
@@ -54,13 +53,12 @@ internal class SoundScreen(
         if (!e.known) s.text("eq_unknown")
         else e.selected?.let(::profileName) ?: e.basis?.let { s.text("eq_edited", profileName(it)) } ?: s.text("eq_new_unsaved")
 
-    /** `+2 dB`, `0 dB`, `−3 dB`: whole numbers as they are, half steps with one decimal. */
+    /** A signed gain in dB, including the hundredths used by finer EQ steps. */
     fun db(value: Double): String = s.text("db", signed(value))
 
     /** A gain with its sign and without a unit, for a band's button. */
     private fun signed(value: Double): String {
-        val n = abs(value)
-        val number = if (n == floor(n)) n.toInt().toString() else "${(n * 10).roundToInt() / 10.0}"
+        val number = trimmed(abs(value))
         return if (value > 0) "+$number" else if (value < 0) "−$number" else "0"
     }
 

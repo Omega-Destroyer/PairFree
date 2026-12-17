@@ -12,6 +12,7 @@ import android.bluetooth.BluetoothStatusCodes
 import android.content.Context
 import android.os.Build
 import androidx.annotation.RequiresPermission
+import io.github.omegadestroyer.pairfree.brands.PropertyGattChannel
 import io.github.omegadestroyer.pairfree.protocol.GattEnvelope
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
@@ -41,9 +42,21 @@ import java.util.UUID
 class EnvelopeGattLink(
     private val context: Context,
     private val device: BluetoothDevice,
-    private val service: UUID,
+    private val service: UUID?,
     private val log: ((String) -> Unit)? = null,
-) : ControlLink {
+    private val aliases: Map<Int, UUID> = emptyMap(),
+) : PropertyGattChannel {
+    private var properties: Map<Int, BluetoothGattCharacteristic> = emptyMap()
+    override val readable: Set<Int> get() = properties.filterValues { it.properties and BluetoothGattCharacteristic.PROPERTY_READ != 0 }.keys
+    override val writable: Set<Int> get() = properties.filterValues { it.properties and WRITE_PROPERTIES != 0 }.keys
+
+    private fun selector(uuid: UUID): Int? =
+        if (service != null) short(uuid) else aliases.entries.firstOrNull { it.value == uuid }?.key
+
+    private fun accept(characteristic: BluetoothGattCharacteristic, value: ByteArray) {
+        val id = selector(characteristic.uuid) ?: return
+        incoming.trySend(GattEnvelope.received(id, value.copyOf()))
+    }
     /** One connection attempt: each step completes its deferred, and a drop fails all of them. */
     private class Attempt {
         /** Set once `connectGatt` returns; until then the attempt takes the callbacks of any connection (the older ones are closed). */
@@ -103,32 +116,33 @@ class EnvelopeGattLink(
         }
 
         override fun onCharacteristicWrite(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic, status: Int) {
-            done.trySend(status)
+            if (current(gatt) != null) done.trySend(status)
         }
 
         override fun onCharacteristicRead(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic, value: ByteArray, status: Int) {
-            if (status == BluetoothGatt.GATT_SUCCESS) incoming.trySend(GattEnvelope.received(short(characteristic.uuid), value.copyOf()))
+            if (current(gatt) == null) return
+            if (status == BluetoothGatt.GATT_SUCCESS) accept(characteristic, value)
             done.trySend(status)
         }
 
         // Android 13 and later call both forms; before 13 only this one.
         @Deprecated("Deprecated in Java")
         override fun onCharacteristicRead(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic, status: Int) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU || current(gatt) == null) return
             @Suppress("DEPRECATION")
-            if (status == BluetoothGatt.GATT_SUCCESS) characteristic.value?.let { incoming.trySend(GattEnvelope.received(short(characteristic.uuid), it.copyOf())) }
+            if (status == BluetoothGatt.GATT_SUCCESS) characteristic.value?.let { accept(characteristic, it) }
             done.trySend(status)
         }
 
         override fun onCharacteristicChanged(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic, value: ByteArray) {
-            incoming.trySend(GattEnvelope.received(short(characteristic.uuid), value.copyOf()))
+            if (current(gatt) != null) accept(characteristic, value)
         }
 
         @Deprecated("Deprecated in Java")
         override fun onCharacteristicChanged(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU || current(gatt) == null) return
             @Suppress("DEPRECATION")
-            characteristic.value?.let { incoming.trySend(GattEnvelope.received(short(characteristic.uuid), it.copyOf())) }
+            characteristic.value?.let { accept(characteristic, it) }
         }
     }
 
@@ -223,7 +237,12 @@ class EnvelopeGattLink(
                 log?.invoke("gatt: services not found within ${DISCOVER_MS / 1000} s")
                 continue
             }
-            s = g.getService(service)
+            if (status == BluetoothGatt.GATT_SUCCESS && service == null) {
+                properties = g.services.flatMap { it.characteristics }.mapNotNull { c -> selector(c.uuid)?.let { it to c } }.toMap()
+                if (properties.isEmpty()) throw NoService("no compatible control characteristics")
+                return
+            }
+            s = service?.let(g::getService)
             if (status == BluetoothGatt.GATT_SUCCESS && s != null) break
             log?.invoke("gatt: no control service (status $status)")
             if (status == BluetoothGatt.GATT_SUCCESS) throw NoService("no control service (status $status)")
@@ -243,6 +262,7 @@ class EnvelopeGattLink(
     private fun drop() {
         val g = gatt
         gatt = null
+        properties = emptyMap()
         try {
             g?.disconnect()
             g?.close()
@@ -255,7 +275,8 @@ class EnvelopeGattLink(
     override suspend fun send(frame: ByteArray): Unit = lock.withLock {
         val g = gatt ?: throw IOException("not connected")
         val out = GattEnvelope.out(frame) ?: throw IOException("not an envelope")
-        val c = g.getService(service)?.getCharacteristic(full(out.short)) ?: throw IOException("no characteristic ${out.short.toString(16)}")
+        val c = (if (service == null) properties[out.short] else g.getService(service)?.getCharacteristic(full(out.short)))
+            ?: throw IOException("no characteristic ${out.short.toString(16)}")
         while (done.tryReceive().isSuccess) Unit
         val started = if (out.operation == GattEnvelope.READ) {
             g.readCharacteristic(c)
@@ -294,6 +315,7 @@ class EnvelopeGattLink(
     }
 
     companion object {
+        private const val WRITE_PROPERTIES = BluetoothGattCharacteristic.PROPERTY_WRITE or BluetoothGattCharacteristic.PROPERTY_WRITE_NO_RESPONSE
         private val CCCD: UUID = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb")
         private const val BASE = "-0000-1000-8000-00805f9b34fb"
 

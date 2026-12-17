@@ -1,0 +1,3688 @@
+{
+  "commands": [
+    {
+      "id": "legacy.spp.discover",
+      "name": "SPP_FETCH_SERVICES",
+      "direction": "read",
+      "payload": "55 00 06 00 00 AA (HEAD 0x55, length u16 BE 6, serviceId byte 0, payload 0, trailer 0xAA); response records parse with SppServiceRecord: capabilitiesFlag u16 BE and UUID; bit 128 (0x80) = readable, bit 64 (0x40)=writable (UpgradeV3Api constant 128); 4-hex UUID becomes 0000<4hex>-0000-1000-8000-00805f9b34fb; FF terminator; service id is the record id discovered at runtime",
+      "values": "Discovery request; read/write flags and UUID-to-service-id mapping. Service id is NOT a fixed subproperty id; any service record carries the UUID.",
+      "reply": "Service records; read/write flags and UUID-to-service-id mapping",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Connection setup",
+      "evidence": "bd/headphone/spp/SppService.java FETCH_SERVICES; SppServiceRecord.java lines flags/UUID/toService; SppInterface.java",
+      "status": "read",
+      "unused_reason": "Transport discovery, not a user setting."
+    },
+    {
+      "id": "legacy.spp.read",
+      "name": "SPP_READ_PROPERTY",
+      "direction": "read",
+      "payload": "Request 55 00 06 <serviceId> 00 AA (service.readCommand()). Response: readPayload reads start byte 0x55 (if seekStartByte true for BdHeadphone.Aventho it skips leading bytes until 0x55), then length u16 BE = total frame length including 3 header/trailer bytes, then reads length-3 bytes; ExtensionsKt.dropFirstByte returns copyOfRange(bytes,1,bytes.length-1), removing first (serviceId) and last (0xAA) bytes.",
+      "values": "serviceId is the runtime-discovered read-capable service id for the property UUID; payload for subproperty commands starts with universal subproperty id 00 <id>",
+      "reply": "Property value bytes after service id and before trailing AA",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Any setting read",
+      "evidence": "bd/headphone/spp/SppInterface.java read/readPayload lines 152-165; ExtensionsKt.java:116-119 dropFirstByte; SppService.java",
+      "status": "read",
+      "unused_reason": "Transport read primitive used by every legacy property command."
+    },
+    {
+      "id": "legacy.spp.write",
+      "name": "SPP_WRITE_PROPERTY",
+      "direction": "write",
+      "payload": "55 <totalLen u16 BE> <serviceId> <value bytes> AA; totalLen = value.length + 5 (writeCommand). checkAck accepts when response body byte0 == serviceId and byte1 == value.length, except MIMI_PRESET_ID UUID with zero 16-byte data accepts failed ack.",
+      "values": "value bytes depend on property codec; for legacy subproperty writes the value is the universal payload (00 <subId> <value...>)",
+      "reply": "ACK with service id and payload length; MIMI_PRESET_ID zero 16 bytes is accepted as failed ACK",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Any setting write",
+      "evidence": "bd/headphone/spp/SppService.java lines 137-151 writeCommand and 167-191 checkAck; SppInterface.java write",
+      "status": "read",
+      "unused_reason": "Transport write primitive used by every legacy property write."
+    },
+    {
+      "id": "legacy.ble.universal_read",
+      "name": "BLE_UNIVERSAL_READ",
+      "direction": "read",
+      "payload": "Write 00 00 <subPropertyId u16 BE> to UNIVERSAL_RX_TX_WRITE (62645278-5478-5772-6974-655365747400); response read from UNIVERSAL_RX_TX_READ (62645278-5478-5265-6164-536574740000); reply starts with subPropertyId u16 BE followed by value",
+      "values": "Universal read request layout: 00 00 + id hi + id lo",
+      "reply": "Subproperty bytes [idHi,idLo,value...] parsed by the subproperty codec",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Any subproperty read on BLE compatibility path",
+      "evidence": "bd/headphone/LegacyHeadphoneDevice.java readProperty; LegacyProperty.SubProperty.Read; GATTCharacteristic.java UNIVERSAL_RX_TX_WRITE/READ",
+      "status": "read",
+      "unused_reason": "BLE compatibility transport read primitive."
+    },
+    {
+      "id": "legacy.ble.universal_write",
+      "name": "BLE_UNIVERSAL_WRITE",
+      "direction": "write",
+      "payload": "Write <subPropertyId u16 BE><value bytes> to UNIVERSAL_RX_TX_WRITE (62645278-5478-5772-6974-655365747400)",
+      "values": "value bytes depend on subproperty codec",
+      "reply": "Write completion / property notification",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Any subproperty write on BLE compatibility path",
+      "evidence": "bd/headphone/LegacyHeadphoneDevice.java writeProperty; LegacyProperty.SubProperty; GATTCharacteristic.java",
+      "status": "read",
+      "unused_reason": "BLE compatibility transport write primitive."
+    },
+    {
+      "id": "legacy.prop.voice_prompts_state.read",
+      "name": "VOICE_PROMPTS_STATE_READ",
+      "direction": "read",
+      "payload": "Universal subproperty ID 2 (u16 BE 00 02); reply [00 02 <0|1>]",
+      "values": "0 Off, 1 On",
+      "reply": "Value 0 or 1",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless"
+      ],
+      "screen": "Voice prompts",
+      "evidence": "LegacyProperty.SubProperty.VoicePromptsState (id 2, BooleanSubProperty)",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "legacy.prop.voice_prompts_state.write",
+      "name": "VOICE_PROMPTS_STATE_WRITE",
+      "direction": "write",
+      "payload": "Universal subproperty ID 2 + 1 byte: 00 02 <0|1>",
+      "values": "0 Off, 1 On",
+      "reply": "Write ACK",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless"
+      ],
+      "screen": "Voice prompts",
+      "evidence": "LegacyProperty.SubProperty.VoicePromptsState (id 2)",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "legacy.prop.voice_prompts_language.read",
+      "name": "VOICE_PROMPTS_LANGUAGE_READ",
+      "direction": "read",
+      "payload": "Universal subproperty ID 3 (u16 BE 00 03); reply [00 03 <slot>]",
+      "values": "0 English, 1 German, 2 Custom1, 3 Custom2",
+      "reply": "Slot byte",
+      "models": [
+        "Blue Byrd",
+        "Lagoon ANC"
+      ],
+      "screen": "Language",
+      "evidence": "LegacyProperty.SubProperty.VoicePromptsLanguage (id 3) getValue; assets/capabilities.json VoicePromptsLanguage (Blue Byrd 1004, Lagoon ANC 130)",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "legacy.prop.voice_prompts_language.write",
+      "name": "VOICE_PROMPTS_LANGUAGE_WRITE",
+      "direction": "write",
+      "payload": "Universal subproperty ID 3 + 1 byte: 00 03 <slot>. App quirk: getBytes maps English->0, Custom1->2, Custom2->3, but German branch uses continue leaving the default 0, so the app writes 0 for German even though the parser reads 1 as German.",
+      "values": "0 English, 1 German, 2 Custom1, 3 Custom2",
+      "reply": "Write ACK",
+      "models": [
+        "Blue Byrd",
+        "Lagoon ANC"
+      ],
+      "screen": "Language",
+      "evidence": "LegacyProperty.SubProperty.VoicePromptsLanguage (id 3) getBytes: English->0, Custom1->2, Custom2->3, German branch continue leaves default 0 -> writes 00 03 00",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "legacy.prop.factory_reset.write",
+      "name": "FACTORY_RESET_LEGACY",
+      "direction": "write",
+      "payload": "Universal subproperty ID 5 (00 05) + 1 byte; invoked only through the confirmation dialog",
+      "values": "Boolean factory reset subproperty",
+      "reply": "Write ACK",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Factory reset dialog",
+      "evidence": "LegacyProperty.SubProperty.FactoryReset (id 5); LegacyHeadphoneRepository.factoryResetWrite",
+      "status": "read",
+      "never_send": true
+    },
+    {
+      "id": "legacy.prop.led_brightness.read",
+      "name": "LED_BRIGHTNESS_READ",
+      "direction": "read",
+      "payload": "Universal subproperty ID 7 (00 07); reply [00 07 <u16 BE>]",
+      "values": ">=4095 parsed high; 1023..4095 medium; below 1023 low",
+      "reply": "u16 BE",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "LED Brightness",
+      "evidence": "LegacyProperty.SubProperty.LEDBrightness (id 7)",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "legacy.prop.led_brightness.write",
+      "name": "LED_BRIGHTNESS_WRITE",
+      "direction": "write",
+      "payload": "Universal subproperty ID 7 + u16 BE: 00 07 <u16 BE>; app writes high 4095 (0F FF), medium 1023 (03 FF), low 100 (00 64)",
+      "values": "4095 high, 1023 medium, 100 low",
+      "reply": "Write ACK",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "LED Brightness",
+      "evidence": "LegacyProperty.SubProperty.LEDBrightness (id 7) getBytes",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "legacy.prop.lightguide_color.read",
+      "name": "LIGHTGUIDE_COLOR_READ",
+      "direction": "read",
+      "payload": "Universal subproperty ID 8 (00 08); reply [00 08 <R><G><B>] 5 bytes total",
+      "values": "24-bit RGB (R<<16)|(G<<8)|B",
+      "reply": "RGB bytes",
+      "models": [
+        "Lagoon ANC"
+      ],
+      "screen": "Default color LGS",
+      "evidence": "LegacyProperty.SubProperty.LightGuideSystemColor (id 8)",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "legacy.prop.lightguide_color.write",
+      "name": "LIGHTGUIDE_COLOR_WRITE",
+      "direction": "write",
+      "payload": "Universal subproperty ID 8 + 3 RGB bytes: 00 08 <R><G><B>",
+      "values": "24-bit RGB; app stores color int (R<<16)|(G<<8)|B and sends ColorHelper.getRgbBytes",
+      "reply": "Write ACK",
+      "models": [
+        "Lagoon ANC"
+      ],
+      "screen": "Default color LGS",
+      "evidence": "LegacyProperty.SubProperty.LightGuideSystemColor (id 8); assets/capabilities.json Lagoon ANC LightGuideSystemColor 1009",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "legacy.prop.assistant_state.read",
+      "name": "ASSISTANT_STATE_READ",
+      "direction": "read",
+      "payload": "Universal subproperty ID 9 (00 09); reply [00 09 <0|1>]; wire 1 -> UI On/Enabled, wire 0 -> UI Off/Disabled",
+      "values": "0 Off, 1 On (wire Boolean; LegacyHeadphoneRepository maps UI VA_ENABLED=0/VA_DISABLED=1 via toVaId(!b), i.e. UI On -> wire 1, UI Off -> wire 0)",
+      "reply": "Boolean byte",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless"
+      ],
+      "screen": "Personal assistant",
+      "evidence": "LegacyProperty.SubProperty.AssistantState (id 9, BooleanSubProperty); LegacyHeadphoneRepository read mapping and toVaId lines 671-674",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "legacy.prop.assistant_state.write",
+      "name": "ASSISTANT_STATE_WRITE",
+      "direction": "write",
+      "payload": "Universal subproperty ID 9 + 1 byte: 00 09 <0|1>; UI On writes 1, UI Off writes 0",
+      "values": "0 Off, 1 On; LegacyHeadphoneRepository write switch AssistantState (arg != 1 -> Boolean; toVaId returns !b ? 1 : 0, VA_ENABLED=0, VA_DISABLED=1) resolves UI icon index to wire Boolean",
+      "reply": "Write ACK",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless"
+      ],
+      "screen": "Personal assistant",
+      "evidence": "LegacyProperty.SubProperty.AssistantState (id 9); LegacyHeadphoneRepository.java write switch AssistantState lines 518-557, constants VA_ENABLED/VA_DISABLED, toVaId lines 671-674",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "legacy.prop.gyro_state.read",
+      "name": "GYRO_SENSOR_STATE_READ",
+      "direction": "read",
+      "payload": "Universal subproperty ID 10 (00 0A); reply [00 0A <0|1>]",
+      "values": "0 Off, 1 On (GyroSensorState Boolean)",
+      "reply": "Boolean byte",
+      "models": [
+        "Lagoon ANC"
+      ],
+      "screen": "Settings",
+      "evidence": "LegacyProperty.SubProperty.GyroSensorState (id 10, BooleanSubProperty); BdPropertyExtensionsKt.java:112-113 getLabel case 5 -> settings_label_pause_audio -> settings_pause_audio \"Pause audio automatically\"; assets/capabilities.json Lagoon ANC GyroTrackerOnOff 1018",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "legacy.prop.gyro_state.write",
+      "name": "GYRO_SENSOR_STATE_WRITE",
+      "direction": "write",
+      "payload": "Universal subproperty ID 10 + 1 byte: 00 0A <0|1>",
+      "values": "0 Off, 1 On",
+      "reply": "Write ACK",
+      "models": [
+        "Lagoon ANC"
+      ],
+      "screen": "Settings",
+      "evidence": "LegacyProperty.SubProperty.GyroSensorState (id 10); BdPropertyExtensionsKt.java:112-113; LegacyHeadphoneRepository",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "legacy.prop.voice_prompts_group.read",
+      "name": "VOICE_PROMPTS_GROUP_READ",
+      "direction": "read",
+      "payload": "Universal subproperty ID 11 (00 0B); reply [00 0B <mask>]",
+      "values": "bit 0x10 ANC Mode, 0x08 Audio Codec, 0x04 Bluetooth® connection, 0x02 Battery level, 0x01 Power on/off",
+      "reply": "Mask byte",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Activated voice prompts",
+      "evidence": "LegacyProperty.SubProperty.VoicePromptsGroup (id 11)",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "legacy.prop.voice_prompts_group.write",
+      "name": "VOICE_PROMPTS_GROUP_WRITE",
+      "direction": "write",
+      "payload": "Universal subproperty ID 11 + 1 byte mask: 00 0B <mask>",
+      "values": "bit 0x10 ANC Mode, 0x08 Audio Codec, 0x04 Bluetooth® connection, 0x02 Battery level, 0x01 Power on/off",
+      "reply": "Write ACK",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Activated voice prompts",
+      "evidence": "LegacyProperty.SubProperty.VoicePromptsGroup (id 11) getBytes; assets/capabilities.json VoicePromptsGroup Amiron 1058/Aventho 1047/Lagoon 1018/Xelento 1068",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "legacy.prop.sidetone_gain.read",
+      "name": "SIDETONE_GAIN_READ",
+      "direction": "read",
+      "payload": "Universal subproperty ID 12 (00 0C); reply [00 0C <byte>]",
+      "values": "1 unsigned byte; read mapping any nonzero byte -> On, 0 -> Off",
+      "reply": "Byte",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Sidetone",
+      "evidence": "LegacyProperty.SubProperty.SidetoneGain (id 12); LegacyHeadphoneRepository read mapping ((Integer) it)!=0 lines 460-466",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "legacy.prop.sidetone_enable.write",
+      "name": "SIDETONE_ENABLE_WRITE",
+      "direction": "write",
+      "payload": "LegacyHeadphoneRepository write branch SidetoneEnable sends Integer 6 for true/On and 0 for false/Off through BdProperty.SidetoneEnable -> subproperty SidetoneGain 12: payload 00 0C 06 / 00 0C 00 (SPP frame 55 <len> <serviceId> 00 0C 06 AA)",
+      "values": "6 On, 0 Off (app write mapping)",
+      "reply": "Write ACK",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Sidetone",
+      "evidence": "LegacyHeadphoneRepository.java write switch SidetoneEnable lines 518-557; LegacyProperty.SubProperty.SidetoneGain (id 12)",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "legacy.prop.sidetone_gain.write",
+      "name": "SIDETONE_GAIN_WRITE",
+      "direction": "write",
+      "payload": "Universal subproperty ID 12 + 1 byte value: 00 0C <byte>; the SidetoneEnable control uses subproperty 12 through LegacyHeadphoneRepository Integer 6 (On) / 0 (Off)",
+      "values": "1 unsigned byte; On branch writes 6, Off writes 0",
+      "reply": "Write ACK",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Sidetone",
+      "evidence": "LegacyProperty.SubProperty.SidetoneGain (id 12) getBytes; LegacyHeadphoneRepository.java write switch SidetoneEnable",
+      "status": "read",
+      "unused_reason": "Wire property for LegacyHeadphoneRepository.SidetoneEnable branch (Integer 6/0), referenced as legacy.prop.sidetone_enable.write; no independent labelled slider in the legacy path."
+    },
+    {
+      "id": "legacy.prop.equalizer.read",
+      "name": "EQUALIZER_READ",
+      "direction": "read",
+      "payload": "Universal subproperty ID 13 (00 0D); reply [00 0D <state>]",
+      "values": "bit3 enabled (1), low bits preset 0 Original, 1 Bass boost, 2 Warm, 3 Smooth treble, 4 V-shape, 5 Speech; enabled false or preset 0 parses Original",
+      "reply": "State byte",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Equalizer",
+      "evidence": "LegacyProperty.SubProperty.Equalizer (id 13)",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "legacy.prop.equalizer.write",
+      "name": "EQUALIZER_WRITE",
+      "direction": "write",
+      "payload": "Universal subproperty ID 13 + 1 byte state: 00 0D <byte>; byte = ((enabled && preset != Original) ? 8 : 0) | presetIndex; Original/HiFi map to index 0; SPP frame 55 00 08 <serviceId> 00 0D <state> AA",
+      "values": "00 Original, 09 Bass boost, 0A Warm, 0B Smooth treble, 0C V-shape, 0D Speech",
+      "reply": "Write ACK",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Equalizer",
+      "evidence": "LegacyProperty.SubProperty.Equalizer (id 13) getBytes",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "legacy.prop.battery.read",
+      "name": "BATTERY_LEVEL_READ",
+      "direction": "read",
+      "payload": "Dedicated characteristic SIG 2A19 (00002a19-0000-1000-8000-00805f9b34fb); 1 byte percent",
+      "values": "0..100 percent",
+      "reply": "1 byte",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Battery",
+      "evidence": "LegacyProperty.BatteryLevel; GATTCharacteristic.BATTERY_LEVEL",
+      "status": "read",
+      "unused_reason": "Status display, not a setting."
+    },
+    {
+      "id": "legacy.prop.serial.read",
+      "name": "SERIAL_NUMBER_READ",
+      "direction": "read",
+      "payload": "Dedicated characteristic SIG 2A25; ASCII/hex string decoded by app",
+      "values": "Device serial string",
+      "reply": "String",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Information",
+      "evidence": "LegacyProperty.SerialNumber; GATTCharacteristic.SERIAL_NUMBER_STRING",
+      "status": "read",
+      "unused_reason": "Device information display."
+    },
+    {
+      "id": "legacy.prop.firmware.read",
+      "name": "SOFTWARE_REVISION_READ",
+      "direction": "read",
+      "payload": "Dedicated characteristic SIG 2A28; 4 bytes major, minor, patch, build rendered as major.minor.patch<byte4>",
+      "values": "ASCII/numeric firmware bytes",
+      "reply": "4 bytes",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Information",
+      "evidence": "LegacyProperty.FirmwareVersion; GATTCharacteristic.SOFTWARE_REVISION",
+      "status": "read",
+      "unused_reason": "Device information display."
+    },
+    {
+      "id": "legacy.prop.manufacturer.read",
+      "name": "MANUFACTURER_NAME_READ",
+      "direction": "read",
+      "payload": "Dedicated characteristic SIG 2A29; string property",
+      "values": "Manufacturer name",
+      "reply": "String",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Information",
+      "evidence": "LegacyProperty.ManufacturerName; GATTCharacteristic.MANUFACTURER_NAME_STRING",
+      "status": "read",
+      "unused_reason": "Device information display."
+    },
+    {
+      "id": "legacy.prop.touch_sensitivity.read",
+      "name": "TOUCH_SENSITIVITY_READ",
+      "direction": "read",
+      "payload": "Dedicated characteristic 6264546f-7563-6853-656e-736500000000; 1 byte percentage",
+      "values": "0..100 percent",
+      "reply": "1 byte 0..100",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Lagoon ANC"
+      ],
+      "screen": "Touch controls",
+      "evidence": "LegacyProperty.TouchSensitivityPercentage; GATTCharacteristic.TOUCH_SENSITIVITY",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "legacy.prop.touch_sensitivity.write",
+      "name": "TOUCH_SENSITIVITY_WRITE",
+      "direction": "write",
+      "payload": "Dedicated characteristic 6264546f-7563-6853-656e-736500000000; 1 byte validated 0..100",
+      "values": "0..100 percent",
+      "reply": "Write ACK",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Lagoon ANC"
+      ],
+      "screen": "Touch controls",
+      "evidence": "LegacyProperty.TouchSensitivityPercentage getBytes validates 0..100",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "legacy.prop.earpatron.read",
+      "name": "EARPATRON_PERCENTAGE_READ",
+      "direction": "read",
+      "payload": "Dedicated characteristic 62644570-5265-6164-5065-726300000000 (EARPATRON_PERCENTAGE); 2 bytes u16 BE value / 16384.0, maximum 3.999939",
+      "values": "u16 BE scaling 1/16384",
+      "reply": "u16 BE",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Sound dosage",
+      "evidence": "LegacyProperty.EarPatronPercentage; GATTCharacteristic.EARPATRON_PERCENTAGE; LegacyHeadphoneRepository.ASSUMED_CAPABILITIES EarPatronPercentage",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "legacy.prop.earpatron_rtc.read",
+      "name": "EARPATRON_RTC_READ",
+      "direction": "read",
+      "payload": "Dedicated characteristic 62644570-5265-616c-436c-6f636b000000 (EARPATRON_RTC); 8-byte calendar (year u16 BE, month, day, hour, minute, second, last byte)",
+      "values": "Calendar fields; reset marker is 9 bytes starting FF followed by zeros",
+      "reply": "8 bytes",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Sound dosage",
+      "evidence": "LegacyProperty.EarPatronRtcNew; GATTCharacteristic.EARPATRON_RTC",
+      "status": "read",
+      "unused_reason": "Defined in the app command/property table; no labelled control references this id directly (transport, status or metadata helper)."
+    },
+    {
+      "id": "legacy.prop.earpatron_rtc.write",
+      "name": "EARPATRON_RTC_WRITE",
+      "direction": "write",
+      "payload": "Dedicated characteristic EARPatron RTC; 9-byte serialized calendar with leading zero or reset marker FF + 8 zero bytes; parser uses last 8 bytes",
+      "values": "Calendar or reset marker",
+      "reply": "Write ACK",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Sound dosage",
+      "evidence": "LegacyProperty.EarPatronRtcNew; LegacyHeadphoneRepository.earPatronResetWrite",
+      "status": "read",
+      "unused_reason": "Defined in the app command/property table; no labelled control references this id directly (transport, status or metadata helper)."
+    },
+    {
+      "id": "legacy.prop.mimi_preset_id.read",
+      "name": "MIMI_PRESET_ID_READ",
+      "direction": "read",
+      "payload": "Dedicated characteristic 62644d69-6d69-5072-6573-657400000000; 16 raw bytes",
+      "values": "16-byte Mimi preset identifier",
+      "reply": "16 bytes",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Hearing profile",
+      "evidence": "LegacyProperty.MimiPresetId; GATTCharacteristic.MIMI_PRESET_ID",
+      "status": "read",
+      "unused_reason": "Mimi hearing-profile install requires a fitted preset from the vendor's authenticated Mimi service (hard rule: no server authentication)."
+    },
+    {
+      "id": "legacy.prop.mimi_preset_id.write",
+      "name": "MIMI_PRESET_ID_WRITE",
+      "direction": "write",
+      "payload": "Dedicated characteristic MIMI_PRESET_ID; 16 raw bytes; LegacySoundProfile.install writes zero 16 bytes then the new id",
+      "values": "16-byte preset id",
+      "reply": "Write ACK",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Hearing profile",
+      "evidence": "LegacyProperty.MimiPresetId; LegacySoundProfile.install",
+      "status": "read",
+      "unused_reason": "Mimi hearing-profile installation requires a server-fitted preset (hard rule: server authentication)."
+    },
+    {
+      "id": "legacy.prop.mimi_profile.write",
+      "name": "MIMI_PROFILE_WRITE",
+      "direction": "write",
+      "payload": "Dedicated characteristic 62644d69-6d69-5061-7261-6d7300000000; profile payload written in 20-byte pieces",
+      "values": "Audio personalization profile bytes",
+      "reply": "Write ACK",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Hearing profile",
+      "evidence": "LegacyProperty.MimiProfile; LegacySoundProfile.install",
+      "status": "read",
+      "unused_reason": "Requires a Mimi personalized profile fetched with authenticated server access (hard rule)."
+    },
+    {
+      "id": "legacy.prop.mimi_checksum.write",
+      "name": "MIMI_CHECKSUM_WRITE",
+      "direction": "write",
+      "payload": "Dedicated characteristic 62644d69-6d69-4368-6563-6b73756d0000; 4-byte int32 checksum = sum of unsigned payload bytes",
+      "values": "int32 sum of unsigned profile bytes",
+      "reply": "Write ACK",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Hearing profile",
+      "evidence": "LegacyProperty.MimiChecksum; LegacySoundProfile.install",
+      "status": "read",
+      "unused_reason": "Only used while installing a Mimi profile fetched from the authenticated service."
+    },
+    {
+      "id": "legacy.prop.mimi_enable.read",
+      "name": "MIMI_DSP_STATE_READ",
+      "direction": "read",
+      "payload": "Dedicated characteristic 62644d69-6d69-4473-704f6e4f66660000; 1 byte bool (1 enabled)",
+      "values": "0 Off, 1 On",
+      "reply": "1 byte",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless"
+      ],
+      "screen": "Hearing profile",
+      "evidence": "LegacyProperty.MimiEnable; GATTCharacteristic.MIMI_DSP_STATE",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "legacy.prop.mimi_enable.write",
+      "name": "MIMI_DSP_STATE_WRITE",
+      "direction": "write",
+      "payload": "Dedicated characteristic MIMI_DSP_STATE; 1 byte 0/1",
+      "values": "0 Off, 1 On",
+      "reply": "Write ACK",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless"
+      ],
+      "screen": "Hearing profile",
+      "evidence": "LegacyProperty.MimiEnable; LegacyHeadphoneRepository write switch MimiEnable",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "legacy.prop.mimi_intensity.read",
+      "name": "MIMI_DSP_RATIO_READ",
+      "direction": "read",
+      "payload": "Dedicated characteristic 62644d69-6d69-5261-7469-6f0000000000; 2 bytes u16 BE / 32767.0 clamped 0..1",
+      "values": "u16 BE 0..32767 maps 0.0..1.0",
+      "reply": "2 bytes",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless"
+      ],
+      "screen": "Hearing profile",
+      "evidence": "LegacyProperty.MimiIntensity; GATTCharacteristic.MIMI_DSP_RATIO",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "legacy.prop.mimi_intensity.write",
+      "name": "MIMI_DSP_RATIO_WRITE",
+      "direction": "write",
+      "payload": "Dedicated characteristic MIMI_DSP_RATIO; 2 bytes u16 BE from intensity float * 32767",
+      "values": "0..32767 u16 BE",
+      "reply": "Write ACK",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless"
+      ],
+      "screen": "Hearing profile",
+      "evidence": "LegacyProperty.MimiIntensity; LegacyHeadphoneRepository.toDspValue",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "legacy.prop.mimi_calibration.read",
+      "name": "MIMI_CALIBRATION_READ",
+      "direction": "read",
+      "payload": "Dedicated characteristic 62644d69-6d69-5374-6172-7443616c0000; 1 byte enum 0..2",
+      "values": "0..2 calibration state",
+      "reply": "1 byte",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Hearing profile",
+      "evidence": "LegacyProperty.MimiCalibration; GATTCharacteristic.MIMI_CALIBRATION",
+      "status": "read",
+      "unused_reason": "Hearing-test calibration path; hearing test measurement uses Mimis authenticated flow and native HTE library."
+    },
+    {
+      "id": "legacy.prop.mimi_calibration.write",
+      "name": "MIMI_CALIBRATION_WRITE",
+      "direction": "write",
+      "payload": "Dedicated characteristic MIMI_CALIBRATION; 1 byte enum",
+      "values": "0..2 calibration state",
+      "reply": "Write ACK",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Hearing profile",
+      "evidence": "LegacyProperty.MimiCalibration",
+      "status": "read",
+      "unused_reason": "Hearing-test calibration path; no standalone labelled control read."
+    },
+    {
+      "id": "legacy.prop.mimi_headphone_type.read",
+      "name": "MIMI_HEADPHONE_TYPE_READ",
+      "direction": "read",
+      "payload": "Dedicated characteristic 62644d69-6d69-4870-5479-706500000000; bytes decoded by app",
+      "values": "Mimi headphone type identifier",
+      "reply": "Type bytes",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Hearing profile",
+      "evidence": "LegacyProperty.MimiHeadphoneType; GATTCharacteristic.MIMI_HEADPHONE_TYPE",
+      "status": "read",
+      "unused_reason": "Device metadata used by Mimi hearing flow."
+    },
+    {
+      "id": "legacy.prop.anc_unsupported",
+      "name": "ANC_MODE_LEGACY_UNSUPPORTED",
+      "direction": "unresolved",
+      "payload": "No legacy ANC write or read exists in the implementation: LegacyProperty.Companion.invoke throws UnsupportedOperationException for AncMode and other ordinals 1..30; LegacyHeadphoneRepository write switch has no AncMode branch; assets/capabilities.json Lagoon ANC entry has no AncMode.",
+      "values": "No ANC/transparency value table exists in the MIY legacy path",
+      "reply": "No ANC property implementation",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Lagoon ANC noise control",
+      "evidence": "LegacyProperty.java companion invoke; LegacyHeadphoneRepository.java write switch; assets/capabilities.json",
+      "status": "read",
+      "unused_reason": "blocked: no ANC or transparency command exists in the legacy property path; checked: LegacyProperty.Companion.invoke throws UnsupportedOperationException for AncMode and ordinals 1..30, LegacyHeadphoneRepository write switch has no AncMode branch, assets/capabilities.json has no AncMode key, and no recording exists."
+    },
+    {
+      "id": "legacy.prop.codec_capability",
+      "name": "CHOOSE_CODEC_CAPABILITY_UNUSED",
+      "direction": "unresolved",
+      "payload": "Capability asset has ChooseCodec bits (Blue Byrd 1004, Blue Byrd (2nd gen.) 205, Blue Byrd ANC (2nd gen.) 205, Lagoon ANC 130, Xelento wireless 1055, Xelento wireless (2nd gen.) 1055), but MetaDataRepository.capabilitiesFor ignores ChooseCodec and no BdProperty/legacy property codec exists.",
+      "values": "No wire property",
+      "reply": "No handler",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Codec selection",
+      "evidence": "assets/capabilities.json; MetaDataRepository.capabilitiesFor; LegacyProperty.java",
+      "status": "read",
+      "unused_reason": "Capability flag is parsed in HeadphoneCapabilities but not mapped to any property and no codec command exists in the legacy protocol."
+    },
+    {
+      "id": "legacy.prop.lightguide_demo_capability",
+      "name": "LIGHTGUIDE_DEMO_CAPABILITY_UNUSED",
+      "direction": "unresolved",
+      "payload": "Capability LightGuideSystemDemonstrationMode 1004 for Lagoon ANC is ignored by MetaDataRepository.capabilitiesFor; no property or write exists.",
+      "values": "No wire property",
+      "reply": "No handler",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Light Guide demonstration",
+      "evidence": "assets/capabilities.json; MetaDataRepository.capabilitiesFor",
+      "status": "read",
+      "unused_reason": "Capability flag present but no implementation or property found."
+    },
+    {
+      "id": "legacy.prop.vppartition_capability",
+      "name": "VP_PARTITION_CAPABILITY_UNUSED",
+      "direction": "unresolved",
+      "payload": "Capability VPPartitionInformation 1315 for Amiron/Aventho/Lagoon/Xelento (Xelento wireless 2nd gen. has no VPPartitionInformation) is ignored by MetaDataRepository.capabilitiesFor; no property or write exists.",
+      "values": "No wire property",
+      "reply": "No handler",
+      "models": [
+        "Amiron wireless",
+        "Aventho wireless",
+        "Blue Byrd",
+        "Lagoon ANC",
+        "Xelento wireless"
+      ],
+      "screen": "Voice prompt partition",
+      "evidence": "assets/capabilities.json; MetaDataRepository.capabilitiesFor",
+      "status": "read",
+      "unused_reason": "Capability flag present but no implementation or property found."
+    },
+    {
+      "id": "bhp.00.read_version_info",
+      "name": "BHP_READ_VERSION_INFO",
+      "direction": "read",
+      "payload": "BeyerMessage chunk_id_read field 3 = 0 (protobuf 18 00); reply version_info field 5",
+      "values": "",
+      "reply": "Version info protobuf (protocol/firmware/model/device/services info)",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "unused_reason": "Connection handshake: reads firmware/model/service info; no labelled setting."
+    },
+    {
+      "id": "bhp.01.read_settings_meta_info",
+      "name": "BHP_READ_SETTINGS_META_INFO",
+      "direction": "read",
+      "payload": "BeyerMessage chunk_id_read field 3 = 0 (18 00); reply settings_meta_info field 7",
+      "values": "",
+      "reply": "Per-field presence, enum bitmask or min/max metadata",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "unused_reason": "Per-field presence, enum bitmask or min/max metadata used by all settings screens."
+    },
+    {
+      "id": "bhp.02.read_settings",
+      "name": "BHP_READ_SETTINGS",
+      "direction": "read",
+      "payload": "BeyerMessage chunk_id_read field 3 = 0 (18 00); reply settings field 6 BeyerSettings",
+      "values": "",
+      "reply": "BeyerSettings protobuf",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "bhp.03.write_settings",
+      "name": "BHP_WRITE_SETTINGS",
+      "direction": "write",
+      "payload": "BeyerMessage field 6 BeyerSettings via createSettingsMessage; no chunk_id_read; reply Result field 4",
+      "values": "Fields 1..25 of BeyerSettings",
+      "reply": "Result",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bhp.proto BeyerMessage field 6 BeyerSettings, Result field 4; BhpProtosExtensionsKt.createSettingsMessage lines 544-559; BhpHeadphoneRepository write switch line 1541",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "bhp.04.read_pdl_full",
+      "name": "BHP_READ_PDL_FULL",
+      "direction": "read",
+      "payload": "chunk_id_read=0; reply pdl_info field 8",
+      "values": "",
+      "reply": "Paired-device-list protobuf",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "unused_reason": "Paired-device list read; no labelled MIY setting control."
+    },
+    {
+      "id": "bhp.05.reserved_5",
+      "name": "BHP_RESERVED_5",
+      "direction": "unresolved",
+      "payload": "Reserved/unassigned command number",
+      "values": "",
+      "reply": "",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "unused_reason": "Reserved in bhp.proto Command enum; no handler."
+    },
+    {
+      "id": "bhp.06.factory_reset",
+      "name": "BHP_FACTORY_RESET",
+      "direction": "write",
+      "payload": "BeyerMessage command 6; empty payload",
+      "values": "",
+      "reply": "Result",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "never_send": true,
+      "unused_reason": "blocked: hard rule (factory reset traffic never sent); checked: bhp.proto command 6 FACTORY_RESET payload=empty; BhpHeadphoneRepository command enum; never_send."
+    },
+    {
+      "id": "bhp.07.immediate_poweroff",
+      "name": "BHP_IMMEDIATE_POWEROFF",
+      "direction": "write",
+      "payload": "BeyerMessage command 7; empty payload",
+      "values": "",
+      "reply": "Result",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "never_send": true,
+      "unused_reason": "blocked: hard rule (power off traffic never sent); checked: bhp.proto command 7 IMMEDIATE_POWEROFF payload=empty; never_send."
+    },
+    {
+      "id": "bhp.08.reserved_8",
+      "name": "BHP_RESERVED_8",
+      "direction": "unresolved",
+      "payload": "Reserved/unassigned command number",
+      "values": "",
+      "reply": "",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "unused_reason": "Reserved in bhp.proto Command enum; no handler."
+    },
+    {
+      "id": "bhp.09.reserved_9",
+      "name": "BHP_RESERVED_9",
+      "direction": "unresolved",
+      "payload": "Reserved/unassigned command number",
+      "values": "",
+      "reply": "",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "unused_reason": "Reserved in bhp.proto Command enum; no handler."
+    },
+    {
+      "id": "bhp.10.mimi_start_calibration",
+      "name": "BHP_MIMI_START_CALIBRATION",
+      "direction": "write",
+      "payload": "BeyerMessage command 10",
+      "values": "",
+      "reply": "Result",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "unused_reason": "blocked: hard rule (Mimi hearing-flow/personalisation requires an authenticated profile or deletes a fitted preset; not sent); checked: bhp.proto commands 10-15, BhpHeadphoneRepository Mimi flow; no labelled standalone control; never_send.",
+      "never_send": true
+    },
+    {
+      "id": "bhp.11.mimi_stop_calibration",
+      "name": "BHP_MIMI_STOP_CALIBRATION",
+      "direction": "write",
+      "payload": "BeyerMessage command 11",
+      "values": "",
+      "reply": "Result",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "unused_reason": "blocked: hard rule (Mimi hearing-flow/personalisation requires an authenticated profile or deletes a fitted preset; not sent); checked: bhp.proto commands 10-15, BhpHeadphoneRepository Mimi flow; no labelled standalone control; never_send.",
+      "never_send": true
+    },
+    {
+      "id": "bhp.12.mimi_upload_preset_data",
+      "name": "BHP_MIMI_UPLOAD_PRESET_DATA",
+      "direction": "write",
+      "payload": "BeyerMessage field 10 mimi_preset_data split at reported max profile chunk size; payload data(1), offset(2), total length(3, MIY uses 196)",
+      "values": "Profile bytes chunked",
+      "reply": "Result / additional data",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "unused_reason": "blocked: hard rule (Mimi hearing-flow/personalisation requires an authenticated profile or deletes a fitted preset; not sent); checked: bhp.proto commands 10-15, BhpHeadphoneRepository Mimi flow; no labelled standalone control; never_send.",
+      "never_send": true
+    },
+    {
+      "id": "bhp.13.mimi_commit_preset_data",
+      "name": "BHP_MIMI_COMMIT_PRESET_DATA",
+      "direction": "write",
+      "payload": "BeyerMessage field 11 mimi_commit_preset: id(1), crc32(2) over complete payload followed by id",
+      "values": "",
+      "reply": "Result",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "unused_reason": "blocked: hard rule (Mimi hearing-flow/personalisation requires an authenticated profile or deletes a fitted preset; not sent); checked: bhp.proto commands 10-15, BhpHeadphoneRepository Mimi flow; no labelled standalone control; never_send.",
+      "never_send": true
+    },
+    {
+      "id": "bhp.14.mimi_get_info",
+      "name": "BHP_MIMI_GET_INFO",
+      "direction": "read",
+      "payload": "BeyerMessage command 14, reply mimi_info field 12",
+      "values": "",
+      "reply": "Mimi profile info",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "unused_reason": "blocked: hard rule (Mimi hearing-flow/personalisation requires an authenticated profile or deletes a fitted preset; not sent); checked: bhp.proto commands 10-15, BhpHeadphoneRepository Mimi flow; no labelled standalone control; never_send.",
+      "never_send": true
+    },
+    {
+      "id": "bhp.15.mimi_invalidate_preset_data",
+      "name": "BHP_MIMI_INVALIDATE_PRESET_DATA",
+      "direction": "write",
+      "payload": "BeyerMessage command 15",
+      "values": "",
+      "reply": "Result",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "unused_reason": "blocked: hard rule (Mimi hearing-flow/personalisation requires an authenticated profile or deletes a fitted preset; not sent); checked: bhp.proto commands 10-15, BhpHeadphoneRepository Mimi flow; no labelled standalone control; never_send.",
+      "never_send": true
+    },
+    {
+      "id": "bhp.16.reserved_16",
+      "name": "BHP_RESERVED_16",
+      "direction": "unresolved",
+      "payload": "Reserved/unassigned command number",
+      "values": "",
+      "reply": "",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "unused_reason": "Reserved in bhp.proto Command enum; no handler."
+    },
+    {
+      "id": "bhp.17.reserved_17",
+      "name": "BHP_RESERVED_17",
+      "direction": "unresolved",
+      "payload": "Reserved/unassigned command number",
+      "values": "",
+      "reply": "",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "unused_reason": "Reserved in bhp.proto Command enum; no handler."
+    },
+    {
+      "id": "bhp.18.earpatron_read",
+      "name": "BHP_EARPATRON_READ",
+      "direction": "read",
+      "payload": "BeyerMessage command 18, reply ep_info field 14",
+      "values": "",
+      "reply": "EarPatron statistics/calendar info",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "unused_reason": "Sound dosage status read (EarPatron statistics/calendar); display/status helper, no labelled setting."
+    },
+    {
+      "id": "bhp.19.earpatron_clear_counter",
+      "name": "BHP_EARPATRON_RESET",
+      "direction": "write",
+      "payload": "BeyerMessage command 19; resets EarPatron statistics",
+      "values": "",
+      "reply": "Result",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "unused_reason": "blocked: destructive reset of EarPatron statistics counters (bhp.proto command 19 EARPATRON_RESET); checked: bhp.proto, BhpHeadphoneRepository; never_send.",
+      "never_send": true
+    },
+    {
+      "id": "bhp.20.plog_get_stats_counters",
+      "name": "BHP_PLOG_GET_STATS_COUNTERS",
+      "direction": "read",
+      "payload": "BeyerMessage command 20, reply stats_counters field 13",
+      "values": "",
+      "reply": "Listening statistics counters",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "unused_reason": "Listening statistics counters status read; no labelled setting."
+    },
+    {
+      "id": "bhp.21.read_status",
+      "name": "BHP_READ_STATUS",
+      "direction": "read",
+      "payload": "BeyerMessage command 21 (chunk_id_read=0 for read); reply status field 15 BeyerStatus",
+      "values": "",
+      "reply": "BeyerStatus protobuf",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "bhp.22.read_input_pattern_config_meta_info",
+      "name": "BHP_READ_INPUT_PATTERN_CONFIG_META_INFO",
+      "direction": "read",
+      "payload": "BeyerMessage command 22, reply input_pattern_config_meta_info field 17",
+      "values": "",
+      "reply": "Supported states per event, side filter mask, pattern mask, max entries, per-chunk limit",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "bhp.23.read_input_pattern_config",
+      "name": "BHP_READ_INPUT_PATTERN_CONFIG",
+      "direction": "read",
+      "payload": "BeyerMessage command 23, reply config field 16; read loop follows next_chunk_id",
+      "values": "",
+      "reply": "InputPatternConfig protobuf",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "bhp.24.write_input_pattern_config",
+      "name": "BHP_WRITE_INPUT_PATTERN_CONFIG",
+      "direction": "write",
+      "payload": "BeyerMessage field 16 InputPatternConfig: entries repeated(1), next_entry_offset_ix(2), do_commit(3), config_app_identifier(4), is_custom_config(5); MIY splits at reported per-chunk limit and commits final chunk",
+      "values": "Entry: pattern(1), tws_side_filter(2), state_mask(3), event(4)",
+      "reply": "Result",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "bhp.25.reset_input_pattern_config",
+      "name": "BHP_RESET_INPUT_PATTERN_CONFIG",
+      "direction": "write",
+      "payload": "BeyerMessage command 25; clears custom input pattern configuration",
+      "values": "",
+      "reply": "Result",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "never_send": true,
+      "unused_reason": "blocked: destructive reset erases committed user input-pattern config and resets to default (bhp.proto command 25); checked: bhp.proto line 730; never_send."
+    },
+    {
+      "id": "bhp.26.read_eq",
+      "name": "BHP_READ_EQ",
+      "direction": "read",
+      "payload": "BeyerMessage command 26, reply custom_eq field 18",
+      "values": "",
+      "reply": "BeyerCustomEq gains (field 1 packed int32, units 1/60 dB)",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "bhp.27.write_eq",
+      "name": "BHP_WRITE_EQ",
+      "direction": "write",
+      "payload": "BeyerMessage field 18 BeyerCustomEq: gain repeated packed int32 field 1, gain units 1/60 dB; range/step/bands from settings meta field 26",
+      "values": "Signed int32 gains in 1/60 dB",
+      "reply": "Result",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP settings / status / controls",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureBHP.java; bhp.proto BeyerMessage/BeyerSettings/InputPatternConfig; BhpHeadphoneRepository.java",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "bhp.gaia.feature64_wrapper",
+      "name": "GAIA_V3_BHP_WRAPPER",
+      "direction": "read",
+      "payload": "GAIA v3 frame with vendor 001D feature 64: word=(64<<9)|(packetType<<7)|bhpCommandNumber, so command (type 0) = 0x8000|cmd (e.g. READ_VERSION_INFO cmd 0 -> word 0x8000); payload is BHP protobuf BeyerMessage. Response type 2 word = 0x8100|cmd; notification type 1 = 0x8080|cmd; ERROR type 3 = 0x8180|cmd with error byte at index 8.",
+      "values": "packet type 0 command, 1 notification, 2 response, 3 error",
+      "reply": "GAIA v3 type 2 RESPONSE (no status/error byte in response; PDU header length covers only payload bytes; payload is BHop BeyerMessage). Type 3 ERROR carries one error byte at index 8 included in PDU length and no normal payload.",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "All BHP exchanges on GAIA v3/v4",
+      "evidence": "bd/headphone/gaia/GaiaV3Message.java pdu types COMMAND 0/NOTIFICATION 1/RESPONSE 2/ERROR 3 and error byte only in ERROR; GaiaV3Command word formula; BhpInteractor.wrap; GaiaV3FeatureBHP",
+      "status": "read",
+      "unused_reason": "Transport wrapper for the bhp.* command table, not a separate setting."
+    },
+    {
+      "id": "bhp.gaia.feature64_wrapper.write",
+      "name": "GAIA_V3_BHP_WRAPPER_WRITE",
+      "direction": "write",
+      "payload": "Same feature 64 wrapper with packet type 0 COMMAND: word=(64<<9)|cmd = 0x8000|cmd; payload BeyerMessage protobuf",
+      "values": "",
+      "reply": "GAIA v3 type 2 RESPONSE; no status/error byte in RESPONSE (only PDU type 3 ERROR has error byte at index 8 included in length)",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "All BHP writes on GAIA v3/v4",
+      "evidence": "bd/headphone/gaia/GaiaV3Message.java; GaiaV3Command; BhpInteractor.wrap",
+      "status": "read",
+      "unused_reason": "Transport wrapper for the bhp.* command table, not a separate setting."
+    },
+    {
+      "id": "bhp.gaia.v1_wrapper.write",
+      "name": "GAIA_V1_BHP_WRAPPER_WRITE",
+      "direction": "write",
+      "payload": "GAIA v1 frame FF <version> 00 <length u8> <vendor u16 BE=2E50> <word u16 BE=cmd> [error byte only if not null] <payload>. BhpInteractor.wrap for isV3()==false builds GaiaV1Message(command=cmd, gaiaVersion default 1, vendor=GaiaMessage.VENDOR_BHP 0x2E50, errorCode null, payload=BeyerMessage.toByteArray()). READ_VERSION_INFO cmd 0 with BeyerMessage 18 00 -> ff 01 00 02 2e 50 00 00 18 00 (length 2 = BeyerMessage bytes).",
+      "values": "word is the BHP command number (0..27) in v1 wrapper; payload is BeyerMessage protobuf",
+      "reply": "GAIA v1 response: word has response bit 0x8000 (0x8000|cmd); response body carries GAIA status byte at index 8 followed by payload (GaiaV1Message parse: status only when word response bit set, payload after).",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP transport (GAIA v1)",
+      "evidence": "BhpInteractor.java:237-242 wrap; GaiaV1Message.java parse/serialize; GaiaMessage.VENDOR_BHP; GaiaV3FeatureBHP.java; bhp.proto",
+      "status": "read",
+      "unused_reason": "Transport wrapper for bhp.* writes on GAIA v1 vendor 2E50, not a separate setting."
+    },
+    {
+      "id": "bhp.gaia.v1_wrapper",
+      "name": "GAIA_V1_BHP_WRAPPER",
+      "direction": "read",
+      "payload": "GAIA v1 frame FF <version> 00 <length u8> <vendor u16 BE=2E50> <word u16 BE=cmd> [error byte only if not null] <payload>. BhpInteractor.wrap for isV3()==false builds GaiaV1Message(command=cmd, gaiaVersion default 1, vendor=GaiaMessage.VENDOR_BHP 0x2E50, errorCode null, payload=BeyerMessage.toByteArray()). READ_VERSION_INFO cmd 0 with BeyerMessage 18 00 -> ff 01 00 02 2e 50 00 00 18 00 (length 2 = BeyerMessage bytes).",
+      "values": "word is the BHP command number (0..27) in v1 wrapper; payload is BeyerMessage protobuf",
+      "reply": "GAIA v1 response: word has response bit 0x8000 (0x8000|cmd); response body carries GAIA status byte at index 8 followed by payload (GaiaV1Message parse: status only when word response bit set, payload after).",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "BHP transport (GAIA v1)",
+      "evidence": "BhpInteractor.java:237-242 wrap; GaiaV1Message.java parse/serialize; GaiaMessage.VENDOR_BHP; GaiaV3FeatureBHP.java; bhp.proto",
+      "status": "read",
+      "unused_reason": "Transport wrapper for bhp.* commands on GAIA v1 vendor 2E50, not a separate setting."
+    },
+    {
+      "id": "gaia.v1.get_api_version",
+      "name": "GAIA_V1_GET_API_VERSION",
+      "direction": "read",
+      "payload": "GAIA v1 frame FF <gaiaVersion> 00 <length u8> <vendor u16 BE> <word u16 BE> [errorCode only if non-null] <payload>. Request built by app: FF 01 00 00 00 0A 03 00 (version 1, length 0 payload, vendor 000A, word 0x0300 GET_API_VERSION, no payload).",
+      "values": "GET_API_VERSION command 0x0300; successful status 0; version payload byte 03",
+      "reply": "GAIA v1 response: FF 01 00 02 00 0A 83 00 00 03 format is inferred from GaiaV1Message parse/serialize: word 0x8300 has response bit 0x8000 set plus command 0x0300, length 2 covers status byte 00 at index 8 and API version byte 03. Nonzero status is failure.",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "Connection handshake",
+      "evidence": "GaiaV1Message.java parse/format and status field; GaiaMessage.java GET_API_VERSION 0x0300; GaiaData handshake; response bytes inferred from serializer ordering, not observed on wire",
+      "status": "read",
+      "unused_reason": "GAIA handshake command selecting GAIA v1 or v3 transport; not a setting."
+    },
+    {
+      "id": "gaia.v1.register_notification",
+      "name": "GAIA_V1_REGISTER_NOTIFICATION",
+      "direction": "write",
+      "payload": "GAIA v1 vendor 000A word 4001; payload event id 18 (VM upgrade packet event) in UpgradeV3Client",
+      "values": "event 18",
+      "reply": "Response/notifications",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "Firmware upgrade client",
+      "evidence": "bd/headphone/gaia/UpgradeV3Client.java; GaiaV1Message.java",
+      "status": "read",
+      "never_send": true,
+      "unused_reason": "blocked: hard rule (GAIA v1 upgrade notification/event registration used by firmware upgrade client; never sent); checked: UpgradeV3Client event id 18; GaiaMessage command 0x4001; never_send."
+    },
+    {
+      "id": "gaia.v1.vm_upgrade_connect",
+      "name": "GAIA_V1_VM_UPGRADE_CONNECT",
+      "direction": "write",
+      "payload": "GAIA v1 word 0640; firmware upgrade control",
+      "values": "",
+      "reply": "VM upgrade response",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "Firmware upgrade",
+      "evidence": "bd/headphone/gaia/GaiaV1Message.java; UpgradeV3Client.java",
+      "status": "read",
+      "never_send": true,
+      "unused_reason": "blocked: hard rule (firmware upgrade traffic never sent); checked: GaiaMessage 0x0640 VM_UPGRADE_CONNECT; never_send."
+    },
+    {
+      "id": "gaia.v1.vm_upgrade_disconnect",
+      "name": "GAIA_V1_VM_UPGRADE_DISCONNECT",
+      "direction": "write",
+      "payload": "GAIA v1 word 0641; firmware upgrade control",
+      "values": "",
+      "reply": "VM upgrade response",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "Firmware upgrade",
+      "evidence": "bd/headphone/gaia/GaiaV1Message.java; UpgradeV3Client.java",
+      "status": "read",
+      "never_send": true,
+      "unused_reason": "blocked: hard rule (firmware upgrade traffic never sent); checked: GaiaMessage 0x0641; never_send."
+    },
+    {
+      "id": "gaia.v1.vm_upgrade_control",
+      "name": "GAIA_V1_VM_UPGRADE_CONTROL",
+      "direction": "write",
+      "payload": "GAIA v1 word 0642; firmware upgrade control",
+      "values": "",
+      "reply": "VM upgrade response",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "Firmware upgrade",
+      "evidence": "bd/headphone/gaia/GaiaV1Message.java; UpgradeV3Client.java",
+      "status": "read",
+      "never_send": true,
+      "unused_reason": "blocked: hard rule (firmware upgrade traffic never sent); checked: GaiaMessage 0x0642; never_send."
+    },
+    {
+      "id": "gaia.v1.event_notification",
+      "name": "GAIA_V1_EVENT_NOTIFICATION",
+      "direction": "notification",
+      "payload": "GAIA v1 word 4003",
+      "values": "Event notification word",
+      "reply": "Unsolicited event",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "GAIA events",
+      "evidence": "bd/headphone/gaia/GaiaV1Message.java",
+      "status": "read",
+      "unused_reason": "Unsolicited GAIA v1 event channel (word 4003); parsed for GAIA data/events."
+    },
+    {
+      "id": "gaia.v1.old_csr_greeting",
+      "name": "GAIA_V1_OLD_CSR_GREETING",
+      "direction": "notification",
+      "payload": "GAIA v1 word 1005",
+      "values": "Greeting",
+      "reply": "Greeting message",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "GAIA handshake",
+      "evidence": "bd/headphone/gaia/GaiaV1Message.java",
+      "status": "read",
+      "unused_reason": "Legacy greeting notification (word 1005) defined in message table; no setting."
+    },
+    {
+      "id": "gaia.v1.event_vmup_packet",
+      "name": "GAIA_V1_EVENT_VMUP_PACKET",
+      "direction": "notification",
+      "payload": "Event id 18",
+      "values": "VM upgrade packet event",
+      "reply": "Firmware packet event",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "Firmware upgrade",
+      "evidence": "bd/headphone/gaia/GaiaV1Message.java",
+      "status": "read",
+      "never_send": true,
+      "unused_reason": "blocked: hard rule (firmware upgrade packet event never acted on); checked: event id 18 VMUP packet; never_send."
+    },
+    {
+      "id": "gaia.v3.fw.01",
+      "name": "GAIA_V3_FRAMEWORK_GET_SUPPORTED_FEATURES",
+      "direction": "read",
+      "payload": "GAIA v3 feature 0 command 1 (word = (0<<9)|(packetType<<7)|1)",
+      "values": "",
+      "reply": "GAIA v3 response/notification",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "GAIA framework",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureFramework.java",
+      "status": "read",
+      "unused_reason": "Defined in the app command/property table; no labelled control references this id directly (transport, status or metadata helper)."
+    },
+    {
+      "id": "gaia.v3.fw.02",
+      "name": "GAIA_V3_FRAMEWORK_GET_SUPPORTED_FEATURES_NEXT",
+      "direction": "read",
+      "payload": "GAIA v3 feature 0 command 2 (word = (0<<9)|(packetType<<7)|2)",
+      "values": "",
+      "reply": "GAIA v3 response/notification",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "GAIA framework",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureFramework.java",
+      "status": "read",
+      "unused_reason": "GAIA framework pagination command; app throws 'more not supported yet'."
+    },
+    {
+      "id": "gaia.v3.fw.03",
+      "name": "GAIA_V3_FRAMEWORK_GET_SERIAL_NUMBER",
+      "direction": "read",
+      "payload": "GAIA v3 feature 0 command 3 (word = (0<<9)|(packetType<<7)|3)",
+      "values": "",
+      "reply": "GAIA v3 response/notification",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "GAIA framework",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureFramework.java",
+      "status": "read",
+      "unused_reason": "GAIA framework device-information read."
+    },
+    {
+      "id": "gaia.v3.fw.04",
+      "name": "GAIA_V3_FRAMEWORK_GET_VARIANT",
+      "direction": "read",
+      "payload": "GAIA v3 feature 0 command 4 (word = (0<<9)|(packetType<<7)|4)",
+      "values": "",
+      "reply": "GAIA v3 response/notification",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "GAIA framework",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureFramework.java",
+      "status": "read",
+      "unused_reason": "GAIA framework device-information read."
+    },
+    {
+      "id": "gaia.v3.fw.05",
+      "name": "GAIA_V3_FRAMEWORK_GET_APPLICATION_VERSION",
+      "direction": "read",
+      "payload": "GAIA v3 feature 0 command 5 (word = (0<<9)|(packetType<<7)|5)",
+      "values": "",
+      "reply": "GAIA v3 response/notification",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "GAIA framework",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureFramework.java",
+      "status": "read",
+      "unused_reason": "GAIA framework device-information read."
+    },
+    {
+      "id": "gaia.v3.fw.06",
+      "name": "GAIA_V3_FRAMEWORK_WARM_RESET",
+      "direction": "write",
+      "payload": "GAIA v3 feature 0 command 6 (word = (0<<9)|(packetType<<7)|6)",
+      "values": "",
+      "reply": "GAIA v3 response/notification",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "GAIA framework",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureFramework.java",
+      "status": "read",
+      "never_send": true,
+      "unused_reason": "blocked: hard rule (firmware update / reset traffic never sent); checked: GaiaV3 framework/DFU command table; never_send."
+    },
+    {
+      "id": "gaia.v3.fw.07",
+      "name": "GAIA_V3_FRAMEWORK_REGISTER_NOTIFICATION",
+      "direction": "write",
+      "payload": "GAIA v3 feature 0 command 7 (word = (0<<9)|(packetType<<7)|7)",
+      "values": "",
+      "reply": "GAIA v3 response/notification",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "GAIA framework",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureFramework.java",
+      "status": "read",
+      "unused_reason": "GAIA framework feature 0 helper; not a labelled MIY setting control (used during connection, features or transport setup)."
+    },
+    {
+      "id": "gaia.v3.fw.08",
+      "name": "GAIA_V3_FRAMEWORK_UNREGISTER_NOTIFICATION",
+      "direction": "write",
+      "payload": "GAIA v3 feature 0 command 8 (word = (0<<9)|(packetType<<7)|8)",
+      "values": "",
+      "reply": "GAIA v3 response/notification",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "GAIA framework",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureFramework.java",
+      "status": "read",
+      "unused_reason": "GAIA framework feature 0 helper; not a labelled MIY setting control (used during connection, features or transport setup)."
+    },
+    {
+      "id": "gaia.v3.fw.09",
+      "name": "GAIA_V3_FRAMEWORK_DATA_TRANSFER_SETUP",
+      "direction": "write",
+      "payload": "GAIA v3 feature 0 command 9 (word = (0<<9)|(packetType<<7)|9)",
+      "values": "",
+      "reply": "GAIA v3 response/notification",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "GAIA framework",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureFramework.java",
+      "status": "read",
+      "unused_reason": "GAIA framework feature 0 helper; not a labelled MIY setting control (used during connection, features or transport setup)."
+    },
+    {
+      "id": "gaia.v3.fw.10",
+      "name": "GAIA_V3_FRAMEWORK_DATA_TRANSFER_GET",
+      "direction": "read",
+      "payload": "GAIA v3 feature 0 command 10 (word = (0<<9)|(packetType<<7)|10)",
+      "values": "",
+      "reply": "GAIA v3 response/notification",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "GAIA framework",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureFramework.java",
+      "status": "read",
+      "unused_reason": "GAIA framework feature 0 helper; not a labelled MIY setting control (used during connection, features or transport setup)."
+    },
+    {
+      "id": "gaia.v3.fw.11",
+      "name": "GAIA_V3_FRAMEWORK_DATA_TRANSFER_SET",
+      "direction": "write",
+      "payload": "GAIA v3 feature 0 command 11 (word = (0<<9)|(packetType<<7)|11)",
+      "values": "",
+      "reply": "GAIA v3 response/notification",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "GAIA framework",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureFramework.java",
+      "status": "read",
+      "unused_reason": "GAIA framework feature 0 helper; not a labelled MIY setting control (used during connection, features or transport setup)."
+    },
+    {
+      "id": "gaia.v3.fw.12",
+      "name": "GAIA_V3_FRAMEWORK_GET_TRANSPORT_INFORMATION",
+      "direction": "read",
+      "payload": "GAIA v3 feature 0 command 12 (word = (0<<9)|(packetType<<7)|12)",
+      "values": "",
+      "reply": "GAIA v3 response/notification",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "GAIA framework",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureFramework.java",
+      "status": "read",
+      "unused_reason": "GAIA framework feature 0 helper; not a labelled MIY setting control (used during connection, features or transport setup)."
+    },
+    {
+      "id": "gaia.v3.fw.13",
+      "name": "GAIA_V3_FRAMEWORK_SET_TRANSPORT_PARAMETER",
+      "direction": "write",
+      "payload": "GAIA v3 feature 0 command 13 (word = (0<<9)|(packetType<<7)|13)",
+      "values": "",
+      "reply": "GAIA v3 response/notification",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "GAIA framework",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureFramework.java",
+      "status": "read",
+      "unused_reason": "GAIA framework feature 0 helper; not a labelled MIY setting control (used during connection, features or transport setup)."
+    },
+    {
+      "id": "gaia.v3.fw.14",
+      "name": "GAIA_V3_FRAMEWORK_GET_USER_FEATURE",
+      "direction": "read",
+      "payload": "GAIA v3 feature 0 command 14 (word = (0<<9)|(packetType<<7)|14)",
+      "values": "",
+      "reply": "GAIA v3 response/notification",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "GAIA framework",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureFramework.java",
+      "status": "read",
+      "unused_reason": "GAIA framework feature 0 helper; not a labelled MIY setting control (used during connection, features or transport setup)."
+    },
+    {
+      "id": "gaia.v3.fw.15",
+      "name": "GAIA_V3_FRAMEWORK_GET_USER_FEATURE_NEXT",
+      "direction": "read",
+      "payload": "GAIA v3 feature 0 command 15 (word = (0<<9)|(packetType<<7)|15)",
+      "values": "",
+      "reply": "GAIA v3 response/notification",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "GAIA framework",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureFramework.java",
+      "status": "read",
+      "unused_reason": "GAIA framework feature 0 helper; not a labelled MIY setting control (used during connection, features or transport setup)."
+    },
+    {
+      "id": "gaia.v3.fw.notification.charger_status",
+      "name": "GAIA_V3_FRAMEWORK_CHARGER_STATUS_NOTIFICATION",
+      "direction": "notification",
+      "payload": "GAIA v3 feature 0 notification 0",
+      "values": "Charger status",
+      "reply": "Unsolicited charger status",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "GAIA framework",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureFramework.java",
+      "status": "read",
+      "unused_reason": "Unsolicited framework notification."
+    },
+    {
+      "id": "gaia.v3.earbud.0",
+      "name": "GAIA_V3_EARBUD_WHICH_EARBUD_IS_PRIMARY",
+      "direction": "read",
+      "payload": "GAIA v3 feature 1 command 0",
+      "values": "",
+      "reply": "Response identifies primary earbud",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "TWS status",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureEarbudApplication.java",
+      "status": "read",
+      "unused_reason": "TWS role query used by earbud status flow."
+    },
+    {
+      "id": "gaia.v3.earbud.1",
+      "name": "GAIA_V3_EARBUD_GET_SECONDARY_SERIAL_NUMBER",
+      "direction": "read",
+      "payload": "GAIA v3 feature 1 command 1",
+      "values": "",
+      "reply": "Secondary earbud serial",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "TWS status",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureEarbudApplication.java",
+      "status": "read",
+      "unused_reason": "TWS secondary serial read."
+    },
+    {
+      "id": "gaia.v3.earbud.notification.0",
+      "name": "GAIA_V3_EARBUD_PRIMARY_ABOUT_TO_CHANGE",
+      "direction": "notification",
+      "payload": "Feature 1 notification 0",
+      "values": "",
+      "reply": "TWS primary change event",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "TWS status",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureEarbudApplication.java",
+      "status": "read",
+      "unused_reason": "Unsolicited TWS event."
+    },
+    {
+      "id": "gaia.v3.earbud.notification.1",
+      "name": "GAIA_V3_EARBUD_PRIMARY_CHANGED",
+      "direction": "notification",
+      "payload": "Feature 1 notification 1",
+      "values": "",
+      "reply": "TWS primary changed event",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "TWS status",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureEarbudApplication.java",
+      "status": "read",
+      "unused_reason": "Unsolicited TWS event."
+    },
+    {
+      "id": "gaia.v3.earbud.notification.2",
+      "name": "GAIA_V3_EARBUD_SECONDARY_CONNECTED_CHANGED",
+      "direction": "notification",
+      "payload": "Feature 1 notification 2",
+      "values": "",
+      "reply": "TWS secondary connection event",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "TWS status",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureEarbudApplication.java; GaiaData.isTwsNotification",
+      "status": "read",
+      "unused_reason": "Unsolicited TWS event."
+    },
+    {
+      "id": "gaia.v3.dfu.0",
+      "name": "GAIA_V3_DFU_UPGRADE_CONNECT",
+      "direction": "write",
+      "payload": "GAIA v3 feature 6 command 0",
+      "values": "",
+      "reply": "DFU response",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "Firmware update",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureDfu.java",
+      "status": "read",
+      "never_send": true,
+      "unused_reason": "blocked: hard rule (firmware update / reset traffic never sent); checked: GaiaV3 framework/DFU command table; never_send."
+    },
+    {
+      "id": "gaia.v3.dfu.1",
+      "name": "GAIA_V3_DFU_UPGRADE_DISCONNECT",
+      "direction": "write",
+      "payload": "GAIA v3 feature 6 command 1",
+      "values": "",
+      "reply": "DFU response",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "Firmware update",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureDfu.java",
+      "status": "read",
+      "never_send": true,
+      "unused_reason": "blocked: hard rule (firmware update / reset traffic never sent); checked: GaiaV3 framework/DFU command table; never_send."
+    },
+    {
+      "id": "gaia.v3.dfu.2",
+      "name": "GAIA_V3_DFU_UPGRADE_CONTROL",
+      "direction": "write",
+      "payload": "GAIA v3 feature 6 command 2",
+      "values": "",
+      "reply": "DFU response",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "Firmware update",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureDfu.java",
+      "status": "read",
+      "never_send": true,
+      "unused_reason": "blocked: hard rule (firmware update / reset traffic never sent); checked: GaiaV3 framework/DFU command table; never_send."
+    },
+    {
+      "id": "gaia.v3.dfu.3",
+      "name": "GAIA_V3_DFU_UPGRADE_GET_DATA_ENDPOINT",
+      "direction": "read",
+      "payload": "GAIA v3 feature 6 command 3",
+      "values": "",
+      "reply": "DFU response",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "Firmware update",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureDfu.java",
+      "status": "read",
+      "never_send": true,
+      "unused_reason": "blocked: hard rule (firmware update / reset traffic never sent); checked: GaiaV3 framework/DFU command table; never_send."
+    },
+    {
+      "id": "gaia.v3.dfu.4",
+      "name": "GAIA_V3_DFU_UPGRADE_SET_DATA_ENDPOINT",
+      "direction": "write",
+      "payload": "GAIA v3 feature 6 command 4",
+      "values": "",
+      "reply": "DFU response",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "Firmware update",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureDfu.java",
+      "status": "read",
+      "never_send": true,
+      "unused_reason": "blocked: hard rule (firmware update / reset traffic never sent); checked: GaiaV3 framework/DFU command table; never_send."
+    },
+    {
+      "id": "gaia.v3.dfu.notification.0",
+      "name": "GAIA_V3_DFU_UPGRADE_DATA_INDICATION",
+      "direction": "notification",
+      "payload": "GAIA v3 feature 6 notification 0",
+      "values": "",
+      "reply": "DFU event",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "Firmware update",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureDfu.java",
+      "status": "read",
+      "never_send": true,
+      "unused_reason": "blocked: hard rule (firmware update / reset traffic never sent); checked: GaiaV3 framework/DFU command table; never_send."
+    },
+    {
+      "id": "gaia.v3.dfu.notification.1",
+      "name": "GAIA_V3_DFU_UPGRADE_STOP_REQUEST",
+      "direction": "notification",
+      "payload": "GAIA v3 feature 6 notification 1",
+      "values": "",
+      "reply": "DFU event",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "Firmware update",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureDfu.java",
+      "status": "read",
+      "never_send": true,
+      "unused_reason": "blocked: hard rule (firmware update / reset traffic never sent); checked: GaiaV3 framework/DFU command table; never_send."
+    },
+    {
+      "id": "gaia.v3.dfu.notification.2",
+      "name": "GAIA_V3_DFU_UPGRADE_START_REQUEST",
+      "direction": "notification",
+      "payload": "GAIA v3 feature 6 notification 2",
+      "values": "",
+      "reply": "DFU event",
+      "models": [
+        "Blue Byrd (2nd gen.)",
+        "Blue Byrd ANC (2nd gen.)",
+        "Xelento wireless (2nd gen.)",
+        "Free BYRD"
+      ],
+      "screen": "Firmware update",
+      "evidence": "bd/headphone/gaia/GaiaV3FeatureDfu.java",
+      "status": "read",
+      "never_send": true,
+      "unused_reason": "blocked: hard rule (firmware update / reset traffic never sent); checked: GaiaV3 framework/DFU command table; never_send."
+    },
+    {
+      "id": "modern.get_device_type",
+      "name": "MODERN_GET_DEVICE_TYPE",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Response first byte protocol/model id (EnumC3166t): 0 AMIRON 100, 1 VERIO 200, 2 AMIRON 300, 3 AVENTHO 300, 4 AVENTHO 200, 5 AVENTHO 100, 6 AMIRON 200, 7 AMIRON ZERO, 8 MMX 150 wireless, 9 MMX 230 wireless, 10 XELENTO TWS, 11 XELENTO 1010, 12 AVENTHO Y, 13 MMX 100 wireless, 14 AVENTHO Y LEATHER, 16 MMX 130 wireless",
+      "reply": "1-byte protocol id",
+      "models": "all",
+      "screen": "Discovery probe; also read at setup.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": "Device discovery probe selecting controller by first payload byte; transport/status helper."
+    },
+    {
+      "id": "modern.register_notification_listeners",
+      "name": "MODERN_REGISTER_NOTIFICATION_LISTENERS",
+      "direction": "write",
+      "payload": "1 byte 0x11 (17)",
+      "values": "0x11 default listener subscription bitmask",
+      "reply": "ACK/notifications",
+      "models": "all",
+      "screen": "Connection setup subscription; not a labelled user setting.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": "Connection setup subscription payload 0x11; transport helper."
+    },
+    {
+      "id": "modern.get_serial_number",
+      "name": "MODERN_GET_SERIAL_NUMBER",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "ASCII serial number",
+      "reply": "Serial string",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Device information screen.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": "Device status/information read used by screens; not a setting."
+    },
+    {
+      "id": "modern.get_feature_version",
+      "name": "MODERN_GET_FEATURE_VERSION",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Feature/version payload parsed into 3 version parts",
+      "reply": "Version data",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Device information / feature gates.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": "Device status/information read used by screens; not a setting."
+    },
+    {
+      "id": "modern.get_battery_level",
+      "name": "MODERN_GET_BATTERY_LEVEL",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Battery state payload",
+      "reply": "Battery percent/state",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Status/battery display.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": "Device status/information read used by screens; not a setting."
+    },
+    {
+      "id": "modern.get_bluetooth_led_mode",
+      "name": "MODERN_GET_BLUETOOTH_LED_MODE",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Reply first byte 0 On, 1 Off (EnumC3176y)",
+      "reply": "1 byte",
+      "models": [
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Bluetooth LED setting read.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.set_bluetooth_led_mode",
+      "name": "MODERN_SET_BLUETOOTH_LED_MODE",
+      "direction": "write",
+      "payload": "1 byte serialized value",
+      "values": "0 On, 1 Off (EnumC3176y)",
+      "reply": "ACK/readback",
+      "models": [
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Bluetooth LED setting write.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.get_le_configs",
+      "name": "MODERN_GET_LE_CONFIGS",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "LE configuration bytes parsed by l(); UI labels from ed.d.I (ON/OFF)",
+      "reply": "1 byte packed: bit0 googleFastPair, bit1 leAudio; parser lines 875-908",
+      "models": [
+        "AVENTHO 200"
+      ],
+      "screen": "LE configuration read.",
+      "evidence": "p274w5.C parser lines 875-908; p194p5.C3165s0",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.set_le_configs",
+      "name": "MODERN_SET_LE_CONFIGS",
+      "direction": "write",
+      "payload": "SET_LE_CONFIGS 1 byte packed: bit0 = (googleFastPair==OFF), bit1 = (leAudio==OFF); each field EnumC3173w0 ON=0/OFF=1",
+      "values": "bit0/bit1 config flags; ON serialized 0, OFF serialized 1 where presented",
+      "reply": "ACK/readback",
+      "models": [
+        "AVENTHO 200"
+      ],
+      "screen": "LE configuration write.",
+      "evidence": "p274w5.C serializer lines 2272-2285; p194p5.C3165s0, EnumC3173w0; current strings google_fast_pair/google_fast_pair_tips",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.get_firmware_version",
+      "name": "MODERN_GET_FIRMWARE_VERSION",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Firmware version parsed from 3 parts at offsets 0/3/6",
+      "reply": "Firmware string",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Device information screen.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": "Device status/information read used by screens; not a setting."
+    },
+    {
+      "id": "modern.get_earbuds_color",
+      "name": "MODERN_GET_EARBUDS_COLOR",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Color payload parsed by e()",
+      "reply": "Color value",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Earbuds color display.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": "Defined in the app command/property table; no labelled control references this id directly (transport, status or metadata helper)."
+    },
+    {
+      "id": "modern.set_earbuds_color",
+      "name": "MODERN_SET_EARBUDS_COLOR",
+      "direction": "write",
+      "payload": "Color selection payload from serializer C.b()",
+      "values": "Color value selected in UI",
+      "reply": "ACK/readback",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Earbuds color write.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": "blocked: exact color byte palette and option labels were not found in the read classes; checked: p274w5.C.b() serializer produces color selection payload, controller classes and strings.xml search found no color option table."
+    },
+    {
+      "id": "modern.get_peripheral_states",
+      "name": "MODERN_GET_PERIPHERAL_STATES",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Peripheral state payload",
+      "reply": "State data",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Peripheral status display.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": "Device status/information read used by screens; not a setting."
+    },
+    {
+      "id": "modern.get_dongle_version",
+      "name": "MODERN_GET_DONGLE_VERSION",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "3 bytes major/minor/patch",
+      "reply": "Dongle firmware version",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Dongle firmware display.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": "Device status/information read used by screens; not a setting."
+    },
+    {
+      "id": "modern.get_mac_address",
+      "name": "MODERN_GET_MAC_ADDRESS",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "6 bytes MAC (or 12 bytes with second MAC via parser m())",
+      "reply": "MAC bytes",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Device information; first three bytes kept when reporting.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": "Device status/information read used by screens; not a setting."
+    },
+    {
+      "id": "modern.get_usage_statistics",
+      "name": "MODERN_GET_USAGE_STATISTICS",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Usage statistics payload",
+      "reply": "Counters",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Usage statistics display.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": "Device status/information read used by screens; not a setting."
+    },
+    {
+      "id": "modern.reset_usage_statistics",
+      "name": "MODERN_RESET_USAGE_STATISTICS",
+      "direction": "write",
+      "payload": "empty payload",
+      "values": "Clears counters",
+      "reply": "ACK",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Usage statistics action; not a setting value.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": "blocked: destructive reset of usage statistics counters; checked: modern command table, no labelled control; never_send.",
+      "never_send": true
+    },
+    {
+      "id": "modern.get_non_adaptive_anc_level",
+      "name": "MODERN_GET_NON_ADAPTIVE_ANC_LEVEL",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "1-byte ANC level value",
+      "reply": "ANC level",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "ANC Level slider read.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": "blocked: non-adaptive ANC level slider bounds/labels are supplied at runtime from controller state and no labelled control was found; checked: p274w5.C serializer/parser and ed.d label helpers, no bundled constant found."
+    },
+    {
+      "id": "modern.set_non_adaptive_anc_level",
+      "name": "MODERN_SET_NON_ADAPTIVE_ANC_LEVEL",
+      "direction": "write",
+      "payload": "1 byte level",
+      "values": "1 unsigned byte; slider bounds come from device/controller state",
+      "reply": "ACK/readback",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "ANC Level slider write.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": "blocked: non-adaptive ANC level slider bounds/labels are supplied at runtime from controller state and no labelled control was found; checked: p274w5.C serializer/parser and ed.d label helpers, no bundled constant found."
+    },
+    {
+      "id": "modern.get_anc_transparency_gain",
+      "name": "MODERN_GET_ANC_TRANSPARENCY_GAIN",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "1-byte transparency gain",
+      "reply": "Transparency level",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Transparency Level slider read.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": "blocked: ANC transparency gain slider bounds/labels are supplied at runtime from controller state and no labelled control was found; checked: p274w5.C serializer/parser and ed.d label helpers, no bundled constant found."
+    },
+    {
+      "id": "modern.set_anc_transparency_gain",
+      "name": "MODERN_SET_ANC_TRANSPARENCY_GAIN",
+      "direction": "write",
+      "payload": "1 byte gain",
+      "values": "1 unsigned byte; slider bounds come from device/controller state",
+      "reply": "ACK/readback",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Transparency Level slider write.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": "blocked: ANC transparency gain slider bounds/labels are supplied at runtime from controller state and no labelled control was found; checked: p274w5.C serializer/parser and ed.d label helpers, no bundled constant found."
+    },
+    {
+      "id": "modern.get_anc_wind_noise_detection_mode",
+      "name": "MODERN_GET_ANC_WIND_NOISE_DETECTION_MODE",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Wind noise detection mode enum parsed by C",
+      "reply": "Mode value",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "ANC wind noise detection read.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": "blocked: ANC wind noise detection mode slider bounds/labels are supplied at runtime from controller state and no labelled control was found; checked: p274w5.C serializer/parser and ed.d label helpers, no bundled constant found."
+    },
+    {
+      "id": "modern.set_anc_wind_noise_detection_mode",
+      "name": "MODERN_SET_ANC_WIND_NOISE_DETECTION_MODE",
+      "direction": "write",
+      "payload": "1 byte enum serialized value",
+      "values": "Enum serialized value from UI options",
+      "reply": "ACK/readback",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "ANC wind noise detection write.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": "blocked: ANC wind noise detection mode slider bounds/labels are supplied at runtime from controller state and no labelled control was found; checked: p274w5.C serializer/parser and ed.d label helpers, no bundled constant found."
+    },
+    {
+      "id": "modern.get_adaptive_anc_level",
+      "name": "MODERN_GET_ADAPTIVE_ANC_LEVEL",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Adaptive ANC level value",
+      "reply": "Level",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Adaptive ANC level read.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": "blocked: adaptive ANC level slider bounds/labels are supplied at runtime from controller state and no labelled control was found; checked: p274w5.C serializer/parser and ed.d label helpers, no bundled constant found."
+    },
+    {
+      "id": "modern.get_anc_on_mode",
+      "name": "MODERN_GET_ANC_ON_MODE",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Reply first byte 0 Non Adaptive, 1 Adaptive (EnumC3141g)",
+      "reply": "Selection",
+      "models": [
+        "AMIRON 300"
+      ],
+      "screen": "Adaptive/Non Adaptive selection read.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.set_anc_on_mode",
+      "name": "MODERN_SET_ANC_ON_MODE",
+      "direction": "write",
+      "payload": "1 byte serialized value",
+      "values": "0 Non Adaptive, 1 Adaptive (EnumC3141g)",
+      "reply": "ACK/readback",
+      "models": [
+        "AMIRON 300"
+      ],
+      "screen": "Adaptive/Non Adaptive selection write.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.get_remaining_battery_time",
+      "name": "MODERN_GET_REMAINING_BATTERY_TIME",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Remaining battery time payload",
+      "reply": "Time",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Battery time display.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": "Device status/information read used by screens; not a setting."
+    },
+    {
+      "id": "modern.get_eq_mode",
+      "name": "MODERN_GET_EQ_MODE",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Reply first byte EQ bank id 0..17",
+      "reply": "EQ bank id",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Equalizer screen read.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.set_eq_mode",
+      "name": "MODERN_SET_EQ_MODE",
+      "direction": "write",
+      "payload": "1 byte EQ bank id",
+      "values": "0 Off, 1 Rock, 2 Jazz, 3 Classical, 4 Pop, 5 User, 6 Bass, 7 Smooth, 8 Loudness, 9 Neutral, 10 Speech, 11 Shooting Games, 12 Battle Royale Games, 13 Adventure Games, 14 Racing Games, 15 Strategy Games, 16 Podcast, 17 Competitive Games",
+      "reply": "ACK/readback",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Equalizer screen write.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.get_user_eq_configuration",
+      "name": "MODERN_GET_USER_EQ_CONFIGURATION",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Reply gains vector; parser versions V1/V2 depending on model band count/format",
+      "reply": "Gains",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Equalizer user EQ read.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.set_user_eq_configuration",
+      "name": "MODERN_SET_USER_EQ_CONFIGURATION",
+      "direction": "write",
+      "payload": "Gain vector in model format: signed int8 whole dB for VERIO 200, AMIRON 100, AMIRON 200, AMIRON 300; signed int16 BE at 60 units/dB for AMIRON ZERO, AVENTHO Y/100/200, MMX 100/130/150/230; AVENTHO 300 uses separate MP band path",
+      "values": "signed gains; 60 units/dB for int16; int8 whole-dB for listed models",
+      "reply": "ACK/readback",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Equalizer user EQ write.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.trigger_media_button",
+      "name": "MODERN_TRIGGER_MEDIA_BUTTON",
+      "direction": "write",
+      "payload": "1 byte enum ordinal",
+      "values": "0 PLAY_PAUSE, 1 PREVIOUS_SONG, 2 NEXT_SONG",
+      "reply": "ACK",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Playback remote action; not a setting.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": "Playback control command (1 byte enum ordinal) present in command table; not a setting."
+    },
+    {
+      "id": "modern.get_play_status",
+      "name": "MODERN_GET_PLAY_STATUS",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Playback status payload",
+      "reply": "Play status",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Play status display.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": "Device status/information read used by screens; not a setting."
+    },
+    {
+      "id": "modern.get_device_name",
+      "name": "MODERN_GET_DEVICE_NAME",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Device name string",
+      "reply": "UTF-8/string",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Device name screen read.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.set_device_name",
+      "name": "MODERN_SET_DEVICE_NAME",
+      "direction": "write",
+      "payload": "UTF-8 bytes of name (UI limit under 32 characters and non-empty)",
+      "values": "UTF-8 string",
+      "reply": "ACK/readback",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Device name screen write.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.get_auto_shutdown_time",
+      "name": "MODERN_GET_AUTO_SHUTDOWN_TIME",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Auto shutdown duration payload",
+      "reply": "Minutes value",
+      "models": [
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Auto Shutdown read.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.set_auto_shutdown_time",
+      "name": "MODERN_SET_AUTO_INACTIVITY_TIMEOUT",
+      "direction": "write",
+      "payload": "SET_AUTO_SHUTDOWN_TIME idle-timeout setting (not a power-off command): payload 1 byte when unsigned value <=255 (AirohaGestureSettings.ALL=255), else 2 bytes big-endian [high, low]; GET reply duration",
+      "values": "Minutes; 0 shows Never in UI",
+      "reply": "ACK/readback",
+      "models": [
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Auto Shutdown write.",
+      "evidence": "p274w5.C serializer lines 2315; com/airoha/sdk/api/message/AirohaGestureSettings.java ALL=255",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.get_selected_voice_assistant",
+      "name": "MODERN_GET_SELECTED_VOICE_ASSISTANT",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Reply 1 byte Q0 ordinal",
+      "reply": "0 Default, 1 None",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": null,
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.set_selected_voice_assistant",
+      "name": "MODERN_SET_SELECTED_VOICE_ASSISTANT",
+      "direction": "write",
+      "payload": "1 byte Q0 serialized value",
+      "values": "0 Default, 1 None",
+      "reply": "ACK/readback",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Voice Assistant write.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.get_voice_prompts_volume_level",
+      "name": "MODERN_GET_VOICE_PROMPTS_VOLUME_LEVEL",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Voice prompt volume byte",
+      "reply": "Volume",
+      "models": [
+        "MMX 150 wireless"
+      ],
+      "screen": "Voice prompts volume read.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.set_voice_prompts_volume_level",
+      "name": "MODERN_SET_VOICE_PROMPTS_VOLUME_LEVEL",
+      "direction": "write",
+      "payload": "1 byte volume",
+      "values": "1 unsigned byte",
+      "reply": "ACK/readback",
+      "models": [
+        "MMX 150 wireless"
+      ],
+      "screen": "Voice prompts volume write.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.get_custom_key",
+      "name": "MODERN_GET_CUSTOM_KEY",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Custom key mapping payload parsed by E()",
+      "reply": "Mapping entries",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Touch/button assignment screen read.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.set_custom_key",
+      "name": "MODERN_SET_CUSTOM_KEY",
+      "direction": "write",
+      "payload": "V1: 4 nibble bytes [leftSingle<<4|leftLong, leftDouble<<4|leftTriple, rightSingle<<4|rightLong, rightDouble<<4|rightTriple]; V2: 2 bytes per assignment [(target<<5)|pattern, action]",
+      "values": "See controls.json gesture maps for versions and action tables",
+      "reply": "ACK/readback",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Touch/button assignment screen write.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.get_prompt_language",
+      "name": "MODERN_GET_PROMPT_LANGUAGE",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Reply 1 byte M0 serialized value",
+      "reply": "1 Chinese, 2 English, 3 German",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": null,
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.set_prompt_language",
+      "name": "MODERN_SET_PROMPT_LANGUAGE",
+      "direction": "write",
+      "payload": "1 byte M0 serialized value",
+      "values": "1 Chinese, 2 English, 3 German",
+      "reply": "ACK/readback",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Prompt language write.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.factory_reset",
+      "name": "MODERN_FACTORY_RESET",
+      "direction": "write",
+      "payload": "empty payload",
+      "values": "Factory reset",
+      "reply": "ACK",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Never send.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "never_send": true,
+      "unused_reason": "blocked: hard rule (factory reset traffic never sent); checked: modern command table; never_send."
+    },
+    {
+      "id": "modern.get_prompt_sound_state",
+      "name": "MODERN_GET_PROMPT_SOUND_STATE",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Reply 1 byte O0 serialized value or first byte of state",
+      "reply": "0 On, 1 Off",
+      "models": [
+        "AMIRON 100",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": null,
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.set_prompt_sound_state",
+      "name": "MODERN_SET_PROMPT_SOUND_STATE",
+      "direction": "write",
+      "payload": "1 byte O0 serialized value",
+      "values": "0 On, 1 Off",
+      "reply": "ACK/readback",
+      "models": [
+        "AMIRON 100",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Voice Prompts on/off write.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.get_anc_mode",
+      "name": "MODERN_GET_ANC_MODE",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Reply 1 byte EnumC3135d serialized value",
+      "reply": "0 ANC Off, 1 Transparency, 2 ANC On",
+      "models": [
+        "AMIRON 100",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "MMX 230 wireless",
+        "AVENTHO Y"
+      ],
+      "screen": null,
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.set_anc_mode",
+      "name": "MODERN_SET_ANC_MODE",
+      "direction": "write",
+      "payload": "1 byte EnumC3135d serialized value",
+      "values": "0 ANC Off, 1 Transparency, 2 ANC On",
+      "reply": "ACK/readback",
+      "models": [
+        "AMIRON 100",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "MMX 230 wireless",
+        "AVENTHO Y"
+      ],
+      "screen": "ANC Mode write.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.get_low_latency_mode",
+      "name": "MODERN_GET_LOW_LATENCY_MODE",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Reply 1 byte EnumC3177y0 serialized value",
+      "reply": "0 Music Mode, 1 Gaming Mode",
+      "models": [
+        "AMIRON 100",
+        "AMIRON 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": null,
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.set_low_latency_mode",
+      "name": "MODERN_SET_LOW_LATENCY_MODE",
+      "direction": "write",
+      "payload": "1 byte EnumC3177y0 serialized value",
+      "values": "0 Music Mode, 1 Gaming Mode",
+      "reply": "ACK/readback",
+      "models": [
+        "AMIRON 100",
+        "AMIRON 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Low Latency write.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.get_wearing_detection_config",
+      "name": "MODERN_GET_WEARING_DETECTION_CONFIG",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Wearing detection config bytes parsed by e1/g1",
+      "reply": "State plus function bits",
+      "models": [
+        "AMIRON 100",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AMIRON ZERO"
+      ],
+      "screen": null,
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.set_wearing_detection_config",
+      "name": "MODERN_SET_WEARING_DETECTION_CONFIG",
+      "direction": "write",
+      "payload": "Packed bytes: (stateValue & 3) | (function.serializedValue << 2); state e1 ON=0/OFF=1; function g1 enum AUTO_PAUSE_PLAY_MUSIC=0, AUTO_HANG_UP_CALL=1, AUTO_DISABLE_TOUCHPAD=2, AUTO_PAUSE_MUSIC=3, AUTO_PLAY_MUSIC=4, AUTO_FUNCTIONS_ON_OFF=5, AUTO_ANC_ON_OFF=6",
+      "values": "State and auto function selection",
+      "reply": "ACK/readback",
+      "models": [
+        "AMIRON 100",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AMIRON ZERO"
+      ],
+      "screen": "Wearing Detection write.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.get_enabled_voice_prompts",
+      "name": "MODERN_GET_ENABLED_VOICE_PROMPTS",
+      "direction": "read",
+      "payload": "GET_ENABLED_VOICE_PROMPTS request payload single byte 00; reply parsed from byte 1 onward (parseEnabledVoicePromptsPayload drops first byte)",
+      "values": "See controls for v1/v2 prompt type tables",
+      "reply": "Prompt states",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Voice Prompts types read.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.set_enabled_voice_prompts",
+      "name": "MODERN_SET_ENABLED_VOICE_PROMPTS",
+      "direction": "write",
+      "payload": "First byte 00, then each entry byte (type<<2)|status; status Z0 ON=0/OFF=1; type is y enum 0..16 for V1 models or A enum 1..9 for V2 models (VERIO 200)",
+      "values": "See controls.json for v1 and v2 prompt type tables",
+      "reply": "ACK/readback",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Voice Prompts types write.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.get_led_brightness",
+      "name": "MODERN_GET_LED_BRIGHTNESS",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Reply 1 byte EnumC3169u0 serialized value",
+      "reply": "0 Dark, 1 Moderate, 2 Bright",
+      "models": [
+        "AVENTHO 300"
+      ],
+      "screen": null,
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.set_led_brightness",
+      "name": "MODERN_SET_LED_BRIGHTNESS",
+      "direction": "write",
+      "payload": "1 byte EnumC3169u0 serialized value",
+      "values": "0 Dark, 1 Moderate, 2 Bright",
+      "reply": "ACK/readback",
+      "models": [
+        "AVENTHO 300"
+      ],
+      "screen": "LED Brightness write.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.get_sidetone_mode",
+      "name": "MODERN_GET_SIDETONE_MODE",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Reply 1 byte U0 serialized value",
+      "reply": "0 On, 1 Off",
+      "models": [
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y"
+      ],
+      "screen": null,
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.set_sidetone_mode",
+      "name": "MODERN_SET_SIDETONE_MODE",
+      "direction": "write",
+      "payload": "1 byte U0 serialized value",
+      "values": "0 On, 1 Off",
+      "reply": "ACK/readback",
+      "models": [
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y"
+      ],
+      "screen": "Sidetone write.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.get_sidetone_gain",
+      "name": "MODERN_GET_SIDETONE_GAIN",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Sidetone level byte",
+      "reply": "Level",
+      "models": [
+        "AVENTHO 300",
+        "MMX 150 wireless"
+      ],
+      "screen": "Sidetone level read.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.set_sidetone_gain",
+      "name": "MODERN_SET_SIDETONE_GAIN",
+      "direction": "write",
+      "payload": "1 byte level",
+      "values": "1 unsigned byte",
+      "reply": "ACK/readback",
+      "models": [
+        "AVENTHO 300",
+        "MMX 150 wireless"
+      ],
+      "screen": "Sidetone level write.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.get_dolby_atmos_config",
+      "name": "MODERN_GET_DOLBY_ATMOS_CONFIG",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Dolby config bytes parsed into feature/status pairs",
+      "reply": "Features: 0 STEREO_VIRTUALIZER, 1 HEADTRACKER, 2 LWH_ENABLE, 3 REVERB_AMOUNT, 4 RIR_ENABLE, 5 HOP_ENABLE, 6 IHT_WD_ENABLE; status 0 OFF, 1 ON, 2 ON_DAX2",
+      "models": [
+        "AVENTHO 300"
+      ],
+      "screen": null,
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.set_dolby_atmos_config",
+      "name": "MODERN_SET_DOLBY_ATMOS_CONFIG",
+      "direction": "write",
+      "payload": "Packed bytes: (status & 3) | (feature << 2); status EnumC3140f0 OFF=0, ON=1, ON_DAX2=2; feature EnumC3144h0 STEREO_VIRTUALIZER=0, HEADTRACKER=1, LWH_ENABLE=2, REVERB_AMOUNT=3, RIR_ENABLE=4, HOP_ENABLE=5, IHT_WD_ENABLE=6",
+      "values": "Feature and status table",
+      "reply": "ACK/readback",
+      "models": [
+        "AVENTHO 300"
+      ],
+      "screen": "Dolby Atmos write.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.get_audio_codecs_configurations",
+      "name": "MODERN_GET_AUDIO_CODECS_CONFIGURATIONS",
+      "direction": "read",
+      "payload": "empty payload",
+      "values": "Audio codec config bytes parsed into status/feature pairs",
+      "reply": "Codec features",
+      "models": [
+        "AMIRON 300"
+      ],
+      "screen": "Audio Codec read.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.set_audio_codecs_configurations",
+      "name": "MODERN_SET_AUDIO_CODECS_CONFIGURATIONS",
+      "direction": "write",
+      "payload": "Packed bytes: (status & 3) | (feature << 2); status EnumC3151l ON=0, OFF=1; LDAC feature EnumC3155n serialized value 0",
+      "values": "Codec status/feature table",
+      "reply": "ACK/readback",
+      "models": [
+        "AMIRON 300"
+      ],
+      "screen": "Audio Codec write.",
+      "evidence": "p274w5.H command enum; p274w5.C.b serializer; p274w5.C parser; p194p5 label enums; controllers",
+      "status": "read",
+      "unused_reason": null
+    },
+    {
+      "id": "modern.ota.firmware_update",
+      "name": "MODERN_OTA_FIRMWARE_UPDATE",
+      "direction": "write",
+      "payload": "Per-model OTA libraries (Airoha, BES, JieLi, Realtek, Beyerdynamic/GAIA) are present in controllers; firmware transfer is never sent",
+      "values": "Firmware image traffic",
+      "reply": "Firmware update",
+      "models": [
+        "AMIRON 100",
+        "VERIO 200",
+        "AMIRON 300",
+        "AVENTHO 300",
+        "AVENTHO 200",
+        "AVENTHO 100",
+        "AMIRON 200",
+        "AMIRON ZERO",
+        "MMX 150 wireless",
+        "MMX 230 wireless",
+        "AVENTHO Y",
+        "MMX 100 wireless",
+        "MMX 130 wireless"
+      ],
+      "screen": "Firmware update",
+      "evidence": "Controllers N4/C3399q7 (Airoha), C2577u4 (BES), K4/C1744c6/C0661p6/R4/O4 (JieLi), K4 (Realtek), G6 (Beyerdynamic GAIA)",
+      "status": "read",
+      "never_send": true,
+      "unused_reason": "blocked: hard rule (firmware update traffic never sent); checked: per-model OTA controllers; never_send."
+    }
+  ]
+}

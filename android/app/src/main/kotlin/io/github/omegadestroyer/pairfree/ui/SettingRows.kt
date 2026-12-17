@@ -45,6 +45,7 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
     var confirming by remember { mutableStateOf<String?>(null) }
     var typing by remember { mutableStateOf<Setting.Text?>(null) }
     var confirmingChoice by remember { mutableStateOf<SettingChange.Choice?>(null) }
+    var confirmingToggle by remember { mutableStateOf<SettingChange.Toggle?>(null) }
     val context = LocalContext.current
     val shown = remember(groups, tab) { groups.filter { it.tab == tab } }
     for (group in shown) {
@@ -56,7 +57,10 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
                     is Setting.Toggle -> SwitchRow(
                         settingTitle(setting.key),
                         setting.on,
-                        { onChange(SettingChange.Toggle(setting.key, it)) },
+                        {
+                            val change = SettingChange.Toggle(setting.key, it)
+                            if (Rows.words.confirmsChoice(setting.key)) confirmingToggle = change else onChange(change)
+                        },
                         note = settingNote(setting.key),
                         enabled = setting.enabled,
                     )
@@ -136,7 +140,10 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
             hint = Rows.words.textDialog(text.key)?.hint?.let { rowText(Word(it)) } ?: settingTitle(text.key),
             confirm = Rows.words.textDialog(text.key)?.confirm?.let { rowText(Word(it)) } ?: stringResource(R.string.setting_sh_auracast_code_send),
             maxLength = text.maxLength,
-            onDone = { onChange(SettingChange.Choice(text.key, it)) },
+            onDone = {
+                val change = SettingChange.Choice(text.key, it)
+                if (Rows.words.confirmsChoice(text.key)) confirmingChoice = change else onChange(change)
+            },
             onDismiss = { typing = null },
         )
     }
@@ -147,6 +154,18 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
             confirm = Rows.words.choiceConfirmLabel(change.key)?.let { rowText(it) } ?: stringResource(R.string.setting_sh_peer_delete_confirm),
             onConfirm = { onChange(change) },
             onDismiss = { confirmingChoice = null },
+            destructive = true,
+        )
+    }
+    confirmingToggle?.let { change ->
+        ConfirmDialog(
+            title = settingTitle(change.key),
+            body = Rows.words.choiceConfirmBody(change.key, if (change.on) "on" else "off")?.let { rowText(it) }
+                ?: stringResource(R.string.setting_restart_body),
+            confirm = Rows.words.choiceConfirmLabel(change.key)?.let { rowText(it) }
+                ?: stringResource(R.string.setting_sh_peer_delete_confirm),
+            onConfirm = { onChange(change) },
+            onDismiss = { confirmingToggle = null },
             destructive = true,
         )
     }

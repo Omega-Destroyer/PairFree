@@ -214,5 +214,13 @@
     "page": "docs/devices/yandex.md",
     "slug": "yandex",
     "table": "gen_yandex_table"
+  },
+  "beyerdynamic": {
+    "maker": "BEYERDYNAMIC",
+    "name": "Beyerdynamic",
+    "class": "Beyerdynamic",
+    "page": "docs/devices/beyerdynamic.md",
+    "slug": "beyerdynamic",
+    "table": "gen_beyerdynamic_table"
   }
 }

@@ -137,6 +137,7 @@ A language is one file ([docs/TRANSLATING.md](docs/TRANSLATING.md)). Translators
 | [@Poetic266quiz](https://github.com/Poetic266quiz) | CMF Buds 2a | Two device reports on firmware 1.0.1.60, from Windows and an Android phone, taken after the checksum fix ([#255](https://github.com/Omega-Destroyer/PairFree/issues/255)) |
 | [@r1sh73](https://github.com/r1sh73) | CMF Buds Neo | A device report on firmware 1.0.1.69 after the checksum fix, the first Neo answers PairFree read ([#335](https://github.com/Omega-Destroyer/PairFree/issues/335)) |
 | [@Forgitusername](https://github.com/Forgitusername) | JBL Live 775NC | A side by side trace of JBL's app and PairFree around the first Personi-Fi hearing test tone, showing that the headset does not echo the frequency, and a proposed change ([#401](https://github.com/Omega-Destroyer/PairFree/issues/401), [#402](https://github.com/Omega-Destroyer/PairFree/issues/402), [#403](https://github.com/Omega-Destroyer/PairFree/pull/403)) |
+| [@YoannDev90](https://github.com/YoannDev90) | Beyerdynamic (research) | A research package for MIY 2.10.0.1928 and the beyerdynamic 3.1 app ([pull request #294](https://github.com/Omega-Destroyer/PairFree/pull/294)), used as a cross-check against the research on main |
 
 ## And the projects PairFree learns from
 

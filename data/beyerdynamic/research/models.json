@@ -1,0 +1,690 @@
+{
+  "models": [
+    {
+      "name": "Amiron wireless",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "Amiron wireless"
+      ],
+      "product_ids": [],
+      "product_id_source": "MIY BdHeadphone.byName matches model name/aliases (BdHeadphone.NAME_* constants); no numeric product id is read. Capabilities come from assets/capabilities.json keyed by exact name for mapped flags: VoicePromptsGroup, VoicePromptsState, VoicePromptsLanguage, FactoryReset, LgsColorValue, LedBrightness, AssistantOnOff, GyroSensorState, SidetoneEnable, Equalizer, AncMode; LedOnOff, ChooseCodec, LightGuideSystemDemonstrationMode and VPPartitionInformation are parsed then ignored by MetaDataRepository.capabilitiesFor; EarPatronPercentage and MimiIntensity are ASSUMED_CAPABILITIES in LegacyHeadphoneRepository.",
+      "chip": "legacy beyerdynamic property protocol (SPP RFCOMM 00001101 or BLE compatibility)",
+      "features": [
+        "LED brightness (high/medium/low)",
+        "Voice prompts on/off",
+        "Activated voice prompts",
+        "Personal assistant",
+        "Sidetone",
+        "Equalizer (legacy bank)",
+        "VpPartitionInformation capability (parsed flag, ignored by app)",
+        "Firmware/software revision",
+        "Serial number",
+        "Battery",
+        "Manufacturer",
+        "Sound dosage (EarPatron)",
+        "Sound Personalization (Mimi enable and intensity)",
+        "Touch controls (touch sensitivity 0..100)"
+      ],
+      "evidence": "bd/headphone/BdHeadphone.java NAME_* constants and byName; bd/headphone/LegacyHeadphoneRepository.java (write switch, ASSUMED_CAPABILITIES); MetaDataRepository.java:654-705 capabilitiesFor/version parse; assets/capabilities.json; LegacyProperty.java subproperty IDs; SppInterface.java/SppService.java; TouchSettingsFragmentModel.java:316-318",
+      "status": "read"
+    },
+    {
+      "name": "Aventho wireless",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "Aventho wireless"
+      ],
+      "product_ids": [],
+      "product_id_source": "MIY BdHeadphone.byName matches model name/aliases (BdHeadphone.NAME_* constants); no numeric product id is read. Capabilities come from assets/capabilities.json keyed by exact name for mapped flags: VoicePromptsGroup, VoicePromptsState, VoicePromptsLanguage, FactoryReset, LgsColorValue, LedBrightness, AssistantOnOff, GyroSensorState, SidetoneEnable, Equalizer, AncMode; LedOnOff, ChooseCodec, LightGuideSystemDemonstrationMode and VPPartitionInformation are parsed then ignored by MetaDataRepository.capabilitiesFor; EarPatronPercentage and MimiIntensity are ASSUMED_CAPABILITIES in LegacyHeadphoneRepository.",
+      "chip": "legacy beyerdynamic property protocol (SPP RFCOMM 00001101 or BLE compatibility)",
+      "features": [
+        "LED brightness (high/medium/low)",
+        "Voice prompts on/off",
+        "Activated voice prompts",
+        "Personal assistant",
+        "Sidetone",
+        "Equalizer (legacy bank)",
+        "VpPartitionInformation capability (parsed flag, ignored by app)",
+        "Firmware/software revision",
+        "Serial number",
+        "Battery",
+        "Manufacturer",
+        "Leading-byte seek on SPP (seekStartByte)",
+        "Sound dosage (EarPatron)",
+        "Sound Personalization (Mimi enable and intensity)",
+        "Touch controls (touch sensitivity 0..100)"
+      ],
+      "evidence": "bd/headphone/BdHeadphone.java NAME_* constants and byName; bd/headphone/LegacyHeadphoneRepository.java (write switch, ASSUMED_CAPABILITIES); MetaDataRepository.java:654-705 capabilitiesFor/version parse; assets/capabilities.json; LegacyProperty.java subproperty IDs; SppInterface.java/SppService.java; TouchSettingsFragmentModel.java:316-318",
+      "status": "read"
+    },
+    {
+      "name": "Blue Byrd",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Blue Byrd"
+      ],
+      "product_ids": [],
+      "product_id_source": "MIY BdHeadphone.byName matches model name/aliases (BdHeadphone.NAME_* constants); no numeric product id is read. Capabilities come from assets/capabilities.json keyed by exact name for mapped flags: VoicePromptsGroup, VoicePromptsState, VoicePromptsLanguage, FactoryReset, LgsColorValue, LedBrightness, AssistantOnOff, GyroSensorState, SidetoneEnable, Equalizer, AncMode; LedOnOff, ChooseCodec, LightGuideSystemDemonstrationMode and VPPartitionInformation are parsed then ignored by MetaDataRepository.capabilitiesFor; EarPatronPercentage and MimiIntensity are ASSUMED_CAPABILITIES in LegacyHeadphoneRepository.",
+      "chip": "legacy beyerdynamic property protocol (SPP RFCOMM 00001101 or BLE compatibility)",
+      "features": [
+        "LED brightness (high/medium/low)",
+        "Voice prompts on/off",
+        "Voice prompt language",
+        "Codec selection capability (ChooseCodec flag, ignored by app)",
+        "Personal assistant",
+        "Firmware/software revision",
+        "Serial number",
+        "Battery",
+        "Manufacturer",
+        "Sound dosage (EarPatron)",
+        "Sound Personalization (Mimi enable and intensity)"
+      ],
+      "evidence": "bd/headphone/BdHeadphone.java NAME_* constants and byName; bd/headphone/LegacyHeadphoneRepository.java (write switch, ASSUMED_CAPABILITIES); MetaDataRepository.java:654-705 capabilitiesFor/version parse; assets/capabilities.json; LegacyProperty.java subproperty IDs; SppInterface.java/SppService.java; TouchSettingsFragmentModel.java:316-318",
+      "status": "read"
+    },
+    {
+      "name": "Lagoon ANC",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "Lagoon ANC"
+      ],
+      "product_ids": [],
+      "product_id_source": "MIY BdHeadphone.byName matches model name/aliases (BdHeadphone.NAME_* constants); no numeric product id is read. Capabilities come from assets/capabilities.json keyed by exact name for mapped flags: VoicePromptsGroup, VoicePromptsState, VoicePromptsLanguage, FactoryReset, LgsColorValue, LedBrightness, AssistantOnOff, GyroSensorState, SidetoneEnable, Equalizer, AncMode; LedOnOff, ChooseCodec, LightGuideSystemDemonstrationMode and VPPartitionInformation are parsed then ignored by MetaDataRepository.capabilitiesFor; EarPatronPercentage and MimiIntensity are ASSUMED_CAPABILITIES in LegacyHeadphoneRepository.",
+      "chip": "legacy beyerdynamic property protocol (SPP RFCOMM 00001101 or BLE compatibility)",
+      "features": [
+        "LED brightness (high/medium/low)",
+        "LED Light Guide System default color",
+        "LED Light Guide demonstration capability (flag ignored by app)",
+        "Voice prompts on/off",
+        "Voice prompt language",
+        "Activated voice prompts",
+        "Personal assistant",
+        "Gyro tracker capability (Pause audio automatically, subproperty 10)",
+        "Sidetone",
+        "Equalizer (legacy bank)",
+        "Codec selection capability (ChooseCodec flag, ignored by app)",
+        "VpPartitionInformation capability (parsed flag, ignored by app)",
+        "Firmware/software revision",
+        "Serial number",
+        "Battery",
+        "Manufacturer",
+        "Sound dosage (EarPatron)",
+        "Sound Personalization (Mimi enable and intensity)",
+        "Touch controls (touch sensitivity 0..100)",
+        "Pause audio automatically"
+      ],
+      "evidence": "bd/headphone/BdHeadphone.java NAME_* constants and byName; bd/headphone/LegacyHeadphoneRepository.java (write switch, ASSUMED_CAPABILITIES); MetaDataRepository.java:654-705 capabilitiesFor/version parse; assets/capabilities.json; LegacyProperty.java subproperty IDs; SppInterface.java/SppService.java; TouchSettingsFragmentModel.java:316-318",
+      "status": "read"
+    },
+    {
+      "name": "Xelento wireless",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Xelento wireless"
+      ],
+      "product_ids": [],
+      "product_id_source": "MIY BdHeadphone.byName matches model name/aliases (BdHeadphone.NAME_* constants); no numeric product id is read. Capabilities come from assets/capabilities.json keyed by exact name for mapped flags: VoicePromptsGroup, VoicePromptsState, VoicePromptsLanguage, FactoryReset, LgsColorValue, LedBrightness, AssistantOnOff, GyroSensorState, SidetoneEnable, Equalizer, AncMode; LedOnOff, ChooseCodec, LightGuideSystemDemonstrationMode and VPPartitionInformation are parsed then ignored by MetaDataRepository.capabilitiesFor; EarPatronPercentage and MimiIntensity are ASSUMED_CAPABILITIES in LegacyHeadphoneRepository.",
+      "chip": "legacy beyerdynamic property protocol (SPP RFCOMM 00001101 or BLE compatibility)",
+      "features": [
+        "LED brightness (high/medium/low)",
+        "Voice prompts on/off",
+        "Activated voice prompts",
+        "Codec selection capability (ChooseCodec flag, ignored by app)",
+        "Personal assistant",
+        "Sidetone",
+        "Equalizer (legacy bank)",
+        "Firmware/software revision",
+        "Serial number",
+        "Battery",
+        "Manufacturer",
+        "Sound dosage (EarPatron)",
+        "Sound Personalization (Mimi enable and intensity)"
+      ],
+      "evidence": "bd/headphone/BdHeadphone.java NAME_* constants and byName; bd/headphone/LegacyHeadphoneRepository.java (write switch, ASSUMED_CAPABILITIES); MetaDataRepository.java:654-705 capabilitiesFor/version parse; assets/capabilities.json; LegacyProperty.java subproperty IDs; SppInterface.java/SppService.java; TouchSettingsFragmentModel.java:316-318",
+      "status": "read"
+    },
+    {
+      "name": "Blue Byrd (2nd gen.)",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Blue Byrd (2nd gen.)"
+      ],
+      "product_ids": [
+        1
+      ],
+      "product_id_source": "BHP version_info.model_info.sw_variant (enum Headset=0, BlueByrd2=1, BlueByrd2_ANC=2, Xelento2_Wireless=3, FreeByrd=4); MIY BdHeadphone.byName also maps the name.",
+      "chip": "Qualcomm GAIA transport carrying beyerdynamic BHP protobuf (vendor 2E50 on GAIA v1, vendor 001D feature 64 on GAIA v3/v4)",
+      "features": [
+        "ANC mode",
+        "LED brightness",
+        "Voice prompts on/off",
+        "Voice prompt language",
+        "Equalizer bank",
+        "Custom equalizer (EQ)",
+        "Gesture mapping",
+        "Settings metadata",
+        "Status/battery",
+        "Firmware/version info"
+      ],
+      "evidence": "bhp.proto BeyerMessage/BeyerSettings/BeyerStatus; BhpHeadphoneRepository.java capabilities derived dynamically from READ_VERSION_INFO supported_commands_bitmask, settings metadata, status; BhpProtosExtensionsKt.java led/brightness/version mappings; GaiaV3FeatureBHP.java; bd/headphone/bd/BhpInteractor.java; BdHeadphone.java; assets/capabilities.json",
+      "status": "read"
+    },
+    {
+      "name": "Blue Byrd ANC (2nd gen.)",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Blue Byrd ANC (2nd gen.)"
+      ],
+      "product_ids": [
+        2
+      ],
+      "product_id_source": "BHP version_info.model_info.sw_variant (enum Headset=0, BlueByrd2=1, BlueByrd2_ANC=2, Xelento2_Wireless=3, FreeByrd=4); MIY BdHeadphone.byName also maps the name.",
+      "chip": "Qualcomm GAIA transport carrying beyerdynamic BHP protobuf (vendor 2E50 on GAIA v1, vendor 001D feature 64 on GAIA v3/v4)",
+      "features": [
+        "ANC mode",
+        "LED brightness",
+        "Voice prompts on/off",
+        "Voice prompt language",
+        "Equalizer bank",
+        "Custom equalizer (EQ)",
+        "Gesture mapping",
+        "Settings metadata",
+        "Status/battery",
+        "Firmware/version info"
+      ],
+      "evidence": "bhp.proto BeyerMessage/BeyerSettings/BeyerStatus; BhpHeadphoneRepository.java capabilities derived dynamically from READ_VERSION_INFO supported_commands_bitmask, settings metadata, status; BhpProtosExtensionsKt.java led/brightness/version mappings; GaiaV3FeatureBHP.java; bd/headphone/bd/BhpInteractor.java; BdHeadphone.java; assets/capabilities.json",
+      "status": "read"
+    },
+    {
+      "name": "Xelento wireless (2nd gen.)",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Xelento wireless (2nd gen.)"
+      ],
+      "product_ids": [
+        3
+      ],
+      "product_id_source": "BHP version_info.model_info.sw_variant (enum Headset=0, BlueByrd2=1, BlueByrd2_ANC=2, Xelento2_Wireless=3, FreeByrd=4); MIY BdHeadphone.byName also maps the name.",
+      "chip": "Qualcomm GAIA transport carrying beyerdynamic BHP protobuf (vendor 2E50 on GAIA v1, vendor 001D feature 64 on GAIA v3/v4)",
+      "features": [
+        "ANC mode",
+        "LED brightness",
+        "Voice prompts on/off",
+        "Voice prompt language",
+        "Equalizer bank",
+        "Custom equalizer (EQ)",
+        "Gesture mapping",
+        "Settings metadata",
+        "Status/battery",
+        "Firmware/version info"
+      ],
+      "evidence": "bhp.proto BeyerMessage/BeyerSettings/BeyerStatus; BhpHeadphoneRepository.java capabilities derived dynamically from READ_VERSION_INFO supported_commands_bitmask, settings metadata, status; BhpProtosExtensionsKt.java led/brightness/version mappings; GaiaV3FeatureBHP.java; bd/headphone/bd/BhpInteractor.java; BdHeadphone.java; assets/capabilities.json",
+      "status": "read"
+    },
+    {
+      "name": "Free BYRD",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Free BYRD"
+      ],
+      "product_ids": [
+        4
+      ],
+      "product_id_source": "BHP version_info.model_info.sw_variant (enum Headset=0, BlueByrd2=1, BlueByrd2_ANC=2, Xelento2_Wireless=3, FreeByrd=4); MIY BdHeadphone.byName also maps the name.",
+      "chip": "Qualcomm GAIA transport carrying beyerdynamic BHP protobuf (vendor 2E50 on GAIA v1, vendor 001D feature 64 on GAIA v3/v4)",
+      "features": [
+        "LED brightness",
+        "Voice prompts on/off",
+        "Voice prompt language",
+        "Equalizer bank",
+        "Custom equalizer (EQ)",
+        "Gesture mapping",
+        "Settings metadata",
+        "Status/battery",
+        "Firmware/version info",
+        "Black or grey model variant (ModelInfo.model_variant 0/1)"
+      ],
+      "evidence": "bhp.proto BeyerMessage/BeyerSettings/BeyerStatus; BhpHeadphoneRepository.java capabilities derived dynamically from READ_VERSION_INFO supported_commands_bitmask, settings metadata, status; BhpProtosExtensionsKt.java led/brightness/version mappings; GaiaV3FeatureBHP.java; bd/headphone/bd/BhpInteractor.java; BdHeadphone.java; assets/capabilities.json",
+      "status": "read"
+    },
+    {
+      "name": "AMIRON 100",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "AMIRON 100"
+      ],
+      "product_ids": [
+        0
+      ],
+      "product_id_source": "Current app GET_DEVICE_TYPE response first payload byte (0x00 enum value in p194p5 EnumC3166t) selects the controller; GET_DEVICE_TYPE command 0 is sent as the discovery probe.",
+      "chip": "beyerdynamic 3.1 command protocol over custom SPP 54943f52-bdfd-48a0-855a-3b5471a6b4ab (or GAIA SDK 54943f52-bd0d-48a0-855a-3b5471a6b4ab / VERIO fallback standard SPP)",
+      "features": [
+        "ANC mode",
+        "Equalizer bank",
+        "Custom equalizer (5 bands 150/250/1000/4000/8000 Hz, ±6 dB, step 1 dB, int8 whole-dB wire format)",
+        "Voice prompts on/off and prompt language",
+        "Enabled voice prompt types (v1 table)",
+        "Voice assistant selection",
+        "Touch/button mapping (V1 4-byte nibble format)",
+        "Wearing detection",
+        "Low Latency",
+        "Play status",
+        "Device name",
+        "Battery",
+        "Firmware/serial/device info",
+        "Airoha OTA (never send)"
+      ],
+      "evidence": "Controllers: p122j6.N4 (AMIRON 100), c7.C2158b3 (VERIO 200), p218r6.C3399q7 (AMIRON 300), D6.G6 (AVENTHO 300), p314z6.C4221r6 (AVENTHO 200), p263v6.W5 (AVENTHO 100), p170n6.T3 (AMIRON 200), p071f6.C2577u4 (AMIRON ZERO), T6.K4 (MMX 150), X6.C1744c6 (MMX 230), H6.C0661p6 (AVENTHO Y), L6.R4 (MMX 100), P6.O4 (MMX 130); p274w5.H/C; p194p5 label enums",
+      "status": "read"
+    },
+    {
+      "name": "VERIO 200",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "VERIO 200"
+      ],
+      "product_ids": [
+        1
+      ],
+      "product_id_source": "Current app GET_DEVICE_TYPE response first payload byte (0x00 enum value in p194p5 EnumC3166t) selects the controller; GET_DEVICE_TYPE command 0 is sent as the discovery probe.",
+      "chip": "beyerdynamic 3.1 command protocol over custom SPP 54943f52-bdfd-48a0-855a-3b5471a6b4ab (or GAIA SDK 54943f52-bd0d-48a0-855a-3b5471a6b4ab / VERIO fallback standard SPP)",
+      "features": [
+        "Equalizer bank (Rock/Jazz/Classical/Pop id 1-4)",
+        "Custom equalizer (5 bands 64/250/1000/4000/8000 Hz, ±6 dB, step 1 dB, int8 wire format)",
+        "Auto Shutdown",
+        "Device name",
+        "Earbuds color",
+        "Prompt language",
+        "Voice assistant selection",
+        "Touch/button mapping (V1)",
+        "Play status",
+        "Remaining battery time",
+        "Battery",
+        "Firmware/serial/MAC",
+        "Standard SPP fallback UUID 00001101 for its GAIA plugin",
+        "Beyerdynamic OTA (never send)"
+      ],
+      "evidence": "Controllers: p122j6.N4 (AMIRON 100), c7.C2158b3 (VERIO 200), p218r6.C3399q7 (AMIRON 300), D6.G6 (AVENTHO 300), p314z6.C4221r6 (AVENTHO 200), p263v6.W5 (AVENTHO 100), p170n6.T3 (AMIRON 200), p071f6.C2577u4 (AMIRON ZERO), T6.K4 (MMX 150), X6.C1744c6 (MMX 230), H6.C0661p6 (AVENTHO Y), L6.R4 (MMX 100), P6.O4 (MMX 130); p274w5.H/C; p194p5 label enums",
+      "status": "read"
+    },
+    {
+      "name": "AMIRON 300",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "AMIRON 300"
+      ],
+      "product_ids": [
+        2
+      ],
+      "product_id_source": "Current app GET_DEVICE_TYPE response first payload byte (0x00 enum value in p194p5 EnumC3166t) selects the controller; GET_DEVICE_TYPE command 0 is sent as the discovery probe.",
+      "chip": "beyerdynamic 3.1 command protocol over custom SPP 54943f52-bdfd-48a0-855a-3b5471a6b4ab (or GAIA SDK 54943f52-bd0d-48a0-855a-3b5471a6b4ab / VERIO fallback standard SPP)",
+      "features": [
+        "ANC mode",
+        "ANC on mode (Non Adaptive/Adaptive)",
+        "ANC Level",
+        "Transparency Level",
+        "ANC wind noise detection",
+        "Audio Codec (LDAC)",
+        "Auto Shutdown",
+        "Equalizer bank",
+        "Custom equalizer (5 bands 150/250/1000/4000/8000 Hz, ±6 dB, step 0.5 dB; wire sent as int8 whole dB)",
+        "Voice prompts on/off, language, enabled types",
+        "Sidetone mode and level",
+        "Wearing detection",
+        "Low Latency",
+        "Touch/button mapping (V2)",
+        "Device name, earbuds color",
+        "Play status, remaining battery time",
+        "Serial/MAC/firmware",
+        "Airoha OTA (never send)"
+      ],
+      "evidence": "Controllers: p122j6.N4 (AMIRON 100), c7.C2158b3 (VERIO 200), p218r6.C3399q7 (AMIRON 300), D6.G6 (AVENTHO 300), p314z6.C4221r6 (AVENTHO 200), p263v6.W5 (AVENTHO 100), p170n6.T3 (AMIRON 200), p071f6.C2577u4 (AMIRON ZERO), T6.K4 (MMX 150), X6.C1744c6 (MMX 230), H6.C0661p6 (AVENTHO Y), L6.R4 (MMX 100), P6.O4 (MMX 130); p274w5.H/C; p194p5 label enums",
+      "status": "read"
+    },
+    {
+      "name": "AVENTHO 300",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "AVENTHO 300"
+      ],
+      "product_ids": [
+        3
+      ],
+      "product_id_source": "Current app GET_DEVICE_TYPE response first payload byte (0x00 enum value in p194p5 EnumC3166t) selects the controller; GET_DEVICE_TYPE command 0 is sent as the discovery probe.",
+      "chip": "beyerdynamic 3.1 command protocol over custom SPP 54943f52-bdfd-48a0-855a-3b5471a6b4ab (or GAIA SDK 54943f52-bd0d-48a0-855a-3b5471a6b4ab / VERIO fallback standard SPP)",
+      "features": [
+        "ANC mode",
+        "Transparency Level",
+        "Dolby Atmos configuration",
+        "LED brightness",
+        "Auto Shutdown",
+        "Equalizer bank",
+        "Custom equalizer (5 bands 80/250/1000/4000/12000 Hz, ±6 dB, step 0.5 dB, int16 at 60 units/dB; separate Qualcomm Music Processing band write)",
+        "Voice prompts on/off, language, enabled types",
+        "Voice assistant selection",
+        "Sidetone mode and gain",
+        "Wearing detection",
+        "Play status, remaining battery time",
+        "Device name, earbuds color",
+        "Firmware/serial/MAC",
+        "GAIA SDK path",
+        "Beyerdynamic OTA (never send)"
+      ],
+      "evidence": "Controllers: p122j6.N4 (AMIRON 100), c7.C2158b3 (VERIO 200), p218r6.C3399q7 (AMIRON 300), D6.G6 (AVENTHO 300), p314z6.C4221r6 (AVENTHO 200), p263v6.W5 (AVENTHO 100), p170n6.T3 (AMIRON 200), p071f6.C2577u4 (AMIRON ZERO), T6.K4 (MMX 150), X6.C1744c6 (MMX 230), H6.C0661p6 (AVENTHO Y), L6.R4 (MMX 100), P6.O4 (MMX 130); p274w5.H/C; p194p5 label enums",
+      "status": "read"
+    },
+    {
+      "name": "AVENTHO 200",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "AVENTHO 200"
+      ],
+      "product_ids": [
+        4
+      ],
+      "product_id_source": "Current app GET_DEVICE_TYPE response first payload byte (0x00 enum value in p194p5 EnumC3166t) selects the controller; GET_DEVICE_TYPE command 0 is sent as the discovery probe.",
+      "chip": "beyerdynamic 3.1 command protocol over custom SPP 54943f52-bdfd-48a0-855a-3b5471a6b4ab (or GAIA SDK 54943f52-bd0d-48a0-855a-3b5471a6b4ab / VERIO fallback standard SPP)",
+      "features": [
+        "ANC mode",
+        "Transparency Level",
+        "LE configuration",
+        "Bluetooth LED mode",
+        "Auto Shutdown",
+        "Equalizer bank",
+        "Custom equalizer (5 bands 63/150/500/2000/4000 Hz, ±6 dB, step 0.5 dB, int16 60 units/dB)",
+        "Voice prompts on/off, language, enabled types",
+        "Voice assistant selection",
+        "Sidetone mode",
+        "Wearing detection",
+        "Low Latency",
+        "Play status, remaining battery time",
+        "Device name, earbuds color",
+        "Serial/MAC/firmware",
+        "Beyerdynamic OTA (never send)"
+      ],
+      "evidence": "Controllers: p122j6.N4 (AMIRON 100), c7.C2158b3 (VERIO 200), p218r6.C3399q7 (AMIRON 300), D6.G6 (AVENTHO 300), p314z6.C4221r6 (AVENTHO 200), p263v6.W5 (AVENTHO 100), p170n6.T3 (AMIRON 200), p071f6.C2577u4 (AMIRON ZERO), T6.K4 (MMX 150), X6.C1744c6 (MMX 230), H6.C0661p6 (AVENTHO Y), L6.R4 (MMX 100), P6.O4 (MMX 130); p274w5.H/C; p194p5 label enums",
+      "status": "read"
+    },
+    {
+      "name": "AVENTHO 100",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "AVENTHO 100"
+      ],
+      "product_ids": [
+        5
+      ],
+      "product_id_source": "Current app GET_DEVICE_TYPE response first payload byte (0x00 enum value in p194p5 EnumC3166t) selects the controller; GET_DEVICE_TYPE command 0 is sent as the discovery probe.",
+      "chip": "beyerdynamic 3.1 command protocol over custom SPP 54943f52-bdfd-48a0-855a-3b5471a6b4ab (or GAIA SDK 54943f52-bd0d-48a0-855a-3b5471a6b4ab / VERIO fallback standard SPP)",
+      "features": [
+        "ANC mode",
+        "Transparency Level",
+        "Bluetooth LED mode",
+        "Auto Shutdown",
+        "Equalizer bank",
+        "Custom equalizer (5 bands 62/125/500/2000/4000 Hz, ±6 dB, step 0.5 dB, int16 60 units/dB)",
+        "Voice prompts on/off, language, enabled types",
+        "Voice assistant selection",
+        "Sidetone mode",
+        "Low Latency",
+        "Touch/button mapping (MFB target, V2)",
+        "Play status, remaining battery time",
+        "Device name, earbuds color",
+        "Serial/MAC/firmware",
+        "Beyerdynamic OTA (never send)"
+      ],
+      "evidence": "Controllers: p122j6.N4 (AMIRON 100), c7.C2158b3 (VERIO 200), p218r6.C3399q7 (AMIRON 300), D6.G6 (AVENTHO 300), p314z6.C4221r6 (AVENTHO 200), p263v6.W5 (AVENTHO 100), p170n6.T3 (AMIRON 200), p071f6.C2577u4 (AMIRON ZERO), T6.K4 (MMX 150), X6.C1744c6 (MMX 230), H6.C0661p6 (AVENTHO Y), L6.R4 (MMX 100), P6.O4 (MMX 130); p274w5.H/C; p194p5 label enums",
+      "status": "read"
+    },
+    {
+      "name": "AMIRON 200",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "AMIRON 200"
+      ],
+      "product_ids": [
+        6
+      ],
+      "product_id_source": "Current app GET_DEVICE_TYPE response first payload byte (0x00 enum value in p194p5 EnumC3166t) selects the controller; GET_DEVICE_TYPE command 0 is sent as the discovery probe.",
+      "chip": "beyerdynamic 3.1 command protocol over custom SPP 54943f52-bdfd-48a0-855a-3b5471a6b4ab (or GAIA SDK 54943f52-bd0d-48a0-855a-3b5471a6b4ab / VERIO fallback standard SPP)",
+      "features": [
+        "Equalizer bank",
+        "Custom equalizer (5 bands 150/250/1000/4000/8000 Hz, ±6 dB, step 1 dB, int8 wire format)",
+        "Auto Shutdown",
+        "Voice prompts on/off, language, enabled types",
+        "Voice assistant selection",
+        "Touch/button mapping (V2)",
+        "Play status, remaining battery time",
+        "Device name, earbuds color",
+        "Serial/MAC/firmware",
+        "Airoha OTA (never send)"
+      ],
+      "evidence": "Controllers: p122j6.N4 (AMIRON 100), c7.C2158b3 (VERIO 200), p218r6.C3399q7 (AMIRON 300), D6.G6 (AVENTHO 300), p314z6.C4221r6 (AVENTHO 200), p263v6.W5 (AVENTHO 100), p170n6.T3 (AMIRON 200), p071f6.C2577u4 (AMIRON ZERO), T6.K4 (MMX 150), X6.C1744c6 (MMX 230), H6.C0661p6 (AVENTHO Y), L6.R4 (MMX 100), P6.O4 (MMX 130); p274w5.H/C; p194p5 label enums",
+      "status": "read"
+    },
+    {
+      "name": "AMIRON ZERO",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "AMIRON ZERO"
+      ],
+      "product_ids": [
+        7
+      ],
+      "product_id_source": "Current app GET_DEVICE_TYPE response first payload byte (0x00 enum value in p194p5 EnumC3166t) selects the controller; GET_DEVICE_TYPE command 0 is sent as the discovery probe.",
+      "chip": "beyerdynamic 3.1 command protocol over custom SPP 54943f52-bdfd-48a0-855a-3b5471a6b4ab (or GAIA SDK 54943f52-bd0d-48a0-855a-3b5471a6b4ab / VERIO fallback standard SPP)",
+      "features": [
+        "Equalizer bank (includes Podcast bank 16)",
+        "Custom equalizer (5 bands 150/250/1000/4000/8000 Hz, ±6 dB, step 0.05 dB, int16 60 units/dB)",
+        "Auto Shutdown",
+        "Voice prompts on/off, language, enabled types",
+        "Voice assistant selection",
+        "Touch/button mapping (V2)",
+        "Wearing detection",
+        "Play status, remaining battery time",
+        "Device name, earbuds color",
+        "Serial/MAC/firmware",
+        "BES OTA (never send)"
+      ],
+      "evidence": "Controllers: p122j6.N4 (AMIRON 100), c7.C2158b3 (VERIO 200), p218r6.C3399q7 (AMIRON 300), D6.G6 (AVENTHO 300), p314z6.C4221r6 (AVENTHO 200), p263v6.W5 (AVENTHO 100), p170n6.T3 (AMIRON 200), p071f6.C2577u4 (AMIRON ZERO), T6.K4 (MMX 150), X6.C1744c6 (MMX 230), H6.C0661p6 (AVENTHO Y), L6.R4 (MMX 100), P6.O4 (MMX 130); p274w5.H/C; p194p5 label enums",
+      "status": "read"
+    },
+    {
+      "name": "MMX 150 wireless",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "MMX 150 wireless"
+      ],
+      "product_ids": [
+        8
+      ],
+      "product_id_source": "Current app GET_DEVICE_TYPE response first payload byte (0x00 enum value in p194p5 EnumC3166t) selects the controller; GET_DEVICE_TYPE command 0 is sent as the discovery probe.",
+      "chip": "beyerdynamic 3.1 command protocol over custom SPP 54943f52-bdfd-48a0-855a-3b5471a6b4ab (or GAIA SDK 54943f52-bd0d-48a0-855a-3b5471a6b4ab / VERIO fallback standard SPP)",
+      "features": [
+        "Equalizer bank (Gaming/Music presets)",
+        "Custom equalizer (10 bands 32-16000 Hz, ±6 dB, step 0.5 dB, int16 60 units/dB)",
+        "Auto Shutdown",
+        "Voice prompts on/off, language, enabled types",
+        "Voice prompts volume",
+        "Sidetone mode and gain",
+        "Touch/button mapping (MFB target, V2)",
+        "Play status, remaining battery time",
+        "Device name, earbuds color",
+        "Serial/MAC/firmware",
+        "Realtek OTA (never send)"
+      ],
+      "evidence": "Controllers: p122j6.N4 (AMIRON 100), c7.C2158b3 (VERIO 200), p218r6.C3399q7 (AMIRON 300), D6.G6 (AVENTHO 300), p314z6.C4221r6 (AVENTHO 200), p263v6.W5 (AVENTHO 100), p170n6.T3 (AMIRON 200), p071f6.C2577u4 (AMIRON ZERO), T6.K4 (MMX 150), X6.C1744c6 (MMX 230), H6.C0661p6 (AVENTHO Y), L6.R4 (MMX 100), P6.O4 (MMX 130); p274w5.H/C; p194p5 label enums",
+      "status": "read"
+    },
+    {
+      "name": "MMX 230 wireless",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "MMX 230 wireless"
+      ],
+      "product_ids": [
+        9
+      ],
+      "product_id_source": "Current app GET_DEVICE_TYPE response first payload byte (0x00 enum value in p194p5 EnumC3166t) selects the controller; GET_DEVICE_TYPE command 0 is sent as the discovery probe.",
+      "chip": "beyerdynamic 3.1 command protocol over custom SPP 54943f52-bdfd-48a0-855a-3b5471a6b4ab (or GAIA SDK 54943f52-bd0d-48a0-855a-3b5471a6b4ab / VERIO fallback standard SPP)",
+      "features": [
+        "ANC mode",
+        "Transparency Level",
+        "Bluetooth LED mode",
+        "Auto Shutdown",
+        "Equalizer bank (Gaming/Music presets)",
+        "Custom equalizer (10 bands 32-16000 Hz, ±6 dB, step 0.5 dB, int16 60 units/dB)",
+        "Voice prompts on/off, language, enabled types",
+        "Voice assistant selection",
+        "Sidetone mode",
+        "Low Latency",
+        "Touch/button mapping (MFB target, V2)",
+        "Dongle firmware read",
+        "Play status, remaining battery time",
+        "Device name, earbuds color",
+        "Serial/MAC/firmware",
+        "GAIA SDK path",
+        "Beyerdynamic OTA (never send)"
+      ],
+      "evidence": "Controllers: p122j6.N4 (AMIRON 100), c7.C2158b3 (VERIO 200), p218r6.C3399q7 (AMIRON 300), D6.G6 (AVENTHO 300), p314z6.C4221r6 (AVENTHO 200), p263v6.W5 (AVENTHO 100), p170n6.T3 (AMIRON 200), p071f6.C2577u4 (AMIRON ZERO), T6.K4 (MMX 150), X6.C1744c6 (MMX 230), H6.C0661p6 (AVENTHO Y), L6.R4 (MMX 100), P6.O4 (MMX 130); p274w5.H/C; p194p5 label enums",
+      "status": "read"
+    },
+    {
+      "name": "AVENTHO Y",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "AVENTHO Y"
+      ],
+      "product_ids": [
+        12
+      ],
+      "product_id_source": "Current app GET_DEVICE_TYPE response first payload byte (0x00 enum value in p194p5 EnumC3166t) selects the controller; GET_DEVICE_TYPE command 0 is sent as the discovery probe.",
+      "chip": "beyerdynamic 3.1 command protocol over custom SPP 54943f52-bdfd-48a0-855a-3b5471a6b4ab (or GAIA SDK 54943f52-bd0d-48a0-855a-3b5471a6b4ab / VERIO fallback standard SPP)",
+      "features": [
+        "ANC mode",
+        "Transparency Level",
+        "Bluetooth LED mode",
+        "Auto Shutdown",
+        "Equalizer bank",
+        "Custom equalizer (10 bands 32-16000 Hz, ±6 dB, step 0.5 dB, int16 60 units/dB)",
+        "Voice prompts on/off, language, enabled types",
+        "Voice assistant selection",
+        "Sidetone mode",
+        "Low Latency",
+        "Touch/button mapping (MFB target, V2)",
+        "Dongle firmware read",
+        "Play status, remaining battery time",
+        "Device name, earbuds color",
+        "Serial/MAC/firmware",
+        "JieLi OTA (never send)"
+      ],
+      "evidence": "Controllers: p122j6.N4 (AMIRON 100), c7.C2158b3 (VERIO 200), p218r6.C3399q7 (AMIRON 300), D6.G6 (AVENTHO 300), p314z6.C4221r6 (AVENTHO 200), p263v6.W5 (AVENTHO 100), p170n6.T3 (AMIRON 200), p071f6.C2577u4 (AMIRON ZERO), T6.K4 (MMX 150), X6.C1744c6 (MMX 230), H6.C0661p6 (AVENTHO Y), L6.R4 (MMX 100), P6.O4 (MMX 130); p274w5.H/C; p194p5 label enums",
+      "status": "read"
+    },
+    {
+      "name": "MMX 100 wireless",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "MMX 100 wireless"
+      ],
+      "product_ids": [
+        13
+      ],
+      "product_id_source": "Current app GET_DEVICE_TYPE response first payload byte (0x00 enum value in p194p5 EnumC3166t) selects the controller; GET_DEVICE_TYPE command 0 is sent as the discovery probe.",
+      "chip": "beyerdynamic 3.1 command protocol over custom SPP 54943f52-bdfd-48a0-855a-3b5471a6b4ab (or GAIA SDK 54943f52-bd0d-48a0-855a-3b5471a6b4ab / VERIO fallback standard SPP)",
+      "features": [
+        "Equalizer bank (Gaming/Music presets)",
+        "Custom equalizer (10 bands 32-16000 Hz, ±4 dB, step 0.5 dB, int16 60 units/dB)",
+        "Bluetooth LED mode",
+        "Auto Shutdown",
+        "Voice prompts on/off, language, enabled types",
+        "Voice assistant selection",
+        "Low Latency",
+        "Touch/button mapping (MFB target, V2)",
+        "Dongle firmware read",
+        "Play status, remaining battery time",
+        "Device name, earbuds color",
+        "Serial/MAC/firmware",
+        "JieLi OTA (never send)"
+      ],
+      "evidence": "Controllers: p122j6.N4 (AMIRON 100), c7.C2158b3 (VERIO 200), p218r6.C3399q7 (AMIRON 300), D6.G6 (AVENTHO 300), p314z6.C4221r6 (AVENTHO 200), p263v6.W5 (AVENTHO 100), p170n6.T3 (AMIRON 200), p071f6.C2577u4 (AMIRON ZERO), T6.K4 (MMX 150), X6.C1744c6 (MMX 230), H6.C0661p6 (AVENTHO Y), L6.R4 (MMX 100), P6.O4 (MMX 130); p274w5.H/C; p194p5 label enums",
+      "status": "read"
+    },
+    {
+      "name": "MMX 130 wireless",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "MMX 130 wireless"
+      ],
+      "product_ids": [
+        16
+      ],
+      "product_id_source": "Current app GET_DEVICE_TYPE response first payload byte (0x00 enum value in p194p5 EnumC3166t) selects the controller; GET_DEVICE_TYPE command 0 is sent as the discovery probe.",
+      "chip": "beyerdynamic 3.1 command protocol over custom SPP 54943f52-bdfd-48a0-855a-3b5471a6b4ab (or GAIA SDK 54943f52-bd0d-48a0-855a-3b5471a6b4ab / VERIO fallback standard SPP)",
+      "features": [
+        "Equalizer bank (Gaming/Music presets)",
+        "Custom equalizer (10 bands 32-16000 Hz, ±4 dB, step 0.5 dB, int16 60 units/dB)",
+        "Bluetooth LED mode",
+        "Auto Shutdown",
+        "Voice prompts on/off, language, enabled types",
+        "Voice assistant selection",
+        "Low Latency",
+        "Touch/button mapping (MFB target, V2)",
+        "Play status, remaining battery time",
+        "Device name, earbuds color",
+        "Serial/MAC/firmware",
+        "JieLi OTA (never send)"
+      ],
+      "evidence": "Controllers: p122j6.N4 (AMIRON 100), c7.C2158b3 (VERIO 200), p218r6.C3399q7 (AMIRON 300), D6.G6 (AVENTHO 300), p314z6.C4221r6 (AVENTHO 200), p263v6.W5 (AVENTHO 100), p170n6.T3 (AMIRON 200), p071f6.C2577u4 (AMIRON ZERO), T6.K4 (MMX 150), X6.C1744c6 (MMX 230), H6.C0661p6 (AVENTHO Y), L6.R4 (MMX 100), P6.O4 (MMX 130); p274w5.H/C; p194p5 label enums",
+      "status": "read"
+    },
+    {
+      "name": "XELENTO TWS",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        10
+      ],
+      "product_id_source": "Current app product-id enum value (p194p5 EnumC3166t): 10 XELENTO TWS, 11 XELENTO 1010, 14 AVENTHO Y LEATHER. No controller class in the 3.1 build references these ids.",
+      "chip": "unresolved: model enum entry present, no controller class found",
+      "features": [
+        "Hidden product-id enum entry",
+        "No controller or feature factory found in app 3.1"
+      ],
+      "evidence": "p194p5.EnumC3166t enum products; A5.C0074i0 controller factory; grep of all 13 controller classes",
+      "status": "read"
+    },
+    {
+      "name": "XELENTO 1010",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        11
+      ],
+      "product_id_source": "Current app product-id enum value (p194p5 EnumC3166t): 10 XELENTO TWS, 11 XELENTO 1010, 14 AVENTHO Y LEATHER. No controller class in the 3.1 build references these ids.",
+      "chip": "unresolved: model enum entry present, no controller class found",
+      "features": [
+        "Hidden product-id enum entry",
+        "No controller or feature factory found in app 3.1"
+      ],
+      "evidence": "p194p5.EnumC3166t enum products; A5.C0074i0 controller factory; grep of all 13 controller classes",
+      "status": "read"
+    },
+    {
+      "name": "AVENTHO Y LEATHER",
+      "kind": "headphones",
+      "bluetooth_names": [],
+      "product_ids": [
+        14
+      ],
+      "product_id_source": "Current app product-id enum value (p194p5 EnumC3166t): 10 XELENTO TWS, 11 XELENTO 1010, 14 AVENTHO Y LEATHER. No controller class in the 3.1 build references these ids.",
+      "chip": "unresolved: model enum entry present, no controller class found",
+      "features": [
+        "Hidden product-id enum entry",
+        "No controller or feature factory found in app 3.1"
+      ],
+      "evidence": "p194p5.EnumC3166t enum products; A5.C0074i0 controller factory; grep of all 13 controller classes",
+      "status": "read"
+    }
+  ]
+}

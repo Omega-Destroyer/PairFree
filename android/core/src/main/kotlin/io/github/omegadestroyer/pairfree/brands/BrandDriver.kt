@@ -549,6 +549,7 @@ object Brands {
             SoundpeatsSpec, SoundcoreSpec, SamsungSpec, SonySpec, BoseSpec, JblSpec, AppleSpec, NothingSpec, PixelSpec,
             QcySpec, OneMoreSpec, EarfunSpec, CambridgeSpec, OneplusSpec, SennheiserSpec, JabraSpec, SkullcandySpec, HuaweiSpec, BaseusSpec, DellSpec, FairbudsSpec, MoondropSpec,
             YandexSpec, BeyerdynamicSpec,
+            TeufelSpec,
         )
     }
 

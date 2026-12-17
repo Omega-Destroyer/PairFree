@@ -6747,6 +6747,283 @@
           "expect": "some"
         }
       ]
+    },
+    {
+      "id": "teufel-brand-build",
+      "brand": "teufel",
+      "models": [
+        "14 Teufel earbuds and headphones of Teufel Go 1.20 (GAIA v3, GAIA v1 and Airoha RACE)"
+      ],
+      "status": "built",
+      "what": "Built 2026-12-17 from Teufel Go 1.20 and research pull request #193: the three RFCOMM protocol families (GAIA v3 AIRY TWS PRO, GAIA v1 headphones and earbuds, Airoha RACE earbuds and headphones), battery and charging, noise control with adaptive ANC, ANC level and button, the EQ pad (Bass/Mids/Treble pad with presets, gaia3 and gaia1 EQ writes, generated Airoha PEQ coefficient blocks for RACE), the REAL BLUE PRO 2 three-band EQ and presets, dynamic bass, Dynamore, Mimi Profile on/off and intensity, auto-off timer, smart pause, multipoint, system sounds, voice assistant, auto play, touch and call controls, colour and firmware read-only, rows, device page, tests and the protocol docs. Not tried on any device; speakers, Mimi profiles/hearing test and firmware remain separate registry items.",
+      "reported": "research pull request #193 and brand build, 2026-12-17"
+    },
+    {
+      "id": "teufel-mimi-profiles",
+      "brand": "teufel",
+      "models": [
+        "REAL BLUE PRO",
+        "REAL BLUE PRO 2"
+      ],
+      "status": "blocked",
+      "rule": "server authentication",
+      "what": "Mimi Profile presets (GAIA v1 000A:5017 id and 501B payload; RACE EE38) carry opaque bytes produced by Mimi's SDK and authenticated server, and the Mimi hearing test's fitting/preset (RACE EE39/EE50/EE51) likewise depends on Mimi's engine and server result. PairFree builds the Mimi Profile on/off and intensity rows on REAL BLUE PRO and REAL BLUE PRO 2 only and never contacts Mimi's servers.",
+      "reported": "research pull request #193 and brand build, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/teufel/OPEN.md",
+          "what": "Item 9 records that Mimi preset contents 5017/501B come from server data (Mimi SDK fitting/personalization) and were not built; section 2 lists the Mimi preset ids under never send except a real preset, because the content comes from Mimi's server."
+        },
+        {
+          "path": "data/teufel/research/controls.json",
+          "what": "g1_mimi_profile and r_p2_mimi_preset note 'preset bytes come from Mimi SDK/server; the app only forwards them'; r_p2_mimi_hearing_test records EE4F/EE39/EE50/EE51 and the phone-side hearing test flow."
+        },
+        {
+          "path": "data/teufel/research/commands.json",
+          "what": "SET_MIMI_PRESET_ID, SET_MIMI_PRESET_PAYLOAD and SET_MIMI_PRESET carry opaque Mimi SDK bytes (server side / PersonalizationPreset.payload) and their unused_reason says server data is required."
+        },
+        {
+          "path": "docs/teufel/settings.md",
+          "what": "The 'Hearing profile (Mimi)' table lists Profile (preset) writes whose bytes come from Mimi's SDK and servers, and the hearing test as a phone-side engine (libhte-native-lib.so) with the earbuds only starting, stopping and reporting the fitting."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "data/teufel/research",
+          "glob": "controls\\.json$",
+          "pattern": "preset bytes come from Mimi SDK/server",
+          "expect": "some"
+        },
+        {
+          "root": "data/teufel/research",
+          "glob": "commands\\.json$",
+          "pattern": "opaque bytes produced by the Mimi SDK|PersonalizationPreset\\.payload",
+          "expect": "some"
+        },
+        {
+          "root": "docs/teufel",
+          "glob": "OPEN\\.md$",
+          "pattern": "Mimi preset contents",
+          "expect": "some"
+        },
+        {
+          "root": "docs/teufel",
+          "glob": "settings\\.md$",
+          "pattern": "Mimi's SDK and servers",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "teufel-speakers-held",
+      "brand": "teufel",
+      "models": [
+        "MOTIV GO 2",
+        "MYND",
+        "ROCKSTER 2",
+        "ROCKSTER CROSS 2",
+        "F x T ROCKSTER CROSS 2",
+        "ROCKSTER EDGE",
+        "ROCKSTER GO 2",
+        "ROCKSTER NEO",
+        "F x T ROCKSTER NEO",
+        "ROCKSTER AIR 2"
+      ],
+      "status": "blocked",
+      "rule": "decision the owner has reserved",
+      "what": "Owner, 2026-10-30: speakers are held as future work, recorded and not built. Teufel Go 1.20 lists ten speakers (nine ACTIONS speakers on Teufel's GAIA v1 command set and ROCKSTER AIR 2 on Qualcomm GAIA v1 with the MCU tunnel). They are recorded in data/teufel/commands.json with built false, shown in the device page as recorded, and not offered for control (TeufelSpec.paired excludes models with built=false).",
+      "reported": "research pull request #193 and brand build, 2026-12-17",
+      "read": [
+        {
+          "path": "data/teufel/commands.json",
+          "what": "Ten speaker models have built false and empty feature sets: ROCKSTER AIR 2, MOTIV GO 2, MYND, ROCKSTER 2, ROCKSTER CROSS 2, F x T ROCKSTER CROSS 2, ROCKSTER EDGE, ROCKSTER GO 2, ROCKSTER NEO and F x T ROCKSTER NEO; their commands stay in commands.json with speaker unused_reason or never_send."
+        },
+        {
+          "path": "docs/teufel/PROTOCOL.md",
+          "what": "Section 1 overview table lists the ACTIONS and ROCKSTER AIR 2 speaker platforms and says the speaker control protocol is Teufel's GAIA v1 command set; section 3's never-send list and settings.md Speaker-only screens describe what building them later would take."
+        },
+        {
+          "path": "docs/devices/teufel.md",
+          "what": "States that the ten speakers are recorded in the table and held as future work, and not built."
+        },
+        {
+          "path": "data/teufel/research/models.json",
+          "what": "Lists all 24 product models, including the ten speakers, with kind and protocol family from the app's w7 model classes."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "data/teufel",
+          "glob": "commands\\.json$",
+          "pattern": "\"built\": false",
+          "expect": "some"
+        },
+        {
+          "root": "docs/teufel",
+          "glob": "settings\\.md$",
+          "pattern": "Speaker-only screens|SPK",
+          "expect": "some"
+        },
+        {
+          "root": "docs/devices",
+          "glob": "teufel\\.md$",
+          "pattern": "speakers are not built yet|speakers.*held",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "teufel-firmware-update",
+      "brand": "teufel",
+      "models": [
+        "all Teufel models with a firmware-update feature"
+      ],
+      "status": "blocked",
+      "rule": "firmware",
+      "what": "The Teufel Go app carries firmware-update traffic for every platform: GAIA v3 Qualcomm upgrade (vendor 001D feature 6 and basic 7/8 [06]), GAIA v1 VM_UPGRADE 000A:0640-0643 and event 12, Airoha FOTA RACE 1C00-1CFF (except version read 1C07), 0402/0404/0430/0431/0433/0E01/0E02 and relays, and Actions OTA. PairFree never sends firmware-update traffic (hard rule); these ids are never_send in the research package and rejected by the closed allowed lists. Teufel's tables contain no factory-reset, reboot or power-off command.",
+      "reported": "research pull request #193 and brand build, 2026-12-17",
+      "read": [
+        {
+          "path": "docs/teufel/PROTOCOL.md",
+          "what": "The never-send notes and section 4 say firmware-update ids are never sent; the protocol section 'Firmware update (never send)' in settings.md lists GAIA v3 upgrade, GAIA v1 VM upgrade, Airoha FOTA and Actions OTA."
+        },
+        {
+          "path": "docs/teufel/OPEN.md",
+          "what": "Section 2 Never send table lists GAIA v3 firmware update, GAIA v1 firmware update 0640-0643/4001-4002 event 12, Airoha FOTA 1C00-1CFF and others, and Actions OTA; it also notes no factory-reset, reboot or power-off command exists in Teufel's tables."
+        },
+        {
+          "path": "data/teufel/commands.json",
+          "what": "Firmware-update commands carry never_send true and unused_reason saying firmware update is never sent; the generated allowed lists reject ids outside each family's whitelist."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "data/teufel",
+          "glob": "commands\\.json$",
+          "pattern": "\"never_send\": true",
+          "expect": "some"
+        },
+        {
+          "root": "docs/teufel",
+          "glob": "OPEN\\.md$",
+          "pattern": "GAIA v1 firmware update|Airoha FOTA",
+          "expect": "some"
+        },
+        {
+          "root": "docs/teufel",
+          "glob": "settings\\.md$",
+          "pattern": "Firmware update \\(never send\\)",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "teufel-physical-confirmation",
+      "brand": "teufel",
+      "models": [
+        "all 14 built Teufel earbuds and headphones",
+        "REAL BLUE PRO 2",
+        "AIRY TWS PRO"
+      ],
+      "status": "needs-report",
+      "what": "No Teufel product has been tried on any device yet: the three protocols, labels, write sequences and allowed lists come from static reading of Teufel Go 1.20 and hand-built frames. Several points need a real product: GAIA v3 battery/charger notifications and frames with checksum, GAIA v1 battery units and ack/event behaviour, RACE relay/auto-off and colour offsets, the P2 EQ band centres (100/1000/10000 Hz were chosen for the three sliders as the app gives none) and the AIRY TWS PRO firmware display layout. The RACE EQ coefficient blobs are generated by PairFree's AirohaPeq port; a local response comparison against the app's bundled assets matched exactly at 298 of 615 sampled grid points and within 0.075 dB elsewhere (band-order/quantisation differences).",
+      "reported": "research pull request #193 and brand build, 2026-12-17",
+      "needs": "A device report (Device tab) or connection report (Copy connection report on the connect screen's failure message) from any Teufel model, and ideally a recording of Teufel Go with that product: OPEN.md section 4 lists what each recording settles, including the AIRY TWS PRO battery/charger notifications and firmware version, GAIA v1 battery/events on REAL BLUE PRO, and RACE auto-off/colour/EQ read-backs on earbuds and headphones. For the P2 EQ sliders, a device report after changing each band or the app's raw recording shows what the earbuds accept.",
+      "read": [
+        {
+          "path": "docs/devices/teufel.md",
+          "what": "States that no Teufel product has been tried on any device yet and asks owners for a device report and connection report."
+        },
+        {
+          "path": "docs/teufel/OPEN.md",
+          "what": "Lists 38 open questions that need recordings or a device, the two parsers' auto-off/colour offsets, the P2 touch screen gap and the EQ coefficient check."
+        },
+        {
+          "path": "docs/teufel/FINDINGS.md",
+          "what": "Records that nothing was recorded and no product was emulated; all layouts come from the app's code and hand-built frames."
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/teufel/TeufelTalk.kt",
+          "what": "TeufelTalk holds the P2 EQ band centres [100, 1000, 10000] as the three sliders' inferred centres and the pad curve/report handling; allowed lists accept only frames built from the app's layouts."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/teufel",
+          "glob": "OPEN\\.md$",
+          "pattern": "needs a recording",
+          "expect": "some"
+        },
+        {
+          "root": "docs/teufel",
+          "glob": "FINDINGS\\.md$",
+          "pattern": "Nothing was recorded",
+          "expect": "some"
+        },
+        {
+          "root": "docs/devices",
+          "glob": "teufel\\.md$",
+          "pattern": "No Teufel product has been tried on any device yet",
+          "expect": "some"
+        },
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/teufel",
+          "glob": "TeufelTalk\\.kt$",
+          "pattern": "eqBandsHz",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "teufel-p2-touch-options",
+      "brand": "teufel",
+      "models": [
+        "REAL BLUE PRO 2"
+      ],
+      "status": "needs-report",
+      "what": "Teufel Go 1.20 has the REAL BLUE PRO 2 touch handler, enum tables and shared touch_controls_* labels, but its touch-control screen (R7.K0) has no P2 branch. PairFree builds the P2 touch rows from the handler tables and shared labels (single/double tap media actions 0-5 and call actions 0-2); the displayed option list and any gesture restrictions need a P2 screen or a recording to confirm.",
+      "reported": "research pull request #193 and brand build, 2026-12-17",
+      "needs": "A screen recording or UI dump of a Teufel Go version that shows the REAL BLUE PRO 2 touch-control screen, or a recording of changing the P2 touch actions so the offered options and written wire values can be compared.",
+      "read": [
+        {
+          "path": "docs/teufel/OPEN.md",
+          "what": "Item 38 records that v1.20 has no P2 touch-control screen branch (R7.K0 branches only RBP, T3, ATP and AS2), while the handler feature V and enums exist; controls.json r_p2_touch_media and r_p2_touch_calls hold the enum tables."
+        },
+        {
+          "path": "docs/teufel/settings.md",
+          "what": "The touch tables mark P2 as 'handler only in 1.20; no P2 screen branch', with media values 0-5 and call values 0-2 from the shared touch_controls_* resources and enum tables."
+        },
+        {
+          "path": "data/teufel/research/controls.json",
+          "what": "r_p2_touch_toggle, r_p2_touch_media and r_p2_touch_calls record the P2 handler layout, slots and value tables with evidence; no P2 screen evidence exists."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/teufel",
+          "glob": "OPEN\\.md$",
+          "pattern": "no P2 touch-control screen branch",
+          "expect": "some"
+        },
+        {
+          "root": "docs/teufel",
+          "glob": "settings\\.md$",
+          "pattern": "no P2 screen branch",
+          "expect": "some"
+        },
+        {
+          "root": "data/teufel/research",
+          "glob": "controls\\.json$",
+          "pattern": "r_p2_touch_media",
+          "expect": "some"
+        },
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/teufel",
+          "glob": "TeufelRaceTalk\\.kt$",
+          "pattern": "TOUCH_P2",
+          "expect": "some"
+        }
+      ]
     }
   ]
 }

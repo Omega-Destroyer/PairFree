@@ -3818,9 +3818,116 @@
         "JBL Tune 770NC (20B7, 20B8)",
         "JBL Tune 670NC (20B5, 20B6)"
       ],
-      "status": "open",
-      "what": "2026-12-16 (read): fe010000-1234-5678-abcd-00805f9b34fb is JieLi's default custom serial service (SppManager.UUID_DEFAULT_CUSTOM in JieLi's firmware-update SDK; found in the QCY, 1MORE, Baseus, PeatsAudio, SOUNDPEATS and Aukey packages, not in JBL's), so it is not an Airoha service as earlier notes say. A 770NC listing it and no 0099 may be another chip or a copy. Needs from the #247 reporter: whether JBL's own app connects on that phone, and a connection report from 0.24.2. | Earlier: 2026-12-09 (issue #247, PairFree 0.24.1, Galaxy S25 Ultra on Android 17): NOT SETTLED, the 2026-12-08 'built' status was wrong. With connect BT PairFree opened the serial channel 0099-AABBCCDDEEFF and the socket failed twice ('read failed, socket might closed or timeout, read ret: -1'), so the earbuds do not answer Airoha's serial link. The pair's own service list (classic, paired) holds only the standard serial, handsfree, A2DP and AVRCP services and fe010000-1234-5678-abcd-00805f9b34fb: no 0099-AABBCCDDEEFF, which every Airoha pair in the other reports (Wave Beam 2, Raycon, R100 Pro) lists; the JBL app's product list (E:/Builds/research/jbl-products.txt) says Tune670ncControl@lea and Tune770ncControl@lea with connection BLE for 20B5 to 20B8, which is the LE Audio control class (LeaAhBaseControl), and the app does not mention fe010000 anywhere (searched the 5.37.10 sources). So the BT route PairFree switched to on 2026-12-08 is the one the 2026-12-06 correction said not to take. To do: read gi.a.w and the LEA connect (LeaAhBaseControl line 1406 onward: preferred protocol, the LE address of the leader and slave) for how a classic-only pairing is opened, then set the route in data/jbl/devices.json (BLE again if that is it, with the 0.24.0 failure 'no answer after 10 s, scan found nothing' still to explain). | Built 2026-12-08 (issue #247): product_list.json names u3.lea.Tune670ncControl/Tune770ncControl for these ids; LeaAhBaseControl.connect hands the device to gi.a.w, which sets PROTOCOL_SPP on the classic address (Airoha's serial link) unless the pairing is LE Audio, so data/jbl/devices.json connect is BT for 20B5 to 20B8. Not tried on earbuds. | earlier: The Tune 770NC could not be opened: PairFree tried LE on the classic address (no answer after 10 s) and then scanned for LE (found nothing) and never tried the serial channel (connection report, 0.24.0, issue #247). devices.json still says connect BLE for these two models, as the product list does; the 0.23.1 fix for issue #171 moved eight Airoha models to BT after reading that the app opens Airoha's serial link for every control class in com.harman.cmdctrl.imp.control.u3.airoha, and the Tune 670NC and 770NC classes (Tune670ncControl, Tune770ncControl) are in that package, as the Tune 775NC and 777NC (which share Tune770ncControl) are. The 0.23.1 note says they 'keep BLE: checked: only the u3.airoha classes and the A2DP discovery path were opened'; the same read covers them. Fix: set connect BT for 20B5, 20B6, 20B7 and 20B8 (data/jbl/devices.json) and keep the LE route for LE-only pairs (LE Audio). CORRECTION 2026-12-06 (main session, read in the JBL app 5.37.10 decompile): the agent's claim that these two models use the u3.airoha classes is not shown. There are two classes of each name: com.harman.cmdctrl.imp.control.u3.airoha.Tune770ncControl (extends AirohaBasicControl; the 775NC and 777NC) and u3.lea.Tune670ncControl and Tune770ncControl (extend LeaAhBaseControl, which sets and requires DeviceProtocol.PROTOCOL_LEA, an LE Audio protocol, not Airoha's serial link). Which one the product ids 20B5 to 20B8 get is chosen from the product list by name and was not found; the report's own phone has them paired classic only. So do not switch these four to BT until that is read (the product list's control mapping and the LEA connect path in LeaAhBaseControl line 1417 onward). | BUILT 2026-12-11: read in JBL 5.37.10 (hh.g.n, gi.a.w, AirohaConnector, GattController, UuidTable): the app finds these models in the phone's A2DP-connected list (serial link on 0099-AABBCCDDEEFF) or in the LE Audio profile's connected devices (Airoha's LE service, GattLinkParam's defaults, discovery first), and nothing else; PairFree opens Airoha's LE service when the pairing is LE-only or the LE Audio profile has the earbuds connected at the paired address, else the serial link (0099, and the pair's other serial service fe010000-1234-5678-abcd-00805f9b34fb first when it is listed and 0099 is not, which no vendor app names: an inference, labelled so in docs/jbl/PROTOCOL.md section 10), and last Airoha's LE service on the paired address; `le_audio` in devices.json marks the three LE Audio classes. The issue's classic-only pairing lists no 0099, where JBL's own app would also find nothing, so the route may still fail on that phone until the earbuds are connected over LE Audio or a report shows what the fe010000 service answers. JblOpenTest. Not tried on earbuds. | [fix/jbl-huawei] 2026-12-15: reopened (owner's instruction, a report of 0.24.1 on the S25 Ultra shows the serial route failing and nothing since shows the 0.24.2 route, LE Audio first, working). Built in 0.24.2 but never seen to open these earbuds; do not count it as done until a report from 0.24.2 or later shows it.",
-      "reported": "issue #247, 2026-12-06"
+      "status": "needs-report",
+      "what": "2026-12-16 (read): fe010000-1234-5678-abcd-00805f9b34fb is JieLi's default custom serial service (SppManager.UUID_DEFAULT_CUSTOM in JieLi's firmware-update SDK; found in the QCY, 1MORE, Baseus, PeatsAudio, SOUNDPEATS and Aukey packages, not in JBL's), so it is not an Airoha service as earlier notes say. A 770NC listing it and no 0099 may be another chip or a copy. Needs from the #247 reporter: whether JBL's own app connects on that phone, and a connection report from 0.24.2. | Earlier: 2026-12-09 (issue #247, PairFree 0.24.1, Galaxy S25 Ultra on Android 17): NOT SETTLED, the 2026-12-08 'built' status was wrong. With connect BT PairFree opened the serial channel 0099-AABBCCDDEEFF and the socket failed twice ('read failed, socket might closed or timeout, read ret: -1'), so the earbuds do not answer Airoha's serial link. The pair's own service list (classic, paired) holds only the standard serial, handsfree, A2DP and AVRCP services and fe010000-1234-5678-abcd-00805f9b34fb: no 0099-AABBCCDDEEFF, which every Airoha pair in the other reports (Wave Beam 2, Raycon, R100 Pro) lists; the JBL app's product list (E:/Builds/research/jbl-products.txt) says Tune670ncControl@lea and Tune770ncControl@lea with connection BLE for 20B5 to 20B8, which is the LE Audio control class (LeaAhBaseControl), and the app does not mention fe010000 anywhere (searched the 5.37.10 sources). So the BT route PairFree switched to on 2026-12-08 is the one the 2026-12-06 correction said not to take. To do: read gi.a.w and the LEA connect (LeaAhBaseControl line 1406 onward: preferred protocol, the LE address of the leader and slave) for how a classic-only pairing is opened, then set the route in data/jbl/devices.json (BLE again if that is it, with the 0.24.0 failure 'no answer after 10 s, scan found nothing' still to explain). | Built 2026-12-08 (issue #247): product_list.json names u3.lea.Tune670ncControl/Tune770ncControl for these ids; LeaAhBaseControl.connect hands the device to gi.a.w, which sets PROTOCOL_SPP on the classic address (Airoha's serial link) unless the pairing is LE Audio, so data/jbl/devices.json connect is BT for 20B5 to 20B8. Not tried on earbuds. | earlier: The Tune 770NC could not be opened: PairFree tried LE on the classic address (no answer after 10 s) and then scanned for LE (found nothing) and never tried the serial channel (connection report, 0.24.0, issue #247). devices.json still says connect BLE for these two models, as the product list does; the 0.23.1 fix for issue #171 moved eight Airoha models to BT after reading that the app opens Airoha's serial link for every control class in com.harman.cmdctrl.imp.control.u3.airoha, and the Tune 670NC and 770NC classes (Tune670ncControl, Tune770ncControl) are in that package, as the Tune 775NC and 777NC (which share Tune770ncControl) are. The 0.23.1 note says they 'keep BLE: checked: only the u3.airoha classes and the A2DP discovery path were opened'; the same read covers them. Fix: set connect BT for 20B5, 20B6, 20B7 and 20B8 (data/jbl/devices.json) and keep the LE route for LE-only pairs (LE Audio). CORRECTION 2026-12-06 (main session, read in the JBL app 5.37.10 decompile): the agent's claim that these two models use the u3.airoha classes is not shown. There are two classes of each name: com.harman.cmdctrl.imp.control.u3.airoha.Tune770ncControl (extends AirohaBasicControl; the 775NC and 777NC) and u3.lea.Tune670ncControl and Tune770ncControl (extend LeaAhBaseControl, which sets and requires DeviceProtocol.PROTOCOL_LEA, an LE Audio protocol, not Airoha's serial link). Which one the product ids 20B5 to 20B8 get is chosen from the product list by name and was not found; the report's own phone has them paired classic only. So do not switch these four to BT until that is read (the product list's control mapping and the LEA connect path in LeaAhBaseControl line 1417 onward). | BUILT 2026-12-11: read in JBL 5.37.10 (hh.g.n, gi.a.w, AirohaConnector, GattController, UuidTable): the app finds these models in the phone's A2DP-connected list (serial link on 0099-AABBCCDDEEFF) or in the LE Audio profile's connected devices (Airoha's LE service, GattLinkParam's defaults, discovery first), and nothing else; PairFree opens Airoha's LE service when the pairing is LE-only or the LE Audio profile has the earbuds connected at the paired address, else the serial link (0099, and the pair's other serial service fe010000-1234-5678-abcd-00805f9b34fb first when it is listed and 0099 is not, which no vendor app names: an inference, labelled so in docs/jbl/PROTOCOL.md section 10), and last Airoha's LE service on the paired address; `le_audio` in devices.json marks the three LE Audio classes. The issue's classic-only pairing lists no 0099, where JBL's own app would also find nothing, so the route may still fail on that phone until the earbuds are connected over LE Audio or a report shows what the fe010000 service answers. JblOpenTest. Not tried on earbuds. | [fix/jbl-huawei] 2026-12-15: reopened (owner's instruction, a report of 0.24.1 on the S25 Ultra shows the serial route failing and nothing since shows the 0.24.2 route, LE Audio first, working). Built in 0.24.2 but never seen to open these earbuds; do not count it as done until a report from 0.24.2 or later shows it. | 2026-12-17 (read, JBL Headphones 5.37.10, issue #247; set to needs-report): product_list.json lines 2694-2726 and 2742-2773 give JBL Tune 670NC (20B5, 20B6) and Tune 770NC (20B7, 20B8) platform Airoha, connectType BLE, cmdCtrlList and leaCtrl both com.harman.cmdctrl.imp.control.u3.lea.Tune670ncControl / Tune770ncControl (extend LeaAhBaseControl), and no appCmdProtocol. For a Tune 670NC or 770NC paired classic only and connected over A2DP on the phone, hh.g.n lines 158-183 list it from BluetoothA2dp.getConnectedDevices() with preferredProtocol PROTOCOL_SPP (line 178) at the classic address; gn.v lines 1015-1032 pass it to gn.n.y0, whose AppTool.getControlInfo takes cmdCtrlList[0] unless the protocol is PROTOCOL_LEA (AppTool lines 297-321), so the u3.lea class is used; LeaAhBaseControl.connect lines 1425-1428 hand every non-LEA device to gi.a.w; gi.a.w lines 3516-3558 set PROTOCOL_SPP and deviceMAC = hmDevice.getDeviceMAC() and connect AirohaHmSDK/AirohaDeviceConnector at the classic MAC; AirohaConnector.connect line 312 builds new SppLinkParam(targetAddr), whose default SppUUID is UuidTable.AIROHA_SPP_UUID 00000000-0000-0000-0099-AABBCCDDEEFF (SppLinkParam line 13, UuidTable line 8); SppController.createRfcomm lines 209-214 call createRfcommSocketToServiceRecord with that UUID only and doConnect lines 218-238 has no second UUID, service discovery or fallback (UuidTable.COMMON_SPP_UUID is never used by the Airoha linker). The app never reads the paired device's SDP service list and the 5.37.10 sources never name fe010000; on a pair that lists fe010000-1234-5678-abcd-00805f9b34fb but no 0099 the app still asks only for 0099 and fails, the same as PairFree's serial attempt in the 0.24.1 report (read failed, socket might closed or timeout). The app's only other route is the LE Audio profile: hh.g.n lines 190-280 list BluetoothLeAudio connected devices with PROTOCOL_LEA and leader/slave extras, LeaAhBaseControl lines 1429-1448 passes the LEA leader then slave address to gi.a.w, and AirohaConnector GattLinkParam defaults (GattLinkParam lines 30-35: AIROHA_GATT_SERVICE_UUID 5052494D-2DAB-0341-6972-6F6861424C45, transport LE, priority 1, MTU 517; GattController open/init lines 1020-1077, 130-158) go over GattController on that service only; the LE scan handlers return early for Airoha devices (gn.f0 lines 1162-1165, 1498-1501). So the app's classic-only route is Airoha's serial link on 0099-AABBCCDDEEFF, which PairFree already tries (JblSpec.openAirohaSerial); PairFree additionally tries JieLi's fe010000 first when it is listed and 0099 is not, an inference the app does not make. What no code settles is whether the reporter's unit answers 0099 or fe010000 at all, or whether that phone connects it over LE Audio; only a report from 0.24.2 or later and the official app's behaviour on that phone can settle it. Stopped marking built; needs-report, same ask as the 2026-12-16 note.",
+      "reported": "issue #247, 2026-12-06",
+      "needs": "From the issue #247 reporter (JBL TUNE 770NC, Galaxy S25 Ultra on Android 17): (1) whether JBL Headphones (the official app) connects to these earbuds on that phone, and whether they show up there as Bluetooth LE Audio; (2) a PairFree connection report from 0.24.2 or later (it logs the LE Audio attempt, each serial UUID tried including 0099 and fe010000, and the Airoha LE fallback) or a device report if it connects; (3) if it still fails, an HCI snoop log (Developer options, Bluetooth HCI snoop log) of JBL Headphones connecting to the earbuds on that phone, or a recording of what fe010000-1234-5678-abcd-00805f9b34fb answers, since JBL's app never uses that service and only a capture can tell what the unit is.",
+      "read": [
+        {
+          "path": "E:/Builds/research/jbl-res/assets/product_list.json",
+          "what": "JBL Tune 670NC (lines 2694-2726, pids 20B5/20B6) and Tune 770NC (lines 2742-2773, pids 20B7/20B8): platform Airoha, connectType BLE, cmdCtrlList and leaCtrl both com.harman.cmdctrl.imp.control.u3.lea.Tune670ncControl / Tune770ncControl, no appCmdProtocol (cn.v.c() is -1, not 4)."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/jbl/sources/hh/g.java",
+          "what": "ScanHelper.n() lines 158-183: A2DP profile connected devices get HmDevice preferredProtocol PROTOCOL_SPP (line 178) with classic address; lines 190-280: LE Audio connected devices get PROTOCOL_LEA with leader/slave extras. Only connected devices are listed, not merely bonded ones."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/jbl/sources/com/harman/cmdctrl/imp/control/u3/lea/LeaAhBaseControl.java",
+          "what": "connect() lines 1406-1448: if preferredProtocol != PROTOCOL_LEA it calls gi.a.w(context, mHmDevice) and returns (lines 1425-1428); only PROTOCOL_LEA picks the leader/slave extra HmDevices and arms the 6 s timeout (lines 1429-1448)."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/jbl/sources/gi/a.java",
+          "what": "w() lines 3516-3558: for PROTOCOL_LEA sets deviceMAC/bleAddress to the LE Audio device's address and connects AirohaConnector with PROTOCOL_LEA; otherwise sets preferredProtocol PROTOCOL_SPP, deviceMAC = hmDevice.getDeviceMAC() (classic), init AirohaHmSDK AB155x and AirohaDeviceConnector.connect."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/jbl/sources/com/airoha/sdk/AirohaConnector.java",
+          "what": "connect(AirohaDevice) lines 291-315: PROTOCOL_BLE or PROTOCOL_LEA uses new GattLinkParam(targetAddr); any other protocol (PROTOCOL_SPP) uses new SppLinkParam(targetAddr) with no UUID argument (line 312), so the default 0099 UUID is used."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/jbl/sources/com/airoha/liblinker/model/SppLinkParam.java",
+          "what": "Single-argument constructor lines 11-14 sets SppUUID = UuidTable.AIROHA_SPP_UUID; the two-argument constructor taking a custom UUID is never called from AirohaConnector.connect."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/jbl/sources/com/airoha/liblinker/constant/UuidTable.java",
+          "what": "Line 8 AIROHA_SPP_UUID = 00000000-0000-0000-0099-AABBCCDDEEFF, line 9 COMMON_SPP_UUID = 00001101-0000-1000-8000-00805F9B34FB (never referenced by the Airoha linker), line 10 AIROHA_GATT_SERVICE_UUID = 5052494D-2DAB-0341-6972-6F6861424C45; no fe010000."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/jbl/sources/com/airoha/liblinker/physical/spp/SppController.java",
+          "what": "doConnect lines 218-238 calls createRfcomm lines 209-214 (createRfcommSocketToServiceRecord(mSppLinkParam.getSppUUID()) on the classic BluetoothDevice) once, with no service-list check, no second UUID and no fallback except reporting SPP_EXCEPTION and the A2DP connectable check."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/jbl/sources/com/airoha/liblinker/model/GattLinkParam.java",
+          "what": "Default constructor lines 30-35 sets service AIROHA_GATT_SERVICE_UUID, Tx/Rx characteristics, transport LE, connection priority 1 and MTU 517."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/jbl/sources/com/airoha/liblinker/physical/gatt/GattController.java",
+          "what": "open() lines 1045-1077 starts an LE connect task to the given linkAddress; GattInitThread.isTxRxCharcFound lines 130-150 accepts only the service/characteristic UUIDs of GattLinkParam; discovery in init lines 1020-1035."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/jbl/sources/gn/v.java",
+          "what": "onReceived A2DP_ON_FOUND line 2413 calls U0 -> class o lines 954-1055: an Airoha device (isAirohaDevice && c() != 4) keeps ScanHelper's preferredProtocol unless leaCtrl is null and calls gn.n.y0 (line 1029); gn.n.y0 line 2120 uses AppTool.getControlInfo."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/jbl/sources/gn/f0.java",
+          "what": "onFoundLEADevice lines 1162-1165 and onFound lines 1498-1501 return early when AppUtils.isAirohaDevice(model) is true, so BLE scan results never open GATT for these models."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/jbl/sources/jbl/stc/com/utils/AppTool.java",
+          "what": "getControlInfo lines 286-321 takes cmdCtrlList's first entry and replaces it with leaCtrl only when deviceProtocol == PROTOCOL_LEA; both are u3.lea.Tune670ncControl / Tune770ncControl for these pids, so the control class is LeaAhBaseControl in both routes."
+        },
+        {
+          "path": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands/Jbl.kt",
+          "what": "JblSpec.open and openAirohaSerial: for le_audio Airoha models PairFree tries Airoha GATT on an LE-only pairing or when leAudioConnected is true, then serialCandidates (JieLi fe010000 first when listed and 0099 absent, then 0099; else 0099 then fe010000), then Airoha GATT on the paired address last. The app's classic-only route 0099 is included; fe010000 is PairFree's own inference."
+        },
+        {
+          "path": "docs/jbl/PROTOCOL.md",
+          "what": "Section 10 'The LE Audio classes' records the 2026-12-11 read and the issue #247 report; updated 2026-12-17 with SppController.createRfcomm using only AIROHA_SPP_UUID and no fallback, and the app never naming fe010000."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands",
+          "glob": "Jbl\\.kt$",
+          "pattern": "JIELI_SERIAL",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/jbl/sources",
+          "glob": "SppController\\.java$",
+          "pattern": "createRfcommSocketToServiceRecord\\(",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/jbl/sources",
+          "glob": "LeaAhBaseControl\\.java$",
+          "pattern": "PROTOCOL_LEA",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/jbl/sources",
+          "glob": "g\\.java$",
+          "pattern": "setPreferredProtocol\\(DeviceProtocol\\.PROTOCOL_SPP\\)",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/jbl/sources",
+          "glob": "AirohaConnector\\.java$",
+          "pattern": "new SppLinkParam\\(this\\.mAirohaDevice\\.getTargetAddr\\(\\)\\)",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/jbl/sources",
+          "glob": "\\.java$",
+          "pattern": "fe010000",
+          "expect": "none"
+        },
+        {
+          "root": "E:/Builds/research/jbl-res/assets",
+          "glob": "product_list\\.json$",
+          "pattern": "Tune770ncControl",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "jbl-find-my-buds-aa23",
@@ -7590,10 +7697,6 @@
       "needs": "A PairFree connection and device report from a KZ Carol or KZ Carol Pro owner naming the protocol that answered (JieLi RCSP or Qualcomm GAIA v1/v2/v3), the route that opened and whether each setting changed the earbuds.",
       "read": [
         {
-          "path": "docs/kz/AGENTS.md",
-          "what": "States that no KZ earbud has been tried on any device and lists what the first device report must settle."
-        },
-        {
           "path": "docs/kz/OPEN.md",
           "what": "Records the transport, status bytes, model binding and equalizer range as device-only questions with what was checked."
         }
@@ -7652,10 +7755,6 @@
         {
           "path": "docs/kz/PROTOCOL.md",
           "what": "Lists the JieLi and GAIA upgrade and reboot commands in the NEVER_SEND list."
-        },
-        {
-          "path": "docs/kz/AGENTS.md",
-          "what": "States that firmware/OTA traffic and the reboot composite path are never sent and that allowed lists are closed."
         }
       ],
       "evidence": [

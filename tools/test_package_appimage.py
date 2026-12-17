@@ -15,7 +15,8 @@ import package_appimage
 SH = shutil.which("sh")
 HAS_GTK_DATA = (pathlib.Path("/usr/share/glib-2.0/schemas/gschemas.compiled").is_file()
                 and pathlib.Path("/usr/share/icons/Adwaita").is_dir()
-                and shutil.which("pkg-config") is not None)
+                and shutil.which("pkg-config") is not None
+                and subprocess.run(["pkg-config", "--exists", "gdk-pixbuf-2.0"], check=False).returncode == 0)
 
 
 def executable(path: pathlib.Path, body: str) -> pathlib.Path:

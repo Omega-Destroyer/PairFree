@@ -1,0 +1,195 @@
+{
+  "_about": "KZ's setting rows, read by tools/gen_brand_rows.py into KzRows.kt and the generated strings section of android/app/src/main/res/values/strings.xml (docs/ROWS_CLEANUP.md). Keys follow docs/kz/PROTOCOL.md and the KZ Audio 1.0.8 app; none of the rows has been tried on a device.",
+  "brand": "kz",
+  "class": "Kz",
+  "prefix": [
+    "kz_"
+  ],
+  "complete": true,
+  "strings": {
+    "setting_kz_group_noise_modes": "Noise control options",
+    "setting_kz_group_noise_modes_note": "The modes the earbuds' noise control cycles through. At least two must stay on.",
+    "setting_kz_group_device": "Device settings",
+    "setting_kz_group_playback": "Playback",
+    "setting_kz_noise_mode": "Noise mode",
+    "setting_kz_noise_level": "Noise reduction level",
+    "setting_kz_high": "High",
+    "setting_kz_volume": "Volume",
+    "setting_kz_device_name": "Device name",
+    "setting_kz_prompt_tone": "Prompt tones",
+    "setting_kz_hint_volume": "Prompt tone volume",
+    "setting_kz_playback_state": "Playback state",
+    "setting_kz_language": "Language",
+    "setting_kz_led_unpaired": "LED: unpaired",
+    "setting_kz_led_disconnected": "LED: disconnected",
+    "setting_kz_led_connected": "LED: connected",
+    "setting_kz_charging_left": "Left earbud charging",
+    "setting_kz_charging_right": "Right earbud charging",
+    "setting_kz_charging_case": "Charging case charging",
+    "setting_kz_key_left_single": "Left earbud: single tap",
+    "setting_kz_key_left_double": "Left earbud: double tap",
+    "setting_kz_key_right_single": "Right earbud: single tap",
+    "setting_kz_key_right_double": "Right earbud: double tap",
+    "setting_kz_led_all_off": "All lights off",
+    "setting_kz_led_red": "Solid red",
+    "setting_kz_led_blue": "Solid blue",
+    "setting_kz_led_red_flash": "Red flashing",
+    "setting_kz_led_blue_flash": "Blue flashing",
+    "setting_kz_led_red_blue_fast": "Red and blue alternating, fast",
+    "setting_kz_led_red_blue_slow": "Red and blue alternating, slow",
+    "setting_kz_playing": "Playing",
+    "setting_kz_paused": "Paused",
+    "setting_kz_note_find": "The earbuds beep loudly: take them out of your ears first.",
+    "setting_kz_note_in_ear": "The value the earbuds report. The app has no setting to change it.",
+    "setting_kz_note_language": "The language the earbuds report. The app has no setting to change it.",
+    "setting_kz_note_name": "The name other devices see when they search for the earbuds.",
+    "setting_kz_note_noise_level": "The level of the noise mode in use, from 0 to its maximum."
+  },
+  "titles": {
+    "kz_noise_mode": "setting_kz_noise_mode",
+    "kz_noise_level": "setting_kz_noise_level",
+    "kz_noise_close": "anc_off",
+    "kz_noise_anc": "setting_anc",
+    "kz_noise_transparency": "anc_transparency",
+    "kz_high": "setting_kz_high",
+    "kz_bass": "setting_eq_bass",
+    "kz_volume": "setting_kz_volume",
+    "kz_device_name": "setting_kz_device_name",
+    "kz_mic_channel": "setting_microphone",
+    "kz_prompt_tone": "setting_kz_prompt_tone",
+    "kz_hint_volume": "setting_kz_hint_volume",
+    "kz_playback_state": "setting_kz_playback_state",
+    "kz_in_ear_detection": "in_ear_detection",
+    "kz_language": "setting_kz_language",
+    "kz_led_unpaired": "setting_kz_led_unpaired",
+    "kz_led_disconnected": "setting_kz_led_disconnected",
+    "kz_led_connected": "setting_kz_led_connected",
+    "kz_charging_left": "setting_kz_charging_left",
+    "kz_charging_right": "setting_kz_charging_right",
+    "kz_charging_case": "setting_kz_charging_case",
+    "kz_find": "setting_find_start",
+    "kz_previous": "action_previous",
+    "kz_next": "action_next",
+    "kz_play_pause": "action_play_pause",
+    "kz_key_left_single": "setting_kz_key_left_single",
+    "kz_key_left_double": "setting_kz_key_left_double",
+    "kz_key_right_single": "setting_kz_key_right_single",
+    "kz_key_right_double": "setting_kz_key_right_double"
+  },
+  "notes": {
+    "kz_device_name": "setting_kz_note_name",
+    "kz_in_ear_detection": "setting_kz_note_in_ear",
+    "kz_language": "setting_kz_note_language",
+    "kz_find": "setting_kz_note_find",
+    "kz_noise_level": "setting_kz_note_noise_level"
+  },
+  "groups": {
+    "kz_noise": "setting_group_noise",
+    "kz_noise_modes": "setting_kz_group_noise_modes",
+    "kz_sound": "setting_group_sound",
+    "kz_device": "setting_kz_group_device",
+    "kz_controls": "setting_group_function_buttons",
+    "kz_playback": "setting_kz_group_playback"
+  },
+  "group_notes": {
+    "kz_noise_modes": "setting_kz_group_noise_modes_note"
+  },
+  "options": {
+    "noise_modes": {
+      "off": "anc_off",
+      "anc": "action_noise_cancelling",
+      "transparency": "anc_transparency",
+      "adaptive": "scene_adaptive",
+      "wind": "scene_wind",
+      "*": "{H}"
+    },
+    "mic_channels": {
+      "automatic": "setting_microphone_automatic",
+      "left": "setting_microphone_left",
+      "right": "setting_microphone_right"
+    },
+    "button_functions": {
+      "none": "action_none",
+      "previous": "action_previous",
+      "next": "action_next",
+      "play_pause": "action_play_pause",
+      "answer": "action_answer_call",
+      "hang_up": "action_hang_up",
+      "call_back": "action_call_repeat",
+      "volume_up": "action_volume_up",
+      "volume_down": "action_volume_down",
+      "take_photo": "action_take_picture",
+      "noise_control": "action_anc_cycle",
+      "*": "{H}"
+    },
+    "led_effects": {
+      "all_off": "setting_kz_led_all_off",
+      "red": "setting_kz_led_red",
+      "blue": "setting_kz_led_blue",
+      "red_flash": "setting_kz_led_red_flash",
+      "blue_flash": "setting_kz_led_blue_flash",
+      "red_blue_fast": "setting_kz_led_red_blue_fast",
+      "red_blue_slow": "setting_kz_led_red_blue_slow",
+      "*": "{H}"
+    },
+    "charging_state": {
+      "charging": "setting_teufel_charging_yes",
+      "not_charging": "setting_teufel_charging_no"
+    },
+    "playback_state": {
+      "playing": "setting_kz_playing",
+      "paused": "setting_kz_paused",
+      "*": "{H}"
+    }
+  },
+  "option_keys": {
+    "kz_noise_mode": "noise_modes",
+    "kz_mic_channel": "mic_channels",
+    "kz_playback_state": "playback_state"
+  },
+  "option_prefixes": {
+    "kz_key_": "button_functions",
+    "kz_led_": "led_effects",
+    "kz_charging_": "charging_state"
+  },
+  "action_start": {
+    "kz_find": "setting_find_start",
+    "kz_previous": "action_previous",
+    "kz_next": "action_next",
+    "kz_play_pause": "action_play_pause"
+  },
+  "action_stop": {
+    "kz_find": "setting_find_stop"
+  },
+  "levels": {
+    "kz_high": {
+      "kind": "signed",
+      "origin": true
+    },
+    "kz_bass": {
+      "kind": "signed",
+      "origin": true
+    }
+  },
+  "information_words": [
+    "kz_led_unpaired",
+    "kz_led_disconnected",
+    "kz_led_connected",
+    "kz_charging_left",
+    "kz_charging_right",
+    "kz_charging_case",
+    "kz_playback_state"
+  ],
+  "text_dialogs": {
+    "kz_device_name": {
+      "hint": "setting_kz_device_name",
+      "confirm": "save",
+      "initial_value": true
+    }
+  },
+  "confirm": {
+    "choices": {},
+    "actions": {},
+    "harmless": []
+  }
+}

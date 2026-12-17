@@ -238,5 +238,13 @@
     "page": "docs/devices/motorola.md",
     "slug": "motorola",
     "table": "gen_motorola_table"
+  },
+  "kz": {
+    "maker": "KZ",
+    "name": "KZ",
+    "class": "Kz",
+    "page": "docs/devices/kz.md",
+    "slug": "kz",
+    "table": "gen_kz_table"
   }
 }

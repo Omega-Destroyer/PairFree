@@ -81,7 +81,8 @@
       "beyerdynamic"
     ],
     "TEUFEL": ["Teufel"],
-    "MOTOROLA": ["moto"]
+    "MOTOROLA": ["moto"],
+    "KZ": ["KZ"]
   },
   "not_ours": [
     "Pixel Watch",

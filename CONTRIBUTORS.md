@@ -140,6 +140,7 @@ A language is one file ([docs/TRANSLATING.md](docs/TRANSLATING.md)). Translators
 | [@hannesriehl](https://github.com/hannesriehl) | Teufel (research) | A research package for Teufel Go 1.20 ([pull request #193](https://github.com/Omega-Destroyer/PairFree/pull/193)) |
 | [@YoannDev90](https://github.com/YoannDev90) | Beyerdynamic (research) | A research package for MIY 2.10.0.1928 and the beyerdynamic 3.1 app ([pull request #294](https://github.com/Omega-Destroyer/PairFree/pull/294)), used as a cross-check against the research on main |
 | [@YoannDev90](https://github.com/YoannDev90) | Motorola (research) | A research package for the Moto Buds app 2.001.01.24 ([pull request #292](https://github.com/Omega-Destroyer/PairFree/pull/292)) |
+| [@YoannDev90](https://github.com/YoannDev90) | KZ (research) | A research package for the KZ Audio app 1.0.8 ([pull request #293](https://github.com/Omega-Destroyer/PairFree/pull/293)) |
 
 ## And the projects PairFree learns from
 

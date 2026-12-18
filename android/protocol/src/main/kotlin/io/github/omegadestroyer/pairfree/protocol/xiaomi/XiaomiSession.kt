@@ -31,6 +31,7 @@ private val SWITCHES = listOf(
     XiaomiSwitch("xiaomi_personal_noise", 59, SettingTab.DEVICE),
     XiaomiSwitch("xiaomi_smart_denoise", 102, SettingTab.HOME),
     XiaomiSwitch("xiaomi_audibility", 89, SettingTab.SOUND),
+    XiaomiSwitch("xiaomi_assistant_wake", 122, SettingTab.CONTROLS),
     XiaomiSwitch("xiaomi_personal_spatial", PERSONAL_SPATIAL_USE, SettingTab.SOUND),
 )
 private val SWITCH_IDS = SWITCHES.map { it.id }
@@ -41,6 +42,7 @@ private val SWITCH_FUNCS = mapOf(
     "xiaomi_adaptive_volume" to listOf(2017), "xiaomi_personal_noise" to listOf(3012), "xiaomi_virtual_surround" to listOf(2001),
     "xiaomi_smart_denoise" to listOf(1008), "xiaomi_audibility" to listOf(2019),
     "xiaomi_personal_spatial" to listOf(2018),
+    "xiaomi_assistant_wake" to listOf(5009),
 )
 
 /** Switches that only a product the list holds offers: an earbud without the item answers with a byte that would pass for a value. */
@@ -51,6 +53,10 @@ private const val PERSONAL_SPATIAL_DONE = 85
 private const val PERSONAL_SPATIAL_USE = 87
 /** Item 93: per function (1 long-press recording, 2 voice detection, 3 audibility adaptation, 4 spatial audio) the functions now on that forbid turning it on, as blocks `[function, length, bytes...]`. */
 private const val RESTRICTED = 93
+/** Item 123: the assistant's continuous dialogue as an index into the app's 10, 20 and 30 seconds (`SettingsConstants.DialogDurations`). */
+private const val ASSISTANT_DURATION = 123
+private const val ASSISTANT_DURATION_KEY = "xiaomi_assistant_duration"
+private val ASSISTANT_DURATIONS = listOf(0, 1, 2)
 private const val SERIAL = 39
 private const val BONE = 80
 private const val COMMUTE = 103
@@ -131,7 +137,7 @@ private val CALL_CHOICES = listOf(0, 5, 10, 15, 255)
 private val FIND_SIDES = listOf(1 to "left", 2 to "right", 3 to "both")
 
 /** Every item this session reads. An item a model does not have answers with a single byte, which shows nothing. */
-private val READ_IDS = listOf(GESTURE, CYCLE, NOISE, SOUND_EFFECT, SCENE, WEAR, CALL, SPATIAL, FIND, CUSTOM_EQ, FIT_EXISTS, NOTIFY_VOLUME, SWIM, SERIAL, BONE, RESTRICTED, PERSONAL_SPATIAL_DONE, COMMUTE, SPATIAL_MODE, CASE_LIST, CASE_SOUND) + SWITCH_IDS
+private val READ_IDS = listOf(GESTURE, CYCLE, NOISE, SOUND_EFFECT, SCENE, WEAR, CALL, SPATIAL, FIND, CUSTOM_EQ, FIT_EXISTS, NOTIFY_VOLUME, SWIM, SERIAL, BONE, RESTRICTED, ASSISTANT_DURATION, PERSONAL_SPATIAL_DONE, COMMUTE, SPATIAL_MODE, CASE_LIST, CASE_SOUND) + SWITCH_IDS
 
 /** What the earbuds report of their equalizer (item 55). */
 private class EqCurve(val mode: Int, val maxDb: Int, val freqs: List<Int>, val gains: List<Int>)
@@ -394,6 +400,9 @@ public class XiaomiSession(public val model: XiaomiModel?) : SessionTalk<ByteArr
                         voiceDetection()?.takeIf { has(3005) }?.let { add(Setting.Toggle(HOTWORD_KEY, it)) }
                     }
                     SettingTab.DEVICE -> {
+                        if (has(5009)) items[ASSISTANT_DURATION]?.singleOrNull()?.toInt()?.takeIf { it in ASSISTANT_DURATIONS }?.let {
+                            add(Setting.Choice(ASSISTANT_DURATION_KEY, it.toString(), ASSISTANT_DURATIONS.map(Int::toString)))
+                        }
                         serial()?.let { add(Setting.Information(SERIAL_KEY, it)) }
                         if (hasListed(3015)) {
                             val sounds = caseSounds()
@@ -473,6 +482,7 @@ public class XiaomiSession(public val model: XiaomiModel?) : SessionTalk<ByteArr
         if (item.id == CASE_SET) return caseWriteAllowed(value)
         if (before == null) return false
         return when (item.id) {
+            ASSISTANT_DURATION -> value.size == 1 && value[0].toInt() in ASSISTANT_DURATIONS && has(5009)
             COMMUTE -> value.size == 1 && hasListed(1009) && (value[0].toInt() and 0xFF) in commuteModes()
             SPATIAL_MODE -> value.size == 1 && hasListed(2002) && value[0].toInt() in 0..1
             BONE -> boneWriteAllowed(value)
@@ -706,6 +716,7 @@ public class XiaomiSession(public val model: XiaomiModel?) : SessionTalk<ByteArr
                     change.key == SWIM_KEY -> writeItem(SWIM, byteArrayOf(option.toByte()))
                     change.key == CALL_KEY -> writeItem(CALL, if (option == 0) byteArrayOf(0, 0) else byteArrayOf(1, option.toByte()))
                     change.key == SPATIAL_PREFERENCE_KEY -> spatialPreference(option)
+                    change.key == ASSISTANT_DURATION_KEY -> writeItem(ASSISTANT_DURATION, byteArrayOf(option.toByte()))
                     change.key == COMMUTE_KEY -> writeItem(COMMUTE, byteArrayOf(option.toByte()))
                     change.key == SPATIAL_MODE_KEY -> writeItem(SPATIAL_MODE, byteArrayOf(option.toByte()))
                     change.key.startsWith("xiaomi_case_sound_") ->

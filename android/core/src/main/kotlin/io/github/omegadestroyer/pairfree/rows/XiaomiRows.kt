@@ -7,6 +7,8 @@ object XiaomiRows {
         titles = mapOf(
             "xiaomi_adaptive_sense" to "setting_xiaomi_adaptive_sense",
             "xiaomi_adaptive_volume" to "setting_xiaomi_adaptive_volume",
+            "xiaomi_assistant_duration" to "setting_xiaomi_assistant_duration",
+            "xiaomi_assistant_wake" to "setting_xiaomi_assistant_wake",
             "xiaomi_audibility" to "setting_xiaomi_audibility",
             "xiaomi_auto_answer" to "setting_xiaomi_auto_answer",
             "xiaomi_auto_noise" to "setting_xiaomi_auto_noise",
@@ -80,6 +82,11 @@ object XiaomiRows {
             "xiaomi_find_right" to "setting_xiaomi_find_stop",
         ),
         options = mapOf(
+            "t_xiaomi_assistant_duration" to mapOf(
+                "0" to listOf("setting_xiaomi_assistant_duration_0"),
+                "1" to listOf("setting_xiaomi_assistant_duration_1"),
+                "2" to listOf("setting_xiaomi_assistant_duration_2"),
+            ),
             "t_xiaomi_bone" to mapOf(
                 "0" to listOf("setting_xiaomi_bone_action_0"),
                 "1" to listOf("setting_xiaomi_bone_action_1"),
@@ -194,6 +201,7 @@ object XiaomiRows {
             ),
         ),
         optionKeys = mapOf(
+            "xiaomi_assistant_duration" to "t_xiaomi_assistant_duration",
             "xiaomi_call_listener" to "t_xiaomi_call",
             "xiaomi_commuting" to "t_xiaomi_commute",
             "xiaomi_left_state" to "t_xiaomi_wear_state",

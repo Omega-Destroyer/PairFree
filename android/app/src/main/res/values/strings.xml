@@ -3314,6 +3314,11 @@
     <string name="setting_xiaomi_act_9">Take photo</string>
     <string name="setting_xiaomi_adaptive_sense">Adaptive sound</string>
     <string name="setting_xiaomi_adaptive_volume">Adaptive volume</string>
+    <string name="setting_xiaomi_assistant_duration">Continuous dialogue duration</string>
+    <string name="setting_xiaomi_assistant_duration_0">10 seconds</string>
+    <string name="setting_xiaomi_assistant_duration_1">20 seconds</string>
+    <string name="setting_xiaomi_assistant_duration_2">30 seconds</string>
+    <string name="setting_xiaomi_assistant_wake">Voice assistant wake-up</string>
     <string name="setting_xiaomi_audibility">Audibility adaptation</string>
     <string name="setting_xiaomi_auto_answer">Answer calls automatically</string>
     <string name="setting_xiaomi_auto_noise">Automatic noise cancellation</string>

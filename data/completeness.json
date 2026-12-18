@@ -9481,7 +9481,7 @@
         "All Xiaomi products"
       ],
       "status": "built",
-      "what": "Built 2026-12-18 from the Xiaomi Earbuds app 1.39.0: smart noise reduction (102), audibility adaptation (89), commuting immersion (103), Dolby or Xiaomi spatial audio mode (104), the case's opening, closing and charging sounds and volumes (114, 115, 116), the bone-conduction controls (80), the serial number (39), the personal spatial audio profile's switch (85, 87) and the restrictions that forbid turning a function on (93). Not settings, read and recorded in docs/xiaomi/PROTOCOL.md section 6: 74, 118, 30, 15, 95, 96, 97, 100. What is left is split into xiaomi-personal-spatial-measuring, xiaomi-usb-dongle and xiaomi-recording-translation.",
+      "what": "Built 2026-12-18 from the Xiaomi Earbuds app 1.39.0: smart noise reduction (102), audibility adaptation (89), commuting immersion (103), Dolby or Xiaomi spatial audio mode (104), the case's opening, closing and charging sounds and volumes (114, 115, 116), the bone-conduction controls (80), the serial number (39), the personal spatial audio profile's switch (85, 87) and the restrictions that forbid turning a function on (93). Not settings, read and recorded in docs/xiaomi/PROTOCOL.md section 6: 74, 118, 30, 15, 95, 96, 97, 100. What is left is split into xiaomi-personal-spatial-measuring, xiaomi-usb-dongle and xiaomi-recording-translation. Also built: the assistant's wake-up switch and dialogue duration (122, 123).",
       "reported": "Xiaomi integration, 2026-12-18",
       "read": [
         {
@@ -9531,8 +9531,8 @@
       "reported": "Xiaomi integration, 2026-12-18",
       "id": "xiaomi-usb-dongle",
       "status": "blocked",
-      "rule": "permission the owner has not allowed",
-      "what": "The dongle's items (56 status, 77 mode: lossless, low latency, wireless microphone; 81, 82 monitor switch and volume; 83 gestures; functions 7001 to 7005) travel over USB (UsbDeviceSettingImpl, usb/UsbDeviceManager, usb/dongle/AirohaDongleDevice), not over the earbuds' Bluetooth link. PairFree asks for Bluetooth permissions only; reaching a USB device needs Android's USB host permission and a USB transport, which the owner has not allowed. Checked: usb/UsbDeviceManager requests UsbManager permission and opens the dongle's interface; DongleSettingsFragment is the only screen; the items' layouts are in DeviceConfigDongleMode, DeviceConfigDongleStatus and DongleGestureType.",
+      "rule": "decision the owner has reserved",
+      "what": "Owner, 2026-12-18: no support for the USB dongle. Its items (56, 77, 81, 82, 83, functions 7001 to 7005) travel over USB (UsbDeviceSettingImpl, usb/UsbDeviceManager, usb/dongle/AirohaDongleDevice), not over the earbuds' Bluetooth link.",
       "read": [
         {
           "path": "docs/xiaomi/PROTOCOL.md",
@@ -9555,23 +9555,23 @@
       ],
       "reported": "Xiaomi integration, 2026-12-18",
       "id": "xiaomi-recording-translation",
-      "status": "open",
-      "what": "Recording and translation (items 40 clock, 68 status, 69 list, 70 properties, 75 start, 76 region, 86 and 119 codec headers, 112 configuration, 113 gesture, 120 translate settings, 122 to 127 the assistant's switches, voice and codec): the earbuds record in LC3 or Opus and the app lists, downloads, decodes and plays the files and drives live translation; the assistant items (122 wake-up switch, 123 continuous dialogue duration, 124 voice tone, 125 settings and events) belong to Xiaomi's assistant. Layouts of the config items are in the app's classes (function/recordingtranslation, function/aivs); nothing of it is built.",
-      "needs": "Decide what PairFree does with recordings (list, download over the big-data channel, decode LC3 and Opus, play or save) and with translation (the app's translation runs through Xiaomi's cloud, which PairFree never calls); build the earbuds-side settings (122 to 124, 112, 113, 120) from their layouts.",
+      "status": "blocked",
+      "what": "Built 2026-12-18: the assistant's wake-up switch (122) and continuous dialogue duration (123). Owner, 2026-12-18: PairFree makes no calls to anyone else's servers, so no translation and no recording download that goes through the app's cloud. Checked: 112 and 113 are read-only flags (AudioRecordFragment), the record touch action is already a touch control, 120 only sets translation playback inside the app's cloud translation, 124 (voice tone) indexes a list the assistant service supplies (XiaoAiWear.getExternalDesiredTuneTypes). Recording lists and downloads (68, 69, 70, 75, 86, 119) are not asked for.",
       "read": [
         {
           "path": "docs/xiaomi/PROTOCOL.md",
-          "what": "Section 6 names the items; the classes were opened for their layouts, the screens were not built."
+          "what": "Section 6 names each item and the class it was read from."
         }
       ],
       "evidence": [
         {
           "root": "docs/xiaomi",
           "glob": "PROTOCOL\\.md$",
-          "pattern": "Recording and translation",
+          "pattern": "XiaoAiWear",
           "expect": "some"
         }
-      ]
+      ],
+      "rule": "decision the owner has reserved"
     }
   ]
 }

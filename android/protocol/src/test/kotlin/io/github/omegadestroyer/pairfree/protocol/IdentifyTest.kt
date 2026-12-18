@@ -1,6 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol
 
 import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusModels
+import io.github.omegadestroyer.pairfree.protocol.beyerdynamic.BeyerModels
 import io.github.omegadestroyer.pairfree.protocol.cambridge.CambridgeModels
 import io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserModels
 
@@ -45,8 +46,12 @@ class IdentifyTest {
                     Maker.JABRA -> assertEquals(model, JabraModels.fromName(name)?.name, name)
                     Maker.SKULLCANDY -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyModels.fromName(name)?.name, name)
                     Maker.BASEUS -> assertEquals(model, BaseusModels.fromName(name)?.name, name)
+                    Maker.BEYERDYNAMIC -> assertEquals(model, BeyerModels.fromName(name)?.name, name)
                     Maker.SENNHEISER -> assertEquals(model, SennheiserModels.fromName(name)?.name ?: io.github.omegadestroyer.pairfree.protocol.sennheiser.Gaia2Models.fromName(name)?.name ?: io.github.omegadestroyer.pairfree.protocol.sennheiser.NautilusModels.fromName(name)?.name, name)
                     Maker.YANDEX -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.yandex.YandexModels.fromName(name)?.name, name)
+                    Maker.TEUFEL -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.teufel.TeufelModels.fromName(name)?.name, name)
+                    Maker.MOTOROLA -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.motorola.MotorolaModels.fromName(name)?.name, name)
+                    Maker.KZ -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.kz.KzModels.fromName(name)?.name, name)
                     else -> error("no model check for $want")
                 }
             }

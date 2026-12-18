@@ -289,6 +289,53 @@ BRANDS = [
         ],
         notes="Yandex support is read from the Alice AI app (26.33.0) and from a recording of it with a pair of Drops, and checked against PairFree run on virtual earbuds. It has not been tried with PairFree on real earbuds yet; most of the settings are built from the messages the app handles, not from a screen of it.",
     ),
+    dict(
+        slug="beyerdynamic", page="beyerdynamic", name="Beyerdynamic", app="beyerdynamic and MIY",
+        title="Open-source Beyerdynamic app alternative",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Beyerdynamic headphones and earbuds without the beyerdynamic and MIY apps: no account, no internet access.",
+        does=[
+            "Battery for each earbud and the case, and noise control with its strength, adaptive mode, transparency level and wind noise reduction where the model has them.",
+            "The equalizer: the model's presets and a curve of your own, with its band gains from the app's own tables.",
+            "Voice prompts with their language and volume, sidetone, low-latency mode, LED brightness, auto power-off, wearing detection, LE Audio and Dolby spatial sound with head tracking where the model has them.",
+            "Button assignments, as MIY or the beyerdynamic app lists them for the product, and the lighter MIY settings: Mimi personalization and the EarPatron listening monitor.",
+        ],
+        notes="Beyerdynamic support is read from MIY 2.10.0.1928 and the newer beyerdynamic app: the legacy property protocol, BHP over GAIA v1 and v3/v4, and the newer controller protocol. It has not been tried on any device yet.",
+    ),
+    dict(
+        slug="teufel", page="teufel", name="Teufel", app="Teufel Go",
+        title="Open-source Teufel Go alternative",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Teufel earbuds and headphones without the Teufel Go app: no account, no internet access.",
+        does=[
+            "Battery, charging and noise control: off, noise cancelling and transparency, with conversation mode, adaptive noise cancelling and the ANC level and button where the model has them.",
+            "The EQ pad with its named points on the GAIA and RACE models that have it, and the REAL BLUE PRO 2's three-band equalizer and presets; dynamic bass, Dynamore and Mimi Profile on/off and intensity where the model has them.",
+            "Touch controls for each earbud, including the call gestures and the ANC button; the auto-off timer, two devices at once, smart pause, system sounds, voice assistant and auto play.",
+            "The product colour and firmware version, shown read-only.",
+        ],
+        notes="Teufel support is read from the Teufel Go app (1.20): GAIA v3, GAIA v1 and Airoha RACE over classic Bluetooth. The ten Teufel speakers in the app are recorded and held as future work, and Mimi personalisation profiles and the Mimi hearing test need Mimi's servers. It has not been tried with PairFree on any product yet.",
+    ),
+    dict(
+        slug="motorola", page="motorola", name="Motorola", app="Moto Buds",
+        title="Open-source Moto Buds alternative",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Motorola Moto Buds earbuds without the Moto Buds app: no account, no internet access.",
+        does=[
+            "Battery of each earbud and the case, and noise control: off, transparency, adaptive and noise cancelling, with adaptive hearing where the model has it.",
+            "The equalizer with Brilliant treble, Bass boost, Vocal boost and Balanced presets, a custom curve with your own frequencies and Q, and Reset.",
+            "Spatial audio with head tracking, Hi-Res Mode, Low Latency Mode, Volume boost, Auto Volume, Bass Enhancement and Leakage Compensation.",
+            "Gestures for each earbud, incl. the both-earbuds long press and head gestures, dual connection, case recording, LE Audio, in-ear detection, sound recognition, maximum volume protection, voice enhancement, conversation awareness, the fit test and find my earbuds.",
+        ],
+        notes="Motorola support is read from the Moto Buds app (2.001.01.24): eight Moto Buds models over Motorola's MIPP PDU protocol on classic Bluetooth. Audio Share, Moto AI, Live translation, Ambient sounds, Crystal Talk, Find Hub and the guided gesture tutorial steps are not built; firmware update is never sent. It has not been tried with PairFree on any product yet.",
+    ),
+    dict(
+        slug="kz", page="kz", name="KZ", app="KZ Audio",
+        title="Open-source KZ Audio alternative",
+        lead="PairFree is a free, open-source Android and Windows app that controls KZ earbuds and headphones without the KZ Audio app: no account, no internet access.",
+        does=[
+            "Battery of each earbud and the case, and noise control: off, noise cancelling, transparency and, over GAIA v1/v2, adaptive and wind modes, with the level of the current mode.",
+            "Equalizer: seven presets and a custom curve on ten bands over JieLi RCSP (presets Natural, Rock, Pop, Classical, Jazz, Country and Custom), or the user equalizer over the earbuds' own bands on GAIA v3; high and bass, volume and prompt volume.",
+            "Left and right button actions on JieLi, playback controls, find headphones and prompt tone on GAIA v1/v2, device name, microphone channel, game mode, dual connection, in-ear detection, LED settings, language, charging state and firmware version.",
+        ],
+        notes="KZ support is read from the KZ Audio app (1.0.8): KZ Carol and KZ Carol Pro, over JieLi RCSP or Qualcomm GAIA. The app's JieLi native authentication layer, the vendor server's product tables, GAIA v1/v2 tables the app does not name and the GAIA v3 ANC plugin are not built; firmware update, factory reset and reboot are never sent. It has not been tried with PairFree on any product yet.",
+    ),
 ]
 
 QUESTIONS = [
@@ -296,7 +343,7 @@ QUESTIONS = [
         "Is there an open-source app for my earbuds?",
         "Yes, for the brands above. PairFree is one open-source app (GPL-3.0) that talks directly to the earbuds over Bluetooth, "
         "so one app can replace the Soundcore, Bose Music, JBL Headphones, Sony Sound Connect, Galaxy Wearable, Nothing X, PeatsAudio, "
-        "QCY, 1MORE, EarFun, Melomania, Sennheiser Smart Control, Jabra Sound+, Skullcandy, HUAWEI AI Life and HeyMelody apps, on Android, on Windows and on Linux.",
+        "QCY, 1MORE, EarFun, Melomania, Sennheiser Smart Control, Jabra Sound+, Skullcandy, HUAWEI AI Life and HeyMelody, beyerdynamic and MIY apps, on Android, on Windows and on Linux.",
     ),
     (
         "Does it work without an account or internet?",

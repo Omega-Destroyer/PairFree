@@ -8,6 +8,9 @@ import io.github.omegadestroyer.pairfree.protocol.earfun.EarfunModels
 import io.github.omegadestroyer.pairfree.protocol.earfun.EarfunTalk
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblModels
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblTalk
+import io.github.omegadestroyer.pairfree.protocol.kz.KzGaiaTalk
+import io.github.omegadestroyer.pairfree.protocol.kz.KzJieLiTalk
+import io.github.omegadestroyer.pairfree.protocol.kz.KzModels
 import io.github.omegadestroyer.pairfree.protocol.nothing.NothingModels
 import io.github.omegadestroyer.pairfree.protocol.nothing.NothingTalk
 import io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreModels
@@ -39,6 +42,10 @@ import io.github.omegadestroyer.pairfree.protocol.huawei.HuaweiModels
 import io.github.omegadestroyer.pairfree.protocol.huawei.HuaweiTalk
 import io.github.omegadestroyer.pairfree.protocol.moondrop.MoondropModels
 import io.github.omegadestroyer.pairfree.protocol.moondrop.MoondropSession
+import io.github.omegadestroyer.pairfree.protocol.teufel.TeufelModels
+import io.github.omegadestroyer.pairfree.protocol.motorola.MotorolaModels
+import io.github.omegadestroyer.pairfree.protocol.motorola.MotorolaSession
+import io.github.omegadestroyer.pairfree.protocol.teufel.teufelTalk
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
@@ -286,6 +293,13 @@ class ConversationTest {
         opensAsItsSessionSays("Fairbuds") { FairbudsTwsTalk() }
         opensAsItsSessionSays("Fairbuds 2") { Fairbuds2Talk() }
         opensAsItsSessionSays("Fairbuds XL") { FairbudsXlTalk() }
+        for (model in TeufelModels.ALL.filter { it.built }) opensAsItsSessionSays("Teufel ${model.name}") { teufelTalk(model)!! }
+        for (model in MotorolaModels.ALL + listOf(null)) opensAsItsSessionSays("Motorola ${model?.name}") { MotorolaSession(model) }
+        for (model in KzModels.ALL + listOf(null)) {
+            opensAsItsSessionSays("KZ JieLi ${model?.name}") { KzJieLiTalk(model) }
+            opensAsItsSessionSays("KZ GAIA serial ${model?.name}") { KzGaiaTalk(model, classic = true) }
+            opensAsItsSessionSays("KZ GAIA LE ${model?.name}") { KzGaiaTalk(model, classic = false) }
+        }
     }
 
     @Test

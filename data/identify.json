@@ -1,211 +1,1090 @@
 {
   "_about": "How PairFree tells which brand a paired device is, before it connects (docs/DESIGN.md, Finding the earbuds). In order: a service only that brand's devices list (each brand's own code holds its services); else a whole word of the name in brand_words, for exactly one brand; else the name is exactly one of a brand's model names (Sony's names hold no brand word, so its model names are matched as Sony matches them). A name that matches not_ours, or that two brands claim, is left out rather than guessed. The model comes from the earbuds once connected wherever their protocol reports it; the name only gives the first guess. names is the test corpus: real Bluetooth names (from issues, device reports and the brands' own model lists) with the brand each must give, null for devices that are not ours, and the model where the name decides it. Every detection bug gets an entry here.",
   "brand_words": {
-    "SOUNDPEATS": ["SOUNDPEATS", "TRUEFREE"],
-    "SOUNDCORE": ["soundcore"],
-    "SAMSUNG": ["Galaxy", "Samsung"],
-    "SONY": ["Sony"],
-    "BOSE": ["Bose", "BoseRom"],
-    "JBL": ["JBL"],
-    "APPLE": ["AirPods"],
-    "NOTHING": ["Nothing", "CMF"],
-    "PIXEL": ["Pixel"],
-    "QCY": ["QCY"],
-    "ONEMORE": ["1MORE"],
-    "EARFUN": ["EarFun", "ATVEL"],
+    "SOUNDPEATS": [
+      "SOUNDPEATS",
+      "TRUEFREE"
+    ],
+    "SOUNDCORE": [
+      "soundcore"
+    ],
+    "SAMSUNG": [
+      "Galaxy",
+      "Samsung"
+    ],
+    "SONY": [
+      "Sony"
+    ],
+    "BOSE": [
+      "Bose",
+      "BoseRom"
+    ],
+    "JBL": [
+      "JBL"
+    ],
+    "APPLE": [
+      "AirPods"
+    ],
+    "NOTHING": [
+      "Nothing",
+      "CMF"
+    ],
+    "PIXEL": [
+      "Pixel"
+    ],
+    "QCY": [
+      "QCY"
+    ],
+    "ONEMORE": [
+      "1MORE"
+    ],
+    "EARFUN": [
+      "EarFun",
+      "ATVEL"
+    ],
     "CAMBRIDGE": [],
-    "ONEPLUS": ["OnePlus", "OPPO", "realme", "DIZO"],
-    "SENNHEISER": ["Sennheiser"],
-    "JABRA": ["Jabra"],
-    "SKULLCANDY": ["Skullcandy"],
-    "HUAWEI": ["FreeBuds", "FreeClip", "FreeLace", "FreeArc", "FlyPods"],
-    "BASEUS": ["Baseus"],
+    "ONEPLUS": [
+      "OnePlus",
+      "OPPO",
+      "realme",
+      "DIZO"
+    ],
+    "SENNHEISER": [
+      "Sennheiser"
+    ],
+    "JABRA": [
+      "Jabra"
+    ],
+    "SKULLCANDY": [
+      "Skullcandy"
+    ],
+    "HUAWEI": [
+      "FreeBuds",
+      "FreeClip",
+      "FreeLace",
+      "FreeArc",
+      "FlyPods"
+    ],
+    "BASEUS": [
+      "Baseus"
+    ],
     "DELL": [],
     "FAIRBUDS": [],
-    "MOONDROP": ["Moondrop"],
-    "YANDEX": ["Yandex", "Яндекс"]
+    "MOONDROP": [
+      "Moondrop"
+    ],
+    "YANDEX": [
+      "Yandex",
+      "Яндекс"
+    ],
+    "BEYERDYNAMIC": [
+      "beyerdynamic"
+    ],
+    "TEUFEL": ["Teufel"],
+    "MOTOROLA": ["moto"],
+    "KZ": ["KZ"]
   },
-  "not_ours": ["Pixel Watch", "OnePlus Watch", "OnePlus Nord Watch", "OPPO Watch", "Redmi Buds", "Galaxy Watch", "SOUNDPEATS Watch", "Nothing Phone", "CMF Watch", "Knight Buds", "Galaxy Fit", "Galaxy Fit2", "Galaxy Fit3", "Galaxy Ring", "Galaxy Band", "Galaxy Tab", "Galaxy Book", "OPPO Band", "OnePlus Band", "realme Watch", "realme Band", "realme Book", "realme Pad", "realme Pocket", "realme Phone", "DIZO Watch", "DIZO Band", "DIZO Phone", "OnePlus Pad", "OPPO Pad", "CMF Phone", "Pixel Tablet", "Pixel Fold"],
+  "not_ours": [
+    "Pixel Watch",
+    "OnePlus Watch",
+    "OnePlus Nord Watch",
+    "OPPO Watch",
+    "Redmi Buds",
+    "Galaxy Watch",
+    "SOUNDPEATS Watch",
+    "Nothing Phone",
+    "CMF Watch",
+    "Knight Buds",
+    "Galaxy Fit",
+    "Galaxy Fit2",
+    "Galaxy Fit3",
+    "Galaxy Ring",
+    "Galaxy Band",
+    "Galaxy Tab",
+    "Galaxy Book",
+    "OPPO Band",
+    "OnePlus Band",
+    "realme Watch",
+    "realme Band",
+    "realme Book",
+    "realme Pad",
+    "realme Pocket",
+    "realme Phone",
+    "DIZO Watch",
+    "DIZO Band",
+    "DIZO Phone",
+    "OnePlus Pad",
+    "OPPO Pad",
+    "CMF Phone",
+    "Pixel Tablet",
+    "Pixel Fold"
+  ],
   "names": [
-    {"name": "My headphones", "uuids": ["00000000-deca-fade-deca-deafdecacaff", "00001101-0000-1000-8000-00805f9b34fb", "00001108-0000-1000-8000-00805f9b34fb", "0000110b-0000-1000-8000-00805f9b34fb", "0000110e-0000-1000-8000-00805f9b34fb", "0000111e-0000-1000-8000-00805f9b34fb", "9b26d8c0-a8ed-440b-95b0-c4714a518bcc"], "brand": "BOSE", "note": "GitHub issue #324: a Bose QC 45 renamed by its owner listed no service of Bose's app (FEBE, FDD2, Bragi); its BMAP record together with the service 9b26d8c0 identifies it (the real name was not kept in the report)"},
-    {"name": "My headphones", "uuids": ["00000000-deca-fade-deca-deafdecacaff", "00001101-0000-1000-8000-00805f9b34fb"], "brand": null, "note": "BMAP's record alone is a Qualcomm default (Sony, Jabra and Skullcandy list it too), so it does not decide"},
-    {"name": "LE-BoseRom", "uuids": ["00000000-deca-fade-deca-deafdecacaff", "0000eb03-d102-11e1-9b23-00025b00a5a5", "85dbf2f9-73e3-43f5-a129-971b91c72f1e"], "brand": "BOSE", "note": "GitHub issue #400: a Bose QuietComfort Earbuds whose Bluetooth name is LE-BoseRom (class 0x0418); the name splits into words LE and BOSEROM, so the brand word Bose did not match; BoseRom is now one of Bose's brand words (a whole word, so no other brand's names change), and its services (BMAP and two of its own, none of FEBE, FDD2 or Bragi) do not decide"},
-    {"name": "Space Travel 2", "brand": "MOONDROP", "model": "Space Travel 2"},
-    {"name": "MOONDROP Pudding", "brand": "MOONDROP", "model": "MOONDROP Pudding"},
-    {"name": "Moondrop Golden Ages 2", "brand": "MOONDROP", "model": "Moondrop Golden Ages 2"},
-    {"name": "Baseus Bowie MH1", "brand": "BASEUS", "model": "Baseus Bowie MH1"},
-    {"name": "Bowie MH1", "brand": "BASEUS", "model": "Baseus Bowie MH1"},
-    {"name": "Bowie MC2 NC", "brand": "BASEUS", "model": "Baseus Bowie MC2 NC"},
-    {"name": "Bowie H1", "brand": "BASEUS", "model": "Bowie H1"},
-    {"name": "Bowie P1", "brand": "BASEUS", "model": "Bowie P1"},
-    {"name": "Baseus Bowie EZ10", "brand": "BASEUS", "model": "Bowie EZ10", "note": "GitHub issue #228: the app lists it as Bowie EZ10, the earbuds say Baseus Bowie EZ10, and BaseusModels.fromName finds only the exact name, so PairFree said it could not control them"},
-    {"name": "Sleep SK1", "brand": "BASEUS", "model": "Baseus Sleep SK1"},
-    {"name": "Dell WL3024", "brand": "DELL"},
-    {"name": "Dell WL5024", "brand": "DELL"},
-    {"name": "Dell WL7024", "brand": "DELL"},
-    {"name": "Dell EB525", "brand": "DELL"},
-    {"name": "Dell SL525", "brand": "DELL"},
-    {"name": "Dell WL327", "brand": "DELL"},
-    {"name": "Dell WL527", "brand": "DELL"},
-    {"name": "Dell WL727", "brand": "DELL"},
-    {"name": "Dell WL127", "brand": "DELL"},
-    {"name": "LEA-Dell WL5024 Headset", "brand": "DELL"},
-    {"name": "Dell Laptop", "brand": null},
-    {"name": "Galaxy Fit3", "brand": null},
-    {"name": "Galaxy Ring", "brand": null},
-    {"name": "OPPO Band 2", "brand": null},
-    {"name": "OnePlus Pad", "brand": null},
-    {"name": "Pixel Tablet", "brand": null},
-    {"name": "HUAWEI FreeBuds Pro 3", "brand": "HUAWEI"},
-    {"name": "HUAWEI FreeBuds 5i", "brand": "HUAWEI"},
-    {"name": "HUAWEI FreeClip", "brand": "HUAWEI"},
-    {"name": "HUAWEI FreeLace Pro", "brand": "HUAWEI"},
-    {"name": "HONOR FlyPods 3", "brand": "HUAWEI"},
-    {"name": "HUAWEI Eyewear II", "brand": "HUAWEI"},
-    {"name": "HUAWEI FreeBuds Pro 9", "brand": "HUAWEI"},
-    {"name": "HUAWEI Watch GT 4", "brand": null},
-    {"name": "HUAWEI P60 Pro", "brand": null},
-    {"name": "Fairbuds", "brand": "FAIRBUDS", "model": "Fairbuds"},
-    {"name": "Fairbuds 2", "uuids": ["00000000-0000-0000-0099-aabbccddeeff"], "brand": "FAIRBUDS", "model": "Fairbuds 2"},
-    {"name": "Fairbuds XL", "uuids": ["00001107-d102-11e1-9b23-00025b00a5a5"], "brand": "FAIRBUDS", "model": "Fairbuds XL"},
-    {"name": "Fairbuds case", "brand": null},
-    {"name": "Unknown audio", "uuids": ["5052494d-2dab-0341-6972-6f6861424c45"], "brand": null},
-    {"name": "Melomania 1+", "brand": "CAMBRIDGE", "model": "Melomania 1+"},
-    {"name": "Melomania Touch", "uuids": ["00001107-D102-11E1-9B23-00025B00A5A5"], "brand": "CAMBRIDGE", "model": "Melomania Touch"},
-    {"name": "Melomania A100", "brand": "CAMBRIDGE", "model": "Melomania A100"},
-    {"name": "Melomania A100 SE", "brand": "CAMBRIDGE", "model": "Melomania A100 SE"},
-    {"name": "Melomania M100", "brand": "CAMBRIDGE", "model": "Melomania M100"},
-    {"name": "Melomania T100", "brand": "CAMBRIDGE", "model": "Melomania M100"},
-    {"name": "Melomania P100", "brand": "CAMBRIDGE", "model": "Melomania P100"},
-    {"name": "Melomania P100 SE", "brand": "CAMBRIDGE", "model": "Melomania P100 SE"},
-    {"name": "Melomania X100", "brand": "CAMBRIDGE", "model": "Melomania X100"},
-    {"name": "MARS", "brand": "SENNHEISER", "model": "Momentum 4 Wireless"},
-    {"name": "M4AEBT Black", "brand": "SENNHEISER", "model": "Momentum 4 Wireless"},
-    {"name": "MTW4 Black Copper", "brand": "SENNHEISER", "model": "Momentum True Wireless 4"},
-    {"name": "APHRODITE", "brand": "SENNHEISER", "model": "Accentum Plus"},
-    {"name": "M5AEBT", "brand": "SENNHEISER", "model": "Momentum 5 Wireless"},
-    {"name": "MOMENTUM 3", "brand": "SENNHEISER", "model": "Momentum 3 Wireless"},
-    {"name": "PXC 550", "brand": "SENNHEISER", "model": "PXC 550"},
-    {"name": "PXC 550-II", "brand": "SENNHEISER", "model": "PXC 550-II"},
-    {"name": "CX 350BT", "brand": "SENNHEISER", "model": "CX 350BT"},
-    {"name": "HD 250BT", "brand": "SENNHEISER", "model": "HD 250BT"},
-    {"name": "HD 350BT", "brand": "SENNHEISER", "model": "HD 350BT"},
-    {"name": "HD 450BT", "brand": "SENNHEISER", "model": "HD 450BT"},
-    {"name": "HD 450SE", "brand": "SENNHEISER", "model": "HD 450SE"},
-    {"name": "HD 458BT", "brand": "SENNHEISER", "model": "HD 458BT"},
-    {"name": "IE 80S BT", "brand": "SENNHEISER", "model": "IE 80S BT"},
-    {"name": "CX 400BT TW", "brand": "SENNHEISER", "model": "CX 400BT True Wireless"},
-    {"name": "MOMENTUM TW", "brand": "SENNHEISER", "model": "Momentum True Wireless"},
-    {"name": "MOMENTUM TW 2", "brand": "SENNHEISER", "model": "Momentum True Wireless 2"},
-    {"name": "Headphones", "uuids": ["A2129FF3-081B-4C45-8AFE-469D9C4842EC"], "brand": "SENNHEISER"},
-    {"name": "Headphones", "uuids": ["A2129FF3-081B-4C45-8AFE-469D9C4842EB"], "brand": "SENNHEISER"},
-    {"name": "Headphones", "uuids": ["1DDCE62A-ECB1-4455-8153-0743C87AEC9F"], "brand": "SENNHEISER"},
-    {"name": "Other GAIA headset", "uuids": ["00001107-D102-11E1-9B23-00025B00A5A5"], "brand": null},
-    {"name": "Pixel Buds Pro", "uuids": ["00001101-0000-1000-8000-00805f9b34fb"], "brand": "PIXEL", "model": "Pixel Buds Pro", "note": "GitHub issue #4: was taken for Galaxy Buds Pro"},
-    {"name": "Pixel Buds Pro 2", "uuids": ["25e97ff7-24ce-4c4c-8951-f764a708f7b5"], "brand": "PIXEL", "model": "Pixel Buds Pro 2"},
-    {"name": "Pixel Buds A-Series", "brand": "PIXEL", "model": "Pixel Buds A-Series"},
-    {"name": "Pixel Buds", "brand": "PIXEL", "model": "Pixel Buds"},
-    {"name": "Pixel Buds", "uuids": ["1949e969-995a-412b-a0c4-122368f4fa04", "81c2e72a-0591-443e-a1ff-05f988593351", "f8d1fbe4-7966-4334-8024-ff96c9330e15"], "brand": "PIXEL", "note": "GitHub issue #379: the original Pixel Buds (2017) share the 2020 model's name and were given its serial channel, which they refuse; PixelModels.isFirstGeneration tells them apart and PairFree lists them as not controllable"},
-    {"name": "Pixel Buds 2a", "brand": "PIXEL", "model": "Pixel Buds 2a"},
-    {"name": "Pixel Watch 3", "brand": null, "note": "Google's watch, not earbuds"},
-    {"name": "OnePlus Buds Pro 2", "brand": "ONEPLUS", "note": "holds Samsung's base name Buds Pro, but the HeyMelody catalog names it"},
-    {"name": "OPPO Enco X3", "brand": "ONEPLUS"},
-    {"name": "OnePlus Nord Watch", "brand": null, "note": "OnePlus word, no earbuds model in the HeyMelody catalog: listed as nothing"},
-    {"name": "Redmi Buds 4 Pro", "brand": null},
-    {"name": "Buds Pro", "brand": "NOTHING", "note": "the name CMF's Buds Pro carries: exact model name, no brand word"},
-    {"name": "CMF Buds Pro 2", "brand": "NOTHING", "note": "holds Samsung's base name Buds Pro"},
-    {"name": "Nothing Ear", "uuids": ["AEAC4A03-DFF5-498F-843A-34487CF133EB", "0000079A-D102-11E1-9B23-00025B00A5A5"], "brand": "NOTHING", "note": "GitHub issue #30: two brands' services on one device are told apart by the name"},
-    {"name": "Nothing Ear", "uuids": ["0000079A-D102-11E1-9B23-00025B00A5A5"], "brand": "NOTHING", "note": "GitHub issue #30: OnePlus's service alone does not outweigh another brand's name"},
-    {"name": "realme Buds Air 5 Pro", "brand": "ONEPLUS", "note": "realme Link's model (data/oneplus/realme.json): the realme word is the brand word"},
-    {"name": "realme Buds T110", "uuids": ["0000079A-D102-11E1-9B23-00025B00A5A5"], "brand": "ONEPLUS", "note": "realme Link opens the protocol's own service for this model"},
-    {"name": "DIZO Buds Z Power", "brand": "ONEPLUS"},
-    {"name": "realme Watch 3", "brand": null, "note": "realme's watch, not earbuds"},
-    {"name": "OnePlus Buds 4", "uuids": ["0000079A-D102-11E1-9B23-00025B00A5A5"], "brand": "ONEPLUS"},
-    {"name": "Nothing Ear (2)", "brand": "NOTHING"},
-    {"name": "Ear (2)", "brand": "NOTHING"},
-    {"name": "Galaxy Buds Pro (A1B2)", "brand": "SAMSUNG"},
-    {"name": "Galaxy Buds2 Pro", "brand": "SAMSUNG"},
-    {"name": "Galaxy Buds+ (C3D4)", "brand": "SAMSUNG"},
-    {"name": "WF-1000XM5", "brand": "SONY"},
-    {"name": "WH-1000XM4", "brand": "SONY"},
-    {"name": "Knight Buds Pro 2", "uuids": ["00001101-0000-1000-8000-00805f9b34fb", "0000110b-0000-1000-8000-00805f9b34fb", "0000110e-0000-1000-8000-00805f9b34fb", "0000111e-0000-1000-8000-00805f9b34fb", "74ec2172-0bad-4d01-8f77-997b2be0722a", "fe010000-1234-5678-abcd-00805f9b34fb"], "brand": null, "note": "GitHub issue #160: Italiotech's AirPods Pro look-alike copies Apple's Beats service but does not answer Apple's L2CAP channel, so it is not Apple's"},
-    {"name": "LE_WF-1000XM5", "brand": null, "note": "the LE Audio side of Sony earbuds, which PairFree does not open"},
-    {"name": "Bose QC Earbuds II", "brand": "BOSE"},
-    {"name": "Bose NC 700 HP", "brand": "BOSE"},
-    {"name": "AirPods Pro", "brand": "APPLE"},
-    {"name": "Beats Fit Pro", "uuids": ["74ec2172-0bad-4d01-8f77-997b2be0722a"], "brand": "APPLE", "note": "Beats are known by Apple's service alone"},
-    {"name": "Beats Studio Buds +", "brand": "APPLE", "note": "Beats on Apple's chips that speak B2P are known by name, over the serial channel"},
-    {"name": "Beats Flex", "brand": "APPLE", "note": "Beats on Apple's chips that speak BCD are known by name, over the serial channel"},
-    {"name": "UA PROJECT ROCK", "brand": "JBL", "model": "UA PROJECT ROCK", "note": "Under Armour's headphones by JBL, which JBL's app sets; the name JBL's product list gives"},
-    {"name": "JBL Tune 770NC", "brand": "JBL", "model": "JBL Tune 770NC", "note": "not the Live 770NC"},
-    {"name": "JBL LIVE770NC", "brand": "JBL", "model": "JBL Live 770NC"},
-    {"name": "JBL Quantum910 Wireless", "brand": "JBL", "model": "JBL Quantum910", "note": "the name JBL's app shows"},
-    {"name": "JBL Live Buds 3", "brand": "JBL", "model": "JBL Live Buds 3"},
-    {"name": "JBL Tour Pro 3", "brand": "JBL", "model": "JBL Tour Pro 3"},
-    {"name": "soundcore Liberty 4 NC", "brand": "SOUNDCORE"},
-    {"name": "Soundcore P30i", "brand": "SOUNDCORE"},
-    {"name": "SOUNDPEATS H3", "brand": "SOUNDPEATS"},
-    {"name": "SOUNDPEATS C30", "brand": "SOUNDPEATS", "note": "GitHub issue #5"},
-    {"name": "TRUEFREE Clip C10", "brand": "SOUNDPEATS", "note": "GitHub issue #6"},
-    {"name": "Hi Listening", "brand": "SOUNDPEATS", "note": "a SOUNDPEATS model name without the brand"},
-    {"name": "QCY MeloBuds Pro", "brand": "QCY", "note": "holds Samsung's base name Buds Pro"},
-    {"name": "Melobuds ANC", "brand": "QCY", "note": "a QCY model name without the brand"},
-    {"name": "QCY AilyBuds Pro", "brand": "QCY", "note": "holds Samsung's base name Buds Pro"},
-    {"name": "QCY T13", "brand": "QCY"},
-    {"name": "1MORE PistonBuds PRO Q30", "brand": "ONEMORE", "note": "holds Samsung's base name Buds Pro"},
-    {"name": "1MORE Aero", "brand": "ONEMORE"},
-    {"name": "EarFun Air Pro 4", "brand": "EARFUN", "model": "EarFun Air Pro 4"},
-    {"name": "EarFun Free Pro 3", "brand": "EARFUN", "model": "EarFun Free Pro 3"},
-    {"name": "EarFun Air Pro 4+", "brand": "EARFUN", "model": "EarFun Air Pro 4+"},
-    {"name": "EarFun Wave Pro", "brand": "EARFUN", "model": "EarFun Wave Pro", "note": "a BES model PairFree finds but does not cover yet"},
-    {"name": "ATVEL Tune S5 ProX", "brand": "EARFUN", "model": "ATVEL Tune S5 ProX", "note": "made by EarFun, set up in EarFun's app"},
-    {"name": "Skullcandy Crusher ANC 2", "brand": "SKULLCANDY", "model": "Crusher ANC 2"},
-    {"name": "Skullcandy CRUSHER 1080 ANC", "brand": "SKULLCANDY", "model": "Crusher 1080 ANC"},
-    {"name": "Skullcandy Method 360 ANC", "brand": "SKULLCANDY", "model": "Method 360 ANC"},
-    {"name": "Push Active", "brand": "SKULLCANDY", "model": "Push Active"},
-    {"name": "Oppactive", "brand": "SKULLCANDY", "model": "Push Active"},
-    {"name": "S2IPW-P740", "brand": "SKULLCANDY", "model": "Rail ANC"},
-    {"name": "PR Buds", "brand": "JABRA", "model": "Jabra Elite 8 Active Gen 2", "note": "the firmware's own name (pelican refresh), issue #130"},
-    {"name": "Jabra Connect 5t", "brand": "JABRA", "model": "Jabra Connect 5t"},
-    {"name": "Jabra Elite 10", "brand": "JABRA", "model": "Jabra Elite 10"},
-    {"name": "Jabra Elite 10 Gen 2", "brand": "JABRA", "model": "Jabra Elite 10 Gen 2"},
-    {"name": "Jabra Elite 2", "brand": "JABRA", "model": "Jabra Elite 2"},
-    {"name": "Jabra Elite 3", "brand": "JABRA", "model": "Jabra Elite 3"},
-    {"name": "Jabra Elite 3 Active", "brand": "JABRA", "model": "Jabra Elite 3 Active"},
-    {"name": "Jabra Elite 4", "brand": "JABRA", "model": "Jabra Elite 4"},
-    {"name": "Jabra Elite 4 Active", "brand": "JABRA", "model": "Jabra Elite 4 Active"},
-    {"name": "Jabra Elite 45e", "brand": "JABRA", "model": "Jabra Elite 45e"},
-    {"name": "Jabra Elite 45h", "brand": "JABRA", "model": "Jabra Elite 45h"},
-    {"name": "Jabra Elite 5", "brand": "JABRA", "model": "Jabra Elite 5"},
-    {"name": "Jabra Elite 65e", "brand": "JABRA", "model": "Jabra Elite 65e"},
-    {"name": "Jabra Elite 65t", "brand": "JABRA", "model": "Jabra Elite 65t"},
-    {"name": "Jabra Elite 7 Active", "brand": "JABRA", "model": "Jabra Elite 7 Active"},
-    {"name": "Jabra Elite 7 Pro", "brand": "JABRA", "model": "Jabra Elite 7 Pro"},
-    {"name": "Jabra Elite 7 Sport", "brand": "JABRA", "model": "Jabra Elite 7 Sport"},
-    {"name": "Jabra Elite 75t", "brand": "JABRA", "model": "Jabra Elite 75t"},
-    {"name": "Jabra Elite 8 Active", "brand": "JABRA", "model": "Jabra Elite 8 Active"},
-    {"name": "Jabra Elite 8 Active Gen 2", "brand": "JABRA", "model": "Jabra Elite 8 Active Gen 2"},
-    {"name": "Jabra Elite 85h", "brand": "JABRA", "model": "Jabra Elite 85h"},
-    {"name": "Jabra Elite 85t", "brand": "JABRA", "model": "Jabra Elite 85t"},
-    {"name": "Jabra Elite Active 45e", "brand": "JABRA", "model": "Jabra Elite Active 45e"},
-    {"name": "Jabra Elite Active 65t", "brand": "JABRA", "model": "Jabra Elite Active 65t"},
-    {"name": "Jabra Elite Active 75t", "brand": "JABRA", "model": "Jabra Elite Active 75t"},
-    {"name": "Jabra Elite Flex", "brand": "JABRA", "model": "Jabra Elite Flex"},
-    {"name": "Jabra Evolve 65e", "brand": "JABRA", "model": "Jabra Evolve 65e"},
-    {"name": "Jabra Evolve 65t", "brand": "JABRA", "model": "Jabra Evolve 65t"},
-    {"name": "Jabra Evolve2 55", "brand": "JABRA", "model": "Jabra Evolve2 55"},
-    {"name": "Jabra Evolve2 65", "brand": "JABRA", "model": "Jabra Evolve2 65"},
-    {"name": "Jabra Evolve2 65 Flex", "brand": "JABRA", "model": "Jabra Evolve2 65 Flex"},
-    {"name": "Jabra Evolve2 75", "brand": "JABRA", "model": "Jabra Evolve2 75"},
-    {"name": "Jabra Evolve2 85", "brand": "JABRA", "model": "Jabra Evolve2 85"},
-    {"name": "Jabra Evolve2 Buds", "brand": "JABRA", "model": "Jabra Evolve2 Buds"},
-    {"name": "Jabra Speak2 75", "brand": "JABRA", "model": "Jabra Speak2 75"},
-    {"name": "Everest Elite 100", "brand": "JBL", "model": "JBL Everest Elite 100"},
-    {"name": "Everest Elite 150NC", "brand": "JBL", "model": "JBL Everest Elite 150NC"},
-    {"name": "Everest Elite 300", "brand": "JBL", "model": "JBL Everest Elite 300"},
-    {"name": "Everest Elite 700", "brand": "JBL", "model": "JBL Everest Elite 700"},
-    {"name": "Everest Elite 750NC", "brand": "JBL", "model": "JBL Everest Elite 750NC"},
-    {"name": "Reflect Aware", "brand": "JBL", "model": "JBL Reflect Aware"},
-    {"name": "SOUNDPEATS Watch 4", "brand": null}
+    {
+      "name": "AMIRON 300",
+      "brand": "BEYERDYNAMIC",
+      "model": "AMIRON 300"
+    },
+    {
+      "name": "Amiron wireless",
+      "brand": "BEYERDYNAMIC",
+      "model": "Amiron wireless"
+    },
+    {
+      "name": "beyerdynamic MMX 130",
+      "brand": "BEYERDYNAMIC",
+      "model": "MMX 130 wireless"
+    },
+    {
+      "name": "Blue BYRD ANC (2nd gen.)",
+      "brand": "BEYERDYNAMIC",
+      "model": "Blue Byrd ANC (2nd gen.)"
+    },
+    {
+      "name": "Blue BYRD",
+      "brand": "BEYERDYNAMIC",
+      "model": "Blue Byrd"
+    },
+    {
+      "name": "Renamed headset",
+      "uuids": [
+        "54943f52-bdfd-48a0-855a-3b5471a6b4ab"
+      ],
+      "brand": "BEYERDYNAMIC"
+    },
+    {
+      "name": "My headphones",
+      "uuids": [
+        "00000000-deca-fade-deca-deafdecacaff",
+        "00001101-0000-1000-8000-00805f9b34fb",
+        "00001108-0000-1000-8000-00805f9b34fb",
+        "0000110b-0000-1000-8000-00805f9b34fb",
+        "0000110e-0000-1000-8000-00805f9b34fb",
+        "0000111e-0000-1000-8000-00805f9b34fb",
+        "9b26d8c0-a8ed-440b-95b0-c4714a518bcc"
+      ],
+      "brand": "BOSE",
+      "note": "GitHub issue #324: a Bose QC 45 renamed by its owner listed no service of Bose's app (FEBE, FDD2, Bragi); its BMAP record together with the service 9b26d8c0 identifies it (the real name was not kept in the report)"
+    },
+    {
+      "name": "My headphones",
+      "uuids": [
+        "00000000-deca-fade-deca-deafdecacaff",
+        "00001101-0000-1000-8000-00805f9b34fb"
+      ],
+      "brand": null,
+      "note": "BMAP's record alone is a Qualcomm default (Sony, Jabra and Skullcandy list it too), so it does not decide"
+    },
+    {
+      "name": "LE-BoseRom",
+      "uuids": [
+        "00000000-deca-fade-deca-deafdecacaff",
+        "0000eb03-d102-11e1-9b23-00025b00a5a5",
+        "85dbf2f9-73e3-43f5-a129-971b91c72f1e"
+      ],
+      "brand": "BOSE",
+      "note": "GitHub issue #400: a Bose QuietComfort Earbuds whose Bluetooth name is LE-BoseRom (class 0x0418); the name splits into words LE and BOSEROM, so the brand word Bose did not match; BoseRom is now one of Bose's brand words (a whole word, so no other brand's names change), and its services (BMAP and two of its own, none of FEBE, FDD2 or Bragi) do not decide"
+    },
+    {
+      "name": "Space Travel 2",
+      "brand": "MOONDROP",
+      "model": "Space Travel 2"
+    },
+    {
+      "name": "MOONDROP Pudding",
+      "brand": "MOONDROP",
+      "model": "MOONDROP Pudding"
+    },
+    {
+      "name": "Moondrop Golden Ages 2",
+      "brand": "MOONDROP",
+      "model": "Moondrop Golden Ages 2"
+    },
+    {
+      "name": "Baseus Bowie MH1",
+      "brand": "BASEUS",
+      "model": "Baseus Bowie MH1"
+    },
+    {
+      "name": "Bowie MH1",
+      "brand": "BASEUS",
+      "model": "Baseus Bowie MH1"
+    },
+    {
+      "name": "Bowie MC2 NC",
+      "brand": "BASEUS",
+      "model": "Baseus Bowie MC2 NC"
+    },
+    {
+      "name": "Bowie H1",
+      "brand": "BASEUS",
+      "model": "Bowie H1"
+    },
+    {
+      "name": "Bowie P1",
+      "brand": "BASEUS",
+      "model": "Bowie P1"
+    },
+    {
+      "name": "Baseus Bowie EZ10",
+      "brand": "BASEUS",
+      "model": "Bowie EZ10",
+      "note": "GitHub issue #228: the app lists it as Bowie EZ10, the earbuds say Baseus Bowie EZ10, and BaseusModels.fromName finds only the exact name, so PairFree said it could not control them"
+    },
+    {
+      "name": "Sleep SK1",
+      "brand": "BASEUS",
+      "model": "Baseus Sleep SK1"
+    },
+    {
+      "name": "Dell WL3024",
+      "brand": "DELL"
+    },
+    {
+      "name": "Dell WL5024",
+      "brand": "DELL"
+    },
+    {
+      "name": "Dell WL7024",
+      "brand": "DELL"
+    },
+    {
+      "name": "Dell EB525",
+      "brand": "DELL"
+    },
+    {
+      "name": "Dell SL525",
+      "brand": "DELL"
+    },
+    {
+      "name": "Dell WL327",
+      "brand": "DELL"
+    },
+    {
+      "name": "Dell WL527",
+      "brand": "DELL"
+    },
+    {
+      "name": "Dell WL727",
+      "brand": "DELL"
+    },
+    {
+      "name": "Dell WL127",
+      "brand": "DELL"
+    },
+    {
+      "name": "LEA-Dell WL5024 Headset",
+      "brand": "DELL"
+    },
+    {
+      "name": "Dell Laptop",
+      "brand": null
+    },
+    {
+      "name": "Galaxy Fit3",
+      "brand": null
+    },
+    {
+      "name": "Galaxy Ring",
+      "brand": null
+    },
+    {
+      "name": "OPPO Band 2",
+      "brand": null
+    },
+    {
+      "name": "OnePlus Pad",
+      "brand": null
+    },
+    {
+      "name": "Pixel Tablet",
+      "brand": null
+    },
+    {
+      "name": "HUAWEI FreeBuds Pro 3",
+      "brand": "HUAWEI"
+    },
+    {
+      "name": "HUAWEI FreeBuds 5i",
+      "brand": "HUAWEI"
+    },
+    {
+      "name": "HUAWEI FreeClip",
+      "brand": "HUAWEI"
+    },
+    {
+      "name": "HUAWEI FreeLace Pro",
+      "brand": "HUAWEI"
+    },
+    {
+      "name": "HONOR FlyPods 3",
+      "brand": "HUAWEI"
+    },
+    {
+      "name": "HUAWEI Eyewear II",
+      "brand": "HUAWEI"
+    },
+    {
+      "name": "HUAWEI FreeBuds Pro 9",
+      "brand": "HUAWEI"
+    },
+    {
+      "name": "HUAWEI Watch GT 4",
+      "brand": null
+    },
+    {
+      "name": "HUAWEI P60 Pro",
+      "brand": null
+    },
+    {
+      "name": "Fairbuds",
+      "brand": "FAIRBUDS",
+      "model": "Fairbuds"
+    },
+    {
+      "name": "Fairbuds 2",
+      "uuids": [
+        "00000000-0000-0000-0099-aabbccddeeff"
+      ],
+      "brand": "FAIRBUDS",
+      "model": "Fairbuds 2"
+    },
+    {
+      "name": "Fairbuds XL",
+      "uuids": [
+        "00001107-d102-11e1-9b23-00025b00a5a5"
+      ],
+      "brand": "FAIRBUDS",
+      "model": "Fairbuds XL"
+    },
+    {
+      "name": "Fairbuds case",
+      "brand": null
+    },
+    {
+      "name": "Unknown audio",
+      "uuids": [
+        "5052494d-2dab-0341-6972-6f6861424c45"
+      ],
+      "brand": null
+    },
+    {
+      "name": "Melomania 1+",
+      "brand": "CAMBRIDGE",
+      "model": "Melomania 1+"
+    },
+    {
+      "name": "Melomania Touch",
+      "uuids": [
+        "00001107-D102-11E1-9B23-00025B00A5A5"
+      ],
+      "brand": "CAMBRIDGE",
+      "model": "Melomania Touch"
+    },
+    {
+      "name": "Melomania A100",
+      "brand": "CAMBRIDGE",
+      "model": "Melomania A100"
+    },
+    {
+      "name": "Melomania A100 SE",
+      "brand": "CAMBRIDGE",
+      "model": "Melomania A100 SE"
+    },
+    {
+      "name": "Melomania M100",
+      "brand": "CAMBRIDGE",
+      "model": "Melomania M100"
+    },
+    {
+      "name": "Melomania T100",
+      "brand": "CAMBRIDGE",
+      "model": "Melomania M100"
+    },
+    {
+      "name": "Melomania P100",
+      "brand": "CAMBRIDGE",
+      "model": "Melomania P100"
+    },
+    {
+      "name": "Melomania P100 SE",
+      "brand": "CAMBRIDGE",
+      "model": "Melomania P100 SE"
+    },
+    {
+      "name": "Melomania X100",
+      "brand": "CAMBRIDGE",
+      "model": "Melomania X100"
+    },
+    {
+      "name": "MARS",
+      "brand": "SENNHEISER",
+      "model": "Momentum 4 Wireless"
+    },
+    {
+      "name": "M4AEBT Black",
+      "brand": "SENNHEISER",
+      "model": "Momentum 4 Wireless"
+    },
+    {
+      "name": "MTW4 Black Copper",
+      "brand": "SENNHEISER",
+      "model": "Momentum True Wireless 4"
+    },
+    {
+      "name": "APHRODITE",
+      "brand": "SENNHEISER",
+      "model": "Accentum Plus"
+    },
+    {
+      "name": "M5AEBT",
+      "brand": "SENNHEISER",
+      "model": "Momentum 5 Wireless"
+    },
+    {
+      "name": "MOMENTUM 3",
+      "brand": "SENNHEISER",
+      "model": "Momentum 3 Wireless"
+    },
+    {
+      "name": "PXC 550",
+      "brand": "SENNHEISER",
+      "model": "PXC 550"
+    },
+    {
+      "name": "PXC 550-II",
+      "brand": "SENNHEISER",
+      "model": "PXC 550-II"
+    },
+    {
+      "name": "CX 350BT",
+      "brand": "SENNHEISER",
+      "model": "CX 350BT"
+    },
+    {
+      "name": "HD 250BT",
+      "brand": "SENNHEISER",
+      "model": "HD 250BT"
+    },
+    {
+      "name": "HD 350BT",
+      "brand": "SENNHEISER",
+      "model": "HD 350BT"
+    },
+    {
+      "name": "HD 450BT",
+      "brand": "SENNHEISER",
+      "model": "HD 450BT"
+    },
+    {
+      "name": "HD 450SE",
+      "brand": "SENNHEISER",
+      "model": "HD 450SE"
+    },
+    {
+      "name": "HD 458BT",
+      "brand": "SENNHEISER",
+      "model": "HD 458BT"
+    },
+    {
+      "name": "IE 80S BT",
+      "brand": "SENNHEISER",
+      "model": "IE 80S BT"
+    },
+    {
+      "name": "CX 400BT TW",
+      "brand": "SENNHEISER",
+      "model": "CX 400BT True Wireless"
+    },
+    {
+      "name": "MOMENTUM TW",
+      "brand": "SENNHEISER",
+      "model": "Momentum True Wireless"
+    },
+    {
+      "name": "MOMENTUM TW 2",
+      "brand": "SENNHEISER",
+      "model": "Momentum True Wireless 2"
+    },
+    {
+      "name": "Headphones",
+      "uuids": [
+        "A2129FF3-081B-4C45-8AFE-469D9C4842EC"
+      ],
+      "brand": "SENNHEISER"
+    },
+    {
+      "name": "Headphones",
+      "uuids": [
+        "A2129FF3-081B-4C45-8AFE-469D9C4842EB"
+      ],
+      "brand": "SENNHEISER"
+    },
+    {
+      "name": "Headphones",
+      "uuids": [
+        "1DDCE62A-ECB1-4455-8153-0743C87AEC9F"
+      ],
+      "brand": "SENNHEISER"
+    },
+    {
+      "name": "Other GAIA headset",
+      "uuids": [
+        "00001107-D102-11E1-9B23-00025B00A5A5"
+      ],
+      "brand": null
+    },
+    {
+      "name": "Pixel Buds Pro",
+      "uuids": [
+        "00001101-0000-1000-8000-00805f9b34fb"
+      ],
+      "brand": "PIXEL",
+      "model": "Pixel Buds Pro",
+      "note": "GitHub issue #4: was taken for Galaxy Buds Pro"
+    },
+    {
+      "name": "Pixel Buds Pro 2",
+      "uuids": [
+        "25e97ff7-24ce-4c4c-8951-f764a708f7b5"
+      ],
+      "brand": "PIXEL",
+      "model": "Pixel Buds Pro 2"
+    },
+    {
+      "name": "Pixel Buds A-Series",
+      "brand": "PIXEL",
+      "model": "Pixel Buds A-Series"
+    },
+    {
+      "name": "Pixel Buds",
+      "brand": "PIXEL",
+      "model": "Pixel Buds"
+    },
+    {
+      "name": "Pixel Buds",
+      "uuids": [
+        "1949e969-995a-412b-a0c4-122368f4fa04",
+        "81c2e72a-0591-443e-a1ff-05f988593351",
+        "f8d1fbe4-7966-4334-8024-ff96c9330e15"
+      ],
+      "brand": "PIXEL",
+      "note": "GitHub issue #379: the original Pixel Buds (2017) share the 2020 model's name and were given its serial channel, which they refuse; PixelModels.isFirstGeneration tells them apart and PairFree lists them as not controllable"
+    },
+    {
+      "name": "Pixel Buds 2a",
+      "brand": "PIXEL",
+      "model": "Pixel Buds 2a"
+    },
+    {
+      "name": "Pixel Watch 3",
+      "brand": null,
+      "note": "Google's watch, not earbuds"
+    },
+    {
+      "name": "OnePlus Buds Pro 2",
+      "brand": "ONEPLUS",
+      "note": "holds Samsung's base name Buds Pro, but the HeyMelody catalog names it"
+    },
+    {
+      "name": "OPPO Enco X3",
+      "brand": "ONEPLUS"
+    },
+    {
+      "name": "OnePlus Nord Watch",
+      "brand": null,
+      "note": "OnePlus word, no earbuds model in the HeyMelody catalog: listed as nothing"
+    },
+    {
+      "name": "Redmi Buds 4 Pro",
+      "brand": null
+    },
+    {
+      "name": "Buds Pro",
+      "brand": "NOTHING",
+      "note": "the name CMF's Buds Pro carries: exact model name, no brand word"
+    },
+    {
+      "name": "CMF Buds Pro 2",
+      "brand": "NOTHING",
+      "note": "holds Samsung's base name Buds Pro"
+    },
+    {
+      "name": "Nothing Ear",
+      "uuids": [
+        "AEAC4A03-DFF5-498F-843A-34487CF133EB",
+        "0000079A-D102-11E1-9B23-00025B00A5A5"
+      ],
+      "brand": "NOTHING",
+      "note": "GitHub issue #30: two brands' services on one device are told apart by the name"
+    },
+    {
+      "name": "Nothing Ear",
+      "uuids": [
+        "0000079A-D102-11E1-9B23-00025B00A5A5"
+      ],
+      "brand": "NOTHING",
+      "note": "GitHub issue #30: OnePlus's service alone does not outweigh another brand's name"
+    },
+    {
+      "name": "realme Buds Air 5 Pro",
+      "brand": "ONEPLUS",
+      "note": "realme Link's model (data/oneplus/realme.json): the realme word is the brand word"
+    },
+    {
+      "name": "realme Buds T110",
+      "uuids": [
+        "0000079A-D102-11E1-9B23-00025B00A5A5"
+      ],
+      "brand": "ONEPLUS",
+      "note": "realme Link opens the protocol's own service for this model"
+    },
+    {
+      "name": "DIZO Buds Z Power",
+      "brand": "ONEPLUS"
+    },
+    {
+      "name": "realme Watch 3",
+      "brand": null,
+      "note": "realme's watch, not earbuds"
+    },
+    {
+      "name": "OnePlus Buds 4",
+      "uuids": [
+        "0000079A-D102-11E1-9B23-00025B00A5A5"
+      ],
+      "brand": "ONEPLUS"
+    },
+    {
+      "name": "Nothing Ear (2)",
+      "brand": "NOTHING"
+    },
+    {
+      "name": "Ear (2)",
+      "brand": "NOTHING"
+    },
+    {
+      "name": "Galaxy Buds Pro (A1B2)",
+      "brand": "SAMSUNG"
+    },
+    {
+      "name": "Galaxy Buds2 Pro",
+      "brand": "SAMSUNG"
+    },
+    {
+      "name": "Galaxy Buds+ (C3D4)",
+      "brand": "SAMSUNG"
+    },
+    {
+      "name": "WF-1000XM5",
+      "brand": "SONY"
+    },
+    {
+      "name": "WH-1000XM4",
+      "brand": "SONY"
+    },
+    {
+      "name": "Knight Buds Pro 2",
+      "uuids": [
+        "00001101-0000-1000-8000-00805f9b34fb",
+        "0000110b-0000-1000-8000-00805f9b34fb",
+        "0000110e-0000-1000-8000-00805f9b34fb",
+        "0000111e-0000-1000-8000-00805f9b34fb",
+        "74ec2172-0bad-4d01-8f77-997b2be0722a",
+        "fe010000-1234-5678-abcd-00805f9b34fb"
+      ],
+      "brand": null,
+      "note": "GitHub issue #160: Italiotech's AirPods Pro look-alike copies Apple's Beats service but does not answer Apple's L2CAP channel, so it is not Apple's"
+    },
+    {
+      "name": "LE_WF-1000XM5",
+      "brand": null,
+      "note": "the LE Audio side of Sony earbuds, which PairFree does not open"
+    },
+    {
+      "name": "Bose QC Earbuds II",
+      "brand": "BOSE"
+    },
+    {
+      "name": "Bose NC 700 HP",
+      "brand": "BOSE"
+    },
+    {
+      "name": "AirPods Pro",
+      "brand": "APPLE"
+    },
+    {
+      "name": "Beats Fit Pro",
+      "uuids": [
+        "74ec2172-0bad-4d01-8f77-997b2be0722a"
+      ],
+      "brand": "APPLE",
+      "note": "Beats are known by Apple's service alone"
+    },
+    {
+      "name": "Beats Studio Buds +",
+      "brand": "APPLE",
+      "note": "Beats on Apple's chips that speak B2P are known by name, over the serial channel"
+    },
+    {
+      "name": "Beats Flex",
+      "brand": "APPLE",
+      "note": "Beats on Apple's chips that speak BCD are known by name, over the serial channel"
+    },
+    {
+      "name": "UA PROJECT ROCK",
+      "brand": "JBL",
+      "model": "UA PROJECT ROCK",
+      "note": "Under Armour's headphones by JBL, which JBL's app sets; the name JBL's product list gives"
+    },
+    {
+      "name": "JBL Tune 770NC",
+      "brand": "JBL",
+      "model": "JBL Tune 770NC",
+      "note": "not the Live 770NC"
+    },
+    {
+      "name": "JBL LIVE770NC",
+      "brand": "JBL",
+      "model": "JBL Live 770NC"
+    },
+    {
+      "name": "JBL Quantum910 Wireless",
+      "brand": "JBL",
+      "model": "JBL Quantum910",
+      "note": "the name JBL's app shows"
+    },
+    {
+      "name": "JBL Live Buds 3",
+      "brand": "JBL",
+      "model": "JBL Live Buds 3"
+    },
+    {
+      "name": "JBL Tour Pro 3",
+      "brand": "JBL",
+      "model": "JBL Tour Pro 3"
+    },
+    {
+      "name": "soundcore Liberty 4 NC",
+      "brand": "SOUNDCORE"
+    },
+    {
+      "name": "Soundcore P30i",
+      "brand": "SOUNDCORE"
+    },
+    {
+      "name": "SOUNDPEATS H3",
+      "brand": "SOUNDPEATS"
+    },
+    {
+      "name": "SOUNDPEATS C30",
+      "brand": "SOUNDPEATS",
+      "note": "GitHub issue #5"
+    },
+    {
+      "name": "TRUEFREE Clip C10",
+      "brand": "SOUNDPEATS",
+      "note": "GitHub issue #6"
+    },
+    {
+      "name": "Hi Listening",
+      "brand": "SOUNDPEATS",
+      "note": "a SOUNDPEATS model name without the brand"
+    },
+    {
+      "name": "QCY MeloBuds Pro",
+      "brand": "QCY",
+      "note": "holds Samsung's base name Buds Pro"
+    },
+    {
+      "name": "Melobuds ANC",
+      "brand": "QCY",
+      "note": "a QCY model name without the brand"
+    },
+    {
+      "name": "QCY AilyBuds Pro",
+      "brand": "QCY",
+      "note": "holds Samsung's base name Buds Pro"
+    },
+    {
+      "name": "QCY T13",
+      "brand": "QCY"
+    },
+    {
+      "name": "1MORE PistonBuds PRO Q30",
+      "brand": "ONEMORE",
+      "note": "holds Samsung's base name Buds Pro"
+    },
+    {
+      "name": "1MORE Aero",
+      "brand": "ONEMORE"
+    },
+    {
+      "name": "EarFun Air Pro 4",
+      "brand": "EARFUN",
+      "model": "EarFun Air Pro 4"
+    },
+    {
+      "name": "EarFun Free Pro 3",
+      "brand": "EARFUN",
+      "model": "EarFun Free Pro 3"
+    },
+    {
+      "name": "EarFun Air Pro 4+",
+      "brand": "EARFUN",
+      "model": "EarFun Air Pro 4+"
+    },
+    {
+      "name": "EarFun Wave Pro",
+      "brand": "EARFUN",
+      "model": "EarFun Wave Pro",
+      "note": "a BES model PairFree finds but does not cover yet"
+    },
+    {
+      "name": "ATVEL Tune S5 ProX",
+      "brand": "EARFUN",
+      "model": "ATVEL Tune S5 ProX",
+      "note": "made by EarFun, set up in EarFun's app"
+    },
+    {
+      "name": "Skullcandy Crusher ANC 2",
+      "brand": "SKULLCANDY",
+      "model": "Crusher ANC 2"
+    },
+    {
+      "name": "Skullcandy CRUSHER 1080 ANC",
+      "brand": "SKULLCANDY",
+      "model": "Crusher 1080 ANC"
+    },
+    {
+      "name": "Skullcandy Method 360 ANC",
+      "brand": "SKULLCANDY",
+      "model": "Method 360 ANC"
+    },
+    {
+      "name": "Push Active",
+      "brand": "SKULLCANDY",
+      "model": "Push Active"
+    },
+    {
+      "name": "Oppactive",
+      "brand": "SKULLCANDY",
+      "model": "Push Active"
+    },
+    {
+      "name": "S2IPW-P740",
+      "brand": "SKULLCANDY",
+      "model": "Rail ANC"
+    },
+    {
+      "name": "PR Buds",
+      "brand": "JABRA",
+      "model": "Jabra Elite 8 Active Gen 2",
+      "note": "the firmware's own name (pelican refresh), issue #130"
+    },
+    {
+      "name": "Jabra Connect 5t",
+      "brand": "JABRA",
+      "model": "Jabra Connect 5t"
+    },
+    {
+      "name": "Jabra Elite 10",
+      "brand": "JABRA",
+      "model": "Jabra Elite 10"
+    },
+    {
+      "name": "Jabra Elite 10 Gen 2",
+      "brand": "JABRA",
+      "model": "Jabra Elite 10 Gen 2"
+    },
+    {
+      "name": "Jabra Elite 2",
+      "brand": "JABRA",
+      "model": "Jabra Elite 2"
+    },
+    {
+      "name": "Jabra Elite 3",
+      "brand": "JABRA",
+      "model": "Jabra Elite 3"
+    },
+    {
+      "name": "Jabra Elite 3 Active",
+      "brand": "JABRA",
+      "model": "Jabra Elite 3 Active"
+    },
+    {
+      "name": "Jabra Elite 4",
+      "brand": "JABRA",
+      "model": "Jabra Elite 4"
+    },
+    {
+      "name": "Jabra Elite 4 Active",
+      "brand": "JABRA",
+      "model": "Jabra Elite 4 Active"
+    },
+    {
+      "name": "Jabra Elite 45e",
+      "brand": "JABRA",
+      "model": "Jabra Elite 45e"
+    },
+    {
+      "name": "Jabra Elite 45h",
+      "brand": "JABRA",
+      "model": "Jabra Elite 45h"
+    },
+    {
+      "name": "Jabra Elite 5",
+      "brand": "JABRA",
+      "model": "Jabra Elite 5"
+    },
+    {
+      "name": "Jabra Elite 65e",
+      "brand": "JABRA",
+      "model": "Jabra Elite 65e"
+    },
+    {
+      "name": "Jabra Elite 65t",
+      "brand": "JABRA",
+      "model": "Jabra Elite 65t"
+    },
+    {
+      "name": "Jabra Elite 7 Active",
+      "brand": "JABRA",
+      "model": "Jabra Elite 7 Active"
+    },
+    {
+      "name": "Jabra Elite 7 Pro",
+      "brand": "JABRA",
+      "model": "Jabra Elite 7 Pro"
+    },
+    {
+      "name": "Jabra Elite 7 Sport",
+      "brand": "JABRA",
+      "model": "Jabra Elite 7 Sport"
+    },
+    {
+      "name": "Jabra Elite 75t",
+      "brand": "JABRA",
+      "model": "Jabra Elite 75t"
+    },
+    {
+      "name": "Jabra Elite 8 Active",
+      "brand": "JABRA",
+      "model": "Jabra Elite 8 Active"
+    },
+    {
+      "name": "Jabra Elite 8 Active Gen 2",
+      "brand": "JABRA",
+      "model": "Jabra Elite 8 Active Gen 2"
+    },
+    {
+      "name": "Jabra Elite 85h",
+      "brand": "JABRA",
+      "model": "Jabra Elite 85h"
+    },
+    {
+      "name": "Jabra Elite 85t",
+      "brand": "JABRA",
+      "model": "Jabra Elite 85t"
+    },
+    {
+      "name": "Jabra Elite Active 45e",
+      "brand": "JABRA",
+      "model": "Jabra Elite Active 45e"
+    },
+    {
+      "name": "Jabra Elite Active 65t",
+      "brand": "JABRA",
+      "model": "Jabra Elite Active 65t"
+    },
+    {
+      "name": "Jabra Elite Active 75t",
+      "brand": "JABRA",
+      "model": "Jabra Elite Active 75t"
+    },
+    {
+      "name": "Jabra Elite Flex",
+      "brand": "JABRA",
+      "model": "Jabra Elite Flex"
+    },
+    {
+      "name": "Jabra Evolve 65e",
+      "brand": "JABRA",
+      "model": "Jabra Evolve 65e"
+    },
+    {
+      "name": "Jabra Evolve 65t",
+      "brand": "JABRA",
+      "model": "Jabra Evolve 65t"
+    },
+    {
+      "name": "Jabra Evolve2 55",
+      "brand": "JABRA",
+      "model": "Jabra Evolve2 55"
+    },
+    {
+      "name": "Jabra Evolve2 65",
+      "brand": "JABRA",
+      "model": "Jabra Evolve2 65"
+    },
+    {
+      "name": "Jabra Evolve2 65 Flex",
+      "brand": "JABRA",
+      "model": "Jabra Evolve2 65 Flex"
+    },
+    {
+      "name": "Jabra Evolve2 75",
+      "brand": "JABRA",
+      "model": "Jabra Evolve2 75"
+    },
+    {
+      "name": "Jabra Evolve2 85",
+      "brand": "JABRA",
+      "model": "Jabra Evolve2 85"
+    },
+    {
+      "name": "Jabra Evolve2 Buds",
+      "brand": "JABRA",
+      "model": "Jabra Evolve2 Buds"
+    },
+    {
+      "name": "Jabra Speak2 75",
+      "brand": "JABRA",
+      "model": "Jabra Speak2 75"
+    },
+    {
+      "name": "Everest Elite 100",
+      "brand": "JBL",
+      "model": "JBL Everest Elite 100"
+    },
+    {
+      "name": "Everest Elite 150NC",
+      "brand": "JBL",
+      "model": "JBL Everest Elite 150NC"
+    },
+    {
+      "name": "Everest Elite 300",
+      "brand": "JBL",
+      "model": "JBL Everest Elite 300"
+    },
+    {
+      "name": "Everest Elite 700",
+      "brand": "JBL",
+      "model": "JBL Everest Elite 700"
+    },
+    {
+      "name": "Everest Elite 750NC",
+      "brand": "JBL",
+      "model": "JBL Everest Elite 750NC"
+    },
+    {
+      "name": "Reflect Aware",
+      "brand": "JBL",
+      "model": "JBL Reflect Aware"
+    },
+    {
+      "name": "SOUNDPEATS Watch 4",
+      "brand": null
+    }
   ]
 }

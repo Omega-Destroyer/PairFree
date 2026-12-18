@@ -21,6 +21,8 @@ public data class EarbudState(
     val noiseModeValues: List<Int>? = null,
     /** JBL's PairingStatus: 1 when the earbuds take commands, 0 while they do not; null before they say or for other brands. */
     val pairing: Int? = null,
+    /** Product name read from the accessory when its protocol reports a model identity. */
+    val modelName: String? = null,
 ) {
     /** Applies one received frame. Frames that are not replies the app understands are ignored. */
     public fun update(frame: Frame): EarbudState {

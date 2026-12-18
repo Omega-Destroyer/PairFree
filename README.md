@@ -33,7 +33,7 @@ does what the Android app does for the same earbuds, in a window made for a mous
 | **Windows** 10 or 11, 64-bit | `PairFree.exe` from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). Put it anywhere and run it. |
 | **Linux**, 64-bit, with GTK 4 and BlueZ | `PairFree-<version>-linux-x86_64.tar.gz` from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). Unpack it and run `./PairFree`, or `./install.sh`, which checks the libraries and adds a menu entry. See [PairFree for Linux](docs/LINUX.md). |
 
-Latest release: v0.24.2. Your earbuds must be paired in the phone's or computer's Bluetooth settings first. A few brands need a newer Android:
+Latest release: v0.30.0. Your earbuds must be paired in the phone's or computer's Bluetooth settings first. A few brands need a newer Android:
 AirPods need Android 17, or one of the few phones on Android 16 that already open their settings channel
 ([AirPods and Beats](docs/devices/apple.md)); they are not on Windows or Linux.
 
@@ -101,7 +101,7 @@ the one-liner, pinned to a release's tag, which fetches that installer from this
 and installs only when the signature verifies against PairFree's release key:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.24.2/tools/install_linux.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.30.0/tools/install_linux.sh | sh
 ```
 
 It needs GTK 4 and BlueZ, which every mainstream desktop has, and the earbuds paired in the system's Bluetooth settings.
@@ -155,20 +155,12 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Fairphone](docs/devices/fairbuds.md) | 5 | — |
 | [Moondrop](docs/devices/moondrop.md) | 80 | Space Travel 2, MOONDROP PILL |
 | [Yandex](docs/devices/yandex.md) | 1 | — |
-| **Total: 23 brands** | **1208** | **55 tried** |
+| [Beyerdynamic](docs/devices/beyerdynamic.md) | 22 | — |
+| [Teufel](docs/devices/teufel.md) | 24 | — |
+| [Motorola](docs/devices/motorola.md) | 8 | — |
+| [KZ](docs/devices/kz.md) | 2 | — |
+| **Total: 27 brands** | **1264** | **55 tried** |
 <!-- devices-summary:end -->
-
-## Coming next
-
-Brands PairFree does not support yet, in the order they are planned:
-
-1. Motorola (Moto Buds)
-2. Technics
-3. Beyerdynamic
-4. EPOS
-5. AUKEY
-
-If you own a pair and want to help test one, [open an issue](https://github.com/Omega-Destroyer/PairFree/issues).
 
 ## Help add your model
 
@@ -230,6 +222,10 @@ Each brand also has a page on the [web site](https://omega-destroyer.github.io/P
 - [Open-source HUAWEI AI Life alternative for FreeBuds](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
 - [HeyMelody and realme Link alternative for earbuds](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
 - [Open-source Alice AI alternative](https://omega-destroyer.github.io/PairFree/open-source-yandex-app/)
+- [Open-source Beyerdynamic app alternative](https://omega-destroyer.github.io/PairFree/open-source-beyerdynamic-app/)
+- [Open-source Teufel Go alternative](https://omega-destroyer.github.io/PairFree/open-source-teufel-app/)
+- [Open-source Moto Buds alternative](https://omega-destroyer.github.io/PairFree/open-source-motorola-app/)
+- [Open-source KZ Audio alternative](https://omega-destroyer.github.io/PairFree/open-source-kz-app/)
 <!-- site-links:end -->
 
 ## Is this allowed?
@@ -256,7 +252,7 @@ be read promptly and anything that is your protected material will be removed. A
 PairFree will use it and credit you.
 
 PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing (and its
-CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO, Baseus, Dell, Fairphone, Moondrop or Yandex.
+CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic, Teufel, Motorola or KZ.
 
 ## Credits
 

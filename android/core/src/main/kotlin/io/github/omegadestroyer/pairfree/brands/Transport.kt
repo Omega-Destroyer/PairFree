@@ -95,6 +95,12 @@ interface GattChannel : ControlLink {
     val mtu: Int
 }
 
+/** A GATT property channel across services, with caller-supplied aliases for full characteristic UUIDs. */
+interface PropertyGattChannel : ControlLink {
+    val readable: Set<Int>
+    val writable: Set<Int>
+}
+
 /** QCY earbuds as a scan found them: their LE side, and the advert that names the model. */
 class QcyFound(val target: LeTarget, val advert: QcyAdvert)
 
@@ -160,6 +166,9 @@ interface Transport {
 
     /** QCY's kind of channel: a service whose characteristics are each read, written and notified on their own ([io.github.omegadestroyer.pairfree.protocol.GattEnvelope]). */
     fun envelopeGatt(target: LeTarget, service: String, log: (String) -> Unit): ControlLink
+
+    fun propertyGatt(target: LeTarget, aliases: Map<Int, String>, log: (String) -> Unit): PropertyGattChannel =
+        throw IOException("GATT property access is unavailable on this system")
 
     /** The AirPods' channel (classic L2CAP), where [opensAppleChannel]. */
     fun appleChannel(address: String, log: (String) -> Unit): ControlLink

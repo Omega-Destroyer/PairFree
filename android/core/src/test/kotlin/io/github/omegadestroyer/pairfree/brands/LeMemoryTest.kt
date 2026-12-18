@@ -114,7 +114,7 @@ class LeMemoryTest {
     }
 
     @Test
-    fun theScanTakesOverAfterTheRememberedTimeout() {
+    fun aSlowRememberedAddressIsNotCutOffButALaterScanStillWins() {
         val transport = FakeTransport()
         val (link, directChannel) = race(transport, scanDelayMs = 1_200, directConnect = { delay(5_000) })
 
@@ -130,5 +130,14 @@ class LeMemoryTest {
 
         assertNull(link)
         assertTrue(transport.forgotten)
+    }
+
+    @Test
+    fun aRememberedAddressThatTakesSecondsStillConnectsWhenTheScanFindsNothing() {
+        val transport = FakeTransport()
+        val (link, _) = race(transport, scanDelayMs = 10, directConnect = { delay(2_500) }, scanFound = false)
+
+        assertTrue(link != null)
+        assertTrue(!transport.forgotten)
     }
 }

@@ -1,6 +1,6 @@
 # Beyerdynamic virtual Bluetooth testing
 
-PairFree Dev ran on an Android API 37 emulator. Bumble peers registered with the emulator's Bluetooth simulator and paired through Android Settings. Each peer advertised the model's app-derived service and supplied synthetic replies. The captured outbound frames below came from the running PairFree app. Physical firmware acceptance remains unverified.
+PairFree Dev ran on an Android API 37 emulator. Bumble peers registered with the emulator's Bluetooth simulator and paired through Android Settings. Each peer advertised the model's app-derived service and supplied synthetic replies. The captured outbound frames below came from the running PairFree app. Physical firmware acceptance remains unverified; no Beyerdynamic model has been tried on any device yet.
 
 | Model | Exercised in PairFree |
 | --- | --- |
@@ -15,7 +15,7 @@ PairFree Dev ran on an Android API 37 emulator. Bumble peers registered with the
 
 - PairFree identified the model from reply `00 = 07`. The Home screen displayed firmware 1.0.5 and three battery values supplied by the fixture.
 - Changing the left double press from Play/pause to None sent `FF 04 00 08 2E 50 22 5A 01 00 02 03 21 01 22 02`. The other three assignments kept their original bytes. PairFree followed with `59` for readback.
-- Selecting Bass Boost sent `45 06`. Editing the 150 Hz band subsequently sent `47 00 57 00 00 00 00 00 00 00 00`, selected User with `45 05`, then read the bank and curve with `44` and `46`. The signed gain `0x0057` is +1.45 dB. This exchange exposed one-decimal display rounding in PairFree. Both Android and Windows now display gains to two decimal places where needed.
+- Selecting Bass sent `45 06`. Editing the 150 Hz band subsequently sent `47 00 57 00 00 00 00 00 00 00 00`, selected User with `45 05`, then read the bank and curve with `44` and `46`. The signed gain `0x0057` is +1.45 dB. This exchange exposed one-decimal display rounding in PairFree. Both Android and Windows now display gains to two decimal places where needed.
 
 ## AVENTHO 200
 
@@ -31,7 +31,7 @@ PairFree sent the CSR API version request, received a synthetic GAIA v3 version,
 
 ## Amiron wireless
 
-PairFree discovered the synthetic RFCOMM property table and displayed 87% battery and firmware 1.3.15. Choosing Bass Boost wrote `55 00 08 04 00 0D 09 AA` using the table's allocated write ID `04`. It then selected universal property 13 for reading and read it through the assigned read ID `03`. The returned value `09` restored Bass Boost on the Sound screen.
+PairFree discovered the synthetic RFCOMM property table and displayed 87% battery and firmware 1.3.15. Choosing Bass boost wrote `55 00 08 04 00 0D 09 AA` using the table's allocated write ID `04`. It then selected universal property 13 for reading and read it through the assigned read ID `03`. The returned value `09` restored Bass boost on the Sound screen.
 
 ## Aventho wireless
 

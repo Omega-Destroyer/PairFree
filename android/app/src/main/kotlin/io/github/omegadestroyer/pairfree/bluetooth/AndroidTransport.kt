@@ -12,6 +12,7 @@ import io.github.omegadestroyer.pairfree.brands.GattChannel
 import io.github.omegadestroyer.pairfree.brands.GattSpec
 import io.github.omegadestroyer.pairfree.brands.LeTarget
 import io.github.omegadestroyer.pairfree.brands.LocalTime
+import io.github.omegadestroyer.pairfree.brands.PropertyGattChannel
 import io.github.omegadestroyer.pairfree.brands.QcyFound
 import io.github.omegadestroyer.pairfree.brands.Transport
 import io.github.omegadestroyer.pairfree.eq.PrefsTextStore
@@ -148,6 +149,9 @@ class AndroidTransport(private val context: Context?, private val adapter: Bluet
 
     override fun envelopeGatt(target: LeTarget, service: String, log: (String) -> Unit): ControlLink =
         EnvelopeGattLink(contextForLe(), deviceOf(target), UUID.fromString(service), log)
+
+    override fun propertyGatt(target: LeTarget, aliases: Map<Int, String>, log: (String) -> Unit): PropertyGattChannel =
+        EnvelopeGattLink(contextForLe(), deviceOf(target), null, log, aliases.mapValues { UUID.fromString(it.value) })
 
     override fun appleChannel(address: String, log: (String) -> Unit): ControlLink =
         AppleLink(adapter ?: throw IOException("no Bluetooth adapter"), remote(address), log)

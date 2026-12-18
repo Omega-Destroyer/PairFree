@@ -1,5 +1,5 @@
 {
-  "_about": "Beyerdynamic Bluetooth identifiers from both APKs. Modern setters are read ID + 1 where explicitly provided by the app.",
+  "_about": "Beyerdynamic Bluetooth commands and constants from MIY 2.10.0.1928 and beyerdynamic 3.1, cross-checked against the research package in data/beyerdynamic/research. Modern setters are read ID + 1; never-send commands are listed so the closed allowed lists can refuse them.",
   "uuids": {
     "SPP": "00001101-0000-1000-8000-00805f9b34fb",
     "LEGACY_GAIA": "00001107-d102-11e1-9b23-00025b00a5a5",
@@ -50,6 +50,17 @@
     "BHP_KEYS": 23,
     "BHP_WRITE_KEYS": 24,
     "BHP_EQ": 26,
-    "BHP_WRITE_EQ": 27
+    "BHP_WRITE_EQ": 27,
+    "BHP_FACTORY_RESET": 6,
+    "BHP_POWEROFF": 7,
+    "BHP_MIMI_START": 10,
+    "BHP_MIMI_STOP": 11,
+    "BHP_MIMI_UPLOAD": 12,
+    "BHP_MIMI_COMMIT": 13,
+    "BHP_MIMI_INVALIDATE": 15,
+    "BHP_EARPATRON_RESET": 19,
+    "BHP_RESET_INPUT_PATTERN": 25,
+    "MODERN_RESET_STATS": 33,
+    "MODERN_FACTORY_RESET": 93
   }
 }

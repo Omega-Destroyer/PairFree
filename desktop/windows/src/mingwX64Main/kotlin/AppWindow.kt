@@ -317,6 +317,8 @@ private fun windowProc(window: HWND?, message: UInt, w: WPARAM, l: LPARAM): LRES
                 syncTimer()
                 return 0
             }
+            // Minimised without a tray: nobody sees a running test or tone either.
+            if (w.toInt() == SIZE_MINIMIZED) State.app?.windowHidden()
             State.width = (l.toInt() and 0xFFFF)
             State.height = ((l.toInt() shr 16) and 0xFFFF)
             InvalidateRect(window, null, 0)

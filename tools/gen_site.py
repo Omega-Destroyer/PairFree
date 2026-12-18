@@ -336,6 +336,15 @@ BRANDS = [
         ],
         notes="KZ support is read from the KZ Audio app (1.0.8): KZ Carol and KZ Carol Pro, over JieLi RCSP or Qualcomm GAIA. The app's JieLi native authentication layer, the vendor server's product tables, GAIA v1/v2 tables the app does not name and the GAIA v3 ANC plugin are not built; firmware update, factory reset and reboot are never sent. It has not been tried with PairFree on any product yet.",
     ),
+    dict(
+        slug="xiaomi", page="xiaomi", name="Xiaomi", app="Xiaomi Earbuds",
+        title="Open-source Xiaomi Earbuds alternative",
+        lead="PairFree is a free, open-source Android and Windows app that controls Xiaomi earbuds and headphones without the Xiaomi Earbuds app: no account, no internet access.",
+        does=[
+            "SCAFFOLD: what PairFree controls for Xiaomi.",
+        ],
+        notes="Xiaomi support is read from the Xiaomi Earbuds app. It has not been tried with PairFree on any product yet.",
+    ),
 ]
 
 QUESTIONS = [

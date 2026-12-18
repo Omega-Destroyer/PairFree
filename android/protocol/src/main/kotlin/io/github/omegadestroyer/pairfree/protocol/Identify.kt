@@ -38,11 +38,12 @@ import io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyModels
 import io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyServices
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreModels
 import io.github.omegadestroyer.pairfree.protocol.teufel.TeufelModels
+import io.github.omegadestroyer.pairfree.protocol.xiaomi.XiaomiModels
 import io.github.omegadestroyer.pairfree.protocol.yandex.YandexModels
 import io.github.omegadestroyer.pairfree.protocol.yandex.YandexWire
 
 /** The brands PairFree controls. */
-public enum class Maker { SOUNDPEATS, SOUNDCORE, SAMSUNG, SONY, BOSE, JBL, APPLE, NOTHING, PIXEL, QCY, ONEMORE, EARFUN, CAMBRIDGE, ONEPLUS, SENNHEISER, JABRA, SKULLCANDY, HUAWEI, BASEUS, DELL, FAIRBUDS, MOONDROP, YANDEX, BEYERDYNAMIC, TEUFEL, MOTOROLA, KZ }
+public enum class Maker { SOUNDPEATS, SOUNDCORE, SAMSUNG, SONY, BOSE, JBL, APPLE, NOTHING, PIXEL, QCY, ONEMORE, EARFUN, CAMBRIDGE, ONEPLUS, SENNHEISER, JABRA, SKULLCANDY, HUAWEI, BASEUS, DELL, FAIRBUDS, MOONDROP, YANDEX, BEYERDYNAMIC, TEUFEL, MOTOROLA, KZ, XIAOMI }
 
 /**
  * Which brand a paired device is, from what Android keeps for it: its Bluetooth name and the services it lists
@@ -101,7 +102,7 @@ public object Identify {
             // Skullcandy's own serial services: the AT one its Airoha earbuds list and Bragi's RPC one (docs/skullcandy/PROTOCOL.md section 9).
             Maker.SKULLCANDY -> SkullcandyServices.AT.lowercase() in list || SkullcandyServices.RPC.lowercase() in list
             Maker.BEYERDYNAMIC -> BeyerModels.ownService(list) != null
-            Maker.SOUNDPEATS, Maker.JBL, Maker.QCY, Maker.ONEMORE, Maker.EARFUN, Maker.CAMBRIDGE, Maker.JABRA, Maker.HUAWEI, Maker.BASEUS, Maker.DELL, Maker.FAIRBUDS, Maker.MOONDROP, Maker.TEUFEL, Maker.MOTOROLA, Maker.KZ -> false
+            Maker.SOUNDPEATS, Maker.JBL, Maker.QCY, Maker.ONEMORE, Maker.EARFUN, Maker.CAMBRIDGE, Maker.JABRA, Maker.HUAWEI, Maker.BASEUS, Maker.DELL, Maker.FAIRBUDS, Maker.MOONDROP, Maker.TEUFEL, Maker.MOTOROLA, Maker.KZ, Maker.XIAOMI -> false
             // Yandex's state service (the same one a Drops earbud lists over GATT on the classic radio, docs/yandex/PROTOCOL.md section 2).
             Maker.YANDEX -> YandexWire.SERVICE.lowercase() in list
         }
@@ -134,6 +135,7 @@ public object Identify {
         Maker.TEUFEL -> TeufelModels.fromName(name) != null
         Maker.MOTOROLA -> MotorolaModels.fromName(name) != null
         Maker.KZ -> KzModels.fromName(name) != null
+        Maker.XIAOMI -> XiaomiModels.fromName(name) != null
         Maker.SAMSUNG, Maker.BOSE -> false
     }
 

@@ -1121,5 +1121,9 @@
     "KzCommands.RCSP_TARGET_ATTR_7": "blocked: ATTR_TYPE_UBOOT_VERSION (target info attribute 7) is decoded inside ParseHelper.parseTargetInfo in the bundled JieLi SDK with no KZ screen control of its own; checked: docs/kz/PROTOCOL.md JieLi RCSP target attributes, docs/kz/settings.md and data/kz/commands.json entry rcsp:target_attr_7 app_reason",
     "KzCommands.RCSP_TARGET_ATTR_8": "blocked: ATTR_TYPE_SUPPORT_DOUBLE_BACKUP (target info attribute 8) is decoded inside ParseHelper.parseTargetInfo in the bundled JieLi SDK with no KZ screen control of its own; checked: docs/kz/PROTOCOL.md JieLi RCSP target attributes, docs/kz/settings.md and data/kz/commands.json entry rcsp:target_attr_8 app_reason",
     "KzCommands.RCSP_TARGET_ATTR_9": "blocked: ATTR_TYPE_MANDATORY_UPGRADE_FLAG (target info attribute 9) is decoded inside ParseHelper.parseTargetInfo in the bundled JieLi SDK with no KZ screen control of its own; checked: docs/kz/PROTOCOL.md JieLi RCSP target attributes, docs/kz/settings.md and data/kz/commands.json entry rcsp:target_attr_9 app_reason"
+  },
+  "xiaomi": {
+    "XiaomiCommands.OP_REBOOT": "blocked: reboot is on the never-send list (a hard rule, PairFree never sends reboot without the user confirming it on screen); checked: the app's RebootDeviceCmd (opcode 3) is only called from its own restart action, which PairFree does not offer here",
+    "XiaomiCommands.OP_OTA_START": "blocked: firmware update traffic is never sent (a hard rule); checked: the app's EnterUpdateModeCmd and the OTA commands 225 to 231 (com/xiaomi/aivsbluetoothsdk/protocol/rcsp/command) are the firmware update, nothing else uses them"
   }
 }

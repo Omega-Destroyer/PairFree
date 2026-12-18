@@ -142,6 +142,7 @@ A language is one file ([docs/TRANSLATING.md](docs/TRANSLATING.md)). Translators
 | [@YoannDev90](https://github.com/YoannDev90) | Beyerdynamic (research) | A research package for MIY 2.10.0.1928 and the beyerdynamic 3.1 app ([pull request #294](https://github.com/Omega-Destroyer/PairFree/pull/294), merged): a cross-check against the research on main; the differences are in docs/UPSTREAM.md |
 | [@YoannDev90](https://github.com/YoannDev90) | Motorola (research) | A research package for the Moto Buds app 2.001.01.24 ([pull request #292](https://github.com/Omega-Destroyer/PairFree/pull/292), merged): the starting point of the Motorola brand, which PairFree then checked and corrected against the app (differences in docs/UPSTREAM.md) |
 | [@YoannDev90](https://github.com/YoannDev90) | KZ (research) | A research package for the KZ Audio app 1.0.8 ([pull request #293](https://github.com/Omega-Destroyer/PairFree/pull/293), merged): the starting point of the KZ brand, which PairFree then checked and corrected against the app (differences in docs/UPSTREAM.md) |
+| [@YoannDev90](https://github.com/YoannDev90) | A research package for Xiaomi, Redmi and POCO earbuds (the product list, routing, frame vectors and hardware-capture findings; [pull request #296](https://github.com/Omega-Destroyer/PairFree/pull/296)) |
 
 ## And the projects PairFree learns from
 

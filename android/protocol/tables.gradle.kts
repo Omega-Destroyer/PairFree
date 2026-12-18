@@ -3768,3 +3768,10 @@ val generateKzTables = tasks.register<GenerateKzTables>("generateKzTables") {
     packageName = "io.github.omegadestroyer.pairfree.protocol.kz"
     outputDir = layout.buildDirectory.dir("generated/kz")
 }
+
+val generateXiaomiTables = tasks.register<GenerateBrandTables>("generateXiaomiTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/xiaomi/commands.json")
+    brandClass = "Xiaomi"
+    packageName = "io.github.omegadestroyer.pairfree.protocol.xiaomi"
+    outputDir = layout.buildDirectory.dir("generated/xiaomi")
+}

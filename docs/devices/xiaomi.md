@@ -1,6 +1,6 @@
 # Xiaomi devices
 
-PairFree reads the Xiaomi Earbuds app (1.39.0) and recognises the 31 Redmi, Xiaomi and POCO earbuds of the research package's list (pull request #296 by [@YoannDev90](https://github.com/YoannDev90)), by their Bluetooth names, and any other Redmi Buds, Xiaomi Buds, POCO Buds, POCO Pods or Xiaomi OpenWear by the brand words.
+PairFree reads the Xiaomi Earbuds app (1.39.0) and recognises the 36 Redmi, Xiaomi and POCO earbuds of the research package's list (pull request #296 by [@YoannDev90](https://github.com/YoannDev90)), by their Bluetooth names, and any other Redmi Buds, Xiaomi Buds, POCO Buds, POCO Pods or Xiaomi OpenWear by the brand words.
 
 What PairFree shows, where the earbuds answer it (the app keeps its per-model feature list on Xiaomi's server, which PairFree never contacts, so the earbuds' own answers decide): the battery of each earbud and the case, the firmware version, noise control (off, noise cancellation, transparency) with its level, automatic noise cancellation, the equalizer modes the app names, scene rendering, virtual surround, auto answer, low latency, adaptive volume, prompt sounds and personalised noise reduction.
 
@@ -40,6 +40,11 @@ No Xiaomi earbud has been tried by PairFree; the frames, the handshake and the t
 <tr><td>Xiaomi OpenWear Stereo Pro</td><td>Bluetooth serial (RFCOMM) or LE (GATT)</td><td>Battery, version and, where the earbuds answer them, noise control, equalizer (modes and custom curve), touch controls, find my earbuds, spatial audio, fit test and switches</td><td>Awaiting hardware test</td></tr>
 <tr><td>POCO Buds Pro Genshin Impact</td><td>Bluetooth serial (RFCOMM) or LE (GATT)</td><td>Battery, version and, where the earbuds answer them, noise control, equalizer (modes and custom curve), touch controls, find my earbuds, spatial audio, fit test and switches</td><td>Awaiting hardware test</td></tr>
 <tr><td>POCO Pods</td><td>Bluetooth serial (RFCOMM) or LE (GATT)</td><td>Battery, version and, where the earbuds answer them, noise control, equalizer (modes and custom curve), touch controls, find my earbuds, spatial audio, fit test and switches</td><td>Awaiting hardware test</td></tr>
+<tr><td>Xiaomi Buds 3T Pro</td><td>Bluetooth serial (RFCOMM) or LE (GATT)</td><td>Battery, version and, where the earbuds answer them, noise control, equalizer (modes and custom curve), touch controls, find my earbuds, spatial audio, fit test and switches</td><td>Awaiting hardware test</td></tr>
+<tr><td>Xiaomi Buds 3 Star Wars</td><td>Bluetooth serial (RFCOMM) or LE (GATT)</td><td>Battery, version and, where the earbuds answer them, noise control, equalizer (modes and custom curve), touch controls, find my earbuds, spatial audio, fit test and switches</td><td>Awaiting hardware test</td></tr>
+<tr><td>Xiaomi Buds 5 Pro Wi-Fi</td><td>Bluetooth serial (RFCOMM) or LE (GATT)</td><td>Battery, version and, where the earbuds answer them, noise control, equalizer (modes and custom curve), touch controls, find my earbuds, spatial audio, fit test and switches</td><td>Awaiting hardware test</td></tr>
+<tr><td>REDMI Headphones Neo</td><td>Bluetooth serial (RFCOMM) or LE (GATT)</td><td>Battery, version and, where the earbuds answer them, noise control, equalizer (modes and custom curve), touch controls, find my earbuds, spatial audio, fit test and switches</td><td>Awaiting hardware test</td></tr>
+<tr><td>Xiaomi Clip</td><td>Bluetooth serial (RFCOMM) or LE (GATT)</td><td>Battery, version and, where the earbuds answer them, noise control, equalizer (modes and custom curve), touch controls, find my earbuds, spatial audio, fit test and switches</td><td>Awaiting hardware test</td></tr>
 </table>
 <!-- xiaomi-table:end -->
 

@@ -29,6 +29,9 @@ private val SWITCHES = listOf(
     XiaomiSwitch("xiaomi_adaptive_volume", 72, SettingTab.DEVICE),
     XiaomiSwitch("xiaomi_notify_sound", 58, SettingTab.DEVICE),
     XiaomiSwitch("xiaomi_personal_noise", 59, SettingTab.DEVICE),
+    XiaomiSwitch("xiaomi_smart_denoise", 102, SettingTab.HOME),
+    XiaomiSwitch("xiaomi_audibility", 89, SettingTab.SOUND),
+    XiaomiSwitch("xiaomi_personal_spatial", PERSONAL_SPATIAL_USE, SettingTab.SOUND),
 )
 private val SWITCH_IDS = SWITCHES.map { it.id }
 
@@ -36,6 +39,38 @@ private val SWITCH_IDS = SWITCHES.map { it.id }
 private val SWITCH_FUNCS = mapOf(
     "xiaomi_adaptive_sense" to listOf(2008), "xiaomi_multipoint" to listOf(3004), "xiaomi_low_latency" to listOf(3011),
     "xiaomi_adaptive_volume" to listOf(2017), "xiaomi_personal_noise" to listOf(3012), "xiaomi_virtual_surround" to listOf(2001),
+    "xiaomi_smart_denoise" to listOf(1008), "xiaomi_audibility" to listOf(2019),
+    "xiaomi_personal_spatial" to listOf(2018),
+)
+
+/** Switches that only a product the list holds offers: an earbud without the item answers with a byte that would pass for a value. */
+private val LISTED_ONLY = setOf("xiaomi_smart_denoise", "xiaomi_audibility", "xiaomi_personal_spatial")
+
+/** Item 85 says whether the earbuds hold a personal spatial-audio profile (1), item 87 whether it is in use. */
+private const val PERSONAL_SPATIAL_DONE = 85
+private const val PERSONAL_SPATIAL_USE = 87
+/** Item 93: per function (1 long-press recording, 2 voice detection, 3 audibility adaptation, 4 spatial audio) the functions now on that forbid turning it on, as blocks `[function, length, bytes...]`. */
+private const val RESTRICTED = 93
+private const val SERIAL = 39
+private const val BONE = 80
+private const val COMMUTE = 103
+private const val SPATIAL_MODE = 104
+private const val CASE_LIST = 114
+private const val CASE_SOUND = 115
+private const val CASE_SET = 116
+private const val COMMUTE_KEY = "xiaomi_commuting"
+private const val SPATIAL_MODE_KEY = "xiaomi_spatial_mode"
+private const val SERIAL_KEY = "xiaomi_serial"
+private val COMMUTE_MODES = listOf(1, 2, 3, 0)
+
+/** The case's three sounds: the item's kind byte and the key's word. */
+private val CASE_KINDS = listOf(0 to "open", 1 to "close", 2 to "charge")
+
+/** The bone-conduction earbuds' controls: the app's function id, the key byte and the operation byte of the item (80), the key's word. */
+private class BoneSlot(val func: Int, val key: Int, val operation: Int, val name: String)
+private val BONE_SLOTS = listOf(
+    BoneSlot(4018, 1, 1, "once"), BoneSlot(4012, 1, 2, "double"), BoneSlot(4013, 1, 3, "triple"), BoneSlot(4014, 1, 4, "long"),
+    BoneSlot(4015, 3, 4, "long_reduce"), BoneSlot(4016, 5, 5, "long_both"), BoneSlot(4017, 6, 5, "long_add_reduce"),
 )
 
 private const val GESTURE = 2
@@ -96,7 +131,7 @@ private val CALL_CHOICES = listOf(0, 5, 10, 15, 255)
 private val FIND_SIDES = listOf(1 to "left", 2 to "right", 3 to "both")
 
 /** Every item this session reads. An item a model does not have answers with a single byte, which shows nothing. */
-private val READ_IDS = listOf(GESTURE, CYCLE, NOISE, SOUND_EFFECT, SCENE, WEAR, CALL, SPATIAL, FIND, CUSTOM_EQ, FIT_EXISTS, NOTIFY_VOLUME, SWIM) + SWITCH_IDS
+private val READ_IDS = listOf(GESTURE, CYCLE, NOISE, SOUND_EFFECT, SCENE, WEAR, CALL, SPATIAL, FIND, CUSTOM_EQ, FIT_EXISTS, NOTIFY_VOLUME, SWIM, SERIAL, BONE, RESTRICTED, PERSONAL_SPATIAL_DONE, COMMUTE, SPATIAL_MODE, CASE_LIST, CASE_SOUND) + SWITCH_IDS
 
 /** What the earbuds report of their equalizer (item 55). */
 private class EqCurve(val mode: Int, val maxDb: Int, val freqs: List<Int>, val gains: List<Int>)
@@ -125,7 +160,39 @@ public class XiaomiSession(public val model: XiaomiModel?) : SessionTalk<ByteArr
     private fun listed(key: String, vararg funcs: Int): List<Int>? =
         listed?.let { p -> funcs.flatMap { p.funcs[it]?.get(key).orEmpty() }.distinct().takeIf { it.isNotEmpty() } }
 
-    private fun hasSwitch(key: String): Boolean = SWITCH_FUNCS[key]?.let { has(*it.toIntArray()) } ?: true
+    private fun hasSwitch(key: String): Boolean =
+        SWITCH_FUNCS[key]?.let { has(*it.toIntArray()) && (key !in LISTED_ONLY || listed != null) } ?: true
+
+    /** Whether the app's list holds this product and gives it [funcs]: for items that earbuds without them still answer. */
+    private fun hasListed(vararg funcs: Int): Boolean = listed != null && has(*funcs)
+
+    private fun commuteModes(): List<Int> = listed("mode", 1009)?.filter { it in 0..3 } ?: COMMUTE_MODES
+
+    private fun boneActions(slot: BoneSlot): List<Int> = listed("click_action", slot.func).orEmpty()
+
+    /** What the earbuds hold for the bone-conduction controls (item 80): (key, operation) to function, from 5-byte entries `[scene, key, operation, time, function]`. */
+    private fun boneHeld(): Map<Pair<Int, Int>, Int> =
+        items[BONE]?.toList()?.chunked(5)?.filter { it.size == 5 }
+            ?.associate { ((it[1].toInt() and 0xFF) to (it[2].toInt() and 0xFF)) to (it[4].toInt() and 0xFF) }.orEmpty()
+
+    /** The sounds the case offers for a kind (item 114: `[kind, length, ids...]` blocks). */
+    private fun caseSounds(): Map<Int, List<Int>> {
+        val raw = items[CASE_LIST] ?: return emptyMap()
+        val found = LinkedHashMap<Int, List<Int>>()
+        var at = 0
+        while (at + 2 <= raw.size) {
+            val kind = raw[at].toInt() and 0xFF
+            val length = raw[at + 1].toInt() and 0xFF
+            if (at + 2 + length > raw.size) break
+            found[kind] = raw.copyOfRange(at + 2, at + 2 + length).map { it.toInt() and 0xFF }
+            at += 2 + length
+        }
+        return found
+    }
+
+    /** The case's sound, volume and the volume's number of steps for a kind (item 115: `[kind, sound, volume, steps]` quadruples). */
+    private fun caseHeld(): Map<Int, List<Int>> =
+        items[CASE_SOUND]?.toList()?.chunked(4)?.filter { it.size == 4 }?.associate { (it[0].toInt() and 0xFF) to it.drop(1).map { b -> b.toInt() and 0xFF } }.orEmpty()
 
     private fun gestureActions(slot: Int): List<Int> = listed("click_action", *(SLOT_FUNCS[slot] ?: emptyList()).toIntArray())?.filter { it in GESTURE_ACTIONS } ?: GESTURE_ACTIONS
 
@@ -185,6 +252,24 @@ public class XiaomiSession(public val model: XiaomiModel?) : SessionTalk<ByteArr
         return raw.toList().chunked(3).filter { it.size == 3 }.associate { (it[0].toInt() and 0xFF) to ((it[1].toInt() and 0xFF) to (it[2].toInt() and 0xFF)) }
     }
 
+    /** Whether the earbuds forbid turning [function] on at the moment (item 93 holds a non-empty block for it). */
+    private fun restricted(function: Int): Boolean {
+        val raw = items[RESTRICTED] ?: return false
+        var at = 0
+        while (at + 2 <= raw.size) {
+            val key = raw[at].toInt() and 0xFF
+            val length = raw[at + 1].toInt() and 0xFF
+            if (key == 0 || length == 0 || at + 2 + length > raw.size) return false
+            if (key == function) return true
+            at += 2 + length
+        }
+        return false
+    }
+
+    /** The serial number the earbuds report (item 39), when it reads as one. */
+    private fun serial(): String? = items[SERIAL]?.takeIf { it.size >= 6 }?.toList()?.filter { it.toInt() != 0 }
+        ?.takeIf { bytes -> bytes.all { it in 0x20..0x7E } }?.joinToString("") { it.toInt().toChar().toString() }?.takeIf { it.length >= 6 }
+
     private fun cycle(side: Int): Int? = items[CYCLE]?.takeIf { it.size >= 2 }?.get(side)?.toInt()?.and(0xFF)
 
     /** Whether a side is out, in the case or worn; item 12's bits (bit 0 right in the case, 1 left in the case, 2 right worn, 3 left worn). */
@@ -242,9 +327,14 @@ public class XiaomiSession(public val model: XiaomiModel?) : SessionTalk<ByteArr
                     if (mode == 1) add(Setting.Choice(NOISE_LEVEL_KEY, level.toString(), (noiseLevels() + level).distinct().map(Int::toString)))
                     if (mode == 2) add(Setting.Choice(TRANSPARENCY_LEVEL_KEY, level.toString(), (transparencyLevels() + level).distinct().map(Int::toString)))
                 }
+                if (tab == SettingTab.HOME && hasListed(1009)) items[COMMUTE]?.takeIf { it.isNotEmpty() }?.let { v ->
+                    val mode = v[0].toInt() and 0xFF
+                    if (mode in 0..3) add(Setting.Choice(COMMUTE_KEY, mode.toString(), (commuteModes() + mode).distinct().map(Int::toString)))
+                }
                 for (switch in SWITCHES) {
                     val value = items[switch.id]
-                    if (switch.tab == tab && value != null && value.size == 1 && hasSwitch(switch.key)) add(Setting.Toggle(switch.key, value[0].toInt() == 1))
+                    if (switch.tab == tab && value != null && value.size == 1 && hasSwitch(switch.key) &&
+                        (switch.id != PERSONAL_SPATIAL_USE || items[PERSONAL_SPATIAL_DONE]?.singleOrNull()?.toInt() == 1)) add(Setting.Toggle(switch.key, value[0].toInt() == 1))
                 }
                 when (tab) {
                     SettingTab.SOUND -> {
@@ -265,10 +355,19 @@ public class XiaomiSession(public val model: XiaomiModel?) : SessionTalk<ByteArr
                             if (on) {
                                 if (has(2003)) add(Setting.Choice(SPATIAL_PREFERENCE_KEY, (bits shr 1 and 3).toString(), listOf("0", "1")))
                                 if (has(2004)) add(Setting.Toggle(HEAD_TRACKING_KEY, bits shr 3 and 1 == 1))
+                                if (hasListed(2002)) items[SPATIAL_MODE]?.singleOrNull()?.toInt()?.takeIf { it in 0..1 }?.let { mode ->
+                                    add(Setting.Choice(SPATIAL_MODE_KEY, mode.toString(), listOf("0", "1")))
+                                }
                             }
                         }
                     }
                     SettingTab.CONTROLS -> {
+                        val bone = boneHeld()
+                        for (slot in BONE_SLOTS) {
+                            val actions = boneActions(slot).takeIf { it.isNotEmpty() } ?: continue
+                            val current = bone[slot.key to slot.operation] ?: continue
+                            add(Setting.Choice("xiaomi_bone_${slot.name}", current.toString(), (actions + current).distinct().map(Int::toString)))
+                        }
                         val held = gestures()
                         for ((slot, slotName) in GESTURE_SLOTS) {
                             val pair = held[slot]?.takeIf { has(*SLOT_FUNCS.getValue(slot).toIntArray()) } ?: continue
@@ -295,6 +394,16 @@ public class XiaomiSession(public val model: XiaomiModel?) : SessionTalk<ByteArr
                         voiceDetection()?.takeIf { has(3005) }?.let { add(Setting.Toggle(HOTWORD_KEY, it)) }
                     }
                     SettingTab.DEVICE -> {
+                        serial()?.let { add(Setting.Information(SERIAL_KEY, it)) }
+                        if (hasListed(3015)) {
+                            val sounds = caseSounds()
+                            val held = caseHeld()
+                            for ((kind, name) in CASE_KINDS) {
+                                val (sound, volume, steps) = held[kind] ?: continue
+                                sounds[kind]?.takeIf { it.isNotEmpty() }?.let { add(Setting.Choice("xiaomi_case_sound_$name", sound.toString(), (it + sound).distinct().map(Int::toString))) }
+                                if (steps > 1) add(Setting.Level("xiaomi_case_volume_$name", volume.coerceIn(0, steps - 1), 0, steps - 1))
+                            }
+                        }
                         wearState(true)?.let { add(Setting.Information(LEFT_STATE_KEY, it)) }
                         wearState(false)?.let { add(Setting.Information(RIGHT_STATE_KEY, it)) }
                         items[NOTIFY_VOLUME]?.takeIf { it.size == 4 && has(2021) }?.let { v ->
@@ -361,8 +470,12 @@ public class XiaomiSession(public val model: XiaomiModel?) : SessionTalk<ByteArr
         val before = items[item.id]
         // The fit test's switch is the one item that may be written before the earbuds said anything of it.
         if (item.id == FIT) return value.size == 1 && value[0].toInt() in 0..1 && (items[FIT_EXISTS]?.firstOrNull()?.toInt() == 1 || items[FIT_RESULT] != null)
+        if (item.id == CASE_SET) return caseWriteAllowed(value)
         if (before == null) return false
         return when (item.id) {
+            COMMUTE -> value.size == 1 && hasListed(1009) && (value[0].toInt() and 0xFF) in commuteModes()
+            SPATIAL_MODE -> value.size == 1 && hasListed(2002) && value[0].toInt() in 0..1
+            BONE -> boneWriteAllowed(value)
             in SWITCH_IDS -> value.size == 1 && value[0].toInt() in 0..1
             SOUND_EFFECT -> value.size == 1 && (value[0].toInt() and 0xFF) in soundEffects()
             SCENE -> (value.size == 1 && value[0].toInt() == 0) ||
@@ -383,6 +496,26 @@ public class XiaomiSession(public val model: XiaomiModel?) : SessionTalk<ByteArr
             CUSTOM_EQ -> eqWriteAllowed(value)
             else -> false
         }
+    }
+
+    /** A case sound from the list the case gave for that kind, or a volume step within its steps. */
+    private fun caseWriteAllowed(value: ByteArray): Boolean {
+        if (value.size != 3 || !hasListed(3015)) return false
+        val kind = value[1].toInt() and 0xFF
+        val held = caseHeld()[kind] ?: return false
+        val setting = value[2].toInt() and 0xFF
+        return when (value[0].toInt()) {
+            0 -> setting in caseSounds()[kind].orEmpty()
+            1 -> setting in 0 until held[2]
+            else -> false
+        }
+    }
+
+    /** One bone-conduction control (scene and time 0, as the app writes) set to an action the product's list gives it. */
+    private fun boneWriteAllowed(value: ByteArray): Boolean {
+        if (value.size != 5 || value[0].toInt() != 0 || value[3].toInt() != 0) return false
+        val slot = BONE_SLOTS.firstOrNull { it.key == (value[1].toInt() and 0xFF) && it.operation == (value[2].toInt() and 0xFF) } ?: return false
+        return boneHeld().containsKey(slot.key to slot.operation) && (value[4].toInt() and 0xFF) in boneActions(slot)
     }
 
     /** One side's action is written, the other is left (255). */
@@ -543,6 +676,10 @@ public class XiaomiSession(public val model: XiaomiModel?) : SessionTalk<ByteArr
         val mode = items[NOISE]?.getOrNull(0)?.toInt()
         if (change is SettingChange.Toggle && change.key == WEAR_DETECTION_KEY) return writeTarget(6, if (change.on) 0 else 1)
         if (change is SettingChange.Toggle && change.key == HOTWORD_KEY) return writeTarget(2, if (change.on) 1 else 0)
+        if (change is SettingChange.Toggle && change.on) {
+            val function = when (change.key) { SPATIAL_KEY -> 4; "xiaomi_audibility" -> 3; HOTWORD_KEY -> 2; else -> 0 }
+            if (function != 0 && restricted(function)) return null
+        }
         val write: ByteArray = when {
             change is SettingChange.Press -> return press(change.key)
             change is SettingChange.Toggle && change.key == SCENE_KEY -> {
@@ -556,6 +693,8 @@ public class XiaomiSession(public val model: XiaomiModel?) : SessionTalk<ByteArr
                 val switch = SWITCHES.firstOrNull { it.key == change.key } ?: return null
                 writeItem(switch.id, byteArrayOf(if (change.on) 1 else 0))
             }
+            change is SettingChange.Level && change.key.startsWith("xiaomi_case_volume_") ->
+                writeItem(CASE_SET, byteArrayOf(1, caseKind(change.key.removePrefix("xiaomi_case_volume_")) ?: return null, change.value.toByte()))
             change is SettingChange.Level && change.key == NOTIFY_VOLUME_KEY -> writeItem(NOTIFY_VOLUME, byteArrayOf(change.value.toByte()))
             change is SettingChange.Choice -> {
                 val option = change.option.toIntOrNull() ?: return null
@@ -567,6 +706,14 @@ public class XiaomiSession(public val model: XiaomiModel?) : SessionTalk<ByteArr
                     change.key == SWIM_KEY -> writeItem(SWIM, byteArrayOf(option.toByte()))
                     change.key == CALL_KEY -> writeItem(CALL, if (option == 0) byteArrayOf(0, 0) else byteArrayOf(1, option.toByte()))
                     change.key == SPATIAL_PREFERENCE_KEY -> spatialPreference(option)
+                    change.key == COMMUTE_KEY -> writeItem(COMMUTE, byteArrayOf(option.toByte()))
+                    change.key == SPATIAL_MODE_KEY -> writeItem(SPATIAL_MODE, byteArrayOf(option.toByte()))
+                    change.key.startsWith("xiaomi_case_sound_") ->
+                        writeItem(CASE_SET, byteArrayOf(0, caseKind(change.key.removePrefix("xiaomi_case_sound_")) ?: return null, option.toByte()))
+                    change.key.startsWith("xiaomi_bone_") -> {
+                        val slot = BONE_SLOTS.firstOrNull { "xiaomi_bone_${it.name}" == change.key } ?: return null
+                        writeItem(BONE, byteArrayOf(0, slot.key.toByte(), slot.operation.toByte(), 0, option.toByte()))
+                    }
                     change.key.startsWith("xiaomi_gesture_") -> gestureWrite(change.key, option) ?: return null
                     else -> return null
                 }
@@ -575,6 +722,8 @@ public class XiaomiSession(public val model: XiaomiModel?) : SessionTalk<ByteArr
         }
         return commit(write)
     }
+
+    private fun caseKind(name: String): Byte? = CASE_KINDS.firstOrNull { it.second == name }?.first?.toByte()
 
     private fun writeTarget(type: Int, value: Int): List<ByteArray>? {
         val frame = setRunInfo(type, value)
@@ -588,7 +737,7 @@ public class XiaomiSession(public val model: XiaomiModel?) : SessionTalk<ByteArr
         if (!allowed(write)) return null
         val item = XiaomiItem.parse(checkNotNull(XiaomiFrame.parse(write)).body).single()
         remember(item)
-        readBacks += readItems(listOf(item.id))
+        readBacks += readItems(listOf(if (item.id == CASE_SET) CASE_SOUND else item.id))
         return listOf(write)
     }
 
@@ -613,6 +762,21 @@ public class XiaomiSession(public val model: XiaomiModel?) : SessionTalk<ByteArr
             FIND -> items[FIND] = item.value
             NOTIFY_VOLUME -> if (before != null && before.size == 4) items[NOTIFY_VOLUME] = item.value + before.copyOfRange(1, 4)
             CUSTOM_EQ -> Unit
+            CASE_SET -> {
+                val kind = item.value[1].toInt() and 0xFF
+                val held = caseHeld().toMutableMap()
+                val now = held[kind]?.toMutableList() ?: return
+                now[if (item.value[0].toInt() == 0) 0 else 1] = item.value[2].toInt() and 0xFF
+                held[kind] = now
+                items[CASE_SOUND] = held.entries.flatMap { (k, v) -> listOf(k) + v }.map { it.toByte() }.toByteArray()
+            }
+            BONE -> {
+                val key = item.value[1].toInt() and 0xFF
+                val operation = item.value[2].toInt() and 0xFF
+                items[BONE] = items[BONE]!!.toList().chunked(5).flatMap { c ->
+                    if (c.size == 5 && (c[1].toInt() and 0xFF) == key && (c[2].toInt() and 0xFF) == operation) c.take(4) + item.value[4] else c
+                }.toByteArray()
+            }
             else -> items[item.id] = item.value
         }
     }

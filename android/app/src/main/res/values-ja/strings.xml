@@ -810,7 +810,7 @@
     <string name="eq_jbl">ヘッドホンやイヤホンがイコライザーの情報を報告すると表示されます。一部のJBLモデルでは、JBLのアプリがPairFreeではまだ送信できない別の方式を使用しています。</string>
     <string name="eq_bose">Boseのイヤホンやヘッドホンは、周波数別のバンド式イコライザーではなく、トーンコントロールを使用します。対応モデルの場合は下に表示されます。</string>
     <string name="eq_nothing">PairFreeが対応するモデルでは、イヤホンからモデル情報が報告されるとイコライザーを表示します。</string>
-    <string name="eq_qcy">イヤホンから情報が報告されると、PairFreeはイコライザーを表示します。JieLiのチップを搭載した古いQCYモデルでは、PairFreeではまだ送信できない設定方式でイコライザーを保持しています。</string>
+    <string name="eq_qcy">イヤホンから情報が報告されると、PairFreeはイコライザーを表示します。</string>
     <string name="setting_anc_scene">ノイズキャンセリングのシーン</string>
     <string name="setting_anc_scene_level">強度</string>
     <string name="setting_transparency_strength">外音取り込みレベル</string>

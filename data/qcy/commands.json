@@ -40,7 +40,7 @@
   {"id": "24", "name": "MULTIPOINT", "note": "01 on, 02 off"},
   {"id": "25", "name": "RESTART", "never_send": true},
   {"id": "26", "name": "RESET_KEYS", "never_send": true},
-  {"id": "27", "name": "ADAPTIVE_EQ", "note": "01 on, 02 off"},
+  {"id": "27", "name": "ADAPTIVE_EQ", "note": "01 on, 00 off on the panels that list it (02 elsewhere)"},
   {"id": "28", "name": "ANC_RESULT"},
   {"id": "29", "name": "ANC_WEAR"},
   {"id": "2A", "name": "WIND_DETECTION", "note": "01 on, 02 off"},

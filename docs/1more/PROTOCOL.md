@@ -1,7 +1,8 @@
 # 1MORE protocol
 
-How 1MORE earbuds and headphones are controlled, as PairFree does it. No 1MORE model has been tried with
-PairFree yet.
+How 1MORE earbuds and headphones are controlled, as PairFree does it. Issues #58 and #63 report the PistonBuds
+PRO Q30 working with 0.17.1 over the serial channel; no device report is saved under `data/1more/reports/` yet, so
+the model tables and device pages still show every model as not tested.
 
 ## 1. Sources
 
@@ -29,12 +30,14 @@ No open-source project for 1MORE's earbuds was found.
 head (2) | command (2) | length (2) | sequence (2) | xor (1) | payload
 ```
 
-- **Head:** `11 01` from the phone, `01 00` from the earbuds. Life 5.0.3 sends `11 00` to its older models and `11 01` to the
-  newer ones, the Q30 among them (`com.bitaxon.n2.c.f`, the header builder). Neither app checks a reply's head: the Music app
-  splits by the command at offset 3 (`BluetoothService`, `getFeedbackLength`), Life reads the command at offset 3 of whatever
-  one read returns (`com.onemore.life.c.a.c`). So what the newer models answer with is not pinned, and since 2026-11-20 (issues
-  #58, #63) PairFree takes any reply that starts `01`: with `01 00` or `01 01` as before, with another second byte only when its
-  XOR matches.
+- **Head:** `11 01` from the phone; older models answer `01 00`, and the Q30 answered starting `01 01` (issue #58 device
+  report), so the second reply byte is not fixed. Life 5.0.3 sends `11 00` to its older models and `11 01` to the newer ones,
+  the Q30 among them (`com.bitaxon.n2.c.f`, the header builder, lines 89-109); Music 2.1.3 heads its SPP frames `11 01`
+  (`CmdKt`, `makeSendSppData`, lines 70-72). Neither app checks a reply's head or its XOR: the Music app splits by the command
+  byte at offset 3 (`BluetoothService`, `getFeedbackLength`, lines 303-348), Life reads the command at offset 3 of whatever one
+  read returns (`com.onemore.life.c.a.c`, lines 73-107). Since 2026-11-20 (issues #58, #63) PairFree takes any reply that
+  starts `01`: with `01 00` or `01 01` even when the XOR does not match for a command it knows, with another second byte only
+  when its XOR matches.
 - **Command, length, sequence:** two bytes each, high byte first. The length counts the payload. The
   sequence number counts up from 0 for every frame the phone sends and starts over after `FFFF`
   (`Cmd.kt`, `makeData`).
@@ -42,10 +45,14 @@ head (2) | command (2) | length (2) | sequence (2) | xor (1) | payload
 - **Handshake:** `004D` with payload `01` is the first frame 1MORE's app sends once the serial channel is up (five call sites,
   among them `HeadsetListActivity`, `BluetoothManager` and `BluetoothListenerReceiver`); a reply of `01` is success, and the
   app's headset screen starts its reads on it (`DispatcherKt`, `HeadsetActivity`: EQ mode, battery, listen mode, ear return,
-  volume limit, preset sound, find device). The first version of this document, and PairFree up to 0.8.x, took it for
-  something the app never sends. A virtual Aero run (`VIRTUAL_TESTING.md`) saw the app send `1101004D000100015D01` and carry
-  on with the battery read when it got no answer. PairFree sends it first and does not wait for the answer; whether real
-  firmware needs it is not known.
+  volume limit, preset sound, find device). Life 5.0.3 posts it 200 ms after the serial socket connects (`N2Service` lines
+  1887-1893) and builds its opening read queue only when the `SHAKEHANDS` reply arrives (`fragment/d` lines 488-492), sending
+  one frame every 500 ms (`fragment/d` lines 390-412). The first version of this document, and PairFree up to 0.8.x, took the
+  handshake for something the app never sends. A virtual Aero run (`VIRTUAL_TESTING.md`) saw the app send
+  `1101004D000100015D01` and carry on with the battery read when it got no answer. PairFree queues it first together with the
+  reads regardless of its answer (the sender gives each frame up to 1 s, section 3); the Q30 answered `004D: 01` in the issue
+  #58 report and the issue #63 reporter found 0.17.1 working on the Q30, so the handshake did not block it. Whether firmware
+  insists on it is still not known.
 
 1MORE's app splits what the earbuds send by a fixed length per command (`BluetoothOrderConstents.getFeedbackLength`)
 and never checks the XOR or the length field. Its lengths match the length field for every answer it
@@ -56,8 +63,11 @@ takes a frame whose XOR does not match only when its command is one it knows. 1M
 ## 3. Connection
 
 The control channel is the standard serial port (RFCOMM, `00001101-0000-1000-8000-00805F9B34FB`) of the
-paired earbuds: 1MORE's app opens it with `isAndroid` false, which picks that UUID. Only one app can hold
-it.
+paired earbuds: Life 5.0.3 opens it with a secure `createRfcommSocketToServiceRecord` (`com.bitaxon.n2.k.a` lines 126-138);
+Music 2.1.3 calls `startService(false)` for headsets (`HeadsetListActivity` line 3301, `BluetoothManager` line 176), which
+sets `isAndroid` false and picks that UUID (`BluetoothService` lines 39-40 and 123), retrying through the reflection
+channel 1 after an IOException (lines 155-173). PairFree's `SppLink` tries the secure socket, an insecure one and direct
+channel 1; issue #63's reporter confirmed the three attempts work with a Q30 in 0.17.1. Only one app can hold it.
 
 The earbuds answer a read with a frame of the same command, and a write with one byte on the write's
 command: 1 success, 0 failure, 2 both earbuds needed. 1MORE's app reads every frame the same way, asked
@@ -76,7 +86,7 @@ read again at once.
 |------|-------|---------|-------|
 | `004E` | — | Both earbuds | left is master (0); left version (3 bytes); left battery; right version (3 bytes); right battery; case battery |
 | `005F` | `005E` | Listen mode | 0 off; cancelling 7 adaptive, 1 strong, 2 mild, 4 wind; transparency 3, 5 pass-through, 6 voice enhancement |
-| `006C` | `006B` | Connection mode | 0 standard, 1 game ("entertainment"), 2 LDAC |
+| `006C` | `006B` | Connection mode | 0 standard (Life: Stable Connection), 1 game ("entertainment", Life: Low Latency), 2 LDAC (Life: Sound Quality); Life's strings say Sound Quality switches back to Stable after the case or disconnecting; both apps send `006B` only on a user action, never on connecting |
 | `0077` | `0076` | Two devices | 0 off, 1 on; Life's Lab features page (`ExperimentActivity`, 5.0.3) shows the switch by model, not by the product list's `dobleConnection`: EH902, ES903, EC305 (the Q30), HC905, HC306, EF906 (firmware 10405 or later), S51 and S70 (`tools/import_1more_list.py`, `LAB_DUAL_DEVICE`); the app says the earbuds restart when it changes |
 | `0083` | `0082` | Spatial audio | 0 off, 1 on |
 | `0063` | `0062` | Taking them out | 0 pause only, 1 pause and play again, 2 nothing |
@@ -158,16 +168,27 @@ actions without the assistant, and hearing your own voice and the volume limit (
 
 ## 6. Not yet
 
-- **PistonBuds PRO Q30 (EC305), issues #58 and #63 (2026-11-19):** two users' earbuds connect over the serial channel and never answer a read. blocked: 1MORE Life 5.0.3 (`com.onemore.life`, read 2026-11-19) controls the Q30 over the same
-  channel and frame as PairFree and shows no step PairFree lacks; checked: the app's serial connector (`com.bitaxon.n2.k.a`: `getUuids()` first, then a secure `createRfcommSocketToServiceRecord(00001101-…)`, a plain
-  reader), its frame builder (`com.bitaxon.n2.c.f`: `11`, a flag byte that is 1 for the Q30, command, length, sequence, XOR, payload), its first requests on connecting (the battery read `004E`, then the model's list; the
-  handshake `004D 01` comes later, on its own event), its command table (`com.onemore.life.c.a.a`, the same numbers as `commands.json`), its name mapping (`1MORE PistonBuds PRO`, `1MORE Pistonbuds PRO Q30` and `... PRO Q30`
-  all map to EC305) and the EC305 handlers (the battery reply carries one more byte, `[11]`, which no other model of the app's reads; the custom EQ's reply is offset by a per-model table). Nothing there explains
-  silence, so the cause is on the channel (a secure socket after `getUuids()`, which PairFree 0.16.1 now also tries, then insecure and channel 1) or in the earbuds' state; waiting for a connection report from 0.16.1.
-  A device report from 0.17.0 (#58, 2026-11-20, Android 17) is still empty. A second look found one place where PairFree was stricter than both apps: it dropped every
-  reply not headed `01 00`, while the apps never check the head and Life heads the Q30's requests `11 01` (section 2). If the Q30 answers `01 01`, PairFree threw
-  every answer away, which would look exactly like silence. PairFree now takes such replies, and the device report says how many bytes arrived and their first four,
-  so the next report tells silent earbuds from replies PairFree had to skip. Not confirmed on a Q30.
+- **PistonBuds PRO Q30 (EC305), issues #58 and #63 (2026-11-19):** the 0.17.1 reports settled the silence and reply-head
+  questions. The reporter in #63 says 0.17.1 works on a Q30 (battery, noise modes, EQ, touch remapping, Game mode), and the
+  #58 report on 0.17.1 shows 1496 bytes received, 0 skipped, starting `01 01 00 4d`, with `004D: 01`, `004E`, `005F`,
+  `006C: 01`, `0083`, `0087`, `006A` and `0054` all answered. Read 2026-12-18: PairFree's open, reply heads and
+  connection-mode read and write match both 1MORE apps (sections 2-4). Life 5.0.3 and Music 2.1.3 open the standard serial
+  link; Life queues `006C` on connecting and sends `006B` only from `BtModeSetting` or its home toggles, Music sends `006B`
+  only from its shortcut and experimental screens, and neither sends `006B` on connecting or reconnecting. PairFree sends no
+  `006B` on reconnect either: each channel gets a new session, which reads `006C` first. Life posts the handshake `004D 01`
+  200 ms after the socket opens and queues its reads after its answer, while PairFree sends handshake and reads at once,
+  which the Q30 answers. What remains open in #58 is item 7: after a disconnect the earbuds are audibly back in standard
+  mode (they revert themselves) while PairFree or Life displays the last chosen Connection mode. Since both apps only read
+  `006C` and neither writes `006B` on reconnect, the code cannot tell whether the earbuds answer `01` from stale state while
+  playing standard, or the answer does not reflect the reset. Settled as needs-report in `data/completeness.json`
+  (`1more-q30-connection-mode-on-connect`): a device report copied after PairFree shows Connected with the Connection mode
+  row visible, while the earbuds are audibly standard, shows what they answer to `006C`. checked: Life's `com.bitaxon.n2.c.f`
+  (header `11 01`, handshake `004D 01`, opening queue with `006C` read and no `006B`), `BtModeSetting` and `fragment/d`
+  (every `006B` send is a user tap), `com.bitaxon.n2.k.a` (socket: standard serial port, secure), `N2Service` (200 ms delayed
+  handshake), `com.onemore.life.c.a.c` (command at offset 3, mode from the first payload byte); Music's `CmdKt`, `ConstKt`,
+  `DispatcherKt`, `BluetoothService`, `BluetoothSPP`, `HeadsetListActivity` and `BluetoothManager` (standard serial port,
+  same three mode values, `006B` only from user actions); PairFree's `OneMoreFrame`, `OneMoreSession`, `OneMoreTalk`,
+  `OneMore.kt`, `SppLink` and `EarbudsConnection` (new session per channel, reads `006C` first, no `006B` on reconnect).
 
 - **Models from 1MORE Life 5.0.3, added 2026-11-19** (`LIFE` in `tools/import_1more_list.py`; the Music app's product list lacks them): ComfoBuds 2 (ES303), ColorBuds 2 (ES602), PistonBuds Pro (EC302), ComfoBuds Pro (ES901),
   SonoFlow (HC905), SonoFlow SE (HC306), Fit (EF906), Fit SE (EF606) and S31. Source: Life's `DeviceFactoryImpl` (name to model), its per-model classes (`com.bitaxon.n2.d.a`: the requests it sends on connecting, which show

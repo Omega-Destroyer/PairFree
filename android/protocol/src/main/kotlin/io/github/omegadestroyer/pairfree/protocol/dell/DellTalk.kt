@@ -137,9 +137,10 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
                     }
                 }
                 if (tab == SettingTab.HOME && state.number(Command.ANC_MODE) == 2) {
-                    val custom = customNoise
-                    if (custom != null) {
-                        custom.level?.let { add(Setting.Level("dell_transparency_level", it + 1, 1, 5)) }
+                    if (product.hasCustomAnc) {
+                        val custom = customNoise
+                        val level = customTransparency ?: if (custom?.mode == 2) custom.level else null
+                        level?.let { add(Setting.Level("dell_transparency_level", it + 1, 1, 5)) }
                     } else {
                         gain?.let { add(Setting.Level("dell_transparency_level", it, 0, 20)) }
                     }
@@ -217,12 +218,15 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
             DellGestures.WRITE -> isEarbud && gestures.allowed(message)
             FIND_SOUND -> canFind && (message == FIND_START || message == FIND_STOP)
             TIMER_WRITE -> timer != null && message.payload.size == 2 && timerMinutes(message.payload.u16(0)) != null
-            DellNoise.WRITE -> customNoise?.let { noise ->
-                message == DellNoise.write(0, 0, noise.adaptive) ||
-                    (0..4).any { DellNoise.write(2, it, noise.adaptive) == message } ||
-                    message == DellNoise.write(1, 0, noise.adaptive) ||
-                    (product.hasAdaptiveAnc && noise.mode == 1 && message == DellNoise.write(1, 0, !noise.adaptive))
-            } == true
+            DellNoise.WRITE -> if (!product.hasCustomAnc || (customNoise == null && !state.supports(Command.ANC_MODE))) {
+                false
+            } else {
+                val adaptive = customNoise?.adaptive == true
+                message == DellNoise.write(0, 0, adaptive) ||
+                    (0..4).any { DellNoise.write(2, it, adaptive) == message } ||
+                    message == DellNoise.write(1, 0, adaptive) ||
+                    (product.hasAdaptiveAnc && customNoise?.mode == 1 && message == DellNoise.write(1, 0, !adaptive))
+            }
             JblRace.ANC -> !product.hasCustomAnc && equalizer.supportsNoiseWrites && state.supports(Command.ANC_MODE) &&
                 ((0..2).any { noiseWrite(it) == message } || (0..20).any { gainWrite(it) == message })
             JblRace.CONFIG_SET -> sideOn != null && sideLevel != null && when (message.module) {
@@ -293,7 +297,7 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
             }
             val other = receive(packet)
             val eqChanged = equalizer.receive(packet)
-            val noiseChanged = !product.hasCustomAnc && equalizer.supportsNoiseWrites &&
+            val noiseChanged = (customNoise == null || !product.hasCustomAnc) && equalizer.supportsNoiseWrites &&
                 noise?.let { put(Command.ANC_MODE, Value.Number(it)) } == true
             changed = eqChanged || other || noiseChanged || changed
         }
@@ -324,12 +328,12 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
             finding = !finding
             return true
         }
+        if (packet.id == DellNoise.READ) {
+            if (!product.hasCustomAnc) return false
+            return publishNoise(DellNoise.read(p, product))
+        }
         if (p.u8(0) != 0) return false
         when (packet.id) {
-            DellNoise.READ -> {
-                if (!product.hasCustomAnc) return false
-                return DellNoise.read(p, product)?.let(::publishNoise) ?: false
-            }
             DellCase.BATTERY -> {
                 val level = DellCase.battery(p) ?: return false
                 return isEarbud && put(Command.BATTERY_CASE, Value.Number(level))
@@ -498,8 +502,12 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
 
     override fun set(command: Command, value: Int): List<RacePacket>? {
         if (command != Command.ANC_MODE || !state.supports(command) || value !in 0..2) return null
-        // Dell Audio sets these only with its own command, so without an answer to its read there is nothing to send.
-        if (product.hasCustomAnc) return customNoise?.let { confirming(customNoiseWrite(value, customTransparency ?: 0), DellNoise.read) }
+        if (product.hasCustomAnc) {
+            // Dell Audio writes 0045 from the chosen mode and product, not from a parsed 0046 answer.
+            val out = confirming(customNoiseWrite(value, customTransparency ?: 0), DellNoise.read)
+            put(Command.ANC_MODE, Value.Number(value))
+            return out
+        }
         if (!equalizer.supportsNoiseWrites) return null
         readBacks += NOISE_READ
         readBacks += GAIN_READ
@@ -565,11 +573,12 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
             gestures.change(change.key, change.option)?.let { return confirming(it, RacePacket.of(DellGestures.READ)) }
         }
         if (change is SettingChange.Level && change.key == "dell_transparency_level" && state.number(Command.ANC_MODE) == 2) {
-            val custom = customNoise
-            if (custom != null && custom.level != null && change.value in 1..5) {
+            if (product.hasCustomAnc) {
+                if (change.value !in 1..5) return null
+                customTransparency = change.value - 1
                 return confirming(customNoiseWrite(2, change.value - 1), DellNoise.read)
             }
-            if (custom == null && equalizer.supportsNoiseWrites && gain != null && change.value in 0..20) {
+            if (equalizer.supportsNoiseWrites && gain != null && change.value in 0..20) {
                 return confirming(gainWrite(change.value), GAIN_READ) + keepNoise(2, change.value)
             }
             return null

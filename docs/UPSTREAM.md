@@ -224,3 +224,20 @@ No open-source project for KZ Audio's earbuds was found, so the check is the con
 - **GAIA v3 equalizer range and step.** The wire gain is `(int)(dB * 60)` in signed 16 bits; PairFree offers 0.5 dB steps between -12 and +12 dB (`kz-gaia-v3-eq-gain-range`) and shows frequency and Q read-only because the gain command carries gains only.
 - **JieLi authentication.** The app's JieLi channel runs a native authentication handshake before RCSP; PairFree sends the RCSP frames without it (`kz-jieli-authentication`), so Carol or Carol Pro units that require the handshake may not answer on that route.
 - **No open-source differences.** The package's "Other sources" section reports none; nothing here changes that.
+
+## Quicky and OpenQCY (QCY)
+
+[Quicky](https://github.com/hui1601/Quicky) (no licence: facts only) and the OpenQCY Flutter client by httpkiwi (`HttpKiwi-OpenQCY`, MIT), checked against QCY 4.0.7 and QCY Audio 1.2.2 on 2026-12-17 (issue #190):
+
+| What | PairFree's evidence | Reported |
+|---|---|---|
+| Dynamic EQ (item `27`) off: Quicky's `internal/command/AdaptiveEQ.go` (`NewAdaptiveEQCommand(false)`) sends `02`, and OpenQCY's `lib/core/qcy/commands.dart` (`buildToggleCommand`) sends `02` off for every toggle. QCY's own panel for the MeloBuds N65 (32891) lists item 39 as `sub_items` `27 01 01` (on) and `27 01 00` (off), and QCY 4.0.7 `SingleSwitchItemView.switchChange` sends those bytes as they are (QCY Audio 1.2.2 `ItemViewSwitch` -> `DataBean.getCmdData(39, 1/0)`). PairFree writes the panel's off byte: 00 on the 50 models whose `zero_off` lists the item, else 02. | `server_dump/qcy/panels/32891.json`; QCY 4.0.7 `SingleSwitchItemView.java`, `QCYConnectManager.java`; `docs/qcy/PROTOCOL.md` section 3 | No |
+| Choosing a parametric preset: OpenQCY's `buildEqPresetSelectCommand` sends item `22` with `[presetIndex, 0, 0]` and no bands or master gain. QCY 4.0.7 `QCYConnectManager.setEQData` sends the preset's own band list with the panel's master gain through `JLDeviceImpl.setEQWtihQFG` (item 20, six bytes a band) or `setEQWtihQFG2` (item 22, seven bytes a band with the panel's types) on JieLi models, and through the `0000000B` characteristic `[type, gains]` on non-multi-EQ models; PairFree follows the app (`QcySession.eqPreset`). | QCY 4.0.7 `QCYConnectManager.java` `setEQData`, `JLDeviceImpl.java`; `docs/qcy/PROTOCOL.md` section 7 | No |
+
+## pbpctrl: how Google's Pixel Buds app opens Maestro
+
+[pbpctrl](https://github.com/qzed/pbpctrl) (Maximilian Luz, MIT or Apache-2.0, commit `2620367`) and Google's Pixel Buds app 1.0.990706425 (`com.google.android.apps.wearables.maestro.companion`) differ in how they open a Maestro channel (`docs/pixel/PROTOCOL.md` section 2.1):
+
+| What | PairFree's evidence | Reported |
+|---|---|---|
+| Opening the channel: pbpctrl sends `GetSoftwareInfo` with call id `FFFFFFFF` on each of the six channels (18, 19, 21, 23, 24, 26) and keeps the one that answers (`libmaestro/src/protocol/utils.rs`). The app sends no request: `gnf.i()` opens pending calls on the four bud channels (19, 21, 24, 26), `gkn.b()` connects, and the Buds' unsolicited response names the primary route unless field 6 is set (`gnd.c`). OpenControl's 80 logs have 0 requests and 295 responses, its 117 logs no request on channels 18/23, and a fresh client's first request is `ReadSetting 4:16` after the announcement (CAP-059). | decompiled `gnf.java`, `gnd.java`, `gkn.java`; OpenControl `PROTOCOL.md` section 2.2a; PairFree follows pbpctrl (`PixelSession.start`, section 2.1) | No |

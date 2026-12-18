@@ -268,9 +268,13 @@ public class JblSession(initial: JblModel) {
         }
         val curve = JblEqCurve(preset?.category ?: JblEqWire.CUSTOM, calibration, JblEq.SAMPLE_RATE, preset?.leftGain ?: 0f, preset?.rightGain ?: 0f, bands)
         if (spec.path == JblEqSpec.Path.AIROHA) {
-            // A curve of the user's own goes as Harman's custom EQ (103), as JBL's app writes it to Airoha's SDK.
+            // The models whose control class in JBL's app writes through Airoha's EQSettings2 entry (gi.c.G1: LiveBuds3Control)
+            // keep EQSettings2.CUSTOMIZED_EQ (230) for a curve of the user's own and send no payload id (-1, the SDK's copy
+            // leaves AirohaEQPayload.index at its default). The older entry writes Harman's custom EQ, 103, with payload id 0.
+            val custom = if (spec.eqSettings2) JblEqWire.CUSTOM else JblAirohaEq.CUSTOM
             val write = JblAirohaEq.of(
-                chip ?: return null, model.form != Form.HEADPHONES, null, preset?.category ?: JblAirohaEq.CUSTOM, bands, curve.leftGain,
+                chip ?: return null, model.form != Form.HEADPHONES, null, preset?.category ?: custom, bands, curve.leftGain,
+                uiFields = if (spec.eqSettings2) JblAirohaEq.UiFields(payloadId = -1) else JblAirohaEq.UiFields(),
             ) ?: return null
             airohaEq = write
             eq = curve
@@ -983,7 +987,9 @@ public class JblSession(initial: JblModel) {
         val spec = model.eq ?: return
         if (eq != null) return
         val category = if (h.category in 1..AIROHA_PRESETS) h.category - 1 else h.category
-        eq = if (category in AIROHA_CUSTOM_FIRST..AIROHA_CUSTOM_LAST) {
+        // 101 to 104 are the older entry's custom slots; 230 is EQSettings2.CUSTOMIZED_EQ, which the EQSettings2 write (and
+        // JBL's app on those models) leaves in the extra data.
+        eq = if (category in AIROHA_CUSTOM_FIRST..AIROHA_CUSTOM_LAST || category == JblEqWire.CUSTOM) {
             if (!h.custom || h.bands.isEmpty()) return
             JblEqCurve(JblEqWire.CUSTOM, 0f, JblEq.SAMPLE_RATE, h.masterDb, h.masterDb, h.bands)
         } else {

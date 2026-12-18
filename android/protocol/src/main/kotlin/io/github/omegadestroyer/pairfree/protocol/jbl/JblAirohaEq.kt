@@ -13,7 +13,9 @@ import kotlin.math.floor
  * ends it, as the SDK's manager does.
  *
  * The AB155x keeps JBL's presets on the earbuds and picks them by group; a curve of the user's own goes to custom slot
- * 2 (category 103). The other chips take every curve, presets too, into custom slot 0.
+ * 2 (category 103). The other chips take every curve, presets too, into custom slot 0. [CUSTOM] is the older
+ * EQSettings entry's category for a curve of the user's own; the models written through EQSettings2 (see
+ * [UiFields]) pass 230 (EQSettings2.CUSTOMIZED_EQ) and payload id -1 instead.
  */
 internal class JblAirohaEq private constructor(
     private val chip: RaceChip,
@@ -386,7 +388,9 @@ internal class JblAirohaEq private constructor(
         val answer = if (step.relay) {
             relayAnswer(p) ?: return false
         } else {
-            if (p.type != JblRace.TYPE_RESPONSE || p.id != pendingId) return false
+            // PeqStage.handleRespOrInd takes any frame that carries the step's id (the earbuds answer some steps with an
+            // indication), as the gesture and assistant flows here already do.
+            if (p.type == JblRace.TYPE_COMMAND || p.type == JblRace.TYPE_COMMAND_NO_RESPONSE || p.id != pendingId) return false
             p
         }
         waiting = null
@@ -450,7 +454,10 @@ internal class JblAirohaEq private constructor(
         private const val UI_EXT_GAIN_AT = 14
         private const val CUSTOM_FIRST = 101
 
-        /** The custom category JBL's app writes a curve of the user's own under on Airoha (EqCatIndex.CUSTOM_EQ). */
+        /**
+         * The custom category of JBL's older Airoha entry (EqCatIndex.CUSTOM_EQ, the EQSettings path). JBL's app writes
+         * EQSettings2's CUSTOMIZED_EQ, 230, on the models whose control class calls G1; see [JblEqSpec.eqSettings2].
+         */
         const val CUSTOM = 103
 
         private const val RATE_441 = 1

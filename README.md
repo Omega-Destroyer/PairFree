@@ -159,8 +159,8 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Teufel](docs/devices/teufel.md) | 24 | — |
 | [Motorola](docs/devices/motorola.md) | 8 | — |
 | [KZ](docs/devices/kz.md) | 2 | — |
-| [Xiaomi](docs/devices/xiaomi.md) | 31 | — |
-| **Total: 28 brands** | **1295** | **55 tried** |
+| [Xiaomi](docs/devices/xiaomi.md) | 36 | — |
+| **Total: 28 brands** | **1300** | **55 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model

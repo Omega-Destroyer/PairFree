@@ -94,12 +94,17 @@ and 13 the phones' name CRCs, 12 the address CRC, 11 the address and more), then
 that order (`qi.b`, BroadcastParse). PairFree reads both layouts.
 
 PairFree first connects over LE to the classic address itself, since JblTray found the Tune
-Flex 2 answers there, and needs no scan for that. Only if that fails within 10 s does it scan,
-for at most 10 s, and take the advert with the model's product id that comes from the classic
-address, carries the CRC of the classic address in bytes 7–8, or carries this phone's name
-CRC; with only name CRCs it takes a device only when exactly one matched. Scanning needs
-Android's BLUETOOTH_SCAN permission: PairFree declares it never used for location, asks for it
-only when the user opens a JBL model, and keeps nothing it saw.
+Flex 2 answers there, and needs no scan for that. The Peak 4 is the exception (`scan_first` in
+`devices.json`): its classic address can take nine seconds to refuse the link while its advert
+answers at once, so PairFree scans first for that model. If the classic address fails within
+10 s, it scans for at most 10 s, and takes the advert with the model's product id that comes
+from the classic address, carries the CRC of the classic address in bytes 7–8, or carries this
+phone's name CRC; with only name CRCs it takes a device only when exactly one matched.
+Scanning needs Android's BLUETOOTH_SCAN permission: PairFree declares it never used for
+location and asks for it only when the user opens a JBL model. It keeps the scanned address in
+the app's settings, for 10 minutes when it is random and 30 days when it is public, and
+reconnects to it directly while it lasts, scanning again only when it stops answering. The
+address itself never goes in a connection report.
 
 ## 4. Commands
 
@@ -647,6 +652,12 @@ A read's payload lists feature ids (two bytes each); a write's gives per feature
 value's length (two bytes each) and the value. An answer's or notification's first packet
 starts with a status code (two bytes, 0 when all is well) and then the same records as a write.
 JBL's app splits payloads over 497 bytes into several packets and joins answers by index.
+PairFree sends every protocol 4 packet in parts of the link's MTU less 15 bytes, each with the
+part count and its index, so a link that settles at the least MTU (23) still carries a read
+longer than one ATT write. It asks for the features page by page, at most ten per read: the core
+(product id, firmware, battery, noise, auto-off) first, then the dashboard's settings, PersoniFi,
+the UI4 gestures and finally LE Audio and ambient sound control. A feature the earbuds refuse
+then costs only its own page, not the product id, battery or noise.
 
 Features PairFree uses (`DeviceInfoFeature5`): `4` product id (two bytes), `12` firmware (its
 bytes, shown joined by dots), `13` and `14` the left and right earbud's battery, `7939` the
@@ -698,9 +709,14 @@ device.
 - **Mode 2** (Tune 530/535/730/735/520BT2, Tune 680/780/785NC, Sense Pro, Soundgear Clips, Junior
   Free, Endurance Pace, Run 3 and Peak 4): the app waits for the earbuds to report PairingStatus
   (feature `46`) = 1, which arrives on `...0001` as a normal frame, before it treats the link as
-  up. It never bonds itself, so this reflects the ordinary Bluetooth pairing. PairFree opens a device Android already bonded, which reports 1; the app's own use of the status is the
-  scan flow's: on 0 it sends a volume key press to start the bond and gives up after 30 s (`gn/f0` `T`), a step PairFree has no counterpart for because it never connects to a device that
-  is not paired; checked: `gn/f0.java` (the only place the status is acted on), `gn/l0.java` (where the feature is read) and `DeviceInfoFeature5.PairingStatus` (one byte, no other use).
+  up. It never bonds itself, so this reflects the ordinary Bluetooth pairing. PairFree asks for
+  PairingStatus first and sends the rest of the reads once it reports 1; if it never does, a
+  second start 3 s later reads anyway (JblSession.start, JblTalk.pacing). The app's own use of
+  the status is the scan flow's: on 0 it sends a volume key press to start the bond and gives up
+  after 30 s (`gn/f0` `T`), a step PairFree has no counterpart for because it never connects to
+  a device that is not paired; checked: `gn/f0.java` (the only place the status is acted on),
+  `gn/l0.java` (where the feature is read) and `DeviceInfoFeature5.PairingStatus` (one byte, no
+  other use).
 - **Mode 3** (Live Beam, Buds and Flex 4): the app subscribes `...0003`, writes the checksum of
   this phone's Bluetooth name (CRC-16/ARC, section 3) as feature `7` to `...0003`, waits up to 1 s
   for the earbuds to echo it, then carries on regardless. PairFree writes the checksum and carries
@@ -732,11 +748,13 @@ sends them in JBL's app (owner, 2026-11-04), and no other.
   app gives them says; it does not compare them for these models.
 - Which models' LE side answers on the classic address, as the Tune Flex 2's does.
 - Whether the feature-family headphones (Junior, Quantum 360) answer the battery read `25`.
-- Protocol 4 has no recorded frame yet: sections 6 and 7 are from JBL's app alone.
+- Protocol 4's feature reads are recorded from the Peak 4 (`data/jbl/reports/2151_*.txt`);
+  the security steps themselves have no recording yet.
 - Section 4.8's settings have no recorded frame: they are from JBL's app alone. Whether the sound
   effect and audio limiter act on calls alone, as JBL's configs group them.
 - Whether a security-mode model answers commands before its step (mode 2's pairing report, mode
-  3's host checksum) is unknown; PairFree runs the step but does not block on it.
+  3's host checksum) is unknown; PairFree asks mode 2's PairingStatus before the reads and writes
+  mode 3's checksum without waiting.
 - What the acknowledgement's status values mean; PairFree reads a setting back rather than
   trusting them.
 - The equalizer (section 11) has no recorded frame: whether the earbuds answer the reads as JBL's app expects,

@@ -14,6 +14,7 @@ import kotlinx.serialization.json.JsonPrimitive
 interface TextStore {
     fun get(key: String): String?
     fun put(key: String, value: String)
+    fun remove(key: String) {}
 }
 
 /** A stored or imported text that is not what it should be: the caller treats it as absent. */

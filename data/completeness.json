@@ -2628,13 +2628,25 @@
         "JBL Endurance Peak 4"
       ],
       "status": "needs-report",
-      "what": "On one user's Xiaomi (Android 15) the Peak 4 gives no answer over LE, on the classic address and on the scanned one.",
+      "what": "On one user's Xiaomi (Android 15) the Peak 4 gave no answer over LE, on the classic address and on the scanned one (issue #96). The 0.18.0 reports show it answered a single 24-feature read; later builds added PairingStatus, the UI4 gestures and LE Audio to that same read, and the 0.22.x report shows only a p4.0019 notification. The 2026-12-12 report settled the link at MTU 23 (the MTU request went unanswered) and sent the 26-byte core read as one write: the earbuds answered only the noise mode (p4.0018). PairFree now asks PairingStatus first on security mode 2, reads the features page by page and splits every protocol 4 packet into MTU-sized parts (MTU less 15 bytes), so product, firmware, battery and noise reach the earbuds even at the least MTU.",
       "reported": "issue #96, 2026-11-30",
-      "needs": "A connection report from PairFree 0.22.0, which says how far the LE link got, taken with Bluetooth off on the Linux computer they also use with these earbuds.",
+      "needs": "A connection report from the next build: the log should show the core read as `p4 part 1/3`, `2/3`, `3/3` and then answers for p4.0004, p4.000c, p4.000d/e, p4.0012, p4.0018, p4.0019 and p4.001a. If only p4.0018 still answers, the earbuds do not join request parts and the MTU request itself has to be retried.",
       "read": [
         {
           "path": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth/GattLink.kt",
           "what": "since 0.22.0 it logs link up, the MTU request and the services found; the 0.20.0 report the user sent predates those lines"
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/jbl/JblSession.kt",
+          "what": "start() asks PairingStatus first on security mode 2; p4OpeningReads() reads the features page by page, at most ten per read; productIdIs() rereads a changed model without the gate"
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/jbl/JblTalk.kt",
+          "what": "splits every protocol 4 packet to the link's MTU (MTU less 15 bytes per part), waits for an answer only after the last part, and logs every decoded frame and the raw bytes the parser did not understand"
+        },
+        {
+          "path": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth/EarbudsConnection.kt",
+          "what": "keeps the last 300 link and conversation lines and puts the last 150 in the device report"
         }
       ],
       "evidence": [

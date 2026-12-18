@@ -19,6 +19,8 @@ public data class EarbudState(
     val fitSound: Boolean = false,
     /** Shared noise modes a known model supports, or null to use the platform's default choices. */
     val noiseModeValues: List<Int>? = null,
+    /** JBL's PairingStatus: 1 when the earbuds take commands, 0 while they do not; null before they say or for other brands. */
+    val pairing: Int? = null,
     /** Product name read from the accessory when its protocol reports a model identity. */
     val modelName: String? = null,
 ) {

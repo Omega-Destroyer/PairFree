@@ -91,6 +91,7 @@
     <string name="firmware">Donanım yazılımı %1$s</string>
     <string name="switch_earbuds">Değiştir</string>
     <string name="reading">Kulaklık bilgileri okunuyor…</string>
+    <string name="waiting_pairing">Kulaklıkların eşleşmesi bekleniyor…</string>
     <string name="battery">Pil</string>
     <string name="left">Sol</string>
     <string name="right">Sağ</string>

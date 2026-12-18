@@ -23,8 +23,8 @@ class JblP5GestureTest {
         val leftTap = m.p5GestureList.first { it.place == "left" && it.gesture == "tap" }
         assertEquals(0x0F04, leftTap.feature)
         val s = JblSession(m)
-        val start = s.start().filterIsInstance<JblP4Packet>().first { it.command == JblP4.GET }
-        assertTrue(start.payload.toList().windowed(2, 2).any { it == listOf(0x04.toByte(), 0x0F.toByte()) }, "the gestures are read with the rest")
+        val reads = s.start().filterIsInstance<JblP4Packet>().filter { it.command == JblP4.GET }
+        assertTrue(reads.any { it.payload.toList().windowed(2, 2).any { pair -> pair == listOf(0x04.toByte(), 0x0F.toByte()) } }, "the gestures are read with the rest")
         s.receive(answer(0x0F04 to byteArrayOf(0x0B)))
         val row = s.groups.flatMap { it.settings }.first { it.key == "jbl_p5_left_tap" } as Setting.Choice
         assertEquals("ambientSound", row.value)

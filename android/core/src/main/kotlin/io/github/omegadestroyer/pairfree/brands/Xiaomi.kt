@@ -3,6 +3,9 @@ package io.github.omegadestroyer.pairfree.brands
 import io.github.omegadestroyer.pairfree.bluetooth.Brand
 import io.github.omegadestroyer.pairfree.bluetooth.ControlLink
 import io.github.omegadestroyer.pairfree.bluetooth.Paired
+import io.github.omegadestroyer.pairfree.eq.BandEqTarget
+import io.github.omegadestroyer.pairfree.eq.EqSource
+import io.github.omegadestroyer.pairfree.protocol.BandEq
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Model
 import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
@@ -44,26 +47,52 @@ object XiaomiSpec : BrandSpec(Brand.XIAOMI) {
 
     override fun driver(device: Paired, host: DriverHost): BrandDriver = XiaomiDriver(host, product(device))
 
-    /** The app tries its own service first, then the second one, then the standard serial port (ua/i.java); the channel is whichever of them the earbuds accept. */
+    /**
+     * The app tries its own service first, then the second one, then the standard serial port (ua/i.java); the channel is whichever of them the earbuds accept.
+     * Earbuds that only have the Bluetooth LE side (the app's service AF00) are opened over GATT, on the classic address as Dell's are, never after a scan.
+     */
     override suspend fun open(env: OpenEnv, device: Paired, driver: BrandDriver): ControlLink {
+        val transport = env.transport
         var failure: IOException? = null
-        for (uuid in listOf(XiaomiWire.RFCOMM_UUID, XiaomiWire.RFCOMM_UUID_OLD, XiaomiWire.SPP_UUID)) {
-            env.note("Xiaomi serial channel $uuid")
-            val link = env.hold(env.transport.serial(device.address, uuid, env.linkLog))
-            try {
-                link.connect()
-                return link
-            } catch (e: IOException) {
-                link.close()
-                failure = e
+        if (!transport.hasLe || !transport.isLeOnly(device.address)) {
+            for (uuid in listOf(XiaomiWire.RFCOMM_UUID, XiaomiWire.RFCOMM_UUID_OLD, XiaomiWire.SPP_UUID)) {
+                env.note("Xiaomi serial channel $uuid")
+                val link = env.hold(transport.serial(device.address, uuid, env.linkLog))
+                try {
+                    link.connect()
+                    return link
+                } catch (e: IOException) {
+                    link.close()
+                    failure = e
+                }
             }
+            if (!transport.hasLe) throw failure ?: IOException("no serial channel")
+            env.note("Xiaomi serial channel unavailable, trying the Jieli GATT service")
         }
-        throw failure ?: IOException("no serial channel")
+        env.note("Xiaomi Jieli GATT channel")
+        return env.hold(transport.gatt(transport.at(device.address), GattSpec(GattUuids.XIAOMI), env.linkLog)).apply { connect() }
     }
 }
 
 private class XiaomiDriver(host: DriverHost, private val product: XiaomiModel?) : TalkDriver<ByteArray, XiaomiSession>(host) {
     override fun talk(opened: ControlLink): XiaomiSession = XiaomiSession(product)
+
+    /** The custom curve (item 55) on the bands the earbuds report; the preset modes are the Equalizer row. */
+    override val followsEqReports: Boolean get() = true
+
+    override fun eqSource(device: Paired, model: Model?): EqSource? {
+        val eq: BandEq = talk ?: return null
+        if (eq.eqBandsHz.isEmpty()) return null
+        val target = BandEqTarget(eq)
+        return EqSource(Triple(eq, eq.eqBandsHz, eq.eqPresetNames), target.layout, target) { current ->
+            eq.eqReport?.let { target.reportedAs(it, current) }
+        }
+    }
+
+    override fun sendEq(frames: List<ByteArray>) {
+        val current = talk ?: return
+        if (frames.isNotEmpty() && send(current, frames, replaces = EQ_WRITE)) publish(current)
+    }
 
     override fun report(info: ReportInfo): String? {
         val current = talk ?: return null

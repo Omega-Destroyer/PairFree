@@ -124,6 +124,96 @@
       "feature": 0,
       "command": 72,
       "note": "Adaptive volume: one byte, 0 or 1"
+    },
+    {
+      "id": "op_get_device_run_info",
+      "feature": 0,
+      "command": 9,
+      "note": "GET_DEVICE_RUN_INFO: a 4-byte mask (all ones); the answer lists [length, type, value] items: 3 EDR status, 4 power mode, 5 vendor data (a list of the same: type 2 voice detection, 1 on), 6 TWS role, 9 noise state, 10 wear monitor (0 = wear detection on)"
+    },
+    {
+      "id": "config_gesture",
+      "feature": 0,
+      "command": 2,
+      "note": "item 2, the touch controls: triples [slot, left action, right action]; slots 1 double, 2 triple, 3 long, 4 single, 5 slide; a write names one slot and puts 255 on the side it leaves"
+    },
+    {
+      "id": "config_multipoint",
+      "feature": 0,
+      "command": 4,
+      "note": "item 4: one byte, 1 = connected to two devices at once"
+    },
+    {
+      "id": "config_find_device",
+      "feature": 0,
+      "command": 9,
+      "note": "item 9: [state (1 play, 0 stop), side (1 left, 2 right, 3 both)]; the earbuds answer with the same pair"
+    },
+    {
+      "id": "config_noise_cycle",
+      "feature": 0,
+      "command": 10,
+      "note": "item 10: [left, right], each a set of bits (1 off, 2 noise cancellation, 4 transparency) the long press cycles through; a write puts 255 on the side it leaves"
+    },
+    {
+      "id": "config_wear_status",
+      "feature": 0,
+      "command": 12,
+      "note": "item 12: one byte, read only: bit 0 right in the case, bit 1 left in the case, bit 2 right worn, bit 3 left worn"
+    },
+    {
+      "id": "config_call_listener",
+      "feature": 0,
+      "command": 13,
+      "note": "item 13: [on, seconds]; the app offers off, 5, 10, 15 seconds and keep on (255)"
+    },
+    {
+      "id": "config_spatial_audio",
+      "feature": 0,
+      "command": 29,
+      "note": "item 29: one byte of bits: 0 spatial audio, 1 and 2 preference (0 high quality, 1 low latency), 3 head tracking, 4 virtual surround"
+    },
+    {
+      "id": "config_adaptive_sense",
+      "feature": 0,
+      "command": 41,
+      "note": "item 41: one byte, adaptive sound"
+    },
+    {
+      "id": "config_custom_equalizer",
+      "feature": 0,
+      "command": 55,
+      "note": "item 55, the custom equalizer: the report is [1, mode, max dB, min, id, name length, name, bands, then frequency (2 bytes) and gain (1 byte, 128 plus the size below zero) per band]; a write of [1, 10, 1, 1, 1, 0, count, bands...] sets the curve, [4, 1, 1, 1] resets it"
+    },
+    {
+      "id": "config_fit_test",
+      "feature": 0,
+      "command": 60,
+      "note": "item 60: [1] starts the ear tip fit test, [0] ends it"
+    },
+    {
+      "id": "config_fit_result",
+      "feature": 0,
+      "command": 61,
+      "note": "item 61: [left, right], 1 fits, 2 does not; sent by the earbuds while the test runs"
+    },
+    {
+      "id": "config_fit_exists",
+      "feature": 0,
+      "command": 62,
+      "note": "item 62: one byte, 1 when the earbuds have the fit test"
+    },
+    {
+      "id": "config_notify_volume",
+      "feature": 0,
+      "command": 161,
+      "note": "item 161: the prompt sounds' volume: one byte, or four (current, recommended, maximum, minimum)"
+    },
+    {
+      "id": "config_swim_length",
+      "feature": 0,
+      "command": 84,
+      "note": "item 84, the swim pool length: [1] 25 m, [2] 50 m, or [255, length (2 bytes), minimum (2), maximum (2)] for a length of the user's own"
     }
   ],
   "models": [

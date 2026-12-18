@@ -9382,12 +9382,12 @@
         "All Xiaomi products"
       ],
       "status": "blocked",
-      "what": "Which settings a model has comes from Xiaomi's server in the app (DeviceConfigDao.getDeviceConfig by vendor and product id); the request for that list is signed with the app's own credential and the user's Xiaomi account, so PairFree cannot fetch it. The rows follow the earbuds' answers instead: an item a model lacks answers with one byte and shows nothing; the equalizer modes, noise levels and gesture actions are offered in full.",
+      "what": "Which settings a model has comes from Xiaomi's server in the app (DeviceConfigDao.getDeviceConfig by vendor and product id). The request needs no Xiaomi account: its login policy is 'maybe' (3), and with no account the app sends it with an empty security key. It does carry a cookie `auth_key` that is fixed in the app's code and is signed and its reply encrypted with that empty key, so fetching it uses an app credential and signing, which the research-fetch rule excludes (owner's call). The rows follow the earbuds' answers instead: an item a model lacks answers with one byte and shows nothing; the equalizer modes, noise levels and gesture actions are offered in full.",
       "reported": "Xiaomi integration, 2026-12-18",
       "read": [
         {
           "path": "docs/xiaomi/PROTOCOL.md",
-          "what": "Section 6: DeviceService.getDeviceConfigList is annotated @Secret(loginPolicy 3, sid miwear-tws) and sends a cookie auth_key kept in the app (DeviceService.java, DeviceRequest.java, Secret.java and TokenManagerImpl.java were read); the app never calls it without that credential and the account token."
+          "what": "Section 6: DeviceService.getDeviceConfigList is annotated @Secret(loginPolicy 3, sid miwear-tws) and carries a fixed auth_key cookie (DeviceService.java); VerifyToken.cookie and TokenManagerImpl.notifyAuthenticate show policy 3 sends the request without an account and without a login prompt; CloudInterceptor signs and decrypts with the token's security, empty when there is none. Nothing was fetched."
         }
       ],
       "evidence": [
@@ -9398,7 +9398,7 @@
           "expect": "some"
         }
       ],
-      "rule": "server authentication"
+      "rule": "keys or credentials"
     },
     {
       "id": "xiaomi-find-device",

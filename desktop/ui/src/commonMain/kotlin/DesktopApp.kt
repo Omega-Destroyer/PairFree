@@ -212,6 +212,14 @@ class DesktopApp(
     /** True while a screen shows something that moves with time. */
     val animating: Boolean get() = page?.animating == true
 
+    /** How often the platform should ask for a frame while [animating]. */
+    val frameDelayMs: Int get() = page?.frameDelayMs ?: 50
+
+    /** The window went to the tray or was minimised: stop a tone or a test that would otherwise run unseen. */
+    fun windowHidden() {
+        page?.windowHidden()
+    }
+
     private fun openPage(p: Page) {
         page?.stop()
         page = p
@@ -468,7 +476,7 @@ class DesktopApp(
         val strings: DesktopStrings,
         val devices: List<Paired>,
         val current: Paired?,
-        val state: EarbudState,
+        val battery: String?,
         val status: LinkStatus,
         val tab: Tab,
         val update: UpdateState,
@@ -477,12 +485,30 @@ class DesktopApp(
     private var sidebarCache: Widget? = null
     private var sidebarKey: SidebarKey? = null
 
+    private data class SettingsKey(
+        val theme: Theme,
+        val strings: DesktopStrings,
+        val language: String?,
+        val look: String,
+        val closeAction: CloseAction?,
+        val minimizeToTray: Boolean,
+        val startMinimized: Boolean,
+        val checkForUpdates: Boolean?,
+        val update: UpdateState,
+        val settingsPath: String,
+        val canInstallUpdates: Boolean,
+    )
+
+    private var settingsCache: Widget? = null
+    private var settingsKey: SettingsKey? = null
+
     private fun sidebar(theme: Theme): Widget {
         val s = strings
         val state = connection.state.value
         val status = connection.status.value
         val current = device
-        val key = SidebarKey(theme, s, devices, current, state, status, tab, update)
+        val battery = batteryLine(state)
+        val key = SidebarKey(theme, s, devices, current, battery, status, tab, update)
         val cached = sidebarCache
         if (cached != null && key == sidebarKey) return cached
         val cards = devices.map { d ->
@@ -490,7 +516,7 @@ class DesktopApp(
             val lines = mutableListOf<Widget>(Label(d.name, theme.heading))
             if (selected) {
                 lines += Label(linkLine(status), theme.labelFont, if (status is LinkStatus.Connected) theme.label else theme.accent, caps = true)
-                batteryLine(state)?.let { lines += Label(it, theme.small, theme.secondaryText) }
+                battery?.let { lines += Label(it, theme.small, theme.secondaryText) }
             }
             Card(Column(lines, 4f), "device_${d.address}", selected) { select(d) } as Widget
         }
@@ -511,6 +537,27 @@ class DesktopApp(
         fun part(prefix: String, v: Int?) = v?.let { "$prefix ${strings.text("percent", it)}" }
         return listOfNotNull(part("L", state.batteryLeft), part("R", state.batteryRight), part("C", state.batteryCase)).takeIf { it.isNotEmpty() }?.joinToString("  ")
     }
+
+    private data class ContentKey(
+        val theme: Theme,
+        val strings: DesktopStrings,
+        val wide: Boolean,
+        val tab: Tab,
+        val device: Paired?,
+        val state: EarbudState,
+        val status: LinkStatus,
+        val extra: Any?,
+        val eq: EqState?,
+        val eqBand: Int,
+        val eqMessage: String?,
+        val eqAboutQ: Boolean,
+        val controlsSide: Side,
+        val reportCopied: Boolean,
+        val rows: List<Widget>,
+    )
+
+    private var contentCache: Widget? = null
+    private var contentKey: ContentKey? = null
 
     private fun content(theme: Theme, wide: Boolean): Widget {
         val s = strings
@@ -537,11 +584,36 @@ class DesktopApp(
         }
         if (status !is LinkStatus.Connected && status !is LinkStatus.Reconnecting) return Label(s.text("connecting"), theme.heading)
         page?.let { return it.build(state) }
+        val tabRows = when (tab) {
+            Tab.HOME -> rows(SettingTab.HOME, theme)
+            Tab.SOUND -> rows(SettingTab.SOUND, theme)
+            Tab.CONTROLS -> rows(SettingTab.CONTROLS, theme)
+            Tab.DEVICE -> rows(SettingTab.DEVICE, theme)
+            else -> emptyList()
+        }
+        val key = ContentKey(
+            theme,
+            s,
+            wide,
+            tab,
+            current,
+            state,
+            status,
+            connection.extra.value,
+            equalizer.state.value,
+            eqBand,
+            eqMessage,
+            eqAboutQ,
+            controlsSide,
+            reportCopied,
+            tabRows,
+        )
+        contentCache?.takeIf { key == contentKey }?.let { return it }
         return when (tab) {
-            Tab.HOME -> HomeScreen(::act, current, state, status is LinkStatus.Connected, s, theme).build(wide, rows(SettingTab.HOME, theme))
-            Tab.SOUND -> Column(listOf(SoundScreen(equalizer.state.value, eqActions, eqBand, eqMessage, s, theme, soundCallbacks, hearingOpener(current), eqAboutQ).build()) + rows(SettingTab.SOUND, theme), 16f)
+            Tab.HOME -> HomeScreen(::act, current, state, status is LinkStatus.Connected, s, theme).build(wide, tabRows)
+            Tab.SOUND -> Column(listOf(SoundScreen(equalizer.state.value, eqActions, eqBand, eqMessage, s, theme, soundCallbacks, hearingOpener(current), eqAboutQ).build()) + tabRows, 16f)
             Tab.CONTROLS -> ControlsTab(
-                current, state, (connection.extra.value as? SoundcoreState)?.let(SoundcoreTouch::of), rows(SettingTab.CONTROLS, theme), controlsSide, rowState, s, theme,
+                current, state, (connection.extra.value as? SoundcoreState)?.let(SoundcoreTouch::of), tabRows, controlsSide, rowState, s, theme,
                 ControlsCallbacks(
                     set = { command, payload -> act { set(command, *payload) } },
                     changeTouch = { make -> act { (driver as? SoundcoreDriver)?.changeTouch(make) } },
@@ -552,7 +624,7 @@ class DesktopApp(
                 ),
             ).build()
             Tab.DEVICE -> DeviceTab(
-                current, state, modelOf(current, state), rows(SettingTab.DEVICE, theme), reportCopied, rowState, s, theme,
+                current, state, modelOf(current, state), tabRows, reportCopied, rowState, s, theme,
                 DeviceCallbacks(
                     set = { command, payload -> act { set(command, *payload) } },
                     confirm = rowCallbacks.confirm,
@@ -564,6 +636,9 @@ class DesktopApp(
                 ),
             ).build()
             else -> Label(s.text(tab.titleKey), theme.title)
+        }.also {
+            contentCache = it
+            contentKey = key
         }
     }
 
@@ -614,6 +689,20 @@ class DesktopApp(
 
     private fun settingsScreen(theme: Theme): Widget {
         val s = strings
+        val key = SettingsKey(
+            theme,
+            s,
+            settings.language,
+            settings.look,
+            settings.closeAction,
+            settings.minimizeToTray,
+            settings.startMinimized,
+            settings.checkForUpdates,
+            update,
+            host.settingsPath,
+            host.canInstallUpdates,
+        )
+        settingsCache?.takeIf { key == settingsKey }?.let { return it }
         fun label(text: String) = Label(text, theme.labelFont, theme.label, caps = true)
         val tags = DesktopStrings.languages
         val languageNames = tags.map { s.text("language_" + it.replace('-', '_')) }
@@ -665,7 +754,10 @@ class DesktopApp(
                 Label(s.text("desktop_settings_file", host.settingsPath), theme.small, theme.secondaryText),
             ),
             16f,
-        )
+        ).also {
+            settingsCache = it
+            settingsKey = key
+        }
     }
 
     /** The report to paste into an issue: what the earbuds answered, as their brand's driver writes it. */

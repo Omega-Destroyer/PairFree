@@ -81,6 +81,7 @@
     <string name="firmware">Firmware %1$s</string>
     <string name="switch_earbuds">Wechseln</string>
     <string name="reading">Ohrhörer werden gelesen…</string>
+    <string name="waiting_pairing">Warten auf die Kopplung der Ohrhörer…</string>
     <string name="battery">Akku</string>
     <string name="left">Links</string>
     <string name="right">Rechts</string>

@@ -203,7 +203,7 @@ internal fun ConnectedScreen(
                     onHearingTest = if (samsungHearing || qcyHearing != null || jblPersonifi != null || soundcoreHearing != null || soundcoreHearId5 != null || oneplusTest != null || hearing != null) ({ hearingTest = true }) else null,
                     onFinder = if (eq != null && eq.target.hasCustom) ({ finder = true }) else null,
                 )
-                Tab.CONTROLS -> ControlsScreen(device, state, actions, touch, settings)
+                Tab.CONTROLS -> ControlsScreen(device, state, actions, touch, settings, model)
                 Tab.DEVICE -> DeviceScreen(device, state, model, actions, settings, status, { fitTest = true }, { sealCheck = true }, if (uploader != null) ({ sleepSounds = true }) else null, localSleep)
             }
         }
@@ -307,6 +307,7 @@ private fun HomeScreen(
         if (batteries.isEmpty()) {
             // The older Beats (BCD) have no battery or noise control that PairFree reads: say so instead of waiting for ever.
             if (AppleModels.bcd(device.name) != null) Label(stringResource(R.string.beats_bcd_home))
+            else if (state.pairing == 0) Label(stringResource(R.string.waiting_pairing))
             else if (!reportOnly) Label(stringResource(R.string.reading))
         } else {
             Panel {

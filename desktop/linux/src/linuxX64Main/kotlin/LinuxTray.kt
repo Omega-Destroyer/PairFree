@@ -79,6 +79,7 @@ internal class LinuxTray(
     private var itemReg: UInt = 0u
     private var menuReg: UInt = 0u
     private var revision: UInt = 1u
+    private var shownKey: String? = null
     private val actions = AtomicReference<Map<Int, () -> Unit>>(emptyMap())
 
     private val ref = StableRef.create(this)
@@ -106,6 +107,9 @@ internal class LinuxTray(
 
     fun update() {
         val conn = connection ?: return
+        val key = trayKey(itemsProvider(), tipProvider())
+        if (key == shownKey) return
+        shownKey = key
         memScoped {
             val params = allocArray<CPointerVar<GVariant>>(2)
             params[0] = g_variant_new_uint32(revision)
@@ -113,6 +117,26 @@ internal class LinuxTray(
             emitSignal(conn, "/StatusNotifierItem/Menu", "com.canonical.dbusmenu", "LayoutUpdated", g_variant_new_tuple(params, 2u))
         }
         revision += 1u
+    }
+
+    /** What the menu and tooltip show, without the callbacks: a new list with the same words needs no new layout. */
+    private fun trayKey(items: List<TrayItem>, tip: String): String = buildString {
+        append(tip)
+        fun action(a: TrayItem.Action) {
+            append('\u0001').append(a.text).append('\u0002').append(a.checked).append('\u0003').append(a.enabled)
+        }
+        fun item(i: TrayItem) {
+            when (i) {
+                is TrayItem.Action -> action(i)
+                is TrayItem.Submenu -> {
+                    append('\u0004').append(i.text)
+                    i.items.forEach(::action)
+                }
+                is TrayItem.Info -> append('\u0005').append(i.text)
+                TrayItem.Separator -> append('\u0006')
+            }
+        }
+        items.forEach(::item)
     }
 
     fun dispose() {

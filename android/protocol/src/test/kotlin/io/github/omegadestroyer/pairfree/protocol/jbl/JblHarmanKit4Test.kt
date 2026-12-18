@@ -41,8 +41,9 @@ class JblHarmanKit4Test {
         val s = JblSession(model("JBL Tour One M3"))
         s.clock = { JblWallClock(2026, 11, 24, 2, 14, 5, 9) }
         val start = s.start()
-        val get = start.filterIsInstance<JblP4Packet>().first { it.command == JblP4.GET && it.payload.size > 20 }.payload
-        val ids = (get.indices step 2).map { (get[it].toInt() and 0xFF) or ((get[it + 1].toInt() and 0xFF) shl 8) }
+        val ids = start.filterIsInstance<JblP4Packet>().filter { it.command == JblP4.GET }.flatMap { get ->
+            (get.payload.indices step 2).map { (get.payload[it].toInt() and 0xFF) or ((get.payload[it + 1].toInt() and 0xFF) shl 8) }
+        }
         for (id in listOf(3200, 3201, 3202, 3203, 3204, 7940, 7941, 7943, 7946, 7948, 8064, 8079)) assertTrue(id in ids, id.toString())
         // Seconds, minutes, hours, weekday, day, month, the year low byte first, then the format (0).
         assertTrue(set(49, 9, 5, 14, 2, 24, 11, 0xEA, 0x07, 0) in start)

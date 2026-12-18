@@ -96,6 +96,7 @@
     <string name="firmware">ファームウェア%1$s</string>
     <string name="switch_earbuds">切り替え</string>
     <string name="reading">イヤホンの情報を読み取り中…</string>
+    <string name="waiting_pairing">イヤホンのペアリングを待っています…</string>
     <string name="battery">バッテリー</string>
     <string name="left">左</string>
     <string name="right">右</string>

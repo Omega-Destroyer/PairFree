@@ -236,6 +236,7 @@ private fun onCloseRequest(window: CPointer<GtkWidget>?) {
     // Without a tray host a hidden window could not be reached from the screen, so PairFree ends.
     val toTray = State.settings?.closeAction != CloseAction.EXIT && trayHostRegistered()
     if (toTray) {
+        State.app?.windowHidden()
         window?.let { gtk_widget_set_visible(it, 0) }
     } else {
         State.gtkApp?.let { io.github.omegadestroyer.pairfree.linux.gtk.g_application_quit(it.reinterpret()) }

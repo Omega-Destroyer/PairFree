@@ -9344,6 +9344,185 @@
       "status": "open",
       "what": "2026-12-17 (issue #131, PairFree 0.30.0, firmware 2.0.5): the earbuds are recognised and switches turn on, but turning them off does not work, and the sleep mode setting looks like a stub since the C50i has physical buttons rather than touch. The report shows items 27 and 2B and an LE connection that drops with status 8 about every 20 s.",
       "needs": "Read QCY Audio 1.2.2's off writes for the C50i and its function list for sleep mode, and check the LE reconnects."
+    },
+    {
+      "id": "xiaomi-brand-build",
+      "brand": "xiaomi",
+      "models": [
+        "All Xiaomi products"
+      ],
+      "status": "built",
+      "what": "Xiaomi, Redmi and POCO earbuds over the app's Jieli RCSP channel: handshake, target info (name, version, batteries), noise mode and level, equalizer mode, scene rendering and seven switches are built (XiaomiSession, XiaomiSpec, data/xiaomi/rows.json). Written from the Xiaomi Earbuds app 1.39.0 and cross-checked against the research package of pull request #296.",
+      "reported": "research pull request"
+    },
+    {
+      "id": "xiaomi-gestures",
+      "brand": "xiaomi",
+      "models": [
+        "All Xiaomi products"
+      ],
+      "status": "open",
+      "what": "The touch gestures (config item 2: single, double, triple, long press and slide, left and right) are not built. The app's function values (GestureType: 1 play/pause, 2 previous, 3 next, 4 volume up, 5 volume down, 6 noise control, 7 game mode, 8 cancel, 9 photo, 10 record, 12 translate, 13 previous/next) differ from pull request #296's list (which has 0 voice assistant); which values a model offers per gesture is in the app's server data.",
+      "reported": "Xiaomi integration, 2026-12-18",
+      "needs": "Rebuild from DeviceConfigClickSet and FunctionConfigImpl (click set, slide set), settle the value table against the pull request, build the Controls rows.",
+      "read": [
+        {
+          "path": "docs/xiaomi/PROTOCOL.md",
+          "what": "Section 6 lists what the app's config items hold that the session does not send yet, with the layout read from the app."
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "xiaomi-custom-equalizer",
+      "brand": "xiaomi",
+      "models": [
+        "All Xiaomi products"
+      ],
+      "status": "open",
+      "what": "The custom equalizer (config item 55: select, set, reset, preview; ten bands with frequency and a signed gain) is not built; only the preset mode (item 7) is.",
+      "reported": "Xiaomi integration, 2026-12-18",
+      "needs": "Build DeviceConfigCustomEq as a BandEq (docs/DESIGN.md Sound), with the app's flat curve as the default.",
+      "read": [
+        {
+          "path": "docs/xiaomi/PROTOCOL.md",
+          "what": "Section 6 lists what the app's config items hold that the session does not send yet, with the layout read from the app."
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "xiaomi-model-features",
+      "brand": "xiaomi",
+      "models": [
+        "All Xiaomi products"
+      ],
+      "status": "open",
+      "what": "Which settings a model has comes from Xiaomi's server in the app (DeviceConfigDao.getDeviceConfig by vendor and product id), so PairFree shows a row when the earbuds answer the item with a value; an item a model lacks answers with one byte and shows nothing, but a lacking switch could show as off. The equalizer modes and noise levels a model offers are offered in full for the same reason.",
+      "reported": "Xiaomi integration, 2026-12-18",
+      "needs": "Check whether the app's product and function list request needs sign-in (CLAUDE.md, Before saying something cannot be done, step 3); if it does not, fetch it with a script outside the repo and gate the rows by it.",
+      "read": [
+        {
+          "path": "docs/xiaomi/PROTOCOL.md",
+          "what": "Section 6 lists what the app's config items hold that the session does not send yet, with the layout read from the app."
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "xiaomi-find-device",
+      "brand": "xiaomi",
+      "models": [
+        "All Xiaomi products"
+      ],
+      "status": "open",
+      "what": "Find my earbuds (opcode 66 and config item 9, left, right, both and stop) is not built; the layout of the item is not read yet.",
+      "reported": "Xiaomi integration, 2026-12-18",
+      "needs": "Read FindDeviceCmd and the find screen's config, build the actions with the confirm dialog.",
+      "read": [
+        {
+          "path": "docs/xiaomi/PROTOCOL.md",
+          "what": "Section 6 lists what the app's config items hold that the session does not send yet, with the layout read from the app."
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "xiaomi-spatial-audio",
+      "brand": "xiaomi",
+      "models": [
+        "All Xiaomi products"
+      ],
+      "status": "open",
+      "what": "Spatial audio and head tracking (config item 29, the bit string with preference), personal spatial audio (79, 85, 87) and virtual surround type (15, 30) beyond the switch are not built.",
+      "reported": "Xiaomi integration, 2026-12-18",
+      "needs": "Read DeviceConfigSpatialAudio's bits and the personal adaptation flow, build the rows.",
+      "read": [
+        {
+          "path": "docs/xiaomi/PROTOCOL.md",
+          "what": "Section 6 lists what the app's config items hold that the session does not send yet, with the layout read from the app."
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "xiaomi-noise-cycle",
+      "brand": "xiaomi",
+      "models": [
+        "All Xiaomi products"
+      ],
+      "status": "open",
+      "what": "Which noise modes a tap or long press cycles through (config item 10, one byte per earbud with bits for transparency, noise cancellation and off) is not built.",
+      "reported": "Xiaomi integration, 2026-12-18",
+      "needs": "Read DeviceConfigNoiseModeChoose and build the row (a Choice of combinations per side).",
+      "read": [
+        {
+          "path": "docs/xiaomi/PROTOCOL.md",
+          "what": "Section 6 lists what the app's config items hold that the session does not send yet, with the layout read from the app."
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "xiaomi-fit-and-wear",
+      "brand": "xiaomi",
+      "models": [
+        "All Xiaomi products"
+      ],
+      "status": "open",
+      "what": "The ear tip fit test (items 5, 60, 61, 62), wear detection (the vendor item type 6 of SET_TARGET_INFO), hot word (type 2), dual connection (item 4), adaptive sense (41), the clock (40), notification volume (161), case sounds (114 to 116), the smart denoise and commuting items (100 to 103, 59 is built), Dolby (104, 118), bone conduction and dongle gestures (80, 83, 77), swim length (84) and the translation items (75, 112, 113, 120, 122 to 127) are not built.",
+      "reported": "Xiaomi integration, 2026-12-18",
+      "needs": "Read each class under com/mi/earphone/bluetoothsdk/setting/function and build the rows the layouts support.",
+      "read": [
+        {
+          "path": "docs/xiaomi/PROTOCOL.md",
+          "what": "Section 6 lists what the app's config items hold that the session does not send yet, with the layout read from the app."
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "xiaomi-le-transport",
+      "brand": "xiaomi",
+      "models": [
+        "All Xiaomi products"
+      ],
+      "status": "open",
+      "what": "The app also reaches RCSP over Bluetooth LE (service AF00, write AF05, notify AF06); PairFree opens the serial channels only (the service FD2D, the second one, then the standard serial port).",
+      "reported": "Xiaomi integration, 2026-12-18",
+      "needs": "Add a GATT route in XiaomiSpec.open the way Dell's does, once a model that needs it is reported.",
+      "read": [
+        {
+          "path": "docs/xiaomi/PROTOCOL.md",
+          "what": "Section 6 lists what the app's config items hold that the session does not send yet, with the layout read from the app."
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "xiaomi-hardware-confirmation",
+      "brand": "xiaomi",
+      "models": [
+        "All Xiaomi products"
+      ],
+      "status": "needs-report",
+      "what": "No Xiaomi, Redmi or POCO earbud has been tried with PairFree. The frames, the handshake answers and the target-info answer match captures from a Redmi Buds 6 Play and 6 Lite published in creeperkafasi/redmi-buds-linux (through pull request #296); every other layout comes from the app's decompiled code.",
+      "reported": "Xiaomi integration, 2026-12-18",
+      "needs": "A PairFree device report and connection report from a Redmi, Xiaomi or POCO earbud owner, with which rows appeared and whether each changed the earbuds.",
+      "read": [
+        {
+          "path": "docs/xiaomi/PROTOCOL.md",
+          "what": "Section 8 says which parts were tried on real earbuds (captures only) and which were not."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/xiaomi",
+          "glob": "XiaomiSession\\.kt$",
+          "pattern": "class XiaomiSession",
+          "expect": "some"
+        }
+      ]
     }
   ]
 }

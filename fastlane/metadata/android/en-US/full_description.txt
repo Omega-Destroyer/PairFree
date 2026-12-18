@@ -55,6 +55,7 @@ What it controls, on the models that have each:
 • Settings only one brand has, such as Sony's speak-to-chat, Bose's listening modes, JBL's TalkThru, Sennheiser's Auracast or the AirPods' Conversation Awareness
 • A status notification with the battery and buttons for noise control and game mode
 • A home screen widget with buttons for noise control choices and EQ profiles
+• Xiaomi: models, none tried yet
 
 PairFree shows only what your earbuds support. For models not marked as tried, please send a device report (Device tab). Record from the official app saves, on your phone, what the brand's app sends your earbuds, with the address and serial number masked.
 
@@ -62,4 +63,4 @@ Close the brand's own app before using PairFree: only one app can control the ea
 
 Thanks to everyone who sent device reports: CONTRIBUTORS.md on GitHub.
 
-PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing, Google, QCY, 1MORE, EarFun, Cambridge Audio, OnePlus, OPPO, Sennheiser, Jabra, Skullcandy, Huawei, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic, Teufel, Motorola or KZ.
+PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing, Google, QCY, 1MORE, EarFun, Cambridge Audio, OnePlus, OPPO, Sennheiser, Jabra, Skullcandy, Huawei, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic, Teufel, Motorola, KZ or Xiaomi.

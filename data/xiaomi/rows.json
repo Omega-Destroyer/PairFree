@@ -1,0 +1,124 @@
+{
+  "brand": "xiaomi",
+  "class": "Xiaomi",
+  "prefix": [
+    "xiaomi_"
+  ],
+  "strings": {
+    "setting_xiaomi_noise_level": "Noise cancellation level",
+    "setting_xiaomi_transparency_level": "Transparency level",
+    "setting_xiaomi_auto_noise": "Automatic noise cancellation",
+    "setting_xiaomi_virtual_surround": "Virtual surround",
+    "setting_xiaomi_auto_answer": "Answer calls automatically",
+    "setting_xiaomi_low_latency": "Low latency (game mode)",
+    "setting_xiaomi_adaptive_volume": "Adaptive volume",
+    "setting_xiaomi_notify_sound": "Prompt sounds",
+    "setting_xiaomi_personal_noise": "Personalised noise reduction",
+    "setting_xiaomi_sound_effect": "Equalizer",
+    "setting_xiaomi_scene": "Scene rendering",
+    "setting_xiaomi_scene_mode": "Scene",
+    "setting_xiaomi_settings": "Xiaomi settings",
+    "setting_xiaomi_level_balanced": "Balanced",
+    "setting_xiaomi_level_light": "Light",
+    "setting_xiaomi_level_deep": "Deep",
+    "setting_xiaomi_level_wind": "Wind resistance",
+    "setting_xiaomi_trans_regular": "Regular",
+    "setting_xiaomi_trans_voice": "Enhance voice",
+    "setting_xiaomi_trans_ambient": "Enhance ambient sound",
+    "setting_xiaomi_trans_voice_plus": "Enhance voice+",
+    "setting_xiaomi_eq_balanced": "Balanced sound",
+    "setting_xiaomi_eq_voice": "Enhance voice",
+    "setting_xiaomi_eq_bass": "Enhance bass",
+    "setting_xiaomi_eq_treble": "Enhance treble",
+    "setting_xiaomi_eq_volume": "Boost volume",
+    "setting_xiaomi_eq_classic": "Classic",
+    "setting_xiaomi_eq_audiophile": "Audiophile",
+    "setting_xiaomi_eq_less_bass": "Decrease bass",
+    "setting_xiaomi_eq_harman": "Harman AudioEFX",
+    "setting_xiaomi_eq_harman_master": "Harman Master",
+    "setting_xiaomi_eq_standard": "Standard mode",
+    "setting_xiaomi_eq_outdoor": "Outdoor mode",
+    "setting_xiaomi_eq_underwater": "Underwater mode",
+    "setting_xiaomi_scene_standard": "Standard",
+    "setting_xiaomi_scene_music": "Music",
+    "setting_xiaomi_scene_video": "Video",
+    "setting_xiaomi_scene_game": "Game",
+    "setting_xiaomi_scene_book": "Audio book"
+  },
+  "titles": {
+    "xiaomi_noise_level": "setting_xiaomi_noise_level",
+    "xiaomi_transparency_level": "setting_xiaomi_transparency_level",
+    "xiaomi_auto_noise": "setting_xiaomi_auto_noise",
+    "xiaomi_virtual_surround": "setting_xiaomi_virtual_surround",
+    "xiaomi_auto_answer": "setting_xiaomi_auto_answer",
+    "xiaomi_low_latency": "setting_xiaomi_low_latency",
+    "xiaomi_adaptive_volume": "setting_xiaomi_adaptive_volume",
+    "xiaomi_notify_sound": "setting_xiaomi_notify_sound",
+    "xiaomi_personal_noise": "setting_xiaomi_personal_noise",
+    "xiaomi_sound_effect": "setting_xiaomi_sound_effect",
+    "xiaomi_scene": "setting_xiaomi_scene",
+    "xiaomi_scene_mode": "setting_xiaomi_scene_mode"
+  },
+  "title_prefixes": {},
+  "notes": {},
+  "groups": {
+    "xiaomi_settings": "setting_xiaomi_settings"
+  },
+  "group_notes": {},
+  "options": {
+    "t_xiaomi_noise": {
+      "0": "setting_xiaomi_level_balanced",
+      "1": "setting_xiaomi_level_light",
+      "2": "setting_xiaomi_level_deep",
+      "4": "setting_xiaomi_level_wind"
+    },
+    "t_xiaomi_transparency": {
+      "0": "setting_xiaomi_trans_regular",
+      "1": "setting_xiaomi_trans_voice",
+      "2": "setting_xiaomi_trans_ambient",
+      "3": "setting_xiaomi_trans_voice_plus"
+    },
+    "t_xiaomi_effect": {
+      "0": "setting_xiaomi_eq_balanced",
+      "1": "setting_xiaomi_eq_voice",
+      "5": "setting_xiaomi_eq_bass",
+      "6": "setting_xiaomi_eq_treble",
+      "7": "setting_xiaomi_eq_volume",
+      "11": "setting_xiaomi_eq_classic",
+      "12": "setting_xiaomi_eq_audiophile",
+      "13": "setting_xiaomi_eq_less_bass",
+      "14": "setting_xiaomi_eq_harman",
+      "15": "setting_xiaomi_eq_harman_master",
+      "16": "setting_xiaomi_eq_standard",
+      "17": "setting_xiaomi_eq_outdoor",
+      "18": "setting_xiaomi_eq_underwater"
+    },
+    "t_xiaomi_scene": {
+      "1": "setting_xiaomi_scene_standard",
+      "2": "setting_xiaomi_scene_music",
+      "3": "setting_xiaomi_scene_video",
+      "4": "setting_xiaomi_scene_game",
+      "5": "setting_xiaomi_scene_book"
+    }
+  },
+  "option_keys": {
+    "xiaomi_noise_level": "t_xiaomi_noise",
+    "xiaomi_transparency_level": "t_xiaomi_transparency",
+    "xiaomi_sound_effect": "t_xiaomi_effect",
+    "xiaomi_scene_mode": "t_xiaomi_scene"
+  },
+  "option_prefixes": {},
+  "action_start": {},
+  "action_stop": {},
+  "levels": {},
+  "links": {},
+  "information_words": [],
+  "behaviours": {},
+  "text_dialogs": {},
+  "confirm": {
+    "choices": {},
+    "actions": {},
+    "harmless": []
+  },
+  "complete": true
+}

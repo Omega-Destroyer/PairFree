@@ -157,7 +157,12 @@
     "setting_xiaomi_bone_action_14": "Play order",
     "setting_xiaomi_bone_action_15": "Noise control",
     "setting_xiaomi_bone_action_16": "Spotify",
-    "setting_xiaomi_personal_spatial": "Personal spatial audio profile"
+    "setting_xiaomi_personal_spatial": "Personal spatial audio profile",
+    "setting_xiaomi_assistant_wake": "Voice assistant wake-up",
+    "setting_xiaomi_assistant_duration": "Continuous dialogue duration",
+    "setting_xiaomi_assistant_duration_0": "10 seconds",
+    "setting_xiaomi_assistant_duration_1": "20 seconds",
+    "setting_xiaomi_assistant_duration_2": "30 seconds"
   },
   "titles": {
     "xiaomi_noise_level": "setting_xiaomi_noise_level",
@@ -218,7 +223,9 @@
     "xiaomi_bone_long_reduce": "setting_xiaomi_bone_long_reduce",
     "xiaomi_bone_long_both": "setting_xiaomi_bone_long_both",
     "xiaomi_bone_long_add_reduce": "setting_xiaomi_bone_long_add_reduce",
-    "xiaomi_personal_spatial": "setting_xiaomi_personal_spatial"
+    "xiaomi_personal_spatial": "setting_xiaomi_personal_spatial",
+    "xiaomi_assistant_wake": "setting_xiaomi_assistant_wake",
+    "xiaomi_assistant_duration": "setting_xiaomi_assistant_duration"
   },
   "title_prefixes": {},
   "notes": {},
@@ -338,6 +345,11 @@
       "14": "setting_xiaomi_bone_action_14",
       "15": "setting_xiaomi_bone_action_15",
       "16": "setting_xiaomi_bone_action_16"
+    },
+    "t_xiaomi_assistant_duration": {
+      "0": "setting_xiaomi_assistant_duration_0",
+      "1": "setting_xiaomi_assistant_duration_1",
+      "2": "setting_xiaomi_assistant_duration_2"
     }
   },
   "option_keys": {
@@ -351,7 +363,8 @@
     "xiaomi_right_state": "t_xiaomi_wear_state",
     "xiaomi_swim_length": "t_xiaomi_swim",
     "xiaomi_commuting": "t_xiaomi_commute",
-    "xiaomi_spatial_mode": "t_xiaomi_spatial_mode"
+    "xiaomi_spatial_mode": "t_xiaomi_spatial_mode",
+    "xiaomi_assistant_duration": "t_xiaomi_assistant_duration"
   },
   "option_prefixes": {
     "xiaomi_gesture_": "t_xiaomi_gesture",

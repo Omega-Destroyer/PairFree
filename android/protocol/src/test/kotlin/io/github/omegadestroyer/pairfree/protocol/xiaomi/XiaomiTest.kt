@@ -397,4 +397,17 @@ class XiaomiTest {
         val free = readyWith("0100", XiaomiItem(29, hex("00")).bytes(), name = "Xiaomi Buds 5 Pro")
         assertNotNull(free.change(SettingChange.Toggle("xiaomi_spatial_audio", true)))
     }
+
+    @Test
+    fun theAssistantsWakeUpSwitchAndDialogueDurationAreWritten() {
+        val extra = XiaomiItem(122, hex("01")).bytes() + XiaomiItem(123, hex("01")).bytes()
+        val session = readyWith("0100", extra, name = "Redmi Buds 3 Lite")
+        assertTrue(rows(session).any { it is Setting.Toggle && it.key == "xiaomi_assistant_wake" && it.on })
+        assertEquals("1", (rows(session).first { it.key == "xiaomi_assistant_duration" } as Setting.Choice).value)
+        assertArrayEquals(XiaomiItem(122, hex("00")).bytes(), bodyOf(assertNotNull(session.change(SettingChange.Toggle("xiaomi_assistant_wake", false)))))
+        assertArrayEquals(XiaomiItem(123, hex("02")).bytes(), bodyOf(assertNotNull(session.change(SettingChange.Choice("xiaomi_assistant_duration", "2")))))
+        assertNull(session.change(SettingChange.Choice("xiaomi_assistant_duration", "3")))
+        val listed = readyWith("0100", extra, name = "Xiaomi Buds 5 Pro")
+        assertTrue(rows(listed).none { it.key == "xiaomi_assistant_wake" || it.key == "xiaomi_assistant_duration" })
+    }
 }

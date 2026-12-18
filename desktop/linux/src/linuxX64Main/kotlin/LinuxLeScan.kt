@@ -6,6 +6,7 @@ import io.github.omegadestroyer.pairfree.brands.LeTarget
 import io.github.omegadestroyer.pairfree.brands.QcyFound
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblAdvert
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblModel
+import io.github.omegadestroyer.pairfree.protocol.jbl.JblScan
 import io.github.omegadestroyer.pairfree.protocol.qcy.QcyAdvert
 import io.github.omegadestroyer.pairfree.linux.gio.GDBusConnection
 import io.github.omegadestroyer.pairfree.linux.gio.GVariant
@@ -81,8 +82,6 @@ internal object LinuxLeScan {
     private const val CALL_MS = 5_000
     private const val ADAPTER = "org.bluez.Adapter1"
     private const val DEVICE = "org.bluez.Device1"
-    private const val SAME_ADDRESS = 3
-    private const val ADDRESS_CRC = 2
 
     /**
      * Scans for up to [timeoutMs] and gives each advertisement to [onAdvert], which returns true to end the scan. Returns false when
@@ -134,22 +133,19 @@ internal object LinuxLeScan {
 
     /** The LE side of paired JBL earbuds, when they do not answer over LE on their classic address (docs/jbl/PROTOCOL.md section 3). */
     suspend fun findJbl(model: JblModel, address: String, hostName: String?, log: (String) -> Unit): LeTarget? {
-        var sure: String? = null
-        val byName = mutableMapOf<String, String>()
+        val picker = JblScan(model, address, hostName)
+        var found: String? = null
         log("scanning for ${model.name}")
         scan(SCAN_MS, log) { a ->
             val data = a.manufacturer[JblAdvert.COMPANY] ?: a.serviceData["fddf"] ?: return@scan false
-            val score = if (a.address.equals(address, ignoreCase = true) && JblAdvert.pid(data)?.let { it in model.pids } == true) SAME_ADDRESS
-            else JblAdvert.score(data, model, address, hostName)
-            when {
-                score >= ADDRESS_CRC -> { sure = a.address; true }
-                score > 0 -> { byName[a.address] = a.address; false }
-                else -> false
+            if (picker.offer(data, a.address)) {
+                found = a.address
+                true
+            } else {
+                false
             }
         }
-        // Only the computer's name matched: take it when exactly one device did, never a guess between several.
-        val found = sure ?: byName.values.singleOrNull()
-        log("scan found ${if (found == null) "nothing" else "the earbuds"}")
+        log("scan found ${if (found == null) "nothing" else "the earbuds"} (${picker.seen} Harman adverts seen, ${picker.ours} with this model's product id)")
         return found?.let(::LinuxLeTarget)
     }
 

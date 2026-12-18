@@ -806,7 +806,7 @@
     <string name="eq_jbl">耳机上报自己的均衡器后才会显示。有些 JBL 型号在 JBL App 中的调节方向不同，PairFree 尚未发送这种方式。</string>
     <string name="eq_bose">Bose 耳机是音色控制，而不是按频率分频段的均衡器。若型号有，会显示在下方。</string>
     <string name="eq_nothing">对于已知的型号，耳机会说明自己是什么型号后，PairFree 才会显示均衡器。</string>
-    <string name="eq_qcy">耳机会上报自己的均衡器后，PairFree 才会显示。采用杰理芯片的较老 QCY 型号把均衡器保存在 PairFree 尚未发送的某个设置里。</string>
+    <string name="eq_qcy">耳机会上报自己的均衡器后，PairFree 才会显示。</string>
     <string name="setting_anc_scene">降噪场景</string>
     <string name="setting_anc_scene_level">强度</string>
     <string name="setting_transparency_strength">通透等级</string>

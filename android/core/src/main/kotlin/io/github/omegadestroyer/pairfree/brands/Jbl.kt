@@ -121,18 +121,30 @@ object JblSpec : BrandSpec(Brand.JBL) {
                 currentCoroutineContext().ensureActive()
             }
         }
+        // JBL's app finds these models' LE side by scanning and connects to the address the advert came from (qi.n, LiveManager.onFound):
+        // the classic address answers only where the earbuds' LE side shares it (the Tune Flex 2, JblTray). Trying the classic address
+        // first spent 10 s failing on the others before scanning (issues #327, #325), so scan first where allowed; the classic channel
+        // is prepared as the fallback where scanning is refused or finds nothing.
+        val classic = transport.gatt(transport.at(device.address), spec, env.linkLog)
+        if (transport.mayScan) {
+            currentCoroutineContext().ensureActive()   // not after a disconnect closed the first try
+            val found = transport.findJbl(model, device.address, env.linkLog)
+            if (found != null) {
+                env.note("LE (GATT) on the address the scan found")
+                return env.hold(transport.gatt(found, spec, env.linkLog)).apply { connect() }
+                    .also { transport.rememberLe(device.address, found.address) }
+            }
+        }
         try {
             env.note("LE (GATT) on the classic address, security mode ${model.security}")
-            return gatt(transport.at(device.address)).apply { connect() }
+            return env.hold(classic).apply { connect() }
         } catch (e: IOException) {
             env.log?.invoke("LE on the classic address: ${e.message}")
             env.note("failed: ${ConnectionReport.describe(e)}")
+            currentCoroutineContext().ensureActive()
+            if (!transport.mayScan) throw ScanNotAllowed()
+            throw e
         }
-        currentCoroutineContext().ensureActive()   // not after a disconnect closed the first try
-        if (!transport.mayScan) throw ScanNotAllowed()
-        val found = transport.findJbl(model, device.address, env.linkLog) ?: throw IOException("not found over LE")
-        env.note("LE (GATT) on the address the scan found")
-        return gatt(found).apply { connect() }.also { transport.rememberLe(device.address, found.address) }
     }
 
     /**

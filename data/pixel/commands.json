@@ -14,7 +14,7 @@
    "maestro_a": 10,
    "maestro_b": 13
   },
-  "_channels": "The RPC channels the phone may reach the earbuds on; pbpctrl, like the app, tries GetSoftwareInfo on each and uses the one that answers.",
+  "_channels": "The RPC channels the phone may reach the earbuds on. pbpctrl sends GetSoftwareInfo on each and uses the one that answers; Google's Pixel Buds app sends no GetSoftwareInfo request: it opens pending calls on the four bud channels (19, 21, 24, 26), waits for the Buds' unsolicited response and takes the announcing core as its primary route unless field 6 is set (docs/pixel/PROTOCOL.md section 2.1). PairFree follows pbpctrl.",
   "channels": [
    {
     "id": 18,

@@ -41,7 +41,8 @@ class JblPeqReadTest {
         (byteArrayOf(1, 2) + le32(hz * 100) + le32((g * 100).toInt()) + le32((hz / 0.91 * 100).toInt()) + le32(91)).toList()
     }.toByteArray() + ByteArray((10 - bands.size) * 18)
 
-    private fun ext(category: Int, masterHundredths: Int) = le32(category) + le32(0) + le32(48000) + le16(5) + le32(masterHundredths)
+    private fun ext(category: Int, masterHundredths: Int, payloadId: Int = 0) =
+        le32(category) + le32(payloadId) + le32(48000) + le16(5) + le32(masterHundredths)
 
     private fun row(s: JblSession) = s.eq
 
@@ -73,6 +74,30 @@ class JblPeqReadTest {
         s.receive(nv(ui(bands)))
         // The extra data: the category 103 (Harman's custom EQ), the payload id, 48000, three bands and a master gain of -1.5 dB.
         s.receive(nv(ext(103, -150)))
+        val eq = row(s)!!
+        assertEquals(JblEqWire.CUSTOM, eq.category)
+        assertEquals(listOf(3.0f, 0.0f, -2.0f), eq.bands.map { it.gainDb })
+        assertEquals(-1.5f, eq.leftGain)
+    }
+
+    /**
+     * Issue #4: the Live Buds 3's control class writes a curve of the user's own through Airoha's EQSettings2 entry
+     * (`gi.c.G1`), which keeps EQSettings2.CUSTOMIZED_EQ (230) in the extra data and no payload id (index -1), as JBL's
+     * app does. The read-back (shared by every Airoha model) must take that curve as the user's own all the same.
+     */
+    @Test
+    fun aCustomCurveWrittenByJblsAppNamesCategory230() {
+        val s = session("AB1568")
+        startRead(s, RacePacket.nvRead(JblRace.NV_NVDM_VERSION, 1000))
+        s.receive(nv(byteArrayOf(1)))
+        s.receive(nv(ByteArray(4)))
+        val custom0 = JblRace.PEQ_COEF_BASE + JblRace.PEQ_CUSTOM_OFFSET
+        s.receive(nv(subset(listOf(custom0))))
+        s.receive(RacePacket(JblRace.MMI_GET, byteArrayOf(0, 0, 0, 1), JblRace.TYPE_RESPONSE))
+        assertNull(row(s), "the bands are still to come")
+        s.receive(nv(ui(listOf(60 to 3.0, 250 to 0.0, 1000 to -2.0))))
+        s.receive(nv(ext(230, -150, payloadId = -1)))
+        assertNotNull(row(s), "a curve under category 230 is the user's own")
         val eq = row(s)!!
         assertEquals(JblEqWire.CUSTOM, eq.category)
         assertEquals(listOf(3.0f, 0.0f, -2.0f), eq.bands.map { it.gainDb })

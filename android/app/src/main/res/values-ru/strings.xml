@@ -824,7 +824,7 @@
     <string name="eq_jbl">Эквалайзер появится, когда наушники сообщат свой. На некоторых моделях JBL он работает в приложении JBL иначе, и PairFree пока его не отправляет.</string>
     <string name="eq_bose">У наушников Bose не эквалайзер по полосам частот, а регулировка тона. Где у модели она есть, она показана ниже.</string>
     <string name="eq_nothing">PairFree покажет эквалайзер, когда наушники сообщат свою модель, если это модель, которую он знает.</string>
-    <string name="eq_qcy">PairFree покажет эквалайзер, когда наушники сообщат свой. Старые модели QCY на чипах JieLi хранят эквалайзер в настройке, которую PairFree пока не отправляет.</string>
+    <string name="eq_qcy">PairFree покажет эквалайзер, когда наушники сообщат свой.</string>
     <string name="setting_anc_scene">Сцена шумоподавления</string>
     <string name="setting_anc_scene_level">Сила</string>
     <string name="setting_transparency_strength">Уровень прозрачности</string>

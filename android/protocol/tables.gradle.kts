@@ -1070,7 +1070,8 @@ abstract class GenerateJblTables : DefaultTask() {
                 val range = (e.getValue("range") as List<Number>).maxOf { Math.abs(it.toInt()) }
                 "JblEqSpec(JblEqSpec.Path.$path, $presets, $range, readsDesign = ${e["design"] == true}, calibrate = ${e["calibrate"] == true}, airohaLib = ${e["lib"] == "airoha"}, " +
                     "halveCustomUntil = ${(e["halve_custom_until"] as String?)?.let { str(it) }}, " +
-                    "airohaRates = listOf(${(e["rates"] as List<*>?).orEmpty().joinToString(", ") { int(it).toString() }}))"
+                    "airohaRates = listOf(${(e["rates"] as List<*>?).orEmpty().joinToString(", ") { int(it).toString() }}), " +
+                    "eqSettings2 = ${e["eq_settings2"] == true})"
             } ?: "null"
             out.appendLine(
                 "    JblModel(${str(d["name"])}, listOf($pids), io.github.omegadestroyer.pairfree.protocol.Form.$form, gatt = $gatt, " +

@@ -575,29 +575,105 @@
         "1MORE PistonBuds PRO Q30"
       ],
       "status": "needs-report",
-      "what": "Issue #58: after a disconnect the earbuds are in the standard connection mode while PairFree shows the last choice. Read: Life sets the mode only from two screens and never on connecting; PairFree opens a new session for every channel and reads the mode (006C) first, and keeps the last state on screen only while the channel is being reopened. So either the earbuds answer 01 while they play in standard mode, or the read did not arrive; the code cannot tell which.",
-      "reported": "issue #58",
-      "needs": "A device report copied while the earbuds are audibly in standard mode after a reconnect: its last-answer list shows what they answered to 006C.",
+      "what": "Issue #58: after a disconnect the earbuds are in the standard connection mode while PairFree shows the last choice. Read: Life sets the mode only from two screens and never on connecting; PairFree opens a new session for every channel and reads the mode (006C) first, and keeps the last state on screen only while the channel is being reopened. So either the earbuds answer 01 while they play in standard mode, or the read did not arrive; the code cannot tell which. | 2026-12-18 (read, issues #58/#63, 1MORE Life 5.0.3 and 1MORE Music 2.1.3): no difference in opening the channel, reply heads, or the connection-mode read or write explains the displayed mode disagreeing with the earbuds after a reconnect. Open: PairFree opens the standard serial port 00001101-0000-1000-8000-00805F9B34FB (SppLink.kt: secure socket line 42, insecure line 62, direct channel 1 lines 158-166); Life opens the same UUID with createRfcommSocketToServiceRecord (com.bitaxon.n2.k.a lines 126-138); Music's HeadsetListActivity line 3301 and BluetoothManager line 176 call startService(false), so isAndroid is false and ConnectThread picks UUID_OTHER_DEVICE = 00001101 (BluetoothService lines 39-40, 123, channel 1 fallback lines 155-173). Issue #63's reporter confirms 0.17.1 works on a Q30. Reply heads: PairFree sends 11 01 and accepts any reply starting 01, taking 01 00 or 01 01 without XOR when the command is known (OneMoreFrame.kt lines 20, 60-65, 107-108); Life heads Q30 requests 11 01 (com.bitaxon.n2.c.f lines 89-109; EC305 has ah.c true with u/q/t false), Music heads SPP requests 11 01 (CmdKt lines 70-72), and neither app checks a reply head or XOR (Life c.java lines 98-107; Music BluetoothService lines 303-348). Report #58 on 0.17.1 shows 1496 bytes, 0 skipped, starting 01 01 00 4d. Connection mode: PairFree reads 006C on every channel open for models that list connection modes (OneMoreSession.kt line 89), sets the row from the first payload byte (line 159; 0 standard, 1 game, 2 LDAC, line 660), and sends 006B only when the user changes the row (lines 538-543), reading 006C back 3 s later. Life queues GET 006C on connecting (com.bitaxon.n2.c.f.a lines 32-67 with c() lines 81-83; EC305 has ah.R true), takes the first payload byte (com.onemore.life.c.a.c case 27, line 309), labels 0 Stable, 1 Low Latency, 2 Sound Quality (BtModeSetting lines 102-158; bt_mode_setting.xml; strings.xml lines 98-107, whose Sound Quality description says it switches back to Stable after the case or disconnecting), and sends SET 006B only from BtModeSetting (line 218) or its home toggles (fragment/d lines 2069, 2075, 2111, 2117), never on connecting. Music sends 006C/006B with 0 standard, 1 entertainment, 2 LDAC (ConstKt lines 45-47; DispatcherKt lines 68, 89, 1889-1911) only on user actions (ShortcutActionsActivity line 429 and its helpers). PairFree also sends no 006B on reconnect: each channel gets a new session, which only reads. The #58 report shows the Q30 answered 006C with 01. So either the earbuds answer 01 from stale state while playing standard, or the read does not reflect the reset; the code and the reports cannot tell which.",
+      "reported": "issues #58, #63",
+      "needs": "From a Q30 reporter on a recent PairFree (issue #58; anyone else seeing it too): a device report copied after PairFree has reconnected, shows Connected and shows the Connection mode row, while the earbuds are audibly in standard mode. Its last-answer list should show what the earbuds answered to 006C. Also tell: (1) which connection mode was chosen before the drop and how the earbuds were disconnected (Bluetooth off/on, back in the case and out, earbuds powered off, phone restart), and whether they return to standard every time or only sometimes; (2) whether 1MORE Life 5.0.3 on the same phone shows the old mode or standard after that reconnect (its BtModeSetting screen reads the same 006C); (3) whether choosing Game mode again in PairFree works and how long it lasts; (4) if possible, a Bluetooth HCI snoop log or a recording of the reconnect showing what the earbuds answer to 006C and whether a 006B write is acknowledged. A report copied while PairFree says Reconnecting still shows the previous session's answers, so wait until it shows Connected and the row is visible.",
       "read": [
         {
+          "path": "E:/Builds/research/decompiled/1more-life-5.0.3/out/sources/com/bitaxon/n2/k/a.java",
+          "what": "Life's SPP connector: standard SPP UUID 00001101-0000-1000-8000-00805F9B34FB (lines 126-130), getUuids() result unused (line 129), secure createRfcommSocketToServiceRecord().connect() (lines 130-138), plain InputStream for EC305 (lines 151-157); its read loop never checks a reply head or XOR."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/1more-life-5.0.3/out/sources/com/bitaxon/n2/services/N2Service.java",
+          "what": "On the SPP socket connecting, N2Service posts a 200 ms delayed send of f.e(), the 004D 01 handshake (lines 1887-1893); nothing sends SET 006B there."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/1more-life-5.0.3/out/sources/com/bitaxon/n2/c/f.java",
+          "what": "Header builder b(int,int) lines 89-109: bArr[0]=17, bArr[1]=1 for EC305 (ah.c true, u/q/t false), command/length/sequence big-endian, XOR; e() lines 111-117 builds handshake 004D 01; c() lines 81-83 builds GET 006C; e(byte) lines 174-180 builds SET 006B with the chosen mode; a(bVar) lines 32-67 queues the opening reads including 006C when ah.R, with no 006B."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/1more-life-5.0.3/out/sources/com/bitaxon/n2/fragment/d.java",
+          "what": "On the SHAKEHANDS reply (case 24, lines 488-492) Life builds its read queue and starts the 500 ms command loop (lines 390-412); the home Game and LDAC toggles send 006B 1/0 (lines 2069, 2075) and 2/0 (lines 2111, 2117) only on taps; the GETGAMEMODE reply updates the toggle (lines 548-556)."
+        },
+        {
           "path": "E:/Builds/research/decompiled/1more-life-5.0.3/out/sources/com/bitaxon/n2/activity/BtModeSetting.java",
-          "what": "Life sends the connection mode (command 006B) only when the user picks it on this screen (line 218) or in OneMoreFunctionActivity; nothing sends it on connecting"
-        },
-        {
-          "path": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth/EarbudsConnection.kt",
-          "what": "the reconnect loop (RECONNECT_DELAYS_MS, a new driver.serve per channel): the state kept on screen is replaced by the next session's reads"
-        },
-        {
-          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/onemore/OneMoreSession.kt",
-          "what": "start() asks GET_CONNECTION_MODE for every model that has connection modes, and the answer sets the row; the session is made anew with each channel"
-        },
-        {
-          "path": "E:/Builds/research/decompiled/1more-life-5.0.3/out/sources/com/onemore/life/c/a/c.java",
-          "what": "Life takes the mode from the reply's first byte, as PairFree does (case 27)"
+          "what": "Sends SET 006B only when a mode row is tapped (lines 143-158 call a(2)/a(1)/a(0), reaching b(int) lines 211-219 and n2Service.a(f.e((byte)i2))); nothing is sent in onCreate or on connecting; b() lines 102-115 maps mode m=0 to bt_level_2_img (Stable row), 1 to bt_level_1_img (Low Latency), 2 to bt_level_0_img (Sound Quality)."
         },
         {
           "path": "E:/Builds/research/decompiled/1more-life-5.0.3/res/resources/res/layout/bt_mode_setting.xml",
-          "what": "BtModeSetting shows 0 as stable connection, 1 low latency, 2 sound quality: the same names PairFree gives them"
+          "what": "The three rows: bt_mode_0 is labelled bt_mode_sound (Priority on Sound Quality), bt_mode_1 bt_mode_delay (Priority on Low Latency), bt_mode_2 bt_mode_confirm (Priority on Stable Connection); the click mapping in BtModeSetting gives 2 Sound Quality, 1 Low Latency, 0 Stable, the same values PairFree uses."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/1more-life-5.0.3/res/resources/res/values/strings.xml",
+          "what": "Lines 98-107 name the modes Priority on Stable Connection (bt_mode_confirm), Priority on Low Latency (bt_mode_delay) and Priority on Sound Quality (bt_mode_sound); bt_mode_sound_desc says Sound Quality switches to Stable Connection after the earbuds are put back in the case and disconnected."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/1more-life-5.0.3/out/sources/com/onemore/life/c/a/c.java",
+          "what": "Receives a buffer as it is (lines 73-107): AA 00/AA 42 battery frames, else takes the command from bArr[3] and the payload from offset 9 with no head or XOR check; GET_GAMEMODE (case 27, lines 307-311) sets the mode from the first payload byte; SET_GAMEMODE (case 28, lines 312-319) logs the write result."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/1more-life-5.0.3/out/sources/com/bitaxon/n2/utils/ah.java",
+          "what": "Predicates behind the header and opening queue: EC305's model class d.java has p(), u(), j() and n() true and i(), k(), o(), q(), s(), t() false, so ah.c() is true (header byte 11 01), ah.M() is true (queues GET 0063), ah.R() is true (queues GET 006C); no SET 006B is in the queue."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/1more-life-5.0.3/out/sources/com/bitaxon/n2/d/a/d.java",
+          "what": "EC305.kt: name 1MORE PistonBuds PRO, model EC305 (lines 26-33) and its feature flags f/g/h/j/l/m/n/p/r/u true, i/k/o/q/s/t false, the flags that select the 11 01 header and the opening reads above."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/1more-2.1.3/sources/com/onemore/music/module/ui/cmd/CmdKt.java",
+          "what": "makeData lines 33-46 builds head, command, length, sequence, XOR and payload; makeSendSppData lines 70-72 heads SPP frames 11 01; sendSppGetEntertainmentMode lines 133-135 sends 006C; sendSppSetEntertainmentMode lines 242-246 sends 006B with the mode byte."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/1more-2.1.3/sources/com/onemore/music/module/ui/cmd/ConstKt.java",
+          "what": "Connection-mode values: connectEntertainment = 1, connectLDAC = 2, connectStandard = 0 (lines 45-47), the same 0 standard, 1 game/entertainment, 2 LDAC mapping as PairFree."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/1more-2.1.3/sources/com/onemore/music/module/ui/cmd/DispatcherKt.java",
+          "what": "Command names: typeGetEntertainmentMode = 006C (line 68), typeSetEntertainmentMode = 006B (line 89); the SET answer's result byte is read at lines 1889-1899 and the GET answer's first payload byte is read and emitted at lines 1901-1911."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/1more-2.1.3/sources/com/onemore/music/module/spp/BluetoothService.java",
+          "what": "UUID_ANDROID_DEVICE fa87c0d0-... (line 39), UUID_OTHER_DEVICE 00001101-... (line 40), isAndroid defaults true (line 42); ConnectThread chooses between them at line 123 and retries through createRfcommSocket(1) after an IOException (lines 155-173); the read loop (lines 303-348) splits replies by fixed feedback length with no head or XOR check."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/1more-2.1.3/sources/com/onemore/music/module/spp/BluetoothSPP.java",
+          "what": "startService(boolean isAndroid) lines 776-785 passes the flag to BluetoothService.start, so HeadsetListActivity and BluetoothManager calling startService(false) select UUID_OTHER_DEVICE, the standard serial port."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/1more-2.1.3/sources/com/onemore/music/module/ui/activity/HeadsetListActivity.java",
+          "what": "setBluetoothService() line 3301 calls bt.startService(false) for the headset connection, so Music 2.1.3 opens the standard serial port for earbuds."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/1more-2.1.3/sources/com/onemore/music/module/ui/manager/BluetoothManager.java",
+          "what": "setupBluetoothService() line 176 calls bt.startService(false), the same standard serial port choice for the headset connection."
+        },
+        {
+          "path": "E:/Builds/research/decompiled/1more-2.1.3/sources/com/onemore/music/module/ui/activity/shortcut/ShortcutActionsActivity.java",
+          "what": "Sends sendSppSetEntertainmentMode(zIsChecked ? 1 : 0) only when the user toggles the game-mode shortcut (line 429); no service or connect path sends 006B."
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/onemore/OneMoreSession.kt",
+          "what": "start() line 89 queues GET_CONNECTION_MODE for every model with connection modes; receive() stores the latest read payload and reply() line 159 sets connection from its first byte; groups lines 348-354 show the Connection mode row only once connection is known and m.connection lists it; choice() lines 538-543 sets the value and sends SET_CONNECTION_MODE with a 006C read-back; CONNECTION line 660 maps 0 standard, 1 game, 2 ldac; a new session is made with each channel and never sends 006B on its own."
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/onemore/OneMoreFrame.kt",
+          "what": "fromEarbuds line 20 takes any reply whose first byte is 01 (second byte unchecked); the parser lines 86-120 accepts 01 00 or 01 01 (u8(1) <= 1) for known commands even without a matching XOR (lines 63-65, 107-108), and counts received, skipped and the first four bytes for the device report."
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/onemore/OneMoreTalk.kt",
+          "what": "OneMoreTalk holds a OneMoreSession and OneMoreParser made for the channel; pacing replyMs 1000 and gapMs 50 (line 23); feed() parses each read and calls session.receive, reporting changed when state, groups or EQ changed."
+        },
+        {
+          "path": "android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth/SppLink.kt",
+          "what": "The serial link: createRfcommSocketToServiceRecord on the standard SPP UUID (line 42), createInsecureRfcommSocketToServiceRecord (line 62) and the direct channel 1 socket (lines 154-166), the three socket attempts issue #63's reporter confirmed working on a Q30 in 0.17.1."
+        },
+        {
+          "path": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth/EarbudsConnection.kt",
+          "what": "Reconnect loop lines 225-303: after a drop it keeps the last state on screen while Reconnecting, calls spec.open and driver.serve again per channel (line 283), which makes a new talk and session, and a new session's reads replace the screen's settings."
+        },
+        {
+          "path": "docs/1more/PROTOCOL.md",
+          "what": "Sections 2, 3, 4 and 6 updated 2026-12-18 with the two apps' open, reply heads, handshake timing and connection-mode read/write read and the remaining needs-report question."
         }
       ],
       "evidence": [
@@ -608,9 +684,75 @@
           "expect": "some"
         },
         {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/onemore",
+          "glob": "OneMoreSession\\.kt$",
+          "pattern": "SET_CONNECTION_MODE",
+          "expect": "some"
+        },
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/onemore",
+          "glob": "OneMoreFrame\\.kt$",
+          "pattern": "u8\\(1\\) <= 1",
+          "expect": "some"
+        },
+        {
+          "root": "android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth",
+          "glob": "SppLink\\.kt$",
+          "pattern": "createInsecureRfcommSocketToServiceRecord",
+          "expect": "some"
+        },
+        {
           "root": "E:/Builds/research/decompiled/1more-life-5.0.3/out/sources/com/bitaxon/n2/activity",
           "glob": "\\.java$",
           "pattern": "onServiceConnected[\\s\\S]{0,400}f\\.e\\(",
+          "expect": "none"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/1more-life-5.0.3/out/sources/com/bitaxon/n2/c",
+          "glob": "f\\.java$",
+          "pattern": "b\\(107, 1\\)",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/1more-life-5.0.3/out/sources/com/bitaxon/n2/c",
+          "glob": "f\\.java$",
+          "pattern": "b\\(108, 0\\)",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/1more-life-5.0.3/out/sources/com/bitaxon/n2/fragment",
+          "glob": "d\\.java$",
+          "pattern": "setGameMode\\(0x0[012]\\)",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/1more-life-5.0.3/out/sources/com/onemore/life/c/a",
+          "glob": "c\\.java$",
+          "pattern": "this\\.m = bArr2\\[0\\]",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/1more-2.1.3/sources/com/onemore/music/module/ui/cmd",
+          "glob": "DispatcherKt\\.java$",
+          "pattern": "typeGetEntertainmentMode = \"006C\"",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/1more-2.1.3/sources/com/onemore/music/module/spp",
+          "glob": "BluetoothService\\.java$",
+          "pattern": "UUID_OTHER_DEVICE = UUID\\.fromString\\(\"00001101-0000-1000-8000-00805F9B34FB\"\\)",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/1more-2.1.3/sources/com/onemore/music/module/ui",
+          "glob": "\\.java$",
+          "pattern": "startService\\(false\\)",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/1more-2.1.3/sources/com/onemore/music/module/spp",
+          "glob": "\\.java$",
+          "pattern": "sendSppSetEntertainmentMode|typeSetEntertainmentMode",
           "expect": "none"
         }
       ]
@@ -1037,30 +1179,25 @@
         "QCY T13 ANC2",
         "the older JieLi models"
       ],
-      "status": "needs-report",
-      "what": "The older QCY models on JieLi's chips (the T13 ANC2) keep their equalizer in system information attribute 4, which PairFree reads when the channel opens and, since this version, again with each battery read until it answers; two device reports (issues #35 and #75) show no answer, and the report now records the earbuds' reply status to the EQ read.",
-      "reported": "issue #75 (and #35)",
-      "needs": "A new QCY T13 ANC2 device report from the next version: its 'sys read status' line says how the earbuds answered the EQ read (status and the first bytes).",
+      "status": "built",
+      "what": "2026-12-17 (issues #35 and #75): the older JieLi multi-EQ panels (top-level q and freq, SysEQSeted.isSupportMultiEQ true; the T13 ANC2's panel 18294 has them, the registry had wrongly called it non-multi) are read and written as QCY's parametric items inside RCSP's custom command, as QCY 4.0.7 does: readEQData calls JLDeviceImpl.getEQInfoFQG, which asks item 20 (32) then item 22 (34), and setEQData writes item 20 (six bytes a band, no filter types) when the panel has no top-level iitType (JLDeviceImpl.setEQWtihQFG) and item 22 typed otherwise (setEQWtihQFG2). QcySession.start now asks fe0120 before fe0122 for these models; the importer assigns missing preset ids from 1 over sys_eq (analyseEQJSON) for the 18 older JieLi panels that lacked them (the T13 ANC2 now has ids 1 to 6 instead of the custom index 255), and older JieLi writes send only the preset's bands, without padding. Non-multi older JieLi models (the T43 Buds and others) keep JieLi's attribute 4 read/write and their preset type with gains 7F. Neither QCY 4.0.7 nor QCY Audio 1.2.2 sends a commit or reads back after a JieLi EQ write; PairFree keeps its read-back request. Tests: QcyJieliTest.theT13sMultiEqIsReadAndWrittenAsItem20; not tried on earbuds.",
+      "reported": "issues #35 and #75",
       "read": [
         {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/qcy/QcySession.kt",
+          "what": "start asks item 20 before 22 for older JieLi multi-EQ models; writeItem picks item 20 untyped for panels whose presets all have type 255 (no top-level iitType); eqPreset and custom send no padding on JieLi"
+        },
+        {
           "path": "E:/Builds/research/decompiled/qcy/sources/com/qcymall/earphonesetup/manager/QCYConnectManager.java",
-          "what": "readEQData: a JieLi device whose panel has no multi-EQ reads the EQ with JLDeviceImpl.getEQInfo, otherwise custom items 0x20 and 0x22; the T13 ANC2's panel (server_dump/qcy/panels/18294.json) has sys_eq with ten frequencies and no multi-EQ"
+          "what": "readEQData calls JLDeviceImpl.getEQInfoFQG for a JieLi multi-EQ panel; setEQData chooses item 32 or 34 by customEQJson.iitType and passes the preset id as EQ index"
         },
         {
-          "path": "E:/Builds/research/decompiled/qcy/sources/com/jieli/jl_rcsp/util/CommandBuilder.java",
-          "what": "buildGetEqValueCmd is the public system information read with mask 16 (attribute 4), as PairFree sends it"
+          "path": "E:/Builds/research/decompiled/qcy/sources/com/qcymall/earphonesetup/manager/controlpan/ControlpanelJSONManager.java",
+          "what": "analyseEQJSON assigns sys_eq entries without an id their place i+1 over the full list and keeps the layout object as customEQJson without sys_eq"
         },
         {
-          "path": "E:/Builds/research/decompiled/qcy/sources/com/jieli/jl_bt_rcsp/util/CommandBuilder.java",
-          "what": "rechecked 2026-11-29: function FF, mask 16, as PairFree sends; no newer report with a \"sys read status\" line has arrived"
-        }
-      ],
-      "evidence": [
-        {
-          "root": "E:/Builds/research/decompiled/qcy/sources/com/jieli/jl_rcsp/util",
-          "glob": "CommandBuilder\\.java$",
-          "pattern": "buildGetEqValueCmd",
-          "expect": "some"
+          "path": "E:/Builds/research/decompiled/qcy/sources/com/qcymall/earphonesetup/manager/JLDeviceImpl.java",
+          "what": "getEQInfoFQG asks 32 then 34; setEQWtihQFG sends item 32 with six bytes a band and only the bands given; setEQWtihQFG2 sends item 34 with seven bytes a band"
         }
       ]
     },
@@ -1958,35 +2095,107 @@
         "Windows app"
       ],
       "status": "needs-report",
-      "what": "A user says their laptop does not go to sleep while PairFree for Windows is in use (SOUNDPEATS Air5 Pro+).",
+      "what": "A user says their laptop does not go to sleep while PairFree for Windows is in use (SOUNDPEATS Air5 Pro+). The Windows app and the shared session were traced and hold no system or display power request and no audio stream while idle; the reporter's administrator `powercfg /requests` and sleep tests are needed to tell whether a driver request (from the Bluetooth stack with the control channel open or the earbuds connected) or something outside PairFree holds the laptop awake.",
       "reported": "issue #93, 2026-11-29",
-      "needs": "From the user: the output of `powercfg /requests` (as administrator) with PairFree running, whether quitting PairFree from the tray lets it sleep, and whether it is the idle timer or choosing Sleep that fails.",
+      "needs": "From the user, with the earbuds connected: (1) the full output of `powercfg /requests` run as administrator with PairFree running (window or tray) while the laptop is idle and not sleeping, all sections (DISPLAY, SYSTEM, AWAYMODE, EXECUTION, PERIPHERALS), with the Windows user name masked; (2) the same output right after quitting PairFree from the tray icon with the earbuds still connected; (3) the output of `powercfg /a`; (4) which happens: the laptop never sleeps on its own but Start > Sleep works, or Sleep itself fails or wakes straight back up; (5) whether it sleeps with PairFree quit and the earbuds connected, with PairFree running and the earbuds switched off, and with PairFree running disconnected from the earbuds; (6) Windows version and build, laptop model, Bluetooth adapter, and whether a test page (seal check or hearing test) was open or a tone was playing, since those are the only times PairFree opens an audio stream.",
       "read": [
         {
-          "path": "x:/Coding/PairFree/PairFree/desktop/windows/src/mingwX64Main/kotlin/WinsockLink.kt",
-          "what": "the earbuds' RFCOMM socket stays open while connected, with a blocking read and the session's battery poll; whether Windows counts that against idle sleep is not documented in what was searched, and powercfg /requests needs the reporter's administrator prompt"
+          "path": "desktop/windows/src/mingwX64Main/kotlin/AppWindow.kt",
+          "what": "the whole Win32 shell: no SetThreadExecutionState, PowerCreateRequest, PowerSetRequest or waitable timer anywhere; one window timer (SetTimer(window, 1u, 50u, null), line 387) whose WM_TIMER only calls InvalidateRect while app.animating (a test page, lines 330-333), and timers and repaints do not reset Windows' idle sleep timer; no WM_POWERBROADCAST handler (DefWindowProcW handles it, line 344); close to tray, minimise to tray and the tray-icon left click only call ShowWindow(SW_HIDE) (lines 254, 269, 305), so the Bluetooth channel stays open as designed; the tray is Shell_NotifyIconW (lines 166-186, 388); host.tones is a WaveOutPlayer made at startup that opens no device until a tone plays (line 424); the update check runs once through host.background (line 426); the 50 ms timer and the GetMessageW loop (lines 453-456) are the only other activity on the UI thread."
         },
         {
-          "path": "x:/Coding/PairFree/PairFree/desktop/windows/src/mingwX64Main/kotlin/AppWindow.kt",
-          "what": "no power request and no power message handling; a 50 ms window timer; closing to the tray only hides the window, so the Bluetooth channel stays open"
+          "path": "desktop/windows/src/mingwX64Main/kotlin/WaveOutPlayer.kt",
+          "what": "the only audio output: waveOutOpen is called only inside play() (lines 68-96), which only SealCheckPage and HearingTestPage call after the user presses Start (Pages.kt lines 144-148, 157-162, 226-233, 242-247); stop()/end() call waveOutReset, waveOutUnprepareHeader and waveOutClose (lines 47-66); a non-loop tone polls WHDR_DONE every 40 ms (lines 112-118) and then ends or plays the next tone; no waveOut device is open at idle."
         },
         {
-          "path": "x:/Coding/PairFree/PairFree/desktop/windows/src/mingwX64Main/kotlin/WaveOutPlayer.kt",
-          "what": "the only audio output; opened by the fit and hearing tests and closed when they stop"
+          "path": "desktop/windows/src/mingwX64Main/kotlin/SystemVolume.kt",
+          "what": "reads and sets the default output's volume through COM (IMMDeviceEnumerator, IAudioEndpointVolume, IAudioMeterInformation) one call at a time and releases every interface (lines 37-70, 73-97); it creates no audio session or stream, so it holds no audio-stream power request; musicActive() (lines 61-70) only reads the peak meter when Fit Test asks."
+        },
+        {
+          "path": "desktop/windows/src/mingwX64Main/kotlin/WinsockLink.kt",
+          "what": "the SOUNDPEATS control channel: an RFCOMM Winsock socket (AF_BTH, BTHPROTO_RFCOMM) opened per connection (lines 100-121, socket line 114, connect line 117), a blocking recv loop on Dispatchers.IO (lines 145-155), send with the official app's 50 ms gap (lines 124-143, 165), closesocket on close (lines 157-161); no power API and no timeout loop. This open socket and the 30 s battery poll are the only things that stay open in the tray."
+        },
+        {
+          "path": "desktop/windows/src/mingwX64Main/kotlin/PairedDevices.kt",
+          "what": "called every 10 s by Main.kt's device loop: BluetoothFindFirstDevice/BluetoothFindNextDevice/BluetoothEnumerateInstalledServices/BluetoothFindDeviceClose over the paired devices with fIssueInquiry = 0 (no inquiry, line 64; lines 50-83), so no radio inquiry; no power API. The earbud list keeps audio devices Identify knows."
+        },
+        {
+          "path": "desktop/windows/src/mingwX64Main/kotlin/WindowsTransport.kt",
+          "what": "devices() lists Bose USB HID interfaces, Moondrop USB HID devices and paired Bluetooth earbuds (lines 62-64); serial() returns WinsockLink (line 59); the LE GATT channel and advertisement scan (lines 77-92) are only opened for LE brands or their finders on demand, never at startup."
+        },
+        {
+          "path": "desktop/app/src/mingwX64Main/kotlin/Main.kt",
+          "what": "the app's background work: collectors that invalidate the window on status/state/equalizer changes (lines 67-76) and one loop on Dispatchers.IO calling transport.devices() and app.setDevices() then delay(10_000) (lines 77-83); no power request, no busy loop, no timer."
+        },
+        {
+          "path": "desktop/windows/src/mingwX64Main/kotlin/SelfUpdate.kt",
+          "what": "the update check: one WinHTTP GET of GitHub's release API from DesktopApp.checkForUpdate() (only at startup when allowed, or Check now) with every handle closed in finally (lines 58-105, WinHttpOpen lines 63/74); no periodic check and no timer; Sleep(1500) runs only after an update restart with --restarted (line 199)."
+        },
+        {
+          "path": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands/BrandDriver.kt",
+          "what": "SOUNDPEATS overrides no open(), so it uses the default serial channel on the device's service UUID or Wire.SPP_UUID (lines 418-423); on Windows that is WinsockLink over RFCOMM, with no LE traffic."
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/SoundpeatsTalk.kt",
+          "what": "the SOUNDPEATS session on connect sends the read-only ON_CONNECT GETs plus the Qualcomm GAIA feature list once (lines 31-34), then poll() reads the battery (and phone codec once supported) every Pacing.POLL_MS = 30 s (lines 36-38; Talk.kt lines 84/91, Conversation.kt lines 124-129); no other periodic writes."
+        },
+        {
+          "path": "desktop/ui/src/commonMain/kotlin/Pages.kt",
+          "what": "SealCheckPage (loop = true, line 147) and HearingTestPage (loop = false, lines 226-233) are the only pages that play tones; neither starts one before the user presses Start (lines 157-162, 242-247); FitTestPage only reads tones.musicActive every 500 ms (lines 59-65) and its animating is true before Start (line 68), which only makes the window repaint; Page.stop() (line 27), SealCheckPage.stop() (line 142) and HearingTestPage.stop() (line 224) end the tone and restore the volume."
+        },
+        {
+          "path": "desktop/ui/src/commonMain/kotlin/DesktopApp.kt",
+          "what": "page/animating (lines 210-213); openPage, closePage and select stop the previous page (lines 215-225, 335-345); checkForUpdate runs once (lines 163-178, 193-209); tray tip and items (lines 712-750). The Windows shell hides the window to the tray itself without telling DesktopApp, so a tone still playing on a test page when the user hides to the tray would keep its waveOut stream open (the only code path that can hold an audio stream awake, and only if a test was started and the window hidden while it ran)."
         }
       ],
       "evidence": [
         {
-          "root": "x:/Coding/PairFree/PairFree/desktop/windows/src",
+          "root": "desktop",
           "glob": "\\.kt$",
-          "pattern": "SetTimer",
+          "pattern": "SetThreadExecutionState|PowerCreateRequest|PowerSetRequest|PowerClearRequest|SetWaitableTimer|CreateWaitableTimer",
+          "expect": "none"
+        },
+        {
+          "root": "desktop/windows/src",
+          "glob": "\\.kt$",
+          "pattern": "SetTimer\\(",
           "expect": "some"
         },
         {
-          "root": "x:/Coding/PairFree/PairFree/desktop/windows/src",
+          "root": "desktop/windows/src",
           "glob": "\\.kt$",
-          "pattern": "SetThreadExecutionState|PowerSetRequest",
-          "expect": "none"
+          "pattern": "waveOutOpen\\(",
+          "expect": "some"
+        },
+        {
+          "root": "desktop/windows/src",
+          "glob": "\\.kt$",
+          "pattern": "Shell_NotifyIconW\\(",
+          "expect": "some"
+        },
+        {
+          "root": "desktop/windows/src",
+          "glob": "\\.kt$",
+          "pattern": "WinHttpOpen",
+          "expect": "some"
+        },
+        {
+          "root": "desktop/windows/src",
+          "glob": "\\.kt$",
+          "pattern": "BluetoothFindFirstDevice|BluetoothEnumerateInstalledServices",
+          "expect": "some"
+        },
+        {
+          "root": "desktop/windows/src",
+          "glob": "\\.kt$",
+          "pattern": "BTHPROTO_RFCOMM",
+          "expect": "some"
+        },
+        {
+          "root": "android/protocol/src",
+          "glob": "\\.kt$",
+          "pattern": "POLL_MS: Long = 30_000L",
+          "expect": "some"
         }
       ]
     },
@@ -2588,28 +2797,9 @@
       "models": [
         "Dell Pro 5 Earbuds (EB525), firmware 0x1560"
       ],
-      "status": "needs-report",
-      "what": "The noise control choice did nothing on a real EB525 with 0.22.0. PairFree's custom command matches Dell Audio's byte for byte; its fallback to the standard command, which the app never uses on this model, is removed, and the device report now holds the noise path and the earbuds' answers.",
-      "reported": "issue #87, 2026-11-30",
-      "needs": "A device report from the version with these lines, taken after choosing a noise mode: it shows whether 0046 was answered and what the earbuds said to 0045.",
-      "read": [
-        {
-          "path": "E:/Builds/research/dell-2026-11-29/blutter/asm/oki.dart",
-          "what": "the noise handler at 0x4b6860 calls saveCustomAnc or saveAnc by a flag in the event; the flag comes from the test at 0x477514, true for EB525, WL527 and WL727"
-        },
-        {
-          "path": "E:/Builds/research/dell-2026-11-29/blutter/pp.txt",
-          "what": "saveCustomAnc builds command 0045 with the transparency byte then the flags, sent through setCustomCommand with no relay to the other earbud"
-        }
-      ],
-      "evidence": [
-        {
-          "root": "E:/Builds/research/dell-2026-11-29/blutter",
-          "glob": "pp\\.txt$",
-          "pattern": "saveCustomAnc",
-          "expect": "some"
-        }
-      ]
+      "status": "built",
+      "what": "The noise control choice did nothing on a real EB525 with 0.22.0. Dell Audio sends 0045 from the model and chosen mode without waiting for a parsed 0046 reply, ignores the 0046 first/status byte, treats payloads shorter than three bytes as off and out-of-range transparency nibbles as level 0. PairFree now does the same, offers the control from the standard 0901 read while 0046 is polled, and shows the chosen mode at once. Not yet confirmed on an EB525 since the fix.",
+      "reported": "issue #87, 2026-11-30"
     },
     {
       "id": "choice-row-long-value",
@@ -2628,7 +2818,7 @@
         "JBL Endurance Peak 4"
       ],
       "status": "needs-report",
-      "what": "On one user's Xiaomi (Android 15) the Peak 4 gives no answer over LE, on the classic address and on the scanned one.",
+      "what": "On one user's Xiaomi (Android 15) the Peak 4 gives no answer over LE, on the classic address and on the scanned one. | 2026-12-17: the 0.20.0 report shows the classic-address GATT closing at +10.015 s (CONNECT_MS) and the scanned-address link closing at +10.02 s after the link came up, before any service discovery: 0.20.0 asked for the MTU first and waited for onMtuChanged, which this phone never called. 0.22.0 added the MTU silence fallback and the link-up log and the user confirmed on issue #96 (2026-11-30) that 0.22.0 works; 0.24.2 added discoverFirst, matching JBL's BleDevice. The classic-first 10 s wait is fixed in JblSpec.open (scan first, classic fallback), and a 0.30.0+ connection report still settles the scan time for this report.",
       "reported": "issue #96, 2026-11-30",
       "needs": "A connection report from PairFree 0.22.0, which says how far the LE link got, taken with Bluetooth off on the Linux computer they also use with these earbuds.",
       "read": [
@@ -2654,9 +2844,9 @@
         "WF-1000XM6"
       ],
       "status": "needs-report",
-      "what": "A user with both sees only the XM6 on one phone and only the XM5 on another.",
+      "what": "A user with both sees only the XM6 on one phone and only the XM5 on another. | 2026-12-17 (issue #128 trace, read): the classic Sony bond's service list carries Bose's BMAP + 9b26d8c0 pair (the WF-1000XM5's 0.18.1 report in issue #128; BoseModels.hasService, BoseModels.kt:30-36), so Identify.maker sees two service brands (SONY and BOSE, Identify.kt:64, 92-93) and needs the name to choose (a Sony brand word or a Sony model name). If Android's cached name for that bond is null or empty (listing uses d.name ?: d.address, PairFreeApplication.kt:268; an empty name stays empty) or starts LE_, which SonyModels.fromName drops, no brand claims it and the bond is left out; forgetting and re-pairing rewrites Android's cached name and class, so it fits both phones in issue #103, but no Missing your earbuds? copy or connection report from the affected phones was sent, so which verdict was shown (no brand recognised, taken for sony but class not audio, or cannot control this one) is not known.",
       "reported": "issue #103, 2026-12-01",
-      "needs": "The PairFree version, each pair's Bluetooth name as Android shows it on each phone, and whether Sony's own app finds the missing pair on that phone.",
+      "needs": "Before forgetting and re-pairing: the PairFree version, the 'Missing your earbuds?' copy from the phone that leaves the pair out (it lists Android's cached name, class, type and services for every unlisted bond plus PairFree's verdict), each pair's Bluetooth name as Android shows it on each phone, and whether Sony's own app finds the missing pair on that phone.",
       "read": [
         {
           "path": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/PairFreeApplication.kt",
@@ -2665,6 +2855,14 @@
         {
           "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/sony/SonyModels.kt",
           "what": "identify drops a name starting LE_ that offers neither Sony service; otherwise both models are accepted by name"
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/Identify.kt",
+          "what": "maker lines 60-72: with two service brands (SONY at line 92 and BOSE at line 93 via BoseModels.hasService, BMAP plus 9b26d8c0) it falls to byName lines 74-76; an empty, null-fallback address or LE_ name matches no brand word or Sony model name (line 113) and maker returns null"
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/bose/BoseModels.kt",
+          "what": "hasService lines 30-36 returns true when BMAP and 9b26d8c0 are both in the service list, so the classic WF-1000XM5 list also claims BOSE alongside SONY"
         }
       ],
       "evidence": [
@@ -2672,6 +2870,18 @@
           "root": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin",
           "glob": "SonyModels\\.kt$",
           "pattern": "LE_PREFIX",
+          "expect": "some"
+        },
+        {
+          "root": "android/app/src/main/kotlin/io/github/omegadestroyer/pairfree",
+          "glob": "PairFreeApplication\\.kt$",
+          "pattern": "val name = d\\.name \\?: d\\.address",
+          "expect": "some"
+        },
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol",
+          "glob": "(Identify|BoseModels)\\.kt$",
+          "pattern": "BMAP in lower && QC45_SERVICE in lower",
           "expect": "some"
         }
       ]
@@ -2781,17 +2991,65 @@
         "Pixel Buds 2 Pro"
       ],
       "status": "needs-report",
-      "what": "Changing the noise mode makes the earbuds sound their mode chime twice, as if the change were sent twice (0.23.0 on Windows 11 on ARM).",
+      "what": "Changing the noise mode makes the earbuds sound their mode chime twice, as if the change were sent twice (0.23.0 on Windows 11 on ARM). | 2026-12-17 (traced): Google's app makes a mode change with one WriteSetting 4:{13:n}. goa.a(sfg) lines 17-34 logs 'update anc state: %s', sets sff field 13 to the enum in slot 4 and calls gpa.h once (line 33); callers are hub.java:29,31 (ANC toggle), idb.java:127 and gfv.java:146,196 (assistant setting); gok's v(int) and w(gts) lines 355-361 are empty, so the Allegro settings writer has no other field-13 writer. OpenControl verified WriteSetting 4:{13:n} on a Pro 2: 22 sends in CAP-078 gave 18 RESPONSE OK each pushed back as 13=n within 0.15 s and 4 FAILED_PRECONDITION with no bud worn (in-ear detection off makes it accepted with no bud worn); 26 sends in CAP-079 gave 22 OK each pushed on both bud channels 2-87 ms later and 4 FAILED_PRECONDITION with no bud worn, with no Message Stream claim. WriteSetting 4:{13:n} is absent from all 96 older captured logs; the official app's older captures changed ANC over the Fast Pair Message Stream (08 12 on DLCI 0x04). PairFree's PixelSession.set(Command.ANC_MODE) (lines 480-495) calls write(\"anc_state\"), which builds exactly one 28-byte WriteSetting 4:{13:wire} (line 574) and queues one ReadSetting 4:13 read-back (line 573); toggleChange's adaptive_noise (lines 526-529) is the same single write msg. Pacing.resends is 0 (Talk.kt:85) and Conversation sends a reply-waiting message once (Conversation.kt:84-92). On Windows, AppWindow WM_LBUTTONUP -> DesktopApp.pointerUp -> Clickable.onClick -> act (DesktopApp.kt:134) -> the single-thread connection scope (Main.kt:60,66) -> EarbudsConnection.set -> TalkDriver.set -> Conversation sends once, and WinsockLink.send writes each frame's bytes once (looping partial send under its lock). No duplicate send path was found in PairFree on Android or Windows; the same bytes chime once on the reporter's Android build. What makes the second chime on Windows is not shown by the code or the reports (a second RFCOMM connection or another host, e.g. the Pixel 9 Pro XL connected to the earbuds, or a second write from outside PairFree's code are possibilities, not findings). Also corrected: the Windows desktop app's deviceReport() (DesktopApp.kt:672-678) returns connection.driver?.report(info) without connection.diagnosticsReport, and PixelDriver.report (Pixel.kt:78-93) prints only the last answers to reads, so a Windows device report has no sent frames, timestamps or connection log; the earlier ask for 'the last replies to each read and write' cannot be met by it.",
       "reported": "issue #107, 2026-12-01",
-      "needs": "From the Windows app after changing the noise mode once: Device tab, Copy device report (it lists the last replies to each read and write), and whether the earbuds also chime twice when the mode is changed with their own touch control or from the tray menu. Also how long the connection stays up before it drops.",
+      "needs": "From the reporter of issue #107 (Pixel Buds 2 Pro, Windows 11 on ARM, Pixel 9 Pro XL): (1) which control caused the double chime: the noise buttons in the Windows window, the tray menu, or the earbuds' own touch control; and whether it doubles the same way from the touch control and the tray menu. (2) Whether it doubles when the mode is changed from Google's Pixel Buds app on the Pixel 9 Pro XL while the PC is connected, whether the phone is connected to the earbuds at the same time (multipoint) or its Bluetooth is off, and whether turning the phone's Bluetooth off stops the double chime. (3) A Bluetooth HCI capture of the PC link around one mode change (a Bluetooth sniffer or Windows Bluetooth logging), or an Android HCI snoop log of the official app changing the mode on the phone for comparison: it shows whether the earbuds receive two WriteSetting 4:{13:n} frames, a second RFCOMM connection, or a Fast Pair Message Stream change (08 12). (4) On Windows after one change, Device tab > Copy device report: it lists the last answer to each read (including ReadSetting 4:13, so the earbuds' final mode) but has no connection log, sent frames or times (unlike Android's 'Full' report), so it cannot show the number of writes.",
       "read": [
         {
-          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/pixel/PixelSession.kt",
-          "what": "set(ANC_MODE) builds one write of anc_state (plus one read-back) per call; Pixel's Pacing has no resends (default 0), so the conversation cannot send a write twice by itself; the Windows click path (AppWindow WM_LBUTTONUP -> pointerUp -> Clickable.onClick) fires once per click. Nothing read explains a second write, so the second must come from the link (a reconnect) or from the earbuds."
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/pixel/PixelSession.kt",
+          "what": "set(Command.ANC_MODE) lines 480-495 maps the label to wire (1off/2anc/3transparency/4adaptive) and calls write(\"anc_state\"); write() lines 565-578 builds one WriteSetting 4:{13:wire} (line 574) with reply=true and queues one ReadSetting 4:13 (line 573, sent 3 s later by TalkDriver); toggleChange adaptive_noise lines 526-529 also makes one write; no other anc_state write exists"
         },
         {
-          "path": "x:/Coding/PairFree/PairFree/desktop/windows/src/mingwX64Main/kotlin/AppWindow.kt",
-          "what": "one onClick per pointerUp; the app keeps no log file, only the reports"
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/pixel/PixelTalk.kt",
+          "what": "Pacing(replyMs = 1_000, gapMs = 40) line 22; replyMs() line 27 returns 1_000 for a write (it has a reply); resends is Pacing's default 0; feed() line 35 logs recv"
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/Talk.kt",
+          "what": "Pacing defaults lines 80-86: resends = 0, closeWhenUnanswered = false, againMs = 0"
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/Conversation.kt",
+          "what": "sender lines 84-92: one wire.send(frame) per iteration; with resends 0 it breaks after the first wait when unanswered; one queued message is sent at a time; a new WriteSetting is queued only when the screen calls set/change"
+        },
+        {
+          "path": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands/Pixel.kt",
+          "what": "PixelDriver.report lines 78-93 prints reportHead, Brand, Model, Transport/channel, Firmware, app, the last answer to each read (reportReplies(session.replies)) and refused settings; no sent frames, times or connection log"
+        },
+        {
+          "path": "desktop/ui/src/commonMain/kotlin/DesktopApp.kt",
+          "what": "pointerDown/pointerUp lines 788-801 invoke each hit's onClick once on pointerUp; act() line 134 runs the block on the connection scope; deviceReport() lines 672-678 returns connection.driver?.report(info) without connection.diagnosticsReport; diagnosticsReport and connectionReport are absent from desktop/"
+        },
+        {
+          "path": "desktop/ui/src/commonMain/kotlin/DeviceTab.kt",
+          "what": "line 160: Maintenance has one copy_report button calling call.copyReport() (which copies deviceReport); no detail picker, no connection report"
+        },
+        {
+          "path": "desktop/windows/src/mingwX64Main/kotlin/AppWindow.kt",
+          "what": "WM_LBUTTONDOWN/WM_LBUTTONUP call pointerDown/pointerUp once each; WM_TRAY WM_RBUTTONUP shows the tray menu once per selection; no double-click handling or repeated dispatch"
+        },
+        {
+          "path": "desktop/windows/src/mingwX64Main/kotlin/WinsockLink.kt",
+          "what": "send() holds writeLock, waits WRITE_GAP_MS (50 ms) since lastWrite, loops send() for the remaining bytes of one frame and counts sentBytes once per frame; reads() recv(1024) and throws IOException(\"channel closed\") on n <= 0; no second send path"
+        },
+        {
+          "path": "desktop/app/src/mingwX64Main/kotlin/Main.kt",
+          "what": "line 60: connection, equalizer and opener run on CoroutineScope(newSingleThreadContext(\"pairfree\") + SupervisorJob()); line 66: DesktopApp's onConnection launches each block in that scope"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/pixelbuds-1.0.990706425/sources/defpackage/goa.java",
+          "what": "a(sfg) lines 17-34 logs \"update anc state: %s\", builds one sgv with sff field 13 = i in slot 4 and calls this.a.h(...) once (line 33); no loop or second call"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/pixelbuds-1.0.990706425/sources/defpackage/gok.java",
+          "what": "v(int) lines 355-357 and w(gts) lines 359-361 are empty: the Allegro gnv settings writer has no field-13 writer"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/pixelbuds-1.0.990706425/sources/defpackage/hub.java",
+          "what": "lines 29 and 31 call goa.a(sfg.ANC_STATE_ACTIVE) or goa.a(sfg.ANC_STATE_AWARE) from the ANC toggle callback; idb.java:127 and gfv.java:146,196 are the other callers (grep of goa in the decompiled package)"
+        },
+        {
+          "path": "E:/Builds/research/oss/opencontrol-docs/PROTOCOL.md",
+          "what": "section 4.1 lines 905-935: WriteSetting 4:{13:n} on DLCI 0x02 switches the mode with no Message Stream claim (CAP-078: 22 sends, 18 OK each pushed 13=n within 0.15 s, 4 FAILED_PRECONDITION with no bud worn, in-ear detection off accepted; CAP-079: 26 sends, 22 OK each pushed back on both bud channels 2-87 ms later, 4 FAILED_PRECONDITION, a mode outside field 12 accepted); line 887: 0 WriteSetting 4:{13:n} in 96 older logs; section 4.1 lines 707-745: official Fast Pair Hearable Controls Set ANC state 08 12 on DLCI 0x04"
         }
       ],
       "evidence": [
@@ -2799,6 +3057,48 @@
           "root": "android/protocol/src/main/kotlin",
           "glob": "PixelSession\\.kt$",
           "pattern": "write\\(\"anc_state\"",
+          "expect": "some"
+        },
+        {
+          "root": "android/protocol/src/main/kotlin",
+          "glob": "Conversation\\.kt$",
+          "pattern": "resent\\+\\+ >= pacing\\.resends",
+          "expect": "some"
+        },
+        {
+          "root": "android/protocol/src/main/kotlin",
+          "glob": "Talk\\.kt$",
+          "pattern": "public val resends: Int = 0",
+          "expect": "some"
+        },
+        {
+          "root": "android/core/src/main/kotlin",
+          "glob": "Pixel\\.kt$",
+          "pattern": "reportReplies",
+          "expect": "some"
+        },
+        {
+          "root": "desktop/ui/src/commonMain/kotlin",
+          "glob": "DesktopApp\\.kt$",
+          "pattern": "fun pointerUp",
+          "expect": "some"
+        },
+        {
+          "root": "desktop/ui/src/commonMain/kotlin",
+          "glob": "DesktopApp\\.kt$",
+          "pattern": "diagnosticsReport",
+          "expect": "none"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/pixelbuds-1.0.990706425/sources/defpackage",
+          "glob": "goa\\.java$",
+          "pattern": "update anc state",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/oss/opencontrol-docs",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "WriteSetting 4:",
           "expect": "some"
         }
       ]
@@ -3175,18 +3475,50 @@
       "models": [
         "Crusher Evo (S6EVW)"
       ],
-      "status": "open",
-      "what": "No answer on the 0099 serial channel (two failures), then no answer over LE on the classic address and on the scanned one (connection report from PairFree 0.18.1, Xiaomi). The app's table lists the Crusher Evo twice, a Qualcomm BLE entry and an Airoha classic entry (crusherEvoRC); which one this pair is is not known. Read 2026-12-03 (Skullcandy 5.0.6, issue #140): this pair is the Qualcomm BLE twin (0x02): it lists neither the 0099 Airoha service nor Skullcandy's AT/RPC services. The app drives the Crusher ANC, Crusher Evo and Crusher 540 Active with standard Qualcomm GAIA frames (vendor 000A, no start byte, no length) through SKDYCrusherService, not the C-Chip frames PairFree sends (those are for the Indy Fuel, Indy Evo and Push Ultra only). The app asks MTU 517, waits 2 s (bonded) after the MTU callback before discovering services, waits 1 s before the CCCD write (CCCD first, then setCharacteristicNotification), retries on status 133 and refreshes the GATT cache; PairFree discovers at once from onMtuChanged. The UUID 00000000-deca-fade-deca-deafdecacaff is not used anywhere in Skullcandy's app (all splits, native libraries and Dart strings searched). To build: the Crusher GAIA route (command ids 0294, 0A02, 0A04, 0214, 021A, 0A01, 0A03; battery by 180F/2A19; reply layouts still to be read from the closures in skdycrusherservice.dart) and a Skullcandy flavour of GattLink with the app's delays and retries. BUILT 2026-12-03: GattLink follows the app's timing for Skullcandy's Qualcomm route (GattSpec.settle: MTU 517, 2 s or 0.8 s before discovery, 1 s before the descriptor write, status 133 retries, one cache refresh) and the three Crusher models speak GAIA (SkullcandyGaiaTalk: the Evo's and 540 Active's preset read and set, the battery from 2A19); the reply layout is inferred, no recording yet. 2026-12-10 (issue #140, PairFree 0.23.1, Xiaomi Android 13, a new report after the GAIA route and the app's timing were built): the serial channel 0099 failed twice, then LE on the classic address and on the scanned address: link up, MTU answered (64, status 0), and the link closed about 7 s later with no 'services found' line, so discovery never completed or the earbuds dropped the link. Reopened: the built route has not been seen to work on this phone. The report is from 0.23.1, which already holds the timing; no GattLink change since matters to it. To do: read why discovery gives nothing after the MTU answer (the app's retries on status 133 and its cache refresh, whether a bond is required), and compare with the Xiaomi reports for JBL (registry jbl-le-no-answer-xiaomi-reports). | BUILT 2026-12-11: the second report (0.23.1, Xiaomi) showed the app's timing already in use and the opening still ending 7 to 9 s after the link came up, because PairFree's one 10 s budget for link, MTU, discovery and subscription had mostly gone on the link; GattLink now gives the opening 15 s from the link coming up, asks for the discovery again after 5 s of silence (cache refresh the second time), waits 0.5 s before it connects as the app does (z4.o) and logs the bond state; docs/skullcandy/PROTOCOL.md. Not seen to cure the phone. | [fix/jbl-huawei] 2026-12-15: reopened (owner's instruction). Issue #140's last report (0.23.1, Xiaomi) shows the link coming up and no answer; the 0.24.2 budgets and retries are built but no report from 0.24.2 says they cure it. Do not count it as done until one does.",
+      "status": "needs-report",
+      "what": "No answer on the 0099 serial channel (two failures), then no answer over LE on the classic address and on the scanned one (connection report from PairFree 0.18.1, Xiaomi). The app's table lists the Crusher Evo twice, a Qualcomm BLE entry and an Airoha classic entry (crusherEvoRC); which one this pair is is not known. Read 2026-12-03 (Skullcandy 5.0.6, issue #140): this pair is the Qualcomm BLE twin (0x02): it lists neither the 0099 Airoha service nor Skullcandy's AT/RPC services. The app drives the Crusher ANC, Crusher Evo and Crusher 540 Active with standard Qualcomm GAIA frames (vendor 000A, no start byte, no length) through SKDYCrusherService, not the C-Chip frames PairFree sends (those are for the Indy Fuel, Indy Evo and Push Ultra only). The app asks MTU 517, waits 2 s (bonded) after the MTU callback before discovering services, waits 1 s before the CCCD write (CCCD first, then setCharacteristicNotification), retries on status 133 and refreshes the GATT cache; PairFree discovers at once from onMtuChanged. The UUID 00000000-deca-fade-deca-deafdecacaff is not used anywhere in Skullcandy's app (all splits, native libraries and Dart strings searched). To build: the Crusher GAIA route (command ids 0294, 0A02, 0A04, 0214, 021A, 0A01, 0A03; battery by 180F/2A19; reply layouts still to be read from the closures in skdycrusherservice.dart) and a Skullcandy flavour of GattLink with the app's delays and retries. BUILT 2026-12-03: GattLink follows the app's timing for Skullcandy's Qualcomm route (GattSpec.settle: MTU 517, 2 s or 0.8 s before discovery, 1 s before the descriptor write, status 133 retries, one cache refresh) and the three Crusher models speak GAIA (SkullcandyGaiaTalk: the Evo's and 540 Active's preset read and set, the battery from 2A19); the reply layout is inferred, no recording yet. 2026-12-10 (issue #140, PairFree 0.23.1, Xiaomi Android 13, a new report after the GAIA route and the app's timing were built): the serial channel 0099 failed twice, then LE on the classic address and on the scanned address: link up, MTU answered (64, status 0), and the link closed about 7 s later with no 'services found' line, so discovery never completed or the earbuds dropped the link. Reopened: the built route has not been seen to work on this phone. The report is from 0.23.1, which already holds the timing; no GattLink change since matters to it. To do: read why discovery gives nothing after the MTU answer (the app's retries on status 133 and its cache refresh, whether a bond is required), and compare with the Xiaomi reports for JBL (registry jbl-le-no-answer-xiaomi-reports). | BUILT 2026-12-11: the second report (0.23.1, Xiaomi) showed the app's timing already in use and the opening still ending 7 to 9 s after the link came up, because PairFree's one 10 s budget for link, MTU, discovery and subscription had mostly gone on the link; GattLink now gives the opening 15 s from the link coming up, asks for the discovery again after 5 s of silence (cache refresh the second time), waits 0.5 s before it connects as the app does (z4.o) and logs the bond state; docs/skullcandy/PROTOCOL.md. Not seen to cure the phone. | [fix/jbl-huawei] 2026-12-15: reopened (owner's instruction). Issue #140's last report (0.23.1, Xiaomi) shows the link coming up and no answer; the 0.24.2 budgets and retries are built but no report from 0.24.2 says they cure it. Do not count it as done until one does. | 2026-12-17 (issue #140): re-read against Skullcandy 5.0.6. The GAIA route is right for this pair: skdycrusherservice.dart and skdygaia.dart write [00 0A, cmd hi, lo] + payload to characteristic ...1101 of service 00001100-D102-11E1-9B23-00025B00A5A5 (native z4 case 16 needs PROPERTY_WRITE, writeCharacteristic(char, bytes, 2) on API 33) and listen for replies on ...1102 of ...1100; getEqMode (0x916788) sends 00 0A 02 94 on the Crusher Evo (its features lack the musicMode, podcastMode and customEqualizerMode trio that would take another path), and the reply is cmd = ((d[2] & 0x0F) << 8) | d[3] with the payload from byte 4, value payload[1] (closure 0x916be8); PairFree's SkullcandyGaia and SkullcandyGaiaTalk send and parse the same bytes. The 0.23.1 report stops before any GAIA byte: link up, mtu 64 (status 0), gatt.discoverServices() accepted (no 'could not discover services' fail), and onServicesDiscovered never called before the 10 s budget from connect ran out (4.95 s after the first ask on the classic address, 7.7 s on the scanned one). The app's discovery timing is longer than PairFree's: SKDYCrusherService.connect waits 200 ms, calls connectDevice (completed by didConnectDevice, emitted in onMtuChanged), waits another 800 ms (closure 0x9142dc, Duration 0xc3500 us) and then calls discoverServices with a 15 s timeout (Duration 0xe4e1c0 us), on top of the plugin's 2000 ms wait when bonded or 800 ms otherwise before gatt.discoverServices() (z4 case 12, s4); a failed or timed-out discovery is retried up to 6 attempts (closure 0x914660: retryCount 0..5), the first retry after resetGATT (gatt.refresh() via z4 case 11, then a 3 s wait) and the next ones with no reset. PairFree 0.30.0 discovers 2 s (bonded) or 0.8 s after the MTU answer, re-asks at 5 s and 10 s (cache refresh at the second), and gives up 15 s after the link came up, 2 s before the app's first 15 s attempt would expire and retry with the reset. Also read: the app's native CCCD write on API >= 33 (x4) writes the descriptor before setCharacteristicNotification, the reverse of GattLink.subscribe, after discovery. No report from 0.24.2 or later exists from this reporter, and whether Skullcandy's own app connects on that Xiaomi phone is unknown: the code and reports cannot tell whether the remaining timing difference is the cure or whether that phone and pair never answer discovery.",
       "reported": "issue #140, 2026-12-02",
-      "needs": "A connection report from PairFree 0.23.0 (0.18.1 is older than the Airoha and LE changes), the earbuds' firmware, and whether Skullcandy's app works with them.",
+      "needs": "A connection report from PairFree 0.30.0 or newer taken on the same Xiaomi phone (the connect screen's failure message, Copy connection report): it logs the bond state at link up ('gatt: link up (bond state ...)'), each re-ask ('gatt: no services after 5 s, discovering again (n)', 'gatt: cache refreshed'), and whether discovery ever answers ('gatt: N services (status X)') before the opening ends. Also: whether Skullcandy's own app connects to these earbuds on that phone and which firmware it shows; and if the app connects where PairFree fails, a Bluetooth HCI snoop log (Developer options) of the app connecting on that phone, to see when GATT service discovery answers.",
       "read": [
         {
-          "path": "x:/Coding/PairFree/PairFree/data/skullcandy/devices.json",
-          "what": "two Crusher Evo entries, S6EVW: crusherEvo (Qualcomm, BLE) and crusherEvoRC (Airoha, Bluetooth Classic)"
+          "path": "data/skullcandy/devices.json",
+          "what": "two Crusher Evo entries, S6EVW: crusherEvo (0x02, Qualcomm, BLE, features definedEqualizer, definedEqualizerToggle, findWithTile, personalSound) and crusherEvoRC (0x30, Airoha, Bluetooth Classic)"
         },
         {
-          "path": "E:/Builds/research/skullcandy-blutter",
-          "what": "SKDYProductServiceLinker.getService maps crusherANC, crusherEvo and crusher540Active to SKDYCrusherService (GAIA), indyFuel, indyEvo and pushUltra to SKDYEarbudService (C-Chip); SKDYCrusherService.connect and the Kotlin plugin app.skullcandy.z4 and da give the connect order and delays"
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/skullcandy/SkullcandyGaia.kt",
+          "what": "SkullcandyGaia.frame builds [00 0A, cmd hi, lo] + payload, parse reads cmd ((b[2] & 0x0F) << 8) | b[3] and payload from byte 4, EQ_GET is 0x0294, SkullcandyGaiaTalk.start sends frame(EQ_GET) first when hasEq and its allowed list holds only EQ_GET and EQ_SET"
+        },
+        {
+          "path": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands/SkullcandyQualcomm.kt",
+          "what": "openSkullcandyLe opens GattSpec(GattUuids(SkullcandyCChip.SERVICE, NOTIFY, WRITE, 517), settle = true, batteryLevel = gaia) with service 00001100-D102-11E1-9B23-00025B00A5A5, notify ...1102, write ...1101, first on the classic address then on the scanned one; SkullcandyGaiaDriver gives SkullcandyGaiaTalk"
+        },
+        {
+          "path": "android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth/GattLink.kt",
+          "what": "settle: 0.5 s before connectGatt, discover 2 s after onMtuChanged when bonded (0.8 s otherwise), watchDiscovery re-asks after 5 s, refreshes the cache and re-asks at 10 s, SETUP_MS 15 s from link up, logs 'gatt: link up (bond state X)', 'gatt: N services (status X)', 'gatt: no services after 5 s, discovering again (n)', 'gatt: cache refreshed'; subscribe calls setCharacteristicNotification before writeDescriptor"
+        },
+        {
+          "path": "E:/Builds/research/skullcandy-blutter/out/asm/skullcandy_app/api/services/skdycrusherservice.dart",
+          "what": "SKDYCrusherService.connect (0x912fec) waits 200 ms, calls connectDevice, waits 800 ms after didConnectDevice (0x9142dc, Duration 0xc3500 us), calls discoverServices (0x9143e4) with a 15 s timeout (0xe4e1c0 us); error closure 0x914660 retries while retryCount < 5 (6 attempts), calling resetGATT once after the first failure; getEqMode (0x916788) sends 00 0A 02 94 and its success closure 0x916be8 reads payload[1]"
+        },
+        {
+          "path": "E:/Builds/research/skullcandy-blutter/out/asm/skullcandy_app/api/bluetooth/skdy_bluetooth.dart",
+          "what": "sendGaiaCommand (0x723918/0x724818) writes to characteristic ...1101 of service ...1100 and listens on ...1102 of ...1100; discoverServices (0x907e48) waits for didDiscoverServices; resetGATT (0x9148f0) invokes resetGatt then waits 3 s (0x2dc6c0 us)"
+        },
+        {
+          "path": "E:/Builds/research/skullcandy-blutter/out/asm/skullcandy_app/api/utils/skdygaia.dart",
+          "what": "SKDYGaiaCommand.getData builds [00 0A, cmd hi, lo] + payload and fromData reads cmd ((b[2] & 0x0F) << 8) | b[3] with the payload from byte 4, matching PairFree's frame and parse"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/skullcandy/sources/app/skullcandy/z4.java",
+          "what": "method a (dumped with jadx --comments-level debug; the older copy skips it): writeCharacteristic case 16 requires PROPERTY_WRITE (properties & 8) and on API 33 calls gatt.writeCharacteristic(char, bytes, 2); discoverServices case 12 waits 2000 ms when bondState is 12 and 800 ms otherwise, then s4 calls gatt.discoverServices(); resetGatt case 11 invokes gatt.refresh() by reflection; setNotificationStateForCharacteristic case 14 waits 1000 ms then runs x4"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/skullcandy/sources/app/skullcandy/da.java",
+          "what": "onConnectionStateChange STATE_CONNECTED calls requestMtu(517); onMtuChanged posts ca case 1 which emits didConnectDevice; onServicesDiscovered emits didDiscoverServices; onDescriptorWrite emits didUpdateNotificationStateForCharacteristic"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/skullcandy/sources/app/skullcandy/x4.java",
+          "what": "setNotificationStateForCharacteristic waits 1000 ms then, on API 33, calls gatt.writeDescriptor before gatt.setCharacteristicNotification, the reverse of GattLink.subscribe"
         }
       ],
       "evidence": [
@@ -3194,6 +3526,30 @@
           "root": "android/protocol/src/main/kotlin",
           "glob": "SkullcandyGaia\\.kt$",
           "pattern": "object SkullcandyGaia",
+          "expect": "some"
+        },
+        {
+          "root": "android/protocol/src/main/kotlin",
+          "glob": "SkullcandyGaia\\.kt$",
+          "pattern": "EQ_GET: Int = 0x0294",
+          "expect": "some"
+        },
+        {
+          "root": "android/core/src/main/kotlin",
+          "glob": "SkullcandyQualcomm\\.kt$",
+          "pattern": "settle = true, batteryLevel = gaia",
+          "expect": "some"
+        },
+        {
+          "root": "android/app/src/main/kotlin",
+          "glob": "GattLink\\.kt$",
+          "pattern": "gatt: no services after",
+          "expect": "some"
+        },
+        {
+          "root": "android/app/src/main/kotlin",
+          "glob": "GattLink\\.kt$",
+          "pattern": "SETUP_MS = 15_000",
           "expect": "some"
         }
       ]
@@ -3305,20 +3661,90 @@
         "Pixel Buds 2 Pro"
       ],
       "status": "needs-report",
-      "what": "On Windows 11 on ARM the connection between PairFree and the Pixel Buds 2 Pro drops (the same earbuds are stable with a Pixel 9 Pro XL), and the mode chime sounded twice only on Windows (on Android once). Reported with the double chime in issue #107.",
+      "what": "On Windows 11 on ARM the connection between PairFree and the Pixel Buds 2 Pro drops (the same earbuds are stable with a Pixel 9 Pro XL), and the mode chime sounded twice only on Windows (on Android once). Reported with the double chime in issue #107. | 2026-12-17 (traced): the 2026-12-02 comment after the Android test reads 'upon downloading and testing the app the connection between the app and the earbuds seems to drop. Although the connection to my Pixel 9 Pro XL is stable.' It does not say which program dropped: it can mean PairFree's Android build on the Pixel 9 Pro XL (the link between the app and the earbuds dropping while audio to the phone stays up) or the Windows app (the PC link dropping while the phone stays connected); the registry's 'on Windows 11 on ARM the connection drops' is not stated by the reporter. PairFree's Pixel session has no keep-alive or poll (batteryRequests() is empty), Pacing.resends is 0, and a closed link is retried after 1, 2, 3, 5 and 8 s (EarbudsConnection.RECONNECT_DELAYS_MS) with only 'closed after N s (X bytes sent, Y received)' recorded. On Android, Device tab > Copy device report offers Short / With the connection steps / Full; the driver report lists the last answers to reads and Full appends ConnectionLog lines (send/recv direction and milliseconds, never contents), and the connect screen's failure message offers Copy connection report. On Windows, DesktopApp.deviceReport() (DesktopApp.kt:672-678) returns connection.driver?.report(info) without connection.diagnosticsReport, and desktop/ has no connection report; DeviceTab.kt:160 has the single copy_report button. So the Windows reports contain the last read answers only, no send/recv times, close cause or connection steps. Which platform drops, and whether it is a Buds DISC/ACL disconnect, the Windows/Android stack closing the socket, or another client holding the earbuds, cannot be decided from the sources or the saved comment: needs-report.",
       "reported": "issue #107, comment 2026-12-02",
-      "needs": "Copy connection report and Copy device report from the Windows app right after a drop (the app keeps no log file; the reports are what it records), how long it stayed up, and whether the PC's Bluetooth radio is built in or a USB one.",
+      "needs": "From the reporter of issue #107: first, which program's connection dropped in the 2026-12-02 comment: PairFree on the Pixel 9 Pro XL (Android) or PairFree on the Windows 11 ARM PC, or both. If Android: press Copy connection report on the connect screen's failure message, and Copy device report from the Device tab with 'With the connection steps' or 'Full' right after a drop (Full adds the connection log's send/recv times, never contents). If Windows: roughly how long after connecting it drops, whether it drops while idle or when changing the noise mode, whether the radio is built in or a USB adapter, whether the earbuds are worn or in the case, and whether the Pixel 9 Pro XL is connected to the earbuds at the same time (multipoint) or its Bluetooth is off. A Bluetooth HCI capture of the PC link around a drop (a Bluetooth sniffer or Windows Bluetooth logging), or an Android HCI snoop log if the drops are on the phone, shows whether the Buds send DISC/ACL disconnect, the stack closes the socket (on Android 17 'RFCOMM_CreateConnectionWithSecurity: already at opened state' closes both sockets on a contended server channel, OpenControl CAP-075; not seen on Maestro's server channel 1), or another client is involved. The Windows device report has no connection log or sent-frame list, so it cannot show when the drop happened.",
       "read": [
         {
-          "path": "x:/Coding/PairFree/PairFree/docs/DESKTOP.md",
-          "what": "the Windows program's Bluetooth path; the app keeps no log file (only the connection and device reports), so the earlier request for a log next to PairFree.exe was wrong"
+          "path": "docs/DESKTOP.md",
+          "what": "lines 100-110 and 196-204: the Windows screens and Maintenance panel (device report, factory reset); the desktop program's Bluetooth path is Winsock RFCOMM; the app keeps no log file and has no connection report screen (desktop/ has no connectionReport), only the device report"
+        },
+        {
+          "path": "desktop/ui/src/commonMain/kotlin/DesktopApp.kt",
+          "what": "deviceReport() lines 672-678 returns connection.driver?.report(info) without connection.diagnosticsReport; no diagnosticsReport or connectionReport call exists anywhere under desktop/"
+        },
+        {
+          "path": "desktop/ui/src/commonMain/kotlin/DeviceTab.kt",
+          "what": "line 160: Maintenance has one copy_report button (calls copyReport -> deviceReport); no report detail picker and no connection report"
+        },
+        {
+          "path": "android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/AppViewModel.kt",
+          "what": "connectionReport() lines 303-308 builds the connection report from the last failed attempt's facts and steps; deviceReport(detail) lines 314-321 appends connection.diagnosticsReport(detail) to the driver's report, so Medium keeps steps and Full steps plus message directions/times"
+        },
+        {
+          "path": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth/EarbudsConnection.kt",
+          "what": "diagnosticsReport() lines 160-168 appends 'Connection log (last N lines, milliseconds since the attempt began; no message contents)'; close path lines 291-293 notes only 'closed after N s (X bytes sent, Y received)' then closes and retries after 1, 2, 3, 5 or 8 s (RECONNECT_DELAYS_MS), up to 5 times"
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/ConnectionLog.kt",
+          "what": "lines() filters entries by ReportDetail; clean() rewrites a send/recv/read/reply/write line as 'direction (contents not recorded)'; MAX_STEPS 200, MAX_MESSAGES 100; no bytes or timestamps beyond +ms since the attempt began"
+        },
+        {
+          "path": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands/Pixel.kt",
+          "what": "PixelDriver.report lines 78-93 prints header, model, transport/channel, firmware, app, the last answer to each read (reportReplies) and refused settings; no connection steps, sent frames or times"
+        },
+        {
+          "path": "E:/Builds/research/oss/opencontrol-docs/PROTOCOL.md",
+          "what": "line 875 (CAP-075): on Android 17/GrapheneOS a second connect() to an open server channel is refused with 'RFCOMM_CreateConnectionWithSecurity: already at opened state' and the stack closes both sockets (cleanup_rfc_slot for both uids; open socket's read returns -1), 15 of 15 cuts on DLCI 0x04/server channel 2; lines 440-490: the Buds send DISC of MAESTRO with the ACL up when the hosting bud leaves an ear or enters the case (CAP-066, CAP-070, CAP-072) and re-announce the other bud's channel; line 1559: DLCI 0x02 (server channel 1) never contended in any capture"
         }
       ],
       "evidence": [
         {
-          "root": "x:/Coding/PairFree/PairFree/docs",
+          "root": "docs",
           "glob": "DESKTOP\\.md$",
           "pattern": "Windows",
+          "expect": "some"
+        },
+        {
+          "root": "desktop/ui/src/commonMain/kotlin",
+          "glob": "DesktopApp\\.kt$",
+          "pattern": "fun deviceReport",
+          "expect": "some"
+        },
+        {
+          "root": "desktop/ui/src/commonMain/kotlin",
+          "glob": "DesktopApp\\.kt$",
+          "pattern": "diagnosticsReport",
+          "expect": "none"
+        },
+        {
+          "root": "desktop/ui/src/commonMain/kotlin",
+          "glob": "DeviceTab\\.kt$",
+          "pattern": "copy_report",
+          "expect": "some"
+        },
+        {
+          "root": "android/app/src/main/kotlin/io/github/omegadestroyer/pairfree",
+          "glob": "AppViewModel\\.kt$",
+          "pattern": "diagnosticsReport",
+          "expect": "some"
+        },
+        {
+          "root": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands",
+          "glob": "Pixel\\.kt$",
+          "pattern": "reportReplies",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/oss/opencontrol-docs",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "already at opened state",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/oss/opencontrol-docs",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "never contended in any capture",
           "expect": "some"
         }
       ]
@@ -3423,18 +3849,34 @@
         "QCY T18 (4A11)"
       ],
       "status": "needs-report",
-      "what": "A user's T18 (1.0.98) takes the touch key changes at once, but they heard no effect from the Sound tab's equalizer (issue #125); the report's eq reply is 11 bytes of zeros. The write may be right and the change small, or the model may need another message.",
+      "what": "2026-12-17 comparison (issue #125): the T18 (vendor id 4A11, firmware 1.0.98) has a non-multi-EQ panel (18961: Equalizer type 2, ten bands, no q, only Default in sys_eq) and EQ characteristic 0000000B. PairFree's custom write is byte-identical to QCY 4.0.7: FF plus the ten clamped gains on 0000000B (CustomEQLayout.onTouchEnd -> setEQ thread -> setEQData(mac, 255, gains, SysEQSeted(customEQJson)) -> non-multi, non-ZR branch with the 128 bit of eqType set adds eqBaseGain, 0 here, and calls QCYHeadsetClient.setEQ -> EQDataBean.getSetEqCMD(255, gains) -> sendBleData on 0000000B). The app sends no commit or read-back after the EQ write; its QCC guard (isQCCDevice && game mode on) only stops edits in the UI, and the report's 09:02 shows game mode off. PairFree's read-back after the write is extra and changes nothing sent. The report's eq reply is 01 followed by ten zero gains (a preset, not a custom curve). The reporter later heard only a volume difference at extreme curves and stutter while dragging. No byte, order or condition difference remains in the write; whether the T18 applies such a curve at all, or what QCY's app sends differently on this firmware, waits for the listening test and app comparison below.",
       "reported": "issue #125, 2026-12-04",
-      "needs": "A listening test with an extreme curve (bass all the way up, treble down) while music plays, and what QCY's own app offers on the T18's equalizer (presets only, or custom bands); a recording of QCY's app changing it would settle the message.",
+      "needs": "A listening test on the T18 with an extreme curve (all bands +8, or bass +8 and treble -8) while music plays and with white noise, then a PairFree device report taken while that curve shows: the report's eq: line shows what the earbuds read back (FF with the gains, or a preset type again). Also what QCY's own app (4.0.7 or newer) offers for the T18's equalizer (presets only, or ten custom bands), and if custom bands, a recording of one change in QCY's app (an HCI snoop log or a Recording report) to compare its frames with PairFree's.",
       "read": [
         {
-          "path": "x:/Coding/PairFree/PairFree/data/qcy/devices.json",
-          "what": "the T18 entry and its saved report (T18_4A11_1.0.98.txt): the eq reply is 01 00 followed by nine zeros"
+          "path": "data/qcy/reports/T18_4A11_1.0.98.txt",
+          "what": "the eq reply is 01 00 00 00 00 00 00 00 00 00 00 (type 1 with ten zero gains); 09: 02 shows game mode off; touch changes took effect"
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/qcy/QcySession.kt",
+          "what": "custom writes FF plus the clamped gains on EQ_SHORT (0000000B) and asks for one read-back; graphicEq reads type and gains"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/qcy/sources/com/qcymall/earphonesetup/v2ui/view/eq/CustomEQLayout.java",
+          "what": "onTouchEnd updates the gain and calls the setEQ thread, which waits min(elapsed, 500 ms) then calls QCYConnectManager.setEQData(mac, 255, gains, new SysEQSeted(customEQJson), freqChangeFlags)"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/qcy/sources/com/qcymall/earphonesetup/manager/QCYConnectManager.java",
+          "what": "setEQData: non-multi non-ZR branch with (eqType & 128) > 0 adds eqBaseGain (0 when no basedb) and calls QCYHeadsetClient.setEQ(mac, 255, gains); no read-back or commit; isQCCDevice game-mode check is a UI guard only"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/qcy/sources/com/qcymall/qcylibrary/dataBean/EQDataBean.java",
+          "what": "getSetEqCMD(eqType, gains) returns [eqType] plus one signed byte a band, the bytes PairFree sends"
         }
       ],
       "evidence": [
         {
-          "root": "x:/Coding/PairFree/PairFree/data/qcy",
+          "root": "data/qcy",
           "glob": "devices\\.json$",
           "pattern": "T18_4A11_1\\.0\\.98",
           "expect": "some"
@@ -4135,8 +4577,8 @@
     {
       "id": "qcy-n65-adaptive-eq-not-kept",
       "status": "needs-report",
-      "what": "The user says the adaptive (dynamic) EQ shows off after the app restarts although they switched it on; their report holds item 27 = 01 (on, per data/qcy/commands.json '01 on, 02 off'), and QcySession reads it as on (on(item) = first byte 1) and shows toggle dynamic_eq in the Sound group. The N65 goes through QcyJieliSession (jieli_custom); not yet traced whether item 27 is requested after the channel opens or only written. Cause not known.",
-      "needs": "A device report taken while PairFree shows dynamic EQ off on the N65, and whether the equalizer was changed before it: the read matches QCY's app (BoolDataBean, 01 is on), the off byte is now the panel's 00, and PairFree does not rewrite the EQ when it connects.",
+      "what": "2026-12-17 comparison (issue #190): the N65 (32891, 807B, firmware 2.0.11) panel lists dynamic EQ as layout 13 item cmdid 39 with sub_items 27 01 01 (on, boolVal true) and 27 01 00 (off, false), so item 27 writes off as 00. PairFree asks item 27 on opening (QcySession.items -> fe0127 inside RCSP's custom command) and reads 01 as on (BoolDataBean: 01 on, anything else off), matching the report's 27: 01; its toggle writes FF 03 27 01 01 (on) and FF 03 27 01 00 (off), which QcyJieliSession carries as 27 01 01 and 27 01 00 inside the custom command. QCY 4.0.7 SingleSwitchItemView.switchChange and QCY Audio 1.2.2 ItemViewSwitch send those same bytes (DataBean.getCmdData(39, 1/0)); neither app reads the switch back after writing, and PairFree does not rewrite the EQ when it connects. PairFree adds its usual read-back request 3 s after the write. Nothing in bytes, order or conditions differs from either app; why the N65 does not keep the setting after a restart is not settled by code.",
+      "needs": "A device report taken while PairFree shows dynamic EQ off on the N65 (after the restart the user reported): its 27: line and the Sound tab state at that moment, whether the equalizer had been changed in that session before the restart, and whether switching dynamic EQ off and on in QCY's own app also resets after a restart. If the report's 27: line is still 01 while PairFree shows off, the raw lines show how PairFree read it.",
       "brand": "qcy",
       "models": [
         "QCY MeloBuds N65 (807B, firmware 2.0.11)"
@@ -4144,13 +4586,29 @@
       "reported": "issue #190 (comment of 2026-12-05 and 2026-12-06)",
       "read": [
         {
-          "path": "E:/Builds/research/decompiled/qcy/sources",
-          "what": "QCY 4.0.7 BoolDataBean reads 01 as on; EQItemView treats adaptive EQ as an EQ preset (cmdID 9 sets item 39); PairFree reads item 27 the same way and writes nothing on connect"
+          "path": "data/qcy/reports/N65_807B_2.0.11.txt",
+          "what": "the report holds 27: 01 (on as PairFree and BoolDataBean read it)"
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/qcy/QcySession.kt",
+          "what": "items() requests item 0x27; the on(item) check reads the first byte as 1; the toggle writes the panel off byte (00 in zero_off) as item 0x27"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/qcy/sources/com/qcymall/earphonesetup/v2ui/view/SingleSwitchItemView.java",
+          "what": "switchChange sends the row's sub_items command bytes as they are (27 01 01 or 27 01 00 on the N65 panel)"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/qcy/sources/com/qcymall/qcylibrary/dataBean/BoolDataBean.java",
+          "what": "reads 01 as on and any other byte as off"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/qcy/sources/com/qcymall/qcylibrary/QCYHeadsetClient.java",
+          "what": "setEQWtihQFG and setEQWtihQFG2 send the parametric item; no commit follows the write"
         }
       ],
       "evidence": [
         {
-          "root": "X:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/qcy",
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/qcy",
           "glob": "QcySession\\.kt$",
           "pattern": "zero_off|zeroOff",
           "expect": "some"
@@ -4588,7 +5046,7 @@
         "soundcore H30i (A3012)"
       ],
       "status": "built",
-      "what": "Issue #337: the H30i's equalizer was already offered (since 0.18.1, commit e3ef33e8: 02 83, one curve and its correction, the Q11i's presets); the triage read a stale sentence in the model's notes (\"No equalizer is offered\"), not the eq entry. Built 2026-12-11: the user's recording (43 equalizer writes, every preset, custom curves, 0B 84 and 10 82) is in data/soundcore/test_vectors.json (a3012_recording) and rebuilt byte for byte by rebuildsTheH30isRecordedEqAndSwitchWrites, the eq entry is checked: recording, the stale notes are fixed, and tools/test_soundcore_eq_audit.py (with data/soundcore/app_eq.json from tools/soundcore_app_eq.py) now fails when a model the Soundcore app gives an equalizer has none here or when a model's notes deny one it has. Read: A3012CmdService.q6 (index 2 is written as 32382, 7E 7E), A3012AnalysisService.e1 (the equalizer block, 0xFE 0xFE custom), A3012MainVM (createEQModel).",
+      "what": "Issue #337: the H30i's equalizer was already offered (since 0.18.1, commit e3ef33e8: 02 83, one curve and its correction, the Q11i's presets); the triage read a stale sentence in the model's notes (\"No equalizer is offered\"), not the eq entry. Built 2026-12-11: the user's recording (43 equalizer writes, every preset, custom curves, 0B 84 and 10 82) is in data/soundcore/test_vectors.json (a3012_recording) and rebuilt byte for byte by rebuildsTheH30isRecordedEqAndSwitchWrites, the eq entry is checked: recording, the stale notes are fixed, and tools/test_soundcore_eq_audit.py (with data/soundcore/app_eq.json from tools/soundcore_app_eq.py) now fails when a model the Soundcore app gives an equalizer has none here or when a model's notes deny one it has. Read: A3012CmdService.q6 (index 2 is written as 32382, 7E 7E), A3012AnalysisService.e1 (the equalizer block, 0xFE 0xFE custom), A3012MainVM (createEQModel). | 2026-12-17: the Sound tab's end-to-end path from the 0.24.2 device-report reply is covered by H30iSoundTabTest (known=true, preset:Soundcore Signature); what the user saw on the Sound tab is tracked in soundcore-a3012-h30i-sound-tab-stuck-reading (needs-report), not in this item.",
       "reported": "issue #337, 2026-12-10"
     },
     {
@@ -4665,7 +5123,7 @@
         "JBL Wave Buds 2 (2100)"
       ],
       "status": "needs-report",
-      "what": "Issue #325 (Tune 520BT, Xiaomi 2201116TG, Android 13, 0.24.1): the GATT attempt on the classic address got no answer for 10 s and the scan found nothing; the JBL app was closed. Issue #327 (Wave Buds 2, Xiaomi 2602EPTC0G, Android 16, 0.23.1): scan found the earbuds, link up, no MTU answer, closed after 10 s. Same shape as the Peak 4 on a Xiaomi (issue #96, registry jbl-peak4-no-answer-over-le) and the Skullcandy Crusher Evo on a Xiaomi (issue #140): three of the four reports are Xiaomi phones. Not read: how JBL's app opens the LE link for these models (a bond first, a connect call, the transport, a delay) compared with GattLink, and whether the Tune 520BT is reached over LE or classic RFCOMM in the app (its table says connect BLE, platform Rtk). To do: read JBL's connect code for the Rtk and Bes LE models. | BUILT 2026-12-11: read JBL 5.37.10's two LE openings (BleDevice for the BES models, Airoha's GattController) and its scanner (qi.n): both discover the services first and ask for the connection priority and the MTU after (PairFree asked for the MTU first), Airoha repeats a silent task after 5 s twice, and the scanner falls back to an unfiltered scan when the filtered one fails. GattLink now follows that order for the JBL models (GattSpec.discoverFirst), gives the link and the rest of the opening their own budgets (10 s and 15 s) instead of one of 10 s, asks for the discovery again after 5 s of silence (the second time after a cache refresh) and retries a status 133 for every brand, logs the bond state at link up; JblFinder scans again with no filters after a failure or 4 s with no Harman advert and logs how many adverts it saw. None of it is seen to cure a phone: the reports show links that never come up (#325, #96), come up and stay silent (#327, #140), or came right later with no change (#96 worked again on 0.22.0), and no recording of JBL's app on these phones exists. The next reports show the new log lines (bond state, discovery retries, adverts seen). | 2026-12-15 (issue #325 and its duplicate #395, PairFree 0.24.2, Xiaomi 2201116TG, Android 13): the Tune 520BT still fails after the 0.24.2 reordering: the GATT attempt on the classic address ends after 10 s ('closed', 'no answer over LE'), the scan finds 57 Harman adverts and none with this model's product id, 'not found over LE', while JBL Headphones connects to the same earbuds on the same phone. The pair's services hold 6a24eeab-4b65-4693-986b-3c26c352264f and df21fe2c-2515-4fdb-8886-f12c4d67927c, and no code or doc of PairFree names 6a24eeab. The Wave Buds 2 (#327, #368) connects on 0.24.2 and is faster, but still takes 20 to 30 s. Not read: whether the Tune 520BT is reached over LE at all in JBL's app (its table says connect BLE, platform Rtk), or over the classic address with the 6a24eeab service; what the Harman advert of a connected Tune 520BT looks like. | [fix/jbl-huawei] 2026-12-15 (issues #325 and #395, Tune 520BT): read JBL Headphones 5.37.10 for how it reaches the model (product list: connectType BLE, platform Rtk, control class Tune520BTControl on BesBasicControl; ids 20B3 and 20F7 under one name): LiveManager finds it by its LE advert (qi.n: manufacturer data of company 3787, product id from the first two bytes) and connects BleDevice over GATT, transport LE (BluetoothDevice.connectGatt transport 2; transport 1, BR/EDR, only for the protocol 4 models whose preferred protocol is GATT_BR_EDR, HmProtocol4BaseControl); the RFCOMM paths (SppDevice, BesSdkConstants.BES_SPP_CONNECT) are for connectType BT. The two services in the pair's list (6a24eeab-4b65-4693-986b-3c26c352264f, df21fe2c-2515-4fdb-8886-f12c4d67927c) appear nowhere in the app: searched every file of every split of the 5.37.10 bundle (dex, native libraries, assets, resources; ASCII and UTF-16): no hit, so the app does not use them. Cause found in PairFree: the paired device's name finds the first of the two entries (JblModels.fromName: 20B3), and the scan and its count took only that entry's product id, so a Tune 520BT with id 20F7 was reported as '0 with this model's product id' whatever it advertised; the same for the Tune 530BT (2162, 2189) and the Endurance Peak 3. Built: JblAdvert.score and JblFinder take the ids of every entry of the name (JblModels.sameName); test in JblTest. Not confirmed: that the reporter's unit is 20F7 (the report lists 57 adverts and no id). The Wave Buds 2 (#327): see jbl-wave-buds-2-slow-connect. Peak 4 (#96) and the Skullcandy Crusher Evo (#140) are other models and remain as they were.",
+      "what": "Issue #325 (Tune 520BT, Xiaomi 2201116TG, Android 13, 0.24.1): the GATT attempt on the classic address got no answer for 10 s and the scan found nothing; the JBL app was closed. Issue #327 (Wave Buds 2, Xiaomi 2602EPTC0G, Android 16, 0.23.1): scan found the earbuds, link up, no MTU answer, closed after 10 s. Same shape as the Peak 4 on a Xiaomi (issue #96, registry jbl-peak4-no-answer-over-le) and the Skullcandy Crusher Evo on a Xiaomi (issue #140): three of the four reports are Xiaomi phones. Not read: how JBL's app opens the LE link for these models (a bond first, a connect call, the transport, a delay) compared with GattLink, and whether the Tune 520BT is reached over LE or classic RFCOMM in the app (its table says connect BLE, platform Rtk). To do: read JBL's connect code for the Rtk and Bes LE models. | BUILT 2026-12-11: read JBL 5.37.10's two LE openings (BleDevice for the BES models, Airoha's GattController) and its scanner (qi.n): both discover the services first and ask for the connection priority and the MTU after (PairFree asked for the MTU first), Airoha repeats a silent task after 5 s twice, and the scanner falls back to an unfiltered scan when the filtered one fails. GattLink now follows that order for the JBL models (GattSpec.discoverFirst), gives the link and the rest of the opening their own budgets (10 s and 15 s) instead of one of 10 s, asks for the discovery again after 5 s of silence (the second time after a cache refresh) and retries a status 133 for every brand, logs the bond state at link up; JblFinder scans again with no filters after a failure or 4 s with no Harman advert and logs how many adverts it saw. None of it is seen to cure a phone: the reports show links that never come up (#325, #96), come up and stay silent (#327, #140), or came right later with no change (#96 worked again on 0.22.0), and no recording of JBL's app on these phones exists. The next reports show the new log lines (bond state, discovery retries, adverts seen). | 2026-12-15 (issue #325 and its duplicate #395, PairFree 0.24.2, Xiaomi 2201116TG, Android 13): the Tune 520BT still fails after the 0.24.2 reordering: the GATT attempt on the classic address ends after 10 s ('closed', 'no answer over LE'), the scan finds 57 Harman adverts and none with this model's product id, 'not found over LE', while JBL Headphones connects to the same earbuds on the same phone. The pair's services hold 6a24eeab-4b65-4693-986b-3c26c352264f and df21fe2c-2515-4fdb-8886-f12c4d67927c, and no code or doc of PairFree names 6a24eeab. The Wave Buds 2 (#327, #368) connects on 0.24.2 and is faster, but still takes 20 to 30 s. Not read: whether the Tune 520BT is reached over LE at all in JBL's app (its table says connect BLE, platform Rtk), or over the classic address with the 6a24eeab service; what the Harman advert of a connected Tune 520BT looks like. | [fix/jbl-huawei] 2026-12-15 (issues #325 and #395, Tune 520BT): read JBL Headphones 5.37.10 for how it reaches the model (product list: connectType BLE, platform Rtk, control class Tune520BTControl on BesBasicControl; ids 20B3 and 20F7 under one name): LiveManager finds it by its LE advert (qi.n: manufacturer data of company 3787, product id from the first two bytes) and connects BleDevice over GATT, transport LE (BluetoothDevice.connectGatt transport 2; transport 1, BR/EDR, only for the protocol 4 models whose preferred protocol is GATT_BR_EDR, HmProtocol4BaseControl); the RFCOMM paths (SppDevice, BesSdkConstants.BES_SPP_CONNECT) are for connectType BT. The two services in the pair's list (6a24eeab-4b65-4693-986b-3c26c352264f, df21fe2c-2515-4fdb-8886-f12c4d67927c) appear nowhere in the app: searched every file of every split of the 5.37.10 bundle (dex, native libraries, assets, resources; ASCII and UTF-16): no hit, so the app does not use them. Cause found in PairFree: the paired device's name finds the first of the two entries (JblModels.fromName: 20B3), and the scan and its count took only that entry's product id, so a Tune 520BT with id 20F7 was reported as '0 with this model's product id' whatever it advertised; the same for the Tune 530BT (2162, 2189) and the Endurance Peak 3. Built: JblAdvert.score and JblFinder take the ids of every entry of the name (JblModels.sameName); test in JblTest. Not confirmed: that the reporter's unit is 20F7 (the report lists 57 adverts and no id). The Wave Buds 2 (#327): see jbl-wave-buds-2-slow-connect. Peak 4 (#96) and the Skullcandy Crusher Evo (#140) are other models and remain as they were. | 2026-12-17: root cause of the 10 s silence and the slow scan found by reading the reports against JBL's app: PairFree tried the classic address first (JblSpec.open) for 10 s on every open, while JBL's LiveManager finds the LE side by scanning and connects to the advertised address (qi.n.I, gn/f0.onFound setting BleAddress from the scanned ScanResult, BleDevice.connectGatt transport 2); and JblFinder waited the full 10 s scan for an advert matching only the phone's name CRC, while qi.n.I accepts any CRC match (the phone's name's included) at once and stops the scan. Built: JblSpec.open scans first when allowed, with the classic address as fallback; JblScan/JblFinder accept the first match at once; JblLeOpenTest and JblTest. Still not confirmed on the reporter's phone: a connection report from this build shows the scan time and whether the Tune 520BT advertises 20F7 with a phone-name CRC.",
       "reported": "issues #325, #327",
       "needs": "A connection report from the build with this fix: it prints how many Harman adverts the scan saw and how many carried the model's product id; if the earbuds are found the Tune 520BT works, if not, an HCI snoop log (Developer options, Bluetooth HCI snoop log) of JBL Headphones connecting to the earbuds on the same phone, which shows the address and the adverts it connects to.",
       "read": [
@@ -4862,6 +5320,16 @@
       "status": "built",
       "what": "2026-12-12 (docs/jbl/PROTOCOL.md section 11.2; JblPeqReadTest): the session reads the audio path, subset, the group in use (0901 module 0) and for a custom group its UI data (EF00 plus the slot) and extra data (EF10 plus the slot: category, master gain) with the first battery poll, maps the group to a preset (Airoha's category less one; on the chips that keep every curve in slot 0 the extra data names it) or a curve of the user's own, and the Sound tab follows it (JblEqSpec.reports for the Airoha path). Never tried on earbuds.",
       "reported": "docs/jbl/PROTOCOL.md section 11.2, 2026-12-11"
+    },
+    {
+      "id": "jbl-live-buds-3-eq-no-audible-change",
+      "brand": "jbl",
+      "models": [
+        "JBL Live Buds 3 (20F1, Airoha AB1577S_Earbuds)"
+      ],
+      "status": "built",
+      "what": "2026-12-17 (issue #4; docs/jbl/PROTOCOL.md section 11.2): the reporter's presets and custom curves showed and wrote but gave no audible difference. JBL's app writes the Live Buds 3's EQ through Airoha's EQSettings2 entry (LiveBuds3Control.setEQSettings2 -> gi.c.G1 -> AirohaEQControl.setEQSettings2): a curve of the user's own keeps EQSettings2.CUSTOMIZED_EQ (230, op.i setCategory(230)) and the extra data at EF10 carries payload id -1 (the Gson copy leaves AirohaEQPayload.index at its default; EQSettings2 has no index), where PairFree sent 103 (the older EQSettings entry's category) and payload id 0; presets keep their category moved up one and now carry -1 too. PairFree now writes the EQSettings2 form on models marked eq_settings2 in devices.json (the Live Buds 3), takes category 230 in the read-back as a curve of the user's own, and takes any non-command frame carrying the step's id as its answer (PeqStage.handleRespOrInd checks only the id). Unit tests match the app's bytes; not tried on earbuds yet. The other Airoha models' bytes are unchanged by this patch: Wave Beam 2, Vibe Beam 2 and Endurance Race 2 also use G1-only control classes, and the F1 classes use payload id = mapped category (103 for custom) and sample rate 44100.",
+      "reported": "issue #4, tkslim82 (JBL Live Buds 3, firmware v8.1.5); reports 20F1_v8.1.5.txt and 20F1_v8.1.5_0.4.1.txt"
     },
     {
       "id": "soundcore-a3909-transparency-switch",
@@ -5699,14 +6167,89 @@
     },
     {
       "id": "sony-le-twin-still-listed",
-      "status": "built",
-      "what": "2026-12-14 (issue #128, PairFree 0.24.1, Android 15): the WF-1000XM5 still shows twice on the connect screen after the 0.24.1 filter. Both entries are named WF-1000XM5, both open (two device reports, table set 2, service 956C7B26-D49A-4BA8-B03F-B17D393CB6E2, identical but for one message). Read: BondTwins.withoutLeTwins drops a bond only when Bond.leOnly is true, and Hub.pairedEarbuds sets that from BluetoothDevice.DEVICE_TYPE_LE; it is not known what Android reports for either of this phone's two bonds (a DEVICE_TYPE_DUAL on both would keep both). To do: decide the twin by what the report can show (the bond's services: LE Audio's 1844, 1846, 184e or 184f and none of 110b, 110e; or the two addresses), not by Android's type, and add the user's service lists to BondTwinsTest; ask the user for the 'Missing your earbuds?' style details only if the services do not settle it. | 2026-12-15: built. Which bond is the LE side is now decided by the services Android lists as well as its device type: a bond whose services are LE Audio's (1844, 1846, 184e, 184f, 1850, 1853, 1854) and none of the classic audio profiles (A2DP, AVRCP, hands-free, headset) is the LE side (bluetooth/BondTwins.kt isLeSide, used by PairFreeApplication.pairedEarbuds; BondTwinsTest). Unconfirmed on the reporter's phone: if both bonds list the same services and both are typed 'classic and LE', both stay; then the reporter's Android type and services for each bond (the connect screen's unlisted-device report format) settle it.",
       "brand": "sony",
       "models": [
         "WF-1000XM5 and the other set-2 earbuds with LE Audio",
         "INZONE Buds WF-G700N (issue #305)"
       ],
-      "reported": "issue #128, comment of 2026-12-14"
+      "status": "needs-report",
+      "what": "2026-12-14 (issue #128, PairFree 0.24.1, Android 15): the WF-1000XM5 still shows twice on the connect screen after the 0.24.1 filter. Both entries are named WF-1000XM5, both open (two device reports, table set 2, service 956C7B26-D49A-4BA8-B03F-B17D393CB6E2, identical but for one message). Read: BondTwins.withoutLeTwins drops a bond only when Bond.leOnly is true, and Hub.pairedEarbuds sets that from BluetoothDevice.DEVICE_TYPE_LE; it is not known what Android reports for either of this phone's two bonds (a DEVICE_TYPE_DUAL on both would keep both). To do: decide the twin by what the report can show (the bond's services: LE Audio's 1844, 1846, 184e or 184f and none of 110b, 110e; or the two addresses), not by Android's type, and add the user's service lists to BondTwinsTest; ask the user for the 'Missing your earbuds?' style details only if the services do not settle it. | 2026-12-15: built. Which bond is the LE side is now decided by the services Android lists as well as its device type: a bond whose services are LE Audio's (1844, 1846, 184e, 184f, 1850, 1853, 1854) and none of the classic audio profiles (A2DP, AVRCP, hands-free, headset) is the LE side (bluetooth/BondTwins.kt isLeSide, used by PairFreeApplication.pairedEarbuds; BondTwinsTest). Unconfirmed on the reporter's phone: if both bonds list the same services and both are typed 'classic and LE', both stay; then the reporter's Android type and services for each bond (the connect screen's unlisted-device report format) settle it. | 2026-12-17: needs-report after tracing the listing path with the reporter's own facts. The 2026-12-16 21:54 UTC comment ('still listed twice' as of the latest version) predates PairFree 0.30.0, whose release commit is a1c982d9 (tag v0.30.0, 2026-12-17 12:12 UTC); the newest release then was 0.24.2 (33bfd4af, 2026-12-14 13:48 UTC), whose pairedEarbuds (PairFreeApplication.kt:153) hid a bond only when d.type == DEVICE_TYPE_LE. Both bonds are typed 'classic and LE' in the saved connection reports (classic bond, 0.18.1 report in issue #128: 24 services including 1108, 110b, 110e and 111e; LE bond, 0.23.1 failure report: 180f, 1844, 1846, 184e, 184f only), so 0.24.1 and 0.24.2 kept both, as reported. On 0.30.0 the same facts leave one entry: Identify.maker and SonySpec.paired make both bonds Sony WF-1000XM5 (set 2), isLeSide(false, classic) is false and isLeSide(false, le) is true (BondTwins.kt:12-16), and withoutLeTwins keeps only the classic address (BondTwins.kt:33-35), pinned by BondTwinsTest.theReportersWf1000Xm5BondsLeaveOneEntryWhenAndroidCallsBothDual (added 2026-12-17). No report from 0.30.0 exists, so two entries on 0.30.0 is not shown. 0.30.0 still lists two only when neither bond is hidden (BondTwinsTest.twoWf1000Xm5BondsStayWhenAndroidLeavesNeitherOrBothLookingLikeTheLeSide): both look like the LE side (both typed LE, or the classic bond's list loses every classic audio profile while holding an LE Audio one, so no non-LE twin remains to hide the LE one), or the LE bond looks non-LE (type 'classic and LE' or 'classic' with d.uuids null or empty, or with a classic profile in its list). The saved reports rule out both at the times they were taken; what Android 15 on the reporter's S24 Ultra returns per bond at list time is only in the reporter's reply. The connect screen's 'Missing your earbuds?' list (unlistedDevices, PairFreeApplication.kt:228-250) shows only bonds listing() rejects, not paired bonds, so it cannot show the two listed entries' type and services; a connection report from the entry that fails in Classic Audio mode prints that bond's Device and Its services lines (AndroidTransport.kt:44-67).",
+      "reported": "issue #128, comment of 2026-12-14",
+      "needs": "On PairFree 0.30.0 (paste the version line from the device report): whether the WF-1000XM5 still shows twice on the connect screen, and if so, the connection report from the entry that fails in Classic Audio mode (tap it in Classic Audio mode and use Copy connection report): its Device: and Its services: lines give that bond's Android type and services. The classic bond's type and services are already in the 0.18.1 report in issue #128; the failing entry's facts decide whether isLeSide hides it on the reporter's phone. If both entries open in Classic Audio mode, say which entry works in which mode instead.",
+      "read": [
+        {
+          "path": "android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/PairFreeApplication.kt",
+          "what": "pairedEarbuds lines 173-179 build Bond with isLeSide(d.type == DEVICE_TYPE_LE, d.uuids) and call withoutLeTwins; listing lines 267-279 take name = d.name ?: d.address and call Identify.maker then spec.paired; unlistedDevices lines 228-250 list only bonds listing() returns null for, not twins withoutLeTwins hides; at tag v0.24.2 line 153 built Bond with d.type == DEVICE_TYPE_LE alone"
+        },
+        {
+          "path": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth/BondTwins.kt",
+          "what": "isLeSide lines 12-16 returns true for an LE-typed bond, else when the UUIDs hold one of 1844, 1846, 184e, 184f, 1850, 1853, 1854 and none of 1108, 110a, 110b, 110c, 110d, 110e, 111e, 111f, 1203; withoutLeTwins lines 33-35 drops an leOnly bond only when a non-leOnly bond of the same brand and name exists, so two leOnly or two non-leOnly bonds both stay"
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/Identify.kt",
+          "what": "maker lines 60-72 takes service claims first: SONY (line 92, Sony serial service 956c7b26) and BOSE (line 93, BMAP plus 9b26d8c0, BoseModels.kt:34) both claim the classic list, and the name (Sony model WF-1000XM5, line 113) picks SONY; the LE list claims SONY by model name only"
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/bose/BoseModels.kt",
+          "what": "hasService lines 30-36 matches BMAP together with 9b26d8c0, the pair the classic WF-1000XM5 lists next to Sony's 956c7b26, so Identify sees two service brands when the name cannot choose"
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/sony/SonyModels.kt",
+          "what": "identify lines 43-55 accepts the LE bond named WF-1000XM5 although it offers neither Sony serial service: fromName finds the model, the name does not start with LE_, and table set 2 is chosen; SonySpec.paired (Sony.kt:33-34) makes both bonds Sony WF-1000XM5 with service 956C7B26"
+        },
+        {
+          "path": "android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/ui/PairFreeApp.kt",
+          "what": "NotConnectedScreen lines 124-205 draws one PairedRow per entry of vm.paired (line 175), and refreshPaired (AppViewModel.kt:504-508) sets that list from hub.pairedEarbuds(), so two rows mean two entries survived withoutLeTwins"
+        },
+        {
+          "path": "android/core/src/test/kotlin/io/github/omegadestroyer/pairfree/bluetooth/BondTwinsTest.kt",
+          "what": "new tests with the reporter's two service lists: theReportersWf1000Xm5BondsLeaveOneEntryWhenAndroidCallsBothDual takes both through Identify.maker, SonySpec.paired, isLeSide and withoutLeTwins and leaves the classic address; twoWf1000Xm5BondsStayWhenAndroidLeavesNeitherOrBothLookingLikeTheLeSide pins the two cases that still leave two entries"
+        },
+        {
+          "path": "docs/sony/PROTOCOL.md",
+          "what": "the LE Audio section lines 323-327 gives the GATT route and the two bonds of the S24 Ultra; updated 2026-12-17 with the 0.30.0 listing trace and the needs-report status"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/sony/sources/com/sony/songpal/mdr/platform/connection/QualcommLEAudioConnectionChecker.java",
+          "what": "a(targetDevice, app) lines 57-82 classifies a bonded device LE_AUDIO when getUuids() holds 184e and not 110b and A2DP otherwise, the same service split isLeSide uses; Sound Connect does not build its device list from bondedDevices"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/sony/sources/com/sony/songpal/mdr/feature/leaudio/connection/e.java",
+          "what": "a(context, deviceState) lines 42-63 and e lines 103-126 collect the bonded addresses matching the classic and LE TWS addresses the earbuds report (with IRK resolve lines 64-74); q0.java a0 lines 717-735 treats a registered device as present while any of those addresses is bonded and y0 lines 1041-1048 picks the bonded one, so Sony's own list is its device database, not adapter.getBondedDevices()"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/app/src/main/kotlin/io/github/omegadestroyer/pairfree",
+          "glob": "PairFreeApplication\\.kt$",
+          "pattern": "isLeSide\\(d\\.type == BluetoothDevice\\.DEVICE_TYPE_LE",
+          "expect": "some"
+        },
+        {
+          "root": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth",
+          "glob": "BondTwins\\.kt$",
+          "pattern": "fun List<Bond>\\.withoutLeTwins",
+          "expect": "some"
+        },
+        {
+          "root": "android/app/src/main/kotlin/io/github/omegadestroyer/pairfree",
+          "glob": "PairFreeApplication\\.kt$",
+          "pattern": "fun unlistedDevices",
+          "expect": "some"
+        },
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/sony",
+          "glob": "SonyModels\\.kt$",
+          "pattern": "public fun identify",
+          "expect": "some"
+        },
+        {
+          "root": "android/core/src/test/kotlin/io/github/omegadestroyer/pairfree/bluetooth",
+          "glob": "BondTwinsTest\\.kt$",
+          "pattern": "fun theReportersWf1000Xm5BondsLeaveOneEntryWhenAndroidCallsBothDual",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "jbl-tour-pro-3-other-settings-missing-0-24-1",
@@ -5744,8 +6287,8 @@
       "models": [
         "SOUNDPEATS Air4 Pro (AIR4PRO-BS588R2E 0.1.4, Qualcomm)"
       ],
-      "what": "2026-12-12 (issue #354, PairFree 0.24.1 SPP, Android 17): the touch controls screen loads (the custom keys read answers: tap L volume down, tap R volume up, double L and R play/pause, triple L game mode, triple R assistant, hold L ANC, hold R next) but a change does not take effect. Battery, noise control and equalizer work, they write. PairFree sends one SET 03 AB per gesture (gesture, action) as PeatsAudio does for the other models (docs/soundpeats/PROTOCOL.md section 3.2). Not read: how PeatsAudio writes a key on the Air4 Pro (a different SET, an order, a read-back or a firmware version that rejects it), and what the earbuds answer to PairFree's SET (the report holds only the last read). To do: read PeatsAudio's custom-key write for this firmware code and compare, and have the reporter record a gesture change with Record from the official app. | 2026-12-15 (read SOUNDPEATS 2.5.3): the app writes a gesture exactly as PairFree does: CustomGesturesViewModel.onChangeGesture -> DefaultBluetoothRepositoryImpl.setKeyFunction sends FEATURE_SET_CUSTOM_OPERATION_MAPPING (939 = 0x3AB) with the two bytes [KeyOptionEnum code 1..8, KeyFunctionEnum code 0..8], with no other frame before or after except a read of 0x3AA (updateKeyFunctionMapping), the same transport, 3 s timeout, no per-model variant, and offers every function except ANC when the model has no ANC feature. The codes (tap L/R 1/2 ... hold L/R 7/8; none, vol up/down, play/pause, game mode, previous, next, ANC, assistant 0..8) equal PairFree's. So the app's write cannot differ for the Air4 Pro; the earbuds' refusal or a reply PairFree discards needs a capture.",
-      "needs": "A recording from SOUNDPEATS/PeatsAudio with one gesture changed (Device tab, Record from the official app), and the same change made in PairFree with a device report taken right after.",
+      "what": "2026-12-12 (issue #354, PairFree 0.24.1 SPP, Android 17): the touch controls screen loads (the custom keys read answers: tap L volume down, tap R volume up, double L and R play/pause, triple L game mode, triple R assistant, hold L ANC, hold R next) but a change does not take effect. Battery, noise control and equalizer work, they write. PairFree sends one SET 03 AB per gesture, payload [gesture, action], and decodes the 03 AA reply as the Qualcomm leading status byte then gesture/action pairs (docs/soundpeats/PROTOCOL.md section 3.2); the change shows at once and a read-back GET 03 AA is sent 3 s later. | 2026-12-15 (read SOUNDPEATS 2.5.3): the app writes a gesture exactly as PairFree does: CustomGesturesViewModel.onChangeGesture -> DefaultBluetoothRepositoryImpl.setKeyFunction sends FEATURE_SET_CUSTOM_OPERATION_MAPPING (939 = 0x3AB) with the two bytes [KeyOptionEnum code 1..8, KeyFunctionEnum code 0..8], with no other frame before or after except a read of 0x3AA (updateKeyFunctionMapping), the same transport, 3 s timeout, no per-model variant, and offers every function except ANC when the model has no ANC feature. The codes (tap L/R 1/2 ... hold L/R 7/8; none, vol up/down, play/pause, game mode, previous, next, ANC, assistant 0..8) equal PairFree's. | 2026-12-17 (read PeatsAudio 1.9.45): the Air4 Pro is BluetoothProductFirmwareEnum.AIR4PRO_AIR4PRO (program QUALCOMM; its boolean is _useOldEqPact, used for the EQ command only), and DeviceInfoFactory.create gives DefaultSppDeviceModel for every scheme except QCY-WUQI, which CustomKeyViewModel.getDeviceInfo calls. CustomKeyViewModel.changeMap builds the two bytes [CustomKeyOptionEnum code 1..8, CustomKeyFunctionEnum code 0..8] and calls DefaultSppDeviceModel.setCustomKey -> sendDataEvent with FunctionEnum.CUSTOM_KEY.getCommandSet() = {03, AB} and vendor {00, 0A}; BtDataUtilKt.generatePeatsPacket makes FF 04 00 02 00 0A 03 AB <gesture> <action>, the exact frame PairFree's Requests.set(Command.CUSTOM_KEYS, gesture, action) builds (Frame.build), written raw on SPP with a 50 ms pause, and 500 ms after the SET PeatsAudio reads GET 03 AA (PairFree waits 3 s). BtDataUtilKt.handleData drops the first payload byte of a 83 AA reply for QUALCOMM, as PairFree's odd-length pairs rule does. No Air4 Pro branch exists in either app's custom-key code, and the Air4 Pro's server feature list (0.2.1) has the same FSN05 Gesture Controls entry as every other model. So the frame bytes, codes, order and transport match both vendor apps; what the earbuds answer to SET 03 AB is unobserved: the saved report holds only GET replies (its custom_keys line shows what the earbuds held then), with no 03 AB write or reply. Still to settle: whether the 0.1.4 firmware (2023-10-26; the server's latest is 0.2.1 of 2024-11-12) accepts 03 AB from either app, and what PairFree's read-back 03 AA (or one from PeatsAudio) returns after a change. Note: PairFree's 'Record from the official app' pasted report prints GET reads and GET replies (and EQ 00 1D writes) only (RecordingReport.sections, LoggedReads.of, EqCapture.writes), so it shows PeatsAudio's post-change GET 03 AA reply but never the SET 03 AB frame or any 83 AB reply.",
+      "needs": "From the reporter: which gesture was changed and from what to what (for example hold left from ANC to volume down); what the Controls screen shows right after picking the new action, and whether it stays or goes back after about 5 seconds or after reopening the app; whether changing the same gesture in SOUNDPEATS/PeatsAudio on the same earbuds does anything or nothing there too; a recording made with Record from the official app (as its screen instructs: with the Bluetooth HCI snoop log on, change that one gesture in PeatsAudio, take a bug report and share it to PairFree, then send the report PairFree makes - never the bug report itself, which holds personal data), whose custom_keys line is PeatsAudio's own 03 AA read-back 500 ms after its change and shows whether PeatsAudio's write took effect on this firmware (it will not show the 03 AB SET itself); and in PairFree the same change, then about 10 s later a device report copied with the Full detail (Device tab), so the custom_keys line shows PairFree's read-back and the connection log shows whether the send and any receive happened.",
       "reported": "issue #354, 2026-12-12",
       "read": [
         {
@@ -5759,6 +6302,66 @@
         {
           "path": "E:/Builds/research/decompiled/soundpeats-2.5.3/sources/com/xingkeqi/peats/v2/core/data/model/KeyOptionEnum.java",
           "what": "gesture codes of KeyOptionEnum: tap, double, triple and hold for left and right are 1 to 8, the same numbers PairFree writes"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/peatsaudio-1.9.45/sources/com/xingkeqi/peats/peats/data/bluetooth/spp/DefaultSppDeviceModel.java",
+          "what": "setCustomKey/getCustomKey/resetCustomKey use FunctionEnum.CUSTOM_KEY ({03,AB} set, {03,AA} get) and RESET_CUSTOMIZE_TOUCH ({03,AC}); sendDataEvent builds the frame with BtDataUtilKt.generatePeatsPacket and writes it raw on BluetoothSpp with a 50 ms delay; no per-model branch"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/peatsaudio-1.9.45/sources/com/xingkeqi/peats/peats/ui/viewModel/CustomKeyViewModel.java",
+          "what": "changeMap builds bArr = {option.getCode(), function.getCode()}, calls deviceInfo.setCustomKey, waits 500 ms and calls getCustomKey; getDeviceInfo is DeviceInfoFactory.create(scheme); OnCustomKey chunks 83 AA replies in pairs for the UI"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/peatsaudio-1.9.45/sources/com/xingkeqi/peats/peats/di/factory/DeviceInfoFactory.java",
+          "what": "create returns QcyBleDeviceModel only for ChipSchemeEnum.QCY_WUQI and DefaultSppDeviceModel for every other scheme, so the Air4 Pro (QUALCOMM) uses DefaultSppDeviceModel"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/peatsaudio-1.9.45/sources/com/xingkeqi/peats/peats/util/BtDataUtilKt.java",
+          "what": "generatePeatsPacket lays out sof (FF), version (04), flags (00), length, vendorId, command and payload; handleData drops the first payload byte of a 83 AA reply for QUALCOMM, as PairFree does for the odd-length reply"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/peatsaudio-1.9.45/sources/com/xingkeqi/peats/peats/data/enums/FunctionEnum.java",
+          "what": "CUSTOM_KEY get {3,-86}=0x03AA and set {3,-85}=0x03AB; RESET_CUSTOMIZE_TOUCH set {3,-84}=0x03AC"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/peatsaudio-1.9.45/sources/com/xingkeqi/peats/peats/data/enums/CustomKeyOptionEnum.java",
+          "what": "gesture codes: tap L/R 1/2, double L/R 3/4, triple L/R 5/6, long-press L/R 7/8, the same numbers PairFree uses"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/peatsaudio-1.9.45/sources/com/xingkeqi/peats/peats/data/enums/CustomKeyFunctionEnum.java",
+          "what": "action codes: UNDEFINED 0, volume up 1, volume down 2, play/pause 3, game mode 4, previous 5, next 6, ANC 7, voice assistant 8"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/peatsaudio-1.9.45/sources/com/xingkeqi/peats/peats/data/enums/BluetoothProductFirmwareEnum.java",
+          "what": "AIR4PRO_AIR4PRO is SOUNDPEATS Air4 Pro, firmware code AIR4PRO-BS588R2E, program QUALCOMM, with _useOldEqPact true, a flag for the EQ command only; no custom-key branch"
+        },
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/SoundpeatsTalk.kt",
+          "what": "write() sets readBack to the GET 03 AA for CUSTOM_KEYS, updates state with expect(key_map) and returns one Requests.set frame; set() delegates to write()"
+        },
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/Requests.kt",
+          "what": "set() builds Frame.build(command.set, payload); readBack(CUSTOM_KEYS) returns CUSTOM_KEYS (GET 03 AA); ON_CONNECT asks CUSTOM_KEYS"
+        },
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/Frame.kt",
+          "what": "Frame.build writes FF 04 00 length vendor (00 0A) command payload, so SET CUSTOM_KEYS with (3,6) is ff 04 00 02 00 0a 03 ab 03 06"
+        },
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/Replies.kt",
+          "what": "decode KEY_MAP uses pairs(): an odd-length payload drops a leading null status byte then reads gesture/action pairs; commandFor maps only GET replies"
+        },
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/EarbudState.kt",
+          "what": "expect(key_map) replaces the action of the written gesture in keys so the change shows at once; update() applies the next 83 AA reply"
+        },
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/ui/ControlsScreen.kt",
+          "what": "the picker lists CustomKeys.ACTIONS keys and onPick calls actions.set(Command.CUSTOM_KEYS, number, it) with gesture numbers 1..8 from CustomKeys.GESTURES"
+        },
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/LoggedReads.kt",
+          "what": "of() keeps only empty-payload GET requests and replies commandFor() decodes, so a SET 03 AB and any 83 AB reply never appear in the Record from the official app report while PeatsAudio's post-change GET 03 AA reply does"
         }
       ],
       "evidence": [
@@ -5766,6 +6369,96 @@
           "root": "E:/Builds/research/decompiled/soundpeats-2.5.3/sources/com/xingkeqi/peats/v2/core/bluetooth/model",
           "glob": "FeatureConstant\\.java$",
           "pattern": "FEATURE_SET_CUSTOM_OPERATION_MAPPING = 939",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/peatsaudio-1.9.45/sources/com/xingkeqi/peats/peats/data/bluetooth/spp",
+          "glob": "DefaultSppDeviceModel\\.java$",
+          "pattern": "FunctionEnum\\.CUSTOM_KEY\\.getCommandSet",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/peatsaudio-1.9.45/sources/com/xingkeqi/peats/peats/ui/viewModel",
+          "glob": "CustomKeyViewModel\\.java$",
+          "pattern": "bArr = \\{\\(byte\\) this\\.\\$option\\.getCode\\(\\), \\(byte\\) this\\.\\$function\\.getCode\\(\\)\\}",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/peatsaudio-1.9.45/sources/com/xingkeqi/peats/peats/data/enums",
+          "glob": "FunctionEnum\\.java$",
+          "pattern": "CUSTOM_KEY = new FunctionEnum\\(\"CUSTOM_KEY\", 5, FunctionStyleEnum\\.JUMP_PAGE, R\\.string\\.string_costom_key, \"FSN05\", new byte\\[\\]\\{3, -86\\}, new byte\\[\\]\\{-125, -86\\}, new byte\\[\\]\\{3, -85\\}",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/peatsaudio-1.9.45/sources/com/xingkeqi/peats/peats/di/factory",
+          "glob": "DeviceInfoFactory\\.java$",
+          "pattern": "ChipSchemeEnum\\.QCY_WUQI\\.getCode\\(\\)",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/peatsaudio-1.9.45/sources/com/xingkeqi/peats/peats/di/factory",
+          "glob": "DeviceInfoFactory\\.java$",
+          "pattern": "return DefaultSppDeviceModel\\.INSTANCE;",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/peatsaudio-1.9.45/sources/com/xingkeqi/peats/peats/util",
+          "glob": "BtDataUtilKt\\.java$",
+          "pattern": "byteBufferAllocate\\.put\\(sof\\);[\\s\\S]{0,400}byteBufferAllocate\\.put\\(vendorId\\);[\\s\\S]{0,200}byteBufferAllocate\\.put\\(command\\)",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/peatsaudio-1.9.45/sources/com/xingkeqi/peats/peats/util",
+          "glob": "BtDataUtilKt\\.java$",
+          "pattern": "ChipSchemeEnum\\.QUALCOMM[\\s\\S]{0,300}drop\\(",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/peatsaudio-1.9.45/sources/com/xingkeqi/peats/peats/data/enums",
+          "glob": "BluetoothProductFirmwareEnum\\.java$",
+          "pattern": "AIR4PRO_AIR4PRO\\([^\\n]+\"AIR4PRO-BS588R2E\", ProgramEnum\\.QUALCOMM, true\\)",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/peatsaudio-1.9.45/sources/com/xingkeqi/peats/peats/data/bluetooth/spp",
+          "glob": "DefaultSppDeviceModel\\.java$",
+          "pattern": "AIR4PRO|Air4 Pro|BS588",
+          "expect": "none"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/peatsaudio-1.9.45/sources/com/xingkeqi/peats/peats/ui/viewModel",
+          "glob": "CustomKeyViewModel\\.java$",
+          "pattern": "AIR4PRO|Air4 Pro|BS588",
+          "expect": "none"
+        },
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol",
+          "glob": "Requests\\.kt$",
+          "pattern": "command == Command\\.RESET_CUSTOM_KEYS -> Command\\.CUSTOM_KEYS",
+          "expect": "some"
+        },
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol",
+          "glob": "Replies\\.kt$",
+          "pattern": "Kind\\.KEY_MAP -> pairs\\(u\\)",
+          "expect": "some"
+        },
+        {
+          "root": "android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/ui",
+          "glob": "ControlsScreen\\.kt$",
+          "pattern": "actions\\.set\\(Command\\.CUSTOM_KEYS, number, it\\)",
+          "expect": "some"
+        },
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol",
+          "glob": "SoundpeatsTalk\\.kt$",
+          "pattern": "air4|AIR4",
+          "expect": "none"
+        },
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol",
+          "glob": "LoggedReads\\.kt$",
+          "pattern": "frame\\.vendor == Wire\\.VENDOR_MAIN && frame\\.payload\\.isEmpty\\(\\) && !frame\\.isReply",
           "expect": "some"
         }
       ]
@@ -5777,24 +6470,112 @@
       "models": [
         "Google Pixel Buds 2a"
       ],
-      "what": "2026-12-13 (issue #378, PairFree 0.24.1, Pixel 10 Pro XL, Android 17): the serial channel 25e97ff7-24ce-4c4c-8951-f764a708f7b5 opens and closes six times in 35 s ('closed after 2 s, 515 bytes sent, 1237 received'; later 0 s, 28 and 50 bytes sent; 8 s, 645 sent), the connection report ends 'Failure: lost', and the reporter notes that the firmware (6.144) showed in the app at some point, so some reads were answered. Not read: why the channel closes (PixelSession, Maestro frames) and what the earbuds send before it closes. The 2a is listed as not tested; no device report of it exists. | 2026-12-15 (read): the reconnect delays are 1, 2, 3, 5 and 8 s (EarbudsConnection.RECONNECT_DELAYS_MS), so six opens in 35 s is the retry ladder, not a hot loop, and each channel closed because the earbuds ended it: after 2 s with 515 bytes sent (the six channel probes, hardware info, the two subscriptions and the reads) and 1237 received, then after 0 s with 28 and 50 bytes (the first probe or two). The app's own Maestro setup (PixelSession.start) is pbpctrl's: probes on every channel, then the family's reads; the Pixel Buds app 1.0.990706425 was read for the 2a (type 9, family Allegro like the Pro 2) and holds no other connect sequence, keep-alive or pacing for it (the app opens the same Maestro service). Nothing in PairFree's pacing explains a close within the first second, and no frame the 2a answered with is saved, so no fix is built.",
-      "needs": "A device report from the Device tab while connected (what the earbuds answered before closing) and, if the Device tab does not stay open, the connection report's full text including each 'closed after' line.",
+      "what": "2026-12-13 (issue #378, PairFree 0.24.1, Pixel 10 Pro XL, Android 17): the serial channel 25e97ff7-24ce-4c4c-8951-f764a708f7b5 opens and closes six times in 35 s ('closed after 2 s, 515 bytes sent, 1237 received'; later 0 s, 28 and 50 bytes sent; 8 s, 645 sent), the connection report ends 'Failure: lost', and the reporter notes that the firmware (6.144) showed in the app at some point, so some reads were answered. Not read: why the channel closes (PixelSession, Maestro frames) and what the earbuds send before it closes. The 2a is listed as not tested; no device report of it exists. | 2026-12-15 (read): the reconnect delays are 1, 2, 3, 5 and 8 s (EarbudsConnection.RECONNECT_DELAYS_MS), so six opens in 35 s is the retry ladder, not a hot loop, and each channel closed because the earbuds ended it: after 2 s with 515 bytes sent (the six channel probes, hardware info, the two subscriptions and the reads) and 1237 received, then after 0 s with 28 and 50 bytes (the first probe or two). The app's own Maestro setup (PixelSession.start) is pbpctrl's: probes on every channel, then the family's reads; the Pixel Buds app 1.0.990706425 was read for the 2a (type 9, family Allegro like the Pro 2) and holds no other connect sequence, keep-alive or pacing for it (the app opens the same Maestro service). Nothing in PairFree's pacing explains a close within the first second, and no frame the 2a answered with is saved, so no fix is built. | 2026-12-17 (traced; supersedes the 2026-12-15 explanation): the bytes sent match PairFree's frames on channel 21 only, not channel 18. On channel 21 every ReadSetting is 26 bytes except field 7 (27 bytes: its CRC holds a 7E and is escaped); the totals are 515 = 3 probes (84) + hardware info and two subscriptions (66) + 14 reads through field 27 (365); 28 = 1 probe; 50 = 1 probe + hardware info; 355 = 1 probe + 66 + 10 reads through field 18 (261); 591 = 2 probes + 66 + 18 reads (469); 645 = 591 + WriteSetting 4:{13:n} (28) + ReadSetting 4:13 (26). On channels 18, 19, 23, 24 and 26 every read is 26 bytes, so none of the odd totals 515, 355, 591, 645 can be formed there. Every attempt that sent reads had therefore taken channel 21 (the response's channel id), and had sent 3, 1, 1, 1, 2 and 2 probes (always starting with channel 18's probe) before the SoftwareInfo answer set the channel: the probes went 40 ms apart and the rest were skipped once receive() set channel (PixelSession.willSend), which is consistent with OpenControl's 22-102 ms announcement timing. So 1, 2 or 3 probes went out before the answer, and the 132 received is that SoftwareInfo response (nothing else was sent yet), so the 28- and 50-byte attempts closed just after it. The 2026-12-15 claim that each channel closed because the earbuds ended it is not shown: the connection report records only 'closed after N s (X bytes sent, Y received)', and two mechanisms look identical there: the Android 17 stack refusing a second connect to an open server channel and closing both sockets (OpenControl CAP-075: 15 of 15 cuts on the Play services Message Stream's server channel 2, DLCI 0x04; whether Maestro's server channel 1, DLCI 0x02, obeys the same rule is unconfirmed), and the Buds' own DISC/ACL drop when the hosting bud changes ear or enters the case (OpenControl CAP-066, CAP-070, CAP-072; ACL reason 0x13 when both docked). Google's app also opens differently: PixelSession.start sends GetSoftwareInfo on all six channels starting at 18 and takes the first ok response's channel without checking field 6 and never changes channel afterwards, whereas the app sends no GetSoftwareInfo request, opens pending calls on the four bud channels, takes the announcing core as primary route unless field 6 is set (gnf.i, gnd.c, gkn.b), sends nothing to channels 18/23 (0 requests there in OpenControl's 117 logs; 0 requests to 295 responses in its 80 logs). No raw frame bytes and no Pixel Buds 2a device report exist, so neither which side closes the channel nor whether the opening difference matters can be decided from the sources or the saved report: needs-report.",
+      "needs": "From the reporter of issue #378 (Pixel Buds 2a, Pixel 10 Pro XL, Android 17): (1) if the Device tab opens while connected: Device tab > Copy device report, choose 'Full' (it shows the header's Transport: maestro (channel N), the last answer to each read, and the connection log with when each message was sent or received, never its contents); if the Device tab does not stay open, say so and paste a fresh Copy connection report in full (each 'closed after ... (X bytes sent, Y received)' line). (2) A Bluetooth HCI snoop log from the Pixel 10 Pro XL over a drop (Developer options > Enable Bluetooth HCI snoop log, reproduce for a minute, take a bug report and attach btsnoop_hci.log): it shows whether the Buds send RFCOMM DISC or an ACL disconnect (reason 0x13 with both docked) or the Android stack closes the socket (logcat 'RFCOMM_CreateConnectionWithSecurity: already at opened state', 'cleanup_rfc_slot'), whether another client opens the Pixel Buds' RFCOMM server channel 2, and on which channel the SoftwareInfo answer arrives. (3) Whether Google's Pixel Buds app is installed and running or force-stopped during the test and whether force-stopping it changes the drops; whether the buds are in the ears or in the case when it happens; whether audio keeps playing over them; and whether another phone or a reboot changes it. Until a capture shows which side closes the socket, PairFree cannot tell a stack close from a Buds DISC, and no code change is made from a guess.",
       "reported": "issue #378, 2026-12-13",
       "read": [
         {
-          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/pixel/PixelSession.kt",
-          "what": "start(): probes channels 18, 19, 21, 23, 24, 26 one after another, then hardware info, two subscriptions and the family's reads once a channel answers; pacing gap 40 ms, reply wait 1000 ms (PixelTalk)"
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/pixel/PixelSession.kt",
+          "what": "start() lines 90-96 queues six GetSoftwareInfo probes (call id FFFFFFFF, reply null) on channels 18, 19, 21, 23, 24, 26 in that order; willSend() line 125 drops remaining probes once channel is set; receive() lines 186-193 sets channel = packet.channelId on any ok SOFTWARE_INFO response regardless of type, call id or field 6, then adds afterChannel (hardware info, two subscriptions, reads) to outbox; channel is never changed afterwards; reads() lines 105-110 reads fields 2,4,7,11,12,13,15,16,17,18,19,21,22,27,28,29,37,38; rpc() line 618 falls back to channel ?: CHANNELS.keys.first()"
         },
         {
-          "path": "x:/Coding/PairFree/PairFree/android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth/EarbudsConnection.kt",
-          "what": "RECONNECT_DELAYS_MS 1, 2, 3, 5, 8 s after a drop"
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/pixel/PixelTalk.kt",
+          "what": "Pacing(replyMs = 1_000, gapMs = 40) line 22; replyMs() line 27 is 0 for a message with reply == null (probes), so probes go 40 ms apart without waiting; resends is Pacing's default 0, so nothing is resent; feed() line 35 logs recv lines through session.describe"
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/Talk.kt",
+          "what": "Pacing defaults lines 80-86: replyMs 0, gapMs 0, againMs 0, pollMs POLL_MS, resends 0, closeWhenUnanswered false"
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/Conversation.kt",
+          "what": "sender lines 84-92 sends a frame once when replyMs is 0 or resends is 0; reply wait is a timeout only; reader lines 131-154 collects wire.reads(), calls talk.feed (line 133), sends result.now (line 141), and ends silently on the Exception caught at line 154 when the read fails, without recording a reason"
+        },
+        {
+          "path": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth/EarbudsConnection.kt",
+          "what": "RECONNECT_DELAYS_MS = 1_000, 2_000, 3_000, 5_000, 8_000 and STABLE_MS 10_000; after driver.serve returns, lines 291-293 log 'closed', note 'closed after N s (X bytes sent, Y received)' (line 292) and close the link; retries run up to 5 times (RECONNECT_DELAYS_MS line 374) then fail LOST; no close reason is recorded"
+        },
+        {
+          "path": "android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth/SppLink.kt",
+          "what": "reads() lines 185-192 read(1024) and throw IOException(\"channel closed\") when read returns < 0; close() closes the socket; no path distinguishes the peer's DISC from the local stack closing the socket"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/pixelbuds-1.0.990706425/sources/defpackage/gnf.java",
+          "what": "i() lines 80-119 logs 'Start fetch SoftwareInfo' and opens pending unary GetSoftwareInfo calls on MAESTRO_A to RIGHT_BT_CORE and LEFT_BT_CORE (channels 21 and 19) and MAESTRO_B to the same (channels 26 and 24), sending no request bytes; gnd.c's handler logs 'SoftwareInfo received from %d' (gnd.java:27), returns without setting a route when sgu.e (field 6) is true (gnd.java:30-32), else logs 'Update primary to %d' and sets the primary route (gnd.java:33-35); gkn.b() line 103 calls gkb.i() before connecting (line 104 super.b(z))"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/pixelbuds-1.0.990706425/sources/defpackage/gnd.java",
+          "what": "c(sgu) lines 22-36: 'SoftwareInfo received from %d', calls gnfVar.h.d(sguVar), then 'if (sguVar.e) return;' (field 6 set = not primary), else 'Update primary to %d', gnfVar.e.f(hmqVar) and gnfVar.f.f(TRUE)"
+        },
+        {
+          "path": "E:/Builds/research/oss/opencontrol-docs/PROTOCOL.md",
+          "what": "section 2.2a (lines 483-491): official app does not request GetSoftwareInfo (0 requests and 295 responses in 80 logs), pending call sends nothing, Buds' unsolicited announcement is the answer, primary route is the packet's target core unless field 6 is set; lines 375-380: fresh client needs no opening message, first packet ReadSetting 4:16 after the unsolicited GetSoftwareInfo 22-102 ms after UA (CAP-059); line 2163: no request on channels 18/23 in any of 117 logs; line 875 / CAP-075: Android 17 stack refuses a second connect to an open server channel ('already at opened state'), closes both sockets, 15 of 15 cuts on DLCI 0x04/server channel 2; lines 440-490: Buds DISC MAESTRO with ACL up on hosting-bud ear/case changes (CAP-066, CAP-070, CAP-072) and re-announce the other bud's channel; line 1559: DLCI 0x02 (server channel 1) never contended in any capture"
         }
       ],
       "evidence": [
         {
-          "root": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/pixel",
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/pixel",
           "glob": "PixelSession\\.kt$",
           "pattern": "probe channel",
+          "expect": "some"
+        },
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/pixel",
+          "glob": "PixelSession\\.kt$",
+          "pattern": "channel == null",
+          "expect": "some"
+        },
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/pixel",
+          "glob": "PixelTalk\\.kt$",
+          "pattern": "replyMs",
+          "expect": "some"
+        },
+        {
+          "root": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands",
+          "glob": "BrandDriver\\.kt$",
+          "pattern": "READ_BACK_MS",
+          "expect": "some"
+        },
+        {
+          "root": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth",
+          "glob": "EarbudsConnection\\.kt$",
+          "pattern": "closed after",
+          "expect": "some"
+        },
+        {
+          "root": "android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/bluetooth",
+          "glob": "SppLink\\.kt$",
+          "pattern": "channel closed",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/pixelbuds-1.0.990706425/sources/defpackage",
+          "glob": "gnf\\.java$",
+          "pattern": "Start fetch SoftwareInfo",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/decompiled/pixelbuds-1.0.990706425/sources/defpackage",
+          "glob": "gnd\\.java$",
+          "pattern": "sguVar\\.e",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/oss/opencontrol-docs",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "already at opened state",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/oss/opencontrol-docs",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "does not request",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/oss/opencontrol-docs",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "no request on channels 18/23",
           "expect": "some"
         }
       ]
@@ -5806,8 +6587,8 @@
       "models": [
         "Google Pixel Buds (first generation, device type 1, presto)"
       ],
-      "what": "2026-12-14 (issue #379, PairFree 0.24.0, Pixel 6, Android 17): the serial channel 3a046f6d-24d2-7655-6534-0d7ecb759709 fails at once, twice ('read failed, socket might closed or timeout, read ret: -1'). The pair's services hold 1949e969-995a-412b-a0c4-122368f4fa04 and f8d1fbe4-7966-4334-8024-ff96c9330e15 besides the audio ones. Not read: which service the Pixel Buds app 1.0.990706425 opens for device type 1, and whether the phone's 'Pixel Buds' name is the first generation (the 2017 earbuds) or the 2020 model the notes say device type 1 is by elimination (docs/pixel/PROTOCOL.md). | 2026-12-14 (issue #379): the reporter confirms they are the 2017 first-generation earbuds with the cord between them, and have only used PairFree to control them. Still not read: which service the Pixel Buds app opens for those. | 2026-12-15 (read the Pixel Buds app 1.0.990706425): the app has no code for the 2017 first-generation Pixel Buds: its device types are Presto (the 2020 model, whose update notice 'Boost the bass, Attention Alerts, Find My Device' names features the 2017 earbuds lack), Stretto, Allegro, Largo and AG12AG22, and neither of the services the reporter's earbuds list (1949e969-995a-412b-a0c4-122368f4fa04, f8d1fbe4-7966-4334-8024-ff96c9330e15) appears anywhere in the app (code, resources or assets). The 2017 earbuds were set up from the Google Assistant app and Play services' Fast Pair, whose protocol is in none of the sources PairFree holds. The plain-frame service 3a046f6d the 2017 pair lists is the 2020 model's, which the 2017 earbuds do not accept (the socket fails at once). | 2026-12-15 (read Google app 8.10.22.16, x86, signed by Google's platform key, whole, with jadx: 30,444 classes, 4 dex files, manifest, resources, native libraries): blocked: the control code is not in it; checked: none of the three services appears anywhere, the app has no Bluetooth socket or GATT code, and no class implements the 'bisto' work interface (search.core.work.m.a) whose proxies are all it holds; what it holds about the earbuds is server flags (Bisto__apollo_configurable_double_tap, Bisto__apollo_ota_*), the MAGIC_PAIR broadcast and an Assistant query trigger (docs/pixel/PROTOCOL.md section 11). Built instead: the 2017 earbuds are told apart by their three services (PixelModels.isFirstGeneration), PairFree no longer opens the 2020 model's channel for them (the fix for the reporter's error) and lists them as not controllable; nothing is sent.",
-      "needs": "A build of the Google app (or the module or app it hands the Bisto work to) that holds the worker for the 2017 earbuds: the base APK of 8.10.22.16 does not, so an older version (7.x, from the Pixel Buds launch in November 2017) or a split or module APK may; or a Bluetooth HCI snoop log of Google's app controlling them (Developer options, Enable Bluetooth HCI snoop log, change the double-tap action, take a bug report). The reporter (issue #379) can send the log.",
+      "what": "2026-12-14 (issue #379, PairFree 0.24.0, Pixel 6, Android 17): the serial channel 3a046f6d-24d2-7655-6534-0d7ecb759709 fails at once, twice ('read failed, socket might closed or timeout, read ret: -1'). The pair's services hold 1949e969-995a-412b-a0c4-122368f4fa04 and f8d1fbe4-7966-4334-8024-ff96c9330e15 besides the audio ones. Not read: which service the Pixel Buds app 1.0.990706425 opens for device type 1, and whether the phone's 'Pixel Buds' name is the first generation (the 2017 earbuds) or the 2020 model the notes say device type 1 is by elimination (docs/pixel/PROTOCOL.md). | 2026-12-14 (issue #379): the reporter confirms they are the 2017 first-generation earbuds with the cord between them, and have only used PairFree to control them. Still not read: which service the Pixel Buds app opens for those. | 2026-12-15 (read the Pixel Buds app 1.0.990706425): the app has no code for the 2017 first-generation Pixel Buds: its device types are Presto (the 2020 model, whose update notice 'Boost the bass, Attention Alerts, Find My Device' names features the 2017 earbuds lack), Stretto, Allegro, Largo and AG12AG22, and neither of the services the reporter's earbuds list (1949e969-995a-412b-a0c4-122368f4fa04, f8d1fbe4-7966-4334-8024-ff96c9330e15) appears anywhere in the app (code, resources or assets). The 2017 earbuds were set up from the Google Assistant app and Play services' Fast Pair, whose protocol is in none of the sources PairFree holds. The plain-frame service 3a046f6d the 2017 pair lists is the 2020 model's, which the 2017 earbuds do not accept (the socket fails at once). | 2026-12-15 (read Google app 8.10.22.16, x86, signed by Google's platform key, whole, with jadx: 30,444 classes, 4 dex files, manifest, resources, native libraries): blocked: the control code is not in it; checked: none of the three services appears anywhere, the app has no Bluetooth socket or GATT code, and no class implements the 'bisto' work interface (search.core.work.m.a) whose proxies are all it holds; what it holds about the earbuds is server flags (Bisto__apollo_configurable_double_tap, Bisto__apollo_ota_*), the MAGIC_PAIR broadcast and an Assistant query trigger (docs/pixel/PROTOCOL.md section 11). Built instead: the 2017 earbuds are told apart by their three services (PixelModels.isFirstGeneration), PairFree no longer opens the 2020 model's channel for them (the fix for the reporter's error) and lists them as not controllable; nothing is sent. | 2026-12-17 (checked the fix in the tree): PixelSpec.paired returns null when PixelModels.isFirstGeneration(uuids) is true (all three of 1949e969-995a-412b-a0c4-122368f4fa04, 81c2e72a-0591-443e-a1ff-05f988593351 and f8d1fbe4-7966-4334-8024-ff96c9330e15 in the list or byte-reversed, and neither Maestro's nor the plain-frame transport service), so PairFree chooses no service and opens no channel; PairFreeApplication.kt:277,291 then lists the pair as 'taken for pixel, but PairFree cannot control this one' (or 'placed as pixel by a scan, but PairFree cannot control this one'). PixelTest.theOriginalPixelBudsAreToldApartByTheirThreeServices pins this for issue #379's service list. The reporter has not confirmed what PairFree 0.24.x or later shows for them; the remaining blocker is outside PairFree (an app build holding the 2017 control code or an HCI snoop log). The report's service list does not include 3a046f6d; PairFree had tried it from the 2020 model's name, not because the earbuds list it.",
+      "needs": "A build of the Google app (or the module or app it hands the Bisto work to) that holds the worker for the 2017 earbuds: the base APK of 8.10.22.16 does not, so an older version (7.x, from the Pixel Buds launch in November 2017) or a split or module APK may; or a Bluetooth HCI snoop log of Google's app controlling them (Developer options, Enable Bluetooth HCI snoop log, change the double-tap action, take a bug report). The reporter (issue #379) can send the log. Also: confirmation from the reporter of issue #379 of what PairFree 0.24.x or later now shows for their earbuds (listed as not controllable and no channel attempted), and whether Google's app still controls them on Android 17.",
       "reported": "issue #379, 2026-12-14",
       "read": [
         {
@@ -5821,6 +6602,26 @@
         {
           "path": "E:/Builds/research/findings-2026-10-30-pixelbuds.md",
           "what": "the app's device-type table and transports"
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/pixel/PixelModels.kt",
+          "what": "isFirstGeneration() lines 86-90: false if transportOf(list) finds Maestro's or the plain-frame service; else true when all of PixelWire.FIRST_GENERATION_UUIDS (1949e969-995a-412b-a0c4-122368f4fa04, 81c2e72a-0591-443e-a1ff-05f988593351, f8d1fbe4-7966-4334-8024-ff96c9330e15) are in the list or byte-reversed"
+        },
+        {
+          "path": "android/protocol/src/test/kotlin/io/github/omegadestroyer/pairfree/protocol/pixel/PixelTest.kt",
+          "what": "theOriginalPixelBudsAreToldApartByTheirThreeServices lines 312-322 asserts isFirstGeneration for issue #379's service list (lower, upper and a reversed UUID), false when one is missing or a Maestro/TLV service is present, and that Identify.maker still returns PIXEL for them"
+        },
+        {
+          "path": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands/Pixel.kt",
+          "what": "paired() lines 30-37 returns null when PixelModels.isFirstGeneration(uuids), so no service is selected and no channel is opened for the 2017 pair"
+        },
+        {
+          "path": "android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/PairFreeApplication.kt",
+          "what": "lines 277 and 291 turn a null spec.paired into 'taken for pixel, but PairFree cannot control this one' / 'placed as pixel by a scan, but PairFree cannot control this one'"
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/Identify.kt",
+          "what": "line 97: Maker.PIXEL matches PixelModels.hasService(list) || PixelModels.isFirstGeneration(list), so the 2017 pair is identified as pixel and then declined by PixelSpec.paired"
         }
       ],
       "evidence": [
@@ -5847,6 +6648,30 @@
           "glob": "\\.(java|xml)$",
           "pattern": "1949e969-995a-412b-a0c4-122368f4fa04",
           "expect": "none"
+        },
+        {
+          "root": "android/protocol/src/main/kotlin",
+          "glob": "PixelModels\\.kt$",
+          "pattern": "isFirstGeneration",
+          "expect": "some"
+        },
+        {
+          "root": "android/protocol/src/test/kotlin",
+          "glob": "PixelTest\\.kt$",
+          "pattern": "isFirstGeneration",
+          "expect": "some"
+        },
+        {
+          "root": "android/core/src/main/kotlin",
+          "glob": "Pixel\\.kt$",
+          "pattern": "isFirstGeneration",
+          "expect": "some"
+        },
+        {
+          "root": "android/app/src/main/kotlin",
+          "glob": "PairFreeApplication\\.kt$",
+          "pattern": "cannot control this one",
+          "expect": "some"
         }
       ]
     },
@@ -6355,7 +7180,7 @@
         "JBL Wave Buds 2"
       ],
       "status": "built",
-      "what": "2026-12-14 (issues #368 and #327, PairFree 0.24.2, Android 16): the earbuds connect over LE and the app no longer crashes, but opening takes 20 to 30 s. Read: GattLink for JBL gives the link 10 s and the rest of the opening 15 s, asks for the discovery again after 5 s of silence and retries a status 133. Not read: the user's connection report timings. To do: ask for the 'Copy connection report' of a slow connect. | [fix/jbl-huawei] 2026-12-15: no timings exist (the user's device report is an idle snapshot, and no connection report of a slow open was posted). Read: every open of an earbud whose LE side is not on the classic address (the Wave Buds 2: 'scan found the earbuds') first spent CONNECT_MS (10 s) on the classic address before it scanned, then 5 to 10 s on the scan and the opening. Built: the LE address a scan found is kept for the classic address (AndroidTransport.rememberLe, in the app's private 'le_addresses' preferences, never backed up) and tried first the next time (JblSpec.open; if it no longer answers the classic address and the scan follow as before), so only the first open of a pair pays the 10 s; JblOpenTest.earbudsWhoseLeSideIsOffTheClassicAddressAreOpenedOnTheAddressAScanFoundBefore. Not seen on a phone; a connection report of a slow open from 0.24.3 or later (it lists each step with its time) would show the rest.",
+      "what": "2026-12-14 (issues #368 and #327, PairFree 0.24.2, Android 16): the earbuds connect over LE and the app no longer crashes, but opening takes 20 to 30 s. Read: GattLink for JBL gives the link 10 s and the rest of the opening 15 s, asks for the discovery again after 5 s of silence and retries a status 133. Not read: the user's connection report timings. To do: ask for the 'Copy connection report' of a slow connect. | [fix/jbl-huawei] 2026-12-15: no timings exist (the user's device report is an idle snapshot, and no connection report of a slow open was posted). Read: every open of an earbud whose LE side is not on the classic address (the Wave Buds 2: 'scan found the earbuds') first spent CONNECT_MS (10 s) on the classic address before it scanned, then 5 to 10 s on the scan and the opening. Built: the LE address a scan found is kept for the classic address (AndroidTransport.rememberLe, in the app's private 'le_addresses' preferences, never backed up) and tried first the next time (JblSpec.open; if it no longer answers the classic address and the scan follow as before), so only the first open of a pair pays the 10 s; JblOpenTest.earbudsWhoseLeSideIsOffTheClassicAddressAreOpenedOnTheAddressAScanFoundBefore. Not seen on a phone; a connection report of a slow open from 0.24.3 or later (it lists each step with its time) would show the rest. | 2026-12-17: root cause of the remaining 20 to 30 s found from the 0.23.1 connection report and JBL's app: (1) every first open spent CONNECT_MS (10 s) on the classic address before scanning (report +0 to +10012), now fixed by scanning first (JblSpec.open, classic address only as fallback); (2) the scan took the full SCAN_MS (10 s: report +10018 to +20039) because the Wave Buds 2 advert matched only by the phone's name CRC and JblFinder only ended the scan at once for an address-CRC match, while JBL's qi.n.I accepts the first advert with any CRC match (phone's name included) and stops the scan. Built: JblScan/JblFinder accept the first match at once; tests in JblTest and JblLeOpenTest. On the reporter's phone, only a connection report from this build can confirm the timing; the tests prove the code's decisions only.",
       "reported": "issues #327 #368"
     },
     {
@@ -6425,9 +7250,82 @@
       "models": [
         "Soundcore H30i (A3012)"
       ],
-      "status": "built",
-      "what": "2026-12-15 (issue #337, PairFree 0.24.2, Android 17, firmware 01.24): the Sound tab opens and stays on 'Reading the earbuds' although the equalizer is built for the model. The state reply is 55 bytes against the 38 the layout needs and splits by the layout (battery 07 00, firmware 01.24, serial, equalizer block 00 00 then 78 x9 and 00, colour 31, dual connections 00, low battery prompt 01, then ff). So a state arrived, yet the tab's 'known' flag is not set: Equalizer.reported() returns early when the report's gain count differs from the layout's bands or while a send is pending. Not found by reading: what SoundcoreEqualizer.read and SoundcoreBandEq.report return for this block (preset id 0, nine zero bands and a tenth at raw 00, which would be -12 dB, look odd for a flat curve). To do: run the user's reply through SoundcoreBandEq.report in a test and fix. | 2026-12-15 (fix/bose-soundcore-earfun, merged to main): cause found. The reply is read whole and the Sound tab's report gives the Signature preset (core SoundcoreReportTest); the text the user saw, \"Reading the earbuds\", is the Home tab's label while it has no battery, and the H30i's layout had no battery scale (its 07 was dropped). data/soundcore/devices.json gives A3012 the scale 10 from offset 1 (A3012AnalysisService.e1, A3012ProductModel: no override of getMaxBatteryLevelForPercent, default 10), and the same for D1402, D1404, D1406 and D1407, which had the same gap; SoundcoreTest.theH30isBatteryIsReadAndEveryLayoutWithOneHasAScale fails for any layout with a battery level and no scale. The scale is inferred (BatteryView is stubbed in the restored code). If the user still sees the label on the Sound tab itself, ask what the tab shows.",
-      "reported": "issue #337"
+      "status": "needs-report",
+      "what": "2026-12-15 (issue #337, PairFree 0.24.2, Android 17, firmware 01.24): the Sound tab opens and stays on 'Reading the earbuds' although the equalizer is built for the model. The state reply is 55 bytes against the 38 the layout needs and splits by the layout (battery 07 00, firmware 01.24, serial, equalizer block 00 00 then 78 x9 and 00, colour 31, dual connections 00, low battery prompt 01, then ff). So a state arrived, yet the tab's 'known' flag is not set: Equalizer.reported() returns early when the report's gain count differs from the layout's bands or while a send is pending. Not found by reading: what SoundcoreEqualizer.read and SoundcoreBandEq.report return for this block (preset id 0, nine zero bands and a tenth at raw 00, which would be -12 dB, look odd for a flat curve). To do: run the user's reply through SoundcoreBandEq.report in a test and fix. | 2026-12-15 (fix/bose-soundcore-earfun, merged to main): cause found. The reply is read whole and the Sound tab's report gives the Signature preset (core SoundcoreReportTest); the text the user saw, \"Reading the earbuds\", is the Home tab's label while it has no battery, and the H30i's layout had no battery scale (its 07 was dropped). data/soundcore/devices.json gives A3012 the scale 10 from offset 1 (A3012AnalysisService.e1, A3012ProductModel: no override of getMaxBatteryLevelForPercent, default 10), and the same for D1402, D1404, D1406 and D1407, which had the same gap; SoundcoreTest.theH30isBatteryIsReadAndEveryLayoutWithOneHasAScale fails for any layout with a battery level and no scale. The scale is inferred (BatteryView is stubbed in the restored code). If the user still sees the label on the Sound tab itself, ask what the tab shows. | 2026-12-17: the Sound tab staying on reading does not reproduce from the reported bytes. On main and on the v0.24.2 tag (33bfd4af) the whole path (EarbudsConnection -> SoundcoreDriver.fed/shown -> EqEvent.REPORT -> EqOpener.report -> Equalizer.reported) takes the 55-byte reply in the device report to known=true with the Signature preset and eight 0.0 dB bands; the new end-to-end test H30iSoundTabTest passes on both trees. SoundcoreEqualizer.read (lines 118-128) reads the 12-byte block as preset id 0x0000 and curve [0 x9, -120]; SoundcoreEqScreen.preset and gainsDb give Soundcore Signature and eight 0.0 dB bands; BandEqTarget.reportedAs returns 8 gains, the 8 bands of the layout; Equalizer.reported (lines 290-305) sets known=true. The string the user quoted, 'Reading the earbuds', is R.string.reading in ConnectedScreen.kt:310 (Home tab, the battery-scale gap fixed on 2026-12-15) and ControlsScreen.kt:164 (Controls tab); the Sound tab uses R.string.eq_reading ('Reading the EQ from the earbuds...') in SoundScreen.kt:149-152. So the battery fix explains the Home label but code and the 0.24.2 report cannot decide what the user saw on the Sound tab or whether its EQ controls showed and did not reach the earbuds. The vendor app's A3012AnalysisService.e1 parses the same reply (battery 07, charging 00, firmware 01.24, preset 00 00 -> Signature, curve 78 x9 00) and PairFree rebuilds the recorded EQ writes byte for byte; nothing in the code keeps known false with this reply.",
+      "reported": "issue #337",
+      "needs": "A screenshot of the Sound tab and the Home tab while the Sound tab shows the reading text, and a fresh PairFree device report (Copy device report on the Device tab, from the newest release, whose report includes the connection log) taken with the H30i connected; ask which text is on the Sound tab: 'Reading the earbuds...' or 'Reading the EQ from the earbuds...', or whether the preset and curve are shown and changing a preset or band does not change the sound at all.",
+      "read": [
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore/SoundcoreEqualizer.kt",
+          "what": "read() lines 118-128 and optional() read the 12-byte equalizer field as a u16le preset id plus 10 curve bytes; for 00 00 78 x9 00 it gives preset 0 and curve [0 x9, -120]."
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore/SoundcoreEqScreen.kt",
+          "what": "preset() lines 67-68 maps preset 0 to the Soundcore Signature preset, gainsDb lines 71-75 returns eight rounded 0.0 dB bands, and layout() lines 27-40 gives the 8-band EqLayout the screen lists."
+        },
+        {
+          "path": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands/Soundcore.kt",
+          "what": "eqSource lines 292-303 builds SoundcoreBandEq + BandEqTarget for A3012 (SoundcoreEqSpec.of finds the model); fed and shown set host.extra to session.lastState and emit EqEvent.REPORT, which EqOpener collects."
+        },
+        {
+          "path": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/eq/EqOpener.kt",
+          "what": "open lines 56-75 builds the source and calls report(); report lines 76-90 runs source.reported(state.setting.gains) and Equalizer.reported; the init collector handles EqEvent.REPORT and OPEN."
+        },
+        {
+          "path": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/eq/Equalizer.kt",
+          "what": "open lines 261-283 starts known=false when target.reportsEq; reported lines 290-305 returns early only for a gain count other than layout.bands.size (8 here) or while a send is pending, so 8 gains set known=true."
+        },
+        {
+          "path": "android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/ui/SoundScreen.kt",
+          "what": "lines 149-152 show R.string.eq_reading ('Reading the EQ from the earbuds...') only while !eq.known && eq.target.reportsEq; ConnectedScreen.kt:310 uses the different R.string.reading ('Reading the earbuds...') on the Home tab."
+        },
+        {
+          "path": "android/core/src/test/kotlin/io/github/omegadestroyer/pairfree/eq/H30iSoundTabTest.kt",
+          "what": "end-to-end test with the 0.24.2 device-report reply (serial zeroed): connect, open the EQ before the reply arrives, then the state reply gives known=true, preset:Soundcore Signature and eight 0.0 dB bands; passes on main and on tag v0.24.2 (33bfd4af)."
+        },
+        {
+          "path": "docs/soundcore/PROTOCOL.md",
+          "what": "the H30i section (around lines 995-1010) records the official app recording, the battery scale and the earlier Home-tab reading explanation; updated 2026-12-17 with the Sound tab finding."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/eq",
+          "glob": "Equalizer\\.kt$",
+          "pattern": "gains\\.size != s\\.layout\\.bands\\.size",
+          "expect": "some"
+        },
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore",
+          "glob": "SoundcoreEqualizer\\.kt$",
+          "pattern": "public fun read\\(spec: SoundcoreEqSpec, state: SoundcoreState\\)",
+          "expect": "some"
+        },
+        {
+          "root": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands",
+          "glob": "Soundcore\\.kt$",
+          "pattern": "host\\.eq\\(EqEvent\\.REPORT\\)",
+          "expect": "some"
+        },
+        {
+          "root": "android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/ui",
+          "glob": "SoundScreen\\.kt$",
+          "pattern": "R\\.string\\.eq_reading",
+          "expect": "some"
+        },
+        {
+          "root": "android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/ui",
+          "glob": "(ConnectedScreen|ControlsScreen)\\.kt$",
+          "pattern": "R\\.string\\.reading",
+          "expect": "some"
+        },
+        {
+          "root": "android/core/src/test/kotlin/io/github/omegadestroyer/pairfree/eq",
+          "glob": "H30iSoundTabTest\\.kt$",
+          "pattern": "fun theH30isReportedReplyLeavesReading",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "earfun-free-pro-2-not-in-table",
@@ -8369,7 +9267,7 @@
         "JBL Endurance Peak 3 (2083, 2084, 212A, 212B)"
       ],
       "status": "needs-report",
-      "what": "2026-12-16 (issue #411, PairFree 0.24.1, Galaxy S25-class phone, Android 17): connection report: the classic socket fails at once, the GATT attempt on the classic address gets no answer for 10 s and the scan finds nothing ('not found over LE'). The earbuds list 66666666-6666-6666-6666-666666666666, 8a482a08-5507-42ac-b673-a88df48b3fc7, 81c2e72a and f8d1fbe4 (BES platform). The table holds two Endurance Peak 3 entries under one name (pids 2083 and 2084, 212A and 212B); the 0.24.1 scan took only the first entry's ids, the cause found for the Tune 520BT (registry jbl-le-no-answer-xiaomi-reports: JblAdvert.score and JblFinder now take the ids of every entry of the name, JblModels.sameName, built after 0.24.2 and in 0.30.0). Not confirmed that this is the cause for this unit: the report lists no advert counts.",
+      "what": "2026-12-16 (issue #411, PairFree 0.24.1, Galaxy S25-class phone, Android 17): connection report: the classic socket fails at once, the GATT attempt on the classic address gets no answer for 10 s and the scan finds nothing ('not found over LE'). The earbuds list 66666666-6666-6666-6666-666666666666, 8a482a08-5507-42ac-b673-a88df48b3fc7, 81c2e72a and f8d1fbe4 (BES platform). The table holds two Endurance Peak 3 entries under one name (pids 2083 and 2084, 212A and 212B); the 0.24.1 scan took only the first entry's ids, the cause found for the Tune 520BT (registry jbl-le-no-answer-xiaomi-reports: JblAdvert.score and JblFinder now take the ids of every entry of the name, JblModels.sameName, built after 0.24.2 and in 0.30.0). Not confirmed that this is the cause for this unit: the report lists no advert counts. | 2026-12-17: JblSpec.open now scans first (the 10 s classic-address wait in this report is gone; JblSpec.open, JblLeOpenTest) and JblFinder/JblScan accept the first advert matching any of the model's product ids with any CRC match (the phone's name's too, as JBL's qi.n.I does). The 0.30.0 connection report still confirms whether this unit advertises one of 2083/2084/212A/212B.",
       "needs": "A connection report from PairFree 0.30.0 (Copy connection report on the connect screen), which prints how many Harman adverts the scan saw and how many carried the model's product id.",
       "reported": "issue #411, 2026-12-16",
       "read": [

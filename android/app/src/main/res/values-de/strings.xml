@@ -776,7 +776,7 @@
     <string name="eq_jbl">Der Equalizer wird angezeigt, sobald die Kopfhörer oder Ohrhörer ihren melden. Bei manchen JBL-Modellen geht die JBL-App einen anderen Weg, den PairFree noch nicht sendet.</string>
     <string name="eq_bose">Bose-Ohrhörer und -Kopfhörer haben eine Klangregelung statt eines Equalizers mit Bändern nach Frequenz. Wo ein Modell eine hat, steht sie unten.</string>
     <string name="eq_nothing">PairFree zeigt den Equalizer, sobald die Ohrhörer ihr Modell gemeldet haben – bei den Modellen, die PairFree kennt.</string>
-    <string name="eq_qcy">PairFree zeigt den Equalizer, sobald die Ohrhörer ihren gemeldet haben. Die älteren QCY-Modelle auf JieLi-Chips speichern ihren Equalizer in einer Einstellung, die PairFree noch nicht sendet.</string>
+    <string name="eq_qcy">PairFree zeigt den Equalizer, sobald die Ohrhörer ihren gemeldet haben.</string>
     <string name="setting_anc_scene">Szene der Unterdrückung</string>
     <string name="setting_anc_scene_level">Stärke</string>
     <string name="setting_transparency_strength">Stufe der Transparenz</string>

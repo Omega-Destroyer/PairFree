@@ -790,7 +790,7 @@
     <string name="eq_jbl">Ekolayzır, kulaklıklar kendi ekolayzır ayarlarını bildirdiğinde gösterilir. Bazı JBL modelleri, JBL uygulamasının kullandığı ve PairFree\'nin henüz desteklemediği farklı bir yöntem kullanır.</string>
     <string name="eq_bose">Bose kulak içi kulaklıklarda frekans bantlarından oluşan bir ekolayzır yerine ton kontrolleri bulunur. Model desteklendiğinde bu kontroller aşağıda gösterilir.</string>
     <string name="eq_nothing">PairFree, bildiği modeller için kulaklıkların hangi model olduğunu söylediğinde ekolayzeri gösterir.</string>
-    <string name="eq_qcy">PairFree, kulaklıklar ekolayzır ayarlarını bildirdiğinde ekolayzırı gösterir. JieLi çipli eski QCY modellerinde ekolayzır, PairFree\'nin henüz desteklemediği bir yöntemle ayarlanır.</string>
+    <string name="eq_qcy">PairFree, kulaklıklar ekolayzır ayarlarını bildirdiğinde ekolayzırı gösterir.</string>
     <string name="setting_anc_scene">Gürültü engelleme sahnesi</string>
     <string name="setting_anc_scene_level">Kuvvet</string>
     <string name="setting_transparency_strength">Şeffaflık düzeyi</string>

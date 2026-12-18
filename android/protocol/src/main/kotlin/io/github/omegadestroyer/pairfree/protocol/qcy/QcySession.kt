@@ -79,6 +79,8 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
         // The EQ: the characteristic on models that have it, and the parametric EQ on those that answer for it.
         if (model?.eq != null) {
             add(GattEnvelope.read(QcyWire.EQ_SHORT))
+            // An older JieLi model's multi-EQ (its panel has a top-level Q) is read as QCY's item 20, then 22 (JLDeviceImpl.getEQInfoFQG).
+            if (model.protocol == QcyProtocol.JIELI && model.eq.defaultQs.isNotEmpty()) add(request(QcyItem.MULTI_EQ))
             add(request(QcyItem.MULTI_EQ_2))
             if (model?.eq?.paramPresets.orEmpty().isNotEmpty()) add(request(QcyItem.MAX_EQ_COUNT))
         }
@@ -290,19 +292,32 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
     /**
      * One of the model's parametric presets (`preset_params`), written as QCY's app writes it (`QCYConnectManager.setEQWtihQFG`): the earbuds' own EQ item, the preset's
      * `id` as the EQ index where the panel gives one (else QCY's custom index), the panel's master gain (else minus the highest gain), and the preset's bands, padded with
-     * empty ones to the slots the earbuds reported. Null for a name that is not one, before the earbuds have answered for their parametric EQ, and for a preset with more
-     * bands than the earbuds have slots.
+     * empty ones to the slots the earbuds reported on QCY's own protocol, not on older JieLi models (JLDeviceImpl.setEQWtihQFG sends only the preset's bands). Null for a
+     * name that is not one, before the earbuds have answered for their parametric EQ, and for a preset with more bands than the earbuds have slots.
      */
     override fun eqPreset(name: String): List<ByteArray>? {
         val preset = model?.eq?.paramPresets?.firstOrNull { it.name == name } ?: return null
         val p = parametric ?: return null
         if (preset.bands.size > maxOf(p.slots, p.bands.size) || preset.bands.size > (maxEq ?: Int.MAX_VALUE)) return null
-        val bands = preset.bands.map { QcyParametric.Band(it.hz, hundredths(it.gainDb), hundredths(it.q), if (p.item == QcyItem.MULTI_EQ_2) it.type else null) }
+        val item = writeItem()
+        val bands = preset.bands.map { QcyParametric.Band(it.hz, hundredths(it.gainDb), hundredths(it.q), if (item == QcyItem.MULTI_EQ_2) it.type else null) }
         val master = preset.masterDb?.let(::hundredths) ?: -(preset.bands.maxOf { it.gainDb }.coerceAtLeast(0.0).let(::hundredths))
-        val next = p.copy(index = preset.id?.takeIf { it in 1..126 } ?: EQ_CUSTOM, masterHundredths = master, bands = bands)
+        val next = p.copy(item = item, index = preset.id?.takeIf { it in 1..126 } ?: EQ_CUSTOM, masterHundredths = master, bands = bands)
         parametric = next
-        readBacks += request(p.item)
-        return listOf(GattEnvelope.write(QcyWire.COMMAND_SHORT, QcyPacket.build(QcyEntry(p.item, next.bytes()))))
+        readBacks += request(item)
+        return listOf(GattEnvelope.write(QcyWire.COMMAND_SHORT, QcyPacket.build(QcyEntry(item, next.bytes(pad = model?.protocol != QcyProtocol.JIELI)))))
+    }
+
+    /**
+     * The item a parametric EQ write goes as. An older JieLi control panel without a top-level filter-type list (`iitType`) is written by QCY's app as item 20 (32),
+     * six bytes a band, with no types (`QCYConnectManager.setEQData`: `TextUtils.isEmpty(customEQJson.optString("iitType"))` -> `JLDeviceImpl.setEQWtihQFG`); the
+     * importer turns an absent `iitType` into band type 255. Other models write the item they answered for.
+     */
+    private fun writeItem(): Int {
+        val eq = model?.eq
+        val untyped = model?.protocol == QcyProtocol.JIELI && !eq?.defaultQs.isNullOrEmpty() && eq?.paramPresets?.isNotEmpty() == true &&
+            eq.paramPresets.all { preset -> preset.bands.all { it.type == 255 } }
+        return if (untyped) QcyItem.MULTI_EQ else parametric?.item ?: QcyItem.MULTI_EQ
     }
 
     private fun hundredths(v: Double): Int = (if (v < 0) v * 100 - 0.5 else v * 100 + 0.5).toInt()
@@ -327,14 +342,15 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
         val clamped = gains.map { it.coerceIn(-spec.maxDb, spec.maxDb) }
         parametric?.let { p ->
             if (clamped.size != p.bands.size) return null
-            val next = p.copy(index = EQ_CUSTOM, masterHundredths = -(clamped.maxOrNull() ?: 0).coerceAtLeast(0) * 100,
+            val item = writeItem()
+            val next = p.copy(item = item, index = EQ_CUSTOM, masterHundredths = -(clamped.maxOrNull() ?: 0).coerceAtLeast(0) * 100,
                 bands = p.bands.mapIndexed { i, b ->
                     val t = tune?.get(i)
                     b.copy(hz = t?.hz ?: b.hz, gainHundredths = clamped[i] * 100, qHundredths = t?.let { hundredths(it.q) } ?: b.qHundredths)
                 })
             parametric = next
-            readBacks += request(p.item)
-            return listOf(GattEnvelope.write(QcyWire.COMMAND_SHORT, QcyPacket.build(QcyEntry(p.item, next.bytes()))))
+            readBacks += request(item)
+            return listOf(GattEnvelope.write(QcyWire.COMMAND_SHORT, QcyPacket.build(QcyEntry(item, next.bytes(pad = model?.protocol != QcyProtocol.JIELI)))))
         }
         if (graphic == null || clamped.size != spec.bands) return null
         graphic = EQ_CUSTOM to clamped
@@ -1117,14 +1133,15 @@ public data class QcyParametric(val item: Int, val index: Int, val masterHundred
     /** Items 22 and the left and right ones (46, 47) carry a filter type after each band. */
     private fun typedItem(): Boolean = item == QcyItem.MULTI_EQ_2 || item == QcyItem.MULTI_EQ_LEFT || item == QcyItem.MULTI_EQ_RIGHT
 
-    public fun bytes(): ByteArray {
+    public fun bytes(pad: Boolean = true): ByteArray {
         val out = mutableListOf(index, masterHundredths and 0xFF, (masterHundredths shr 8) and 0xFF)
         for (b in bands) {
             out += listOf(b.hz and 0xFF, (b.hz shr 8) and 0xFF, b.gainHundredths and 0xFF, (b.gainHundredths shr 8) and 0xFF, b.qHundredths and 0xFF, (b.qHundredths shr 8) and 0xFF)
             if (typedItem()) out += (b.type ?: 0)
         }
-        // The slots the earbuds reported beyond these hold nothing: QCY's app sends them as empty bands (frequency 0, gain 0, Q 0, type 255).
-        repeat(slots - bands.size) {
+        // On QCY's own protocol the slots the earbuds reported beyond these hold nothing: QCY's app sends them as empty bands (frequency 0, gain 0, Q 0, type 255).
+        // JieLi's app (JLDeviceImpl.setEQWtihQFG) sends only the bands given.
+        if (pad) repeat(slots - bands.size) {
             repeat(6) { out += 0 }
             if (typedItem()) out += 255
         }

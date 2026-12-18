@@ -859,7 +859,7 @@
     <string name="eq_jbl">O equalizador aparece quando os fones informam o deles. Em alguns modelos JBL, ele funciona de outro jeito no app da JBL, que o PairFree ainda não envia.</string>
     <string name="eq_bose">Os fones Bose têm um controle de tom, e não um equalizador de bandas por frequência. Quando o modelo tem um, ele aparece abaixo.</string>
     <string name="eq_nothing">O PairFree mostra o equalizador quando os fones informam qual modelo são, para os modelos que ele conhece.</string>
-    <string name="eq_qcy">O PairFree mostra o equalizador quando os fones informam o deles. Os modelos QCY mais antigos com chips JieLi guardam o equalizador em uma configuração que o PairFree ainda não envia.</string>
+    <string name="eq_qcy">O PairFree mostra o equalizador quando os fones informam o deles.</string>
     <string name="setting_anc_scene">Cena de cancelamento de ruído</string>
     <string name="setting_anc_scene_level">Intensidade</string>
     <string name="setting_transparency_strength">Nível de transparência</string>

@@ -143,12 +143,13 @@ def personal_test(layout):
     }
 
 
-def parametric_presets(layout, taken):
+def parametric_presets(layout, taken, assign_ids=False):
     """The presets of a panel whose own bands differ from the model's (each lists its frequencies, Qs, gains and filter types): QCY's app writes one as the parametric EQ
     (QCYConnectManager.setEQWtihQFG / setEQWtihQFG2) with the preset's `id` as the EQ index when it has one, the panel's `mastergain` as the master gain, and each band's
-    `iitType` (255 where the panel gives none). Presets already offered as curves on the model's own bands (`taken`) are left out, as is a second one of the same name."""
+    `iitType` (255 where the panel gives none). On a JieLi model a panel entry without an `id` gets its place in `sys_eq` from 1, as ControlpanelJSONManager.analyseEQJSON
+    puts it there. Presets already offered as curves on the model's own bands (`taken`) are left out, as is a second one of the same name."""
     out = []
-    for p in layout.get("sys_eq", []):
+    for index, p in enumerate(layout.get("sys_eq", [])):
         name = p.get("name")
         if name in taken or any(o["name"] == name for o in out) or not p.get("freq") or not p.get("q"):
             continue
@@ -167,8 +168,11 @@ def parametric_presets(layout, taken):
         # One string per preset keeps the file short: each band as hertz, gain in dB, Q and filter type, joined by "/", the bands by spaces.
         bands = " ".join("%d/%s/%s/%d" % (hz[i], gains[i], qs[i], types[i] if i < len(types) else 255) for i in range(n))
         entry_ = {"name": name, "bands": bands}
-        if int(p.get("id") or 0) > 0:
-            entry_["id"] = int(p["id"])
+        preset_id = int(p.get("id") or 0)
+        if assign_ids and preset_id <= 0 and "id" not in p:
+            preset_id = index + 1
+        if preset_id > 0:
+            entry_["id"] = preset_id
         if p.get("mastergain") is not None:
             try:
                 entry_["master"] = float(p["mastergain"])
@@ -256,7 +260,7 @@ def custom_q(layout):
     return values if len(values) == layout["count"] and all(v > 0 for v in values) else None
 
 
-def features(panel):
+def features(panel, assign_ids=False):
     out = {}
     layouts = (panel.get("data") or {}).get("controlPanel", {}).get("layouts", [])
     for l in layouts:
@@ -272,7 +276,7 @@ def features(panel):
             gains = preset_gains(l, out["eq"])
             if gains:
                 out["eq"]["preset_gains"] = gains
-            params = parametric_presets(l, [g["name"] for g in gains])
+            params = parametric_presets(l, [g["name"] for g in gains], assign_ids)
             if params:
                 out["eq"]["preset_params"] = params
             personal = personal_test(l)
@@ -378,7 +382,7 @@ def entry(product, panel):
         if n and n.lower() not in [x.lower() for x in names]:
             names.append(n)
     d = {"vendor_id": v, "name": name(product["title"]), "names": names, "family": family(v), "protocol": protocol(v), "kind": kind(v)}
-    f = features(panel)
+    f = features(panel, protocol(v) == "jieli")
     for key in ("anc", "jieli_noise", "eq", "touch", "balance", "sleep_timer", "fit_test", "settings"):
         if key in f:
             d[key] = f[key]

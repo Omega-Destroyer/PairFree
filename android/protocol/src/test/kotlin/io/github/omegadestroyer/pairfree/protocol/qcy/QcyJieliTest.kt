@@ -333,6 +333,63 @@ class QcyJieliTest {
         assertNull(QcyJieliSession(ht16).eqPreset("Default"))
     }
 
+    /**
+     * Issues #35 and #75: the T13 ANC2's control panel is a multi-EQ model (top-level `q` and `freq`), so QCY's app reads its bands as QCY's item 20 (32), then
+     * item 22 (34) (`JLDeviceImpl.getEQInfoFQG`). It writes a preset with bands of its own as item 20 under the preset's id from 1 (`analyseEQJSON`), the
+     * panel's master gain, and only the preset's bands (no padding: `JLDeviceImpl.setEQWtihQFG`). Built from the panel (18294) and QCY's app 4.0.7, not recorded.
+     */
+    @Test
+    fun theT13sMultiEqIsReadAndWrittenAsItem20() {
+        val s = QcyJieliSession(t13)
+        val start = s.start().map(::frame)
+        val asks = start.filter { it.command && it.opcode == JieliWire.CUSTOM }.map { hex(it.payload) }
+        val at20 = asks.indexOf("fe0120")
+        val at22 = asks.indexOf("fe0122")
+        assertTrue(at20 >= 0 && at22 > at20, "item 20 is asked before 22: $asks")
+        assertTrue(asks.contains("fe0144"))
+        assertTrue(start.all { s.allowed(GattEnvelope.write(JieliWire.WRITE_SHORT, it.bytes())) })
+        // The earbuds' answer to item 20: index 0, master 0, the panel's ten flat bands (frequency, gain 0, Q in hundredths).
+        val flatBands = "1e0000006400" + "3c0000006400" + "c80000009600" + "2c0100009600" + "f40100009600" +
+            "080700007800" + "280a00004600" + "641900004600" + "e02e00004600" + "803e00004600"
+        s.receive(answer(JieliWire.CUSTOM, ("203f00" + "0000" + flatBands).hexBytes()))
+        val eq = s.eq!!
+        assertTrue(eq.custom)
+        assertEquals(t13.eq!!.freqs, eq.freqs)
+        assertEquals(List(10) { 0 }, eq.gains)
+        assertEquals(t13.eq.defaultQs, eq.qs)
+        // A curve of the user's own: item 20 under 255 with the earbuds' ten bands, master 0 and no padding.
+        val custom = frame(s.eqCustom(List(10) { 0 })!!.single())
+        assertEquals("203fff0000" + flatBands, hex(custom.payload))
+        assertEquals("fe0120", hex(frame(s.takeReadBacks().single()).payload))
+        // Heavy Bass: id 3 (third in the panel), master -4.8 dB (-480: 20 fe), four bands of six bytes each, no empty slots.
+        val heavy = frame(s.eqPreset("Heavy Bass")!!.single())
+        assertEquals(JieliWire.CUSTOM, heavy.opcode)
+        assertEquals("201b0320fe" + "3c00f4011e00" + "c8003efe9600" + "2c0138ff9600" + "f4016aff9600", hex(heavy.payload))
+        assertTrue(s.allowed(GattEnvelope.write(JieliWire.WRITE_SHORT, heavy.bytes())))
+        assertEquals("fe0120", hex(frame(s.takeReadBacks().single()).payload))
+        // Default id 1, nine bands; Classic id 6, six bands: the length byte follows the preset's own band count.
+        val default = hex(frame(s.eqPreset("Default")!!.single()).payload)
+        assertTrue(default.startsWith("20390120fe"), default.take(12))
+        val classic = hex(frame(s.eqPreset("Classic")!!.single()).payload)
+        assertTrue(classic.startsWith("20270620fe"), classic.take(12))
+        // Even if the earbuds answer item 22 too (typed bands), the panel without a top-level type list is written as item 20, without types (setEQData's iitType check).
+        val both = QcyJieliSession(t13)
+        both.start()
+        val typed = flatBands.chunked(12).joinToString("") { it + "02" }
+        both.receive(answer(JieliWire.CUSTOM, ("224900" + "0000" + typed).hexBytes()))
+        assertEquals("20" + "1b" + "0320fe" + "3c00f4011e00" + "c8003efe9600" + "2c0138ff9600" + "f4016aff9600", hex(frame(both.eqPreset("Heavy Bass")!!.single()).payload))
+        // A panel with top-level types (H3 Lite, 16758) still writes its typed item 22 with the bands' types.
+        val typedPanel = QcyJieliSession(QcyModels.of(16758)!!)
+        typedPanel.start()
+        val h3Bands = flatBands.chunked(12).joinToString("") { it + "02" }
+        typedPanel.receive(answer(JieliWire.CUSTOM, ("224900" + "0000" + h3Bands).hexBytes()))
+        val h3 = hex(frame(typedPanel.eqPreset("Heavy Bass")!!.single()).payload)
+        assertTrue(h3.startsWith("2249") && h3.endsWith("02"), h3.take(16))
+        // The models whose panel has no multi-EQ keep JieLi's attribute 4 only; the newer JieLi models keep their item 22.
+        assertTrue(QcyJieliSession(QcyModels.of(6519)!!).start().map(::frame).none { it.opcode == JieliWire.CUSTOM && hex(it.payload) == "fe0120" })
+        assertTrue(QcyJieliSession(QcyModels.of(32891)!!).start().map(::frame).none { it.opcode == JieliWire.CUSTOM && hex(it.payload) == "fe0120" })
+    }
+
     /** A hold the panel does not list is offered when the earbuds' own key table reports the hold keys (issue #35: the T13 ANC2's report holds keys 9 and 10). */
     @Test
     fun aHoldTheEarbudsReportIsOfferedEvenWhenThePanelDoesNotListIt() {

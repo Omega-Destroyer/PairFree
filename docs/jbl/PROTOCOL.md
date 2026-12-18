@@ -93,13 +93,19 @@ after the product id comes a two-byte word whose bits say which fields follow (b
 and 13 the phones' name CRCs, 12 the address CRC, 11 the address and more), then those fields in
 that order (`qi.b`, BroadcastParse). PairFree reads both layouts.
 
-PairFree first connects over LE to the classic address itself, since JblTray found the Tune
-Flex 2 answers there, and needs no scan for that. Only if that fails within 10 s does it scan,
-for at most 10 s, and take the advert with the model's product id that comes from the classic
-address, carries the CRC of the classic address in bytes 7–8, or carries this phone's name
-CRC; with only name CRCs it takes a device only when exactly one matched. Scanning needs
-Android's BLUETOOTH_SCAN permission: PairFree declares it never used for location, asks for it
-only when the user opens a JBL model, and keeps nothing it saw.
+PairFree scans first, as JBL's app does (`qi.n`, then `LiveManager.onFound`): the app finds the
+LE side by its advert and connects to the address the advert came from, never to the classic
+address. PairFree's scan (`JblFinder`, `JblScan`) ends at once at the first advert whose
+product id is the model's (any entry of its name) and that comes from the classic address
+itself, carries the CRC of the classic address in bytes 7–8, or carries this phone's name CRC;
+JBL's app takes a phone-name CRC match the moment it arrives (`qi.n.I`) and stops the scan.
+Before it scanned first, PairFree spent 10 s trying the classic address, which answers only
+where the earbuds' LE side shares it (the Tune Flex 2, JblTray), and then the whole 10 s of the
+scan when only the phone's name CRC matched: 20 to 30 s for a first connection (issues #327,
+#368). The classic address is now the fallback where scanning is refused or finds no advert,
+and the LE address a scan found is tried first the next time (`le_addresses`, 0.30.0). Scanning
+needs Android's BLUETOOTH_SCAN permission: PairFree declares it never used for location, asks
+for it only when the user opens a JBL model, and keeps nothing it saw.
 
 ## 4. Commands
 
@@ -796,8 +802,8 @@ the descriptor write), and only after the discovery ask for the high connection 
 (Skullcandy's `n3`, up to three times). PairFree's `GattLink` now gives the link 10 s and the rest of the opening (discovery, the MTU, the subscription) 15 s from the moment the link is up, asks for
 the discovery again after 5 s of silence (twice, the second time after a refresh of Android's cache) and retries a status 133 for every brand; before, one 10 s budget covered all of it, which the reports of
 issues #140 and #327 show running out on phones where the link took seconds to come up or Android never called back after the discovery. The scan for the LE side (`JblFinder`) falls back to a scan with no
-filters when the filtered one fails (JBL's `qi.n.F`, "fallbackToUnfilteredScan") or shows no Harman advert in 4 s, and logs how many Harman adverts it saw. None of this has been seen to cure a phone: the
-Xiaomi reports (#96, #140, #325, #327) show a link that comes up and goes silent, or never comes up, and no recording of the vendor's app exists for them.
+filters when the filtered one fails (JBL's `qi.n.F`, "fallbackToUnfilteredScan") or shows no Harman advert in 4 s, and logs how many Harman adverts it saw. It ends at the first advert matching by the phone's
+name too, and the classic address is only the fallback (section 3). None of this has been seen to cure a phone: the Xiaomi reports (#96, #140, #325, #327) show a link that comes up and goes silent, or never comes up, and no recording of the vendor's app exists for them.
 
 **The LE Audio classes (read 2026-12-11, issue #247).** The Tune 670NC, 770NC and the Tour Pro 3 (`le_audio` in `devices.json`; the product list's `@lea`) are found by JBL's app in one of two ways (`hh.g.n`): in the
 phone's A2DP-connected list (`PROTOCOL_SPP`, the serial link of `gi.a.w`) or in the LE Audio profile's connected devices, group by group (`PROTOCOL_LEA`, `gi.a.w` sets the LE address of the lead earbud, then of the other,
@@ -1051,9 +1057,24 @@ unstable sort: median-of-three pivots, branchless partitions, heapsort past a de
 version's `qsort` may order such bands differently, as JBL's app on it would too.
 
 **The curve.** JBL's app sets the sample rate to 48 kHz and passes the category through Harman's adapter, which moves
-JBL's preset numbers 0 to 99 up by one; a curve of the user's own goes as Harman's custom EQ, 103. Each band becomes
-`PeqBandInfo`: its frequency, gain and bandwidth (frequency over Q, in single precision), each printed and read
-back as a double (`Converter.getFloatAsDouble`); the master gain is the curve's left gain. The library makes, per
+JBL's preset numbers 0 to 99 up by one (`ih.b.e` on the older entry leaves 0 to 10 and 80 to 85, maps 201 to 102 and
+202 to 104, and sends the rest, 230 among them, as 103; `ih.b.d` maps 102 back to 201, 104 to 202 and the rest to 230).
+For a curve of the user's own, the category and the extra data's payload id depend on which of Airoha's two
+entry points the model's control class calls. `LiveBuds3Control` (the Live Buds 3), `WaveBeam2Control`,
+`VibeBeam2Control` and `EnduranceRace2Control` call `gi.c.G1` (`AirohaEQControl.setEQSettings2`) for every curve: the
+curve is an `EQSettings2` whose category is `EQSettings2.CUSTOMIZED_EQ`, 230 (`op.i` calls `setCategory(230)`; a preset
+keeps JBL's number), and `G1` flattens it into an `AirohaEQPayload` with Gson. `EQSettings2` has no `index`, so
+`AirohaEQPayload.index` keeps its default -1, which is the payload id in `PeqUiExtDataStru` (for presets too; Gson was
+read, not run). The other classes (`QuantumTwsControl`, `QuantumAirTwsControl`, `Quantum910Control`, and the
+`ReflectAeroControl`, `Tune670ncControl`, `Tune675ncControl`, `Tune770ncControl` and `LiveFree2Control` classes for
+every category but 201) call the older `gi.c.F1` (`AirohaEQControl.setEQSetting`) with an `EQPayload` whose `index` is
+the mapped category (103 for a curve of the user's own) and sample rate 44100; `ReflectAeroControl`, `Tune670ncControl`,
+`Tune675ncControl` and `Tune770ncControl` call `G1` for category 201 (PersoniFi), and `LiveFree2Control` calls
+`gi.c.j0` for it. PairFree writes the `G1` form (category 230, payload id -1, sample rate 48000) on the models marked
+`eq_settings2` in `data/jbl/devices.json` (the Live Buds 3, issue #4); on the other Airoha models it keeps its earlier
+bytes (category 103, payload id 0, sample rate 48000) for now. Each band becomes `PeqBandInfo`: its frequency, gain and
+bandwidth (frequency over Q, in single precision), each printed and read back as a double
+(`Converter.getFloatAsDouble`); the master gain is the curve's left gain. The library makes, per
 sample rate (44.1 and 48 kHz, and on the AB158x also 88.2 and 96), the band count, each stage's `b0`, `b1`, `b2`, `a1`
 and `a2` as 32-bit numbers in two shorts (high first; Q23 and Q22 values scaled to 2^31 and 2^30) and the master
 gain in Q26, after scaling each stage so the running response stays within range (a headroom of 1.19, and 18.0618 dB
@@ -1065,7 +1086,8 @@ chips take every curve, presets included, into custom slot 0, and on category 1 
 enabled.
 
 **The write** (`UpdateAndSavePeqData` with save on), each step waiting for the answer to the one before; any step
-that fails ends it:
+that fails ends it. A step that is not relayed takes any frame that is not a command and carries its command's id
+(`PeqStage.handleRespOrInd` checks the id, not the type):
 1. `0E2B` (sync of the UI data with the firmware): the UI data, then the peak in hundredths of a dB (four bytes). No
    answer awaited.
 2. `0E03` (real-time PEQ): `00`, the block count (two bytes), `00 00`, then per rate its id (1 44.1 kHz, 2 48, 5 88.2,
@@ -1075,8 +1097,10 @@ that fails ends it:
    destination, then the whole frame; the answer comes as an indication of `0D01` holding the other earbud's frame):
    the UI data at `EF00` plus the slot (keep-rescale 1, four zero bytes, then ten bands of 18 bytes: enabled, type 2,
    then frequency, gain, bandwidth and Q in hundredths, four bytes each), the extra data at `EF10` plus the slot
-   (category, payload id 0, sample rate 48000, four bytes each; the band count, two; the master gain in hundredths,
-   four) and the peak at `EF20` plus the slot (hundredths of a dB, four bytes).
+   (category, payload id, sample rate 48000, four bytes each; on the older entry a curve of the user's own is category
+   103 with payload id 0, and on the `eq_settings2` models category 230 with payload id -1, written `FF FF FF FF`;
+   then the band count, two; the master gain in hundredths, four) and the peak at `EF20` plus the slot (hundredths of
+   a dB, four bytes).
 5. NV key reads (`0A00`, the key and 1000): the audio path (`F233`, or `E401` on the AB158x and on an AB1568 or
    AB1565 whose NVDM version, NV key `1001`, is above 1), whose first entry with a zero second field names the PEQ
    subset's key (else the group base, `F234` or `E402`); then the subset: a count, then per group its entries (a count,
@@ -1091,7 +1115,7 @@ that fails ends it:
 Headphones (Airoha's `HEADSET`) skip the relays and step 3. Airoha's SDK also has an NV reclaim stage for the AB1562;
 its manager never queues it (checked: no code outside `PeqStageReclaimNvkeyRelay` names `PeqStageReclaimNvkey`), so PairFree sends none. The SDK reads the curve back (`AirohaPEQControl.getRunningEQSetting`, `GetUiDataThread`), and PairFree does too (2026-12-12, `jbl-airoha-peq-readback`; `JblPeqReadTest`):
 the audio path and subset as in step 5, the group in use with `0901` module 0 (a 1-based position in the subset), and for a custom group (a record whose coefficient key is custom slot 0 to 3) its UI data (`EF00` plus the slot, five header bytes and ten bands of 18 bytes: enabled, type, frequency, gain, bandwidth and Q in hundredths) and its extra data (`EF10` plus the slot: category, payload id, sample rate, band count, master gain in hundredths, 18 bytes).
-A group outside the custom slots is a preset by its position, which is Airoha's category (JBL's moved up one). On the chips that keep every curve in slot 0 the extra data's category says what is in it: 1 to 100 a preset (JBL's less one), 101 to 104 a curve of the user's own, shown with the bands and the master gain. The read follows the first battery poll (its answers are NV key data that name no key, so it waits until the connection's reads are answered)
+A group outside the custom slots is a preset by its position, which is Airoha's category (JBL's moved up one). On the chips that keep every curve in slot 0 the extra data's category says what is in it: 1 to 100 a preset (JBL's less one), 101 to 104 or 230 (`EQSettings2.CUSTOMIZED_EQ`, which the `eq_settings2` write leaves) a curve of the user's own, shown with the bands and the master gain. The read follows the first battery poll (its answers are NV key data that name no key, so it waits until the connection's reads are answered)
 and gives way to a write of the user's; the Sound tab follows it (`JblEqSpec.reports`).
 
 ### 11.3 Airoha's PEQ on protocol 4

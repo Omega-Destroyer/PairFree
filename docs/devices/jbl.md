@@ -8,11 +8,12 @@ Endurance Peak 4 (issue #86).
 
 PairFree lists JBL headphones and earbuds among your paired devices when their Bluetooth name
 is one of the models below. Most of them take their settings over Bluetooth LE rather than the
-classic connection the sound uses. PairFree first tries them at their own Bluetooth address;
-JblTray found the Tune Flex 2 answers there. If a model does not, PairFree has to look for it
-nearby, which Android allows only with the "Nearby devices" permission to scan. PairFree asks
-for it only when you open a JBL model, uses it only for that search, and declares to Android
-that it never uses it for your location. Without it, PairFree still tries the direct way.
+classic connection the sound uses. PairFree looks for them nearby, as JBL's own app does, and
+connects at the address their advertisement comes from; if scanning is refused or finds nothing,
+it still tries them at their own Bluetooth address (JblTray found the Tune Flex 2 answers
+there). Android allows the search only with the "Nearby devices" permission to scan. PairFree
+asks for it only when you open a JBL model, uses it only for that search, and declares to
+Android that it never uses it for your location.
 
 What it shows, where JBL's app shows it for the model:
 - **Home:** the battery (each earbud and the case, or one for headphones), and noise control:

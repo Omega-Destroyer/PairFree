@@ -258,6 +258,32 @@ class JblTest {
         assertEquals(setOf("JBL Tune 520BT", "JBL Tune 530BT", "JBL Endurance Peak 3"), JblModels.ALL.groupBy { it.name }.filterValues { it.size > 1 }.keys)
     }
 
+    @Test
+    fun anAdvertMatchedOnlyByThePhonesNameEndsTheScanAtOnce() {
+        // Issue #327 (Wave Buds 2, 0.23.1): the scan ran its full 10 s (+10018..+20039) only because the advert carried no classic address CRC.
+        // JBL's app takes the first advert whose product id is the model's and whose CRC matches, the phone's name CRC included (qi.n.I).
+        val wave = model("JBL Wave Buds 2")
+        val classic = "AA:BB:CC:DD:EE:FF"
+        val phone = "Xiaomi 2602EPTC0G"
+        val crc = JblAdvert.crc16(phone.encodeToByteArray())
+        fun classicAdvert(pid: Int, source1: Int) =
+            byteArrayOf(pid.toByte(), (pid shr 8).toByte(), 1, source1.toByte(), (source1 shr 8).toByte(), 0, 0, 0, 0, 0)
+        val scan = JblScan(wave, classic, phone)
+        assertTrue(scan.offer(classicAdvert(0x2100, crc), "11:22:33:44:55:66"), "the phone's name CRC ends the scan at the first advert")
+        assertEquals(1, scan.ours)
+        // An advert of another model, or one with neither CRC matching, does not end it; the model's product id is still counted.
+        val other = JblScan(wave, classic, phone)
+        assertFalse(other.offer(classicAdvert(0x210E, crc), "11:22:33:44:55:66"))
+        assertEquals(0, other.ours)
+        assertFalse(other.offer(classicAdvert(0x2100, 0), "11:22:33:44:55:66"))
+        assertEquals(1, other.ours)
+        assertEquals(2, other.seen)
+        // The Tune 520BT's other entry (20F7) with the phone's name CRC ends its scan too (issues #325, #395).
+        val tune = JblScan(model("JBL Tune 520BT"), classic, phone)
+        assertTrue(tune.offer(classicAdvert(0x20F7, crc), "11:22:33:44:55:66"))
+        assertEquals(1, tune.ours)
+    }
+
     /** A protocol 4 answer as JBL's app reads it: identifier, command, one packet, length, status 0, then [records]. */
     private fun p4Reply(command: Int, records: String): ByteArray {
         val payload = "0000$records".hexBytes()

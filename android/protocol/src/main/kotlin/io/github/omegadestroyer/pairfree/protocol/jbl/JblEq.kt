@@ -40,6 +40,14 @@ public data class JblEqSpec(
     val halveCustomUntil: String? = null,
     /** The sample rates Airoha's PEQ is worked out for on protocol 4's Airoha-library models (eqLibInfo.sampleRates). */
     val airohaRates: List<Int> = emptyList(),
+    /**
+     * True on the Airoha models whose control class in JBL's app writes the EQ through Airoha's EQSettings2 entry
+     * (`AirohaEQControl.setEQSettings2`, `gi.c.G1`: LiveBuds3Control and the other classes that only call G1), not the
+     * older EQSettings one (`F1`). There a curve of the user's own keeps EQSettings2.CUSTOMIZED_EQ (230) and the extra
+     * data's payload id is -1 (EQSettings2 has no payload id; the SDK's copy leaves AirohaEQPayload.index at its
+     * default), where the older entry sends 103 and 0 (docs/jbl/PROTOCOL.md section 11.2).
+     */
+    val eqSettings2: Boolean = false,
 ) {
     /**
      * The command each model's control class sends (docs/jbl/PROTOCOL.md section 11): A2 ([A2], or [A2_Q10] with Q in

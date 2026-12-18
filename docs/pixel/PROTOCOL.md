@@ -57,8 +57,17 @@ stream), 2 channel id, 3 service id (fixed32), 4 method id (fixed32), 5 payload,
 `maestro_pw.Maestro` hashes to `7EDE71EA` and `WriteSetting` to `9E8C9A1D`, the ids OpenControl saw a Pro 2 receive.
 
 The phone reaches the earbuds on one of six channels (pbpctrl): 18, 19, 21 (Maestro A to the case, left, right),
-23, 24, 26 (Maestro B to the same). The frame's address is the channel's pair: channel 18 is `00 2B`. pbpctrl, like
-the app, sends GetSoftwareInfo on each with call id `FFFFFFFF` and keeps the one that answers. Other calls use call id 0.
+23, 24, 26 (Maestro B to the same). The frame's address is the channel's pair: channel 18 is `00 2B`. pbpctrl sends
+GetSoftwareInfo on each with call id `FFFFFFFF` and keeps the one that answers; PairFree does the same, in that order.
+
+Google's app sends no GetSoftwareInfo request. `gnf.i()` opens a pending unary call on each of the four bud channels
+(Maestro A and B to the left and right core: 19, 21, 24, 26), and `gkn.b()` calls it before connecting; no request
+bytes go out. The Buds send their unsolicited GetSoftwareInfo response (call id `FFFFFFFF`) 22–102 ms after the
+RFCOMM connection (OpenControl CAP-059), and `gnd.c` logs "SoftwareInfo received from %d". The responding core becomes
+the primary route ("Update primary to %d") unless the response's field 6 is set (not-primary; `gnd.c` returns before
+setting the route). Every later Maestro request goes to the primary route: OpenControl's 117 logs have no request on
+the case channels 18/23, its 80 logs have 0 GetSoftwareInfo requests to 295 responses, and a fresh client needs no
+opening request (its first request is ReadSetting 4:16 after the announcement). Other calls use call id 0.
 
 ### 2.2 Plain frames (2020, A-Series)
 
@@ -78,11 +87,15 @@ The app's callers name the group plus one (gjv.m sends `i - 1`); the wire has 13
 
 ## 3. Connecting
 
-Maestro (pbpctrl, the app's gnu and its Maestro handlers):
-1. GetSoftwareInfo on each channel; the one that answers is used from then on.
-2. GetHardwareInfo, SubscribeRuntimeInfo and SubscribeToSettingsChanges, then ReadSetting for each setting.
+Maestro (Google's app: `gnf`, `gnd`, `gkn`, `gok` and the Maestro handlers):
+1. Before connecting, `gnf.i()` opens pending GetSoftwareInfo calls on the four bud channels and sends no request (section 2.1); the Buds' unsolicited response sets the primary route unless field 6 is set (`gnd.c`).
+2. On the primary route: SubscribeToSettingsChanges, SubscribeRuntimeInfo, GetHardwareInfo and SetWallclock (payload `1:<epoch ms>`, once per connection; OpenControl CAP-079), then ReadSetting for fields 1 to 38 except 6, 8, 9, 10, 14, 20 and 33 (`gok.a`).
+
+PairFree opens instead with GetSoftwareInfo sent on each of the six channels (18, 19, 21, 23, 24, 26): the first channel to answer is used from then on, without checking field 6 or following a later announcement. There it sends GetHardwareInfo, SubscribeRuntimeInfo, SubscribeToSettingsChanges and ReadSetting for its 18 shown fields. It sends no SetWallclock.
 
 The battery, the placement and every change made on the earbuds or in Google's app then stream.
+
+Noise mode: Google's app builds one `WriteSetting 4:{13:mode}` (`goa.a`, which logs "update anc state: %s"; its callers are `hub`, `idb` and `gfv`) and queues it on `gpa`; `gok` and `gnu` have no other writer of field 13. OpenControl verified `WriteSetting 4:{13:n}` on a Pro 2: 18 of 22 and 22 of 26 writes answered RESPONSE OK, each pushed back as `13 = n` on both bud channels within 0.15 s, and 4 answered FAILED_PRECONDITION with no bud worn; with in-ear detection off it is accepted with no bud worn. WriteSetting 4:{13:n} is absent from all 96 older captured logs (0 of 96); the official app's older captures changed the mode over Fast Pair's Message Stream (`08 12` on DLCI 0x04). PairFree sends the same single `WriteSetting 4:{13:n}` on its working channel and reads field 13 back 3 s later.
 
 Plain frames (gpp, gpd, gpe): code 4, empty, when the channel opens; the earbuds send their software, hardware and
 runtime info. Then a read of each setting (the 2020 model's 1 to 12, the A-Series' 1, 3, 5, 7, 8, 10 to 14), the
@@ -236,7 +249,7 @@ and the automatic test. `PixelSession.allowed` checks every message.
 ## 9. Left out, and why
 
 - **Finding the earbuds** goes through Fast Pair's message stream, a second channel PairFree does not open.
-- **The ear tip seal test** is built (2026-11-10, read from the app's `gxc`, `gxb` and the flag defaults): the RPC service `maestro_pw.EartipFitTest` on each earbud's own channel (the working channel's source to `left_bt_core`, then `right_bt_core`: channels 19 and 21 when 18 answered). `SubscribeToResults` (server stream) then `StartTest` (empty), result `{1: fit float, 2: noise float}`, `EndTest` (empty). Verdict as the app's `gxc.l`: the fit is good when 80 < fit <= 200 and the noise is 0 to the limit (20; 40 on device types 6, 9 and 12); 255 or more in either is a failed run. Allegro field 14 (`seal_test`) is a different, settings-side flag and stays never-sent. Only invented replies test it; `data/pixel/commands.json` `maestro.fit_test` holds the numbers.
+- **The ear tip seal test** is built (2026-11-10, read from the app's `gxc`, `gxb` and the flag defaults): the RPC service `maestro_pw.EartipFitTest` on each earbud's own channel (the working channel's source to `left_bt_core`, then `right_bt_core`: channels 19 and 21 when the working channel uses Maestro A (18, 19 or 21), 24 and 26 on Maestro B). `SubscribeToResults` (server stream) then `StartTest` (empty), result `{1: fit float, 2: noise float}`, `EndTest` (empty). Verdict as the app's `gxc.l`: the fit is good when 80 < fit <= 200 and the noise is 0 to the limit (20; 40 on device types 6, 9 and 12); 255 or more in either is a failed run. Allegro field 14 (`seal_test`) is a different, settings-side flag and stays never-sent. Only invented replies test it; `data/pixel/commands.json` `maestro.fit_test` holds the numbers.
 - **Find my device** is Google Play services': the app's `FmdWorker` binds Play services' Find My Device proxy
   (`com.google.android.gms.nearby.discovery.fastpair.ACTION_BIND_FMD_PROXY`, open only to Google's apps) to pass on
   the user's consent, and ringing goes over the Fast Pair message stream with the account key Play services holds. No
@@ -257,7 +270,9 @@ and the automatic test. `PixelSession.allowed` checks every message.
 - Which device type 5 is (the app names it Pixel Buds Pro and treats it as type 4).
 - The battery's and firmware's order of left, right and case (pbpctrl's, which this follows, says the firmware's
   "might not be correct").
-- Whether another app holding the Maestro channel (Google's own, or Play services) keeps PairFree out.
+- Whether another app holding the Maestro channel (Google's own, or Play services) keeps PairFree out. On Android 17 OpenControl saw a second RFCOMM connect to an open server channel refused by the stack ("already at opened state"), with both sockets closed, 15 of 15 times on the Message Stream's server channel 2 (DLCI 0x04). Whether the same rule reaches Maestro's server channel 1 (DLCI 0x02) was never seen in its captures; the Maestro channel was never contended there. A Pixel Buds 2a report with drops (issue #378) does not tell a stack close from the Buds' own close.
+- Whether PairFree's opening (GetSoftwareInfo requests on all six channels, including the case channels 18 and 23, the first answer kept and no re-homing) keeps the channel open where the app's (no request, waits for the Buds' unsolicited announcement, primary route from its core, ignores field 6-set answers) does. No capture of a Pixel Buds 2a or of PairFree on a phone shows this.
+- Whether a Buds-initiated close looks different in PairFree's reports from a socket closed by the Android stack: the Buds send `DISC` on MAESTRO when the hosting bud enters the case or leaves the ear (ACL still up; OpenControl CAP-066, CAP-070, CAP-072), or the ACL drops with reason 0x13 with both buds docked; PairFree's connection report prints only "closed after N s (X bytes sent, Y received)": Conversation catches the read's `channel closed` IOException and EarbudsConnection records no close reason.
 - The settings fields the app never names (section 5.1).
 
 ## 11. The original Pixel Buds (2017, "Bisto Apollo")

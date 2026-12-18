@@ -1,5 +1,5 @@
 {
- "_about": "1MORE's control protocol (docs/1more/PROTOCOL.md), read from 1MORE's app (com.onemore.music 2.0.0, decompiled outside the repo on 2026-10-18; none of its code is here): module/ui/cmd (Cmd.kt, Dispatcher.kt, Const.kt) and module/spp (BluetoothService, BluetoothOrderConstents). Commands are two bytes; a read and its write are separate commands. never_send marks the handshake (which 1MORE's app never sends), the AI licence read, and the commands that delete or upload music on the earbuds.",
+ "_about": "1MORE's control protocol (docs/1more/PROTOCOL.md), read from 1MORE's app (com.onemore.music 2.0.0, decompiled outside the repo on 2026-10-18; none of its code is here): module/ui/cmd (Cmd.kt, Dispatcher.kt, Const.kt) and module/spp (BluetoothService, BluetoothOrderConstents). Commands are two bytes; a read and its write are separate commands. never_send marks the AI licence read and the commands that delete or upload music on the earbuds; the handshake (`004D`) is sent with `01` as 1MORE's app does.",
  "frame": {
   "service_uuid": "00001101-0000-1000-8000-00805F9B34FB",
   "sent": "1101",

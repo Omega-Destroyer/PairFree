@@ -802,7 +802,7 @@
     <string name="eq_jbl">L’égaliseur s’affiche une fois que le casque ou les écouteurs ont signalé le leur. Sur certains modèles JBL, il fonctionne autrement dans l’application JBL, ce que PairFree n’envoie pas encore.</string>
     <string name="eq_bose">Les écouteurs et casques Bose ont un contrôle de tonalité plutôt qu’un égaliseur par bandes de fréquence. Lorsque le modèle en a un, il s’affiche ci-dessous.</string>
     <string name="eq_nothing">PairFree affiche l’égaliseur une fois que les écouteurs ont indiqué quel modèle ils sont, pour les modèles qu’il connaît.</string>
-    <string name="eq_qcy">PairFree affiche l’égaliseur une fois que les écouteurs ont signalé le leur. Les anciens modèles QCY sur puces JieLi conservent leur égaliseur dans un réglage que PairFree n’envoie pas encore.</string>
+    <string name="eq_qcy">PairFree affiche l’égaliseur une fois que les écouteurs ont signalé le leur.</string>
     <string name="setting_anc_scene">Réduction de bruit scene</string>
     <string name="setting_anc_scene_level">Strength</string>
     <string name="setting_transparency_strength">Transparence level</string>

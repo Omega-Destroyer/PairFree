@@ -71,7 +71,7 @@ Built (`XiaomiSession`):
 
 A write goes out only for a known item with a value in range, and is read back. A model without an item answers with a single byte (the research package's capture), which shows nothing.
 
-The app's other items are the registry's `xiaomi-further-config-items` (`data/completeness.json`), with the layouts read so far. The app's product and function list (which model has which function) is a request the app signs with its own credential and the user's account (`DeviceService.getDeviceConfigList`, `@Secret`); PairFree never uses an app's server credentials, so the rows follow the earbuds' answers (registry `xiaomi-model-features`).
+The app's other items are the registry's `xiaomi-further-config-items` (`data/completeness.json`), with the layouts read so far. The app's product and function list (which model has which function) is `DeviceService.getDeviceConfigList`, `@Secret(loginPolicy 3)`: it needs no Xiaomi account (with none, the app sends it signed with an empty key, `VerifyToken` and `CloudInterceptor`). It does carry a cookie `auth_key` fixed in the app and a signature, and PairFree never uses an app's server credentials or signs a request to a vendor, so nothing was fetched; the rows follow the earbuds' answers (registry `xiaomi-model-features`).
 
 ## 7. Never sent
 

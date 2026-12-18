@@ -538,6 +538,27 @@ class DesktopApp(
         return listOfNotNull(part("L", state.batteryLeft), part("R", state.batteryRight), part("C", state.batteryCase)).takeIf { it.isNotEmpty() }?.joinToString("  ")
     }
 
+    private data class ContentKey(
+        val theme: Theme,
+        val strings: DesktopStrings,
+        val wide: Boolean,
+        val tab: Tab,
+        val device: Paired?,
+        val state: EarbudState,
+        val status: LinkStatus,
+        val extra: Any?,
+        val eq: EqState?,
+        val eqBand: Int,
+        val eqMessage: String?,
+        val eqAboutQ: Boolean,
+        val controlsSide: Side,
+        val reportCopied: Boolean,
+        val rows: List<Widget>,
+    )
+
+    private var contentCache: Widget? = null
+    private var contentKey: ContentKey? = null
+
     private fun content(theme: Theme, wide: Boolean): Widget {
         val s = strings
         if (tab == Tab.SETTINGS) return settingsScreen(theme)
@@ -563,11 +584,36 @@ class DesktopApp(
         }
         if (status !is LinkStatus.Connected && status !is LinkStatus.Reconnecting) return Label(s.text("connecting"), theme.heading)
         page?.let { return it.build(state) }
+        val tabRows = when (tab) {
+            Tab.HOME -> rows(SettingTab.HOME, theme)
+            Tab.SOUND -> rows(SettingTab.SOUND, theme)
+            Tab.CONTROLS -> rows(SettingTab.CONTROLS, theme)
+            Tab.DEVICE -> rows(SettingTab.DEVICE, theme)
+            else -> emptyList()
+        }
+        val key = ContentKey(
+            theme,
+            s,
+            wide,
+            tab,
+            current,
+            state,
+            status,
+            connection.extra.value,
+            equalizer.state.value,
+            eqBand,
+            eqMessage,
+            eqAboutQ,
+            controlsSide,
+            reportCopied,
+            tabRows,
+        )
+        contentCache?.takeIf { key == contentKey }?.let { return it }
         return when (tab) {
-            Tab.HOME -> HomeScreen(::act, current, state, status is LinkStatus.Connected, s, theme).build(wide, rows(SettingTab.HOME, theme))
-            Tab.SOUND -> Column(listOf(SoundScreen(equalizer.state.value, eqActions, eqBand, eqMessage, s, theme, soundCallbacks, hearingOpener(current), eqAboutQ).build()) + rows(SettingTab.SOUND, theme), 16f)
+            Tab.HOME -> HomeScreen(::act, current, state, status is LinkStatus.Connected, s, theme).build(wide, tabRows)
+            Tab.SOUND -> Column(listOf(SoundScreen(equalizer.state.value, eqActions, eqBand, eqMessage, s, theme, soundCallbacks, hearingOpener(current), eqAboutQ).build()) + tabRows, 16f)
             Tab.CONTROLS -> ControlsTab(
-                current, state, (connection.extra.value as? SoundcoreState)?.let(SoundcoreTouch::of), rows(SettingTab.CONTROLS, theme), controlsSide, rowState, s, theme,
+                current, state, (connection.extra.value as? SoundcoreState)?.let(SoundcoreTouch::of), tabRows, controlsSide, rowState, s, theme,
                 ControlsCallbacks(
                     set = { command, payload -> act { set(command, *payload) } },
                     changeTouch = { make -> act { (driver as? SoundcoreDriver)?.changeTouch(make) } },
@@ -578,7 +624,7 @@ class DesktopApp(
                 ),
             ).build()
             Tab.DEVICE -> DeviceTab(
-                current, state, modelOf(current, state), rows(SettingTab.DEVICE, theme), reportCopied, rowState, s, theme,
+                current, state, modelOf(current, state), tabRows, reportCopied, rowState, s, theme,
                 DeviceCallbacks(
                     set = { command, payload -> act { set(command, *payload) } },
                     confirm = rowCallbacks.confirm,
@@ -590,6 +636,9 @@ class DesktopApp(
                 ),
             ).build()
             else -> Label(s.text(tab.titleKey), theme.title)
+        }.also {
+            contentCache = it
+            contentKey = key
         }
     }
 

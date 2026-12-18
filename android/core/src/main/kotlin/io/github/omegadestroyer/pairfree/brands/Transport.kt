@@ -181,12 +181,6 @@ interface Transport {
     /** The AirPods' channel (classic L2CAP), where [opensAppleChannel]. */
     fun appleChannel(address: String, log: (String) -> Unit): ControlLink
 
-    /** The LE address a scan found earlier for the earbuds paired at [address] (their LE side is not on the classic address), or null. */
-    fun rememberedLe(address: String): String? = null
-
-    /** Keeps [leAddress], where a scan found the LE side of the earbuds paired at [address], for the next time they are opened. */
-    fun rememberLe(address: String, leAddress: String) {}
-
     /** Scans for the LE side of a JBL [model] paired at [address] (docs/jbl/PROTOCOL.md section 3); null when it is not found. */
     suspend fun findJbl(model: JblModel, address: String, log: (String) -> Unit): LeTarget?
 

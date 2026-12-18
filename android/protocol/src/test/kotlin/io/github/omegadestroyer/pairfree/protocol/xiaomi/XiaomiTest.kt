@@ -331,4 +331,70 @@ class XiaomiTest {
         session.feed(answerTo(start[2], hex("0d00 5265646d69 20427564 7320 36") + hex("0407e4e432") + hex("05 03 2717 50eb")))
         assertEquals("2717:50eb", session.product)
     }
+
+    @Test
+    fun theBoneConductionControlsOfAListedProductAreWrittenOneAtATime() {
+        val extra = XiaomiItem(80, hex("00 01 01 00 01 00 01 02 00 04")).bytes()
+        val session = readyWith("0100", extra, name = "REDMI Headphones Neo")
+        val once = rows(session).first { it.key == "xiaomi_bone_once" } as Setting.Choice
+        assertEquals("1", once.value)
+        assertEquals(listOf("0", "4", "5", "1", "16"), once.options)
+        assertEquals("4", (rows(session).first { it.key == "xiaomi_bone_double" } as Setting.Choice).value)
+        assertTrue(rows(session).none { it.key == "xiaomi_bone_triple" })
+        assertArrayEquals(XiaomiItem(80, hex("00 01 01 00 05")).bytes(), bodyOf(assertNotNull(session.change(SettingChange.Choice("xiaomi_bone_once", "5")))))
+        assertEquals("5", (rows(session).first { it.key == "xiaomi_bone_once" } as Setting.Choice).value)
+        assertNull(session.change(SettingChange.Choice("xiaomi_bone_once", "13")))
+        assertNull(session.change(SettingChange.Choice("xiaomi_bone_triple", "5")))
+    }
+
+    @Test
+    fun theCasesSoundsAndVolumesAreOfferedFromWhatTheCaseListsAndWritten() {
+        val extra = XiaomiItem(114, hex("00 03 01 02 03 01 02 01 02 02 01 01")).bytes() +
+            XiaomiItem(115, hex("00 02 05 08 01 01 03 08 02 01 00 08")).bytes()
+        val session = readyWith("0100", extra, name = "Xiaomi Buds 6")
+        val open = rows(session).first { it.key == "xiaomi_case_sound_open" } as Setting.Choice
+        assertEquals("2", open.value)
+        assertEquals(listOf("1", "2", "3"), open.options)
+        assertTrue(rows(session).any { it is Setting.Level && it.key == "xiaomi_case_volume_open" && it.value == 5 && it.min == 0 && it.max == 7 })
+        assertArrayEquals(XiaomiItem(116, hex("00 00 03")).bytes(), bodyOf(assertNotNull(session.change(SettingChange.Choice("xiaomi_case_sound_open", "3")))))
+        assertArrayEquals(XiaomiItem(116, hex("01 02 06")).bytes(), bodyOf(assertNotNull(session.change(SettingChange.Level("xiaomi_case_volume_charge", 6)))))
+        assertNull(session.change(SettingChange.Level("xiaomi_case_volume_charge", 8)))
+        assertNull(session.change(SettingChange.Choice("xiaomi_case_sound_close", "3")))
+        assertTrue(session.takeReadBacks().all { XiaomiFrame.parse(it)!!.body.contentEquals(hex("0073")) })
+    }
+
+    @Test
+    fun commutingImmersionAndSmartDenoiseAreOfferedOnlyToProductsThatHaveThem() {
+        val extra = XiaomiItem(103, hex("02")).bytes() + XiaomiItem(102, hex("01")).bytes() + XiaomiItem(39, "ABC123XYZ".encodeToByteArray()).bytes()
+        val session = readyWith("0100", extra, name = "REDMI Buds 8 Pro")
+        val commuting = rows(session).first { it.key == "xiaomi_commuting" } as Setting.Choice
+        assertEquals("2", commuting.value)
+        assertEquals(listOf("1", "2", "3", "0"), commuting.options)
+        assertTrue(rows(session).any { it is Setting.Toggle && it.key == "xiaomi_smart_denoise" && it.on })
+        assertTrue(rows(session).any { it is Setting.Information && it.key == "xiaomi_serial" })
+        assertArrayEquals(XiaomiItem(103, hex("03")).bytes(), bodyOf(assertNotNull(session.change(SettingChange.Choice("xiaomi_commuting", "3")))))
+        assertNull(session.change(SettingChange.Choice("xiaomi_commuting", "7")))
+        val other = readyWith("0100", extra, name = "Redmi Buds 3 Lite")
+        assertTrue(rows(other).none { it.key == "xiaomi_commuting" || it.key == "xiaomi_smart_denoise" })
+        assertNull(other.change(SettingChange.Choice("xiaomi_commuting", "3")))
+    }
+
+    @Test
+    fun thePersonalSpatialAudioProfileCanBeSwitchedOnlyOnceTheEarbudsHoldOne() {
+        val held = XiaomiItem(85, hex("01")).bytes() + XiaomiItem(87, hex("00")).bytes()
+        val session = readyWith("0100", held, name = "Xiaomi Buds 5 Pro")
+        assertTrue(rows(session).any { it is Setting.Toggle && it.key == "xiaomi_personal_spatial" && !it.on })
+        assertArrayEquals(XiaomiItem(87, hex("01")).bytes(), bodyOf(assertNotNull(session.change(SettingChange.Toggle("xiaomi_personal_spatial", true)))))
+        val none = readyWith("0100", XiaomiItem(85, hex("00")).bytes() + XiaomiItem(87, hex("00")).bytes(), name = "Xiaomi Buds 5 Pro")
+        assertTrue(rows(none).none { it.key == "xiaomi_personal_spatial" })
+    }
+
+    @Test
+    fun aFunctionTheEarbudsForbidAtTheMomentIsNotSwitchedOn() {
+        val extra = XiaomiItem(29, hex("00")).bytes() + XiaomiItem(93, hex("04 01 01")).bytes()
+        val session = readyWith("0100", extra, name = "Xiaomi Buds 5 Pro")
+        assertNull(session.change(SettingChange.Toggle("xiaomi_spatial_audio", true)))
+        val free = readyWith("0100", XiaomiItem(29, hex("00")).bytes(), name = "Xiaomi Buds 5 Pro")
+        assertNotNull(free.change(SettingChange.Toggle("xiaomi_spatial_audio", true)))
+    }
 }

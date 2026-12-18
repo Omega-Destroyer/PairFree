@@ -9382,12 +9382,12 @@
         "All Xiaomi products"
       ],
       "status": "built",
-      "what": "2026-12-18: the product list (which model has which function, per touch slot the actions, noise levels, effects, scenes) was fetched once with the owner's exception (his instruction: 'you have an exception to use the embedded credential to retrieve that data'), the plain route, three requests, and its functional facts are in data/xiaomi/products.json (no pictures, URLs, colours, sale codes, keys or cookies). XiaomiSession shows only what a listed product has, by the vendor and product ids the earbuds report; an unlisted product keeps every row the earbuds answer. Not known: click_action 14 to 16 (outside GestureType).",
+      "what": "The app's product list (which model has which function; per touch slot the actions, noise levels, effects, scenes) is in data/xiaomi/products.json. XiaomiSession shows only what a listed product has, by the vendor and product ids the earbuds report; an unlisted product keeps every row the earbuds answer. Not known: click_action 14 to 16 (outside GestureType).",
       "reported": "Xiaomi integration, 2026-12-18",
       "read": [
         {
           "path": "docs/xiaomi/PROTOCOL.md",
-          "what": "Section 6 and the product list's use (XiaomiProducts, XiaomiSession.has/listed); DeviceService.getDeviceConfigList needs no account; fetched once 2026-12-18."
+          "what": "Section 6 and the product list's use (XiaomiProducts, XiaomiSession.has/listed)."
         }
       ],
       "evidence": [
@@ -9480,17 +9480,98 @@
       "models": [
         "All Xiaomi products"
       ],
-      "status": "open",
-      "what": "Config items of the app that PairFree does not show yet: case sounds (114 list, 115 header, 116 setting `[type, second type, value]`), commuting immersion (103, a status byte and a cause), smart denoise (102), voice broadcast (96, 97, 100), audibility adaptation (89), personal spatial audio (79, 85, 87: an adaptation flow), bone conduction gestures (80), dongle items (56, 77, 81, 82, 83), Dolby spatial mode (104), the virtual surround type (15, 30), the clock (40), serial number (39), Bluetooth info (74), region (76), restricted features (93) and the recording, translation and AI items (68, 69, 70, 75, 86, 112, 113, 119, 120, 122 to 127). Item 118 (Dolby) is the phone telling the earbuds which Dolby formats it decodes, not a setting.",
+      "status": "built",
+      "what": "Built 2026-12-18 from the Xiaomi Earbuds app 1.39.0: smart noise reduction (102), audibility adaptation (89), commuting immersion (103), Dolby or Xiaomi spatial audio mode (104), the case's opening, closing and charging sounds and volumes (114, 115, 116), the bone-conduction controls (80), the serial number (39), the personal spatial audio profile's switch (85, 87) and the restrictions that forbid turning a function on (93). Not settings, read and recorded in docs/xiaomi/PROTOCOL.md section 6: 74, 118, 30, 15, 95, 96, 97, 100. What is left is split into xiaomi-personal-spatial-measuring, xiaomi-usb-dongle and xiaomi-recording-translation.",
       "reported": "Xiaomi integration, 2026-12-18",
-      "needs": "Read each class under com/mi/earphone/bluetoothsdk/setting and the screen that uses it, and build the rows or record why one cannot be built (the recording and translation items stream audio and use Xiaomi's cloud; decide from the code).",
       "read": [
         {
           "path": "docs/xiaomi/PROTOCOL.md",
-          "what": "Section 6 holds the layouts read so far; commuting immersion and the case sound classes were read for their layouts and stay open."
+          "what": "Section 6 holds each item's layout and the app class it was read from; the items that are not settings say what was checked."
         }
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "root": "docs/xiaomi",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "Case sounds",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "brand": "xiaomi",
+      "models": [
+        "All Xiaomi products"
+      ],
+      "reported": "Xiaomi integration, 2026-12-18",
+      "id": "xiaomi-personal-spatial-measuring",
+      "status": "open",
+      "what": "Personal spatial audio measuring (item 79, with the big-data transfer 52): the app plays a tone on the phone while the earbuds record it at each measuring point, takes the recordings over the big-data channel (PersonalAudioVM: DownLoadItem, decodeData, sendData) and solves the profile in its native com.mi.audio.phrtf.AudioDetect, then sends the result back. PairFree has only the profile's switch (87) and its existence (85).",
+      "needs": "Read the big-data transfer (item 52, DeviceConfigBigDataTransfer, bigdata/), disassemble libphrtf's AudioDetect (E:\\Builds\\research\\jbl-native\\armdis.py), port it, and build the guided flow (points, tone, errors 1 to 9).",
+      "read": [
+        {
+          "path": "docs/xiaomi/PROTOCOL.md",
+          "what": "Section 6: the flow and its classes (PersonalAudioFragment, PersonalAudioVM, DeviceConfigPersonalSpatialAudio) were read; nothing of the measuring is built."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/xiaomi",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "AudioDetect",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "brand": "xiaomi",
+      "models": [
+        "All Xiaomi products"
+      ],
+      "reported": "Xiaomi integration, 2026-12-18",
+      "id": "xiaomi-usb-dongle",
+      "status": "blocked",
+      "rule": "permission the owner has not allowed",
+      "what": "The dongle's items (56 status, 77 mode: lossless, low latency, wireless microphone; 81, 82 monitor switch and volume; 83 gestures; functions 7001 to 7005) travel over USB (UsbDeviceSettingImpl, usb/UsbDeviceManager, usb/dongle/AirohaDongleDevice), not over the earbuds' Bluetooth link. PairFree asks for Bluetooth permissions only; reaching a USB device needs Android's USB host permission and a USB transport, which the owner has not allowed. Checked: usb/UsbDeviceManager requests UsbManager permission and opens the dongle's interface; DongleSettingsFragment is the only screen; the items' layouts are in DeviceConfigDongleMode, DeviceConfigDongleStatus and DongleGestureType.",
+      "read": [
+        {
+          "path": "docs/xiaomi/PROTOCOL.md",
+          "what": "Section 6: the dongle items and the classes that carry them over USB."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/xiaomi",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "DongleSettingsFragment",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "brand": "xiaomi",
+      "models": [
+        "All Xiaomi products"
+      ],
+      "reported": "Xiaomi integration, 2026-12-18",
+      "id": "xiaomi-recording-translation",
+      "status": "open",
+      "what": "Recording and translation (items 40 clock, 68 status, 69 list, 70 properties, 75 start, 76 region, 86 and 119 codec headers, 112 configuration, 113 gesture, 120 translate settings, 122 to 127 the assistant's switches, voice and codec): the earbuds record in LC3 or Opus and the app lists, downloads, decodes and plays the files and drives live translation; the assistant items (122 wake-up switch, 123 continuous dialogue duration, 124 voice tone, 125 settings and events) belong to Xiaomi's assistant. Layouts of the config items are in the app's classes (function/recordingtranslation, function/aivs); nothing of it is built.",
+      "needs": "Decide what PairFree does with recordings (list, download over the big-data channel, decode LC3 and Opus, play or save) and with translation (the app's translation runs through Xiaomi's cloud, which PairFree never calls); build the earbuds-side settings (122 to 124, 112, 113, 120) from their layouts.",
+      "read": [
+        {
+          "path": "docs/xiaomi/PROTOCOL.md",
+          "what": "Section 6 names the items; the classes were opened for their layouts, the screens were not built."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/xiaomi",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "Recording and translation",
+          "expect": "some"
+        }
+      ]
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
- "_about": "Which functions each Xiaomi, Redmi and POCO earbud has, from the product list the Xiaomi Earbuds app 1.39.0 asks Xiaomi's server for (one research fetch, 2026-12-18, owner's exception to use the app's own request; the list is the 26 products that server returned). Function ids are the app's Function constants (com/mi/earphone/device/manager/export/Function.java). Only functional facts are kept: click_action (the gesture actions a slot offers), noise_ctrl, tws_gear (noise levels), effects (equalizer modes, with the firmware-specific lists joined), scenes. No icons, colours, URLs or sale codes. vendor and product are the ids the earbuds report in their target info (item 3).",
+ "_about": "Which functions each Xiaomi, Redmi and POCO earbud has, from the product list of the Xiaomi Earbuds app 1.39.0 (26 products). Function ids are the app's Function constants (com/mi/earphone/device/manager/export/Function.java). Only functional facts are kept: click_action (the gesture actions a slot offers), noise_ctrl, tws_gear (noise levels), effects (equalizer modes, with the firmware-specific lists joined), scenes. No icons, colours, URLs or sale codes. vendor and product are the ids the earbuds report in their target info (item 3).",
  "products": [
   {
    "name": "Redmi Buds 4 Pro",

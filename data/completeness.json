@@ -9284,6 +9284,66 @@
           "expect": "some"
         }
       ]
+    },
+    {
+      "id": "honor-earbuds-3-pro-not-listed",
+      "brand": "huawei",
+      "models": [
+        "HONOR Earbuds 3 Pro (IRO-T10)"
+      ],
+      "status": "open",
+      "what": "2026-12-18 (issue #443, PairFree 0.30.0, firmware 6.0.0.178(T82)): the earbuds are not listed ('no brand recognised from its name or services'; they list only the four classic profiles). The reporter added HONOR to Huawei's brand words and LINES in a local build, which took them as an unknown Huawei model and read 0108, 0107, 2b2a, 0120, 0126, 2b17, 2b19, 2b11 and 0c02, and wrote up every screen of the official app's commands (noise control 2b18/2b19, smart wear 2b10, AI awareness 2b69, dual-connect 2b2e/2b2f/2b6c, find 2b73, fit test 2b26, paired devices 2b33/2b34). Not built: Huawei's tables do not hold this model, and the identify words do not include a bare HONOR name.",
+      "needs": "Read Huawei's tables and the reporter's trace (issue #443) against the HONOR AI Space app, add the model and the HONOR name to data/identify.json and data/huawei, and build the settings the trace shows."
+    },
+    {
+      "id": "sony-wh-1000xm4-model-not-matched-multipoint",
+      "brand": "sony",
+      "models": [
+        "WH-1000XM4"
+      ],
+      "status": "open",
+      "what": "2026-12-18 (issue #444, PairFree 0.30.0, Pixel 11 Pro Fold): PairFree's recording from Sony's app reports 'model not matched' for the WH-1000XM4 (table_set null in data/sony/devices.json, source gadgetbridge), and the reporter says the two-device (multipoint) switch cannot be changed from PairFree: it keeps showing the state Sony's app left. The recording holds the connect_get_protocol_info, capability, support function (17 71 38 62 f5 81 51 a1 e1 e2 d2 f6 d1 f4 f3 39 12 13 11 30 c1 14 22 21), EQ and NC/ASM exchanges.",
+      "needs": "Read the recording and Sony's app for the XM4's table set, set it in data/sony/devices.json and check the multipoint write and read-back."
+    },
+    {
+      "id": "moondrop-mirage-detected-no-controls",
+      "brand": "moondrop",
+      "models": [
+        "MOONDROP MIRAGE"
+      ],
+      "status": "open",
+      "what": "2026-12-18 (issue #439, PairFree 0.24.1, firmware 3.5.2): the earbuds are detected as Moondrop (GAIA family 3, features 0, 1, 5, 13, 14, 15, 16, 19, 20, 22, 32) and connect, but the app shows no controls. data/moondrop/research/models.json holds the model, the app's table is not wired to it in devices.",
+      "needs": "Wire the Mirage from Moondrop's app tables and the report's feature list."
+    },
+    {
+      "id": "realme-buds-t500-pro-reconnect-case-battery-bass-windows",
+      "brand": "oneplus",
+      "models": [
+        "realme Buds T500 Pro"
+      ],
+      "status": "open",
+      "what": "2026-12-18 (issue #408, PairFree 0.30.0, Android 14 and Windows): after the first run the earbuds reconnect in a loop on Android (clearing data does not help; a later comment says it no longer reconnects at all), the case battery never shows although realme Link shows it when one earbud is in the case, the Dynamic Bass panel (low, medium, high) has no effect, and on Windows the app stays on 'Reading earbud data...' with an empty Controls tab.",
+      "needs": "Read realme Link's case battery, dynamic bass and connection code for the T500 Pro and PairFree's OnePlus session, and check the Windows channel."
+    },
+    {
+      "id": "realme-buds-t200-noise-push-dropped",
+      "brand": "oneplus",
+      "models": [
+        "realme Buds T200"
+      ],
+      "status": "open",
+      "what": "2026-12-17 (issue #434, PairFree 0.30.0 on Linux and on Android 17): a noise mode changed on the earbud itself is not shown until the app is reopened; the reporter found a 3-byte push from the earbuds that the shared protocol code drops.",
+      "needs": "Read the OnePlus session's handling of the earbuds' unasked noise message and realme Link's parser for it."
+    },
+    {
+      "id": "qcy-c50i-switches-off-and-sleep-mode",
+      "brand": "qcy",
+      "models": [
+        "QCY Crossky C50i"
+      ],
+      "status": "open",
+      "what": "2026-12-17 (issue #131, PairFree 0.30.0, firmware 2.0.5): the earbuds are recognised and switches turn on, but turning them off does not work, and the sleep mode setting looks like a stub since the C50i has physical buttons rather than touch. The report shows items 27 and 2B and an LE connection that drops with status 8 about every 20 s.",
+      "needs": "Read QCY Audio 1.2.2's off writes for the C50i and its function list for sleep mode, and check the LE reconnects."
     }
   ]
 }

@@ -413,7 +413,13 @@
       "id": "automation-on-connect-actions",
       "brand": "all",
       "what": "Events with actions (for example 'on connect, turn noise control off'; issue #415, JBL Wave Beam 2, where one earbud in use switches to ambient aware): not a vendor app's setting. PairFree has no automation rules; the home screen widget and notification buttons are manual.",
-      "reported": "issue #415"
+      "reported": "issue #415 (again 2026-12-17: noise control off by default when the earbuds connect)"
+    },
+    {
+      "id": "gesture-profiles",
+      "brand": "all",
+      "what": "Saved profiles for the touch and gesture settings, switched with one tap (for example all gestures off while running in the rain, back later; issue #446). Not a vendor app's setting: PairFree has no stored sets of settings.",
+      "reported": "issue #446"
     }
   ]
 }

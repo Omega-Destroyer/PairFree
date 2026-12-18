@@ -93,9 +93,11 @@ internal class GdiCanvas(private val graphics: COpaquePointer?, override val sca
             box.Y = kotlin.math.round(y * scale)
             box.Width = 0f
             box.Height = 0f
+            val state = alloc<UIntVar>()
+            GdipSaveGraphics(graphics, state.ptr)
             GdipResetWorldTransform(graphics)
             withBrush(color) { GdipDrawString(graphics, text.wcstr.ptr, -1, Fonts.of(font, scale), box.ptr, Fonts.format, it) }
-            GdipScaleWorldTransform(graphics, scale, scale, MatrixOrderPrepend)
+            GdipRestoreGraphics(graphics, state.value)
         }
     }
 
@@ -106,9 +108,11 @@ internal class GdiCanvas(private val graphics: COpaquePointer?, override val sca
                 val layout = alloc<RectF>()
                 layout.X = 0f; layout.Y = 0f; layout.Width = 100000f; layout.Height = 100000f
                 val bounds = alloc<RectF>()
+                val state = alloc<UIntVar>()
+                GdipSaveGraphics(graphics, state.ptr)
                 GdipResetWorldTransform(graphics)
                 GdipMeasureString(graphics, text.wcstr.ptr, -1, Fonts.of(font, scale), layout.ptr, Fonts.format, bounds.ptr, null, null)
-                GdipScaleWorldTransform(graphics, scale, scale, MatrixOrderPrepend)
+                GdipRestoreGraphics(graphics, state.value)
                 bounds.Width / scale
             }
         }
@@ -121,18 +125,8 @@ internal class GdiCanvas(private val graphics: COpaquePointer?, override val sca
     override fun lineHeight(font: Font): Float = font.size * 1.4f
 
     override fun path(commands: List<PathCommand>, x: Float, y: Float, scale: Float, mirror: Boolean, boxWidth: Float, fill: Int?, stroke: Int?, strokeWidth: Float) {
+        val path = Paths.of(commands) ?: return
         memScoped {
-            val out = alloc<COpaquePointerVar>()
-            GdipCreatePath(FillModeWinding, out.ptr)
-            val path = out.value
-            var cx = 0f
-            var cy = 0f
-            for (c in commands) when (c) {
-                is PathCommand.MoveTo -> { GdipStartPathFigure(path); cx = c.x; cy = c.y }
-                is PathCommand.LineTo -> { GdipAddPathLine(path, cx, cy, c.x, c.y); cx = c.x; cy = c.y }
-                is PathCommand.CubicTo -> { GdipAddPathBezier(path, cx, cy, c.x1, c.y1, c.x2, c.y2, c.x, c.y); cx = c.x; cy = c.y }
-                PathCommand.Close -> GdipClosePathFigure(path)
-            }
             val state = alloc<UIntVar>()
             GdipSaveGraphics(graphics, state.ptr)
             GdipTranslateWorldTransform(graphics, if (mirror) x + boxWidth else x, y, MatrixOrderPrepend)
@@ -140,7 +134,6 @@ internal class GdiCanvas(private val graphics: COpaquePointer?, override val sca
             if (fill != null) withBrush(fill) { GdipFillPath(graphics, it, path) }
             if (stroke != null) withPen(stroke, strokeWidth / scale) { GdipDrawPath(graphics, it, path) }
             GdipRestoreGraphics(graphics, state.value)
-            GdipDeletePath(path)
         }
     }
 
@@ -155,6 +148,37 @@ internal class GdiCanvas(private val graphics: COpaquePointer?, override val sca
 
     override fun popClip() {
         if (saved.isNotEmpty()) GdipRestoreGraphics(graphics, saved.removeAt(saved.size - 1))
+    }
+}
+
+/** Paths built from the drawings' commands, kept because the same icons are drawn again on every frame. */
+private object Paths {
+    private val cache = LinkedHashMap<List<PathCommand>, COpaquePointer?>()
+
+    fun of(commands: List<PathCommand>): COpaquePointer? {
+        cache.remove(commands)?.let {
+            cache[commands] = it
+            return it
+        }
+        val path = build(commands)
+        if (cache.size >= 128) cache.remove(cache.keys.first())?.let { GdipDeletePath(it) }
+        cache[commands] = path
+        return path
+    }
+
+    private fun build(commands: List<PathCommand>): COpaquePointer? = memScoped {
+        val out = alloc<COpaquePointerVar>()
+        GdipCreatePath(FillModeWinding, out.ptr)
+        val path = out.value
+        var cx = 0f
+        var cy = 0f
+        for (c in commands) when (c) {
+            is PathCommand.MoveTo -> { GdipStartPathFigure(path); cx = c.x; cy = c.y }
+            is PathCommand.LineTo -> { GdipAddPathLine(path, cx, cy, c.x, c.y); cx = c.x; cy = c.y }
+            is PathCommand.CubicTo -> { GdipAddPathBezier(path, cx, cy, c.x1, c.y1, c.x2, c.y2, c.x, c.y); cx = c.x; cy = c.y }
+            PathCommand.Close -> GdipClosePathFigure(path)
+        }
+        path
     }
 }
 

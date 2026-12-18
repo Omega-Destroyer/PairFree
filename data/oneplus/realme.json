@@ -7264,6 +7264,9 @@
    ],
    "brand": "realme",
    "hidden": false,
+   "reports": [
+    "data/oneplus/reports/realmeBudsT310_063C12_0.30.0.txt"
+   ],
    "transport": "spp",
    "form": "tws",
    "noise": [

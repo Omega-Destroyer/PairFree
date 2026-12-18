@@ -32,6 +32,14 @@ class GattUuids(val service: String, val notify: String, val write: String, val 
 
         /** Airoha's service on JBL's Airoha models (data/jbl/commands.json), with the MTU Airoha's SDK asks for (GattLinkParam). */
         val AIROHA = GattUuids(JblRace.GATT_SERVICE, JblRace.GATT_NOTIFY, JblRace.GATT_WRITE, 517)
+
+        /** The Jieli RCSP service the Xiaomi Earbuds app uses over Bluetooth LE (`BluetoothConstant`: service AF00, write AF05, notify AF06), with the protocol's own MTU (RCSP.DEFAULT_PROTOCOL_MTU). */
+        val XIAOMI = GattUuids(
+            "0000af00-0000-1000-8000-00805f9b34fb",
+            "0000af06-0000-1000-8000-00805f9b34fb",
+            "0000af05-0000-1000-8000-00805f9b34fb",
+            512,
+        )
     }
 }
 

@@ -22,7 +22,7 @@ def table():
     rows = []
     for row in models():
         status = "Hardware tested" if row.get("tested") else "Awaiting hardware test"
-        cells = (row["name"], "Bluetooth serial (RFCOMM)", "Battery, version, and where the earbuds answer them noise control, equalizer modes and switches", status)
+        cells = (row["name"], "Bluetooth serial (RFCOMM) or LE (GATT)", "Battery, version and, where the earbuds answer them, noise control, equalizer (modes and custom curve), touch controls, find my earbuds, spatial audio, fit test and switches", status)
         rows.append("<tr>" + "".join(f"<td>{escape(cell)}</td>" for cell in cells) + "</tr>")
     headers = "<tr><th>Model</th><th>Control link</th><th>PairFree controls</th><th>Status</th></tr>"
     return "\n".join([START, "<table>", headers, *rows, "</table>", END])

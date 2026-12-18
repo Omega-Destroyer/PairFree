@@ -78,14 +78,15 @@ class XiaomiTest {
         return XiaomiFrame.answer(frame, params).bytes()
     }
 
-    private fun readyWith(noise: String): XiaomiSession {
+    private fun readyWith(noise: String, extra: ByteArray = ByteArray(0), run: ByteArray = ByteArray(0)): XiaomiSession {
         val session = XiaomiSession(XiaomiModels.fromName("Redmi Buds 6"))
         val start = session.start()
-        assertEquals(listOf(0x50, 0x51, 0x02, 0xF3), start.map { XiaomiFrame.parse(it)!!.opcode })
+        assertEquals(listOf(0x50, 0x51, 0x02, 0x09, 0xF3), start.map { XiaomiFrame.parse(it)!!.opcode })
         assertTrue(start.all(session::allowed))
         session.feed(answerTo(start[2], hex("0d00 5265646d69 20427564 7320 36") + hex("0407e4e432")))
-        val items = XiaomiItem(11, hex(noise)).bytes() + XiaomiItem(37, hex("01")).bytes() + XiaomiItem(47, hex("00")).bytes()
-        session.feed(answerTo(start[3], items))
+        val items = XiaomiItem(11, hex(noise)).bytes() + XiaomiItem(37, hex("01")).bytes() + XiaomiItem(47, hex("00")).bytes() + extra
+        session.feed(answerTo(start[3], run))
+        session.feed(answerTo(start[4], items))
         return session
     }
 
@@ -173,5 +174,137 @@ class XiaomiTest {
         assertEquals(2, session.state.number(Command.ANC_MODE))
         assertEquals(1, fed.now.size)
         assertEquals(0, XiaomiFrame.parse(fed.now[0])!!.status)
+    }
+
+    private fun rows(session: XiaomiSession) = session.groups.flatMap { it.settings }
+
+    private fun bodyOf(frames: List<ByteArray>): ByteArray = XiaomiFrame.parse(frames.single())!!.body
+
+    @Test
+    fun touchControlsAreWrittenOneSideAtATime() {
+        val session = readyWith("0100", XiaomiItem(2, hex("04 01 01 01 03 04 03 06 03")).bytes())
+        val rows = rows(session)
+        assertTrue(rows.any { it is Setting.Choice && it.key == "xiaomi_gesture_single_left" && it.value == "1" })
+        assertTrue(rows.any { it is Setting.Choice && it.key == "xiaomi_gesture_double_right" && it.value == "4" })
+        assertTrue(rows.any { it is Setting.Choice && it.key == "xiaomi_gesture_long_left" && it.value == "6" })
+        assertTrue(rows.none { it.key.startsWith("xiaomi_gesture_triple") })
+        val out = session.change(SettingChange.Choice("xiaomi_gesture_double_right", "3"))
+        assertArrayEquals(XiaomiItem(2, hex("01 ff 03")).bytes(), bodyOf(assertNotNull(out)))
+        assertEquals("3", (rows(session).first { it.key == "xiaomi_gesture_double_right" } as Setting.Choice).value)
+        assertNull(session.change(SettingChange.Choice("xiaomi_gesture_double_right", "14")))
+        assertNull(session.change(SettingChange.Choice("xiaomi_gesture_triple_left", "1")))
+    }
+
+    @Test
+    fun theLongPressCycleKeepsAtLeastOneMode() {
+        val session = readyWith("0100", XiaomiItem(10, hex("03 05")).bytes())
+        val rows = rows(session)
+        assertTrue(rows.any { it is Setting.Toggle && it.key == "xiaomi_cycle_left_noise" && it.on })
+        assertTrue(rows.any { it is Setting.Toggle && it.key == "xiaomi_cycle_left_transparency" && !it.on })
+        val out = session.change(SettingChange.Toggle("xiaomi_cycle_left_transparency", true))
+        assertArrayEquals(XiaomiItem(10, hex("07 ff")).bytes(), bodyOf(assertNotNull(out)))
+        val right = session.change(SettingChange.Toggle("xiaomi_cycle_right_off", false))
+        assertArrayEquals(XiaomiItem(10, hex("ff 04")).bytes(), bodyOf(assertNotNull(right)))
+        // Right now holds 4 only: taking it out would leave none.
+        assertNull(session.change(SettingChange.Toggle("xiaomi_cycle_right_transparency", false)))
+    }
+
+    @Test
+    fun findMyEarbudsStartsAndStopsOneSide() {
+        val session = readyWith("0100", XiaomiItem(9, hex("00 00")).bytes())
+        val start = session.change(SettingChange.Press("xiaomi_find_left"))
+        assertArrayEquals(XiaomiItem(9, hex("01 01")).bytes(), bodyOf(assertNotNull(start)))
+        assertTrue(rows(session).any { it is Setting.Action && it.key == "xiaomi_find_left" && it.active })
+        val stop = session.change(SettingChange.Press("xiaomi_find_left"))
+        assertArrayEquals(XiaomiItem(9, hex("00 01")).bytes(), bodyOf(assertNotNull(stop)))
+        val both = session.change(SettingChange.Press("xiaomi_find_both"))
+        assertArrayEquals(XiaomiItem(9, hex("01 03")).bytes(), bodyOf(assertNotNull(both)))
+    }
+
+    @Test
+    fun spatialAudioKeepsTheBitsItDoesNotOwn() {
+        val session = readyWith("0100", XiaomiItem(29, hex("11")).bytes())
+        val rows = rows(session)
+        assertTrue(rows.any { it is Setting.Toggle && it.key == "xiaomi_spatial_audio" && it.on })
+        assertTrue(rows.any { it is Setting.Toggle && it.key == "xiaomi_head_tracking" && !it.on })
+        val head = session.change(SettingChange.Toggle("xiaomi_head_tracking", true))
+        assertArrayEquals(XiaomiItem(29, hex("19")).bytes(), bodyOf(assertNotNull(head)))
+        val preference = session.change(SettingChange.Choice("xiaomi_spatial_preference", "1"))
+        assertArrayEquals(XiaomiItem(29, hex("1b")).bytes(), bodyOf(assertNotNull(preference)))
+        assertNull(session.change(SettingChange.Choice("xiaomi_spatial_preference", "2")))
+    }
+
+    @Test
+    fun theCallDelayOffersWhatTheAppOffers() {
+        val session = readyWith("0100", XiaomiItem(13, hex("00 00")).bytes())
+        val out = session.change(SettingChange.Choice("xiaomi_call_listener", "10"))
+        assertArrayEquals(XiaomiItem(13, hex("01 0a")).bytes(), bodyOf(assertNotNull(out)))
+        assertNull(session.change(SettingChange.Choice("xiaomi_call_listener", "7")))
+        val off = session.change(SettingChange.Choice("xiaomi_call_listener", "0"))
+        assertArrayEquals(XiaomiItem(13, hex("00 00")).bytes(), bodyOf(assertNotNull(off)))
+    }
+
+    @Test
+    fun theWearStatusAndRunInfoRowsComeFromTheEarbudsAnswers() {
+        // Right worn (bit 2), left in the case (bit 1); wear monitor 0 = detection on; vendor data: voice detection 1.
+        val run = hex("02 0a 00") + hex("04 05 02 02 01")
+        val session = readyWith("0100", XiaomiItem(12, hex("06")).bytes(), run)
+        val rows = rows(session)
+        assertTrue(rows.any { it is Setting.Information && it.key == "xiaomi_left_state" && it.value == "case" })
+        assertTrue(rows.any { it is Setting.Information && it.key == "xiaomi_right_state" && it.value == "worn" })
+        assertTrue(rows.any { it is Setting.Toggle && it.key == "xiaomi_wear_detection" && it.on })
+        assertTrue(rows.any { it is Setting.Toggle && it.key == "xiaomi_hotword" && it.on })
+        val off = assertNotNull(session.change(SettingChange.Toggle("xiaomi_wear_detection", false)))
+        assertArrayEquals(hex("02 06 01"), bodyOf(off))
+        val word = assertNotNull(session.change(SettingChange.Toggle("xiaomi_hotword", false)))
+        assertArrayEquals(hex("02 02 00"), bodyOf(word))
+    }
+
+    @Test
+    fun theCustomEqualizerIsWrittenOnTheBandsTheEarbudsReport() {
+        // mode 10, 10 dB, no name, three bands: 100 Hz +2, 1 kHz -3 (131), 8 kHz 0.
+        val report = hex("01 0a 0a 00 01 00 03 0064 02 03e8 83 1f40 00")
+        val session = readyWith("0100", XiaomiItem(55, report).bytes())
+        assertEquals(listOf(100, 1000, 8000), session.eqBandsHz)
+        assertEquals(10, session.eqRangeDb)
+        assertEquals(listOf(2, -3, 0), session.eqReport!!.gains)
+        val out = assertNotNull(session.eqCustomFrames(listOf(0, -5, 4)))
+        assertArrayEquals(XiaomiItem(55, hex("01 0a 01 01 01 00 03 0064 00 03e8 85 1f40 04")).bytes(), bodyOf(out))
+        assertEquals(1, session.takeReadBacks().size)
+        // A band count the earbuds did not report, or a gain beyond their range, goes nowhere.
+        assertNull(session.eqCustomFrames(listOf(0, 0)))
+        val wide = assertNotNull(session.eqCustomFrames(listOf(0, 0, 40)))
+        assertArrayEquals(XiaomiItem(55, hex("01 0a 01 01 01 00 03 0064 00 03e8 00 1f40 0a")).bytes(), bodyOf(wide))
+        val reset = assertNotNull(session.change(SettingChange.Press("xiaomi_eq_reset")))
+        assertArrayEquals(XiaomiItem(55, hex("04 01 01 01")).bytes(), bodyOf(reset))
+    }
+
+    @Test
+    fun theFitTestRunsAndEndsOnceTheEarbudsGaveAResult() {
+        val session = readyWith("0100", XiaomiItem(62, hex("01")).bytes())
+        assertTrue(session.state.fitTest)
+        val start = assertNotNull(session.startFitTest())
+        assertArrayEquals(XiaomiItem(60, hex("01")).bytes(), bodyOf(start))
+        val notify = XiaomiFrame(0xC4, 0xF4, byteArrayOf(9) + XiaomiItem(61, hex("01 02")).bytes()).bytes()
+        val fed = session.feed(notify)
+        assertTrue(fed.changed)
+        assertEquals(io.github.omegadestroyer.pairfree.protocol.FitResult(io.github.omegadestroyer.pairfree.protocol.FitResult.Fit.GOOD, io.github.omegadestroyer.pairfree.protocol.FitResult.Fit.NOT_FIT), session.state.fit)
+        assertTrue(fed.now.any { XiaomiFrame.parse(it)?.opcode == 0xF2 && XiaomiFrame.parse(it)!!.body.contentEquals(XiaomiItem(60, hex("00")).bytes()) })
+    }
+
+    @Test
+    fun theNotificationSoundVolumeStaysInTheEarbudsRange() {
+        val session = readyWith("0100", XiaomiItem(161, hex("03 02 05 01")).bytes())
+        assertTrue(rows(session).any { it is Setting.Level && it.key == "xiaomi_notify_volume" && it.value == 3 && it.min == 1 && it.max == 5 })
+        assertArrayEquals(XiaomiItem(161, hex("04")).bytes(), bodyOf(assertNotNull(session.change(SettingChange.Level("xiaomi_notify_volume", 4)))))
+        assertNull(session.change(SettingChange.Level("xiaomi_notify_volume", 9)))
+    }
+
+    @Test
+    fun theSwimLengthIsOneOfTheTwoPools() {
+        val session = readyWith("0100", XiaomiItem(84, hex("01")).bytes())
+        assertTrue(rows(session).any { it is Setting.Choice && it.key == "xiaomi_swim_length" && it.value == "1" })
+        assertArrayEquals(XiaomiItem(84, hex("02")).bytes(), bodyOf(assertNotNull(session.change(SettingChange.Choice("xiaomi_swim_length", "2")))))
+        assertNull(session.change(SettingChange.Choice("xiaomi_swim_length", "255")))
     }
 }

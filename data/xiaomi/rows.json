@@ -43,7 +43,70 @@
     "setting_xiaomi_scene_music": "Music",
     "setting_xiaomi_scene_video": "Video",
     "setting_xiaomi_scene_game": "Game",
-    "setting_xiaomi_scene_book": "Audio book"
+    "setting_xiaomi_scene_book": "Audio book",
+    "setting_xiaomi_adaptive_sense": "Adaptive sound",
+    "setting_xiaomi_multipoint": "Dual connection",
+    "setting_xiaomi_spatial_audio": "Spatial audio",
+    "setting_xiaomi_spatial_preference": "Spatial audio preference",
+    "setting_xiaomi_head_tracking": "Track head movement",
+    "setting_xiaomi_wear_detection": "In-ear detection",
+    "setting_xiaomi_hotword": "Voice detection",
+    "setting_xiaomi_call_listener": "Answer calls automatically after",
+    "setting_xiaomi_notify_volume": "Prompt sound volume",
+    "setting_xiaomi_left_state": "Left earbud",
+    "setting_xiaomi_right_state": "Right earbud",
+    "setting_xiaomi_gesture_single_left": "Single press, left earbud",
+    "setting_xiaomi_gesture_single_right": "Single press, right earbud",
+    "setting_xiaomi_gesture_double_left": "Double press, left earbud",
+    "setting_xiaomi_gesture_double_right": "Double press, right earbud",
+    "setting_xiaomi_gesture_triple_left": "Triple press, left earbud",
+    "setting_xiaomi_gesture_triple_right": "Triple press, right earbud",
+    "setting_xiaomi_gesture_long_left": "Press and hold, left earbud",
+    "setting_xiaomi_gesture_long_right": "Press and hold, right earbud",
+    "setting_xiaomi_gesture_slide_left": "Slide, left earbud",
+    "setting_xiaomi_gesture_slide_right": "Slide, right earbud",
+    "setting_xiaomi_cycle_left_off": "Press and hold cycles to off, left earbud",
+    "setting_xiaomi_cycle_left_noise": "Press and hold cycles to noise cancellation, left earbud",
+    "setting_xiaomi_cycle_left_transparency": "Press and hold cycles to transparency, left earbud",
+    "setting_xiaomi_cycle_right_off": "Press and hold cycles to off, right earbud",
+    "setting_xiaomi_cycle_right_noise": "Press and hold cycles to noise cancellation, right earbud",
+    "setting_xiaomi_cycle_right_transparency": "Press and hold cycles to transparency, right earbud",
+    "setting_xiaomi_eq_custom": "Custom",
+    "setting_xiaomi_act_0": "Voice assistant",
+    "setting_xiaomi_act_1": "Play/Pause",
+    "setting_xiaomi_act_2": "Previous song",
+    "setting_xiaomi_act_3": "Next song",
+    "setting_xiaomi_act_4": "Volume up",
+    "setting_xiaomi_act_5": "Volume down",
+    "setting_xiaomi_act_6": "Noise cancellation on/off",
+    "setting_xiaomi_act_7": "Game mode",
+    "setting_xiaomi_act_8": "None",
+    "setting_xiaomi_act_9": "Take photo",
+    "setting_xiaomi_act_10": "Record audio",
+    "setting_xiaomi_act_11": "Adjust volume",
+    "setting_xiaomi_act_12": "AI subtitles",
+    "setting_xiaomi_act_13": "Previous/next song",
+    "setting_xiaomi_call_0": "Off",
+    "setting_xiaomi_call_5": "5 seconds",
+    "setting_xiaomi_call_10": "10 seconds",
+    "setting_xiaomi_call_15": "15 seconds",
+    "setting_xiaomi_call_255": "Keep on",
+    "setting_xiaomi_spatial_0": "High quality",
+    "setting_xiaomi_spatial_1": "Low latency",
+    "setting_xiaomi_wear_worn": "In the ear",
+    "setting_xiaomi_wear_case": "In the case",
+    "setting_xiaomi_wear_out": "Out of the case",
+    "setting_xiaomi_find_left_start": "Play alarm in the left earbud",
+    "setting_xiaomi_find_right_start": "Play alarm in the right earbud",
+    "setting_xiaomi_find_both_start": "Play alarm in both earbuds",
+    "setting_xiaomi_find_stop": "Stop",
+    "setting_xiaomi_find_warning": "Take the earphones out of your ears before you continue, so the alarm does not harm your hearing.",
+    "setting_xiaomi_eq_reset": "Reset custom equalizer",
+    "setting_xiaomi_eq_reset_body": "Put the custom equalizer back to its flat curve?",
+    "setting_xiaomi_swim_length": "Swim pool length",
+    "setting_xiaomi_swim_25": "25 m",
+    "setting_xiaomi_swim_50": "50 m",
+    "setting_xiaomi_swim_custom": "Own length"
   },
   "titles": {
     "xiaomi_noise_level": "setting_xiaomi_noise_level",
@@ -57,7 +120,35 @@
     "xiaomi_personal_noise": "setting_xiaomi_personal_noise",
     "xiaomi_sound_effect": "setting_xiaomi_sound_effect",
     "xiaomi_scene": "setting_xiaomi_scene",
-    "xiaomi_scene_mode": "setting_xiaomi_scene_mode"
+    "xiaomi_scene_mode": "setting_xiaomi_scene_mode",
+    "xiaomi_adaptive_sense": "setting_xiaomi_adaptive_sense",
+    "xiaomi_multipoint": "setting_xiaomi_multipoint",
+    "xiaomi_spatial_audio": "setting_xiaomi_spatial_audio",
+    "xiaomi_spatial_preference": "setting_xiaomi_spatial_preference",
+    "xiaomi_head_tracking": "setting_xiaomi_head_tracking",
+    "xiaomi_wear_detection": "setting_xiaomi_wear_detection",
+    "xiaomi_hotword": "setting_xiaomi_hotword",
+    "xiaomi_call_listener": "setting_xiaomi_call_listener",
+    "xiaomi_notify_volume": "setting_xiaomi_notify_volume",
+    "xiaomi_left_state": "setting_xiaomi_left_state",
+    "xiaomi_right_state": "setting_xiaomi_right_state",
+    "xiaomi_gesture_single_left": "setting_xiaomi_gesture_single_left",
+    "xiaomi_gesture_single_right": "setting_xiaomi_gesture_single_right",
+    "xiaomi_gesture_double_left": "setting_xiaomi_gesture_double_left",
+    "xiaomi_gesture_double_right": "setting_xiaomi_gesture_double_right",
+    "xiaomi_gesture_triple_left": "setting_xiaomi_gesture_triple_left",
+    "xiaomi_gesture_triple_right": "setting_xiaomi_gesture_triple_right",
+    "xiaomi_gesture_long_left": "setting_xiaomi_gesture_long_left",
+    "xiaomi_gesture_long_right": "setting_xiaomi_gesture_long_right",
+    "xiaomi_gesture_slide_left": "setting_xiaomi_gesture_slide_left",
+    "xiaomi_gesture_slide_right": "setting_xiaomi_gesture_slide_right",
+    "xiaomi_cycle_left_off": "setting_xiaomi_cycle_left_off",
+    "xiaomi_cycle_left_noise": "setting_xiaomi_cycle_left_noise",
+    "xiaomi_cycle_left_transparency": "setting_xiaomi_cycle_left_transparency",
+    "xiaomi_cycle_right_off": "setting_xiaomi_cycle_right_off",
+    "xiaomi_cycle_right_noise": "setting_xiaomi_cycle_right_noise",
+    "xiaomi_cycle_right_transparency": "setting_xiaomi_cycle_right_transparency",
+    "xiaomi_swim_length": "setting_xiaomi_swim_length"
   },
   "title_prefixes": {},
   "notes": {},
@@ -91,7 +182,8 @@
       "15": "setting_xiaomi_eq_harman_master",
       "16": "setting_xiaomi_eq_standard",
       "17": "setting_xiaomi_eq_outdoor",
-      "18": "setting_xiaomi_eq_underwater"
+      "18": "setting_xiaomi_eq_underwater",
+      "10": "setting_xiaomi_eq_custom"
     },
     "t_xiaomi_scene": {
       "1": "setting_xiaomi_scene_standard",
@@ -99,25 +191,97 @@
       "3": "setting_xiaomi_scene_video",
       "4": "setting_xiaomi_scene_game",
       "5": "setting_xiaomi_scene_book"
+    },
+    "t_xiaomi_gesture": {
+      "0": "setting_xiaomi_act_0",
+      "1": "setting_xiaomi_act_1",
+      "2": "setting_xiaomi_act_2",
+      "3": "setting_xiaomi_act_3",
+      "4": "setting_xiaomi_act_4",
+      "5": "setting_xiaomi_act_5",
+      "6": "setting_xiaomi_act_6",
+      "7": "setting_xiaomi_act_7",
+      "8": "setting_xiaomi_act_8",
+      "9": "setting_xiaomi_act_9",
+      "10": "setting_xiaomi_act_10",
+      "11": "setting_xiaomi_act_11",
+      "12": "setting_xiaomi_act_12",
+      "13": "setting_xiaomi_act_13"
+    },
+    "t_xiaomi_call": {
+      "0": "setting_xiaomi_call_0",
+      "5": "setting_xiaomi_call_5",
+      "10": "setting_xiaomi_call_10",
+      "15": "setting_xiaomi_call_15",
+      "255": "setting_xiaomi_call_255"
+    },
+    "t_xiaomi_spatial": {
+      "0": "setting_xiaomi_spatial_0",
+      "1": "setting_xiaomi_spatial_1"
+    },
+    "t_xiaomi_wear_state": {
+      "worn": "setting_xiaomi_wear_worn",
+      "case": "setting_xiaomi_wear_case",
+      "out": "setting_xiaomi_wear_out"
+    },
+    "t_xiaomi_swim": {
+      "1": "setting_xiaomi_swim_25",
+      "2": "setting_xiaomi_swim_50",
+      "255": "setting_xiaomi_swim_custom"
     }
   },
   "option_keys": {
     "xiaomi_noise_level": "t_xiaomi_noise",
     "xiaomi_transparency_level": "t_xiaomi_transparency",
     "xiaomi_sound_effect": "t_xiaomi_effect",
-    "xiaomi_scene_mode": "t_xiaomi_scene"
+    "xiaomi_scene_mode": "t_xiaomi_scene",
+    "xiaomi_call_listener": "t_xiaomi_call",
+    "xiaomi_spatial_preference": "t_xiaomi_spatial",
+    "xiaomi_left_state": "t_xiaomi_wear_state",
+    "xiaomi_right_state": "t_xiaomi_wear_state",
+    "xiaomi_swim_length": "t_xiaomi_swim"
   },
-  "option_prefixes": {},
-  "action_start": {},
-  "action_stop": {},
+  "option_prefixes": {
+    "xiaomi_gesture_": "t_xiaomi_gesture"
+  },
+  "action_start": {
+    "xiaomi_find_left": "setting_xiaomi_find_left_start",
+    "xiaomi_find_right": "setting_xiaomi_find_right_start",
+    "xiaomi_find_both": "setting_xiaomi_find_both_start",
+    "xiaomi_eq_reset": "setting_xiaomi_eq_reset"
+  },
+  "action_stop": {
+    "xiaomi_find_left": "setting_xiaomi_find_stop",
+    "xiaomi_find_right": "setting_xiaomi_find_stop",
+    "xiaomi_find_both": "setting_xiaomi_find_stop"
+  },
   "levels": {},
   "links": {},
-  "information_words": [],
+  "information_words": [
+    "xiaomi_left_state",
+    "xiaomi_right_state"
+  ],
   "behaviours": {},
   "text_dialogs": {},
   "confirm": {
     "choices": {},
-    "actions": {},
+    "actions": {
+      "xiaomi_find_left": {
+        "body": "setting_xiaomi_find_warning",
+        "only_when_inactive": true
+      },
+      "xiaomi_find_right": {
+        "body": "setting_xiaomi_find_warning",
+        "only_when_inactive": true
+      },
+      "xiaomi_find_both": {
+        "body": "setting_xiaomi_find_warning",
+        "only_when_inactive": true
+      },
+      "xiaomi_eq_reset": {
+        "body": "setting_xiaomi_eq_reset_body"
+      }
+    },
     "harmless": []
   },
   "complete": true

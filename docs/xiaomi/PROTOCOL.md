@@ -8,7 +8,7 @@ Source: the Xiaomi Earbuds app 1.39.0 (`com.mi.earphone`), decompiled outside th
 
 ## 2. Transport
 
-Classic Bluetooth serial (RFCOMM). The app tries the service `0000FD2D-0000-1000-8000-00805F9B34FB`, then `00001101-0000-1000-8000-008584D01810`, then the standard serial port (`ua/i.java`); `XiaomiSpec.open` does the same. The channel number is assigned by SDP. The app also reaches the same frames over Bluetooth LE (service `AF00`, write `AF05`, notify `AF06`); the route for it is an open item (registry: `xiaomi-le-transport`).
+Classic Bluetooth serial (RFCOMM). The app tries the service `0000FD2D-0000-1000-8000-00805F9B34FB`, then `00001101-0000-1000-8000-008584D01810`, then the standard serial port (`ua/i.java`); `XiaomiSpec.open` does the same. The channel number is assigned by SDP. The app also reaches the same frames over Bluetooth LE (service `AF00`, write `AF05`, notify `AF06`, MTU 512, `BluetoothConstant` and `RCSP.DEFAULT_PROTOCOL_MTU`). `XiaomiSpec.open` falls back to that GATT service on the classic address when the serial channels fail or the earbuds are LE only, as Dell's does, with no scan (the second pair of characteristics, AF07 and AF08, belongs to one product, the Anbei Jieli, which is not a Xiaomi earbud).
 
 ## 3. Frame
 
@@ -37,7 +37,8 @@ The earbuds may start their own 0x50 with a challenge; it is answered with the s
 |---|---|---|
 | 0x02 | GET_TARGET_INFO (a 4-byte mask, all ones for everything) | read |
 | 0x03 | REBOOT | never sent |
-| 0x08 | SET_TARGET_INFO (vendor items `[length, type, value]`) | the noise mode only: `02 04 <0 off, 1 noise cancellation, 2 transparency>` |
+| 0x08 | SET_TARGET_INFO (vendor items `[length, type, value]`) | `02 04 <0 off, 1 noise cancellation, 2 transparency>` the noise mode; `02 02 <0 or 1>` voice detection; `02 06 <1 off, 0 on>` wear detection (the app inverts it: the earbuds' wear monitor value 0 means on) |
+| 0x09 | GET_DEVICE_RUN_INFO (a 4-byte mask, all ones) | read; the answer lists `[length, type, value]`: 3 EDR status, 4 power mode, 5 vendor data (the same kind of list, type 2 is voice detection, 1 on), 6 TWS role, 9 noise state, 10 wear monitor |
 | 0x50, 0x51 | AUTH_CHECK, AUTH_SEND_CALC_RESULT | the handshake |
 | 0xF2 | SET_DEVICE_CONFIG (sequence, then items) | the items in section 6 |
 | 0xF3 | GET_DEVICE_CONFIG (sequence, then ids of 2 bytes) | read |
@@ -56,10 +57,21 @@ Built (`XiaomiSession`):
 | 7 | Equalizer mode (the app's "sound effect") | one byte: 0 balanced, 1 voice, 5 bass, 6 treble, 7 volume, 11 classic, 12 audiophile, 13 less bass, 14 Harman AudioEFX, 15 Harman Master, 16 standard, 17 outdoor, 18 underwater (10 is the custom curve) |
 | 54 | Scene rendering | 0, or 1 and a mode (1 standard, 2 music, 3 video, 4 game, 5 audio book) |
 | 3, 36, 37, 47, 58, 59, 72 | Auto answer, virtual surround, automatic noise cancellation, low latency, prompt sounds, personalised noise reduction, adaptive volume | one byte, 0 or 1 |
+| 2 | Touch controls | triples `[slot, left action, right action]`, slot 1 double, 2 triple, 3 long, 4 single, 5 slide; a write names one slot and puts 255 on the side it leaves. Actions (`GestureType`): 0 voice assistant, 1 play/pause, 2 previous song, 3 next song, 4 volume up, 5 volume down, 6 noise cancellation on/off (the long press then cycles the modes of item 10), 7 game mode, 8 none, 9 take photo, 10 record audio, 11 adjust volume, 12 AI subtitles, 13 previous/next song. Which actions a slot offers on a model is the app's server data, so PairFree offers every named action on every slot the earbuds list and a model ignores one it does not have (`xiaomi-model-features`) |
+| 10 | Which modes the long press cycles | two bytes (left, right), bits 1 off, 2 noise cancellation, 4 transparency; a write puts 255 on the side it leaves and keeps one bit at least |
+| 4, 41 | Dual connection, adaptive sound | one byte, 0 or 1 |
+| 9 | Find my earbuds | `[state, side]`, state 1 play and 0 stop, side 1 left, 2 right, 3 both; the app warns the user to take the earbuds out first (`device_settings_find_play_warn`), so the action asks first |
+| 12 | In the ear, in the case | one byte, read only: bit 0 right in the case, bit 1 left in the case, bit 2 right worn, bit 3 left worn |
+| 13 | Answer calls automatically after | `[on, seconds]`; the app offers off, 5, 10, 15 seconds and keep on (255) |
+| 29 | Spatial audio | one byte: bit 0 spatial audio, bits 1 and 2 preference (0 high quality, 1 low latency), bit 3 head tracking, bit 4 virtual surround (item 36's own switch is the one PairFree shows); a write rebuilds the byte and keeps the bits it does not own |
+| 55 | Custom equalizer | the report is `[1, mode, max dB (0 means 10), min, id, name length, name, band count]` then per band a frequency (2 bytes) and a gain (one byte; 128 and over is a negative gain of 128 minus the byte). The write `[1, 10, 1, 1, 1, 0, count]` and the bands (the gain below zero written as its size plus 128) sets the curve, `[4, 1, 1, 1]` resets it; neither is followed by a mode select. The bands, their frequencies and the range come from the report, and `BandEq` shows them on the Sound tab. The earbuds keep the curve, so it is not written again on connect. Item 55 with `[1, mode]` selects a mode (PairFree selects through item 7) and `[5, 1, 1, count, bands]` previews a curve (PairFree writes the curve only) |
+| 60, 61, 62 | Ear tip fit test | 62 is 1 when the earbuds have it; writing `[1]` to 60 starts the test, the earbuds announce `[left, right]` in 61 (1 fits, 2 does not) and the app ends the test with `[0]`, which PairFree does after the first result. The phone plays a low-frequency sound while the earbuds measure (the app's `fitness_detect`, a 10 second track whose energy sits at 60 to 100 Hz); PairFree plays the sound it made for QCY, whose spectrum is also low-frequency, and the fit test is shown as unconfirmed until a user reports it |
+| 84 | Swim pool length | `[1]` 25 m, `[2]` 50 m, or `[255, length (2 bytes), minimum (2), maximum (2)]` for a length of the user's own; PairFree writes 25 m and 50 m and shows an own length as it is |
+| 161 | Prompt sound volume | one byte (current), or four bytes (current, recommended, maximum, minimum) on earbuds that report a range; PairFree shows the slider only with the four |
 
 A write goes out only for a known item with a value in range, and is read back. A model without an item answers with a single byte (the research package's capture), which shows nothing.
 
-Each remaining item has an entry in the registry (`data/completeness.json`, ids `xiaomi-gestures`, `-custom-equalizer`, `-model-features`, `-find-device`, `-spatial-audio`, `-noise-cycle`, `-fit-and-wear`, `-le-transport`); none is a blocker.
+The app's other items are the registry's `xiaomi-further-config-items` (`data/completeness.json`), with the layouts read so far. The app's product and function list (which model has which function) is a request the app signs with its own credential and the user's account (`DeviceService.getDeviceConfigList`, `@Secret`); PairFree never uses an app's server credentials, so the rows follow the earbuds' answers (registry `xiaomi-model-features`).
 
 ## 7. Never sent
 
@@ -73,5 +85,5 @@ Nothing by PairFree. The research package's captures (a Redmi Buds 6 Play and a 
 
 - The package's per-model feature lists (`anc`, `eq_presets`, `gestures`) are marked recorded from public names; the app holds no such list (section 1), so PairFree takes a model's items from the earbuds' answers instead.
 - The package says the raw handshake is dead on the tested earbuds; the app contains it. PairFree follows the captures.
-- The package's gesture action values start with 0 for the voice assistant; the app's `GestureType` list starts at 1 (play/pause). To settle when the gestures are built (`xiaomi-gestures`).
+- The package's gesture action values start with 0 for the voice assistant. The app agrees: its `GestureType` has 0 (the voice assistant, `WAKEUP_XIAOAI`) and also 11 (adjust volume), which the first reading of the app missed; PairFree offers 0 to 13.
 - The noise mode as written by SET_TARGET_INFO, the noise levels, the equalizer mode and the handshake frames agree between the app and the package.

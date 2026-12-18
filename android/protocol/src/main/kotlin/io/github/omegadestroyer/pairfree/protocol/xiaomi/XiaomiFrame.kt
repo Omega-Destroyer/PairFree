@@ -42,6 +42,7 @@ public class XiaomiFrame(public val flags: Int, public val opcode: Int, public v
 
         public const val GET_TARGET_INFO: Int = 0x02
         public const val SET_TARGET_INFO: Int = 0x08
+        public const val GET_RUN_INFO: Int = 0x09
         public const val AUTH_CHECK: Int = 0x50
         public const val AUTH_SEND_RESULT: Int = 0x51
         public const val SET_CONFIG: Int = 0xF2

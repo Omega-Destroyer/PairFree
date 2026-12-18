@@ -32,6 +32,7 @@ kotlin.sourceSets.main {
     kotlin.srcDir(tasks.named("generateMotorolaTables"))
     kotlin.srcDir(tasks.named("generateKzTables"))
     kotlin.srcDir(tasks.named("generateXiaomiTables"))
+    kotlin.srcDir(tasks.named("generateXiaomiProductTables"))
     kotlin.srcDir(tasks.named("generateDellModels"))
     kotlin.srcDir(tasks.named("generateDellCommandTables"))
     kotlin.srcDir(tasks.named("generateFairbudsCommandTables"))

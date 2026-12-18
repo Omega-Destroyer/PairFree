@@ -3775,3 +3775,58 @@ val generateXiaomiTables = tasks.register<GenerateBrandTables>("generateXiaomiTa
     packageName = "io.github.omegadestroyer.pairfree.protocol.xiaomi"
     outputDir = layout.buildDirectory.dir("generated/xiaomi")
 }
+
+/** Xiaomi's per-product function table (data/xiaomi/products.json): which functions each product has, with the gesture actions, levels, effects and scenes it offers. */
+abstract class GenerateXiaomiProductTables : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val productsJson: RegularFileProperty
+
+    @get:Input
+    abstract val packageName: Property<String>
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        @Suppress("UNCHECKED_CAST")
+        val data = JsonSlurper().parse(productsJson.get().asFile) as Map<String, Any?>
+        fun str(value: Any?) = "\"" + (value as String).replace("\\", "\\\\").replace("\"", "\\\"").replace("$", "\\$") + "\""
+        val out = StringBuilder()
+        out.appendLine("// Generated from data/xiaomi/products.json by the generateXiaomiProductTables task. Do not edit.")
+        out.appendLine("package ${packageName.get()}")
+        out.appendLine()
+        out.appendLine("/** One product: the ids its earbuds report (item 3 of the target info) and, per function id of the app, the lists the app's server gave for it. */")
+        out.appendLine("public class XiaomiProduct(public val name: String, public val vendor: Int, public val product: Int, public val funcs: Map<Int, Map<String, List<Int>>>)")
+        out.appendLine()
+        out.appendLine("public object XiaomiProducts {")
+        out.appendLine("    public val ALL: List<XiaomiProduct> = listOf(")
+        @Suppress("UNCHECKED_CAST")
+        for (p in (data["products"] as List<Map<String, Any?>>)) {
+            val funcs = (p["funcs"] as Map<String, Map<String, List<Number>>>).entries.joinToString(", ", "mapOf(", ")") { (id, facts) ->
+                "${id.toInt()} to " + if (facts.isEmpty()) "emptyMap()" else facts.entries.joinToString(", ", "mapOf(", ")") { (k, v) ->
+                    "${str(k)} to " + v.joinToString(", ", "listOf(", ")") { it.toInt().toString() }
+                }
+            }
+            out.appendLine("        XiaomiProduct(${str(p["name"])}, ${(p["vendor"] as Number).toInt()}, ${(p["product"] as Number).toInt()}, $funcs),")
+        }
+        out.appendLine("    )")
+        out.appendLine()
+        out.appendLine("    private fun key(name: String) = name.lowercase().filter { it.isLetterOrDigit() }")
+        out.appendLine()
+        out.appendLine("    public fun byIds(vendor: Int, product: Int): XiaomiProduct? = ALL.firstOrNull { it.vendor == vendor && it.product == product }")
+        out.appendLine()
+        out.appendLine("    public fun byName(name: String): XiaomiProduct? = ALL.firstOrNull { key(it.name) == key(name) }")
+        out.appendLine("}")
+        val dir = outputDir.get().asFile.resolve(packageName.get().replace('.', '/'))
+        dir.mkdirs()
+        dir.resolve("XiaomiProducts.kt").writeText(out.toString())
+    }
+}
+
+val generateXiaomiProductTables = tasks.register<GenerateXiaomiProductTables>("generateXiaomiProductTables") {
+    productsJson = rootProject.layout.projectDirectory.file("../data/xiaomi/products.json")
+    packageName = "io.github.omegadestroyer.pairfree.protocol.xiaomi"
+    outputDir = layout.buildDirectory.dir("generated/xiaomiProducts")
+}

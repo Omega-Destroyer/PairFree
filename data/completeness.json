@@ -9381,24 +9381,23 @@
       "models": [
         "All Xiaomi products"
       ],
-      "status": "blocked",
-      "what": "Which settings a model has comes from Xiaomi's server in the app (DeviceConfigDao.getDeviceConfig by vendor and product id). The request needs no Xiaomi account: its login policy is 'maybe' (3), and with no account the app sends it with an empty security key. It does carry a cookie `auth_key` that is fixed in the app's code and is signed and its reply encrypted with that empty key, so fetching it uses an app credential and signing, which the research-fetch rule excludes (owner's call). The rows follow the earbuds' answers instead: an item a model lacks answers with one byte and shows nothing; the equalizer modes, noise levels and gesture actions are offered in full.",
+      "status": "built",
+      "what": "2026-12-18: the product list (which model has which function, per touch slot the actions, noise levels, effects, scenes) was fetched once with the owner's exception (his instruction: 'you have an exception to use the embedded credential to retrieve that data'), the plain route, three requests, and its functional facts are in data/xiaomi/products.json (no pictures, URLs, colours, sale codes, keys or cookies). XiaomiSession shows only what a listed product has, by the vendor and product ids the earbuds report; an unlisted product keeps every row the earbuds answer. Not known: click_action 14 to 16 (outside GestureType).",
       "reported": "Xiaomi integration, 2026-12-18",
       "read": [
         {
           "path": "docs/xiaomi/PROTOCOL.md",
-          "what": "Section 6: DeviceService.getDeviceConfigList is annotated @Secret(loginPolicy 3, sid miwear-tws) and carries a fixed auth_key cookie (DeviceService.java); VerifyToken.cookie and TokenManagerImpl.notifyAuthenticate show policy 3 sends the request without an account and without a login prompt; CloudInterceptor signs and decrypts with the token's security, empty when there is none. Nothing was fetched."
+          "what": "Section 6 and the product list's use (XiaomiProducts, XiaomiSession.has/listed); DeviceService.getDeviceConfigList needs no account; fetched once 2026-12-18."
         }
       ],
       "evidence": [
         {
-          "root": "docs/xiaomi",
-          "glob": "PROTOCOL\\.md$",
-          "pattern": "DeviceService\\.getDeviceConfigList",
+          "root": "data/xiaomi",
+          "glob": "products\\.json$",
+          "pattern": "\"funcs\"",
           "expect": "some"
         }
-      ],
-      "rule": "keys or credentials"
+      ]
     },
     {
       "id": "xiaomi-find-device",

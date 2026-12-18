@@ -78,8 +78,8 @@ class XiaomiTest {
         return XiaomiFrame.answer(frame, params).bytes()
     }
 
-    private fun readyWith(noise: String, extra: ByteArray = ByteArray(0), run: ByteArray = ByteArray(0)): XiaomiSession {
-        val session = XiaomiSession(XiaomiModels.fromName("Redmi Buds 6"))
+    private fun readyWith(noise: String, extra: ByteArray = ByteArray(0), run: ByteArray = ByteArray(0), name: String = "Redmi Buds 3 Lite"): XiaomiSession {
+        val session = XiaomiSession(XiaomiModels.fromName(name))
         val start = session.start()
         assertEquals(listOf(0x50, 0x51, 0x02, 0x09, 0xF3), start.map { XiaomiFrame.parse(it)!!.opcode })
         assertTrue(start.all(session::allowed))
@@ -306,5 +306,29 @@ class XiaomiTest {
         assertTrue(rows(session).any { it is Setting.Choice && it.key == "xiaomi_swim_length" && it.value == "1" })
         assertArrayEquals(XiaomiItem(84, hex("02")).bytes(), bodyOf(assertNotNull(session.change(SettingChange.Choice("xiaomi_swim_length", "2")))))
         assertNull(session.change(SettingChange.Choice("xiaomi_swim_length", "255")))
+    }
+
+    @Test
+    fun aProductTheAppsListHoldsShowsOnlyWhatTheListGivesIt() {
+        // Redmi Buds 4: double press 1 2 3, triple 2 3 4 5, long press 0 6 with noise control cycling 1 2 3; no sound modes, no spatial audio, no find.
+        val extra = XiaomiItem(2, hex("01 01 01 02 01 01 03 06 00 04 01 01")).bytes() + XiaomiItem(10, hex("03 03")).bytes() +
+            XiaomiItem(7, hex("00")).bytes() + XiaomiItem(29, hex("01")).bytes() + XiaomiItem(9, hex("00 00")).bytes() + XiaomiItem(47, hex("00")).bytes()
+        val session = readyWith("0100", extra, name = "Redmi Buds 4")
+        val rows = rows(session)
+        val double = rows.first { it.key == "xiaomi_gesture_double_left" } as Setting.Choice
+        assertEquals(listOf("1", "2", "3"), double.options)
+        assertEquals(listOf("0", "6"), (rows.first { it.key == "xiaomi_gesture_long_left" } as Setting.Choice).options)
+        assertTrue(rows.none { it.key == "xiaomi_gesture_single_left" || it.key == "xiaomi_sound_effect" || it.key == "xiaomi_spatial_audio" || it.key == "xiaomi_low_latency" })
+        assertNull(session.change(SettingChange.Choice("xiaomi_gesture_double_left", "5")))
+        assertNotNull(session.change(SettingChange.Choice("xiaomi_gesture_double_left", "2")))
+        assertEquals(listOf("1", "0", "2"), (rows.first { it.key == "xiaomi_noise_level" } as Setting.Choice).options.take(3))
+    }
+
+    @Test
+    fun theIdsTheEarbudsReportFindTheirProduct() {
+        val session = XiaomiSession(null)
+        val start = session.start()
+        session.feed(answerTo(start[2], hex("0d00 5265646d69 20427564 7320 36") + hex("0407e4e432") + hex("05 03 2717 50eb")))
+        assertEquals("2717:50eb", session.product)
     }
 }

@@ -32,6 +32,12 @@ private val SWITCHES = listOf(
 )
 private val SWITCH_IDS = SWITCHES.map { it.id }
 
+/** The app's function ids (Function.java) that decide whether a product has a row, where the product's list says it has not; a switch not named here is always offered. */
+private val SWITCH_FUNCS = mapOf(
+    "xiaomi_adaptive_sense" to listOf(2008), "xiaomi_multipoint" to listOf(3004), "xiaomi_low_latency" to listOf(3011),
+    "xiaomi_adaptive_volume" to listOf(2017), "xiaomi_personal_noise" to listOf(3012), "xiaomi_virtual_surround" to listOf(2001),
+)
+
 private const val GESTURE = 2
 private const val FIND = 9
 private const val CYCLE = 10
@@ -77,6 +83,9 @@ private val SCENE_MODES = listOf(1, 2, 3, 4, 5)
 /** The touch controls (item 2): the app's slot numbers, in the order the screen lists them, and the actions it names (GestureType). */
 private val GESTURE_SLOTS = listOf(4 to "single", 1 to "double", 2 to "triple", 3 to "long", 5 to "slide")
 private val GESTURE_ACTIONS = (0..13).toList()
+
+/** The functions that hold each slot's actions in the app's product list: single press 4006, double 4001 and 4004, triple 4002 and 4005, long press 4003, slide 4011. */
+private val SLOT_FUNCS = mapOf(4 to listOf(4006), 1 to listOf(4001, 4004), 2 to listOf(4002, 4005), 3 to listOf(4003), 5 to listOf(4011))
 private const val UNCHANGED = 0xFF
 
 /** What the long press cycles through (item 10): the bits the app sets. */
@@ -106,6 +115,33 @@ public class XiaomiSession(public val model: XiaomiModel?) : SessionTalk<ByteArr
     private var runInfo: Map<Int, ByteArray> = emptyMap()
     private val readBacks = mutableListOf<ByteArray>()
     private var fitRunning = false
+
+    /** What the app's product list says this product has: from the name first, then from the ids the earbuds report. Null for a product the list does not hold, which then shows everything it answers. */
+    private var listed: XiaomiProduct? = model?.let { XiaomiProducts.byName(it.name) }
+
+    private fun has(vararg funcs: Int): Boolean = listed?.let { p -> funcs.any { it in p.funcs } } ?: true
+
+    /** The values the list gives under [key] for [funcs], in its order; null when the product is not listed or gives none. */
+    private fun listed(key: String, vararg funcs: Int): List<Int>? =
+        listed?.let { p -> funcs.flatMap { p.funcs[it]?.get(key).orEmpty() }.distinct().takeIf { it.isNotEmpty() } }
+
+    private fun hasSwitch(key: String): Boolean = SWITCH_FUNCS[key]?.let { has(*it.toIntArray()) } ?: true
+
+    private fun gestureActions(slot: Int): List<Int> = listed("click_action", *(SLOT_FUNCS[slot] ?: emptyList()).toIntArray())?.filter { it in GESTURE_ACTIONS } ?: GESTURE_ACTIONS
+
+    private fun noiseLevels(): List<Int> = listed("tws_gear", 1002, 1003, 1006, 1007)?.filter { it in NOISE_LEVELS }?.takeIf { it.isNotEmpty() } ?: NOISE_LEVELS
+
+    private fun transparencyLevels(): List<Int> = listed("tws_gear", 1004, 1005)?.filter { it in TRANSPARENCY_LEVELS }?.takeIf { it.isNotEmpty() } ?: TRANSPARENCY_LEVELS
+
+    private fun soundEffects(): List<Int> = (listed("effects", 2006, 2016).orEmpty() + listed("sound_effect", 2006).orEmpty()).filter { it in SOUND_EFFECTS }.distinct().takeIf { it.isNotEmpty() } ?: SOUND_EFFECTS
+
+    private fun sceneModes(): List<Int> = listed("scenes", 2009)?.filter { it in SCENE_MODES }?.takeIf { it.isNotEmpty() } ?: SCENE_MODES
+
+    /** Which modes the long press may cycle: the list's numbers are 1 off, 2 noise cancellation, 3 transparency. */
+    private fun cycleModes(): List<Pair<Int, String>> {
+        val allowed = listed("noise_ctrl", 4003, 4014) ?: return CYCLE_MODES
+        return CYCLE_MODES.filterIndexed { index, _ -> index + 1 in allowed }
+    }
 
     /** What the earbuds answered to the handshake, for the device report: null before an answer, then whether it matched [XiaomiAuth]. */
     public var authenticated: Boolean? = null
@@ -203,73 +239,73 @@ public class XiaomiSession(public val model: XiaomiModel?) : SessionTalk<ByteArr
                 if (tab == SettingTab.HOME && noise != null) {
                     val mode = noise[0].toInt() and 0xFF
                     val level = noise[1].toInt() and 0xFF
-                    if (mode == 1) add(Setting.Choice(NOISE_LEVEL_KEY, level.toString(), (NOISE_LEVELS + level).distinct().map(Int::toString)))
-                    if (mode == 2) add(Setting.Choice(TRANSPARENCY_LEVEL_KEY, level.toString(), (TRANSPARENCY_LEVELS + level).distinct().map(Int::toString)))
+                    if (mode == 1) add(Setting.Choice(NOISE_LEVEL_KEY, level.toString(), (noiseLevels() + level).distinct().map(Int::toString)))
+                    if (mode == 2) add(Setting.Choice(TRANSPARENCY_LEVEL_KEY, level.toString(), (transparencyLevels() + level).distinct().map(Int::toString)))
                 }
                 for (switch in SWITCHES) {
                     val value = items[switch.id]
-                    if (switch.tab == tab && value != null && value.size == 1) add(Setting.Toggle(switch.key, value[0].toInt() == 1))
+                    if (switch.tab == tab && value != null && value.size == 1 && hasSwitch(switch.key)) add(Setting.Toggle(switch.key, value[0].toInt() == 1))
                 }
                 when (tab) {
                     SettingTab.SOUND -> {
                         items[SOUND_EFFECT]?.singleOrNull()?.let { mode ->
                             val id = mode.toInt() and 0xFF
-                            if (id in SOUND_EFFECTS || id == CUSTOM_MODE) add(Setting.Choice(SOUND_EFFECT_KEY, id.toString(), (SOUND_EFFECTS + id).distinct().map(Int::toString)))
+                            if ((id in SOUND_EFFECTS || id == CUSTOM_MODE) && has(2006, 2016)) add(Setting.Choice(SOUND_EFFECT_KEY, id.toString(), (soundEffects() + id).distinct().map(Int::toString)))
                         }
                         eqCurve()?.let { add(Setting.Action(EQ_RESET_KEY)) }
-                        items[SCENE]?.takeIf { it.isNotEmpty() }?.let { scene ->
+                        items[SCENE]?.takeIf { it.isNotEmpty() && has(2009) }?.let { scene ->
                             val on = scene[0].toInt() == 1
                             add(Setting.Toggle(SCENE_KEY, on))
                             val mode = scene.getOrNull(1)?.toInt()?.and(0xFF)
-                            if (on && mode != null && mode in SCENE_MODES) add(Setting.Choice(SCENE_MODE_KEY, mode.toString(), SCENE_MODES.map(Int::toString)))
+                            if (on && mode != null && mode in SCENE_MODES) add(Setting.Choice(SCENE_MODE_KEY, mode.toString(), (sceneModes() + mode).distinct().map(Int::toString)))
                         }
-                        spatialBits()?.let { bits ->
+                        spatialBits()?.takeIf { has(2002, 2003, 2004, 2005) }?.let { bits ->
                             val on = bits and 1 == 1
                             add(Setting.Toggle(SPATIAL_KEY, on))
                             if (on) {
-                                add(Setting.Choice(SPATIAL_PREFERENCE_KEY, (bits shr 1 and 3).toString(), listOf("0", "1")))
-                                add(Setting.Toggle(HEAD_TRACKING_KEY, bits shr 3 and 1 == 1))
+                                if (has(2003)) add(Setting.Choice(SPATIAL_PREFERENCE_KEY, (bits shr 1 and 3).toString(), listOf("0", "1")))
+                                if (has(2004)) add(Setting.Toggle(HEAD_TRACKING_KEY, bits shr 3 and 1 == 1))
                             }
                         }
                     }
                     SettingTab.CONTROLS -> {
                         val held = gestures()
                         for ((slot, slotName) in GESTURE_SLOTS) {
-                            val pair = held[slot] ?: continue
+                            val pair = held[slot]?.takeIf { has(*SLOT_FUNCS.getValue(slot).toIntArray()) } ?: continue
                             for ((side, action) in listOf("left" to pair.first, "right" to pair.second)) {
                                 if (action == UNCHANGED) continue
-                                add(Setting.Choice("xiaomi_gesture_${slotName}_$side", action.toString(), (GESTURE_ACTIONS + action).distinct().map(Int::toString)))
+                                add(Setting.Choice("xiaomi_gesture_${slotName}_$side", action.toString(), (gestureActions(slot) + action).distinct().map(Int::toString)))
                             }
                         }
-                        items[CYCLE]?.takeIf { it.size >= 2 }?.let {
+                        items[CYCLE]?.takeIf { it.size >= 2 && has(4003, 4014) }?.let {
                             for ((index, side) in CYCLE_SIDES.withIndex()) {
                                 val bits = cycle(index) ?: continue
-                                for ((bit, mode) in CYCLE_MODES) {
+                                for ((bit, mode) in cycleModes()) {
                                     val on = bits and bit != 0
                                     // The last mode left in the cycle cannot be taken out: the app does not allow it either.
                                     add(Setting.Toggle("xiaomi_cycle_${side}_$mode", on, enabled = !(on && bits == bit)))
                                 }
                             }
                         }
-                        items[CALL]?.takeIf { it.size >= 2 }?.let { call ->
+                        items[CALL]?.takeIf { it.size >= 2 && has(3008) }?.let { call ->
                             val seconds = if (call[0].toInt() == 1) call[1].toInt() and 0xFF else 0
                             add(Setting.Choice(CALL_KEY, seconds.toString(), (CALL_CHOICES + seconds).distinct().map(Int::toString)))
                         }
-                        wearDetection()?.let { add(Setting.Toggle(WEAR_DETECTION_KEY, it)) }
-                        voiceDetection()?.let { add(Setting.Toggle(HOTWORD_KEY, it)) }
+                        wearDetection()?.takeIf { has(3002) }?.let { add(Setting.Toggle(WEAR_DETECTION_KEY, it)) }
+                        voiceDetection()?.takeIf { has(3005) }?.let { add(Setting.Toggle(HOTWORD_KEY, it)) }
                     }
                     SettingTab.DEVICE -> {
                         wearState(true)?.let { add(Setting.Information(LEFT_STATE_KEY, it)) }
                         wearState(false)?.let { add(Setting.Information(RIGHT_STATE_KEY, it)) }
-                        items[NOTIFY_VOLUME]?.takeIf { it.size == 4 }?.let { v ->
+                        items[NOTIFY_VOLUME]?.takeIf { it.size == 4 && has(2021) }?.let { v ->
                             val min = v[3].toInt() and 0xFF
                             val max = v[2].toInt() and 0xFF
                             if (max > min) add(Setting.Level(NOTIFY_VOLUME_KEY, (v[0].toInt() and 0xFF).coerceIn(min, max), min, max))
                         }
-                        items[SWIM]?.firstOrNull()?.toInt()?.and(0xFF)?.let { flag ->
+                        items[SWIM]?.takeIf { has(8001) }?.firstOrNull()?.toInt()?.and(0xFF)?.let { flag ->
                             if (flag in listOf(1, 2, 255)) add(Setting.Choice(SWIM_KEY, flag.toString(), listOf("1", "2") + if (flag == 255) listOf("255") else emptyList()))
                         }
-                        items[FIND]?.takeIf { it.size >= 2 }?.let { find ->
+                        items[FIND]?.takeIf { it.size >= 2 && has(5001) }?.let { find ->
                             val playing = find[0].toInt() == 1
                             val side = find[1].toInt()
                             for ((id, name) in FIND_SIDES) add(Setting.Action("xiaomi_find_$name", active = playing && side == id))
@@ -328,14 +364,14 @@ public class XiaomiSession(public val model: XiaomiModel?) : SessionTalk<ByteArr
         if (before == null) return false
         return when (item.id) {
             in SWITCH_IDS -> value.size == 1 && value[0].toInt() in 0..1
-            SOUND_EFFECT -> value.size == 1 && (value[0].toInt() and 0xFF) in SOUND_EFFECTS
+            SOUND_EFFECT -> value.size == 1 && (value[0].toInt() and 0xFF) in soundEffects()
             SCENE -> (value.size == 1 && value[0].toInt() == 0) ||
-                (value.size == 2 && value[0].toInt() == 1 && value[1].toInt() in SCENE_MODES)
+                (value.size == 2 && value[0].toInt() == 1 && value[1].toInt() in sceneModes())
             // A level is set while its mode is the one in force, as the app does.
             NOISE -> value.size == 2 && before.size >= 2 && value[0] == before[0] && value[0].toInt() in 1..2 &&
-                value[1].toInt() in (if (value[0].toInt() == 1) NOISE_LEVELS else TRANSPARENCY_LEVELS)
+                value[1].toInt() in (if (value[0].toInt() == 1) noiseLevels() else transparencyLevels())
             GESTURE -> value.size == 3 && gestures().containsKey(value[0].toInt() and 0xFF) && (value[0].toInt() and 0xFF) in 1..5 &&
-                gestureSide(value[1], value[2])
+                gestureSide(value[0].toInt() and 0xFF, value[1], value[2])
             CYCLE -> value.size == 2 && before.size >= 2 && cycleSide(value[0], value[1])
             CALL -> value.size == 2 && ((value[0].toInt() == 0 && value[1].toInt() == 0) ||
                 (value[0].toInt() == 1 && (value[1].toInt() and 0xFF) in CALL_CHOICES.drop(1)))
@@ -350,10 +386,11 @@ public class XiaomiSession(public val model: XiaomiModel?) : SessionTalk<ByteArr
     }
 
     /** One side's action is written, the other is left (255). */
-    private fun gestureSide(left: Byte, right: Byte): Boolean {
+    private fun gestureSide(slot: Int, left: Byte, right: Byte): Boolean {
         val l = left.toInt() and 0xFF
         val r = right.toInt() and 0xFF
-        return (l == UNCHANGED && r in GESTURE_ACTIONS) || (r == UNCHANGED && l in GESTURE_ACTIONS)
+        val actions = gestureActions(slot)
+        return (l == UNCHANGED && r in actions) || (r == UNCHANGED && l in actions)
     }
 
     /** One side's modes are written (at least one of them), the other is left. */
@@ -448,7 +485,10 @@ public class XiaomiSession(public val model: XiaomiModel?) : SessionTalk<ByteArr
         name = info.name ?: name
         val vendor = info.vendor
         val id = info.product
-        if (vendor != null && id != null) product = vendor.toString(16).padStart(4, '0') + ":" + id.toString(16).padStart(4, '0')
+        if (vendor != null && id != null) {
+            product = vendor.toString(16).padStart(4, '0') + ":" + id.toString(16).padStart(4, '0')
+            XiaomiProducts.byIds(vendor, id)?.let { if (listed !== it) { listed = it; changed = true } }
+        }
         info.version?.let { changed = put(Command.FIRMWARE_VERSION, Value.Text(it)) || changed }
         val levels = info.batteries
         levels[0]?.let { changed = put(Command.BATTERY_LEFT, Value.Number(it.percent)) || changed }

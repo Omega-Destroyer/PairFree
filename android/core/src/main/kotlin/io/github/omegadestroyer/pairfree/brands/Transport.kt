@@ -1,5 +1,6 @@
 package io.github.omegadestroyer.pairfree.brands
 
+import io.github.omegadestroyer.pairfree.bluetooth.Brand
 import io.github.omegadestroyer.pairfree.bluetooth.ControlLink
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblModel
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
@@ -12,6 +13,9 @@ import kotlinx.io.IOException
  */
 interface LeTarget {
     val address: String
+
+    /** The system's name for the address type ("public", "random", "anonymous", "unknown"), or null where it does not say. */
+    val addressTypeName: String? get() = null
 }
 
 /** A command service over GATT: its UUID, the characteristic the device notifies on, the one PairFree writes to, and the MTU asked for. */
@@ -177,6 +181,18 @@ interface Transport {
 
     /** Scans for the LE side of a JBL [model] paired at [address] (docs/jbl/PROTOCOL.md section 3); null when it is not found. */
     suspend fun findJbl(model: JblModel, address: String, log: (String) -> Unit): LeTarget?
+
+    /** What the system remembers of the LE address of [brand]'s [model] paired at [address], for the connection report; null where there is no memory. */
+    fun leMemory(brand: Brand, address: String, model: String?): String? = null
+
+    /** The LE address a scan found earlier for [brand]'s [model] paired at [address], while it is still fresh; null when there is none. */
+    fun rememberedLe(brand: Brand, address: String, model: String?): LeTarget? = null
+
+    /** Keeps the LE address a scan found for [brand]'s [model] paired at [address]. */
+    fun rememberLe(brand: Brand, address: String, model: String?, target: LeTarget) {}
+
+    /** Forgets the remembered LE address for [brand]'s [model] paired at [address]. */
+    fun forgetLe(brand: Brand, address: String, model: String?) {}
 
     /** Scans for the advert of QCY earbuds paired at [address], sent under [company]'s id (docs/qcy/PROTOCOL.md section 2). */
     suspend fun findQcy(company: Int, address: String, log: (String) -> Unit): QcyFound?

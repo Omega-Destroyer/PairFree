@@ -109,11 +109,19 @@ object MoondropSpec : BrandSpec(Brand.MOONDROP) {
             }
             currentCoroutineContext().ensureActive()
         }
-        if (!transport.mayScan) throw ScanNotAllowed()
         val names = (product(device)?.names.orEmpty() + device.name).distinct()
+        val modelKey = product(device)?.name ?: device.model ?: device.name
+        val open: suspend (LeTarget) -> ControlLink = { target -> opened(ROUTE_LE_SCAN, gatt(target).apply { connect() }) }
+        transport.rememberedLe(device.brand, device.address, modelKey)?.let { remembered ->
+            env.note("Moondrop GAIA over LE on the remembered address")
+            rememberedOrScan(env, device, modelKey, remembered, { transport.findNamedLe(names, device.address, env.linkLog) }, open)?.let { return it }
+            throw NotFound()
+        }
+        if (!transport.mayScan) throw ScanNotAllowed()
         val found = transport.findNamedLe(names, device.address, env.linkLog) ?: throw NotFound()
+        transport.rememberLe(device.brand, device.address, modelKey, found)
         env.note("Moondrop GAIA over LE on the address the scan found")
-        return opened(ROUTE_LE_SCAN, gatt(found).apply { connect() })
+        return open(found)
     }
 
     /** The routes [open] tries, in its order: what the device report names as the channel that opened. */

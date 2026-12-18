@@ -109,30 +109,54 @@ object JblSpec : BrandSpec(Brand.JBL) {
         val preamble = if (model.security == 3) hostNameCrc(transport.hostName()) else null
         val spec = GattSpec(if (airoha) GattUuids.AIROHA else GattUuids.HARMAN, rawNotify = rawNotify, rawPreamble = preamble, discoverFirst = true)
         fun gatt(target: LeTarget) = env.hold(transport.gatt(target, spec, env.linkLog))
-        // Earbuds whose LE side is not on the classic address were found by a scan before: that address first, so the 10 s the classic address would take to say nothing are not spent each time (issue #368).
-        val remembered = transport.rememberedLe(device.address)?.takeIf { !it.equals(device.address, ignoreCase = true) }
-        if (remembered != null) {
-            try {
-                env.note("LE (GATT) on the address a scan found before")
-                return gatt(transport.at(remembered)).apply { connect() }
-            } catch (e: IOException) {
-                env.log?.invoke("LE on the address found before: ${e.message}")
-                env.note("failed: ${ConnectionReport.describe(e)}")
-                currentCoroutineContext().ensureActive()
+        val open: suspend (LeTarget) -> ControlLink = { target -> gatt(target).apply { connect() } }
+        val modelKey = model.name
+        transport.leMemory(device.brand, device.address, modelKey)?.let { env.log?.invoke(it) }
+        var scanned = false
+        // A scan's address stays good for a while; connecting straight to it skips both the scan and its hand-over to connect.
+        transport.rememberedLe(device.brand, device.address, modelKey)?.let { remembered ->
+            env.note("LE (GATT) on the remembered address, security mode ${model.security}")
+            scanned = transport.mayScan
+            rememberedOrScan(env, device, modelKey, remembered, { transport.findJbl(model, device.address, env.linkLog) }, open)?.let { return it }
+            env.log?.invoke("remembered LE address or scan did not connect; using the classic address")
+        }
+        // The Peak 4's classic address can take nine seconds to refuse the link while its advert answers at once.
+        if (!scanned && model.scanFirst && transport.mayScan) {
+            scanned = true
+            env.log?.invoke("scanning for the LE address")
+            val found = transport.findJbl(model, device.address, env.linkLog)
+            if (found != null) {
+                transport.rememberLe(device.brand, device.address, modelKey, found)
+                env.log?.invoke("scanned LE address type: ${found.addressTypeName ?: "unknown"}")
+                env.note("LE (GATT) on the address the scan found, security mode ${model.security}")
+                try {
+                    return open(found)
+                } catch (e: IOException) {
+                    transport.forgetLe(device.brand, device.address, modelKey)
+                    env.log?.invoke("LE on the scanned address: ${e.message}")
+                }
             }
         }
         try {
             env.note("LE (GATT) on the classic address, security mode ${model.security}")
-            return gatt(transport.at(device.address)).apply { connect() }
+            return open(transport.at(device.address))
         } catch (e: IOException) {
             env.log?.invoke("LE on the classic address: ${e.message}")
             env.note("failed: ${ConnectionReport.describe(e)}")
         }
         currentCoroutineContext().ensureActive()   // not after a disconnect closed the first try
         if (!transport.mayScan) throw ScanNotAllowed()
+        if (scanned) throw IOException("not found over LE")
         val found = transport.findJbl(model, device.address, env.linkLog) ?: throw IOException("not found over LE")
+        transport.rememberLe(device.brand, device.address, modelKey, found)
+        env.log?.invoke("scanned LE address type: ${found.addressTypeName ?: "unknown"}")
         env.note("LE (GATT) on the address the scan found")
-        return gatt(found).apply { connect() }.also { transport.rememberLe(device.address, found.address) }
+        return try {
+            open(found)
+        } catch (e: IOException) {
+            transport.forgetLe(device.brand, device.address, modelKey)
+            throw e
+        }
     }
 
     /**
@@ -265,6 +289,10 @@ class JblDriver(host: DriverHost, private val device: Paired) : TalkDriver<JblFr
             val id = session.productId?.let { it.hexText(4, upper = true) } ?: "unknown"
             appendLine("Model:           ${session.model.name} (product $id, ${if (session.model.gatt) "Bluetooth LE" else "serial channel"})")
             appendLine("Firmware:        ${session.firmware ?: "unknown"}")
+            if (session.model.family == JblModel.Family.P4) {
+                appendLine("Pairing status:  ${session.pairingStatus?.toString() ?: "unknown"} (JBL's feature 46; 1 when the earbuds take commands)")
+                if (session.askedFeatures.isNotEmpty()) appendLine("Asked for:       ${session.askedFeatures.joinToString(" ")}")
+            }
             if (session.model.family == JblModel.Family.AIROHA) {
                 appendLine("Airoha chip:     ${session.chipName ?: "unknown"}")
                 appendLine("Model name:      ${session.modelName ?: "unknown"}")

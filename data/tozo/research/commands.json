@@ -34,7 +34,8 @@
       "models": "all",
       "screen": "Home",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_BATTERY_LEVEL_CHANGE; com.tozo.ble.DeviceDataEncoder.parseBatteryLevel",
-      "status": "read"
+      "status": "read",
+      "unused_reason": "Documented layout in commands.json (Home); no separate UI control row mapped."
     },
     {
       "id": "0031",
@@ -58,7 +59,8 @@
       "models": "all",
       "screen": "Home",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_CONN_STATUS_CHANGE",
-      "status": "read"
+      "status": "read",
+      "unused_reason": "Documented layout in commands.json (Home); no separate UI control row mapped."
     },
     {
       "id": "0003",
@@ -125,7 +127,8 @@
       "models": "anc",
       "screen": "Noise Control",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_DEVICE_ANC_ONOFF; com.woertec.tozo.fragment.AncFragment",
-      "status": "read"
+      "status": "read",
+      "note": "0x01 turns ANC On; 0x00 sets Normal Mode (ANC Off)."
     },
     {
       "id": "2011",
@@ -140,7 +143,8 @@
       "models": "anc",
       "screen": "Noise Control",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_ANC_ONOFF_CHANGE",
-      "status": "read"
+      "status": "read",
+      "unused_reason": "Documented layout in commands.json (Noise Control); no separate UI control row mapped."
     },
     {
       "id": "0005",
@@ -185,7 +189,8 @@
       "models": "anc",
       "screen": "Noise Control",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_HT_ONOFF_CHANGE",
-      "status": "read"
+      "status": "read",
+      "unused_reason": "Documented layout in commands.json (Noise Control); no separate UI control row mapped."
     },
     {
       "id": "0007",
@@ -230,7 +235,8 @@
       "models": "anc",
       "screen": "Noise Control",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_WIND_NOISE_ONOFF_CHANGE",
-      "status": "read"
+      "status": "read",
+      "unused_reason": "Documented layout in commands.json (Noise Control); no separate UI control row mapped."
     },
     {
       "id": "0008",
@@ -275,7 +281,8 @@
       "models": "anc",
       "screen": "Noise Control",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_LEISURE_ONOFF_CHANGE",
-      "status": "read"
+      "status": "read",
+      "unused_reason": "Documented layout in commands.json (Noise Control); no separate UI control row mapped."
     },
     {
       "id": "000E",
@@ -317,7 +324,8 @@
       "models": "anc_v1",
       "screen": "Noise Control",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_DSP_CUSTOM_ANC_LEVEL; com.woertec.headset.sdk.others.AncConvertAdapter",
-      "status": "read"
+      "status": "recorded",
+      "note": "Recorded directly on TOZO AeroSound6 Pro (0D0E, fw 0.0.69) via BLE probe even though hidden in TOZO app UI for 0D0E."
     },
     {
       "id": "100F",
@@ -329,7 +337,8 @@
       "models": "anc_v1",
       "screen": "Noise Control",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_DSP_CUSTOM_ANC_LEVEL; com.woertec.headset.sdk.others.AncConvertAdapter.setGain",
-      "status": "read"
+      "status": "recorded",
+      "note": "Recorded directly on TOZO AeroSound6 Pro (0D0E, fw 0.0.69) via BLE probe even though hidden in TOZO app UI for 0D0E."
     },
     {
       "id": "2019",
@@ -341,7 +350,8 @@
       "models": "anc_v1",
       "screen": "Noise Control",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_CUSTOM_ANC_CHANGE; com.tozo.ble.DeviceDataEncoder.parseCustomANCModeChange",
-      "status": "read"
+      "status": "read",
+      "unused_reason": "Documented layout in commands.json (Noise Control); no separate UI control row mapped."
     },
     {
       "id": "0011",
@@ -386,7 +396,8 @@
       "models": "anc_v2",
       "screen": "Noise Control",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_ADAPTIVE_ONOFF_CHANGE",
-      "status": "read"
+      "status": "read",
+      "unused_reason": "Documented layout in commands.json (Noise Control); no separate UI control row mapped."
     },
     {
       "id": "0012",
@@ -438,7 +449,8 @@
       "models": "remember_anc",
       "screen": "Noise Control",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.NOTIFY_ANC_CHANGE",
-      "status": "read"
+      "status": "read",
+      "unused_reason": "Documented layout in commands.json (Noise Control); no separate UI control row mapped."
     },
     {
       "id": "0030",
@@ -470,7 +482,8 @@
       "models": "anc",
       "screen": "Noise Control",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_ANC_MODE_CHANGE",
-      "status": "read"
+      "status": "read",
+      "unused_reason": "Documented layout in commands.json (Noise Control); no separate UI control row mapped."
     },
     {
       "id": "000B",
@@ -506,7 +519,8 @@
       "models": "all",
       "screen": "Sound / EQ",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_DSP_EQ_10_BAND_CHANGE",
-      "status": "read"
+      "status": "read",
+      "unused_reason": "Documented layout in commands.json (Sound / EQ); no separate UI control row mapped."
     },
     {
       "id": "100C",
@@ -587,7 +601,8 @@
       "models": "all",
       "screen": "Sound / EQ",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_SOUND_EFFECT_CHANGE",
-      "status": "read"
+      "status": "read",
+      "unused_reason": "Documented layout in commands.json (Sound / EQ); no separate UI control row mapped."
     },
     {
       "id": "0018",
@@ -599,7 +614,8 @@
       "models": "senior_eq",
       "screen": "Sound / EQ",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_DSP_SENIOR_EQ_GAIN; com.tozo.ble.DeviceDataEncoder.parseSeniorEqGain",
-      "status": "read"
+      "status": "inferred",
+      "note": "parseSeniorEqGain reads payload[i+3] raw as Q (not 0.1 steps; base_q_senior is all 0.0f, recorded 0D0E reply had Q bytes 0,0,0,0,1,1,1,1,1,2)."
     },
     {
       "id": "1018",
@@ -611,7 +627,8 @@
       "models": "senior_eq",
       "screen": "Sound / EQ",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_DSP_SENIOR_EQ_GAIN; recorded 10182901... on TOZO AeroSound6 Pro",
-      "status": "recorded"
+      "status": "inferred",
+      "note": "parseSeniorEqGain reads payload[i+3] raw as Q (not 0.1 steps; base_q_senior is all 0.0f, recorded 0D0E reply had Q bytes 0,0,0,0,1,1,1,1,1,2)."
     },
     {
       "id": "0006",
@@ -656,7 +673,8 @@
       "models": "game_mode",
       "screen": "Device Settings",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_GAMING_MODE_CHANGE",
-      "status": "read"
+      "status": "read",
+      "unused_reason": "Documented layout in commands.json (Device Settings); no separate UI control row mapped."
     },
     {
       "id": "0016",
@@ -701,7 +719,8 @@
       "models": "wear_detection",
       "screen": "Device Settings",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_WEAR_STATE_CHANGE",
-      "status": "read"
+      "status": "read",
+      "unused_reason": "Documented layout in commands.json (Device Settings); no separate UI control row mapped."
     },
     {
       "id": "0025",
@@ -746,7 +765,8 @@
       "models": "multipoint",
       "screen": "Device Settings",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.NOTIFY_1_TO_2_ONOFF",
-      "status": "read"
+      "status": "read",
+      "unused_reason": "Documented layout in commands.json (Device Settings); no separate UI control row mapped."
     },
     {
       "id": "0029",
@@ -776,7 +796,8 @@
       "models": "ldac",
       "screen": "Device Settings",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_LDAC_ONOFF",
-      "status": "read"
+      "status": "read",
+      "note": "Triggers an automatic earbud restart when toggled; offered behind user confirmation."
     },
     {
       "id": "2020",
@@ -791,7 +812,8 @@
       "models": "ldac",
       "screen": "Device Settings",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.NOTIFY_LDAC_ONOFF",
-      "status": "read"
+      "status": "read",
+      "unused_reason": "Documented layout in commands.json (Device Settings); no separate UI control row mapped."
     },
     {
       "id": "0026",
@@ -803,7 +825,8 @@
       "models": "lr_balance",
       "screen": "Device Settings",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_LR_SOUND_BALANCE; com.woertec.tozo.activity.VolumeBalanceActivity",
-      "status": "read"
+      "status": "recorded",
+      "note": "Recorded directly on TOZO AeroSound6 Pro (0D0E, fw 0.0.69) via BLE probe even though hidden in TOZO app UI for 0D0E."
     },
     {
       "id": "1026",
@@ -815,18 +838,19 @@
       "models": "lr_balance",
       "screen": "Device Settings",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_LR_SOUND_BALANCE; com.woertec.tozo.activity.VolumeBalanceActivity",
-      "status": "read"
+      "status": "recorded",
+      "note": "Recorded directly on TOZO AeroSound6 Pro (0D0E, fw 0.0.69) via BLE probe even though hidden in TOZO app UI for 0D0E."
     },
     {
       "id": "1027",
       "name": "SET_PLAYER_OPERATE",
       "direction": "write",
-      "payload": "1 byte: player operation code (e.g. find earbuds / drain / playback)",
+      "payload": "1 byte media operation code: 1=Pause, 2=Play, 3=Previous, 4=Next, 5=Seek Back, 6=Seek Forward, 7=Volume Down, 8=Volume Up",
       "values": {},
       "reply": "1 byte status",
       "models": "all",
       "screen": "Device Settings",
-      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_PLAYER_OPERATE",
+      "evidence": "com.woertec.tozo.webrtc.handler.DeviceCommandHandler; com.tozo.blelib.containers.BleBasicCmd.SET_PLAYER_OPERATE",
       "status": "read"
     },
     {
@@ -887,7 +911,8 @@
       "models": "eartune",
       "screen": "Ear Fit Test",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_EAR_CANAL_FIT_STATUS",
-      "status": "read"
+      "status": "read",
+      "unused_reason": "Documented layout in commands.json (Ear Fit Test); no separate UI control row mapped."
     },
     {
       "id": "1010",
@@ -902,560 +927,759 @@
       "screen": "Device Settings",
       "never_send": true,
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_DEVICE_POWER_ONOFF; com.woertec.tozo.fragment.SettingFragment",
-      "status": "read"
+      "status": "read",
+      "unused_reason": "Documented layout in commands.json (Device Settings); no separate UI control row mapped."
     },
     {
       "id": "0009",
       "name": "GET_DSP_ANC_FF_MIC_GAIN",
       "direction": "read",
-      "unused_reason": "Factory/internal feedforward (FF) ANC microphone gain read; not exposed on standard user audio screens.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_DSP_ANC_FF_MIC_GAIN",
-      "status": "read"
+      "status": "read",
+      "payload": "empty (0 bytes)",
+      "reply": "1 byte FF mic gain (0xFF if unsupported)",
+      "screen": "Engineering / ANC Calibration",
+      "unused_reason": "Documented layout in commands.json (Engineering / ANC Calibration); no separate UI control row mapped."
     },
     {
       "id": "1009",
       "name": "SET_DSP_ANC_FF_MIC_GAIN",
       "direction": "write",
-      "unused_reason": "Factory/internal feedforward (FF) ANC microphone gain write; not exposed on standard user audio screens.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_DSP_ANC_FF_MIC_GAIN",
-      "status": "read"
+      "status": "read",
+      "payload": "1 byte FF mic gain",
+      "reply": "1 byte status",
+      "screen": "Engineering / ANC Calibration",
+      "unused_reason": "Documented layout in commands.json (Engineering / ANC Calibration); no separate UI control row mapped."
     },
     {
       "id": "000A",
       "name": "GET_DSP_ANC_FB_MIC_GAIN",
       "direction": "read",
-      "unused_reason": "Factory/internal feedback (FB) ANC microphone gain read; not exposed on standard user audio screens.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_DSP_ANC_FB_MIC_GAIN",
-      "status": "read"
+      "status": "read",
+      "payload": "empty (0 bytes)",
+      "reply": "1 byte FB mic gain (0xFF if unsupported)",
+      "screen": "Engineering / ANC Calibration",
+      "unused_reason": "Documented layout in commands.json (Engineering / ANC Calibration); no separate UI control row mapped."
     },
     {
       "id": "100A",
       "name": "SET_DSP_ANC_FB_MIC_GAIN",
       "direction": "write",
-      "unused_reason": "Factory/internal feedback (FB) ANC microphone gain write; not exposed on standard user audio screens.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_DSP_ANC_FB_MIC_GAIN",
-      "status": "read"
+      "status": "read",
+      "payload": "1 byte FB mic gain",
+      "reply": "1 byte status",
+      "screen": "Engineering / ANC Calibration",
+      "unused_reason": "Documented layout in commands.json (Engineering / ANC Calibration); no separate UI control row mapped."
     },
     {
       "id": "100D",
       "name": "SET_DSP_EQ_10_BAND_GAIN_FOR_AIROHA",
       "direction": "write",
-      "unused_reason": "Airoha-specific 10-band EQ write variant used when routing through Airoha bridge; standard TOZO BLE uses 100B.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_DSP_EQ_10_BAND_GAIN_FOR_AIROHA",
-      "status": "read"
+      "status": "read",
+      "payload": "Airoha 10-band EQ payload (10B gain + 10B Q + save flag)",
+      "reply": "1 byte status",
+      "screen": "Equalizer (Airoha bridge)",
+      "unused_reason": "Documented layout in commands.json (Equalizer (Airoha bridge)); no separate UI control row mapped."
     },
     {
       "id": "1014",
       "name": "SET_HEAD_POSITION_CALIBRATION",
       "direction": "write",
-      "unused_reason": "Spatial audio head-tracking position calibration trigger; outside PairFree scope.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_HEAD_POSITION_CALIBRATION",
-      "status": "read"
+      "status": "read",
+      "payload": "1 byte calibration trigger (0x01)",
+      "reply": "1 byte status",
+      "screen": "Spatial Audio / Head Tracking",
+      "unused_reason": "Documented layout in commands.json (Spatial Audio / Head Tracking); no separate UI control row mapped."
     },
     {
       "id": "0015",
       "name": "GET_HEAD_ACTION_CONTROL",
       "direction": "read",
-      "unused_reason": "Head-gesture / head-action control state read; outside PairFree scope.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_HEAD_ACTION_CONTROL",
-      "status": "read"
+      "status": "read",
+      "payload": "empty (0 bytes)",
+      "reply": ">=4 bytes; payload[0] = head call control mode (HeadCallControlSetting; 0xFF if unsupported)",
+      "screen": "Head Action Control"
     },
     {
       "id": "1015",
       "name": "SET_HEAD_ACTION_CONTROL",
       "direction": "write",
-      "unused_reason": "Head-gesture / head-action control state write; outside PairFree scope.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_HEAD_ACTION_CONTROL",
-      "status": "read"
+      "status": "read",
+      "payload": "1 byte head action control enable/mode",
+      "reply": "1 byte status",
+      "screen": "Head Action Control"
     },
     {
       "id": "1017",
       "name": "SET_HEAD_ROTATION_ANGLE_REPORT_ONOFF",
       "direction": "write",
-      "unused_reason": "Enable/disable real-time head rotation angle reporting stream; outside PairFree scope.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_HEAD_ROTATION_ANGLE_REPORT_ONOFF",
-      "status": "read"
+      "status": "read",
+      "payload": "1 byte on/off (0x00 = off, 0x01 = on)",
+      "reply": "1 byte status",
+      "screen": "Spatial Audio / Head Tracking",
+      "unused_reason": "Documented layout in commands.json (Spatial Audio / Head Tracking); no separate UI control row mapped."
     },
     {
       "id": "2016",
       "name": "HEAD_ROTATION_ANGLE_CHANGE",
       "direction": "notification",
-      "unused_reason": "Unsolicited head rotation angle telemetry notification; outside PairFree scope.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.HEAD_ROTATION_ANGLE_CHANGE",
-      "status": "read"
+      "status": "read",
+      "payload": "5 bytes: pitch_LE16 (2B), yaw_LE16 (2B), roll_U8 (1B) (parseHeadRotationAngle)",
+      "reply": "unsolicited notification",
+      "screen": "Spatial Audio / Head Tracking",
+      "unused_reason": "Documented layout in commands.json (Spatial Audio / Head Tracking); no separate UI control row mapped."
     },
     {
       "id": "201A",
       "name": "DEVICE_HEAD_ACTION_CONTROL_CHANGE",
       "direction": "notification",
-      "unused_reason": "Unsolicited head-action control state change notification; outside PairFree scope.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_HEAD_ACTION_CONTROL_CHANGE",
-      "status": "read"
+      "status": "read",
+      "payload": ">=4 bytes; payload[0] = head call control state (parseHeadActionControl)",
+      "reply": "unsolicited notification",
+      "screen": "Head Action Control",
+      "unused_reason": "Documented layout in commands.json (Head Action Control); no separate UI control row mapped."
     },
     {
       "id": "1019",
       "name": "SET_DSP_SENIOR_EQ_GAIN_FOR_AIROHA",
       "direction": "write",
-      "unused_reason": "Airoha-specific senior/custom EQ write variant; standard TOZO BLE uses 1018.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_DSP_SENIOR_EQ_GAIN_FOR_AIROHA",
-      "status": "read"
+      "status": "read",
+      "payload": "Airoha senior EQ payload (N * 4B: freq_LE16, gain_0.1dB, raw_q)",
+      "reply": "1 byte status",
+      "screen": "Senior EQ (Airoha bridge)",
+      "unused_reason": "Documented layout in commands.json (Senior EQ (Airoha bridge)); no separate UI control row mapped."
     },
     {
       "id": "201F",
       "name": "SUBSCRIBE_DSP_SENIOR_EQ_GAIN",
       "direction": "notification",
-      "unused_reason": "Device notification/subscription update for senior EQ gain; outside standard read/write controls.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SUBSCRIBE_DSP_SENIOR_EQ_GAIN",
-      "status": "read"
+      "status": "read",
+      "payload": "N * 4 bytes: freq_LE16 (2B), gain_0.1dB (1B), raw_q (1B) (parseSeniorEqGain)",
+      "reply": "unsolicited notification",
+      "screen": "Senior EQ",
+      "unused_reason": "Documented layout in commands.json (Senior EQ); no separate UI control row mapped."
     },
     {
       "id": "002A",
       "name": "GET_VOICE_WAKE_UP_ONOFF",
       "direction": "read",
-      "unused_reason": "Voice wake-up toggle read; not mapped to a PairFree control.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_VOICE_WAKE_UP_ONOFF",
-      "status": "read"
+      "status": "read",
+      "payload": "empty (0 bytes)",
+      "reply": "1 byte on/off (0x00/0x01; 0xFF if unsupported)",
+      "screen": "Voice Wake-up",
+      "unused_reason": "Documented layout in commands.json (Voice Wake-up); no separate UI control row mapped."
     },
     {
       "id": "102A",
       "name": "SET_VOICE_WAKE_UP_ONOFF",
       "direction": "write",
-      "unused_reason": "Voice wake-up toggle write; not mapped to a PairFree control.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_VOICE_WAKE_UP_ONOFF",
-      "status": "read"
+      "status": "read",
+      "payload": "1 byte on/off (0x00 = off, 0x01 = on)",
+      "reply": "1 byte status",
+      "screen": "Voice Wake-up",
+      "unused_reason": "Documented layout in commands.json (Voice Wake-up); no separate UI control row mapped."
     },
     {
       "id": "002B",
       "name": "GET_VOICE_CONTROL_STATUS",
       "direction": "read",
-      "unused_reason": "Voice control status read; not mapped to a PairFree control.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_VOICE_CONTROL_STATUS",
-      "status": "read"
+      "status": "read",
+      "payload": "empty (0 bytes)",
+      "reply": "3 bytes (or <=2B LE int): voice control flags (parseVoiceControl)",
+      "screen": "Voice Control",
+      "unused_reason": "Documented layout in commands.json (Voice Control); no separate UI control row mapped."
     },
     {
       "id": "102B",
       "name": "SET_VOICE_CONTROL_STATUS",
       "direction": "write",
-      "unused_reason": "Voice control status write; not mapped to a PairFree control.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_VOICE_CONTROL_STATUS",
-      "status": "read"
+      "status": "read",
+      "payload": "3 bytes voice control flags",
+      "reply": "1 byte status",
+      "screen": "Voice Control",
+      "unused_reason": "Documented layout in commands.json (Voice Control); no separate UI control row mapped."
     },
     {
       "id": "2021",
       "name": "DEVICE_VOICE_WAKE_UP_ONOFF_CHANGE",
       "direction": "notification",
-      "unused_reason": "Unsolicited voice wake-up toggle change notification; not mapped to a PairFree control.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_VOICE_WAKE_UP_ONOFF_CHANGE",
-      "status": "read"
+      "status": "read",
+      "payload": "1 byte on/off (0x00/0x01)",
+      "reply": "unsolicited notification",
+      "screen": "Voice Wake-up",
+      "unused_reason": "Documented layout in commands.json (Voice Wake-up); no separate UI control row mapped."
     },
     {
       "id": "0020",
       "name": "GET_CB_MAC_ADDRESS",
       "direction": "read",
-      "unused_reason": "Read paired smart charging box MAC address from earbuds; internal box-pairing helper.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_CB_MAC_ADDRESS",
-      "status": "read"
+      "status": "read",
+      "payload": "empty (0 bytes)",
+      "reply": "6 bytes MAC address (parseCBMacAddress)",
+      "screen": "Smart Charging Box Pairing",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box Pairing); no separate UI control row mapped."
     },
     {
       "id": "1021",
       "name": "APP_FORWARD_CB_DATA_TO_EARBUDS",
       "direction": "write",
-      "unused_reason": "Forward smart charging box payload from app to earbuds; internal bridge command.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.APP_FORWARD_CB_DATA_TO_EARBUDS",
-      "status": "read"
+      "status": "read",
+      "payload": "variable forwarded charging-box frame bytes",
+      "reply": "1 byte status",
+      "screen": "Smart Charging Box Bridge",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box Bridge); no separate UI control row mapped."
     },
     {
       "id": "1022",
       "name": "SET_EARBUDS_FOR_CB_CONNECT_STATUS",
       "direction": "write",
-      "unused_reason": "Notify earbuds of smart charging box connection status; internal bridge command.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_EARBUDS_FOR_CB_CONNECT_STATUS",
-      "status": "read"
+      "status": "read",
+      "payload": "1 byte charging-box connection status",
+      "reply": "1 byte status",
+      "screen": "Smart Charging Box Bridge",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box Bridge); no separate UI control row mapped."
     },
     {
       "id": "2018",
       "name": "EARBUDS_REQUEST_APP_FORWARD_DATA_TO_CB",
       "direction": "notification",
-      "unused_reason": "Earbuds request app to forward payload to smart charging box; internal bridge command.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.EARBUDS_REQUEST_APP_FORWARD_DATA_TO_CB",
-      "status": "read"
+      "status": "read",
+      "payload": "variable payload to forward to smart charging box",
+      "reply": "unsolicited notification",
+      "screen": "Smart Charging Box Bridge",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box Bridge); no separate UI control row mapped."
     },
     {
       "id": "0023",
       "name": "GET_VB_BUTTON_CONFIG",
       "direction": "read",
-      "unused_reason": "Physical/virtual button (VB) configuration read for specific models; not mapped to a PairFree control.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_VB_BUTTON_CONFIG",
-      "status": "read"
+      "status": "read",
+      "payload": "empty (0 bytes)",
+      "reply": "5 bytes button config (parseVBButtonConfig; 0xFF if unsupported)",
+      "screen": "Button Config (VB)",
+      "unused_reason": "Documented layout in commands.json (Button Config (VB)); no separate UI control row mapped."
     },
     {
       "id": "1023",
       "name": "SET_VB_BUTTON_CONFIG",
       "direction": "write",
-      "unused_reason": "Physical/virtual button (VB) configuration write for specific models; not mapped to a PairFree control.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_VB_BUTTON_CONFIG",
-      "status": "read"
+      "status": "read",
+      "payload": "5 bytes button config",
+      "reply": "1 byte status",
+      "screen": "Button Config (VB)",
+      "unused_reason": "Documented layout in commands.json (Button Config (VB)); no separate UI control row mapped."
     },
     {
       "id": "20A0",
       "name": "AI_FUN_DEVICE_START_TALK",
       "direction": "notification",
-      "unused_reason": "AI assistant/translation start-talk event from earbuds; outside PairFree audio control scope.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.AI_FUN_DEVICE_START_TALK",
-      "status": "read"
+      "status": "read",
+      "payload": "AI start-talk event bytes",
+      "reply": "unsolicited notification",
+      "screen": "AI Chat",
+      "unused_reason": "Documented layout in commands.json (AI Chat); no separate UI control row mapped."
     },
     {
       "id": "10A0",
       "name": "AI_FUN_APP_END_RECORD",
       "direction": "write",
-      "unused_reason": "AI assistant/translation end-recording command from app; outside PairFree scope.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.AI_FUN_APP_END_RECORD",
-      "status": "read"
+      "status": "read",
+      "payload": "1 byte end-record flag",
+      "reply": "1 byte status",
+      "screen": "AI Chat",
+      "unused_reason": "Documented layout in commands.json (AI Chat); no separate UI control row mapped."
     },
     {
       "id": "10A1",
       "name": "AI_FUN_APP_START_RECORD",
       "direction": "write",
-      "unused_reason": "AI assistant/translation start-recording command from app; outside PairFree scope.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.AI_FUN_APP_START_RECORD",
-      "status": "read"
+      "status": "read",
+      "payload": "1 byte start-record flag",
+      "reply": "1 byte status",
+      "screen": "AI Chat",
+      "unused_reason": "Documented layout in commands.json (AI Chat); no separate UI control row mapped."
     },
     {
       "id": "10A2",
       "name": "AI_FUN_APP_END_TALK",
       "direction": "write",
-      "unused_reason": "AI assistant/translation end-talk command from app; outside PairFree scope.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.AI_FUN_APP_END_TALK",
-      "status": "read"
+      "status": "read",
+      "payload": "1 byte end-talk flag",
+      "reply": "1 byte status",
+      "screen": "AI Chat",
+      "unused_reason": "Documented layout in commands.json (AI Chat); no separate UI control row mapped."
     },
     {
-      "id": "10A3",
+      "id": "10A5",
       "name": "AI_FUN_APP_END_TALK_V1",
       "direction": "write",
-      "unused_reason": "AI assistant/translation end-talk v1 command from app; outside PairFree scope.",
-      "evidence": "com.tozo.blelib.containers.BleBasicCmd.AI_FUN_APP_END_TALK_V1",
-      "status": "read"
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.AI_FUN_APP_END_TALK_V1 (16, StatusIndex.AVP_MULTI_LINK_STATE = -91 = 0xA5)",
+      "status": "read",
+      "payload": "1 byte status / end-talk flag",
+      "reply": "1 byte status (0x00 = success)",
+      "screen": "AI Chat",
+      "unused_reason": "Documented layout in commands.json (AI Chat); no separate UI control row mapped."
     },
     {
       "id": "20A1",
       "name": "AI_FUN_DEVICE_END_TALK",
       "direction": "notification",
-      "unused_reason": "AI assistant/translation end-talk event from earbuds; outside PairFree scope.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.AI_FUN_DEVICE_END_TALK",
-      "status": "read"
+      "status": "read",
+      "payload": "AI end-talk event bytes",
+      "reply": "unsolicited notification",
+      "screen": "AI Chat",
+      "unused_reason": "Documented layout in commands.json (AI Chat); no separate UI control row mapped."
     },
     {
       "id": "20A2",
       "name": "LT_FUN_DEVICE_END_RECORD",
       "direction": "notification",
-      "unused_reason": "Live-translation end-record notification from earbuds; outside PairFree scope.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.LT_FUN_DEVICE_END_RECORD",
-      "status": "read"
+      "status": "read",
+      "payload": "1 byte live-translation end-record status (parseLtFunDeviceEndRecord)",
+      "reply": "unsolicited notification",
+      "screen": "Live Translation",
+      "unused_reason": "Documented layout in commands.json (Live Translation); no separate UI control row mapped."
     },
     {
       "id": "20B0",
       "name": "AUDIO_TRANSMISSION_START_NOTIFY",
       "direction": "notification",
-      "unused_reason": "Audio stream transmission start notification (AI/translation); outside PairFree scope.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.AUDIO_TRANSMISSION_START_NOTIFY",
-      "status": "read"
+      "status": "read",
+      "payload": "audio transmission start header",
+      "reply": "unsolicited notification",
+      "screen": "AI Audio Stream",
+      "unused_reason": "Documented layout in commands.json (AI Audio Stream); no separate UI control row mapped."
     },
     {
       "id": "20B1",
       "name": "AUDIO_TRANSMISSION_END_NOTIFY",
       "direction": "notification",
-      "unused_reason": "Audio stream transmission end notification (AI/translation); outside PairFree scope.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.AUDIO_TRANSMISSION_END_NOTIFY",
-      "status": "read"
+      "status": "read",
+      "payload": "audio transmission end marker",
+      "reply": "unsolicited notification",
+      "screen": "AI Audio Stream",
+      "unused_reason": "Documented layout in commands.json (AI Audio Stream); no separate UI control row mapped."
     },
     {
       "id": "20B2",
       "name": "AUDIO_TRANSMISSION_MALFUNCTION",
       "direction": "notification",
-      "unused_reason": "Audio stream transmission error notification (AI/translation); outside PairFree scope.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.AUDIO_TRANSMISSION_MALFUNCTION",
-      "status": "read"
+      "status": "read",
+      "payload": "1 byte malfunction code (parseAudioTransmissionMalfunction)",
+      "reply": "unsolicited notification",
+      "screen": "AI Audio Stream",
+      "unused_reason": "Documented layout in commands.json (AI Audio Stream); no separate UI control row mapped."
     },
     {
       "id": "20B3",
       "name": "AUDIO_TRANSMISSION_DATA",
       "direction": "notification",
-      "unused_reason": "Audio stream transmission data packet notification (AI/translation); outside PairFree scope.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.AUDIO_TRANSMISSION_DATA",
-      "status": "read"
+      "status": "read",
+      "payload": "encoded audio stream frame (parseAudioTransmissionData)",
+      "reply": "unsolicited notification",
+      "screen": "AI Audio Stream",
+      "unused_reason": "Documented layout in commands.json (AI Audio Stream); no separate UI control row mapped."
     },
     {
       "id": "2026",
       "name": "DEVICE_PLAYER_VOLLUME_VALUE_CHANGE",
       "direction": "notification",
-      "unused_reason": "Unsolicited player volume change notification; not mapped to a PairFree control.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_PLAYER_VOLLUME_VALUE_CHANGE",
-      "status": "read"
+      "status": "read",
+      "payload": "1 byte player volume (parseDevicePlayerVollumeValueChange)",
+      "reply": "unsolicited notification",
+      "screen": "Media Player",
+      "unused_reason": "Documented layout in commands.json (Media Player); no separate UI control row mapped."
     },
     {
       "id": "20C0",
       "name": "DEVICE_BRAGI_SHORTCUT_CHANGE",
       "direction": "notification",
-      "unused_reason": "Unsolicited Bragi/partner shortcut notification; outside PairFree scope.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_BRAGI_SHORTCUT_CHANGE",
-      "status": "read"
+      "status": "read",
+      "payload": "1 byte Bragi shortcut state (parseBragiShortcutState)",
+      "reply": "unsolicited notification",
+      "screen": "Bragi AI Shortcut",
+      "unused_reason": "Documented layout in commands.json (Bragi AI Shortcut); no separate UI control row mapped."
     },
     {
       "id": "002C",
       "name": "GET_CERVICAL_SPINE_MONITORING_SETTING",
       "direction": "read",
-      "unused_reason": "Cervical spine posture monitoring setting read; health/posture feature outside PairFree scope.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_CERVICAL_SPINE_MONITORING_SETTING",
-      "status": "read"
+      "status": "read",
+      "payload": "empty (0 bytes)",
+      "reply": ">=3 bytes: payload[0]=enable, payload[1..2]=LE16 interval/angle (parseDeviceCervicalSpineMonitoringSettingChange)",
+      "screen": "Cervical Spine Health"
     },
     {
       "id": "102C",
       "name": "SET_CERVICAL_SPINE_MONITORING_SETTING",
       "direction": "write",
-      "unused_reason": "Cervical spine posture monitoring setting write; health/posture feature outside PairFree scope.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_CERVICAL_SPINE_MONITORING_SETTING",
-      "status": "read"
+      "status": "read",
+      "payload": ">=3 bytes: enable (1B) + threshold/interval LE16 (2B)",
+      "reply": "1 byte status",
+      "screen": "Cervical Spine Health"
     },
     {
       "id": "2024",
       "name": "DEVICE_CERVICAL_SPINE_MONITORING_SETTING_CHANGE",
       "direction": "notification",
-      "unused_reason": "Unsolicited cervical spine monitoring setting change; outside PairFree scope.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_CERVICAL_SPINE_MONITORING_SETTING_CHANGE",
-      "status": "read"
+      "status": "read",
+      "payload": ">=3 bytes: enable (1B) + threshold/interval LE16 (2B)",
+      "reply": "unsolicited notification",
+      "screen": "Cervical Spine Health",
+      "unused_reason": "Documented layout in commands.json (Cervical Spine Health); no separate UI control row mapped."
     },
     {
       "id": "2025",
       "name": "DEVICE_CERVICAL_SPINE_ANGLE_CHANGE",
       "direction": "notification",
-      "unused_reason": "Unsolicited cervical spine angle telemetry notification; outside PairFree scope.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_CERVICAL_SPINE_ANGLE_CHANGE",
-      "status": "read"
+      "status": "read",
+      "payload": "5 bytes: pitch_LE16 (2B), yaw_LE16 (2B), roll_U8 (1B) (parseHeadRotationAngle)",
+      "reply": "unsolicited notification",
+      "screen": "Cervical Spine Health",
+      "unused_reason": "Documented layout in commands.json (Cervical Spine Health); no separate UI control row mapped."
     },
     {
       "id": "201D",
       "name": "DEVICE_LR_SOUND_BALANCE_CHANGE",
       "direction": "notification",
-      "unused_reason": "Unsolicited L/R sound balance change notification; not mapped to a PairFree control.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.DEVICE_LR_SOUND_BALANCE_CHANGE",
-      "status": "read"
+      "status": "read",
+      "payload": "1 byte L/R sound balance (0..11) (parseVoiceBalance)",
+      "reply": "unsolicited notification",
+      "screen": "Volume Balance",
+      "unused_reason": "Documented layout in commands.json (Volume Balance); no separate UI control row mapped."
     },
     {
       "id": "0101",
       "name": "GET_CB_FW_VERSION",
       "direction": "read",
-      "unused_reason": "Smart charging box firmware version read (0x01xx box channel); not an earbud audio control.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_CB_FW_VERSION",
-      "status": "read"
+      "status": "read",
+      "payload": "empty (0 bytes)",
+      "reply": "3 bytes major.minor.patch (parseCBFirmwareVersion)",
+      "screen": "Smart Charging Box",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box); no separate UI control row mapped."
     },
     {
       "id": "0102",
       "name": "GET_CB_BATTERY_LEVEL",
       "direction": "read",
-      "unused_reason": "Smart charging box battery level read (0x01xx box channel); not an earbud audio control.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_CB_BATTERY_LEVEL",
-      "status": "read"
+      "status": "read",
+      "payload": "empty (0 bytes)",
+      "reply": "1 byte battery % 0..100 (parseCBBatteryLevel)",
+      "screen": "Smart Charging Box",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box); no separate UI control row mapped."
     },
     {
       "id": "1103",
       "name": "SET_CB_TIME",
       "direction": "write",
-      "unused_reason": "Smart charging box clock time sync; box display feature.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_CB_TIME",
-      "status": "read"
+      "status": "read",
+      "payload": "timestamp / date-time bytes for charging box clock",
+      "reply": "1 byte status",
+      "screen": "Smart Charging Box",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box); no separate UI control row mapped."
     },
     {
       "id": "010D",
       "name": "GET_CB_TIME_FORMAT",
       "direction": "read",
-      "unused_reason": "Smart charging box 12h/24h time format read; box display feature.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_CB_TIME_FORMAT",
-      "status": "read"
+      "status": "read",
+      "payload": "empty (0 bytes)",
+      "reply": "1 byte time format (0=24h, 1=12h; parseTimeFormat)",
+      "screen": "Smart Charging Box"
     },
     {
       "id": "110D",
-      "name": "SET_CB_TIME_FORMAT",
+      "name": "SET_CB_CLOCK_DISPLAY",
       "direction": "write",
-      "unused_reason": "Smart charging box 12h/24h time format write; box display feature.",
-      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_CB_TIME_FORMAT",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_CB_TIME_FORMAT; com.tozo.ble.DeviceDataEncoder",
       "status": "read",
-      "never_send": true
+      "payload": "1 byte time format (0=24h, 1=12h)",
+      "reply": "1 byte status",
+      "screen": "Smart Charging Box"
     },
     {
       "id": "2109",
       "name": "CB_TIME_FORMAT_CHANGE",
       "direction": "notification",
-      "unused_reason": "Smart charging box time format change notification; box display feature.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.CB_TIME_FORMAT_CHANGE",
-      "status": "read"
+      "status": "read",
+      "payload": "1 byte time format (0=24h, 1=12h; parseTimeFormat)",
+      "reply": "unsolicited notification",
+      "screen": "Smart Charging Box",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box); no separate UI control row mapped."
     },
     {
       "id": "0104",
       "name": "GET_CB_SCREEN_BRIGHTNESS",
       "direction": "read",
-      "unused_reason": "Smart charging box screen brightness read; box display feature.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_CB_SCREEN_BRIGHTNESS",
-      "status": "read"
+      "status": "read",
+      "payload": "empty (0 bytes)",
+      "reply": "1 byte screen brightness (parseCBScreenBrightness)",
+      "screen": "Smart Charging Box"
     },
     {
       "id": "1104",
       "name": "SET_CB_SCREEN_BRIGHTNESS",
       "direction": "write",
-      "unused_reason": "Smart charging box screen brightness write; box display feature.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_CB_SCREEN_BRIGHTNESS",
-      "status": "read"
+      "status": "read",
+      "payload": "1 byte screen brightness",
+      "reply": "1 byte status",
+      "screen": "Smart Charging Box"
     },
     {
       "id": "2103",
       "name": "CB_SCREEN_BRIGHTNESS_CHANGE",
       "direction": "notification",
-      "unused_reason": "Smart charging box screen brightness change notification; box display feature.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.CB_SCREEN_BRIGHTNESS_CHANGE",
-      "status": "read"
+      "status": "read",
+      "payload": "1 byte screen brightness (parseCBScreenBrightness)",
+      "reply": "unsolicited notification",
+      "screen": "Smart Charging Box",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box); no separate UI control row mapped."
     },
     {
       "id": "0105",
       "name": "GET_CB_ON_SCREEN_DURATION",
       "direction": "read",
-      "unused_reason": "Smart charging box screen-on timeout read; box display feature.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_CB_ON_SCREEN_DURATION",
-      "status": "read"
+      "status": "read",
+      "payload": "empty (0 bytes)",
+      "reply": "LE integer screen-on duration in seconds (parseCBScreenDuration)",
+      "screen": "Smart Charging Box",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box); no separate UI control row mapped."
     },
     {
       "id": "1105",
       "name": "SET_CB_ON_SCREEN_DURATION",
       "direction": "write",
-      "unused_reason": "Smart charging box screen-on timeout write; box display feature.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_CB_ON_SCREEN_DURATION",
-      "status": "read"
+      "status": "read",
+      "payload": "screen-on duration in seconds",
+      "reply": "1 byte status",
+      "screen": "Smart Charging Box",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box); no separate UI control row mapped."
     },
     {
       "id": "2104",
       "name": "CB_ON_SCREEN_DURATION_CHANGE",
       "direction": "notification",
-      "unused_reason": "Smart charging box screen-on timeout change notification; box display feature.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.CB_ON_SCREEN_DURATION_CHANGE",
-      "status": "read"
+      "status": "read",
+      "payload": "LE integer screen-on duration in seconds (parseCBScreenDuration)",
+      "reply": "unsolicited notification",
+      "screen": "Smart Charging Box",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box); no separate UI control row mapped."
     },
     {
       "id": "0106",
       "name": "GET_CB_LANGUAGE",
       "direction": "read",
-      "unused_reason": "Smart charging box UI language read; box display feature.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_CB_LANGUAGE",
-      "status": "read"
+      "status": "read",
+      "payload": "empty (0 bytes)",
+      "reply": "1 byte language ID (parseCBLanguage)",
+      "screen": "Smart Charging Box",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box); no separate UI control row mapped."
     },
     {
       "id": "1106",
       "name": "SET_CB_LANGUAGE",
       "direction": "write",
-      "unused_reason": "Smart charging box UI language write; box display feature.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_CB_LANGUAGE",
-      "status": "read"
+      "status": "read",
+      "payload": "1 byte language ID",
+      "reply": "1 byte status",
+      "screen": "Smart Charging Box",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box); no separate UI control row mapped."
     },
     {
       "id": "2105",
       "name": "CB_LANGUAGE_CHANGE",
       "direction": "notification",
-      "unused_reason": "Smart charging box UI language change notification; box display feature.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.CB_LANGUAGE_CHANGE",
-      "status": "read"
+      "status": "read",
+      "payload": "1 byte language ID (parseCBLanguage)",
+      "reply": "unsolicited notification",
+      "screen": "Smart Charging Box",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box); no separate UI control row mapped."
     },
     {
       "id": "0107",
       "name": "GET_CB_CURRENT_BG_PICTURE_ID",
       "direction": "read",
-      "unused_reason": "Smart charging box wallpaper ID read; box display feature.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_CB_CURRENT_BG_PICTURE_ID",
-      "status": "read"
+      "status": "read",
+      "payload": "empty (0 bytes)",
+      "reply": "1 byte current wallpaper/background ID (parseCBPictureId)",
+      "screen": "Smart Charging Box",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box); no separate UI control row mapped."
     },
     {
       "id": "1107",
       "name": "SET_CB_CURRENT_BG_PICTURE_ID",
       "direction": "write",
-      "unused_reason": "Smart charging box wallpaper ID write; box display feature.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_CB_CURRENT_BG_PICTURE_ID",
-      "status": "read"
+      "status": "read",
+      "payload": "1 byte wallpaper/background ID",
+      "reply": "1 byte status",
+      "screen": "Smart Charging Box",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box); no separate UI control row mapped."
     },
     {
       "id": "2102",
       "name": "CB_BG_PICTURE_ID_CHANGE",
       "direction": "notification",
-      "unused_reason": "Smart charging box wallpaper ID change notification; box display feature.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.CB_BG_PICTURE_ID_CHANGE",
-      "status": "read"
+      "status": "read",
+      "payload": "1 byte wallpaper/background ID (parseCBPictureId)",
+      "reply": "unsolicited notification",
+      "screen": "Smart Charging Box",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box); no separate UI control row mapped."
     },
     {
       "id": "1108",
       "name": "SET_CB_ALBUM_BG_PICTURE",
       "direction": "write",
-      "unused_reason": "Smart charging box custom album wallpaper transfer; box display feature.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_CB_ALBUM_BG_PICTURE",
-      "status": "read"
+      "status": "read",
+      "payload": "chunked custom album wallpaper image bytes",
+      "reply": "1 byte status",
+      "screen": "Smart Charging Box",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box); no separate UI control row mapped."
     },
     {
       "id": "0109",
       "name": "GET_EARBUDS_MAC_ADDRESS",
       "direction": "read",
-      "unused_reason": "Read paired earbuds MAC address from smart charging box; internal box-pairing helper.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_EARBUDS_MAC_ADDRESS",
-      "status": "read"
+      "status": "read",
+      "payload": "empty (0 bytes)",
+      "reply": "6 bytes earbuds MAC address (parseCBEarbudsMac)",
+      "screen": "Smart Charging Box",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box); no separate UI control row mapped."
     },
     {
       "id": "110A",
       "name": "APP_FORWARD_EARBUDS_DATA_TO_CB",
       "direction": "write",
-      "unused_reason": "Forward earbuds payload from app to smart charging box; internal bridge command.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.APP_FORWARD_EARBUDS_DATA_TO_CB",
-      "status": "read"
+      "status": "read",
+      "payload": "variable forwarded earbuds payload",
+      "reply": "1 byte status",
+      "screen": "Smart Charging Box Bridge",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box Bridge); no separate UI control row mapped."
     },
     {
       "id": "110B",
       "name": "SET_CB_FOR_EARBUDS_CONNECT_STATUS",
       "direction": "write",
-      "unused_reason": "Notify smart charging box of earbuds connection status; internal bridge command.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_CB_FOR_EARBUDS_CONNECT_STATUS",
-      "status": "read"
+      "status": "read",
+      "payload": "1 byte earbuds connection status",
+      "reply": "1 byte status",
+      "screen": "Smart Charging Box Bridge",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box Bridge); no separate UI control row mapped."
     },
     {
       "id": "2101",
       "name": "CB_REQUEST_APP_FORWARD_DATA_TO_EARBUD",
       "direction": "notification",
-      "unused_reason": "Smart charging box requests app to forward payload to earbuds; internal bridge command.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.CB_REQUEST_APP_FORWARD_DATA_TO_EARBUD",
-      "status": "read"
+      "status": "read",
+      "payload": "variable payload to forward to earbuds",
+      "reply": "unsolicited notification",
+      "screen": "Smart Charging Box Bridge",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box Bridge); no separate UI control row mapped."
     },
     {
       "id": "2106",
       "name": "CB_BATTERY_LEVEL_CHANGE",
       "direction": "notification",
-      "unused_reason": "Smart charging box battery level change notification; box display feature.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.CB_BATTERY_LEVEL_CHANGE",
-      "status": "read"
+      "status": "read",
+      "payload": "1 byte charging box battery % 0..100 (parseCBBatteryLevel)",
+      "reply": "unsolicited notification",
+      "screen": "Smart Charging Box",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box); no separate UI control row mapped."
     },
     {
       "id": "110C",
       "name": "CB_WALL_PAPER / SET_CB_MESSAGE_PUSH",
       "direction": "write",
-      "unused_reason": "Smart charging box wallpaper / message push (two BleBasicCmd aliases share 0x110C); box display feature.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.CB_WALL_PAPER",
-      "status": "read"
+      "status": "read",
+      "payload": "wallpaper / message push payload (shared ID for CB_WALL_PAPER and SET_CB_MESSAGE_PUSH)",
+      "reply": "1 byte status",
+      "screen": "Smart Charging Box",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box); no separate UI control row mapped."
     },
     {
       "id": "11A0",
       "name": "AI_FUN_APP_SEND_TEXT_ASK",
       "direction": "write",
-      "unused_reason": "Send AI prompt text to smart charging box; AI/box feature outside PairFree scope.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.AI_FUN_APP_SEND_TEXT_ASK",
-      "status": "read"
+      "status": "read",
+      "payload": "UTF-8 AI prompt text bytes",
+      "reply": "1 byte status",
+      "screen": "Smart Charging Box AI",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box AI); no separate UI control row mapped."
     },
     {
       "id": "11A1",
       "name": "AI_FUN_APP_SEND_TEXT_ANSWER",
       "direction": "write",
-      "unused_reason": "Send AI answer text to smart charging box; AI/box feature outside PairFree scope.",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.AI_FUN_APP_SEND_TEXT_ANSWER",
-      "status": "read"
+      "status": "read",
+      "payload": "UTF-8 AI answer text bytes",
+      "reply": "1 byte status",
+      "screen": "Smart Charging Box AI",
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box AI); no separate UI control row mapped."
     }
   ]
 }

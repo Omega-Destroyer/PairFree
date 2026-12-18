@@ -212,6 +212,14 @@ class DesktopApp(
     /** True while a screen shows something that moves with time. */
     val animating: Boolean get() = page?.animating == true
 
+    /** How often the platform should ask for a frame while [animating]. */
+    val frameDelayMs: Int get() = page?.frameDelayMs ?: 50
+
+    /** The window went to the tray or was minimised: stop a tone or a test that would otherwise run unseen. */
+    fun windowHidden() {
+        page?.windowHidden()
+    }
+
     private fun openPage(p: Page) {
         page?.stop()
         page = p

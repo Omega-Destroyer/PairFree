@@ -8,4 +8,6 @@ class PrefsTextStore(private val prefs: SharedPreferences) : TextStore {
     override fun get(key: String): String? = prefs.getString(key, null)
 
     override fun put(key: String, value: String) = prefs.edit { putString(key, value) }
+
+    override fun remove(key: String) = prefs.edit { remove(key) }
 }

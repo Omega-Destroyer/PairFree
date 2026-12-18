@@ -23,6 +23,7 @@ import platform.posix.readlink
 
 private var darkAsked: TimeMark? = null
 private var dark = true
+private var colors = SystemColors(accent = 0xFF3584E4.toInt(), night = dark)
 
 /**
  * System accent/dark-mode: the desktop's preference through the portal, else GTK's own setting; the accent is a default
@@ -30,10 +31,14 @@ private var dark = true
  */
 fun linuxSystemColors(): SystemColors {
     if (darkAsked.let { it == null || it.elapsedNow().inWholeMilliseconds > 2000 }) {
-        dark = portalPrefersDark() ?: gtkPrefersDark()
+        val next = portalPrefersDark() ?: gtkPrefersDark()
+        if (next != dark) {
+            dark = next
+            colors = SystemColors(accent = 0xFF3584E4.toInt(), night = dark)
+        }
         darkAsked = TimeSource.Monotonic.markNow()
     }
-    return SystemColors(accent = 0xFF3584E4.toInt(), night = dark)
+    return colors
 }
 
 private fun gtkPrefersDark(): Boolean = memScoped {

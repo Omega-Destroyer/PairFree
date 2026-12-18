@@ -56,8 +56,9 @@ public class Conversation<M>(
             return
         }
         waiting.remove(replaces)?.forEach { it.dropped = true }
-        val items = messages.map { Item(it, opening = false, kind = replaces) }
-        waiting[replaces] = items.toMutableList()
+        val items = ArrayList<Item<M>>(messages.size)
+        for (m in messages) items += Item(m, opening = false, kind = replaces)
+        waiting[replaces] = items
         for (item in items) queue.trySend(item)
     }
 

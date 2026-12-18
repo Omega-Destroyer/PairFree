@@ -70,6 +70,11 @@ public data class JblModel(
      */
     val ui4Gestures: String? = null,
     /**
+     * Find the earbuds by their LE advert before trying the classic address (devices.json scan_first). The Peak 4's
+     * classic address can take nine seconds to refuse the LE link while its advert answers at once.
+     */
+    val scanFirst: Boolean = false,
+    /**
      * Airoha models whose control class in JBL's app is an LE Audio one (`u3.lea`, the product list's `@lea`; devices.json le_audio): the app
      * opens Airoha's LE service at the address the LE Audio profile lists for them, and the serial link only when the pairing is not LE Audio
      * (`gi.a.w`; docs/jbl/PROTOCOL.md section 10).

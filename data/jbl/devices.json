@@ -1685,6 +1685,7 @@
       "control": "EndurancePeak4Control",
       "family": "p4",
       "security": 2,
+      "scan_first": true,
       "noise": "mode4",
       "modes": ["anc", "ambient_aware", "talk_thru"],
       "config": "jbl_endurance_peak_4.json",

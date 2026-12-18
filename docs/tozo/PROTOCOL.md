@@ -12,8 +12,11 @@
 - **Live Code Secondary Transports (`TOZOBleControlImpl.getOrCreateBleManager`):**
   All three managers below are **live code** instantiated at runtime by `TOZOBleControlImpl.getOrCreateBleManager(device)` based on `device.getProtocol()`:
   - `protocol == 0` (or `is_uniform_accord == 2`): Unified TOZO BLE (`BleManagerImpl`, documented above).
+  - `unknown` in `routing.json`: Models whose runtime protocol (`0=tozo-ble-v1`, `1=airoha`, `2=juxin`) comes from `TozoHttp.getDeviceListV4` and has not yet been recorded on hardware.
   - `protocol == 1`: **Airoha SDK (`AirohaBlemanager` / `HeadsetAirohaControl`)** — uses Classic Bluetooth SPP (`ConnectionProtocol.PROTOCOL_SPP`) with UUID `00000000-0000-0000-0099-AABBCCDDEEFF` (`UuidTable.AIROHA_SPP_UUID`). `HeadsetAirohaControl` translates TOZO UI entities (`HeadsetDataEncoder`) into `com.airoha.sdk` RACE/API calls (ANC, EQ, touch, game mode, battery, firmware version).
-  - `protocol == 2`: **JuXin SDK (`JuXinBlemanager` / `HeadsetJuxinControl`)** — uses BLE GATT (`com.ble.BleController`) with Service `0000faa0-0000-1000-8000-00805f9b34fb`, Write `0000faa1-0000-1000-8000-00805f9b34fb`, and Notify `0000faa2-0000-1000-8000-00805f9b34fb` (CCCD `00002902-...`). `HeadsetJuxinControl` delegates wire framing to `com.chuangyi.lib.bo.BleInterface`.
+  - `protocol == 2`: **JuXin SDK (`JuXinBlemanager` / `HeadsetJuxinControl`)** — uses BLE GATT (`com.ble.BleController`) with Service `0000faa0-0000-1000-8000-00805f9b34fb`, Write `0000faa1-0000-1000-8000-00805f9b34fb`, and Notify `0000faa2-0000-1000-8000-00805f9b34fb` (CCCD `00002902-...`). `HeadsetJuxinControl` delegates wire framing to `com.chuangyi.lib.bo.BleInterface`:
+    - **JuXin Frame Format:** `[0xAA, cmd, len, payload..., checksum]` where `checksum = sum(all preceding bytes) & 0xFF` (`HexString.makeChecksum`).
+    - **JuXin Opcodes (`BleInterface`):** `0x12` gameSet, `0x14`/`0x15` battery, `0x17` deviceInfo, `0x18` connectStatus, `0x19` gameGet, `0x39` buttonGet, `0x42` eqGet, `0x66` hardwareVersion, `0x70`/`0x71` ancModelSet/Get, `0x72`/`0x73` ancDenoiseLevelSet/Get, `0x74`/`0x75` ancDenoiseDepthSet/Get.
 
 ## 2. Frame Format (`DataEncoderImpl`)
 
@@ -32,10 +35,10 @@ All unified TOZO BLE packets use the following frame layout:
 1. **Read Battery Level (`00 02`):**
    - `cmd0 = 0x00`, `cmd1 = 0x02`, `length = 0x00`, `payload = []`, `checksum = 0x00`
    - Frame: `00 02 00 00`
-2. **Enable ANC (`10 04`):**
-   - `cmd0 = 0x10`, `cmd1 = 0x04`, `length = 0x01`, `payload = [0x01]`, `checksum = 0x01`
-   - Frame: `10 04 01 01 01`
+2. **Enable ANC (`10 04`) / Normal Mode (`10 04 00`):**
+   - `cmd0 = 0x10`, `cmd1 = 0x04`, `length = 0x01`, `payload = [0x01]` (ANC On) or `[0x00]` (Normal Mode / ANC Off)
+   - Frame: `10 04 01 01 01` (ANC On), `10 04 01 00 00` (Normal Mode)
 3. **Set Custom ANC Level to 5 (`10 0F`):**
-   - `AncConvertAdapter.setGain(TOZO, 5)` -> `5 * 2 = 10` (`0x0A`)
+   - `AncConvertAdapter.setGain(TOZO, 5)` -> `5 * 2 = 10` (`0x0A`) (note: `X1` uses `|level * 2 - 22|` and `AIROHA` uses `level * 2 - 22`)
    - `cmd0 = 0x10`, `cmd1 = 0x0F`, `length = 0x01`, `payload = [0x0A]`, `checksum = 0x0A`
    - Frame: `10 0F 01 0A 0A`

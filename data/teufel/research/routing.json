@@ -1,0 +1,924 @@
+{
+  "vendor": "Teufel",
+  "app_version": "1.20 (versionCode 11834)",
+  "identification": "The app matches a model only by its Bluetooth name: the phone's device name must equal one of the model's bluetooth_names (models.json), case-insensitively (p261v7.C0.G at p261v7/C0.java:242-255; p288xc.q.java:13 uses equalsIgnoreCase). The model list p271w7.I (p271w7/I.java:12-20) has f29429a with 21 models and f29430b adding ROCKSTER AIR 2 (p271w7.B), ROCKSTER EDGE (p271w7.E) and REAL BLUE PRO 2 (p271w7.w). The device picker keeps only devices of type CLASSIC or DUAL whose name maps to f29429a (p202q7/C1524aa.java:120-125 calls n.AbstractC1419u.q(..., false) -> r(...) at n/AbstractC1419u.java:435-436); the connected-device path can use f29430b (n/AbstractC1419u.java:424-436). The unsupported-name list p261v7.C0.H (p261v7/C0.java:258-262) holds \"Teufel REAL BLUE TWS\", \"Teufel AIRY SPORTS TWS\", \"Teufel AIRY TWS\", \"Teufel REAL BLUE\", \"Teufel REAL BLUE NC\" and \"ROCKSTER 2 Channel 2\"; two of those equal the only names of REAL BLUE and REAL BLUE NC (OPEN.md item 12). For speakers the app scans Bluetooth LE for service 00001802-0000-1000-8000-00805f9b34fb or ce1eb45c-1bd2-45be-8163-acc88be94cb2 (p202q7/C1524aa.java:96) and accepts a result carrying manufacturer data under company 0x0AD2 (2770) whose byte 4 bit 0 is set, or the SUPREME ON service rule (p060e8/K4.java:268-282, case 16). Teufel manufacturer data (company 0x0AD2, else 0x2CC2 (11458), p202q7/C1808y7.java:89-105; record p261v7.B0 at p261v7/B0.java:9-26) is: bytes 0-1 device id (big-endian short, parsed and never compared), byte 2 colour id, byte 3 capabilities (parsed, unused), byte 4 power state (bit 0 must be set for company 0x0AD2). Control is always classic RFCOMM with a secure socket (createRfcommSocketToServiceRecord, p034c8/C0812l.java:201; also Z2/c.java:194); if no UUIDs are cached the app calls fetchUuidsWithSdp and waits 2000 ms (p034c8/C0812l.java:181-187). The RFCOMM service (p005a8/a.java:92-106, case 1) is 00000000-0000-0000-0099-AABBCCDDEEFF for the six Airoha RACE models (p203q8/C1848m.java:60, U2/c.java:12, W2/b.java:12-15), and for all others SPP 00001101-0000-1000-8000-00805f9b34fb if listed, else 00002101-0000-1000-8000-00805f9b34fb, else 00001107-D102-11E1-9B23-00025B00A5A5 (UUID constants p047d8/C0996d.java:36-44). A 5000 ms timeout closes the RFCOMM socket (p034c8/C0810j.java:43-50); on Android 12+ the app requests bonding for a listed set of speakers (Ac/C0058s.java:343-346). Nothing is sent on connect: reads are started by the dashboard screen/manager (p202q7/C1552d2.java, dashboard \"1.0 Dashboard\") in parallel and the manager serialises them, so wire order is not fixed.",
+  "products": [
+    {
+      "name": "AIRY TWS PRO",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "GAIA v3",
+      "features": [
+        "AdaptiveAnc (v7.C3239e): ANC level 1/0 via 24/25",
+        "AiryTwsProTouchControls (v7.C3243i): 2 sides x 4 gestures, volume slider switch",
+        "AutoOffTimer 0..10800 s, can disable (v7.C3246l)",
+        "BaseNoiseControl off/ANC/transparency, no conversation (v7.C3249o(false))",
+        "BatteryTws (v7.C3253s)",
+        "BluetoothFirmwareVersion (v7.C3255u)",
+        "ConnectionStatesTws (v7.C3256v)",
+        "GaiaUpgrade (v7.C3211C, never send)",
+        "GetColor (v7.C3212D)",
+        "Multipoint (v7.C3221M)",
+        "PlayfulEqualizer EQ pad (v7.C3227T)",
+        "SoundIcons, not inverted (v7.Z(null,3))",
+        "TwsOnEarDetection / smart pause (v7.g0)"
+      ],
+      "eq_route": "GAIA v3 command 42 (feature 0x20 id 0x2A): 24-byte EQ pad write; command 41 reads a band (PROTOCOL.md sections 3, 5)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "Teufel AIRY TWS PRO",
+          "AIRY TWS PRO"
+        ],
+        "service_note": "RFCOMM SPP 00001101-0000-1000-8000-00805f9b34fb if listed, else 00002101-0000-1000-8000-00805f9b34fb, else 00001107-D102-11E1-9B23-00025B00A5A5 (p005a8/a.java:92-106, case 1)"
+      },
+      "evidence": "models.json AIRY TWS PRO; q7.C2577aa, p271w7.I.f29429a (p271w7/I.java:12-20) and f29430b, v7.C0.G; p005a8/a.java:92-106 case 1; commands.json family tables; PROTOCOL.md sections 1.1, 2-5",
+      "status": "read"
+    },
+    {
+      "name": "AIRY SPORTS",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "GAIA v1",
+      "features": [
+        "Battery (charger events)",
+        "QualcommBluetoothFirmwareVersion",
+        "GaiaUpgrade (never send)",
+        "AutoOffTimer 0..10800 s",
+        "AutoPlay",
+        "PlayfulEqualizer (default tuning)",
+        "VoiceAssistant"
+      ],
+      "eq_route": "GAIA v1 Qualcomm vendor 000A: 0214 custom mode + 021A master + 021B parameter group (EQ pad; PROTOCOL.md section 5)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "Teufel AIRY SPORTS"
+        ],
+        "service_note": "RFCOMM SPP 00001101-0000-1000-8000-00805f9b34fb if listed, else 00002101-0000-1000-8000-00805f9b34fb, else 00001107-D102-11E1-9B23-00025B00A5A5 (p005a8/a.java:92-106, case 1)"
+      },
+      "evidence": "models.json AIRY SPORTS; q7.C2577aa, p271w7.I.f29429a (p271w7/I.java:12-20) and f29430b, v7.C0.G; p005a8/a.java:92-106 case 1; commands.json family tables; PROTOCOL.md sections 1.1, 2-5",
+      "status": "read"
+    },
+    {
+      "name": "REAL BLUE",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "GAIA v1",
+      "features": [
+        "Battery (charger events)",
+        "QualcommBluetoothFirmwareVersion",
+        "GaiaUpgrade (never send)",
+        "AutoOffTimer",
+        "PlayfulEqualizer (default tuning)",
+        "SoundIcons, read value inverted (v7.Z(null,2))"
+      ],
+      "eq_route": "GAIA v1 Qualcomm vendor 000A: 0214 custom mode + 021A master + 021B parameter group (EQ pad; PROTOCOL.md section 5)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "Teufel REAL BLUE"
+        ],
+        "service_note": "RFCOMM SPP 00001101-0000-1000-8000-00805f9b34fb if listed, else 00002101-0000-1000-8000-00805f9b34fb, else 00001107-D102-11E1-9B23-00025B00A5A5 (p005a8/a.java:92-106, case 1)"
+      },
+      "evidence": "models.json REAL BLUE; q7.C2577aa, p271w7.I.f29429a (p271w7/I.java:12-20) and f29430b, v7.C0.G; p005a8/a.java:92-106 case 1; commands.json family tables; PROTOCOL.md sections 1.1, 2-5",
+      "status": "read"
+    },
+    {
+      "name": "REAL BLUE IN",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "GAIA v1",
+      "features": [
+        "Battery (charger events)",
+        "QualcommBluetoothFirmwareVersion",
+        "GaiaUpgrade (never send)",
+        "AutoOffTimer",
+        "AutoPlay",
+        "PlayfulEqualizer (Real Blue In tuning, p7.d)",
+        "SoundIcons, inverted",
+        "VoiceAssistant"
+      ],
+      "eq_route": "GAIA v1 Qualcomm vendor 000A: 0214 custom mode + 021A master + 021B parameter group (EQ pad; PROTOCOL.md section 5)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "Teufel REAL BLUE IN"
+        ],
+        "service_note": "RFCOMM SPP 00001101-0000-1000-8000-00805f9b34fb if listed, else 00002101-0000-1000-8000-00805f9b34fb, else 00001107-D102-11E1-9B23-00025B00A5A5 (p005a8/a.java:92-106, case 1)"
+      },
+      "evidence": "models.json REAL BLUE IN; q7.C2577aa, p271w7.I.f29429a (p271w7/I.java:12-20) and f29430b, v7.C0.G; p005a8/a.java:92-106 case 1; commands.json family tables; PROTOCOL.md sections 1.1, 2-5",
+      "status": "read"
+    },
+    {
+      "name": "REAL BLUE NC",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "GAIA v1",
+      "features": [
+        "Battery (charger events)",
+        "QualcommBluetoothFirmwareVersion",
+        "GaiaUpgrade (never send)",
+        "AutoOffTimer",
+        "BaseNoiseControl off/ANC/aware",
+        "PlayfulEqualizer (default tuning)",
+        "SoundIcons, inverted"
+      ],
+      "eq_route": "GAIA v1 Qualcomm vendor 000A: 0214 custom mode + 021A master + 021B parameter group (EQ pad; PROTOCOL.md section 5)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "Teufel REAL BLUE NC"
+        ],
+        "service_note": "RFCOMM SPP 00001101-0000-1000-8000-00805f9b34fb if listed, else 00002101-0000-1000-8000-00805f9b34fb, else 00001107-D102-11E1-9B23-00025B00A5A5 (p005a8/a.java:92-106, case 1)"
+      },
+      "evidence": "models.json REAL BLUE NC; q7.C2577aa, p271w7.I.f29429a (p271w7/I.java:12-20) and f29430b, v7.C0.G; p005a8/a.java:92-106 case 1; commands.json family tables; PROTOCOL.md sections 1.1, 2-5",
+      "status": "read"
+    },
+    {
+      "name": "REAL BLUE PRO",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "GAIA v1",
+      "features": [
+        "Battery (charger events; 0302 value taken as percent)",
+        "QualcommBluetoothFirmwareVersion",
+        "GaiaUpgrade (never send)",
+        "AdvancedNoiseControl ANC level low/mid/high",
+        "AncButtonsToggling (ANC button cycle)",
+        "AutoOffTimer",
+        "BaseNoiseControl",
+        "DynamicBass",
+        "Dynamore",
+        "Mimi hearing profile (no push-to-test)",
+        "OnEarDetection",
+        "PlayfulEqualizer (default tuning)",
+        "RealBlueProTouchControls (media + call)",
+        "SoundIcons, inverted",
+        "VoiceAssistant"
+      ],
+      "eq_route": "GAIA v1 Qualcomm vendor 000A: 0214 custom mode + 021A master + 021B parameter group (EQ pad; PROTOCOL.md section 5)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "Teufel REAL BLUE PRO"
+        ],
+        "service_note": "RFCOMM SPP 00001101-0000-1000-8000-00805f9b34fb if listed, else 00002101-0000-1000-8000-00805f9b34fb, else 00001107-D102-11E1-9B23-00025B00A5A5 (p005a8/a.java:92-106, case 1)"
+      },
+      "evidence": "models.json REAL BLUE PRO; q7.C2577aa, p271w7.I.f29429a (p271w7/I.java:12-20) and f29430b, v7.C0.G; p005a8/a.java:92-106 case 1; commands.json family tables; PROTOCOL.md sections 1.1, 2-5",
+      "status": "read"
+    },
+    {
+      "name": "SUPREME IN",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "GAIA v1",
+      "features": [
+        "Battery (charger events)",
+        "QualcommBluetoothFirmwareVersion",
+        "GaiaUpgrade (never send)",
+        "AutoOffTimer",
+        "AutoPlay",
+        "PlayfulEqualizer (Supreme In tuning: base -4 dB, extra bands 4 and 5)",
+        "VoiceAssistant"
+      ],
+      "eq_route": "GAIA v1 Qualcomm vendor 000A: 0214 custom mode + 021A master + 021B parameter group (EQ pad; PROTOCOL.md section 5)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "Teufel SUPREME IN"
+        ],
+        "service_note": "RFCOMM SPP 00001101-0000-1000-8000-00805f9b34fb if listed, else 00002101-0000-1000-8000-00805f9b34fb, else 00001107-D102-11E1-9B23-00025B00A5A5 (p005a8/a.java:92-106, case 1)"
+      },
+      "evidence": "models.json SUPREME IN; q7.C2577aa, p271w7.I.f29429a (p271w7/I.java:12-20) and f29430b, v7.C0.G; p005a8/a.java:92-106 case 1; commands.json family tables; PROTOCOL.md sections 1.1, 2-5",
+      "status": "read"
+    },
+    {
+      "name": "SUPREME ON",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "GAIA v1",
+      "features": [
+        "Battery (charger events)",
+        "QualcommBluetoothFirmwareVersion",
+        "GaiaUpgrade (never send)",
+        "AutoOffTimer",
+        "OnEarDetection",
+        "PlayfulEqualizer (default tuning)",
+        "VoiceAssistant"
+      ],
+      "eq_route": "GAIA v1 Qualcomm vendor 000A: 0214 custom mode + 021A master + 021B parameter group (EQ pad; PROTOCOL.md section 5)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "Teufel SUPREME ON"
+        ],
+        "service_note": "RFCOMM SPP 00001101-0000-1000-8000-00805f9b34fb if listed, else 00002101-0000-1000-8000-00805f9b34fb, else 00001107-D102-11E1-9B23-00025B00A5A5 (p005a8/a.java:92-106, case 1)"
+      },
+      "evidence": "models.json SUPREME ON; q7.C2577aa, p271w7.I.f29429a (p271w7/I.java:12-20) and f29430b, v7.C0.G; p005a8/a.java:92-106 case 1; commands.json family tables; PROTOCOL.md sections 1.1, 2-5",
+      "status": "read"
+    },
+    {
+      "name": "ROCKSTER AIR 2",
+      "kind": "speaker",
+      "transport": [
+        "classic",
+        "speaker-ble"
+      ],
+      "protocol": "GAIA v1",
+      "features": [
+        "McuTunnel: speaker commands wrapped in 2CC2:0851",
+        "Battery (events + polling)",
+        "DspFirmwareVersion",
+        "McuFirmwareVersion",
+        "QualcommBluetoothFirmwareVersion",
+        "EqGain bass/treble -10..+10 dB",
+        "ExternalBattery",
+        "InternalBattery",
+        "GetColor",
+        "MasterVolume (no range)",
+        "PartyLinkTws (swap channels)",
+        "SoundMode (ECO flag only)",
+        "SoundIcons (events)",
+        "SourceVolume (no handler)",
+        "XlrInput LINE_IN/MIC (no handler)",
+        "UserManual"
+      ],
+      "eq_route": "GAIA v1 via MCU tunnel 2CC2:0851: 2CC2:090D/090F bass and treble gain sliders (-10..+10 dB, 2 bands)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "ROCKSTER AIR 2",
+          "F x T ROCKSTER AIR 2",
+          "Teufel Rockster Air 2",
+          "FxT ROCKSTER AIR 2"
+        ],
+        "le_discovery": {
+          "services": [
+            "00001802-0000-1000-8000-00805f9b34fb",
+            "ce1eb45c-1bd2-45be-8163-acc88be94cb2"
+          ],
+          "manufacturer_company_ids": [
+            "0x0AD2",
+            "0x2CC2"
+          ],
+          "note": "LE scan finds the speaker and supplies colour id; control is classic RFCOMM (PROTOCOL.md section 1.1)"
+        }
+      },
+      "evidence": "models.json ROCKSTER AIR 2; q7.C2577aa, p271w7.I.f29429a (p271w7/I.java:12-20) and f29430b, v7.C0.G; p005a8/a.java:92-106 case 1; commands.json family tables; PROTOCOL.md sections 1.1, 2-5",
+      "status": "read",
+      "pickable": false,
+      "edges": "Recognised only when already connected (not in p271w7.I.f29429a (p271w7/I.java:12-20))"
+    },
+    {
+      "name": "AIRY SPORTS TWS 2",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "Airoha RACE",
+      "features": [
+        "BluetoothFirmwareVersion",
+        "AirohaTwsUpgrade (never send)",
+        "AutoOffTimer 0..10800 s",
+        "BaseNoiseControl",
+        "BasicTouchControls (on/off, side 2)",
+        "BatteryTws",
+        "ConnectionStatesTws",
+        "GetColor",
+        "Multipoint",
+        "PlayfulEqualizer (asset coefficients)"
+      ],
+      "eq_route": "Airoha RACE EQ pad: 0900 PEQ group and 0E03/0A01/0A03/09FD NV write sequence with the model coefficient asset; 0901/0A00 read (settings.md Sound)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "AIRY SPORTS TWS 2",
+          "TASTWS2_BLE"
+        ],
+        "service_note": "RFCOMM 00000000-0000-0000-0099-AABBCCDDEEFF"
+      },
+      "evidence": "models.json AIRY SPORTS TWS 2; q7.C2577aa, p271w7.I.f29429a (p271w7/I.java:12-20) and f29430b, v7.C0.G; p005a8/a.java:92-106 case 1; commands.json family tables; PROTOCOL.md sections 1.1, 2-5",
+      "status": "read"
+    },
+    {
+      "name": "AIRY TWS 2",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "Airoha RACE",
+      "features": [
+        "BluetoothFirmwareVersion",
+        "AirohaTwsUpgrade (never send)",
+        "AutoOffTimer 0..10800 s",
+        "BaseNoiseControl",
+        "BatteryTws",
+        "ConnectionStatesTws",
+        "GetColor",
+        "Multipoint",
+        "PlayfulEqualizer (asset coefficients)"
+      ],
+      "eq_route": "Airoha RACE EQ pad: 0900 PEQ group and 0E03/0A01/0A03/09FD NV write sequence with the model coefficient asset; 0901/0A00 read (settings.md Sound)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "AIRY TWS 2",
+          "tatws2_ble",
+          "Teufel AIRY TWS 2"
+        ],
+        "service_note": "RFCOMM 00000000-0000-0000-0099-AABBCCDDEEFF"
+      },
+      "evidence": "models.json AIRY TWS 2; q7.C2577aa, p271w7.I.f29429a (p271w7/I.java:12-20) and f29430b, v7.C0.G; p005a8/a.java:92-106 case 1; commands.json family tables; PROTOCOL.md sections 1.1, 2-5",
+      "status": "read"
+    },
+    {
+      "name": "REAL BLUE NC 3",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "Airoha RACE",
+      "features": [
+        "BluetoothFirmwareVersion",
+        "AirohaUpgrade (min battery 30 %, never send)",
+        "AutoOffTimer 0..10800 s",
+        "BaseNoiseControl with Conversation mode",
+        "Battery (charger events)",
+        "GetColor",
+        "Multipoint",
+        "PlayfulEqualizer (asset coefficients)",
+        "SoundIcons",
+        "VoiceAssistant"
+      ],
+      "eq_route": "Airoha RACE EQ pad: 0900 PEQ group and 0E03/0A01/0A03/09FD NV write sequence with the model coefficient asset; 0901/0A00 read (settings.md Sound)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "REAL BLUE NC 3",
+          "Teufel REAL BLUE NC 3"
+        ],
+        "service_note": "RFCOMM 00000000-0000-0000-0099-AABBCCDDEEFF"
+      },
+      "evidence": "models.json REAL BLUE NC 3; q7.C2577aa, p271w7.I.f29429a (p271w7/I.java:12-20) and f29430b, v7.C0.G; p005a8/a.java:92-106 case 1; commands.json family tables; PROTOCOL.md sections 1.1, 2-5",
+      "status": "read"
+    },
+    {
+      "name": "REAL BLUE PRO 2",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "Airoha RACE",
+      "features": [
+        "BluetoothFirmwareVersion",
+        "AirohaUpgrade (never send)",
+        "AdaptiveAnc",
+        "AutoOffTimer",
+        "BaseNoiseControl",
+        "Battery (charger events)",
+        "DynamicBass",
+        "EqGain bass/mids/treble -6..+6 dB",
+        "GetColor",
+        "McuFirmwareVersion",
+        "DspFirmwareVersion (routed to the GAIA manager: app quirk)",
+        "Mimi hearing profile (push-to-test)",
+        "Multipoint",
+        "OnEarDetection",
+        "RealBluePro2TouchControls (media + call)",
+        "SoundIcons",
+        "VoiceAssistant",
+        "Ldac, Spatializer, AuracastReceiver, SmartTransparency, AutoOffWhileAnc (declared, no implementation)",
+        "UserManual"
+      ],
+      "eq_route": "Airoha RACE EE24/EE25 3-band gain for bass (0), mids (1), treble (2), -6..+6 dB (settings.md Sound)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "REAL BLUE PRO 2"
+        ],
+        "service_note": "RFCOMM 00000000-0000-0000-0099-AABBCCDDEEFF"
+      },
+      "evidence": "models.json REAL BLUE PRO 2; q7.C2577aa, p271w7.I.f29429a (p271w7/I.java:12-20) and f29430b, v7.C0.G; p005a8/a.java:92-106 case 1; commands.json family tables; PROTOCOL.md sections 1.1, 2-5",
+      "status": "read"
+    },
+    {
+      "name": "REAL BLUE TWS 2",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "Airoha RACE",
+      "features": [
+        "BluetoothFirmwareVersion",
+        "AutoOffTimer 0..10800 s, cannot disable",
+        "BaseNoiseControl via Airoha 0E06/0901",
+        "BatteryTws",
+        "ConnectionStatesTws",
+        "PlayfulEqualizer (asset coefficients)"
+      ],
+      "eq_route": "Airoha RACE EQ pad: 0900 PEQ group and 0E03/0A01/0A03/09FD NV write sequence with the model coefficient asset; 0901/0A00 read (settings.md Sound)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "Teufel REAL BLUE TWS 2",
+          "TRBTWS2_BLE"
+        ],
+        "service_note": "RFCOMM 00000000-0000-0000-0099-AABBCCDDEEFF"
+      },
+      "evidence": "models.json REAL BLUE TWS 2; q7.C2577aa, p271w7.I.f29429a (p271w7/I.java:12-20) and f29430b, v7.C0.G; p005a8/a.java:92-106 case 1; commands.json family tables; PROTOCOL.md sections 1.1, 2-5",
+      "status": "read"
+    },
+    {
+      "name": "REAL BLUE TWS 3",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "Airoha RACE",
+      "features": [
+        "BluetoothFirmwareVersion",
+        "AirohaTwsUpgrade (never send)",
+        "AutoOffTimer",
+        "BaseNoiseControl",
+        "BatteryTws",
+        "ConnectionStatesTws",
+        "GetColor",
+        "Multipoint",
+        "PlayfulEqualizer (asset coefficients)",
+        "RealBlueTws3TouchControls",
+        "TwsOnEarDetection"
+      ],
+      "eq_route": "Airoha RACE EQ pad: 0900 PEQ group and 0E03/0A01/0A03/09FD NV write sequence with the model coefficient asset; 0901/0A00 read (settings.md Sound)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "REAL BLUE TWS 3",
+          "trbtws3_ble",
+          "Teufel REAL BLUE TWS 3"
+        ],
+        "service_note": "RFCOMM 00000000-0000-0000-0099-AABBCCDDEEFF"
+      },
+      "evidence": "models.json REAL BLUE TWS 3; q7.C2577aa, p271w7.I.f29429a (p271w7/I.java:12-20) and f29430b, v7.C0.G; p005a8/a.java:92-106 case 1; commands.json family tables; PROTOCOL.md sections 1.1, 2-5",
+      "status": "read"
+    },
+    {
+      "name": "MOTIV GO 2",
+      "kind": "speaker",
+      "transport": [
+        "classic",
+        "speaker-ble"
+      ],
+      "protocol": "GAIA v1",
+      "features": [
+        "BluetoothFirmwareVersion",
+        "GetColor",
+        "UserManual",
+        "ActionsUpgrade (never send)",
+        "AutoOffTimer (no range)",
+        "Battery (charger events)",
+        "Dynamore",
+        "EqGain bass/treble -6..+6 dB",
+        "LedBrightness {0, 8, 36, 85}",
+        "MasterVolume (no range)",
+        "Multipoint",
+        "PartyLinkBroadcast",
+        "PartyLinkTws (swap)",
+        "SoundIcons",
+        "SoundMode (eco flag)",
+        "Source"
+      ],
+      "eq_route": "GAIA v1 (ACTIONS) 2CC2:090D/090F 2-band gain sliders: bass (0), treble (1), -6..+6 dB (ROCKSTER EDGE -10..+10 dB)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "MOTIV GO 2",
+          "TMOGO2_BLE",
+          "Teufel MotivGo2"
+        ],
+        "le_discovery": {
+          "services": [
+            "00001802-0000-1000-8000-00805f9b34fb",
+            "ce1eb45c-1bd2-45be-8163-acc88be94cb2"
+          ],
+          "manufacturer_company_ids": [
+            "0x0AD2",
+            "0x2CC2"
+          ],
+          "note": "LE scan finds the speaker and supplies colour id; control is classic RFCOMM (PROTOCOL.md section 1.1)"
+        }
+      },
+      "evidence": "models.json MOTIV GO 2; q7.C2577aa, p271w7.I.f29429a (p271w7/I.java:12-20) and f29430b, v7.C0.G; p005a8/a.java:92-106 case 1; commands.json family tables; PROTOCOL.md sections 1.1, 2-5",
+      "status": "read",
+      "pickable": true,
+      "edges": "In the device picker list f29429a"
+    },
+    {
+      "name": "MYND",
+      "kind": "speaker",
+      "transport": [
+        "classic",
+        "speaker-ble"
+      ],
+      "protocol": "GAIA v1",
+      "features": [
+        "BluetoothFirmwareVersion",
+        "GetColor",
+        "UserManual",
+        "ActionsUpgrade (never send)",
+        "AutoOffTimer 0..10800 s",
+        "Battery (charger events)",
+        "BatteryHealth (capacity, battery-friendly charging)",
+        "DspFirmwareVersion",
+        "EqGain bass/treble -6..+6 dB",
+        "LedBrightness 0..100",
+        "MasterMuted (events)",
+        "MasterVolume 0..100",
+        "McuFirmwareVersion",
+        "Multipoint",
+        "PartyLinkBroadcast",
+        "SoundIcons, inverted",
+        "SoundMode (eco flag)",
+        "Source"
+      ],
+      "eq_route": "GAIA v1 (ACTIONS) 2CC2:090D/090F 2-band gain sliders: bass (0), treble (1), -6..+6 dB (ROCKSTER EDGE -10..+10 dB)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "TMYND_BLE",
+          "MYND",
+          "ECO Speaker"
+        ],
+        "le_discovery": {
+          "services": [
+            "00001802-0000-1000-8000-00805f9b34fb",
+            "ce1eb45c-1bd2-45be-8163-acc88be94cb2"
+          ],
+          "manufacturer_company_ids": [
+            "0x0AD2",
+            "0x2CC2"
+          ],
+          "note": "LE scan finds the speaker and supplies colour id; control is classic RFCOMM (PROTOCOL.md section 1.1)"
+        }
+      },
+      "evidence": "models.json MYND; q7.C2577aa, p271w7.I.f29429a (p271w7/I.java:12-20) and f29430b, v7.C0.G; p005a8/a.java:92-106 case 1; commands.json family tables; PROTOCOL.md sections 1.1, 2-5",
+      "status": "read",
+      "pickable": true,
+      "edges": "In the device picker list f29429a"
+    },
+    {
+      "name": "ROCKSTER 2",
+      "kind": "speaker",
+      "transport": [
+        "classic",
+        "speaker-ble"
+      ],
+      "protocol": "GAIA v1",
+      "features": [
+        "BluetoothFirmwareVersion",
+        "GetColor",
+        "UserManual",
+        "ActionsUpgrade (never send)",
+        "Battery (charger events)",
+        "Dmx light show",
+        "DspFirmwareVersion",
+        "InternalBattery",
+        "LedBrightness {2, 6, 24, 100}",
+        "MasterVolume 0..100",
+        "McuFirmwareVersion",
+        "PartyLinkBroadcast",
+        "PartyLinkTws (no swap)",
+        "SoundIcons",
+        "SoundMode standard/user EQ/outdoor/eco",
+        "SourceMuted (microphone)",
+        "UserPanelLocked",
+        "VoiceClarity"
+      ],
+      "eq_route": "No EQ gain command in its feature set; Sound mode tiles only: 2CC2:086E/086D (Neutral/Custom/Outdoor/ECO; enum d8.EnumC1024r0)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "TRO2_CH1_BLE",
+          "ROCKSTER 2 Channel 1",
+          "ROCKSTER 2 Ch.1",
+          "Teufel ROCKSTER 2 Ch.1"
+        ],
+        "le_discovery": {
+          "services": [
+            "00001802-0000-1000-8000-00805f9b34fb",
+            "ce1eb45c-1bd2-45be-8163-acc88be94cb2"
+          ],
+          "manufacturer_company_ids": [
+            "0x0AD2",
+            "0x2CC2"
+          ],
+          "note": "LE scan finds the speaker and supplies colour id; control is classic RFCOMM (PROTOCOL.md section 1.1)"
+        }
+      },
+      "evidence": "models.json ROCKSTER 2; q7.C2577aa, p271w7.I.f29429a (p271w7/I.java:12-20) and f29430b, v7.C0.G; p005a8/a.java:92-106 case 1; commands.json family tables; PROTOCOL.md sections 1.1, 2-5",
+      "status": "read",
+      "pickable": true,
+      "edges": "In the device picker list f29429a"
+    },
+    {
+      "name": "ROCKSTER CROSS 2",
+      "kind": "speaker",
+      "transport": [
+        "classic",
+        "speaker-ble"
+      ],
+      "protocol": "GAIA v1",
+      "features": [
+        "BluetoothFirmwareVersion",
+        "GetColor",
+        "UserManual",
+        "ActionsUpgrade (never send)",
+        "AutoOffTimer (no range)",
+        "Battery",
+        "EqGain bass/treble -6..+6 dB",
+        "LedBrightness {0, 25, 50, 100}",
+        "MasterMuted (polled)",
+        "MasterVolume 0..100",
+        "PartyLinkBroadcast",
+        "PartyLinkTws (swap)",
+        "SoundIcons, inverted",
+        "SoundMode standard/user EQ/outdoor/eco",
+        "Source"
+      ],
+      "eq_route": "GAIA v1 (ACTIONS) 2CC2:090D/090F 2-band gain sliders: bass (0), treble (1), -6..+6 dB (ROCKSTER EDGE -10..+10 dB)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "TROCRO2_BLE",
+          "ROCKSTER CROSS 2",
+          "Teufel ROCKSTER CROSS 2"
+        ],
+        "le_discovery": {
+          "services": [
+            "00001802-0000-1000-8000-00805f9b34fb",
+            "ce1eb45c-1bd2-45be-8163-acc88be94cb2"
+          ],
+          "manufacturer_company_ids": [
+            "0x0AD2",
+            "0x2CC2"
+          ],
+          "note": "LE scan finds the speaker and supplies colour id; control is classic RFCOMM (PROTOCOL.md section 1.1)"
+        }
+      },
+      "evidence": "models.json ROCKSTER CROSS 2; q7.C2577aa, p271w7.I.f29429a (p271w7/I.java:12-20) and f29430b, v7.C0.G; p005a8/a.java:92-106 case 1; commands.json family tables; PROTOCOL.md sections 1.1, 2-5",
+      "status": "read",
+      "pickable": true,
+      "edges": "In the device picker list f29429a"
+    },
+    {
+      "name": "F x T ROCKSTER CROSS 2",
+      "kind": "speaker",
+      "transport": [
+        "classic",
+        "speaker-ble"
+      ],
+      "protocol": "GAIA v1",
+      "features": [
+        "same feature set object as ROCKSTER CROSS 2"
+      ],
+      "eq_route": "GAIA v1 (ACTIONS) 2CC2:090D/090F 2-band gain sliders: bass (0), treble (1), -6..+6 dB (ROCKSTER EDGE -10..+10 dB)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "F x T ROCKSTER CROSS 2",
+          "FxT ROCKSTER CROSS 2"
+        ],
+        "le_discovery": {
+          "services": [
+            "00001802-0000-1000-8000-00805f9b34fb",
+            "ce1eb45c-1bd2-45be-8163-acc88be94cb2"
+          ],
+          "manufacturer_company_ids": [
+            "0x0AD2",
+            "0x2CC2"
+          ],
+          "note": "LE scan finds the speaker and supplies colour id; control is classic RFCOMM (PROTOCOL.md section 1.1)"
+        }
+      },
+      "evidence": "models.json F x T ROCKSTER CROSS 2; q7.C2577aa, p271w7.I.f29429a (p271w7/I.java:12-20) and f29430b, v7.C0.G; p005a8/a.java:92-106 case 1; commands.json family tables; PROTOCOL.md sections 1.1, 2-5",
+      "status": "read",
+      "pickable": true,
+      "edges": "In the device picker list f29429a"
+    },
+    {
+      "name": "ROCKSTER EDGE",
+      "kind": "speaker",
+      "transport": [
+        "classic",
+        "speaker-ble"
+      ],
+      "protocol": "GAIA v1",
+      "features": [
+        "BluetoothFirmwareVersion",
+        "GetColor",
+        "UserManual",
+        "ActionsUpgrade (never send)",
+        "AutoOffTimer 0..10800 s",
+        "Battery",
+        "EqGain bass/treble -10..+10 dB",
+        "LedBrightness 0..100",
+        "MasterVolume 0..100",
+        "McuFirmwareVersion",
+        "Multipoint",
+        "PartyLinkBroadcast",
+        "PartyLinkTws (swap)",
+        "PartyLinkWired (declared, not implemented)",
+        "SoundIcons",
+        "SoundMode standard/outdoor (no eco)",
+        "Source (XLR button writes the AUX code)",
+        "SourceClipping (not implemented)",
+        "UserPanelLocked",
+        "XlrInput (not implemented)"
+      ],
+      "eq_route": "GAIA v1 (ACTIONS) 2CC2:090D/090F 2-band gain sliders: bass (0), treble (1), -6..+6 dB (ROCKSTER EDGE -10..+10 dB)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "TROEDGE_BLE",
+          "ROCKSTER EDGE",
+          "COMPACT",
+          "ROCKSTER COMPACT",
+          "TROCOM_BLE"
+        ],
+        "le_discovery": {
+          "services": [
+            "00001802-0000-1000-8000-00805f9b34fb",
+            "ce1eb45c-1bd2-45be-8163-acc88be94cb2"
+          ],
+          "manufacturer_company_ids": [
+            "0x0AD2",
+            "0x2CC2"
+          ],
+          "note": "LE scan finds the speaker and supplies colour id; control is classic RFCOMM (PROTOCOL.md section 1.1)"
+        }
+      },
+      "evidence": "models.json ROCKSTER EDGE; q7.C2577aa, p271w7.I.f29429a (p271w7/I.java:12-20) and f29430b, v7.C0.G; p005a8/a.java:92-106 case 1; commands.json family tables; PROTOCOL.md sections 1.1, 2-5",
+      "status": "read",
+      "pickable": false,
+      "edges": "Recognised only when already connected (not in p271w7.I.f29429a (p271w7/I.java:12-20))"
+    },
+    {
+      "name": "ROCKSTER GO 2",
+      "kind": "speaker",
+      "transport": [
+        "classic",
+        "speaker-ble"
+      ],
+      "protocol": "GAIA v1",
+      "features": [
+        "BluetoothFirmwareVersion",
+        "GetColor",
+        "UserManual",
+        "ActionsUpgrade (never send)",
+        "AutoOffTimer (no range)",
+        "Battery",
+        "Dynamore",
+        "EqGain bass/treble -6..+6 dB",
+        "LedBrightness 0..100",
+        "MasterVolume 0..100",
+        "Multipoint",
+        "PartyLinkBroadcast (same model only)",
+        "PartyLinkTws (swap)",
+        "SoundIcons",
+        "SoundMode (eco flag)",
+        "Source"
+      ],
+      "eq_route": "GAIA v1 (ACTIONS) 2CC2:090D/090F 2-band gain sliders: bass (0), treble (1), -6..+6 dB (ROCKSTER EDGE -10..+10 dB)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "ROCKSTER GO",
+          "F x T ROCKSTER GO 2",
+          "ROCKSTER GO 2",
+          "Teufel Rockster Go 2",
+          "FxT ROCKSTER GO 2"
+        ],
+        "le_discovery": {
+          "services": [
+            "00001802-0000-1000-8000-00805f9b34fb",
+            "ce1eb45c-1bd2-45be-8163-acc88be94cb2"
+          ],
+          "manufacturer_company_ids": [
+            "0x0AD2",
+            "0x2CC2"
+          ],
+          "note": "LE scan finds the speaker and supplies colour id; control is classic RFCOMM (PROTOCOL.md section 1.1)"
+        }
+      },
+      "evidence": "models.json ROCKSTER GO 2; q7.C2577aa, p271w7.I.f29429a (p271w7/I.java:12-20) and f29430b, v7.C0.G; p005a8/a.java:92-106 case 1; commands.json family tables; PROTOCOL.md sections 1.1, 2-5",
+      "status": "read",
+      "pickable": true,
+      "edges": "In the device picker list f29429a"
+    },
+    {
+      "name": "ROCKSTER NEO",
+      "kind": "speaker",
+      "transport": [
+        "classic",
+        "speaker-ble"
+      ],
+      "protocol": "GAIA v1",
+      "features": [
+        "BluetoothFirmwareVersion",
+        "GetColor",
+        "UserManual",
+        "ActionsUpgrade (never send)",
+        "AutoOffTimer (no range)",
+        "Battery",
+        "DspFirmwareVersion",
+        "EqGain bass/mids/treble -10..+10 dB",
+        "InternalBattery",
+        "LedBrightness {3, 15, 100}",
+        "MasterMuted (events)",
+        "MasterVolume 0..100",
+        "McuFirmwareVersion",
+        "Multipoint",
+        "PartyLinkBroadcast",
+        "PartyLinkTws (no swap)",
+        "PartyLinkWired (declared, not implemented)",
+        "SoundIcons",
+        "SoundMode standard/user EQ/outdoor/eco"
+      ],
+      "eq_route": "GAIA v1 (ACTIONS) 2CC2:090D/090F 3-band gain sliders: bass (0), mids (1), treble (2), -10..+10 dB (settings.md Sound)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "TRONEO_BLE",
+          "ROCKSTER NEO",
+          "Teufel ROCKSTER NEO"
+        ],
+        "le_discovery": {
+          "services": [
+            "00001802-0000-1000-8000-00805f9b34fb",
+            "ce1eb45c-1bd2-45be-8163-acc88be94cb2"
+          ],
+          "manufacturer_company_ids": [
+            "0x0AD2",
+            "0x2CC2"
+          ],
+          "note": "LE scan finds the speaker and supplies colour id; control is classic RFCOMM (PROTOCOL.md section 1.1)"
+        }
+      },
+      "evidence": "models.json ROCKSTER NEO; q7.C2577aa, p271w7.I.f29429a (p271w7/I.java:12-20) and f29430b, v7.C0.G; p005a8/a.java:92-106 case 1; commands.json family tables; PROTOCOL.md sections 1.1, 2-5",
+      "status": "read",
+      "pickable": true,
+      "edges": "In the device picker list f29429a"
+    },
+    {
+      "name": "F x T ROCKSTER NEO",
+      "kind": "speaker",
+      "transport": [
+        "classic",
+        "speaker-ble"
+      ],
+      "protocol": "GAIA v1",
+      "features": [
+        "same feature set object as ROCKSTER NEO"
+      ],
+      "eq_route": "GAIA v1 (ACTIONS) 2CC2:090D/090F 3-band gain sliders: bass (0), mids (1), treble (2), -10..+10 dB (settings.md Sound)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "F x T ROCKSTER NEO",
+          "FxT ROCKSTER NEO"
+        ],
+        "le_discovery": {
+          "services": [
+            "00001802-0000-1000-8000-00805f9b34fb",
+            "ce1eb45c-1bd2-45be-8163-acc88be94cb2"
+          ],
+          "manufacturer_company_ids": [
+            "0x0AD2",
+            "0x2CC2"
+          ],
+          "note": "LE scan finds the speaker and supplies colour id; control is classic RFCOMM (PROTOCOL.md section 1.1)"
+        }
+      },
+      "evidence": "models.json F x T ROCKSTER NEO; q7.C2577aa, p271w7.I.f29429a (p271w7/I.java:12-20) and f29430b, v7.C0.G; p005a8/a.java:92-106 case 1; commands.json family tables; PROTOCOL.md sections 1.1, 2-5",
+      "status": "read",
+      "pickable": true,
+      "edges": "In the device picker list f29429a"
+    }
+  ]
+}

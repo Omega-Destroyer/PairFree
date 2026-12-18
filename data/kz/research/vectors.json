@@ -1,0 +1,242 @@
+[
+  {
+    "name": "get_target_info_request",
+    "input": "JieLi RCSP GET_TARGET_INFO opcode 0x03, sequence 1, mask 0xffffffff, platform 0",
+    "bytes": "fedcbac003000601ffffffff00ef",
+    "evidence": "com.jieli.bluetooth.tool.ParseHelper.convert2BasePacket/packSendBasePacket and com.jieli.bluetooth.utils.CommandBuilder; GetTargetInfoParam",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "get_sys_info_battery_request",
+    "input": "JieLi GET_SYS_INFO mask 0x00000001 battery",
+    "bytes": "fedcbac007000601ff00000001ef",
+    "evidence": "com.jieli.bluetooth.tool.ParseHelper.convert2BasePacket/packSendBasePacket and com.jieli.bluetooth.utils.CommandBuilder; buildGetBatteryCmd",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "get_sys_info_volume_request",
+    "input": "JieLi GET_SYS_INFO mask 0x00000002 volume",
+    "bytes": "fedcbac007000601ff00000002ef",
+    "evidence": "com.jieli.bluetooth.tool.ParseHelper.convert2BasePacket/packSendBasePacket and com.jieli.bluetooth.utils.CommandBuilder; buildGetVolumeCmd",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "get_sys_info_eq_preset_and_value_request",
+    "input": "JieLi GET_SYS_INFO mask 0x00001010 EQ preset+value",
+    "bytes": "fedcbac007000601ff00001010ef",
+    "evidence": "com.jieli.bluetooth.tool.ParseHelper.convert2BasePacket/packSendBasePacket and com.jieli.bluetooth.utils.CommandBuilder; buildGetEqPresetAndEqValueCmd uses ErrorCode.SUB_ERR_NO_SERVER 4112",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "get_sys_info_high_bass_request",
+    "input": "JieLi GET_SYS_INFO mask 0x00000800 high/bass",
+    "bytes": "fedcbac007000601ff00000800ef",
+    "evidence": "com.jieli.bluetooth.tool.ParseHelper.convert2BasePacket/packSendBasePacket and com.jieli.bluetooth.utils.CommandBuilder; buildGetHighAndBassCmd",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "get_sys_info_current_voice_mode_request",
+    "input": "JieLi GET_SYS_INFO mask 0x00002000 current voice mode",
+    "bytes": "fedcbac007000601ff00002000ef",
+    "evidence": "com.jieli.bluetooth.tool.ParseHelper.convert2BasePacket/packSendBasePacket and com.jieli.bluetooth.utils.CommandBuilder; buildGetCurrentVoiceMode",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "get_sys_info_all_voice_modes_request",
+    "input": "JieLi GET_SYS_INFO mask 0x00004000 all voice modes",
+    "bytes": "fedcbac007000601ff00004000ef",
+    "evidence": "com.jieli.bluetooth.tool.ParseHelper.convert2BasePacket/packSendBasePacket and com.jieli.bluetooth.utils.CommandBuilder; buildGetAllVoiceModes",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "get_adv_info_all_request",
+    "input": "JieLi GET_ADV_INFO mask 0xffffffff",
+    "bytes": "fedcbac0c1000501ffffffffef",
+    "evidence": "com.jieli.bluetooth.tool.ParseHelper.convert2BasePacket/packSendBasePacket and com.jieli.bluetooth.utils.CommandBuilder; CMD_ADV_GET_INFO=193, GetADVInfoParam",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "set_volume_request",
+    "input": "JieLi SET_SYS_INFO attr1 volume 0x20",
+    "bytes": "fedcbac008000501ff020120ef",
+    "evidence": "com.jieli.bluetooth.tool.ParseHelper.convert2BasePacket/packSendBasePacket and com.jieli.bluetooth.utils.CommandBuilder; buildVolumeCmd/AttrBean",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "set_noise_mode_denoise_request",
+    "input": "JieLi SET_SYS_INFO attr13 VoiceMode mode 1 denoise, zero max/current",
+    "bytes": "fedcbac008000d01ff0a0d010000000000000000ef",
+    "evidence": "com.jieli.bluetooth.tool.ParseHelper.convert2BasePacket/packSendBasePacket and com.jieli.bluetooth.utils.CommandBuilder; VoiceMode.getBytes, AttrBean type 0x0d, CommandBuilder.buildSetCurrentVoiceMode",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "set_high_bass_example_request",
+    "input": "JieLi SET_SYS_INFO attr11 bass -2 high 4",
+    "bytes": "fedcbac008000c01ff090bfffffffe00000004ef",
+    "evidence": "com.jieli.bluetooth.tool.ParseHelper.convert2BasePacket/packSendBasePacket and com.jieli.bluetooth.utils.CommandBuilder; buildSetHighAndBassCmd intToBigBytes",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "set_eq_custom_mode6_flat_request",
+    "input": "JieLi SET_SYS_INFO attr4 mode 6 and ten zero gains",
+    "bytes": "fedcbac008000f01ff0c040600000000000000000000ef",
+    "evidence": "com.jieli.bluetooth.tool.ParseHelper.convert2BasePacket/packSendBasePacket and com.jieli.bluetooth.utils.CommandBuilder; buildSetEqValueCmd non-dynamic, AttrBean len 0x0c type 0x04",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "search_start_request",
+    "input": "JieLi CMD_SEARCH_DEVICE type 1 op 1 timeout 60 way 0 player 0",
+    "bytes": "fedcbac0190007010101003c0000ef",
+    "evidence": "com.jieli.bluetooth.tool.ParseHelper.convert2BasePacket/packSendBasePacket and com.jieli.bluetooth.utils.CommandBuilder; buildSearchDevCmd/SearchDevParam",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "search_stop_request",
+    "input": "JieLi CMD_SEARCH_DEVICE type 2 op 0 zeros",
+    "bytes": "fedcbac019000701020000000000ef",
+    "evidence": "com.jieli.bluetooth.tool.ParseHelper.convert2BasePacket/packSendBasePacket and com.jieli.bluetooth.utils.CommandBuilder; buildSearchDevStatusCmd/SearchDevParam",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "set_device_name_example_request",
+    "input": "JieLi SET_ADV_INFO attr1 name AB",
+    "bytes": "fedcbac0c000050103014142ef",
+    "evidence": "com.jieli.bluetooth.tool.ParseHelper.convert2BasePacket/packSendBasePacket and com.jieli.bluetooth.utils.CommandBuilder; configDeviceName ParseDataUtil.packLTVPacket(1, AB)",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "sys_info_battery_response_example",
+    "input": "JieLi GET_SYS_INFO response status 0 sequence 1 attr0 battery 0x64",
+    "bytes": "fedcba000700050001020064ef",
+    "evidence": "com.jieli.bluetooth.tool.ParseHelper.convert2BasePacket/packSendBasePacket and com.jieli.bluetooth.utils.CommandBuilder; RcspDataHandler.parsePublicData attr0 LTV len2 type0 value100",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "target_info_response_example",
+    "input": "JieLi GET_TARGET_INFO response status 0 sequence 1 attrs protocol/sdkType/product ids",
+    "bytes": "fedcba000300100001020012020602070a000100020003ef",
+    "evidence": "com.jieli.bluetooth.tool.ParseHelper.convert2BasePacket/packSendBasePacket and com.jieli.bluetooth.utils.CommandBuilder; ParseHelper.parseTargetInfo LTV examples attr0,6,10",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "gaia_v1v2_get_api_version_request",
+    "input": "Qualcomm GAIA V1/V2 vendor 10 command 768 GET_API_VERSION",
+    "bytes": "000a0300",
+    "evidence": "com.qualcomm.qti.gaiaclient.core.gaia.core.v1v2.packets.V1V2Packet.getBytes big-endian vendor/command; V1V2QTILPlugin fetch 768",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "gaia_v1v2_get_api_version_response_example",
+    "input": "Qualcomm GAIA V1/V2 response command 0x8300 status 0 protocol 3 apiMajor 1 apiMinor 0",
+    "bytes": "000a830000030100",
+    "evidence": "V1V2Packet getBytes: command | 0x8000, payload byte0 status then V2ApiVersion fields; V2ApiVersionFetcher",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "gaia_v1v2_set_voice_mode_adaptive_anc",
+    "input": "Qualcomm GAIA V1/V2 SET_VOICE_MODE 788 payload 3 adaptiveAnc",
+    "bytes": "000a031403",
+    "evidence": "V1V2QTILPlugin set VOICE_MODE one byte; VoiceMode enum ordinal 3; V1V2Packet",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "gaia_v1v2_get_voice_mode_response_adaptive_anc",
+    "input": "Qualcomm GAIA V1/V2 GET_VOICE_MODE 789 response status 0 mode 3",
+    "bytes": "000a83150003",
+    "evidence": "V1V2QTILPlugin fetch VOICE_MODE 789, CustomRepositoryImpl.onInfo VOICE_MODE; V1V2Packet",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "gaia_v1v2_set_game_mode_on",
+    "input": "Qualcomm GAIA V1/V2 SET_GAME_MODE 786 payload 1",
+    "bytes": "000a031201",
+    "evidence": "V1V2QTILPlugin set GAME_MODE one byte 1; V1V2Packet",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "gaia_v1v2_ack_game_mode_on",
+    "input": "Qualcomm GAIA V1/V2 acknowledgement command 0x8312 status 0",
+    "bytes": "000a831200",
+    "evidence": "V1V2Packet acknowledgement bit 0x8000 and status payload byte0",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "gaia_v3_get_eq_state_command",
+    "input": "Qualcomm GAIA V3 feature5 MUSIC_PROCESSING type COMMAND command0 vendor29",
+    "bytes": "001d0a00",
+    "evidence": "com.qualcomm.qti.gaiaclient.core.gaia.core.v3.packets.V3Command value (feature<<9)|(type<<7)|command; V3Packet bytes big-endian",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "gaia_v3_get_eq_state_response_present",
+    "input": "Qualcomm GAIA V3 feature5 type RESPONSE command0 payload EQState PRESENT=1",
+    "bytes": "001d0b0001",
+    "evidence": "V3Packet/V3PacketType RESPONSE=2; ResponsePacket.getData returns payload; V3MusicProcessingPlugin",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "gaia_v3_set_eq_preset_user_command",
+    "input": "Qualcomm GAIA V3 feature5 SET_EQ_SET command3 payload USER=63",
+    "bytes": "001d0a033f",
+    "evidence": "V3MusicProcessingPlugin selectSet sendPacket(3, preSet.getValue()); PreSet USER value 63",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "gaia_v3_set_user_gains_example",
+    "input": "Qualcomm GAIA V3 feature5 SET_USER_SET_CONFIGURATION command6 start0 end1 gains 1.5 and -1.0",
+    "bytes": "001d0a060001005affc4",
+    "evidence": "V3MusicProcessingPlugin setUserSetGains, BandInfo.formatGain(d)=(int)(d*60.0), BytesUtils.setSINT16 BE",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "gaia_v3_set_protocol_version_v4_basic",
+    "input": "Qualcomm GAIA V3 feature0 BASIC SET_TRANSPORT_PARAMETER command13 protocolInfo7 value4",
+    "bytes": "001d000d0700000004",
+    "evidence": "V3BasicPlugin onStarted version>=2 setProtocolParameter(PROTOCOL_VERSION=7, 4); TransportInformation.getBytes",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "gaia_v3_register_notification_music_processing",
+    "input": "Qualcomm GAIA V3 feature0 REGISTER_NOTIFICATION command7 payload feature5",
+    "bytes": "001d000705",
+    "evidence": "V3BasicPlugin.registerNotification sendPacket(7, featureValue)",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  },
+  {
+    "name": "gaia_v3_cancel_notification_music_processing",
+    "input": "Qualcomm GAIA V3 feature0 CANCEL_NOTIFICATION command8 payload feature5",
+    "bytes": "001d000805",
+    "evidence": "V3BasicPlugin.cancelNotification sendPacket(8, featureValue)",
+    "status": "read",
+    "note": "Hand-computed from the exact serializer in app code; no device capture or emulation was available."
+  }
+]

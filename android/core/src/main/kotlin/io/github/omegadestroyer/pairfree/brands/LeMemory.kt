@@ -4,15 +4,10 @@ import io.github.omegadestroyer.pairfree.bluetooth.ControlLink
 import io.github.omegadestroyer.pairfree.bluetooth.Paired
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.selects.select
-import kotlinx.coroutines.withTimeout
 import kotlinx.io.IOException
-
-/** How long a remembered LE address may take before a scan takes over. */
-internal const val REMEMBERED_MS = 1_000L
 
 internal sealed class LeAttempt {
     class Direct(val link: ControlLink) : LeAttempt()
@@ -52,9 +47,8 @@ internal suspend fun rememberedOrScan(
 
     val direct = async {
         try {
-            withTimeout(REMEMBERED_MS) { LeAttempt.Direct(open(remembered)) }
-        } catch (e: TimeoutCancellationException) {
-            LeAttempt.DirectFailed(IOException("remembered address did not answer"))
+            // No time limit of its own: the link's connect has one, and a scan that finds the earbuds first wins the race anyway.
+            LeAttempt.Direct(open(remembered))
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {

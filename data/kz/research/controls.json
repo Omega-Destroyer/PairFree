@@ -1,0 +1,1050 @@
+[
+  {
+    "id": "battery",
+    "kind": "info",
+    "label": "Battery",
+    "screen": "About headphones / device status",
+    "read": [
+      "rcsp:cmd_7",
+      "rcsp:sysinfo_attr_0",
+      "rcsp:cmd_193",
+      "rcsp:adv_attr_0"
+    ],
+    "write": [],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Dart string pool BatteryLevelWidget/leftBattery/rightBattery; BatteryLevels.fromMap",
+      "RcspDataHandler.parsePublicData attr0",
+      "ParseHelper.parseADVInfo ADV_TYPE_BATTERY_QUANTITY",
+      "com.jieli.bluetooth.tool.RcspDataHandler"
+    ],
+    "layout": "GET_SYS_INFO attr0 single byte 0..100; GET_ADV_INFO attr0 up to three bytes left/right/case with bit7 charging flag and low7 quantity; TargetInfo powerup attr1 quantity byte.",
+    "status": "read",
+    "command_labels": {
+      "battery_percent": "0..100",
+      "charging": "bit7 set"
+    }
+  },
+  {
+    "id": "firmware_version",
+    "kind": "info",
+    "label": "Firmware version:",
+    "screen": "About headphones",
+    "read": [
+      "rcsp:cmd_3",
+      "rcsp:target_attr_5",
+      "gaia_v1v2:cmd_777"
+    ],
+    "write": [],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Dart string pool line 992 Firmware version:",
+      "ParseHelper.parseTargetInfo case 5 firmware version nibbles",
+      "V1V2QTILPlugin fetch FIRMWARE_VERSION 777"
+    ],
+    "layout": "JieLi TargetInfo attr5: two bytes BE version int formatted V_major.minor.patch4; Qualcomm V1V2 command 777 response string after status byte.",
+    "status": "read"
+  },
+  {
+    "id": "device_name",
+    "kind": "text",
+    "label": "名称",
+    "screen": "Device settings",
+    "read": [
+      "rcsp:cmd_193",
+      "rcsp:adv_attr_1"
+    ],
+    "write": [
+      "rcsp:cmd_192",
+      "rcsp:adv_attr_1"
+    ],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Dart string pool Device name present as Android resource R.string.name (String #630) and Android strings device name; JieLi MethodChannelImpl.setDeviceName",
+      "HandsetManager.configDeviceName type1",
+      "ParseHelper.parseADVInfo attr1 UTF-8 name"
+    ],
+    "layout": "ADV attr1 LTV [len = name length + 1][type 0x01][UTF-8 bytes]; write uses SET_ADV_INFO opcode 192; HandsetManager.changeDeviceName immediate=false path is safe; immediate=true calls rcsp:composite_set_device_name_immediate_reboot NEVER_SEND.",
+    "status": "read",
+    "note": "Label shown from Android resource R.string.name; no separate English Flutter string for this field was extracted."
+  },
+  {
+    "id": "noise_mode",
+    "kind": "choice",
+    "label": "Noise reduction",
+    "screen": "Noise reduction control",
+    "read": [
+      "rcsp:cmd_7",
+      "rcsp:sysinfo_attr_13",
+      "rcsp:sysinfo_attr_14"
+    ],
+    "write": [
+      "rcsp:cmd_8",
+      "rcsp:sysinfo_attr_13"
+    ],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Dart string pool Noise reduction line 1171, Noise reduction control line 1865, Transparency line 624, Close lines 1186/1435; JieLi VoiceMode constants VOICE_MODE_CLOSE/DENOISE/TRANSPARENT",
+      "RcspDataHandler.parsePublicData attr13/14",
+      "BaseManager.convertItemList ordering"
+    ],
+    "layout": "VoiceMode 9 bytes [mode][leftMax u16 BE][rightMax u16 BE][leftCurVal u16 BE][rightCurVal u16 BE]; attr13 current mode; attr14 count + count items; SET_SYS_INFO attr13 writes 9-byte item.",
+    "status": "read",
+    "values": {
+      "0": "Close",
+      "1": "Noise reduction",
+      "2": "Transparency"
+    },
+    "defaults": {
+      "ordering": "three modes emitted [1,0,2]; two modes with first 0 emitted [second,0]",
+      "mode": 0
+    }
+  },
+  {
+    "id": "noise_level",
+    "kind": "level",
+    "label": "Noise reduction control",
+    "screen": "Noise reduction control",
+    "read": [
+      "rcsp:cmd_7",
+      "rcsp:sysinfo_attr_13"
+    ],
+    "write": [
+      "rcsp:cmd_8",
+      "rcsp:sysinfo_attr_13"
+    ],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "RcspDataHandler.parsePublicData attr13 VoiceMode parse: leftMax, rightMax, leftCurVal, rightCurVal",
+      "com.jieli.bluetooth.bean.VoiceMode.getBytes"
+    ],
+    "layout": "Within 9-byte VoiceMode: leftMax u16 BE bytes1-2, rightMax u16 BE bytes3-4, leftCurVal u16 BE bytes5-6, rightCurVal u16 BE bytes7-8; KZ Dart noise level uses current/max reported per mode.",
+    "status": "read",
+    "min": 0,
+    "max": 65535,
+    "unit": "16-bit unsigned big-endian level in VoiceMode max/current fields; per-mode maximum supplied by device",
+    "defaults": {
+      "leftCurVal": 0,
+      "rightCurVal": 0
+    }
+  },
+  {
+    "id": "noise_mode_availability",
+    "kind": "info",
+    "label": "Noise reduction",
+    "screen": "Noise reduction control",
+    "read": [
+      "rcsp:cmd_7",
+      "rcsp:sysinfo_attr_14"
+    ],
+    "write": [],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "RcspDataHandler.parsePublicData attr14 all voice modes",
+      "BaseManager.convertItemList",
+      "com.jieli.bluetooth.bean.VoiceMode.isValidMode"
+    ],
+    "layout": "attr14: count byte followed by count 9-byte VoiceMode records; only mode values 0,1,2 accepted by VoiceMode.isValidMode; UI order from BaseManager.convertItemList.",
+    "status": "read",
+    "note": "Read-only list of modes supported by the device from attr14."
+  },
+  {
+    "id": "adaptive_anc",
+    "kind": "choice",
+    "label": "自适应降噪",
+    "screen": "Noise reduction control",
+    "read": [
+      "gaia_v1v2:cmd_789"
+    ],
+    "write": [
+      "gaia_v1v2:cmd_788"
+    ],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Qualcomm VoiceMode enum order normal 0, anc 1, transparent 2, adaptiveAnc 3, activeWindNoiseCancellation 4, unknown 5 in com.yj.qualcomm_re.repository.custom.VoiceMode",
+      "CustomRepositoryImpl.onInfo VOICE_MODE accepts 0..VoiceMode.values().length-2 then publishes ordinal",
+      "V1V2QTILPlugin fetch VOICE_MODE 789, set VOICE_MODE 788 one byte",
+      "Android resource R.string.adaptive_anc = 自适应降噪 (String #533), desc #534, enable_adaptive_anc_tips #784; no English resource variant and no Java call site beyond R references"
+    ],
+    "layout": "V1/V2 GAIA vendor 10 command 789 GET_VOICE_MODE returns ack/response with payload byte0 status and byte1 VoiceMode ordinal; command 788 SET_VOICE_MODE sends one byte ordinal. Qualcomm V3ANCPlugin is a different feature2 path and is not called by KZ wrapper. JieLi attr21 adaptive ANC is a different 3-byte SDK structure and not exposed by KZ jie_li wrapper.",
+    "status": "read",
+    "values": {
+      "0": "Close",
+      "1": "Noise reduction",
+      "2": "Transparency",
+      "3": "自适应降噪",
+      "4": "activeWindNoiseCancellation"
+    },
+    "defaults": {
+      "note": "No default in wrapper; value table read from VoiceMode enum and CustomRepositoryImpl parser; accepted range 0..4"
+    },
+    "note": "Value 4 has only enum identifier activeWindNoiseCancellation; label for 0/1/2 uses Dart Close/Noise reduction/Transparency; label for 3 uses the app's resource string adaptive_anc."
+  },
+  {
+    "id": "equalizer_preset",
+    "kind": "choice",
+    "label": "Equalizer",
+    "screen": "Equalizer",
+    "read": [
+      "rcsp:cmd_7",
+      "rcsp:sysinfo_attr_12",
+      "rcsp:sysinfo_attr_4"
+    ],
+    "write": [
+      "rcsp:cmd_8",
+      "rcsp:sysinfo_attr_4"
+    ],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Dart string pool Equalizer line 775",
+      "Android array eq_mode_list values eq_normal 自然, eq_rock 摇滚, eq_pop 流行, eq_classical 经典, eq_jazz 爵士, eq_country 乡村, eq_user 自定义",
+      "EqCacheUtil.EQ_VALUES seven presets modes 0..6",
+      "CommandBuilder.buildSetEqValueCmd and RcspDataHandler.parsePublicData attr4"
+    ],
+    "layout": "Preset block attr12: count N, N u16 BE frequencies, then 7 entries [mode byte bit7 dynamic][N signed gains]. Set uses SET_SYS_INFO attr4: non-dynamic data 11 bytes [mode][10 signed gains], AttrBean type 0x04; dynamic data [mode|0x80][gain count][gains].",
+    "status": "read",
+    "values": {
+      "0": "自然",
+      "1": "摇滚",
+      "2": "流行",
+      "3": "经典",
+      "4": "爵士",
+      "5": "乡村",
+      "6": "自定义"
+    },
+    "defaults": {
+      "frequencies_hz": [
+        31,
+        63,
+        125,
+        250,
+        500,
+        1000,
+        2000,
+        4000,
+        8000,
+        16000
+      ],
+      "gains": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          -2,
+          0,
+          2,
+          4,
+          -2,
+          -2,
+          0,
+          0,
+          4,
+          4
+        ],
+        [
+          3,
+          1,
+          0,
+          -2,
+          -4,
+          -4,
+          -2,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          8,
+          8,
+          4,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          4,
+          4,
+          0,
+          2,
+          3,
+          4
+        ],
+        [
+          -2,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          4,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "note": "Labels are from the app's Android resource array eq_mode_list (default Chinese, no non-Chinese resource variant); preset mode numbers are JieLi EqCacheUtil/EqInfo modes 0..6."
+  },
+  {
+    "id": "equalizer_custom",
+    "kind": "eq",
+    "label": "Equalizer",
+    "screen": "Equalizer",
+    "read": [
+      "rcsp:cmd_7",
+      "rcsp:sysinfo_attr_4",
+      "rcsp:sysinfo_attr_12"
+    ],
+    "write": [
+      "rcsp:cmd_8",
+      "rcsp:sysinfo_attr_4"
+    ],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Dart string pool Equalizer line 775",
+      "EqCacheUtil.EQ_VALUES and BluetoothConstant.DEFAULT_EQ_FREQS",
+      "EqManager.setEq(i,v) sets eqInfo.value[i]=v, mode=6; resetEq copies preset0, mode=6, zeros",
+      "CommandBuilder.buildSetEqValueCmd",
+      "RcspDataHandler.parsePublicData attr4/12"
+    ],
+    "layout": "Ten bands at frequencies 31,63,125,250,500,1000,2000,4000,8000,16000 Hz; value array is 10 signed bytes (byte gains); non-dynamic SET attr4 data [mode][10 gains]; custom edits force mode 6; dynamic bit7 with gain-count layout is parsed for devices reporting dynamic attr12.",
+    "status": "read",
+    "values": {
+      "bands_hz": [
+        31,
+        63,
+        125,
+        250,
+        500,
+        1000,
+        2000,
+        4000,
+        8000,
+        16000
+      ]
+    },
+    "defaults": {
+      "mode": 6,
+      "gains": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "note": "Mode 6 is custom/自定义 in eq_mode_list. Gain byte range is signed byte -128..127 as stored in byte arrays; EqInfo stores byte[]."
+  },
+  {
+    "id": "high_gain",
+    "kind": "level",
+    "label": "High",
+    "screen": "Sound effect",
+    "read": [
+      "rcsp:cmd_7",
+      "rcsp:sysinfo_attr_11"
+    ],
+    "write": [
+      "rcsp:cmd_8",
+      "rcsp:sysinfo_attr_11"
+    ],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Dart string pool High line 1295",
+      "Android resource R.string.high_tone / 高音 (String #1291)",
+      "CommandBuilder.buildSetHighAndBassCmd",
+      "RcspDataHandler.parsePublicData attr11"
+    ],
+    "layout": "SET_SYS_INFO attr11 data 8 bytes: bytes0-3 signed 32-bit BE bass, bytes4-7 signed 32-bit BE high; AttrBean len 0x09 type 0x0b; defaults -12/-12 in KZ wrapper.",
+    "status": "read",
+    "min": -2147483648,
+    "max": 2147483647,
+    "unit": "signed 32-bit big-endian integer in attr11 bytes 4-7; wrapper default -12 and no bound enforced in Java",
+    "defaults": {
+      "high": -12
+    }
+  },
+  {
+    "id": "bass_gain",
+    "kind": "level",
+    "label": "低音",
+    "screen": "Sound effect",
+    "read": [
+      "rcsp:cmd_7",
+      "rcsp:sysinfo_attr_11"
+    ],
+    "write": [
+      "rcsp:cmd_8",
+      "rcsp:sysinfo_attr_11"
+    ],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Android resource R.string.low_tone / 低音 (String #1290); Dart string High line 1295",
+      "CommandBuilder.buildSetHighAndBassCmd",
+      "RcspDataHandler.parsePublicData attr11"
+    ],
+    "layout": "SET_SYS_INFO attr11 data 8 bytes: bytes0-3 signed 32-bit BE bass, bytes4-7 signed 32-bit BE high; AttrBean len 0x09 type 0x0b; defaults -12/-12 in KZ wrapper.",
+    "status": "read",
+    "min": -2147483648,
+    "max": 2147483647,
+    "unit": "signed 32-bit big-endian integer in attr11 bytes 0-3; wrapper default -12 and no bound enforced in Java",
+    "defaults": {
+      "bass": -12
+    }
+  },
+  {
+    "id": "find_device",
+    "kind": "action",
+    "label": "Find headphones",
+    "screen": "Find headphones",
+    "read": [],
+    "write": [
+      "rcsp:cmd_25"
+    ],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Dart string pool Find headphones line 1782, Play Sound line 224",
+      "CommandBuilder.buildSearchDevCmd/buildSearchDevStatusCmd",
+      "CmdManager.playSound -> RCSPController.searchDev(device,1,60,way,0)",
+      "RingHandler.playAlarmRing(1,60000L)"
+    ],
+    "layout": "SearchDevParam 6 bytes [type][op][timeoutSec u16 BE][way][player]; start type1 op1 timeout60 way selected from playFlag (0 default), player0; stop type2 op0 zeros; successful status starts local ring 60000 ms.",
+    "status": "read",
+    "note": "way values observed in helper parameters: currentPlayWay and playFlag; app sends way=playFlag when match or 0 otherwise."
+  },
+  {
+    "id": "button_settings",
+    "kind": "gesture_map",
+    "label": "Headphone button customization",
+    "screen": "Button settings",
+    "read": [
+      "rcsp:cmd_193",
+      "rcsp:adv_attr_2"
+    ],
+    "write": [
+      "rcsp:cmd_192",
+      "rcsp:adv_attr_2"
+    ],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Dart string pool Button settings line 944, Headphone button customization line 2053, Headphone button function line 772",
+      "Bundled assets/ac693x_headset_json.txt and ac697x_headset_json.txt key_num/key_action/key_function",
+      "ParseHelper.parseADVInfo attr2 KeySettings triples",
+      "BaseManager.getKeyListFromADVInfo",
+      "HandsetManager modifyHeadsetFunctions attr2"
+    ],
+    "layout": "ADV attr2 is repeated triples [keyNum byte0][action byte1][function byte2]; each keyNum groups its actions and functions; labels from ProductUtil product config keyed by (vid,uid,pid) or bundled sdkType asset.",
+    "status": "read",
+    "slots": [
+      {
+        "label": "Left",
+        "position": "byte0=1",
+        "actions": {
+          "1": "Single Tap Setting",
+          "2": "Double Tap Setting"
+        }
+      },
+      {
+        "label": "Right",
+        "position": "byte0=2",
+        "actions": {
+          "1": "Single Tap Setting",
+          "2": "Double Tap Setting"
+        }
+      }
+    ],
+    "actions": {
+      "1": "Single Tap Setting",
+      "2": "Double Tap Setting"
+    },
+    "functions": {
+      "0": "None",
+      "3": "Previous Track",
+      "4": "Next Track",
+      "5": "Play/Pause",
+      "6": "Answer Call",
+      "7": "Hang Up",
+      "8": "Call Back",
+      "9": "Volume Up",
+      "10": "Volume Down",
+      "11": "Take Photo"
+    },
+    "defaults": {
+      "key_num": {
+        "1": "Left",
+        "2": "Right"
+      },
+      "key_action": {
+        "1": "Single Tap Setting",
+        "2": "Double Tap Setting"
+      }
+    },
+    "note": "Function 11 Take Photo appears in ac693x/manifest headset asset tables and is absent from ac697x key_function table; function table can also come from the vendor server product JSON when cached, which is never contacted here. ADV version 3 groups header by keyNum."
+  },
+  {
+    "id": "work_mode",
+    "kind": "choice",
+    "label": "Game mode",
+    "screen": "Game mode",
+    "read": [
+      "rcsp:cmd_193",
+      "rcsp:adv_attr_5"
+    ],
+    "write": [
+      "rcsp:cmd_192",
+      "rcsp:adv_attr_5"
+    ],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Dart string pool Game mode line 1373",
+      "Bundled product asset work_mode values 1 Normal Mode, 2 Gaming Mode",
+      "MethodChannelImpl.setWorkMode -> modifyHeadsetFunctions(index,5,list) attr5",
+      "ProductUtil.getWorkModeName"
+    ],
+    "layout": "ADV attr5 one byte work mode value; SET uses SET_ADV_INFO attr5 one byte.",
+    "status": "read",
+    "values": {
+      "1": "Normal Mode",
+      "2": "Gaming Mode"
+    },
+    "defaults": {
+      "work_mode": 1
+    }
+  },
+  {
+    "id": "mic_channel",
+    "kind": "choice",
+    "label": "麦克风",
+    "screen": "Mic channel",
+    "read": [
+      "rcsp:cmd_193",
+      "rcsp:adv_attr_4"
+    ],
+    "write": [
+      "rcsp:cmd_192",
+      "rcsp:adv_attr_4"
+    ],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Android resource R.string.mic (String #943) 麦克风",
+      "Bundled product asset mic_channel values 1 Automatic, 2 Always Left Ear, 3 Always Right Ear",
+      "MethodChannelImpl.setMic -> modifyHeadsetFunctions(index,4,list) attr4",
+      "ProductUtil.getMicChannelName"
+    ],
+    "layout": "ADV attr4 one byte mic channel value; SET uses SET_ADV_INFO attr4 one byte.",
+    "status": "read",
+    "values": {
+      "1": "Automatic",
+      "2": "Always Left Ear",
+      "3": "Always Right Ear"
+    },
+    "defaults": {
+      "mic_channel": 1
+    }
+  },
+  {
+    "id": "in_ear_detection",
+    "kind": "info",
+    "label": "入耳检测",
+    "screen": "In-ear detection",
+    "read": [
+      "rcsp:cmd_193",
+      "rcsp:adv_attr_8"
+    ],
+    "write": [],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Android resource R.string.in_ear_check (String #863) 入耳检测",
+      "ParseHelper.parseADVInfo case 8 ADV_TYPE_IN_EAR_CHECK",
+      "ProductUtil.getInEarCheckOption"
+    ],
+    "layout": "ADV attr8 parser calls CHexConver.byteToInt(paramData[0]) using the outer LTV length byte instead of the value byte bArr[0]; the value byte at bArr[0] is the intended in-ear option id looked up in product config.",
+    "status": "read",
+    "note": "Read-only info control; KZ jie_li MethodChannel has no in-ear setter method."
+  },
+  {
+    "id": "led_settings",
+    "kind": "info",
+    "label": "闪灯设置",
+    "screen": "LED settings",
+    "read": [
+      "rcsp:cmd_193",
+      "rcsp:adv_attr_3"
+    ],
+    "write": [],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Android resource R.string.light_settings (String #876) 闪灯设置, light_frequency #900 闪灯频率",
+      "ParseHelper.parseADVInfo attr3 LED pairs",
+      "Bundled product asset led_settings scene labels Unpaired, Disconnected, Connected, Device Music is Playing, Device Music is Paused, Line-in Audio is Playing, Line-in Audio is Silent; effects All Off, Solid Red Light, Solid Blue Light, Red Light Flashing, Blue Light Flashing, Alternate Fast Flash of Red and Blue Lights, Alternate Slow Flash of Red and Blue Lights",
+      "ProductUtil labels"
+    ],
+    "layout": "ADV attr3 repeated pairs [scene][effect]; scene ids 1 Unpaired,2 Disconnected,3 Connected plus soundbox-only 4-7; effect ids 0 All Off,1 Solid Red Light,2 Solid Blue Light,3 Red Light Flashing,4 Blue Light Flashing,5 Alternate Fast Flash of Red and Blue Lights,6 Alternate Slow Flash of Red and Blue Lights.",
+    "status": "read",
+    "note": "Read-only info control; KZ jie_li MethodChannel has no LED setter method. Soundbox scenes 4-7 are in ac696x soundbox asset, not headset assets."
+  },
+  {
+    "id": "volume",
+    "kind": "level",
+    "label": "Volume setting",
+    "screen": "Volume",
+    "read": [
+      "rcsp:cmd_7",
+      "rcsp:sysinfo_attr_1"
+    ],
+    "write": [
+      "rcsp:cmd_8",
+      "rcsp:sysinfo_attr_1"
+    ],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Dart string pool Volume setting line 477",
+      "CommandBuilder.buildGetVolumeCmd mask 0x00000002",
+      "RcspDataHandler.parsePublicData attr1",
+      "MethodChannelImpl.setMainVolume"
+    ],
+    "layout": "GET_SYS_INFO mask 0x00000002 returns attr1 one byte volume; SET_SYS_INFO attr1 AttrBean data one byte target volume; max volume available from TargetInfo powerup attr1 max volume byte; volume sync flag same attr byte3 bit0.",
+    "status": "read",
+    "min": 0,
+    "max": 255,
+    "unit": "unsigned volume byte 0..255; device max volume from TargetInfo powerup attr1 third byte",
+    "defaults": {
+      "note": "Device-reported current volume; no default in wrapper"
+    }
+  },
+  {
+    "id": "prompt_tone",
+    "kind": "toggle",
+    "label": "Prompt tone",
+    "screen": "Prompt tone",
+    "read": [
+      "gaia_v1v2:cmd_801"
+    ],
+    "write": [
+      "gaia_v1v2:cmd_800"
+    ],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Dart string pool Prompt tone line 948",
+      "V1V2QTILPlugin fetch/set VOICE_HINT 801/800 one byte bool",
+      "CustomRepositoryImpl.onInfo VOICE_HINT byte0==1"
+    ],
+    "layout": "V1/V2 vendor 10 command 800 write one byte 1 on 0 off; 801 fetch response payload status byte then byte1 bool.",
+    "status": "read",
+    "values": {
+      "0": "Close",
+      "1": "Open"
+    },
+    "defaults": {
+      "state": 0
+    },
+    "note": "Qualcomm GAIA V1/V2 plugin path bundled in APK."
+  },
+  {
+    "id": "dual_connection",
+    "kind": "toggle",
+    "label": "Dual device connection",
+    "screen": "Dual device connection",
+    "read": [
+      "gaia_v1v2:cmd_806"
+    ],
+    "write": [
+      "gaia_v1v2:cmd_807"
+    ],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Dart string pool Dual device connection line 780, Close/Open lines 1186/1435/1597",
+      "V1V2QTILPlugin CARRY_TWO_DEVICES 806/807",
+      "CustomRepositoryImpl.onInfo CARRY_TWO_DEVICES byte0==1"
+    ],
+    "layout": "V1/V2 command 807 write one byte 1 on 0 off with noAckParameters; command 806 fetch returns response payload status byte then byte1 bool.",
+    "status": "read",
+    "values": {
+      "0": "Close",
+      "1": "Open"
+    },
+    "defaults": {
+      "state": 0
+    },
+    "note": "JieLi attr27 DOUBLE_CONNECT is a separate SDK-only 3-byte structure with no KZ MethodChannel setter; this control routes the Qualcomm V1/V2 plugin path."
+  },
+  {
+    "id": "language_settings",
+    "kind": "list",
+    "label": "Language Settings",
+    "screen": "Language Settings",
+    "read": [
+      "gaia_v1v2:cmd_851"
+    ],
+    "write": [
+      "gaia_v1v2:cmd_850"
+    ],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Dart string pool Language Settings line 657, Language line 568, English line 1557, Chinese line 985",
+      "MethodCallHandlerImpl setHintLanguage/fetchHintLanguage",
+      "V1V2QTILPlugin HINT_LANGUAGE 850/851 one byte int"
+    ],
+    "layout": "V1/V2 command 850 write one byte integer lang from MethodChannel; command 851 fetch response payload status byte then byte1 language code; Java wrapper forwards Integer unchanged without enum mapping.",
+    "status": "read",
+    "note": "Dart has English/Chinese labels but the integer code table is not decoded in Java; recorded as open question in OPEN.md."
+  },
+  {
+    "id": "hint_volume",
+    "kind": "level",
+    "label": "Prompt tone",
+    "screen": "Prompt tone",
+    "read": [
+      "gaia_v1v2:cmd_825"
+    ],
+    "write": [
+      "gaia_v1v2:cmd_824"
+    ],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Dart string pool HintVolume key",
+      "MethodCallHandlerImpl fetchHintVolume/setHintVolume",
+      "V1V2QTILPlugin HINT_VOLUME 824/825 one byte int"
+    ],
+    "layout": "V1/V2 command 824 write one byte integer value; command 825 fetch response payload status byte then byte1 byte value; wrapper passes Integer unchanged.",
+    "status": "read",
+    "min": 0,
+    "max": 255,
+    "unit": "unsigned byte 0..255 passed unchanged from MethodCallHandlerImpl",
+    "defaults": {
+      "note": "Device-reported; no wrapper default"
+    },
+    "note": "Hint volume control; UI label Prompt tone from Dart line 948."
+  },
+  {
+    "id": "qualcomm_equalizer",
+    "kind": "eq",
+    "label": "Equalizer",
+    "screen": "Equalizer",
+    "read": [
+      "gaia_v3_music:cmd_0",
+      "gaia_v3_music:cmd_1",
+      "gaia_v3_music:cmd_2",
+      "gaia_v3_music:cmd_4",
+      "gaia_v3_music:cmd_5"
+    ],
+    "write": [
+      "gaia_v3_music:cmd_3",
+      "gaia_v3_music:cmd_6"
+    ],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Dart string pool Equalizer line 775",
+      "V3MusicProcessingPlugin feature5 vendor29",
+      "MusicProcessingRepositoryImpl fetchData/setBandGain/setAllGains",
+      "PreSet/PreSetType/BandInfo/Filter/EQState"
+    ],
+    "layout": "V3 feature5: EQ state cmd0 response byte 0 NOT_PRESENT 1 PRESENT; available presets cmd1 response count+bytes; selected set cmd2 response preset byte; set preset cmd3 payload preset byte (OFF 0, USER 63, other preset); user band count cmd4 response byte; get config cmd5 payload [start][end] response [start][end]+7-byte BandInfo; set config cmd6 payload [start][end]+signed16 BE gains gain=(int)(d*60). BandInfo: freq u16 BE, Q u16 BE/4096, filter u8, gain sint16 BE/60.",
+    "status": "read",
+    "values": {
+      "presets": {
+        "0": "OFF",
+        "63": "USER"
+      }
+    },
+    "defaults": {
+      "filter_enum": [
+        "BYPASS",
+        "LOW_PASS_1",
+        "HIGH_PASS_1",
+        "ALL_PASS_1",
+        "LOW_SHELF_1",
+        "HIGH_SHELF_1",
+        "TILT_1",
+        "LOW_PASS_2",
+        "HIGH_PASS_2",
+        "ALL_PASS_2",
+        "LOW_SHELF_2",
+        "HIGH_SHELF_2",
+        "TILT_2",
+        "PARAMETRIC_EQUALIZER"
+      ]
+    },
+    "note": "Other preset bytes are PRE_SET enum value 256 marker in Java; exact vendor preset labels not in Java layer; open in OPEN.md."
+  },
+  {
+    "id": "qualcomm_audio_info",
+    "kind": "list",
+    "label": "Sound quality selection",
+    "screen": "Sound quality selection",
+    "read": [
+      "gaia_v1v2:cmd_815"
+    ],
+    "write": [
+      "gaia_v1v2:cmd_814"
+    ],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Dart string pool Sound quality selection line 633",
+      "V1V2QTILPlugin AUDIO_INFO 814/815 one byte int",
+      "CustomRepositoryImpl.onInfo AUDIO_INFO byte0"
+    ],
+    "layout": "V1/V2 command 814 write one byte integer value; command 815 fetch response payload status byte then byte1 value; Java forwards Integer unchanged.",
+    "status": "read",
+    "note": "Integer value-to-quality-label mapping not decoded in Java layer; open in OPEN.md."
+  },
+  {
+    "id": "qualcomm_audio_effect",
+    "kind": "list",
+    "label": "Sound effect switch",
+    "screen": "Sound effect",
+    "read": [
+      "gaia_v1v2:cmd_853"
+    ],
+    "write": [
+      "gaia_v1v2:cmd_852"
+    ],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Dart string pool Sound effect switch line 1023, Standard sound effects line 631, Bass enhancement line 355, Vocal enhancement line 767, High resolution line 1087",
+      "V1V2QTILPlugin AUDIO_EFFECT 852/853 one byte int"
+    ],
+    "layout": "V1/V2 command 852 write one byte integer value; command 853 fetch response payload status byte then byte1 value; Java forwards Integer unchanged.",
+    "status": "read",
+    "note": "Integer value-to-effect-label mapping not decoded in Java layer; Dart has four effect labels in help text and switch label; open in OPEN.md."
+  },
+  {
+    "id": "qualcomm_call_control",
+    "kind": "list",
+    "label": "Call adjustment",
+    "screen": "Call adjustment",
+    "read": [],
+    "write": [
+      "gaia_v1v2:cmd_849"
+    ],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Dart string pool Call adjustment line 245",
+      "MethodCallHandlerImpl setControl -> CustomInfo.CONTROL",
+      "V1V2QTILPlugin SET_CONTROL 849 one byte int"
+    ],
+    "layout": "V1/V2 command 849 write one byte integer value from MethodChannel setControl; no GET command exists in V1V2QTILPlugin.",
+    "status": "read",
+    "note": "Integer value semantics not decoded in Java layer; open in OPEN.md."
+  },
+  {
+    "id": "qualcomm_game_mode",
+    "kind": "toggle",
+    "label": "Game mode",
+    "screen": "Game mode",
+    "read": [
+      "gaia_v1v2:cmd_787"
+    ],
+    "write": [
+      "gaia_v1v2:cmd_786"
+    ],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Dart string pool Game mode line 1373, Close/Open lines 1186/1597",
+      "V1V2QTILPlugin GAME_MODE 786/787",
+      "CustomRepositoryImpl.onInfo GAME_MODE byte0==1"
+    ],
+    "layout": "V1/V2 command 786 write one byte 1 on 0 off; command 787 fetch response payload status byte then byte1 bool.",
+    "status": "read",
+    "values": {
+      "0": "Close",
+      "1": "Open"
+    },
+    "defaults": {
+      "state": 0
+    },
+    "note": "Qualcomm GAIA V1/V2 plugin path bundled in APK."
+  },
+  {
+    "id": "qualcomm_find_device",
+    "kind": "action",
+    "label": "Find headphones",
+    "screen": "Find headphones",
+    "read": [
+      "gaia_v1v2:cmd_819"
+    ],
+    "write": [
+      "gaia_v1v2:cmd_818"
+    ],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Dart string pool Find headphones line 1782",
+      "MethodCallHandlerImpl setFindDevice/fetchFindDevice",
+      "V1V2QTILPlugin FIND_DEVICE 818/819 one byte int",
+      "CustomRepositoryImpl.onInfo FIND_DEVICE byte0"
+    ],
+    "layout": "V1/V2 command 818 write one byte integer value; command 819 fetch response payload status byte then byte1 value.",
+    "status": "read",
+    "note": "Integer value semantics for find state not decoded in Java layer; open in OPEN.md."
+  },
+  {
+    "id": "qualcomm_key_setting",
+    "kind": "list",
+    "label": "Button settings",
+    "screen": "Button settings",
+    "read": [
+      "gaia_v1v2:cmd_779"
+    ],
+    "write": [
+      "gaia_v1v2:cmd_778"
+    ],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Dart string pool Button settings line 944",
+      "MethodCallHandlerImpl setKeySetting(data byte[])/fetchKeySetting",
+      "V1V2QTILPlugin KEY_SETTING 778/779 raw byte[] pass-through with noAckParameters on set",
+      "CustomRepositoryImpl.onInfo KEY_SETTING raw"
+    ],
+    "layout": "V1/V2 command 778 write raw byte array from MethodChannel data argument; command 779 fetch response payload status byte then remaining raw bytes; Java layer does not parse fields.",
+    "status": "read",
+    "note": "Raw byte-array layout not parsed in Java layer; open in OPEN.md."
+  },
+  {
+    "id": "qualcomm_playback",
+    "kind": "list",
+    "label": "Pause/play",
+    "screen": "Music playback",
+    "read": [
+      "gaia_v1v2:cmd_805",
+      "gaia_v1v2:cmd_848"
+    ],
+    "write": [
+      "gaia_v1v2:cmd_802",
+      "gaia_v1v2:cmd_803",
+      "gaia_v1v2:cmd_804"
+    ],
+    "models": [
+      "KZ Carol",
+      "KZ Carol Pro"
+    ],
+    "evidence": [
+      "Dart string pool Pause/play line 644, Pause line 690, Previous song line 339, Next song line 260",
+      "MethodCallHandlerImpl playOrPause/lastSong/nextSong/fetchMusicState/fetchPlayState",
+      "V1V2QTILPlugin MUSIC_STATE 804, LAST_SONG 802, NEXT_SONG 803 empty payload noAck; GET_MUSIC_STATE 805, GET_PLAY_STATE 848"
+    ],
+    "layout": "Commands 802 previous, 803 next, 804 play/pause toggle all empty payload; fetch 805/848 returns payload status byte then byte1 1 playing else 0.",
+    "status": "read",
+    "note": "Integer/empty-payload commands as read in V1V2QTILPlugin."
+  }
+]

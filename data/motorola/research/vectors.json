@@ -1,0 +1,626 @@
+{
+  "vectors": [
+    {
+      "name": "handshake_hello",
+      "input": "buds notification on short notify",
+      "bytes": "010101",
+      "evidence": "MippHandshakeHandler step 1",
+      "status": "read"
+    },
+    {
+      "name": "handshake_key_exchange_prefix",
+      "input": "app write prefix; 64-byte secp256r1 X||Y public key follows (key not reproduced)",
+      "bytes": "0240",
+      "evidence": "MippHandshakeHandler step 2; AndroidCryptoKit.a/b",
+      "status": "read"
+    },
+    {
+      "name": "handshake_key_exchange_ack",
+      "input": "buds notification",
+      "bytes": "030100",
+      "evidence": "MippHandshakeHandler step 3",
+      "status": "read"
+    },
+    {
+      "name": "handshake_address_auth_prefix",
+      "input": "buds notification prefix; 16-byte AES-ECB ciphertext follows",
+      "bytes": "0410",
+      "evidence": "MippHandshakeHandler step 4",
+      "status": "read"
+    },
+    {
+      "name": "handshake_address_auth_reply_prefix",
+      "input": "app write prefix; 16-byte ciphertext follows",
+      "bytes": "0410",
+      "evidence": "MippHandshakeHandler step 5",
+      "status": "read"
+    },
+    {
+      "name": "handshake_complete",
+      "input": "buds notification and app echo",
+      "bytes": "0500",
+      "evidence": "MippHandshakeHandler steps 6-7",
+      "status": "read"
+    },
+    {
+      "name": "get_battery_request",
+      "input": {
+        "opcode": 5,
+        "seq": 0,
+        "payload": ""
+      },
+      "bytes": "4845414408000005800000000000c158f1915441494c",
+      "evidence": "BudsProxy.q; BudsPacket opcode 5",
+      "status": "read"
+    },
+    {
+      "name": "get_profile_version_request",
+      "input": {
+        "opcode": 0,
+        "seq": 0,
+        "payload": ""
+      },
+      "bytes": "48454144080000008000000000006677c9c35441494c",
+      "evidence": "BudsProxy.a; PduParser",
+      "status": "read"
+    },
+    {
+      "name": "get_support_features_request",
+      "input": {
+        "opcode": 1,
+        "seq": 0,
+        "payload": ""
+      },
+      "bytes": "4845414408000001800000000000d27cbe655441494c",
+      "evidence": "BudsProxy.a; PduParser",
+      "status": "read"
+    },
+    {
+      "name": "get_current_anc_mode_request",
+      "input": {
+        "opcode": 512,
+        "seq": 0,
+        "payload": ""
+      },
+      "bytes": "48454144080002008000000000001b70ec815441494c",
+      "evidence": "BudsSession.q; PduParser.g(1)",
+      "status": "read"
+    },
+    {
+      "name": "set_anc_off",
+      "input": {
+        "opcode": 513,
+        "seq": 0,
+        "payload": "00 00"
+      },
+      "bytes": "484541440a00020180000200000000006202620e5441494c",
+      "evidence": "BudsDetailFragment.setupANCSetting; BudsSession.q; NoiseConfig",
+      "status": "read"
+    },
+    {
+      "name": "set_anc_adaptive",
+      "input": {
+        "opcode": 513,
+        "seq": 0,
+        "payload": "01 01"
+      },
+      "bytes": "484541440a0002018000020000000101b5037e605441494c",
+      "evidence": "BudsDetailFragment.setupANCSetting; BudsSession.q",
+      "status": "read"
+    },
+    {
+      "name": "set_anc_noise_cancellation",
+      "input": {
+        "opcode": 513,
+        "seq": 0,
+        "payload": "01 03"
+      },
+      "bytes": "484541440a00020180000200000001039962708e5441494c",
+      "evidence": "BudsDetailFragment.setupANCSetting; BudsSession.q",
+      "status": "read"
+    },
+    {
+      "name": "set_anc_transparency",
+      "input": {
+        "opcode": 513,
+        "seq": 0,
+        "payload": "02 00"
+      },
+      "bytes": "484541440a0002018000020000000200e060543c5441494c",
+      "evidence": "BudsDetailFragment.setupANCSetting; BudsSession.q",
+      "status": "read"
+    },
+    {
+      "name": "anc_readback_noise_cancellation_payload",
+      "input": "opcode 512/516 payload bytes",
+      "bytes": "0103",
+      "evidence": "BudsProxy parser NoiseConfig; z2 case 21",
+      "status": "read"
+    },
+    {
+      "name": "anc_readback_transparency_type4_payload",
+      "input": "opcode 512/516 payload bytes shown Transparency",
+      "bytes": "0204",
+      "evidence": "z2 case 21; BudsSession.q",
+      "status": "read"
+    },
+    {
+      "name": "get_eq_state_request",
+      "input": {
+        "opcode": 768,
+        "seq": 0,
+        "payload": ""
+      },
+      "bytes": "48454144080003008000000000008570464d5441494c",
+      "evidence": "BudsProxy; EqualiserConfig",
+      "status": "read"
+    },
+    {
+      "name": "get_available_eq_sets_request",
+      "input": {
+        "opcode": 769,
+        "seq": 0,
+        "payload": ""
+      },
+      "bytes": "4845414408000301800000000000317b31eb5441494c",
+      "evidence": "BudsProxy.g; EqualiserConfig",
+      "status": "read"
+    },
+    {
+      "name": "set_eq_preset_balanced",
+      "input": {
+        "opcode": 771,
+        "seq": 0,
+        "payload": "04"
+      },
+      "bytes": "484541440900030380000100000004d8eb913a5441494c",
+      "evidence": "EqualizerViewModel; EqualizerFragment.s0=4; PduParser.g",
+      "status": "read"
+    },
+    {
+      "name": "set_eq_preset_manual",
+      "input": {
+        "opcode": 771,
+        "seq": 0,
+        "payload": "3f"
+      },
+      "bytes": "48454144090003038000010000003ffc029a8b5441494c",
+      "evidence": "EqualizerViewModel; SoundsFragment.T",
+      "status": "read"
+    },
+    {
+      "name": "get_user_eq_config_request",
+      "input": {
+        "opcode": 773,
+        "seq": 0,
+        "payload": "3f"
+      },
+      "bytes": "48454144090003058000010000003f7b0bf54d5441494c",
+      "evidence": "BudsProxy parser user set config",
+      "status": "read"
+    },
+    {
+      "name": "set_eq_user_config_5_band_flat",
+      "input": {
+        "opcode": 774,
+        "set": 63,
+        "leftGain": -8.0,
+        "rightGain": -8.0,
+        "freqs": [
+          100,
+          300,
+          1000,
+          3000,
+          10000
+        ],
+        "gain": 0.0,
+        "q": 0.75
+      },
+      "bytes": "484541446500030680005d0000003f000000c1000000c10500000000000001000000000000c8420000403f0000000100000000000096430000403f000000010000000000007a440000403f000000010000000000803b450000403f000000010000000000401c460000403fc914cb095441494c",
+      "evidence": "BudsSession.r lines 1088-1110; BudsProxy.f; EqualiserBandUnit.e; PduParser.j/c",
+      "status": "read"
+    },
+    {
+      "name": "set_eq_user_config_10_band_flat",
+      "input": {
+        "opcode": 774,
+        "set": 63,
+        "leftGain": -8.0,
+        "rightGain": -8.0,
+        "freqs": [
+          47,
+          234,
+          469,
+          844,
+          1313,
+          2250,
+          3750,
+          5813,
+          9000,
+          13875
+        ],
+        "gain": 0.0,
+        "q": 0.75
+      },
+      "bytes": "48454144b50003068000ad0000003f000000c1000000c10a000000000000010000000000003c420000403f000000010000000000006a430000403f00000001000000000080ea430000403f0000000100000000000053440000403f00000001000000000020a4440000403f000000010000000000a00c450000403f000000010000000000606a450000403f000000010000000000a8b5450000403f000000010000000000a00c460000403f000000010000000000cc58460000403f08f6e1f25441494c",
+      "evidence": "BudsSession.r; BudsProxy.f; EqualiserBandUnit.f",
+      "status": "read"
+    },
+    {
+      "name": "set_spatial_audio_on",
+      "input": {
+        "opcode": 779,
+        "payload": "01 00"
+      },
+      "bytes": "484541440a00030b800002000000010083d2956d5441494c",
+      "evidence": "BudsProxy.r SpatialAudioConfig; PduParser.g(8)",
+      "status": "read"
+    },
+    {
+      "name": "set_spatial_audio_head_tracking",
+      "input": {
+        "opcode": 779,
+        "payload": "01 01"
+      },
+      "bytes": "484541440a00030b800002000000010115e2921a5441494c",
+      "evidence": "BudsProxy.r SpatialAudioConfig; DolbyUtil.d",
+      "status": "read"
+    },
+    {
+      "name": "set_hi_res_on",
+      "input": {
+        "opcode": 781,
+        "payload": "01"
+      },
+      "bytes": "484541440900030d80000100000001650d715f5441494c",
+      "evidence": "BudsProxy.s(10,state)",
+      "status": "read"
+    },
+    {
+      "name": "set_low_latency_on",
+      "input": {
+        "opcode": 783,
+        "payload": "01"
+      },
+      "bytes": "484541440900030f80000100000001180a541d5441494c",
+      "evidence": "BudsProxy.s(11,state)",
+      "status": "read"
+    },
+    {
+      "name": "set_volume_boost_on",
+      "input": {
+        "opcode": 788,
+        "payload": "01"
+      },
+      "bytes": "4845414409000314800001000000016527853c5441494c",
+      "evidence": "BudsProxy.s(21,state)",
+      "status": "read"
+    },
+    {
+      "name": "set_auto_volume_on",
+      "input": {
+        "opcode": 791,
+        "payload": "01"
+      },
+      "bytes": "48454144090003178000010000000186200ab25441494c",
+      "evidence": "BudsProxy.s(25,state)",
+      "status": "read"
+    },
+    {
+      "name": "set_case_recording_on",
+      "input": {
+        "opcode": 793,
+        "payload": "01"
+      },
+      "bytes": "484541440900031980000100000001b43280a75441494c",
+      "evidence": "BudsProxy.s(27,state)",
+      "status": "read"
+    },
+    {
+      "name": "set_bass_enhancement_on",
+      "input": {
+        "opcode": 797,
+        "payload": "01"
+      },
+      "bytes": "484541440900031d800001000000014e3cca235441494c",
+      "evidence": "BudsProxy.s(30,state)",
+      "status": "read"
+    },
+    {
+      "name": "set_leakage_compensation_on",
+      "input": {
+        "opcode": 800,
+        "payload": "01"
+      },
+      "bytes": "484541440900032080000100000001e27a023d5441494c",
+      "evidence": "BudsProxy.s(42,state)",
+      "status": "read"
+    },
+    {
+      "name": "set_sound_recognition_on",
+      "input": {
+        "opcode": 521,
+        "payload": "01"
+      },
+      "bytes": "484541440900020980000100000001dc1740cc5441494c",
+      "evidence": "BudsDetailedInfoViewModel.M; PduParser.g(37)",
+      "status": "read"
+    },
+    {
+      "name": "set_max_volume_protection_on",
+      "input": {
+        "opcode": 524,
+        "payload": "01"
+      },
+      "bytes": "484541440900020c80000100000001b819a0845441494c",
+      "evidence": "PduParser.g(39)",
+      "status": "read"
+    },
+    {
+      "name": "set_boost_voice_on",
+      "input": {
+        "opcode": 527,
+        "payload": "01"
+      },
+      "bytes": "484541440900020f800001000000015b1e2f0a5441494c",
+      "evidence": "PduParser.g(40)",
+      "status": "read"
+    },
+    {
+      "name": "set_adaptive_hearing_start",
+      "input": {
+        "opcode": 515,
+        "payload": "01"
+      },
+      "bytes": "484541440900020380000100000001140b805d5441494c",
+      "evidence": "BudsDetailedInfoViewModel.S; BudsProxy.s(2,state)",
+      "status": "read"
+    },
+    {
+      "name": "set_conversation_awareness_on_6s",
+      "input": {
+        "opcode": 530,
+        "payload": "01 06"
+      },
+      "bytes": "484541440a0002128000020000000106a2e8576b5441494c",
+      "evidence": "BudsProxy.r ConversationAwarenessConfig; BudsDetailFragment lines 944-975",
+      "status": "read"
+    },
+    {
+      "name": "set_fit_test_start",
+      "input": {
+        "opcode": 1024,
+        "payload": "01"
+      },
+      "bytes": "4845414409000400800001000000017d7515a05441494c",
+      "evidence": "BudsDetailedInfoViewModel.Y; BudsProxy.s(3,state)",
+      "status": "read"
+    },
+    {
+      "name": "set_fit_test_cancel",
+      "input": {
+        "opcode": 1024,
+        "payload": "00"
+      },
+      "bytes": "484541440900040080000100000000eb4512d75441494c",
+      "evidence": "DeviceClientImpl.D(address,3,0)",
+      "status": "read"
+    },
+    {
+      "name": "fit_status_both_pass_payload",
+      "input": "opcode 1025 payload",
+      "bytes": "0101",
+      "evidence": "BudsProxy parser FitConfig; BudsDetailedInfoViewModel lines 1225-1265",
+      "status": "read"
+    },
+    {
+      "name": "set_in_ear_detection_on",
+      "input": {
+        "opcode": 1027,
+        "payload": "01"
+      },
+      "bytes": "4845414409000403800001000000019e729a2e5441494c",
+      "evidence": "BudsProxy.s(5,state)",
+      "status": "read"
+    },
+    {
+      "name": "ring_left_earbud",
+      "input": {
+        "opcode": 1029,
+        "payload": "01 00"
+      },
+      "bytes": "484541440a000405800002000000010068128b475441494c",
+      "evidence": "BudsSession.s; BudsProxy.r FindDeviceConfig",
+      "status": "read"
+    },
+    {
+      "name": "ring_right_earbud",
+      "input": {
+        "opcode": 1029,
+        "payload": "00 01"
+      },
+      "bytes": "484541440a0004058000020000000001bf1397295441494c",
+      "evidence": "BudsSession.s; FindMyBudsFragment",
+      "status": "read"
+    },
+    {
+      "name": "stop_ringing",
+      "input": {
+        "opcode": 1029,
+        "payload": "00 00"
+      },
+      "bytes": "484541440a00040580000200000000002923905e5441494c",
+      "evidence": "BudsSession.s",
+      "status": "read"
+    },
+    {
+      "name": "set_dual_connection_on",
+      "input": {
+        "opcode": 1031,
+        "payload": "01 01"
+      },
+      "bytes": "484541440a0004078000020000000101780a7a1e5441494c",
+      "evidence": "BudsProxy.s config type 13 lines 1747-1773",
+      "status": "read"
+    },
+    {
+      "name": "set_dual_connection_off",
+      "input": {
+        "opcode": 1031,
+        "payload": "01 00"
+      },
+      "bytes": "484541440a0004078000020000000100ee3a7d695441494c",
+      "evidence": "BudsProxy.s config type 13",
+      "status": "read"
+    },
+    {
+      "name": "set_le_audio_on",
+      "input": {
+        "opcode": 1035,
+        "payload": "01"
+      },
+      "bytes": "484541440900040b800001000000012b697ffd5441494c",
+      "evidence": "BudsProxy.s config type 9",
+      "status": "read"
+    },
+    {
+      "name": "set_device_name_example",
+      "input": {
+        "opcode": 7,
+        "payload": "UTF-8 name bytes without NUL (example: Moto Buds)"
+      },
+      "bytes": "48454144110000078000090000004d6f746f2042756473dd1299bb5441494c",
+      "evidence": "BudsDetailedInfoViewModel.Z line 2230; AndroidBudsClient.setName; BudsProxy.q",
+      "status": "read"
+    },
+    {
+      "name": "set_toggle_left_single_press_play_pause",
+      "input": {
+        "opcode": 258,
+        "unit": 0,
+        "index": 0,
+        "action": 1
+      },
+      "bytes": "484541440b0001028000030000000000015eb2830f5441494c",
+      "evidence": "BudsSession.t lines 1115-1128; ToggleUnit",
+      "status": "read"
+    },
+    {
+      "name": "set_toggle_right_double_press_next",
+      "input": {
+        "opcode": 258,
+        "unit": 1,
+        "index": 1,
+        "action": 3
+      },
+      "bytes": "484541440b000102800003000000010103048854f95441494c",
+      "evidence": "BudsSession.t; GestureAction Companion.a",
+      "status": "read"
+    },
+    {
+      "name": "set_toggle_demo_unit_255_long_press_noise_control",
+      "input": {
+        "opcode": 258,
+        "unit": 255,
+        "index": 3,
+        "action": 7
+      },
+      "bytes": "484541440b000102800003000000ff0307457055735441494c",
+      "evidence": "GestureTutorialsViewModel lines 165-172; BudsSession.t unit 255",
+      "status": "read"
+    },
+    {
+      "name": "gesture_reset_nod_sentinel",
+      "input": {
+        "opcode": 258,
+        "unit": 253,
+        "index": 4,
+        "action": 253
+      },
+      "bytes": "484541440b000102800003000000fd04fdee29f8625441494c",
+      "evidence": "GestureNodControlsViewModel$resetGestureSettings$1$1 lines 75/87",
+      "status": "read"
+    },
+    {
+      "name": "set_demo_mode_start",
+      "input": {
+        "opcode": 260,
+        "payload": "01"
+      },
+      "bytes": "484541440900010480000100000001c83ec86e5441494c",
+      "evidence": "GestureTutorialsViewModel.s line 202; BudsSession.d.s(0,state)",
+      "status": "read"
+    },
+    {
+      "name": "toggle_configs_read_payload_example",
+      "input": "opcode 256 payload: length 16, half 8; left indices at 1,3,5...; right at 9,11,13...",
+      "bytes": "0001020304050607000102030405060700",
+      "evidence": "BudsProxy opcode 256 parser lines 318-345; ToggleConfigs",
+      "status": "read"
+    },
+    {
+      "name": "audio_sharing_share_example",
+      "input": {
+        "opcode": 2560,
+        "action": 1,
+        "broadcastId": "000001",
+        "name": "Buds",
+        "code": "AB"
+      },
+      "bytes": "4845414414000a0080000c0000000100000104427564730241423b2482355441494c",
+      "evidence": "PduParser.a; DeviceClientImpl.a; BudsProxy parser audio sharing",
+      "status": "read"
+    },
+    {
+      "name": "audio_sharing_status_payload_example",
+      "input": "opcode 2561/2562 payload",
+      "bytes": "010000010442756473024142",
+      "evidence": "BudsProxy parser audio sharing; PduParser.a",
+      "status": "read"
+    },
+    {
+      "name": "get_hardware_info_request",
+      "input": {
+        "opcode": 4,
+        "seq": 0,
+        "payload": ""
+      },
+      "bytes": "4845414408000004800000000000755386375441494c",
+      "evidence": "BudsProxy.k opcode 4; HardwareInfo",
+      "status": "read"
+    },
+    {
+      "name": "get_device_name_request",
+      "input": {
+        "opcode": 3,
+        "seq": 0,
+        "payload": ""
+      },
+      "bytes": "4845414408000003800000000000fb6d21f25441494c",
+      "evidence": "BudsProxy parser NameInfo",
+      "status": "read"
+    },
+    {
+      "name": "set_current_time_example",
+      "input": {
+        "opcode": 1280,
+        "epoch_seconds": 1700000000
+      },
+      "bytes": "484541440c0005008000040000006553f100ce47021c5441494c",
+      "evidence": "BudsProxy.t",
+      "status": "read"
+    },
+    {
+      "name": "fmd_config_values_example",
+      "input": {
+        "opcode": 1537,
+        "c": 1,
+        "d": 10,
+        "e": 20
+      },
+      "bytes": "484541441400060180000c000000000000010000000a000000148abba4915441494c",
+      "evidence": "BudsProxy.r FmdValuesConfig",
+      "status": "read"
+    }
+  ]
+}

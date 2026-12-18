@@ -246,5 +246,13 @@
     "page": "docs/devices/kz.md",
     "slug": "kz",
     "table": "gen_kz_table"
+  },
+  "xiaomi": {
+    "maker": "XIAOMI",
+    "name": "Xiaomi",
+    "class": "Xiaomi",
+    "page": "docs/devices/xiaomi.md",
+    "slug": "xiaomi",
+    "table": "gen_xiaomi_table"
   }
 }

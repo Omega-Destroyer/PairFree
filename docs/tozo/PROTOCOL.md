@@ -30,6 +30,8 @@ All unified TOZO BLE packets use the following frame layout:
 | `3` | `N` bytes | `payload` | Command-specific payload bytes. |
 | `3 + N` | 1 byte | `checksum` | `sum(payload[0..N-1]) & 0xFF` (8-bit sum of payload bytes only; `0x00` when `N = 0`). |
 
+> **Implementation note (`DataEncoderImpl.decode`):** The Android app reads `byte b3 = rawData[2];` as a signed byte (`-128..127`) without masking. PairFree implementations should mask `rawData[2] & 0xFF` to handle payloads of `128..255` bytes safely.
+
 ## 3. Worked Examples
 
 1. **Read Battery Level (`00 02`):**

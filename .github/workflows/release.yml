@@ -1,0 +1,209 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    name: Check the signing key
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Require PAIRFREE_RELEASE_KEY and a tag that matches the version
+        env:
+          RELEASE_KEY: ${{ secrets.PAIRFREE_RELEASE_KEY }}
+        run: |
+          if [ -z "${RELEASE_KEY:-}" ]; then
+            echo "::error::PAIRFREE_RELEASE_KEY is not set; add the release private key as a repository secret"
+            exit 1
+          fi
+          version=$(sed -n 's/.*versionName = "\([^"]*\)".*/\1/p' android/app/build.gradle.kts | head -n 1)
+          tag=${GITHUB_REF_NAME#v}
+          if [ "$version" != "$tag" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match versionName $version"
+            exit 1
+          fi
+
+  appimage:
+    name: AppImage (${{ matrix.arch }})
+    needs: preflight
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-22.04
+            arch: x86_64
+            build: linuxX64
+            task: linkReleaseExecutableLinuxX64
+            cpath: /usr/include/x86_64-linux-gnu:/usr/include
+            platform: linux/amd64
+          - runner: ubuntu-22.04-arm
+            arch: aarch64
+            build: linuxArm64
+            task: linkReleaseExecutableLinuxArm64
+            cpath: /usr/include/aarch64-linux-gnu:/usr/include
+            platform: linux/arm64
+    runs-on: ${{ matrix.runner }}
+    env:
+      CPATH: ${{ matrix.cpath }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Install GTK 4, BlueZ and the AppImage tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-4-dev libbluetooth-dev pkg-config build-essential libcairo2-dev libglib2.0-dev \
+            libgdk-pixbuf2.0-bin adwaita-icon-theme file zsync xvfb python3-pil binutils desktop-file-utils
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+        with:
+          cache-disabled: true
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ matrix.arch }}-${{ hashFiles('android/gradle/libs.versions.toml', 'desktop/**/*.gradle.kts') }}
+          restore-keys: konan-${{ runner.os }}-${{ matrix.arch }}-
+          lookup-only: true
+      - name: Build the release program
+        run: ./android/gradlew -p desktop :app:${{ matrix.task }} --no-configuration-cache --stacktrace
+      - name: Package, license and SBOM
+        run: |
+          version=$(sed -n 's/.*versionName = "\([^"]*\)".*/\1/p' android/app/build.gradle.kts | head -n 1)
+          python tools/package_appimage.py \
+            desktop/app/build/bin/${{ matrix.build }}/releaseExecutable/PairFree.kexe "$version" out \
+            --arch ${{ matrix.arch }} --repo "$GITHUB_REPOSITORY"
+      - name: Check the desktop file, the bundle and the glibc baseline
+        run: |
+          appimage=$(ls out/*.AppImage)
+          desktop=$(ls out/*.AppDir/pairfree.desktop)
+          desktop-file-validate "$desktop"
+          "$appimage" --appimage-extract > /dev/null
+          test -x squashfs-root/AppRun
+          if LD_LIBRARY_PATH="$PWD/squashfs-root/usr/lib" ldd squashfs-root/usr/bin/PairFree | grep 'not found'; then
+            exit 1
+          fi
+          python tools/check_glibc.py squashfs-root --max 2.35
+          readelf -p .upd_info "$appimage" | grep -F "gh-releases-zsync|${GITHUB_REPOSITORY}|"
+          test -s "$appimage.zsync"
+          test -s "out/$(basename "${appimage%.AppImage}").cdx.json"
+          test -s "out/$(basename "${appimage%.AppImage}").THIRD-PARTY.md"
+      - name: Start it under Xvfb
+        run: |
+          appimage=$(ls out/*.AppImage)
+          code=0
+          APPIMAGE_EXTRACT_AND_RUN=1 timeout 15 xvfb-run -a "$appimage" > appimage.log 2>&1 || code=$?
+          if [ "$code" -ne 124 ]; then
+            cat appimage.log
+            exit 1
+          fi
+      - name: Start it in a minimal Ubuntu 22.04 container
+        run: |
+          docker run --rm --platform ${{ matrix.platform }} -v "$PWD/out:/out:ro" ubuntu:22.04 sh -c '
+            apt-get update > /dev/null
+            apt-get install -y --no-install-recommends xvfb xauth libgl1 libegl1 libxkbcommon0 > /dev/null
+            set -- /out/*.AppImage
+            code=0
+            APPIMAGE_EXTRACT_AND_RUN=1 timeout 20 xvfb-run -a "$1" > /tmp/appimage.log 2>&1 || code=$?
+            if [ "$code" -ne 124 ]; then cat /tmp/appimage.log; exit 1; fi
+          '
+      - name: Sign the AppImage
+        env:
+          RELEASE_KEY: ${{ secrets.PAIRFREE_RELEASE_KEY }}
+        run: |
+          if [ -z "${RELEASE_KEY:-}" ]; then
+            echo "::error::PAIRFREE_RELEASE_KEY is not set; add the release private key as a repository secret"
+            exit 1
+          fi
+          printf '%s' "$RELEASE_KEY" > "$RUNNER_TEMP/pairfree-release.pem"
+          chmod 600 "$RUNNER_TEMP/pairfree-release.pem"
+          appimage=$(ls out/*.AppImage)
+          python tools/release_signing.py sign "$appimage" --private "$RUNNER_TEMP/pairfree-release.pem"
+          rm -f "$RUNNER_TEMP/pairfree-release.pem"
+      - name: Write checksums
+        run: |
+          cd out
+          sha256sum PairFree-*.AppImage PairFree-*.AppImage.zsync PairFree-*.AppImage.sig PairFree-*.cdx.json PairFree-*.THIRD-PARTY.md \
+            > "SHA256SUMS-${{ matrix.arch }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: appimage-${{ matrix.arch }}
+          path: |
+            out/*.AppImage
+            out/*.AppImage.zsync
+            out/*.AppImage.sig
+            out/*.cdx.json
+            out/*.THIRD-PARTY.md
+            out/SHA256SUMS-${{ matrix.arch }}
+          if-no-files-found: error
+
+  publish:
+    name: Publish the release
+    needs: appimage
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Upload the assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || \
+            gh release create "$GITHUB_REF_NAME" --title "PairFree $GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+
+  verify:
+    name: Verify the published assets
+    needs: publish
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Download what the release actually serves
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p verify
+          gh release download "$GITHUB_REF_NAME" --dir verify \
+            --pattern '*.AppImage' --pattern '*.AppImage.zsync' --pattern '*.AppImage.sig' \
+            --pattern '*.cdx.json' --pattern '*.THIRD-PARTY.md' --pattern 'SHA256SUMS-*'
+      - name: Verify checksums, signatures, SBOM, licenses and update information
+        run: |
+          cd verify
+          for sums in ./SHA256SUMS-*; do sha256sum -c "$sums"; done
+          for appimage in ./*.AppImage; do
+            test "$(stat -c%s "$appimage.sig")" -eq 64
+            python ../tools/release_signing.py verify "$appimage"
+            test -s "$appimage.zsync"
+            grep -q '^Filename:' "$appimage.zsync"
+            arch=$(echo "$appimage" | sed -n 's/.*-linux-\(.*\)\.AppImage/\1/p')
+            readelf -p .upd_info "$appimage" | grep -F "gh-releases-zsync|${GITHUB_REPOSITORY}|"
+            readelf -p .upd_info "$appimage" | grep -F "PairFree-*-linux-${arch}.AppImage.zsync"
+          done
+          for f in ./*.cdx.json; do python3 -m json.tool "$f" > /dev/null; done
+          grep -q '"bomFormat": "CycloneDX"' ./*.cdx.json
+          grep -q 'Third-party software' ./*.THIRD-PARTY.md

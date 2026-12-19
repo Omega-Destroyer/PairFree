@@ -30,6 +30,20 @@ and left to install it itself), then copies PairFree to `~/.local` with an icon 
 `sudo apt-get install -y ...` (Debian, Ubuntu), `sudo dnf install -y ...` (or `yum`) or `sudo pacman -S --noconfirm --needed ...`, as root. Say no, or
 use `--no-deps`, and no package is touched; the command is printed so you can run it yourself.
 
+**The AppImage needs nothing installed.** `PairFree-<version>-linux-x86_64.AppImage` from the [releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest)
+carries GTK 4, BlueZ, Cairo and the rest of the libraries the program links to, so it runs on a distribution without the development packages. Make it
+executable and run it:
+
+```
+chmod +x PairFree-<version>-linux-x86_64.AppImage
+./PairFree-<version>-linux-x86_64.AppImage
+```
+
+It is built on Ubuntu 22.04, so it needs glibc 2.35 or newer; the tarball is the choice for a system older than that. The AppImage is not sandboxed: it
+uses the system's BlueZ service and writes its settings to `~/.config/pairfree/`. Gear Lever and AppImageUpdate can update it from the `.zsync` file
+published beside it. PairFree's own **Install and restart** button cannot replace a running AppImage, so the About screen points at the release page
+there instead.
+
 The same installer runs from the upstream repository without unpacking anything first:
 
 ```
@@ -66,6 +80,36 @@ Then run it from the repository root:
 ```
 
 `:app:linkReleaseExecutableLinuxX64` makes the optimised one, in `releaseExecutable/` beside it.
+
+The AppImage is made from that executable with `tools/package_appimage.py`; build it on the oldest distribution the release supports, because the
+bundled libraries must not need a newer glibc:
+
+```
+python tools/package_appimage.py \
+  desktop/app/build/bin/linuxX64/releaseExecutable/PairFree.kexe 0.30.0 out --arch x86_64
+```
+
+The script downloads pinned `linuxdeploy` and `appimagetool` releases (or uses `--linuxdeploy` and `--appimagetool`), bundles GTK 4's schemas, the
+Adwaita PNG icons and GdkPixbuf's loaders, copies the copyright files of every bundled Debian package into `usr/share/licenses/pairfree`, and writes
+`PairFree-<version>-linux-x86_64.AppImage`, its `.zsync`, a CycloneDX SBOM and `THIRD-PARTY.md`. `--arch aarch64` builds the ARM64 AppImage, with
+`desktop/app/build/bin/linuxArm64/releaseExecutable/PairFree.kexe`; the update information and the file name carry that architecture. The update
+information points at `GITHUB_REPOSITORY` (or `--repo owner/name`), so a fork's build updates from the fork rather than from upstream. It needs
+`libgdk-pixbuf2.0-bin` for `gdk-pixbuf-query-loaders`, `zsync` for `zsyncmake`, and Pillow for the icon. It refuses to finish without a `.zsync`:
+an AppImage without one cannot be updated.
+
+`tools/check_glibc.py squashfs-root --max 2.35` checks the extracted bundle. CI's `appimage` job does this on Ubuntu 22.04 and checks that the
+extracted program has no missing library; the release workflow also starts the AppImage under Xvfb and in a minimal Ubuntu 22.04 container.
+
+## Releasing an AppImage
+Pushing a tag such as `v0.31.0` runs `.github/workflows/release.yml`. It builds x86_64 on `ubuntu-22.04` and ARM64 on `ubuntu-22.04-arm`, packages
+both AppImages, checks the glibc baseline and the update header, signs each AppImage with the release key, writes per-architecture `SHA256SUMS`,
+and publishes the AppImage, `.zsync`, `.sig`, SBOM and license files on the GitHub release. The final job downloads those published files again and
+verifies the checksums, the ECDSA signature against the key in `desktop/shell/.../UpdateKeyData.kt`, the `.upd_info` header and the SBOM.
+
+The signing key is the repository secret `PAIRFREE_RELEASE_KEY` (the PEM that `tools/release_signing.py keygen --private ...` made). A tag build
+without it fails before publishing. Keep the private key out of the repository and keep a backup: losing it means a new public key and a new
+release. `PAIRFREE_UPDATE_REPOSITORY=owner/name` overrides the repository the built program checks for updates; GitHub Actions sets it from
+`GITHUB_REPOSITORY` automatically, so a fork's binaries look at the fork's releases.
 
 The Linux tests need the same headers, plus the multiarch include folder on Debian and Ubuntu (Kotlin/Native's clang does not search it by itself):
 
@@ -105,12 +149,15 @@ What is not there yet:
 
 ## Updates
 
-On the first run PairFree asks once whether it may look for updates on GitHub; **Check now** in About always asks again. It reads the latest
+On the first run PairFree asks once whether it may look for updates on GitHub; **Check now** in About always asks again. In the tarball, it reads the latest
 release from `api.github.com`, downloads `PairFree-<version>-linux-x86_64.tar.gz` and its `.sig`, checks the signature against the release key
 carried in the program, and replaces only the program beside the running copy. The tarball must have the release layout, `PairFree-<version>/PairFree`;
 any other layout is refused. Settings in `$XDG_CONFIG_HOME/pairfree/PairFree.toml` are not touched, and the program restarts itself.
 
-The swap needs write access to the program's folder. A copy in `/usr/bin` or `/usr/local/bin` owned by root cannot be replaced from the window;
+An AppImage is mounted read-only, so PairFree does not offer **Install and restart** there: Gear Lever or AppImageUpdate installs the next AppImage from
+the `.zsync` file, and the About screen's **Open the release page** button is the manual route. The update check still reads the latest version.
+
+For the tarball, the swap needs write access to the program's folder. A copy in `/usr/bin` or `/usr/local/bin` owned by root cannot be replaced from the window;
 use the installer or get the new version from the [releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest) yourself. The check
 needs `curl` or `wget`, `tar` and `openssl`, the same tools the installer uses. If one is missing, PairFree says why and leaves the release page
 available.

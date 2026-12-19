@@ -1,6 +1,6 @@
 # PairFree for Windows, Linux and macOS: the plan
 
-Windows is released from 0.16.0 as `PairFree.exe`; Linux from 0.23.0 as a tarball. [WINDOWS.md](WINDOWS.md) and [LINUX.md](LINUX.md) are the
+Windows is released from 0.16.0 as `PairFree.exe`; Linux from 0.23.0 as a tarball, with an AppImage added after 0.30.0. [WINDOWS.md](WINDOWS.md) and [LINUX.md](LINUX.md) are the
 users' pages. Both are the same shared code with a shell of their own: `desktop/windows` (Win32, GDI+, WinRT) and `desktop/linux` (GTK 4, BlueZ,
 contributed by YoannDev90 in [pull request #94](https://github.com/Omega-Destroyer/PairFree/pull/94)). macOS is the only desktop platform still
 to come.
@@ -164,7 +164,7 @@ key exists in the main file, and a string that names the phone or Android must h
 
 ### 6. Updates (requirement 9)
 
-- First run asks once; "Check now" is always in About. Only `api.github.com/repos/Omega-Destroyer/PairFree/releases/latest` and that release's
+- First run asks once; "Check now" is always in About. Only `api.github.com/repos/<owner>/<name>/releases/latest` (the repository the build came from) and that release's
   assets are contacted, through the system's own HTTPS (WinHTTP, NSURLSession) or, on Linux, `curl`/`wget`: no network library in the program. Android stays without internet.
 - The download is checked against a signature made with a release key of the owner's (public half in the program) before anything is replaced.
 - The Linux installer (`tools/install_linux.sh`, `docs/LINUX.md`) has its own network use, apart from the update check: run without an unpacked release
@@ -174,7 +174,8 @@ key exists in the main file, and a string that names the phone or Android must h
 - Windows swap: download `PairFree.exe.new`, rename the running EXE to `.old`, move the new one in, restart, delete `.old`. `PairFree.toml` is never touched.
 - Linux swap: download the tarball and its `.sig`, check with `openssl`, extract only `PairFree-<version>/PairFree` (refusing any other layout), write
   `PairFree.new` without following a symlink and fsync it, rename the running program to `.old`, move the new one in, restart, delete `.old`. A
-  root-owned copy in `/usr/bin` is not replaced; the screen says the folder is not writable and points at the installer.
+  root-owned copy in `/usr/bin` is not replaced; the screen says the folder is not writable and points at the installer. An AppImage is mounted
+  read-only, so that copy does not offer the swap: Gear Lever or AppImageUpdate uses the `.zsync`, and the release page is the manual route.
 - The hard rule in [DESIGN.md](DESIGN.md) is reworded: "the *Android* app never requests the internet permission; the desktop apps contact GitHub's release API only".
 - No Authenticode certificate (owner): the EXE shows Windows' SmartScreen warning on first run, and `docs/WINDOWS.md` says how to get past it.
 - 64-bit only (owner): Windows 10 1809 or later and Windows 11, x64; ARM PCs run it emulated.
@@ -182,9 +183,10 @@ key exists in the main file, and a string that names the phone or Android must h
 ### 7. Releases (requirement 7)
 
 One version number for Android, Windows and Linux. The tag builds the APK as before (F-Droid unchanged), `PairFree.exe` on Windows (the same
-file name in every release: the version is in the program's About and in the release's tag), and the Linux tarball. The Mac app
-(`PairFree.app`, zipped: macOS needs a bundle for the Bluetooth permission text; unsigned, so users right-click > Open) will come from a GitHub
-Actions Mac runner when phase 6 starts. `tools/test_version.py` covers the desktop version constant. README, site and F-Droid text name the
+file name in every release: the version is in the program's About and in the release's tag), and the Linux tarball and AppImage. The AppImage is built
+by `tools/package_appimage.py` on Ubuntu 22.04, carries its own GTK 4 and BlueZ, and is published with its `.zsync` for Gear Lever and AppImageUpdate.
+The Mac app (`PairFree.app`, zipped: macOS needs a bundle for the Bluetooth permission text; unsigned, so users right-click > Open) will come from a
+GitHub Actions Mac runner when phase 6 starts. `tools/test_version.py` covers the desktop version constant. README, site and F-Droid text name the
 platforms; device pages say per brand what a platform lacks (AirPods on Windows and Linux).
 
 ## Status (2026-12-02; Windows and Linux are released)

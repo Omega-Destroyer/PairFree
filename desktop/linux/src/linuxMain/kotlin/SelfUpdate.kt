@@ -42,7 +42,7 @@ internal object SelfUpdate {
 
     fun fetchLatestRelease(): ReleaseInfo? {
         val text = downloadText(Updates.LATEST_URL) ?: return null
-        return Updates.parseLatest(text) { Updates.linuxProgramName(it) }
+        return Updates.parseLatest(text) { Updates.linuxProgramName(it, linuxArch()) }
     }
 
     /**

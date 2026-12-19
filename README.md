@@ -31,7 +31,7 @@ does what the Android app does for the same earbuds, in a window made for a mous
 |---|---|
 | **Android** 12 or later | [F-Droid](https://f-droid.org/packages/io.github.omegadestroyer.pairfree/) or the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest) (the same signed APK) |
 | **Windows** 10 or 11, 64-bit | `PairFree.exe` from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). Put it anywhere and run it. |
-| **Linux**, 64-bit, with GTK 4 and BlueZ | `PairFree-<version>-linux-x86_64.tar.gz` from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). Unpack it and run `./PairFree`, or `./install.sh`, which checks the libraries and adds a menu entry. See [PairFree for Linux](docs/LINUX.md). |
+| **Linux**, 64-bit, with GTK 4 and BlueZ | `PairFree-<version>-linux-<x86_64 or aarch64>.AppImage` (no installation, its own GTK 4 and BlueZ) or `PairFree-<version>-linux-x86_64.tar.gz` (uses the system's libraries and has `install.sh`) from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). See [PairFree for Linux](docs/LINUX.md). |
 
 Latest release: v0.30.0. Your earbuds must be paired in the phone's or computer's Bluetooth settings first. A few brands need a newer Android:
 AirPods need Android 17, or one of the few phones on Android 16 that already open their settings channel
@@ -43,7 +43,7 @@ AirPods need Android 17, or one of the few phones on Android 16 that already ope
 - **Nothing leaves your phone or computer** unless you share it yourself, such as a device report or an equalizer profile. No ads, no analytics, no
   crash reports. (The Windows and Linux programs ask once whether they may look for updates on GitHub, and do nothing else online.)
 - **One app instead of a drawer full of them.** Every brand gets the same screens.
-- **Light and quick.** About 8 MB on Android and 26 MB on Windows and Linux (7 MB to download on Linux), with no login and no server to wait for.
+- **Light and quick.** About 8 MB on Android and 26 MB on Windows and Linux (7 MB to download for the Linux tarball, 18 MB for the AppImage), with no login and no server to wait for.
 - **Open source** (GPL-3.0), with every protocol documented and tested, and reproducible Android builds.
 - **Your look.** Four are built in, and they follow through the screens, the device drawings and the widget (below).
 - **Your equalizer, as files.** Save your own curves, and export and share them.
@@ -95,16 +95,18 @@ On Windows, the Bose QuietComfort Ultra Headphones (2nd Gen) can also be set ove
 
 New in 0.23.0, contributed by [@YoannDev90](https://github.com/YoannDev90) ([pull request #94](https://github.com/Omega-Destroyer/PairFree/pull/94)): the same
 screens and the same earbuds' settings, drawn with GTK 4, on X11 and Wayland, with a tray icon on desktops that show one and the settings in one readable file
-under `~/.config/pairfree/`. Download `PairFree-<version>-linux-x86_64.tar.gz` from the releases, unpack it and run `./PairFree`, or run `./install.sh`, which
-checks the libraries it needs (apt, dnf and pacman are known; missing ones are installed through `sudo` after asking) and installs PairFree to `~/.local` with a menu entry (no root needed for the files). Or, in a terminal,
-the one-liner, pinned to a release's tag, which fetches that installer from this repository and, with it, that release's tarball and its signature,
-and installs only when the signature verifies against PairFree's release key:
+under `~/.config/pairfree/`. Download `PairFree-<version>-linux-x86_64.AppImage` from the releases, make it executable and run it: it carries its own
+GTK 4, BlueZ and Cairo, so there is nothing to install. Or download `PairFree-<version>-linux-x86_64.tar.gz`, unpack it and run `./PairFree`, or run
+`./install.sh`, which checks the libraries it needs (apt, dnf and pacman are known; missing ones are installed through `sudo` after asking) and installs
+PairFree to `~/.local` with a menu entry (no root needed for the files). Or, in a terminal, the one-liner, pinned to a release's tag, which fetches that
+installer from this repository and, with it, that release's tarball and its signature, and installs only when the signature verifies against PairFree's
+release key:
 
 ```
 curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.30.0/tools/install_linux.sh | sh
 ```
 
-It needs GTK 4 and BlueZ, which every mainstream desktop has, and the earbuds paired in the system's Bluetooth settings.
+The tarball needs GTK 4 and BlueZ, which every mainstream desktop has; the AppImage brings both with it. The earbuds must be paired in the system's Bluetooth settings.
 It talks to the earbuds over BlueZ, both the classic serial channel most brands use and Bluetooth LE command services.
 
 **Left out for now:** QCY (its protocol is read one characteristic at a time, which the Linux build does not do yet), AirPods and the Beats on
@@ -311,7 +313,8 @@ The Galaxy Buds code in `android/protocol/src/main/kotlin/io/github/omegadestroy
 is ported from GalaxyBudsClient, which is licensed under version 3 of the GPL only, so those
 files are GPL-3.0-only. The app built with them is shared under version 3.
 
-The Linux program links to GTK 4, GLib, Cairo, Pango and BlueZ's library, which your system provides; PairFree does not ship them.
+The Linux tarball links to GTK 4, GLib, Cairo, Pango and BlueZ's library, which your system provides; PairFree does not ship them. The AppImage
+bundles those libraries, each under its own license.
 
 The Android app uses one library besides AndroidX and Kotlin: [hiddenapibypass](https://github.com/LSPosed/AndroidHiddenApiBypass) by LSPosed (Apache-2.0),
 which lets it open the AirPods' Bluetooth channel on phones where Android hides the needed socket (see the note under the

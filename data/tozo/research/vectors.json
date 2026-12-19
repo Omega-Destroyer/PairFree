@@ -1,0 +1,219 @@
+{
+  "vectors": [
+    {
+      "name": "get_battery_level",
+      "input": {
+        "cmd": [
+          0,
+          2
+        ],
+        "payload": []
+      },
+      "bytes": "00 02 00 00",
+      "evidence": "com.tozo.ble.DataEncoderImpl.encode; com.tozo.blelib.containers.BleBasicCmd.GET_DEVICE_BATTERY_LEVEL",
+      "status": "read"
+    },
+    {
+      "name": "get_anc_mode",
+      "input": {
+        "cmd": [
+          0,
+          48
+        ],
+        "payload": []
+      },
+      "bytes": "00 30 00 00",
+      "evidence": "com.tozo.ble.DataEncoderImpl.encode; com.tozo.blelib.containers.BleBasicCmd.GET_DEVICE_ANC_MODE",
+      "status": "read"
+    },
+    {
+      "name": "set_anc_on",
+      "input": {
+        "cmd": [
+          16,
+          4
+        ],
+        "payload": [
+          1
+        ]
+      },
+      "bytes": "10 04 01 01 01",
+      "evidence": "com.tozo.ble.DataEncoderImpl.encode; com.tozo.blelib.containers.BleBasicCmd.SET_DEVICE_ANC_ONOFF",
+      "status": "read"
+    },
+    {
+      "name": "set_custom_anc_level_5",
+      "input": {
+        "cmd": [
+          16,
+          15
+        ],
+        "payload": [
+          10
+        ],
+        "ui_level": 5
+      },
+      "bytes": "10 0F 01 0A 0A",
+      "evidence": "com.tozo.ble.DataEncoderImpl.encode; com.woertec.headset.sdk.others.AncConvertAdapter.setGain",
+      "status": "read"
+    },
+    {
+      "name": "set_button_config_v7_default",
+      "input": {
+        "cmd": [
+          16,
+          3
+        ],
+        "left": [
+          8,
+          3,
+          10,
+          6,
+          0
+        ],
+        "right": [
+          1,
+          2,
+          4,
+          5,
+          0
+        ]
+      },
+      "bytes": "10 03 0A 08 03 0A 06 00 01 02 04 05 00 27",
+      "evidence": "com.tozo.ble.DataEncoderImpl.encode; com.woertec.headset.sdk.others.DeviceValueContainer.V7_L_DEFAULT_CMD",
+      "status": "read"
+    },
+    {
+      "name": "set_eq_10band_standard_save",
+      "input": {
+        "cmd": [
+          16,
+          11
+        ],
+        "gains_db": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "q": [
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          1.0,
+          1.2,
+          1.4,
+          1.6,
+          1.8,
+          2.0
+        ],
+        "is_save": 1
+      },
+      "bytes": "10 0B 15 00 00 00 00 00 00 00 00 00 00 05 06 07 08 0A 0C 0E 10 12 14 01 75",
+      "evidence": "com.tozo.ble.DataEncoderImpl.encode; com.tozo.ble.repository.TOZOBleControlImpl.setEQ10BandGain",
+      "status": "read"
+    },
+    {
+      "name": "recorded_aerosound6pro_fw_reply",
+      "input": {
+        "cmd": [
+          0,
+          1
+        ],
+        "left_fw": "0.0.69",
+        "right_fw": "0.0.69"
+      },
+      "bytes": "00 01 06 00 00 45 00 00 45 8A",
+      "evidence": "Recorded from TOZO app 5.5.1 with TOZO AeroSound6 Pro (0D0E) on 0000b612-0000-1000-8000-00805f9b34fb",
+      "status": "recorded"
+    },
+    {
+      "name": "recorded_aerosound6pro_battery_reply",
+      "input": {
+        "cmd": [
+          0,
+          2
+        ],
+        "left_pct": 100,
+        "right_pct": 99
+      },
+      "bytes": "00 02 02 64 63 C7",
+      "evidence": "Recorded from TOZO app 5.5.1 with TOZO AeroSound6 Pro (0D0E) on 0000b612-0000-1000-8000-00805f9b34fb",
+      "status": "recorded"
+    },
+    {
+      "name": "recorded_aerosound6pro_anc_mode_reply",
+      "input": {
+        "cmd": [
+          0,
+          48
+        ],
+        "anc_mode": 1,
+        "label": "Noise Cancellation"
+      },
+      "bytes": "00 30 01 01 01",
+      "evidence": "Recorded from TOZO app 5.5.1 with TOZO AeroSound6 Pro (0D0E) on 0000b612-0000-1000-8000-00805f9b34fb",
+      "status": "recorded"
+    },
+    {
+      "name": "recorded_aerosound6pro_button_config_reply",
+      "input": {
+        "cmd": [
+          0,
+          3
+        ],
+        "left": [
+          0,
+          3,
+          10,
+          6,
+          0
+        ],
+        "right": [
+          1,
+          2,
+          0,
+          5,
+          0
+        ]
+      },
+      "bytes": "00 03 0A 00 03 0A 06 00 01 02 00 05 00 1B",
+      "evidence": "Recorded from TOZO app 5.5.1 with TOZO AeroSound6 Pro (0D0E) on 0000b612-0000-1000-8000-00805f9b34fb",
+      "status": "recorded"
+    },
+    {
+      "name": "recorded_aerosound6pro_senior_eq_reply",
+      "input": {
+        "cmd": [
+          0,
+          24
+        ],
+        "bands": 10
+      },
+      "bytes": "00 18 28 14 00 1D 00 32 00 1D 00 64 00 10 00 C8 00 08 00 90 01 00 01 20 03 07 01 40 06 09 01 80 0C 0F 01 00 19 10 01 00 32 1E 02 E9",
+      "evidence": "Recorded from TOZO app 5.5.1 with TOZO AeroSound6 Pro (0D0E) on 0000b612-0000-1000-8000-00805f9b34fb",
+      "status": "recorded"
+    },
+    {
+      "name": "recorded_aerosound6pro_set_sound_effect_bass_plus",
+      "input": {
+        "cmd": [
+          16,
+          19
+        ],
+        "preset_id": 1,
+        "label": "Bass +"
+      },
+      "bytes": "10 13 01 01 01",
+      "evidence": "Recorded from TOZO app 5.5.1 with TOZO AeroSound6 Pro (0D0E) on 0000b611-0000-1000-8000-00805f9b34fb",
+      "status": "recorded"
+    }
+  ]
+}

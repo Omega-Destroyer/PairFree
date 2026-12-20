@@ -9590,8 +9590,8 @@
       "reported": "Xiaomi integration, 2026-12-18",
       "id": "xiaomi-personal-spatial-measuring",
       "status": "open",
-      "what": "Personal spatial audio measuring (item 79, with the big-data transfer 52): the app plays a tone on the phone while the earbuds record it at each measuring point, takes the recordings over the big-data channel (PersonalAudioVM: DownLoadItem, decodeData, sendData) and solves the profile in its native com.mi.audio.phrtf.AudioDetect, then sends the result back. PairFree has only the profile's switch (87) and its existence (85). | 2026-12-20: the whole flow was read (docs/xiaomi/PROTOCOL.md, section 6, item 79 with 52): big-data frames, LC3 recordings, six recordings into the native detect, two result tables sent back. The pieces to build are an LC3 decoder, the port of nativeDetect, the sweep and the guided screens; the transfer is simple.",
-      "needs": "Build in this order: (1) config 52's frames in a Talk, (2) an LC3 decoder in Kotlin (the Xiaomi app's Lc3Codec uses libjni_lc3), (3) disassemble libaudio_detect.so's nativeDetect and its helpers (E:\\Builds\\research\\jbl-native\\armdis.py) and port them, (4) the sweep and the guided screens (points, tone, errors 1 to 9) on every platform. No hardware to test: the owner decides whether to build blind.",
+      "what": "Personal spatial audio measuring (item 79, with the big-data transfer 52): the app plays a tone on the phone while the earbuds record it at each measuring point, takes the recordings over the big-data channel (PersonalAudioVM: DownLoadItem, decodeData, sendData) and solves the profile in its native com.mi.audio.phrtf.AudioDetect, then sends the result back. PairFree has only the profile's switch (87) and its existence (85). | 2026-12-20: the whole flow was read (docs/xiaomi/PROTOCOL.md, section 6, item 79 with 52): big-data frames, LC3 recordings, six recordings into the native detect, two result tables sent back. The pieces to build are an LC3 decoder, the port of nativeDetect, the sweep and the guided screens; the transfer is simple. | 2026-12-20: config 52's message layer is built (XiaomiBigData: start request, data with its CRC-32, complete, stops; read back with the same layouts), tested against the app's own builders; the rest is open.",
+      "needs": "Build in this order: (1) a Talk that runs config 52 with those messages (needs the flow around it), (2) an LC3 decoder in Kotlin (the Xiaomi app's Lc3Codec uses libjni_lc3), (3) disassemble libaudio_detect.so's nativeDetect and its helpers (E:\\\\Builds\\\\research\\\\jbl-native\\\\armdis.py) and port them, (4) the sweep (PairFree's own, not the vendor's wav) and the guided screens (points, tone, errors 1 to 9) on every platform. Steps 2 to 4 cannot be tested without Xiaomi earbuds that record: the owner decides whether to build them blind.",
       "read": [
         {
           "path": "docs/xiaomi/PROTOCOL.md",
@@ -9604,6 +9604,10 @@
         {
           "path": "E:/Builds/research/xiaomi-1.39.0/src/sources/com/mi/earphone/bluetoothsdk/setting/bigdata/DeviceConfigBigDataTransfer.java",
           "what": "The frames of config 52 and the scenes"
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/xiaomi/XiaomiBigData.kt",
+          "what": "The built message layer of config 52 (steps 1's frames); its test is XiaomiBigDataTest"
         }
       ],
       "evidence": [

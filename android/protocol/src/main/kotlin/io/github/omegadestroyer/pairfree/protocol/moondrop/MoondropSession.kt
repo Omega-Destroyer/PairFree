@@ -20,7 +20,7 @@ import io.github.omegadestroyer.pairfree.protocol.Value
  *
  * Tables that are a model's own (the Audio Curation modes and the DAC gain order of the Space Travel 2 and Golden Ages 2, from Mooncontroller's hardware
  * reports) come from [model]; the ANC V2 and V3 mode bytes are the Pudding's hardware reports. Never sent: anything that is not in the table, which leaves out
- * firmware, storage writes, the power-off timers and every setter the app does not build; [allowed] is a closed list.
+ * firmware, storage writes and every setter the app does not build; [allowed] is a closed list.
  */
 public class MoondropSession(public val model: MoondropModel?, private val ble: Boolean = true) : SessionTalk<ByteArray>() {
     private var current: EarbudState = EarbudState()
@@ -49,6 +49,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
     private var volume: Int? = null
     private var minutes: Int? = null
     private val raw = mutableMapOf<String, Int>()
+    private val timerMinutes = mutableMapOf<String, Int>()
 
     /** One equalizer band as the earbuds hold it: frequency in Hz, Q times 4096, the filter byte and the gain times 60 dB (docs/moondrop/PROTOCOL.md section 4). */
     internal class RawBand(val freq: Int, val q: Int, val filter: Int, val gain: Int)
@@ -202,6 +203,14 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         // A setting any product with the feature has, by its read or its change notification.
         MoondropSettings.ALL.firstOrNull { it.feature == packet.feature && ((packet.isReply && it.get == packet.command) || (packet.isNotification && it.notification == packet.command)) }?.let { s ->
             if (p.isEmpty()) return false
+            if (s.kind == "timer") {
+                // Two bytes: enabled, then the minutes (kept when the timer is off, to write them back).
+                if (p.size < 2) return false
+                val minutes = p[1].toInt() and 0xFF
+                if (minutes > 0) timerMinutes[s.id] = minutes
+                raw[s.id] = if (p[0].toInt() == 1) minutes else 0
+                return true
+            }
             raw[s.id] = p[0].toInt() and 0xFF
             return true
         }
@@ -629,6 +638,15 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
 
     private fun changeSetting(s: MoondropSetting, change: SettingChange): List<ByteArray>? {
         if (s.feature !in features) return null
+        if (s.kind == "timer") {
+            if (change !is SettingChange.Choice) return null
+            val minutes = s.options.entries.firstOrNull { it.value == change.option }?.key ?: return null
+            val keep = if (minutes == 0) timerMinutes[s.id] ?: s.options.keys.filter { it > 0 }.min() else minutes
+            raw[s.id] = minutes
+            timerMinutes[s.id] = keep
+            readBacks = listOf(feature(s.feature, s.get))
+            return listOf(feature(s.feature, s.set, if (minutes == 0) 0 else 1, keep.coerceIn(1, 255)))
+        }
         val value = when {
             s.kind == "toggle" && change is SettingChange.Toggle -> if (change.on != s.invert) 1 else 0
             s.kind == "level" && change is SettingChange.Level -> change.value.coerceIn(s.min, s.max) * s.scale
@@ -766,7 +784,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         return when (s.kind) {
             "toggle" -> Setting.Toggle(key, (v != 0) != s.invert)
             "level" -> Setting.Level(key, (v / s.scale).coerceIn(s.min, s.max), s.min, s.max, enabled = raw["post_gain_enable"]?.let { it != 0 } ?: true)
-            "choice" -> Setting.Choice(key, s.options[v], s.options.values.toList())
+            "choice", "timer" -> Setting.Choice(key, s.options[v], s.options.values.toList())
             else -> null
         }
     }

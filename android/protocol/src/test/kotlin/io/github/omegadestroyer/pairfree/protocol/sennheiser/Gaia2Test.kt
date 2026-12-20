@@ -1,6 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol.sennheiser
 
 import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.PowerActions
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.Value
@@ -38,6 +39,26 @@ class Gaia2Test {
         val answer = Gaia2Parser().feed(response(0x0494, 0x0182, "005a")).single()
         assertTrue(answer.isResponse)
         assertEquals(Gaia2Packet.keyOf(0x0494, 0x0182), answer.key)
+    }
+
+    /** Issue #356: Smart Control's Power off tile writes Power_State 0 (POWER_OFF); the first Momentum True Wireless gets it from firmware 1.26.0 (`setPowerStateMinFwVersion`). */
+    @Test
+    fun thePowerOffTileIsOnTheModelsThatHaveItAndFromTheFirmwareThatHasIt() {
+        fun power(s: Gaia2Session) = s.groups.firstOrNull { it.key == PowerActions.GROUP }?.settings
+        val two = Gaia2Session(model("Momentum True Wireless 2"), ble = true)
+        assertEquals(listOf(Setting.Action(PowerActions.POWER_OFF)), power(two))
+        assertEquals(listOf("000a:0204:00"), words(two.change(SettingChange.Press(PowerActions.POWER_OFF))!!))
+        assertTrue(two.allowed(two.change(SettingChange.Press(PowerActions.POWER_OFF))!!.single()))
+        val one = Gaia2Session(model("Momentum True Wireless"))
+        one.start()
+        assertNull(power(one), "its firmware is not known")
+        one.feed(response(0x0494, 0x0281, "00" + "01" + "19" + "00"))
+        assertNull(power(one), "1.25.0 is older than 1.26.0")
+        val newer = Gaia2Session(model("Momentum True Wireless"))
+        newer.start()
+        newer.feed(response(0x0494, 0x0281, "00" + "01" + "1A" + "00"))
+        assertEquals(listOf(Setting.Action(PowerActions.POWER_OFF)), power(newer))
+        assertNull(power(Gaia2Session(model("HD 450BT"))))
     }
 
     @Test

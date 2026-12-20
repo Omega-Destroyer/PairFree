@@ -10,6 +10,7 @@ import io.github.omegadestroyer.pairfree.protocol.Form
 import io.github.omegadestroyer.pairfree.protocol.Model
 import io.github.omegadestroyer.pairfree.protocol.Pacing
 import io.github.omegadestroyer.pairfree.protocol.SessionTalk
+import io.github.omegadestroyer.pairfree.protocol.PowerActions
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
@@ -247,8 +248,9 @@ public class Gaia2Session(public val model: Gaia2Model, private val ble: Boolean
             put(Command.BATTERY_RIGHT, levels.getOrNull(1)?.let { Value.Number(it) })
         }
         values[PROP_VERSION]?.let { b ->
-            if (b.size >= 6) {
-                firmware = (0 until 3).map { ((b[it * 2].toInt() and 0xFF) shl 8) or (b[it * 2 + 1].toInt() and 0xFF) }.joinToString(".")
+            // Three 16-bit numbers; the first Momentum True Wireless answers with three bytes, its left earbud's (its product file: leftMajor, leftMinor, leftPatch).
+            if (b.size == 3 || b.size >= 6) {
+                firmware = (0 until 3).map { if (b.size == 3) b[it].toInt() and 0xFF else ((b[it * 2].toInt() and 0xFF) shl 8) or (b[it * 2 + 1].toInt() and 0xFF) }.joinToString(".")
                 put(Command.FIRMWARE_VERSION, Value.Text("${model.name}_$firmware"))
             }
         }
@@ -284,7 +286,20 @@ public class Gaia2Session(public val model: Gaia2Model, private val ble: Boolean
                 u8(PROP_CODEC)?.let { code -> prop(PROP_CODEC)?.values?.entries?.firstOrNull { it.value == code }?.key?.takeIf { it.isNotEmpty() }?.let { add(Setting.Information(SennheiserSession.KEY_CODEC, it)) } }
             }
             if (other.isNotEmpty()) add(SettingGroup("other", SettingTab.DEVICE, other))
+            if (canPowerOff()) add(SettingGroup(PowerActions.GROUP, SettingTab.DEVICE, listOf(Setting.Action(PowerActions.POWER_OFF))))
         }
+
+    /**
+     * Smart Control's Power off tile (`Power_State` set to POWER_OFF, 0; the screen asks first): on the CX 400BT and Momentum True Wireless 2, and on the first
+     * Momentum True Wireless from firmware 1.26.0 (`setPowerStateMinFwVersion`, which Smart Control compares with the firmware before it adds the tile).
+     */
+    private fun canPowerOff(): Boolean {
+        if (prop(PROP_POWER_STATE)?.set == null) return false
+        if (model.name != "Momentum True Wireless") return true
+        val have = firmware?.split('.')?.mapNotNull { it.toIntOrNull() } ?: return false
+        val need = listOf(1, 26, 0)
+        return have.size == 3 && (0 until 3).firstOrNull { have[it] != need[it] }?.let { have[it] > need[it] } ?: true
+    }
 
     private fun write(id: String, vararg payload: Int, back: ByteArray? = null): List<ByteArray>? {
         val p = prop(id) ?: return null
@@ -294,6 +309,7 @@ public class Gaia2Session(public val model: Gaia2Model, private val ble: Boolean
     }
 
     override fun change(change: SettingChange): List<ByteArray>? {
+        if (change is SettingChange.Press && change.key == PowerActions.POWER_OFF) return if (canPowerOff()) write(PROP_POWER_STATE, POWER_OFF_VALUE) else null
         when {
             change is SettingChange.Toggle && change.key == SennheiserSession.KEY_BASS_BOOST -> return eqBassBoost(change.on)
             change is SettingChange.Toggle && change.key == SennheiserSession.KEY_PODCAST -> {
@@ -451,6 +467,9 @@ public class Gaia2Session(public val model: Gaia2Model, private val ble: Boolean
         private const val PROP_BATTERY = "battery_percent"
         private const val PROP_CHARGING = "battery_charging"
         private const val PROP_VERSION = "firmware_version"
+        private const val PROP_POWER_STATE = "power_state"
+        /** `Power_State`'s POWER_OFF (the product file maps POWER_ON to 1). */
+        private const val POWER_OFF_VALUE = 0
         private const val PROP_AUDIO_MODE = "audio_mode"
         private const val PROP_SIDETONE = "sidetone"
         private const val PROP_PROMPT_MODE = "prompt_mode"

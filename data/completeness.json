@@ -6689,13 +6689,12 @@
     },
     {
       "id": "sennheiser-set-power-state",
-      "status": "open",
+      "status": "built",
       "brand": "sennheiser",
       "models": [
         "Momentum 4 Wireless and the other GAIA v3 products"
       ],
-      "what": "2026-12-12 (issue #356, a request to switch the headphones' Bluetooth off for a while): Smart Control's command list (E:/Builds/research/sennheiser/catalog-sc-4.9.4.md) holds Control_SetPowerState [0x000a:0x0204] (UINT8 power state, answered by 0x8204); PairFree's tables do not hold it. Not read: whether Smart Control sends it for the Momentum 4, which values it takes (power off, standby, reset) and what the app's screen offers. A power off is allowed as an action behind a confirmation (CLAUDE.md, Hard rules); a Bluetooth-off that the headphones keep after a restart is not known to exist.",
-      "needs": "Nothing from the user.",
+      "what": "2026-12-12 (issue #356, a request to switch the headphones' Bluetooth off for a while): Smart Control's command list (E:/Builds/research/sennheiser/catalog-sc-4.9.4.md) holds Control_SetPowerState [0x000a:0x0204] (UINT8 power state, answered by 0x8204); PairFree's tables do not hold it. Not read: whether Smart Control sends it for the Momentum 4, which values it takes (power off, standby, reset) and what the app's screen offers. A power off is allowed as an action behind a confirmation (CLAUDE.md, Hard rules); a Bluetooth-off that the headphones keep after a restart is not known to exist. Read and built 2026-12-20: Smart Control's only use of Control_SetPowerState is its Power off tile (`Power_State.setValue([\"POWER_OFF\"])`, value 0, after a confirmation), on the CX 400BT True Wireless, the Momentum True Wireless (from firmware 1.26.0, setPowerStateMinFwVersion) and the Momentum True Wireless 2 (the products whose files hold the property); the Momentum 4 has no such tile and no Bluetooth-off command, so issue #356's request cannot be met on it. PairFree offers the Power off action on those three (Gaia2Test), and reads the first Momentum True Wireless's three-byte firmware reply.",
       "reported": "issue #356, 2026-12-12"
     },
     {

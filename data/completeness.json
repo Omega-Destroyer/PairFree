@@ -6060,7 +6060,7 @@
         "JBL LIVE220BT, LIVE300TWS, LIVE400BT, LIVE500BT, LIVE650BTNC, CLUB700BT, CLUB950NC, LIVE PRO+ TWS, TOUR PRO+ TWS, UA PROJECT ROCK (the older BES models with no dashboard file)",
         "the protocol 4 models (Tour One M3, Live 680NC and 780NC, Live Beam 4, Live Buds 4, Live Flex 4 and the rest of section 6)"
       ],
-      "status": "open",
+      "status": "built",
       "what": "Found 2026-12-12 while building jbl-voice-assistant-choice. The older BES models reach the assistant choice on VoiceAssistantFragment (jbl/stc/com/fragment, started from em.o's voice assistant set and SettingActivity for the Live 300TWS, Live 220BT, 650NC, 500BT and 400BT) and the protocol 4 models write it as General4Control.setMultiAIStatus (feature MultiAI, StatusLevelSize1, value as AA 34's) although their dash files carry only a Hotword flag and no VoiceAssistantCard. Neither page's code was read through (which choices it offers per model, its holds, its hot word). To build: read VoiceAssistantFragment and HeadbandVoiceAssistantFragment, the protocol 4 MultiAI feature and its page, then the rows and tests.",
       "reported": "docs/jbl/PROTOCOL.md section 4.20, 2026-12-12"
     },

@@ -182,8 +182,11 @@ Every number of two bytes is low byte first.
   PairFree sent up to 0.8.x. The answer (`C041`) is read from its first byte.
 - **Bass boost (`C04E`, `F051`):** on, then the level 1 to 5. Nothing X's plain switch writes
   level 5. nada found that with spatial audio on, a bass write is acknowledged and ignored.
-- **Spatial audio (`C04F`, `F052`):** on, then on the models with head tracking (the
-  headphones) head tracking.
+- **Spatial audio (`C04F`, `F052`):** the first byte is the mode (0 off, 1 on, 2 concert, 3 movie; 4 is game, which no table of 3.10.5 offers a Nothing model), the second head tracking on the models that have it.
+  Read 2026-12-20 from Nothing X 3.10.5's Dart (`NtEarSpatialAudio.obtain` at 0x1c1e784 and `parser` at 0x3774c24, `EarSpatialAudioCard.initSpatialList` at 0x2d6169c): the table's `spatialAudio` is a bit mask that decides which options the card lists,
+  bit 1 head tracking, bit 2 on, bit 8 concert, bit 16 movie, bit 32 game (a bit that is set offers it; bit 4 adds no option there). 7 (Headphone (1), Headphone (1) Pro) is on and head tracking; 6 is on; 28 (CMF Headphone Pro B175, Headphone (a) B186 and B198) is concert and movie.
+  PairFree shows those three as a choice (off, on, concert, movie; `spatialModes` in `data/nothing/devices.json`) and keeps "on", which the card also reaches there through its Audiodo path. Nothing X's Kotlin layer says `hasHeadTrack` is true for the B175 (`IOTProductDeviceForretress`) although its mask has no head tracking bit; PairFree keeps the head tracking switch there until a report says otherwise.
+
 - **Codec (`C029`, `F01C`):** two bytes: 0 standard (SBC and AAC), 1 LHDC, 2 LDAC.
   - Nothing X's builder writes only 0 or 1.
   - nadamas found that the Ear (3a) acknowledges and keeps 1 yet offers no LHDC, and that 2
@@ -289,12 +292,10 @@ The owner supplied Nothing X 3.10.5; its Kotlin layer, command table and bundled
   3.10.5 (`data/completeness.json`). Nothing's own page for the headphones says the advanced equalizer can "control individual drivers", which the
   eight-band curve is taken to be.
 - **Head tracking:** the Headphone (1) Pro's page lists "Spatial audio with head tracking", so PairFree offers it there (the write then carries
-  the second byte). The Headphone (a)'s page mentions neither spatial audio nor head tracking, so it has spatial audio alone until a report says more.
+  the second byte). The Headphone (a) has no head tracking option in the app's card (bit 1 of its `spatialAudio` is clear, see Spatial audio above), which offers concert and movie instead.
 - **Also new:** studio mode (`C068`, `E01C`; read only in the app), detail enhancement (`C069`/`F069`; no product has it), and an unnamed mode
   (`C072`/`F076`). `data/unused_ids.json` says why each is unused.
-- **The Flutter layer of 3.10.5:** blocked: it is built with Dart 3.13 and blutter cannot read that snapshot format yet; checked: `libapp.so`'s
-  symbols (`_kDartSnapshotData` and `_kDartSnapshotText` in one snapshot, where blutter wants the VM and isolate snapshots apart) and blutter's
-  latest commit (2026-08-18), which stops at that symbol. Head tracking on the new headphones is decided there (`data/completeness.json`).
+- **The Flutter layer of 3.10.5:** readable since 2026-12-20: blutter's dump without its analysis step (`--no-analysis`, in the Docker image the Moondrop research built) works on this Dart 3.13.2 snapshot and gives the object pool and every function's address, which `dartdis.py` then disassembles. What was read that way: `ultraBassType`, the spatial audio card's options and the bass card (below).
 
 - **`ultraBassType`** (3 on the CMF Buds Neo and the Headphone (a), `privateCode` 247, 248, 251 and 252; 0 on 256 and 257; read 2026-12-20 from Nothing X 3.10.5's `libapp.so`, Dart 3.13.2, dumped with blutter in its no-analysis mode and disassembled): the field is read in two places only. `bassBoostName` (0x2ed2154) titles the card "Bass Tuning" when the product's `privateCode` is not 246, otherwise "Bass Enhancement" for a CMF product and "Ultra Bass" when `ultraBassType` is 3; `useBassBoostV2` (0x29209b8) is true when `privateCode` is 247 and `ultraBassType` is 3. That one decides the bass card's type, the request builder (`NtEarBassEnhance.obtain` or `obtainV2`) and the reply parser. Both builders write `F051` (the Kotlin layer's `SET_BASS_BOOST`, two bytes: a flag, a level), so no new command exists; they differ in the level byte (the level as it is, or the level times five) and the parser divides the reply by 2 or by 5. The bass slider is a three-position control (`EarBassEnhancementSlider`, `_buildSlotIndexes`). Which path writes which byte for which product is not settled by the code alone: the builders' names and the branch that picks them disagree (`useBassBoostV2` true calls `obtain`), and PairFree's 1 to 5 range comes from nada's recording of a B184. blocked: the level byte of the 247 products is not built; checked: the two readers above, the builders and the parser in `nt_ear_bass_enhance.dart`, the slider's `_handleSelected`, `actionBassBoost` and `originActionBassBoost`, and `TWSDeviceExtKt`'s three `F051` builders, which write the level byte the caller gives. Registry item `nothing-ultra-bass-type` (needs-report): a recording of Nothing X moving the Ultra Bass slider on a CMF Buds Neo or Headphone (a) settles the bytes.
 

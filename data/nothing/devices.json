@@ -3717,6 +3717,10 @@
      },
      "bass_boost": false,
      "spatial_audio": true,
+     "spatial_modes": [
+      "concert",
+      "movie"
+     ],
      "codecs": [
       "ldac"
      ],
@@ -3866,6 +3870,10 @@
      "advanced_eq": true,
      "bass_boost": true,
      "spatial_audio": true,
+     "spatial_modes": [
+      "concert",
+      "movie"
+     ],
      "codecs": [
       "ldac"
      ],
@@ -4014,6 +4022,10 @@
      "advanced_eq": true,
      "bass_boost": true,
      "spatial_audio": true,
+     "spatial_modes": [
+      "concert",
+      "movie"
+     ],
      "codecs": [
       "ldac"
      ],

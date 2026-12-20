@@ -3154,6 +3154,8 @@
     <string name="setting_kz_playing">Playing</string>
     <string name="setting_kz_prompt_tone">Prompt tones</string>
     <string name="setting_kz_volume">Volume</string>
+    <string name="setting_nt_concert">Concert</string>
+    <string name="setting_nt_movie">Movie</string>
     <string name="setting_op_pn_applied">Your personalized noise cancellation profile has been applied</string>
     <string name="setting_op_pn_apply">Use the saved profile</string>
     <string name="setting_op_pn_cancel">Cancel the test</string>

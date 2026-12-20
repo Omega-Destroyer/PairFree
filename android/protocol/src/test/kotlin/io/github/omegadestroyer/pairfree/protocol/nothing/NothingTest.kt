@@ -95,9 +95,16 @@ class NothingTest {
         assertEquals("0101", hex(pro.change(SettingChange.Toggle("head_tracking", true))!!.single().payload))
         val a = session("B198")
         a.receive(reply(NothingCommand.GET_SPATIAL_AUDIO, "0100"))
-        assertEquals(Setting.Toggle("spatial_audio", true), setting(a, "spatial_audio"))
+        // Its card offers concert and movie beside on and off (Nothing X 3.10.5, EarSpatialAudioCard.initSpatialList: bits 8 and 16 of 28).
+        assertEquals(Setting.Choice("nt_spatial_mode", "on", listOf("off", "on", "concert", "movie")), setting(a, "nt_spatial_mode"))
         assertEquals(null, setting(a, "head_tracking"))
-        assertEquals("00", hex(a.change(SettingChange.Toggle("spatial_audio", false))!!.single().payload))
+        assertEquals("00", hex(a.change(SettingChange.Choice("nt_spatial_mode", "off"))!!.single().payload))
+        assertEquals("02", hex(a.change(SettingChange.Choice("nt_spatial_mode", "concert"))!!.single().payload))
+        assertEquals("03", hex(a.change(SettingChange.Choice("nt_spatial_mode", "movie"))!!.single().payload))
+        a.receive(reply(NothingCommand.GET_SPATIAL_AUDIO, "03"))
+        assertEquals("movie", (setting(a, "nt_spatial_mode") as Setting.Choice).value)
+        // The Headphone (1) Pro's table says nothing of them.
+        assertEquals(null, setting(pro, "nt_spatial_mode"))
     }
 
     /** A user's report from a Nothing Ear (3) B201 (issue #334, data/nothing/reports/B201_1.0.1.68.txt): every answer in it is read. */

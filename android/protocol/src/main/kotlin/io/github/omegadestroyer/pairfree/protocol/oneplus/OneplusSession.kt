@@ -170,6 +170,9 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
 
     private fun apply(p: OneplusPacket) {
         if (!p.response) {
+            // The battery changes while connected (a case closed on one earbud): event 1 carries `count, (type, level)...` as the 0106 reply does after
+            // its status byte (NotificationCommandManager `k`, case 1 and CommandUtil.d), and PairFree reads the battery once only (issue #408).
+            if (p.command == OneplusCommand.EVENT && p.payload.firstOrNull()?.toInt() == BATTERY_EVENT) OneplusBattery.records(p.payload, 1)?.let(::battery)
             if (p.command == OneplusCommand.EVENT) fitEvent(p.payload)
             if (p.command == OneplusCommand.EVENT) personalNoiseEvent(p.payload)
             if (p.command == OneplusCommand.EVENT) earScanEvent(p.payload)
@@ -879,6 +882,7 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
         private const val MIN_CYCLE = 2
         private const val FIT_EVENT = 4
         private const val NOISE_EVENT = 3
+        private const val BATTERY_EVENT = 1
         private const val PERSONAL_EVENT = 11
         private const val EAR_SCAN_EVENT = 14
         private const val PERSONAL_FEATURE = 12
@@ -887,7 +891,7 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
         public const val PERSONAL_CANCEL_KEY: String = "op_personal_noise_cancel"
         public const val PERSONAL_RESULT_KEY: String = "op_personal_noise_result"
         private val PERSONAL_RESULTS = mapOf(0 to "applied", 1 to "quiet", 2 to "fit", 3 to "wind", 5 to "audio")
-        private val READ_EVENTS = setOf(NOISE_EVENT, FIT_EVENT)
+        private val READ_EVENTS = setOf(NOISE_EVENT, FIT_EVENT, BATTERY_EVENT)
         /** Capability bit 22 permits `0205` (docs/oneplus/CAPABILITIES.md). */
         private const val EVENTS_BIT = 22
         private val CYCLE_MODES = listOf("cycle_off" to "off", "cycle_anc" to "noise_cancelling", "cycle_transparency" to "transparency")

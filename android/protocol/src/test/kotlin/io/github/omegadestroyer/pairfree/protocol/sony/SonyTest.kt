@@ -145,7 +145,7 @@ class SonyProtocolTest {
         assertEquals(SonyWire.SET2_SERVICE, SonyModels.identify("My headphones", both)?.service)
         assertNull(SonyModels.identify("My headphones", both)?.model)
         assertEquals(SonyWire.SET1_SERVICE, SonyModels.identify("WH-1000XM3", emptyList())?.service, "Gadgetbridge saw set 1")
-        assertEquals(SonyWire.SET2_SERVICE, SonyModels.identify("WH-1000XM4", emptyList())?.service, "set 2 when nobody saw")
+        assertEquals(SonyWire.SET2_SERVICE, SonyModels.identify("WH-1000XM2", emptyList())?.service, "set 2 when nobody saw")
         assertNull(SonyModels.identify("Galaxy Buds3", emptyList()))
         assertEquals(1, SonyModels.tableSetOf(SonyWire.SET1_SERVICE))
         assertEquals(2, SonyModels.tableSetOf(SonyWire.SET2_SERVICE))

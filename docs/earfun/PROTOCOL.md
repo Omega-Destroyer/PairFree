@@ -33,6 +33,14 @@ address (`BtEngine.scanResult`). PairFree matches the Bluetooth name instead, wh
 so it needs no scan permission; every name in EarFun's table is distinct, except where two chips share a
 name (section 5).
 
+A renamed pair (issue #428) is placed the way the app finds it: the app scans every advert, looks for the paired classic address written out in the
+advert's bytes, takes what follows as the product id and compares it with each model's (`BtEngine.scanResult`, `DeviceType.getType`,
+`matchPid`, the last byte of the record dropped). PairFree does the same when the user asks on the connect screen ("Find renamed earbuds", it asks for
+`BLUETOOTH_SCAN` then); `EarfunAdvertRule` reads the whole record, whatever its company id, and `pids` in `data/earfun/devices.json` hold the ids.
+The ids are the ones the app's code gives as plain numbers and no other model shares: the Air Pro 2, Air Life, Clip, Wave Life, Tune Pro and the ATVEL
+models have none in the data (the app's constants are not plain numbers in the decompiled code, or two models share one), so those are left to a device report.
+No recording of an EarFun advert exists yet; the rule is tested on synthetic records only.
+
 EarFun's app queues its commands and sends one at a time. PairFree does the same: a read waits up to 1 s for
 its answer, then 50 ms pass before the next frame; a change is read again 3 s later.
 

@@ -29,7 +29,8 @@ class AdvertScanner(private val adapter: BluetoothAdapter, private val log: ((St
         val callback = object : ScanCallback() {
             override fun onScanResult(callbackType: Int, result: ScanResult) {
                 val record = result.scanRecord ?: return
-                for (company in rules.map { it.company }.distinct()) {
+                if (rules.any { it.raw }) synchronized(placer) { placer.addRaw(record.bytes ?: ByteArray(0), result.device.address) }
+                for (company in rules.filter { !it.raw }.map { it.company }.distinct()) {
                     val data = record.getManufacturerSpecificData(company) ?: continue
                     synchronized(placer) { placer.add(company, data, result.device.address) }
                 }
@@ -39,7 +40,8 @@ class AdvertScanner(private val adapter: BluetoothAdapter, private val log: ((St
                 log?.invoke("renamed-earbuds scan failed: $errorCode")
             }
         }
-        val filters = rules.map { it.company }.distinct().map { ScanFilter.Builder().setManufacturerData(it, ByteArray(0), ByteArray(0)).build() }
+        // A rule that reads whole records (EarFun's) needs every advert, so the scan is not narrowed then.
+        val filters = if (rules.any { it.raw }) emptyList() else rules.map { it.company }.distinct().map { ScanFilter.Builder().setManufacturerData(it, ByteArray(0), ByteArray(0)).build() }
         val settings = ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY).build()
         log?.invoke("scanning for renamed earbuds")
         scanner.startScan(filters, settings, callback)

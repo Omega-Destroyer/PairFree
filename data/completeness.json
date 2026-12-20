@@ -9303,9 +9303,8 @@
       "models": [
         "HONOR Earbuds 3 Pro (IRO-T10)"
       ],
-      "status": "open",
-      "what": "2026-12-18 (issue #443, PairFree 0.30.0, firmware 6.0.0.178(T82)): the earbuds are not listed ('no brand recognised from its name or services'; they list only the four classic profiles). The reporter added HONOR to Huawei's brand words and LINES in a local build, which took them as an unknown Huawei model and read 0108, 0107, 2b2a, 0120, 0126, 2b17, 2b19, 2b11 and 0c02, and wrote up every screen of the official app's commands (noise control 2b18/2b19, smart wear 2b10, AI awareness 2b69, dual-connect 2b2e/2b2f/2b6c, find 2b73, fit test 2b26, paired devices 2b33/2b34). Not built: Huawei's tables do not hold this model, and the identify words do not include a bare HONOR name.",
-      "needs": "Read Huawei's tables and the reporter's trace (issue #443) against the HONOR AI Space app, add the model and the HONOR name to data/identify.json and data/huawei, and build the settings the trace shows."
+      "status": "built",
+      "what": "2026-12-18 (issue #443, PairFree 0.30.0, firmware 6.0.0.178(T82)): the earbuds are not listed ('no brand recognised from its name or services'; they list only the four classic profiles). The reporter added HONOR to Huawei's brand words and LINES in a local build, which took them as an unknown Huawei model and read 0108, 0107, 2b2a, 0120, 0126, 2b17, 2b19, 2b11 and 0c02, and wrote up every screen of the official app's commands (noise control 2b18/2b19, smart wear 2b10, AI awareness 2b69, dual-connect 2b2e/2b2f/2b6c, find 2b73, fit test 2b26, paired devices 2b33/2b34). Not built: Huawei's tables do not hold this model, and the identify words do not include a bare HONOR name. Built 2026-12-20: the model (IRO-T10, found by its exact name) with noise control and its HONOR levels (Cozy 0, Moderate 1, Ultra 2, Intelligent 3; the write carries the level, 2 for off and awareness), the double tap, smart wear detection and the ear tip fit test, from the reporter's trace (HuaweiTest). The rest of the trace is in honor-earbuds-3-pro-rest."
     },
     {
       "id": "sony-wh-1000xm4-model-not-matched-multipoint",
@@ -9596,6 +9595,16 @@
       "what": "Issue #452 (Nord Buds 3 Pro, Windows, 0.30.0): the case battery showed 0% while both earbuds were out of the case. Read: realme Link's BatteryGroupItemView hides the case unless its level is 1 to 100 (jadx, realme Link 5.8.811, `getmBoxBatter`); PairFree took the 0 as a level. Built 2026-12-20: OneplusSession and RealmeWmTalk give the case Value.Number(null) (a dash) outside 1 to 100; OneplusSessionTest.aCaseThatReadsZeroWhileBothEarbudsAreOutIsNotShownAsEmpty.",
       "reported": "issue #452, 2026-12-19",
       "read": []
+    },
+    {
+      "id": "honor-earbuds-3-pro-rest",
+      "brand": "huawei",
+      "models": [
+        "HONOR Earbuds 3 Pro (IRO-T10)"
+      ],
+      "status": "open",
+      "what": "Issue #443's trace shows controls HONOR AI Space has on the Earbuds 3 Pro that PairFree does not yet build: touch and hold as one setting for both earbuds (2b16 writes 01=0a 02=ff for noise control, 01=ff 02=ff for none), the cycle of noise modes (2b18 written with the same value in tags 1 and 2; read 2b19), dual-connect (2b2f is the write and 2b2e the read on this model, the other way round from commands.json), find earbuds (2b73/2b74/2b76/2b77), AI Awareness Mode (2b69 switch, 2b64 time 05/0a/1e, reads 2b63) and the paired devices (2b33 list, 2b31 preferred, 2b34 connect, ids of 32 bytes plus the name).",
+      "needs": "Build each from the trace with its own tests (HuaweiTalk, HuaweiControls); the paired-devices list needs the 32-byte id layout from the trace's raw frames."
     }
   ]
 }

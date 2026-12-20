@@ -116,6 +116,7 @@ GAIA2_PROPS = {
     "Sound_SetEQParamGroup": "eq5_group",
     "Sound_StoreEqSettings": "eq5_store",
     "Sound_EQControl": "eq_control",
+    "Power_State": "power_state",
 }
 
 

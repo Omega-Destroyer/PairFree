@@ -1757,6 +1757,20 @@
        ]
       ]
      }
+    },
+    "power_state": {
+     "set": {
+      "vendor": "000A",
+      "command": "0204",
+      "params": [
+       [
+        "UINT8",
+        "power state"
+       ]
+      ],
+      "reply": "8204",
+      "reply_params": []
+     }
     }
    }
   },
@@ -2015,6 +2029,20 @@
        ]
       ],
       "reply": "8705",
+      "reply_params": []
+     }
+    },
+    "power_state": {
+     "set": {
+      "vendor": "000A",
+      "command": "0204",
+      "params": [
+       [
+        "UINT8",
+        "power state"
+       ]
+      ],
+      "reply": "8204",
       "reply_params": []
      }
     }
@@ -2372,6 +2400,20 @@
         "status"
        ]
       ]
+     }
+    },
+    "power_state": {
+     "set": {
+      "vendor": "000A",
+      "command": "0204",
+      "params": [
+       [
+        "UINT8",
+        "power state"
+       ]
+      ],
+      "reply": "8204",
+      "reply_params": []
      }
     }
    }

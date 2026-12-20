@@ -1,5 +1,6 @@
 package io.github.omegadestroyer.pairfree.protocol.moondrop
 
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
@@ -403,6 +404,27 @@ class MoondropSessionTest {
         assertEquals(listOf("001d0a050101"), s.takeOutbox().map { it.hex() })
         // A reply that is not a whole number of records is ignored.
         s.feed("001d0b05 00 01 0010 0064".bytes())
+        assertEquals(listOf(100, 1000), s.bandEq.eqBandsHz)
+    }
+
+    @Test
+    fun theEqualizersFrequencyAndQCanBeChosenAndUnmovedBandsAreWrittenAsReported() {
+        val s = with(0x05)
+        s.feed("001d0b00 01".bytes())
+        s.feed("001d0b01 03 01 02 03".bytes())
+        s.feed("001d0b02 02".bytes())
+        s.feed("001d0b04 02".bytes())
+        s.takeOutbox()
+        s.feed("001d0b05 00 01 0010 0064 1000 0d 003c 03e8 0800 0d ffc4".bytes())
+        // The bands the earbuds first reported are the defaults; a later read does not replace them.
+        assertEquals(listOf(100, 1000), s.bandEq.eqBaseBands.map { it.hz })
+        assertEquals(listOf(1.0, 0.5), s.bandEq.eqBaseBands.map { it.q })
+        assertTrue(s.bandEq.eqTuning != null)
+        val base = s.bandEq.eqBaseBands.map { EqBandTune(it.hz, it.q) }
+        assertEquals(s.bandEq.eqCustomFrames(listOf(3, -2))!!.map { it.hex() }, s.bandEq.eqTunedFrames(listOf(3.0, -2.0), base, 0)!!.map { it.hex() })
+        // Band two to 2000 Hz (07d0) and Q 2 (2000); band one, its filter and the gains stay.
+        val frames = s.bandEq.eqTunedFrames(listOf(3.0, -2.0), listOf(base[0], EqBandTune(2000, 2.0)), 0)!!.map { it.hex() }
+        assertEquals("001d0a06 00 01 0010 0064 1000 0d 00b4 07d0 2000 0d ff88".replace(" ", ""), frames[0])
         assertEquals(listOf(100, 1000), s.bandEq.eqBandsHz)
     }
 

@@ -1,6 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol.sennheiser
 
 import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.PowerActions
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
@@ -162,6 +163,15 @@ class Gaia2Test {
         assertEquals(17, sent.size)
         // A later curve does not set the filters up again.
         assertEquals(2, words(s.eqCurve(listOf(0.0, 0.0, 0.0, 0.0, 0.0))!!).size)
+        // The user may move a band's filter: the unmoved bands are not written again, the moved one gets its Q (2 is 8192, 2000) and frequency (3 times 300).
+        val base = s.eqBaseBands
+        assertEquals(listOf(32, 125, 500, 2000, 8000), base.map { it.hz })
+        assertEquals(2896 / 4096.0, base[0].q, 1e-9)
+        val tune = base.map { EqBandTune(it.hz, it.q) }
+        assertEquals(2, words(s.eqTunedCurve(listOf(0.0, 0.0, 0.0, 0.0, 0.0), tune)!!).size)
+        val moved = words(s.eqTunedCurve(listOf(0.0, 0.0, 0.0, 0.0, 0.0), tune.mapIndexed { i, b -> if (i == 2) EqBandTune(300, 2.0) else b })!!)
+        assertEquals(listOf("000a:021a:0130000b00", "000a:021a:0133200000", "000a:021a:0131038400"), moved.take(3))
+        assertEquals(5, moved.size)
     }
 
     @Test

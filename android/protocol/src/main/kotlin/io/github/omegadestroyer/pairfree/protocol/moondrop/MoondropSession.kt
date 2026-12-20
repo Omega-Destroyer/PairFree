@@ -2,6 +2,7 @@ package io.github.omegadestroyer.pairfree.protocol.moondrop
 
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.Fed
 import io.github.omegadestroyer.pairfree.protocol.Pacing
 import io.github.omegadestroyer.pairfree.protocol.SessionTalk
@@ -58,6 +59,9 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
     internal class RawBand(val freq: Int, val q: Int, val filter: Int, val gain: Int)
 
     internal var eqBands: List<RawBand> = emptyList()
+
+    /** The bands as the earbuds first reported them: the frequencies and Qs an unmoved band is written with, whatever the user chose since. */
+    internal var eqBase: List<RawBand> = emptyList()
         private set
     internal var eqPresetIds: List<Int> = emptyList()
         private set
@@ -333,6 +337,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             bands[start + i] = RawBand(u16(o), u16(o + 2), p[o + 4].toInt() and 0xFF, ((p[o + 5].toInt() shl 8) or (p[o + 6].toInt() and 0xFF)).toShort().toInt())
         }
         eqBands = bands
+        if (eqBase.size != bands.size && bands.none { it.freq == 0 }) eqBase = bands
         return true
     }
 
@@ -340,9 +345,13 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
      * The frames of a custom curve of [gains] (whole dB, one per band): the bands as the earbuds reported them with only their gains changed, in chunks of seven records
      * (the Bluetrum builder's limit), each with the start and end indices and the pre-gain the earbuds reported; then the reads that confirm them.
      */
-    internal fun eqWrite(gains: List<Double>): List<ByteArray>? {
-        if (eqBands.isEmpty() || gains.size != eqBands.size) return null
-        val bands = eqBands.mapIndexed { i, b -> RawBand(b.freq, b.q, b.filter, Math_round60(gains[i])) }
+    internal fun eqWrite(gains: List<Double>, tune: List<EqBandTune>? = null): List<ByteArray>? {
+        if (eqBands.isEmpty() || gains.size != eqBands.size || tune != null && tune.size != gains.size) return null
+        // Each band's frequency and Q go as the user chose them (the write carries both, 16 bits each; Q times 4096); the filter byte stays as reported.
+        val bands = eqBands.mapIndexed { i, b ->
+            val t = tune?.get(i)
+            RawBand(t?.hz?.coerceIn(0, 0xFFFF) ?: b.freq, t?.let { kotlin.math.round(it.q * EQ_Q_SCALE).toInt().coerceIn(0, 0xFFFF) } ?: b.q, b.filter, Math_round60(gains[i]))
+        }
         val frames = mutableListOf<ByteArray>()
         if (model?.eqBackend == "airoha") {
             // The Airoha products take a container of coefficients for four sample rates, then the bands for their screen (MoondropAiroha).

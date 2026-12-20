@@ -1,5 +1,6 @@
 package io.github.omegadestroyer.pairfree.protocol.jabra
 
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
@@ -193,6 +194,25 @@ class JabraSessionTest {
         // A flat curve switches the equalizer off.
         assertEquals("7e00", JabraParser().feed(s.eqCurve(listOf(0.0, 0.0, 0.0, 0.0, 0.0))!!.first()).single().payload.hex())
     }
+    @Test
+    fun theEqualizersFrequencyAndQCanBeChosenAndUnmovedBandsAreWrittenAsBefore() {
+        val (s, _) = opened()
+        val descriptor = hexBytes("05 00 00 18 00 b4 00 00 10 00 18 02 ee 00 00 10 00 18 0b b8 00 00 10 00 18 2e e0 00 00 10 00 18 59 10 00 00 10 00")
+        s.feed(JabraPacket(9, 4, 1, JabraPacket.REPLY, 0x13, byteArrayOf(0x7D) + descriptor).bytes())
+        val base = s.eqBaseBands
+        assertEquals(listOf(60, 250, 1000, 4000, 7600), base.map { it.hz })
+        assertEquals(1.0, base[0].q, 1e-9)
+        val gains = listOf(3.6, -1.98, 0.0, 0.0, 0.0)
+        val plain = s.eqCurve(gains)!!
+        val unmoved = s.eqTunedCurve(gains, base.map { EqBandTune(it.hz, it.q) })!!
+        assertEquals(JabraParser().feed(plain.last()).single().payload.hex(), JabraParser().feed(unmoved.last()).single().payload.hex())
+        // The first band to 80 Hz and Q 2: frequency 240 (00f0) and Q 8192 (2000); the other bands stay.
+        val tuned = s.eqTunedCurve(gains, base.map { EqBandTune(it.hz, it.q) }.mapIndexed { i, t -> if (i == 0) EqBandTune(80, 2.0) else t })!!.last()
+        assertEquals("7d05000000" + "00f000d8" + "2000" + "02eeff8a" + "1000" + "0bb80000" + "1000" + "2ee00000" + "1000" + "59100000" + "1000", JabraParser().feed(tuned).single().payload.hex())
+        // The bands the screen lists stay at the earbuds' own centres.
+        assertEquals(listOf(60, 250, 1000, 4000, 7600), s.eqBandsHz)
+    }
+
     @Test
     fun theButtonsSoundModeLoopAndTheMusicMixAreWrittenWhole() {
         val (s, reads) = opened()

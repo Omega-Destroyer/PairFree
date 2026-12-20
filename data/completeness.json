@@ -9390,9 +9390,8 @@
       "models": [
         "QCY Crossky C50i"
       ],
-      "status": "open",
-      "what": "2026-12-17 (issue #131, PairFree 0.30.0, firmware 2.0.5): the earbuds are recognised and switches turn on, but turning them off does not work, and the sleep mode setting looks like a stub since the C50i has physical buttons rather than touch. The report shows items 27 and 2B and an LE connection that drops with status 8 about every 20 s.",
-      "needs": "Read QCY Audio 1.2.2's off writes for the C50i and its function list for sleep mode, and check the LE reconnects."
+      "status": "built",
+      "what": "2026-12-17 (issue #131, PairFree 0.30.0, firmware 2.0.5): the earbuds are recognised and switches turn on, but turning them off does not work, and the sleep mode setting looks like a stub since the C50i has physical buttons rather than touch. The report shows items 27 and 2B and an LE connection that drops with status 8 about every 20 s. Built 2026-12-20: QCY Audio 1.2.2's ItemViewSwitch writes every switch as sendSingleValue(id, 1 or 0), but PairFree wrote QCY's older 02 for off on a model its table lacks, which the C50i ignored; a QCY Audio model without a table entry now writes 00 (QcySession audioApp; QcyJieliTest). Item 10 is the app's touchEnable (TouchBTNVM), which a model with buttons has no use for and which the older app calls Sleeping Mode: no row for an unlisted QCY Audio model. Unconfirmed on the earbuds."
     },
     {
       "id": "xiaomi-brand-build",
@@ -9672,6 +9671,31 @@
       ],
       "what": "Issue #408 (PairFree 0.30.0, Xiaomi 21121210G, Android 14, and Windows): after the first run, every connection to the T500 Pro closes after about 3 s with the same 168 bytes sent and 371 received (a later comment says it no longer reconnects at all); the Dynamic Bass sliders have no audible effect; on Windows the app stays on Reading earbud data with no controls.",
       "needs": "A debug build's Logcat (adb logcat -s PairFree) of one connection, or a Record from the official app of the same earbuds, to see which message the earbuds answer last before closing; and, for the bass, whether the realme Link app's Dynamic Bass changes the sound when set to the same values. For Windows, the connection report of the Windows app."
+    },
+    {
+      "id": "qcy-c50i-le-drops-every-20s",
+      "brand": "qcy",
+      "models": [
+        "QCY Crossky C50i (807A)"
+      ],
+      "status": "needs-report",
+      "reported": "issue #131, 2026-12-17",
+      "read": [
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/qcy/QcyJieliSession.kt",
+          "what": "The session's writes and reads are answered or ignored per request; nothing in it closes the LE link, and the report's lines are the Android stack's: gatt: disconnected (status 8) is a supervision timeout, 58, 17 and 8 seconds after each connection."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/qcy",
+          "glob": "^QcyJieliSession\\.kt$",
+          "pattern": "audioApp",
+          "expect": "some"
+        }
+      ],
+      "what": "The C50i's LE link ends with status 8 (connection timeout) 8 to 60 seconds after each connection in the report of issue #131, 0.30.0, Galaxy Z Fold, Android 17. Whether it is the phone's radio, the earbuds, or PairFree's traffic (the other QCY LE models in reports stay up) is not shown by the log.",
+      "needs": "A second report of a C50i on another phone, and a debug build's Logcat (adb logcat -s PairFree) of one connection, to see whether the drop follows a message."
     }
   ]
 }

@@ -29,7 +29,7 @@ public class QcyJieliSession(
     /** The newer JieLi models, whose settings all travel in the custom command: the model's protocol, or for a model PairFree does not know the app's rule ([QcyModels.protocolOf]). */
     private val customOnly: Boolean = model?.protocol == QcyProtocol.JIELI_CUSTOM,
 ) : QcyControl {
-    private val inner = QcySession(model, advert)
+    private val inner = QcySession(model, advert, audioApp = model == null && customOnly)
     private val jieliNoise = model?.jieliNoise == true
     private var keyTable: Map<Int, Int> = emptyMap()   // the touch controls as last read or written, key to QCY's action number
     private var noiseMode: Int? = null                  // the mode byte of the last noise mode attribute

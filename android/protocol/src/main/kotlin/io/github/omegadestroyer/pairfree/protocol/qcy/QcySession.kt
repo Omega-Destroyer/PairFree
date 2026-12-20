@@ -28,7 +28,12 @@ import io.github.omegadestroyer.pairfree.protocol.Value
  * @param model the model the advert named, or null when the earbuds were not found by their advert or
  *   advertise a vendor id PairFree does not know: then every common setting is asked for.
  */
-public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null) : QcyControl {
+public class QcySession(
+    override val model: QcyModel?,
+    advert: QcyAdvert? = null,
+    /** A model of QCY Audio that PairFree's table lacks (the C50i of issue #131): its switches write 01 and 00 and item 10 is touch control, not a sleep mode. */
+    private val audioApp: Boolean = false,
+) : QcyControl {
     override var state: EarbudState = EarbudState()
         private set
 
@@ -459,7 +464,8 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
             group(
                 "other", SettingTab.DEVICE,
                 listOfNotNull(
-                    toggle(QcyItem.SLEEP_MODE, "sleep_mode"),
+                    // QCY Audio's own name for item 10 is touchEnable (TouchBTNVM), which a model with buttons has no use for: the two apps disagree, so no row.
+                    toggle(QcyItem.SLEEP_MODE, "sleep_mode").takeUnless { audioApp },
                     toggle(QcyItem.WIND_DETECTION, "wind_detection"),
                     toggle(QcyItem.LED_MODE, "led"),
                     toggle(QcyItem.POWER_SAVING, "power_saving"),
@@ -841,7 +847,7 @@ public class QcySession(override val model: QcyModel?, advert: QcyAdvert? = null
     }
 
     /** The off byte of a switch: 00 where the model's panel writes it so (its `sub_items`; `zero_off` in data/qcy/devices.json), else QCY's 02. */
-    private fun offByte(item: Int): Byte = if (model?.zeroOff?.contains(item) == true) 0.toByte() else OFF_VALUE
+    private fun offByte(item: Int): Byte = if (audioApp || model?.zeroOff?.contains(item) == true) 0.toByte() else OFF_VALUE
 
     /** Turns a switch item on (01) or off ([offByte]), as QCY's app sends the bytes of the model's control panel (`SingleSwitchItemView`, `sub_items`). */
     private fun switch(item: Int, on: Boolean): ByteArray {

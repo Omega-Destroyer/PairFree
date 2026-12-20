@@ -265,6 +265,23 @@ class MoondropSessionTest {
     }
 
     @Test
+    fun theShutdownStandbyAndMultipointTimersAreReadAndWritten() {
+        val s = with(20, 25)
+        // POWER_TIMEOUT (feature 25): read 1 and 3 answer enabled then minutes; a write carries the same two bytes.
+        s.feed("001d3301 01 14".bytes())
+        s.feed("001d3303 00 0f".bytes())
+        s.feed("001d2903 02".bytes())
+        fun choice(key: String) = s.groups.flatMap { it.settings }.first { it.key == key } as Setting.Choice
+        assertEquals("min_20", choice("moondrop_power_off_timer").value)
+        assertEquals("off", choice("moondrop_standby_timer").value)
+        assertEquals("min_10", choice("moondrop_multipoint_timeout").value)
+        assertEquals(listOf("001d3204010a"), s.change(SettingChange.Choice("moondrop_standby_timer", "min_10"))!!.map { it.hex() })
+        // Off keeps the minutes the earbuds last reported.
+        assertEquals(listOf("001d32020014"), s.change(SettingChange.Choice("moondrop_power_off_timer", "off"))!!.map { it.hex() })
+        assertEquals(listOf("001d280403"), s.change(SettingChange.Choice("moondrop_multipoint_timeout", "min_30"))!!.map { it.hex() })
+    }
+
+    @Test
     fun ancV2UsesItsOwnFeatureAndTheSameModeBytes() {
         val s = with(0x20)
         s.feed("001d4103 02".bytes())
@@ -333,9 +350,9 @@ class MoondropSessionTest {
         assertNull(MoondropModels.fromName("MOONDROP MM3A"))
         // The Audio Curation table is a model's own: only the Space Travel 2 and the Golden Ages 2 have one.
         assertEquals(listOf("Moondrop Golden Ages 2", "Space Travel 2"), MoondropModels.ALL.filter { it.curation.isNotEmpty() }.map { it.name }.sorted())
-        // Never sent: the power-off timers, the firmware feature, the storage feature.
+        // Never sent: the firmware feature, the storage feature. The shutdown and standby timers (feature 25) are settings the app offers, so they are allowed.
         val s = MoondropSession(null)
-        for (no in listOf("001d3201", "001d3203", "001d0c01", "001d3a01 00", "001d0c02")) assertFalse(s.allowed(no.bytes()), no)
+        for (no in listOf("001d0c01", "001d3a01 00", "001d0c02")) assertFalse(s.allowed(no.bytes()), no)
     }
 
     @Test

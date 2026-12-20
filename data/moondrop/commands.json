@@ -32,6 +32,7 @@
     "dual_mic": 35,
     "post_gain": 36,
     "auto_sleep": 38,
+    "power_timeout": 25,
     "eq": 5,
     "audio_storage": 29,
     "earbud": 1,
@@ -1434,6 +1435,57 @@
       "tab": "DEVICE",
       "group": "other",
       "note": "Automatic sleep: 0/1 (the set carries a one-byte body)"
+    },
+    {
+      "id": "multipoint_timeout",
+      "feature": "multipoint",
+      "get": 3,
+      "set": 4,
+      "kind": "choice",
+      "options": {
+        "0": "off",
+        "1": "min_5",
+        "2": "min_10",
+        "3": "min_30",
+        "4": "min_60"
+      },
+      "tab": "DEVICE",
+      "group": "other",
+      "note": "Dual-device connection timeout (the app's OneBringTwo timeout, e06 commands 3 and 4, one byte; its choices are the localisation keys double_device_timeout_0 to 4: Off, 5, 10, 30 and 60 minutes, so the byte is the index)"
+    },
+    {
+      "id": "power_off_timer",
+      "feature": "power_timeout",
+      "get": 1,
+      "set": 2,
+      "kind": "timer",
+      "options": {
+        "0": "off",
+        "10": "min_10",
+        "20": "min_20",
+        "30": "min_30",
+        "60": "min_60"
+      },
+      "tab": "DEVICE",
+      "group": "other",
+      "note": "Shutdown timer: POWER_TIMEOUT feature 25 (l06), read command 1 and write command 2, two bytes: enabled (0/1) and minutes (the app clamps them to 1 to 255). Choices timeout_power_off1 to 5: 10, 20, 30, 60 minutes, Off (the app also has a custom entry)"
+    },
+    {
+      "id": "standby_timer",
+      "feature": "power_timeout",
+      "get": 3,
+      "set": 4,
+      "kind": "timer",
+      "options": {
+        "0": "off",
+        "5": "min_5",
+        "10": "min_10",
+        "15": "min_15",
+        "30": "min_30"
+      },
+      "tab": "DEVICE",
+      "group": "other",
+      "note": "Standby timer: POWER_TIMEOUT feature 25 (l06), read command 3 and write command 4, two bytes: enabled (0/1) and minutes (1 to 255). Choices timeout_power_sleep1 to 5: 5, 10, 15, 30 minutes, Off"
     },
     {
       "id": "knock",

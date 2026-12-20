@@ -47,6 +47,8 @@ object MoondropRows {
             "moondrop_sleep_now" to "setting_moondrop_sleep_now",
             "moondrop_sleep_playing" to "setting_moondrop_sleep_playing",
             "moondrop_sleep_volume" to "setting_moondrop_sleep_volume",
+            "moondrop_source_1" to "setting_moondrop_source_1",
+            "moondrop_source_2" to "setting_moondrop_source_2",
             "moondrop_spatial_audio" to "setting_moondrop_spatial_audio",
             "moondrop_standby_timer" to "setting_moondrop_standby_timer",
             "moondrop_touch_left_double" to "setting_touch_double",
@@ -68,6 +70,7 @@ object MoondropRows {
         groups = mapOf(
             "noise_button" to "setting_moondrop_group_noise_button",
             "sleep_sounds" to "setting_moondrop_group_sleep",
+            "sources" to "setting_moondrop_group_sources",
         ),
         actionStart = mapOf(
             "moondrop_find_both" to "setting_moondrop_find_both",
@@ -77,6 +80,8 @@ object MoondropRows {
             "moondrop_sleep_next" to "setting_moondrop_sleep_next",
             "moondrop_sleep_previous" to "setting_moondrop_sleep_previous",
             "moondrop_sleep_stop" to "setting_moondrop_sleep_stop",
+            "moondrop_source_1_disconnect" to "setting_moondrop_source_disconnect",
+            "moondrop_source_2_disconnect" to "setting_moondrop_source_disconnect",
             "moondrop_touch_default" to "setting_sh_touch_default",
         ),
         options = mapOf(

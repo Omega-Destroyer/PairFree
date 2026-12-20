@@ -153,6 +153,26 @@
       "set": 42
     },
     {
+      "id": "multipoint_device_1",
+      "feature": "multipoint",
+      "command": 5,
+      "note": "The phone the earbuds are connected to first (e06 command 5, also a notification): byte 0 the number of connected phones, bytes 1 to 6 its Bluetooth address, the rest its name in UTF-8 (jf1)",
+      "notification": 5
+    },
+    {
+      "id": "multipoint_device_2",
+      "feature": "multipoint",
+      "command": 6,
+      "note": "The second connected phone, the same layout as command 5 (e06 command 6, also a notification)",
+      "notification": 6
+    },
+    {
+      "id": "multipoint_disconnect",
+      "feature": "multipoint",
+      "command": 7,
+      "note": "Disconnects a phone: the six address bytes of the phone, as the app's Disconnect Source Device dialog sends them (oz0 case 4, e06.C(7, address))"
+    },
+    {
       "id": "anc_v3_cycle",
       "feature": "anc_v3",
       "command": 41,

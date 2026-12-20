@@ -43,6 +43,8 @@
     "moondrop_sleep_list": "setting_moondrop_sleep_list",
     "moondrop_sleep_minutes": "setting_moondrop_sleep_minutes",
     "moondrop_sleep_now": "setting_moondrop_sleep_now",
+    "moondrop_source_1": "setting_moondrop_source_1",
+    "moondrop_source_2": "setting_moondrop_source_2",
     "moondrop_sleep_playing": "setting_moondrop_sleep_playing",
     "moondrop_sleep_volume": "setting_moondrop_sleep_volume",
     "moondrop_spatial_audio": "setting_moondrop_spatial_audio",
@@ -64,7 +66,8 @@
   },
   "groups": {
     "noise_button": "setting_moondrop_group_noise_button",
-    "sleep_sounds": "setting_moondrop_group_sleep"
+    "sleep_sounds": "setting_moondrop_group_sleep",
+    "sources": "setting_moondrop_group_sources"
   },
   "options": {
     "on_off": {
@@ -197,6 +200,8 @@
     "moondrop_find_left": "setting_sh_find_left",
     "moondrop_find_right": "setting_sh_find_right",
     "moondrop_find_stop": "setting_find_stop",
+    "moondrop_source_1_disconnect": "setting_moondrop_source_disconnect",
+    "moondrop_source_2_disconnect": "setting_moondrop_source_disconnect",
     "moondrop_sleep_next": "setting_moondrop_sleep_next",
     "moondrop_sleep_previous": "setting_moondrop_sleep_previous",
     "moondrop_sleep_stop": "setting_moondrop_sleep_stop",

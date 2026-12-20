@@ -136,16 +136,20 @@ class OneplusSessionTest {
         val ask = s.takeOutbox().map(::parsed).single { it.command == 0x0200 }
         assertTrue(ask.payload.isEmpty())
         assertTrue(s.allowed(OneplusPacket(0x0200, 1).bytes()))
-        // The Buds 4 offer 01 02 03 04 08 0B F1 F2 F3 (QuickBuds' capture); PairFree registers the two it reads.
+        // The Buds 4 offer 01 02 03 04 08 0B F1 F2 F3 (QuickBuds' capture); PairFree registers the three it reads (battery, noise, fit).
         s.receive(reply(0x0200, 0, 9, 1, 2, 3, 4, 8, 0x0B, 0xF1, 0xF2, 0xF3))
         val register = s.takeOutbox().map(::parsed).single()
         assertEquals(0x0205, register.command)
-        assertEquals("020304", register.payload.joinToString("") { "%02x".format(it) })
+        assertEquals("03010304", register.payload.joinToString("") { "%02x".format(it) })
         s.receive(reply(0x010C, 0, 1, 1, 0x02))
         fun mode() = (s.groups.flatMap { it.settings }.first { it.key == OneplusSession.MODE_KEY } as Setting.Choice).value
         assertEquals("noise_cancelling", mode())
         // Pushed: Adaptive (bit 11), then transparency's child (bit 8), then the cycle mask, which is not a mode.
         fun push(vararg p: Int) = s.receive(OneplusPacket(0x0204, 0xFF, ByteArray(p.size) { p[it].toByte() }).bytes())
+        // Issue #408: event 1 is the battery, `count, (type, level)...`; a case that closes on an earbud then shows its percentage.
+        assertTrue(push(1, 3, 1, 0x50, 2, 0x4F, 3, 0x80 or 61))
+        assertEquals(Value.Number(61), s.state.values[Command.BATTERY_CASE])
+        assertEquals(Value.Number(80), s.state.values[Command.BATTERY_LEFT])
         assertTrue(push(3, 1, 1, 0x00, 0x08))
         assertEquals("auto", mode())
         assertTrue(push(3, 1, 1, 0x00, 0x01))

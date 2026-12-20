@@ -9372,9 +9372,8 @@
       "models": [
         "realme Buds T500 Pro"
       ],
-      "status": "open",
-      "what": "2026-12-18 (issue #408, PairFree 0.30.0, Android 14 and Windows): after the first run the earbuds reconnect in a loop on Android (clearing data does not help; a later comment says it no longer reconnects at all), the case battery never shows although realme Link shows it when one earbud is in the case, the Dynamic Bass panel (low, medium, high) has no effect, and on Windows the app stays on 'Reading earbud data...' with an empty Controls tab.",
-      "needs": "Read realme Link's case battery, dynamic bass and connection code for the T500 Pro and PairFree's OnePlus session, and check the Windows channel."
+      "status": "built",
+      "what": "2026-12-18 (issue #408, PairFree 0.30.0, Android 14 and Windows): after the first run the earbuds reconnect in a loop on Android (clearing data does not help; a later comment says it no longer reconnects at all), the case battery never shows although realme Link shows it when one earbud is in the case, the Dynamic Bass panel (low, medium, high) has no effect, and on Windows the app stays on 'Reading earbud data...' with an empty Controls tab. Case battery built 2026-12-20: PairFree read the battery once at connecting and never again, while realme Link takes the earbuds' battery push (event 1, `count, (type, level)...`, NotificationCommandManager.k case 1); PairFree now registers event 1 where the earbuds offer it and shows the push (OneplusSessionTest). The reconnect loop, the Dynamic Bass sliders and Windows are in realme-buds-t500-pro-loop-bass-windows."
     },
     {
       "id": "realme-buds-t200-noise-push-dropped",
@@ -9644,6 +9643,35 @@
       "status": "open",
       "what": "Issue #443's trace shows controls HONOR AI Space has on the Earbuds 3 Pro that PairFree does not yet build: touch and hold as one setting for both earbuds (2b16 writes 01=0a 02=ff for noise control, 01=ff 02=ff for none), the cycle of noise modes (2b18 written with the same value in tags 1 and 2; read 2b19), dual-connect (2b2f is the write and 2b2e the read on this model, the other way round from commands.json), find earbuds (2b73/2b74/2b76/2b77), AI Awareness Mode (2b69 switch, 2b64 time 05/0a/1e, reads 2b63) and the paired devices (2b33 list, 2b31 preferred, 2b34 connect, ids of 32 bytes plus the name).",
       "needs": "Build each from the trace with its own tests (HuaweiTalk, HuaweiControls); the paired-devices list needs the 32-byte id layout from the trace's raw frames."
+    },
+    {
+      "id": "realme-buds-t500-pro-loop-bass-windows",
+      "brand": "oneplus",
+      "models": [
+        "realme Buds T500 Pro (066452)"
+      ],
+      "status": "needs-report",
+      "reported": "issue #408, 2026-12-18",
+      "read": [
+        {
+          "path": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/tl/protocol/commands/SetCommandManager.java",
+          "what": "setBassEngineValue (l): the write is minimum, maximum, value and, when above 0, the band type, as PairFree's 041B sends; the capability check before it is the app's, so nothing in the write layout differs and why the earbuds ignore it is not in the code."
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/Conversation.kt",
+          "what": "A fault thrown by a brand's code, or a dropped frame, is logged and shown in the connection report ('stopped:', 'dropped a frame'); the reporter's report has neither, only 'closed after 3 s (168 bytes sent, 371 received)' six times, so the earbuds ended the channel each time, after answering everything."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/tl/protocol/commands",
+          "glob": "^SetCommandManager\\.java$",
+          "pattern": "setBassEngineValue",
+          "expect": "some"
+        }
+      ],
+      "what": "Issue #408 (PairFree 0.30.0, Xiaomi 21121210G, Android 14, and Windows): after the first run, every connection to the T500 Pro closes after about 3 s with the same 168 bytes sent and 371 received (a later comment says it no longer reconnects at all); the Dynamic Bass sliders have no audible effect; on Windows the app stays on Reading earbud data with no controls.",
+      "needs": "A debug build's Logcat (adb logcat -s PairFree) of one connection, or a Record from the official app of the same earbuds, to see which message the earbuds answer last before closing; and, for the bass, whether the realme Link app's Dynamic Bass changes the sound when set to the same values. For Windows, the connection report of the Windows app."
     }
   ]
 }

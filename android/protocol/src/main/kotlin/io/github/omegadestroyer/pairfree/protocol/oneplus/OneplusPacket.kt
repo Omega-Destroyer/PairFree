@@ -137,9 +137,17 @@ public data class OneplusBattery(val type: Int, val percent: Int?, val charging:
         public fun of(packet: OneplusPacket): List<OneplusBattery>? {
             val p = packet.payload
             if (!packet.response || packet.id != OneplusCommand.BATTERY || p.size < 2 || p[0].u() != 0 || p.size != 2 + p[1].u() * 2) return null
-            return (0 until p[1].u()).map { index ->
-                val raw = p[3 + index * 2].u()
-                OneplusBattery(p[2 + index * 2].u(), (raw and 0x7f).takeIf { it <= 100 }, raw and 0x80 != 0)
+            return records(p, 1)
+        }
+
+        /** `count, (device type, packed level)...` from [at] on: the level's low seven bits, bit 7 charging. */
+        public fun records(p: ByteArray, at: Int): List<OneplusBattery>? {
+            if (p.size <= at) return null
+            val count = p[at].u()
+            if (count == 0 || p.size < at + 1 + count * 2) return null
+            return (0 until count).map { index ->
+                val raw = p[at + 2 + index * 2].u()
+                OneplusBattery(p[at + 1 + index * 2].u(), (raw and 0x7f).takeIf { it <= 100 }, raw and 0x80 != 0)
             }
         }
     }

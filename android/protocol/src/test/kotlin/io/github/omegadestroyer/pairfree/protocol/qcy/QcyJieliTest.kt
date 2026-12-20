@@ -443,6 +443,24 @@ class QcyJieliTest {
         assertEquals(QcyProtocol.QCY, QcyModels.protocolOf(null))
     }
 
+    /** Issue #131: the C50i's switches turned on but not off. QCY Audio writes every switch as 01 or 00 (ItemViewSwitch.sendSingleValue), not QCY's older 02, and item 10 is its touch control. */
+    @Test
+    fun anUnlistedQcyAudioModelWritesZeroForOffAndHasNoSleepMode() {
+        val data = ByteArray(24)
+        data[0] = 0x90.toByte()
+        data[1] = 0x73
+        data[5] = 80
+        data[6] = 81
+        val s = QcyControl.of(null, QcyAdvert.parse(data)!!) as QcyJieliSession
+        val ask = frame(s.start().first { frame(it).opcode == JieliWire.CUSTOM && hex(frame(it).payload) == "fe0127" })
+        s.receive(answer(JieliWire.CUSTOM, "270101".hexBytes(), sn = ask.sn))
+        val sleep = frame(s.start().first { frame(it).opcode == JieliWire.CUSTOM && hex(frame(it).payload) == "fe0110" })
+        s.receive(answer(JieliWire.CUSTOM, "100102".hexBytes(), sn = sleep.sn))
+        assertTrue(s.groups.flatMap { it.settings }.none { it.key == "sleep_mode" })
+        val off = s.change(SettingChange.Toggle("dynamic_eq", false))!!.map { hex(frame(it).payload) }
+        assertTrue(off.any { it.endsWith("270100") }, off.toString())
+    }
+
     /** The app's rule, written again here, gives every model of the table the protocol the table holds: the rule is the table's own source, so a model it lacks is told alike. */
     @Test
     fun theAppsRuleAgreesWithEveryModelOfTheTable() {

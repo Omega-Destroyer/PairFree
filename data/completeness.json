@@ -9322,9 +9322,31 @@
       "models": [
         "MOONDROP MIRAGE"
       ],
-      "status": "open",
-      "what": "2026-12-18 (issue #439, PairFree 0.24.1, firmware 3.5.2): the earbuds are detected as Moondrop (GAIA family 3, features 0, 1, 5, 13, 14, 15, 16, 19, 20, 22, 32) and connect, but the app shows no controls. data/moondrop/research/models.json holds the model, the app's table is not wired to it in devices.",
-      "needs": "Wire the Mirage from Moondrop's app tables and the report's feature list."
+      "status": "needs-report",
+      "what": "2026-12-18 (issue #439, PairFree 0.24.1, firmware 3.5.2): the earbuds are detected as Moondrop (GAIA family 3, features 0, 1, 5, 13, 14, 15, 16, 19, 20, 22, 32) and connect, but the app shows no controls. data/moondrop/research/models.json holds the model, the app's table is not wired to it in devices. Checked 2026-12-20: the session already reads every control of the listed features; the Mirage answers none of those reads over the serial channel, so no table entry is missing.",
+      "needs": "A connection report from the connect screen after PairFree opens the Mirage (it names each channel tried and the bytes each returned), and the Device tab's report taken after changing the noise mode in the official Mooncontroller app and reconnecting, so the Mirage's answers to the ANC V2 and equalizer reads show; or a Record from the official app (docs/DESIGN.md) of the Mirage.",
+      "read": [
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/moondrop/MoondropSession.kt",
+          "what": "afterFeatures(): with the feature list complete the session registers notifications and reads every control of the features the earbuds list, so the Mirage's list (0, 1, 5, 13, 14, 15, 16, 19, 20, 22, 32: ANC V2 at 32, the equalizer at 5) already gets its reads; nothing in the model table (curation is empty for the Mirage, as the app's table has none) hides a control."
+        },
+        {
+          "path": "data/moondrop/research/models.json",
+          "what": "The Mirage's catalogue row (chip label jieli, ten EQ bands, flags istws, retrieveSkuViaSn, hasotaconfig); no Bluetooth-name or route data beyond that."
+        },
+        {
+          "path": "data/moondrop/reports/Mirage_3.5.2.txt",
+          "what": "The Mirage's device report (issue #439): after the feature list it holds no answer to any read sent (the last five were 0a02, 0a04, 2601, 2801, 2001) and one unasked frame (000a:8300); 217 bytes, six messages, serial channel."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/moondrop-2026-12-03/work/flutter-lite",
+          "glob": "^pp\\.txt$",
+          "pattern": "jieli",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "realme-buds-t500-pro-reconnect-case-battery-bass-windows",

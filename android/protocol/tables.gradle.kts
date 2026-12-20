@@ -1953,6 +1953,8 @@ abstract class GenerateEarfunTables : DefaultTask() {
             out.appendLine("        quality = ${strings(d["quality"])}, ldacAptxConflict = ${d["ldac_aptx_conflict"]}, ldacMultipointConflict = ${d["ldac_multipoint_conflict"]},")
             out.appendLine("        ldacGameConflict = ${d["ldac_game_conflict"]}, multipointRestart = ${d["multipoint_restart"]}, restart = ${d["restart"]}, powerOff = ${d["power_off"]},")
             out.appendLine("        voiceLanguages = ${strings(d["voice_languages"])}, promptVolumes = ${strings(d["prompt_volumes"])}, buttons = $buttons, extras = ${strings(d["extras"])},")
+            val pids = (d["pids"] as List<*>?).orEmpty().joinToString(", ", "listOf(", ")") { ints(it) }
+            out.appendLine("        pids = $pids,")
             out.appendLine("    ),")
         }
         out.appendLine(")")

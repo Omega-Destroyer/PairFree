@@ -9,8 +9,14 @@ public interface AdvertRule {
     /** The brand whose adverts these are. */
     public val maker: Maker
 
-    /** The Bluetooth company id the adverts carry their data under. */
+    /** The Bluetooth company id the adverts carry their data under; unused when [raw]. */
     public val company: Int
+
+    /**
+     * True when the brand's app reads the whole advert record, whatever company id it sits under (EarFun's app searches every advert's bytes for the
+     * paired address): [carries] and [modelName] then take the raw record, and the scan is not narrowed to a company id.
+     */
+    public val raw: Boolean get() = false
 
     /** True when the advert's manufacturer data [data] carries the classic [address] of paired earbuds, whether or not the model can be told from it. */
     public fun carries(data: ByteArray, address: String): Boolean
@@ -49,9 +55,17 @@ public class AdvertPlacer(private val rules: List<AdvertRule>, private val unpla
     private var adverts = 0
     private var unknown = 0
 
+    /** Takes one advert's whole record [record], from the sender [sender] (only counted), for the rules that read it whole. */
+    public fun addRaw(record: ByteArray, sender: String) {
+        take(rules.filter { it.raw }, record, sender)
+    }
+
     /** Takes one advert: its manufacturer data [data] under [company], from the sender [sender] (only counted). */
     public fun add(company: Int, data: ByteArray, sender: String) {
-        val matching = rules.filter { it.company == company }
+        take(rules.filter { !it.raw && it.company == company }, data, sender)
+    }
+
+    private fun take(matching: List<AdvertRule>, data: ByteArray, sender: String) {
         if (matching.isEmpty()) return
         adverts++
         senders.add(sender)

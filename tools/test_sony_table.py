@@ -31,14 +31,14 @@ class SonyTable(unittest.TestCase):
     def test_summary(self):
         s = gen.summary()
         self.assertEqual(len(self.data["devices"]), s["models"])
-        self.assertEqual(["WF-1000XM5", "WF-1000XM6", "WF-C500"], s["tested"], "a user's report (GitHub issue #26), a user's recording and confirmation (issue #33) and the WF-C500 report (issue #202)")
+        self.assertEqual(["WF-1000XM5", "WF-1000XM6", "WF-C500", "WH-1000XM4"], s["tested"], "a user's report (GitHub issue #26), a user's recording and confirmation (issue #33), the WF-C500 report (issue #202) and the WH-1000XM4 recording (issue #444)")
 
     def test_rows(self):
         self.assertEqual({"Model": "WH-1000XM3", "Type": "Headphones", "Table set": "1", "Status": "Not tested",
                           "Name from": "Gadgetbridge"}, self.row("WH-1000XM3"))
         self.assertEqual("2", self.row("WH-1000XM5")["Table set"])
 
-        self.assertEqual(gen.NO, self.row("WH-1000XM4")["Table set"], "nobody wrote it down")
+        self.assertEqual(gen.NO, self.row("WH-1000XM2")["Table set"], "nobody wrote it down")
         self.assertEqual("Sony's app", self.row("LinkBuds Fit")["Name from"])
         order = [r.split("</td><td>")[1] for r in gen.rows(self.data["devices"])]
         kinds = list(gen.KINDS.values())

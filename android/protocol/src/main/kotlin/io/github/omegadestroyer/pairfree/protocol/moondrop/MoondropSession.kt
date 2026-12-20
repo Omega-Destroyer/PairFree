@@ -51,6 +51,9 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
     private val raw = mutableMapOf<String, Int>()
     private val timerMinutes = mutableMapOf<String, Int>()
 
+    /** The phones the earbuds are connected to (feature 20, commands 5 and 6): address and name, by slot 1 and 2; null when the slot is empty. */
+    private val sources = arrayOfNulls<Pair<ByteArray, String>>(2)
+
     /** One equalizer band as the earbuds hold it: frequency in Hz, Q times 4096, the filter byte and the gain times 60 dB (docs/moondrop/PROTOCOL.md section 4). */
     internal class RawBand(val freq: Int, val q: Int, val filter: Int, val gain: Int)
 
@@ -213,6 +216,18 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             }
             raw[s.id] = p[0].toInt() and 0xFF
             return true
+        }
+        if (packet.feature == MoondropWire.FEATURE_MULTIPOINT && (packet.isReply || packet.isNotification)) {
+            val slot = when (packet.command) {
+                command(MoondropCommands.MULTIPOINT_DEVICE_1).get -> 0
+                command(MoondropCommands.MULTIPOINT_DEVICE_2).get -> 1
+                else -> -1
+            }
+            if (slot >= 0) {
+                // The count, the six address bytes, then the name; a count of 0 or no address means nobody is there.
+                sources[slot] = if (p.size >= SOURCE_HEAD && p[0].toInt() > 0 && p.copyOfRange(1, SOURCE_HEAD).any { it.toInt() != 0 }) p.copyOfRange(1, SOURCE_HEAD) to p.copyOfRange(SOURCE_HEAD, p.size).decodeToString().trim('\u0000') else null
+                return true
+            }
         }
         return when {
             packet.isReply && packet.feature == MoondropWire.FEATURE_BASIC -> onBasic(packet.command, p)
@@ -545,6 +560,10 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             add(request(MoondropCommands.EQ_SELECTED))
             add(request(MoondropCommands.EQ_BAND_COUNT))
         }
+        if (MoondropWire.FEATURE_MULTIPOINT in features) {
+            add(request(MoondropCommands.MULTIPOINT_DEVICE_1))
+            add(request(MoondropCommands.MULTIPOINT_DEVICE_2))
+        }
         for (s in MoondropSettings.ALL) if (s.feature in features) add(feature(s.feature, s.get))
     }
 
@@ -627,6 +646,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         }
         if (change is SettingChange.Press && key.startsWith(FIND_PREFIX)) return find(key.removePrefix(FIND_PREFIX))
         if (key.startsWith(CYCLE_PREFIX)) return changeCycle(change)
+        if (change is SettingChange.Press && key.startsWith(SOURCE_PREFIX) && key.endsWith(SOURCE_DISCONNECT)) return disconnectSource(key.removePrefix(SOURCE_PREFIX).removeSuffix(SOURCE_DISCONNECT).toIntOrNull())
         MoondropSettings.ALL.firstOrNull { SETTING_PREFIX + it.id == key }?.let { return changeSetting(it, change) }
         if (change !is SettingChange.Choice || key != KEY_DAC_GAIN) return null
         val table = gainTable() ?: return null
@@ -689,6 +709,26 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             }
             else -> null
         }
+    }
+
+    /** Disconnects one of the connected phones with its address, as the app's dialog does, and reads both slots again. */
+    private fun disconnectSource(slot: Int?): List<ByteArray>? {
+        if (MoondropWire.FEATURE_MULTIPOINT !in features) return null
+        val address = sources.getOrNull((slot ?: return null) - 1)?.first ?: return null
+        readBacks = listOf(request(MoondropCommands.MULTIPOINT_DEVICE_1), request(MoondropCommands.MULTIPOINT_DEVICE_2))
+        return listOf(request(MoondropCommands.MULTIPOINT_DISCONNECT, *IntArray(address.size) { address[it].toInt() and 0xFF }))
+    }
+
+    private fun sourcesGroup(): SettingGroup? {
+        if (MoondropWire.FEATURE_MULTIPOINT !in features) return null
+        val rows = buildList<Setting> {
+            for ((i, source) in sources.withIndex()) {
+                val (_, name) = source ?: continue
+                add(Setting.Information("${SOURCE_PREFIX}${i + 1}", name.ifEmpty { "?" }))
+                add(Setting.Action("${SOURCE_PREFIX}${i + 1}$SOURCE_DISCONNECT"))
+            }
+        }
+        return rows.takeIf { it.isNotEmpty() }?.let { SettingGroup("sources", SettingTab.DEVICE, it) }
     }
 
     private fun sleepGroup(): SettingGroup? {
@@ -808,6 +848,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             for ((where, rows) in byGroup) add(SettingGroup(where.second, SettingTab.valueOf(where.first), rows))
             cycleGroup()?.let { add(it) }
             sleepGroup()?.let { add(it) }
+            sourcesGroup()?.let { add(it) }
             voice?.let { v ->
                 add(SettingGroup("other", SettingTab.DEVICE, listOf(Setting.Toggle(KEY_PROMPT, (v[0].toInt() and 0xFF) == 1), Setting.Level(KEY_PROMPT_VOLUME, (v[1].toInt() and 0xFF).coerceAtMost(100), 0, 100))))
             }
@@ -839,6 +880,9 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         public const val KEY_SLEEP_STOP: String = "moondrop_sleep_stop"
         public const val KEY_SLEEP_LIST: String = "moondrop_sleep_list"
         public const val KEY_SLEEP_NOW: String = "moondrop_sleep_now"
+        public const val SOURCE_PREFIX: String = "moondrop_source_"
+        private const val SOURCE_DISCONNECT = "_disconnect"
+        private const val SOURCE_HEAD = 7
 
         private const val CYCLE_BYTES = 5
         private const val VOICE_BYTES = 3

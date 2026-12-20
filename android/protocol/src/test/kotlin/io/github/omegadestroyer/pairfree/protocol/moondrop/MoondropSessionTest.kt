@@ -282,6 +282,21 @@ class MoondropSessionTest {
     }
 
     @Test
+    fun theConnectedPhonesAreListedAndOneCanBeDisconnectedByItsAddress() {
+        val s = with(20)
+        // Command 5: how many phones, the six address bytes, the name; command 6 the second one.
+        s.feed("001d2905 02 aabbccddeeff".bytes() + "Phone A".encodeToByteArray())
+        s.feed("001d2906 02 112233445566".bytes() + "Phone B".encodeToByteArray())
+        val rows = s.groups.first { it.key == "sources" }.settings
+        assertEquals(listOf(Setting.Information("moondrop_source_1", "Phone A"), Setting.Action("moondrop_source_1_disconnect"), Setting.Information("moondrop_source_2", "Phone B"), Setting.Action("moondrop_source_2_disconnect")), rows)
+        assertEquals(listOf("001d2807112233445566"), s.change(SettingChange.Press("moondrop_source_2_disconnect"))!!.map { it.hex() })
+        assertEquals(listOf("001d2805", "001d2806"), s.takeReadBacks().map { it.hex() })
+        // A count of zero empties the slot.
+        s.feed("001d2906 00 000000000000".bytes())
+        assertEquals(2, s.groups.first { it.key == "sources" }.settings.size)
+    }
+
+    @Test
     fun ancV2UsesItsOwnFeatureAndTheSameModeBytes() {
         val s = with(0x20)
         s.feed("001d4103 02".bytes())

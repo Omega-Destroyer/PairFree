@@ -208,6 +208,7 @@ PLAY30 takes area, name length, name, mode. The mode is a byte the app's Dart bu
 ### Timers (read from the Moondrop app 2.28.0c, 2026-12-20)
 
 - Shutdown and standby timers: GAIA feature 25 (POWER_TIMEOUT). Shutdown reads with command 1 and writes with command 2; standby reads with command 3 and writes with command 4. Reply and write are two bytes, enabled (0 or 1) then minutes (the app writes minutes clamped to 1 to 255). The app's choices are 10, 20, 30, 60 minutes or Off for shutdown and 5, 10, 15, 30 minutes or Off for standby, with a custom entry. Off writes enabled 0 with minutes of at least 1; PairFree writes the minutes the earbuds last reported.
+- Connected phones: feature 20 commands 5 and 6 read (and notify) the first and second phone the earbuds are connected to: byte 0 the count of connected phones, bytes 1 to 6 the phone's Bluetooth address, the rest its name in UTF-8 (`jf1`, `e06.y`); command 7 with the six address bytes disconnects that phone (the app's Disconnect Source Device dialog, `oz0` case 4). PairFree lists the phones and offers Disconnect per phone (built 2026-12-20, tested with synthetic frames only).
 - Dual-device connection timeout: feature 20 (the dual-device switch's feature), read command 3, write command 4, one byte. The five labels are Off, 5, 10, 30, 60 minutes (`double_device_timeout_0` to `4`); PairFree treats the byte as that index (inferred from the label keys, not seen on the wire).
 
 ## 15. SDK-only controls and app-side functions

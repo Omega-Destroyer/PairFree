@@ -5,6 +5,8 @@ import io.github.omegadestroyer.pairfree.protocol.toHex2
 
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
+import io.github.omegadestroyer.pairfree.protocol.EqBand
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.Fed
 import io.github.omegadestroyer.pairfree.protocol.Form
 import io.github.omegadestroyer.pairfree.protocol.Model
@@ -29,6 +31,12 @@ public interface SennheiserEqSource {
     public val eqGains: List<Double>?
     public val eqKnown: Boolean
     public fun eqCurve(gains: List<Double>): List<ByteArray>?
+
+    /** The filters' own frequencies and Q where the write sets them per band (the IE 80S BT's five bands); empty where Q and frequency are fixed by the app's calculation. */
+    public val eqBaseBands: List<EqBand> get() = emptyList()
+
+    /** The messages that set [gains] with each band's filter at [tune], or null where this product's filters are fixed. */
+    public fun eqTunedCurve(gains: List<Double>, tune: List<EqBandTune>): List<ByteArray>? = null
 }
 
 /**
@@ -391,21 +399,37 @@ public class Gaia2Session(public val model: Gaia2Model, private val ble: Boolean
         return listOf(frame(p.setVendor!!, set, u16(mode)))
     }
 
+    /** The filters the app sets up for each band: their frequencies (the labels are 62.5, 250, 1000, 4000 and 16000 Hz) and the Q 2896 / 4096 it gives all of them. */
+    override val eqBaseBands: List<EqBand>
+        get() = if (eq5) EQ5_FILTER_HZ.map { EqBand(it, EQ5_Q / 4096.0, 0.0) } else emptyList()
+
+    /** The tuning last written to the earbuds' filters, null while the app's own are still in place. */
+    private var eq5Tune: List<EqBandTune>? = null
+
+    override fun eqTunedCurve(gains: List<Double>, tune: List<EqBandTune>): List<ByteArray>? =
+        if (eq5 && tune.size == 5) eq5Curve(gains, tune) else null
+
     /** The messages that set the band [gains] (dB), or null while the earbuds have not said what they hold or the product has no equalizer. */
-    private fun eq5Curve(gains: List<Double>): List<ByteArray>? {
+    private fun eq5Curve(gains: List<Double>, tune: List<EqBandTune>? = null): List<ByteArray>? {
         val param = prop(PROP_EQ5_PARAM) ?: return null
         val group = prop(PROP_EQ5_GROUP) ?: return null
         if (gains.size != 5) return null
         val clipped = gains.map { it.coerceIn(eqMinDb, eqMaxDb) }
         val out = mutableListOf<ByteArray>()
-        if (!eq5Ready) {
-            // The app sets each band's filter type, Q and frequency when it opens the equalizer.
+        // The filter parameters go when the equalizer opens, and again whenever a band's frequency or Q is not what was last written.
+        val want = tune ?: eq5Tune ?: eqBaseBands.map { EqBandTune(it.hz, it.q) }
+        if (!eq5Ready || want != eq5Tune) {
+            // The app sets each band's filter type, Q and frequency when it opens the equalizer; later only the bands that were moved.
             for (n in 0..4) {
-                for ((id, value) in listOf(eq5Id(n, 0) to (if (n < 2) 5 else 11), eq5Id(n, 3) to 2896, eq5Id(n, 1) to 3 * EQ5_FILTER_HZ[n])) {
+                if (eq5Ready && want[n] == eq5Tune?.getOrNull(n)) continue
+                val q = kotlin.math.round(want[n].q * 4096).toInt().coerceIn(0, 0xFFFF)
+                val f = (3 * want[n].hz).coerceIn(0, 0xFFFF)
+                for ((id, value) in listOf(eq5Id(n, 0) to (if (n < 2) 5 else 11), eq5Id(n, 3) to q, eq5Id(n, 1) to f)) {
                     out += frame(param.setVendor ?: return null, param.set ?: return null, u16(id) + u16(value) + byteArrayOf(0))
                 }
             }
             eq5Ready = true
+            eq5Tune = want
         }
         // The equalizer must be on (`Sound_EQControl` 1).
         if (u8(PROP_EQ_CONTROL) != 1) prop(PROP_EQ_CONTROL)?.let { c ->
@@ -489,6 +513,7 @@ public class Gaia2Session(public val model: Gaia2Model, private val ble: Boolean
         /** The IE 80S BT's bands as Smart Control labels them (62.5, 250, 1000, 4000, 16000 Hz) and the filter frequencies it sets (32, 125, 500, 2000, 8000). */
         private val EQ5_HZ = listOf(63, 250, 1000, 4000, 16000)
         private val EQ5_FILTER_HZ = listOf(32, 125, 500, 2000, 8000)
+        private const val EQ5_Q = 2896
 
         /** The pre-gain of the firmware from 0.9.0 (`preGainNeutral`); the older firmware uses -2, which the product files do not let PairFree tell apart. */
         private const val EQ5_PRE_GAIN = -6.0

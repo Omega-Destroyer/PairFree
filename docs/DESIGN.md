@@ -248,6 +248,9 @@ change both (`BandEq.eqTuning`, `eqTunedFrames`; `protocol/EqTuning.kt`):
 | Skullcandy | Bragi's parametric equalizer, where it has five bands | 0.1 to 10 | the same defaults |
 | QCY | the models whose control panel gives a Q and that answer for their parametric equalizer | 0.1 to 10 | defaults are the panel's frequencies and Q |
 | Dell | every product with an equalizer | 0.1 to 10 | Airoha stored settings, as the vendor app writes them; defaults are its five bands at Q 1 |
+| Jabra | the models on the Gnp channel (`13/7D`; the older Qualcomm GAIA models write gains only) | 0.25 to 8 (its device definitions) | defaults are the bands the earbuds first reported (see below) |
+| Moondrop | the earbuds with the GAIA equalizer (feature 5), Airoha ones included | 0.1 to 10 | defaults are the bands the earbuds first reported; the filter byte stays as reported |
+| Sennheiser | the IE 80S BT's five filters (Gaia v2) | 0.25 to 8 | defaults are the app's own: filters at 32, 125, 500, 2000 and 8000 Hz, Q 0.707; only moved bands are written again |
 | Fairphone | Fairbuds 2 and XL | 0.1 to 10 | defaults are the Fairbuds app's five bands (Q 1 on the Fairbuds 2, 0.7 on the XL); the original Fairbuds fix the frequencies |
 
 On Airoha's chips (JBL and Skullcandy) the curve is kept in the earbuds' stored settings. PairFree writes the same keys, in the same layout, as the
@@ -257,7 +260,9 @@ the screen allows.
 **Defaults are the vendor app's flat curve, never what the earbuds report** (owner, 2026-11-29): what they report may be the user's own earlier
 change. Where the earbuds keep whatever bands they were last given (QCY, Skullcandy's BES and Bragi models; `BandEq.eqWritesBands`), every curve is
 written with all of them, preset curves included. Jabra's app has no flat curve of its own (it writes back whatever the earbuds report, and its device
-definitions give only ranges: 20 Hz to 20 kHz, Q 0.25 to 8), so Jabra's bands stay fixed.
+definitions give only ranges: 20 Hz to 20 kHz, Q 0.25 to 8), and neither has Moondrop's: owner, 2026-12-20, "anywhere the buds supported a Q value, ensure that the
+parametric EQ can be used", so for those two the defaults are the bands the earbuds first reported on the connection (a later report does not replace them), and the
+earbuds are written with all bands.
 
 Soundcore's parametric `03 8A` write carries a frequency and a Q per filter, and every model with it except the Space 2 Pro may be tuned: the Soundcore app's own custom curve is always its eight bands (100 Hz to 12.8 kHz, Q 0.7; `CmmBtCmdService.j5`), but a Liberty 5 Pro's owner used the tuning before 0.24.2 (issue #342). A tone test on the Space 2 Pro (issue #276) showed those headphones keep the app's frequencies and take only the gains, so the Space 2 Pro (`SoundcoreNormalizedBandEq.FIXED_BANDS`) stays fixed; the Pro Max, the same line but untested, is tuned until a report says otherwise (owner, 2026-12-17: a model that a user reports as ignoring it is added to `FIXED_BANDS` one at a time). Every other Soundcore equalizer sends gains at the earbuds' own fixed bands.
 
@@ -273,8 +278,10 @@ Soundcore's parametric `03 8A` write carries a frequency and a Q per filter, and
 Not offered, and why:
 
 - JBL's older `41` writes: the app sends the user's curve as a graphic equalizer.
-- Jabra (no defaults in the app, see above; its older GAIA models write gains only), Cambridge (gains only), Huawei, OnePlus (no Q), Sony, Samsung, Pixel, Sennheiser, Bose, QCY's models
-  without a parametric equalizer and Soundcore's other models (gains only).
+- Jabra's older GAIA models, Cambridge, KZ, Beyerdynamic, Yandex, Huawei, Xiaomi (frequency and gain only), OnePlus (no Q), Sony, Samsung, Pixel, Bose, the other
+  Sennheiser products (their shelves are calculated), Teufel (a pad of three bands), QCY's models without a parametric equalizer and Soundcore's other models:
+  their writes carry gains only, or a calculated shape (checked 2026-12-20 in each session's EQ write). Moondrop's USB products (the SPV and Jiu protocols carry
+  frequency and Q) have no Android route, so the Sound tab never reaches them.
 
 The gains on screen are the user's, on top of the model's base curve, the way the
 official app does it, so 0 dB on every band is the earbuds' own tuning (the Stock

@@ -9312,9 +9312,27 @@
       "models": [
         "WH-1000XM4"
       ],
-      "status": "open",
-      "what": "2026-12-18 (issue #444, PairFree 0.30.0, Pixel 11 Pro Fold): PairFree's recording from Sony's app reports 'model not matched' for the WH-1000XM4 (table_set null in data/sony/devices.json, source gadgetbridge), and the reporter says the two-device (multipoint) switch cannot be changed from PairFree: it keeps showing the state Sony's app left. The recording holds the connect_get_protocol_info, capability, support function (17 71 38 62 f5 81 51 a1 e1 e2 d2 f6 d1 f4 f3 39 12 13 11 30 c1 14 22 21), EQ and NC/ASM exchanges.",
-      "needs": "Read the recording and Sony's app for the XM4's table set, set it in data/sony/devices.json and check the multipoint write and read-back."
+      "status": "needs-report",
+      "what": "2026-12-18 (issue #444, PairFree 0.30.0, Pixel 11 Pro Fold): PairFree's recording from Sony's app reports 'model not matched' for the WH-1000XM4 (table_set null in data/sony/devices.json, source gadgetbridge), and the reporter says the two-device (multipoint) switch cannot be changed from PairFree: it keeps showing the state Sony's app left. The recording holds the connect_get_protocol_info, capability, support function (17 71 38 62 f5 81 51 a1 e1 e2 d2 f6 d1 f4 f3 39 12 13 11 30 c1 14 22 21), EQ and NC/ASM exchanges. Checked 2026-12-20: the model is now listed with its table set (1, from the 4-byte reply) and the recording's replies are a test; PairFree's read and write of the switch match Sony's set 1 layout as far as the recording shows, but it holds no write, so why the earbuds keep their state after PairFree's write is not known.",
+      "needs": "A recording of Sony's app (Record from the official app) while the two-devices switch is turned off and on again, which shows the write the earbuds accept; and PairFree's connection report taken after trying the switch.",
+      "read": [
+        {
+          "path": "data/sony/reports/WH-1000XM4_3.0.1.txt",
+          "what": "The recording of Sony's app (issue #444): the earbuds answer the protocol request with 4 bytes (01 00 70 00, set 1) and list functions D1 and D2, whose capability replies are set 1's layout (title MULTIPOINT_SETTING, summary, setting type 1) and whose value reads 01 01; it holds no write of the switch, because the reporter did not toggle it in Sony's app while recording."
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/sony/SonySession.kt",
+          "what": "readGeneralCapability, readGeneralParam and generalSet: for set 1 they read that capability and value and write D8 type 01 on/off. SonyTest.theXm4TwoDevicesSwitchIsReadAndWrittenInSetOnesLayout feeds the recording's replies and gets the switch on, then the write D8 D2 01 00."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research",
+          "glob": "^sony-v1-functions\\.txt$",
+          "pattern": "GENERAL_SETTING",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "moondrop-mirage-detected-no-controls",

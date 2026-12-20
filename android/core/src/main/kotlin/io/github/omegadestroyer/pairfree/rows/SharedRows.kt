@@ -710,6 +710,8 @@ object SharedRows {
             "hw_game_mode" to listOf("setting_hw_game_mode"),
             "hw_general" to listOf("setting_hw_general"),
             "hw_gesture_off" to listOf("setting_hw_gesture_off"),
+            "hw_intelligent" to listOf("setting_hw_intelligent"),
+            "hw_moderate" to listOf("setting_hw_moderate"),
             "hw_next_track" to listOf("setting_hw_next_track"),
             "hw_off_anc" to listOf("setting_hw_off_anc"),
             "hw_off_anc_aware" to listOf("setting_hw_off_anc_aware"),

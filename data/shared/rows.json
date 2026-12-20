@@ -1308,6 +1308,12 @@
     "hw_general": [
       "setting_hw_general"
     ],
+    "hw_intelligent": [
+      "setting_hw_intelligent"
+    ],
+    "hw_moderate": [
+      "setting_hw_moderate"
+    ],
     "hw_gesture_off": [
       "setting_hw_gesture_off"
     ],

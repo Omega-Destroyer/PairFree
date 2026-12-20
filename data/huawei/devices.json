@@ -2254,6 +2254,32 @@
           255
         ]
       }
+    },
+    {
+      "name": "HONOR Earbuds 3 Pro",
+      "id": "IRO-T10",
+      "form": "EARBUDS",
+      "source": "user_recording",
+      "features": [
+        "modern_battery",
+        "anc",
+        "honor_levels",
+        "double",
+        "wear",
+        "fit"
+      ],
+      "aliases": [
+        "HONOR Earbuds 3 Pro"
+      ],
+      "gestures": {
+        "double": [
+          1,
+          2,
+          7,
+          0,
+          255
+        ]
+      }
     }
   ]
 }

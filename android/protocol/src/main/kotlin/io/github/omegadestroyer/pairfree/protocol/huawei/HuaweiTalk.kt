@@ -365,6 +365,8 @@ public class HuaweiTalk(private val product: HuaweiProduct, clock: () -> HuaweiC
     }
 
     private fun noiseLevels(mode: Int?): Map<Int, String> = when {
+        // HONOR AI Space's levels on the Earbuds 3 Pro (issue #443, the user's recording): Cozy 0, Moderate 1, Ultra 2, Intelligent 3.
+        mode == 1 && product.has("honor_levels") -> mapOf(0 to "hw_cozy", 1 to "hw_moderate", 2 to "hw_ultra", 3 to "hw_intelligent")
         mode == 1 && product.has("alt_levels") -> mapOf(1 to "hw_dynamic", 0 to "hw_cozy", 2 to "hw_general", 3 to "hw_ultra")
         mode == 1 && product.has("anc_levels") -> buildMap {
             if (product.has("dynamic")) put(3, if (product.name == "FreeBuds Pro 5") "hw_dual_engine" else "hw_dynamic")
@@ -414,7 +416,12 @@ public class HuaweiTalk(private val product: HuaweiProduct, clock: () -> HuaweiC
     override fun set(command: Command, value: Int): List<HuaweiPacket>? {
         val read = activeNoiseRead() ?: return null
         if (command != Command.ANC_MODE || !state.supports(command) || value !in product.noiseModes) return null
-        val data = if (read == HuaweiCommand.NOISE_READ) byteArrayOf(value.toByte(), 0xff.toByte()) else byteArrayOf(value.toByte())
+        val data = when {
+            read != HuaweiCommand.NOISE_READ -> byteArrayOf(value.toByte())
+            // HONOR's app writes the level too: the one in use for noise cancelling, and 2 for the other two modes (issue #443).
+            product.has("honor_levels") -> byteArrayOf(value.toByte(), if (value == 1) (reports[HuaweiCommand.NOISE_READ]?.field(1)?.getOrNull(0)?.toInt()?.takeIf { it in 0..3 } ?: 0).toByte() else 2)
+            else -> byteArrayOf(value.toByte(), 0xff.toByte())
+        }
         return respond(huaweiPacket(HuaweiCommand.NOISE_SET, listOf(HuaweiTlv(1, data))), read)
     }
 
@@ -562,7 +569,9 @@ public class HuaweiTalk(private val product: HuaweiProduct, clock: () -> HuaweiC
                 if (packet.fields.size != 1 || mode == null || data.isEmpty()) return false
                 val next = data[0].toInt()
                 next in product.noiseModes && when (activeNoiseRead()) {
-                    HuaweiCommand.NOISE_READ -> data.size == 2 && ((data[1].toInt() == -1) || (next == mode && data[1].toInt() in noiseLevels(mode)))
+                    HuaweiCommand.NOISE_READ -> data.size == 2 && if (product.has("honor_levels")) {
+                        if (next == 1) data[1].toInt() in noiseLevels(1) else data[1].toInt() == 2
+                    } else ((data[1].toInt() == -1) || (next == mode && data[1].toInt() in noiseLevels(mode)))
                     HuaweiCommand.LEGACY_NOISE_READ -> data.size == 1
                     else -> false
                 }

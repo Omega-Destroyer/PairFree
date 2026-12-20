@@ -66,6 +66,19 @@ class HuaweiTest {
         assertNull(Identify.maker("HUAWEI Watch", listOf("00001101-0000-1000-8000-00805F9B34FB")))
     }
 
+    /** Issue #443: the writes and reads HONOR AI Space made on an Earbuds 3 Pro, from the user's recording. */
+    @Test fun theHonorEarbuds3ProWritesTheModeAndTheLevelAsHonorsAppDoes() {
+        val buds = talk("HONOR Earbuds 3 Pro")
+        buds.receive(huaweiPacket(0x2b2a, listOf(HuaweiTlv(1, byteArrayOf(3, 1)))))
+        assertEquals(1, buds.state.number(Command.ANC_MODE))
+        val levels = buds.groups.flatMap { it.settings }.filterIsInstance<Setting.Choice>().first { it.key == "noise_strength" }
+        assertEquals(listOf("hw_cozy", "hw_moderate", "hw_ultra", "hw_intelligent"), levels.options)
+        assertEquals("hw_intelligent", levels.value)
+        assertArrayEquals(byteArrayOf(0, 2), buds.set(Command.ANC_MODE, 0)!!.single().field(1))
+        assertArrayEquals(byteArrayOf(2, 2), buds.set(Command.ANC_MODE, 2)!!.single().field(1))
+        assertArrayEquals(byteArrayOf(1, 3), buds.set(Command.ANC_MODE, 1)!!.single().field(1))
+    }
+
     @Test fun legacyAndModernAncWritesHaveDifferentLayouts() {
         val shark = talk("FreeBuds 3")
         assertNull(shark.set(Command.ANC_MODE, 1))

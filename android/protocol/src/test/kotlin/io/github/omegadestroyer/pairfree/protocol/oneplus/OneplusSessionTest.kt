@@ -60,6 +60,16 @@ class OneplusSessionTest {
     }
 
     @Test
+    fun aCaseThatReadsZeroWhileBothEarbudsAreOutIsNotShownAsEmpty() {
+        // Issue #452 (Nord Buds 3 Pro): the case reads 0 with both earbuds out; realme Link shows the case only for 1 to 100.
+        val s = budsPro2()
+        s.start()
+        assertTrue(s.receive(reply(0x0106, 0, 3, 1, 80, 2, 85, 3, 0)))
+        assertEquals(Value.Number(null), s.state.values[Command.BATTERY_CASE])
+        assertEquals(Value.Number(80), s.state.values[Command.BATTERY_LEFT])
+    }
+
+    @Test
     fun theWritesMatchWhatHeyMelodySent() {
         val s = budsPro2()
         s.start()

@@ -2917,6 +2917,9 @@
    ],
    "brand": "realme",
    "hidden": false,
+   "reports": [
+    "data/oneplus/reports/realmeBudsAir7_064812_0.30.0.txt"
+   ],
    "transport": "spp",
    "form": "tws",
    "noise": [
@@ -4932,6 +4935,9 @@
    ],
    "brand": "realme",
    "hidden": false,
+   "reports": [
+    "data/oneplus/reports/realmeBudsT200Lite_065052_0.30.0.txt"
+   ],
    "transport": "spp",
    "form": "tws",
    "noise_write_type": 1,

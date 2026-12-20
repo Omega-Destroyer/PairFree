@@ -4604,6 +4604,9 @@
    ],
    "brand": "OnePlus",
    "hidden": false,
+   "reports": [
+    "data/oneplus/reports/OnePlusNordBuds3Pro_064414_0.30.0.txt"
+   ],
    "noise": [
     {
      "index": 1,

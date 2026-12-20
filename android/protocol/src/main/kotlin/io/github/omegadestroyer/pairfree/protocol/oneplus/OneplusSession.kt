@@ -271,7 +271,8 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
         for (b in list) when (b.type) {
             1 -> values[Command.BATTERY_LEFT] = Value.Number(b.percent)
             2 -> values[Command.BATTERY_RIGHT] = Value.Number(b.percent)
-            3 -> values[Command.BATTERY_CASE] = Value.Number(b.percent)
+            // realme Link shows the case only for 1 to 100 (BatteryGroupItemView); the case reads 0 while both earbuds are out (issue #452).
+            3 -> values[Command.BATTERY_CASE] = Value.Number(b.percent.takeIf { it in 1..100 })
         }
         state = state.copy(values = state.values + values)
     }

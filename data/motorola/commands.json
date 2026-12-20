@@ -1,5 +1,5 @@
 {
- "_about": "Motorola (Moto Buds) tables for the Motorola MIPP PDU protocol, written from Moto Buds 2.001.01.24 and docs/motorola/: wire constants, feature ids, the 105 PDU opcodes, the eight bundled models and the app value tables. Not tried on any device.",
+ "_about": "Motorola (Moto Buds) tables for the Motorola MIPP PDU protocol, written from Moto Buds 2.001.01.24 and docs/motorola/: wire constants, feature ids, the 105 PDU opcodes, the eight bundled models and the app value tables. Tried on one pair: a moto buds 2's device report (issue #315, 0.30.0) shows the connection, the battery and 18 settings read.",
  "wire": {
   "SPP_UUID": "fc9d9fe0-4899-11ee-be56-0242ac120002",
   "OTA_UUID": "66666666-6666-6666-6666-666666666666",
@@ -1038,7 +1038,7 @@
    "five_band": false,
    "colour_id": 0,
    "transport": "Classic Bluetooth RFCOMM (SPP fc9d9fe0-4899-11ee-be56-0242ac120002); BLE GATT (kmp_ble) not built",
-   "tested": false
+   "tested": true
   },
   {
    "name": "Moto Buds",

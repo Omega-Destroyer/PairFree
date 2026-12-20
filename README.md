@@ -145,7 +145,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [1MORE](docs/devices/1more.md) | 48 | — |
 | [EarFun](docs/devices/earfun.md) | 27 | — |
 | [Cambridge Audio](docs/devices/cambridge.md) | 8 | — |
-| [OnePlus, OPPO and realme](docs/devices/oneplus.md) | 119 | OPPO Enco Buds2 Pro, OnePlus Buds 4, realme Buds T310 |
+| [OnePlus, OPPO and realme](docs/devices/oneplus.md) | 119 | OPPO Enco Buds2 Pro, OnePlus Buds 4, OnePlus Nord Buds 3 Pro, realme Buds Air7, realme Buds T200 Lite, realme Buds T310 |
 | [Sennheiser](docs/devices/sennheiser.md) | 29 | Momentum 5 Wireless |
 | [Jabra](docs/devices/jabra.md) | 34 | Jabra Elite 7 Active, Jabra Elite Active 75t |
 | [Skullcandy](docs/devices/skullcandy.md) | 56 | — |
@@ -157,10 +157,10 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Yandex](docs/devices/yandex.md) | 1 | — |
 | [Beyerdynamic](docs/devices/beyerdynamic.md) | 22 | — |
 | [Teufel](docs/devices/teufel.md) | 24 | — |
-| [Motorola](docs/devices/motorola.md) | 8 | — |
+| [Motorola](docs/devices/motorola.md) | 8 | moto buds 2 |
 | [KZ](docs/devices/kz.md) | 2 | — |
 | [Xiaomi](docs/devices/xiaomi.md) | 36 | — |
-| **Total: 28 brands** | **1300** | **56 tried** |
+| **Total: 28 brands** | **1300** | **60 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model

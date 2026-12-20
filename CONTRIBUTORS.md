@@ -95,6 +95,10 @@ The project's own readings come from its owner's SOUNDPEATS H3 and Air5 Pro+ and
 | [@merlinschumacher](https://github.com/merlinschumacher) | Bose NC 700 | The request for the paired device list and the confirmation that it works ([#71](https://github.com/Omega-Destroyer/PairFree/issues/71)) |
 | [@Kamika242](https://github.com/Kamika242) | OPPO Enco Buds2 Pro | The connection report that showed which service these earbuds list, and the test of the fix ([#78](https://github.com/Omega-Destroyer/PairFree/issues/78)) |
 | [@Deepakraj1207](https://github.com/Deepakraj1207) | realme Buds T310 | A device report listing the earbuds ([#289](https://github.com/Omega-Destroyer/PairFree/issues/289)) and the confirmation that they work in 0.30.0 |
+| [@Traggikk](https://github.com/Traggikk) | realme Buds Air7 | A device report and the check that its settings and sound work in 0.30.0 ([#405](https://github.com/Omega-Destroyer/PairFree/issues/405)) |
+| [@surSD1](https://github.com/surSD1) | realme Buds T200 Lite | A device report and the confirmation that everything works in 0.30.0 ([#170](https://github.com/Omega-Destroyer/PairFree/issues/170)) |
+| [@Ritarup](https://github.com/Ritarup) | OnePlus Nord Buds 3 Pro | A device report from Windows with every setting tried, and the case battery that read 0% with both earbuds out ([#452](https://github.com/Omega-Destroyer/PairFree/issues/452)) |
+| [@spandandas1993](https://github.com/spandandas1993) | moto buds 2 | A device report from 0.30.0 showing the connection, the battery and 18 settings read ([#315](https://github.com/Omega-Destroyer/PairFree/issues/315)) |
 | A contributor who wishes to remain anonymous | Baseus Bowie MH1 | Captures of the Baseus app with the headphones and a utility that controls them, which settled the Bowie MH1's serial route, replies and equalizer |
 
 ## Translations

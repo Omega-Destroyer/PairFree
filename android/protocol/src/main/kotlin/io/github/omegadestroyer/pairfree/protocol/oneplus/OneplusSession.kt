@@ -175,7 +175,11 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
             if (p.command == OneplusCommand.EVENT) earScanEvent(p.payload)
             // A noise change pushed by the earbuds (event 3, HeyMelody's NotificationCommandManager): `03, 01, type, bitmap...` is the current mode
             // in CurrentNoiseModeInfo's layout, `03, 02, type, value...` the long press's cycle; both laid out as the 010C reply after its status byte.
-            if (p.command == OneplusCommand.EVENT && p.payload.firstOrNull()?.toInt() == NOISE_EVENT) noise(p.payload)
+            if (p.command == OneplusCommand.EVENT && p.payload.firstOrNull()?.toInt() == NOISE_EVENT) {
+                // The realme Buds T200 push `03, 01, bitmap` with no type byte (issue #434, read back by 010C 01 01 each time): the mode's type is the one in use.
+                val d = p.payload
+                noise(if (d.size == SHORT_NOISE_PUSH && d[1].toInt() == 1) byteArrayOf(d[0], d[1], noiseType.toByte(), d[2]) else d)
+            }
             // The earbuds announce a changed custom equalizer list unasked (command 0506, no status byte).
             if (p.command == OneplusCommand.CUSTOM_EQ_NOTIFY) customEqs = parseCustomEqs(p.payload, 0) ?: customEqs
             return
@@ -899,6 +903,7 @@ public class OneplusSession(public val model: OneplusModel?) : BandEq, FitTest {
         private const val BITMAP_TYPE = 1
         private const val WIDE_BITMAP_TYPE = 5
         private const val NOISE_MIN = 4
+        private const val SHORT_NOISE_PUSH = 3
         private const val PRODUCT_SIZE = 4
 
         public val ALLOWED: Set<Int> = setOf(

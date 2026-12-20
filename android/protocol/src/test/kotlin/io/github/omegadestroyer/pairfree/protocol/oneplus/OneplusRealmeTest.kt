@@ -1,9 +1,11 @@
 package io.github.omegadestroyer.pairfree.protocol.oneplus
 
+import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNotEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -141,5 +143,18 @@ class OneplusRealmeTest {
         oneplus.receive(reply(0x011A, 0, 1))
         assertTrue(oneplus.groups.none { it.key == "oneplus_personal_noise" })
         assertNull(oneplus.change(SettingChange.Press(OneplusSession.PERSONAL_TEST_KEY)))
+    }
+
+    /** Issue #434: a realme Buds T200 pushes its noise mode as `03 01 bitmap`, without the type byte. */
+    @Test fun aNoisePushWithoutTheTypeByteIsTheCurrentMode() {
+        val s = OneplusSession(OneplusModels.byId("065452"))
+        assertNotNull(s.model)
+        s.receive(reply(0x010C, 0, 1, 1, 0x01))
+        val off = s.state.values[Command.ANC_MODE]
+        s.receive(OneplusPacket(0x0204, 0xFF, byteArrayOf(3, 1, 0x08)).bytes())
+        val cancelling = s.state.values[Command.ANC_MODE]
+        assertNotEquals(off, cancelling)
+        s.receive(OneplusPacket(0x0204, 0xFF, byteArrayOf(3, 1, 0x01)).bytes())
+        assertEquals(off, s.state.values[Command.ANC_MODE])
     }
 }

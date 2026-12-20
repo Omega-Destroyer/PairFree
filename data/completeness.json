@@ -9382,9 +9382,8 @@
       "models": [
         "realme Buds T200"
       ],
-      "status": "open",
-      "what": "2026-12-17 (issue #434, PairFree 0.30.0 on Linux and on Android 17): a noise mode changed on the earbud itself is not shown until the app is reopened; the reporter found a 3-byte push from the earbuds that the shared protocol code drops.",
-      "needs": "Read the OnePlus session's handling of the earbuds' unasked noise message and realme Link's parser for it."
+      "status": "built",
+      "what": "2026-12-17 (issue #434, PairFree 0.30.0 on Linux and on Android 17): a noise mode changed on the earbud itself is not shown until the app is reopened; the reporter found a 3-byte push from the earbuds that the shared protocol code drops. Built 2026-12-20: a 3-byte push `03 01 bitmap` is taken as the current mode with the type in use (OneplusSession.apply; OneplusRealmeTest). Unconfirmed on the earbuds, from the reporter's capture (010C read-backs matched each push); the unasked 050E frame stays unread."
     },
     {
       "id": "qcy-c50i-switches-off-and-sleep-mode",

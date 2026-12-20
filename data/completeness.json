@@ -9639,9 +9639,8 @@
       "models": [
         "HONOR Earbuds 3 Pro (IRO-T10)"
       ],
-      "status": "open",
-      "what": "Issue #443's trace shows controls HONOR AI Space has on the Earbuds 3 Pro that PairFree does not yet build: touch and hold as one setting for both earbuds (2b16 writes 01=0a 02=ff for noise control, 01=ff 02=ff for none), the cycle of noise modes (2b18 written with the same value in tags 1 and 2; read 2b19), dual-connect (2b2f is the write and 2b2e the read on this model, the other way round from commands.json), find earbuds (2b73/2b74/2b76/2b77), AI Awareness Mode (2b69 switch, 2b64 time 05/0a/1e, reads 2b63) and the paired devices (2b33 list, 2b31 preferred, 2b34 connect, ids of 32 bytes plus the name).",
-      "needs": "Build each from the trace with its own tests (HuaweiTalk, HuaweiControls); the paired-devices list needs the 32-byte id layout from the trace's raw frames."
+      "status": "built",
+      "what": "Issue #443's trace shows controls HONOR AI Space has on the Earbuds 3 Pro that PairFree does not yet build: touch and hold as one setting for both earbuds (2b16 writes 01=0a 02=ff for noise control, 01=ff 02=ff for none), the cycle of noise modes (2b18 written with the same value in tags 1 and 2; read 2b19), dual-connect (2b2f is the write and 2b2e the read on this model, the other way round from commands.json), find earbuds (2b73/2b74/2b76/2b77), AI Awareness Mode (2b69 switch, 2b64 time 05/0a/1e, reads 2b63) and the paired devices (2b33 list, 2b31 preferred, 2b34 connect, ids of 32 bytes plus the name). Built 2026-12-20 from the trace (HuaweiTest): the hold setting for both earbuds (written as the value and FF), the noise modes it cycles (the same value in both tags), the two devices switch (read 2b2e, written 2b2f), find earbuds (2b73, state 2b76 and push 2b77) and connecting or disconnecting a paired device (2b33 list, 2b34). Not built, in honor-earbuds-3-pro-awareness-preferred."
     },
     {
       "id": "realme-buds-t500-pro-loop-bass-windows",
@@ -9696,6 +9695,31 @@
       ],
       "what": "The C50i's LE link ends with status 8 (connection timeout) 8 to 60 seconds after each connection in the report of issue #131, 0.30.0, Galaxy Z Fold, Android 17. Whether it is the phone's radio, the earbuds, or PairFree's traffic (the other QCY LE models in reports stay up) is not shown by the log.",
       "needs": "A second report of a C50i on another phone, and a debug build's Logcat (adb logcat -s PairFree) of one connection, to see whether the drop follows a message."
+    },
+    {
+      "id": "honor-earbuds-3-pro-awareness-preferred",
+      "brand": "huawei",
+      "models": [
+        "HONOR Earbuds 3 Pro (IRO-T10)"
+      ],
+      "status": "needs-report",
+      "reported": "issue #443, 2026-12-20",
+      "read": [
+        {
+          "path": "X:/Coding/PairFree/PairFree/data/huawei/devices.json",
+          "what": "The model's entry and the commands of the trace PairFree builds; the trace of issue #443 (read in full on 2026-12-20) gives AI Awareness Mode as a switch written 2b69 (answered, then pushed as 2b6a) and a time written 2b64 and read 2b63, but no read that returns the switch (2b66 and 2b61 were not answered), and the preferred device as a write 2b31 only (its read is not in it)."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/huawei",
+          "glob": "^HonorPeers\\.kt$",
+          "pattern": "2b31",
+          "expect": "some"
+        }
+      ],
+      "what": "HONOR AI Space's AI Awareness Mode (the media turns down while you speak: switch 2b69, resume time 05, 0a or 1e seconds in 2b64, read 2b63) and the preferred device (2b31, with 01=01 for Auto) are not built: the trace has no read of the switch's state and none of the preferred device, so a row could not show what the earbuds hold.",
+      "needs": "A recording of HONOR AI Space (or the connection report of a debug build) taken when the AI Awareness screen and the paired devices screen are opened on an Earbuds 3 Pro that has the switch on and a preferred device set, so the reads show."
     }
   ]
 }

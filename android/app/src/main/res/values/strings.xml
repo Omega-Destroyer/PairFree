@@ -2529,6 +2529,7 @@
     <string name="setting_hw_hold_right">Press and hold, right earbud</string>
     <string name="setting_hw_hold_call">Press and hold during calls</string>
     <string name="setting_hw_hold">Press and hold</string>
+    <string name="setting_hw_cycle">Noise modes to cycle</string>
     <string name="setting_hw_cycle_left">Noise modes to cycle, left earbud</string>
     <string name="setting_hw_cycle_right">Noise modes to cycle, right earbud</string>
     <string name="setting_hw_power_tap">Double press the power button</string>

@@ -94,7 +94,12 @@
     "QUALITY_READ": 11171,
     "LIGHT": 11182,
     "CASE_SOUND": 11185,
-    "KEYED_SETTING": 11188
+    "KEYED_SETTING": 11188,
+    "HONOR_FIND": 11123,
+    "HONOR_FIND_STATE": 11126,
+    "HONOR_FIND_EVENT": 11127,
+    "HONOR_PEER_LIST": 11059,
+    "HONOR_PEER_EXECUTE": 11060
   },
   "never": {
     "FACTORY_RESET": 269,
@@ -187,6 +192,11 @@
     "LIGHT": "Audio Connect",
     "SCENE_DETECTION_READ": "Audio Connect",
     "SCENE_DETECTION_SET": "Audio Connect",
-    "LOCAL_ADDRESS": "Audio Connect"
+    "LOCAL_ADDRESS": "Audio Connect",
+    "HONOR_FIND": "HONOR AI Space recording (issue #443)",
+    "HONOR_FIND_STATE": "HONOR AI Space recording (issue #443)",
+    "HONOR_FIND_EVENT": "HONOR AI Space recording (issue #443)",
+    "HONOR_PEER_LIST": "HONOR AI Space recording (issue #443)",
+    "HONOR_PEER_EXECUTE": "HONOR AI Space recording (issue #443)"
   }
 }

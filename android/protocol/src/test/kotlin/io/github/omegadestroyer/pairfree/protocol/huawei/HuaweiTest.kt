@@ -79,6 +79,69 @@ class HuaweiTest {
         assertArrayEquals(byteArrayOf(1, 3), buds.set(Command.ANC_MODE, 1)!!.single().field(1))
     }
 
+    /** Issue #443: the rest of the user's trace of HONOR AI Space on the Earbuds 3 Pro. */
+    @Test fun theHonorEarbuds3ProHoldCycleTwoDevicesAndFindAreWrittenAsHonorsAppDoes() {
+        val buds = talk("HONOR Earbuds 3 Pro")
+        fun rows() = buds.groups.flatMap { it.settings }.associateBy { it.key }
+        buds.receive(huaweiPacket(0x2b17, listOf(HuaweiTlv(1, byteArrayOf(0x0a)), HuaweiTlv(2, byteArrayOf(0x0a)))))
+        assertEquals("hw_cycle_noise", (rows().getValue("hw_hold") as Setting.Choice).value)
+        val none = buds.change(SettingChange.Choice("hw_hold", "hw_gesture_off"))!!.single()
+        assertEquals(0x2b16, none.op)
+        assertArrayEquals(byteArrayOf(-1), none.field(1))
+        assertArrayEquals(byteArrayOf(-1), none.field(2))
+        assertTrue(buds.allowed(none))
+        buds.receive(huaweiPacket(0x2b17, listOf(HuaweiTlv(1, byteArrayOf(-1)), HuaweiTlv(2, byteArrayOf(-1)))))
+        val noise = buds.change(SettingChange.Choice("hw_hold", "hw_cycle_noise"))!!.single()
+        assertArrayEquals(byteArrayOf(0x0a), noise.field(1))
+        assertArrayEquals(byteArrayOf(-1), noise.field(2), "the app writes tag 2 as FF")
+        assertTrue(buds.allowed(noise))
+        // The cycle: the same value in both tags.
+        buds.receive(huaweiPacket(0x2b19, listOf(HuaweiTlv(1, byteArrayOf(1)), HuaweiTlv(2, byteArrayOf(1)))))
+        val cycle = buds.change(SettingChange.Choice("hw_cycle", "hw_off_anc_aware"))!!.single()
+        assertEquals(0x2b18, cycle.op)
+        assertArrayEquals(byteArrayOf(2), cycle.field(1))
+        assertArrayEquals(byteArrayOf(2), cycle.field(2))
+        // Two devices: read with 2b2e, written with 2b2f.
+        buds.receive(huaweiPacket(0x2b2e, listOf(HuaweiTlv(1, byteArrayOf(1)))))
+        val dual = buds.change(SettingChange.Toggle("multipoint", false))!!.single()
+        assertEquals(0x2b2f, dual.op)
+        assertArrayEquals(byteArrayOf(0), dual.field(1))
+        assertTrue(buds.allowed(dual))
+        // Find: tag 1 is the side (1 left, 2 right), tag 2 ring or stop; the push has a tag for each earbud.
+        buds.receive(huaweiPacket(0x2b77, listOf(HuaweiTlv(1, byteArrayOf(0)), HuaweiTlv(2, byteArrayOf(0)))))
+        val ring = buds.change(SettingChange.Press("hw_ring_right"))!!.single()
+        assertEquals(0x2b73, ring.op)
+        assertArrayEquals(byteArrayOf(2), ring.field(1))
+        assertArrayEquals(byteArrayOf(1), ring.field(2))
+        assertTrue(buds.allowed(ring))
+        buds.receive(huaweiPacket(0x2b77, listOf(HuaweiTlv(1, byteArrayOf(0)), HuaweiTlv(2, byteArrayOf(1)))))
+        val stop = buds.change(SettingChange.Press("hw_ring_right"))!!.single()
+        assertArrayEquals(byteArrayOf(0), stop.field(2))
+    }
+
+    /** Issue #443: the paired devices of HONOR AI Space, a tag 1 holding a tag 2 for each device. */
+    @Test fun theHonorEarbuds3ProListsItsPairedDevicesAndConnectsOneAsTheAppDoes() {
+        val buds = talk("HONOR Earbuds 3 Pro")
+        fun tlv(tag: Int, value: ByteArray) = byteArrayOf(tag.toByte(), value.size.toByte()) + value
+        fun host(name: String, seed: Int, connected: Boolean): ByteArray {
+            val id = ByteArray(32) { (seed + it).toByte() } + name.encodeToByteArray()
+            return tlv(2, tlv(3, name.encodeToByteArray()) + tlv(4, byteArrayOf(0x0c, 0x02, 0x5a)) + tlv(5, id) + tlv(6, byteArrayOf(if (connected) 1 else 0)) +
+                tlv(7, byteArrayOf(1)) + tlv(8, byteArrayOf(0)))
+        }
+        buds.receive(huaweiPacket(0x2b33, listOf(HuaweiTlv(1, host("Phone", 1, true) + host("Laptop", 50, false)))))
+        fun rows() = buds.groups.flatMap { it.settings }.filterIsInstance<Setting.Choice>().associateBy { it.key }
+        assertEquals(listOf("Laptop"), rows().getValue("hw_peer_connect").options)
+        assertEquals(listOf("Phone"), rows().getValue("hw_peer_disconnect").options)
+        val connect = buds.change(SettingChange.Choice("hw_peer_connect", "Laptop"))!!.single()
+        assertEquals(0x2b34, connect.op)
+        assertEquals(32 + "Laptop".length, connect.field(1)!!.size)
+        assertArrayEquals(byteArrayOf(1), connect.field(2))
+        assertTrue(buds.allowed(connect))
+        val unknown = huaweiPacket(0x2b34, listOf(HuaweiTlv(1, ByteArray(38)), HuaweiTlv(2, byteArrayOf(1))))
+        assertFalse(buds.allowed(unknown))
+        assertArrayEquals(byteArrayOf(0), buds.change(SettingChange.Choice("hw_peer_disconnect", "Phone"))!!.single().field(2))
+    }
+
     @Test fun legacyAndModernAncWritesHaveDifferentLayouts() {
         val shark = talk("FreeBuds 3")
         assertNull(shark.set(Command.ANC_MODE, 1))

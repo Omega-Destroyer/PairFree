@@ -1,5 +1,6 @@
 package io.github.omegadestroyer.pairfree.protocol.moondrop
 
+import io.github.omegadestroyer.pairfree.protocol.PickedFiles
 import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.Setting
@@ -368,7 +369,7 @@ class MoondropSessionTest {
         assertEquals(listOf("Moondrop Golden Ages 2", "Space Travel 2"), MoondropModels.ALL.filter { it.curation.isNotEmpty() }.map { it.name }.sorted())
         // Never sent: the firmware feature, the storage feature. The shutdown and standby timers (feature 25) are settings the app offers, so they are allowed.
         val s = MoondropSession(null)
-        for (no in listOf("001d0c01", "001d3a01 00", "001d0c02")) assertFalse(s.allowed(no.bytes()), no)
+        for (no in listOf("001d0c01", "001d3a01 00", "001d3a02 00", "001d3a03 00", "001d0c02")) assertFalse(s.allowed(no.bytes()), no)
     }
 
     @Test
@@ -487,8 +488,8 @@ class MoondropSessionTest {
         assertTrue((s.groups.first { it.key == "sleep_sounds" }.settings[0] as Setting.Toggle).on)
         s.feed("001d3b32 00 02 4142 0000 02".bytes())
         assertFalse((s.groups.first { it.key == "sleep_sounds" }.settings[0] as Setting.Toggle).on)
-        // Never sent: delete, format, the file upload.
-        for (no in listOf("001d3a20 00", "001d3a21", "001d3a01 00", "001d3a02 00", "001d3a03 00")) assertFalse(s.allowed(no.bytes()), no)
+        // Never sent: delete and format (the upload's commands are sent only by an upload).
+        for (no in listOf("001d3a20 00", "001d3a21")) assertFalse(s.allowed(no.bytes()), no)
     }
 
     @Test
@@ -587,6 +588,88 @@ class MoondropSessionTest {
         assertEquals(listOf("001c1c0200 32 03".replace("001c1c", "001d1c").replace(" ", "")), s.change(SettingChange.Toggle("moondrop_prompt_tone", false))!!.map { it.hex() })
         assertEquals(listOf("001d1c02003c03"), s.change(SettingChange.Level("moondrop_prompt_volume", 60))!!.map { it.hex() })
         assertEquals(listOf("001d1c01"), s.takeReadBacks().map { it.hex() })
+    }
+
+    private fun upload(): MoondropSession {
+        val s = with(0x1d)
+        s.feed("001d3b32 ff 00 0000 01".bytes())
+        s.feed(("001d3b10 00 02 0000 04 " + "7261696e" + " 0100 05 " + "6f6365616e").bytes())
+        s.feed(("001d3b10 01 01 0200 04 " + "77696e64").bytes())
+        return s
+    }
+
+    private fun pick(name: String, size: Int): String = PickedFiles.hold(name, ByteArray(size) { it.toByte() })
+
+    @Test
+    fun anMp3IsUploadedToTheEarbudsInChunksWithItsCrcAndTheListsAreReadAgain() {
+        val s = upload()
+        assertTrue((s.groups.first { it.key == "sleep_sounds" }.settings.first { it.key == "moondrop_upload" } as Setting.Pick).enabled)
+        // The lowest file index no list names (0, 1 and 2 are taken), the size, the name; then the earbuds' session (9) and chunk size (32).
+        val start = s.change(SettingChange.Choice("moondrop_upload", pick("/music/My Rain.mp3", 100)))!!.map { it.hex() }
+        assertEquals(listOf("001d3a01" + "0300" + "64000000" + "0b" + "4d7920526169" + "6e2e6d7033"), start)
+        assertEquals("uploading", s.uploadStatus)
+        s.feed("001d3b01 00 00 0900 2000 00 00 00 00 00".bytes())
+        val data = ByteArray(100) { it.toByte() }
+        fun chunk(seq: Int, offset: Int, length: Int) =
+            "001d3a02" + "0300" + "0900" + "%02x00".format(seq) + "%02x000000".format(offset) + "%02x00".format(length) + data.copyOfRange(offset, offset + length).hex()
+        assertEquals(listOf(chunk(0, 0, 32)), s.takeOutbox().map { it.hex() })
+        s.feed("001d3b02 00".bytes())
+        assertEquals(listOf(chunk(1, 32, 32)), s.takeOutbox().map { it.hex() })
+        s.feed("001d3b02 00".bytes())
+        assertEquals(listOf(chunk(2, 64, 32)), s.takeOutbox().map { it.hex() })
+        s.feed("001d3b02 00".bytes())
+        assertEquals(listOf(chunk(3, 96, 4)), s.takeOutbox().map { it.hex() })
+        // The last chunk is answered: END with the file's CRC-32.
+        s.feed("001d3b02 00".bytes())
+        val crc = MoondropUpload.crc32(data)
+        val end = s.takeOutbox().map { it.hex() }
+        assertEquals(listOf("001d3a03" + "0300" + "0900" + "%02x%02x%02x%02x".format(crc and 0xFF, (crc shr 8) and 0xFF, (crc shr 16) and 0xFF, (crc shr 24) and 0xFF)), end)
+        assertFalse((s.groups.first { it.key == "sleep_sounds" }.settings.first { it.key == "moondrop_upload" } as Setting.Pick).enabled)
+        s.feed("001d3b03 00".bytes())
+        assertEquals("done", s.uploadStatus)
+        assertEquals(listOf("001d3a1000", "001d3a1001"), s.takeOutbox().map { it.hex() })
+    }
+
+    @Test
+    fun theCrcIsTheStandardOne() {
+        assertEquals(0xCBF43926L, MoondropUpload.crc32("123456789".encodeToByteArray()))
+    }
+
+    @Test
+    fun anUploadWaitsForTheListsAndTakesOnlyMp3sThatAreNotThereYet() {
+        val early = with(0x1d)
+        early.feed("001d3b32 ff 00 0000 01".bytes())
+        assertEquals(emptyList<ByteArray>(), early.change(SettingChange.Choice("moondrop_upload", pick("a.mp3", 10))))
+        assertEquals("not_ready", early.uploadStatus)
+        val s = upload()
+        assertEquals(emptyList<ByteArray>(), s.change(SettingChange.Choice("moondrop_upload", pick("a.wav", 10))))
+        assertEquals("failed", s.uploadStatus)
+        assertEquals(emptyList<ByteArray>(), s.change(SettingChange.Choice("moondrop_upload", pick("rain", 10))))
+        assertEquals(emptyList<ByteArray>(), s.change(SettingChange.Choice("moondrop_upload", pick("rain.mp3", 0))))
+        assertEquals(emptyList<ByteArray>(), s.change(SettingChange.Choice("moondrop_upload", pick("x".repeat(240) + ".mp3", 10))))
+        assertEquals("name_too_long", s.uploadStatus)
+        // A name the earbuds hold is not sent over it: their list names "rain" and "ocean" without an extension, so a same-named .mp3 is a new file; a token is taken once.
+        assertNull(s.change(SettingChange.Choice("moondrop_upload", "file:99")))
+    }
+
+    @Test
+    fun anErrorAnswerEndsTheUploadWithTheAppsOwnReasonAndAbortsIt() {
+        val s = upload()
+        s.change(SettingChange.Choice("moondrop_upload", pick("a.mp3", 10)))
+        // An error packet (type 3) of the feature, its first byte the app's status: 130 is a full storage.
+        s.feed("001d3b81 82".bytes())
+        assertEquals("storage_full", s.uploadStatus)
+        assertEquals(listOf("001d3a05" + "0300" + "0000"), s.takeOutbox().map { it.hex() })
+        // A chunk that is never answered goes again twice more, then the transfer is aborted.
+        val t = upload()
+        val first = t.change(SettingChange.Choice("moondrop_upload", pick("b.mp3", 10)))!!.single()
+        assertFalse(t.unanswered(first))
+        assertEquals(listOf(first.hex()), t.takeOutbox().map { it.hex() })
+        assertFalse(t.unanswered(first))
+        assertEquals(listOf(first.hex()), t.takeOutbox().map { it.hex() })
+        t.unanswered(first)
+        assertEquals("failed", t.uploadStatus)
+        assertEquals(listOf("001d3a05" + "0300" + "0000"), t.takeOutbox().map { it.hex() })
     }
 
     @Test

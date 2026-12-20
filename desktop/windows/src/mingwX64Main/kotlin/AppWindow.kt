@@ -466,6 +466,8 @@ fun runAppWindow(settings: DesktopSettings, settingsPath: String, create: (io.gi
 
         override fun openTextFile(): String? = FileDialogs.openText(window)
 
+        override fun openFile(pattern: String): Pair<String, ByteArray>? = FileDialogs.openBytes(window, pattern)
+
         override fun saveTextFile(name: String, text: String): Boolean = FileDialogs.saveText(window, name, text)
 
         override fun copyText(text: String) {

@@ -65,6 +65,8 @@ object MoondropRows {
             "moondrop_touch_right_single" to "setting_touch_single",
             "moondrop_touch_right_triple" to "setting_touch_triple",
             "moondrop_touch_right_triple2" to "setting_moondrop_touch_triple2",
+            "moondrop_upload" to "setting_moondrop_upload",
+            "moondrop_upload_status" to "setting_moondrop_upload_status",
             "moondrop_wind" to "setting_moondrop_wind",
         ),
         groups = mapOf(
@@ -148,6 +150,16 @@ object MoondropRows {
                 "volume_down" to listOf("action_volume_down"),
                 "volume_up" to listOf("action_volume_up"),
             ),
+            "upload_status" to mapOf(
+                "done" to listOf("setting_moondrop_upload_done"),
+                "failed" to listOf("setting_moondrop_upload_failed"),
+                "file_limit" to listOf("setting_moondrop_upload_file_limit"),
+                "name_taken" to listOf("setting_moondrop_upload_name_taken"),
+                "name_too_long" to listOf("setting_moondrop_upload_name_too_long"),
+                "not_ready" to listOf("setting_moondrop_upload_not_ready"),
+                "storage_full" to listOf("setting_moondrop_upload_storage_full"),
+                "uploading" to listOf("setting_moondrop_upload_uploading"),
+            ),
         ),
         optionKeys = mapOf(
             "moondrop_anc_cycle_order" to "cycle_order",
@@ -160,6 +172,7 @@ object MoondropRows {
             "moondrop_multipoint_timeout" to "timer",
             "moondrop_power_off_timer" to "timer",
             "moondrop_standby_timer" to "timer",
+            "moondrop_upload_status" to "upload_status",
         ),
         optionPrefixes = mapOf(
             "moondrop_legacy_" to "legacy",
@@ -170,5 +183,6 @@ object MoondropRows {
             "moondrop_ldac" to ChoiceConfirm("setting_moondrop_codec_body", "setting_moondrop_codec_confirm"),
             "moondrop_lhdc" to ChoiceConfirm("setting_moondrop_codec_body", "setting_moondrop_codec_confirm"),
         ),
+        informationWords = setOf("moondrop_upload_status"),
     )
 }

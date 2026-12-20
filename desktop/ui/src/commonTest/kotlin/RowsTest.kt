@@ -38,6 +38,7 @@ class RowsTest {
         confirm = { _, _, _, run -> run() },
         askText = { _, _, _, _, done -> done("code") },
         openUrl = {},
+        pickFile = { null },
         changed = {},
     )
 

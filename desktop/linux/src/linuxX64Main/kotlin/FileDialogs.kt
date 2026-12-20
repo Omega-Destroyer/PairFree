@@ -3,6 +3,7 @@ package io.github.omegadestroyer.pairfree.linux
 import kotlinx.io.buffered
 import kotlinx.io.files.Path
 import kotlinx.io.files.SystemFileSystem
+import kotlinx.io.readByteArray
 import kotlinx.io.readString
 import kotlinx.io.writeString
 
@@ -18,6 +19,19 @@ internal object FileDialogs {
         ) ?: return null
         return try {
             SystemFileSystem.source(Path(path)).buffered().use { it.readString() }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    /** A binary file (the dialog's own filter shows every file): its name and bytes, or null. */
+    fun openBytes(): Pair<String, ByteArray>? {
+        val path = choose(
+            zenity = listOf("zenity", "--file-selection", "--title=Open"),
+            kdialog = listOf("kdialog", "--getopenfilename", "."),
+        ) ?: return null
+        return try {
+            path.substringAfterLast('/') to SystemFileSystem.source(Path(path)).buffered().use { it.readByteArray() }
         } catch (_: Exception) {
             null
         }

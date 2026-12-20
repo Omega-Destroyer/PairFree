@@ -2707,6 +2707,16 @@
     <string name="setting_moondrop_head_fixed">Fixed</string>
     <string name="setting_moondrop_head_30">30° tracking</string>
     <string name="setting_moondrop_head_full">Full angle tracking</string>
+    <string name="setting_moondrop_upload">Add a sound (MP3)</string>
+    <string name="setting_moondrop_upload_status">Last upload</string>
+    <string name="setting_moondrop_upload_uploading">Uploading</string>
+    <string name="setting_moondrop_upload_done">Done</string>
+    <string name="setting_moondrop_upload_storage_full">Not enough storage space on the earbuds</string>
+    <string name="setting_moondrop_upload_name_too_long">The file name is too long</string>
+    <string name="setting_moondrop_upload_file_limit">The earbuds hold as many files as they can</string>
+    <string name="setting_moondrop_upload_name_taken">The earbuds already hold a file of that name</string>
+    <string name="setting_moondrop_upload_not_ready">Wait until the earbuds have listed their sounds</string>
+    <string name="setting_moondrop_upload_failed">The upload failed (the file must be an MP3)</string>
     <string name="setting_moondrop_sleep_playing">White noise</string>
     <string name="setting_moondrop_sleep_volume">White noise volume</string>
     <string name="setting_moondrop_sleep_minutes">White noise timer (minutes)</string>

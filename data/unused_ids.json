@@ -1124,5 +1124,8 @@
   "xiaomi": {
     "XiaomiCommands.OP_REBOOT": "blocked: reboot is on the never-send list (a hard rule, PairFree never sends reboot without the user confirming it on screen); checked: the app's RebootDeviceCmd (opcode 3) is only called from its own restart action, which PairFree does not offer here",
     "XiaomiCommands.OP_OTA_START": "blocked: firmware update traffic is never sent (a hard rule); checked: the app's EnterUpdateModeCmd and the OTA commands 225 to 231 (com/xiaomi/aivsbluetoothsdk/protocol/rcsp/command) are the firmware update, nothing else uses them"
+  },
+  "moondrop": {
+    "MoondropCommands.UPLOAD_STATE": "blocked: the reply's first byte is a state code whose wire values are not on record (the app's enum ordinals are not the wire values, and the app uses the code only while its own uploader runs), and PairFree's upload never needs it because every message of the transfer is answered; checked: docs/moondrop/PROTOCOL.md section 14 (`vp`, `gz5.y/z`, libapp.so @0xa84ee0/@0xa62744/@0xa6252c/@0xa625ec) and data/moondrop/research/commands.json GET_UPLOAD_STATE and UPLOAD_STATE_CHANGED"
   }
 }

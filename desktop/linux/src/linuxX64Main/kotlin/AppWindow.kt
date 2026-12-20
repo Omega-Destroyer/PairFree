@@ -288,6 +288,8 @@ private class LinuxHost(
 
     override fun openTextFile(): String? = FileDialogs.openText()
 
+    override fun openFile(pattern: String): Pair<String, ByteArray>? = FileDialogs.openBytes()
+
     override fun saveTextFile(name: String, text: String): Boolean = FileDialogs.saveText(name, text)
 
     override fun openUrl(url: String) {

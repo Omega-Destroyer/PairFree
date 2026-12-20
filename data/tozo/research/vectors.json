@@ -202,17 +202,17 @@
       "status": "recorded"
     },
     {
-      "name": "recorded_aerosound6pro_set_sound_effect_bass_plus",
+      "name": "recorded_aerosound6pro_set_sound_effect_3d",
       "input": {
         "cmd": [
           16,
           19
         ],
-        "preset_id": 1,
-        "label": "Bass +"
+        "mode": 1,
+        "label": "Spatial Audio"
       },
       "bytes": "10 13 01 01 01",
-      "evidence": "Recorded from TOZO app 5.5.1 with TOZO AeroSound6 Pro (0D0E) on 0000b611-0000-1000-8000-00805f9b34fb",
+      "evidence": "Recorded from TOZO app 5.5.1 with TOZO AeroSound6 Pro (0D0E) on 0000b611-0000-1000-8000-00805f9b34fb; com.woertec.tozo.fragment.Effect3DFragment",
       "status": "recorded"
     }
   ]

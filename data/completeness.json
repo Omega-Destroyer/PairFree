@@ -4090,8 +4090,8 @@
       "models": [
         "EB525"
       ],
-      "status": "open",
-      "what": "The EB525 case's clock write: the app builds RACE 0CC9 with eight local clock bytes (two decimal year bytes and a trailing zero) when it connects (Flutter 0x473e44, docs/dell/PROTOCOL.md EB525 case telemetry). PairFree does not send it, and the builder was not read for what the case does with the time. Read it, then build it or write the blocker.",
+      "status": "built",
+      "what": "The EB525 case's clock write: the app builds RACE 0CC9 with eight local clock bytes (two decimal year bytes and a trailing zero) when it connects (Flutter 0x473e44, docs/dell/PROTOCOL.md EB525 case telemetry). PairFree does not send it, and the builder was not read for what the case does with the time. Read it, then build it or write the blocker. Built 2026-12-20: the earbuds get RACE 0CC9 with year/100, year%100, month, day, hour, minute, second and 0 on connecting, from the builder at 0x473e44 (disassembled from libapp.so); what the case does with the time is not shown in the app's code (the value is only sent, no reply handler).",
       "reported": "gap audit of the Dell command ids, 2026-12-04"
     },
     {

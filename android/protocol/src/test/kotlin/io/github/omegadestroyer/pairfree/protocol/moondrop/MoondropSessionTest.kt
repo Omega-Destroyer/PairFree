@@ -254,6 +254,17 @@ class MoondropSessionTest {
     }
 
     @Test
+    fun headTrackingIsThreeStatesTheAppsFixedThirtyDegreeAndFullAngle() {
+        val s = with(0x12)
+        s.feed("001d2503 02".bytes())
+        val row = s.groups.flatMap { it.settings }.first { it.key == "moondrop_head_tracking" } as Setting.Choice
+        assertEquals(listOf("fixed", "track_30", "full_angle"), row.options)
+        assertEquals("full_angle", row.value)
+        assertEquals(listOf("001d240401"), s.change(SettingChange.Choice("moondrop_head_tracking", "track_30"))!!.map { it.hex() })
+        assertEquals(listOf("001d240400"), s.change(SettingChange.Choice("moondrop_head_tracking", "fixed"))!!.map { it.hex() })
+    }
+
+    @Test
     fun ancV2UsesItsOwnFeatureAndTheSameModeBytes() {
         val s = with(0x20)
         s.feed("001d4103 02".bytes())

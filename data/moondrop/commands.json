@@ -1556,10 +1556,15 @@
       "feature": "spatial",
       "get": 3,
       "set": 4,
-      "kind": "toggle",
+      "kind": "choice",
+      "options": {
+        "0": "fixed",
+        "1": "track_30",
+        "2": "full_angle"
+      },
       "tab": "SOUND",
       "group": "sound",
-      "note": "Head tracking: the app's screen sets head tracking state 0 or 1 (setHeadTrackingState0 and setHeadTrackingState1 beside setSpatialAudioStateFalse and True in the spatial audio test, libapp.so 0xaaa31c and 0xaaa380)"
+      "note": "Head tracking: three states, written as the integer the screen passes (zf1.I sends jx4 case 7, SpatialAudio feature command 4 with the state; the read, command 3, is one byte that ee case 10 hands to the screen unchanged). The screen's three labels are its keys head_tracking_0 Fixed, head_tracking_1 30 degree tracking and head_tracking_2 Full angle tracking (the localisation getters at libapp.so 0xaa4f14, 0xaa4ec0 and 0xaa4e6c); the test methods setHeadTrackingState0, 1 and 2 are in the pool beside setSpatialAudioStateFalse and True"
     }
   ],
   "usb": {

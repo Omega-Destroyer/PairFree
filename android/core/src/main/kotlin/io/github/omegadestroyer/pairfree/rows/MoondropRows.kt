@@ -90,6 +90,11 @@ object MoondropRows {
                 "low" to listOf("setting_level_low"),
                 "medium" to listOf("setting_level_medium"),
             ),
+            "head_tracking" to mapOf(
+                "fixed" to listOf("setting_moondrop_head_fixed"),
+                "full_angle" to listOf("setting_moondrop_head_full"),
+                "track_30" to listOf("setting_moondrop_head_30"),
+            ),
             "legacy" to mapOf(
                 "both_double" to listOf("setting_moondrop_ear_both", "setting_touch_double"),
                 "both_hold1" to listOf("setting_moondrop_ear_both", "setting_moondrop_touch_hold1"),
@@ -131,6 +136,7 @@ object MoondropRows {
             "moondrop_anc_cycle_order" to "cycle_order",
             "moondrop_anc_strength" to "strength",
             "moondrop_dac_gain" to "dac_gain",
+            "moondrop_head_tracking" to "head_tracking",
             "moondrop_lc3" to "on_off",
             "moondrop_ldac" to "on_off",
             "moondrop_lhdc" to "on_off",

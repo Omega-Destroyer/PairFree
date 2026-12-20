@@ -153,6 +153,11 @@
         "setting_moondrop_touch_hold3"
       ]
     },
+    "head_tracking": {
+      "fixed": "setting_moondrop_head_fixed",
+      "track_30": "setting_moondrop_head_30",
+      "full_angle": "setting_moondrop_head_full"
+    },
     "dac_gain": {
       "high": "setting_level_high",
       "medium": "setting_level_medium",
@@ -165,7 +170,8 @@
     "moondrop_lhdc": "on_off",
     "moondrop_anc_strength": "strength",
     "moondrop_anc_cycle_order": "cycle_order",
-    "moondrop_dac_gain": "dac_gain"
+    "moondrop_dac_gain": "dac_gain",
+    "moondrop_head_tracking": "head_tracking"
   },
   "option_prefixes": {
     "moondrop_touch_": "touch_actions",

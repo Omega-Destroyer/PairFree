@@ -36,6 +36,13 @@ public sealed interface Setting {
 
     /** A read-only device value, such as a sensor reading. */
     public data class Information(override val key: String, val value: String) : Setting
+
+    /**
+     * A file the user picks on this device and the earbuds take (an audio file for the earbuds' storage). The screens open their file chooser for names ending in
+     * [extension] (lower case, no dot) and hold the file's name and bytes with [PickedFiles]. Not [enabled] while a transfer is going.
+     * The screens send the file as a [SettingChange.Choice] whose option is the token [PickedFiles.hold] gave for its name and bytes.
+     */
+    public data class Pick(override val key: String, val extension: String, val enabled: Boolean = true) : Setting
 }
 
 /**
@@ -51,6 +58,26 @@ public object CodecInUse {
     public fun group(name: String): SettingGroup = SettingGroup(KEY, SettingTab.DEVICE, listOf(Setting.Information(KEY, name)))
 }
 
+/**
+ * The files the user picked for [Setting.Pick] rows, held until the brand's session takes them. The screens read a chosen file and [hold] it, then send the token as the
+ * option of a [SettingChange.Choice]; the session [take]s the file by that token. A file is taken once.
+ */
+public object PickedFiles {
+    private val held = HashMap<String, Pair<String, ByteArray>>()
+    private var counter = 0
+
+    /** Keeps [bytes] under [name] and returns the token to send. */
+    public fun hold(name: String, bytes: ByteArray): String {
+        counter++
+        val token = "file:$counter"
+        held[token] = name to bytes
+        return token
+    }
+
+    /** The name and bytes held under [token], which are then forgotten; null for a token that is not held. */
+    public fun take(token: String): Pair<String, ByteArray>? = held.remove(token)
+}
+
 /** A change to a [Setting] from the screens. */
 public sealed interface SettingChange {
     public val key: String
@@ -62,6 +89,7 @@ public sealed interface SettingChange {
     public data class Level(override val key: String, val value: Int) : SettingChange
 
     public data class Press(override val key: String) : SettingChange
+
 }
 
 /**

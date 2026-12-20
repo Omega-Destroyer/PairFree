@@ -62,7 +62,9 @@
     "moondrop_touch_right_single": "setting_touch_single",
     "moondrop_touch_right_triple": "setting_touch_triple",
     "moondrop_touch_right_triple2": "setting_moondrop_touch_triple2",
-    "moondrop_wind": "setting_moondrop_wind"
+    "moondrop_wind": "setting_moondrop_wind",
+    "moondrop_upload": "setting_moondrop_upload",
+    "moondrop_upload_status": "setting_moondrop_upload_status"
   },
   "groups": {
     "noise_button": "setting_moondrop_group_noise_button",
@@ -177,6 +179,16 @@
       "high": "setting_level_high",
       "medium": "setting_level_medium",
       "low": "setting_level_low"
+    },
+    "upload_status": {
+      "uploading": "setting_moondrop_upload_uploading",
+      "done": "setting_moondrop_upload_done",
+      "storage_full": "setting_moondrop_upload_storage_full",
+      "name_too_long": "setting_moondrop_upload_name_too_long",
+      "file_limit": "setting_moondrop_upload_file_limit",
+      "name_taken": "setting_moondrop_upload_name_taken",
+      "not_ready": "setting_moondrop_upload_not_ready",
+      "failed": "setting_moondrop_upload_failed"
     }
   },
   "option_keys": {
@@ -189,7 +201,8 @@
     "moondrop_standby_timer": "timer",
     "moondrop_anc_cycle_order": "cycle_order",
     "moondrop_dac_gain": "dac_gain",
-    "moondrop_head_tracking": "head_tracking"
+    "moondrop_head_tracking": "head_tracking",
+    "moondrop_upload_status": "upload_status"
   },
   "option_prefixes": {
     "moondrop_touch_": "touch_actions",
@@ -222,5 +235,8 @@
         "confirm": "setting_moondrop_codec_confirm"
       }
     }
-  }
+  },
+  "information_words": [
+    "moondrop_upload_status"
+  ]
 }

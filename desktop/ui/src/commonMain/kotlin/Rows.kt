@@ -1,5 +1,6 @@
 package io.github.omegadestroyer.pairfree.ui
 
+import io.github.omegadestroyer.pairfree.protocol.PickedFiles
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
@@ -53,6 +54,7 @@ internal class RowCallbacks(
     val confirm: (title: String, body: String, confirm: String, onConfirm: () -> Unit) -> Unit,
     val askText: (title: String, hint: String, maxLength: Int, confirm: String, onDone: (String) -> Unit) -> Unit,
     val openUrl: (String) -> Unit,
+    val pickFile: (pattern: String) -> Pair<String, ByteArray>?,
     val changed: () -> Unit,
 )
 
@@ -120,6 +122,9 @@ internal class SettingRows(
             val hint = dialog?.hint?.let { s.text(it) } ?: title
             val confirm = s.text(dialog?.confirm ?: "setting_sh_auracast_code_send")
             call.askText(title, hint, setting.maxLength, confirm) { call.change(SettingChange.Choice(setting.key, it)) }
+        }
+        is Setting.Pick -> Tappable(titleWithNote(setting.key, if (setting.enabled) theme.accent else theme.secondaryText), "row_${setting.key}", setting.enabled) {
+            call.pickFile("*." + setting.extension)?.let { (name, bytes) -> call.change(SettingChange.Choice(setting.key, PickedFiles.hold(name, bytes))) }
         }
         is Setting.Level -> level(setting)
         is Setting.Action -> action(setting)

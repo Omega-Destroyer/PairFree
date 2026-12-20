@@ -59,6 +59,9 @@ interface Host {
     /** Lets the user pick a text file and returns its text, or null when none was picked or it cannot be read. */
     fun openTextFile(): String?
 
+    /** Lets the user pick a file of the [pattern] kind (such as "*.mp3") and returns its name and bytes, or null when none was picked or it cannot be read. */
+    fun openFile(pattern: String): Pair<String, ByteArray>?
+
     /** Lets the user choose where to save [text], suggesting [name]; false when none was chosen or it could not be written. */
     fun saveTextFile(name: String, text: String): Boolean
 
@@ -253,6 +256,7 @@ class DesktopApp(
             invalidate()
         },
         openUrl = { host.openUrl(it) },
+        pickFile = { pattern -> host.openFile(pattern) },
         changed = { invalidate() },
     )
 

@@ -5275,10 +5275,9 @@
       "models": [
         "Moondrop (GAIA models with feature 0x1d)"
       ],
-      "status": "open",
+      "status": "built",
       "reported": "docs/moondrop/PROTOCOL.md section 14, 2026-12-11",
-      "what": "Uploading a sound to the earbuds' storage (1d.01 start, 02 chunk, 03 end, 04 state: the layouts are read, section 14). Not built: the file index and the area of an uploaded file are chosen by code not traced (the white noise library builds mixes itself and downloads its tracks from the vendor's server, which PairFree never contacts), and a wrong index would overwrite a user's file. Delete and format stay never-sent. | 2026-12-20: the upload's error statuses are read (130 storage full, 131 file name too long, 138 file count limit reached; OPEN.md), and the app's built-in white noise holds up to four tracks; the file index and area an upload chooses are still not traced (the driver is at libapp.so 0xa60d74 and is called from 0xa5fb3c and the mix upload flow; its caller that picks the index was not found).",
-      "needs": "A row kind that picks a file on every platform (none exists), then the uploader: START with the lowest file index the device's LIST does not hold (nothing can be overwritten; the app's own choice of index was searched for and not found, libapp.so 0xa60d74 and callers), chunks of the device's suggested size, END with the CRC, STATE, the three error statuses of OPEN.md, mp3 files only (the app's own uploads are mp3 made with libmp3lame, and the device names must end in .mp3). Delete and format stay never-sent, so a full device (status 138) is the user's to clear in Moondrop's app."
+      "what": "Uploading an MP3 to the earbuds' storage (1d.01 start, 02 chunk, 03 end, 05 abort) is built 2026-12-20: a Pick row (a file chooser on Android, Windows and Linux; PickedFiles carries the file to the session), the uploader of MoondropUpload.kt (START with the lowest file index no list names, chunks of the suggested size one at a time with three tries, END with the whole file's CRC-32), the three error statuses of the app, then the lists are read again. Delete and format stay never-sent. Where the file index and area the app chooses are traced nowhere, PairFree takes the lowest free index (no file is overwritten), refuses a name the lists already hold, and sends nothing before both lists are read with every file's index. Untried on earbuds."
     },
     {
       "id": "moondrop-gaia-unlabelled",

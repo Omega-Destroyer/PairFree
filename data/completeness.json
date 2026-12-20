@@ -4035,15 +4035,27 @@
     {
       "id": "moondrop-usb-dacs",
       "brand": "moondrop",
-      "status": "open",
+      "status": "blocked",
       "reported": "brand build, 2026-12-04",
-      "read": [],
-      "evidence": [],
+      "read": [
+        {
+          "path": "docs/moondrop/PROTOCOL.md",
+          "what": "Section 12 and 13 (Airoha and Synopsys coefficients), section 16 (product routing), the USB routes and the Comture control layout."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/moondrop",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "Comture",
+          "expect": "some"
+        }
+      ],
       "models": [
         "Moondrop USB DACs and wired IEMs (34 catalogue rows: SPV, Synopsys, Comture, Jiu, JieLi USB)"
       ],
-      "what": "USB (34 catalogue rows), recognised by the USB product string on a vendor-defined HID collection of vendor 35D8, on Windows and Linux (hidraw). Built: SPV (14 products): battery, firmware, the switches, post-gain, ANC V3 with its button cycle, spatial audio, prompt tones, the touch page, and the parametric equalizer in the full native form (the short form needs the app's ARIA3 route, which no catalogue product has; the biquad maths is checked against the 15 recorded vectors); Jiu (5): the five-band equalizer. Not built: the Synopsys sessions (6 products; the coefficient designer is ported and reproduces 26 of the 30 recorded vectors, the others one count off in a 24-bit word; the products use HID GET_REPORT and SET_REPORT transfers on interface 3 and not streamed reports), Comture (5: its reports are USB vendor control transfers, which Windows' audio driver does not hand to a program without WinUSB; usbfs on Linux could), and the JieLi USB protocol (4; no layout in the research). Android USB is not wanted (owner, 2026-12-04). | 2026-12-11: not worked on in the branch fix/moondrop-bose2 (the Synopsys, Comture and JieLi USB sessions need transport code on Windows and Linux that no device here can test); the remaining work is as stated above.",
-      "needs": "The Synopsys link and sessions and the Comture control transfers are code from the research; JieLi USB needs reading the app."
+      "what": "Owner, 2026-12-20: the USB products' remaining sessions are not wanted (Synopsys, Comture and the JieLi USB protocol), nor the wireless microphone. Built before that and kept: SPV (14 products) and Jiu (5), on Windows and Linux. Not built, by decision: the Synopsys sessions (6 products), Comture (5) and the JieLi USB protocol (4). Android USB is not wanted either (owner, 2026-12-04). | earlier: USB (34 catalogue rows), recognised by the USB product string on a vendor-defined HID collection of vendor 35D8, on Windows and Linux (hidraw). Built: SPV (14 products): battery, firmware, the switches, post-gain, ANC V3 with its button cycle, spatial audio, prompt tones, the touch page, and the parametric equalizer in the full native form (the short form needs the app's ARIA3 route, which no catalogue product has; the biquad maths is checked against the 15 recorded vectors); Jiu (5): the five-band equalizer. Not built: the Synopsys sessions (6 products; the coefficient designer is ported and reproduces 26 of the 30 recorded vectors, the others one count off in a 24-bit word; the products use HID GET_REPORT and SET_REPORT transfers on interface 3 and not streamed reports), Comture (5: its reports are USB vendor control transfers, which Windows' audio driver does not hand to a program without WinUSB; usbfs on Linux could), and the JieLi USB protocol (4; no layout in the research). Android USB is not wanted (owner, 2026-12-04). | 2026-12-11: not worked on in the branch fix/moondrop-bose2 (the Synopsys, Comture and JieLi USB sessions need transport code on Windows and Linux that no device here can test); the remaining work is as stated above.",
+      "rule": "decision the owner has reserved"
     },
     {
       "id": "moondrop-single-button-gaia-0x27",
@@ -5266,7 +5278,7 @@
       "status": "open",
       "reported": "docs/moondrop/PROTOCOL.md section 14, 2026-12-11",
       "what": "Uploading a sound to the earbuds' storage (1d.01 start, 02 chunk, 03 end, 04 state: the layouts are read, section 14). Not built: the file index and the area of an uploaded file are chosen by code not traced (the white noise library builds mixes itself and downloads its tracks from the vendor's server, which PairFree never contacts), and a wrong index would overwrite a user's file. Delete and format stay never-sent. | 2026-12-20: the upload's error statuses are read (130 storage full, 131 file name too long, 138 file count limit reached; OPEN.md), and the app's built-in white noise holds up to four tracks; the file index and area an upload chooses are still not traced (the driver is at libapp.so 0xa60d74 and is called from 0xa5fb3c and the mix upload flow; its caller that picks the index was not found).",
-      "needs": "Following the library's upload call (the caller of the START builder at 0xa62c34) to the index and area it passes, then a user-supplied .mp3 picker; no user input otherwise."
+      "needs": "A row kind that picks a file on every platform (none exists), then the uploader: START with the lowest file index the device's LIST does not hold (nothing can be overwritten; the app's own choice of index was searched for and not found, libapp.so 0xa60d74 and callers), chunks of the device's suggested size, END with the CRC, STATE, the three error statuses of OPEN.md, mp3 files only (the app's own uploads are mp3 made with libmp3lame, and the device names must end in .mp3). Delete and format stay never-sent, so a full device (status 138) is the user's to clear in Moondrop's app."
     },
     {
       "id": "moondrop-gaia-unlabelled",
@@ -5274,10 +5286,27 @@
       "models": [
         "Moondrop (GAIA models)"
       ],
-      "status": "open",
+      "status": "not-applicable",
       "reported": "docs/moondrop/OPEN.md, 2026-12-11",
-      "what": "GAIA values with no label read yet: the audio source (feature 0x17: the app's developer command panel reads and sets an index, 0 Bluetooth and 1 to 255 other sources; the production strings input_source1 to 5 (AUX, USB-DAC, Optical, Coaxial, Bluetooth) belong to the USB receiver's input page, not to this feature), the file order (raw index, no labels), the fit test (notification only), statistics, the diagnostic log and the user and system information. Settled 2026-12-20 and built: the multipoint timeout and the shutdown and standby timers. Searched 2026-12-20: all 1,855 localisation pairs for fit, statistic, usage, diagnos, order, source and playlist found no production label for the remaining ones.",
-      "needs": "Reading the production screens that show each (libapp.so, work/flutter-lite); no user input."
+      "what": "GAIA values the Moondrop app reads or sets only in its developer command panel or parses without any screen: the audio source (feature 0x17), the file order (GET and SET_FILE_LIST_ORDER), the fit test (notification only), statistics, the diagnostic log and the user and system information. No production screen shows or sets them and no label exists for their values, so there is nothing to offer. Checked 2026-12-20: all 1,855 localisation pairs for fit, statistic, usage, diagnos, order, source and playlist; the pool's [CMD] debug-panel strings list the file order next to delete and format. The multipoint timeout and the shutdown and standby timers that were on this list are built.",
+      "read": [
+        {
+          "path": "E:/Builds/research/moondrop-2026-12-03/work/l10n_en.txt",
+          "what": "The 1,855 English localisation pairs of the app: no production label for the fit test, statistics, log, system information, audio source or file order"
+        },
+        {
+          "path": "E:/Builds/research/moondrop-2026-12-03/work/flutter-lite/pp.txt",
+          "what": "The object pool: the [CMD] strings of the developer panel, including GET_FILE_LIST_ORDER and SET_FILE_LIST_ORDER"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/moondrop-2026-12-03/work/flutter-lite",
+          "glob": "pp\\.txt$",
+          "pattern": "\\[CMD\\] SET_FILE_LIST_ORDER",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "jbl-tour-one-anc-style",
@@ -9562,12 +9591,20 @@
       "reported": "Xiaomi integration, 2026-12-18",
       "id": "xiaomi-personal-spatial-measuring",
       "status": "open",
-      "what": "Personal spatial audio measuring (item 79, with the big-data transfer 52): the app plays a tone on the phone while the earbuds record it at each measuring point, takes the recordings over the big-data channel (PersonalAudioVM: DownLoadItem, decodeData, sendData) and solves the profile in its native com.mi.audio.phrtf.AudioDetect, then sends the result back. PairFree has only the profile's switch (87) and its existence (85).",
-      "needs": "Read the big-data transfer (item 52, DeviceConfigBigDataTransfer, bigdata/), disassemble libphrtf's AudioDetect (E:\\Builds\\research\\jbl-native\\armdis.py), port it, and build the guided flow (points, tone, errors 1 to 9).",
+      "what": "Personal spatial audio measuring (item 79, with the big-data transfer 52): the app plays a tone on the phone while the earbuds record it at each measuring point, takes the recordings over the big-data channel (PersonalAudioVM: DownLoadItem, decodeData, sendData) and solves the profile in its native com.mi.audio.phrtf.AudioDetect, then sends the result back. PairFree has only the profile's switch (87) and its existence (85). | 2026-12-20: the whole flow was read (docs/xiaomi/PROTOCOL.md, section 6, item 79 with 52): big-data frames, LC3 recordings, six recordings into the native detect, two result tables sent back. The pieces to build are an LC3 decoder, the port of nativeDetect, the sweep and the guided screens; the transfer is simple.",
+      "needs": "Build in this order: (1) config 52's frames in a Talk, (2) an LC3 decoder in Kotlin (the Xiaomi app's Lc3Codec uses libjni_lc3), (3) disassemble libaudio_detect.so's nativeDetect and its helpers (E:\\Builds\\research\\jbl-native\\armdis.py) and port them, (4) the sweep and the guided screens (points, tone, errors 1 to 9) on every platform. No hardware to test: the owner decides whether to build blind.",
       "read": [
         {
           "path": "docs/xiaomi/PROTOCOL.md",
           "what": "Section 6: the flow and its classes (PersonalAudioFragment, PersonalAudioVM, DeviceConfigPersonalSpatialAudio) were read; nothing of the measuring is built."
+        },
+        {
+          "path": "E:/Builds/research/xiaomi-1.39.0/src/sources/com/mi/earphone/settings/ui/spatialaudio/PersonalAudioVM.java",
+          "what": "The flow: points, the sweep, downloads, decoding, nativeDetect, sendStartRequest and sendData of the two tables"
+        },
+        {
+          "path": "E:/Builds/research/xiaomi-1.39.0/src/sources/com/mi/earphone/bluetoothsdk/setting/bigdata/DeviceConfigBigDataTransfer.java",
+          "what": "The frames of config 52 and the scenes"
         }
       ],
       "evidence": [
@@ -9735,12 +9772,24 @@
       "models": [
         "Moondrop wireless microphone receiver (no catalogue product)"
       ],
-      "status": "open",
-      "what": "The wireless microphone receiver's per-command byte layouts. Read 2026-12-20: the transport (section 18), the V1.2 PDU format's field vocabulary and the validator's command ranges (OPEN.md); not decoded: which command number carries which fields, and which product the 8af0b4d0 service belongs to. Not built: a session, the screens and identification.",
+      "status": "blocked",
+      "what": "Owner, 2026-12-20: the wireless microphone receiver is not a device PairFree supports. Read before that decision and kept in the docs: the transport (PROTOCOL.md section 18), the V1.2 PDU field vocabulary and the validator's command ranges (OPEN.md); the per-command byte layouts are not decoded and will not be.",
       "reported": "2026-12-20, reading the Moondrop app",
-      "needs": "Reading the Dart request writer (libapp.so 0xadc944) and response decoder (0xad7e70) command by command; no user input.",
-      "read": [],
-      "evidence": []
+      "read": [
+        {
+          "path": "docs/moondrop/PROTOCOL.md",
+          "what": "Section 18: the receiver's GATT service and the PDU transport."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/moondrop",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "Wireless microphone receiver GATT",
+          "expect": "some"
+        }
+      ],
+      "rule": "decision the owner has reserved"
     }
   ]
 }

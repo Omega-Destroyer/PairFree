@@ -84,9 +84,9 @@
       "status": "read"
     },
     {
-      "id": "eq_preset",
-      "screen": "Sound / EQ",
-      "label": "Sound Effect",
+      "id": "sound_effect_3d",
+      "screen": "Spatial Audio / 3D Effect",
+      "label": "Spatial Audio",
       "kind": "choice",
       "read": [
         "0013"
@@ -94,45 +94,16 @@
       "write": [
         "1013"
       ],
-      "layout": "1 byte preset ID (0..31)",
+      "layout": "1 byte spatial/3D sound effect mode (0=Ordinary/Music Mode, 1=Spatial Audio/Movie sound effect, 3=Head Tracking on isSupportHeadTrack models)",
       "values": {
-        "0": "Standard",
-        "1": "Bass +",
-        "2": "Bass -",
-        "3": "Classical",
-        "4": "Dance",
-        "5": "Deep",
-        "6": "Hip-Pop",
-        "7": "Jazz",
-        "8": "Latin",
-        "9": "Original",
-        "10": "Symphony",
-        "11": "Pop",
-        "12": "Rock",
-        "13": "Vocal",
-        "14": "Treble +",
-        "15": "Treble -",
-        "16": "Electronic",
-        "17": "Blues",
-        "18": "Keyboard",
-        "19": "Piano",
-        "20": "Trumpet",
-        "21": "Heavy Metal",
-        "22": "Anime",
-        "23": "Slow Rock",
-        "24": "Podcast",
-        "25": "Relaxing",
-        "26": "Quiet",
-        "27": "Awake",
-        "28": "Crazy",
-        "29": "Folk",
-        "30": "Country",
-        "31": "R&B"
+        "0": "Ordinary",
+        "1": "Spatial Audio",
+        "3": "Head Tracking"
       },
-      "models": "all",
+      "models": "isSupprotEffect3D",
       "defaults": "0",
-      "evidence": "com.woertec.tozo.feature.home.subfeature.eq.CommonEQBean; res/values/strings.xml",
-      "status": "read"
+      "evidence": "com.woertec.tozo.fragment.Effect3DFragment; res/values/strings.xml:device_ordinary_sound,device_spatial_sound,device_spatial_head",
+      "status": "recorded"
     },
     {
       "id": "eq_10band",
@@ -146,7 +117,7 @@
         "100B",
         "100C"
       ],
-      "layout": "10 bands [20, 50, 100, 200, 400, 800, 1600, 3200, 6400, 12800] Hz; write 10B signed gain (0.1 dB) + 10B Q (0.1) + 1B isSave",
+      "layout": "10 bands [20, 50, 100, 200, 400, 800, 1600, 3200, 6400, 12800] Hz; write 10B signed gain (0.1 dB) + 10B Q (0.1) + 1B isSave. The 32 TOZO EQ presets (Standard, Bass +, ..., R&B) are hardcoded 10-band gain curves in DeviceValueContainer written via 100B (EQ_V1/V2) or 1018 (EQ_V3/Senior EQ).",
       "models": "all",
       "defaults": [
         0,

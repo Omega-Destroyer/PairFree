@@ -1,0 +1,303 @@
+PairFree recording from the official app
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues so this model's controls and
+equalizer can be added. It holds no names, addresses or other personal data.
+
+Model:     WH-1000XM4, Sony earbuds or headphones (model not matched)
+App:       PairFree 0.30.0
+Phone:     Android 17 (API 37), Google Pixel 11 Pro Fold
+
+---- What the official app and WH-1000XM4 sent each other (from the Bluetooth log) ----
+Seconds from the first message; app: sent by the official app, buds: sent by the earbuds.
+    0.000 app  1.00 connect_get_protocol_info  00
+    0.392 buds 1.A5 play_ntfy_status           01 00 01
+    0.418 buds 1.1B ?                          00 02
+    3.199 app  1.00 connect_get_protocol_info  00
+    3.292 buds 1.01 connect_ret_protocol_info  00 70 00
+    3.296 app  1.02 connect_get_capability_info 00
+    3.352 buds 1.03 connect_ret_capability_info 00 0e 11 XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX
+    3.381 app  1.04 connect_get_device_info    01
+    3.472 buds 1.05 connect_ret_device_info    01 0a 57 48 2d 31 30 30 30 58 4d 34
+    3.482 app  1.04 connect_get_device_info    02
+    3.535 buds 1.05 connect_ret_device_info    02 05 33 2e 30 2e 31
+    3.537 app  1.04 connect_get_device_info    03
+    3.601 buds 1.05 connect_ret_device_info    03 30 01
+    3.607 app  1.04 connect_get_device_info    04
+    3.671 buds 1.05 connect_ret_device_info    04 04 30 50 40 60
+    3.672 app  1.06 connect_get_support_function 00
+    3.728 buds 1.07 connect_ret_support_function 00 17 71 38 62 f5 81 51 a1 e1 e2 d2 f6 d1 f4 f3 39 12 13 11 30 c1 14 22 21
+    3.732 app  1.50 eqebb_get_capability       01 01
+    3.800 buds 1.51 eqebb_ret_capability       01 06 15 0c 00 00 10 00 11 00 12 00 13 00 14 00 15 00 16 00 17 00 a0 00 a1 00 a2 00
+    3.802 app  1.60 ncasm_get_capability       02
+    3.886 buds 1.61 ncasm_ret_capability       02 02 00 01 02 00 14 01 14
+    3.888 app  1.80 opt_get_capability         01
+    3.913 buds 1.A9 play_ntfy_param            01 20 1c
+    3.988 buds 1.81 opt_ret_capability         01 02 01 09 01 02
+    3.991 app  1.A0 play_get_capability        01
+    4.045 buds 1.A1 play_ret_capability        01 1f 01 01
+    4.046 app  1.E0 audio_get_capability       01
+    4.110 buds 1.E1 audio_ret_capability       01 00
+    4.112 app  1.E0 audio_get_capability       02
+    4.173 buds 1.E1 audio_ret_capability       02 02 00
+    4.177 app  1.F0 system_get_capability      03
+    4.236 buds 1.F1 system_ret_capability      03 00
+    4.239 app  1.F0 system_get_capability      04
+    4.297 buds 1.F1 system_ret_capability      04 02 10 11
+    4.299 app  1.F0 system_get_capability      05
+    4.359 buds 1.F1 system_ret_capability      05 00 01 00 00 00 00 0f 1e 3c 00
+    4.363 app  1.F0 system_get_capability      06
+    4.420 buds 1.F1 system_ret_capability      06 01 02 01 00 03 00 02 00 01 21 02 31 03 00 31 01 33 22 32 32 01 00 34
+    4.425 app  1.D0 general_setting_get_capability d2 01
+    4.480 buds 1.D1 general_setting_ret_capability d2 02 12 4d 55 4c 54 49 50 4f 49 4e 54 5f 53 45 54 54 49 4e 47 1a 4d 55 4c 54 49 50 4f 49 4e 54 5f 53 45 54 54 49 4e 47 5f 53 55 4d 4d 41 52 59 01 00
+    4.483 app  1.D0 general_setting_get_capability d1 01
+    4.543 buds 1.D1 general_setting_ret_capability d1 02 13 54 4f 55 43 48 5f 50 41 4e 45 4c 5f 53 45 54 54 49 4e 47 00 01 00
+    4.546 app  1.1C common_get_bluetooth_device_info 01
+    4.611 buds 1.1D common_ret_bluetooth_device_info 01 08 61 63 38 37 32 34 33 38
+    4.612 app  1.1C common_get_bluetooth_device_info 00
+    4.671 buds 1.1D common_ret_bluetooth_device_info 00 11 37 30 3a 32 38 3a 37 44 3a 38 43 3a 38 44 3a 36 41
+    4.674 app  2.30 peripheral_get_capability  01
+    4.741 buds 2.31 peripheral_ret_capability  01 08 02 01
+    4.744 app  2.40 voice_guidance_get_capability 01
+    4.808 buds 2.41 voice_guidance_ret_capability 01 01 01 0f 01 02 03 04 05 06 07 08 09 0a 0b 0d 0f 10 f0
+    4.810 app  2.46 voice_guidance_get_param   01 05
+    4.862 buds 2.47 voice_guidance_ret_param   01 05 25 14 14 10 XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX
+    4.866 app  1.36 updt_get_param             (1 bytes left out)
+    4.925 buds 1.37 updt_ret_param             (2 bytes left out)
+    4.928 app  1.36 updt_get_param             (1 bytes left out)
+    4.966 buds 1.37 updt_ret_param             (2 bytes left out)
+    4.968 app  1.36 updt_get_param             (1 bytes left out)
+    5.017 buds 1.37 updt_ret_param             (2 bytes left out)
+    5.019 app  1.36 updt_get_param             (1 bytes left out)
+    5.085 buds 1.37 updt_ret_param             (2 bytes left out)
+    5.086 app  1.36 updt_get_param             (1 bytes left out)
+    5.142 buds 1.37 updt_ret_param             (18 bytes left out)
+    5.163 app  2.42 voice_guidance_get_status  01 01
+    5.230 buds 2.43 voice_guidance_ret_status  01 01 00
+    5.231 app  2.46 voice_guidance_get_param   01 01
+    5.306 buds 2.47 voice_guidance_ret_param   01 01 01
+    5.308 app  2.42 voice_guidance_get_status  01 02
+    5.373 buds 2.43 voice_guidance_ret_status  01 02 01
+    5.375 app  2.46 voice_guidance_get_param   01 02
+    5.451 buds 2.47 voice_guidance_ret_param   01 02 01
+    5.453 app  2.46 voice_guidance_get_param   01 03
+    5.522 buds 2.47 voice_guidance_ret_param   01 03 14
+    5.524 app  2.46 voice_guidance_get_param   01 04
+    5.580 buds 2.47 voice_guidance_ret_param   01 04 01 05 48 50 30 30 32 07 35 36 33 32 36 38 36 0f 01 0b 56 47 49 44 4c 50 42 30 34 30 31 02 0b 56 47 49 44 4c 50 42 30 34 30 32 03 0b 56 47 49 44 4c 50 42 30 34 30 33 04 0b 56 47 49 44 4c 50 42 30 34 30 34 05 0b 56 47 49 44 4c 50 42 30 34 30 35 06 0b 56 47 49 44 4c 50 42 30 34 30 36 07 0b 56 47 49 44 4c 50 42 30 34 30 37 08 0b 56 47 49 44 4c 50 42 30 34 30 38 09 0b 56 47 49 44 4c 50 42 30 34 30 39 0a 0b 56 47 49 44 4c 50 42 30 34 30 41 0b 0b 56 47 49 44 4c 50 42 30 34 30 42 0d 0b 56 47 49 44 4c 50 42 30 34 30 44 0f 0b 56 47 49 44 4c 50 42 30 34 30 46 10 0b 56 47 49 44 4c 50 42 30 34 31 30 f0 0b 56 47 49 44 4c 50 42 30 34 46 30
+    5.583 app  1.52 eqebb_get_status           01
+    5.603 buds 1.53 eqebb_ret_status           01 00
+    5.605 app  1.56 eqebb_get_param            01
+    5.664 buds 1.57 eqebb_ret_param            01 a0 06 11 0d 0c 0d 0c 0c
+    5.667 app  1.5A eqebb_get_extended_info    01
+    5.726 buds 1.5B eqebb_ret_extended_info    01 06 10 00 01 01 01 90 01 03 e8 01 09 c4 01 18 9c 01 3e 80
+    5.744 app  1.62 ncasm_get_status           02
+    5.804 buds 1.63 ncasm_ret_status           02 00
+    5.807 app  1.66 ncasm_get_param            02
+    5.864 buds 1.67 ncasm_ret_param            02 01 02 02 01 00 00
+    5.868 app  1.82 opt_get_status             01
+    5.930 buds 1.83 opt_ret_status             01 00 00
+    5.936 app  1.86 opt_get_param              01
+    6.974 app  1.00 connect_get_protocol_info  00
+    7.014 buds 1.01 connect_ret_protocol_info  00 70 00
+    7.150 app  1.04 connect_get_device_info    01
+    7.210 app  1.04 connect_get_device_info    02
+    7.210 buds 1.05 connect_ret_device_info    01 0a 57 48 2d 31 30 30 30 58 4d 34
+    7.313 app  1.06 connect_get_support_function 00
+    7.333 buds 1.05 connect_ret_device_info    02 05 33 2e 30 2e 31
+    7.390 buds 1.07 connect_ret_support_function 00 17 71 38 62 f5 81 51 a1 e1 e2 d2 f6 d1 f4 f3 39 12 13 11 30 c1 14 22 21
+    7.468 app  1.18 common_get_audio_codec     00
+    7.562 buds 1.19 common_ret_audio_codec     00 02
+    7.564 app  1.10 common_get_battery_level   00
+    7.642 buds 1.11 common_ret_battery_level   00 5a 00
+    7.667 app  1.66 ncasm_get_param            02
+    7.769 app  1.50 eqebb_get_capability       01
+    7.774 buds 1.67 ncasm_ret_param            02 01 02 02 01 00 00
+    7.871 app  1.5A eqebb_get_extended_info    01
+    7.875 buds 1.51 eqebb_ret_capability       01 06 15 0c 00 00 10 00 11 00 12 00 13 00 14 00 15 00 16 00 17 00 a0 00 a1 00 a2 00
+    7.974 buds 1.5B eqebb_ret_extended_info    01 06 10 00 01 01 01 90 01 03 e8 01 09 c4 01 18 9c 01 3e 80
+    7.976 app  1.56 eqebb_get_param            01
+    8.063 buds 1.57 eqebb_ret_param            01 a0 06 11 0d 0c 0d 0c 0c
+    8.077 app  1.E6 audio_get_param            02
+    8.179 buds 1.E7 audio_ret_param            02 00 01
+    8.180 app  1.F6 system_get_param           03
+    8.283 app  1.F6 system_get_param           05
+    8.286 buds 1.F7 system_ret_param           03 00 01
+    8.362 buds 1.F7 system_ret_param           05 00 01
+    8.386 app  2.46 voice_guidance_get_param   01 01
+    8.490 app  1.F0 system_get_capability      04
+    8.496 buds 2.47 voice_guidance_ret_param   01 01 01
+    8.595 app  1.F6 system_get_param           04
+    8.605 buds 1.F1 system_ret_capability      04 02 10 11
+    8.697 app  1.F0 system_get_capability      06
+    8.703 buds 1.F7 system_ret_param           04 01 10 00
+    8.802 app  1.F6 system_get_param           06
+    8.806 buds 1.F1 system_ret_capability      06 01 02 01 00 03 00 02 00 01 21 02 31 03 00 31 01 33 22 32 32 01 00 34
+    8.884 buds 1.F7 system_ret_param           06 01 00
+    8.908 app  1.E6 audio_get_param            01
+    9.011 app  1.D0 general_setting_get_capability d1 01
+    9.028 buds 1.E7 audio_ret_param            01 00 00
+    9.113 app  1.D0 general_setting_get_capability d2 01
+    9.123 buds 1.D1 general_setting_ret_capability d1 02 13 54 4f 55 43 48 5f 50 41 4e 45 4c 5f 53 45 54 54 49 4e 47 00 01 00
+    9.217 app  1.D6 general_setting_get_param  d1
+    9.228 buds 1.D1 general_setting_ret_capability d2 02 12 4d 55 4c 54 49 50 4f 49 4e 54 5f 53 45 54 54 49 4e 47 1a 4d 55 4c 54 49 50 4f 49 4e 54 5f 53 45 54 54 49 4e 47 5f 53 55 4d 4d 41 52 59 01 00
+    9.322 app  1.D6 general_setting_get_param  d2
+    9.329 buds 1.D7 general_setting_ret_param  d1 01 01
+    9.430 buds 1.D7 general_setting_ret_param  d2 01 01
+   36.978 app  1.10 common_get_battery_level   00
+   37.058 buds 1.11 common_ret_battery_level   00 5a 00
+   66.979 app  1.10 common_get_battery_level   00
+   67.037 buds 1.11 common_ret_battery_level   00 5a 00
+   95.837 app  1.00 connect_get_protocol_info  00 (x2)
+   96.689 buds 1.01 connect_ret_protocol_info  00 70 00
+   96.748 app  1.04 connect_get_device_info    01
+   96.821 buds 1.05 connect_ret_device_info    01 0a 57 48 2d 31 30 30 30 58 4d 34
+  105.557 app  1.00 connect_get_protocol_info  00 (x2)
+  106.369 buds 1.01 connect_ret_protocol_info  00 70 00
+  106.374 app  1.02 connect_get_capability_info 00
+  106.427 buds 1.03 connect_ret_capability_info 00 0e 11 XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX
+  106.451 app  2.46 voice_guidance_get_param   01 05
+  106.531 buds 2.47 voice_guidance_ret_param   01 05 25 14 14 10 XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX
+  106.535 app  1.36 updt_get_param             (1 bytes left out)
+  106.601 buds 1.37 updt_ret_param             (2 bytes left out)
+  106.607 app  1.36 updt_get_param             (1 bytes left out)
+  106.660 buds 1.37 updt_ret_param             (2 bytes left out)
+  106.665 app  1.36 updt_get_param             (1 bytes left out)
+  106.724 buds 1.37 updt_ret_param             (2 bytes left out)
+  106.727 app  1.36 updt_get_param             (1 bytes left out)
+  106.785 buds 1.37 updt_ret_param             (2 bytes left out)
+  106.789 app  1.36 updt_get_param             (1 bytes left out)
+  106.842 buds 1.37 updt_ret_param             (18 bytes left out)
+  106.872 app  2.42 voice_guidance_get_status  01 01
+  106.951 buds 2.43 voice_guidance_ret_status  01 01 00
+  106.956 app  2.46 voice_guidance_get_param   01 01
+  107.011 buds 2.47 voice_guidance_ret_param   01 01 01
+  107.015 app  2.42 voice_guidance_get_status  01 02
+  107.088 buds 2.43 voice_guidance_ret_status  01 02 01
+  107.097 app  2.46 voice_guidance_get_param   01 02
+  107.169 buds 2.47 voice_guidance_ret_param   01 02 01
+  107.173 app  2.46 voice_guidance_get_param   01 03
+  107.229 buds 2.47 voice_guidance_ret_param   01 03 14
+  107.232 app  2.46 voice_guidance_get_param   01 04
+  107.288 buds 2.47 voice_guidance_ret_param   01 04 01 05 48 50 30 30 32 07 35 36 33 32 36 38 36 0f 01 0b 56 47 49 44 4c 50 42 30 34 30 31 02 0b 56 47 49 44 4c 50 42 30 34 30 32 03 0b 56 47 49 44 4c 50 42 30 34 30 33 04 0b 56 47 49 44 4c 50 42 30 34 30 34 05 0b 56 47 49 44 4c 50 42 30 34 30 35 06 0b 56 47 49 44 4c 50 42 30 34 30 36 07 0b 56 47 49 44 4c 50 42 30 34 30 37 08 0b 56 47 49 44 4c 50 42 30 34 30 38 09 0b 56 47 49 44 4c 50 42 30 34 30 39 0a 0b 56 47 49 44 4c 50 42 30 34 30 41 0b 0b 56 47 49 44 4c 50 42 30 34 30 42 0d 0b 56 47 49 44 4c 50 42 30 34 30 44 0f 0b 56 47 49 44 4c 50 42 30 34 30 46 10 0b 56 47 49 44 4c 50 42 30 34 31 30 f0 0b 56 47 49 44 4c 50 42 30 34 46 30
+  107.292 app  1.52 eqebb_get_status           01
+  107.348 buds 1.53 eqebb_ret_status           01 00
+  107.352 app  1.56 eqebb_get_param            01
+  107.412 buds 1.57 eqebb_ret_param            01 a0 06 11 0d 0c 0d 0c 0c
+  107.417 app  1.5A eqebb_get_extended_info    01
+  107.471 buds 1.5B eqebb_ret_extended_info    01 06 10 00 01 01 01 90 01 03 e8 01 09 c4 01 18 9c 01 3e 80
+  107.483 app  1.62 ncasm_get_status           02
+  107.543 buds 1.63 ncasm_ret_status           02 00
+  107.548 app  1.66 ncasm_get_param            02
+  107.624 buds 1.67 ncasm_ret_param            02 01 02 02 01 00 00
+  107.632 app  1.82 opt_get_status             01
+  107.692 buds 1.83 opt_ret_status             01 00 00
+  107.696 app  1.86 opt_get_param              01
+  107.751 buds 1.87 opt_ret_param              01 01 01 01 0a
+  107.755 app  1.A2 play_get_status            01
+  107.814 buds 1.A3 play_ret_status            01 00 01
+  107.819 app  1.A6 play_get_param             01 20
+  107.873 buds 1.A7 play_ret_param             01 20 1c
+  107.879 app  1.A6 play_get_param             01 00
+  107.927 buds 1.A7 play_ret_param             01 00 02 06 42 61 64 6d 61 6e
+  107.931 app  1.A6 play_get_param             01 01
+  107.986 buds 1.A7 play_ret_param             01 01 02 06 42 61 64 6d 61 6e
+  107.992 app  1.A6 play_get_param             01 02
+  108.046 buds 1.A7 play_ret_param             01 02 02 18 4d 61 6c 61 61 20 28 41 6c 74 65 72 20 45 67 6f 29 2c 20 4d 61 6c 61 61
+  108.053 app  1.A6 play_get_param             01 03
+  108.122 buds 1.A7 play_ret_param             01 03 02 00
+  108.131 app  1.E2 audio_get_status           01
+  108.224 buds 1.E3 audio_ret_status           01 00
+  108.228 app  1.E6 audio_get_param            01
+  108.287 buds 1.E7 audio_ret_param            01 00 00
+  108.295 app  1.F2 system_get_status          05
+  108.347 buds 1.F3 system_ret_status          05 00 00
+  108.353 app  1.F6 system_get_param           05
+  108.414 buds 1.F7 system_ret_param           05 00 01
+  108.418 app  1.FA system_get_extended_param  05
+  108.471 buds 1.FB system_ret_extended_param  05 00 00 01 00
+  108.479 app  1.F2 system_get_status          06
+  108.532 buds 1.F3 system_ret_status          06 01 00
+  108.535 app  1.F6 system_get_param           06
+  108.591 buds 1.F7 system_ret_param           06 01 00
+  108.600 app  1.10 common_get_battery_level   00
+  108.667 buds 1.11 common_ret_battery_level   00 5a 00
+  108.671 app  1.14 common_get_upscaling_effect 00
+  108.726 buds 1.15 common_ret_upscaling_effect 00 02 01
+  108.730 app  1.18 common_get_audio_codec     00
+  108.786 buds 1.19 common_ret_audio_codec     00 02
+  108.791 app  1.D2 general_setting_get_status d1
+  108.843 buds 1.D3 general_setting_ret_status d1 00
+  108.847 app  1.D6 general_setting_get_param  d1
+  108.905 buds 1.D7 general_setting_ret_param  d1 01 01
+  108.913 app  1.D2 general_setting_get_status d2
+  108.971 buds 1.D3 general_setting_ret_status d2 00
+  108.976 app  1.D6 general_setting_get_param  d2
+  109.030 buds 1.D7 general_setting_ret_param  d2 01 01
+  109.039 app  1.82 opt_get_status             01
+  109.091 buds 1.83 opt_ret_status             01 00 00
+  109.094 app  1.86 opt_get_param              01
+  109.137 buds 1.87 opt_ret_param              01 01 01 01 0a
+  109.144 app  1.E2 audio_get_status           02
+  109.201 buds 1.E3 audio_ret_status           02 00
+  109.207 app  1.E6 audio_get_param            02
+  109.261 buds 1.E7 audio_ret_param            02 00 01
+  109.270 app  1.F2 system_get_status          03
+  109.323 buds 1.F3 system_ret_status          03 00
+  109.330 app  1.F6 system_get_param           03
+  109.392 buds 1.F7 system_ret_param           03 00 01
+  109.398 app  1.F2 system_get_status          04
+  109.455 buds 1.F3 system_ret_status          04 00
+  109.460 app  1.F6 system_get_param           04
+  109.524 buds 1.F7 system_ret_param           04 01 10 00
+  109.529 app  2.32 peripheral_get_status      01
+  109.580 buds 2.33 peripheral_ret_status      01 00 00
+  109.595 app  2.36 peripheral_get_param       (1 bytes left out)
+  109.691 buds 2.37 peripheral_ret_param       (131 bytes left out)
+  109.712 app  1.10 common_get_battery_level   00
+  109.760 buds 1.11 common_ret_battery_level   00 5a 00
+  109.764 app  1.36 updt_get_param             (1 bytes left out)
+  109.818 buds 1.37 updt_ret_param             (7 bytes left out)
+  109.820 app  1.36 updt_get_param             (1 bytes left out)
+  109.884 buds 1.37 updt_ret_param             (13 bytes left out)
+  109.888 app  1.36 updt_get_param             (1 bytes left out)
+  109.944 buds 1.37 updt_ret_param             (5 bytes left out)
+  109.947 app  1.36 updt_get_param             (1 bytes left out)
+  110.003 buds 1.37 updt_ret_param             (2 bytes left out)
+  110.006 app  1.36 updt_get_param             (1 bytes left out)
+  110.071 buds 1.37 updt_ret_param             (18 bytes left out)
+  110.076 app  1.C4 log_set_status             (2 bytes left out)
+  110.166 buds 1.C9 log_ntfy_param             (195 bytes left out)
+  110.403 buds 1.C9 log_ntfy_param             (197 bytes left out)
+  110.666 buds 1.C9 log_ntfy_param             (189 bytes left out)
+  110.891 buds 1.C9 log_ntfy_param             (175 bytes left out)
+  111.172 buds 1.C9 log_ntfy_param             (181 bytes left out)
+  111.412 buds 1.C9 log_ntfy_param             (202 bytes left out)
+  111.688 buds 1.C9 log_ntfy_param             (195 bytes left out)
+  111.909 buds 1.C9 log_ntfy_param             (191 bytes left out)
+  112.163 buds 1.C9 log_ntfy_param             (175 bytes left out)
+  112.429 buds 1.C9 log_ntfy_param             (179 bytes left out)
+  112.713 buds 1.C9 log_ntfy_param             (201 bytes left out)
+  112.937 buds 1.C9 log_ntfy_param             (202 bytes left out)
+  113.216 buds 1.C9 log_ntfy_param             (178 bytes left out)
+  113.479 buds 1.C9 log_ntfy_param             (202 bytes left out)
+  113.703 buds 1.C9 log_ntfy_param             (202 bytes left out)
+  113.978 buds 1.C9 log_ntfy_param             (174 bytes left out)
+  114.214 buds 1.C9 log_ntfy_param             (174 bytes left out)
+  114.481 buds 1.C9 log_ntfy_param             (196 bytes left out)
+  114.755 buds 1.C9 log_ntfy_param             (198 bytes left out)
+  114.983 buds 1.C9 log_ntfy_param             (184 bytes left out)
+  115.264 buds 1.C9 log_ntfy_param             (96 bytes left out)
+  118.932 app  1.94 alert_set_status           01 00
+  125.631 buds 1.A9 play_ntfy_param            01 00
+  125.635 app  1.A2 play_get_status            01
+  125.685 buds 1.A3 play_ret_status            01 00 01
+  125.687 app  1.A6 play_get_param             01 20
+  125.738 buds 1.A7 play_ret_param             01 20 1c
+  125.741 app  1.A6 play_get_param             01 00
+  125.797 buds 1.A7 play_ret_param             01 00 02 0e 48 69 74 20 54 68 65 20 52 68 79 74 68 6d
+  125.800 app  1.A6 play_get_param             01 01
+  125.853 buds 1.A7 play_ret_param             01 01 02 0e 48 69 74 20 54 68 65 20 52 68 79 74 68 6d
+  125.856 app  1.A6 play_get_param             01 02
+  125.912 buds 1.A7 play_ret_param             01 02 02 0c 41 48 45 45 2c 20 53 6f 44 6f 77 6e
+  125.915 app  1.A6 play_get_param             01 03
+  125.985 buds 1.A7 play_ret_param             01 03 02 00
+  161.2

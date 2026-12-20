@@ -771,6 +771,21 @@ class SonySessionTest {
         assertEquals(listOf(out(0x48, 0x30, 0x00, table = 2)), s.change(SettingChange.Toggle("battery_voice", true)))
     }
 
+    /** Issue #444: the WH-1000XM4's two-devices switch, from the capability and value its recording from Sony's app holds. */
+    @Test
+    fun theXm4TwoDevicesSwitchIsReadAndWrittenInSetOnesLayout() {
+        val s = set1(0xD1, 0xD2)
+        val title = "MULTIPOINT_SETTING".encodeToByteArray().map { it.toInt() }
+        val summary = "MULTIPOINT_SETTING_SUMMARY".encodeToByteArray().map { it.toInt() }
+        s.takeOutbox()
+        s.receive(message(0xD1, 0xD2, 0x02, title.size, *title.toIntArray(), summary.size, *summary.toIntArray(), 0x01, 0x00))
+        assertEquals(listOf(out(0xD6, 0xD2)), s.takeOutbox())
+        s.receive(message(0xD7, 0xD2, 0x01, 0x01))
+        assertEquals(Value.Switch(true), s.state.values[Command.MULTIPOINT])
+        assertEquals(listOf(out(0xD8, 0xD2, 0x01, 0x00)), s.set(Command.MULTIPOINT, 0))
+        assertEquals(Value.Switch(false), s.state.values[Command.MULTIPOINT])
+    }
+
     @Test
     fun generalSettings() {
         val s = set2()

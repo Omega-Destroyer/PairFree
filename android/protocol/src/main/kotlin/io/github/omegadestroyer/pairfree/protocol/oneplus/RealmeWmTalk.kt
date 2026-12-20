@@ -243,7 +243,8 @@ public class RealmeWmTalk(
                     val b = r.getOrNull(1 + i)?.toInt()?.and(0xFF) ?: continue
                     if (b == 0xFF) continue
                     if (pro && i > 0) continue
-                    values[command] = Value.Number(b and 0x7F)
+                    // The case reads 0 while both earbuds are out; realme Link hides it unless it is 1 to 100 (issue #452).
+                    values[command] = Value.Number((b and 0x7F).takeIf { i < 2 || it in 1..100 })
                 }
                 if (values.all { state.values[it.key] == it.value }) return false
                 state = state.copy(values = state.values + values)

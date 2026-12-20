@@ -1,0 +1,3 @@
+realme Buds T200 Lite (product id 065052), PairFree 0.30.0
+Issue #170, 2026-12-19, @surSD1: "Everything works flawlessly!"
+This note records the confirmation only (the device report itself came with the issue).

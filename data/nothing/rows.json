@@ -8,10 +8,12 @@
   "titles": {
     "nt_eq_band": "setting_nt_eq_band",
     "nt_eq_hz": "setting_nt_eq_hz",
-    "nt_eq_q": "setting_nt_eq_q"
+    "nt_eq_q": "setting_nt_eq_q",
+    "nt_spatial_mode": "setting_spatial_audio"
   },
   "notes": {
-    "nt_eq_band": "setting_nt_eq_band_note"
+    "nt_eq_band": "setting_nt_eq_band_note",
+    "nt_spatial_mode": "setting_spatial_audio_note"
   },
   "groups": {
     "nt_advanced_eq": "setting_advanced_eq"
@@ -36,10 +38,25 @@
       "02": [
         "setting_nt_eq_band_number({n})"
       ]
+    },
+    "t_nt_spatial_mode": {
+      "off": [
+        "action_off"
+      ],
+      "on": [
+        "on"
+      ],
+      "concert": [
+        "setting_nt_concert"
+      ],
+      "movie": [
+        "setting_nt_movie"
+      ]
     }
   },
   "option_keys": {
-    "nt_eq_band": "t_nt_eq_band"
+    "nt_eq_band": "t_nt_eq_band",
+    "nt_spatial_mode": "t_nt_spatial_mode"
   },
   "option_prefixes": {},
   "title_prefixes": {
@@ -85,5 +102,9 @@
       "kind": "half_db",
       "name": "db"
     }
+  },
+  "strings": {
+    "setting_nt_concert": "Concert",
+    "setting_nt_movie": "Movie"
   }
 }

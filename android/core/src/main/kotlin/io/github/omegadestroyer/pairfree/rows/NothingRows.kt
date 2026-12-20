@@ -8,12 +8,14 @@ object NothingRows {
             "nt_eq_band" to "setting_nt_eq_band",
             "nt_eq_hz" to "setting_nt_eq_hz",
             "nt_eq_q" to "setting_nt_eq_q",
+            "nt_spatial_mode" to "setting_spatial_audio",
         ),
         titlePrefixes = mapOf(
             "nt_eq_gain_" to "setting_nt_eq_gain({tail})",
         ),
         notes = mapOf(
             "nt_eq_band" to "setting_nt_eq_band_note",
+            "nt_spatial_mode" to "setting_spatial_audio_note",
         ),
         groups = mapOf(
             "nt_advanced_eq" to "setting_advanced_eq",
@@ -29,9 +31,16 @@ object NothingRows {
                 "01" to listOf("setting_nt_eq_band_number({n})"),
                 "02" to listOf("setting_nt_eq_band_number({n})"),
             ),
+            "t_nt_spatial_mode" to mapOf(
+                "concert" to listOf("setting_nt_concert"),
+                "movie" to listOf("setting_nt_movie"),
+                "off" to listOf("action_off"),
+                "on" to listOf("on"),
+            ),
         ),
         optionKeys = mapOf(
             "nt_eq_band" to "t_nt_eq_band",
+            "nt_spatial_mode" to "t_nt_spatial_mode",
         ),
         levels = mapOf(
             "nt_eq_gain_1" to LevelSpec(kind = "half_db", name = "db"),

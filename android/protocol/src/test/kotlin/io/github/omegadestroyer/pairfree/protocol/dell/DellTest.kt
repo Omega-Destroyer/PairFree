@@ -63,6 +63,18 @@ class DellTest {
     }
 
     @Test
+    fun theEarbudsGetThePhonesLocalTimeAsTheAppSendsIt() {
+        val clock = io.github.omegadestroyer.pairfree.protocol.jbl.JblWallClock(2026, 12, 20, 0, 9, 5, 7)
+        val talk = DellTalk(DellProduct.EB525) { clock }
+        val write = RacePacket.of(0x0cc9, 20, 26, 12, 20, 9, 5, 7, 0)
+        assertTrue(write in talk.start())
+        assertTrue(talk.allowed(write))
+        assertFalse(talk.allowed(RacePacket.of(0x0cc9, 20, 26, 12, 20, 9, 5, 7, 1)))
+        assertTrue(DellTalk(DellProduct.WL727) { clock }.start().none { it.id == 0x0cc9 })
+        assertTrue(DellTalk(DellProduct.EB525).start().none { it.id == 0x0cc9 })
+    }
+
+    @Test
     fun onlyEarbudsQueryCaseFirmwareAndOnlyAcceptTheVersionSelector() {
         val earbuds = DellTalk(DellProduct.EB525)
         val headset = DellTalk(DellProduct.WL727)

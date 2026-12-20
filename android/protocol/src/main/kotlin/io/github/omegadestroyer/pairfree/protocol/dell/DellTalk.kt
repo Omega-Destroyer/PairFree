@@ -13,6 +13,7 @@ import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
 import io.github.omegadestroyer.pairfree.protocol.Value
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
+import io.github.omegadestroyer.pairfree.protocol.jbl.JblWallClock
 import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
 import io.github.omegadestroyer.pairfree.protocol.jbl.RaceParser
 
@@ -54,7 +55,7 @@ private enum class DellToggle(val key: String, val read: Int, val write: Int, va
     INCOMING("dell_incoming_audio", 0x0044, 0x0043, SettingTab.SOUND),
 }
 
-public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket>() {
+public class DellTalk(private val product: DellProduct, private val clock: () -> JblWallClock? = { null }) : SessionTalk<RacePacket>() {
     private val parser = RaceParser()
     private val toggles = mutableMapOf<DellToggle, Boolean>()
     private val readBacks = mutableListOf<RacePacket>()
@@ -172,6 +173,7 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
         add(DellEq.CHIP_READ)
         if (isEarbud) {
             add(DellCase.versionRead)
+            clock()?.let { add(DellCase.clock(it)) }
             add(RacePacket.of(DellGestures.READ))
         }
         if (product.hasCustomAnc) add(DellNoise.read)
@@ -215,6 +217,7 @@ public class DellTalk(private val product: DellProduct) : SessionTalk<RacePacket
                     (changed and (if (isEarbud) 0xffb0 else 0xfff0) == 0 ||
                         listOf(0, QUICK_NORMAL, QUICK_HIGH).any { quickPauseWrite(before, it) == message })
             } == true
+            DellCase.CLOCK -> isEarbud && message.payload.size == 8 && message.payload.u8(7) == 0
             DellGestures.WRITE -> isEarbud && gestures.allowed(message)
             FIND_SOUND -> canFind && (message == FIND_START || message == FIND_STOP)
             TIMER_WRITE -> timer != null && message.payload.size == 2 && timerMinutes(message.payload.u16(0)) != null

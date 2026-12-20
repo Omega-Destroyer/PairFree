@@ -2266,7 +2266,11 @@
         "honor_levels",
         "double",
         "wear",
-        "fit"
+        "fit",
+        "hold_both",
+        "multipoint_swapped",
+        "honor_find",
+        "honor_peers"
       ],
       "aliases": [
         "HONOR Earbuds 3 Pro"

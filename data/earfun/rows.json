@@ -20,6 +20,7 @@
     "ef_extra_usb_charge": "setting_ef_extra_usb_charge",
     "ef_extra_voice_tip": "setting_ef_extra_voice_tip",
     "ef_hearing_protection": "setting_hearing_protection",
+    "ef_in_ear_detection": "in_ear_detection",
     "ef_prompt_volume": "setting_ef_prompt_volume",
     "ef_touch_lock": "setting_ef_touch_lock",
     "ef_touch_lock_left": "setting_ef_touch_lock",

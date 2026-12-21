@@ -59,6 +59,7 @@ object EarfunRows {
             "ef_extra_usb_charge" to "setting_ef_extra_usb_charge",
             "ef_extra_voice_tip" to "setting_ef_extra_voice_tip",
             "ef_hearing_protection" to "setting_hearing_protection",
+            "ef_in_ear_detection" to "in_ear_detection",
             "ef_ldac" to "=LDAC",
             "ef_prompt_volume" to "setting_ef_prompt_volume",
             "ef_touch_lock" to "setting_ef_touch_lock",

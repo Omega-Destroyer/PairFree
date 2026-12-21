@@ -52,7 +52,8 @@ def noise(model):
 
 def features(model):
     out = []
-    for key, name in [("game", "game mode"), ("multipoint", "two devices"), ("spatial", "spatial audio"), ("in_ear", "pause and answer in the ear"),
+    in_ear = "in-ear detection" if model.get("in_ear_kind") == "detection" else "pause and answer in the ear"
+    for key, name in [("game", "game mode"), ("multipoint", "two devices"), ("spatial", "spatial audio"), ("in_ear", in_ear),
                       ("mic", "microphone"), ("prompt_volume", "voice prompt volume"), ("hearing_protection", "volume limit"), ("find", "find the earbuds")]:
         if model[key]:
             out.append(name)

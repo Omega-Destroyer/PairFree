@@ -25,7 +25,7 @@ The screens, the device drawings and the widget follow the look you choose:
 
 <p><img src="https://omega-destroyer.github.io/PairFree/screenshots/look-studio-light.png" width="250" alt="The Studio Light look"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/look-material-you.png" width="250" alt="The Material You look"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/look-sketchbook.png" width="250" alt="The Sketchbook look"></p>
 
-It covers 1302 models from 28 brands. Pick yours:
+It covers 1491 models from 29 brands. Pick yours:
 
 - [Open-source SOUNDPEATS app (a PeatsAudio alternative)](https://omega-destroyer.github.io/PairFree/open-source-soundpeats-app/): 88 SOUNDPEATS models
 - [Open-source Soundcore app (for Anker Soundcore earbuds)](https://omega-destroyer.github.io/PairFree/open-source-soundcore-app/): 83 Soundcore models
@@ -55,6 +55,7 @@ It covers 1302 models from 28 brands. Pick yours:
 - [Open-source Moto Buds alternative](https://omega-destroyer.github.io/PairFree/open-source-motorola-app/): 8 Motorola models
 - [Open-source KZ Audio alternative](https://omega-destroyer.github.io/PairFree/open-source-kz-app/): 2 KZ models
 - [Open-source Xiaomi Earbuds alternative](https://omega-destroyer.github.io/PairFree/open-source-xiaomi-app/): 36 Xiaomi models
+- [Open-source TOZO Tech alternative](https://omega-destroyer.github.io/PairFree/open-source-tozo-app/): 189 TOZO models
 
 ## What it controls
 

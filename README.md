@@ -162,7 +162,8 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Motorola](docs/devices/motorola.md) | 8 | moto buds 2 |
 | [KZ](docs/devices/kz.md) | 2 | — |
 | [Xiaomi](docs/devices/xiaomi.md) | 36 | — |
-| **Total: 28 brands** | **1302** | **61 tried** |
+| [TOZO](docs/devices/tozo.md) | 189 | — |
+| **Total: 29 brands** | **1491** | **61 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model
@@ -230,6 +231,7 @@ Each brand also has a page on the [web site](https://omega-destroyer.github.io/P
 - [Open-source Moto Buds alternative](https://omega-destroyer.github.io/PairFree/open-source-motorola-app/)
 - [Open-source KZ Audio alternative](https://omega-destroyer.github.io/PairFree/open-source-kz-app/)
 - [Open-source Xiaomi Earbuds alternative](https://omega-destroyer.github.io/PairFree/open-source-xiaomi-app/)
+- [Open-source TOZO Tech alternative](https://omega-destroyer.github.io/PairFree/open-source-tozo-app/)
 <!-- site-links:end -->
 
 ## Is this allowed?
@@ -256,7 +258,7 @@ be read promptly and anything that is your protected material will be removed. A
 PairFree will use it and credit you.
 
 PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing (and its
-CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic, Teufel, Motorola, KZ or Xiaomi.
+CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic, Teufel, Motorola, KZ, Xiaomi or TOZO.
 
 ## Credits
 

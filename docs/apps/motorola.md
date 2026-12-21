@@ -95,6 +95,7 @@ PairFree controls earbuds of other brands too:
 - [Teufel](https://omega-destroyer.github.io/PairFree/open-source-teufel-app/)
 - [KZ](https://omega-destroyer.github.io/PairFree/open-source-kz-app/)
 - [Xiaomi](https://omega-destroyer.github.io/PairFree/open-source-xiaomi-app/)
+- [TOZO](https://omega-destroyer.github.io/PairFree/open-source-tozo-app/)
 
 ---
 

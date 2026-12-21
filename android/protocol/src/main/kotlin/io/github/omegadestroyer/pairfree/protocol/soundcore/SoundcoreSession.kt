@@ -381,6 +381,7 @@ public class SoundcoreSession(public val model: String) : FitTest {
                 if (lastState != null) neck?.rows()?.let { SettingGroup("sc_neck", SettingTab.DEVICE, it) } else null,
                 tests.rows().takeIf { it.isNotEmpty() }?.let { SettingGroup("sc_tests", SettingTab.DEVICE, it) },
                 if (find.isEmpty()) null else SettingGroup("find", SettingTab.DEVICE, find),
+                SoundcoreMore.powerGroup(s),
             )
         }
 

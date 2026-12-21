@@ -9805,6 +9805,16 @@
       "rule": "decision the owner has reserved"
     },
     {
+      "id": "soundcore-a3116-power-off",
+      "brand": "soundcore",
+      "models": [
+        "A3116"
+      ],
+      "status": "built",
+      "what": "Built 2026-12-21 (not tried on a speaker): the Motion+'s power off: `01 85` with no body, shown on the Device tab as the Power group's confirmed Power off action, only where `a3116_power_off` is a feature (OpenSCQ30 a3116::packets::outbound::power_off).",
+      "reported": "OpenSCQ30 lists a3116_power_off for the A3116; read 2026-12-21"
+    },
+    {
       "id": "honor-earbuds-x9-features",
       "brand": "huawei",
       "models": [

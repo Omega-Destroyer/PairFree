@@ -3235,6 +3235,7 @@
     <string name="setting_sc_minutes_value">%1$s min</string>
     <string name="setting_sc_percent_value">%1$s%%</string>
     <string name="setting_sc_personal_anc_switch">ANC personalised to the ear canal</string>
+    <string name="setting_sc_power_off_body">The speaker turns off. Turn it on again with its power button.</string>
     <string name="setting_sc_press_default">Default</string>
     <string name="setting_sc_press_sensitive">Sensitive</string>
     <string name="setting_sc_sleep_play">Play a sound</string>

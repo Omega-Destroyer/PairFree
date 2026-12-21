@@ -1,7 +1,10 @@
 package io.github.omegadestroyer.pairfree.protocol.soundcore
 
+import io.github.omegadestroyer.pairfree.protocol.PowerActions
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
+import io.github.omegadestroyer.pairfree.protocol.SettingGroup
+import io.github.omegadestroyer.pairfree.protocol.SettingTab
 
 /**
  * Settings the Soundcore app's screens hold that the shared rows have no place for, read from Soundcore 5.0.35 (docs/soundcore/PROTOCOL.md, sections 11 and 15);
@@ -12,7 +15,8 @@ import io.github.omegadestroyer.pairfree.protocol.SettingChange
  *   holds all seven bytes in this order. In music mode the app locks brightness and colour, so PairFree sends neither then;
  * * the P40i and P41i's immersive experience (`HomeImmersiveItemBinder`): `12 81` with 0 off, 1 game or 2 movie; the state byte holds the status in its high
  *   four bits and the last mode in its low four (`A3955AnalysisService`);
- * * the Motion+'s auto power-off duration (`A3116APActivity`): `01 83` with 1 for 5 minutes, 2 for 10, 3 for 30 and 4 for 60.
+ * * the Motion+'s auto power-off duration (`A3116APActivity`): `01 83` with 1 for 5 minutes, 2 for 10, 3 for 30 and 4 for 60;
+ * * the Motion+'s power off (OpenSCQ30 `a3116_power_off`): `01 85` with no body, a confirmed action in the Power group.
  */
 internal object SoundcoreMore {
     const val LIGHTS_GROUP: String = "sc_v20_lights"
@@ -23,12 +27,14 @@ internal object SoundcoreMore {
     const val LIGHT_COLOUR: String = "sc_v20_light_colour"
     const val IMMERSIVE: String = "sc_immersive"
     const val POWER_OFF_MINUTES: String = "sc_auto_power_off_minutes"
+    const val POWER_OFF: String = "sc_power_off"
 
     private const val LIGHT_FIELD = "colorful_lights"
     private const val MUSIC_MODE = 3
     private const val IMMERSIVE_FIELD = "immersive_experience"
     private const val POWER_OFF_FIELD = "auto_power_off_duration"
     private const val POWER_OFF_FEATURE = "a3116_auto_power_off"
+    private const val POWER_OFF_ACTION_FEATURE = "a3116_power_off"
 
     val LIGHT_MODES: List<String> = listOf("on", "breathing", "flash", "music")
     val IMMERSIVE_MODES: List<String> = listOf("off", "game", "movie")
@@ -65,7 +71,11 @@ internal object SoundcoreMore {
     /** The rows that go with the plain switches on the Device tab. */
     fun deviceRows(s: SoundcoreState): List<Setting> = listOfNotNull(immersive(s), powerOff(s))
 
-    fun change(s: SoundcoreState, change: SettingChange): Change? = lightsChange(s, change) ?: immersiveChange(s, change) ?: powerOffChange(s, change)
+    /** The Motion+'s Power group on the Device tab: a confirmed action that turns the speaker off. */
+    fun powerGroup(s: SoundcoreState): SettingGroup? =
+        if (POWER_OFF_ACTION_FEATURE in s.layout.features) SettingGroup(PowerActions.GROUP, SettingTab.DEVICE, listOf(Setting.Action(POWER_OFF))) else null
+
+    fun change(s: SoundcoreState, change: SettingChange): Change? = lightsChange(s, change) ?: immersiveChange(s, change) ?: powerOffChange(s, change) ?: powerOffActionChange(s, change)
 
     private fun lightsChange(s: SoundcoreState, change: SettingChange): Change? {
         if (!change.key.startsWith("sc_v20_light")) return null
@@ -129,6 +139,11 @@ internal object SoundcoreMore {
         if (change !is SettingChange.Choice || change.key != POWER_OFF_MINUTES || powerOff(s) == null) return null
         val v = POWER_OFF_OPTIONS.indexOf(change.option).takeIf { it >= 0 }?.plus(1) ?: return null
         return Change(listOf(SoundcorePacket(SoundcoreCommand.A3116_AUTO_POWER_OFF, byteArrayOf(v.toByte()))), s.with(POWER_OFF_FIELD, byteArrayOf(v.toByte())))
+    }
+
+    private fun powerOffActionChange(s: SoundcoreState, change: SettingChange): Change? {
+        if (change !is SettingChange.Press || change.key != POWER_OFF || POWER_OFF_ACTION_FEATURE !in s.layout.features) return null
+        return Change(listOf(SoundcorePacket(SoundcoreCommand.A3116_POWER_OFF, ByteArray(0))), s)
     }
 
     private fun ByteArray.u8(at: Int): Int = this[at].toInt() and 0xFF

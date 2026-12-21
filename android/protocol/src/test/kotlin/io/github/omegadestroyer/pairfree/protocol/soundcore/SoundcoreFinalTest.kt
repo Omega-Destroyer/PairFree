@@ -1,5 +1,6 @@
 package io.github.omegadestroyer.pairfree.protocol.soundcore
 
+import io.github.omegadestroyer.pairfree.protocol.PowerActions
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import org.junit.jupiter.api.Assertions.assertArrayEquals
@@ -137,6 +138,25 @@ class SoundcoreFinalTest {
         assertEquals(SoundcoreCommand.A3116_AUTO_POWER_OFF to listOf(4), sent(s.change(SettingChange.Choice("sc_auto_power_off_minutes", "60"))))
         assertEquals(0x0183, SoundcoreCommand.A3116_AUTO_POWER_OFF)
         assertNull(s.change(SettingChange.Choice("sc_auto_power_off_minutes", "15")))
+    }
+
+    @Test
+    fun theMotionPlusOffersItsPowerOffAction() {
+        val s = session("A3116")
+        val group = s.groups.first { it.key == PowerActions.GROUP }
+        assertEquals(listOf(Setting.Action(SoundcoreMore.POWER_OFF)), group.settings)
+        assertEquals(SoundcoreCommand.A3116_POWER_OFF to emptyList<Int>(), sent(s.change(SettingChange.Press(SoundcoreMore.POWER_OFF))))
+        assertEquals(0x0185, SoundcoreCommand.A3116_POWER_OFF)
+        // The A3116 sends no checksum: header, 01 85, total length 9, no body.
+        assertArrayEquals(
+            hex(0x08, 0xEE, 0x00, 0x00, 0x00, 0x01, 0x85, 0x09, 0x00),
+            SoundcorePacket.build(SoundcoreCommand.A3116_POWER_OFF, ByteArray(0), checksum = false),
+        )
+        // Other models neither show the action nor accept it; the Life NC's 01 85 is its max volume command, not a power off.
+        val other = session("A3201")
+        assertTrue(other.groups.none { it.key == PowerActions.GROUP })
+        assertNull(other.change(SettingChange.Press(SoundcoreMore.POWER_OFF)))
+        assertEquals(0x0185, SoundcoreCommand.MAX_VOLUME)
     }
 
     @Test

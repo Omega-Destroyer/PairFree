@@ -53,6 +53,11 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         private set
 
     private val soundIndexes = mutableSetOf<Int>()    // the file indexes the lists named
+    private val soundIndexByName = mutableMapOf<String, Int>()   // each listed file's index, to write over it
+
+    /** The listed sound the user chose to write over, or null. */
+    public var replaceTarget: String? = null
+        private set
     private var listedWithoutIndex = false
     private var listed = false
     private val listAreas = ArrayDeque<Int>()          // the areas whose file list was asked for, oldest first, to tell which one a reply is of
@@ -286,6 +291,8 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             uploadStatus = "done"
             sounds.clear()
             soundIndexes.clear()
+            soundIndexByName.clear()
+            replaceTarget = null
             listedWithoutIndex = false
             outbox = outbox + listReads()
         }
@@ -331,7 +338,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
      * is the lowest one the lists did not name. Nothing is sent before the lists are read, with every file's index, or while another transfer goes, so no file is
      * overwritten and the app's file count limit is the earbuds' to report.
      */
-    private fun startUpload(fileName: String, bytes: ByteArray): List<ByteArray>? {
+    private fun startUpload(fileName: String, bytes: ByteArray, replace: Boolean = false): List<ByteArray>? {
         if (MoondropWire.FEATURE_AUDIO_STORAGE !in features) return null
         if (upload != null) return null
         val name = fileName.substringAfterLast('/').substringAfterLast('\\')
@@ -341,14 +348,16 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             !listed || listedWithoutIndex -> "not_ready"
             !name.lowercase().endsWith(".mp3") || size == 0 -> "failed"
             nameBytes > MoondropUpload.MAX_NAME -> "name_too_long"
-            name in sounds -> "name_taken"
+            replace && replaceTarget?.let { it in soundIndexByName } != true -> "not_ready"
+            name in sounds && !(replace && name == replaceTarget) -> "name_taken"
             else -> null
         }
         if (fail != null) {
             uploadStatus = fail
             return emptyList()
         }
-        val index = generateSequence(0) { it + 1 }.first { it !in soundIndexes && it <= MAX_FILE_INDEX }
+        // A new file takes the lowest index no list names; a replacement takes the chosen file's own, so its slot is written over.
+        val index = if (replace) soundIndexByName.getValue(replaceTarget!!) else generateSequence(0) { it + 1 }.first { it !in soundIndexes && it <= MAX_FILE_INDEX }
         val u = MoondropUpload(index, name, bytes)
         upload = u
         uploadStatus = "uploading"
@@ -386,7 +395,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
                 var added = false
                 listed = true
                 for (entry in list) {
-                    if (entry.index == null) listedWithoutIndex = true else soundIndexes += entry.index
+                    if (entry.index == null) listedWithoutIndex = true else { soundIndexes += entry.index; soundIndexByName[entry.name] = entry.index }
                     if (sounds.put(entry.name, area) != area) added = true
                 }
                 if (!added) return false
@@ -758,6 +767,12 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         if (change is SettingChange.Press && key == KEY_TOUCH_DEFAULT) return if (touch == null) legacyDefault?.let { writeLegacy(it) } else touchDefault?.let { writeTouch(it) }
         if (change is SettingChange.Choice && key.startsWith(LEGACY_PREFIX)) return changeLegacy(change)
         if (change is SettingChange.Choice && key.startsWith(TOUCH_PREFIX)) return changeTouch(change)
+        if (change is SettingChange.Choice && key == KEY_REPLACE_TARGET) {
+            if (change.option !in soundIndexByName) return null
+            replaceTarget = change.option
+            return emptyList()
+        }
+        if (change is SettingChange.Choice && key == KEY_REPLACE_UPLOAD) return PickedFiles.take(change.option)?.let { (name, bytes) -> startUpload(name, bytes, replace = true) }
         if (change is SettingChange.Choice && key == KEY_UPLOAD) return PickedFiles.take(change.option)?.let { (name, bytes) -> startUpload(name, bytes) }
         if (key.startsWith(SLEEP_PREFIX)) return changeSleep(change)
         if (key == KEY_PROMPT || key == KEY_PROMPT_VOLUME) {
@@ -866,6 +881,10 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             volume?.let { add(Setting.Level(KEY_SLEEP_VOLUME, it, 0, 100)) }
             minutes?.let { add(Setting.Level(KEY_SLEEP_MINUTES, it, 0, 255)) }
             if (listed && !listedWithoutIndex) add(Setting.Pick(KEY_UPLOAD, "mp3", enabled = upload == null))
+            if (listed && soundIndexByName.isNotEmpty()) {
+                add(Setting.Choice(KEY_REPLACE_TARGET, replaceTarget, soundIndexByName.keys.toList()))
+                if (replaceTarget != null) add(Setting.Pick(KEY_REPLACE_UPLOAD, "mp3", enabled = upload == null))
+            }
             uploadStatus?.let { add(Setting.Information(KEY_UPLOAD_STATUS, it)) }
             if (sounds.isNotEmpty()) add(Setting.Choice(KEY_SLEEP_LIST, playingName?.takeIf { it in sounds }, sounds.keys.toList()))
             playingName?.let { add(Setting.Information(KEY_SLEEP_NOW, it)) }
@@ -1011,6 +1030,8 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         public const val KEY_SLEEP_LIST: String = "moondrop_sleep_list"
         public const val KEY_SLEEP_NOW: String = "moondrop_sleep_now"
         public const val KEY_UPLOAD: String = "moondrop_upload"
+        public const val KEY_REPLACE_TARGET: String = "moondrop_replace_target"
+        public const val KEY_REPLACE_UPLOAD: String = "moondrop_replace_upload"
         public const val KEY_UPLOAD_STATUS: String = "moondrop_upload_status"
         private const val UPLOAD_ATTEMPTS = 3
         private const val MAX_FILE_INDEX = 0xFFFF

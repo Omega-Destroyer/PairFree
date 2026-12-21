@@ -631,6 +631,27 @@ class MoondropSessionTest {
     }
 
     @Test
+    fun aListedSoundCanBeWrittenOverWithAnMp3ThroughItsOwnIndex() {
+        val s = upload()
+        val rows = s.groups.first { it.key == "sleep_sounds" }.settings
+        // The chosen sound is named as the earbuds list it, so the user sees what goes; no replacing before one is chosen.
+        assertEquals(listOf("rain", "ocean", "wind"), (rows.first { it.key == "moondrop_replace_target" } as Setting.Choice).options)
+        assertTrue(rows.none { it.key == "moondrop_replace_upload" })
+        assertNull(s.change(SettingChange.Choice("moondrop_replace_target", "nothing")))
+        assertEquals(emptyList<ByteArray>(), s.change(SettingChange.Choice("moondrop_replace_target", "ocean")))
+        val after = s.groups.first { it.key == "sleep_sounds" }.settings
+        assertEquals("ocean", (after.first { it.key == "moondrop_replace_target" } as Setting.Choice).value)
+        assertTrue((after.first { it.key == "moondrop_replace_upload" } as Setting.Pick).enabled)
+        // START carries the index of "ocean" (1), not a free one (3), and the new file's name.
+        val start = s.change(SettingChange.Choice("moondrop_replace_upload", pick("ocean.mp3", 10)))!!.map { it.hex() }
+        assertEquals(listOf("001d3a01" + "0100" + "0a000000" + "09" + "6f6365616e2e6d7033"), start)
+        // Another listed sound's name is still refused.
+        val t = upload()
+        t.change(SettingChange.Choice("moondrop_replace_target", "ocean"))
+        assertEquals(emptyList<ByteArray>(), t.change(SettingChange.Choice("moondrop_replace_upload", pick("rain", 10))))
+    }
+
+    @Test
     fun theCrcIsTheStandardOne() {
         assertEquals(0xCBF43926L, MoondropUpload.crc32("123456789".encodeToByteArray()))
     }

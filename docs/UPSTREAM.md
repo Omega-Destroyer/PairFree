@@ -252,3 +252,17 @@ No open-source project for KZ Audio's earbuds was found, so the check is the con
 | The transform's key: the project describes a vendor key at `.data` 0xa6b0 of `libxm_bluetooth.so`. It feeds only `function_E1test`, whose result `function_E21` overwrites, so the answer needs no secret; PairFree's own `XiaomiAuth` (SAFER+ Ar' per the Bluetooth specification) reproduces the three recorded answers. | `XiaomiTest.theHandshakeAnswersMatchTheOnesRecordedFromRealEarbuds`. | No |
 | Per-model features: the package's lists (`anc`, `eq_presets`, `gestures`) come from public names; the app has no such list and gets it from Xiaomi's server. | The app's `DeviceConfigDao.getDeviceConfig(vid, pid)` and the absence of any local table. | No |
 
+
+## TOZO: contributor research (pull request #300) against the reading of TOZO Tech 5.5.2
+
+The research package of pull request #300 (buddy4944, built from TOZO Tech 5.5.3) and the 5.5.2 app differ in a few places (`docs/tozo/PROTOCOL.md` section 14):
+
+| What | PairFree's evidence | Reported |
+|---|---|---|
+| Counts: the text says 62 commands and 12 vectors; the package's own files hold 131 commands and 19 vectors. | `data/tozo/commands.json` against the package's `commands.json` and `vectors.json`. | No |
+| Vectors named `set_*` carry `status: read`, although no recording holds them; they are built from the app's code. | The package's `vectors.json` against the recorded frames (only the reads and the ANC writes were recorded). | No |
+| The counts of the second equalizer version (29) and of the chat assistant's noise reduction (2) are inverted: the app's function has 185 and 212 marks. | `FunctionSupportHelp` (5.5.2), evaluated for the 214 marks. | No |
+| Five marks are the other kind (earbuds, case or speaker): the app lists 17 cases, the package 14. | `FunctionSupportHelp` kind functions. | No |
+| No Airoha equalizer container: the package found no native library; the Airoha writes (`100D`, `1019`) carry the standard 21 bytes plus the PEQ coefficient container for 44100 and 48000 Hz (88200 and 96000 on the X1 mark). | `AirohaPeq` of the app, `TozoTest`. | No |
+| Product names are the app's constant names, not Bluetooth names (those are on the authenticated server); `110D` is `SET_CB_TIME_FORMAT` in the app, the package calls it `SET_CB_CLOCK_DISPLAY`. | `TozoCommands` class of the app. | No |
+| The package says the custom pattern and balance are accepted on the AeroSound6 Pro (`anc_v2`), where the app hides them; PairFree follows the app's table. | The package's probe against `FunctionSupportHelp`. | No |

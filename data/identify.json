@@ -83,7 +83,8 @@
     "TEUFEL": ["Teufel"],
     "MOTOROLA": ["moto"],
     "KZ": ["KZ"],
-    "XIAOMI": ["Redmi Buds", "Xiaomi Buds", "POCO Buds", "POCO Pods", "Xiaomi OpenWear"]
+    "XIAOMI": ["Redmi Buds", "Xiaomi Buds", "POCO Buds", "POCO Pods", "Xiaomi OpenWear"],
+    "TOZO": ["TOZO"]
   },
   "not_ours": [
     "Pixel Watch",

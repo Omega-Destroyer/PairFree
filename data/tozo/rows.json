@@ -1,0 +1,153 @@
+{
+  "brand": "tozo",
+  "class": "Tozo",
+  "prefix": [
+    "tozo_"
+  ],
+  "strings": {
+    "setting_tozo_group_device": "Device",
+    "setting_tozo_more_modes": "More noise modes",
+    "setting_tozo_leisure": "Leisure mode",
+    "setting_tozo_custom": "Custom pattern",
+    "setting_tozo_custom_level": "Custom pattern level",
+    "setting_tozo_boot_mode": "Mode when the earbuds start",
+    "setting_tozo_note_boot": "The TOZO Tech app's \"Remember my settings\" sets this to the mode in use.",
+    "setting_tozo_ordinary": "Ordinary",
+    "setting_tozo_head_tracking": "Head tracking",
+    "setting_tozo_balance": "Volume balance",
+    "setting_tozo_note_balance": "The volume balance of the left and right earbuds, as the TOZO Tech app's slider from 0 to 11. The app does not say which end is which earbud.",
+    "setting_tozo_note_ldac": "The app warns that turning LDAC on or off restarts the earbuds, switches dual device connection off and lowers battery life.",
+    "setting_tozo_ldac_restart": "Turning LDAC on or off restarts the earbuds, which takes a few seconds. The earbuds also switch dual device connection and head tracking off while LDAC is on.",
+    "setting_tozo_spatial_restart": "Changing the sound effect can restart the earbuds. Head tracking switches LDAC off and sets the equalizer to Standard. The earbuds reconnect in a few seconds.",
+    "setting_tozo_confirm": "Change it",
+    "setting_tozo_note_touch": "Each gesture offers the actions the TOZO Tech app lets this model use; a gesture the app keeps fixed is shown as it is.",
+    "setting_tozo_switch_modes": "Switch noise modes",
+    "setting_tozo_normal_mode": "Normal mode",
+    "setting_tozo_touch_left_single": "Left earbud: single tap",
+    "setting_tozo_touch_left_double": "Left earbud: double tap",
+    "setting_tozo_touch_left_triple": "Left earbud: triple tap",
+    "setting_tozo_touch_left_long": "Left earbud: long press",
+    "setting_tozo_touch_right_single": "Right earbud: single tap",
+    "setting_tozo_touch_right_double": "Right earbud: double tap",
+    "setting_tozo_touch_right_triple": "Right earbud: triple tap",
+    "setting_tozo_touch_right_long": "Right earbud: long press",
+    "setting_tozo_chat_ai": "TOZO Chat AI",
+    "setting_tozo_bragi_ai": "Bragi AI",
+    "setting_tozo_head_call": "Answer or decline calls with your head",
+    "setting_tozo_note_head_call": "Nod twice to answer a call and shake your head twice to decline it, as the TOZO Tech app's head movement switch does.",
+    "setting_tozo_calibrate": "Calibrate head tracking",
+    "setting_tozo_note_calibrate": "Wear the earbuds, look straight ahead and keep still, then press. The TOZO Tech app asks for this before head tracking sounds right."
+  },
+  "titles": {
+    "tozo_noise_more": "setting_tozo_more_modes",
+    "tozo_custom_level": "setting_tozo_custom_level",
+    "tozo_boot_mode": "setting_tozo_boot_mode",
+    "tozo_spatial": "setting_spatial_audio",
+    "tozo_balance": "setting_tozo_balance",
+    "tozo_ldac": "=LDAC",
+    "tozo_voice_wake_up": "setting_voice_wakeup",
+    "tozo_touch_left_single": "setting_tozo_touch_left_single",
+    "tozo_touch_left_double": "setting_tozo_touch_left_double",
+    "tozo_touch_left_triple": "setting_tozo_touch_left_triple",
+    "tozo_touch_left_long": "setting_tozo_touch_left_long",
+    "tozo_touch_right_single": "setting_tozo_touch_right_single",
+    "tozo_touch_right_double": "setting_tozo_touch_right_double",
+    "tozo_touch_right_triple": "setting_tozo_touch_right_triple",
+    "tozo_touch_right_long": "setting_tozo_touch_right_long",
+    "tozo_head_call": "setting_tozo_head_call",
+    "tozo_calibrate_head": "setting_tozo_calibrate"
+  },
+  "title_prefixes": {},
+  "notes": {
+    "tozo_boot_mode": "setting_tozo_note_boot",
+    "tozo_balance": "setting_tozo_note_balance",
+    "tozo_ldac": "setting_tozo_note_ldac",
+    "tozo_head_call": "setting_tozo_note_head_call",
+    "tozo_calibrate_head": "setting_tozo_note_calibrate"
+  },
+  "groups": {
+    "tozo_noise": "setting_group_noise",
+    "tozo_sound": "setting_group_sound",
+    "tozo_device": "setting_tozo_group_device",
+    "tozo_touch": "setting_group_touch"
+  },
+  "group_notes": {
+    "tozo_touch": "setting_tozo_note_touch"
+  },
+  "options": {
+    "tozo_noise_more": {
+      "wind": "scene_wind",
+      "leisure": "setting_tozo_leisure",
+      "custom": "setting_tozo_custom",
+      "*": "{H}"
+    },
+    "tozo_boot_modes": {
+      "off": "anc_off",
+      "anc": "anc_cancelling",
+      "transparency": "anc_transparency",
+      "wind": "scene_wind",
+      "leisure": "setting_tozo_leisure",
+      "custom": "setting_tozo_custom",
+      "adaptive": "scene_adaptive",
+      "*": "{H}"
+    },
+    "tozo_spatial": {
+      "ordinary": "setting_tozo_ordinary",
+      "spatial": "setting_spatial_audio",
+      "head_tracking": "setting_tozo_head_tracking",
+      "*": "{H}"
+    },
+    "tozo_touch_actions": {
+      "none": "action_none",
+      "play_pause": "action_play_pause",
+      "next": "action_next",
+      "previous": "action_previous",
+      "assistant": "action_voice_assistant",
+      "volume_up": "action_volume_up",
+      "volume_down": "action_volume_down",
+      "game_mode": "action_game_mode",
+      "switch_modes": "setting_tozo_switch_modes",
+      "pass_through": "anc_transparency",
+      "anc_off": "setting_tozo_normal_mode",
+      "chat_ai": "setting_tozo_chat_ai",
+      "bragi_ai": "setting_tozo_bragi_ai",
+      "*": "{H}"
+    }
+  },
+  "option_keys": {
+    "tozo_noise_more": "tozo_noise_more",
+    "tozo_boot_mode": "tozo_boot_modes",
+    "tozo_spatial": "tozo_spatial"
+  },
+  "option_prefixes": {
+    "tozo_touch_": "tozo_touch_actions"
+  },
+  "action_start": {
+    "tozo_calibrate_head": "setting_tozo_calibrate"
+  },
+  "action_stop": {},
+  "levels": {},
+  "links": {},
+  "information_words": [],
+  "behaviours": {},
+  "text_dialogs": {},
+  "confirm": {
+    "choices": {
+      "tozo_ldac": {
+        "body": "setting_tozo_ldac_restart",
+        "confirm": "setting_tozo_confirm"
+      },
+      "tozo_spatial": {
+        "body": "setting_tozo_spatial_restart",
+        "confirm": "setting_tozo_confirm"
+      }
+    },
+    "actions": {},
+    "harmless": []
+  },
+  "_about": "TOZO's setting rows, read by tools/gen_brand_rows.py into TozoRows.kt and the generated strings section of android/app/src/main/res/values/strings.xml (docs/ROWS_CLEANUP.md). Keys follow docs/tozo/PROTOCOL.md and the TOZO Tech app 5.5.2; none of the rows has been tried on a device.",
+  "complete": true,
+  "information_word_prefixes": [
+    "tozo_touch_"
+  ]
+}

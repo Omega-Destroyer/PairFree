@@ -623,7 +623,7 @@
     {
       "name": "TOZO AeroSound6 Pro",
       "name_source": "recorded",
-      "kind": "case",
+      "kind": "earbuds",
       "bluetooth_names": [
         "TOZO AeroSound6 Pro"
       ],
@@ -1002,7 +1002,7 @@
     {
       "name": "TOZO NC20Pro 140E",
       "name_source": "inferred",
-      "kind": "case",
+      "kind": "earbuds",
       "bluetooth_names": [],
       "product_ids": [
         "140E"
@@ -1122,7 +1122,7 @@
     {
       "name": "TOZO AeroSound6Pro 150E",
       "name_source": "inferred",
-      "kind": "case",
+      "kind": "earbuds",
       "bluetooth_names": [],
       "product_ids": [
         "150E"
@@ -1235,7 +1235,7 @@
     {
       "name": "TOZO NC9Pro 160E",
       "name_source": "inferred",
-      "kind": "case",
+      "kind": "earbuds",
       "bluetooth_names": [],
       "product_ids": [
         "160E"
@@ -1358,7 +1358,7 @@
     {
       "name": "TOZO OpenX2Pro Domestic",
       "name_source": "inferred",
-      "kind": "case",
+      "kind": "earbuds",
       "bluetooth_names": [],
       "product_ids": [
         "180E"
@@ -1745,7 +1745,7 @@
     {
       "name": "TOZO NC20Pro 210E",
       "name_source": "inferred",
-      "kind": "case",
+      "kind": "earbuds",
       "bluetooth_names": [],
       "product_ids": [
         "210E"
@@ -1861,7 +1861,7 @@
     {
       "name": "TOZO 220E",
       "name_source": "inferred",
-      "kind": "case",
+      "kind": "earbuds",
       "bluetooth_names": [],
       "product_ids": [
         "220E"
@@ -2031,7 +2031,7 @@
     {
       "name": "TOZO 250E",
       "name_source": "inferred",
-      "kind": "case",
+      "kind": "earbuds",
       "bluetooth_names": [],
       "product_ids": [
         "250E"
@@ -4798,7 +4798,7 @@
     {
       "name": "TOZO ColorPods",
       "name_source": "inferred",
-      "kind": "case",
+      "kind": "earbuds",
       "bluetooth_names": [],
       "product_ids": [
         "B40D"
@@ -5377,7 +5377,7 @@
     {
       "name": "TOZO EvoScreen",
       "name_source": "inferred",
-      "kind": "case",
+      "kind": "earbuds",
       "bluetooth_names": [],
       "product_ids": [
         "C80D"
@@ -5854,7 +5854,7 @@
     {
       "name": "TOZO NC20Pro",
       "name_source": "inferred",
-      "kind": "case",
+      "kind": "earbuds",
       "bluetooth_names": [],
       "product_ids": [
         "D50D"
@@ -5946,7 +5946,7 @@
     {
       "name": "TOZO OpenX2Pro",
       "name_source": "inferred",
-      "kind": "case",
+      "kind": "earbuds",
       "bluetooth_names": [],
       "product_ids": [
         "D60D"

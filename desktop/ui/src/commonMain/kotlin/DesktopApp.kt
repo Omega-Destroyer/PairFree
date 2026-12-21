@@ -622,7 +622,7 @@ class DesktopApp(
         )
         contentCache?.takeIf { key == contentKey }?.let { return it }
         return when (tab) {
-            Tab.HOME -> HomeScreen(::act, current, state, status is LinkStatus.Connected, s, theme).build(wide, tabRows)
+            Tab.HOME -> HomeScreen(::act, current, state, status is LinkStatus.Connected, s, theme, rowCallbacks.notice).build(wide, tabRows)
             Tab.SOUND -> Column(listOf(SoundScreen(equalizer.state.value, eqActions, eqBand, eqMessage, s, theme, soundCallbacks, hearingOpener(current), eqAboutQ).build()) + tabRows, 16f)
             Tab.CONTROLS -> ControlsTab(
                 current, state, (connection.extra.value as? SoundcoreState)?.let(SoundcoreTouch::of), tabRows, controlsSide, rowState, s, theme,
@@ -640,6 +640,7 @@ class DesktopApp(
                 DeviceCallbacks(
                     set = { command, payload -> act { set(command, *payload) } },
                     confirm = rowCallbacks.confirm,
+                    notice = rowCallbacks.notice,
                     copyReport = { host.copyText(deviceReport()); reportCopied = true; invalidate() },
                     factoryReset = { act { factoryResetConfirmedByUser() } },
                     openFit = { openPage(FitTestPage(current, strings, theme(), host.tones, { keep -> act { startFitTest(keep) } }, { invalidate() }, { closePage() })) },

@@ -360,6 +360,18 @@ class EarfunTest {
     }
 
     @Test
+    fun twoDevicesWaitsForLdacToBeOff() {
+        val s = EarfunSession(model("EarFun Air Pro 4"))
+        s.feed(qccReply(EarfunQcc.GET_QUALITY, "08") + qccReply(EarfunQcc.GET_MULTIPOINT, "00"))
+        assertTrue(Command.MULTIPOINT in s.state.blocked)
+        assertNull(s.set(Command.MULTIPOINT, 1))
+        // With LDAC off, two devices is offered as before.
+        s.feed(qccReply(EarfunQcc.GET_QUALITY, "00"))
+        assertFalse(Command.MULTIPOINT in s.state.blocked)
+        assertEquals(listOf("ff040001000a032701"), s.set(Command.MULTIPOINT, 1)!!.map(::hex))
+    }
+
+    @Test
     fun twoDevicesRestartsTheAirPro4Plus() {
         val s = EarfunSession(model("EarFun Air Pro 4+"))
         s.feed(qccReply(EarfunQcc.GET_MULTIPOINT, "00") + qccReply(EarfunQcc.GET_QUALITY, "01"))

@@ -348,7 +348,9 @@ public class EarfunSession(public val model: EarfunModel) {
         multipoint?.let { values[Command.MULTIPOINT] = Value.Switch(it) }
         findLeft?.let { values[Command.FIND_LEFT] = Value.Switch(it) }
         findRight?.let { values[Command.FIND_RIGHT] = Value.Switch(it) }
-        state = state.copy(values = values)
+        // Two devices cannot go on while LDAC is, on the models whose app says so: the screens explain that instead of sending it.
+        val blocked = if (model.ldacMultipointConflict && "ldac" in codecs()) setOf(Command.MULTIPOINT) else emptySet()
+        state = state.copy(values = values, blocked = blocked)
     }
 
     // --- Settings for the screens ---

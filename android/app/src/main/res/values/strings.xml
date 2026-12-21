@@ -2717,6 +2717,10 @@
     <string name="setting_moondrop_upload_name_taken">The earbuds already hold a file of that name</string>
     <string name="setting_moondrop_upload_not_ready">Wait until the earbuds have listed their sounds</string>
     <string name="setting_moondrop_upload_failed">The upload failed (the file must be an MP3)</string>
+    <string name="setting_moondrop_replace_target">Replace a sound</string>
+    <string name="setting_moondrop_replace_upload">Replace it with an MP3</string>
+    <string name="setting_moondrop_replace_body">The sound “%1$s” on the earbuds will be overwritten by the MP3 you pick next, and its old contents cannot be restored. Continue?</string>
+    <string name="setting_moondrop_replace_confirm">Choose it</string>
     <string name="setting_moondrop_sleep_playing">White noise</string>
     <string name="setting_moondrop_sleep_volume">White noise volume</string>
     <string name="setting_moondrop_sleep_minutes">White noise timer (minutes)</string>

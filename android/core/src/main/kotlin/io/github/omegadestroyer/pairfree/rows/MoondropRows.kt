@@ -42,6 +42,8 @@ object MoondropRows {
             "moondrop_power_off_timer" to "setting_moondrop_power_off_timer",
             "moondrop_prompt_tone" to "setting_moondrop_prompt_tone",
             "moondrop_prompt_volume" to "setting_moondrop_prompt_volume",
+            "moondrop_replace_target" to "setting_moondrop_replace_target",
+            "moondrop_replace_upload" to "setting_moondrop_replace_upload",
             "moondrop_sleep_list" to "setting_moondrop_sleep_list",
             "moondrop_sleep_minutes" to "setting_moondrop_sleep_minutes",
             "moondrop_sleep_now" to "setting_moondrop_sleep_now",
@@ -182,6 +184,7 @@ object MoondropRows {
             "moondrop_lc3" to ChoiceConfirm("setting_moondrop_codec_body", "setting_moondrop_codec_confirm"),
             "moondrop_ldac" to ChoiceConfirm("setting_moondrop_codec_body", "setting_moondrop_codec_confirm"),
             "moondrop_lhdc" to ChoiceConfirm("setting_moondrop_codec_body", "setting_moondrop_codec_confirm"),
+            "moondrop_replace_target" to ChoiceConfirm("setting_moondrop_replace_body({o})", "setting_moondrop_replace_confirm"),
         ),
         informationWords = setOf("moondrop_upload_status"),
     )

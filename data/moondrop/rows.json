@@ -64,7 +64,9 @@
     "moondrop_touch_right_triple2": "setting_moondrop_touch_triple2",
     "moondrop_wind": "setting_moondrop_wind",
     "moondrop_upload": "setting_moondrop_upload",
-    "moondrop_upload_status": "setting_moondrop_upload_status"
+    "moondrop_upload_status": "setting_moondrop_upload_status",
+    "moondrop_replace_target": "setting_moondrop_replace_target",
+    "moondrop_replace_upload": "setting_moondrop_replace_upload"
   },
   "groups": {
     "noise_button": "setting_moondrop_group_noise_button",
@@ -233,6 +235,10 @@
       "moondrop_lhdc": {
         "body": "setting_moondrop_codec_body",
         "confirm": "setting_moondrop_codec_confirm"
+      },
+      "moondrop_replace_target": {
+        "body": "setting_moondrop_replace_body({o})",
+        "confirm": "setting_moondrop_replace_confirm"
       }
     }
   },

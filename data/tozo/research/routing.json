@@ -1,0 +1,3654 @@
+{
+  "source": "TozoHttp.getDeviceListV4 (DevicesBean.DataDTO is_uniform_accord / protocol) + FunctionSupportHelp (5.5.3)",
+  "note": "Protocol family (0=tozo-ble-v1, 1=airoha, 2=juxin) is determined at runtime by server table getDeviceListV4; only 0D0E and 0D09 are hardware-verified on tozo-ble-v1, others are marked unknown.",
+  "products": [
+    {
+      "name": "TOZO OpenRhyme HR V10",
+      "product_id": "000E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v10",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "000E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC2 01",
+      "product_id": "01",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "01",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO JS A1 010E",
+      "product_id": "010E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v6",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "010E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC2 02",
+      "product_id": "02",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v2",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "02",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HSC A1 020E",
+      "product_id": "020E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v6",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "020E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC2Pro 03",
+      "product_id": "03",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v2",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "03",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO H20",
+      "product_id": "030E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "030E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HSC A1 040E",
+      "product_id": "040E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v6",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "040E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T9 B 05",
+      "product_id": "05",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "05",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO XLX A1 050E",
+      "product_id": "050E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v6",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "050E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T9 S 06",
+      "product_id": "06",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "06",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO XLX T6 060E",
+      "product_id": "060E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v6",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "060E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC2 C 07",
+      "product_id": "07",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v2",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "07",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO XLX T6S 070E",
+      "product_id": "070E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v6",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "070E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 0809",
+      "product_id": "0809",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "0809",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO XLX T10 080E",
+      "product_id": "080E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v6",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "080E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO XLX T10S 090E",
+      "product_id": "090E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v6",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "090E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO CrystalBuds 0A0E",
+      "product_id": "0A0E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "0A0E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO XLX A1 0B0E",
+      "product_id": "0B0E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v6",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "0B0E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AeroSound6",
+      "product_id": "0C0E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "v7",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "0C0E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AeroSound6ProBox",
+      "product_id": "0D09",
+      "bluetooth_names": [
+        "TOZO AeroSound6 Pro Box"
+      ],
+      "protocol": "tozo-ble-v1",
+      "eq_route": "ble-10band",
+      "anc_version": "anc_v2",
+      "touch_version": "none",
+      "transport": "ble",
+      "identify": {
+        "via": "server",
+        "mark": "0D09",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "recorded"
+    },
+    {
+      "name": "TOZO AeroSound6 Pro",
+      "product_id": "0D0E",
+      "bluetooth_names": [
+        "TOZO AeroSound6 Pro"
+      ],
+      "protocol": "tozo-ble-v1",
+      "eq_route": "ble-10band",
+      "anc_version": "anc_v2",
+      "touch_version": "v7",
+      "transport": "ble",
+      "identify": {
+        "via": "server",
+        "mark": "0D0E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "recorded"
+    },
+    {
+      "name": "TOZO JLX AeroSound4",
+      "product_id": "0E0E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v7",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "0E0E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC9 0F0E",
+      "product_id": "0F0E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v7",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "0F0E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO WQ ZXL AeroSound4 100E",
+      "product_id": "100E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v7",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "100E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC7 11",
+      "product_id": "11",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v2",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "11",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC9 12",
+      "product_id": "12",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v2",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "12",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HT3V2",
+      "product_id": "120E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "120E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC9Plus",
+      "product_id": "13",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v2",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "13",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC20 130E",
+      "product_id": "130E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "v7",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "130E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC7Pro",
+      "product_id": "14",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v2",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "14",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC20ProBox 1409",
+      "product_id": "1409",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "1409",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC20Pro 140E",
+      "product_id": "140E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "v7",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "140E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC9Pro",
+      "product_id": "15",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v2",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "15",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AeroSound6ProBox 1509",
+      "product_id": "1509",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "1509",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AeroSound6Pro 150E",
+      "product_id": "150E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "v7",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "150E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC9ProMax",
+      "product_id": "16",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v2",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "16",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC9ProBox 1609",
+      "product_id": "1609",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "1609",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC9Pro 160E",
+      "product_id": "160E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "v7",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "160E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO PS E2Pro 170E",
+      "product_id": "170E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v6",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "170E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenX2ProBox Domestic",
+      "product_id": "1809",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "1809",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenX2Pro Domestic",
+      "product_id": "180E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v11",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "180E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO QWR A1 190E",
+      "product_id": "190E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v6",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "190E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC9 1A0E",
+      "product_id": "1A0E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v7",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "1A0E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO A1 1B0E",
+      "product_id": "1B0E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v6",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "1B0E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6 1C0E",
+      "product_id": "1C0E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v6",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "1C0E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10 1D0E",
+      "product_id": "1D0E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v6",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "1D0E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 1E0E",
+      "product_id": "1E0E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v13",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "1E0E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 1F09",
+      "product_id": "1F09",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "1F09",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 1F0E",
+      "product_id": "1F0E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "1F0E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC20 200E",
+      "product_id": "200E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "v7",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "200E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC9 21",
+      "product_id": "21",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "21",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC20ProBox 2109",
+      "product_id": "2109",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "2109",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC20Pro 210E",
+      "product_id": "210E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "v7",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "210E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO DP NC9",
+      "product_id": "22",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "22",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 2209",
+      "product_id": "2209",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "2209",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 220E",
+      "product_id": "220E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "v7",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "220E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO DP NC9Pro",
+      "product_id": "23",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "23",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 230E",
+      "product_id": "230E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v7",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "230E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 240E",
+      "product_id": "240E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v6",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "240E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 2509",
+      "product_id": "2509",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "2509",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 250E",
+      "product_id": "250E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "v7",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "250E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 260E",
+      "product_id": "260E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v6",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "260E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 270E",
+      "product_id": "270E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v7",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "270E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 280E",
+      "product_id": "280E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v7",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "280E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 290E",
+      "product_id": "290E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v7",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "290E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 2A0E",
+      "product_id": "2A0E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v6",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "2A0E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 2B0E",
+      "product_id": "2B0E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v10",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "2B0E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 2D0E",
+      "product_id": "2D0E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v13",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "2D0E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 2E0E",
+      "product_id": "2E0E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v7",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "2E0E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 300E",
+      "product_id": "300E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v6",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "300E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6",
+      "product_id": "31",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "31",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 310E",
+      "product_id": "310E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v6",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "310E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 320E",
+      "product_id": "320E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "v14",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "320E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 3609",
+      "product_id": "3609",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "3609",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 360E",
+      "product_id": "360E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v11",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "360E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T18",
+      "product_id": "37",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "37",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T18S",
+      "product_id": "38",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "38",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6S",
+      "product_id": "39",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "39",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10S",
+      "product_id": "40",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "40",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10",
+      "product_id": "41",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "41",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6",
+      "product_id": "44",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "44",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO TJ X1",
+      "product_id": "45",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v4",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "45",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO LD T20 46",
+      "product_id": "46",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "46",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO TJ T12",
+      "product_id": "47",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "47",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10",
+      "product_id": "49",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "49",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T12",
+      "product_id": "50",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "50",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO G1 51",
+      "product_id": "51",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "51",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO G1 52",
+      "product_id": "52",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "52",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T12 53",
+      "product_id": "53",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "53",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO G1S 55",
+      "product_id": "55",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v3",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "55",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6S Temp",
+      "product_id": "58",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "58",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO A1 61",
+      "product_id": "61",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "61",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T9S 62",
+      "product_id": "62",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "62",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6U",
+      "product_id": "63",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "63",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6U",
+      "product_id": "64",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "64",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10",
+      "product_id": "65",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "65",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AgileDots 66",
+      "product_id": "66",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "66",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10U",
+      "product_id": "67",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "67",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T18B",
+      "product_id": "69",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "69",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC9",
+      "product_id": "6B",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v2",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "6B",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10UAI",
+      "product_id": "6D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "6D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO PA1",
+      "product_id": "6F",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "6F",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HT1",
+      "product_id": "70",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "70",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO TJ TonalPods",
+      "product_id": "71",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "71",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T9",
+      "product_id": "72",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "72",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC2 Pro 73",
+      "product_id": "73",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v2",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "73",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T12U",
+      "product_id": "74",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "74",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6",
+      "product_id": "75",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "75",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T12miniUAI",
+      "product_id": "76",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "76",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6UAI",
+      "product_id": "77",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "77",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6",
+      "product_id": "7B",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "7B",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10",
+      "product_id": "7C",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "7C",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T12UAI",
+      "product_id": "7D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "7D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO PA2",
+      "product_id": "81",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "81",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AnybudsPro",
+      "product_id": "82",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v4",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "82",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AnybudsFits",
+      "product_id": "83",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "83",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AU2312 T6",
+      "product_id": "84",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "84",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AU2319 T10",
+      "product_id": "85",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "85",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AU2318 T6",
+      "product_id": "86",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "86",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AU2287 T10",
+      "product_id": "87",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "87",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenReal",
+      "product_id": "88",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "88",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6U89",
+      "product_id": "89",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "89",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10U8A",
+      "product_id": "8A",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "8A",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO RY Openbuds",
+      "product_id": "8B",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "8B",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HG NC7",
+      "product_id": "8C",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v4",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "8C",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HG NC9",
+      "product_id": "8D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v4",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "8D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HG NC9Plus",
+      "product_id": "8E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v4",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "8E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HG NC7Pro",
+      "product_id": "8F",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v4",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "8F",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HG NC9Pro",
+      "product_id": "90",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v4",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "90",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC991",
+      "product_id": "91",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v4",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "91",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenRealOTA",
+      "product_id": "92",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "92",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC9Pro",
+      "product_id": "93",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v4",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "93",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T20",
+      "product_id": "94",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "94",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO RY O2 95",
+      "product_id": "95",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "95",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HiFi",
+      "product_id": "96",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "96",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6S97",
+      "product_id": "97",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "97",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10S98",
+      "product_id": "98",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "98",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HT2",
+      "product_id": "99",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "99",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO TonalFits",
+      "product_id": "9A",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "9A",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenEgo",
+      "product_id": "9B",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "9B",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO JX JH X2",
+      "product_id": "9C",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v4",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "9C",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO A3 9D",
+      "product_id": "9D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "9D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO TonalPods",
+      "product_id": "9E",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "9E",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO E20",
+      "product_id": "9F",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "9F",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO H10",
+      "product_id": "A0",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "A0",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO E21",
+      "product_id": "A1",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "A1",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO JH Z6",
+      "product_id": "A2",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "A2",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO A4",
+      "product_id": "A4",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v3",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "A4",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6A5",
+      "product_id": "A5",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "A5",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10A6",
+      "product_id": "A6",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "A6",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HG NC7 A8",
+      "product_id": "A8",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v4",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "A8",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HG NC7Pro A9",
+      "product_id": "A9",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v4",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "A9",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T12SAA",
+      "product_id": "AA",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "AA",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T21",
+      "product_id": "AB",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "AB",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO JX NC3",
+      "product_id": "AC",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v4",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "AC",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO E1AD",
+      "product_id": "AD",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "AD",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AgileSoloAE",
+      "product_id": "AE",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "AE",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO E2AF",
+      "product_id": "AF",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "AF",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AgileNovaB0",
+      "product_id": "B0",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "B0",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO WLT NC9",
+      "product_id": "B1",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v4",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "B1",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HA1B2",
+      "product_id": "B2",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "B2",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenEarRing",
+      "product_id": "B3",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v5",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "B3",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO ColorPodsBox",
+      "product_id": "B409",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v3",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "B409",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO ColorPods",
+      "product_id": "B40D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v3",
+      "touch_version": "v4",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "B40D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO B509",
+      "product_id": "B509",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "B509",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO B50D",
+      "product_id": "B50D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v4",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "B50D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO PE1",
+      "product_id": "B6",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "B6",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO PE1B60D",
+      "product_id": "B60D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "B60D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AgileDots2 B70D",
+      "product_id": "B70D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "B70D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenWear",
+      "product_id": "B80D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v6",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "B80D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6",
+      "product_id": "B90D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "B90D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10",
+      "product_id": "BA0D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "BA0D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T20",
+      "product_id": "BB0D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "BB0D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO H100BD",
+      "product_id": "BD0D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "BD0D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HSC A1 BE0D",
+      "product_id": "BE0D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v6",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "BE0D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO WLT AeroSound",
+      "product_id": "BF0D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v4",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "BF0D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO JX AeroSound2",
+      "product_id": "C20D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v4",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "C20D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6S",
+      "product_id": "C30D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "C30D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10S",
+      "product_id": "C40D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "C40D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO SY OpenEgo",
+      "product_id": "C50D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v1",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "C50D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO SoundGo",
+      "product_id": "C60D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "C60D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenRhymeTest",
+      "product_id": "C7",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "C7",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenRhyme",
+      "product_id": "C70D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v5",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "C70D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO EvoScreenBox",
+      "product_id": "C809",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v3",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "C809",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO EvoScreen",
+      "product_id": "C80D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v3",
+      "touch_version": "v4",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "C80D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO XRX CrystalPods",
+      "product_id": "C90D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v7new",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "C90D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO XRX AeroSound3",
+      "product_id": "CA0D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v7new",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "CA0D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO JX NC3 HR",
+      "product_id": "CB0D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v7",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "CB0D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO JX AeroSound2 HR",
+      "product_id": "CC0D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v7",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "CC0D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO WLT NC9 HR",
+      "product_id": "CD0D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v7",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "CD0D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO WLT AeroSound HR",
+      "product_id": "CE0D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v7",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "CE0D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenEarRing HR",
+      "product_id": "CF0D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v9new",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "CF0D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenRhyme HR",
+      "product_id": "D00D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v9new",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "D00D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO XRX CrystalPods 2",
+      "product_id": "D10D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v7new",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "D10D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO PM1",
+      "product_id": "D20D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "D20D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO GoldenX2ProBox",
+      "product_id": "D309",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "D309",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO GoldenX2Pro",
+      "product_id": "D30D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "D30D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC20",
+      "product_id": "D40D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "v7",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "D40D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC20ProBox",
+      "product_id": "D509",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "D509",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC20Pro",
+      "product_id": "D50D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "v7",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "D50D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenX2ProBox",
+      "product_id": "D609",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "D609",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenX2Pro",
+      "product_id": "D60D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v11",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "D60D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6 D70D",
+      "product_id": "D70D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v6",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "D70D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10 D80D",
+      "product_id": "D80D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v6",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "D80D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO A1",
+      "product_id": "D90D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "D90D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO PM1V2",
+      "product_id": "DA0D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "DA0D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6S DB0D",
+      "product_id": "DB0D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v6",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "DB0D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10S DC0D",
+      "product_id": "DC0D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v6",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "DC0D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HT3",
+      "product_id": "DD0D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v2",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "DD0D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO QuietFit",
+      "product_id": "DE0D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "anc_v1",
+      "touch_version": "v7",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "DE0D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenEarRing HR V10",
+      "product_id": "DF0D",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "v10",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "DF0D",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO E0",
+      "product_id": "E0",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "E0",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO E1",
+      "product_id": "E1",
+      "bluetooth_names": [],
+      "protocol": "unknown",
+      "eq_route": "unknown",
+      "anc_version": "none",
+      "touch_version": "none",
+      "transport": "other",
+      "identify": {
+        "via": "server",
+        "mark": "E1",
+        "notes": "Protocol (0=tozo-ble-v1, 1=airoha, 2=juxin) comes from getDeviceListV4 at runtime; BLE advert 0xFF WR/WOER carries mark."
+      },
+      "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp.getDeviceListV4",
+      "status": "inferred"
+    }
+  ],
+  "identification": {
+    "ble_manufacturer_data": "BleScanner.parseTozo checks 0xFF manufacturer data for 'WR' or 'WOER' header, extracts Classic MAC, 2-byte product ID (mark), and batch byte.",
+    "server_request": "POST https://app-api.tozostore.com/api/v1/service/ota/getDeviceListV4 with JSON body {'app_name': 'TOZO', 'app_code': '3002'} (TozoHttp.getDeviceListV3 / getDeviceListV4).",
+    "server_reply": "DevicesBean.DataDTO list containing mark, name, alias_name, is_uniform_accord (2 = unified TOZO BLE), protocol (0 = tozo-ble-v1 BleManagerImpl, 1 = Airoha AirohaBlemanager, 2 = JuXin JuXinBlemanager), chip_type, and ota_type.",
+    "evidence": "com.tozo.ble.BleScanner.parseTozo; com.woertec.minecomponent.http.TozoHttp; com.woertec.tozo.bean.DevicesBean"
+  }
+}

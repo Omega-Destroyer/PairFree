@@ -141,6 +141,19 @@ class SoundcoreFinalTest {
     }
 
     @Test
+    fun theMotionPlusVolumeNotificationsDoNotChangeItsBattery() {
+        val s = session("A3116", "single_battery_charging_first" to hex(0, 5), "volume" to hex(0))
+        assertEquals(100, s.state.batteryLeft)
+        // While a song plays the Motion+ sends its volume changes as 01 03 (log of 2026-12-21: 0, 1, 3, 4, 5, 4, 3);
+        // its battery stays byte 1 of the state (01 01).
+        for (volume in listOf(0, 1, 3, 4, 5, 4, 3)) {
+            assertFalse(s.receive(SoundcorePacket(SoundcoreCommand.BATTERY, hex(volume))))
+            assertEquals(100, s.state.batteryLeft, "battery after volume $volume")
+            assertEquals(volume, s.lastState!!.byte("volume"))
+        }
+    }
+
+    @Test
     fun theMotionPlusOffersItsPowerOffAction() {
         val s = session("A3116")
         val group = s.groups.first { it.key == PowerActions.GROUP }

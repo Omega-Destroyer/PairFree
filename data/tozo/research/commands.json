@@ -594,20 +594,20 @@
       "screen": "Sound / EQ",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.GET_DSP_SENIOR_EQ_GAIN; com.tozo.ble.DeviceDataEncoder.parseSeniorEqGain",
       "status": "inferred",
-      "note": "parseSeniorEqGain reads payload[i+3] raw as Q (not 0.1 steps; base_q_senior is all 0.0f, recorded 0D0E reply had Q bytes 0,0,0,0,1,1,1,1,1,2)."
+      "note": "parseSeniorEqGain reads payload[i+3] raw as Q (base_q_senior is all 0.0f; recorded 0D0E reply had Q bytes 0,0,0,0,1,1,1,1,1,2) and divides payload[i+2] using integer division /10 (truncating decimals). True wire gain is signed 0.1 dB units. Toggling 3D Spatial Audio (10 13) resets stored EQ to flat on 0D0E."
     },
     {
       "id": "1018",
       "name": "SET_DSP_SENIOR_EQ_GAIN",
       "direction": "write",
-      "payload": "1 byte isSave (0x01) + N * 4 bytes: [freq_LE16 (2B), gain_0.1dB (1B), Q_0.1 (1B)]",
+      "payload": "1 byte isSave (0x00 = live preview while dragging, 0x01 = persist to flash) + N * 4 bytes: [freq_LE16 (2B), gain_0.1dB (1B), raw_q (1B)]",
       "values": {},
       "reply": "1 byte status",
       "models": "senior_eq",
       "screen": "Sound / EQ",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_DSP_SENIOR_EQ_GAIN; recorded 10182901... on TOZO AeroSound6 Pro",
       "status": "inferred",
-      "note": "parseSeniorEqGain reads payload[i+3] raw as Q (not 0.1 steps; base_q_senior is all 0.0f, recorded 0D0E reply had Q bytes 0,0,0,0,1,1,1,1,1,2)."
+      "note": "SeniorEqViewModel sends isSave=0 while sliding and isSave=1 when saving/applying presets, followed by a 00 18 read-back. Basic EqViewModel and EQDetailViewModel send isSave=1 directly."
     },
     {
       "id": "0006",
@@ -860,12 +860,12 @@
       "id": "102D",
       "name": "SET_EAR_CANAL_FIT_TEST_PRE_START",
       "direction": "write",
-      "payload": "empty (0 bytes)",
+      "payload": "1 byte duration parameter in seconds (e.g. 0x05)",
       "values": {},
       "reply": "1 byte status",
       "models": "eartune",
       "screen": "Ear Fit Test",
-      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_EAR_CANAL_FIT_TEST_PRE_START",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_EAR_CANAL_FIT_TEST_PRE_START; com.tozo.ble.repository.TOZOBleControlImpl.earFitTestPre",
       "status": "read"
     },
     {
@@ -968,9 +968,9 @@
       "id": "1014",
       "name": "SET_HEAD_POSITION_CALIBRATION",
       "direction": "write",
-      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_HEAD_POSITION_CALIBRATION",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_HEAD_POSITION_CALIBRATION; com.tozo.ble.repository.TOZOBleControlImpl.setHeadPositionCalibration",
       "status": "read",
-      "payload": "1 byte calibration trigger (0x01)",
+      "payload": "empty (0 bytes)",
       "reply": "1 byte status",
       "screen": "Spatial Audio / Head Tracking",
       "unused_reason": "Documented layout in commands.json (Spatial Audio / Head Tracking); no separate UI control row mapped."
@@ -1158,7 +1158,8 @@
       "payload": "empty (0 bytes)",
       "reply": "5 bytes button config (parseVBButtonConfig; 0xFF if unsupported)",
       "screen": "Button Config (VB)",
-      "unused_reason": "Documented layout in commands.json (Button Config (VB)); no separate UI control row mapped."
+      "unused_reason": "Documented layout in commands.json (Button Config (VB)); no separate UI control row mapped.",
+      "note": "Cloud-linked AI touch button config (TouchControlAiSettingActivity); excluded from PairFree offline allow-list."
     },
     {
       "id": "1023",
@@ -1169,7 +1170,8 @@
       "payload": "5 bytes button config",
       "reply": "1 byte status",
       "screen": "Button Config (VB)",
-      "unused_reason": "Documented layout in commands.json (Button Config (VB)); no separate UI control row mapped."
+      "unused_reason": "Documented layout in commands.json (Button Config (VB)); no separate UI control row mapped.",
+      "note": "Cloud-linked AI touch button config (TouchControlAiSettingActivity); excluded from PairFree offline allow-list."
     },
     {
       "id": "20A0",
@@ -1393,9 +1395,9 @@
       "id": "1103",
       "name": "SET_CB_TIME",
       "direction": "write",
-      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_CB_TIME",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_CB_TIME; com.woertec.tozo.vm.FunctionViewModel.dateTimeToByteArray",
       "status": "read",
-      "payload": "timestamp / date-time bytes for charging box clock",
+      "payload": "6 bytes: [year-2000, month (1..12), day (1..31), hour (0..23), minute (0..59), second (0..59)]",
       "reply": "1 byte status",
       "screen": "Smart Charging Box",
       "unused_reason": "Documented layout in commands.json (Smart Charging Box); no separate UI control row mapped."
@@ -1477,9 +1479,9 @@
       "id": "1105",
       "name": "SET_CB_ON_SCREEN_DURATION",
       "direction": "write",
-      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_CB_ON_SCREEN_DURATION",
+      "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_CB_ON_SCREEN_DURATION; com.tozo.ble.repository.TOZOBleControlImpl.setCBScreenDuration",
       "status": "read",
-      "payload": "screen-on duration in seconds",
+      "payload": "2 bytes little-endian uint16 screen-on duration in seconds (V1: 5/30/60/300; V2: 10/30/60/300)",
       "reply": "1 byte status",
       "screen": "Smart Charging Box",
       "unused_reason": "Documented layout in commands.json (Smart Charging Box); no separate UI control row mapped."
@@ -1504,7 +1506,22 @@
       "payload": "empty (0 bytes)",
       "reply": "1 byte language ID (parseCBLanguage)",
       "screen": "Smart Charging Box",
-      "unused_reason": "Documented layout in commands.json (Smart Charging Box); no separate UI control row mapped."
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box); no separate UI control row mapped.",
+      "values": {
+        "0": "English",
+        "1": "French",
+        "2": "German",
+        "3": "Italian",
+        "4": "Spanish",
+        "5": "Portuguese",
+        "6": "Japanese",
+        "7": "Russian",
+        "8": "Simplified Chinese",
+        "9": "Traditional Chinese",
+        "10": "Indonesian (V2)",
+        "11": "Korean (V2)",
+        "12": "Thai (V2)"
+      }
     },
     {
       "id": "1106",
@@ -1512,10 +1529,25 @@
       "direction": "write",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_CB_LANGUAGE",
       "status": "read",
-      "payload": "1 byte language ID",
+      "payload": "1 byte language ID (0..9 on Box V1, 0..12 on Box V2)",
       "reply": "1 byte status",
       "screen": "Smart Charging Box",
-      "unused_reason": "Documented layout in commands.json (Smart Charging Box); no separate UI control row mapped."
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box); no separate UI control row mapped.",
+      "values": {
+        "0": "English",
+        "1": "French",
+        "2": "German",
+        "3": "Italian",
+        "4": "Spanish",
+        "5": "Portuguese",
+        "6": "Japanese",
+        "7": "Russian",
+        "8": "Simplified Chinese",
+        "9": "Traditional Chinese",
+        "10": "Indonesian (V2)",
+        "11": "Korean (V2)",
+        "12": "Thai (V2)"
+      }
     },
     {
       "id": "2105",
@@ -1600,10 +1632,11 @@
       "direction": "write",
       "evidence": "com.tozo.blelib.containers.BleBasicCmd.SET_CB_FOR_EARBUDS_CONNECT_STATUS",
       "status": "read",
-      "payload": "1 byte earbuds connection status",
-      "reply": "1 byte status",
+      "payload": "1 byte earbuds connection status (0 = disconnected, 1 = connected)",
+      "reply": "no reply observed on 0D09 firmware (BleManagerImpl timed out after 10 s)",
       "screen": "Smart Charging Box Bridge",
-      "unused_reason": "Documented layout in commands.json (Smart Charging Box Bridge); no separate UI control row mapped."
+      "unused_reason": "Documented layout in commands.json (Smart Charging Box Bridge); no separate UI control row mapped.",
+      "note": "Send after core case reads so waiting for an unreturned ACK does not stall startup."
     },
     {
       "id": "2101",

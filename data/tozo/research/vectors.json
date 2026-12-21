@@ -214,6 +214,98 @@
       "bytes": "10 13 01 01 01",
       "evidence": "Recorded from TOZO app 5.5.1 with TOZO AeroSound6 Pro (0D0E) on 0000b611-0000-1000-8000-00805f9b34fb; com.woertec.tozo.fragment.Effect3DFragment",
       "status": "recorded"
+    },
+    {
+      "name": "recorded_aerosound6pro_set_senior_eq_save",
+      "input": {
+        "cmd": [
+          16,
+          24
+        ],
+        "is_save": 1,
+        "bands": 10
+      },
+      "bytes": "10 18 29 01 14 00 27 00 32 00 1F 00 64 00 15 00 C8 00 0F 00 90 01 0E 01 20 03 0E 01 40 06 0F 01 80 0C 12 01 00 19 1C 01 00 32 1E 02 2C",
+      "evidence": "Recorded from TOZO app 5.5.1 with TOZO AeroSound6 Pro (0D0E) on 0000b611-0000-1000-8000-00805f9b34fb",
+      "status": "recorded"
+    },
+    {
+      "name": "recorded_aerosound6pro_senior_eq_readback_reply",
+      "input": {
+        "cmd": [
+          0,
+          24
+        ],
+        "bands": 10
+      },
+      "bytes": "00 18 28 14 00 27 00 32 00 1F 00 64 00 15 00 C8 00 0F 00 90 01 0E 01 20 03 0E 01 40 06 0F 01 80 0C 12 01 00 19 1C 01 00 32 1E 02 2B",
+      "evidence": "Recorded from TOZO app 5.5.1 with TOZO AeroSound6 Pro (0D0E) on 0000b612-0000-1000-8000-00805f9b34fb",
+      "status": "recorded"
+    },
+    {
+      "name": "recorded_aerosound6pro_box_battery_reply",
+      "input": {
+        "cmd": [
+          1,
+          2
+        ],
+        "case_pct": 100
+      },
+      "bytes": "01 02 01 64 64",
+      "evidence": "Recorded from TOZO app 5.5.1 with TOZO AeroSound6 Pro Box (0D09) on 0000b612-0000-1000-8000-00805f9b34fb",
+      "status": "recorded"
+    },
+    {
+      "name": "recorded_aerosound6pro_box_fw_reply",
+      "input": {
+        "cmd": [
+          1,
+          1
+        ],
+        "version": "1.0.7"
+      },
+      "bytes": "01 01 03 01 00 07 08",
+      "evidence": "Recorded from TOZO app 5.5.1 with TOZO AeroSound6 Pro Box (0D09) on 0000b612-0000-1000-8000-00805f9b34fb",
+      "status": "recorded"
+    },
+    {
+      "name": "recorded_aerosound6pro_box_brightness_reply",
+      "input": {
+        "cmd": [
+          1,
+          4
+        ],
+        "brightness": 1
+      },
+      "bytes": "01 04 01 01 01",
+      "evidence": "Recorded from TOZO app 5.5.1 with TOZO AeroSound6 Pro Box (0D09) on 0000b612-0000-1000-8000-00805f9b34fb",
+      "status": "recorded"
+    },
+    {
+      "name": "recorded_aerosound6pro_box_duration_reply",
+      "input": {
+        "cmd": [
+          1,
+          5
+        ],
+        "duration_sec": 10
+      },
+      "bytes": "01 05 02 0A 00 0A",
+      "evidence": "Recorded from TOZO app 5.5.1 with TOZO AeroSound6 Pro Box (0D09) on 0000b612-0000-1000-8000-00805f9b34fb",
+      "status": "recorded"
+    },
+    {
+      "name": "recorded_aerosound6pro_box_wallpaper_reply",
+      "input": {
+        "cmd": [
+          1,
+          7
+        ],
+        "wallpaper_id": 2
+      },
+      "bytes": "01 07 01 02 02",
+      "evidence": "Recorded from TOZO app 5.5.1 with TOZO AeroSound6 Pro Box (0D09) on 0000b612-0000-1000-8000-00805f9b34fb",
+      "status": "recorded"
     }
   ]
 }

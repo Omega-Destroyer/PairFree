@@ -28,7 +28,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## Sony models
 
-PairFree knows 24 Sony models. Models that have been tried on real earbuds: WF-1000XM5, WF-1000XM6, WF-C500.
+PairFree knows 24 Sony models. Models that have been tried on real earbuds: WF-1000XM5, WF-1000XM6, WF-C500, WH-1000XM4.
 
 Sony support is read from Sony's own app and checked against Gadgetbridge's Sony support. Each model says itself what it has when PairFree connects. It has not been tried on Sony earbuds or headphones yet; two ULT Field speakers have been read.
 
@@ -39,13 +39,13 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <div style="overflow-x:auto">
 24 models. Sony's earbuds and headphones say themselves what they have when PairFree connects, so every model gets what it lists, and a model missing here works the same once the phone shows Sony's service for it. <b>Table set</b> is the one the model answered with in <a href="https://codeberg.org/Freeyourgadget/Gadgetbridge">Gadgetbridge</a>'s notes (commit <code>53e478e</code>); PairFree reads it from the earbuds either way.
 
-<b>Tested</b> (3): tried with PairFree. <b>Not tested</b>: from Sony's app and Gadgetbridge alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
+<b>Tested</b> (4): tried with PairFree. <b>Not tested</b>: from Sony's app and Gadgetbridge alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
 
 <table>
 <tr><th>Model</th><th>Type</th><th>Table set</th><th>Status</th><th>Name from</th></tr>
 <tr><td>WH-1000XM2</td><td>Headphones</td><td>—</td><td>Not tested</td><td>Gadgetbridge</td></tr>
 <tr><td>WH-1000XM3</td><td>Headphones</td><td>1</td><td>Not tested</td><td>Gadgetbridge</td></tr>
-<tr><td>WH-1000XM4</td><td>Headphones</td><td>—</td><td>Not tested</td><td>Gadgetbridge</td></tr>
+<tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/sony/reports/WH-1000XM4_3.0.1.txt">WH-1000XM4</a></td><td>Headphones</td><td>1</td><td>Tested</td><td>Gadgetbridge</td></tr>
 <tr><td>WH-1000XM5</td><td>Headphones</td><td>2</td><td>Not tested</td><td>Gadgetbridge</td></tr>
 <tr><td>WH-1000XM6</td><td>Headphones</td><td>—</td><td>Not tested</td><td>Gadgetbridge</td></tr>
 <tr><td>WH-CH720N</td><td>Headphones</td><td>—</td><td>Not tested</td><td>Gadgetbridge</td></tr>

@@ -52,6 +52,7 @@ internal fun switchRow(key: String, title: Widget, on: Boolean, enabled: Boolean
 internal class RowCallbacks(
     val change: (SettingChange) -> Unit,
     val confirm: (title: String, body: String, confirm: String, onConfirm: () -> Unit) -> Unit,
+    val notice: (title: String, body: String) -> Unit,
     val askText: (title: String, hint: String, maxLength: Int, confirm: String, onDone: (String) -> Unit) -> Unit,
     val openUrl: (String) -> Unit,
     val pickFile: (pattern: String) -> Pair<String, ByteArray>?,
@@ -111,7 +112,14 @@ internal class SettingRows(
         is Setting.Toggle -> Tappable(
             Split(titleWithNote(setting.key, if (setting.enabled) null else theme.secondaryText), SwitchMark(setting.on, setting.enabled), 44f),
             "row_${setting.key}", setting.enabled,
-        ) { call.change(SettingChange.Toggle(setting.key, !setting.on)) }
+        ) {
+            if (setting.blocked) {
+                val body = Rows.words.blockedNote(setting.key)?.let { words.rowText(it) } ?: s.text("needs_ldac_off")
+                call.notice(words.settingTitle(setting.key), body)
+            } else {
+                call.change(SettingChange.Toggle(setting.key, !setting.on))
+            }
+        }
         is Setting.Choice -> choice(setting)
         is Setting.Text -> Tappable(
             Split(titleWithNote(setting.key), Label(setting.value.ifEmpty { s.text("unknown") }, theme.body, theme.accent, Align.END), 140f),

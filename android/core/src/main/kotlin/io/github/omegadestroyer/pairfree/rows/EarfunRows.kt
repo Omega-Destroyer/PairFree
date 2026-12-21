@@ -84,6 +84,9 @@ object EarfunRows {
             "ef_touch_lock_right" to "setting_ef_touch_lock_note",
             "ef_voice_language" to "setting_ef_voice_language_note",
         ),
+        blockedNotes = mapOf(
+            "ef_ldac" to "setting_ef_ldac_needs_two_devices_off",
+        ),
         groups = mapOf(
             "ef_buttons" to "setting_group_buttons",
             "ef_cycle" to "setting_group_ef_cycle",

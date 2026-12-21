@@ -397,7 +397,13 @@ public class EarfunSession(public val model: EarfunModel) {
     private fun qualityRows(): List<Setting> {
         val q = quality ?: return emptyList()
         val bits = EarfunValues.QUALITY_BITS.getValue(if (qualcomm) QUALCOMM else EARFUN)
-        return model.quality.mapNotNull { codec -> bits[codec]?.let { Setting.Toggle("ef_$codec", q and it != 0) } }
+        val ldacNeedsMultipointOff = model.ldacMultipointConflict && multipoint == true
+        return model.quality.mapNotNull { codec ->
+            bits[codec]?.let { bit ->
+                val on = q and bit != 0
+                Setting.Toggle("ef_$codec", on, blocked = codec == "ldac" && !on && ldacNeedsMultipointOff)
+            }
+        }
     }
 
     /** The codecs on, by name. */

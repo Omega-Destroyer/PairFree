@@ -54,6 +54,12 @@ class RowBehavioursTest {
     }
 
     @Test
+    fun blockedRowsSayWhyTheyCannotChange() {
+        assertEquals(Word("setting_ef_ldac_needs_two_devices_off"), words.blockedNote("ef_ldac"))
+        assertNull(words.blockedNote("anc"))
+    }
+
+    @Test
     fun confirmedActionsThatLoseNothing() {
         for (key in listOf("dell_create_eq", "dell_find_sound", "fairbuds_find")) assertTrue(words.harmless(key), key)
         for (key in listOf("restart", "dell_save_eq", "baseus_tip_reset", "hw_pair_new")) assertFalse(words.harmless(key), key)

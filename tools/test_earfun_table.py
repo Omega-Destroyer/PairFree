@@ -38,6 +38,9 @@ class EarfunTable(unittest.TestCase):
         self.assertEqual("EarFun Air Pro 4", pro4["Model"])
         self.assertEqual("ANC (standard, balanced, adaptive, adapts to your ears, wind), ambient (full)", pro4["Noise control"])
         self.assertIn("10-band EQ with presets", pro4["Also"])
+        self.assertIn("in-ear detection", pro4["Also"])
+        self.assertIn("pause and answer in the ear", self.row("TW700")["Also"])
+        self.assertNotIn("in-ear detection", self.row("TW700")["Also"])
         self.assertEqual("Not tested", pro4["Status"])
         self.assertEqual("ANC (standard, adaptive, wind), ambient", self.row("TW220")["Noise control"])
         self.assertEqual(("Headphones", "Not yet (BES (or BT8931H))"), (self.row("HP200")["Type"], self.row("HP200")["Status"]))
@@ -75,6 +78,11 @@ class EarfunData(unittest.TestCase):
                 for key, options in d["buttons"]["gestures"].items():
                     self.assertLessEqual(set(options), set(actions), (d["name"], key))
             self.assertLessEqual(set(d["quality"]), set(values["quality_bits"][d["protocol"]]), d["name"])
+            if "in_ear_kind" in d:
+                self.assertIn(d["in_ear_kind"], ("bits", "detection"), d["name"])
+                self.assertTrue(d["in_ear"], d["name"])
+                if d["in_ear_kind"] == "detection":
+                    self.assertEqual("qualcomm", d["protocol"], d["name"])
             if d["voice_languages"]:
                 self.assertEqual("earfun", d["protocol"], "the Qualcomm models download their languages")
                 self.assertLessEqual(set(d["voice_languages"]), set(values["voice_language"]["earfun"]), d["name"])

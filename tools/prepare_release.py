@@ -74,7 +74,7 @@ def drafts(brand, version, issues, pr):
     notes += [f"- {m}" for m in merges()] or ["- (no merges since the last tag)"]
     notes += ["", "### Tried on real earbuds", ""]
     notes += [f"- {b}: {t}" for b, n, t in tried_models() if t not in ("—", "-")]
-    notes += ["", "### Files", "", f"`PairFree-{v}.apk`, the Windows and Linux builds, SHA-256: (filled in when the release is built)", ""]
+    notes += ["", "### Files", "", f"`PairFree-{v}.apk`, the Windows and Linux builds (the Linux tarball and AppImage), SHA-256: (filled in when the release is built)", ""]
     replies = []
     if pr:
         replies += [f"## Pull request #{pr} ({name} research), reply", "",

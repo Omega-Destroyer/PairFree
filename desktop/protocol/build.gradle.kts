@@ -13,6 +13,7 @@ kotlin {
     explicitApi()
     mingwX64()
     linuxX64()
+    linuxArm64()
 
     sourceSets {
         commonMain {

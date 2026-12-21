@@ -47,6 +47,11 @@ captures/
 *.iml
 .kotlin/
 
+# AppImage packaging output
+*.AppImage
+*.AppImage.zsync
+*.AppDir/
+
 # IDEs and OS
 .idea/
 .vscode/

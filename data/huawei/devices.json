@@ -2172,6 +2172,18 @@
       }
     },
     {
+      "name": "HONOR Earbuds X9",
+      "source": "user_report",
+      "features": [
+        "report_only"
+      ],
+      "id": "HONOR-X9",
+      "form": "EARBUDS",
+      "aliases": [
+        "HONOR Earbuds X9"
+      ]
+    },
+    {
       "name": "HONOR Earbuds 2 Lite",
       "source": "audioconnect",
       "features": [

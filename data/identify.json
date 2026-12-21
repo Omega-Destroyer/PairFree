@@ -1,5 +1,5 @@
 {
-  "_about": "How PairFree tells which brand a paired device is, before it connects (docs/DESIGN.md, Finding the earbuds). In order: a service only that brand's devices list (each brand's own code holds its services); else a whole word of the name in brand_words, for exactly one brand; else the name is exactly one of a brand's model names (Sony's names hold no brand word, so its model names are matched as Sony matches them). A name that matches not_ours, or that two brands claim, is left out rather than guessed. The model comes from the earbuds once connected wherever their protocol reports it; the name only gives the first guess. names is the test corpus: real Bluetooth names (from issues, device reports and the brands' own model lists) with the brand each must give, null for devices that are not ours, and the model where the name decides it. Every detection bug gets an entry here.",
+  "_about": "How PairFree tells which brand a paired device is, before it connects (docs/DESIGN.md, Finding the earbuds). In order: a service only that brand's devices list (each brand's own code holds its services); else a whole word (or a phrase of whole words, such as Redmi Buds) of the name in brand_words, for exactly one brand; else the name is exactly one of a brand's model names (Sony's names hold no brand word, so its model names are matched as Sony matches them). A name that matches not_ours, or that two brands claim, is left out rather than guessed. The model comes from the earbuds once connected wherever their protocol reports it; the name only gives the first guess. names is the test corpus: real Bluetooth names (from issues, device reports and the brands' own model lists) with the brand each must give, null for devices that are not ours, and the model where the name decides it. Every detection bug gets an entry here.",
   "brand_words": {
     "SOUNDPEATS": [
       "SOUNDPEATS",
@@ -90,7 +90,6 @@
     "OnePlus Watch",
     "OnePlus Nord Watch",
     "OPPO Watch",
-    "Redmi Buds",
     "Galaxy Watch",
     "SOUNDPEATS Watch",
     "Nothing Phone",
@@ -121,6 +120,31 @@
     "Pixel Fold"
   ],
   "names": [
+    {
+      "name": "HONOR Earbuds X9",
+      "brand": "HUAWEI",
+      "uuids": ["00001101-0000-1000-8000-00805f9b34fb", "66666666-6666-6666-6666-666666666666", "8a482a08-5507-42ac-b673-a88df48b3fc7"],
+      "note": "issue #462: no brand word in the name, so the exact model name decides; Honor's earbuds speak Huawei's protocol (Earbuds 3 Pro, issue #443); the product is read only until a report or HONOR AI Space shows more"
+    },
+    {
+      "name": "Redmi Buds 6",
+      "brand": "XIAOMI",
+      "model": "Redmi Buds 6",
+      "uuids": ["df21fe2c-2515-4fdb-8886-f12c4d67927c", "00001203-0000-1000-8000-00805f9b34fb"],
+      "note": "issue #332: Xiaomi's own service; the brand word 'Redmi Buds' is two words, matched as a phrase"
+    },
+    {
+      "name": "Redmi Buds 4 Pro",
+      "brand": "XIAOMI",
+      "model": "Redmi Buds 4 Pro",
+      "uuids": ["5052494d-2dab-0141-6972-6f6861424c45"],
+      "note": "issues #198, #114: lists Airoha's RACE service, which other brands' earbuds list too, so the name decides"
+    },
+    {
+      "name": "Redmi Watch 4",
+      "brand": null,
+      "note": "a Redmi watch is no earbuds"
+    },
     {
       "name": "AMIRON 300",
       "brand": "BEYERDYNAMIC",
@@ -595,10 +619,6 @@
       "name": "OnePlus Nord Watch",
       "brand": null,
       "note": "OnePlus word, no earbuds model in the HeyMelody catalog: listed as nothing"
-    },
-    {
-      "name": "Redmi Buds 4 Pro",
-      "brand": null
     },
     {
       "name": "Buds Pro",

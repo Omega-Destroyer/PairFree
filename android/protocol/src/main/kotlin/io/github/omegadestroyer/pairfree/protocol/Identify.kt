@@ -73,7 +73,7 @@ public object Identify {
 
     /** Steps 3 and 4 over [candidates]: a brand word of the name, else the name as a model name; null when neither says. */
     private fun byName(candidates: List<Maker>, name: String, words: List<String>): Claim? =
-        single(candidates.filter { m -> IdentifyTables.BRAND_WORDS.getValue(m.name).any { w -> w.uppercase() in words } })
+        single(candidates.filter { m -> IdentifyTables.BRAND_WORDS.getValue(m.name).any { w -> containsPhrase(words, words(w)) } })
             ?: single(candidates.filter { modelName(it, name) })
 
     /** The one maker in [makers]; null inside when two or more claim it (left out), and no result when none does. */

@@ -18,6 +18,7 @@ class RowWords(private val data: List<RowData>, private val formatters: List<Row
             ?: formatters.firstNotNullOfOrNull { it.title(key, this) } ?: hertz(key)
 
     fun note(key: String): Word? = first({ it.notes }, key)?.let { word(it, key) }
+    fun blockedNote(key: String): Word? = first({ it.blockedNotes }, key)?.let { word(it, key) }
     fun group(key: String): Word? = first({ it.groups }, key)?.let { word(it, key) } ?: formatters.firstNotNullOfOrNull { it.group(key, this) }
     fun groupNote(key: String): Word? = first({ it.groupNotes }, key)?.let { word(it, key) }
     fun actionStart(key: String): Word? = (first({ it.actionStart }, key) ?: byPrefix({ it.actionStartPrefixes }, key))?.let { word(it, key) }

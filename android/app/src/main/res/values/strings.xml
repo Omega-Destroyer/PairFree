@@ -3140,6 +3140,7 @@
     <string name="setting_by_wear_touch">Turn Off Touchpad automatically</string>
     <string name="setting_by_wind">Wind noise reduction</string>
     <string name="setting_d1205_nc_mode_note">Manual lets you set the level yourself. Transportation mode targets low-frequency noise such as engines and roads.</string>
+    <string name="setting_ef_ldac_needs_two_devices_off">Turn Two devices off before turning on LDAC.</string>
     <string name="setting_group_bose_modes">Modes</string>
     <string name="setting_group_op_personal_noise">Personalized noise cancellation</string>
     <string name="setting_group_op_wm_anc">ANC button</string>

@@ -9589,8 +9589,8 @@
       ],
       "reported": "Xiaomi integration, 2026-12-18",
       "id": "xiaomi-personal-spatial-measuring",
-      "status": "open",
-      "what": "Personal spatial audio measuring (item 79, with the big-data transfer 52): the app plays a tone on the phone while the earbuds record it at each measuring point, takes the recordings over the big-data channel (PersonalAudioVM: DownLoadItem, decodeData, sendData) and solves the profile in its native com.mi.audio.phrtf.AudioDetect, then sends the result back. PairFree has only the profile's switch (87) and its existence (85). | 2026-12-20: the whole flow was read (docs/xiaomi/PROTOCOL.md, section 6, item 79 with 52): big-data frames, LC3 recordings, six recordings into the native detect, two result tables sent back. The pieces to build are an LC3 decoder, the port of nativeDetect, the sweep and the guided screens; the transfer is simple. | 2026-12-20: config 52's message layer is built (XiaomiBigData: start request, data with its CRC-32, complete, stops; read back with the same layouts), tested against the app's own builders; the rest is open.",
+      "status": "blocked",
+      "what": "Personal spatial audio measuring (item 79, with the big-data transfer 52): the app plays a tone on the phone while the earbuds record it at each measuring point, takes the recordings over the big-data channel (PersonalAudioVM: DownLoadItem, decodeData, sendData) and solves the profile in its native com.mi.audio.phrtf.AudioDetect, then sends the result back. PairFree has only the profile's switch (87) and its existence (85). | 2026-12-20: the whole flow was read (docs/xiaomi/PROTOCOL.md, section 6, item 79 with 52): big-data frames, LC3 recordings, six recordings into the native detect, two result tables sent back. The pieces to build are an LC3 decoder, the port of nativeDetect, the sweep and the guided screens; the transfer is simple. | 2026-12-20: config 52's message layer is built (XiaomiBigData: start request, data with its CRC-32, complete, stops; read back with the same layouts), tested against the app's own builders; the rest is open. | 2026-12-21: parked by the owner until a user asks for it; the issue that asks gets it built (LC3 decoder, libphrtf's port with an emulator check, the sweep and screens, in that order).",
       "needs": "Build in this order: (1) a Talk that runs config 52 with those messages (needs the flow around it), (2) an LC3 decoder in Kotlin (the Xiaomi app's Lc3Codec uses libjni_lc3), (3) disassemble libaudio_detect.so's nativeDetect and its helpers (E:\\\\Builds\\\\research\\\\jbl-native\\\\armdis.py) and port them, (4) the sweep (PairFree's own, not the vendor's wav) and the guided screens (points, tone, errors 1 to 9) on every platform. Steps 2 to 4 cannot be tested without Xiaomi earbuds that record: the owner decides whether to build them blind.",
       "read": [
         {
@@ -9617,7 +9617,8 @@
           "pattern": "AudioDetect",
           "expect": "some"
         }
-      ]
+      ],
+      "rule": "a decision the owner has reserved: owner, 2026-12-21, builds it only if someone asks for it (the measuring is a niche calibration; the switch and the profile flag work, and a profile made in Xiaomi's app is used)"
     },
     {
       "brand": "xiaomi",
@@ -9793,6 +9794,35 @@
         }
       ],
       "rule": "decision the owner has reserved"
+    },
+    {
+      "id": "honor-earbuds-x9-features",
+      "brand": "huawei",
+      "models": [
+        "HONOR Earbuds X9"
+      ],
+      "status": "needs-report",
+      "what": "Everything beyond the read-only report of the HONOR Earbuds X9 (battery, noise control, gestures): the earbuds list Huawei's serial service plus 66666666-6666-6666-6666-666666666666 and 8a482a08-5507-42ac-b673-a88df48b3fc7, and their app is HONOR AI Space, which PairFree has no copy of. They are listed as report only since 2026-12-21 (issue #462).",
+      "reported": "issue #462, 2026-12-20",
+      "needs": "The HONOR AI Space APK (all its splits) in the Reference APKs folder, or a recording of HONOR AI Space with the X9 made with PairFree's Record from the official app, or a device report from the X9 once the new build lists it.",
+      "read": [
+        {
+          "path": "X:/Coding/PairFree/PairFree Reference APKs",
+          "what": "listed 2026-12-21: only a Huawei folder (Audio Connect, Smart Life); no HONOR AI Space"
+        },
+        {
+          "path": "docs/huawei/PROTOCOL.md",
+          "what": "Section 16: the only Honor source is a user's recording of HONOR AI Space with an Earbuds 3 Pro (issue #443); no X9 data"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/huawei",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "HONOR AI Space",
+          "expect": "some"
+        }
+      ]
     }
   ]
 }

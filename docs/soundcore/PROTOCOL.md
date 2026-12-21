@@ -158,7 +158,7 @@ and Liberty 5 (A3957), which use `10 85`.
 Quirks from OpenSCQ30:
 - The Motion+ (A3116) sends no checksum, and its length field leaves the checksum out.
 - On the Motion+ (A3116) the `01 03` notice carries its volume (one byte, 0 to 16), not the battery level: in a log of
-  2026-12-21 its byte followed the volume (0, 1, 3, 4, 5, 4, 3) while the battery byte of the `01 01` state stayed 5
+  2026-12-21 (`data/soundcore/reports/A3116_37.38.txt`) its byte followed the volume (0, 1, 3, 4, 5, 4, 3) while the battery byte of the `01 01` state stayed 5
   and the state's volume byte matched the last notice. PairFree updates the state's volume from it and leaves the
   battery as the state reported it; every other model still reads `01 03` as a battery update.
 - The P30i (A3959) sends the game mode byte on all firmware but has game mode only from

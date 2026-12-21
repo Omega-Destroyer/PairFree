@@ -133,7 +133,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | Brand | Models | Tried on real earbuds |
 |-------|--------|-----------------------|
 | [SOUNDPEATS](docs/devices/soundpeats.md) | 88 | Air4 Pro, Air5 Pro+, C30, Clip1, H3, POP Clip2, T3 Pro, TRUEFREE Clip C10 |
-| [Soundcore (Anker)](docs/devices/soundcore.md) | 83 | AeroClip, Liberty 4 NC, Life Tune, Tune, Life Tune XR, P30i, R50i NC, Q20I, Sleep A20, Space A40, soundcore H30i, soundcore P42i |
+| [Soundcore (Anker)](docs/devices/soundcore.md) | 83 | AeroClip, Liberty 4 NC, Life Tune, Tune, Life Tune XR, Motion+, P30i, R50i NC, Q20I, Sleep A20, Space A40, soundcore H30i, soundcore P42i |
 | [Samsung Galaxy Buds](docs/devices/samsung.md) | 16 | Buds3 Pro |
 | [Sony](docs/devices/sony.md) | 24 | WF-1000XM5, WF-1000XM6, WF-C500, WH-1000XM4 |
 | [Bose](docs/devices/bose.md) | 22 | QC Ultra 2 HP, QuietComfort Headphones |
@@ -160,7 +160,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Motorola](docs/devices/motorola.md) | 8 | moto buds 2 |
 | [KZ](docs/devices/kz.md) | 2 | — |
 | [Xiaomi](docs/devices/xiaomi.md) | 36 | — |
-| **Total: 28 brands** | **1302** | **61 tried** |
+| **Total: 28 brands** | **1302** | **62 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model

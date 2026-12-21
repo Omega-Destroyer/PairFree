@@ -3832,3 +3832,110 @@ val generateXiaomiProductTables = tasks.register<GenerateXiaomiProductTables>("g
     packageName = "io.github.omegadestroyer.pairfree.protocol.xiaomi"
     outputDir = layout.buildDirectory.dir("generated/xiaomiProducts")
 }
+
+/** TOZO's wire constants, its command ids, value tables and the 214 marks of the app's function table. */
+abstract class GenerateTozoTables : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val commandsJson: RegularFileProperty
+
+    @get:Input
+    abstract val packageName: Property<String>
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        @Suppress("UNCHECKED_CAST")
+        val data = JsonSlurper().parse(commandsJson.get().asFile) as Map<String, Any?>
+        fun quote(value: Any?) = groovy.json.JsonOutput.toJson(value)
+        fun str(value: Any?) = quote(value)
+        fun num(value: Any?) = (value as Number).toInt()
+        fun intList(values: Any?) = (values as List<*>).joinToString(", ", "listOf(", ")") { num(it).toString() }
+        fun stringList(values: Any?) = (values as List<*>).joinToString(", ", "listOf(", ")") { str(it) }
+        fun intMap(values: Any?): String {
+            val entries = (values as Map<*, *>).entries.sortedBy { (it.key as String).toInt() }
+            return entries.joinToString(", ", "mapOf(", ")") { (k, v) -> "${(k as String).toInt()} to ${str(v)}" }
+        }
+        val out = StringBuilder()
+        out.appendLine("// Generated from data/tozo/commands.json by the generateTozoTables task. Do not edit.")
+        out.appendLine("package ${packageName.get()}")
+        out.appendLine()
+        out.appendLine("public object TozoWire {")
+        @Suppress("UNCHECKED_CAST")
+        for ((k, v) in (data["wire"] as Map<String, Any?>)) {
+            when (v) {
+                is String -> out.appendLine("    public const val ${k.uppercase()}: String = ${str(v)}")
+                is Number -> {
+                    val n = v.toLong()
+                    if (n > Int.MAX_VALUE) out.appendLine("    public const val ${k.uppercase()}: Long = ${n}L")
+                    else out.appendLine("    public const val ${k.uppercase()}: Int = ${n.toInt()}")
+                }
+            }
+        }
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("public object TozoCommands {")
+        @Suppress("UNCHECKED_CAST")
+        for (c in (data["commands"] as List<Map<String, Any?>>)) {
+            out.appendLine("    public const val ${c["const"]}: Int = ${num(c["value"])}")
+        }
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("public object TozoTables {")
+        @Suppress("UNCHECKED_CAST")
+        val tables = data["tables"] as Map<String, Any?>
+        for ((k, v) in tables) {
+            when (v) {
+                is List<*> -> {
+                    if (v.isNotEmpty() && v[0] is List<*>) {
+                        out.appendLine("    public val ${k}: List<List<Int>> = listOf(${v.joinToString(", ") { intList(it) }})")
+                    } else if (v.isNotEmpty() && v[0] is String) {
+                        out.appendLine("    public val ${k}: List<String> = ${stringList(v)}")
+                    } else if (v.isNotEmpty() && v[0] is Number) {
+                        out.appendLine("    public val ${k}: List<Int> = ${intList(v)}")
+                    }
+                }
+                is Map<*, *> -> out.appendLine("    public val ${k}: Map<Int, String> = ${intMap(v)}")
+                is String -> out.appendLine("    public val ${k}: String = ${str(v)}")
+                is Number -> out.appendLine("    public val ${k}: Int = ${num(v)}")
+            }
+        }
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("public class TozoModel(")
+        out.appendLine("    public val mark: String,")
+        out.appendLine("    public val name: String,")
+        out.appendLine("    public val names: List<String>,")
+        out.appendLine("    public val kind: String,")
+        out.appendLine("    public val chip: String,")
+        out.appendLine("    public val touch: Int,")
+        out.appendLine("    public val features: Set<String>,")
+        out.appendLine(")")
+        out.appendLine()
+        out.appendLine("public object TozoModels {")
+        out.appendLine("    public val ALL: List<TozoModel> = listOf(")
+        @Suppress("UNCHECKED_CAST")
+        for (m in (data["models"] as List<Map<String, Any?>>)) {
+            out.appendLine("        TozoModel(${str(m["mark"])}, ${str(m["name"])}, ${stringList(m["names"])}, ${str(m["kind"])}, ${str(m["chip"])}, ${num(m["touch"])}, setOf(${(m["features"] as List<*>).joinToString(", ") { str(it) }})),")
+        }
+        out.appendLine("    )")
+        out.appendLine()
+        out.appendLine("    /** The product of the app's function table whose mark (the id its Bluetooth advert carries) is [mark], or null. */")
+        out.appendLine("    public fun fromMark(mark: String): TozoModel? = ALL.firstOrNull { it.mark.equals(mark.trim(), ignoreCase = true) }")
+        out.appendLine()
+        out.appendLine("    /** The product whose Bluetooth name is [name] (case and surrounding space do not count), or null. */")
+        out.appendLine("    public fun fromName(name: String): TozoModel? = ALL.firstOrNull { m -> m.names.any { it.equals(name.trim(), ignoreCase = true) } }")
+        out.appendLine("}")
+        val dir = outputDir.get().asFile.resolve(packageName.get().replace('.', '/'))
+        dir.mkdirs()
+        dir.resolve("TozoTables.kt").writeText(out.toString())
+    }
+}
+
+val generateTozoTables = tasks.register<GenerateTozoTables>("generateTozoTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/tozo/commands.json")
+    packageName = "io.github.omegadestroyer.pairfree.protocol.tozo"
+    outputDir = layout.buildDirectory.dir("generated/tozo")
+}

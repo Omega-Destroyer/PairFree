@@ -7,11 +7,15 @@ ECDSA with P-256 and SHA-256, through the `openssl` command line. The private ke
     python tools/release_signing.py keygen --private E:\\Builds\\releases\\pairfree-update.pem
     python tools/release_signing.py sign PairFree.exe --private E:\\Builds\\releases\\pairfree-update.pem
         writes PairFree.exe.sig (64 bytes, r then s); upload both to the release.
+    python tools/release_signing.py verify PairFree.exe
+        checks FILE against FILE.sig and the public key in desktop/shell/.../UpdateKeyData.kt; run it on a signed file, or on one
+        downloaded from the published release, before announcing it.
 """
 import argparse
 import os
-import shutil
 import pathlib
+import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -64,6 +68,60 @@ def der_to_raw(sig: bytes) -> bytes:
     return parts[0] + parts[1]
 
 
+def raw_to_der(raw: bytes) -> bytes:
+    """The 64-byte r||s signature the release uses as the DER form openssl verifies."""
+    if len(raw) != 64:
+        raise ValueError(f"an ECDSA P-256 signature is 64 bytes, not {len(raw)}")
+    parts = []
+    for part in (raw[:32], raw[32:]):
+        part = part.lstrip(b"\0") or b"\0"
+        if part[0] & 0x80:
+            part = b"\0" + part
+        parts.append(b"\x02" + bytes([len(part)]) + part)
+    body = b"".join(parts)
+    return b"\x30" + bytes([len(body)]) + body
+
+
+def verify_bytes(data: bytes, signature: bytes, x: str, y: str) -> bool:
+    """Checks [signature] against the public key coordinates the program carries."""
+    if len(signature) != 64 or len(x) != 64 or len(y) != 64:
+        return False
+    with tempfile.TemporaryDirectory() as d:
+        folder = pathlib.Path(d)
+        data_file = folder / "data"
+        sig_file = folder / "sig.der"
+        key_file = folder / "key.der"
+        data_file.write_bytes(data)
+        sig_file.write_bytes(raw_to_der(signature))
+        key_conf = folder / "key.conf"
+        key_conf.write_text(
+            "asn1=SEQUENCE:spki\n[spki]\nalg=SEQUENCE:alg\nkey=FORMAT:HEX,BITSTRING:04" + x + y + "\n" +
+            "[alg]\noid1=OID:id-ecPublicKey\noid2=OID:prime256v1\n",
+            encoding="utf-8",
+        )
+        generated = subprocess.run(
+            [find_openssl(), "asn1parse", "-genconf", str(key_conf), "-noout", "-out", str(key_file)],
+            capture_output=True,
+        )
+        if generated.returncode != 0:
+            return False
+        verified = subprocess.run(
+            [find_openssl(), "dgst", "-sha256", "-verify", str(key_file), "-keyform", "DER",
+             "-signature", str(sig_file), str(data_file)],
+            capture_output=True,
+        )
+        return verified.returncode == 0
+
+
+def committed_key(path: pathlib.Path = KEY_FILE) -> tuple[str, str]:
+    text = path.read_text(encoding="utf-8")
+    x = re.search(r'UPDATE_KEY_X = "([0-9a-f]*)"', text)
+    y = re.search(r'UPDATE_KEY_Y = "([0-9a-f]*)"', text)
+    if not x or not y or len(x.group(1)) != 64 or len(y.group(1)) != 64:
+        raise SystemExit(f"{path} does not carry a complete public key")
+    return x.group(1), y.group(1)
+
+
 def sign_bytes(private: pathlib.Path, data: bytes) -> bytes:
     with tempfile.TemporaryDirectory() as d:
         f = pathlib.Path(d) / "data"
@@ -88,6 +146,10 @@ def main():
     s = sub.add_parser("sign", help="write FILE.sig")
     s.add_argument("file", type=pathlib.Path)
     s.add_argument("--private", required=True, type=pathlib.Path)
+    v = sub.add_parser("verify", help="check FILE against FILE.sig and the public key the program carries")
+    v.add_argument("file", type=pathlib.Path)
+    v.add_argument("--signature", type=pathlib.Path)
+    v.add_argument("--key", type=pathlib.Path, default=KEY_FILE, help="the Kotlin file holding UPDATE_KEY_X and UPDATE_KEY_Y")
     a = ap.parse_args()
     if a.cmd == "keygen":
         if a.private.exists():
@@ -98,11 +160,19 @@ def main():
         KEY_FILE.write_text(key_source(x, y), encoding="utf-8", newline="\n")
         print("wrote", a.private, "(keep it outside the repo, and keep a copy)")
         print("public half written to", KEY_FILE.relative_to(ROOT), ": every release from now on needs a signature made with it")
-    else:
+    elif a.cmd == "sign":
         sig = sign_bytes(a.private, a.file.read_bytes())
         out = a.file.with_name(a.file.name + ".sig")
         out.write_bytes(sig)
         print("wrote", out)
+    else:
+        signature = a.signature or a.file.with_name(a.file.name + ".sig")
+        if not signature.is_file():
+            sys.exit(f"signature not found: {signature}")
+        x, y = committed_key(a.key)
+        if not verify_bytes(a.file.read_bytes(), signature.read_bytes(), x, y):
+            sys.exit(f"signature does not match {a.file} and {a.key}")
+        print(f"signature verified: {a.file}")
 
 
 if __name__ == "__main__":

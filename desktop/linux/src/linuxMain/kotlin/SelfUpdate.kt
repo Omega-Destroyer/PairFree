@@ -32,8 +32,8 @@ import platform.posix.rename
 import platform.posix.write as writeFile
 
 /**
- * The update check and the swap of the program on Linux. The release tarball and its signature come from GitHub over HTTPS;
- * only a tarball whose signature checks against the release key the program carries is unpacked.
+ * The update check and the swap of the program on Linux. The release tarball (or, when running from an AppImage, the AppImage) and its
+ * signature come from GitHub over HTTPS; only a file whose signature checks against the release key the program carries is installed.
  */
 internal object SelfUpdate {
     private const val MAX_BYTES = 200L * 1024 * 1024
@@ -42,7 +42,9 @@ internal object SelfUpdate {
 
     fun fetchLatestRelease(): ReleaseInfo? {
         val text = downloadText(Updates.LATEST_URL) ?: return null
-        return Updates.parseLatest(text) { Updates.linuxProgramName(it) }
+        return Updates.parseLatest(text) {
+            if (runningFromAppImage()) Updates.linuxAppImageName(it, linuxArch()) else Updates.linuxProgramName(it, linuxArch())
+        }
     }
 
     /**
@@ -52,7 +54,8 @@ internal object SelfUpdate {
     internal fun install(
         release: ReleaseInfo,
         download: (String, Path) -> Boolean = { url, target -> downloadFile(url, target) },
-        executable: () -> String? = ::programPath,
+        executable: () -> String? = ::installedProgramPath,
+        appImage: Boolean = runningFromAppImage(),
         keyX: String = UpdateKey.X,
         keyY: String = UpdateKey.Y,
     ): String? {
@@ -61,18 +64,20 @@ internal object SelfUpdate {
         val signatureUrl = release.signatureUrl ?: return "no signature"
         if (!programUrl.startsWith("https://") || !signatureUrl.startsWith("https://")) return "the release files are not https"
         if (!hasProgram("openssl")) return "openssl is needed to check the update"
-        if (!hasProgram("tar")) return "tar is needed to unpack the update"
+        if (!appImage && !hasProgram("tar")) return "tar is needed to unpack the update"
 
         val folder = temporaryFolder() ?: return "could not create a temporary folder"
         try {
-            val archive = Path(folder, "PairFree.tar.gz")
-            val signature = Path(folder, "PairFree.tar.gz.sig")
+            val archiveName = if (appImage) "PairFree.AppImage" else "PairFree.tar.gz"
+            val archive = Path(folder, archiveName)
+            val signature = Path(folder, "$archiveName.sig")
             if (!download(programUrl, archive)) return "download failed"
             if (!download(signatureUrl, signature)) return "signature download failed"
             val bytes = readBytes(signature)
             if (bytes.size != 64) return "the signature is ${bytes.size} bytes, not 64"
             if (!verify(archive, bytes, folder, keyX, keyY)) return "signature does not match"
-            val fresh = extract(archive, folder, release.version) ?: return "could not unpack the update"
+            // An AppImage is the program itself: its signature was checked above, so it goes into the old file's place as it is.
+            val fresh = if (appImage) archive else extract(archive, folder, release.version) ?: return "could not unpack the update"
             val exe = executable() ?: return "could not find the program"
             return replaceProgram(exe, fresh)
         } finally {

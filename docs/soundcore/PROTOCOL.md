@@ -75,6 +75,7 @@ has not confirmed it.
 | `01 7F` | LDAC state |
 | `01 81` | Set auto play/pause, or set wearing detection, depending on the model |
 | `01 83` | Set touch tone |
+| `01 85` | Set max volume (the Life NC); power off with no body (the Motion+) |
 | `01 86` | Set auto power off |
 | `01 87` | Set gaming mode |
 | `01 8C` | Set wearing tone |
@@ -1047,6 +1048,11 @@ app's, sent as the app sends them.
   - **Press sensitivity**: the Liberty 5 offers softest, medium and firmest (`04 85` with 0, 1, 2; `A3957PressSensVM`) from firmware 3.88 where the hundreds are odd and 4.88 where they are even (`A3957VersionUtils.a`); the Liberty Buds (D1200) offer default and sensitive (0 and 1; `D1200MoreDataProvider`) on the same firmware ranges as the Liberty Buds 2.
   - **The Motion+'s auto power-off duration** (A3116): `01 83` with 1 for 5 minutes, 2 for 10, 3 for 30, 4 for 60 (`A3116BtDeviceManager.y0`, `A3116APActivity`).
   - **Personalised noise cancelling** (the P40i and P41i): the flag the earbuds keep after the ear canal test; `03 90` with 1 or 0 (`A3955AncViewModel.i`, `Cmm2BtDeviceManager.J6`). The test itself is not in these two models' app screens (no `V2`).
+
+
+## The Motion+'s power off (A3116, 2026-12-21)
+
+- `01 85` with no body turns the Motion+ off (OpenSCQ30 `a3116::packets::outbound::power_off()`, listed as the A3116's `a3116_power_off` module). PairFree shows it on the Device tab as the Power group's `sc_power_off` action, confirmed first, and only for a model whose layout has the `a3116_power_off` feature. The same command number is the Life NC's max volume (`01 85` with one byte, `A3201DeviceManager.A0`), on another model. Not tried on a Motion+ yet.
 
 
 ## LDAC on the Liberty 4 NC, the Space 2 Pro pair and the A3951 family (2026-12-15)

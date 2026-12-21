@@ -9618,7 +9618,7 @@
           "expect": "some"
         }
       ],
-      "rule": "a decision the owner has reserved: owner, 2026-12-21, builds it only if someone asks for it (the measuring is a niche calibration; the switch and the profile flag work, and a profile made in Xiaomi's app is used)"
+      "rule": "decision the owner has reserved: owner, 2026-12-20, builds it only if someone asks for it (the measuring is a niche calibration; the switch and the profile flag work, and a profile made in Xiaomi's app is used)"
     },
     {
       "brand": "xiaomi",

@@ -19,7 +19,10 @@ import kotlinx.io.files.SystemFileSystem
 import kotlin.concurrent.AtomicInt
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
+import platform.posix.getenv
 import platform.posix.readlink
+import platform.posix.uname
+import platform.posix.utsname
 
 private var darkAsked: TimeMark? = null
 private var dark = true
@@ -51,7 +54,7 @@ private fun gtkPrefersDark(): Boolean = memScoped {
 
 /** Removes what a Linux update left beside the program: the copy it replaced and the download it did not use. */
 fun afterUpdateCleanUp(restarted: Boolean) {
-    val exe = programPath() ?: return
+    val exe = installedProgramPath() ?: return
     cleanUpBeside(exe)
 }
 
@@ -62,6 +65,22 @@ internal fun programPath(): String? = memScoped {
     if (length <= 0) return@memScoped null
     buffer[length.toInt()] = 0
     buffer.toKString()
+}
+
+/** True when the AppImage runtime started this copy. The program then runs from a read-only mount, so an update replaces the AppImage file itself. */
+internal fun runningFromAppImage(): Boolean = getenv("APPIMAGE") != null
+
+/** The file an update replaces and a restart starts: the AppImage file when running from one, else the program's own path. */
+internal fun installedProgramPath(): String? = getenv("APPIMAGE")?.toKString()?.takeIf { it.isNotBlank() } ?: programPath()
+
+/** The machine name the release assets use: x86_64 or aarch64. */
+internal fun linuxArch(): String = memScoped {
+    val info = alloc<utsname>()
+    if (uname(info.ptr) != 0) return@memScoped "x86_64"
+    when (val machine = info.machine.toKString()) {
+        "arm64" -> "aarch64"
+        else -> machine
+    }
 }
 
 private val restartAfterUpdate = AtomicInt(0)
@@ -76,7 +95,7 @@ fun takeRestartAfterUpdate(): Boolean = restartAfterUpdate.compareAndSet(1, 0)
 
 /** Starts the program at [programPath] again, with the flag that tells it to clean up after the update. */
 fun restartUpdatedProgram(): Boolean {
-    val exe = programPath() ?: return false
+    val exe = installedProgramPath() ?: return false
     return launchProgram(listOf(exe, "--restarted"))
 }
 

@@ -1946,6 +1946,14 @@ abstract class GenerateEarfunTables : DefaultTask() {
             out.appendLine("        noise = $noise,")
             out.appendLine("        game = ${d["game"]}, multipoint = ${d["multipoint"]}, mic = ${d["mic"]}, promptVolume = ${d["prompt_volume"]}, find = ${d["find"]},")
             out.appendLine("        hearingProtection = ${d["hearing_protection"]}, spatial = ${d["spatial"]}, inEar = ${d["in_ear"]}, caseChargeBit = ${d["case_charge_bit"]},")
+            // in_ear_kind: bits (pausing and answering calls off, the Air Pro 4+ and 5) or detection (one switch, the Air Pro 4); absent means bits.
+            val inEarKind = when (val kind = d["in_ear_kind"]) {
+                null -> "EarfunModel.IN_EAR_BITS"
+                "detection" -> "EarfunModel.IN_EAR_DETECTION"
+                "bits" -> "EarfunModel.IN_EAR_BITS"
+                else -> error("unknown in_ear_kind $kind on ${d["name"]}")
+            }
+            out.appendLine("        inEarKind = $inEarKind,")
             out.appendLine("        autoOff = ${strings(d["auto_off"])}, autoOffTable = ${d["auto_off_table"]?.let(::str) ?: "null"},")
             out.appendLine("        touch = $touch,")
             out.appendLine("        eq = $eq,")

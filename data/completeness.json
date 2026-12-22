@@ -9317,6 +9317,15 @@
       "reported": "issue #428, 2026-12-17"
     },
     {
+      "id": "earfun-air-pro-4-in-ear-detection",
+      "brand": "earfun",
+      "models": [
+        "EarFun Air Pro 4 (TW600)"
+      ],
+      "status": "built",
+      "what": "In-ear detection on the Air Pro 4: data/earfun/devices.json had in_ear false for TW600 (EarFun's app DeviceType lists only the Air Pro 4+ and 5 with the in-ear setting), while EarFun's app on TW600 writes 0349 (00 on, 01 off) and Gadgetbridge's Air Pro 4 has the same single switch (0x0349 set, 0x034A read, reply byte 00 = on). Built: in_ear true with in_ear_kind detection on the Air Pro 4; EarfunSession reads GET_CHECK_EAR on connecting and shows one In-ear detection switch in the Device tab (ef_in_ear_detection), writing SET_CHECK_EAR 00 on or 01 off; the Air Pro 4+ and 5 keep their two bit toggles (in_ear_kind bits). Sources: docs/earfun/VIRTUAL_TESTING.md (Air Pro 4 capture, emulator_vectors.json 0349), docs/UPSTREAM.md (Gadgetbridge), docs/earfun/PROTOCOL.md section 4."
+    },
+    {
       "id": "jbl-endurance-peak-3-no-answer-over-le",
       "brand": "jbl",
       "models": [
@@ -9802,6 +9811,16 @@
         }
       ],
       "rule": "decision the owner has reserved"
+    },
+    {
+      "id": "soundcore-a3116-power-off",
+      "brand": "soundcore",
+      "models": [
+        "A3116"
+      ],
+      "status": "built",
+      "what": "Built 2026-12-21 (not tried on a speaker): the Motion+'s power off: `01 85` with no body, shown on the Device tab as the Power group's confirmed Power off action, only where `a3116_power_off` is a feature (OpenSCQ30 a3116::packets::outbound::power_off).",
+      "reported": "OpenSCQ30 lists a3116_power_off for the A3116; read 2026-12-21"
     },
     {
       "id": "honor-earbuds-x9-features",

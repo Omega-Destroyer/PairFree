@@ -59,6 +59,7 @@ object EarfunRows {
             "ef_extra_usb_charge" to "setting_ef_extra_usb_charge",
             "ef_extra_voice_tip" to "setting_ef_extra_voice_tip",
             "ef_hearing_protection" to "setting_hearing_protection",
+            "ef_in_ear_detection" to "in_ear_detection",
             "ef_ldac" to "=LDAC",
             "ef_prompt_volume" to "setting_ef_prompt_volume",
             "ef_touch_lock" to "setting_ef_touch_lock",
@@ -82,6 +83,9 @@ object EarfunRows {
             "ef_touch_lock_left" to "setting_ef_touch_lock_note",
             "ef_touch_lock_right" to "setting_ef_touch_lock_note",
             "ef_voice_language" to "setting_ef_voice_language_note",
+        ),
+        blockedNotes = mapOf(
+            "ef_ldac" to "setting_ef_ldac_needs_two_devices_off",
         ),
         groups = mapOf(
             "ef_buttons" to "setting_group_buttons",

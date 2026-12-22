@@ -23,6 +23,8 @@ public data class EarbudState(
     val pairing: Int? = null,
     /** Product name read from the accessory when its protocol reports a model identity. */
     val modelName: String? = null,
+    /** Commands the app should explain instead of changing now, because another setting must change first (EarFun's two devices while LDAC is on). */
+    val blocked: Set<Command> = emptySet(),
 ) {
     /** Applies one received frame. Frames that are not replies the app understands are ignored. */
     public fun update(frame: Frame): EarbudState {

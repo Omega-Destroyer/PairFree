@@ -26,8 +26,10 @@ public data class EarfunModel(
     val find: Boolean,
     val hearingProtection: Boolean,
     val spatial: Boolean,
-    /** Pausing and answering calls when the earbuds go in and out (the Air Pro 4+ and 5). */
+    /** The in-ear byte (GET_CHECK_EAR / SET_CHECK_EAR): the Air Pro 4's detection switch, and the Air Pro 4+'s and 5's pausing and answering calls when the earbuds go in and out. */
     val inEar: Boolean,
+    /** What [inEar] holds: [IN_EAR_DETECTION], one switch (whole byte 0 on, 1 off, the Air Pro 4), or [IN_EAR_BITS], bit 0 pausing off and bit 1 answering calls off (the Air Pro 4+ and 5). */
+    val inEarKind: String = IN_EAR_BITS,
     /** The case's battery has charging in bit 7 (the Air Pro 4+ and 5). */
     val caseChargeBit: Boolean,
     val autoOff: List<String>,
@@ -67,6 +69,8 @@ public data class EarfunModel(
     public companion object {
         public const val QUALCOMM: String = "qualcomm"
         public const val EARFUN: String = "earfun"
+        public const val IN_EAR_BITS: String = "bits"
+        public const val IN_EAR_DETECTION: String = "detection"
     }
 }
 

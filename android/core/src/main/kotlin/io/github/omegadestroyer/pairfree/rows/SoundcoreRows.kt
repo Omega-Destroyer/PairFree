@@ -205,6 +205,7 @@ object SoundcoreRows {
             "sc_neck_history" to "setting_sc_neck_history",
             "sc_personal_anc" to "setting_sc_personal_anc",
             "sc_personal_anc_reset" to "setting_sc_personal_anc_reset",
+            "sc_power_off" to "setting_power_off",
         ),
         actionStartPrefixes = mapOf(
             "sc_alarm_edit_" to "{title}",
@@ -466,6 +467,7 @@ object SoundcoreRows {
             "sc_alarm_delete" to ActionConfirm("setting_baseus_alarm_delete_body", false),
             "sc_hear_id_delete" to ActionConfirm("setting_sc_hear_id_delete_body", false),
             "sc_neck_clear" to ActionConfirm("setting_sc_neck_clear_body", false),
+            "sc_power_off" to ActionConfirm("setting_sc_power_off_body", false),
         ),
         textDialogs = mapOf(
             "sc_alarm_time" to TextDialog(hint = "setting_baseus_alarm_time_hint", confirm = "setting_baseus_alarm_save", initialValue = true),

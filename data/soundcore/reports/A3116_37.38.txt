@@ -1,0 +1,54 @@
+Soundcore Motion+ (A3116): firmware 37.38, its 01 03 volume notices
+==================================================================
+
+Date:      2026-12-21
+Firmware:  37.38 (from the 01 01 state reply)
+Phone:     a user's Android phone; its model and Android version are not in the captured log
+App:       PairFree debug build on the 0.31.0 line, whose debug log prints every Soundcore packet
+Method:    adb logcat -s PairFree while a song played. The user changed the speaker's volume; the
+           log below is what the earbuds sent. The serial number in the state replies is masked as
+           XX. Only the Soundcore packets are kept; the log also held a previous connection's
+           frames.
+
+The A3116 sends no checksum, and its length field leaves the checksum out
+(docs/soundcore/PROTOCOL.md section 2). PairFree's log prints the parsed command and body.
+
+---- The state reply (01 01) on connecting ----
+
+22:47:04.848  ->  08 ee 00 00 00 01 01 09 00  request state
+22:47:04.944  <-  01 01  state, 36 bytes
+                  00 05 00 00 02 33 37 2e 33 38 XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX
+                  00 06 06 06 06 06 06 06 06 06
+                  charging 00, battery 05 (5/5), volume 00, skipped byte 00, auto power off 02,
+                  firmware 37.38, then the serial (masked) and the equalizer block
+
+---- 01 03 notices while the song played ----
+
+The speaker sent these unasked. Each body is one byte: 00, 01, 03, 04, 05, 04, 03, which is the
+volume the user moved.
+
+22:47:27.569  <-  01 03  body 00
+22:47:27.578  <-  01 03  body 00
+22:47:27.751  <-  01 03  body 00
+22:47:30.411  <-  01 03  body 01
+22:47:31.413  <-  01 03  body 03
+22:47:32.102  <-  01 03  body 04
+22:47:32.743  <-  01 03  body 05
+22:47:33.439  <-  01 03  body 04
+22:47:33.653  <-  01 03  body 03
+
+---- The state read after the notices ----
+
+22:47:34.850  ->  08 ee 00 00 00 01 01 09 00  request state
+22:47:34.865  <-  01 01  state, 36 bytes
+                  00 05 03 01 02 33 37 2e 33 38 XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX
+                  00 06 06 06 06 06 06 06 06 06
+                  battery is still 05 (5/5), volume is now 03, matching the last 01 03 body; the
+                  skipped byte changed 00 to 01 while the song played
+
+---- What this settles ----
+
+On the Motion+ the 01 03 notice carries the volume (0 to 16), not the battery level. Its battery
+is byte 1 of the 01 01 state: it stayed at 05 across the volume changes. PairFree updates the
+state's volume from 01 03 and leaves the battery as the state reported it
+(docs/soundcore/PROTOCOL.md, "Quirks from OpenSCQ30").

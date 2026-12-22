@@ -589,6 +589,15 @@ fun LdacPhoneDialog(onDismiss: () -> Unit) {
     }
 }
 
+/** Tells the user why a row cannot be changed right now, with one button to close it. */
+@Composable
+fun NoticeDialog(title: String, body: String, onDismiss: () -> Unit) {
+    AppDialog(title, onDismiss) {
+        Text(body, color = Look.colors.secondaryText)
+        AppButton(stringResource(R.string.close), onDismiss, Modifier.fillMaxWidth(), primary = true)
+    }
+}
+
 /** Asks before doing something that cannot be undone from the app. */
 @Composable
 fun ConfirmDialog(

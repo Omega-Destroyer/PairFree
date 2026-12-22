@@ -20,7 +20,8 @@ PairFree yet.
 - **Gadgetbridge** ([codeberg.org/Freeyourgadget/Gadgetbridge](https://codeberg.org/Freeyourgadget/Gadgetbridge),
   AGPL-3.0: facts only, never its code), which supports the Air S, Air Pro 4 and Free Pro 3 over the Qualcomm
   frames, read on 2026-11-03 (commit 562ae7700189) as a check. Its command numbers agree with EarFun's app;
-  where its EQ differs, EarFun's app is followed (section 6, `docs/UPSTREAM.md`).
+  where its EQ differs, EarFun's app is followed (section 6, `docs/UPSTREAM.md`). Its Air Pro 4 in-ear detection
+  switch (`0349` 00 on, 01 off; read `034A`) agrees with EarFun's app on TW600 (`VIRTUAL_TESTING.md`).
 
 ## 2. Connection
 
@@ -94,7 +95,7 @@ and shows a setting once its read has answered.
 | Volume limit | `54` / `53` | `23 20` / `23 25` | 1 90 dB, 2 80, 3 70, 4 60, 5 50, 0 off |
 | Auto power-off | `48` / `47` | `21 30` / `21 35` | per model (`values.auto_off`); never is `FF` |
 | Spatial audio | | `21 90` / `21 95` | |
-| In the ear | `4A` / `49` | | Air Pro 4+ and 5: bit 0 set turns pausing off, bit 1 answering calls; the other bits are written back as read |
+| In the ear | `4A` / `49` | | Air Pro 4 (`in_ear_kind` detection): the whole byte, 0 turns in-ear detection on and 1 off (EarFun's app on TW600; Gadgetbridge's Air Pro 4); one switch, written as 0 or 1. Air Pro 4+ and 5 (the default `in_ear_kind` bits): bit 0 set turns pausing off, bit 1 answering calls; the other bits are written back as read |
 | Find the earbuds | `33` / `32` | `20 50` / `20 55` | Qualcomm bit 0 left, bit 1 right; EarFun a byte each |
 | Touch controls | `0B` / `0A` | `20 70` / `20 75` | below |
 | Touch off | `35` / `34` | `20 60` / `20 65` | Qualcomm 1 both, 2 left, 3 right, 0 none; EarFun a byte each, 1 off |
@@ -212,8 +213,8 @@ EarFun's app writes `FE 98` and the steps above. PairFree follows EarFun's app (
 - **Controls:** the four gestures on each earbud and, where the model has them, the call gestures; turning the
   touch controls off; on headphones, the buttons.
 - **Device:** two devices, game mode, the microphone, the voice prompt volume and language, the volume limit,
-  auto power-off, pausing and answering calls in the ear, finding the earbuds, sound quality, restart and power
-  off.
+  auto power-off, in-ear detection (the Air Pro 4), pausing and answering calls in the ear (the Air Pro 4+ and 5),
+  finding the earbuds, sound quality, restart and power off.
 
 ## 8. Not yet
 

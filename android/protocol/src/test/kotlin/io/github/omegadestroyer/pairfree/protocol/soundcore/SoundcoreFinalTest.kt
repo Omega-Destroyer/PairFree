@@ -1,5 +1,6 @@
 package io.github.omegadestroyer.pairfree.protocol.soundcore
 
+import io.github.omegadestroyer.pairfree.protocol.PowerActions
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import org.junit.jupiter.api.Assertions.assertArrayEquals
@@ -137,6 +138,38 @@ class SoundcoreFinalTest {
         assertEquals(SoundcoreCommand.A3116_AUTO_POWER_OFF to listOf(4), sent(s.change(SettingChange.Choice("sc_auto_power_off_minutes", "60"))))
         assertEquals(0x0183, SoundcoreCommand.A3116_AUTO_POWER_OFF)
         assertNull(s.change(SettingChange.Choice("sc_auto_power_off_minutes", "15")))
+    }
+
+    @Test
+    fun theMotionPlusVolumeNotificationsDoNotChangeItsBattery() {
+        val s = session("A3116", "single_battery_charging_first" to hex(0, 5), "volume" to hex(0))
+        assertEquals(100, s.state.batteryLeft)
+        // While a song plays the Motion+ sends its volume changes as 01 03 (log of 2026-12-21: 0, 1, 3, 4, 5, 4, 3);
+        // its battery stays byte 1 of the state (01 01).
+        for (volume in listOf(0, 1, 3, 4, 5, 4, 3)) {
+            assertFalse(s.receive(SoundcorePacket(SoundcoreCommand.BATTERY, hex(volume))))
+            assertEquals(100, s.state.batteryLeft, "battery after volume $volume")
+            assertEquals(volume, s.lastState!!.byte("volume"))
+        }
+    }
+
+    @Test
+    fun theMotionPlusOffersItsPowerOffAction() {
+        val s = session("A3116")
+        val group = s.groups.first { it.key == PowerActions.GROUP }
+        assertEquals(listOf(Setting.Action(SoundcoreMore.POWER_OFF)), group.settings)
+        assertEquals(SoundcoreCommand.A3116_POWER_OFF to emptyList<Int>(), sent(s.change(SettingChange.Press(SoundcoreMore.POWER_OFF))))
+        assertEquals(0x0185, SoundcoreCommand.A3116_POWER_OFF)
+        // The A3116 sends no checksum: header, 01 85, total length 9, no body.
+        assertArrayEquals(
+            hex(0x08, 0xEE, 0x00, 0x00, 0x00, 0x01, 0x85, 0x09, 0x00),
+            SoundcorePacket.build(SoundcoreCommand.A3116_POWER_OFF, ByteArray(0), checksum = false),
+        )
+        // Other models neither show the action nor accept it; the Life NC's 01 85 is its max volume command, not a power off.
+        val other = session("A3201")
+        assertTrue(other.groups.none { it.key == PowerActions.GROUP })
+        assertNull(other.change(SettingChange.Press(SoundcoreMore.POWER_OFF)))
+        assertEquals(0x0185, SoundcoreCommand.MAX_VOLUME)
     }
 
     @Test

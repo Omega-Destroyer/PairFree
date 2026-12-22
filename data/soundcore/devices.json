@@ -890,6 +890,9 @@
       },
       "service_uuid": "0cf12d31-fac3-4553-bd80-d6832e7b3116",
       "checksum": false,
+      "reports": [
+        "data/soundcore/reports/A3116_37.38.txt"
+      ],
       "battery": {
         "earbuds": {
           "max": 5,

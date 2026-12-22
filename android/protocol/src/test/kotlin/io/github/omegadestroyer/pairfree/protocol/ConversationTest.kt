@@ -53,6 +53,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runCurrent
@@ -218,6 +219,18 @@ class ConversationTest {
         conversation.send(listOf(20, 21), replaces = eq)
         advanceTimeBy(1_000)
         assertEquals(listOf(10, 11, 7, 20, 21), wire.bytes)
+    }
+
+    @Test
+    fun aReplacingWriteIsSafeWhenTheSenderTakesItsMessagesAtOnce() = runTest {
+        val wire = Wire(this)
+        val conversation = Conversation(Plain(Pacing(gapMs = 0, replyMs = 0, pollMs = 0), opening = emptyList()), wire)
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { conversation.run() }
+        runCurrent()
+        val eq = Any()
+        conversation.send(listOf(10, 11, 12, 13), replaces = eq)
+        advanceTimeBy(100)
+        assertEquals(listOf(10, 11, 12, 13), wire.bytes)
     }
 
     @Test

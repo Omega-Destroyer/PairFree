@@ -142,6 +142,12 @@ public class SoundcoreSession(public val model: String) : FitTest {
                 return true
             }
             SoundcoreCommand.BATTERY -> {
+                // The Motion+ sends its volume changes under 01 03, not its battery level: its battery is byte 1 of the
+                // state (01 01) and this notice follows the volume byte. Keep the state's volume; leave the battery alone.
+                if (model == A3116) {
+                    lastState = lastState?.with("volume", body)
+                    return false
+                }
                 // One level per earbud. OpenSCQ30 reads two more bytes it does not name; on the
                 // A40 the third is the case (docs/soundcore/PROTOCOL.md), so only the A40 reads it.
                 val l = layout ?: return false
@@ -381,6 +387,7 @@ public class SoundcoreSession(public val model: String) : FitTest {
                 if (lastState != null) neck?.rows()?.let { SettingGroup("sc_neck", SettingTab.DEVICE, it) } else null,
                 tests.rows().takeIf { it.isNotEmpty() }?.let { SettingGroup("sc_tests", SettingTab.DEVICE, it) },
                 if (find.isEmpty()) null else SettingGroup("find", SettingTab.DEVICE, find),
+                SoundcoreMore.powerGroup(s),
             )
         }
 
@@ -1132,6 +1139,8 @@ public class SoundcoreSession(public val model: String) : FitTest {
     private fun steps(reading: BatteryLevel?): Value = Value.Steps(reading?.level, reading?.levels ?: BatteryLevel.PERCENT)
 
     public companion object {
+        public const val A3116: String = "A3116"
+
         public const val A3936: String = "A3936"
 
         /**

@@ -254,5 +254,13 @@
     "page": "docs/devices/xiaomi.md",
     "slug": "xiaomi",
     "table": "gen_xiaomi_table"
+  },
+  "tozo": {
+    "maker": "TOZO",
+    "name": "TOZO",
+    "class": "Tozo",
+    "page": "docs/devices/tozo.md",
+    "slug": "tozo",
+    "table": "gen_tozo_table"
   }
 }

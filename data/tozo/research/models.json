@@ -1,0 +1,6306 @@
+{
+  "source": "TOZO 5.5.3 (versionCode 2026121501) HeadsetDeviceType + FunctionSupportHelp",
+  "models": [
+    {
+      "name": "TOZO OpenRhyme HR V10",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "000E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_HK_OpenRhyme_HR_V10"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v10"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC2 01",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "01"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_NC2_01"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO JS A1 010E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "010E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_YW_JS_A1_010E"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v6"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC2 02",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "02"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_SY_NC2_02"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v2"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HSC A1 020E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "020E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_DT_HSC_A1_020E"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v6"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC2Pro 03",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "03"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_SY_NC2Pro_03"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v2"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO H20",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "030E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_AN_H20"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "effect_3d",
+        "anc",
+        "anc_v2",
+        "auto_anc",
+        "remember_anc",
+        "game",
+        "low_latency",
+        "find_device",
+        "dual_device",
+        "voice_balance",
+        "ota",
+        "ai",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HSC A1 040E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "040E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_DT_HSC_A1_040E"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v6"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T9 B 05",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "05"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_SY_T9_B_05"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO XLX A1 050E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "050E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "JuXin",
+      "chip_source": "inferred",
+      "const_names": [
+        "JX_DT_XLX_A1_050E"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v6"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T9 S 06",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "06"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_SY_T9_S_06"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO XLX T6 060E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "060E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "JuXin",
+      "chip_source": "inferred",
+      "const_names": [
+        "JX_DT_XLX_T6_060E"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v6"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC2 C 07",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "07"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_SY_NC2_C_07"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v2"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO XLX T6S 070E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "070E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "JuXin",
+      "chip_source": "inferred",
+      "const_names": [
+        "JX_DT_XLX_T6S_070E"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v6"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 0809",
+      "name_source": "inferred",
+      "kind": "case",
+      "bluetooth_names": [],
+      "product_ids": [
+        "0809"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "charging_case",
+        "box_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO XLX T10 080E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "080E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "JuXin",
+      "chip_source": "inferred",
+      "const_names": [
+        "JX_DT_XLX_T10_080E"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v6"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO XLX T10S 090E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "090E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "JuXin",
+      "chip_source": "inferred",
+      "const_names": [
+        "JX_DT_XLX_T10S_090E"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v6"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO CrystalBuds 0A0E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "0A0E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_DT_CrystalBuds_0A0E"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO XLX A1 0B0E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "0B0E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "JuXin",
+      "chip_source": "inferred",
+      "const_names": [
+        "JX_DT_XLX_A1_0B0E"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v6"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AeroSound6",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "0C0E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "WuQi",
+      "chip_source": "inferred",
+      "const_names": [
+        "WQ_YW_AeroSound6"
+      ],
+      "features": [
+        "eq",
+        "eq_v2",
+        "eq_v3",
+        "senior_eq",
+        "custom_eq",
+        "effect_3d",
+        "eartune",
+        "anc",
+        "anc_v2",
+        "auto_anc",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "wear_detection",
+        "dual_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v7",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AeroSound6ProBox",
+      "name_source": "recorded",
+      "kind": "case",
+      "bluetooth_names": [
+        "TOZO AeroSound6 Pro Box"
+      ],
+      "product_ids": [
+        "0D09"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Bluetrum (ZhongKe LanXun)",
+      "chip_source": "inferred",
+      "const_names": [
+        "ZK_YW_AeroSound6ProBox"
+      ],
+      "features": [
+        "eq",
+        "eq_v2",
+        "eq_v3",
+        "senior_eq",
+        "custom_eq",
+        "effect_3d",
+        "anc",
+        "anc_v2",
+        "auto_anc",
+        "remember_anc",
+        "only_anc_normal",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "charging_box",
+        "charging_case",
+        "box_v2",
+        "box_ota",
+        "wallpaper",
+        "time_format",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "recorded"
+    },
+    {
+      "name": "TOZO AeroSound6 Pro",
+      "name_source": "recorded",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "TOZO AeroSound6 Pro"
+      ],
+      "product_ids": [
+        "0D0E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "WuQi",
+      "chip_source": "inferred",
+      "const_names": [
+        "WQ_YW_AeroSound6Pro"
+      ],
+      "features": [
+        "eq",
+        "eq_v2",
+        "eq_v3",
+        "senior_eq",
+        "custom_eq",
+        "effect_3d",
+        "eartune",
+        "anc",
+        "anc_v2",
+        "auto_anc",
+        "remember_anc",
+        "only_anc_normal",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "wear_detection",
+        "dual_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "charging_case",
+        "box_v2",
+        "box_ota",
+        "wallpaper",
+        "time_format",
+        "touch_v7",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "recorded"
+    },
+    {
+      "name": "TOZO JLX AeroSound4",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "0E0E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_SY_JLX_AeroSound4"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v7"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC9 0F0E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "0F0E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Bluetrum (ZhongKe LanXun)",
+      "chip_source": "inferred",
+      "const_names": [
+        "ZK_YW_NC9_0F0E"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "auto_anc",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "fit_test",
+        "drain",
+        "ota",
+        "touch_v7"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO WQ ZXL AeroSound4 100E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "100E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "BES (Bestechnic)",
+      "chip_source": "inferred",
+      "const_names": [
+        "BES_WQ_ZXL_AeroSound4_100E"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "auto_anc",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "fit_test",
+        "drain",
+        "ota",
+        "touch_v7"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC7 11",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "11"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_HG_NC7_11"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v2"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC9 12",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "12"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_HG_NC9_12"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v2"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HT3V2",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "120E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_AN_HT3V2"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "effect_3d",
+        "anc",
+        "anc_v2",
+        "auto_anc",
+        "remember_anc",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "ota",
+        "ai"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC9Plus",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "13"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_HG_NC9Plus"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v2"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC20 130E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "130E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "WuQi",
+      "chip_source": "inferred",
+      "const_names": [
+        "WQ_YW_NC20_130E"
+      ],
+      "features": [
+        "eq",
+        "eq_v2",
+        "eq_v3",
+        "senior_eq",
+        "custom_eq",
+        "effect_3d",
+        "eartune",
+        "anc",
+        "anc_v2",
+        "auto_anc",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "wear_detection",
+        "dual_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v7",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC7Pro",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "14"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_HG_NC7Pro"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v2"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC20ProBox 1409",
+      "name_source": "inferred",
+      "kind": "case",
+      "bluetooth_names": [],
+      "product_ids": [
+        "1409"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Bluetrum (ZhongKe LanXun)",
+      "chip_source": "inferred",
+      "const_names": [
+        "ZK_YW_NC20ProBox_1409"
+      ],
+      "features": [
+        "eq",
+        "eq_v2",
+        "eq_v3",
+        "senior_eq",
+        "custom_eq",
+        "effect_3d",
+        "eartune",
+        "anc",
+        "anc_v2",
+        "auto_anc",
+        "remember_anc",
+        "only_anc_normal",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "wear_detection",
+        "drain",
+        "ota",
+        "charging_box",
+        "charging_case",
+        "box_v2",
+        "box_ota",
+        "wallpaper",
+        "time_format",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC20Pro 140E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "140E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "WuQi",
+      "chip_source": "inferred",
+      "const_names": [
+        "WQ_YW_NC20Pro_140E"
+      ],
+      "features": [
+        "eq",
+        "eq_v2",
+        "eq_v3",
+        "senior_eq",
+        "custom_eq",
+        "effect_3d",
+        "eartune",
+        "anc",
+        "anc_v2",
+        "auto_anc",
+        "remember_anc",
+        "only_anc_normal",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "wear_detection",
+        "dual_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "charging_case",
+        "box_v2",
+        "box_ota",
+        "wallpaper",
+        "time_format",
+        "touch_v7",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC9Pro",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "15"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_HG_NC9Pro"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v2"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AeroSound6ProBox 1509",
+      "name_source": "inferred",
+      "kind": "case",
+      "bluetooth_names": [],
+      "product_ids": [
+        "1509"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Bluetrum (ZhongKe LanXun)",
+      "chip_source": "inferred",
+      "const_names": [
+        "ZK_YW_AeroSound6ProBox_1509"
+      ],
+      "features": [
+        "eq",
+        "eq_v2",
+        "eq_v3",
+        "senior_eq",
+        "custom_eq",
+        "effect_3d",
+        "eartune",
+        "anc",
+        "anc_v2",
+        "auto_anc",
+        "remember_anc",
+        "only_anc_normal",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "wear_detection",
+        "drain",
+        "ota",
+        "charging_box",
+        "charging_case",
+        "box_v2",
+        "box_ota",
+        "wallpaper",
+        "time_format",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AeroSound6Pro 150E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "150E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "WuQi",
+      "chip_source": "inferred",
+      "const_names": [
+        "WQ_YW_AeroSound6Pro_150E"
+      ],
+      "features": [
+        "eq",
+        "eq_v2",
+        "eq_v3",
+        "senior_eq",
+        "custom_eq",
+        "effect_3d",
+        "eartune",
+        "anc",
+        "anc_v2",
+        "auto_anc",
+        "remember_anc",
+        "only_anc_normal",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "wear_detection",
+        "dual_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "charging_case",
+        "box_v2",
+        "box_ota",
+        "wallpaper",
+        "time_format",
+        "touch_v7",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC9ProMax",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "16"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_HG_NC9ProMax"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v2"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC9ProBox 1609",
+      "name_source": "inferred",
+      "kind": "case",
+      "bluetooth_names": [],
+      "product_ids": [
+        "1609"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Bluetrum (ZhongKe LanXun)",
+      "chip_source": "inferred",
+      "const_names": [
+        "ZK_YW_NC9ProBox_1609"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "eartune",
+        "anc",
+        "anc_v2",
+        "remember_anc",
+        "only_anc_normal",
+        "touch",
+        "find_device",
+        "fit_test",
+        "drain",
+        "ota",
+        "charging_box",
+        "charging_case",
+        "box_v2",
+        "box_ota",
+        "wallpaper",
+        "time_format",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC9Pro 160E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "160E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Bluetrum (ZhongKe LanXun)",
+      "chip_source": "inferred",
+      "const_names": [
+        "ZK_YW_NC9Pro_160E"
+      ],
+      "features": [
+        "eq",
+        "eq_v2",
+        "eq_v3",
+        "senior_eq",
+        "custom_eq",
+        "effect_3d",
+        "eartune",
+        "anc",
+        "anc_v2",
+        "auto_anc",
+        "remember_anc",
+        "only_anc_normal",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "dual_device",
+        "voice_balance",
+        "fit_test",
+        "drain",
+        "ota",
+        "ai",
+        "charging_case",
+        "box_v2",
+        "box_ota",
+        "wallpaper",
+        "time_format",
+        "touch_v7",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO PS E2Pro 170E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "170E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Bluetrum (ZhongKe LanXun)",
+      "chip_source": "inferred",
+      "const_names": [
+        "ZK_SY_PS_E2Pro_170E"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v6"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenX2ProBox Domestic",
+      "name_source": "inferred",
+      "kind": "case",
+      "bluetooth_names": [],
+      "product_ids": [
+        "1809"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Bluetrum (ZhongKe LanXun)",
+      "chip_source": "inferred",
+      "const_names": [
+        "ZK_YW_OpenX2ProBox_Domestic"
+      ],
+      "features": [
+        "eq",
+        "eq_v2",
+        "eq_v3",
+        "senior_eq",
+        "custom_eq",
+        "effect_3d",
+        "auto_anc",
+        "remember_anc",
+        "only_anc_normal",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "gyroscope",
+        "head_track",
+        "head_rotation",
+        "ai",
+        "cervical_spine",
+        "charging_box",
+        "charging_case",
+        "box_v2",
+        "box_ota",
+        "wallpaper",
+        "time_format",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenX2Pro Domestic",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "180E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "WuQi",
+      "chip_source": "inferred",
+      "const_names": [
+        "WQ_YW_OpenX2Pro_Domestic"
+      ],
+      "features": [
+        "eq",
+        "eq_v2",
+        "eq_v3",
+        "senior_eq",
+        "custom_eq",
+        "effect_3d",
+        "auto_anc",
+        "ai_chat_anc",
+        "remember_anc",
+        "only_anc_normal",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "dual_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "gyroscope",
+        "head_track",
+        "head_rotation",
+        "ai",
+        "cervical_spine",
+        "charging_case",
+        "box_v2",
+        "box_ota",
+        "wallpaper",
+        "time_format",
+        "touch_v11",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO QWR A1 190E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "190E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Bluetrum (ZhongKe LanXun)",
+      "chip_source": "inferred",
+      "const_names": [
+        "ZK_YW_QWR_A1_190E"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v6"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC9 1A0E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "1A0E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "BES (Bestechnic)",
+      "chip_source": "inferred",
+      "const_names": [
+        "BES_SY_NC9_1A0E"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "fit_test",
+        "drain",
+        "ota",
+        "touch_v7"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO A1 1B0E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "1B0E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Bluetrum (ZhongKe LanXun)",
+      "chip_source": "inferred",
+      "const_names": [
+        "ZK_DT_A1_1B0E"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v6"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6 1C0E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "1C0E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Bluetrum (ZhongKe LanXun)",
+      "chip_source": "inferred",
+      "const_names": [
+        "ZK_DT_T6_1C0E"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v6"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10 1D0E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "1D0E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Bluetrum (ZhongKe LanXun)",
+      "chip_source": "inferred",
+      "const_names": [
+        "ZK_DT_T10_1D0E"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v6"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 1E0E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "1E0E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v13"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 1F09",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "1F09"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "custom_eq",
+        "eartune",
+        "touch",
+        "find_device",
+        "fit_test",
+        "drain",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 1F0E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "1F0E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "custom_eq",
+        "eartune",
+        "touch",
+        "find_device",
+        "fit_test",
+        "drain",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC20 200E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "200E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "WuQi",
+      "chip_source": "inferred",
+      "const_names": [
+        "WQ_YW_NC20_200E"
+      ],
+      "features": [
+        "eq",
+        "eq_v2",
+        "eq_v3",
+        "senior_eq",
+        "custom_eq",
+        "effect_3d",
+        "eartune",
+        "anc",
+        "anc_v2",
+        "auto_anc",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "wear_detection",
+        "dual_device",
+        "voice_balance",
+        "fit_test",
+        "drain",
+        "ota",
+        "touch_v7",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC9 21",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "21"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_NC9_21"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC20ProBox 2109",
+      "name_source": "inferred",
+      "kind": "case",
+      "bluetooth_names": [],
+      "product_ids": [
+        "2109"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Bluetrum (ZhongKe LanXun)",
+      "chip_source": "inferred",
+      "const_names": [
+        "ZK_YW_NC20ProBox_2109"
+      ],
+      "features": [
+        "eq",
+        "eq_v2",
+        "eq_v3",
+        "senior_eq",
+        "custom_eq",
+        "effect_3d",
+        "eartune",
+        "anc",
+        "anc_v2",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "wear_detection",
+        "dual_device",
+        "fit_test",
+        "drain",
+        "ota",
+        "charging_box",
+        "charging_case",
+        "box_v2",
+        "box_ota",
+        "wallpaper",
+        "time_format",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC20Pro 210E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "210E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "WuQi",
+      "chip_source": "inferred",
+      "const_names": [
+        "WQ_YW_NC20Pro_210E"
+      ],
+      "features": [
+        "eq",
+        "eq_v2",
+        "eq_v3",
+        "senior_eq",
+        "custom_eq",
+        "effect_3d",
+        "eartune",
+        "anc",
+        "anc_v2",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "wear_detection",
+        "dual_device",
+        "voice_balance",
+        "fit_test",
+        "drain",
+        "ota",
+        "charging_case",
+        "box_v2",
+        "box_ota",
+        "wallpaper",
+        "time_format",
+        "touch_v7",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO DP NC9",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "22"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_DP_NC9"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "find_device",
+        "drain",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 2209",
+      "name_source": "inferred",
+      "kind": "case",
+      "bluetooth_names": [],
+      "product_ids": [
+        "2209"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "eq_v2",
+        "eq_v3",
+        "senior_eq",
+        "custom_eq",
+        "effect_3d",
+        "eartune",
+        "anc",
+        "anc_v2",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "wear_detection",
+        "dual_device",
+        "fit_test",
+        "drain",
+        "ota",
+        "charging_box",
+        "charging_case",
+        "box_v2",
+        "box_ota",
+        "wallpaper",
+        "time_format",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 220E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "220E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "eq_v2",
+        "eq_v3",
+        "senior_eq",
+        "custom_eq",
+        "effect_3d",
+        "eartune",
+        "anc",
+        "anc_v2",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "dual_device",
+        "voice_balance",
+        "fit_test",
+        "drain",
+        "ota",
+        "charging_case",
+        "box_v2",
+        "box_ota",
+        "wallpaper",
+        "time_format",
+        "touch_v7",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO DP NC9Pro",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "23"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_DP_NC9Pro"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "find_device",
+        "drain",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 230E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "230E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "fit_test",
+        "drain",
+        "ota",
+        "touch_v7"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 240E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "240E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v6"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 2509",
+      "name_source": "inferred",
+      "kind": "case",
+      "bluetooth_names": [],
+      "product_ids": [
+        "2509"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "eq_v2",
+        "eq_v3",
+        "senior_eq",
+        "custom_eq",
+        "effect_3d",
+        "eartune",
+        "anc",
+        "anc_v2",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "wear_detection",
+        "dual_device",
+        "fit_test",
+        "drain",
+        "ota",
+        "charging_case",
+        "box_v2",
+        "box_ota",
+        "wallpaper",
+        "time_format",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 250E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "250E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "eq_v2",
+        "eq_v3",
+        "senior_eq",
+        "custom_eq",
+        "effect_3d",
+        "eartune",
+        "anc",
+        "anc_v2",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "wear_detection",
+        "dual_device",
+        "voice_balance",
+        "fit_test",
+        "drain",
+        "ota",
+        "charging_case",
+        "box_v2",
+        "box_ota",
+        "wallpaper",
+        "time_format",
+        "touch_v7",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 260E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "260E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v6"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 270E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "270E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v7"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 280E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "280E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v7"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 290E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "290E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v7"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 2A0E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "2A0E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v6"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 2B0E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "2B0E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "touch_v10"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 2D0E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "2D0E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v13"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 2E0E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "2E0E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "fit_test",
+        "drain",
+        "ota",
+        "touch_v7"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 300E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "300E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v6"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "31"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_DT_T6"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 310E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "310E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v6"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 320E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "320E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "eq_v2",
+        "eq_v3",
+        "senior_eq",
+        "custom_eq",
+        "anc",
+        "anc_v2",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "dual_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v14",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 3609",
+      "name_source": "inferred",
+      "kind": "case",
+      "bluetooth_names": [],
+      "product_ids": [
+        "3609"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "custom_eq",
+        "effect_3d",
+        "game",
+        "low_latency",
+        "find_device",
+        "dual_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "charging_box",
+        "charging_case",
+        "box_v2",
+        "box_ota",
+        "wallpaper",
+        "time_format"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO 360E",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "360E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "custom_eq",
+        "effect_3d",
+        "game",
+        "low_latency",
+        "find_device",
+        "dual_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v11"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T18",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "37"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_DT_T18"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T18S",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "38"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_DT_T18S"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6S",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "39"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_DT_T6S"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10S",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "40"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_DT_T10S"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "41"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_DT_T10"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "44"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_QW_T6"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO TJ X1",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "45"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_TJ_X1"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "eartune",
+        "anc",
+        "anc_v1",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v4"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO LD T20 46",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "46"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "TianJie",
+      "chip_source": "inferred",
+      "const_names": [
+        "TJ_LD_T20_46"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO TJ T12",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "47"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_TJ_T12"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "49"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_QW_T10"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T12",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "50"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_QW_T12"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO G1 51",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "51"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [
+        "YX_G1_51"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO G1 52",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "52"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "JuXin",
+      "chip_source": "inferred",
+      "const_names": [
+        "JX_G1_52"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T12 53",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "53"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [
+        "YX_T12_53"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO G1S 55",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "55"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "JuXin",
+      "chip_source": "inferred",
+      "const_names": [
+        "JX_XLX_G1S_55"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v3"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6S Temp",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "58"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_DT_T6S_Temp"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO A1 61",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "61"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "JuXin",
+      "chip_source": "inferred",
+      "const_names": [
+        "JX_XLX_A1_61"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T9S 62",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "62"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "JuXin",
+      "chip_source": "inferred",
+      "const_names": [
+        "JX_XLX_T9S_62"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6U",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "63"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_DT_T6U"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6U",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "64"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_QW_T6U"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "65"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [
+        "YX_DT_T10"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AgileDots 66",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "66"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "JuXin",
+      "chip_source": "inferred",
+      "const_names": [
+        "JX_YW_AgileDots_66"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10U",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "67"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_DT_T10U"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T18B",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "69"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_DT_T18B"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC9",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "6B"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "WuQi",
+      "chip_source": "inferred",
+      "const_names": [
+        "WQ_HG_NC9"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v2"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10UAI",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "6D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_QW_T10UAI"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO PA1",
+      "name_source": "inferred",
+      "kind": "speaker",
+      "bluetooth_names": [],
+      "product_ids": [
+        "6F"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "ZhongKe / TianDao",
+      "chip_source": "inferred",
+      "const_names": [
+        "TD_SJ_PA1"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "find_device",
+        "shutdown",
+        "speaker"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HT1",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "70"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_DT_HT1"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "find_device",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO TJ TonalPods",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "71"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_TJ_TonalPods"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T9",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "72"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "JuXin",
+      "chip_source": "inferred",
+      "const_names": [
+        "JX_BT_T9"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC2 Pro 73",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "73"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_SY_NC2_Pro_73"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v2"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T12U",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "74"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_DT_T12U"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "75"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "BES (Bestechnic)",
+      "chip_source": "inferred",
+      "const_names": [
+        "BES_T6"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T12miniUAI",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "76"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_QW_T12miniUAI"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6UAI",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "77"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_QW_T6UAI"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "7B"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_DT_T6"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "7C"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_DT_T10"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T12UAI",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "7D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_QW_T12UAI"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO PA2",
+      "name_source": "inferred",
+      "kind": "speaker",
+      "bluetooth_names": [],
+      "product_ids": [
+        "81"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "JuXin",
+      "chip_source": "inferred",
+      "const_names": [
+        "JX_LX_PA2"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "find_device",
+        "shutdown",
+        "ota",
+        "speaker"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AnybudsPro",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "82"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Bluetrum (ZhongKe LanXun)",
+      "chip_source": "inferred",
+      "const_names": [
+        "ZK_MY_AnybudsPro"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v4"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AnybudsFits",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "83"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_DK_AnybudsFits"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AU2312 T6",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "84"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_AU2312_T6"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AU2319 T10",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "85"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_AU2319_T10"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AU2318 T6",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "86"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "BES (Bestechnic)",
+      "chip_source": "inferred",
+      "const_names": [
+        "BES_AU2318_T6"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AU2287 T10",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "87"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "BES (Bestechnic)",
+      "chip_source": "inferred",
+      "const_names": [
+        "BES_AU2287_T10"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenReal",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "88"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "JuXin",
+      "chip_source": "inferred",
+      "const_names": [
+        "JX_HK_OpenReal"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "find_device",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6U89",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "89"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_DT_T6U89"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10U8A",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "8A"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_DT_T10U8A"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO RY Openbuds",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "8B"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Realtek",
+      "chip_source": "inferred",
+      "const_names": [
+        "RT_RY_Openbuds"
+      ],
+      "features": [
+        "eq",
+        "eq_v1",
+        "eq_v2",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HG NC7",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "8C"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_ACL_HG_NC7"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v4"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HG NC9",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "8D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_ACL_HG_NC9"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v4"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HG NC9Plus",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "8E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_ACL_HG_NC9Plus"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v4"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HG NC7Pro",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "8F"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_ACL_HG_NC7Pro"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v4"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HG NC9Pro",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "90"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_ACL_HG_NC9Pro"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v4"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC991",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "91"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "WuQi",
+      "chip_source": "inferred",
+      "const_names": [
+        "WQ_HG_NC991"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v4"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenRealOTA",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "92"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "JuXin",
+      "chip_source": "inferred",
+      "const_names": [
+        "JX_HK_OpenRealOTA"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "find_device",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC9Pro",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "93"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "WuQi",
+      "chip_source": "inferred",
+      "const_names": [
+        "WQ_HG_NC9Pro"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v4"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T20",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "94"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_HK_T20"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO RY O2 95",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "95"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Realtek",
+      "chip_source": "inferred",
+      "const_names": [
+        "RT_RY_O2_95"
+      ],
+      "features": [
+        "eq",
+        "eq_v1",
+        "eq_v2",
+        "touch",
+        "find_device",
+        "drain",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HiFi",
+      "name_source": "inferred",
+      "kind": "speaker",
+      "bluetooth_names": [],
+      "product_ids": [
+        "96"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "ZhongKe / TianDao",
+      "chip_source": "inferred",
+      "const_names": [
+        "TD_SJ_HiFi"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "find_device",
+        "shutdown",
+        "speaker"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6S97",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "97"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_DT_T6S97"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10S98",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "98"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_DT_T10S98"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HT2",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "99"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_HL_HT2"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v2",
+        "auto_anc",
+        "find_device",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO TonalFits",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "9A"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_HK_TonalFits"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenEgo",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "9B"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_XRX_OpenEgo"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO JX JH X2",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "9C"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_JX_JH_X2"
+      ],
+      "features": [
+        "eq",
+        "eq_v2",
+        "eq_v3",
+        "senior_eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "gyroscope",
+        "touch_v4"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO A3 9D",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "9D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Bluetrum (ZhongKe LanXun)",
+      "chip_source": "inferred",
+      "const_names": [
+        "ZK_YW_A3_9D"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO TonalPods",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "9E"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_HK_TonalPods"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO E20",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "9F"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_HK_E20"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO H10",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "A0"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_HL_H10"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v2",
+        "auto_anc",
+        "find_device",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO E21",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "A1"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_HK_E21"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO JH Z6",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "A2"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_JM_JH_Z6"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO A4",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "A4"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v3"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6A5",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "A5"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_DT_T6A5"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10A6",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "A6"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_DT_T10A6"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HG NC7 A8",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "A8"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_ACL_HG_NC7_A8"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v4"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HG NC7Pro A9",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "A9"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_ACL_HG_NC7Pro_A9"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v4"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T12SAA",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "AA"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_QW_T12SAA"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T21",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "AB"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Luoda (Airoha)",
+      "chip_source": "inferred",
+      "const_names": [
+        "LD_HK_T21"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO JX NC3",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "AC"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "BES (Bestechnic)",
+      "chip_source": "inferred",
+      "const_names": [
+        "BES_DT_JX_NC3"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v4"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO E1AD",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "AD"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_HK_E1AD"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AgileSoloAE",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "AE"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_HK_AgileSoloAE"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO E2AF",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "AF"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_HK_E2AF"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AgileNovaB0",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "B0"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_HK_AgileNovaB0"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO WLT NC9",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "B1"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "BES (Bestechnic)",
+      "chip_source": "inferred",
+      "const_names": [
+        "BES_YW_WLT_NC9"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v4"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HA1B2",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "B2"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_HL_HA1B2"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "find_device",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenEarRing",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "B3"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_HK_OpenEarRing"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v5"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO ColorPodsBox",
+      "name_source": "inferred",
+      "kind": "case",
+      "bluetooth_names": [],
+      "product_ids": [
+        "B409"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_YW_ColorPodsBox"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v3",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "charging_box",
+        "charging_case",
+        "box_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO ColorPods",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "B40D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_YW_ColorPods"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v3",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "charging_case",
+        "box_v1",
+        "touch_v4"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO B509",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "B509"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO B50D",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "B50D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "remember_anc",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "gyroscope",
+        "touch_v4",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO PE1",
+      "name_source": "inferred",
+      "kind": "speaker",
+      "bluetooth_names": [],
+      "product_ids": [
+        "B6"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_JLX_PE1"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "find_device",
+        "ota",
+        "speaker"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO PE1B60D",
+      "name_source": "inferred",
+      "kind": "speaker",
+      "bluetooth_names": [],
+      "product_ids": [
+        "B60D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_JH_PE1B60D"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "find_device",
+        "shutdown",
+        "ota",
+        "speaker"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO AgileDots2 B70D",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "B70D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "JuXin",
+      "chip_source": "inferred",
+      "const_names": [
+        "JX_YW_AgileDots2_B70D"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenWear",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "B80D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Realtek",
+      "chip_source": "inferred",
+      "const_names": [
+        "RY_DT_OpenWear"
+      ],
+      "features": [
+        "eq",
+        "eq_v1",
+        "eq_v2",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v6"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "B90D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "JuXin",
+      "chip_source": "inferred",
+      "const_names": [
+        "JX_JH_T6"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "BA0D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "JuXin",
+      "chip_source": "inferred",
+      "const_names": [
+        "JX_JH_T10"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T20",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "BB0D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "JuXin",
+      "chip_source": "inferred",
+      "const_names": [
+        "JX_HK_T20"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO H100BD",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "BD0D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_HL_H100BD"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "find_device",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HSC A1 BE0D",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "BE0D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "JuXin",
+      "chip_source": "inferred",
+      "const_names": [
+        "JX_DT_HSC_A1_BE0D"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v6"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO WLT AeroSound",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "BF0D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "BES (Bestechnic)",
+      "chip_source": "inferred",
+      "const_names": [
+        "BES_YW_WLT_AeroSound"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v4"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO JX AeroSound2",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "C20D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "BES (Bestechnic)",
+      "chip_source": "inferred",
+      "const_names": [
+        "BES_DT_JX_AeroSound2"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v4"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6S",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "C30D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "JuXin",
+      "chip_source": "inferred",
+      "const_names": [
+        "JX_JH_T6S"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10S",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "C40D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "JuXin",
+      "chip_source": "inferred",
+      "const_names": [
+        "JX_JH_T10S"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO SY OpenEgo",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "C50D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_XRX_SY_OpenEgo"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v1"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO SoundGo",
+      "name_source": "inferred",
+      "kind": "speaker",
+      "bluetooth_names": [],
+      "product_ids": [
+        "C60D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_JLX_SoundGo"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "find_device",
+        "shutdown",
+        "ota",
+        "speaker"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenRhymeTest",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "C7"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_HK_OpenRhymeTest"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenRhyme",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "C70D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_HK_OpenRhyme"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v5"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO EvoScreenBox",
+      "name_source": "inferred",
+      "kind": "case",
+      "bluetooth_names": [],
+      "product_ids": [
+        "C809"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_YW_EvoScreenBox"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v3",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "charging_box"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO EvoScreen",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "C80D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_YW_EvoScreen"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v3",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "charging_case",
+        "box_v1",
+        "touch_v4"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO XRX CrystalPods",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "C90D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_SY_XRX_CrystalPods"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v7new"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO XRX AeroSound3",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "CA0D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_SY_XRX_AeroSound3"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v7new"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO JX NC3 HR",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "CB0D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "BES (Bestechnic)",
+      "chip_source": "inferred",
+      "const_names": [
+        "BES_DT_JX_NC3_HR"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v7"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO JX AeroSound2 HR",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "CC0D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "BES (Bestechnic)",
+      "chip_source": "inferred",
+      "const_names": [
+        "BES_DT_JX_AeroSound2_HR"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v7"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO WLT NC9 HR",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "CD0D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "BES (Bestechnic)",
+      "chip_source": "inferred",
+      "const_names": [
+        "BES_YW_WLT_NC9_HR"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v7"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO WLT AeroSound HR",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "CE0D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "BES (Bestechnic)",
+      "chip_source": "inferred",
+      "const_names": [
+        "BES_YW_WLT_AeroSound_HR"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v7"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenEarRing HR",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "CF0D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_HK_OpenEarRing_HR"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v9new"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenRhyme HR",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "D00D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_HK_OpenRhyme_HR"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v9new"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO XRX CrystalPods 2",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "D10D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_SY_XRX_CrystalPods_2"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v7new"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO PM1",
+      "name_source": "inferred",
+      "kind": "speaker",
+      "bluetooth_names": [],
+      "product_ids": [
+        "D20D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_XRX_PM1"
+      ],
+      "features": [
+        "eq",
+        "eq_v1",
+        "eq_v2",
+        "touch",
+        "ai_touch",
+        "find_device",
+        "shutdown",
+        "ota",
+        "speaker"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO GoldenX2ProBox",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "D309"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [
+        "ZKLX_HK_GoldenX2ProBox"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v2",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO GoldenX2Pro",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "D30D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [
+        "ZKLX_HK_GoldenX2Pro"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v2",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC20",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "D40D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "WuQi",
+      "chip_source": "inferred",
+      "const_names": [
+        "WQ_YW_NC20"
+      ],
+      "features": [
+        "eq",
+        "eq_v2",
+        "eq_v3",
+        "senior_eq",
+        "custom_eq",
+        "effect_3d",
+        "eartune",
+        "anc",
+        "anc_v2",
+        "auto_anc",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "wear_detection",
+        "dual_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v7",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC20ProBox",
+      "name_source": "inferred",
+      "kind": "case",
+      "bluetooth_names": [],
+      "product_ids": [
+        "D509"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Bluetrum (ZhongKe LanXun)",
+      "chip_source": "inferred",
+      "const_names": [
+        "ZK_YW_NC20ProBox"
+      ],
+      "features": [
+        "eq",
+        "eq_v2",
+        "eq_v3",
+        "senior_eq",
+        "custom_eq",
+        "effect_3d",
+        "eartune",
+        "anc",
+        "anc_v2",
+        "auto_anc",
+        "remember_anc",
+        "only_anc_normal",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "charging_box",
+        "charging_case",
+        "box_v2",
+        "box_ota",
+        "wallpaper",
+        "time_format",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO NC20Pro",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "D50D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "WuQi",
+      "chip_source": "inferred",
+      "const_names": [
+        "WQ_YW_NC20Pro"
+      ],
+      "features": [
+        "eq",
+        "eq_v2",
+        "eq_v3",
+        "senior_eq",
+        "custom_eq",
+        "effect_3d",
+        "eartune",
+        "anc",
+        "anc_v2",
+        "auto_anc",
+        "remember_anc",
+        "only_anc_normal",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "wear_detection",
+        "dual_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "charging_case",
+        "box_v2",
+        "box_ota",
+        "wallpaper",
+        "time_format",
+        "touch_v7",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenX2ProBox",
+      "name_source": "inferred",
+      "kind": "case",
+      "bluetooth_names": [],
+      "product_ids": [
+        "D609"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Bluetrum (ZhongKe LanXun)",
+      "chip_source": "inferred",
+      "const_names": [
+        "ZK_YW_OpenX2ProBox"
+      ],
+      "features": [
+        "eq",
+        "eq_v2",
+        "eq_v3",
+        "senior_eq",
+        "custom_eq",
+        "effect_3d",
+        "auto_anc",
+        "only_anc_normal",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "gyroscope",
+        "head_track",
+        "head_rotation",
+        "ai",
+        "cervical_spine",
+        "charging_box",
+        "charging_case",
+        "box_v2",
+        "box_ota",
+        "wallpaper",
+        "time_format",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenX2Pro",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "D60D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "WuQi",
+      "chip_source": "inferred",
+      "const_names": [
+        "WQ_YW_OpenX2Pro"
+      ],
+      "features": [
+        "eq",
+        "eq_v2",
+        "eq_v3",
+        "senior_eq",
+        "custom_eq",
+        "effect_3d",
+        "auto_anc",
+        "ai_chat_anc",
+        "only_anc_normal",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "dual_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "gyroscope",
+        "head_track",
+        "head_rotation",
+        "ai",
+        "cervical_spine",
+        "charging_case",
+        "box_v2",
+        "box_ota",
+        "wallpaper",
+        "time_format",
+        "touch_v11",
+        "ldac"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6 D70D",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "D70D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_DT_T6_D70D"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v6"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10 D80D",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "D80D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_DT_T10_D80D"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v6"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO A1",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "D90D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [
+        "ZKLX_YW_A1"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "ai"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO PM1V2",
+      "name_source": "inferred",
+      "kind": "speaker",
+      "bluetooth_names": [],
+      "product_ids": [
+        "DA0D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_XRX_PM1V2"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "ai_touch",
+        "find_device",
+        "shutdown",
+        "ota",
+        "speaker"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T6S DB0D",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "DB0D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_DT_T6S_DB0D"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "drain",
+        "ota",
+        "touch_v6"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO T10S DC0D",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "DC0D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_DT_T10S_DC0D"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v6"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO HT3",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "DD0D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_AN_HT3"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "effect_3d",
+        "anc",
+        "anc_v2",
+        "auto_anc",
+        "remember_anc",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "ota",
+        "ai"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO QuietFit",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "DE0D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "BES (Bestechnic)",
+      "chip_source": "inferred",
+      "const_names": [
+        "BES_SY_QuietFit"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "anc",
+        "anc_v1",
+        "remember_anc",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "voice_balance",
+        "fit_test",
+        "drain",
+        "ota",
+        "touch_v7"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO OpenEarRing HR V10",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "DF0D"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "Jieli (JL)",
+      "chip_source": "inferred",
+      "const_names": [
+        "JL_HK_OpenEarRing_HR_V10"
+      ],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "game",
+        "low_latency",
+        "find_device",
+        "drain",
+        "ota",
+        "touch_v10"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO E0",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "E0"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    },
+    {
+      "name": "TOZO E1",
+      "name_source": "inferred",
+      "kind": "earbuds",
+      "bluetooth_names": [],
+      "product_ids": [
+        "E1"
+      ],
+      "product_id_source": "HeadsetDeviceType / FunctionSupportHelp (5.5.3)",
+      "chip": "unknown",
+      "chip_source": "unknown",
+      "const_names": [],
+      "features": [
+        "eq",
+        "custom_eq",
+        "touch",
+        "find_device",
+        "drain",
+        "ota"
+      ],
+      "evidence": "com.woertec.tozo.feature.core.HeadsetDeviceType; com.woertec.base.util.FunctionSupportHelp",
+      "status": "inferred"
+    }
+  ],
+  "chip_source_note": "Chip family is inferred from HeadsetDeviceType constant prefix (WQ_=WuQi, BES_=BES, JL_=Jieli, JX_=JuXin, ZK_=Bluetrum, LD_=Luoda/Airoha, RT_/RY_=Realtek, TJ_=TianJie, TD_=TianDao); marks without a constant name are marked unknown.",
+  "name_source_note": "Model names other than hardware-recorded 0D0E/0D09 are inferred from internal HeadsetDeviceType constant names (or bare mark IDs); actual Bluetooth display names are fetched at runtime from getDeviceListV4."
+}

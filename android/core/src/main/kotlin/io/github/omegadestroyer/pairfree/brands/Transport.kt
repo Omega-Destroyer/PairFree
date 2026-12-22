@@ -204,4 +204,10 @@ interface Transport {
 
     /** Finds the paired address on LE or the single nearby device with an exact name match. */
     suspend fun findNamedLe(names: List<String>, address: String, log: (String) -> Unit): LeTarget?
+
+    /**
+     * Scans for the advert of TOZO earbuds paired at [address] and returns its product mark (docs/tozo/PROTOCOL.md section 2), or null when none was heard or the system
+     * cannot scan; only the earbuds' own advert is read and nothing is kept. The desktop systems have none yet.
+     */
+    suspend fun findTozoMark(address: String, log: (String) -> Unit): String? = null
 }

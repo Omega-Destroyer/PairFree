@@ -9842,6 +9842,318 @@
           "expect": "some"
         }
       ]
+    },
+    {
+      "id": "tozo-brand-build",
+      "brand": "tozo",
+      "models": [
+        "All TOZO products"
+      ],
+      "status": "built",
+      "what": "TOZO is a PairFree brand since 2026-12-21: the 189 earbuds and headphones of the TOZO Tech app (5.5.2) that run on its unified BLE protocol (a mark found from the advert on Android, rows by the product's own feature table), with the noise control and its seven modes, the ten-band equalizer with 32 presets, the senior and Airoha equalizers, touch controls of 16 versions, game mode, wear detection, two devices, LDAC, the spatial effect with head tracking and its calibration, balance, wake-up, boot mode and the head-call switch. Still open: see tozo-airoha-sdk-session, tozo-juxin-session, tozo-case-link, tozo-fit-test, tozo-desktop-mark, tozo-senior-eq-tuning and tozo-neck-care; held back: tozo-speakers; blocked: tozo-server-model-table, tozo-cloud-features; needs a report: tozo-hardware-confirmation.",
+      "reported": "research pull request",
+      "needs": "",
+      "read": [
+        {
+          "path": "docs/tozo/PROTOCOL.md",
+          "what": "The app's contents, frame, commands, noise control, equalizer, touch controls and settings as built, and the contributor's package checked against the app."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin",
+          "glob": "^TozoSession\\.kt$",
+          "pattern": "class TozoSession",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "tozo-hardware-confirmation",
+      "status": "needs-report",
+      "models": [
+        "All TOZO products"
+      ],
+      "what": "Nothing is tried on a TOZO earbud except the contributor's recordings of an AeroSound6 Pro (the test frames). Every row, the mark discovery from the advert, the sub-packet pieces and the equalizer layouts follow the app's code.",
+      "needs": "A device report from the Device tab of any TOZO earbud, the connect screen's connection report when it is not found, and a note of which settings did what on the earbuds.",
+      "read": [
+        {
+          "path": "docs/tozo/PROTOCOL.md",
+          "what": "Sections 2 to 9: how the product is found, the frame and what was built from the app's code and the contributor's recordings."
+        },
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/ble/manage/BleManagerImpl.java",
+          "what": "The app's connection: it picks the characteristics by the substrings b611 and b612, the send queue and the pieces that PairFree follows."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/ble/manage",
+          "glob": "^BleManagerImpl\\.java$",
+          "pattern": "b611",
+          "expect": "some"
+        }
+      ],
+      "brand": "tozo",
+      "reported": "research pull request #300, brand build 2026-12-21"
+    },
+    {
+      "id": "tozo-server-model-table",
+      "status": "blocked",
+      "rule": "server authentication",
+      "models": [
+        "All TOZO products"
+      ],
+      "what": "The app's table from Bluetooth name to mark and to control stack (device.protocol, is_uniform_accord) is on TOZO's server and the server refuses an unsigned request (HTTP 200, code 4003, 'authentication failed'). PairFree reads the mark from the advert instead and shows rows by the earbuds' replies without it; products on the Airoha and JuXin stacks are not told apart from the unified ones by name.",
+      "read": [
+        {
+          "path": "docs/tozo/PROTOCOL.md",
+          "what": "Section 12: the one unsigned list request made by a script outside the repo, its refusal, and what the app's classes do with the reply (ParseFunction, DevicesBean)."
+        },
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/minecomponent/util/ParseFunction.java",
+          "what": "Parses the server's product reply with is_uniform_accord and the chip type, so the routing is server data."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/minecomponent/util",
+          "glob": "^ParseFunction\\.java$",
+          "pattern": "is_uniform_accord",
+          "expect": "some"
+        }
+      ],
+      "brand": "tozo",
+      "reported": "research pull request #300, brand build 2026-12-21"
+    },
+    {
+      "id": "tozo-cloud-features",
+      "status": "blocked",
+      "rule": "server authentication",
+      "models": [
+        "Products with AI, voice control, live translation, voice button"
+      ],
+      "what": "TOZO Chat AI, Bragi AI, voice control, live translation and the voice button run through TOZO's servers (WebRTC and signed requests); only the earbuds' key assignments could be local and they are shown as touch actions.",
+      "read": [
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/tozo/webrtc/handler/DeviceCommandHandler.java",
+          "what": "The cloud assistant's handler takes the earbuds' commands and relays them over the app's WebRTC session to TOZO's servers."
+        },
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/tozo/fragment/VoiceControlOpenProFragment.java",
+          "what": "The voice control screen starts the cloud service and holds the account-bound opening flow."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/tozo/webrtc",
+          "glob": "\\.java$",
+          "pattern": "webrtc|WebRtc",
+          "expect": "some"
+        }
+      ],
+      "brand": "tozo",
+      "reported": "research pull request #300, brand build 2026-12-21"
+    },
+    {
+      "id": "tozo-speakers",
+      "status": "blocked",
+      "rule": "decision the owner has reserved",
+      "models": [
+        "TOZO speakers (8 marks)"
+      ],
+      "what": "Speakers are held back (owner, 2026-10-30). The app's table lists 8 speaker marks (their power-off command 1010 is on the app's list of speaker marks); they would need the same session plus the shutdown, which PairFree would offer only behind a confirmation.",
+      "read": [
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/base/util/FunctionSupportHelp.java",
+          "what": "Holds the mark table with the speaker marks and isSupportShutdown, the speakers that can be powered off."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/base/util",
+          "glob": "^FunctionSupportHelp\\.java$",
+          "pattern": "isSupportShutdown",
+          "expect": "some"
+        }
+      ],
+      "brand": "tozo",
+      "reported": "research pull request #300, brand build 2026-12-21"
+    },
+    {
+      "id": "tozo-airoha-sdk-session",
+      "status": "open",
+      "models": [
+        "TOZO products whose protocol is the chip type 1 (Airoha SDK)"
+      ],
+      "what": "The products the server sends to the Airoha SDK stack (serial service 00000000-0000-0000-0099-AABBCCDDEEFF, HeadsetAirohaControl) are not built: their frames, commands and equalizer are in the app's SDK classes, which can be read and ported (PairFree has an Airoha RACE session for JBL and Skullcandy). Without the server's name table they could not be told from the unified products by name, but the serial service on the classic address can be probed.",
+      "needs": "Reading the app's HeadsetAirohaControl and the SDK Parser classes and building a Talk over RACE; the product routing needs the serial service probe.",
+      "read": [
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/headset/sdk/controls/HeadsetAirohaControl.java",
+          "what": "The app's Airoha control class: the serial UUID 0099-AABBCCDDEEFF and the calls the app makes; not yet ported."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/headset/sdk/controls",
+          "glob": "^HeadsetAirohaControl\\.java$",
+          "pattern": "AABBCCDDEEFF",
+          "expect": "some"
+        }
+      ],
+      "brand": "tozo",
+      "reported": "research pull request #300, brand build 2026-12-21"
+    },
+    {
+      "id": "tozo-juxin-session",
+      "status": "open",
+      "models": [
+        "TOZO products whose protocol is the chip type 2 (JuXin, 21 marks)"
+      ],
+      "what": "The products on JuXin's own BLE service (faa0, faa1 and faa2) are not built: JuXinBlemanager holds battery, firmware, connection status, touch, the ten-band equalizer, game mode and Airoha equalizer opcodes (12/19 game mode, 14/15 battery, 17 info, 38/39 buttons, 41/42 equalizer, 66 hardware version, 70 to 75 noise control; 67 to 69 is the firmware update and is never sent). Leads are in docs/tozo/PROTOCOL.md section 10.",
+      "needs": "Reading JuXinBlemanager's frame and every opcode's payload, then a Talk for the faa0 service.",
+      "read": [
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/ble/manage/JuXinBlemanager.java",
+          "what": "The JuXin stack's manager: service UUIDs faa0, faa1 and faa2 and the opcode switch for each setting; not yet built."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/ble/manage",
+          "glob": "^JuXinBlemanager\\.java$",
+          "pattern": "faa0",
+          "expect": "some"
+        }
+      ],
+      "brand": "tozo",
+      "reported": "research pull request #300, brand build 2026-12-21"
+    },
+    {
+      "id": "tozo-case-link",
+      "status": "open",
+      "models": [
+        "TOZO smart charging cases (17 marks)"
+      ],
+      "what": "The charging case is a second BLE device with its own link (the app's DeviceType.CHARGING_BOX); its battery, language, screen brightness and duration, clock format and wallpaper commands (30 ids in data/unused_ids.json) need a second link next to the earbuds' conversation, which PairFree does not carry yet.",
+      "needs": "A second GATT link in the connection (or a case brand entry) that reuses TozoSession for the case's commands.",
+      "read": [
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/ble/repository/TOZOBleControlImpl.java",
+          "what": "findDeviceAndAddSendDataTask writes each command to the BleManager of its device type, the earbuds or the case."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/ble",
+          "glob": "TOZOBleControlImpl\\.java$",
+          "pattern": "CHARGING_BOX",
+          "expect": "some"
+        }
+      ],
+      "brand": "tozo",
+      "reported": "research pull request #300, brand build 2026-12-21"
+    },
+    {
+      "id": "tozo-fit-test",
+      "status": "open",
+      "models": [
+        "TOZO earbuds with the ear fit test"
+      ],
+      "what": "The ear fit test plays the app's own audio (R.raw.fit_test) and sends 102D with the duration then 102E, and the earbuds answer on 2027 with a result of one or two bytes; PairFree has the ids but not the screen. The audio would need to be PairFree's own (the app's file stays out of the repo) and the result's meaning (the values 1 and 2 per ear) read from the app's screen.",
+      "needs": "Reading the fit-test activity's result mapping, writing PairFree's own tone and a confirmation-free screen like the other brands' fit tests.",
+      "read": [
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/tozo/vm/FunctionViewModel.java",
+          "what": "The view model's earFitTestPre(duration) sends the duration to the earbuds before the app plays its audio."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/tozo/vm",
+          "glob": "^FunctionViewModel\\.java$",
+          "pattern": "earFitTestPre",
+          "expect": "some"
+        }
+      ],
+      "brand": "tozo",
+      "reported": "research pull request #300, brand build 2026-12-21"
+    },
+    {
+      "id": "tozo-desktop-mark",
+      "status": "open",
+      "models": [
+        "All TOZO products on Windows and Linux"
+      ],
+      "what": "On Windows and Linux the product's mark is not read from the advert (Transport.findTozoMark returns nothing there), so rows appear only after the earbuds answer their reads and touch controls use the conservative layout. Android reads the advert.",
+      "needs": "Implementing findTozoMark with the Windows Runtime's advertisement watcher and BlueZ's device manufacturer data.",
+      "read": [
+        {
+          "path": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands/Transport.kt",
+          "what": "Transport.findTozoMark defaults to null; only AndroidTransport overrides it with TozoFinder."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/core/src/main/kotlin",
+          "glob": "^Transport\\.kt$",
+          "pattern": "findTozoMark",
+          "expect": "some"
+        }
+      ],
+      "brand": "tozo",
+      "reported": "research pull request #300, brand build 2026-12-21"
+    },
+    {
+      "id": "tozo-senior-eq-tuning",
+      "status": "open",
+      "models": [
+        "TOZO products with the senior equalizer (1018)"
+      ],
+      "what": "The senior equalizer's bands carry a frequency and a Q (recorded Q bytes 0,0,0,0,1,1,1,1,1,2); PairFree keeps the reported frequency and Q and lets the user change the gains only. CLAUDE.md allows the user's frequency and Q where the write carries them (BandEq.eqTuning); the app's own limits for them need reading.",
+      "needs": "Reading the app's senior equalizer screen for its frequency range and Q bytes' meaning, then implementing eqTuning and eqTunedFrames for the senior write.",
+      "read": [
+        {
+          "path": "docs/tozo/PROTOCOL.md",
+          "what": "Section 7: the senior write's layout from the app and the recordings; the Q byte's scale is not mapped."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin",
+          "glob": "^TozoEq\\.kt$",
+          "pattern": "senior",
+          "expect": "some"
+        }
+      ],
+      "brand": "tozo",
+      "reported": "research pull request #300, brand build 2026-12-21"
+    },
+    {
+      "id": "tozo-neck-care",
+      "status": "open",
+      "models": [
+        "TOZO products with head tracking"
+      ],
+      "what": "Cervical monitoring (002C and 102C: switch and threshold) and the neck posture screens are phone-side training using the head tracker; the commands are known but PairFree shows no neck-care screen.",
+      "needs": "Reading the neck posture screens' use of the head angle notifications and deciding which parts are device settings.",
+      "read": [
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/tozo/activity/spatialaudio/CervicalSettingActivity.java",
+          "what": "The cervical setting screen sends the 102C switch and threshold to the earbuds."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/tozo/activity/spatialaudio",
+          "glob": "^CervicalSettingActivity\\.java$",
+          "pattern": "Cervical",
+          "expect": "some"
+        }
+      ],
+      "brand": "tozo",
+      "reported": "research pull request #300, brand build 2026-12-21"
     }
   ]
 }

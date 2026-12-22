@@ -4440,6 +4440,9 @@
         "Soundcore Life Note 3i",
         "Soundcore Note 3i"
       ],
+      "reports": [
+        "data/soundcore/reports/A3983_30.17.txt"
+      ],
       "openscq30": {
         "module": null,
         "source": "Soundcore app 6.4.0, its label_ strings",
@@ -4478,7 +4481,8 @@
         }
       },
       "eq": {
-        "write": "plain",
+        "write": "drc",
+        "checked": "hardware",
         "channels": 2,
         "bands": 10,
         "range": [

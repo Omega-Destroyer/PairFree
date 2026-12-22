@@ -190,7 +190,8 @@ class SoundcoreBandEq(private val spec: SoundcoreEqSpec, private val state: () -
     override fun eqCustomFramesDb(gains: List<Double>, preampDb: Int): List<ByteArray>? = SoundcoreEqScreen.custom(spec, gains)?.let(::write)
 
     private fun write(config: SoundcoreEqConfig): List<ByteArray> =
-        SoundcoreEqualizer.write(spec, state(), config).map { SoundcorePacket.build(it.command, it.body, checksum) }
+        // Nothing goes to earbuds whose firmware is newer than the layout's recordings (issue #474).
+        if (!SoundcoreEqualizer.layoutKnown(spec.model, state())) emptyList() else SoundcoreEqualizer.write(spec, state(), config).map { SoundcorePacket.build(it.command, it.body, checksum) }
 
     /** What [state] says the earbuds hold: the preset by its name, or a custom curve, with the gains; null when it holds no EQ. */
     fun report(state: SoundcoreState): BandEqReport? {

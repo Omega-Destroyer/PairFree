@@ -979,6 +979,8 @@ class SoundcoreEqualizerTest {
         for (spec in SoundcoreEqSpec.ALL) {
             val expected = when {
                 spec.model == "A3936" -> "hardware"
+                // Issue #468: a recording of the Soundcore app writing the Life Note 3i (A3983), six 02 83 writes.
+                spec.model == "A3983" -> "hardware"
                 // Users' recordings of the Soundcore app, rebuilt in SoundcoreSleepA20Test.
                 spec.model == "A6611" || spec.model == "A3004" || spec.model == "A3012" -> "recording"
                 spec.model in tested -> "openscq30_tests"
@@ -986,7 +988,7 @@ class SoundcoreEqualizerTest {
             }
             assertEquals(expected, spec.checked, spec.model)
         }
-        assertEquals(15, SoundcoreEqSpec.ALL.count { it.checked != null })
+        assertEquals(16, SoundcoreEqSpec.ALL.count { it.checked != null })
     }
 
     @Test

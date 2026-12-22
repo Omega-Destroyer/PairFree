@@ -10135,6 +10135,94 @@
       ],
       "brand": "tozo",
       "reported": "research pull request #300, brand build 2026-12-21"
+    },
+    {
+      "id": "soundcore-liberty-4-nc-loud-tone-on-toggle",
+      "status": "open",
+      "models": [
+        "Soundcore Liberty 4 NC (A3947)"
+      ],
+      "what": "Issue #474 (2026-12-21, PairFree 0.31.0, Android 17, earbuds firmware 08.61): the reporter says toggling any of the noise curve buttons, above all the HearID toggle, plays an immediate extremely loud grating sound on both earbuds and left their ears ringing. Safety item: not reproduced, cause unknown (the post is abusive but the claim, hearing harm, must be taken as real until shown otherwise).",
+      "needs": "Read what PairFree writes on those toggles for the A3947 against Soundcore's app (the HearID/custom equalizer `03 87` write, the hearing test start `03 85`, the noise-curve switches), looking for a payload that sets an extreme gain or starts the test tone on its own; consider confirming such writes before sending until it is settled.",
+      "reported": "triage 2026-12-22",
+      "brand": "soundcore"
+    },
+    {
+      "id": "soundcore-a3983-eq-with-drc",
+      "status": "open",
+      "models": [
+        "Soundcore Life Note 3i (A3983)"
+      ],
+      "what": "Issues #463 and #468 (2026-12-21, 0.30.0 and 0.31.0, firmware 30.17): PairFree's plain EQ write (`02 81`) is accepted but does not change the sound; the official app writes `02 83` (equalizer_with_drc, 42 bytes: preset, both 10-byte curves, both corrected curves). The reporter's recording of six writes is reproduced byte for byte by PairFree's `drc` writer and, tried on the device, presets and a custom curve change the sound.",
+      "needs": "Give the A3983 an `eq` block with write `drc` (it has none, so it falls back to the plain writer), add the six recorded writes as test vectors, and save the recording under data/soundcore/reports/.",
+      "reported": "triage 2026-12-22",
+      "brand": "soundcore"
+    },
+    {
+      "id": "soundcore-a40-touch-control-both-ears",
+      "status": "open",
+      "models": [
+        "Soundcore Space A40"
+      ],
+      "what": "Issue #473 (2026-12-21, 0.31.0, Pixel 9a, GrapheneOS): turning a touch control off for one ear (press and hold on the right) turns the same control off on the left too; the two ears should be independent.",
+      "needs": "Read the A40's touch row building and write (docs/soundcore/PROTOCOL.md touch section, SoundcoreTouch), compare with the Soundcore app's per-side handling, and fix; the owner has an A40 to test on.",
+      "reported": "triage 2026-12-22",
+      "brand": "soundcore"
+    },
+    {
+      "id": "fairphone-earbuds-first-gen-not-recognised",
+      "status": "open",
+      "models": [
+        "Fairphone Earbuds"
+      ],
+      "what": "Issues #221 and #477 (reports from 0.24.2): earbuds named \"Fairphone Earbuds\" with the Airoha SPP service are listed as unrecognised; the Fairbuds app lists Fairbuds, Fairbuds 2 and Fairbuds XL by name only. Closed #221 on 2026-12-21 saying they are supported; that was not shown for this name, so the claim stands unchecked.",
+      "needs": "Check data/identify.json and the Fairbuds matcher for the name \"Fairphone Earbuds\" and decide (from the app's tables) whether it is the first Fairbuds; if it is, add it by name before replying; if not, say so.",
+      "reported": "triage 2026-12-22",
+      "brand": "fairbuds"
+    },
+    {
+      "id": "realme-air8-pro-voice-prompt-language",
+      "status": "open",
+      "models": [
+        "realme Buds Air8 Pro (066C12, Chinese RMA2507)"
+      ],
+      "what": "Issue #475 (2026-12-21, 0.31.0, firmware 1.1.0.90): the earbuds answer a voice prompt language query (TX `AA 07 00 00 20 01 A7 00 00`, RX `AA 09 00 00 20 81 A7 00 09 00 02`) that the report importer did not recognise; the reporter asks for the language query, the English value and the write.",
+      "needs": "Read realme Link's voice prompt language command (command `20 01 A7`?) and value table in the decompiled app, and add the row where the earbuds offer it.",
+      "reported": "triage 2026-12-22",
+      "brand": "oneplus"
+    },
+    {
+      "id": "redmi-buds-3-lite-no-permission",
+      "status": "open",
+      "models": [
+        "Redmi Buds 3 Lite"
+      ],
+      "what": "Issue #469 (2026-12-21, 0.31.0, Xiaomi M2007J20CG, Android 12): the earbuds are detected but the connection fails with \"no permission\" on the Xiaomi serial channel.",
+      "needs": "Read the connection report (which channel and call fail) against how SppLink opens it; check whether a missing permission, a MIUI restriction or the wrong service UUID for these older Redmi earbuds is the cause.",
+      "reported": "triage 2026-12-22",
+      "brand": "xiaomi"
+    },
+    {
+      "id": "redmi-buds-3-pro-airoha-service",
+      "status": "open",
+      "models": [
+        "Redmi Buds 3 Pro"
+      ],
+      "what": "Issue #470 (2026-12-21): the Redmi Buds 3 Pro lists the Airoha SPP service (`00000000-0000-0000-0099-aabbccddeeff`) and LE, so it may belong to Xiaomi's Airoha route, which PairFree's Xiaomi session may not take.",
+      "needs": "Compare the report with the Xiaomi app's model table (the 3 Pro's route) and add the model or its route.",
+      "reported": "triage 2026-12-22",
+      "brand": "xiaomi"
+    },
+    {
+      "id": "tozo-pr-479-and-follow-ups",
+      "status": "open",
+      "models": [
+        "TOZO products on Android 13"
+      ],
+      "what": "PR #479 (buddy4944, 2026-12-22): on a Xiaomi M2012K11AG (Android 13) with a real AeroSound6 Pro the TOZO GATT opening failed 0 of 4 (an unsolicited MTU callback swallowed the descriptor write); the PR sets discoverFirst and a 500 ms MTU delay as the official app does and hardens GattLink. Also named by the author for a later PR: `0018` against `000b` precedence, dynamic EQ bands, the 8 s post-connect mark scan.",
+      "needs": "Review PR #479 (it touches GattLink, shared by every LE brand) and merge or fold in with tests; then read the three follow-up points against the app.",
+      "reported": "triage 2026-12-22",
+      "brand": "tozo"
     }
   ]
 }

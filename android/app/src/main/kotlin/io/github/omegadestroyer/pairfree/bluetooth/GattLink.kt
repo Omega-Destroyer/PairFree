@@ -286,22 +286,22 @@ class GattLink(
                     val task = Runnable {
                         retryConnect = null
                         if (closed || retryGen != attemptGen) return@Runnable
+                        // As above: `gatt` is set before `connecting` goes down.
                         val next = try {
                             connecting = true
-                            device.connectGatt(context, false, this, transport)
+                            device.connectGatt(context, false, this, transport).also { this@GattLink.gatt = it }
                         } finally {
                             connecting = false
                         }
                         if (next == null) {
                             fail("connectGatt failed")
                         } else if (closed || retryGen != attemptGen) {
+                            this@GattLink.gatt = null
                             try {
                                 next.disconnect()
                                 next.close()
                             } catch (_: SecurityException) {
                             }
-                        } else {
-                            this@GattLink.gatt = next
                         }
                     }
                     retryConnect = task
@@ -656,12 +656,14 @@ class GattLink(
             // Skullcandy's app waits half a second before it connects (`z4.o`, `connectGattWithDevice`).
             if (settle) delay(SETTLE_CONNECT_MS)
             if (closed) throw IOException("closed")
-            gatt = try {
+            // `gatt` is set before `connecting` goes down, so a callback that arrives at once is never taken for a stale one.
+            try {
                 connecting = true
-                device.connectGatt(context, false, callback, transport)
+                gatt = device.connectGatt(context, false, callback, transport)
             } finally {
                 connecting = false
-            } ?: throw IOException("connectGatt failed")
+            }
+            if (gatt == null) throw IOException("connectGatt failed")
             // The link gets its own budget, and what follows (discovery, the MTU, the subscription) another from the moment it is up: a link that took
             // seconds to come up on a slow phone no longer leaves the rest almost no time (issues #140, #327).
             withTimeoutOrNull(CONNECT_MS) { select<Unit> { linkUp.onAwait { }; ready.onAwait { } } } ?: throw IOException("no answer over LE")

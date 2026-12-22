@@ -267,3 +267,16 @@ The research package of pull request #300 (buddy4944, built from TOZO Tech 5.5.3
 | No Airoha equalizer container: the package found no native library; the Airoha writes (`100D`, `1019`) carry the standard 21 bytes plus the PEQ coefficient container for 44100 and 48000 Hz (88200 and 96000 on the X1 mark). | `AirohaPeq` of the app, `TozoTest`. | No |
 | Product names are the app's constant names, not Bluetooth names (those are on the authenticated server); `110D` is `SET_CB_TIME_FORMAT` in the app, the package calls it `SET_CB_CLOCK_DISPLAY`. | `TozoCommands` class of the app. | No |
 | The package says the custom pattern and balance are accepted on the AeroSound6 Pro (`anc_v2`), where the app hides them; PairFree follows the app's table. | The package's probe against `FunctionSupportHelp`. | No |
+
+## OpenSCQ30: equalizer writes against the Soundcore app 5.0.35
+
+Checked 2026-12-22 against `CmmBtCmdService.j5` and the models' `CmdService` classes (the app picks the builder by the model's flags):
+
+| What | The app | OpenSCQ30 | PairFree |
+|---|---|---|---|
+| A3947, A3955 (`t6`/`p6`) and A3954, D1202 (`n6`/`l6`): the two bytes after the curve | The earbuds' own gender and age range (0xFF for both when they hold no HearID data). | Zeros. | The earbuds' own values (0 where the state holds none). |
+| A3040 (`A3040CmdService.j5`) | The HearID write only when the earbuds hold custom HearID values, else `02 83`: preset, curve, corrected curve (22 bytes). | The HearID write always. | As the app. |
+| A3388, A3876 (`q6`) | `02 83`: preset, curve, corrected curve. | Agrees. | Agrees. |
+| Touch lock on the Liberty 4 NC (`04 86`) | Not a touch lock: it is `enableWearBtnRelate`, with no screen. | A touch lock. | Not offered. |
+
+Not yet compared: A3035 (`o6`), the models without a class in the app (A3944, A3949, A3959, A3983) and each model's state offsets (registry `soundcore-openscq30-layouts-vs-app`). Not reported to the project.

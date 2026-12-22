@@ -65,6 +65,7 @@ brand's protocol doc. When it is reported, add the link; when the project fixes 
 | EQ master gain: EarFun's app writes `FE 98` (-6 dB) on the Qualcomm models (`Qualcomm10Equailzer`, `Qualcomm6Equailzer`); Gadgetbridge writes `FF 98` (-1.7 dB). | EarFun Audio 20.1.61; `docs/earfun/PROTOCOL.md` section 6 | No |
 | EQ gain steps: EarFun's app maps its 21 slider positions on the 10-band models to -6, -5, -4, -3.5 .. 3.5, 4, 5, 6 dB (half-dB steps near 0), and on the 6-band models (Air S) sends the position itself in dB, up to 10 dB; Gadgetbridge sends 0.6 dB a step on both. | Same; `gainQcc` and `Qualcomm6Equailzer.getSendGain` | No |
 | The Air Pro 4+ and 5 (not in Gadgetbridge) end each EQ band with `0D` (`TW700Equailzer`). | Same | No |
+| In-ear detection on the Air Pro 4: Gadgetbridge's single switch writes `0349` 00 (on) or 01 (off) and reads `034A`, 00 meaning on; EarFun's app on TW600 does the same (`emulator_vectors.json` case `0349`: off 01, on 00). They agree. | EarFun's app on TW600 (`docs/earfun/VIRTUAL_TESTING.md`) | No |
 
 ## bosectl (Bose)
 

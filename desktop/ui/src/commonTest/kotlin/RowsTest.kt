@@ -33,9 +33,11 @@ class RowsTest {
     private val strings = DesktopStrings("en")
     private val theme = Theme(DesktopLook.byId("studio"), true, SystemTones(0xFF0078D4.toInt()))
     private val changes = mutableListOf<SettingChange>()
+    private val notices = mutableListOf<Pair<String, String>>()
     private val call = RowCallbacks(
         change = { changes += it },
         confirm = { _, _, _, run -> run() },
+        notice = { title, body -> notices += title to body },
         askText = { _, _, _, _, done -> done("code") },
         openUrl = {},
         pickFile = { null },
@@ -81,6 +83,17 @@ class RowsTest {
     @Test
     fun aTabWithNoGroupsHasNoPanels() {
         assertTrue(SettingRows(emptyList(), SettingTab.DEVICE, SettingWords(strings), strings, theme, RowState(), call).panels().isEmpty())
+    }
+
+    @Test
+    fun aBlockedToggleShowsItsNoticeInsteadOfChanging() {
+        val groups = listOf(SettingGroup("ef_quality", SettingTab.DEVICE, listOf(Setting.Toggle("ef_ldac", false, blocked = true))))
+        val (panels, _) = layout(groups)
+        val all = mutableListOf<Clickable>()
+        panels.forEach { it.collect(all) }
+        all.first { it.key == "row_ef_ldac" }.onClick()
+        assertEquals(emptyList<SettingChange>(), changes)
+        assertEquals(listOf("LDAC" to "Turn Two devices off before turning on LDAC."), notices)
     }
 
     @Test

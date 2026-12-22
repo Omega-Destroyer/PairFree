@@ -54,6 +54,8 @@ class RowData(
     /** Specs for every key that starts with the prefix (the longest prefix wins), where no title names the key itself. */
     val titlePrefixes: Map<String, String> = emptyMap(),
     val notes: Map<String, String> = emptyMap(),
+    /** Notes shown in a dialog when a row marked blocked is tapped, by row key. */
+    val blockedNotes: Map<String, String> = emptyMap(),
     val groups: Map<String, String> = emptyMap(),
     val groupNotes: Map<String, String> = emptyMap(),
     val actionStart: Map<String, String> = emptyMap(),

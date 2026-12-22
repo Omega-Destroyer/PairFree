@@ -34,7 +34,7 @@ class BrandRows(unittest.TestCase):
             if rows.get("shared"):
                 continue  # the vocabulary several brands use (anc, balance, ...): its keys name no brand
             prefixes = tuple([folder] + list(rows.get("prefix", [])))
-            for table in ("titles", "action_start", "action_stop", "notes"):  # group keys are often generic names (noise_button), so not checked
+            for table in ("titles", "action_start", "action_stop", "notes", "blocked_notes"):  # group keys are often generic names (noise_button), so not checked
                 for key in rows.get(table, {}):
                     self.assertTrue(key.startswith(prefixes), f"data/{folder}/rows.json: {table}[{key}] does not start with the brand's prefixes {prefixes}")
 
@@ -60,7 +60,7 @@ class BrandRows(unittest.TestCase):
     def test_no_word_is_typed_in_kotlin_for_a_row(self):
         """The words stay in strings.xml: a spec names a string, so it needs no letters of its own beyond the spec's own forms."""
         for folder, rows in rows_files().items():
-            for table in ("titles", "title_prefixes", "notes", "action_start", "action_stop", "group_notes"):
+            for table in ("titles", "title_prefixes", "notes", "blocked_notes", "action_start", "action_stop", "group_notes"):
                 for key, spec in rows.get(table, {}).items():
                     if spec.startswith("="):
                         self.assertTrue(re.fullmatch(r"=[A-Za-z0-9 +./-]{1,40}", spec), f"data/{folder}/rows.json: {table}[{key}] is a text of its own that is not a product name or a unit: put it in strings.xml")

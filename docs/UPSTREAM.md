@@ -274,7 +274,7 @@ Checked 2026-12-22 against `CmmBtCmdService.j5` and the models' `CmdService` cla
 
 | What | The app | OpenSCQ30 | PairFree |
 |---|---|---|---|
-| A3947, A3955 (`t6`/`p6`) and A3954, D1202 (`n6`/`l6`): the two bytes after the curve | The earbuds' own gender and age range (0xFF for both when they hold no HearID data). | Zeros. | The earbuds' own values (0 where the state holds none). |
+| A3947, A3955, A3035, A3040 (`t6`/`p6`/`o6`) and A3954, D1202 (`n6`/`l6`): the two bytes after the curve | Gender 0 and the age range, which is the HearID status byte the earbuds report (0xFF for both when that byte is FF, FE or FD: no HearID data). | Zeros (A3040: 0 and 1; A3035: FF FF always). | As the app. |
 | A3040 (`A3040CmdService.j5`) | The HearID write only when the earbuds hold custom HearID values, else `02 83`: preset, curve, corrected curve (22 bytes). | The HearID write always. | As the app. |
 | A3388, A3876 (`q6`) | `02 83`: preset, curve, corrected curve. | Agrees. | Agrees. |
 | Touch lock on the Liberty 4 NC (`04 86`) | Not a touch lock: it is `enableWearBtnRelate`, with no screen. | A touch lock. | Not offered. |

@@ -1235,7 +1235,8 @@ class SoundcoreButtonsTest {
     @Test
     fun rebuildsOpenScq30sTests() {
         val cases = vectors.getValue("openscq30_buttons").jsonArray.map { it.jsonObject }
-        assertEquals(9, cases.size)
+        // OpenSCQ30's A3947 touch lock test is left out: the Soundcore app never offers that switch (command_evidence.json, semantics).
+        assertEquals(8, cases.size)
         for (c in cases) {
             val where = c.str("openscq30_test")
             var state = SoundcoreState.parse(SoundcoreLayout.of(c.str("model"))!!, c.str("state").hexBytes())!!

@@ -2992,7 +2992,6 @@
           "surround_sound",
           "auto_play_pause",
           "wearing_tone",
-          "touch_lock",
           "low_battery_prompt",
           "auto_power_off",
           "serial_number_and_dual_firmware_version",

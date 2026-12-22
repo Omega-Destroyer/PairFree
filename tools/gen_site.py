@@ -345,6 +345,18 @@ BRANDS = [
         ],
         notes="Xiaomi support is read from the Xiaomi Earbuds app. It has not been tried with PairFree on any product yet.",
     ),
+    dict(
+        slug="tozo", page="tozo", name="TOZO", app="TOZO Tech",
+        title="Open-source TOZO Tech alternative",
+        lead="PairFree is a free, open-source Android and Windows app that controls TOZO earbuds and headphones without the TOZO Tech app: no account, no internet access.",
+        does=[
+            "Battery of each earbud and the noise control (off, noise cancelling, transparency, adaptive, wind, leisure and custom pattern with its level), with the modes of the product's own list.",
+            "The ten-band equalizer with the app's 32 presets, the senior parametric curve and Airoha's equalizer coefficients where the product has them.",
+            "Every touch gesture of both earbuds with the actions the product's version of the app allows.",
+            "Game mode, wear detection, two devices at once, LDAC, voice wake-up, spatial sound with head tracking and its calibration, volume balance, the start-up mode and the nod and shake call switch.",
+        ],
+        notes="TOZO support is read from the TOZO Tech app (5.5.2), for the 189 earbuds on its unified Bluetooth LE protocol. The speakers, the smart charging case's screen, the products on the app's Airoha serial and JuXin stacks, the ear fit test and the voice assistants (they need TOZO's servers) are not built; firmware update, factory reset and power off are never sent. It has not been tried with PairFree on any product yet.",
+    ),
 ]
 
 QUESTIONS = [

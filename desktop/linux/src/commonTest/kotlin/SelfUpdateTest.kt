@@ -112,6 +112,48 @@ class SelfUpdateTest {
     }
 
     @Test
+    fun anAppImageIsCheckedAndThenReplacesTheAppImageFileItself() {
+        withFolder("appimage") { dir ->
+            val appImage = Path(dir, "PairFree.AppImage")
+            write(appImage, "old")
+            val release = ReleaseInfo(
+                "9.9.9",
+                "https://example/page",
+                "https://example/PairFree-9.9.9-linux-x86_64.AppImage",
+                "https://example/PairFree-9.9.9-linux-x86_64.AppImage.sig",
+            )
+            val ok = SelfUpdate.install(
+                release,
+                download = { _, target ->
+                    if (target.toString().endsWith(".sig")) write(target, signature) else write(target, "the release")
+                    true
+                },
+                executable = { appImage.toString() },
+                appImage = true,
+                keyX = keyX,
+                keyY = keyY,
+            )
+            assertNull(ok)
+            assertEquals("the release", read(appImage))
+
+            write(appImage, "old")
+            val tampered = SelfUpdate.install(
+                release,
+                download = { _, target ->
+                    if (target.toString().endsWith(".sig")) write(target, signature) else write(target, "tampered")
+                    true
+                },
+                executable = { appImage.toString() },
+                appImage = true,
+                keyX = keyX,
+                keyY = keyY,
+            )
+            assertEquals("signature does not match", tampered)
+            assertEquals("old", read(appImage))
+        }
+    }
+
+    @Test
     fun aRestartIsRequestedOnce() {
         assertFalse(takeRestartAfterUpdate())
         requestRestartAfterUpdate()

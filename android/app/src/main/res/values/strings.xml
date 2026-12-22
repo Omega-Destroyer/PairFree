@@ -2069,7 +2069,7 @@
     <string name="vendor_hi_fi_live">Hi-Fi Live</string>
     <string name="vendor_human_voice_enhancement">Human Voice Enhancement</string>
     <string name="vendor_voice_of_nature">Voice of Nature</string>
-    <!-- Baseus, EarFun, JBL, KZ, Sennheiser, Sony, Soundcore, beyerdynamic -->
+    <!-- Baseus, EarFun, JBL, KZ, Sennheiser, Sony, Soundcore, TOZO, beyerdynamic -->
     <string name="vendor_jazz">Jazz</string>
     <!-- Baseus, Soundcore -->
     <string name="vendor_powerful_bass">Powerful Bass</string>
@@ -2080,11 +2080,9 @@
     <string name="vendor_bass_reducer_1">Bass Reducer 1</string>
     <string name="vendor_bass_reducer_2">Bass Reducer 2</string>
     <string name="vendor_bass_reducer_3">Bass Reducer 3</string>
-    <string name="vendor_blues">Blues</string>
     <string name="vendor_hip_hop_3">Hip-Hop</string>
     <string name="vendor_hits">Hits</string>
     <string name="vendor_metal">Metal</string>
-    <string name="vendor_r_and_b">R&amp;B</string>
     <string name="vendor_soul">Soul</string>
     <string name="vendor_treble_boost_1">Treble Boost 1</string>
     <string name="vendor_treble_boost_2">Treble Boost 2</string>
@@ -2094,16 +2092,19 @@
     <string name="vendor_treble_reducer_3">Treble Reducer 3</string>
     <string name="vendor_vocal_attenuation">Vocal Attenuation</string>
     <string name="vendor_vocal_enhancement">Vocal Enhancement</string>
-    <!-- EarFun, JBL, KZ, SOUNDPEATS, Sennheiser, Sony, Soundcore, beyerdynamic -->
+    <!-- EarFun, JBL, KZ, SOUNDPEATS, Sennheiser, Sony, Soundcore, TOZO, beyerdynamic -->
     <string name="vendor_rock">Rock</string>
-    <!-- EarFun, KZ -->
-    <string name="vendor_country">Country</string>
     <!-- EarFun, KZ, Sennheiser -->
     <string name="vendor_natural">Natural</string>
-    <!-- EarFun, Sennheiser, Sony, Soundcore -->
+    <!-- EarFun, KZ, TOZO -->
+    <string name="vendor_country">Country</string>
+    <!-- EarFun, Sennheiser, Sony, Soundcore, TOZO -->
     <string name="vendor_dance">Dance</string>
-    <!-- EarFun, Soundcore -->
+    <!-- EarFun, Soundcore, TOZO -->
     <string name="vendor_latin">Latin</string>
+    <!-- EarFun, TOZO -->
+    <string name="vendor_blues">Blues</string>
+    <string name="vendor_r_and_b">R&amp;B</string>
     <!-- Fairbuds -->
     <string name="vendor_main">Main</string>
     <!-- Fairbuds 2 -->
@@ -2132,11 +2133,11 @@
     <string name="vendor_bass">Bass</string>
     <!-- JBL, Pixel Buds -->
     <string name="vendor_clarity">Clarity</string>
-    <!-- JBL, Sony -->
+    <!-- JBL, Sony, TOZO -->
     <string name="vendor_vocal">Vocal</string>
     <!-- JBL, Sony, beyerdynamic -->
     <string name="vendor_off">Off</string>
-    <!-- JBL, Soundcore -->
+    <!-- JBL, Soundcore, TOZO -->
     <string name="vendor_piano">Piano</string>
     <!-- KZ -->
     <string name="vendor_custom">Custom</string>
@@ -2185,7 +2186,6 @@
     <string name="vendor_bass_weakening">Bass weakening</string>
     <string name="vendor_book_whisper">Book Whisper</string>
     <string name="vendor_classical_music">Classical Music</string>
-    <string name="vendor_folk">Folk</string>
     <string name="vendor_hifi">HIFI</string>
     <string name="vendor_hightone_enhancement">Hightone enhancement</string>
     <string name="vendor_popular">Popular</string>
@@ -2196,6 +2196,8 @@
     <string name="vendor_treble_enhancement">Treble enhancement</string>
     <!-- SOUNDPEATS, Sennheiser -->
     <string name="vendor_hip_hop_2">Hip hop</string>
+    <!-- SOUNDPEATS, TOZO -->
+    <string name="vendor_folk">Folk</string>
     <!-- Sennheiser, Skullcandy -->
     <string name="vendor_movie">Movie</string>
     <!-- Skullcandy -->
@@ -2249,8 +2251,25 @@
     <string name="vendor_treble_reducer">Treble Reducer</string>
     <string name="vendor_vocal_booster">Vocal Booster</string>
     <string name="vendor_volume_booster">Volume Booster</string>
-    <!-- Soundcore, beyerdynamic -->
+    <!-- Soundcore, TOZO, beyerdynamic -->
     <string name="vendor_original">Original</string>
+    <!-- TOZO -->
+    <string name="vendor_anime">Anime</string>
+    <string name="vendor_awake">Awake</string>
+    <string name="vendor_bass_2">Bass +</string>
+    <string name="vendor_bass_3">Bass -</string>
+    <string name="vendor_crazy">Crazy</string>
+    <string name="vendor_heavy_metal">Heavy Metal</string>
+    <string name="vendor_hip_pop">Hip-Pop</string>
+    <string name="vendor_keyboard">Keyboard</string>
+    <string name="vendor_quiet">Quiet</string>
+    <string name="vendor_relaxing">Relaxing</string>
+    <string name="vendor_slow_rock">Slow Rock</string>
+    <string name="vendor_standard">Standard</string>
+    <string name="vendor_symphony">Symphony</string>
+    <string name="vendor_treble">Treble +</string>
+    <string name="vendor_treble_2">Treble -</string>
+    <string name="vendor_trumpet">Trumpet</string>
     <!-- beyerdynamic -->
     <string name="vendor_adventure_games">Adventure Games</string>
     <string name="vendor_battle_royale_games">Battle Royale Games</string>
@@ -3336,6 +3355,38 @@
     <string name="setting_teufel_touch_volume_down">Volume Down</string>
     <string name="setting_teufel_touch_volume_up">Volume Up</string>
     <string name="setting_teufel_voice_assistant">Voice Assistant</string>
+    <string name="setting_tozo_balance">Volume balance</string>
+    <string name="setting_tozo_boot_mode">Mode when the earbuds start</string>
+    <string name="setting_tozo_bragi_ai">Bragi AI</string>
+    <string name="setting_tozo_calibrate">Calibrate head tracking</string>
+    <string name="setting_tozo_chat_ai">TOZO Chat AI</string>
+    <string name="setting_tozo_confirm">Change it</string>
+    <string name="setting_tozo_custom">Custom pattern</string>
+    <string name="setting_tozo_custom_level">Custom pattern level</string>
+    <string name="setting_tozo_group_device">Device</string>
+    <string name="setting_tozo_head_call">Answer or decline calls with your head</string>
+    <string name="setting_tozo_head_tracking">Head tracking</string>
+    <string name="setting_tozo_ldac_restart">Turning LDAC on or off restarts the earbuds, which takes a few seconds. The earbuds also switch dual device connection and head tracking off while LDAC is on.</string>
+    <string name="setting_tozo_leisure">Leisure mode</string>
+    <string name="setting_tozo_more_modes">More noise modes</string>
+    <string name="setting_tozo_normal_mode">Normal mode</string>
+    <string name="setting_tozo_note_balance">The volume balance of the left and right earbuds, as the TOZO Tech app\'s slider from 0 to 11. The app does not say which end is which earbud.</string>
+    <string name="setting_tozo_note_boot">The TOZO Tech app\'s \"Remember my settings\" sets this to the mode in use.</string>
+    <string name="setting_tozo_note_calibrate">Wear the earbuds, look straight ahead and keep still, then press. The TOZO Tech app asks for this before head tracking sounds right.</string>
+    <string name="setting_tozo_note_head_call">Nod twice to answer a call and shake your head twice to decline it, as the TOZO Tech app\'s head movement switch does.</string>
+    <string name="setting_tozo_note_ldac">The app warns that turning LDAC on or off restarts the earbuds, switches dual device connection off and lowers battery life.</string>
+    <string name="setting_tozo_note_touch">Each gesture offers the actions the TOZO Tech app lets this model use; a gesture the app keeps fixed is shown as it is.</string>
+    <string name="setting_tozo_ordinary">Ordinary</string>
+    <string name="setting_tozo_spatial_restart">Changing the sound effect can restart the earbuds. Head tracking switches LDAC off and sets the equalizer to Standard. The earbuds reconnect in a few seconds.</string>
+    <string name="setting_tozo_switch_modes">Switch noise modes</string>
+    <string name="setting_tozo_touch_left_double">Left earbud: double tap</string>
+    <string name="setting_tozo_touch_left_long">Left earbud: long press</string>
+    <string name="setting_tozo_touch_left_single">Left earbud: single tap</string>
+    <string name="setting_tozo_touch_left_triple">Left earbud: triple tap</string>
+    <string name="setting_tozo_touch_right_double">Right earbud: double tap</string>
+    <string name="setting_tozo_touch_right_long">Right earbud: long press</string>
+    <string name="setting_tozo_touch_right_single">Right earbud: single tap</string>
+    <string name="setting_tozo_touch_right_triple">Right earbud: triple tap</string>
     <string name="setting_xiaomi_act_0">Voice assistant</string>
     <string name="setting_xiaomi_act_1">Play/Pause</string>
     <string name="setting_xiaomi_act_10">Record audio</string>

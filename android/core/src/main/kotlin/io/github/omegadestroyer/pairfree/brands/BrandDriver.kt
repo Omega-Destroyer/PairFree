@@ -553,6 +553,7 @@ object Brands {
             MotorolaSpec,
             KzSpec,
             XiaomiSpec,
+            TozoSpec,
         )
     }
 

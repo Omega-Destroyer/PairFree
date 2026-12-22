@@ -255,7 +255,9 @@ public object SoundcoreEqualizer {
                 w.packet(SET_EQUALIZER_WITH_HEAR_ID) {
                     val h = hearId!!
                     val hb = spec.hearId!!.bands
-                    preset(target); u16le(h.genre); eq(target); bytes(0, 0); byte(0)
+                    preset(target); u16le(h.genre); eq(target)
+                    // `p6` (the app's `t6`): the earbuds' own gender and age range (0 where the state holds none); the switch is always 0.
+                    bytes(gender, age); byte(0)
                     hearCurves(h.curve, hb); u32be(h.time); byte(h.type); hearCurves(h.custom, hb)
                     target.channels.forEach { drc(it, zeroTenth = true) }; byte(0)
                 },
@@ -276,7 +278,7 @@ public object SoundcoreEqualizer {
                     w.packet(SET_EQUALIZER_WITH_HEAR_ID) {
                         val h = hearId!!
                         val hb = spec.hearId!!.bands
-                        preset(target); u16le(h.genre); eq(target); if (initialized) bytes(0, 0) else bytes(0xFF, 0xFF); byte(0)
+                        preset(target); u16le(h.genre); eq(target); if (initialized) bytes(gender, age) else bytes(0xFF, 0xFF); byte(0)
                         hearCurves(h.curve, hb, zeroLast = true); u32be(h.time); byte(h.type)
                         hearCurves(h.custom, hb, zeroLast = true); target.channels.forEach { drc(it) }; byte(0)
                     },

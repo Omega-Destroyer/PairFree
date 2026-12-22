@@ -233,9 +233,12 @@ public object SoundcoreEqualizer {
                     hearCurves(h.custom, hb, zeroLast = true); target.channels.forEach { drc(it) }; byte(0)
                 },
             )
-            "a3040" -> listOf(
+            // `A3040CmdService.j5`: the HearID write only when the earbuds hold custom HearID values (its `a6`), else `02 83` with the preset, the curve and the corrected curve.
+            "a3040" -> if (hearId!!.custom.firstOrNull() == null) listOf(
+                w.packet(SET_EQUALIZER_WITH_DRC) { preset(target); curve(first(target)); drc(first(target)) },
+            ) else listOf(
                 w.packet(SET_EQUALIZER_WITH_HEAR_ID) {
-                    val h = hearId!!
+                    val h = hearId
                     val hb = spec.hearId!!.bands
                     preset(target); u16le(h.genre); curve(first(target)); curve(first(target)); bytes(0, 1); byte(0)
                     hearCurves(h.curve, hb); u32be(h.time); byte(h.type)
@@ -266,7 +269,7 @@ public object SoundcoreEqualizer {
                 w.packet(SET_EQUALIZER_WITH_HEAR_ID) {
                     val h = hearId!!
                     val hb = spec.hearId!!.bands
-                    preset(target); u16le(h.genre); eq(target); bytes(0, 0); byte(0)
+                    preset(target); u16le(h.genre); eq(target); bytes(gender, age); byte(0) // `l6` (the app's `n6`): the earbuds' own gender and age range
                     hearCurves(h.curve, hb); u32be(h.time); byte(h.type); hearCurves(h.custom, hb)
                     for (b in eqBytes(target)) { out += b; byte(0) }
                     bytes(0, 0)

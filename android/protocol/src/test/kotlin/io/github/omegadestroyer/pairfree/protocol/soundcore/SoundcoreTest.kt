@@ -884,6 +884,15 @@ class SoundcoreEqualizerTest {
     }
 
     @Test
+    fun theA3040WritesAPlainCurveWhenTheEarbudsHoldNoCustomHearId() {
+        // A3040CmdService.j5: without custom HearID values the app sends 02 83, the preset, the curve and the corrected curve (22 bytes).
+        val spec = SoundcoreEqSpec.of("A3040")!!
+        val packet = SoundcoreEqualizer.write(spec, null, SoundcoreEqualizer.forPreset(spec, spec.presetSet.presets.first())).single()
+        assertEquals(0x0283, packet.command)
+        assertEquals(22, packet.body.size)
+    }
+
+    @Test
     fun rebuildsOpenScq30sEqTests() {
         val cases = vectors.getValue("openscq30_eq").jsonArray.map { it.jsonObject }
         assertEquals(14, cases.size)

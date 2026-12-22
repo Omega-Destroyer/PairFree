@@ -4451,13 +4451,21 @@
         "Fairphone Earbuds (first edition)"
       ],
       "status": "needs-report",
-      "what": "A pair named 'Fairphone Earbuds' that lists Airoha's service 0099-AABBCCDDEEFF and the standard serial and headset services is not recognised ('no brand recognised from its name or services', issues #221 and #95, 0.23.0). The Fairbuds app 5.3.0 PairFree was read from lists three device types by Bluetooth name (Fairbuds, Fairbuds 2, Fairbuds XL) and no 'Fairphone Earbuds' (FairbudsModel.fromName matches those three exactly); searching the app's sources for that name found nothing. Whether this is a Fairbuds 2 under another Bluetooth name or another product, and which app controls it, is not known. | 2026-12-09 (issue #221): the reporter now says the box says 'Fairbuds' (Bluetooth name 'Fairphone Earbuds', a Fairphone FP4 on Android 15). The original Fairbuds speak QXW over BLE in PairFree's tables (docs/fairbuds/AGENTS.md), but the pair's services list Airoha's 0099-AABBCCDDEEFF, as the Fairbuds 2 does; so which of the two this is, is still not known and no names entry has been written.",
+      "what": "A pair named 'Fairphone Earbuds' that lists Airoha's service 0099-AABBCCDDEEFF and the standard serial and headset services is not recognised ('no brand recognised from its name or services', issues #221 and #95, 0.23.0). The Fairbuds app 5.3.0 PairFree was read from lists three device types by Bluetooth name (Fairbuds, Fairbuds 2, Fairbuds XL) and no 'Fairphone Earbuds' (FairbudsModel.fromName matches those three exactly); searching the app's sources for that name found nothing. Whether this is a Fairbuds 2 under another Bluetooth name or another product, and which app controls it, is not known. | 2026-12-09 (issue #221): the reporter now says the box says 'Fairbuds' (Bluetooth name 'Fairphone Earbuds', a Fairphone FP4 on Android 15). The original Fairbuds speak QXW over BLE in PairFree's tables (docs/fairbuds/AGENTS.md), but the pair's services list Airoha's 0099-AABBCCDDEEFF, as the Fairbuds 2 does; so which of the two this is, is still not known and no names entry has been written. | 2026-12-22 (issue #477, a second report from the same kind of pair on PairFree 0.24.2, listing 0099-AABBCCDDEEFF, SPP and the headset services): read how the Fairbuds app itself picks a product (`ProductMatcher.deviceTypeOf`): by service first (original Fairbuds 0000ff12, Fairbuds 2 the Airoha LE service 5052494d-..., XL the GAIA service 00001100-d102-...), but only when the Bluetooth name is empty or contains one of the three display names (`nameAllowsAFairphoneProduct`); the name 'Fairphone Earbuds' contains none, and the pair lists none of those three services, so the Fairphone app would not take it either. Closed #221 on 2026-12-21 saying they are supported; that was not shown for this name.",
       "reported": "issues #95 and #221, 2026-12-05",
-      "needs": "Which Fairphone app the user controls them with, what it calls the earbuds (Fairbuds or Fairbuds 2) on its home screen, and the model or hardware revision in its About screen; with PairFree's device report once it is named.",
+      "needs": "Which app the user controls them with (the Fairbuds app's own list would not take this name), and their Fairphone model number; a device report from PairFree 0.31.0 (it would show whether an LE side exists) once that is known. No names entry is written until the product is known (a guess could send another product's commands).",
       "read": [
         {
           "path": "E:/Builds/research/fairbuds-2026-11-20/vendor/sources/com/fairphone/fairsound/core/model/DeviceType.java",
           "what": "the app knows FAIRBUDS (\"Fairbuds\"), FAIRBUDS_XL and FAIRBUDS_2 only"
+        },
+        {
+          "path": "E:/Builds/research/fairbuds-2026-11-20/vendor/sources/com/fairphone/fairsound/core/bluetooth_api/model/ProductMatcher.java",
+          "what": "deviceTypeOf and nameAllowsAFairphoneProduct: a service match is accepted only with an empty name or one containing Fairbuds, Fairbuds 2 or Fairbuds XL"
+        },
+        {
+          "path": "E:/Builds/research/fairbuds-2026-11-20/vendor/sources/com/fairphone/fairsound/core/bluetooth_api/model/ServiceUuids.java",
+          "what": "TWS 0000ff12, GAIA 00001100-d102-11e1-9b23-00025b00a5a5, Airoha LE 5052494d-2dab-0341-6972-6f6861424c45: none is in the pair's service list"
         }
       ],
       "evidence": [
@@ -10160,45 +10168,78 @@
     },
     {
       "id": "soundcore-a40-touch-control-both-ears",
-      "status": "open",
+      "status": "needs-report",
       "models": [
         "Soundcore Space A40"
       ],
-      "what": "Issue #473 (2026-12-21, 0.31.0, Pixel 9a, GrapheneOS): turning a touch control off for one ear (press and hold on the right) turns the same control off on the left too; the two ears should be independent.",
-      "needs": "Read the A40's touch row building and write (docs/soundcore/PROTOCOL.md touch section, SoundcoreTouch), compare with the Soundcore app's per-side handling, and fix; the owner has an A40 to test on.",
+      "what": "Issue #473 (2026-12-21, 0.31.0, Pixel 9a, GrapheneOS): turning a touch control off for one ear (press and hold on the right) turns the same control off on the left too; the two ears should be independent. | Read 2026-12-22: PairFree writes one side only for single, double and long presses of the A3936 (`off: each_side`). The owner's recording (A3936_06.43.txt, both earbuds in) shows the Soundcore app writing one side only for single and double; the long press was not recorded. In the app's A3936CustomUiVM.onUpdateCustomBtnSwitch, with both earbuds in (`isTws()`), the switch of every press type sets the left and the right field of its model together, so the earbuds or the app may treat the long press as shared.",
+      "needs": "A recording of the Soundcore app turning the long press off on one side with both earbuds in (or the reporter saying whether the left bud really stopped answering a long press, not only whether the app shows it off); then set `off` for the long press to both_sides if it is shared.",
       "reported": "triage 2026-12-22",
-      "brand": "soundcore"
-    },
-    {
-      "id": "fairphone-earbuds-first-gen-not-recognised",
-      "status": "open",
-      "models": [
-        "Fairphone Earbuds"
+      "brand": "soundcore",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore/SoundcoreButtons.kt",
+          "what": "set(): EACH_SIDE writes only the pressed side's 04 83"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/soundcore-3.3.0/sources/com/oceanwing/soundcore/viewmodel/a3936/A3936CustomUiVM.java",
+          "what": "onUpdateCustomBtnSwitch: both sides' switch fields set together while both earbuds are in"
+        },
+        {
+          "path": "x:/Coding/PairFree/PairFree/data/soundcore/reports/A3936_06.43.txt",
+          "what": "single and double press: 04 83 for one side only; long press not recorded"
+        }
       ],
-      "what": "Issues #221 and #477 (reports from 0.24.2): earbuds named \"Fairphone Earbuds\" with the Airoha SPP service are listed as unrecognised; the Fairbuds app lists Fairbuds, Fairbuds 2 and Fairbuds XL by name only. Closed #221 on 2026-12-21 saying they are supported; that was not shown for this name, so the claim stands unchecked.",
-      "needs": "Check data/identify.json and the Fairbuds matcher for the name \"Fairphone Earbuds\" and decide (from the app's tables) whether it is the first Fairbuds; if it is, add it by name before replying; if not, say so.",
-      "reported": "triage 2026-12-22",
-      "brand": "fairbuds"
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin",
+          "glob": "SoundcoreButtons\\.kt$",
+          "pattern": "TurnOff\\.EACH_SIDE",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "realme-air8-pro-voice-prompt-language",
-      "status": "open",
+      "status": "not-applicable",
       "models": [
         "realme Buds Air8 Pro (066C12, Chinese RMA2507)"
       ],
-      "what": "Issue #475 (2026-12-21, 0.31.0, firmware 1.1.0.90): the earbuds answer a voice prompt language query (TX `AA 07 00 00 20 01 A7 00 00`, RX `AA 09 00 00 20 81 A7 00 09 00 02`) that the report importer did not recognise; the reporter asks for the language query, the English value and the write.",
-      "needs": "Read realme Link's voice prompt language command (command `20 01 A7`?) and value table in the decompiled app, and add the row where the earbuds offer it.",
+      "what": "Issue #475 (2026-12-21, 0.31.0, firmware 1.1.0.90): the earbuds answer a voice prompt language query (TX `AA 07 00 00 20 01 A7 00 00`, RX `AA 09 00 00 20 81 A7 00 09 00 02`) that the report importer did not recognise; the reporter asks for the language query, the English value and the write. | Read 2026-12-22: the frame is realme Link's TL protocol, inner packet `20 01 A7 00 00` = command 0x0120 (288, `getEarLanguageData`), sequence A7, empty payload; the reply `20 81 A7 00 09 00 02` carries payload `00 02`: status 0, language id 2. realme Link only reads it: the id is the earbuds' region (settings type 43), saved as the device language and used to choose region-specific items and the firmware package; the app has no write command and no English value, no screen sets it.",
+      "needs": "Nothing to build: the app offers no voice prompt language control to copy. Reply to the reporter with the decoding.",
       "reported": "triage 2026-12-22",
-      "brand": "oneplus"
+      "brand": "oneplus",
+      "read": [
+        {
+          "path": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/tl/protocol/commands/PollCommandManager.java",
+          "what": "m(): getEarLanguageData sends command 288; R(): reply payload [status, language]; posts it as settings type 43"
+        },
+        {
+          "path": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/manager/HeadsetManagerDelegate.java",
+          "what": "n5(): setting 43 is stored as the device language; nothing writes it"
+        },
+        {
+          "path": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/activity/device/HeadsetDevicePresenter.java",
+          "what": "U(): setting 43 only picks the current region of items that list support regions"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/tl/protocol",
+          "glob": "PollCommandManager\\.java$",
+          "pattern": "getEarLanguageData",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "redmi-buds-3-lite-no-permission",
-      "status": "open",
+      "status": "built",
       "models": [
         "Redmi Buds 3 Lite"
       ],
-      "what": "Issue #469 (2026-12-21, 0.31.0, Xiaomi M2007J20CG, Android 12): the earbuds are detected but the connection fails with \"no permission\" on the Xiaomi serial channel.",
-      "needs": "Read the connection report (which channel and call fail) against how SppLink opens it; check whether a missing permission, a MIUI restriction or the wrong service UUID for these older Redmi earbuds is the cause.",
+      "what": "Issue #469 (2026-12-21, 0.31.0, Xiaomi M2007J20CG, Android 12): the earbuds are detected but the connection fails with \"no permission\" on the Xiaomi serial channel. | 2026-12-22: the report's first step threw SecurityException 'lacks permission android.permission.BLUETOOTH' 33 ms in, on Android 12 (MIUI). PairFree asks for BLUETOOTH_CONNECT only (minSdk 31). Now also declares the old BLUETOOTH permission (normal, no prompt). Not confirmed on the phone.",
+      "needs": "The reporter retests on the release that ships the permission; if it still fails, a new connection report.",
       "reported": "triage 2026-12-22",
       "brand": "xiaomi"
     },
@@ -10208,8 +10249,8 @@
       "models": [
         "Redmi Buds 3 Pro"
       ],
-      "what": "Issue #470 (2026-12-21): the Redmi Buds 3 Pro lists the Airoha SPP service (`00000000-0000-0000-0099-aabbccddeeff`) and LE, so it may belong to Xiaomi's Airoha route, which PairFree's Xiaomi session may not take.",
-      "needs": "Compare the report with the Xiaomi app's model table (the 3 Pro's route) and add the model or its route.",
+      "what": "Issue #470 (2026-12-21): the Redmi Buds 3 Pro lists the Airoha SPP service (`00000000-0000-0000-0099-aabbccddeeff`) and LE, so it may belong to Xiaomi's Airoha route, which PairFree's Xiaomi session may not take. | 2026-12-22: PairFree already lists the Redmi Buds 3 Pro by name (data/xiaomi/research/models.json, status 'inferred': cross-checked with public names, not read from the app) with the FD2D serial route; the report's services show Airoha's 0099 serial service and LE service 32bf2fe6, with no FD2D or AF00, so that route has nothing to open on this pair.",
+      "needs": "Read what the Xiaomi Earbuds app does for the Redmi Buds 3 Pro (its product catalogue is server side: check the app's Airoha or other routes by name) before choosing a route; until then the model is listed without a working route.",
       "reported": "triage 2026-12-22",
       "brand": "xiaomi"
     },

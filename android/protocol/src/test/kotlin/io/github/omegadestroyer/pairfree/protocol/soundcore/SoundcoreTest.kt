@@ -1209,7 +1209,9 @@ class SoundcoreModelsTest {
         assertEquals(SoundcoreModels.Match("A3910", spp), SoundcoreModels.identify("Soundcore Liberty Air 2", emptyList()))
         for ((model, like) in mapOf("A3927" to "A3926", "A3982" to "A3933", "A3993" to "A3933", "A3913" to "A3909", "A3025" to "A3029")) {
             assertTrue(!SoundcoreModels.model(model)!!.reportOnly, model)
-            assertEquals(SoundcoreLayout.of(like)!!.fields, SoundcoreLayout.of(model)!!.fields, model)
+            // The 3i family's byte 137 is the two-connection switch (`A3933DeviceManager.c1`); the A3933 skips it.
+            val own = SoundcoreLayout.of(model)!!.fields.map { if (it.name == "dual_connections_enabled") it.copy(name = "skip") else it }
+            assertEquals(SoundcoreLayout.of(like)!!.fields, own, model)
             assertEquals(SoundcoreButtonSpec.of(like)?.groups, SoundcoreButtonSpec.of(model)?.groups, model)
         }
         assertEquals(Form.HEADPHONES, SoundcoreModels.model("A3025")!!.form, "Life Q20")

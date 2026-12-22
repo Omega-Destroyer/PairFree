@@ -76,7 +76,9 @@ class SoundcoreTable(unittest.TestCase):
         copies = {c: m["soundcore_app"]["same_as"] for c, m in self.devices.items() if "same_as" in m.get("soundcore_app", {})}
         self.assertEqual({"A3927", "A3982", "A3983", "A3992", "A3993", "A3913", "A3025"}, set(copies))
         for code, source in copies.items():
-            self.assertEqual(self.devices[source]["state"], self.devices[code]["state"], code)
+            # `A3933DeviceManager.c1` (the 3i family) reads byte 137 as the two-device switch where `Y0` (the A3933) reads wind noise.
+            own = [["optional:skip", f[1]] if f[0] == "optional:dual_connections_enabled" else f for f in self.devices[code]["state"]]
+            self.assertEqual(self.devices[source]["state"], own, code)
             self.assertEqual(self.devices[source]["battery"], self.devices[code]["battery"], code)
             self.assertEqual(self.devices[source]["soundcore_app"]["parser"], self.devices[code]["soundcore_app"]["parser"], code)
 

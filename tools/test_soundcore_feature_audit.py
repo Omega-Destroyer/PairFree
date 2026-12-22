@@ -141,7 +141,7 @@ class SoundcoreLdacAudit(unittest.TestCase):
 STRUCTURAL = {
     "skip", "tws_status", "dual_battery", "dual_battery_level", "dual_firmware", "serial", "firmware", "equalizer", "single_battery",
     "case_battery", "battery_level", "single_battery_charging_first", "buttons", "sound_modes",
-    "button_action", "call_buttons", "single_buttons", "slide_buttons",  # touch groups: devices.json buttons.groups lists the fields it reads
+    "button_action", "call_buttons", "single_buttons", "slide_buttons", "button_enables", "single_buttons_new",  # touch groups: devices.json buttons.groups lists the fields it reads
     "basic_hear_id", "custom_hear_id", "hear_id", "gender", "age_range", "hear_id_state", "hear_id_time", "hear_id_status",  # HearID, by SoundcoreHearingId
     "color", "case_firmware",  # a device colour and a firmware text, shown by no setting
 }

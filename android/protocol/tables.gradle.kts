@@ -384,14 +384,20 @@ abstract class GenerateSoundcoreTables : DefaultTask() {
         fun enumName(v: Any?) = (v as String).uppercase()
         fun side(button: String) = if (button.startsWith("left_")) "TouchSide.LEFT" else "TouchSide.RIGHT"
         fun press(name: String) = "TouchPress.${enumName(name)}"
+        fun enabledOverride(g: Map<String, Any?>, order: List<*>): String {
+            @Suppress("UNCHECKED_CAST")
+            val from = g["enabled_from"] as List<Map<String, Any?>>? ?: return "emptyList()"
+            return from.joinToString(", ", "listOf(", ")") { e ->
+                "EnabledOverride(${order.indexOf(e.getValue("button"))}, ${e["low_only"] == true})"
+            }
+        }
         out.appendLine()
         out.appendLine("/** Every model's touch controls (data/soundcore/devices.json buttons, data/soundcore/button_actions.json), read from OpenSCQ30. */")
         out.appendLine("internal val SOUNDCORE_BUTTONS: List<SoundcoreButtonSpec> = listOf(")
         for (d in devices) {
             @Suppress("UNCHECKED_CAST")
             val buttons = d["buttons"] as Map<String, Any?>? ?: continue
-            @Suppress("UNCHECKED_CAST")
-            val groups = (buttons.getValue("groups") as List<Map<String, Any?>>).joinToString(",\n        ", "listOf(\n        ", ",\n    )") { g ->
+            fun groupsOf(list: List<Map<String, Any?>>) = list.joinToString(",\n        ", "listOf(\n        ", ",\n    )") { g ->
                 val order = (g.getValue("order") as List<*>).joinToString(", ", "listOf(", ")") {
                     val b = it as String
                     "${side(b)} to ${press(b.substringAfter('_'))}"
@@ -413,13 +419,22 @@ abstract class GenerateSoundcoreTables : DefaultTask() {
                 val command = (g["command"] as String?)?.let { "0x$it" } ?: "SoundcoreCommand.BUTTON_ACTION"
                 "SoundcoreButtonGroup(${(g.getValue("fields") as List<*>).joinToString(", ", "listOf(", ")") { str(it) }}, $order, $presses, " +
                     "setAll = ${g["set_all"] == true}, ignoreEnabled = ${g["ignore_enabled"] == true}, actionCommand = $command, " +
-                    "duringCall = ${g["during"] == "call"}, wide = ${g["wide"] == true})"
+                    "duringCall = ${g["during"] == "call"}, wide = ${g["wide"] == true}, " +
+                    "enabledOverride = ${enabledOverride(g, order = g.getValue("order") as List<*>)}, " +
+                    "enabledSuffix = ${((g["enabled_suffix"] as List<*>?) ?: emptyList<Any?>()).joinToString(", ", "listOf(", ")") { (it as Number).toInt().toString() }})"
+            }
+            @Suppress("UNCHECKED_CAST")
+            val groups = groupsOf(buttons.getValue("groups") as List<Map<String, Any?>>)
+            @Suppress("UNCHECKED_CAST")
+            val variants = ((buttons["variants"] as List<Map<String, Any?>>?) ?: emptyList()).joinToString(", ", "listOf(", ")") { v ->
+                @Suppress("UNCHECKED_CAST")
+                "SoundcoreButtonVariant(${(v.getValue("min_firmware") as Number).toInt()}, ${groupsOf(v.getValue("groups") as List<Map<String, Any?>>)})"
             }
             @Suppress("UNCHECKED_CAST")
             val fixed = (buttons["fixed"] as Map<String, Any?>? ?: emptyMap()).entries.joinToString(", ", "mapOf(", ")") { (k, v) -> "${press(k)} to ${str(v)}" }
             out.appendLine(
                 "    SoundcoreButtonSpec(${str(d["model"])}, $groups, reset = ${buttons["reset"] == true}, fixed = $fixed, " +
-                    "checked = ${(buttons["checked"] as String?)?.let { str(it) } ?: "null"}),",
+                    "checked = ${(buttons["checked"] as String?)?.let { str(it) } ?: "null"}, variants = $variants),",
             )
         }
         out.appendLine(")")

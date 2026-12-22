@@ -118,6 +118,9 @@ public class SoundcoreTouch private constructor(public val state: SoundcoreState
         /** OpenSCQ30's bits for each mode in the cycle byte. */
         private val CYCLE_BITS = listOf(AmbientMode.NOISE_CANCELLING to 1, AmbientMode.TRANSPARENCY to 2, AmbientMode.NORMAL to 4, AmbientMode.ADAPTIVE to 8)
 
-        public fun of(state: SoundcoreState): SoundcoreTouch = SoundcoreTouch(state, SoundcoreButtonSpec.of(state.layout.model))
+        /** The app's firmware number (`StringUtils.h`): the version's digits, the larger of both earbuds' when both report one. */
+        internal fun firmwareNumber(state: SoundcoreState): Int? = state.firmwares.mapNotNull { it.filter(Char::isDigit).toIntOrNull() }.maxOrNull()
+
+        public fun of(state: SoundcoreState): SoundcoreTouch = SoundcoreTouch(state, SoundcoreButtonSpec.of(state.layout.model)?.forFirmware(firmwareNumber(state)))
     }
 }

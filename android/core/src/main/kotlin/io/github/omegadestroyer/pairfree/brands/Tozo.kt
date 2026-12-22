@@ -60,7 +60,15 @@ object TozoSpec : BrandSpec(Brand.TOZO) {
         val transport = env.transport
         val tozo = driver as? TozoDriver
         if (!transport.hasLe) throw IOException("Bluetooth LE is unavailable on this system")
-        val spec = GattSpec(GattUuids(TozoWire.SERVICE, TozoWire.NOTIFY, TozoWire.WRITE, TozoWire.MTU), writeNoResponse = true)
+        // TOZO's write characteristic (b611) only advertises write-without-response (properties = 4), and its app waits 500 ms
+        // after service discovery before requesting the MTU (BleManagerImpl$gattCallback$1$onServicesDiscovered$2) so an
+        // early Android 13 peer MTU callback cannot collide with the CCCD descriptor write.
+        val spec = GattSpec(
+            GattUuids(TozoWire.SERVICE, TozoWire.NOTIFY, TozoWire.WRITE, TozoWire.MTU),
+            writeNoResponse = true,
+            mtuDelayMs = 500L,
+            discoverFirst = true,
+        )
         fun gatt(target: LeTarget) = env.hold(transport.gatt(target, spec, env.linkLog))
         var link: ControlLink? = null
         try {

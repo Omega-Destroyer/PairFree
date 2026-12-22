@@ -83,7 +83,10 @@ class GattSpec(
      * chunks, one write at a time (Sony's `WRITABLE_VALUE_LENGTH`, 17 until read).
      */
     val lengthCharacteristic: String? = null,
-    /** Wait this long after the link comes up before asking for the MTU (Sony's app sleeps 1 s, then 50 ms). */
+    /**
+     * Wait this long before asking for the MTU: after the link comes up by default (Sony's app sleeps 1 s, then 50 ms),
+     * or after service discovery when [discoverFirst] is set (TOZO's app waits 500 ms so a spontaneous MTU callback settles first).
+     */
     val mtuDelayMs: Long = 0,
     /**
      * Discover the services as soon as the link is up, then ask for the high connection priority and the MTU (JBL's app, `BleDevice` for the BES models, Airoha's

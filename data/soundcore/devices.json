@@ -15,7 +15,7 @@
       "names": [
         "Soundcore Q20I"
       ],
-      "extra_features": ["dual_connections"],
+      "extra_features": ["dual_connections", "auto_power_off_standard", "ambient_sound_mode_cycle"],
       "kind": "headphones",
       "openscq30": {
         "module": "a3004",
@@ -38,7 +38,11 @@
         ["serial", 16],
         ["equalizer", 12],
         ["sound_modes", 6],
-        ["optional:dual_connections_enabled", 1]
+        ["optional:dual_connections_enabled", 1],
+        ["optional:skip", 1],
+        ["optional:auto_power_off", 2],
+        ["optional:skip", 2],
+        ["optional:sound_mode_cycle", 1]
       ],
       "eq": {
         "write": "drc",
@@ -63,10 +67,12 @@
       "names": [
         "soundcore Q20i Plus"
       ],
+      "extra_features": ["dual_connections", "auto_power_off_standard", "ambient_sound_mode_cycle"],
       "openscq30": {
         "module": null,
         "source": "Soundcore app 5.0.35, its model registry (docs/soundcore/PROTOCOL.md, section 14)",
         "features": [
+          "sound_modes",
           "single_battery",
           "serial_number_and_firmware_version"
         ]
@@ -87,9 +93,14 @@
         ["firmware", 5],
         ["serial", 16],
         ["equalizer", 12],
-        ["sound_modes", 4]
+        ["sound_modes", 6],
+        ["optional:dual_connections_enabled", 1],
+        ["optional:skip", 1],
+        ["optional:auto_power_off", 2],
+        ["optional:skip", 2],
+        ["optional:sound_mode_cycle", 1]
       ],
-      "notes": "Read from the Soundcore app 5.0.35 (A3004CAnalysisService.e1), not from OpenSCQ30 and not tried on the headphones. Its reads are the Q20i's (A3004) byte for byte, so it shows the battery and the firmware. Its commands go through A3004cCmdService, a class of its own that has not been compared with the Q20i's, so no setting is offered.",
+      "notes": "Read from the Soundcore app 5.0.35 (A3004CAnalysisService.e1), not from OpenSCQ30 and not tried on the headphones. Its reads are the Q20i's (A3004) byte for byte (the six sound mode bytes, the two-device switch at byte 50, from firmware 4.27 the auto power off and the touch block), and A3004cCmdService does what A3004CmdService does (the same sound mode write, equalizer index and no HearID; compared 2026-12-22), so it offers the Q20i's settings. Its equalizer takes the A3005's preset set, which is not confirmed for this model.",
       "kind": "headphones",
       "battery": {
         "earbuds": {
@@ -2747,8 +2758,7 @@
         ["optional:case_battery", 1],
         ["optional:skip", 1],
         ["optional:color", 1],
-        ["optional:skip", 1],
-        ["optional:skip", 3]
+        ["optional:button_enables", 4]
       ],
       "eq": {
         "write": "plain",
@@ -2772,6 +2782,28 @@
               "long": {"id": 1, "enabled": "single", "action": "tws", "off": "never", "actions": "common"},
               "single": {"id": 2, "enabled": "single", "action": "single", "off": "both_sides", "actions": "common"}
             }
+          }
+        ],
+        "variants": [
+          {
+            "min_firmware": 701,
+            "groups": [
+              {
+                "fields": ["buttons", "button_enables"],
+                "order": ["left_double", "left_long", "right_double", "right_long", "left_single", "right_single"],
+                "enabled_from": [
+                  {"button": "left_double"},
+                  {"button": "left_long"},
+                  {"button": "right_double", "low_only": true},
+                  {"button": "right_long", "low_only": true}
+                ],
+                "presses": {
+                  "double": {"id": 0, "enabled": "tws", "action": "tws", "off": "never", "actions": "common"},
+                  "long": {"id": 1, "enabled": "tws", "action": "tws", "off": "never", "actions": "common"},
+                  "single": {"id": 2, "enabled": "tws", "action": "tws", "off": "both_sides", "actions": "common"}
+                }
+              }
+            ]
           }
         ],
         "reset": true
@@ -4159,7 +4191,7 @@
         ["optional:skip", 1],
         ["optional:color", 1],
         ["optional:wind_noise_detection", 1],
-        ["optional:skip", 3]
+        ["optional:single_buttons_new", 4]
       ],
       "notes": "Read from the Soundcore app 5.0.35 (A3933DeviceManager, which builds the Sport X10 beside the Life Note 3 family): the state is the Life Note 3i's (A3982), whose offsets match the app's for the noise modes, the touch tone, the wear detection, the game mode, the case battery and the colour. The Sport X10 differs in two places the app tests by name: it keeps its user data as plain text, and from firmware 179 it reads its single presses from four bytes after the button block instead of the pairs inside it, so its single presses are not offered. Not tried on the earbuds.",
       "battery": {
@@ -4190,6 +4222,29 @@
               "double": {"id": 0, "enabled": "single", "action": "tws", "off": "never", "actions": "common"},
               "long": {"id": 1, "enabled": "single", "action": "tws", "off": "never", "actions": "common"}
             }
+          }
+        ],
+        "variants": [
+          {
+            "min_firmware": 179,
+            "groups": [
+              {
+                "fields": ["buttons"],
+                "order": ["left_double", "left_long", "right_double", "right_long"],
+                "presses": {
+                  "double": {"id": 0, "enabled": "single", "action": "tws", "off": "never", "actions": "common"},
+                  "long": {"id": 1, "enabled": "single", "action": "tws", "off": "never", "actions": "common"}
+                }
+              },
+              {
+                "fields": ["single_buttons_new"],
+                "order": ["left_single", "right_single"],
+                "enabled_suffix": [1],
+                "presses": {
+                  "single": {"id": 2, "enabled": "tws", "action": "tws", "off": "both_sides", "actions": "common"}
+                }
+              }
+            ]
           }
         ],
         "reset": true

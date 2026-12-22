@@ -316,7 +316,7 @@ public class SoundcoreSession(public val model: String) : FitTest {
     private fun soundModesBody(modes: ByteArray): ByteArray = when {
         model == "A3954" && modes.size == 4 -> modes + byteArrayOf(0xFF.toByte())
         // The Q20i's block: the app writes the wind byte as its suppression bit alone (`isWindNoiseSuppression ? 1 : 0`), the sensitivity as reported (issue #11).
-        model == "A3004" && modes.size == 6 -> modes.copyOf().also { it[4] = (it[4].toInt() and 1).toByte() }
+        (model == "A3004" || model == "A3004C") && modes.size == 6 -> modes.copyOf().also { it[4] = (it[4].toInt() and 1).toByte() }
         else -> modes
     }
 
@@ -604,7 +604,7 @@ public class SoundcoreSession(public val model: String) : FitTest {
 
     /** The P30i family's power-off durations (10, 20, 30 or 60 minutes, as the recording of the official app shows). */
     private fun a3959FeatureRows(s: SoundcoreState): List<Setting>? {
-        if (A3959_MODES !in s.layout.features && AUTO_OFF_DURATIONS !in s.layout.features && AUTO_OFF_LONG !in s.layout.features) return null
+        if (A3959_MODES !in s.layout.features && AUTO_OFF_DURATIONS !in s.layout.features && AUTO_OFF_LONG !in s.layout.features && AUTO_OFF_STANDARD !in s.layout.features) return null
         return listOfNotNull(
             s.field("auto_power_off")?.takeIf { it.size >= 2 }?.let {
                 val options = autoOffOptions(s.layout)
@@ -652,7 +652,7 @@ public class SoundcoreSession(public val model: String) : FitTest {
      */
     private fun switchRow(s: SoundcoreState, w: Switch): Setting? =
         // The P30i family shows its power-off durations instead of the bare switch.
-        if (w.key == "sc_auto_power_off" && listOf(A3959_MODES, AUTO_OFF_DURATIONS, AUTO_OFF_LONG).any { it in s.layout.features }) null
+        if (w.key == "sc_auto_power_off" && listOf(A3959_MODES, AUTO_OFF_DURATIONS, AUTO_OFF_LONG, AUTO_OFF_STANDARD).any { it in s.layout.features }) null
         // A switch only the indexed models have (no command of its own) is not shown elsewhere.
         else if (w.index != null && INDEXED_SWITCHES !in s.layout.features) null
         // The Liberty Air 2 sends 0 or 1 where its firmware has automatic ear detection and anything else (FE) where it has none (`A3909DeviceManager.r0`).
@@ -1084,7 +1084,8 @@ public class SoundcoreSession(public val model: String) : FitTest {
                 val bytes = s.field("auto_power_off") ?: return null
                 val options = autoOffOptions(s.layout)
                 val selected = options.indexOf(change.option).takeIf { it >= 0 } ?: return null
-                if (selected == 0) bytes[0] = 0 else {
+                // The Q20i's screen sends "never" as the last index (`A3952PowerOffVM.getValidPowerOffIndex`: the option's id, at most 3).
+                if (selected == 0) { bytes[0] = 0; if (AUTO_OFF_STANDARD in s.layout.features) bytes[1] = 3 } else {
                     bytes[0] = 1
                     bytes[1] = (selected - 1).toByte()
                 }
@@ -1357,9 +1358,15 @@ public class SoundcoreSession(public val model: String) : FitTest {
         private const val AUTO_OFF_DURATIONS = "auto_power_off_durations"
         /** ... or the longer ones of the AeroClip 2 and Space 2 Pro: 30 minutes, 1, 3 and 5 hours, by their index. */
         private const val AUTO_OFF_LONG = "auto_power_off_long"
+        /** ... or the plain list of `A3952PowerOffModel` for a model it has no list for (the Q20i): 30, 60, 90 and 120 minutes. */
+        private const val AUTO_OFF_STANDARD = "auto_power_off_standard"
 
         private fun autoOffOptions(layout: SoundcoreLayout): List<String> =
-            listOf("off") + if (AUTO_OFF_LONG in layout.features) listOf("30", "60", "180", "300") else listOf("10", "20", "30", "60")
+            listOf("off") + when {
+                AUTO_OFF_LONG in layout.features -> listOf("30", "60", "180", "300")
+                AUTO_OFF_STANDARD in layout.features -> listOf("30", "60", "90", "120")
+                else -> listOf("10", "20", "30", "60")
+            }
         private val EARBUD_BATTERIES = listOf("dual_battery", "dual_battery_level", "single_battery", "single_battery_charging_first", "battery_level")
 
         // The noise modes by their names in data/soundpeats/commands.json, so no number is retyped.

@@ -91,6 +91,70 @@ class SoundcoreFinalTest {
     }
 
     @Test
+    fun theQ20iOffersTheAutoPowerOffListItsScreenHas() {
+        // `A3004AnalysisService.e1` bytes 52 and 53 (firmware 4.27 on); `A3952PowerOffModel` has no list for the model, so the plain 30, 60, 90 and 120 minutes; `01 86` with the switch and the index.
+        val s = session("A3004", "auto_power_off" to hex(1, 1))
+        val row = rows(s).filterIsInstance<Setting.Choice>().first { it.key == "a3954_auto_power_off_duration" }
+        assertEquals("60", row.value)
+        assertEquals(listOf("off", "30", "60", "90", "120"), row.options)
+        assertEquals(0x0186 to listOf(1, 3), sent(s.change(SettingChange.Choice("a3954_auto_power_off_duration", "120"))))
+        assertEquals(0x0186 to listOf(0, 3), sent(s.change(SettingChange.Choice("a3954_auto_power_off_duration", "off"))))
+        assertTrue(rows(s).none { it.key == "sc_auto_power_off" })
+    }
+
+    @Test
+    fun theQ20isSingleTapCyclesTheModesItsTouchBlockHolds() {
+        // The user's report (firmware 05.08) holds 03 04 07 at bytes 54 to 56: the length byte, the single tap action and the cycle bits (`A3004AnalysisService.e1`, bit n - 1 for `K(b, n)`).
+        val s = session("A3004", "sound_mode_cycle" to hex(0b101))
+        val touch = s.touch!!
+        assertEquals(setOf(AmbientMode.NOISE_CANCELLING, AmbientMode.NORMAL), touch.noiseCycle)
+        val change = touch.setNoiseCycle(setOf(AmbientMode.NOISE_CANCELLING, AmbientMode.TRANSPARENCY, AmbientMode.NORMAL))!!
+        assertEquals(listOf(0x0682 to listOf(7)), change.packets.map { it.command to it.body.map { b -> b.toInt() } })
+    }
+
+    @Test
+    fun theQ20iPlusReadsAndWritesLikeTheQ20i() {
+        // `A3004CAnalysisService.e1` and `A3004cCmdService` are the Q20i's (compared 2026-12-22).
+        val s = session("A3004C", "dual_connections_enabled" to hex(1), "auto_power_off" to hex(1, 0), "sound_mode_cycle" to hex(3))
+        assertTrue(s.listsPeers)
+        assertEquals("30", rows(s).filterIsInstance<Setting.Choice>().first { it.key == "a3954_auto_power_off_duration" }.value)
+        assertEquals(setOf(AmbientMode.NOISE_CANCELLING, AmbientMode.TRANSPARENCY), s.touch!!.noiseCycle)
+    }
+
+    @Test
+    fun theLifeP3ReadsItsEnabledFlagsFromTheBytesOfTheNewFirmware() {
+        // `A3933DeviceManager.a1` and `S0`: from firmware number 701 the double and long enabled flags come from bytes 137 to 140.
+        fun fw(v: String) = (v + v).encodeToByteArray()
+        val block = hex(0, 0x21, 0, 0x32, 0, 0x43, 0, 0x54, 0, 0x65, 0, 0x76)
+        val s = session("A3939", "tws_status" to hex(1, 1), "dual_firmware" to fw("07.01"), "buttons" to block, "button_enables" to hex(0x01, 0x10, 0x11, 0x00))
+        val group = s.touch!!.groups.single().second.associateBy { it.side to it.press }
+        assertEquals(1, group.getValue(TouchSide.LEFT to TouchPress.DOUBLE).actionId)
+        assertNull(group.getValue(TouchSide.LEFT to TouchPress.LONG).actionId)
+        assertEquals(3, group.getValue(TouchSide.RIGHT to TouchPress.DOUBLE).actionId)
+        assertNull(group.getValue(TouchSide.RIGHT to TouchPress.LONG).actionId)
+        val change = s.touch!!.setButton(s.touch!!.groups.single().first, TouchSide.LEFT, TouchPress.LONG, 4)!!
+        assertEquals(listOf(0x0481 to listOf(0, 1, 0x34), 0x0483 to listOf(0, 1, 0x11)), change.packets.map { it.command to it.body.map { b -> b.toInt() and 0xFF } })
+        // Older firmware keeps the plain enabled bytes of the block.
+        val old = session("A3939", "tws_status" to hex(1, 1), "dual_firmware" to fw("06.50"), "buttons" to block)
+        assertEquals(ButtonByte.SINGLE, old.touch!!.groups.single().first.presses.getValue(TouchPress.DOUBLE).enabled)
+    }
+
+    @Test
+    fun theSportX10ReadsItsSinglePressFromFirmware179() {
+        // `A3933DeviceManager.f1` reads bytes 138 to 141 (switch and action for each side, one nibble for both earbuds in and one for one) and `k1` writes the switch with a trailing 1.
+        val v = "01.79".encodeToByteArray()
+        val s = session("A3961", "tws_status" to hex(1, 1), "dual_firmware" to v + v, "single_buttons_new" to hex(0x01, 0x21, 0x00, 0x32))
+        val groups = s.touch!!.groups
+        assertEquals(2, groups.size)
+        val single = groups.last()
+        assertEquals(listOf(1, null), single.second.map { it.actionId })
+        val change = s.touch!!.setButton(single.first, TouchSide.RIGHT, TouchPress.SINGLE, 4)!!
+        assertEquals(listOf(0x0481 to listOf(1, 2, 0x34), 0x0483 to listOf(1, 2, 0x01, 1)), change.packets.map { it.command to it.body.map { b -> b.toInt() and 0xFF } })
+        val old = session("A3961", "tws_status" to hex(1, 1), "dual_firmware" to "01.60".encodeToByteArray().let { it + it })
+        assertEquals(1, old.touch!!.groups.size)
+    }
+
+    @Test
     fun autoPlayPauseIsTheWearDetectionCommand() {
         for (model in listOf("A3035", "A3947")) {
             val s = session(model, "auto_play_pause" to hex(1))

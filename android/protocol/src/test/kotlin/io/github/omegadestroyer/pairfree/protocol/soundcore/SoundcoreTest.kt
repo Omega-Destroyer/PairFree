@@ -884,6 +884,21 @@ class SoundcoreEqualizerTest {
     }
 
     @Test
+    fun theA3947SendsTheAgeByteItReadsOrFFWhenTheEarbudsHoldNoHearId() {
+        // CmmBtCmdService.p6 (via A3947CmdService t6): gender 0 and the age range read from the status byte, or FF FF with no HearID data.
+        val spec = SoundcoreEqSpec.of("A3947")!!
+        val target = SoundcoreEqualizer.forPreset(spec, spec.presetSet.presets.first())
+        val hearId = SoundcoreHearId(List(2) { null }, 0, 0, 0, List(2) { null })
+        fun after(status: Int): String {
+            val body = SoundcoreEqualizer.write(spec, target, hearId, 0, 0, status != 0xFF, null, status).single().body
+            return body.copyOfRange(2 + 2 + spec.channels * spec.bands, 2 + 2 + spec.channels * spec.bands + 3).hex()
+        }
+        assertEquals("ffff00", after(0xFF))
+        assertEquals("ffff00", after(0xFE))
+        assertEquals("003000", after(0x30))
+    }
+
+    @Test
     fun theA3040WritesAPlainCurveWhenTheEarbudsHoldNoCustomHearId() {
         // A3040CmdService.j5: without custom HearID values the app sends 02 83, the preset, the curve and the corrected curve (22 bytes).
         val spec = SoundcoreEqSpec.of("A3040")!!

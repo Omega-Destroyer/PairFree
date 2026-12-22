@@ -362,7 +362,7 @@ public class SoundcoreSession(public val model: String) : FitTest {
         get() {
             val s = lastState ?: return emptyList()
             val find = findRows()
-            val switches = SWITCHES.mapNotNull { switchRow(s, it) } + listOfNotNull(pressRow(s), maxVolumeRow(s), balanceRow(s), doublePressRow(s), holdRow(s), languageRow(s), surroundRow(s), sensorRow(s)) + lightRows(s) + SoundcoreMore.deviceRows(s)
+            val switches = SWITCHES.mapNotNull { switchRow(s, it) } + listOfNotNull(pressRow(s), maxVolumeRow(s), balanceRow(s), doublePressRow(s), holdRow(s), languageRow(s), surroundRow(s), sensorRow(s), a3875SpatialRow(s)) + lightRows(s) + SoundcoreMore.deviceRows(s)
             val rows = listOfNotNull(sleepTimerRow(s)) + autoStop?.rows().orEmpty() + A30_FLAGS.filter { it.home.not() }.mapNotNull { flagRow(s, it) } + listOfNotNull(postSleepRow(s)) +
                 listOfNotNull(listeningRow(s, A30_LISTENING_MODE), listeningRow(s, A30_DEFAULT_LISTENING_MODE))
             val home = A30_FLAGS.filter { it.home }.mapNotNull { flagRow(s, it) } + listOfNotNull(listeningRow(s, A30_LISTENING_MODE))
@@ -821,6 +821,14 @@ public class SoundcoreSession(public val model: String) : FitTest {
         return listOf(SoundcorePacket(SoundcoreCommand.VOLUME_LIMIT, b.copyOf(2)))
     }
 
+    /** The AeroFit 2 Pro's two spatial audio modes (`A3875SoundEffectsDataProvider.getSpatialV2ModelList`): music is sound mode 0, movie 2 (the app's strings `a3953_spatial_audio_mode_music` and `_movie`). */
+    private fun a3875SpatialRow(s: SoundcoreState): Setting? {
+        if (model != "A3875") return null
+        val spatial = s.field("spatial_audio") ?: return null
+        if (spatial.u8(0) == 0) return null
+        return Setting.Choice(A3875_SPATIAL, when (spatial.u8(2)) { 0 -> "music"; 2 -> "movie"; else -> null }, A3875_SPATIAL_MODES)
+    }
+
     /** The AeroClip 2 pair's balance between the earbuds, -6 (left) to 6 (right), sent and reported as 100 plus it. */
     private fun balanceRow(s: SoundcoreState): Setting? {
         val v = s.field("volume_balance")?.firstOrNull()?.let { (it.toInt() and 0xFF) - BALANCE_CENTRE } ?: return null
@@ -1018,6 +1026,14 @@ public class SoundcoreSession(public val model: String) : FitTest {
             lastState = s.with("post_sleep_audio", byteArrayOf(v.toByte()))
             // The timer fields are left alone with FF, as the Soundcore app does (OpenSCQ30 `set_post_sleep_audio`).
             return listOf(SoundcorePacket(SoundcoreCommand.SET_SLEEP_TIMER, byteArrayOf(-1, -1, -1, v.toByte())))
+        }
+        if (change is SettingChange.Choice && change.key == A3875_SPATIAL) {
+            if (a3875SpatialRow(s) == null) return null
+            val sound = A3875_SPATIAL_MODES.indexOf(change.option).takeIf { it >= 0 }?.let { it * 2 } ?: return null
+            // `Cmm2BtDeviceManager.L` / `CmmBtCmdService.i5`: the switch on, the stored effect mode and the chosen sound mode.
+            val bytes = byteArrayOf(1, s.field("spatial_audio")!![1], sound.toByte())
+            lastState = s.with("spatial_audio", bytes)
+            return listOf(SoundcorePacket(SoundcoreCommand.SPATIAL_AUDIO, bytes))
         }
         if (change is SettingChange.Choice && change.key == PRESS_SENSITIVITY) {
             val v = pressLevels(s).indexOf(change.option).takeIf { it >= 0 && pressRow(s) != null } ?: return null
@@ -1226,6 +1242,8 @@ public class SoundcoreSession(public val model: String) : FitTest {
         private const val LIMIT_FIELD = "limit_high_volume"
         private const val LIMIT = "sc_volume_limit"
         private const val LIMIT_DB = "sc_volume_limit_db"
+        private const val A3875_SPATIAL = "sc_spatial_mode"
+        private val A3875_SPATIAL_MODES = listOf("music", "movie")
         private const val BALANCE = "sc_volume_balance"
         private const val BALANCE_CENTRE = 100
         private const val BALANCE_STEPS = 6

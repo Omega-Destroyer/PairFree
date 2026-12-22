@@ -10291,6 +10291,39 @@
       "needs": "Review PR #479 (it touches GattLink, shared by every LE brand) and merge or fold in with tests; then read the three follow-up points against the app.",
       "reported": "triage 2026-12-22",
       "brand": "tozo"
+    },
+    {
+      "id": "soundcore-openscq30-layouts-vs-app",
+      "brand": "soundcore",
+      "status": "open",
+      "models": [
+        "every Soundcore model whose layout, equalizer writer or touch layout came from OpenSCQ30"
+      ],
+      "what": "Owner 2026-12-22: OpenSCQ30 has caused several bugs (the Liberty 4 NC touch lock, the A3983 equalizer, the Motion+ battery), and the Soundcore app is the source. Done 2026-12-22: all 41 commands tagged `openscq30` were looked up by number in the Soundcore 5.0.35 app (data/soundcore/command_evidence.json; 40 found, `gaming_mode_update` not). Not done: a number in the app does not show that a model's body or state layout is the same; 15 models' equalizer writers are checked only by OpenSCQ30's tests (`eq.checked: openscq30_tests`), and the state layouts of the models read from OpenSCQ30 (`openscq30` blocks of data/soundcore/devices.json) and the button layouts were not compared with each model's own `XAnalysisService` and `XCmdService`.",
+      "needs": "For each model in data/soundcore/devices.json with an `openscq30` block or `eq.checked: openscq30_tests`, read the model's class in the app (the restored decompile and 6.4.0) and compare the state offsets, the equalizer write and the button bytes with PairFree's; fix what differs, set `checked` to the app's own evidence, and note differences in docs/UPSTREAM.md. A tool that reads each AnalysisService's offsets would do most of it.",
+      "reported": "owner 2026-12-22"
+    },
+    {
+      "id": "provenance-labels-other-brands",
+      "brand": "all",
+      "status": "open",
+      "models": [
+        "every brand except Soundcore and Pixel"
+      ],
+      "what": "tools/provenance_audit.py can only check commands that carry a `source` in data/<brand>/commands.json; 25 of 27 brands have none, so a command that came from an open-source project (Gadgetbridge, LibrePods, pbpctrl and others) is not told apart from one read in the vendor's app. Sources are named in each brand's docs but not per command.",
+      "needs": "Give every command in each brand's commands.json a `source` (the vendor app's version, or the project), add data/<brand>/command_evidence.json for the open-source ones, and extend the research contract (.github/vendor-research/INSTRUCTIONS.md, tools/check_research.py) to require both for a new brand.",
+      "reported": "owner 2026-12-22"
+    },
+    {
+      "id": "soundcore-firmware-guard-general",
+      "brand": "soundcore",
+      "status": "open",
+      "models": [
+        "every Soundcore model with fixed-offset state layouts"
+      ],
+      "what": "Issue #474 (Liberty 4 NC, firmware 08.61): a guard now blocks the equalizer and HearID writes of the A3947 on firmware newer than 04.88 (SoundcoreEqualizer.VERIFIED_UP_TO), but other models with a recorded firmware get none, and a state reply whose length differs from the layout's is not treated as a changed layout.",
+      "needs": "Give each model with a recorded state reply a `verified_up_to` firmware and a length check in data/soundcore/devices.json (generated into the layout), block the layout-dependent writes (equalizer, HearID, buttons) when either fails, and ask for a device report; keep the rows readable.",
+      "reported": "owner 2026-12-22"
     }
   ]
 }

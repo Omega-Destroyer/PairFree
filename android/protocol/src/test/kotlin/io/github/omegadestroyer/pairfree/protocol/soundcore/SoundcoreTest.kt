@@ -475,14 +475,18 @@ class SoundcoreLayoutTest {
         "A3875XXXXXXXXXXX".encodeToByteArray().copyInto(body, 14)
         body[67 - 9] = 1 // the button block's length byte (the block is dropped before the fields after it)
         body[74 - 8] = 103
-        body[79 - 8] = 1; body[80 - 8] = 2; body[81 - 8] = 1
+        body[79 - 8] = 1; body[80 - 8] = 2; body[81 - 8] = 0
         val session = SoundcoreSession("A3875")
         assertTrue(session.receive(SoundcorePacket(SoundcoreCommand.STATE, body)))
         val rows = session.groups.flatMap { it.settings }.associateBy { it.key }
         assertEquals(Setting.Level("sc_volume_balance", 3, -6, 6), rows["sc_volume_balance"])
         assertEquals(Setting.Toggle("sc_spatial_audio", true), rows["sc_spatial_audio"])
+        // With it on, the mode row shows music (sound mode 0) or movie (2: `a3953_spatial_audio_mode_movie`) and writes the switch, the stored effect and the mode.
+        assertEquals(Setting.Choice("sc_spatial_mode", "music", listOf("music", "movie")), session.groups.flatMap { it.settings }.first { it.key == "sc_spatial_mode" })
+        val m = session.change(SettingChange.Choice("sc_spatial_mode", "movie"))!!.single()
+        assertEquals("1081:010202", "%04x:".format(m.command) + m.body.hex())
         val p = session.change(SettingChange.Toggle("sc_spatial_audio", false))!!.single()
-        assertEquals("1081:000201", "%04x:".format(p.command) + p.body.hex())
+        assertEquals("1081:000202", "%04x:".format(p.command) + p.body.hex())
     }
 
     @Test

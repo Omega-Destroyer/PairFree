@@ -1145,9 +1145,12 @@ public class SoundcoreSession(public val model: String) : FitTest {
 
         /**
          * The models whose manager in Soundcore 2.9.9 sends the wear fit detection (`0901`): the A3951 family's `M0()` list that PairFree has; and the
-         * Liberty Buds 2 and Liberty 5 Pro pair, whose 5.0.35 fit test screens send the same command and play the sound on the earbuds.
+         * Liberty Buds 2 and Liberty 5 Pro pair, whose 5.0.35 fit test screens send the same command and play the sound on the earbuds. 5.0.35 has a fit
+         * test provider (`/module_fit_test_data/provider/<model>`: `sendFitTestCommand` is `Cmm2BtDeviceManager.k3`, which sends `09 01` with no body,
+         * and the sound plays on the earbuds) for nine more models PairFree has, whose `analyzeWearTest` reads the same two codes first.
          */
-        public val WEAR_FIT_MODELS: Set<String> = setOf("A3931", "A3935", "A3951", "A3959", "D1203", "D1204", "D1206")
+        public val WEAR_FIT_MODELS: Set<String> =
+            setOf("A3931", "A3935", "A3937", "A3951", "A3954", "A3955", "A3957", "A3958", "A3959", "A3968", "D1202", "D1202C", "D1203", "D1204", "D1205", "D1206")
 
         /** Models whose state PairFree can read: every model with a layout in data/soundcore/devices.json. */
         public val SUPPORTED_MODELS: Set<String> get() = SoundcoreLayout.ALL.map { it.model }.toSet()

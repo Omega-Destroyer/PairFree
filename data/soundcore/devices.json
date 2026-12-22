@@ -1665,18 +1665,20 @@
         ["ldac", 1],
         ["dual_connections_enabled", 1],
         ["auto_power_off", 2],
-        ["skip", 2],
+        ["volume_balance", 1],
+        ["skip", 1],
         ["skip", 1],
         ["low_battery_prompt", 1],
         ["gaming_mode", 1],
-        ["skip", 7],
+        ["spatial_audio", 3],
+        ["skip", 4],
         ["audio_wakeup", 1],
         ["skip", 2],
         ["in_ear_tone", 1],
         ["optional:skip", 2],
         ["optional:anc_sensor", 1]
       ],
-      "notes": "Read from the Soundcore app 5.0.35 (A3875AnalysisService.e1 and A3875CmdService), not tried on the earbuds: the head, the equalizer block, the button block skipped, the noise mode (two bytes, written with 06 81), LDAC, two devices, auto power off, the tones, game mode, the voice wake and the noise sensor enhancement. Its balance is stored in a way the app does not read back (clamped to 0 to 9), so it is not offered. No battery scale is in the parser."
+      "notes": "Read from the Soundcore app 5.0.35 (A3875AnalysisService.e1 and A3875CmdService), not tried on the earbuds: the head, the equalizer block, the button block skipped, the noise mode (two bytes, written with 06 81), LDAC, two devices, auto power off, the tones, game mode, the voice wake and the noise sensor enhancement. Its balance (`z3`: the byte minus 100, clamped to -6 to 6; written as 100 plus the level with `10 8C`) and its spatial audio switch (`10 81`: switch, effect mode, sound mode) are offered since 2026-12-22; an earlier note said the balance was clamped to 0 to 9, which is the A3876's reader, not this model's. No battery scale is in the parser."
     },
     {
       "model": "A3876",

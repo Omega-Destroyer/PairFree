@@ -10143,18 +10143,18 @@
         "Soundcore Liberty 4 NC (A3947)"
       ],
       "what": "Issue #474 (2026-12-21, PairFree 0.31.0, Android 17, earbuds firmware 08.61): the reporter says toggling any of the noise curve buttons, above all the HearID toggle, plays an immediate extremely loud grating sound on both earbuds and left their ears ringing. Safety item: not reproduced, cause unknown (the post is abusive but the claim, hearing harm, must be taken as real until shown otherwise).",
-      "needs": "Read what PairFree writes on those toggles for the A3947 against Soundcore's app (the HearID/custom equalizer `03 87` write, the hearing test start `03 85`, the noise-curve switches), looking for a payload that sets an extreme gain or starts the test tone on its own; consider confirming such writes before sending until it is settled.",
+      "needs": "Guard built: PairFree writes no equalizer or HearID block to an A3947 whose firmware is newer than the recorded 04.88 (reporter had 08.61), until a recording of the Soundcore app on that firmware shows the layout. Still open: the cause (what the toggle sent) is unknown; needs the official app recorded on 08.61 or the reporter's device report.",
       "reported": "triage 2026-12-22",
       "brand": "soundcore"
     },
     {
       "id": "soundcore-a3983-eq-with-drc",
-      "status": "open",
+      "status": "built",
       "models": [
         "Soundcore Life Note 3i (A3983)"
       ],
       "what": "Issues #463 and #468 (2026-12-21, 0.30.0 and 0.31.0, firmware 30.17): PairFree's plain EQ write (`02 81`) is accepted but does not change the sound; the official app writes `02 83` (equalizer_with_drc, 42 bytes: preset, both 10-byte curves, both corrected curves). The reporter's recording of six writes is reproduced byte for byte by PairFree's `drc` writer and, tried on the device, presets and a custom curve change the sound.",
-      "needs": "Give the A3983 an `eq` block with write `drc` (it has none, so it falls back to the plain writer), add the six recorded writes as test vectors, and save the recording under data/soundcore/reports/.",
+      "needs": "Built: the A3983 writes `02 83` (drc writer); the recording of issue #468 is saved as data/soundcore/reports/A3983_30.17.txt and its device entry lists it.",
       "reported": "triage 2026-12-22",
       "brand": "soundcore"
     },

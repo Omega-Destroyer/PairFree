@@ -1,0 +1,106 @@
+````markdown
+**Model:** Soundcore Life Note 3i (A3983)  
+**Firmware:** 30.17  
+**PairFree version recorded with:** 0.30.0
+
+## Problem
+
+PairFree's current plain EQ write (`02 81`) is accepted by the earbuds, but it does not change the sound. Recording the official Soundcore app shows that it writes `02 83` (`equalizer_with_drc`).
+
+## Findings
+
+- Each official-app write is 42 bytes: a two-byte preset, left and right 10-byte curves, then each curve's 10-byte DRC correction.
+- All captured presets use the common preset set.
+- With A3983 switched to PairFree's existing `drc` writer, all six captured write bodies are reproduced byte-for-byte.
+- Tested on the device with that change: preset changes now alter the sound, and a custom EQ curve also works.
+
+## Recording and device report
+
+<details>
+<summary>PairFree recording from the official app and device report</summary>
+
+```text
+PairFree recording from the official app
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues so this model's controls and
+equalizer can be added. It holds no names, addresses or other personal data.
+
+Model:     Soundcore Life Note 3i (A3983)
+App:       PairFree 0.30.0
+Phone:     Android 17 (API 37), Xiaomi 23129RAA4G
+
+---- What the official app and Soundcore Life Note 3i (A3983) sent each other (from the Bluetooth log) ----
+Seconds from the first message; app: sent by the official app, buds: sent by the earbuds.
+    0.000 app  0101 state
+    0.101 buds 0101 state                      01 01 05 05 01 01 33 30 2e 31 37 33 30 2e XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX 12 00 a0 96 82 78 64 5a 50 50 78 00 a0 96 82 78 64 5a 50 50 78 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff 01 62 01 54 01 63 01 54 01 06 01 06 07 01 00 00 00 ff ff 01 00 00 63 00 32 01 ff ff ff
+    0.957 buds 0B01 dual_connections_devices   (42 bytes left out)
+    0.996 buds 0B01 dual_connections_devices   (42 bytes left out)
+    1.202 buds 0B01 dual_connections_devices   (42 bytes left out)
+    1.454 buds 0B01 dual_connections_devices   (42 bytes left out)
+    1.531 buds 0103 battery                    05 05 05
+    1.781 buds 0B01 dual_connections_devices   (42 bytes left out)
+    1.969 buds 0B01 dual_connections_devices   (42 bytes left out)
+    2.130 buds 0B01 dual_connections_devices   (42 bytes left out)
+    2.337 buds 0B01 dual_connections_devices   (42 bytes left out)
+    2.428 buds 0104 charging                   00 01
+    2.673 buds 0104 charging                   00 00
+    3.152 buds 0103 battery                    05 05 05
+    3.362 buds 0104 charging                   00 01
+    3.606 buds 0103 battery                    05 05 05
+    4.296 buds 0102 tws_status                 00 01
+   17.162 buds 0103 battery                    05 05 05 (x2)
+   29.989 app  0101 state
+   30.037 buds 0101 state                      00 01 05 05 00 01 33 30 2e 31 37 33 30 2e XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX 12 00 a0 96 82 78 64 5a 50 50 78 00 a0 96 82 78 64 5a 50 50 78 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff 01 62 01 54 01 63 01 54 01 06 01 06 07 01 00 00 00 ff ff 01 00 00 63 00 32 01 ff ff ff
+   33.783 app  0101 state
+   33.817 buds 0101 state                      00 01 05 05 00 01 33 30 2e 31 37 33 30 2e XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX 12 00 a0 96 82 78 64 5a 50 50 78 00 a0 96 82 78 64 5a 50 50 78 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff 01 62 01 54 01 63 01 54 01 06 01 06 07 01 00 00 00 ff ff 01 00 00 63 00 32 01 ff ff ff
+   34.894 app  0101 state
+   34.916 buds 0101 state                      00 01 05 05 00 01 33 30 2e 31 37 33 30 2e XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX 12 00 a0 96 82 78 64 5a 50 50 78 00 a0 96 82 78 64 5a 50 50 78 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff 01 62 01 54 01 63 01 54 01 06 01 06 07 01 00 00 00 ff ff 01 00 00 63 00 32 01 ff ff ff
+   57.179 buds 0103 battery                    05 05 05
+   64.878 app  0101 state
+   64.914 buds 0101 state                      00 01 05 05 00 01 33 30 2e 31 37 33 30 2e XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX 12 00 a0 96 82 78 64 5a 50 50 78 00 a0 96 82 78 64 5a 50 50 78 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff 01 62 01 54 01 63 01 54 01 06 01 06 07 01 00 00 00 ff ff 01 00 00 63 00 32 01 ff ff ff
+   74.408 buds 0103 battery                    05 05 05
+  110.599 app  0101 state
+  110.620 buds 0101 state                      00 01 05 05 00 01 33 30 2e 31 37 33 30 2e XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX 12 00 a0 96 82 78 64 5a 50 50 78 00 a0 96 82 78 64 5a 50 50 78 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff 01 62 01 54 01 63 01 54 01 06 01 06 07 01 00 00 00 ff ff 01 00 00 63 00 32 01 ff ff ff
+  110.991 app  0101 state
+  111.012 buds 0101 state                      00 01 05 05 00 01 33 30 2e 31 37 33 30 2e XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX 12 00 a0 96 82 78 64 5a 50 50 78 00 a0 96 82 78 64 5a 50 50 78 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff 01 62 01 54 01 63 01 54 01 06 01 06 07 01 00 00 00 ff ff 01 00 00 63 00 32 01 ff ff ff
+  111.567 app  0501 usage_statistics
+  111.972 buds 0501 usage_statistics           (116 bytes left out)
+  121.686 app  0283 equalizer_with_drc         0e 00 78 96 96 8c a0 aa 96 a0 78 00 78 96 96 8c a0 aa 96 a0 78 00 77 7b 7a 78 7b 7c 78 7d 78 00 77 7b 7a 78 7b 7c 78 7d 78 00
+  121.734 buds 0283 equalizer_with_drc
+  124.593 buds 0103 battery                    05 05 05
+  129.329 app  0283 equalizer_with_drc         10 00 b4 8c 64 64 8c 96 96 a0 78 00 b4 8c 64 64 8c 96 96 a0 78 00 7e 79 76 75 7b 7a 79 7d 78 00 7e 79 76 75 7b 7a 79 7d 78 00
+  129.372 buds 0283 equalizer_with_drc
+  131.190 app  0283 equalizer_with_drc         13 00 5a 64 82 8c 8c 82 78 5a 78 00 5a 64 82 8c 8c 82 78 5a 78 00 76 76 7a 79 7a 78 79 74 78 00 76 76 7a 79 7a 78 79 74 78 00
+  131.233 buds 0283 equalizer_with_drc
+  134.314 app  0283 equalizer_with_drc         0d 00 6e 8c a0 96 78 64 8c 82 78 00 6e 8c a0 96 78 64 8c 82 78 00 76 7a 7b 7a 78 74 7c 78 78 00 76 7a 7b 7a 78 74 7c 78 78 00
+  134.353 buds 0283 equalizer_with_drc
+  138.628 app  0283 equalizer_with_drc         13 00 5a 64 82 8c 8c 82 78 5a 78 00 5a 64 82 8c 8c 82 78 5a 78 00 76 76 7a 79 7a 78 79 74 78 00 76 76 7a 79 7a 78 79 74 78 00
+  138.678 buds 0283 equalizer_with_drc
+  147.628 app  0283 equalizer_with_drc         15 00 78 78 78 64 5a 50 50 3c 78 00 78 78 78 64 5a 50 50 3c 78 00 78 78 79 76 77 75 77 71 78 00 78 78 79 76 77 75 77 71 78 00
+  147.669 buds 0283 equalizer_with_drc
+  157.204 buds 0103 battery                    05 05 05
+
+---- PairFree's own device report for Soundcore Life Note 3i (A3983) ----
+Bluetooth name:  Soundcore Life Note 3i
+Brand:           Soundcore
+Model:           A3983
+Service:         0cf12d31-fac3-4553-bd80-d6832e7b3983
+Firmware:        30.17
+App:             PairFree 0.30.0
+OS:              Android 17 (API 37)
+Captured:        2026-12-21 06:19 UTC
+
+The earbuds' reply to the state request (01 01) (132 bytes, at least 122 bytes expected), as hex:
+00 01 05 05 00 01 33 30 2e 31 37 33 30 2e 31 37 XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX 15 00 78 78 78 64 5a 50 50 3c 78 00 78 78 78 64 5a 50 50 3c 78 00 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff 01 62 01 54 01 63 01 54 01 06 01 06 07 01 00 00 00 ff ff 01 00 00 63 00 32 01 ff ff ff
+
+---- What I changed in the official app, in order ----
+1. Piano (02 83, preset 0e 00): 78 96 96 8c a0 aa 96 a0 78 00, with its correction 77 7b 7a 78 7b 7c 78 7d 78 00.
+2. RnB (10 00): b4 8c 64 64 8c 96 96 a0 78 00, correction 7e 79 76 75 7b 7a 79 7d 78 00.
+3. Spoken Word (13 00): 5a 64 82 8c 8c 82 78 5a 78 00, correction 76 76 7a 79 7a 78 79 74 78 00.
+4. Lounge (0d 00): 6e 8c a0 96 78 64 8c 82 78 00, correction 76 7a 7b 7a 78 74 7c 78 78 00.
+5. Spoken Word again (13 00), the same body as step 3.
+6. Treble Reducer (15 00): 78 78 78 64 5a 50 50 3c 78 00, correction 78 78 79 76 77 75 77 71 78 00.
+(Decoded from the writes; the user did not list what they tapped.)
+```
+</details>
+````

@@ -171,6 +171,22 @@ public object SoundcoreEqualizer {
     private fun emptyHearId(layout: SoundcoreHearIdLayout) =
         SoundcoreHearId(List(layout.channels) { null }, 0, 0, 0, List(layout.channels) { null })
 
+    /** The newest firmware a model's whole-EQ write (and HearID block) was checked on; none for models without a limit. */
+    private val VERIFIED_UP_TO = mapOf("A3947" to "04.88")
+
+    /**
+     * False when [state] comes from firmware newer than the one this model's write was verified on: the write puts the whole EQ and HearID
+     * block back, and a layout that moved would put values in the wrong places (issue #474: a loud tone on a Liberty 4 NC with firmware 08.61,
+     * where only 04.88 has been recorded). Nothing is sent then.
+     */
+    public fun layoutKnown(model: String, state: SoundcoreState?): Boolean = layoutKnown(model, state?.firmwares.orEmpty())
+
+    /** [layoutKnown] for firmware versions given directly. */
+    public fun layoutKnown(model: String, firmwares: List<String>): Boolean {
+        val verified = VERIFIED_UP_TO[model] ?: return true
+        return firmwares.none { it > verified }
+    }
+
     /**
      * The packets that set [target] on the earbuds. [state] is the earbuds' last state: HearID
      * models pass its HearID block on, and the Motion+ sends only what changed from it.

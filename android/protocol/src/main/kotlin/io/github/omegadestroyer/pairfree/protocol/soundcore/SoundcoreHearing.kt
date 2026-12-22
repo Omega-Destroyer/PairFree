@@ -372,6 +372,7 @@ public object SoundcoreHearingId {
     private fun held(model: String, state: SoundcoreState?): Held? {
         // The P41i has no test in its app but holds and switches a result.
         if (state == null || (SoundcoreHearingSpec.of(model) == null && model != "A3937")) return null
+        if (!SoundcoreEqualizer.layoutKnown(model, state)) return null
         val eq = SoundcoreEqSpec.of(model) ?: return null
         val layout = eq.hearId ?: return null
         val config = SoundcoreEqualizer.read(eq, state) ?: return null

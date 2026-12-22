@@ -1,8 +1,10 @@
 package io.github.omegadestroyer.pairfree.protocol.soundcore
 
+import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.PowerActions
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
+import io.github.omegadestroyer.pairfree.protocol.Value
 import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -52,6 +54,40 @@ class SoundcoreFinalTest {
         for (model in listOf("A3933", "A3939", "A3982", "A3983", "A3992", "A3993")) {
             assertTrue(rows(session(model)).none { it.key == "sc_wind_noise_detection" }, model)
         }
+    }
+
+    @Test
+    fun theThreeIFamilyHasTheTwoDeviceSwitchTheAppReadsAtByte137() {
+        // `A3933DeviceManager.c1` reads byte 137 as the two-connection switch, and its dual device screen (`A3933DualDeviceCommandHandler`) sends `0B 01`, `0B 81` to `0B 85`.
+        for (model in listOf("A3982", "A3983", "A3992", "A3993")) {
+            val s = session(model, "dual_connections_enabled" to hex(1))
+            assertTrue(s.listsPeers, model)
+            assertEquals(Value.Switch(true), s.state.values[Command.MULTIPOINT], model)
+            val frame = s.set(Command.MULTIPOINT, 0)!!
+            assertEquals(listOf(0x0B, 0x84, 0), listOf(frame[5], frame[6], frame[9]).map { it.toInt() and 0xFF }, model)
+        }
+        assertTrue(!session("A3933").listsPeers)
+        // The Q20i's reply holds it at byte 50, right after its six sound mode bytes (`A3004AnalysisService.e1`).
+        val q20i = session("A3004", "dual_connections_enabled" to hex(1))
+        assertTrue(q20i.listsPeers)
+        assertEquals(Value.Switch(true), q20i.state.values[Command.MULTIPOINT])
+    }
+
+    @Test
+    fun theLibertyAir2ShowsAutomaticEarDetectionOnlyWhereItsFirmwareSendsAZeroOrAOne() {
+        // `A3909DeviceManager.y0`/`u0` read byte 49 and `r0` accepts 0 and 1 only; the button fragment's switch writes `01 81`.
+        val on = session("A3910", "wearing_detection" to hex(1))
+        assertTrue(rows(on).filterIsInstance<Setting.Toggle>().first { it.key == "sc_wearing_detection" }.on)
+        assertEquals(SoundcoreCommand.WEARING_DETECTION to listOf(0), sent(on.change(SettingChange.Toggle("sc_wearing_detection", false))))
+        assertTrue(rows(session("A3910", "wearing_detection" to hex(0xFE))).none { it.key == "sc_wearing_detection" })
+    }
+
+    @Test
+    fun theSleepA10sVoicePromptIsTheTouchToneCommand() {
+        // `A6610AnalysisService.e1` byte 80 is the voice prompt switch and `A6610MoreVM` writes it with `CmmBtCmdService.Z1` (`01 83`).
+        val s = session("A6610", "voice_tone" to hex(1))
+        assertTrue(rows(s).filterIsInstance<Setting.Toggle>().first { it.key == "sc_voice_tone" }.on)
+        assertEquals(SoundcoreCommand.TOUCH_TONE to listOf(0), sent(s.change(SettingChange.Toggle("sc_voice_tone", false))))
     }
 
     @Test

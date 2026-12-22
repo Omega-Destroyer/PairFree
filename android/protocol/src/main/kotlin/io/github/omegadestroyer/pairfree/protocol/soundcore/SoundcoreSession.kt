@@ -655,6 +655,8 @@ public class SoundcoreSession(public val model: String) : FitTest {
         if (w.key == "sc_auto_power_off" && listOf(A3959_MODES, AUTO_OFF_DURATIONS, AUTO_OFF_LONG).any { it in s.layout.features }) null
         // A switch only the indexed models have (no command of its own) is not shown elsewhere.
         else if (w.index != null && INDEXED_SWITCHES !in s.layout.features) null
+        // The Liberty Air 2 sends 0 or 1 where its firmware has automatic ear detection and anything else (FE) where it has none (`A3909DeviceManager.r0`).
+        else if (model == "A3910" && w.field == "wearing_detection" && s.field(w.field)?.let { it[0].toInt() and 0xFF in 0..1 } != true) null
         else if (s.layout.has(w.field) && s.flag(w.field) != null) {
             val blocked = switchBlocked(s, w)
             Setting.Toggle(w.key, s.flag(w.field) == true && !(blocked && w.key == "sc_wind_noise_detection"), !blocked)

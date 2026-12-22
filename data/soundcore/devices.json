@@ -15,6 +15,7 @@
       "names": [
         "Soundcore Q20I"
       ],
+      "extra_features": ["dual_connections"],
       "kind": "headphones",
       "openscq30": {
         "module": "a3004",
@@ -36,7 +37,8 @@
         ["firmware", 5],
         ["serial", 16],
         ["equalizer", 12],
-        ["sound_modes", 6]
+        ["sound_modes", 6],
+        ["optional:dual_connections_enabled", 1]
       ],
       "eq": {
         "write": "drc",
@@ -1909,7 +1911,7 @@
         ["hear_id", 21],
         ["buttons", 8],
         ["skip", 1],
-        ["optional:skip", 1],
+        ["optional:wearing_detection", 1],
         ["optional:single_buttons", 4]
       ],
       "notes": "Not in OpenSCQ30. The Soundcore app (2.9.9) reads it with the A3909's code up to the HearID, then with its own: a switch and an action for each touch (each turned off by its own switch, 04 83, and set with 04 81 as on the A3909), a switch the app calls transparency, and on newer firmware wear detection and single taps. The app offers every action but noise control, and opens the standard serial port. PairFree leaves the transparency switch and wear detection out. Not tried on the earbuds.",
@@ -4351,7 +4353,7 @@
     },
     {
       "model": "A3982",
-      "extra_features": ["ambient_sound_mode_cycle"],
+      "extra_features": ["ambient_sound_mode_cycle", "dual_connections"],
       "names": [
         "Soundcore Life Dot 3i",
         "Soundcore Dot 3i"
@@ -4379,7 +4381,7 @@
         ["optional:case_battery", 1],
         ["optional:skip", 1],
         ["optional:color", 1],
-        ["optional:skip", 1],
+        ["optional:dual_connections_enabled", 1],
         ["optional:skip", 3]
       ],
       "notes": "Not in OpenSCQ30. The Soundcore app (2.9.9) reads it with the same code as the Life Note 3 (A3933) and shows it on the same screens, so it has the A3933's layout, equalizer and touch controls; fields only some firmware sends show once the earbuds send them. Not tried on the earbuds.",
@@ -4441,7 +4443,7 @@
     },
     {
       "model": "A3983",
-      "extra_features": ["ambient_sound_mode_cycle"],
+      "extra_features": ["ambient_sound_mode_cycle", "dual_connections"],
       "names": [
         "Soundcore Life Note 3i",
         "Soundcore Note 3i"
@@ -4472,7 +4474,7 @@
         ["optional:case_battery", 1],
         ["optional:skip", 1],
         ["optional:color", 1],
-        ["optional:skip", 1],
+        ["optional:dual_connections_enabled", 1],
         ["optional:skip", 3]
       ],
       "notes": "Not in OpenSCQ30. The Soundcore app (2.9.9) reads it with the same code as the Life Note 3 (A3933) and shows it on the same screens, so it has the A3933's layout, equalizer and touch controls; fields only some firmware sends show once the earbuds send them. Not tried on the earbuds.",
@@ -4535,7 +4537,7 @@
     },
     {
       "model": "A3992",
-      "extra_features": ["ambient_sound_mode_cycle"],
+      "extra_features": ["ambient_sound_mode_cycle", "dual_connections"],
       "names": [
         "Soundcore Life A3i",
         "Soundcore A3i"
@@ -4563,7 +4565,7 @@
         ["optional:case_battery", 1],
         ["optional:skip", 1],
         ["optional:color", 1],
-        ["optional:skip", 1],
+        ["optional:dual_connections_enabled", 1],
         ["optional:skip", 3]
       ],
       "notes": "Not in OpenSCQ30. The Soundcore app (2.9.9) reads it with the same code as the Life Note 3 (A3933) and shows it on the same screens, so it has the A3933's layout, equalizer and touch controls; fields only some firmware sends show once the earbuds send them. Not tried on the earbuds.",
@@ -4625,7 +4627,7 @@
     },
     {
       "model": "A3993",
-      "extra_features": ["ambient_sound_mode_cycle"],
+      "extra_features": ["ambient_sound_mode_cycle", "dual_connections"],
       "names": [
         "Soundcore Life P3i",
         "Soundcore P3i"
@@ -4653,7 +4655,7 @@
         ["optional:case_battery", 1],
         ["optional:skip", 1],
         ["optional:color", 1],
-        ["optional:skip", 1],
+        ["optional:dual_connections_enabled", 1],
         ["optional:skip", 3]
       ],
       "notes": "Not in OpenSCQ30. The Soundcore app (2.9.9) reads it with the same code as the Life Note 3 (A3933) and shows it on the same screens, so it has the A3933's layout, equalizer and touch controls; fields only some firmware sends show once the earbuds send them. Not tried on the earbuds.",
@@ -4821,7 +4823,7 @@
         ["smart_play", 1],
         ["play_time", 1],
         ["adaptive_noise", 1],
-        ["skip", 1],
+        ["voice_tone", 1],
         ["skip", 1],
         ["skip", 1],
         ["has_sleep_music", 1],

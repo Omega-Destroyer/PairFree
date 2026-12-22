@@ -663,6 +663,8 @@ public class SoundcoreSession(public val model: String) : FitTest {
     /** True while another setting rules the switch out: Dolby Audio with LDAC on, wind noise detection in normal mode. */
     private fun switchBlocked(s: SoundcoreState, w: Switch): Boolean = when (w.key) {
         "sc_dolby_audio" -> s.flag("ldac") == true
+        // The AeroFit 2 Pro's app dims spatial audio while LDAC is on and turns LDAC off first, after a confirmation (`SpatialAudioItemBInder`, `enable_spatial_audio_will_disable_ldac`).
+        "sc_spatial_audio" -> model == "A3875" && s.flag("ldac") == true
         "sc_wind_noise_detection" -> s.ambientMode == AmbientMode.NORMAL
         else -> false
     }

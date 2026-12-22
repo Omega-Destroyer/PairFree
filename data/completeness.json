@@ -10172,7 +10172,7 @@
       "models": [
         "Soundcore Space A40"
       ],
-      "what": "Issue #473 (2026-12-21, 0.31.0, Pixel 9a, GrapheneOS): turning a touch control off for one ear (press and hold on the right) turns the same control off on the left too; the two ears should be independent. | Read 2026-12-22: PairFree writes one side only for single, double and long presses of the A3936 (`off: each_side`). The owner's recording (A3936_06.43.txt, both earbuds in) shows the Soundcore app writing one side only for single and double; the long press was not recorded. In the app's A3936CustomUiVM.onUpdateCustomBtnSwitch, with both earbuds in (`isTws()`), the switch of every press type sets the left and the right field of its model together, so the earbuds or the app may treat the long press as shared.",
+      "what": "Issue #473 (2026-12-21, 0.31.0, Pixel 9a, GrapheneOS): turning a touch control off for one ear (press and hold on the right) turns the same control off on the left too; the two ears should be independent. | Read 2026-12-22: PairFree writes one side only for single, double and long presses of the A3936 (`off: each_side`). The owner's recording (A3936_06.43.txt, both earbuds in) shows the Soundcore app writing one side only for single and double; the long press was not recorded. In the app's A3936CustomUiVM.onUpdateCustomBtnSwitch, with both earbuds in (`isTws()`), the switch of every press type sets the left and the right field of its model together, so the earbuds or the app may treat the long press as shared. | Read further 2026-12-22: the app's write for the switch is `c.A1(isLeftDevice, press, untwsFlag, twsFlag)` -> `M0`, one packet for the selected side, the same for single, double and long (BaseCustomUiVM.setSingleSwitch); its state parser (A3936AnalysisService.C0) has the same order and nibbles as PairFree's layout. A test (theA40TurnsALongPressOffOnOneSideOnly) shows PairFree writes one 04 83 for the right long press and the left keeps its action. So PairFree does what the app does; what the earbuds do with it is firmware behaviour the code cannot show.",
       "needs": "A recording of the Soundcore app turning the long press off on one side with both earbuds in (or the reporter saying whether the left bud really stopped answering a long press, not only whether the app shows it off); then set `off` for the long press to both_sides if it is shared.",
       "reported": "triage 2026-12-22",
       "brand": "soundcore",
@@ -10188,6 +10188,14 @@
         {
           "path": "x:/Coding/PairFree/PairFree/data/soundcore/reports/A3936_06.43.txt",
           "what": "single and double press: 04 83 for one side only; long press not recorded"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/soundcore-3.3.0/sources/com/oceanwing/devicecmd/manager/l/j/a.java",
+          "what": "A3936AnalysisService.C0: per side and press a switch byte (untws nibble, tws nibble) and an action byte; same order as PairFree's A3936 layout"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/soundcore-3.3.0/sources/com/oceanwing/devicecmd/manager/k/c.java",
+          "what": "A1(boolean left, int press, boolean untws, boolean tws): one packet for one side"
         }
       ],
       "evidence": [

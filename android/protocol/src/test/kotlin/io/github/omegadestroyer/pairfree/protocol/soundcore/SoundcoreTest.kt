@@ -1346,6 +1346,19 @@ class SoundcoreButtonsTest {
     }
 
     @Test
+    fun theA40TurnsALongPressOffOnOneSideOnly() {
+        // Issue #473: the app's A3936 custom screen writes one side's switch (`A1(isLeft, press, untws, tws)`), also for the long press.
+        val touch = SoundcoreTouch.of(a40)
+        val group = touch.groups.single().first
+        assertEquals(true, read(touch, "left_long").actionId != null && read(touch, "right_long").actionId != null)
+        val off = touch.setButton(group, TouchSide.RIGHT, TouchPress.LONG, null)!!
+        assertEquals(1, off.packets.count { it.command == SoundcoreCommand.BUTTON_ENABLED }, "one switch write")
+        assertEquals(1, off.packets.size)
+        assertNull(read(SoundcoreTouch.of(off.state), "right_long").actionId)
+        assertEquals(read(touch, "left_long").actionId, read(SoundcoreTouch.of(off.state), "left_long").actionId, "the left long press keeps its action")
+    }
+
+    @Test
     fun noiseCycleAndReset() {
         val touch = SoundcoreTouch.of(a40)
         // The A40's button takes three modes; Adaptive is only on models that list it (issue #76).

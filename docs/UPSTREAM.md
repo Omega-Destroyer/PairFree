@@ -279,4 +279,4 @@ Checked 2026-12-22 against `CmmBtCmdService.j5` and the models' `CmdService` cla
 | A3388, A3876 (`q6`) | `02 83`: preset, curve, corrected curve. | Agrees. | Agrees. |
 | Touch lock on the Liberty 4 NC (`04 86`) | Not a touch lock: it is `enableWearBtnRelate`, with no screen. | A touch lock. | Not offered. |
 
-Not yet compared: A3035 (`o6`), the models without a class in the app (A3944, A3949, A3959, A3983) and each model's state offsets (registry `soundcore-openscq30-layouts-vs-app`). Not reported to the project.
+A3944, A3949 (A3948 services) and A3959 (A3958) agree: `02 83` with preset, curve and corrected curve. Not yet compared: A3035 (`o6`) and each model's state offsets (registry `soundcore-openscq30-layouts-vs-app`). Not reported to the project.

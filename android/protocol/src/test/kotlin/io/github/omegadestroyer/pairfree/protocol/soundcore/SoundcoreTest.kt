@@ -2,6 +2,7 @@ package io.github.omegadestroyer.pairfree.protocol.soundcore
 
 import io.github.omegadestroyer.pairfree.protocol.BatteryLevel
 import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.FitResult
 import io.github.omegadestroyer.pairfree.protocol.Form
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
@@ -450,6 +451,38 @@ class SoundcoreLayoutTest {
         assertEquals("0184:00", write(SettingChange.Toggle("sc_max_volume_switch", false)))
         assertEquals("0185:0c", write(SettingChange.Level("sc_max_volume", 12)))
         assertTrue("41 33 32 30 31" !in session.lastState!!.reportHex(), "the serial is hidden in a report")
+    }
+
+    @Test
+    fun theFitTestIsOfferedWhereTheAppHasAFitTestProvider() {
+        // 5.0.35: `/module_fit_test_data/provider/<model>` for these, each sending `09 01` (Cmm2BtDeviceManager.k3) and reading two codes first.
+        for (model in listOf("A3937", "A3954", "A3955", "A3957", "A3958", "A3968", "D1202", "D1202C", "D1205")) {
+            val session = SoundcoreSession(model)
+            assertTrue(session.state.fitTest, model)
+            assertEquals(1, session.startFitTest()!!.size, model)
+            assertTrue(session.receive(SoundcorePacket(SoundcoreCommand.WEAR_FIT_DETECTION, byteArrayOf(0, 3))), model)
+            assertEquals(FitResult.Fit.GOOD, session.state.fit?.left, model)
+            assertEquals(FitResult.Fit.NOT_FIT, session.state.fit?.right, model)
+        }
+    }
+
+    @Test
+    fun theAeroFit2ProShowsTheVolumeBalanceAndSpatialAudioItsAppReads() {
+        // A3875AnalysisService.e1: the balance at 74 (100 plus -6..6, `z3`) and the spatial switch, effect and sound mode at 79 to 81 (index in the whole reply).
+        val body = ByteArray(86)
+        "01.23".encodeToByteArray().copyInto(body, 4)
+        "01.23".encodeToByteArray().copyInto(body, 9)
+        "A3875XXXXXXXXXXX".encodeToByteArray().copyInto(body, 14)
+        body[67 - 9] = 1 // the button block's length byte (the block is dropped before the fields after it)
+        body[74 - 8] = 103
+        body[79 - 8] = 1; body[80 - 8] = 2; body[81 - 8] = 1
+        val session = SoundcoreSession("A3875")
+        assertTrue(session.receive(SoundcorePacket(SoundcoreCommand.STATE, body)))
+        val rows = session.groups.flatMap { it.settings }.associateBy { it.key }
+        assertEquals(Setting.Level("sc_volume_balance", 3, -6, 6), rows["sc_volume_balance"])
+        assertEquals(Setting.Toggle("sc_spatial_audio", true), rows["sc_spatial_audio"])
+        val p = session.change(SettingChange.Toggle("sc_spatial_audio", false))!!.single()
+        assertEquals("1081:000201", "%04x:".format(p.command) + p.body.hex())
     }
 
     @Test

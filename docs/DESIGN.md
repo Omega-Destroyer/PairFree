@@ -39,7 +39,7 @@ These came from the owner and are not up for trade.
 - The protocol code sits in its own module with no Android dependencies, so iOS can
   reuse it through Kotlin Multiplatform or reimplement it against
   `data/soundpeats/test_vectors.json`.
-- Permissions: `BLUETOOTH_CONNECT`. Add `POST_NOTIFICATIONS`, and what the companion
+- Permissions: `BLUETOOTH_CONNECT`, and the old `BLUETOOTH` (a normal permission, no prompt; an MIUI phone on Android 12 refused the serial channel without it, issue #469). Add `POST_NOTIFICATIONS`, and what the companion
   device setup and the background connection need, when the notification ships. And for JBL
   alone, `BLUETOOTH_SCAN` with `neverForLocation` (owner, 2026-10-15): most JBL models take
   their settings over Bluetooth LE, and when their LE side does not answer on the paired

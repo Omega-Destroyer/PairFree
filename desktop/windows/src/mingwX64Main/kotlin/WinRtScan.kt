@@ -8,6 +8,7 @@ import io.github.omegadestroyer.pairfree.protocol.jbl.JblAdvert
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblModel
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblScan
 import io.github.omegadestroyer.pairfree.protocol.qcy.QcyAdvert
+import io.github.omegadestroyer.pairfree.protocol.tozo.TozoAdvert
 import kotlinx.cinterop.ByteVar
 import kotlinx.cinterop.CFunction
 import kotlinx.cinterop.COpaquePointerVar
@@ -177,6 +178,28 @@ internal object LeScan {
             else "scan found vendor id ${result.advert.vendorId}, ${if (result.advert.hasBattery) "with" else "without"} batteries (${senders.size} sender${if (senders.size == 1) "" else "s"} of its adverts)",
         )
         return result
+    }
+
+    /**
+     * The product mark of paired TOZO earbuds from their advert (docs/tozo/PROTOCOL.md section 2): the advert that carries the paired address. Earbuds that are
+     * connected may not advertise, so the scan can end with nothing, as on Android; the session then works from the earbuds' answers.
+     */
+    suspend fun findTozoMark(address: String, log: (String) -> Unit): String? {
+        var mark: String? = null
+        var heard = 0
+        scan(SCAN_MS, log) { a ->
+            for ((company, data) in a.manufacturer) {
+                val advert = TozoAdvert.fromManufacturer(company, data) ?: continue
+                heard++
+                if (advert.address.equals(address, ignoreCase = true)) {
+                    mark = advert.mark
+                    return@scan true
+                }
+            }
+            false
+        }
+        log(if (mark == null) "scan heard $heard TOZO adverts, none of this pair" else "scan read the product mark of this pair's advert")
+        return mark
     }
 
     private val SENNHEISER_SERVICES = setOf("0000fdce-0000-1000-8000-00805f9b34fb", "0000fcfe-0000-1000-8000-00805f9b34fb", "63331337-23c1-11e5-b696-feff819cdc9f")

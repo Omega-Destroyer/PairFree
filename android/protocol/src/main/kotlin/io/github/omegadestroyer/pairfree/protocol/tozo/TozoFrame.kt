@@ -89,6 +89,13 @@ public class TozoAdvert(public val address: String, public val id: String, publi
             return null
         }
 
+        /**
+         * The advert of a scanner that hands over manufacturer data by company id (Windows, BlueZ) and not the raw record: TOZO's address bytes begin where a company
+         * id would, so the record is put back together as the scanner received it (length, 0xFF, the two id bytes, the data) and read by [parse].
+         */
+        public fun fromManufacturer(company: Int, data: ByteArray): TozoAdvert? =
+            parse(byteArrayOf((data.size + 3).toByte(), 0xFF.toByte(), company.toByte(), (company shr 8).toByte()) + data)
+
         private fun hex(b: Byte): String = (b.toInt() and 0xFF).toString(16).uppercase().padStart(2, '0')
     }
 }

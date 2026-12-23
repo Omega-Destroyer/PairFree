@@ -67,6 +67,17 @@ class TozoTest {
     }
 
     @Test
+    fun aScannerThatSplitsTheCompanyIdOffReadsTheSameAdvert() {
+        // Windows and BlueZ give the first two bytes as a company id (little endian) and the rest as its data.
+        val advert = TozoAdvert.fromManufacturer(0xBBAA, "CCDDEEFF0D57520E".hexBytes())!!
+        assertEquals("AA:BB:CC:DD:EE:FF", advert.address)
+        assertEquals("0D0E", advert.mark)
+        // Without a batch byte the field is nine bytes after the 0xFF, and the batch is not read.
+        assertEquals("0D", TozoAdvert.fromManufacturer(0xBBAA, "CCDDEEFF0D5752".hexBytes())!!.mark)
+        assertNull(TozoAdvert.fromManufacturer(0x004C, "1006".hexBytes()))
+    }
+
+    @Test
     fun theAdvertNamesTheProduct() {
         // A record as the app's scanner reads it: the manufacturer field holds the classic address, the id byte, "WR" and the batch.
         val record = "020106" + "0DFF" + "AABBCCDDEEFF" + "0D" + "5752" + "0E"

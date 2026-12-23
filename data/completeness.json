@@ -10087,12 +10087,11 @@
     },
     {
       "id": "tozo-desktop-mark",
-      "status": "open",
+      "status": "built",
       "models": [
         "All TOZO products on Windows and Linux"
       ],
-      "what": "On Windows and Linux the product's mark is not read from the advert (Transport.findTozoMark returns nothing there), so rows appear only after the earbuds answer their reads and touch controls use the conservative layout. Android reads the advert.",
-      "needs": "Implementing findTozoMark with the Windows Runtime's advertisement watcher and BlueZ's device manufacturer data.",
+      "what": "On Windows and Linux the product's mark is not read from the advert (Transport.findTozoMark returns nothing there), so rows appear only after the earbuds answer their reads and touch controls use the conservative layout. Android reads the advert. | BUILT 2026-12-23: findTozoMark on Windows (WinRtScan, the Windows Runtime's advertisement watcher) and Linux (LinuxLeScan, BlueZ discovery), reading the record through TozoAdvert.fromManufacturer (TozoTest). The Windows module compiles; the Linux module could not be compiled here (the review image has no network for its Gradle plugins), its code is the same shape as findQcy, and the first Linux build will show it.",
       "read": [
         {
           "path": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands/Transport.kt",

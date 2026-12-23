@@ -42,16 +42,16 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>TOZO OpenRhyme HR V10</td><td>000E</td><td>Jieli</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO NC2 01</td><td>01</td><td>Airoha</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO JS A1 010E</td><td>010E</td><td>Jieli</td><td>BLE</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO NC2 02</td><td>02</td><td>Airoha</td><td>Airoha SDK serial service (battery and noise control)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO NC2 02</td><td>02</td><td>Airoha</td><td>Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO HSC A1 020E</td><td>020E</td><td>Jieli</td><td>BLE</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO NC2Pro 03</td><td>03</td><td>Airoha</td><td>Airoha SDK serial service (battery and noise control)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO NC2Pro 03</td><td>03</td><td>Airoha</td><td>Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO H20</td><td>030E</td><td>Jieli</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO HSC A1 040E</td><td>040E</td><td>Jieli</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO T9 B 05</td><td>05</td><td>Airoha</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO XLX A1 050E</td><td>050E</td><td>JuXin</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO T9 S 06</td><td>06</td><td>Airoha</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO XLX T6 060E</td><td>060E</td><td>JuXin</td><td>BLE</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO NC2 C 07</td><td>07</td><td>Airoha</td><td>Airoha SDK serial service (battery and noise control)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO NC2 C 07</td><td>07</td><td>Airoha</td><td>Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO XLX T6S 070E</td><td>070E</td><td>JuXin</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO XLX T10 080E</td><td>080E</td><td>JuXin</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO XLX T10S 090E</td><td>090E</td><td>JuXin</td><td>BLE</td><td>Awaiting hardware test</td></tr>
@@ -62,16 +62,16 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>TOZO JLX AeroSound4</td><td>0E0E</td><td>Jieli</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO NC9 0F0E</td><td>0F0E</td><td>Bluetrum</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO WQ ZXL AeroSound4 100E</td><td>100E</td><td>BES</td><td>BLE</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO NC7 11</td><td>11</td><td>Airoha</td><td>Airoha SDK serial service (battery and noise control)</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO NC9 12</td><td>12</td><td>Airoha</td><td>Airoha SDK serial service (battery and noise control)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO NC7 11</td><td>11</td><td>Airoha</td><td>Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO NC9 12</td><td>12</td><td>Airoha</td><td>Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO HT3V2</td><td>120E</td><td>Jieli</td><td>BLE</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO NC9Plus</td><td>13</td><td>Airoha</td><td>Airoha SDK serial service (battery and noise control)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO NC9Plus</td><td>13</td><td>Airoha</td><td>Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO NC20 130E</td><td>130E</td><td>WuQi</td><td>BLE</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO NC7Pro</td><td>14</td><td>Airoha</td><td>Airoha SDK serial service (battery and noise control)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO NC7Pro</td><td>14</td><td>Airoha</td><td>Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO NC20Pro 140E</td><td>140E</td><td>WuQi</td><td>BLE</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO NC9Pro</td><td>15</td><td>Airoha</td><td>Airoha SDK serial service (battery and noise control)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO NC9Pro</td><td>15</td><td>Airoha</td><td>Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO AeroSound6Pro 150E</td><td>150E</td><td>WuQi</td><td>BLE</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO NC9ProMax</td><td>16</td><td>Airoha</td><td>Airoha SDK serial service (battery and noise control)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO NC9ProMax</td><td>16</td><td>Airoha</td><td>Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO NC9Pro 160E</td><td>160E</td><td>Bluetrum</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO PS E2Pro 170E</td><td>170E</td><td>Bluetrum</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO OpenX2Pro Domestic</td><td>180E</td><td>WuQi</td><td>BLE</td><td>Awaiting hardware test</td></tr>
@@ -100,40 +100,40 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>TOZO 2D0E</td><td>2D0E</td><td></td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO 2E0E</td><td>2E0E</td><td></td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO 300E</td><td>300E</td><td></td><td>BLE</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO T6</td><td>31</td><td>Airoha</td><td>Airoha SDK serial service (battery and noise control)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO T6</td><td>31</td><td>Airoha</td><td>Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO 310E</td><td>310E</td><td></td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO 320E</td><td>320E</td><td></td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO 360E</td><td>360E</td><td></td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO T18</td><td>37</td><td>Airoha</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO T18S</td><td>38</td><td>Airoha</td><td>BLE</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO T6S</td><td>39</td><td>Airoha</td><td>Airoha SDK serial service (battery and noise control)</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO T10S</td><td>40</td><td>Airoha</td><td>Airoha SDK serial service (battery and noise control)</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO T10</td><td>41</td><td>Airoha</td><td>Airoha SDK serial service (battery and noise control)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO T6S</td><td>39</td><td>Airoha</td><td>Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO T10S</td><td>40</td><td>Airoha</td><td>Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO T10</td><td>41</td><td>Airoha</td><td>Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO T6</td><td>44</td><td>Airoha</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO TJ X1</td><td>45</td><td>Airoha</td><td>BLE</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO LD T20 46</td><td>46</td><td>TianJie</td><td>Airoha SDK serial service (battery and noise control)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO LD T20 46</td><td>46</td><td>TianJie</td><td>Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO TJ T12</td><td>47</td><td>Airoha</td><td>BLE</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO T10</td><td>49</td><td>Airoha</td><td>Airoha SDK serial service (battery and noise control)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO T10</td><td>49</td><td>Airoha</td><td>Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO T12</td><td>50</td><td>Airoha</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO G1 51</td><td>51</td><td>YX</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO G1 52</td><td>52</td><td>JuXin</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO T12 53</td><td>53</td><td>YX</td><td>BLE</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO G1S 55</td><td>55</td><td>JuXin</td><td>BLE (JuXin service, not built)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO G1S 55</td><td>55</td><td>JuXin</td><td>BLE (JuXin service: batteries, touch buttons, equalizer, game mode)</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO T6S Temp</td><td>58</td><td>Airoha</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO A1 61</td><td>61</td><td>JuXin</td><td>BLE</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO T9S 62</td><td>62</td><td>JuXin</td><td>BLE (JuXin service, not built)</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO T6U</td><td>63</td><td>Airoha</td><td>Airoha SDK serial service (battery and noise control)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO T9S 62</td><td>62</td><td>JuXin</td><td>BLE (JuXin service: batteries, touch buttons, equalizer, game mode)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO T6U</td><td>63</td><td>Airoha</td><td>Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO T6U</td><td>64</td><td>Airoha</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO T10</td><td>65</td><td>YX</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO AgileDots 66</td><td>66</td><td>JuXin</td><td>BLE</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO T10U</td><td>67</td><td>Airoha</td><td>Airoha SDK serial service (battery and noise control)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO T10U</td><td>67</td><td>Airoha</td><td>Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO T18B</td><td>69</td><td>Airoha</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO NC9</td><td>6B</td><td>WuQi</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO T10UAI</td><td>6D</td><td>Airoha</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO HT1</td><td>70</td><td>Airoha</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO TJ TonalPods</td><td>71</td><td>Airoha</td><td>BLE</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO T9</td><td>72</td><td>JuXin</td><td>BLE (JuXin service, not built)</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO NC2 Pro 73</td><td>73</td><td>Airoha</td><td>Airoha SDK serial service (battery and noise control)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO T9</td><td>72</td><td>JuXin</td><td>BLE (JuXin service: batteries, touch buttons, equalizer, game mode)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO NC2 Pro 73</td><td>73</td><td>Airoha</td><td>Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO T12U</td><td>74</td><td>Airoha</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO T6</td><td>75</td><td>BES</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO T12miniUAI</td><td>76</td><td>Airoha</td><td>BLE</td><td>Awaiting hardware test</td></tr>
@@ -151,11 +151,11 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>TOZO T6U89</td><td>89</td><td>Airoha</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO T10U8A</td><td>8A</td><td>Airoha</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO RY Openbuds</td><td>8B</td><td>Realtek</td><td>BLE</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO HG NC7</td><td>8C</td><td>Airoha</td><td>Airoha SDK serial service (battery and noise control)</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO HG NC9</td><td>8D</td><td>Airoha</td><td>Airoha SDK serial service (battery and noise control)</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO HG NC9Plus</td><td>8E</td><td>Airoha</td><td>Airoha SDK serial service (battery and noise control)</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO HG NC7Pro</td><td>8F</td><td>Airoha</td><td>Airoha SDK serial service (battery and noise control)</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO HG NC9Pro</td><td>90</td><td>Airoha</td><td>Airoha SDK serial service (battery and noise control)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO HG NC7</td><td>8C</td><td>Airoha</td><td>Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO HG NC9</td><td>8D</td><td>Airoha</td><td>Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO HG NC9Plus</td><td>8E</td><td>Airoha</td><td>Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO HG NC7Pro</td><td>8F</td><td>Airoha</td><td>Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO HG NC9Pro</td><td>90</td><td>Airoha</td><td>Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO NC991</td><td>91</td><td>WuQi</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO OpenRealOTA</td><td>92</td><td>JuXin</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO NC9Pro</td><td>93</td><td>WuQi</td><td>BLE</td><td>Awaiting hardware test</td></tr>
@@ -176,8 +176,8 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>TOZO A4</td><td>A4</td><td></td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO T6A5</td><td>A5</td><td>Airoha</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO T10A6</td><td>A6</td><td>Airoha</td><td>BLE</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO HG NC7 A8</td><td>A8</td><td>Airoha</td><td>Airoha SDK serial service (battery and noise control)</td><td>Awaiting hardware test</td></tr>
-<tr><td>TOZO HG NC7Pro A9</td><td>A9</td><td>Airoha</td><td>Airoha SDK serial service (battery and noise control)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO HG NC7 A8</td><td>A8</td><td>Airoha</td><td>Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)</td><td>Awaiting hardware test</td></tr>
+<tr><td>TOZO HG NC7Pro A9</td><td>A9</td><td>Airoha</td><td>Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO T12SAA</td><td>AA</td><td>Airoha</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO T21</td><td>AB</td><td>Airoha</td><td>BLE</td><td>Awaiting hardware test</td></tr>
 <tr><td>TOZO JX NC3</td><td>AC</td><td>BES</td><td>BLE</td><td>Awaiting hardware test</td></tr>

@@ -162,7 +162,7 @@ public class TozoAirohaTalk private constructor(private val model: TozoModel?, p
         val v = variant ?: return emptyList()
         if (p.size < 10) return emptyList()
         val list = ArrayList<Pair<Int, Int>>()
-        for (side in 0..1) for ((i, g) in GESTURE_ORDER.withIndex()) list += (g + side) to airohaAction(p[side * 5 + i].toInt() and 0xFF)
+        for (side in 0..1) for ((i, g) in TozoTouch.GESTURE_ORDER.withIndex()) list += (g + side) to TozoTouch.deviceAction(p[side * 5 + i].toInt() and 0xFF)
         val f = JblAirohaGesture.write(v, true, agentRight, gestures, keyId, list, SKULLCANDY_AIROHA_GESTURE_VARIANTS)
         flow = f
         return listOfNotNull(f.start()?.also { own += it })
@@ -308,9 +308,7 @@ public class TozoAirohaTalk private constructor(private val model: TozoModel?, p
         gestures.clear()
         gestures += f.gestures
         // `HeadsetAirohaControl` onRead: the actions by `DataUtil.getTouchActionByteValue`, left from the odd gestures, right from the even
-        val reply = ByteArray(10)
-        for (side in 0..1) for ((i, g) in GESTURE_ORDER.withIndex()) reply[side * 5 + i] = tozoAction(gestures[g + side] ?: 0).toByte()
-        return feedInner(TozoCommands.GET_DEVICE_BUTTON_CONFIG, reply)
+        return feedInner(TozoCommands.GET_DEVICE_BUTTON_CONFIG, TozoTouch.entity(gestures))
     }
 
     /**
@@ -404,38 +402,5 @@ public class TozoAirohaTalk private constructor(private val model: TozoModel?, p
 
         /** The custom curve's category in Airoha's equalizer (`setEQSetting(101, ...)`). */
         const val CUSTOM_EQ = 101
-
-        /** The gestures of the entity's actions 0 to 3 on the left earbud (the right one's are one more): single, double, long, triple (`setTouch`). */
-        val GESTURE_ORDER = intArrayOf(1, 3, 7, 5)
-
-        /** `DataUtil.getTouchActionByteValue`: Airoha's action to the screens' code. */
-        fun tozoAction(a: Int): Int = when (a) {
-            1 -> 5
-            2 -> 6
-            3, 5 -> 8
-            6 -> 2
-            7 -> 3
-            8 -> 1
-            10 -> 10
-            100 -> 7
-            160 -> 4
-            209 -> 255
-            else -> 0
-        }
-
-        /** `DataUtil.getTouchActionIntValue`: the screens' code to Airoha's action. */
-        fun airohaAction(b: Int): Int = when (b) {
-            0 -> 0
-            5 -> 1
-            6 -> 2
-            2 -> 6
-            3 -> 7
-            1 -> 8
-            4 -> 160
-            8 -> 3
-            7 -> 100
-            10 -> 10
-            else -> 209
-        }
     }
 }

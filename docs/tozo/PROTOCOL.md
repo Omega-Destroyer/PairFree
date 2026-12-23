@@ -71,6 +71,20 @@ The app gives these products no protocol of their own: `AirohaBlemanager` takes 
 
 Next stages (data/completeness.json): the case state above and the firmware version (the SDK reads it through its firmware-update information, which PairFree leaves alone).
 
+### 10.2 JuXin's stack (built 2026-12-23)
+
+The server's list puts three products on it: the T9 (mark `72`), the T9S (`62`) and the Gaming Pods (`55`), all on JuXin chips (3019E, 3015E). The channel is BLE: service `faa0`, written on `faa1` (with a response: the library's write type 2) and notified on `faa2`; the app asks for an MTU of 517. `JuXinBlemanager` takes the unified commands and turns the ones it supports into the vendor library's calls (`com.chuangyi.lib.bo.BleInterface`, `BleInterfaceService`, `HeadsetJuxinControl`), and `TozoJuxinTalk` does the same around a `TozoSession`. A frame is `AA` (sent) or `A5` (received), the opcode, the payload's length, the payload and the low byte of the sum of every byte before it.
+
+| Opcode | Request | Reply payload |
+|---|---|---|
+| `14`, `15` | battery of the left, of the right earbud | the level, one byte (two replies can arrive in one notification; the library takes them apart) |
+| `66` | firmware versions | `<b> <v1:2> <v2:2>`: each version is a nibble, a nibble and a byte (`x.y.zz`), the left's then the right's |
+| `19` and `12` | game mode read, and write with `00` or `01` | the state; a write's reply is not checked, the read-back is |
+| `39` and `38` | touch buttons read, and write | pairs of gesture and action; a write sends only the gestures whose action is not 209, and its reply `01` is the acknowledgement |
+| `42` and `41` | equalizer read, and write (80 bytes) | ten bands of eight bytes: frequency, gain in tenths of a dB plus 120, Q in tenths, filter type 1, each two bytes low byte first |
+
+The gestures are numbered as on the Airoha stack (1 left single, 2 right single, 3 and 4 double, 5 and 6 long, 7 and 8 triple) and the actions go through the same two tables (`DataUtil.getTouchActionIntValue` and `getTouchActionByteValue`), so the unified session's rows are the same. The equalizer write takes the unified frame's ten gains on the app's base frequencies and Qs (`HeadsetDataEncoder`; the frame's own Q bytes are not used). The library also holds opcodes `70` to `75` for a noise-cancelling model, level and depth, which the app's JuXin control never calls (`HeadsetJuxinControl.getAnc` and `setAnc` are empty), and `67` to `69` for the firmware update, which PairFree never sends. Opcode `17` (device information) is read by the library and not by the app's JuXin control.
+
 ## 11. The charging case, speakers and the cloud
 
 The smart charging case is a second BLE device with its own link (`DeviceType.CHARGING_BOX`; service `000001ff-3c17-d293-8e48-14fe2e4da212`), commands `01xx`, `11xx` and `21xx` for its battery, screen, clock, language and wallpapers and the audio transfer of the wallpapers. checked: `TOZOBleControlImpl.findDeviceAndAddSendDataTask` writes to the manager of one `DeviceType`, so a second link is needed, and PairFree's conversation carries one channel per pair of earbuds. The 8 speakers are held back (owner, 2026-10-30). The voice assistants, live translation and the voice button (`1023`) need TOZO's servers and an account. Power off (`1010`) is in the speakers' function table only.

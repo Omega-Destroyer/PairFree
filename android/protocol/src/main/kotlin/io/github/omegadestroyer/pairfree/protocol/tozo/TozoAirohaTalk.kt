@@ -1,5 +1,6 @@
 package io.github.omegadestroyer.pairfree.protocol.tozo
 
+import io.github.omegadestroyer.pairfree.protocol.BandEq
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Fed
@@ -7,7 +8,10 @@ import io.github.omegadestroyer.pairfree.protocol.Pacing
 import io.github.omegadestroyer.pairfree.protocol.SessionTalk
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
+import io.github.omegadestroyer.pairfree.protocol.airoha.AirohaPeq
+import io.github.omegadestroyer.pairfree.protocol.jbl.JblAirohaEq
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblAirohaGesture
+import io.github.omegadestroyer.pairfree.protocol.jbl.JblEqBand
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
 import io.github.omegadestroyer.pairfree.protocol.jbl.RaceChip
 import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
@@ -22,14 +26,15 @@ import kotlin.math.roundToInt
  * issue and turns the few it supports into Airoha SDK calls (`HeadsetAirohaControl`), and the replies back into the unified answers. This session does the same around a [TozoSession]: the
  * screens, rows and the equalizer's words are the unified session's; what goes over the wire is RACE, built as the SDK's AB1562 stages build it (`libmmi1562`).
  *
- * Supported here, as in the app: the batteries, the noise mode, the custom pattern's strength and the touch buttons (`getGestureStatus` and `setGestureStatus`, the key map flow of [JblAirohaGesture]
+ * Supported here, as in the app: the batteries, the noise mode, the custom pattern's strength, the equalizer's ten bands and the touch buttons (`getGestureStatus` and `setGestureStatus`, the key map flow of [JblAirohaGesture]
  * with the tables of Airoha's own SDK, which are the ones TOZO's app carries). Every other read of the unified session is dropped, as the app's manager answers only these.
  */
-public class TozoAirohaTalk(model: TozoModel?) : SessionTalk<RacePacket>() {
-    private val inner = TozoSession(model)
+public class TozoAirohaTalk private constructor(private val model: TozoModel?, private val inner: TozoSession) : SessionTalk<RacePacket>(), BandEq by inner {
+    public constructor(model: TozoModel?) : this(model, TozoSession(model))
 
     override val state: EarbudState get() = inner.state
     override val groups: List<SettingGroup> get() = inner.groups
+    override val eq: Any? get() = inner.eq
     override val pacing: Pacing = Pacing(replyMs = 1500, gapMs = 100, startGapMs = 100, resends = 1)
 
     private val parser = RaceParser()
@@ -53,13 +58,50 @@ public class TozoAirohaTalk(model: TozoModel?) : SessionTalk<RacePacket>() {
     private var keyId: Int? = null
     private val gestures = HashMap<Int, Int>()
 
+    // The equalizer: the flow under way (a write, or a read of what the earbuds hold). Only one flow runs at a time, as the SDK's calls do; the others wait their turn.
+    private var eqFlow: JblAirohaEq? = null
+    private var eqReading = false
+    private val waiting = ArrayDeque<Pair<String, () -> List<RacePacket>>>()
+
+    private val busy: Boolean get() = flow != null || eqFlow != null
+
+    /** Runs [begin] now, or after the flow under way: a read of a kind already waiting or running is dropped (a write's read-back is the write's own result). */
+    private fun launch(kind: String, begin: () -> List<RacePacket>): List<RacePacket> {
+        // the latest write is the one that counts
+        if (kind.startsWith("write")) waiting.removeAll { it.first == kind }
+        if (!busy) {
+            val first = begin()
+            runningKind = if (busy) kind else null
+            return first
+        }
+        if (kind.startsWith("read") && (waiting.any { it.first == kind } || kind == runningKind)) return emptyList()
+        waiting += kind to begin
+        return emptyList()
+    }
+
+    private var runningKind: String? = null
+
+    /** A flow has ended: starts the next one that waits, whose first frames go out through the outbox. */
+    private fun next() {
+        runningKind = null
+        while (!busy) {
+            val (kind, begin) = waiting.removeFirstOrNull() ?: return
+            runningKind = kind
+            val first = begin()
+            outbox += first
+            if (busy) return
+            runningKind = null
+        }
+    }
+
     private fun own(p: RacePacket): RacePacket = p.also { own += it }
 
     // ---- what to send
 
     override fun start(): List<RacePacket> = buildList {
         add(own(RacePacket.of(JblRace.PUSH_STATUS, 1)))
-        addAll(inner.start().flatMap(::translate))
+        // the buttons' key map is read before the equalizer's curve: the flows run one at a time
+        addAll(inner.start().sortedBy { if (TozoFrame.cmdOf(it) == TozoCommands.GET_DEVICE_BUTTON_CONFIG) 0 else 1 }.flatMap(::translate))
     }.distinct()
 
     override fun poll(): List<RacePacket> = translate(TozoFrame.encode(TozoCommands.GET_DEVICE_BATTERY_LEVEL))
@@ -72,7 +114,8 @@ public class TozoAirohaTalk(model: TozoModel?) : SessionTalk<RacePacket>() {
 
     override fun answers(sent: RacePacket, got: Any): Boolean = got is RacePacket &&
         if (sent.id == JblRace.RELAY) got.id == JblRace.RELAY
-        else got.type == JblRace.TYPE_RESPONSE && got.id == sent.id && (sent.module == -1 || sent.module == got.module)
+        // the earbuds answer some steps of the equalizer's flow with an indication, which the SDK's stages take as well
+        else (got.type == JblRace.TYPE_RESPONSE || got.type == JblRace.TYPE_INDICATION) && got.id == sent.id && (sent.module == -1 || sent.module == got.module)
 
     override fun takeOutbox(): List<RacePacket> = outbox.toList().also { outbox.clear() }
 
@@ -96,15 +139,16 @@ public class TozoAirohaTalk(model: TozoModel?) : SessionTalk<RacePacket>() {
             TozoCommands.SET_DSP_LEISURE_MODE_ONOFF -> mode(if (on(0)) 4 else 0, 0)
             TozoCommands.SET_DSP_CUSTOM_ANC_ONOFF -> mode(5, 0)
             TozoCommands.SET_DSP_CUSTOM_ANC_LEVEL -> if (p.isEmpty()) emptyList() else mode(5, p[0].toInt() / 2)
-            TozoCommands.GET_DEVICE_BUTTON_CONFIG -> readButtons()
-            TozoCommands.SET_DEVICE_BUTTON_CONFIG -> writeButtons(p)
+            TozoCommands.GET_DEVICE_BUTTON_CONFIG -> launch("read-buttons") { readButtons() }
+            TozoCommands.SET_DEVICE_BUTTON_CONFIG -> launch("write-buttons") { writeButtons(p) }
+            TozoCommands.GET_DSP_EQ_10_BAND_GAIN -> launch("read-eq") { readEq() }
+            TozoCommands.SET_DSP_EQ_10_BAND_GAIN_FOR_AIROHA -> if (p.size < 21) emptyList() else launch("write-eq") { writeEq(p) }
             else -> emptyList()
         }
     }
 
     /** `getGestureStatus(255)`: the key maps of both earbuds, unless a flow is under way (a write's read-back is the write's own result). */
     private fun readButtons(): List<RacePacket> {
-        if (flow != null) return emptyList()
         val f = JblAirohaGesture.read(RaceChip.AB1562, null, true, SKULLCANDY_AIROHA_GESTURE_VARIANTS)
         flow = f
         return listOfNotNull(f.start()?.also { own += it })
@@ -116,12 +160,43 @@ public class TozoAirohaTalk(model: TozoModel?) : SessionTalk<RacePacket>() {
      */
     private fun writeButtons(p: ByteArray): List<RacePacket> {
         val v = variant ?: return emptyList()
-        if (flow != null || p.size < 10) return emptyList()
+        if (p.size < 10) return emptyList()
         val list = ArrayList<Pair<Int, Int>>()
         for (side in 0..1) for ((i, g) in GESTURE_ORDER.withIndex()) list += (g + side) to airohaAction(p[side * 5 + i].toInt() and 0xFF)
         val f = JblAirohaGesture.write(v, true, agentRight, gestures, keyId, list, SKULLCANDY_AIROHA_GESTURE_VARIANTS)
         flow = f
         return listOfNotNull(f.start()?.also { own += it })
+    }
+
+    /**
+     * `getEq`: `getAllEQSettings` as the SDK reads it for the AB1562 (the PEQ group and its custom curve, [JblAirohaEq.readBack]); what it holds goes to the screens as the ten gains and Qs. A read that
+     * finds no custom curve of ten bands shows the zeros the app's own handler shows when the read does not give ten bands.
+     */
+    private fun readEq(): List<RacePacket> {
+        val f = JblAirohaEq.readBack(RaceChip.AB1562, true, null, AirohaPeq.Library.PEQ)
+        eqFlow = f
+        eqReading = true
+        return f.start().onEach { own += it }
+    }
+
+    /**
+     * `setEq` (`HeadsetAirohaControl`): ten gains of the unified frame (tenths of a dB) on the app's base frequencies and Qs become the custom curve, category 101, written as the SDK writes a PEQ
+     * curve; gains that are all 0 are `setEQSetting(1, null)`, the earbuds' first group. The marks 49 and 64 add their own curve to the user's (`EqConvertAdapter.convertSet`).
+     */
+    private fun writeEq(p: ByteArray): List<RacePacket> {
+        val gains = List(10) { p[it].toInt() }
+        val f = if (gains.all { it == 0 }) {
+            JblAirohaEq.of(RaceChip.AB1562, true, null, 0, emptyList(), 0f, AirohaPeq.Library.PEQ, selectOnly = true)
+        } else {
+            val extra = TozoEq.stackExtra(model?.mark)
+            val bands = List(10) { i ->
+                JblEqBand(2, (extra?.hz?.get(i) ?: TozoEq.BASE_HZ[i]).toFloat(), (gains[i] + (extra?.gainTenths?.get(i) ?: 0)) / 10f, (extra?.qTenths?.get(i) ?: TozoEq.BASE_Q_TENTHS[i]) / 10f)
+            }
+            JblAirohaEq.of(RaceChip.AB1562, true, null, CUSTOM_EQ, bands, 0f, AirohaPeq.Library.PEQ)
+        } ?: return emptyList()
+        eqFlow = f
+        eqReading = false
+        return f.start().onEach { own += it }
     }
 
     /**
@@ -158,6 +233,26 @@ public class TozoAirohaTalk(model: TozoModel?) : SessionTalk<RacePacket>() {
         return out
     }
 
+    // ---- the equalizer: the unified session's bands and presets, written as the SDK writes them
+
+    /** The frames of the unified session's equalizer writes as RACE; what waits for the flow under way goes out later, through the outbox. */
+    private fun eqOut(frames: List<ByteArray>?): List<ByteArray>? {
+        frames ?: return null
+        val out = frames.flatMap(::translate)
+        readBacks += inner.takeReadBacks().flatMap(::translate)
+        return out.map { it.bytes() }
+    }
+
+    override fun eqPresetFrames(name: String): List<ByteArray>? = eqOut(inner.eqPresetFrames(name))
+
+    override fun eqPresetFrames(name: String, preampDb: Int): List<ByteArray>? = eqOut(inner.eqPresetFrames(name, preampDb))
+
+    override fun eqCustomFrames(gains: List<Int>): List<ByteArray>? = eqOut(inner.eqCustomFrames(gains))
+
+    override fun eqCustomFrames(gains: List<Int>, preampDb: Int): List<ByteArray>? = eqOut(inner.eqCustomFrames(gains, preampDb))
+
+    override fun eqCustomFramesDb(gains: List<Double>, preampDb: Int): List<ByteArray>? = eqOut(inner.eqCustomFramesDb(gains, preampDb))
+
     // ---- what arrives
 
     override fun feed(bytes: ByteArray): Fed {
@@ -165,24 +260,48 @@ public class TozoAirohaTalk(model: TozoModel?) : SessionTalk<RacePacket>() {
         var changed = false
         val answers = mutableListOf<Any>()
         for (p in parser.feed(bytes)) {
-            guarded { if (buttons(p)) changed = true }
+            guarded { if (flows(p)) changed = true }
             guarded { if (apply(p)) changed = true }
             answers += p
         }
         return Fed(changed, answers)
     }
 
-    /** Gives [p] to the key map flow when it answers its step; at the end of a read the buttons go to the unified session as a reply of the entity's layout. */
-    private fun buttons(p: RacePacket): Boolean {
-        val f = flow ?: return false
-        if (f.done || f.failed) return false
-        if (!f.receive(p) { own += it; outbox += it }) return false
-        if (f.failed) {
-            flow = null
-            return false
+    /** Gives [p] to the flow under way when it answers its step; a finished flow's result goes to the unified session, and the next waiting flow starts. */
+    private fun flows(p: RacePacket): Boolean {
+        // the noise mode's reads are not the flows' answers (the equalizer's read asks module 0 of the same command)
+        if (p.id == JblRace.MMI_GET && (p.module == MODULE_ANC || p.module == MODULE_GAIN)) return false
+        var changed = false
+        flow?.let { f ->
+            if (!f.done && !f.failed && f.receive(p) { own += it; outbox += it }) {
+                if (f.failed) {
+                    flow = null
+                    next()
+                } else if (f.done) {
+                    flow = null
+                    changed = touched(f)
+                    next()
+                }
+            }
+            return changed
         }
-        if (!f.done) return false
-        flow = null
+        eqFlow?.let { f ->
+            if (!f.done && !f.failed && f.receive(p) { own += it; outbox += it }) {
+                if (f.failed) {
+                    eqFlow = null
+                    next()
+                } else if (f.done) {
+                    eqFlow = null
+                    changed = if (eqReading) equalizer(f) else false
+                    next()
+                }
+            }
+        }
+        return changed
+    }
+
+    /** A finished key map read: the actions go to the unified session as a reply of the entity's layout. */
+    private fun touched(f: JblAirohaGesture): Boolean {
         if (f.gestures.isEmpty()) return false
         variant = f.name
         f.keyId?.let { keyId = it }
@@ -192,6 +311,23 @@ public class TozoAirohaTalk(model: TozoModel?) : SessionTalk<RacePacket>() {
         val reply = ByteArray(10)
         for (side in 0..1) for ((i, g) in GESTURE_ORDER.withIndex()) reply[side * 5 + i] = tozoAction(gestures[g + side] ?: 0).toByte()
         return feedInner(TozoCommands.GET_DEVICE_BUTTON_CONFIG, reply)
+    }
+
+    /**
+     * A finished equalizer read, as `getEq` hands it over: the custom curve's ten bands, less the extra curve of the marks that add one (`EqConvertAdapter.convertGet`), as gains and Qs in tenths. Where the
+     * earbuds hold no ten-band custom curve the app's handler gives zeros.
+     */
+    private fun equalizer(f: JblAirohaEq): Boolean {
+        val held = f.held
+        val bands = if (held != null && held.custom && held.bands.size >= 10) held.bands.take(10) else null
+        val extra = TozoEq.stackExtra(model?.mark)
+        val out = ByteArray(20)
+        for (i in 0 until 10) {
+            val b = bands?.get(i)
+            out[i] = (if (b == null) 0 else (b.gainDb * 10f).roundToInt() - (extra?.gainTenths?.get(i) ?: 0)).coerceIn(-128, 127).toByte()
+            out[10 + i] = (if (b == null) 0 else (extra?.qTenths?.get(i) ?: (b.q * 10f).roundToInt())).coerceIn(0, 255).toByte()
+        }
+        return feedInner(TozoCommands.GET_DSP_EQ_10_BAND_GAIN, out)
     }
 
     private fun u8(d: ByteArray, at: Int): Int = d[at].toInt() and 0xFF
@@ -265,6 +401,9 @@ public class TozoAirohaTalk(model: TozoModel?) : SessionTalk<RacePacket>() {
         const val OFF = 0x0B
         const val ON = 0x0A
         const val GAIN = 0x0F
+
+        /** The custom curve's category in Airoha's equalizer (`setEQSetting(101, ...)`). */
+        const val CUSTOM_EQ = 101
 
         /** The gestures of the entity's actions 0 to 3 on the left earbud (the right one's are one more): single, double, long, triple (`setTouch`). */
         val GESTURE_ORDER = intArrayOf(1, 3, 7, 5)

@@ -12,6 +12,7 @@ import io.github.omegadestroyer.pairfree.protocol.Form
 import io.github.omegadestroyer.pairfree.protocol.Model
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
 import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
+import io.github.omegadestroyer.pairfree.protocol.jbl.RaceParser
 import io.github.omegadestroyer.pairfree.protocol.tozo.TozoAirohaTalk
 import io.github.omegadestroyer.pairfree.protocol.tozo.TozoModel
 import io.github.omegadestroyer.pairfree.protocol.tozo.TozoModels
@@ -227,7 +228,19 @@ private class TozoDriver(host: DriverHost, val shared: TozoEitherDriver) : TalkD
 private class TozoAirohaDriver(host: DriverHost, val shared: TozoEitherDriver) : TalkDriver<RacePacket, TozoAirohaTalk>(host) {
     override fun talk(opened: ControlLink): TozoAirohaTalk = TozoAirohaTalk(shared.product)
 
-    override fun eqSource(device: Paired, model: Model?): EqSource? = null
+    override fun eqSource(device: Paired, model: Model?): EqSource? {
+        val eq = talk?.takeIf { it.eqBandsHz.isNotEmpty() && it.eqReport != null } ?: return null
+        val target = BandEqTarget(eq)
+        return EqSource(eq.eqPresetNames to eq.eqBandsHz, target.layout, target) { existing -> eq.eqReport?.let { target.reportedAs(it, existing) } }
+    }
+
+    /** The first frames of the curve's flow (the later steps follow as the earbuds answer), as RACE. */
+    override fun sendEq(frames: List<ByteArray>) {
+        val current = talk ?: return
+        if (!host.connected) return
+        val parser = RaceParser()
+        if (send(current, frames.flatMap { parser.feed(it) }, reads = emptyList(), replaces = EQ_WRITE)) publish(current)
+    }
 
     override fun report(info: ReportInfo): String? {
         val current = talk ?: return null

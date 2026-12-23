@@ -38,6 +38,18 @@ public object TozoEq {
         return standard(gainsTenths, qTenths, save) + container
     }
 
+    /**
+     * What `EqConvertAdapter.convertSet` swaps in for two marks on the Airoha SDK stack (the T10, mark 49, and the T6U, mark 64): their own band frequencies and Qs, and a gain added to each
+     * of the user's; `convertGet` takes it off again. Every other mark's curve is the user's on the app's base bands.
+     */
+    public class StackExtra(public val hz: List<Int>, public val gainTenths: List<Int>, public val qTenths: List<Int>)
+
+    public fun stackExtra(mark: String?): StackExtra? = when (mark) {
+        "49" -> StackExtra(TozoTables.eq_extra_49_freq, TozoTables.eq_extra_49_gain, TozoTables.eq_extra_49_q)
+        "64" -> StackExtra(TozoTables.eq_extra_64_freq, TozoTables.eq_extra_64_gain, TozoTables.eq_extra_64_q)
+        else -> null
+    }
+
     /** `1018`: the save flag, then each band's frequency (two bytes, little-endian), gain in tenths of a dB and Q as a byte. */
     public fun senior(freqs: List<Int>, gainsTenths: List<Int>, q: List<Int>, save: Boolean = true): ByteArray {
         var out = byteArrayOf(if (save) 1 else 0)

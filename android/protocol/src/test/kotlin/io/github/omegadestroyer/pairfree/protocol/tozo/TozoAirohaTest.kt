@@ -85,6 +85,15 @@ class TozoAirohaTest {
         else -> null
     }
 
+    /** Answers whatever the flows ask with empty replies until none is left (a flow that cannot make sense of them ends). */
+    private fun settle(t: TozoAirohaTalk) {
+        repeat(30) {
+            val out = t.takeOutbox()
+            if (out.isEmpty()) return
+            for (p in out) t.feed(RacePacket(p.id, ByteArray(6), JblRace.TYPE_RESPONSE).bytes())
+        }
+    }
+
     @Test
     fun theTouchButtonsAreReadFromBothEarbudsAndWrittenBackAsTheSdkDoes() {
         val t = talk()
@@ -98,6 +107,8 @@ class TozoAirohaTest {
         t.feed(RacePacket(JblRace.KEYMAP_GET, entry(0, 83, 8) + entry(5, 90, 8) + entry(3, 148, 2046) + entry(6, 91, 8), JblRace.TYPE_RESPONSE).bytes())
         assertEquals(listOf(JblRace.RELAY), t.takeOutbox().map { it.id })
         t.feed(relayed(RacePacket(JblRace.KEYMAP_GET, entry(0, 10, 16844664), JblRace.TYPE_RESPONSE)).bytes())
+        // the equalizer's read waits for the key maps and starts next; an error answer ends it (the flows run one at a time)
+        settle(t)
         assertEquals("play_pause", row(t, "tozo_touch_left_single"))
         assertEquals("next", row(t, "tozo_touch_left_double"))
         assertEquals("previous", row(t, "tozo_touch_left_triple"))
@@ -117,6 +128,104 @@ class TozoAirohaTest {
         assertEquals(JblRace.RELAY, relayedSet.id)
         assertTrue(t.allowed(relayedSet))
         assertEquals("previous", row(t, "tozo_touch_left_double"))
+    }
+
+    /** Earbuds that keep what they are given: NV keys, the PEQ group chosen, and the partner behind the relay. */
+    private class Earbuds {
+        // the factory state of the PEQ: one audio path naming the subset, one stock group in it
+        val nv = hashMapOf(
+            JblRace.PEQ_AUDIO_PATH to byteArrayOf(1, 0, 0, 0, JblRace.PEQ_GROUP_BASE.toByte(), (JblRace.PEQ_GROUP_BASE shr 8).toByte()),
+            JblRace.PEQ_GROUP_BASE to byteArrayOf(1, 0, 1, 0, 0, 0, JblRace.PEQ_COEF_BASE.toByte(), (JblRace.PEQ_COEF_BASE shr 8).toByte()),
+        )
+        var index = 1
+        val seen = ArrayList<RacePacket>()
+
+        fun u16(d: ByteArray, at: Int) = (d[at].toInt() and 0xFF) or ((d[at + 1].toInt() and 0xFF) shl 8)
+
+        fun answer(p: RacePacket): RacePacket? = when (p.id) {
+            JblRace.NV_WRITE -> {
+                nv[u16(p.payload, 0)] = p.payload.copyOfRange(2, p.payload.size)
+                RacePacket(p.id, byteArrayOf(0), JblRace.TYPE_RESPONSE)
+            }
+            JblRace.NV_READ -> {
+                val data = nv[u16(p.payload, 0)] ?: ByteArray(0)
+                RacePacket(p.id, byteArrayOf(data.size.toByte(), (data.size shr 8).toByte()) + data, JblRace.TYPE_RESPONSE)
+            }
+            JblRace.MMI_SET -> {
+                index = p.payload[2].toInt()
+                RacePacket(p.id, byteArrayOf(p.payload[0], p.payload[1], 0), JblRace.TYPE_RESPONSE)
+            }
+            JblRace.MMI_GET -> RacePacket(p.id, byteArrayOf(p.payload[0], p.payload[1], 0, if (p.payload[0].toInt() == 0) index.toByte() else 0, 0, 0), JblRace.TYPE_RESPONSE)
+            JblRace.RELAY_DST -> RacePacket(p.id, byteArrayOf(5, 1), JblRace.TYPE_RESPONSE)
+            JblRace.PEQ_SYNC_UI -> null
+            JblRace.RELAY -> {
+                val raw = p.payload.copyOfRange(2, p.payload.size)
+                val n = u16(raw, 2)
+                val inner = RacePacket(u16(raw, 4), raw.copyOfRange(6, 4 + n))
+                answer(inner)?.let { RacePacket(JblRace.RELAY, byteArrayOf(5, 1) + it.bytes(), JblRace.TYPE_INDICATION) }
+            }
+            else -> RacePacket(p.id, byteArrayOf(0), JblRace.TYPE_RESPONSE)
+        }
+    }
+
+    /** Runs [first] and everything the talk sends after it against [e] until nothing is left to send. */
+    private fun run(t: TozoAirohaTalk, e: Earbuds, first: List<RacePacket>) {
+        var queue = first
+        repeat(400) {
+            if (queue.isEmpty()) queue = t.takeOutbox()
+            if (queue.isEmpty()) return
+            val p = queue.first()
+            queue = queue.drop(1)
+            e.seen += p
+            assertTrue(t.allowed(p), p.toString())
+            e.answer(p)?.let { t.feed(it.bytes()) }
+        }
+        error("the flows did not end")
+    }
+
+    private fun eqValues(t: TozoAirohaTalk) = t.eqReport!!.gainsDb!!
+
+    @Test
+    fun theEqualizerCurveIsWrittenAsTheSdkWritesAPeqCurveAndReadBack() {
+        val t = talk()
+        val e = Earbuds()
+        run(t, e, t.start())
+        val gains = listOf(2.0, 1.0, 0.0, -1.0, -2.0, 0.5, 0.0, 1.5, -0.5, 3.0)
+        val frames = t.eqCustomFramesDb(gains, 0)!!
+        assertTrue(frames.isNotEmpty())
+        val parser = io.github.omegadestroyer.pairfree.protocol.jbl.RaceParser()
+        run(t, e, frames.flatMap { parser.feed(it) })
+        // the SDK's custom curve: PEQ coefficients and the UI's ten bands in NV, the group picked, then the read finds them again
+        assertTrue(e.seen.any { it.id == JblRace.PEQ_REALTIME })
+        assertTrue(e.seen.any { it.id == JblRace.NV_WRITE })
+        run(t, e, emptyList())
+        assertEquals(gains, eqValues(t))
+        // the earbuds' bands are the app's base ones
+        val ui = e.nv[JblRace.PEQ_UI_DATA]!!
+        assertEquals(5 + 10 * 18, ui.size)
+    }
+
+    @Test
+    fun aFlatCurveIsTheEarbudsFirstGroupAsTheAppResetsIt() {
+        val t = talk()
+        val e = Earbuds()
+        run(t, e, t.start())
+        val frames = t.eqCustomFramesDb(List(10) { 0.0 }, 0)!!
+        val parser = io.github.omegadestroyer.pairfree.protocol.jbl.RaceParser()
+        run(t, e, frames.flatMap { parser.feed(it) })
+        // setEQSetting(1, null): the group is picked, no coefficients are written
+        assertTrue(e.seen.none { it.id == JblRace.PEQ_REALTIME })
+        assertTrue(e.seen.any { it.id == JblRace.MMI_SET })
+    }
+
+    @Test
+    fun theT10AndT6uAddTheirOwnCurveAndReadItBack() {
+        val x = TozoEq.stackExtra("49")!!
+        assertEquals(10, x.hz.size)
+        assertEquals(-80, x.gainTenths[3])
+        assertEquals(35, x.qTenths[9])
+        assertEquals(5500, TozoEq.stackExtra("64")!!.hz[8])
+        assertEquals(null, TozoEq.stackExtra("11"))
     }
 
     @Test

@@ -10,7 +10,7 @@ END = "<!-- tozo-table:end -->"
 
 
 def models():
-    """The earbuds of the app's table; its speakers and charging cases are held back (data/completeness.json) and not listed."""
+    """The earbuds of the app's table; its speakers are held back and its charging cases are the earbuds' own (data/completeness.json) and not listed."""
     rows = json.loads((device_pages.ROOT / "data/tozo/commands.json").read_text(encoding="utf-8")).get("models", [])
     return [row for row in rows if row["kind"] == "earbuds"]
 

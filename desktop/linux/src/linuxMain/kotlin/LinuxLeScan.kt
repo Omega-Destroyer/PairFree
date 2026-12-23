@@ -198,6 +198,26 @@ internal object LinuxLeScan {
         return mark
     }
 
+    /**
+     * The smart charging case of TOZO earbuds whose id byte is [id] (a batch of 09 to 0C; docs/tozo/PROTOCOL.md section 11): the first such advert heard. The scanner here
+     * does not give the signal strength, so with two cases about it is the first to be heard, and the case's own answer about its earbuds then settles whose it is.
+     */
+    suspend fun findTozoCase(id: String, log: (String) -> Unit): LeTarget? {
+        var found: String? = null
+        scan(SCAN_MS, log) { a ->
+            for ((company, data) in a.manufacturer) {
+                val advert = TozoAdvert.fromManufacturer(company, data) ?: continue
+                if (advert.id.equals(id, ignoreCase = true) && advert.batch.toIntOrNull(16) in 9..12) {
+                    found = a.address
+                    return@scan true
+                }
+            }
+            false
+        }
+        log(if (found == null) "scan heard no charging case of id $id" else "scan found a charging case of id $id")
+        return found?.let { LinuxLeTarget(it) }
+    }
+
     private val SENNHEISER_SERVICES = setOf("0000fdce-0000-1000-8000-00805f9b34fb", "0000fcfe-0000-1000-8000-00805f9b34fb", "63331337-23c1-11e5-b696-feff819cdc9f")
 
     /** A Sennheiser product paired at [address]: the device with the classic address itself, else the one whose advertised name is one of the model's. */

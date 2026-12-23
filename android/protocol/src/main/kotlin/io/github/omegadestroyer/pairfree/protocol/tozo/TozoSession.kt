@@ -140,6 +140,12 @@ public class TozoSession(public val model: TozoModel?) : SessionTalk<ByteArray>(
 
     override fun takeOutbox(): List<ByteArray> = outbox.toList().also { outbox.clear() }
 
+    /**
+     * Tells the earbuds that the app holds the charging case's link ([TozoCaseSession]) or has lost it, as the app does once the case has answered and when its link fails
+     * (`SET_EARBUDS_FOR_CB_CONNECT_STATUS`, `FunctionScreenViewModel.cbMacAddressObserver`). The earbuds are not told anything else about the case.
+     */
+    public fun caseLinked(on: Boolean): List<ByteArray> = pieces(write(TozoCommands.SET_EARBUDS_FOR_CB_CONNECT_STATUS, if (on) 1 else 0))
+
     override fun takeReadBacks(): List<ByteArray> = readBacks.toList().also { readBacks.clear() }
 
     // ---- what arrives
@@ -640,7 +646,7 @@ public class TozoSession(public val model: TozoModel?) : SessionTalk<ByteArray>(
          * OTA characteristics (`b511`, `b512`) and the equalizer's reset (`100C`).
          */
         private val WRITES: Set<Int> = setOf(
-            TozoCommands.SET_CERVICAL_SPINE_MONITORING_SETTING, TozoCommands.SET_EAR_CANAL_FIT_TEST_PRE_START, TozoCommands.SET_EAR_CANAL_FIT_TEST_START, TozoCommands.SET_DEVICE_BUTTON_CONFIG, TozoCommands.SET_DEVICE_ANC_ONOFF, TozoCommands.SET_DSP_HT_ONOFF, TozoCommands.SET_DSP_REDUCE_WIND_NOISE_ONOFF,
+            TozoCommands.SET_CERVICAL_SPINE_MONITORING_SETTING, TozoCommands.SET_EARBUDS_FOR_CB_CONNECT_STATUS, TozoCommands.SET_EAR_CANAL_FIT_TEST_PRE_START, TozoCommands.SET_EAR_CANAL_FIT_TEST_START, TozoCommands.SET_DEVICE_BUTTON_CONFIG, TozoCommands.SET_DEVICE_ANC_ONOFF, TozoCommands.SET_DSP_HT_ONOFF, TozoCommands.SET_DSP_REDUCE_WIND_NOISE_ONOFF,
             TozoCommands.SET_DSP_LEISURE_MODE_ONOFF, TozoCommands.SET_DSP_CUSTOM_ANC_ONOFF, TozoCommands.SET_DSP_CUSTOM_ANC_LEVEL, TozoCommands.SET_DSP_ADAPTIVE_MODE_ONOFF,
             TozoCommands.SET_DSP_BOOT_UP_ANC_MODE, TozoCommands.SET_DSP_EQ_10_BAND_GAIN, TozoCommands.SET_DSP_EQ_10_BAND_GAIN_FOR_AIROHA, TozoCommands.SET_DSP_SENIOR_EQ_GAIN, TozoCommands.SET_DSP_SENIOR_EQ_GAIN_FOR_AIROHA,
             TozoCommands.SET_DSP_GAMING_MODE_ONOFF, TozoCommands.SET_WEAR_DETECTION_STATUS, TozoCommands.SET_1_TO_2_ONOFF, TozoCommands.SET_LDAC_ONOFF,

@@ -44,7 +44,39 @@
     "setting_tozo_neck_smart": "Smart",
     "setting_tozo_neck_power_saving": "Power-saving",
     "setting_tozo_note_neck_monitor": "Turns on the earbuds' head angle report and neck monitoring, as the TOZO Tech app's neck posture screen does, and shows the angle below. It uses more battery, so turn it off when you are done. PairFree does not judge your posture: the TOZO Tech app sends the angles to TOZO's server for that.",
-    "setting_tozo_note_neck_angle": "The head's vertical angle (↕) and horizontal angle (↔) in degrees, in steps of 5, as the earbuds report them."
+    "setting_tozo_note_neck_angle": "The head's vertical angle (↕) and horizontal angle (↔) in degrees, in steps of 5, as the earbuds report them.",
+    "setting_tozo_group_case": "Charging case",
+    "setting_tozo_case_battery": "Case battery",
+    "setting_tozo_case_firmware": "Case firmware",
+    "setting_tozo_case_brightness": "Case screen brightness",
+    "setting_tozo_case_duration": "Case screen on time",
+    "setting_tozo_case_language": "Case language",
+    "setting_tozo_case_time_format": "Case clock display",
+    "setting_tozo_case_wallpaper": "Case wallpaper",
+    "setting_tozo_note_case": "The case's own screen and clock. PairFree finds the case by its Bluetooth advert while the earbuds are connected and sets its clock to the phone's time when it connects, as the TOZO Tech app does.",
+    "setting_tozo_case_low": "Low",
+    "setting_tozo_case_medium": "Medium",
+    "setting_tozo_case_high": "High",
+    "setting_tozo_case_5s": "5 seconds",
+    "setting_tozo_case_10s": "10 seconds",
+    "setting_tozo_case_30s": "30 seconds",
+    "setting_tozo_case_60s": "60 seconds",
+    "setting_tozo_case_5m": "5 minutes",
+    "setting_tozo_case_24h": "24-hour",
+    "setting_tozo_case_12h": "12-hour",
+    "setting_tozo_case_lang_english": "English",
+    "setting_tozo_case_lang_french": "French",
+    "setting_tozo_case_lang_german": "German",
+    "setting_tozo_case_lang_italian": "Italian",
+    "setting_tozo_case_lang_spanish": "Spanish",
+    "setting_tozo_case_lang_portuguese": "Portuguese",
+    "setting_tozo_case_lang_japanese": "Japanese",
+    "setting_tozo_case_lang_russian": "Russian",
+    "setting_tozo_case_lang_chinese_simplified": "Simplified Chinese",
+    "setting_tozo_case_lang_chinese_traditional": "Traditional Chinese",
+    "setting_tozo_case_lang_indonesian": "Indonesian",
+    "setting_tozo_case_lang_korean": "Korean",
+    "setting_tozo_case_lang_thai": "Thai"
   },
   "titles": {
     "tozo_noise_more": "setting_tozo_more_modes",
@@ -66,7 +98,14 @@
     "tozo_calibrate_head": "setting_tozo_calibrate",
     "tozo_neck_mode": "setting_tozo_neck_mode",
     "tozo_neck_monitor": "setting_tozo_neck_monitor",
-    "tozo_neck_angle": "setting_tozo_neck_angle"
+    "tozo_neck_angle": "setting_tozo_neck_angle",
+    "tozo_case_battery": "setting_tozo_case_battery",
+    "tozo_case_firmware": "setting_tozo_case_firmware",
+    "tozo_case_brightness": "setting_tozo_case_brightness",
+    "tozo_case_duration": "setting_tozo_case_duration",
+    "tozo_case_language": "setting_tozo_case_language",
+    "tozo_case_time_format": "setting_tozo_case_time_format",
+    "tozo_case_wallpaper": "setting_tozo_case_wallpaper"
   },
   "title_prefixes": {},
   "notes": {
@@ -82,10 +121,12 @@
     "tozo_noise": "setting_group_noise",
     "tozo_sound": "setting_group_sound",
     "tozo_device": "setting_tozo_group_device",
-    "tozo_touch": "setting_group_touch"
+    "tozo_touch": "setting_group_touch",
+    "tozo_case": "setting_tozo_group_case"
   },
   "group_notes": {
-    "tozo_touch": "setting_tozo_note_touch"
+    "tozo_touch": "setting_tozo_note_touch",
+    "tozo_case": "setting_tozo_note_case"
   },
   "options": {
     "tozo_noise_more": {
@@ -131,13 +172,56 @@
       "smart": "setting_tozo_neck_smart",
       "power_saving": "setting_tozo_neck_power_saving",
       "*": "{H}"
+    },
+    "tozo_case_brightness": {
+      "low": "setting_tozo_case_low",
+      "medium": "setting_tozo_case_medium",
+      "high": "setting_tozo_case_high",
+      "*": "{H}"
+    },
+    "tozo_case_duration": {
+      "seconds_5": "setting_tozo_case_5s",
+      "seconds_10": "setting_tozo_case_10s",
+      "seconds_30": "setting_tozo_case_30s",
+      "seconds_60": "setting_tozo_case_60s",
+      "minutes_5": "setting_tozo_case_5m",
+      "*": "{H}"
+    },
+    "tozo_case_language": {
+      "english": "setting_tozo_case_lang_english",
+      "french": "setting_tozo_case_lang_french",
+      "german": "setting_tozo_case_lang_german",
+      "italian": "setting_tozo_case_lang_italian",
+      "spanish": "setting_tozo_case_lang_spanish",
+      "portuguese": "setting_tozo_case_lang_portuguese",
+      "japanese": "setting_tozo_case_lang_japanese",
+      "russian": "setting_tozo_case_lang_russian",
+      "chinese_simplified": "setting_tozo_case_lang_chinese_simplified",
+      "chinese_traditional": "setting_tozo_case_lang_chinese_traditional",
+      "indonesian": "setting_tozo_case_lang_indonesian",
+      "korean": "setting_tozo_case_lang_korean",
+      "thai": "setting_tozo_case_lang_thai",
+      "*": "{H}"
+    },
+    "tozo_case_time_format": {
+      "hours_24": "setting_tozo_case_24h",
+      "hours_12": "setting_tozo_case_12h",
+      "*": "{H}"
+    },
+    "tozo_case_wallpaper": {
+      "*": "{H}"
     }
   },
   "option_keys": {
     "tozo_noise_more": "tozo_noise_more",
     "tozo_boot_mode": "tozo_boot_modes",
     "tozo_spatial": "tozo_spatial",
-    "tozo_neck_mode": "tozo_neck_mode"
+    "tozo_neck_mode": "tozo_neck_mode",
+    "tozo_case_brightness": "tozo_case_brightness",
+    "tozo_case_duration": "tozo_case_duration",
+    "tozo_case_language": "tozo_case_language",
+    "tozo_case_time_format": "tozo_case_time_format",
+    "tozo_case_wallpaper": "tozo_case_wallpaper"
   },
   "option_prefixes": {
     "tozo_touch_": "tozo_touch_actions"

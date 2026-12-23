@@ -215,4 +215,7 @@ class AndroidTransport(private val context: Context?, private val adapter: Bluet
 
     override suspend fun findTozoMark(address: String, log: (String) -> Unit): String? =
         adapter?.let { TozoFinder(it, log).find(address) }
+
+    override suspend fun findTozoCase(id: String, log: (String) -> Unit): LeTarget? =
+        adapter?.let { TozoFinder(it, log).findCase(id) }?.let(::target)
 }

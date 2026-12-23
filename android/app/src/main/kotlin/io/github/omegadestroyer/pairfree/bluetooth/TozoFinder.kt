@@ -7,7 +7,9 @@ import android.bluetooth.le.ScanResult
 import android.bluetooth.le.ScanSettings
 import androidx.annotation.RequiresPermission
 import io.github.omegadestroyer.pairfree.protocol.tozo.TozoAdvert
+import android.bluetooth.BluetoothDevice
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
@@ -49,7 +51,45 @@ class TozoFinder(private val adapter: BluetoothAdapter, private val log: ((Strin
         }
     }
 
+    /**
+     * The smart charging case whose advert carries the id byte [id] and a batch of 09 to 0C (the app's `DeviceType.CHARGING_CASE`): the scan ends [CASE_SETTLE_MS] after the
+     * first such advert, or after [SCAN_MS], and the case heard loudest wins (the one nearest the phone).
+     */
+    @RequiresPermission(allOf = [Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT])
+    suspend fun findCase(id: String): BluetoothDevice? {
+        val scanner = adapter.bluetoothLeScanner ?: return null
+        val first = CompletableDeferred<Unit>()
+        val heard = mutableMapOf<String, Pair<BluetoothDevice, Int>>()
+        val callback = object : ScanCallback() {
+            override fun onScanResult(callbackType: Int, scan: ScanResult) {
+                val record = scan.scanRecord?.bytes ?: return
+                val advert = TozoAdvert.parse(record) ?: return
+                if (!advert.id.equals(id, ignoreCase = true) || advert.batch.toIntOrNull(16) !in 9..12) return
+                synchronized(heard) { heard[scan.device.address] = scan.device to scan.rssi }
+                first.complete(Unit)
+            }
+
+            override fun onScanFailed(errorCode: Int) {
+                log?.invoke("scan failed: $errorCode")
+                first.complete(Unit)
+            }
+        }
+        scanner.startScan(null, ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY).build(), callback)
+        try {
+            withTimeoutOrNull(SCAN_MS) { first.await() } ?: return null.also { log?.invoke("scan heard no charging case of id $id") }
+            delay(CASE_SETTLE_MS)
+        } finally {
+            try {
+                scanner.stopScan(callback)
+            } catch (_: IllegalStateException) {
+                // Bluetooth went off meanwhile.
+            }
+        }
+        return synchronized(heard) { heard.values.maxByOrNull { it.second }?.first }.also { log?.invoke("scan found ${synchronized(heard) { heard.size }} charging case(s) of id $id") }
+    }
+
     companion object {
         const val SCAN_MS = 8_000L
+        const val CASE_SETTLE_MS = 1_500L
     }
 }

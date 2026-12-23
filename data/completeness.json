@@ -10135,12 +10135,11 @@
     },
     {
       "id": "tozo-neck-care",
-      "status": "open",
+      "status": "built",
       "models": [
         "TOZO products with head tracking"
       ],
-      "what": "Cervical monitoring (002C and 102C: switch and threshold) and the neck posture screens are phone-side training using the head tracker; the commands are known but PairFree shows no neck-care screen. | READ 2026-12-23 (TOZO 5.5.2: CervicalSettingActivity, NeckPostureViewModel, NeckPostureTrainingViewModel, CervicalSpineHealthFragment, DeviceDataEncoder.parseCervicalMonitor, TOZOBleControlImpl): the earbuds hold two values, read on 002C and written on 102C as one byte for the monitoring switch then two bytes (little endian) for the mode: the 'Monitoring Mode' is Accurate 1, Smart 5 or Power-Saving 10 (the app writes it with the switch 0 when the user picks it, and with the switch 1 when a posture screen starts the monitoring); while the switch is on the earbuds push the head angle on 2025 (five bytes, three little-endian pairs). Everything else on the neck-care screens is the phone's: the posture reminders and their interval (Frequent 5 min, Moderate 10, Low 30), the quiet hours and the training are computed from those angle pushes and kept in the app's preferences. | 2026-12-23, before building: the app does not judge the posture itself. NeckPostureViewModel.getHeadRotationAngleState averages the angle pushes (horizontal, vertical, oblique; clamped to -90..90, -90..90 and -180..180) into batches and sends each batch to TOZO's server (toServer, TozoHttp.checkIfTrain and the exam calls), and the answer is what makes notifyUser play the reminder sound. That evaluation is server-side and needs the user's TOZO account, which PairFree never calls (Hard rules).",
-      "needs": "An owner decision on scope: a neck-care feature in PairFree would be a phone-side posture monitor (turn the earbuds' monitoring on, read the angle pushes, remind the user) and not a setting of the earbuds; the one setting that is the earbuds' own, the monitoring mode, has no visible effect without that monitor. Build the monitor, or have the owner mark the item as out of scope.",
+      "what": "Neck monitoring on the four OpenX2 Pro products: the mode (Accurate 1, Smart 5, Power-saving 10), the monitoring switch (002C read, 102C write) and the head angle pushed on 2025, built 2026-12-23 as three rows on the Device tab (TozoSession K_NECK_MODE, K_NECK_ON, K_NECK_ANGLE; owner chose device settings only). Not tried on earbuds. The posture verdict and reminders are the separate blocked item tozo-neck-posture-verdict.",
       "read": [
         {
           "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/tozo/activity/spatialaudio/CervicalSettingActivity.java",
@@ -10149,9 +10148,9 @@
       ],
       "evidence": [
         {
-          "root": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/tozo/activity/spatialaudio",
-          "glob": "^CervicalSettingActivity\\.java$",
-          "pattern": "Cervical",
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/tozo",
+          "glob": "^TozoSession\\.kt$",
+          "pattern": "K_NECK_MODE",
           "expect": "some"
         }
       ],
@@ -10420,6 +10419,35 @@
           "expect": "some"
         }
       ]
+    },
+    {
+      "id": "tozo-neck-posture-verdict",
+      "status": "blocked",
+      "brand": "tozo",
+      "models": [
+        "TOZO OpenX2 Pro products"
+      ],
+      "what": "The neck posture verdict, reminders and training of the TOZO app. The app averages the angle pushes into batches and sends each batch to TOZO's server with the user's account; the answer decides when the reminder plays. Quiet hours and the reminder interval (Frequent 5, Moderate 10, Low 30 minutes) are phone-side preferences that only act on that verdict.",
+      "blocked": "Hard rule: no code in PairFree calls a vendor's servers or authenticates to them; the verdict exists only on the server.",
+      "read": [
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/tozo/feature/home/subfeature/neckposture/NeckPostureViewModel.java",
+          "what": "getHeadRotationAngleState averages the angle pushes and calls toServer; notifyUser plays the reminder from the server's answer."
+        },
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/minecomponent/http/TozoHttp.java",
+          "what": "checkIfTrain and the exam calls are server requests."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/minecomponent/http",
+          "glob": "^TozoHttp\\.java$",
+          "pattern": "checkIfTrain",
+          "expect": "some"
+        }
+      ],
+      "reported": "research pull request #300, brand build 2026-12-23"
     }
   ]
 }

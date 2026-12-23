@@ -14,6 +14,7 @@ import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
 import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
 import io.github.omegadestroyer.pairfree.protocol.jbl.RaceParser
 import io.github.omegadestroyer.pairfree.protocol.tozo.TozoAirohaTalk
+import io.github.omegadestroyer.pairfree.protocol.tozo.TozoJuxinTalk
 import io.github.omegadestroyer.pairfree.protocol.tozo.TozoModel
 import io.github.omegadestroyer.pairfree.protocol.tozo.TozoModels
 import io.github.omegadestroyer.pairfree.protocol.tozo.TozoSession
@@ -28,8 +29,11 @@ import kotlinx.io.IOException
  * `b611` characteristic takes the frames and `b612` sends the answers. Recognised by the brand word in the Bluetooth name (the app's own name table lives on its
  * server, which asks for a signed request); the product's mark, which names its features in the app's function table, is read from the earbuds' advert where
  * the user allows scanning, and the session works from the earbuds' answers where it is not known. The 25 products the server puts on the app's Airoha SDK
- * stack are driven over Airoha's serial service ([TozoAirohaTalk]: batteries and noise control so far); JuXin's `faa0` stack, the speakers and the charging cases are not built (data/completeness.json). Not tried on any device.
+ * stack are driven over Airoha's serial service ([TozoAirohaTalk]: batteries, noise control, touch buttons and the equalizer), the 3 on JuXin's own `faa0` stack over its BLE service ([TozoJuxinTalk]); the speakers and the charging cases are not built (data/completeness.json). Not tried on any device.
  */
+/** A product PairFree refuses (a speaker, a charging case), which no other channel is tried for. */
+private class Refused(message: String) : IOException(message)
+
 object TozoSpec : BrandSpec(Brand.TOZO) {
     override val officialApp = "TOZO Tech"
 
@@ -70,10 +74,21 @@ object TozoSpec : BrandSpec(Brand.TOZO) {
         if (candidate && tozo != null && tozo.product == null && !tozo.markTried && transport.mayScan && transport.hasLe) readMark(env, device, tozo)
         when (tozo?.product?.stack) {
             "airoha" -> return openAiroha(env, device, tozo)
-            "juxin" -> throw IOException("This TOZO product is on JuXin's own stack, which PairFree does not offer yet")
+            "juxin" -> return openJuxin(env, device, tozo)
         }
         if (!transport.hasLe && !candidate) throw IOException("Bluetooth LE is unavailable on this system")
-        if (!candidate) return openUnified(env, device, tozo)
+        if (!candidate) {
+            if (tozo?.product != null) return openUnified(env, device, tozo)
+            // a product PairFree cannot name: the unified channel, and JuXin's service when the earbuds have no unified one (the 3 products on it are named in the server's list only by their mark)
+            try {
+                return openUnified(env, device, tozo)
+            } catch (e: IOException) {
+                if (transport.notPermitted(e) || e is ScanNotAllowed || e is NotFound || e is Refused) throw e
+                env.note("the unified channel did not open (${ConnectionReport.describe(e)}); trying JuXin's service")
+                currentCoroutineContext().ensureActive()
+                return openJuxin(env, device, tozo)
+            }
+        }
         // the mark is not known and the pair lists Airoha's service: the unified channel first, and the Airoha serial one when that does not open
         try {
             return openUnified(env, device, tozo)
@@ -93,7 +108,7 @@ object TozoSpec : BrandSpec(Brand.TOZO) {
         val model = mark?.let { TozoModels.fromMark(it) }
         tozo.markSeen = mark
         if (model != null) {
-            if (model.kind != "earbuds") throw IOException("This TOZO product (mark $mark) is a ${model.kind}, which PairFree does not offer yet")
+            if (model.kind != "earbuds") throw Refused("This TOZO product (mark $mark) is a ${model.kind}, which PairFree does not offer yet")
             tozo.product = model
         }
     }
@@ -108,21 +123,48 @@ object TozoSpec : BrandSpec(Brand.TOZO) {
     }
 
     private suspend fun openUnified(env: OpenEnv, device: Paired, tozo: TozoEitherDriver?): ControlLink {
+        val link = openGatt(env, device, tozo, unifiedSpec, "TOZO unified protocol")
+        // The product's mark, once, from the earbuds' advert; without it the session works from the earbuds' answers.
+        val transport = env.transport
+        if (tozo != null && tozo.product == null && !tozo.markTried && transport.mayScan) {
+            try {
+                readMark(env, device, tozo)
+            } catch (e: IOException) {
+                link.close()
+                throw e
+            }
+        }
+        return link
+    }
+
+    /** JuXin's stack: its own BLE service (`faa0`), written with a response (the library's write type 2) (docs/tozo/PROTOCOL.md section 10.2). */
+    private suspend fun openJuxin(env: OpenEnv, device: Paired, tozo: TozoEitherDriver?): ControlLink {
+        val link = openGatt(env, device, tozo, juxinSpec, "TOZO JuXin stack")
+        tozo?.useJuxin = true
+        return link
+    }
+
+    private val unifiedSpec = GattSpec(
+        GattUuids(TozoWire.SERVICE, TozoWire.NOTIFY, TozoWire.WRITE, TozoWire.MTU),
+        writeNoResponse = true,
+        mtuDelayMs = 500L,
+        discoverFirst = true,
+    )
+
+    private val juxinSpec = GattSpec(
+        GattUuids(TozoWire.JUXIN_SERVICE, TozoWire.JUXIN_NOTIFY, TozoWire.JUXIN_WRITE, TozoWire.MTU),
+        writeNoResponse = false,
+        discoverFirst = true,
+    )
+
+    /** A GATT channel on the classic address, else on the address a named scan finds. */
+    private suspend fun openGatt(env: OpenEnv, device: Paired, tozo: TozoEitherDriver?, spec: GattSpec, what: String): ControlLink {
         val transport = env.transport
         if (!transport.hasLe) throw IOException("Bluetooth LE is unavailable on this system")
-        // TOZO's write characteristic (b611) only advertises write-without-response (properties = 4), and its app waits 500 ms
-        // after service discovery before requesting the MTU (BleManagerImpl$gattCallback$1$onServicesDiscovered$2) so an
-        // early Android 13 peer MTU callback cannot collide with the CCCD descriptor write.
-        val spec = GattSpec(
-            GattUuids(TozoWire.SERVICE, TozoWire.NOTIFY, TozoWire.WRITE, TozoWire.MTU),
-            writeNoResponse = true,
-            mtuDelayMs = 500L,
-            discoverFirst = true,
-        )
         fun gatt(target: LeTarget) = env.hold(transport.gatt(target, spec, env.linkLog))
         var link: ControlLink? = null
         try {
-            env.note("TOZO unified protocol over LE on the classic address")
+            env.note("$what over LE on the classic address")
             link = gatt(transport.at(device.address)).apply { connect() }
             tozo?.route = "GATT over LE on the classic address"
         } catch (e: IOException) {
@@ -134,18 +176,9 @@ object TozoSpec : BrandSpec(Brand.TOZO) {
         if (link == null) {
             if (!transport.mayScan) throw ScanNotAllowed()
             val found = transport.findNamedLe(listOf(device.name), device.address, env.linkLog) ?: throw NotFound()
-            env.note("TOZO unified protocol over LE on the address the scan found")
+            env.note("$what over LE on the address the scan found")
             link = gatt(found).apply { connect() }
             tozo?.route = "GATT over LE on the address a scan found"
-        }
-        // The product's mark, once, from the earbuds' advert; without it the session works from the earbuds' answers.
-        if (tozo != null && tozo.product == null && !tozo.markTried && transport.mayScan) {
-            try {
-                readMark(env, device, tozo)
-            } catch (e: IOException) {
-                link.close()
-                throw e
-            }
         }
         return link
     }
@@ -153,7 +186,7 @@ object TozoSpec : BrandSpec(Brand.TOZO) {
 
 /**
  * The driver of one TOZO pair, which keeps what the two stacks share (the product, the route, the advert's mark) and hands the channel to the stack that opened: the unified
- * one ([TozoDriver]) or the Airoha SDK one ([TozoAirohaDriver]; [open] sets [useAiroha]).
+ * one ([TozoDriver]), the Airoha SDK one ([TozoAirohaDriver]; [open] sets [useAiroha]) or JuXin's ([TozoJuxinDriver]; [useJuxin]).
  */
 class TozoEitherDriver(host: DriverHost, var product: TozoModel?) : BrandDriver(host) {
     /** The route of the channel now or last open, for the device report. */
@@ -166,12 +199,16 @@ class TozoEitherDriver(host: DriverHost, var product: TozoModel?) : BrandDriver(
     /** True when the Airoha serial channel opened. */
     var useAiroha: Boolean = false
 
+    /** True when JuXin's channel opened. */
+    var useJuxin: Boolean = false
+
     private val unified = TozoDriver(host, this)
     private val airoha = TozoAirohaDriver(host, this)
+    private val juxin = TozoJuxinDriver(host, this)
     private var active: BrandDriver = unified
 
     override suspend fun serve(opened: ControlLink) {
-        active = if (useAiroha) airoha else unified
+        active = if (useAiroha) airoha else if (useJuxin) juxin else unified
         active.serve(opened)
     }
 
@@ -250,6 +287,39 @@ private class TozoAirohaDriver(host: DriverHost, val shared: TozoEitherDriver) :
             appendLine("Brand:           TOZO (Airoha SDK stack)")
             appendLine("Product mark:    ${product?.mark ?: shared.markSeen ?: "not read"}${product?.let { " (${it.chip} chip, ${it.stack} stack)" } ?: ""}")
             appendLine("Channel:         ${shared.route ?: "unknown"}")
+            appendLine("Battery:         ${current.state.number(Command.BATTERY_LEFT) ?: "-"}/${current.state.number(Command.BATTERY_RIGHT) ?: "-"}")
+            appendLine("Settings read:   ${current.groups.flatMap { it.settings }.joinToString { it.key }}")
+            appendLine("Bytes received:  ${current.received}")
+            reportApp(info)
+        }
+    }
+}
+
+/** A TOZO product on JuXin's own stack: [TozoJuxinTalk], the unified session's screens over the vendor library's frames (docs/tozo/PROTOCOL.md section 10.2). */
+private class TozoJuxinDriver(host: DriverHost, val shared: TozoEitherDriver) : TalkDriver<ByteArray, TozoJuxinTalk>(host) {
+    override fun talk(opened: ControlLink): TozoJuxinTalk = TozoJuxinTalk(shared.product)
+
+    override fun eqSource(device: Paired, model: Model?): EqSource? {
+        val eq = talk?.takeIf { it.eqBandsHz.isNotEmpty() && it.eqReport != null } ?: return null
+        val target = BandEqTarget(eq)
+        return EqSource(eq.eqPresetNames to eq.eqBandsHz, target.layout, target) { existing -> eq.eqReport?.let { target.reportedAs(it, existing) } }
+    }
+
+    override fun sendEq(frames: List<ByteArray>) {
+        val current = talk ?: return
+        if (!host.connected) return
+        if (send(current, frames, reads = emptyList(), replaces = EQ_WRITE)) publish(current)
+    }
+
+    override fun report(info: ReportInfo): String? {
+        val current = talk ?: return null
+        val product = shared.product
+        return buildString {
+            reportHead(info)
+            appendLine("Brand:           TOZO (JuXin stack)")
+            appendLine("Product mark:    ${product?.mark ?: shared.markSeen ?: "not read"}${product?.let { " (${it.chip} chip, ${it.stack} stack)" } ?: ""}")
+            appendLine("Channel:         ${shared.route ?: "unknown"}")
+            appendLine("Firmware:        ${current.state.firmware?.text ?: "unknown"}")
             appendLine("Battery:         ${current.state.number(Command.BATTERY_LEFT) ?: "-"}/${current.state.number(Command.BATTERY_RIGHT) ?: "-"}")
             appendLine("Settings read:   ${current.groups.flatMap { it.settings }.joinToString { it.key }}")
             appendLine("Bytes received:  ${current.received}")

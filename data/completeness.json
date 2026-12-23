@@ -10015,12 +10015,11 @@
     },
     {
       "id": "tozo-juxin-session",
-      "status": "open",
+      "status": "built",
       "models": [
         "TOZO products whose protocol is the chip type 2 (JuXin, 21 marks)"
       ],
-      "what": "The products on JuXin's own BLE service (faa0, faa1 and faa2) are not built: JuXinBlemanager holds battery, firmware, connection status, touch, the ten-band equalizer, game mode and Airoha equalizer opcodes (12/19 game mode, 14/15 battery, 17 info, 38/39 buttons, 41/42 equalizer, 66 hardware version, 70 to 75 noise control; 67 to 69 is the firmware update and is never sent). Leads are in docs/tozo/PROTOCOL.md section 10. | 2026-12-23: three products are on this stack (T9, T9S, Gaming Pods; data/tozo/server_products.json).",
-      "needs": "Reading JuXinBlemanager's frame and every opcode's payload, then a Talk for the faa0 service.",
+      "what": "The products on JuXin's own BLE service (faa0, faa1 and faa2) are not built: JuXinBlemanager holds battery, firmware, connection status, touch, the ten-band equalizer, game mode and Airoha equalizer opcodes (12/19 game mode, 14/15 battery, 17 info, 38/39 buttons, 41/42 equalizer, 66 hardware version, 70 to 75 noise control; 67 to 69 is the firmware update and is never sent). Leads are in docs/tozo/PROTOCOL.md section 10. | 2026-12-23: three products are on this stack (T9, T9S, Gaming Pods; data/tozo/server_products.json). | BUILT 2026-12-23: TozoJuxinTalk over faa0 (batteries, firmware versions, game mode, touch buttons, ten-band equalizer), the open path, tests in TozoJuxinTest and TozoOpenTest; docs/tozo/PROTOCOL.md section 10.2. The library's noise-control opcodes 70 to 75 are not called by the app's JuXin control (HeadsetJuxinControl.getAnc and setAnc are empty).",
       "read": [
         {
           "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/ble/manage/JuXinBlemanager.java",

@@ -21,7 +21,7 @@ def summary():
 
 
 def link(row):
-    return {"airoha": "Airoha SDK serial service (battery and noise control)", "juxin": "BLE (JuXin service, not built)"}.get(row.get("stack"), "BLE")
+    return {"airoha": "Airoha SDK serial service (batteries, noise control, touch buttons, equalizer)", "juxin": "BLE (JuXin service: batteries, touch buttons, equalizer, game mode)"}.get(row.get("stack"), "BLE")
 
 
 def table():

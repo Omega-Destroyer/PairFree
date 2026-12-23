@@ -66,32 +66,36 @@ internal fun BandTuningPanel(eq: EqState, tuning: EqTuning, selected: Int, actio
         // Not offered where a moved neighbour is in the way; Reset below puts every band back.
         DefaultRow(stringResource(R.string.hz, "${own.hz}"), enabled = band.hz != own.hz && own.hz in range) { actions.setBand(selected, own.hz, band.q) }
 
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(stringResource(R.string.eq_q))
-            InfoButton(about) { about = !about }
-            Text(qText(band.q), Modifier.weight(1f), style = Look.type.number, color = c.accent, textAlign = TextAlign.End)
-        }
-        if (about) Text(stringResource(R.string.eq_q_about), style = Look.type.small, color = c.secondaryText)
-        Physical {
+        if (!tuning.qFixed) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                StepButton(plus = false, { actions.setBand(selected, band.hz, band.q - tuning.qStep) }, enabled = band.q > tuning.minQ)
-                AppSlider(
-                    tuning.sliderAt(band.q),
-                    0..EqTuning.SLIDER_STEPS,
-                    { actions.setBand(selected, band.hz, tuning.qAt(it)) },
-                    Modifier.weight(1f),
-                    stringResource(R.string.eq_q),
-                )
-                StepButton(plus = true, { actions.setBand(selected, band.hz, band.q + tuning.qStep) }, enabled = band.q < tuning.maxQ)
+                Text(stringResource(R.string.eq_q))
+                InfoButton(about) { about = !about }
+                Text(qText(band.q), Modifier.weight(1f), style = Look.type.number, color = c.accent, textAlign = TextAlign.End)
             }
+            if (about) Text(stringResource(R.string.eq_q_about), style = Look.type.small, color = c.secondaryText)
+            Physical {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    StepButton(plus = false, { actions.setBand(selected, band.hz, band.q - tuning.qStep) }, enabled = band.q > tuning.minQ)
+                    AppSlider(
+                        tuning.sliderAt(band.q),
+                        0..EqTuning.SLIDER_STEPS,
+                        { actions.setBand(selected, band.hz, tuning.qAt(it)) },
+                        Modifier.weight(1f),
+                        stringResource(R.string.eq_q),
+                    )
+                    StepButton(plus = true, { actions.setBand(selected, band.hz, band.q + tuning.qStep) }, enabled = band.q < tuning.maxQ)
+                }
+            }
+            DefaultRow(qText(own.q), enabled = qText(band.q) != qText(own.q)) { actions.setBand(selected, band.hz, own.q) }
         }
-        DefaultRow(qText(own.q), enabled = qText(band.q) != qText(own.q)) { actions.setBand(selected, band.hz, own.q) }
-        val (low, high) = EqBandTune(band.hz, band.q).edges()
-        Text(
-            stringResource(R.string.eq_band_covers, hzText(low.coerceAtLeast(tuning.minHz.toDouble())), hzText(high.coerceAtMost(tuning.maxHz.toDouble()))),
-            style = Look.type.small,
-            color = c.secondaryText,
-        )
+        if (!tuning.qFixed) {
+            val (low, high) = EqBandTune(band.hz, band.q).edges()
+            Text(
+                stringResource(R.string.eq_band_covers, hzText(low.coerceAtLeast(tuning.minHz.toDouble())), hzText(high.coerceAtMost(tuning.maxHz.toDouble()))),
+                style = Look.type.small,
+                color = c.secondaryText,
+            )
+        }
         if (eq.setting.tune != null) AppButton(stringResource(R.string.eq_reset_bands), actions::resetBands)
     }
 }

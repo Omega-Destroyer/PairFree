@@ -3,6 +3,9 @@ package io.github.omegadestroyer.pairfree.protocol.tozo
 import io.github.omegadestroyer.pairfree.protocol.BandEq
 import io.github.omegadestroyer.pairfree.protocol.BandEqReport
 import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.EqBand
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
+import io.github.omegadestroyer.pairfree.protocol.EqTuning
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Fed
 import io.github.omegadestroyer.pairfree.protocol.Pacing
@@ -453,7 +456,29 @@ public class TozoSession(public val model: TozoModel?) : SessionTalk<ByteArray>(
         val gains = (if (readsSenior) senior?.map { it[1] } else eq10) ?: return null
         if (gains.size != 10) return null
         val preset = eqPresetNames.firstOrNull { tenths(it) == gains }
-        return BandEqReport(preset, null, gains.map { it / 10.0 })
+        val tune = if (seniorEq && senior?.size == 10) senior!!.map { EqBandTune(it[0], it[2].toDouble()) } else null
+        return BandEqReport(preset, null, gains.map { it / 10.0 }, tune)
+    }
+
+    /**
+     * The senior curve's points: the app's screen moves each one's frequency over [TozoEq.SENIOR_GRID] and offers no Q (a new point gets 0 and the others keep what the earbuds
+     * reported), so the user tunes the frequency only and the Q byte goes back as it came (`SeniorEQView`, `HomeViewModel.compileArray`).
+     */
+    override val eqTuning: EqTuning? get() =
+        if (seniorEq && !presetOnly && hasEq()) EqTuning(minHz = TozoEq.SENIOR_GRID.first(), maxHz = TozoEq.SENIOR_GRID.last(), minQ = 0.0, maxQ = 255.0, qStep = 1.0, qFixed = true) else null
+
+    /** The senior curve's defaults are the app's: its base frequencies and a Q of 0 on every band (`DeviceValueContainer.base_q_senior`). */
+    override val eqBaseBands: List<EqBand> get() = if (seniorEq) TozoEq.BASE_HZ.map { EqBand(it, 0.0, 0.0) } else emptyList()
+
+    override val eqWritesBands: Boolean get() = seniorEq
+
+    override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? {
+        if (!seniorEq || presetOnly || gains.size != 10 || tune.size != 10 || preampDb != 0 || gains.any { !it.isFinite() }) return null
+        val tenths = gains.map { (it.coerceIn(-5.0, 5.0) * 2).roundToInt() * 5 }
+        val freqs = tune.map { TozoEq.snapToGrid(it.hz) }
+        val qs = tune.map { it.q.roundToInt().coerceIn(0, 255) }
+        senior = List(10) { intArrayOf(freqs[it], tenths[it], qs[it]) }
+        return edit(TozoFrame.encode(TozoCommands.SET_DSP_SENIOR_EQ_GAIN, TozoEq.senior(freqs, tenths, qs)), TozoCommands.GET_DSP_SENIOR_EQ_GAIN)
     }
 
     override fun eqPresetFrames(name: String): List<ByteArray>? = if (name in eqPresetNames) curve(tenths(name), keepBands = false) else null

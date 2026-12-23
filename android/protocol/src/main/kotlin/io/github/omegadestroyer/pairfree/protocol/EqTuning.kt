@@ -16,6 +16,8 @@ public data class EqTuning(
     val minQ: Double = 0.1,
     val maxQ: Double = 10.0,
     val qStep: Double = 0.1,
+    /** True where the write carries a Q the earbuds report but the vendor app lets nobody change (TOZO's senior curve): the frequency is tuned, the Q is kept and not shown. */
+    val qFixed: Boolean = false,
 ) {
     /** [q] on this equalizer's grid and within its limits. */
     public fun snapQ(q: Double): Double {

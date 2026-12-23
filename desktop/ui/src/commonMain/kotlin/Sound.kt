@@ -110,11 +110,12 @@ internal class SoundScreen(
             Row(listOf(Label(s.text("eq_frequency")), Button("${band.hz} ${s.text("eq_hz_unit")}", "eq_hz") { call.askHz(selected, band.hz, range) }), 10f, listOf(1.6f, 1f)),
             note(s.text("eq_frequency_range", range.first, range.last)),
             defaultRow(s.text("hz", "${own.hz}"), "eq_hz_default", band.hz != own.hz && own.hz in range) { actions.setBand(selected, own.hz, band.q) },
-            Row(
-                listOf(Label(s.text("eq_q")), Button("i", "eq_q_about") { call.aboutQ() }, Label(trimmed(band.q), theme.bigNumber, theme.accent, Align.END)),
-                10f,
-                listOf(0.3f, 0.25f, 1.45f),
-            ),
+        )
+        if (!tuning.qFixed) {
+        rows += Row(
+            listOf(Label(s.text("eq_q")), Button("i", "eq_q_about") { call.aboutQ() }, Label(trimmed(band.q), theme.bigNumber, theme.accent, Align.END)),
+            10f,
+            listOf(0.3f, 0.25f, 1.45f),
         )
         if (aboutQ) rows += note(s.text("eq_q_about"))
         rows += Row(
@@ -129,6 +130,7 @@ internal class SoundScreen(
         rows += defaultRow(trimmed(own.q), "eq_q_default", trimmed(band.q) != trimmed(own.q)) { actions.setBand(selected, band.hz, own.q) }
         val (low, high) = EqBandTune(band.hz, band.q).edges()
         rows += note(s.text("eq_band_covers", hzText(low.coerceAtLeast(tuning.minHz.toDouble())), hzText(high.coerceAtMost(tuning.maxHz.toDouble()))))
+        }
         if (eq.setting.tune != null) rows += Button(s.text("eq_reset_bands"), "eq_reset_bands") { actions.resetBands() }
         return Panel(Column(rows, 10f))
     }

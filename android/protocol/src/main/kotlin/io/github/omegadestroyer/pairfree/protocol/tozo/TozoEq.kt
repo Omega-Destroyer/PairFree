@@ -9,6 +9,24 @@ import io.github.omegadestroyer.pairfree.protocol.airoha.AirohaPeqBand
  */
 public object TozoEq {
     public val BASE_HZ: List<Int> get() = TozoTables.eq_base_freq
+
+    /** The frequencies the app's senior equalizer lets a point sit on (`SeniorEQView.basicPoint`): 91 values from 20 Hz to 12.8 kHz, the step grows from 3 Hz to 640 Hz as the frequency rises. */
+    public val SENIOR_GRID: List<Int> = List(91) { i ->
+        when {
+            i < 11 -> i * 3 + 20
+            i < 21 -> i * 5
+            i < 31 -> i * 10 - 100
+            i < 41 -> i * 20 - 400
+            i < 51 -> i * 40 - 1200
+            i < 61 -> i * 80 - 3200
+            i < 71 -> i * 160 - 8000
+            i < 81 -> i * 320 - 19200
+            else -> i * 640 - 44800
+        }
+    }
+
+    /** The grid value nearest [hz]. */
+    public fun snapToGrid(hz: Int): Int = SENIOR_GRID.minByOrNull { kotlin.math.abs(it - hz) } ?: hz
     public val BASE_Q_TENTHS: List<Int> get() = TozoTables.eq_base_q
 
     /** The 21 bytes of `100B`: ten gains and ten Qs as signed bytes of tenths, then the save flag. */

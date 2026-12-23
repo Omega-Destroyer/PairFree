@@ -1,6 +1,8 @@
 package io.github.omegadestroyer.pairfree.protocol.tozo
 
 import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.Setting
+import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
 import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -71,6 +73,50 @@ class TozoAirohaTest {
         // the filter with no gain byte takes the SDK's default of 1 dB, which is not 0: the custom pattern
         t.feed(reply(JblRace.MMI_GET, 5, 0, 0, 1))
         assertFalse(t.state.number(Command.ANC_MODE) == anc("anc"))
+    }
+
+    private fun entry(type: Int, event: Int, state: Int) = byteArrayOf(type.toByte(), 0, event.toByte(), (event shr 8).toByte(), state.toByte(), (state shr 8).toByte(), 0, 0)
+
+    private fun relayed(inner: RacePacket) = RacePacket(JblRace.RELAY, byteArrayOf(5, 1) + inner.bytes(), JblRace.TYPE_INDICATION)
+
+    private fun row(t: TozoAirohaTalk, key: String): String? = when (val s = t.groups.flatMap { it.settings }.first { it.key == key }) {
+        is Setting.Choice -> s.value
+        is Setting.Information -> s.value
+        else -> null
+    }
+
+    @Test
+    fun theTouchButtonsAreReadFromBothEarbudsAndWrittenBackAsTheSdkDoes() {
+        val t = talk()
+        t.start()
+        // the agent is the left earbud, then its partner, then the key maps (0A0B), the other earbud's through the relay
+        t.feed(reply(JblRace.AGENT_CHANNEL, 0, 0))
+        assertEquals(listOf(JblRace.RELAY_DST), t.takeOutbox().map { it.id })
+        t.feed(reply(JblRace.RELAY_DST, 5, 1))
+        assertEquals(listOf(JblRace.KEYMAP_GET), t.takeOutbox().map { it.id })
+        // play (83), next (90), the ANC switch (148), previous (91) on the left; volume up (10) on the right's tap
+        t.feed(RacePacket(JblRace.KEYMAP_GET, entry(0, 83, 8) + entry(5, 90, 8) + entry(3, 148, 2046) + entry(6, 91, 8), JblRace.TYPE_RESPONSE).bytes())
+        assertEquals(listOf(JblRace.RELAY), t.takeOutbox().map { it.id })
+        t.feed(relayed(RacePacket(JblRace.KEYMAP_GET, entry(0, 10, 16844664), JblRace.TYPE_RESPONSE)).bytes())
+        assertEquals("play_pause", row(t, "tozo_touch_left_single"))
+        assertEquals("next", row(t, "tozo_touch_left_double"))
+        assertEquals("previous", row(t, "tozo_touch_left_triple"))
+        assertEquals("switch_modes", row(t, "tozo_touch_left_long"))
+        assertEquals("volume_up", row(t, "tozo_touch_right_single"))
+        // a change writes the earbud's key map (0A0A) with all its gestures, the same relayed to the other earbud; every frame is one the session built
+        val first = t.change(SettingChange.Choice("tozo_touch_left_double", "previous"))!!
+        assertEquals(listOf(JblRace.RELAY_DST), first.map { it.id })
+        t.feed(reply(JblRace.RELAY_DST, 5, 1))
+        val set = t.takeOutbox().single()
+        assertEquals(JblRace.KEYMAP_SET, set.id)
+        assertTrue(t.allowed(set))
+        // the double tap now holds previous (91, type 5)
+        assertTrue(hex(set).contains("05005b0008000000"))
+        t.feed(reply(JblRace.KEYMAP_SET, 0))
+        val relayedSet = t.takeOutbox().single()
+        assertEquals(JblRace.RELAY, relayedSet.id)
+        assertTrue(t.allowed(relayedSet))
+        assertEquals("previous", row(t, "tozo_touch_left_double"))
     }
 
     @Test

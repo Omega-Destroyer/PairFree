@@ -1,6 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol.tozo
 
 import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.FitResult
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.hexBytes
@@ -257,6 +258,36 @@ class TozoTest {
         val presetBody = TozoFrame.Stream().feed(preset).single().payload
         assertEquals(0, presetBody[4].toInt())
         assertEquals(0, presetBody[40].toInt())
+    }
+
+    @Test
+    fun theFitTestSendsItsLengthThenStartsAndReadsOneByteForBothOrOneEach() {
+        val session = TozoSession(model("160E"))
+        assertTrue(session.state.fitTest)
+        assertTrue(session.state.fitSound)
+        assertEquals(io.github.omegadestroyer.pairfree.protocol.FitSoundKind.TOZO, session.state.fitSoundKind)
+        val frames = session.startFitTest()!!
+        assertEquals(listOf(TozoCommands.SET_EAR_CANAL_FIT_TEST_PRE_START, TozoCommands.SET_EAR_CANAL_FIT_TEST_START), frames.map { TozoFrame.cmdOf(it) })
+        assertEquals(10, TozoFrame.Stream().feed(frames[0]).single().payload.single().toInt())
+        assertTrue(frames.all { session.allowed(it) })
+        session.feed(TozoFrame.encode(TozoCommands.DEVICE_EAR_CANAL_FIT_STATUS, byteArrayOf(1, 2)))
+        assertEquals(FitResult(FitResult.Fit.GOOD, FitResult.Fit.NOT_FIT), session.state.fit)
+        session.feed(TozoFrame.encode(TozoCommands.DEVICE_EAR_CANAL_FIT_STATUS, byteArrayOf(1)))
+        assertEquals(FitResult(FitResult.Fit.GOOD, FitResult.Fit.GOOD), session.state.fit)
+        session.startFitTest()
+        assertNull(session.state.fit)
+        // a product without the feature, and one not known, show no test
+        assertFalse(TozoSession(model("0D0E")).state.fitTest)
+        assertNull(TozoSession(null).startFitTest())
+    }
+
+    @Test
+    fun theFitSoundIsTheSameEveryTimeAtTheClipsLevel() {
+        val a = TozoFitSound.make(16_000, 2)
+        assertTrue(a.contentEquals(TozoFitSound.make(16_000, 2)))
+        val rms = Math.sqrt(a.sumOf { it.toDouble() * it } / a.size)
+        assertEquals(TozoFitSound.RMS, rms, 0.005)
+        assertTrue(a.all { Math.abs(it) <= TozoFitSound.PEAK + 1e-6 })
     }
 
     @Test

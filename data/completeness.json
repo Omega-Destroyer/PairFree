@@ -10064,12 +10064,11 @@
     },
     {
       "id": "tozo-fit-test",
-      "status": "open",
+      "status": "built",
       "models": [
         "TOZO earbuds with the ear fit test"
       ],
-      "what": "The ear fit test plays the app's own audio (R.raw.fit_test) and sends 102D with the duration then 102E, and the earbuds answer on 2027 with a result of one or two bytes; PairFree has the ids but not the screen. The audio would need to be PairFree's own (the app's file stays out of the repo) and the result's meaning (the values 1 and 2 per ear) read from the app's screen.",
-      "needs": "Reading the fit-test activity's result mapping, writing PairFree's own tone and a confirmation-free screen like the other brands' fit tests.",
+      "what": "The ear fit test plays the app's own audio (R.raw.fit_test) and sends 102D with the duration then 102E, and the earbuds answer on 2027 with a result of one or two bytes; PairFree has the ids but not the screen. The audio would need to be PairFree's own (the app's file stays out of the repo) and the result's meaning (the values 1 and 2 per ear) read from the app's screen. | BUILT 2026-12-23: the shared fit test screen for the 12 products with the fit feature (TozoSession.startFitTest: 102D with 10, then 102E; the 2027 result, 1 per ear good). The phone plays TozoFitSound, noise shaped to the clip's measured spectrum (FitNoise, shared with QCY's). The app's microphone noise check and its half-volume step are not done. Untested on earbuds: a result report from one of the 12 products would show whether the made sound works.",
       "read": [
         {
           "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/tozo/vm/FunctionViewModel.java",

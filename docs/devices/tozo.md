@@ -8,11 +8,11 @@ The server's product list (read by running the app in an emulator, no account) p
 
 What PairFree shows, where the product and the earbuds' replies offer it:
 - **Home:** the battery of each earbud and the noise control with the modes of the product's list (off, noise cancelling, transparency, adaptive, wind, leisure, custom pattern and its level) and the mode the earbuds start in.
-- **Sound:** the ten-band equalizer with the app's 32 presets (five on the first version's four marks), the senior parametric curve where the product has it, and on Airoha chips the coefficients Airoha's equalizer needs; the spatial sound effect (head tracking, with its calibration, where the product has it) and the volume balance.
+- **Sound:** the ten-band equalizer with the app's 32 presets (five on the first version's four marks), the senior parametric curve where the product has it, the ear fit test (12 products; the phone plays a sound PairFree makes), and on Airoha chips the coefficients Airoha's equalizer needs; the spatial sound effect (head tracking, with its calibration, where the product has it) and the volume balance.
 - **Controls:** every touch gesture of both earbuds with the actions the product's version of the app allows; a gesture the app keeps fixed is shown and not offered.
 - **Device:** game mode, wear detection, two devices at once, LDAC, voice wake-up and the head movement switch (nod to answer a call, shake to decline).
 
-Not covered: the speakers (held back), the smart charging case with its screen and wallpapers (a second Bluetooth link PairFree's connection does not carry yet), the ear fit test (it plays an audio file of the app), neck-care monitoring, and the voice assistants, translation and the voice button, which need TOZO's servers and an account. The reasons and the open items are in `data/completeness.json`.
+Not covered: the speakers (held back), the smart charging case with its screen and wallpapers (a second Bluetooth link PairFree's connection does not carry yet), neck-care monitoring, and the voice assistants, translation and the voice button, which need TOZO's servers and an account. The reasons and the open items are in `data/completeness.json`.
 
 Close the TOZO Tech app before using PairFree: only one app can hold the connection. On Windows and Linux the product's mark is not read, so rows appear once their reads are answered. If you own a TOZO model, please send a device report from the Device tab and say what each setting did ([Help add your model](../../README.md#help-add-your-model)); a connection report from the connect screen helps when PairFree does not find the earbuds.
 

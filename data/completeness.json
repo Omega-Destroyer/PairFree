@@ -9990,12 +9990,11 @@
     },
     {
       "id": "tozo-airoha-sdk-session",
-      "status": "open",
+      "status": "built",
       "models": [
         "TOZO products whose protocol is the chip type 1 (Airoha SDK)"
       ],
-      "what": "The products the server sends to the Airoha SDK stack (serial service 00000000-0000-0000-0099-AABBCCDDEEFF, HeadsetAirohaControl) are not built: their frames, commands and equalizer are in the app's SDK classes, which can be read and ported (PairFree has an Airoha RACE session for JBL and Skullcandy). Without the server's name table they could not be told from the unified products by name, but the serial service on the classic address can be probed. | 2026-12-23 read (TOZO 5.5.2, jadx at E:\\Builds\\research\\tozo-5.5.2\\out): HeadsetAirohaControl drives Airoha's own SDK (com.airoha.sdk, unobfuscated in the APK: AB155x/AB1562/AB1568/AB158x device controls) over the 0099 serial service, the same SDK PairFree already speaks for Skullcandy's SDK-alone models and JBL. What it uses: getDeviceInfo (which earbud is the agent: channel name contains LEFT), getBatteryInfo (master/slave levels), getTwsConnectStatus, getAncSetting/setAncSetting (TOZO filter 0 off, 1 ANC1 (5 when the gain is not 0), 2 pass-through 1, 3 ANC3, 4 ANC2; ordinals UI_ANC_FILTER OFF/ANC1/PassThrough1/ANC3/ANC2; gain through AncConvertAdapter AIROHA), getAllEQSettings/setEQSetting (category 101 custom, ten IIR bands of band type 2 with frequency, gain, Q, sample rate 44100; reset is setEQSetting(1, null)), getGestureStatus(255)/setGestureStatus (gesture ids 1,3,5,7 left and 2,4,6,8 right, Airoha action ids to TOZO's touch bytes by DataUtil.getTouchActionByteValue: 1 to 5, 2 to 6, 3 and 5 to 8, 6 to 2, 7 to 3, 8 to 1, 10 to 10, 100 to 7, 160 to 4, 209 (the firmware default) to FF, anything else 0), and TOZO's own host-data listener 'WOER' for 8-byte frames 05 5B|5D 04 00 00 09 10 <b> (b 00 both in, 01 partner out, 10 agent out, 11 both out; 5D variants are pushes) after the status request 05 5C 04 00 00 09 10 00, and disconnect frames. Firmware version comes from FOTA's requestDFUInfo (not sent). Which products take this stack is server data (blocked: getDeviceListV4 answers 4003 authentication failure to an unsigned request); PairFree must tell them by the serial service on the paired device's service list. Plan: TozoAirohaTalk over RACE reusing RacePacket/RaceParser, the chip read, JblAirohaGesture with an Airoha table and the PEQ writer; the ANC frames per chip as in docs/skullcandy section 9.7. | 2026-12-23: the server list was read by running the app in an emulator (no account): 25 products are on this stack, all AB1562 chips (NC2, NC2 Pro, NC7, NC7 Pro, NC9, NC9 Plus, NC9 Pro, NC9 Pro Max, T6, T6S, T10, T10S, T20), recorded in data/tozo/server_products.json; the stack is no longer a probe. | BUILT 2026-12-23 (stage 1): TozoAirohaTalk (batteries and the noise mode with the custom level, over a TozoSession's rows) and the open path (the stack from the mark, else the unified channel and then the serial service); tests in TozoAirohaTest and TozoOpenTest. | BUILT 2026-12-23 (stage 2): the touch buttons through the key map flow (JblAirohaGesture with Airoha's own ab1562 tables, TOZO's action mapping; TozoAirohaTest). | BUILT 2026-12-23 (stage 3): the ten-band equalizer through the SDK's PEQ flow (JblAirohaEq, library PEQ, category 101; reset as setEQSetting(1, null); the T10 and T6U curves in data/tozo/commands.json; TozoAirohaTest with simulated earbuds). Still open: the in-case status frames, firmware version.",
-      "needs": "The case-state frames (05 5C/5B/5D 04 00 00 09 10), which the SDK stack's session does not ask for yet, and the firmware version; see docs/tozo/PROTOCOL.md section 10.1.",
+      "what": "The products the server sends to the Airoha SDK stack (serial service 00000000-0000-0000-0099-AABBCCDDEEFF, HeadsetAirohaControl) are not built: their frames, commands and equalizer are in the app's SDK classes, which can be read and ported (PairFree has an Airoha RACE session for JBL and Skullcandy). Without the server's name table they could not be told from the unified products by name, but the serial service on the classic address can be probed. | 2026-12-23 read (TOZO 5.5.2, jadx at E:\\Builds\\research\\tozo-5.5.2\\out): HeadsetAirohaControl drives Airoha's own SDK (com.airoha.sdk, unobfuscated in the APK: AB155x/AB1562/AB1568/AB158x device controls) over the 0099 serial service, the same SDK PairFree already speaks for Skullcandy's SDK-alone models and JBL. What it uses: getDeviceInfo (which earbud is the agent: channel name contains LEFT), getBatteryInfo (master/slave levels), getTwsConnectStatus, getAncSetting/setAncSetting (TOZO filter 0 off, 1 ANC1 (5 when the gain is not 0), 2 pass-through 1, 3 ANC3, 4 ANC2; ordinals UI_ANC_FILTER OFF/ANC1/PassThrough1/ANC3/ANC2; gain through AncConvertAdapter AIROHA), getAllEQSettings/setEQSetting (category 101 custom, ten IIR bands of band type 2 with frequency, gain, Q, sample rate 44100; reset is setEQSetting(1, null)), getGestureStatus(255)/setGestureStatus (gesture ids 1,3,5,7 left and 2,4,6,8 right, Airoha action ids to TOZO's touch bytes by DataUtil.getTouchActionByteValue: 1 to 5, 2 to 6, 3 and 5 to 8, 6 to 2, 7 to 3, 8 to 1, 10 to 10, 100 to 7, 160 to 4, 209 (the firmware default) to FF, anything else 0), and TOZO's own host-data listener 'WOER' for 8-byte frames 05 5B|5D 04 00 00 09 10 <b> (b 00 both in, 01 partner out, 10 agent out, 11 both out; 5D variants are pushes) after the status request 05 5C 04 00 00 09 10 00, and disconnect frames. Firmware version comes from FOTA's requestDFUInfo (not sent). Which products take this stack is server data (blocked: getDeviceListV4 answers 4003 authentication failure to an unsigned request); PairFree must tell them by the serial service on the paired device's service list. Plan: TozoAirohaTalk over RACE reusing RacePacket/RaceParser, the chip read, JblAirohaGesture with an Airoha table and the PEQ writer; the ANC frames per chip as in docs/skullcandy section 9.7. | 2026-12-23: the server list was read by running the app in an emulator (no account): 25 products are on this stack, all AB1562 chips (NC2, NC2 Pro, NC7, NC7 Pro, NC9, NC9 Plus, NC9 Pro, NC9 Pro Max, T6, T6S, T10, T10S, T20), recorded in data/tozo/server_products.json; the stack is no longer a probe. | BUILT 2026-12-23 (stage 1): TozoAirohaTalk (batteries and the noise mode with the custom level, over a TozoSession's rows) and the open path (the stack from the mark, else the unified channel and then the serial service); tests in TozoAirohaTest and TozoOpenTest. | BUILT 2026-12-23 (stage 2): the touch buttons through the key map flow (JblAirohaGesture with Airoha's own ab1562 tables, TOZO's action mapping; TozoAirohaTest). | BUILT 2026-12-23 (stage 3): the ten-band equalizer through the SDK's PEQ flow (JblAirohaEq, library PEQ, category 101; reset as setEQSetting(1, null); the T10 and T6U curves in data/tozo/commands.json; TozoAirohaTest with simulated earbuds). Still open: the in-case status frames, firmware version. | 2026-12-23: the two parts left are their own items, tozo-airoha-case-status (not-applicable) and tozo-airoha-firmware-version (blocked).",
       "read": [
         {
           "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/headset/sdk/controls/HeadsetAirohaControl.java",
@@ -10354,6 +10353,74 @@
       "what": "2026-12-22 (issue #482, PairFree 0.31.0, Android 16 and Ubuntu 26.04, firmware 2126): the Fusion is detected and its settings read. The reporter lists: (1) the equalizer preset the earbuds' own Moto Buds app calls Warm Bass is shown by PairFree as Brilliant treble (PairFree names preset 1 Brilliant treble, 2 Bass boost, 3 Vocal boost, 4 Balanced from data/motorola/commands.json EQ_PRESET_NAMES; the Fusion's own list may differ); (2) the Fusion has no bass enhancement and no Hi-Res mode, yet PairFree reads and shows both (the app's feature list for the model, data/motorola/research/models.json, holds hi_res (109) for it; how the app treats it with is_hi_res_codec_check_required is not read); (3) choosing Moto AI for the left long press makes the dual connection drop the other phone; (4) the Dual Device switch shows on although the earbuds have it off until it is turned off and on; (5) the model's feature list holds fit_test (117, write opcode 1024, notification 1025) which PairFree does not offer. | Read 2026-12-22 (Moto Buds 2.001.01.24 decompiled in E:\\Builds\\research\\moto-2.001.01.24): (1) the app's preset 1 label is chosen by EqualizerViewModel.q (MotoEqualizerPresetsBindingImpl: warm_bass when q is true, brilliant_treble otherwise); q is created false and no code in 2.001.01.24 sets it, so this version always says Brilliant treble: the reporter's app shows Warm bass, so it is a newer app than the one read. (2) assets/buds_features.json lists hi_res (109) and bass_enhancement (112) for the Fusion, so the app version read offers both; PairFree shows them only because the earbuds answered their reads. (3) The fit test is built (MotorolaSession FIT_STATUS_CHANGED; EarbudState.fitTest is set from the model's feature list) and the Fusion's list holds it, so it should show on the shared fit page: where the reporter looked is not known. (4) The reply to GET_DUAL_CONNECTION_STATE (1030) is read as one state byte, as BudsProxy does (PduParser.l(bArr, 0, 1)); if the Fusion answers with the two-byte support and state form of notification 1039, byte 0 is the support byte (always 1), which would show the switch on whatever the state is. (5) Moto AI on the left long press dropping the other phone: not traced.",
       "needs": "From the reporter: the Moto Buds app version and a screenshot of its equalizer, whether it shows Hi-Res and Bass Enhancement for the Fusion, and a recording (Record from the official app) or connection report with the raw frames of opcodes 1030 and 1039 when the Dual Device switch shows on while the earbuds have it off. Then fix whatever those show; trace Moto AI's dual connection handling in BudsDetailedInfoViewModel.",
       "reported": "issue #482"
+    },
+    {
+      "id": "tozo-airoha-case-status",
+      "brand": "tozo",
+      "models": [
+        "Airoha SDK stack products"
+      ],
+      "status": "not-applicable",
+      "what": "The in-case status frames (05 5C 04 00 00 09 10 00 asked, 05 5B or 5D 04 00 00 09 10 <b> answered or pushed: 00 both in the case, 01 partner out, 10 agent out, 11 both out) are not a setting or a reading the app shows: it uses them to decide whether to keep the link, and drops the connection when either earbud is not out and connected. PairFree shows each earbud's battery from the SDK's battery read and offers no connection policy.",
+      "reported": "TOZO Tech 5.5.2 audit, 2026-12-23",
+      "read": [
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/headset/sdk/connects/HeadsetAirohaConnection.java",
+          "what": "The 'WOER' host data listener: frames 5B and 5D of length 8 go through DataUtil.checkIsOutside to a pair of connected flags; a disconnect frame closes the link."
+        },
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/headset/sdk/controls/HeadsetAirohaControl.java",
+          "what": "getStatus sends 055C040000091000, falls back to getTwsConnectStatus after a timeout, and turns the flags into HeadsetConnStatusEntity (left and right status 3 or 0)."
+        },
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/ble/manage/AirohaBlemanager.java",
+          "what": "onStatusChanged: when either status is not 3 the connection is reported failed and disconnected; otherwise connected. No screen reads the entity's fields (HeadsetConnStatusEntity.getLeftStatus has no caller outside the SDK)."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/tozo-5.5.2/out/sources",
+          "glob": "^HeadsetAirohaControl\\.java$",
+          "pattern": "055C040000091000",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/tozo-5.5.2/out/sources",
+          "glob": "^AirohaBlemanager\\.java$",
+          "pattern": "getLeftStatus\\(\\) != 3",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/tozo",
+          "glob": "\\.java$",
+          "pattern": "getLeftStatus\\(\\)",
+          "expect": "none"
+        }
+      ]
+    },
+    {
+      "id": "tozo-airoha-firmware-version",
+      "brand": "tozo",
+      "models": [
+        "Airoha SDK stack products"
+      ],
+      "status": "blocked",
+      "what": "blocked: the app reads an Airoha-stack product's firmware version only through the SDK's firmware-update control (getAirohaFotaControl().requestDFUInfo, in HeadsetAirohaControl.RequestDfuThread), which is firmware-update traffic and never sent (Hard rules); checked: HeadsetAirohaControl.getVersion (returns a cached defaultVersionEntity, else starts RequestDfuThread), HeadsetAirohaFotaControl and OtaAiroha (the same requestDFUInfo call): no other version read exists for these products.",
+      "reported": "TOZO Tech 5.5.2 audit, 2026-12-23",
+      "read": [
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/headset/sdk/controls/HeadsetAirohaControl.java",
+          "what": "getVersion returns defaultVersionEntity when it is set, otherwise starts RequestDfuThread, which asks the FOTA control for the DFU info."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/tozo-5.5.2/out/sources",
+          "glob": "^HeadsetAirohaControl\\.java$",
+          "pattern": "RequestDfuThread",
+          "expect": "some"
+        }
+      ]
     }
   ]
 }

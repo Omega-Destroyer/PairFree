@@ -8,6 +8,9 @@ import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.EqTuning
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Fed
+import io.github.omegadestroyer.pairfree.protocol.FitResult
+import io.github.omegadestroyer.pairfree.protocol.FitSoundKind
+import io.github.omegadestroyer.pairfree.protocol.FitTest
 import io.github.omegadestroyer.pairfree.protocol.Pacing
 import io.github.omegadestroyer.pairfree.protocol.SessionTalk
 import io.github.omegadestroyer.pairfree.protocol.Setting
@@ -24,9 +27,25 @@ import kotlin.math.roundToInt
  * answered. Every message is a frame (or a piece of one); [allowed] is a closed list that never holds power off, the voice button's setting, the charging case's
  * writes, firmware or the equalizer's reset.
  */
-public class TozoSession(public val model: TozoModel?) : SessionTalk<ByteArray>(), BandEq {
+public class TozoSession(public val model: TozoModel?) : SessionTalk<ByteArray>(), BandEq, FitTest {
     private var current: EarbudState = EarbudState()
-    override val state: EarbudState get() = current
+    private var fit: FitResult? = null
+    override val state: EarbudState get() = current.copy(fit = fit, fitTest = hasFit, fitSound = hasFit, fitSoundKind = FitSoundKind.TOZO)
+    override val fitTest: FitTest? get() = if (hasFit) this else null
+
+    /** The ear fit test is a feature of the product's table (`fit`); an unknown product does not show it (the app's table names the products). */
+    private val hasFit: Boolean get() = has("fit")
+
+    /**
+     * The ear fit test (`EarFitTestActivity`): `102D` with the sound's length in seconds, then `102E`, while the phone plays its sound ([TozoFitSound]); the earbuds
+     * answer on `2027` with one byte for both earbuds or one each, 1 being a good fit. The app also measures the room's noise with the phone's microphone and sets the
+     * media volume to half first; PairFree asks for neither.
+     */
+    override fun startFitTest(): List<ByteArray>? {
+        if (!hasFit) return null
+        fit = null
+        return listOf(write(TozoCommands.SET_EAR_CANAL_FIT_TEST_PRE_START, TozoFitSound.SECONDS), write(TozoCommands.SET_EAR_CANAL_FIT_TEST_START))
+    }
     override val pacing: Pacing = Pacing(replyMs = 500L, gapMs = 30L)
 
     private val stream = TozoFrame.Stream()
@@ -178,6 +197,11 @@ public class TozoSession(public val model: TozoModel?) : SessionTalk<ByteArray>(
             TozoCommands.DEVICE_CUSTOM_ANC_CHANGE -> {
                 if (p.size < 2) return false
                 customLevel = fromRaw(u8(p, 1))
+            }
+            TozoCommands.DEVICE_EAR_CANAL_FIT_STATUS -> {
+                if (p.isEmpty() || p.size > 2) return false
+                fun good(b: Byte) = if (b.toInt() == 1) FitResult.Fit.GOOD else FitResult.Fit.NOT_FIT
+                fit = FitResult(good(p[0]), good(p[p.size - 1]))
             }
             TozoCommands.GET_DSP_BOOT_UP_ANC_MODE, TozoCommands.NOTIFY_ANC_CHANGE -> {
                 if (p.isEmpty()) return false
@@ -568,7 +592,7 @@ public class TozoSession(public val model: TozoModel?) : SessionTalk<ByteArray>(
          * OTA characteristics (`b511`, `b512`) and the equalizer's reset (`100C`).
          */
         private val WRITES: Set<Int> = setOf(
-            TozoCommands.SET_DEVICE_BUTTON_CONFIG, TozoCommands.SET_DEVICE_ANC_ONOFF, TozoCommands.SET_DSP_HT_ONOFF, TozoCommands.SET_DSP_REDUCE_WIND_NOISE_ONOFF,
+            TozoCommands.SET_EAR_CANAL_FIT_TEST_PRE_START, TozoCommands.SET_EAR_CANAL_FIT_TEST_START, TozoCommands.SET_DEVICE_BUTTON_CONFIG, TozoCommands.SET_DEVICE_ANC_ONOFF, TozoCommands.SET_DSP_HT_ONOFF, TozoCommands.SET_DSP_REDUCE_WIND_NOISE_ONOFF,
             TozoCommands.SET_DSP_LEISURE_MODE_ONOFF, TozoCommands.SET_DSP_CUSTOM_ANC_ONOFF, TozoCommands.SET_DSP_CUSTOM_ANC_LEVEL, TozoCommands.SET_DSP_ADAPTIVE_MODE_ONOFF,
             TozoCommands.SET_DSP_BOOT_UP_ANC_MODE, TozoCommands.SET_DSP_EQ_10_BAND_GAIN, TozoCommands.SET_DSP_EQ_10_BAND_GAIN_FOR_AIROHA, TozoCommands.SET_DSP_SENIOR_EQ_GAIN, TozoCommands.SET_DSP_SENIOR_EQ_GAIN_FOR_AIROHA,
             TozoCommands.SET_DSP_GAMING_MODE_ONOFF, TozoCommands.SET_WEAR_DETECTION_STATUS, TozoCommands.SET_1_TO_2_ONOFF, TozoCommands.SET_LDAC_ONOFF,

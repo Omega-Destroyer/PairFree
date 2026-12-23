@@ -7,9 +7,12 @@ import io.github.omegadestroyer.pairfree.protocol.Pacing
 import io.github.omegadestroyer.pairfree.protocol.SessionTalk
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
+import io.github.omegadestroyer.pairfree.protocol.jbl.JblAirohaGesture
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
+import io.github.omegadestroyer.pairfree.protocol.jbl.RaceChip
 import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
 import io.github.omegadestroyer.pairfree.protocol.jbl.RaceParser
+import io.github.omegadestroyer.pairfree.protocol.skullcandy.SKULLCANDY_AIROHA_GESTURE_VARIANTS
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -19,7 +22,8 @@ import kotlin.math.roundToInt
  * issue and turns the few it supports into Airoha SDK calls (`HeadsetAirohaControl`), and the replies back into the unified answers. This session does the same around a [TozoSession]: the
  * screens, rows and the equalizer's words are the unified session's; what goes over the wire is RACE, built as the SDK's AB1562 stages build it (`libmmi1562`).
  *
- * Supported here, as in the app: the batteries, the noise mode and the custom pattern's strength. Every other read of the unified session is dropped, as the app's manager answers only these.
+ * Supported here, as in the app: the batteries, the noise mode, the custom pattern's strength and the touch buttons (`getGestureStatus` and `setGestureStatus`, the key map flow of [JblAirohaGesture]
+ * with the tables of Airoha's own SDK, which are the ones TOZO's app carries). Every other read of the unified session is dropped, as the app's manager answers only these.
  */
 public class TozoAirohaTalk(model: TozoModel?) : SessionTalk<RacePacket>() {
     private val inner = TozoSession(model)
@@ -43,6 +47,12 @@ public class TozoAirohaTalk(model: TozoModel?) : SessionTalk<RacePacket>() {
     private var ancDb: Int? = null
     private var passDb: Int? = null
 
+    // The touch buttons: the key map flow under way, and what the last read found, by Airoha's gesture id.
+    private var flow: JblAirohaGesture? = null
+    private var variant: String? = null
+    private var keyId: Int? = null
+    private val gestures = HashMap<Int, Int>()
+
     private fun own(p: RacePacket): RacePacket = p.also { own += it }
 
     // ---- what to send
@@ -60,8 +70,9 @@ public class TozoAirohaTalk(model: TozoModel?) : SessionTalk<RacePacket>() {
 
     override fun describe(message: RacePacket): String = message.toString()
 
-    override fun answers(sent: RacePacket, got: Any): Boolean =
-        got is RacePacket && got.type == JblRace.TYPE_RESPONSE && got.id == sent.id && (sent.module == -1 || sent.module == got.module)
+    override fun answers(sent: RacePacket, got: Any): Boolean = got is RacePacket &&
+        if (sent.id == JblRace.RELAY) got.id == JblRace.RELAY
+        else got.type == JblRace.TYPE_RESPONSE && got.id == sent.id && (sent.module == -1 || sent.module == got.module)
 
     override fun takeOutbox(): List<RacePacket> = outbox.toList().also { outbox.clear() }
 
@@ -85,8 +96,32 @@ public class TozoAirohaTalk(model: TozoModel?) : SessionTalk<RacePacket>() {
             TozoCommands.SET_DSP_LEISURE_MODE_ONOFF -> mode(if (on(0)) 4 else 0, 0)
             TozoCommands.SET_DSP_CUSTOM_ANC_ONOFF -> mode(5, 0)
             TozoCommands.SET_DSP_CUSTOM_ANC_LEVEL -> if (p.isEmpty()) emptyList() else mode(5, p[0].toInt() / 2)
+            TozoCommands.GET_DEVICE_BUTTON_CONFIG -> readButtons()
+            TozoCommands.SET_DEVICE_BUTTON_CONFIG -> writeButtons(p)
             else -> emptyList()
         }
+    }
+
+    /** `getGestureStatus(255)`: the key maps of both earbuds, unless a flow is under way (a write's read-back is the write's own result). */
+    private fun readButtons(): List<RacePacket> {
+        if (flow != null) return emptyList()
+        val f = JblAirohaGesture.read(RaceChip.AB1562, null, true, SKULLCANDY_AIROHA_GESTURE_VARIANTS)
+        flow = f
+        return listOfNotNull(f.start()?.also { own += it })
+    }
+
+    /**
+     * `setTouch` and `setGestureStatus`: all eight gestures in one list (left 1, 3, 5, 7 from the entity's actions 0, 1, 3, 2, right 2, 4, 6, 8 the same), the actions turned to Airoha's by
+     * `DataUtil.getTouchActionIntValue`; the SDK writes each earbud's key map and the other's relayed. Needs the read first, for the key id and the earbuds' own side.
+     */
+    private fun writeButtons(p: ByteArray): List<RacePacket> {
+        val v = variant ?: return emptyList()
+        if (flow != null || p.size < 10) return emptyList()
+        val list = ArrayList<Pair<Int, Int>>()
+        for (side in 0..1) for ((i, g) in GESTURE_ORDER.withIndex()) list += (g + side) to airohaAction(p[side * 5 + i].toInt() and 0xFF)
+        val f = JblAirohaGesture.write(v, true, agentRight, gestures, keyId, list, SKULLCANDY_AIROHA_GESTURE_VARIANTS)
+        flow = f
+        return listOfNotNull(f.start()?.also { own += it })
     }
 
     /**
@@ -118,8 +153,9 @@ public class TozoAirohaTalk(model: TozoModel?) : SessionTalk<RacePacket>() {
         inner.change(change)?.let { frames -> collect(frames) }
 
     private fun collect(frames: List<ByteArray>): List<RacePacket> {
+        val out = frames.flatMap(::translate)
         readBacks += inner.takeReadBacks().flatMap(::translate)
-        return frames.flatMap(::translate)
+        return out
     }
 
     // ---- what arrives
@@ -129,10 +165,33 @@ public class TozoAirohaTalk(model: TozoModel?) : SessionTalk<RacePacket>() {
         var changed = false
         val answers = mutableListOf<Any>()
         for (p in parser.feed(bytes)) {
+            guarded { if (buttons(p)) changed = true }
             guarded { if (apply(p)) changed = true }
             answers += p
         }
         return Fed(changed, answers)
+    }
+
+    /** Gives [p] to the key map flow when it answers its step; at the end of a read the buttons go to the unified session as a reply of the entity's layout. */
+    private fun buttons(p: RacePacket): Boolean {
+        val f = flow ?: return false
+        if (f.done || f.failed) return false
+        if (!f.receive(p) { own += it; outbox += it }) return false
+        if (f.failed) {
+            flow = null
+            return false
+        }
+        if (!f.done) return false
+        flow = null
+        if (f.gestures.isEmpty()) return false
+        variant = f.name
+        f.keyId?.let { keyId = it }
+        gestures.clear()
+        gestures += f.gestures
+        // `HeadsetAirohaControl` onRead: the actions by `DataUtil.getTouchActionByteValue`, left from the odd gestures, right from the even
+        val reply = ByteArray(10)
+        for (side in 0..1) for ((i, g) in GESTURE_ORDER.withIndex()) reply[side * 5 + i] = tozoAction(gestures[g + side] ?: 0).toByte()
+        return feedInner(TozoCommands.GET_DEVICE_BUTTON_CONFIG, reply)
     }
 
     private fun u8(d: ByteArray, at: Int): Int = d[at].toInt() and 0xFF
@@ -206,5 +265,38 @@ public class TozoAirohaTalk(model: TozoModel?) : SessionTalk<RacePacket>() {
         const val OFF = 0x0B
         const val ON = 0x0A
         const val GAIN = 0x0F
+
+        /** The gestures of the entity's actions 0 to 3 on the left earbud (the right one's are one more): single, double, long, triple (`setTouch`). */
+        val GESTURE_ORDER = intArrayOf(1, 3, 7, 5)
+
+        /** `DataUtil.getTouchActionByteValue`: Airoha's action to the screens' code. */
+        fun tozoAction(a: Int): Int = when (a) {
+            1 -> 5
+            2 -> 6
+            3, 5 -> 8
+            6 -> 2
+            7 -> 3
+            8 -> 1
+            10 -> 10
+            100 -> 7
+            160 -> 4
+            209 -> 255
+            else -> 0
+        }
+
+        /** `DataUtil.getTouchActionIntValue`: the screens' code to Airoha's action. */
+        fun airohaAction(b: Int): Int = when (b) {
+            0 -> 0
+            5 -> 1
+            6 -> 2
+            2 -> 6
+            3 -> 7
+            1 -> 8
+            4 -> 160
+            8 -> 3
+            7 -> 100
+            10 -> 10
+            else -> 209
+        }
     }
 }

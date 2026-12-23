@@ -393,6 +393,14 @@ class TozoTest {
     }
 
     @Test
+    fun theEarbudsAreToldWhenTheAppHoldsTheCasesLink() {
+        val session = TozoSession(TozoModels.fromMark("180E"))
+        assertEquals("10220101", hex(session.caseLinked(true).single()).take(8))
+        assertEquals("10220100", hex(session.caseLinked(false).single()).take(8))
+        assertTrue(session.allowed(session.caseLinked(true).single()))
+    }
+
+    @Test
     fun theNeckMonitoringIsReadWrittenAndShowsTheAngle() {
         val session = TozoSession(TozoModels.ALL.first { it.features.contains("cervical") })
         assertTrue(session.start().any { TozoFrame.cmdOf(it) == TozoCommands.GET_CERVICAL_SPINE_MONITORING_SETTING })

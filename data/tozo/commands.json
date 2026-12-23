@@ -2132,7 +2132,8 @@
     "time_form",
     "touch",
     "wallpaper"
-   ]
+   ],
+   "wallpapers": 3
   },
   {
    "mark": "0D0E",
@@ -2365,7 +2366,8 @@
     "touch",
     "wallpaper",
     "wear"
-   ]
+   ],
+   "wallpapers": 3
   },
   {
    "mark": "140E",
@@ -2444,7 +2446,8 @@
     "touch",
     "wallpaper",
     "wear"
-   ]
+   ],
+   "wallpapers": 3
   },
   {
    "mark": "150E",
@@ -2518,7 +2521,8 @@
     "time_form",
     "touch",
     "wallpaper"
-   ]
+   ],
+   "wallpapers": 3
   },
   {
    "mark": "160E",
@@ -2611,7 +2615,8 @@
     "touch",
     "wallpaper",
     "x2_guide"
-   ]
+   ],
+   "wallpapers": 3
   },
   {
    "mark": "180E",
@@ -2862,7 +2867,8 @@
     "touch",
     "wallpaper",
     "wear"
-   ]
+   ],
+   "wallpapers": 3
   },
   {
    "mark": "210E",
@@ -2940,7 +2946,8 @@
     "touch",
     "wallpaper",
     "wear"
-   ]
+   ],
+   "wallpapers": 3
   },
   {
    "mark": "220E",
@@ -3055,7 +3062,8 @@
     "touch",
     "wallpaper",
     "wear"
-   ]
+   ],
+   "wallpapers": 3
   },
   {
    "mark": "250E",
@@ -4622,7 +4630,8 @@
     "low_latency",
     "remember",
     "touch"
-   ]
+   ],
+   "wallpapers": 12
   },
   {
    "mark": "B40D",
@@ -4958,7 +4967,8 @@
     "low_latency",
     "remember",
     "touch"
-   ]
+   ],
+   "wallpapers": 12
   },
   {
    "mark": "C80D",
@@ -5243,7 +5253,8 @@
     "time_form",
     "touch",
     "wallpaper"
-   ]
+   ],
+   "wallpapers": 3
   },
   {
    "mark": "D50D",
@@ -5313,7 +5324,8 @@
     "touch",
     "wallpaper",
     "x2_guide"
-   ]
+   ],
+   "wallpapers": 3
   },
   {
    "mark": "D60D",

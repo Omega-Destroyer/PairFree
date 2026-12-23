@@ -3936,13 +3936,15 @@ abstract class GenerateTozoTables : DefaultTask() {
         out.appendLine("    public val stack: String,")
         out.appendLine("    public val touch: Int,")
         out.appendLine("    public val features: Set<String>,")
+        out.appendLine("    /** The wallpapers a charging case holds, chosen by number from 1 (the app's list of the case, or its twelve pictures); 0 for the others. */")
+        out.appendLine("    public val wallpapers: Int = 0,")
         out.appendLine(")")
         out.appendLine()
         out.appendLine("public object TozoModels {")
         out.appendLine("    public val ALL: List<TozoModel> = listOf(")
         @Suppress("UNCHECKED_CAST")
         for (m in (data["models"] as List<Map<String, Any?>>)) {
-            out.appendLine("        TozoModel(${str(m["mark"])}, ${str(m["name"])}, ${stringList(m["names"])}, ${str(m["kind"])}, ${str(m["chip"])}, ${str(m["stack"])}, ${num(m["touch"])}, setOf(${(m["features"] as List<*>).joinToString(", ") { str(it) }})),")
+            out.appendLine("        TozoModel(${str(m["mark"])}, ${str(m["name"])}, ${stringList(m["names"])}, ${str(m["kind"])}, ${str(m["chip"])}, ${str(m["stack"])}, ${num(m["touch"])}, setOf(${(m["features"] as List<*>).joinToString(", ") { str(it) }}), ${num(m["wallpapers"] ?: 0)}),")
         }
         out.appendLine("    )")
         out.appendLine()

@@ -10038,23 +10038,30 @@
     },
     {
       "id": "tozo-case-link",
-      "status": "open",
+      "status": "built",
       "models": [
         "TOZO smart charging cases (17 marks)"
       ],
-      "what": "The charging case is a second BLE device with its own link (the app's DeviceType.CHARGING_BOX); its battery, language, screen brightness and duration, clock format and wallpaper commands (30 ids in data/unused_ids.json) need a second link next to the earbuds' conversation, which PairFree does not carry yet.",
-      "needs": "A second GATT link in the connection (or a case brand entry) that reuses TozoSession for the case's commands.",
+      "what": "The smart charging case's own BLE link (DeviceType.CHARGING_CASE, service 000001ff-..., the earbuds' id byte with a batch of 09 to 0C in its advert), built 2026-12-23 beside the earbuds' channel: TozoCaseSession (battery, firmware, screen brightness and on-time, language, clock display, wallpaper by number, the clock set on connecting, the earbuds' address checked), the finders for Android, Windows and Linux, and the earbuds told once the case is theirs (1022). The case's rows appear on the Device tab. Not tried on a case. 3609's case is not in the app's server list, which holds each case's wallpapers, so it shows none (the app shows none either). The custom wallpaper upload is tozo-case-wallpaper-upload and the relay between case and earbuds tozo-case-relay.",
       "read": [
         {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/tozo/fragment/ChargingCaseFragment.java",
+          "what": "The case screen: the reads it makes, the option lists (box_language, box_language_thirteen, box_screen_time, box_time_form, box_screen_brightness), the values it writes and the twelve own wallpapers."
+        },
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/ble/TozoBleDevice.java",
+          "what": "getDeviceType: a batch of 09 to 0C is a charging case."
+        },
+        {
           "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/ble/repository/TOZOBleControlImpl.java",
-          "what": "findDeviceAndAddSendDataTask writes each command to the BleManager of its device type, the earbuds or the case."
+          "what": "findDeviceAndAddSendDataTask writes each case command to the manager of DeviceType.CHARGING_CASE; setCbTime, setCBPicture."
         }
       ],
       "evidence": [
         {
-          "root": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/ble",
-          "glob": "TOZOBleControlImpl\\.java$",
-          "pattern": "CHARGING_BOX",
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/tozo",
+          "glob": "^TozoCase\\.kt$",
+          "pattern": "class TozoCaseSession",
           "expect": "some"
         }
       ],
@@ -10444,6 +10451,68 @@
           "root": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/minecomponent/http",
           "glob": "^TozoHttp\\.java$",
           "pattern": "checkIfTrain",
+          "expect": "some"
+        }
+      ],
+      "reported": "research pull request #300, brand build 2026-12-23"
+    },
+    {
+      "id": "tozo-case-relay",
+      "status": "needs-report",
+      "brand": "tozo",
+      "models": [
+        "TOZO smart charging cases"
+      ],
+      "what": "The app copies messages between the case and the earbuds: the earbuds' 2018 notifications go to the case as 110A and the case's 2101 notifications go to the earbuds as 1021, with the frame body untouched. What they carry is unknown, and PairFree sends nothing that might be firmware traffic.",
+      "needs": "A recording of the TOZO Tech app (Record from the official app) with a TOZO case and its earbuds connected, with the app's own log or an HCI snoop showing what the 2018 and 2101 messages hold.",
+      "read": [
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/headset/sdk/controls/HeadsetTozoControl.java",
+          "what": "setDataForward copies the whole message to the other link by its two first bytes."
+        },
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/sdk/tools/Controller.java",
+          "what": "setDataToBox and setDataToEarbuds copy the body behind the new command; no decoder."
+        },
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/headset/sdk/connects/HeadsetTozoConnection.java",
+          "what": "notifyData lists the case notifications it decodes; 2101 is not decoded."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/headset/sdk/controls",
+          "glob": "^HeadsetTozoControl\\.java$",
+          "pattern": "setDataToBox",
+          "expect": "some"
+        }
+      ],
+      "reported": "research pull request #300, brand build 2026-12-23"
+    },
+    {
+      "id": "tozo-case-wallpaper-upload",
+      "status": "open",
+      "brand": "tozo",
+      "models": [
+        "TOZO smart charging cases with the wallpaper feature (11 marks)"
+      ],
+      "what": "The custom wallpaper: the user picks a picture, the app cuts it to 320 x 172 pixels, turns it 90 degrees, makes RGB565 (alpha under 90 counts as black), flips it vertically and sends the 110080 bytes with 1108 in chunks of 166 bytes behind a two-byte index and a two-byte count, each answered before the next; the case needs more than 20 % battery.",
+      "needs": "Build the upload: the encoder in the protocol module, the case session's chunks with progress, a picture picker on Android, Windows and Linux.",
+      "read": [
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/ble/utils/Example.java",
+          "what": "rotateBitmap and createRGB565Bitmap."
+        },
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/ble/UtilsKt.java",
+          "what": "bitmapToRawByteArray flips the rows."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/ble/utils",
+          "glob": "^Example\\.java$",
+          "pattern": "createRGB565Bitmap",
           "expect": "some"
         }
       ],

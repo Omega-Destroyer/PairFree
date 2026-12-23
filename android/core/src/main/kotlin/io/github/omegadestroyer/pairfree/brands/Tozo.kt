@@ -13,7 +13,11 @@ import io.github.omegadestroyer.pairfree.protocol.Model
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
 import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
 import io.github.omegadestroyer.pairfree.protocol.jbl.RaceParser
+import io.github.omegadestroyer.pairfree.protocol.Conversation
+import io.github.omegadestroyer.pairfree.protocol.SettingChange
+import io.github.omegadestroyer.pairfree.protocol.TalkWire
 import io.github.omegadestroyer.pairfree.protocol.tozo.TozoAirohaTalk
+import io.github.omegadestroyer.pairfree.protocol.tozo.TozoCaseSession
 import io.github.omegadestroyer.pairfree.protocol.tozo.TozoJuxinTalk
 import io.github.omegadestroyer.pairfree.protocol.tozo.TozoModel
 import io.github.omegadestroyer.pairfree.protocol.tozo.TozoModels
@@ -21,8 +25,12 @@ import io.github.omegadestroyer.pairfree.protocol.tozo.TozoNames
 import io.github.omegadestroyer.pairfree.protocol.tozo.TozoSession
 import io.github.omegadestroyer.pairfree.protocol.tozo.TozoWire
 import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
 import kotlinx.io.IOException
 
 /**
@@ -65,7 +73,7 @@ object TozoSpec : BrandSpec(Brand.TOZO) {
     override fun model(device: Paired, state: EarbudState): Model? =
         Model("TOZO", listOf(device.name), "TOZO", form = Form.EARBUDS)
 
-    override fun driver(device: Paired, host: DriverHost): BrandDriver = TozoEitherDriver(host, product(device))
+    override fun driver(device: Paired, host: DriverHost): BrandDriver = TozoEitherDriver(host, product(device), device.address)
 
     override suspend fun open(env: OpenEnv, device: Paired, driver: BrandDriver): ControlLink {
         val transport = env.transport
@@ -125,6 +133,7 @@ object TozoSpec : BrandSpec(Brand.TOZO) {
 
     private suspend fun openUnified(env: OpenEnv, device: Paired, tozo: TozoEitherDriver?): ControlLink {
         val link = openGatt(env, device, tozo, unifiedSpec, "TOZO unified protocol")
+        tozo?.caseOpener = { openCase(env, tozo) }
         // The product's mark, once, from the earbuds' advert; without it the session works from the earbuds' answers.
         val transport = env.transport
         if (tozo != null && tozo.product == null && !tozo.markTried && transport.mayScan) {
@@ -138,6 +147,27 @@ object TozoSpec : BrandSpec(Brand.TOZO) {
         return link
     }
 
+    /**
+     * The smart charging case's own link, for the earbuds that have one worth looking for (docs/tozo/PROTOCOL.md section 11): the case advertises on its own, with the
+     * earbuds' id byte and a batch of 09 to 0C, and speaks the unified frames on a service of its own (`000001ff-...`). Null where none is found; the earbuds' own channel never depends on it.
+     */
+    private suspend fun openCase(env: OpenEnv, tozo: TozoEitherDriver): ControlLink? {
+        val product = tozo.product
+        val transport = env.transport
+        if (!TozoCaseSession.wanted(product) || !transport.hasLe || !transport.mayScan) return null
+        val found = transport.findTozoCase(product!!.mark.take(2), env.linkLog) ?: return null
+        env.log?.invoke("TOZO charging case found; opening its link")
+        val link = transport.gatt(found, caseSpec, env.linkLog)
+        try {
+            link.connect()
+        } catch (e: IOException) {
+            link.close()
+            env.log?.invoke("the charging case's link did not open: ${ConnectionReport.describe(e)}")
+            return null
+        }
+        return link
+    }
+
     /** JuXin's stack: its own BLE service (`faa0`), written with a response (the library's write type 2) (docs/tozo/PROTOCOL.md section 10.2). */
     private suspend fun openJuxin(env: OpenEnv, device: Paired, tozo: TozoEitherDriver?): ControlLink {
         val link = openGatt(env, device, tozo, juxinSpec, "TOZO JuXin stack")
@@ -147,6 +177,14 @@ object TozoSpec : BrandSpec(Brand.TOZO) {
 
     private val unifiedSpec = GattSpec(
         GattUuids(TozoWire.SERVICE, TozoWire.NOTIFY, TozoWire.WRITE, TozoWire.MTU),
+        writeNoResponse = true,
+        mtuDelayMs = 500L,
+        discoverFirst = true,
+    )
+
+    /** The case's own service holds the same two characteristics (`b611`, `b612`) and takes the same frames. */
+    private val caseSpec = GattSpec(
+        GattUuids(TozoWire.CASE_SERVICE, TozoWire.NOTIFY, TozoWire.WRITE, TozoWire.MTU),
         writeNoResponse = true,
         mtuDelayMs = 500L,
         discoverFirst = true,
@@ -189,7 +227,10 @@ object TozoSpec : BrandSpec(Brand.TOZO) {
  * The driver of one TOZO pair, which keeps what the two stacks share (the product, the route, the advert's mark) and hands the channel to the stack that opened: the unified
  * one ([TozoDriver]), the Airoha SDK one ([TozoAirohaDriver]; [open] sets [useAiroha]) or JuXin's ([TozoJuxinDriver]; [useJuxin]).
  */
-class TozoEitherDriver(host: DriverHost, var product: TozoModel?) : BrandDriver(host) {
+class TozoEitherDriver(host: DriverHost, var product: TozoModel?, val address: String = "") : BrandDriver(host) {
+    /** Opens the charging case's link, as the channel that opened left it; null where the earbuds have no case to look for. */
+    var caseOpener: (suspend () -> ControlLink?)? = null
+
     /** The route of the channel now or last open, for the device report. */
     var route: String? = null
 
@@ -226,7 +267,105 @@ class TozoEitherDriver(host: DriverHost, var product: TozoModel?) : BrandDriver(
 
 /** A TOZO product on the unified protocol: [TozoSession] over the unified service, the Sound tab's equalizer where the earbuds have one. */
 private class TozoDriver(host: DriverHost, val shared: TozoEitherDriver) : TalkDriver<ByteArray, TozoSession>(host) {
-    override fun talk(opened: ControlLink): TozoSession = TozoSession(shared.product)
+    private var caseTalk: TozoCaseSession? = null
+    private var caseConversation: Conversation<ByteArray>? = null
+    private var caseJob: Job? = null
+
+    override fun talk(opened: ControlLink): TozoSession {
+        val session = TozoSession(shared.product)
+        caseJob?.cancel()
+        caseJob = shared.caseOpener?.let { open -> host.launch { keepCase(open) } }
+        return session
+    }
+
+    /**
+     * The charging case beside the earbuds: found by its advert, kept open as long as the connection is, and looked for again a couple of minutes after it was not found
+     * or closed (a case in the pocket sleeps). The earbuds' rows never wait for it.
+     */
+    private suspend fun keepCase(open: suspend () -> ControlLink?) {
+        while (true) {
+            val link = try {
+                open()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                host.log?.invoke("the charging case: ${e.message}")
+                null
+            }
+            if (link != null) {
+                val product = shared.product
+                val talk = TozoCaseSession(TozoCaseSession.caseOf(product?.mark?.take(2).orEmpty()), shared.address) {
+                    host.localTime()?.let { byteArrayOf((it.year - 2000).toByte(), it.month.toByte(), it.day.toByte(), it.hour.toByte(), it.minute.toByte(), it.second.toByte()) }
+                }
+                val wire = object : TalkWire {
+                    override suspend fun send(frame: ByteArray) = link.send(frame)
+                    override fun reads(): Flow<ByteArray> = link.reads()
+                    override fun close() = link.close()
+                }
+                var told = false
+                val running = Conversation(talk, wire, host.log, changed = {
+                    // The case has named its earbuds: these are this pair's, which the app then tells the earbuds; another pair's case is let go.
+                    if (talk.pairedWith != null && !told) {
+                        if (talk.mine) {
+                            told = true
+                            this.talk?.let { send(it, it.caseLinked(true), reads = emptyList()) }
+                        } else {
+                            link.close()
+                        }
+                    }
+                    showCase()
+                })
+                caseTalk = talk
+                caseConversation = running
+                try {
+                    running.run()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    host.log?.invoke("the charging case's link ended: ${e.message}")
+                } finally {
+                    link.close()
+                    caseConversation = null
+                    caseTalk = null
+                    if (told) this.talk?.let { send(it, it.caseLinked(false), reads = emptyList()) }
+                    showCase()
+                }
+            }
+            delay(CASE_RETRY_MS)
+        }
+    }
+
+    /** The earbuds' rows with the case's after them. */
+    private fun showCase() {
+        val current = talk ?: return
+        host.settings.value = current.groups + caseTalk?.groups.orEmpty()
+    }
+
+    override fun publish(talk: TozoSession) {
+        super.publish(talk)
+        showCase()
+    }
+
+    override fun changeSetting(change: SettingChange) {
+        val case = caseTalk
+        if (case != null && change.key.startsWith("tozo_case_")) {
+            val out = case.change(change) ?: return
+            val running = caseConversation ?: return
+            running.send(out)
+            val reads = case.takeReadBacks()
+            host.launch {
+                delay(io.github.omegadestroyer.pairfree.bluetooth.EarbudsConnection.READ_BACK_MS)
+                running.send(reads)
+            }
+            showCase()
+            return
+        }
+        super.changeSetting(change)
+    }
+
+    private companion object {
+        const val CASE_RETRY_MS = 120_000L
+    }
 
     override fun eqSource(device: Paired, model: Model?): EqSource? {
         val eq = talk?.takeIf { it.eqBandsHz.isNotEmpty() && it.eqReport != null } ?: return null
@@ -252,6 +391,7 @@ private class TozoDriver(host: DriverHost, val shared: TozoEitherDriver) : TalkD
             appendLine("Firmware:        ${current.state.firmware?.text ?: "unknown"}")
             appendLine("Battery:         ${current.state.number(Command.BATTERY_LEFT) ?: "-"}/${current.state.number(Command.BATTERY_RIGHT) ?: "-"}")
             appendLine("Settings read:   ${current.groups.flatMap { it.settings }.joinToString { it.key }}")
+            appendLine("Charging case:   ${caseTalk?.let { c -> "linked, ${c.received} bytes received, rows: ${c.groups.flatMap { it.settings }.joinToString { it.key }.ifEmpty { "none" }}" } ?: if (shared.caseOpener == null) "not looked for" else "not linked"}")
             appendLine("Bytes received:  ${current.received}")
             appendLine("Last sent:       ${current.sentFrames.joinToString(" ").ifEmpty { "nothing" }}")
             appendLine()

@@ -213,4 +213,10 @@ interface Transport {
      * cannot scan; only the earbuds' own advert is read and nothing is kept. The desktop systems have none yet.
      */
     suspend fun findTozoMark(address: String, log: (String) -> Unit): String? = null
+
+    /**
+     * Scans for the advert of the smart charging case of TOZO earbuds whose id byte is [id] (a batch of 09 to 0C; docs/tozo/PROTOCOL.md section 11) and returns the one
+     * heard loudest, or null when none was heard or the system cannot scan. Only that advert is read and nothing is kept. The desktop systems have none yet.
+     */
+    suspend fun findTozoCase(id: String, log: (String) -> Unit): LeTarget? = null
 }

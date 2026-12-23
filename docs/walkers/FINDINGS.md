@@ -51,8 +51,9 @@ The app supports no speakers.
 
 - **PROTOCOL.md** — transport and framing per family, byte-layout tables, worked example messages with the
   checksum arithmetic shown. The GAIA section states what differs from PairFree's existing Qualcomm support.
-- **models.json** — 20 entries: name, kind, Bluetooth names (including the app's spelling variants), chip
-  where the app names one, features, evidence, status.
+- **models.json** — 20 entries: name, kind, Bluetooth names (including the app's spelling variants), the app's
+  Device.id as product_ids with product_id_source (the app maps Bluetooth names to these ids; no product id is
+  read from the device), chip where the app names one, features, evidence, status.
 - **commands.json** — 72 entries covering every command the app sends or parses on the five audio protocols,
   each with direction, payload layout, reply parsing, models, screen, evidence and status. Commands that are
   defined but never sent from a screen carry `unused_reason`; reset/update traffic carries `never_send`.

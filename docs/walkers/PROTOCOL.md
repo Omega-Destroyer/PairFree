@@ -165,7 +165,7 @@ balance = wire bytes. A fitment check re-sends {0} to both volume commands, then
 - The same over BLE GATT: `00 0A 03 02`.
 - Set left volume to 10 over RFCOMM (command 519 = 0x0207): `FF 01 00 01 00 0A 02 07 0A`.
 
-## AWHA (Disrupter) — new; com.awota SDK over classic SPP
+## AWHA over classic SPP (Disrupter) — new; com.awota SDK
 
 **Transport.** Classic Bluetooth serial (RFCOMM). The SDK connects to one of two service UUIDs:
 `00001101-0000-1000-8000-00805f9b34fb` ("AW" variant) or `000007E3-0000-1000-8000-00805f9b34fb`
@@ -230,7 +230,7 @@ response header on the wire (OPEN.md).
 - Set volume left 8 right 8 (HA group, set flag → ctrl = 0x80 or 2 = 0x82; opcode 29 = 0x1D; total 10 so
   length field = 5): `50 41 0B 00 05 82 1D 02 08 08`.
 
-## Muff (Recon BT, Firemax BT, Razor, Razor v2, XCel) — new BLE serial
+## Muff serial (Recon BT, Firemax BT, Razor, Razor v2, XCel) — new BLE serial
 
 **Transport.** Bluetooth LE; the app subscribes to notifications and then sends a read frame.
 
@@ -268,7 +268,7 @@ read with a notify-volume frame first, the app raises its max state to 14 and th
   `5A BB 00 00 1A 1A 02` + checksum (90+187+0+0+26+26+2 = 331; mod 256 = 75 = 0x4B) →
   `5A BB 00 00 1A 1A 02 4B`.
 
-## WT (Razor WT, Recon WT) — new BLE serial
+## WT serial (Razor WT, Recon WT) — new BLE serial
 
 **Transport.** Bluetooth LE, same manager style as Muff.
 

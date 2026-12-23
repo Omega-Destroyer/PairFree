@@ -260,6 +260,34 @@ class TozoTest {
     }
 
     @Test
+    fun theSeniorEqualizerTunesFrequencyOnTheAppsGridAndKeepsTheReportedQ() {
+        val session = TozoSession(model("0D0E"))
+        session.feed(vector("recorded_aerosound6pro_senior_eq_reply"))
+        val tuning = session.eqTuning!!
+        assertTrue(tuning.qFixed)
+        assertEquals(91, TozoEq.SENIOR_GRID.size)
+        assertEquals(20, TozoEq.SENIOR_GRID.first())
+        assertEquals(12800, TozoEq.SENIOR_GRID.last())
+        assertEquals(TozoEq.SENIOR_GRID.sorted(), TozoEq.SENIOR_GRID)
+        assertTrue(TozoEq.BASE_HZ.all { it in TozoEq.SENIOR_GRID })
+        val tune = session.eqReport!!.tune!!
+        assertEquals(listOf(20, 50, 100, 200, 400, 800, 1600, 3200, 6400, 12800), tune.map { it.hz })
+        assertEquals(listOf(0, 0, 0, 0, 1, 1, 1, 1, 1, 2), tune.map { it.q.toInt() })
+        val moved = tune.toMutableList().also { it[2] = it[2].copy(hz = 123) }
+        val body = TozoFrame.Stream().feed(session.eqTunedFrames(List(10) { 1.5 }, moved, 0)!!.single()).single()
+        assertEquals(TozoCommands.SET_DSP_SENIOR_EQ_GAIN, body.cmd)
+        // 123 Hz lies between the grid's 120 and 130 and goes to the nearer, 120; the gain and the other bands' Qs are as before.
+        assertEquals(120, (body.payload[1 + 2 * 4].toInt() and 0xFF) or ((body.payload[2 + 2 * 4].toInt() and 0xFF) shl 8))
+        assertEquals(15, body.payload[3].toInt())
+        assertEquals(2, body.payload[40].toInt() and 0xFF)
+        // A tune that leaves every band where it was is the bytes of a gain edit alone.
+        val same = TozoFrame.Stream().feed(TozoSession(model("0D0E")).also { it.feed(vector("recorded_aerosound6pro_senior_eq_reply")) }.eqTunedFrames(List(10) { 1.5 }, tune, 0)!!.single()).single()
+        val edited = TozoFrame.Stream().feed(TozoSession(model("0D0E")).also { it.feed(vector("recorded_aerosound6pro_senior_eq_reply")) }.eqCustomFramesDb(List(10) { 1.5 }, 0)!!.single()).single()
+        assertArrayEquals(edited.payload, same.payload)
+        assertNull(TozoSession(model("0D0E")).eqTuning)
+    }
+
+    @Test
     fun anAirohaChipGetsTheCoefficientsToo() {
         val gains = List(10) { 0 }
         val q = TozoEq.BASE_Q_TENTHS

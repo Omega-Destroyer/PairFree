@@ -105,7 +105,7 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
                         settingTitle(setting.key),
                         {
                             choosing = setting.key
-                            chooser.launch(arrayOf("audio/mpeg", "application/octet-stream"))
+                            chooser.launch(if (setting.extension.startsWith("png")) arrayOf("image/png", "image/jpeg") else arrayOf("audio/mpeg", "application/octet-stream"))
                         },
                         Modifier.fillMaxWidth(),
                         enabled = setting.enabled,

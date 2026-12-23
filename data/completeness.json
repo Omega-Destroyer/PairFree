@@ -10491,13 +10491,12 @@
     },
     {
       "id": "tozo-case-wallpaper-upload",
-      "status": "open",
+      "status": "built",
       "brand": "tozo",
       "models": [
         "TOZO smart charging cases with the wallpaper feature (11 marks)"
       ],
-      "what": "The custom wallpaper: the user picks a picture, the app cuts it to 320 x 172 pixels, turns it 90 degrees, makes RGB565 (alpha under 90 counts as black), flips it vertically and sends the 110080 bytes with 1108 in chunks of 166 bytes behind a two-byte index and a two-byte count, each answered before the next; the case needs more than 20 % battery.",
-      "needs": "Build the upload: the encoder in the protocol module, the case session's chunks with progress, a picture picker on Android, Windows and Linux.",
+      "what": "The custom wallpaper of the smart charging cases that have the wallpaper feature, built 2026-12-23: the user picks a PNG or baseline JPEG (Setting.Pick on the Device tab, Android, Windows and Linux), PairFree cuts its middle to 320 x 172, turns it a quarter, makes RGB565 (alpha under 90 is black), flips it and sends the 110080 bytes with 1108 in 664 messages of 166 bytes behind a two-byte number and a two-byte count, each after the case answered the one before; a message unanswered ends the transfer, as in the app; the case needs at least 20 % battery. Progressive JPEG and interlaced PNG are not read (the screens' own pickers cannot convert them). Not tried on a case.",
       "read": [
         {
           "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/ble/utils/Example.java",
@@ -10506,13 +10505,17 @@
         {
           "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/ble/UtilsKt.java",
           "what": "bitmapToRawByteArray flips the rows."
+        },
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/fb/AddSend.java",
+          "what": "BleManagerImpl.addSendDataTask (jadx fallback listing): messages of 170 minus the two numbers, the number from 0 and the count each two bytes low byte first, one reply awaited per message, any failure ends the transfer."
         }
       ],
       "evidence": [
         {
-          "root": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/ble/utils",
-          "glob": "^Example\\.java$",
-          "pattern": "createRGB565Bitmap",
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/tozo",
+          "glob": "^TozoWallpaper\\.kt$",
+          "pattern": "object TozoWallpaper",
           "expect": "some"
         }
       ],

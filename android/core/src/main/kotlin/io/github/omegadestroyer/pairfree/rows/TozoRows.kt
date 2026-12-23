@@ -14,7 +14,9 @@ object TozoRows {
             "tozo_case_firmware" to "setting_tozo_case_firmware",
             "tozo_case_language" to "setting_tozo_case_language",
             "tozo_case_time_format" to "setting_tozo_case_time_format",
+            "tozo_case_upload_status" to "setting_tozo_case_upload_status",
             "tozo_case_wallpaper" to "setting_tozo_case_wallpaper",
+            "tozo_case_wallpaper_upload" to "setting_tozo_case_upload",
             "tozo_custom_level" to "setting_tozo_custom_level",
             "tozo_head_call" to "setting_tozo_head_call",
             "tozo_ldac" to "=LDAC",
@@ -37,6 +39,7 @@ object TozoRows {
             "tozo_balance" to "setting_tozo_note_balance",
             "tozo_boot_mode" to "setting_tozo_note_boot",
             "tozo_calibrate_head" to "setting_tozo_note_calibrate",
+            "tozo_case_wallpaper_upload" to "setting_tozo_note_case_upload",
             "tozo_head_call" to "setting_tozo_note_head_call",
             "tozo_ldac" to "setting_tozo_note_ldac",
             "tozo_neck_angle" to "setting_tozo_note_neck_angle",
@@ -102,6 +105,13 @@ object TozoRows {
                 "hours_12" to listOf("setting_tozo_case_12h"),
                 "hours_24" to listOf("setting_tozo_case_24h"),
             ),
+            "tozo_case_upload_status" to mapOf(
+                "bad_picture" to listOf("setting_tozo_case_upload_picture"),
+                "battery_low" to listOf("setting_tozo_case_upload_battery"),
+                "done" to listOf("setting_tozo_case_upload_done"),
+                "failed" to listOf("setting_tozo_case_upload_failed"),
+                "uploading" to listOf("setting_tozo_case_upload_uploading"),
+            ),
             "tozo_case_wallpaper" to mapOf(
                 "*" to listOf("{H}"),
             ),
@@ -146,6 +156,7 @@ object TozoRows {
             "tozo_case_duration" to "tozo_case_duration",
             "tozo_case_language" to "tozo_case_language",
             "tozo_case_time_format" to "tozo_case_time_format",
+            "tozo_case_upload_status" to "tozo_case_upload_status",
             "tozo_case_wallpaper" to "tozo_case_wallpaper",
             "tozo_neck_mode" to "tozo_neck_mode",
             "tozo_noise_more" to "tozo_noise_more",
@@ -158,6 +169,7 @@ object TozoRows {
             "tozo_ldac" to ChoiceConfirm("setting_tozo_ldac_restart", "setting_tozo_confirm"),
             "tozo_spatial" to ChoiceConfirm("setting_tozo_spatial_restart", "setting_tozo_confirm"),
         ),
+        informationWords = setOf("tozo_case_upload_status"),
         informationWordPrefixes = listOf("tozo_touch_"),
     )
 }

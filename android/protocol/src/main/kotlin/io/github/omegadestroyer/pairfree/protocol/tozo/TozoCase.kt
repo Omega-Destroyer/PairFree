@@ -3,11 +3,13 @@ package io.github.omegadestroyer.pairfree.protocol.tozo
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Fed
 import io.github.omegadestroyer.pairfree.protocol.Pacing
+import io.github.omegadestroyer.pairfree.protocol.PickedFiles
 import io.github.omegadestroyer.pairfree.protocol.SessionTalk
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
+import io.github.omegadestroyer.pairfree.protocol.image.Raster
 
 /**
  * The smart charging case of TOZO's earbuds, a second Bluetooth LE device with its own link (the app's `DeviceType.CHARGING_CASE`, found by its advert: the earbuds' id
@@ -39,6 +41,14 @@ public class TozoCaseSession(
     private var language: Int? = null
     private var picture: Int? = null
     private var timeFormat: Int? = null
+
+    /** The finished custom wallpaper being sent, and the number of the message the case has been sent last; null when none goes. */
+    private var upload: ByteArray? = null
+    private var sentChunk = 0
+
+    /** How the last wallpaper transfer ended or where it is: `uploading`, `done`, `failed`, `battery_low`, `bad_picture`; null before any. */
+    public var uploadStatus: String? = null
+        private set
 
     /** The earbuds' address the case reports, or null while it has not said. */
     public var pairedWith: String? = null
@@ -85,7 +95,17 @@ public class TozoCaseSession(
     override fun allowed(message: ByteArray): Boolean {
         if (message.size < 4) return false
         val cmd = TozoFrame.cmdOf(message)
+        // the picture's messages go out only while a transfer of the user's own picture is going
+        if (cmd == TozoCommands.SET_CB_ALBUM_BG_PICTURE) return upload != null
         return cmd in READS || cmd in WRITES
+    }
+
+    /** A message of the picture went unanswered: the app gives the transfer up at the first failure, and so does this. */
+    override fun unanswered(sent: ByteArray): Boolean {
+        if (sent.size < 2 || TozoFrame.cmdOf(sent) != TozoCommands.SET_CB_ALBUM_BG_PICTURE || upload == null) return false
+        upload = null
+        uploadStatus = "failed"
+        return true
     }
 
     override fun takeOutbox(): List<ByteArray> = outbox.toList().also { outbox.clear() }
@@ -135,6 +155,17 @@ public class TozoCaseSession(
                 if (p.isEmpty() || u8(p, 0) > 1) return false
                 timeFormat = u8(p, 0)
             }
+            TozoCommands.SET_CB_ALBUM_BG_PICTURE -> {
+                val data = upload ?: return false
+                sentChunk++
+                if (sentChunk < TozoWallpaper.CHUNKS) {
+                    outbox += TozoFrame.encode(TozoCommands.SET_CB_ALBUM_BG_PICTURE, TozoWallpaper.chunk(data, sentChunk))
+                    return false
+                }
+                upload = null
+                uploadStatus = "done"
+                readBacks += read(TozoCommands.GET_CB_CURRENT_BG_PICTURE_ID)
+            }
             TozoCommands.GET_EARBUDS_MAC_ADDRESS -> {
                 if (p.size != 6) return false
                 pairedWith = p.joinToString(":") { (it.toInt() and 0xFF).toString(16).uppercase().padStart(2, '0') }
@@ -149,8 +180,32 @@ public class TozoCaseSession(
         return listOf(frame)
     }
 
+    /**
+     * Sends the user's picture as the case's wallpaper, as the app's `setCBPicture` does: the picture is made (docs/tozo/PROTOCOL.md section 11), cut into messages of
+     * [TozoWallpaper.CHUNK] bytes and sent one at a time, each after the case has answered the one before. Only a picture the screens read as PNG or baseline JPEG goes,
+     * and not while the case says its battery is under 20 % (the app asks for that before it starts), or while another transfer goes.
+     */
+    private fun startUpload(bytes: ByteArray): List<ByteArray>? {
+        if (upload != null || wallpapers == 0 || !has("wallpaper")) return null
+        if ((battery ?: 100) < MIN_UPLOAD_BATTERY) {
+            uploadStatus = "battery_low"
+            return emptyList()
+        }
+        val picture = Raster.decode(bytes)
+        if (picture == null) {
+            uploadStatus = "bad_picture"
+            return emptyList()
+        }
+        val data = TozoWallpaper.encode(picture)
+        upload = data
+        sentChunk = 0
+        uploadStatus = "uploading"
+        return listOf(TozoFrame.encode(TozoCommands.SET_CB_ALBUM_BG_PICTURE, TozoWallpaper.chunk(data, 0)))
+    }
+
     override fun change(change: SettingChange): List<ByteArray>? {
         if (change !is SettingChange.Choice) return null
+        if (change.key == K_UPLOAD) return PickedFiles.take(change.option)?.let { (_, bytes) -> startUpload(bytes) }
         return when (change.key) {
             K_BRIGHTNESS -> {
                 val level = BRIGHTNESS.indexOf(change.option).takeIf { it >= 0 } ?: return null
@@ -194,6 +249,10 @@ public class TozoCaseSession(
             duration?.let { add(Setting.Choice(K_DURATION, durationKey(if (it in durations) it else 30), durations.map { d -> durationKey(d) })) }
             language?.let { add(Setting.Choice(K_LANGUAGE, languages[it], languages)) }
             if (has("time_form")) timeFormat?.let { add(Setting.Choice(K_TIME_FORMAT, TIME_FORMATS[it], TIME_FORMATS)) }
+            if (wallpapers > 0 && has("wallpaper")) {
+                add(Setting.Pick(K_UPLOAD, PICTURE_PATTERN, enabled = upload == null))
+                uploadStatus?.let { add(Setting.Information(K_UPLOAD_STATUS, it)) }
+            }
             if (wallpapers > 0) picture?.let { p ->
                 add(Setting.Choice(K_WALLPAPER, if (p in 1..wallpapers) "wallpaper_$p" else null, (1..wallpapers).map { "wallpaper_$it" }))
             }
@@ -209,6 +268,14 @@ public class TozoCaseSession(
         public const val K_LANGUAGE: String = "tozo_case_language"
         public const val K_TIME_FORMAT: String = "tozo_case_time_format"
         public const val K_WALLPAPER: String = "tozo_case_wallpaper"
+        public const val K_UPLOAD: String = "tozo_case_wallpaper_upload"
+        public const val K_UPLOAD_STATUS: String = "tozo_case_upload_status"
+
+        /** The file chooser's pattern for the picture: PNG first, then JPEG (the screens that filter use the list; the rest show every file). */
+        public const val PICTURE_PATTERN: String = "png;*.jpg;*.jpeg"
+
+        /** The case's battery under which the app does not start a wallpaper transfer (`home_box_paper_transfer_tip`). */
+        private const val MIN_UPLOAD_BATTERY: Int = 20
 
         /** The screen's three brightnesses by the value the app writes (`box_screen_brightness`). */
         private val BRIGHTNESS = listOf("low", "medium", "high")

@@ -3933,6 +3933,7 @@ abstract class GenerateTozoTables : DefaultTask() {
         out.appendLine("    public val names: List<String>,")
         out.appendLine("    public val kind: String,")
         out.appendLine("    public val chip: String,")
+        out.appendLine("    public val stack: String,")
         out.appendLine("    public val touch: Int,")
         out.appendLine("    public val features: Set<String>,")
         out.appendLine(")")
@@ -3941,7 +3942,7 @@ abstract class GenerateTozoTables : DefaultTask() {
         out.appendLine("    public val ALL: List<TozoModel> = listOf(")
         @Suppress("UNCHECKED_CAST")
         for (m in (data["models"] as List<Map<String, Any?>>)) {
-            out.appendLine("        TozoModel(${str(m["mark"])}, ${str(m["name"])}, ${stringList(m["names"])}, ${str(m["kind"])}, ${str(m["chip"])}, ${num(m["touch"])}, setOf(${(m["features"] as List<*>).joinToString(", ") { str(it) }})),")
+            out.appendLine("        TozoModel(${str(m["mark"])}, ${str(m["name"])}, ${stringList(m["names"])}, ${str(m["kind"])}, ${str(m["chip"])}, ${str(m["stack"])}, ${num(m["touch"])}, setOf(${(m["features"] as List<*>).joinToString(", ") { str(it) }})),")
         }
         out.appendLine("    )")
         out.appendLine()

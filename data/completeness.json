@@ -10118,8 +10118,8 @@
       "models": [
         "TOZO products with the senior equalizer (1018)"
       ],
-      "what": "The senior equalizer's bands carry a frequency and a Q (recorded Q bytes 0,0,0,0,1,1,1,1,1,2); PairFree keeps the reported frequency and Q and lets the user change the gains only. CLAUDE.md allows the user's frequency and Q where the write carries them (BandEq.eqTuning); the app's own limits for them need reading.",
-      "needs": "Reading the app's senior equalizer screen for its frequency range and Q bytes' meaning, then implementing eqTuning and eqTunedFrames for the senior write.",
+      "what": "The senior equalizer's bands carry a frequency and a Q (recorded Q bytes 0,0,0,0,1,1,1,1,1,2); PairFree keeps the reported frequency and Q and lets the user change the gains only. CLAUDE.md allows the user's frequency and Q where the write carries them (BandEq.eqTuning); the app's own limits for them need reading. | READ 2026-12-23 (TOZO 5.5.2, SeniorEQActivity, SeniorEQView, HomeViewModel.compileArray, QValueActivity): the senior screen lets the user drag each point's frequency over a fixed grid of 91 values (20 Hz to 12.8 kHz: steps of 3 Hz from 20, 5 from 55, 10, 20, 40, 80, 160, 320, 640 per decade of the grid), set its gain from -5 to +5 dB, and add or remove points (the write is 4 bytes per point, so the count follows). It has no Q control: a new point's Q byte is 0 and every other point keeps the byte the earbuds reported; the Q screen (QValueActivity, 0 to 4) belongs to the ten-band curve (setEQ), not to this one. The Q byte's unit is not read anywhere in the app (recorded values 0, 1, 2).",
+      "needs": "Build frequency-only tuning for the senior write: eqTuning with the grid above and a Q the user cannot change (EqTuning and BandTuning.kt, on Android and desktop Sound.kt, need a 'Q fixed' option, since the Q byte's scale is unknown and its bandwidth readout would be wrong); the write keeps the reported Q byte per band (TozoEq.senior already takes it).",
       "read": [
         {
           "path": "docs/tozo/PROTOCOL.md",

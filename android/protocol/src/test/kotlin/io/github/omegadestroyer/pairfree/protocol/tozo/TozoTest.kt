@@ -393,6 +393,29 @@ class TozoTest {
     }
 
     @Test
+    fun theNeckMonitoringIsReadWrittenAndShowsTheAngle() {
+        val session = TozoSession(TozoModels.ALL.first { it.features.contains("cervical") })
+        assertTrue(session.start().any { TozoFrame.cmdOf(it) == TozoCommands.GET_CERVICAL_SPINE_MONITORING_SETTING })
+        assertFalse(TozoSession(TozoModels.ALL.first { !it.features.contains("cervical") }).start().any { TozoFrame.cmdOf(it) == TozoCommands.GET_CERVICAL_SPINE_MONITORING_SETTING })
+        fun rows() = session.groups.flatMap { it.settings }.associateBy { it.key }
+        assertNull(rows()[TozoSession.K_NECK_MODE])
+        // A mode the app does not list is not taken.
+        assertFalse(session.feed(TozoFrame.encode(TozoCommands.GET_CERVICAL_SPINE_MONITORING_SETTING, byteArrayOf(0, 7, 0))).changed)
+        session.feed(TozoFrame.encode(TozoCommands.GET_CERVICAL_SPINE_MONITORING_SETTING, byteArrayOf(0, 5, 0)))
+        assertEquals("smart", (rows()[TozoSession.K_NECK_MODE] as Setting.Choice).value)
+        assertEquals(Setting.Toggle(TozoSession.K_NECK_ON, false), rows()[TozoSession.K_NECK_ON])
+        // Angles pushed while monitoring is off are ignored; once it is on they show, 180 minus the first and the second minus 180.
+        assertFalse(session.feed(TozoFrame.encode(TozoCommands.DEVICE_CERVICAL_SPINE_ANGLE_CHANGE, byteArrayOf(0, 0, 0, 0, 0))).changed)
+        val on = session.change(SettingChange.Toggle(TozoSession.K_NECK_ON, true))!!
+        assertEquals("102c" + "03" + "010500", hex(on.single()).substring(0, 12).lowercase())
+        assertTrue(session.feed(TozoFrame.encode(TozoCommands.DEVICE_CERVICAL_SPINE_ANGLE_CHANGE, byteArrayOf(168.toByte(), 0, 192.toByte(), 0, 90))).changed)
+        assertEquals(Setting.Information(TozoSession.K_NECK_ANGLE, "10° ↕  10° ↔"), rows()[TozoSession.K_NECK_ANGLE])
+        val mode = session.change(SettingChange.Choice(TozoSession.K_NECK_MODE, "power_saving"))!!.single()
+        assertEquals("102c" + "03" + "010a00", hex(mode).substring(0, 12).lowercase())
+        assertNull(TozoSession(model("01")).change(SettingChange.Choice(TozoSession.K_NECK_MODE, "smart")))
+    }
+
+    @Test
     fun theHeadMovementSwitchIsReadAndWritten() {
         val session = TozoSession(TozoModels.ALL.first { it.features.contains("gyroscope") })
         session.feed(TozoFrame.encode(TozoCommands.GET_HEAD_ACTION_CONTROL, byteArrayOf(1, 1, 0, 0)))

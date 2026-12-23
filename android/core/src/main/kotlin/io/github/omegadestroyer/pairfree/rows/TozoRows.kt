@@ -11,6 +11,9 @@ object TozoRows {
             "tozo_custom_level" to "setting_tozo_custom_level",
             "tozo_head_call" to "setting_tozo_head_call",
             "tozo_ldac" to "=LDAC",
+            "tozo_neck_angle" to "setting_tozo_neck_angle",
+            "tozo_neck_mode" to "setting_tozo_neck_mode",
+            "tozo_neck_monitor" to "setting_tozo_neck_monitor",
             "tozo_noise_more" to "setting_tozo_more_modes",
             "tozo_spatial" to "setting_spatial_audio",
             "tozo_touch_left_double" to "setting_tozo_touch_left_double",
@@ -29,6 +32,8 @@ object TozoRows {
             "tozo_calibrate_head" to "setting_tozo_note_calibrate",
             "tozo_head_call" to "setting_tozo_note_head_call",
             "tozo_ldac" to "setting_tozo_note_ldac",
+            "tozo_neck_angle" to "setting_tozo_note_neck_angle",
+            "tozo_neck_monitor" to "setting_tozo_note_neck_monitor",
         ),
         groups = mapOf(
             "tozo_device" to "setting_tozo_group_device",
@@ -52,6 +57,12 @@ object TozoRows {
                 "off" to listOf("anc_off"),
                 "transparency" to listOf("anc_transparency"),
                 "wind" to listOf("scene_wind"),
+            ),
+            "tozo_neck_mode" to mapOf(
+                "*" to listOf("{H}"),
+                "accurate" to listOf("setting_tozo_neck_accurate"),
+                "power_saving" to listOf("setting_tozo_neck_power_saving"),
+                "smart" to listOf("setting_tozo_neck_smart"),
             ),
             "tozo_noise_more" to mapOf(
                 "*" to listOf("{H}"),
@@ -84,6 +95,7 @@ object TozoRows {
         ),
         optionKeys = mapOf(
             "tozo_boot_mode" to "tozo_boot_modes",
+            "tozo_neck_mode" to "tozo_neck_mode",
             "tozo_noise_more" to "tozo_noise_more",
             "tozo_spatial" to "tozo_spatial",
         ),

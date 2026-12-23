@@ -36,7 +36,15 @@
     "setting_tozo_head_call": "Answer or decline calls with your head",
     "setting_tozo_note_head_call": "Nod twice to answer a call and shake your head twice to decline it, as the TOZO Tech app's head movement switch does.",
     "setting_tozo_calibrate": "Calibrate head tracking",
-    "setting_tozo_note_calibrate": "Wear the earbuds, look straight ahead and keep still, then press. The TOZO Tech app asks for this before head tracking sounds right."
+    "setting_tozo_note_calibrate": "Wear the earbuds, look straight ahead and keep still, then press. The TOZO Tech app asks for this before head tracking sounds right.",
+    "setting_tozo_neck_mode": "Neck monitoring mode",
+    "setting_tozo_neck_monitor": "Neck monitoring",
+    "setting_tozo_neck_angle": "Head angle",
+    "setting_tozo_neck_accurate": "Accurate",
+    "setting_tozo_neck_smart": "Smart",
+    "setting_tozo_neck_power_saving": "Power-saving",
+    "setting_tozo_note_neck_monitor": "Turns on the earbuds' head angle report and neck monitoring, as the TOZO Tech app's neck posture screen does, and shows the angle below. It uses more battery, so turn it off when you are done. PairFree does not judge your posture: the TOZO Tech app sends the angles to TOZO's server for that.",
+    "setting_tozo_note_neck_angle": "The head's vertical angle (↕) and horizontal angle (↔) in degrees, in steps of 5, as the earbuds report them."
   },
   "titles": {
     "tozo_noise_more": "setting_tozo_more_modes",
@@ -55,7 +63,10 @@
     "tozo_touch_right_triple": "setting_tozo_touch_right_triple",
     "tozo_touch_right_long": "setting_tozo_touch_right_long",
     "tozo_head_call": "setting_tozo_head_call",
-    "tozo_calibrate_head": "setting_tozo_calibrate"
+    "tozo_calibrate_head": "setting_tozo_calibrate",
+    "tozo_neck_mode": "setting_tozo_neck_mode",
+    "tozo_neck_monitor": "setting_tozo_neck_monitor",
+    "tozo_neck_angle": "setting_tozo_neck_angle"
   },
   "title_prefixes": {},
   "notes": {
@@ -63,7 +74,9 @@
     "tozo_balance": "setting_tozo_note_balance",
     "tozo_ldac": "setting_tozo_note_ldac",
     "tozo_head_call": "setting_tozo_note_head_call",
-    "tozo_calibrate_head": "setting_tozo_note_calibrate"
+    "tozo_calibrate_head": "setting_tozo_note_calibrate",
+    "tozo_neck_monitor": "setting_tozo_note_neck_monitor",
+    "tozo_neck_angle": "setting_tozo_note_neck_angle"
   },
   "groups": {
     "tozo_noise": "setting_group_noise",
@@ -112,12 +125,19 @@
       "chat_ai": "setting_tozo_chat_ai",
       "bragi_ai": "setting_tozo_bragi_ai",
       "*": "{H}"
+    },
+    "tozo_neck_mode": {
+      "accurate": "setting_tozo_neck_accurate",
+      "smart": "setting_tozo_neck_smart",
+      "power_saving": "setting_tozo_neck_power_saving",
+      "*": "{H}"
     }
   },
   "option_keys": {
     "tozo_noise_more": "tozo_noise_more",
     "tozo_boot_mode": "tozo_boot_modes",
-    "tozo_spatial": "tozo_spatial"
+    "tozo_spatial": "tozo_spatial",
+    "tozo_neck_mode": "tozo_neck_mode"
   },
   "option_prefixes": {
     "tozo_touch_": "tozo_touch_actions"

@@ -21,7 +21,7 @@ def summary():
 
 
 def link(row):
-    return {"Airoha": "BLE (or the Airoha SDK's serial service)", "JuXin": "BLE (JuXin service, not built)"}.get(row["chip"], "BLE")
+    return {"airoha": "Airoha SDK serial service (battery and noise control)", "juxin": "BLE (JuXin service, not built)"}.get(row.get("stack"), "BLE")
 
 
 def table():

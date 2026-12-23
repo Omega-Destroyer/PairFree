@@ -10,6 +10,9 @@ import io.github.omegadestroyer.pairfree.protocol.ConnectionReport
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Form
 import io.github.omegadestroyer.pairfree.protocol.Model
+import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
+import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
+import io.github.omegadestroyer.pairfree.protocol.tozo.TozoAirohaTalk
 import io.github.omegadestroyer.pairfree.protocol.tozo.TozoModel
 import io.github.omegadestroyer.pairfree.protocol.tozo.TozoModels
 import io.github.omegadestroyer.pairfree.protocol.tozo.TozoSession
@@ -23,8 +26,8 @@ import kotlinx.io.IOException
  * TOZO's earbuds, controlled as the TOZO Tech app does for the products on its unified Bluetooth LE protocol (docs/tozo/PROTOCOL.md): one GATT service whose
  * `b611` characteristic takes the frames and `b612` sends the answers. Recognised by the brand word in the Bluetooth name (the app's own name table lives on its
  * server, which asks for a signed request); the product's mark, which names its features in the app's function table, is read from the earbuds' advert where
- * the user allows scanning, and the session works from the earbuds' answers where it is not known. The products on the app's two other stacks (an Airoha SDK
- * channel and JuXin's `faa0` service) and the speakers and charging cases are not built (data/completeness.json). Not tried on any device.
+ * the user allows scanning, and the session works from the earbuds' answers where it is not known. The 25 products the server puts on the app's Airoha SDK
+ * stack are driven over Airoha's serial service ([TozoAirohaTalk]: batteries and noise control so far); JuXin's `faa0` stack, the speakers and the charging cases are not built (data/completeness.json). Not tried on any device.
  */
 object TozoSpec : BrandSpec(Brand.TOZO) {
     override val officialApp = "TOZO Tech"
@@ -48,17 +51,63 @@ object TozoSpec : BrandSpec(Brand.TOZO) {
     override fun paired(address: String, name: String, uuids: List<String>): Paired? {
         val known = TozoModels.fromName(name)
         if (known == null && !name.contains("TOZO", ignoreCase = true)) return null
-        return Paired(address, name, brand, null, known?.name)
+        // a pair that lists Airoha's serial service may be on the Airoha SDK stack; only the product's mark tells (27 other products of an Airoha chip are unified), so it is a candidate
+        val airoha = uuids.any { it.equals(JblRace.SPP_UUID, ignoreCase = true) }
+        return Paired(address, name, brand, if (airoha) JblRace.SPP_UUID else null, known?.name)
     }
 
     override fun model(device: Paired, state: EarbudState): Model? =
         Model("TOZO", listOf(device.name), "TOZO", form = Form.EARBUDS)
 
-    override fun driver(device: Paired, host: DriverHost): BrandDriver = TozoDriver(host, product(device))
+    override fun driver(device: Paired, host: DriverHost): BrandDriver = TozoEitherDriver(host, product(device))
 
     override suspend fun open(env: OpenEnv, device: Paired, driver: BrandDriver): ControlLink {
         val transport = env.transport
-        val tozo = driver as? TozoDriver
+        val tozo = driver as? TozoEitherDriver
+        // A pair that lists Airoha's serial service may be on the app's Airoha SDK stack (docs/tozo/PROTOCOL.md section 10); the product's mark, from the advert, tells, so it is read first.
+        val candidate = device.service == JblRace.SPP_UUID
+        if (candidate && tozo != null && tozo.product == null && !tozo.markTried && transport.mayScan && transport.hasLe) readMark(env, device, tozo)
+        when (tozo?.product?.stack) {
+            "airoha" -> return openAiroha(env, device, tozo)
+            "juxin" -> throw IOException("This TOZO product is on JuXin's own stack, which PairFree does not offer yet")
+        }
+        if (!transport.hasLe && !candidate) throw IOException("Bluetooth LE is unavailable on this system")
+        if (!candidate) return openUnified(env, device, tozo)
+        // the mark is not known and the pair lists Airoha's service: the unified channel first, and the Airoha serial one when that does not open
+        try {
+            return openUnified(env, device, tozo)
+        } catch (e: IOException) {
+            if (transport.notPermitted(e)) throw e
+            env.note("the unified channel did not open (${ConnectionReport.describe(e)}); trying Airoha's serial service")
+            currentCoroutineContext().ensureActive()
+            return openAiroha(env, device, tozo)
+        }
+    }
+
+    /** The product's mark from the earbuds' advert, the app's way of naming it; null when none was seen. A speaker or a charging case is refused. */
+    private suspend fun readMark(env: OpenEnv, device: Paired, tozo: TozoEitherDriver) {
+        tozo.markTried = true
+        currentCoroutineContext().ensureActive()
+        val mark = env.transport.findTozoMark(device.address, env.linkLog)
+        val model = mark?.let { TozoModels.fromMark(it) }
+        tozo.markSeen = mark
+        if (model != null) {
+            if (model.kind != "earbuds") throw IOException("This TOZO product (mark $mark) is a ${model.kind}, which PairFree does not offer yet")
+            tozo.product = model
+        }
+    }
+
+    /** The Airoha SDK stack: Airoha's serial service on the classic address, as the app's SDK connects (`com.airoha.liblinker`). */
+    private suspend fun openAiroha(env: OpenEnv, device: Paired, tozo: TozoEitherDriver?): ControlLink {
+        env.note("TOZO Airoha SDK stack over the serial service ${JblRace.SPP_UUID}")
+        val link = env.hold(env.transport.serial(device.address, JblRace.SPP_UUID, env.linkLog)).apply { connect() }
+        tozo?.route = "Airoha serial service"
+        tozo?.useAiroha = true
+        return link
+    }
+
+    private suspend fun openUnified(env: OpenEnv, device: Paired, tozo: TozoEitherDriver?): ControlLink {
+        val transport = env.transport
         if (!transport.hasLe) throw IOException("Bluetooth LE is unavailable on this system")
         // TOZO's write characteristic (b611) only advertises write-without-response (properties = 4), and its app waits 500 ms
         // after service discovery before requesting the MTU (BleManagerImpl$gattCallback$1$onServicesDiscovered$2) so an
@@ -88,27 +137,24 @@ object TozoSpec : BrandSpec(Brand.TOZO) {
             link = gatt(found).apply { connect() }
             tozo?.route = "GATT over LE on the address a scan found"
         }
-        // The product's mark, once, from the earbuds' advert (the app's way of naming the product); without it the session works from the earbuds' answers.
+        // The product's mark, once, from the earbuds' advert; without it the session works from the earbuds' answers.
         if (tozo != null && tozo.product == null && !tozo.markTried && transport.mayScan) {
-            tozo.markTried = true
-            currentCoroutineContext().ensureActive()
-            val mark = transport.findTozoMark(device.address, env.linkLog)
-            val model = mark?.let { TozoModels.fromMark(it) }
-            tozo.markSeen = mark
-            if (model != null) {
-                if (model.kind != "earbuds") {
-                    link.close()
-                    throw IOException("This TOZO product (mark $mark) is a ${model.kind}, which PairFree does not offer yet")
-                }
-                tozo.product = model
+            try {
+                readMark(env, device, tozo)
+            } catch (e: IOException) {
+                link.close()
+                throw e
             }
         }
         return link
     }
 }
 
-/** A TOZO product: [TozoSession] over the unified service, the Sound tab's equalizer where the earbuds have one. */
-private class TozoDriver(host: DriverHost, var product: TozoModel?) : TalkDriver<ByteArray, TozoSession>(host) {
+/**
+ * The driver of one TOZO pair, which keeps what the two stacks share (the product, the route, the advert's mark) and hands the channel to the stack that opened: the unified
+ * one ([TozoDriver]) or the Airoha SDK one ([TozoAirohaDriver]; [open] sets [useAiroha]).
+ */
+class TozoEitherDriver(host: DriverHost, var product: TozoModel?) : BrandDriver(host) {
     /** The route of the channel now or last open, for the device report. */
     var route: String? = null
 
@@ -116,7 +162,32 @@ private class TozoDriver(host: DriverHost, var product: TozoModel?) : TalkDriver
     var markSeen: String? = null
     var markTried: Boolean = false
 
-    override fun talk(opened: ControlLink): TozoSession = TozoSession(product)
+    /** True when the Airoha serial channel opened. */
+    var useAiroha: Boolean = false
+
+    private val unified = TozoDriver(host, this)
+    private val airoha = TozoAirohaDriver(host, this)
+    private var active: BrandDriver = unified
+
+    override suspend fun serve(opened: ControlLink) {
+        active = if (useAiroha) airoha else unified
+        active.serve(opened)
+    }
+
+    override fun set(command: Command, payload: IntArray) = active.set(command, payload)
+
+    override fun changeSetting(change: io.github.omegadestroyer.pairfree.protocol.SettingChange) = active.changeSetting(change)
+
+    override fun sendEq(frames: List<ByteArray>) = active.sendEq(frames)
+
+    override fun eqSource(device: Paired, model: Model?): EqSource? = active.eqSource(device, model)
+
+    override fun report(info: ReportInfo): String? = active.report(info)
+}
+
+/** A TOZO product on the unified protocol: [TozoSession] over the unified service, the Sound tab's equalizer where the earbuds have one. */
+private class TozoDriver(host: DriverHost, val shared: TozoEitherDriver) : TalkDriver<ByteArray, TozoSession>(host) {
+    override fun talk(opened: ControlLink): TozoSession = TozoSession(shared.product)
 
     override fun eqSource(device: Paired, model: Model?): EqSource? {
         val eq = talk?.takeIf { it.eqBandsHz.isNotEmpty() && it.eqReport != null } ?: return null
@@ -133,11 +204,12 @@ private class TozoDriver(host: DriverHost, var product: TozoModel?) : TalkDriver
     override fun report(info: ReportInfo): String? {
         val current = talk ?: return null
         fun hex(bytes: ByteArray) = bytes.joinToString("") { (it.toInt() and 0xFF).toString(16).padStart(2, '0') }
+        val product = shared.product
         return buildString {
             reportHead(info)
             appendLine("Brand:           TOZO")
-            appendLine("Product mark:    ${product?.mark ?: markSeen ?: "not read"}${product?.let { " (${it.chip} chip, touch version ${it.touch})" } ?: ""}")
-            appendLine("Channel:         ${route ?: "unknown"}")
+            appendLine("Product mark:    ${product?.mark ?: shared.markSeen ?: "not read"}${product?.let { " (${it.chip} chip, ${it.stack} stack, touch version ${it.touch})" } ?: ""}")
+            appendLine("Channel:         ${shared.route ?: "unknown"}")
             appendLine("Firmware:        ${current.state.firmware?.text ?: "unknown"}")
             appendLine("Battery:         ${current.state.number(Command.BATTERY_LEFT) ?: "-"}/${current.state.number(Command.BATTERY_RIGHT) ?: "-"}")
             appendLine("Settings read:   ${current.groups.flatMap { it.settings }.joinToString { it.key }}")
@@ -146,6 +218,28 @@ private class TozoDriver(host: DriverHost, var product: TozoModel?) : TalkDriver
             appendLine()
             appendLine("The last answer to each read PairFree made (command: payload as hex):")
             for ((id, bytes) in current.answered) appendLine("  ${id.toString(16).padStart(4, '0')}: ${hex(bytes)}")
+            reportApp(info)
+        }
+    }
+}
+
+/** A TOZO product on the Airoha SDK stack: [TozoAirohaTalk], the unified session's screens over Airoha's RACE (docs/tozo/PROTOCOL.md section 10). */
+private class TozoAirohaDriver(host: DriverHost, val shared: TozoEitherDriver) : TalkDriver<RacePacket, TozoAirohaTalk>(host) {
+    override fun talk(opened: ControlLink): TozoAirohaTalk = TozoAirohaTalk(shared.product)
+
+    override fun eqSource(device: Paired, model: Model?): EqSource? = null
+
+    override fun report(info: ReportInfo): String? {
+        val current = talk ?: return null
+        val product = shared.product
+        return buildString {
+            reportHead(info)
+            appendLine("Brand:           TOZO (Airoha SDK stack)")
+            appendLine("Product mark:    ${product?.mark ?: shared.markSeen ?: "not read"}${product?.let { " (${it.chip} chip, ${it.stack} stack)" } ?: ""}")
+            appendLine("Channel:         ${shared.route ?: "unknown"}")
+            appendLine("Battery:         ${current.state.number(Command.BATTERY_LEFT) ?: "-"}/${current.state.number(Command.BATTERY_RIGHT) ?: "-"}")
+            appendLine("Settings read:   ${current.groups.flatMap { it.settings }.joinToString { it.key }}")
+            appendLine("Bytes received:  ${current.received}")
             reportApp(info)
         }
     }

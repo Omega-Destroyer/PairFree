@@ -10140,8 +10140,8 @@
       "models": [
         "TOZO products with head tracking"
       ],
-      "what": "Cervical monitoring (002C and 102C: switch and threshold) and the neck posture screens are phone-side training using the head tracker; the commands are known but PairFree shows no neck-care screen.",
-      "needs": "Reading the neck posture screens' use of the head angle notifications and deciding which parts are device settings.",
+      "what": "Cervical monitoring (002C and 102C: switch and threshold) and the neck posture screens are phone-side training using the head tracker; the commands are known but PairFree shows no neck-care screen. | READ 2026-12-23 (TOZO 5.5.2: CervicalSettingActivity, NeckPostureViewModel, NeckPostureTrainingViewModel, CervicalSpineHealthFragment, DeviceDataEncoder.parseCervicalMonitor, TOZOBleControlImpl): the earbuds hold two values, read on 002C and written on 102C as one byte for the monitoring switch then two bytes (little endian) for the mode: the 'Monitoring Mode' is Accurate 1, Smart 5 or Power-Saving 10 (the app writes it with the switch 0 when the user picks it, and with the switch 1 when a posture screen starts the monitoring); while the switch is on the earbuds push the head angle on 2025 (five bytes, three little-endian pairs). Everything else on the neck-care screens is the phone's: the posture reminders and their interval (Frequent 5 min, Moderate 10, Low 30), the quiet hours and the training are computed from those angle pushes and kept in the app's preferences.",
+      "needs": "An owner decision on scope: a neck-care feature in PairFree would be a phone-side posture monitor (turn the earbuds' monitoring on, read the angle pushes, remind the user) and not a setting of the earbuds; the one setting that is the earbuds' own, the monitoring mode, has no visible effect without that monitor. Build the monitor, or have the owner mark the item as out of scope.",
       "read": [
         {
           "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/tozo/activity/spatialaudio/CervicalSettingActivity.java",

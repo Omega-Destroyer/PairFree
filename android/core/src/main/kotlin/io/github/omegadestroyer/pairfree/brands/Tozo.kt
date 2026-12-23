@@ -17,6 +17,7 @@ import io.github.omegadestroyer.pairfree.protocol.tozo.TozoAirohaTalk
 import io.github.omegadestroyer.pairfree.protocol.tozo.TozoJuxinTalk
 import io.github.omegadestroyer.pairfree.protocol.tozo.TozoModel
 import io.github.omegadestroyer.pairfree.protocol.tozo.TozoModels
+import io.github.omegadestroyer.pairfree.protocol.tozo.TozoNames
 import io.github.omegadestroyer.pairfree.protocol.tozo.TozoSession
 import io.github.omegadestroyer.pairfree.protocol.tozo.TozoWire
 import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
@@ -54,7 +55,7 @@ object TozoSpec : BrandSpec(Brand.TOZO) {
     private fun product(device: Paired): TozoModel? = TozoModels.ALL.firstOrNull { it.name == device.model }
 
     override fun paired(address: String, name: String, uuids: List<String>): Paired? {
-        val known = TozoModels.fromName(name)
+        val known = TozoModels.fromName(name) ?: TozoNames.byName(name)
         if (known == null && !name.contains("TOZO", ignoreCase = true)) return null
         // a pair that lists Airoha's serial service may be on the Airoha SDK stack; only the product's mark tells (27 other products of an Airoha chip are unified), so it is a candidate
         val airoha = uuids.any { it.equals(JblRace.SPP_UUID, ignoreCase = true) }

@@ -260,6 +260,14 @@ class TozoTest {
     }
 
     @Test
+    fun anUnknownProductThatAnswersBothEqualizerReadsShowsTheSeniorCurve() {
+        val session = TozoSession(null)
+        session.feed(TozoFrame.encode(TozoCommands.GET_DSP_EQ_10_BAND_GAIN, "000000000000000000000a0a0a0a0a0a0a0a0a0a".hexBytes()))
+        session.feed(vector("recorded_aerosound6pro_senior_eq_reply"))
+        assertEquals(2.9, session.eqReport!!.gainsDb!![0], 1e-9)
+    }
+
+    @Test
     fun theSeniorEqualizerTunesFrequencyOnTheAppsGridAndKeepsTheReportedQ() {
         val session = TozoSession(model("0D0E"))
         session.feed(vector("recorded_aerosound6pro_senior_eq_reply"))

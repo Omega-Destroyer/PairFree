@@ -10281,12 +10281,11 @@
     },
     {
       "id": "tozo-pr-479-and-follow-ups",
-      "status": "open",
+      "status": "built",
       "models": [
         "TOZO products on Android 13"
       ],
-      "what": "PR #479 (buddy4944, 2026-12-22): on a Xiaomi M2012K11AG (Android 13) with a real AeroSound6 Pro the TOZO GATT opening failed 0 of 4 (an unsolicited MTU callback swallowed the descriptor write); the PR sets discoverFirst and a 500 ms MTU delay as the official app does and hardens GattLink. Also named by the author for a later PR: `0018` against `000b` precedence, dynamic EQ bands, the 8 s post-connect mark scan.",
-      "needs": "Review PR #479 (it touches GattLink, shared by every LE brand) and merge or fold in with tests; then read the three follow-up points against the app.",
+      "what": "PR #479 (buddy4944, 2026-12-22): on a Xiaomi M2012K11AG (Android 13) with a real AeroSound6 Pro the TOZO GATT opening failed 0 of 4 (an unsolicited MTU callback swallowed the descriptor write); the PR sets discoverFirst and a 500 ms MTU delay as the official app does and hardens GattLink. Also named by the author for a later PR: `0018` against `000b` precedence, dynamic EQ bands, the 8 s post-connect mark scan. | DONE 2026-12-23: PR #479 merged locally (ce36c1ce, with a review fix in 554ba9f0). Its three follow-ups: (1) 0018 against 000b: a TOZO whose model is not known now shows the senior curve whenever 0018 answers (the AeroSound6 Pro answers both, 000b with flat filler); TozoTest. (2) The dynamic band frequencies: PairFree's base senior bands were already the app's 20 Hz to 12.8 kHz (DeviceValueContainer.base_freq), the reported bands are carried as the tune, and the user can now move them (tozo-senior-eq-tuning). (3) The 8 s mark scan: no earbud has a Bluetooth name in the table, and the advert is not sent while connected, so a pair whose name is exactly one product's listed name (one earbud product has it) is now named without the scan (TozoNames; TozoOpenTest); other names still use the scan.",
       "reported": "triage 2026-12-22",
       "brand": "tozo"
     },

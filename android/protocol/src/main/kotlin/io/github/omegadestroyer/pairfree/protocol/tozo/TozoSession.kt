@@ -432,8 +432,8 @@ public class TozoSession(public val model: TozoModel?) : SessionTalk<ByteArray>(
 
     // ---- equalizer
 
-    /** The ten-band curve of the earbuds that take the senior (parametric) one: every model the app lists as version 3, and the earbuds that answer its read alone. */
-    private val readsSenior: Boolean get() = has("eq3") || (unknown && senior != null && eq10 == null)
+    /** The ten-band curve of the earbuds that take the senior (parametric) one: every model the app lists as version 3, and, where the model is not known, the earbuds that answer its read: an AeroSound6 Pro answered both `000b` (flat filler) and `0018` (its curve), PR #479's report. */
+    private val readsSenior: Boolean get() = has("eq3") || (unknown && senior != null)
     private val seniorEq: Boolean get() = readsSenior && !airoha
     private val presetOnly: Boolean get() = has("eq1")
 

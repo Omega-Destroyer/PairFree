@@ -10,13 +10,14 @@ import io.github.omegadestroyer.pairfree.protocol.Model
 import io.github.omegadestroyer.pairfree.protocol.dell.DellProduct
 import io.github.omegadestroyer.pairfree.protocol.dell.DellTalk
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
+import io.github.omegadestroyer.pairfree.protocol.jbl.JblWallClock
 import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
 import io.github.omegadestroyer.pairfree.protocol.jbl.RaceParser
 import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
 import kotlinx.io.IOException
 
 object DellSpec : BrandSpec(Brand.DELL) {
-    override val officialApp = "Dell Audio"
+    override val officialApp = "Dell Audio"
 
     override val rows get() = io.github.omegadestroyer.pairfree.rows.DellRows.data
     override val offersRecording: Boolean get() = false
@@ -56,7 +57,8 @@ object DellSpec : BrandSpec(Brand.DELL) {
 }
 
 private class DellDriver(host: DriverHost, private val product: DellProduct) : TalkDriver<RacePacket, DellTalk>(host) {
-    override fun talk(opened: ControlLink): DellTalk = DellTalk(product)
+    override fun talk(opened: ControlLink): DellTalk =
+        DellTalk(product) { host.localTime()?.let { JblWallClock(it.year, it.month, it.day, it.weekday, it.hour, it.minute, it.second) } }
 
     override val followsEqReports: Boolean get() = true
 

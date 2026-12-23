@@ -33,6 +33,14 @@ address (`BtEngine.scanResult`). PairFree matches the Bluetooth name instead, wh
 so it needs no scan permission; every name in EarFun's table is distinct, except where two chips share a
 name (section 5).
 
+A renamed pair (issue #428) is placed the way the app finds it: the app scans every advert, looks for the paired classic address written out in the
+advert's bytes, takes what follows as the product id and compares it with each model's (`BtEngine.scanResult`, `DeviceType.getType`,
+`matchPid`, the last byte of the record dropped). PairFree does the same when the user asks on the connect screen ("Find renamed earbuds", it asks for
+`BLUETOOTH_SCAN` then); `EarfunAdvertRule` reads the whole record, whatever its company id, and `pids` in `data/earfun/devices.json` hold the ids.
+The ids are the ones the app's code gives as plain numbers and no other model shares: the Air Pro 2, Air Life, Clip, Wave Life, Tune Pro and the ATVEL
+models have none in the data (the app's constants are not plain numbers in the decompiled code, or two models share one), so those are left to a device report.
+No recording of an EarFun advert exists yet; the rule is tested on synthetic records only.
+
 EarFun's app queues its commands and sends one at a time. PairFree does the same: a read waits up to 1 s for
 its answer, then 50 ms pass before the next frame; a change is read again 3 s later.
 
@@ -232,6 +240,11 @@ The noise control key's cycle (2071 read, 2076 write, EarFun's frame only): a by
 picks a picture, and the fast pair switch is a lab feature: each is in `data/unused_ids.json` with what was checked.
 
 ## 9. Other chips
+
+**Free Pro 2 (issue #398, 2026-12-15).** A user's EarFun Free Pro 2 lists Airoha's serial service (`0099-AABBCCDDEEFF`) and is recognised as EarFun's; it is in `data/earfun/devices.json` as a model PairFree does not cover yet.
+blocked: EarFun Audio 20.1.61 holds no Free Pro 2: its `DeviceType` has 33 products and none is a Free Pro 2 (the Free Pro 3 is `TW400`), no resource or class names it, and the only trace is a background scan filter for a
+Bluetooth name `EarFun Free Pro272` in `BtEngine.startBackgroundScan`; checked: every class of the decompiled app (`DeviceType`, `BtEngine`, `BuildConfig`, the layouts), the only EarFun APK in the reference folder, and the other brands' folders for the model.
+What it takes: an older EarFun app that lists the Free Pro 2 (its parser would be the Airoha one the Air uses, `AirohaProtocolParser`) or a recording of one with the earbuds.
 
 EarFun's app speaks other chips' own protocols to the remaining models: Airoha's RACE (the Air,
 `AirohaProtocolParser`; the Air Pro SV's own commands, `TW306`), WUQI's (`WuqiProtocolParser`: Air 2, Air Pro 2,

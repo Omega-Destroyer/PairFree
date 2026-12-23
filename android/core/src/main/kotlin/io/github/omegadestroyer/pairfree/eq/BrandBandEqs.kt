@@ -70,7 +70,7 @@ class QcyBandEq(private val session: QcyControl, eq: QcyEq) : BandEq {
 
     /** A preset goes to the earbuds as the curve it is, through the same write as the user's own curve (whole dB, within the model's range). */
     override fun eqPresetFrames(name: String): List<ByteArray>? =
-        curves[name]?.let { c -> session.eqCustom(c.map { it.roundToInt().coerceIn(-eqRangeDb, eqRangeDb) }) } ?: session.eqPreset(name)
+        session.eqPreset(name) ?: curves[name]?.let { c -> session.eqCustom(c.map { it.roundToInt().coerceIn(-eqRangeDb, eqRangeDb) }) }
     override fun eqCustomFrames(gains: List<Int>): List<ByteArray>? = session.eqCustom(gains)
 
     /** What [eq] says the earbuds hold; null while they hold one of QCY's presets, whose curve is unknown, or another band set. */
@@ -311,6 +311,13 @@ class SennheiserBandEq(private val session: io.github.omegadestroyer.pairfree.pr
     override val eqPresetGains: Map<String, List<Double>> = if (eqBandsHz.isEmpty()) emptyMap() else presets.toMap()
     override val eqReport: BandEqReport? = null
 
+    /** The IE 80S BT's app sets each band's filter frequency and Q itself (Q 0.707); those are the defaults, and the user may move them. The other products' filters are fixed by the app's calculation. */
+    override val eqBaseBands: List<EqBand> = session.eqBaseBands
+    override val eqTuning: EqTuning? = EqTuning(minQ = 0.25, maxQ = 8.0, qStep = 0.05).takeIf { eqBaseBands.isNotEmpty() }
+    override val eqWritesBands: Boolean = true
+
+    override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? = session.eqTunedCurve(gains, tune)
+
     override fun eqPresetFrames(name: String): List<ByteArray>? = presets.firstOrNull { it.first == name }?.let { session.eqCurve(it.second) }
 
     override fun eqCustomFrames(gains: List<Int>): List<ByteArray>? = if (eqBandsHz.isEmpty()) null else session.eqCurve(gains.map(Int::toDouble))
@@ -338,6 +345,13 @@ class JabraBandEq(private val session: io.github.omegadestroyer.pairfree.protoco
     override val eqPresetNames: List<String> = presets.map { it.first }
     override val eqPresetGains: Map<String, List<Double>> = if (eqBandsHz.isEmpty()) emptyMap() else presets.toMap()
     override val eqReport: BandEqReport? = null
+
+    /** Jabra's definitions give only ranges (20 Hz to 20 kHz, Q 0.25 to 8); the Gnp write carries each band's frequency and Q, the Qualcomm one gains only. */
+    override val eqBaseBands: List<EqBand> = session.eqBaseBands
+    override val eqTuning: EqTuning? = EqTuning(minQ = 0.25, maxQ = 8.0, qStep = 0.05).takeIf { eqBaseBands.isNotEmpty() }
+    override val eqWritesBands: Boolean = true
+
+    override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? = session.eqTunedCurve(gains, tune)
 
     override fun eqPresetFrames(name: String): List<ByteArray>? = presets.firstOrNull { it.first == name }?.let { session.eqCurve(it.second) }
 

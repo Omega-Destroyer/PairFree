@@ -23,7 +23,7 @@ import kotlinx.io.IOException
 import kotlin.time.Instant
 
 object BaseusSpec : BrandSpec(Brand.BASEUS) {
-    override val officialApp = "Baseus"
+    override val officialApp = "Baseus"
 
     override val rows get() = io.github.omegadestroyer.pairfree.rows.BaseusRows.data
 
@@ -32,6 +32,7 @@ object BaseusSpec : BrandSpec(Brand.BASEUS) {
     override val mayHaveNoise = true
 
     private fun product(device: Paired): BaseusProduct? = BaseusModels.fromName(device.model ?: device.name)
+    override fun needsScan(device: Paired): Boolean = product(device)?.transport == BaseusTransport.GATT
 
     override fun eqNote(device: Paired): EqNote = if (BaseusMh1Talk.matches(device.name)) EqNote.BASEUS else EqNote.UNAVAILABLE
 
@@ -76,9 +77,24 @@ object BaseusSpec : BrandSpec(Brand.BASEUS) {
             return null
         }
         openGatt(transport.at(device.address))?.let { return it }
+        val modelKey = product.name
+        val leNames = product.model.names.flatMap { listOf(it, "Baseus $it", it.removePrefix("Baseus ").trim()) }.distinct()
+        val open: suspend (LeTarget) -> ControlLink = { target ->
+            openGatt(target) ?: throw failure ?: IOException("No Baseus control service was found for ${product.name}")
+        }
+        transport.rememberedLe(device.brand, device.address, modelKey)?.let { remembered ->
+            env.note("Baseus GATT on the remembered address")
+            rememberedOrScan(env, device, modelKey, remembered, { transport.findNamedLe(leNames, device.address, env.linkLog) }, open)?.let { return it }
+            throw failure ?: IOException("No Baseus control service was found for ${product.name}")
+        }
         if (transport.mayScan) {
-            val found = transport.findNamedLe(product.model.names, device.address, env.linkLog)
-            if (found != null) openGatt(found)?.let { return it }
+            val found = transport.findNamedLe(leNames, device.address, env.linkLog)
+            if (found != null) {
+                openGatt(found)?.let {
+                    transport.rememberLe(device.brand, device.address, modelKey, found)
+                    return it
+                }
+            }
         }
         throw failure ?: IOException("No Baseus control service was found for ${product.name}")
     }

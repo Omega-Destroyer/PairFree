@@ -29,7 +29,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## SOUNDPEATS models
 
-PairFree knows 88 SOUNDPEATS models. Models that have been tried on real earbuds: Air5 Pro+, C30, Clip1, H3, POP Clip2, T3 Pro, TRUEFREE Clip C10.
+PairFree knows 88 SOUNDPEATS models. Models that have been tried on real earbuds: Air4 Pro, Air5 Pro+, C30, Clip1, H3, POP Clip2, T3 Pro, TRUEFREE Clip C10.
 
 SOUNDPEATS earbuds are the project's origin: the owner's H3 and Air5 Pro+ are tested in every feature, and users' reports cover the C30 and the TRUEFREE Clip C10.
 
@@ -38,7 +38,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 ## What works on each SOUNDPEATS model
 
 <div style="overflow-x:auto">
-88 models in SOUNDPEATS' model list, 7 with a device report and 78 with their equalizer (untested on the models without a report). Some models have more than one firmware code: PairFree tells them apart by the code the earbuds report.
+88 models in SOUNDPEATS' model list, 8 with a device report and 78 with their equalizer (untested on the models without a report). Some models have more than one firmware code: PairFree tells them apart by the code the earbuds report.
 
 ✅ works with PairFree on this model. — the model does not have it, or PairFree does not offer it there. A model without a device report can still be used: PairFree shows whatever the earbuds answer, but nobody has reported what that is yet.
 
@@ -51,7 +51,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>Air3, Air3-Deluxe</td><td>BS390RB</td><td>Qualcomm</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>
 <tr><td>Air4</td><td>AIR4-BS590R2E</td><td>Qualcomm</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>
 <tr><td>Air4 Lite</td><td>WUQIAIRLITE</td><td>WUQI</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>
-<tr><td>Air4 Pro</td><td>AIR4PRO-BS588R2E</td><td>Qualcomm</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>
+<tr><td>Air4 Pro</td><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/soundpeats/reports/AIR4PRO-BS588R2E_0.1.4.txt">AIR4PRO-BS588R2E</a></td><td>Qualcomm</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>—</td><td>—</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✅</td></tr>
 <tr><td>Air5</td><td>QCC3091AIR5</td><td>Qualcomm</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>
 <tr><td>Air5 Lite</td><td>ZKLXAIR5LITE</td><td>Bluetrum</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>
 <tr><td>Air5 Pro</td><td>S1</td><td>Qualcomm</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>
@@ -173,7 +173,14 @@ PairFree controls earbuds of other brands too:
 - [Fairphone](https://omega-destroyer.github.io/PairFree/open-source-fairbuds-app/)
 - [Moondrop](https://omega-destroyer.github.io/PairFree/open-source-moondrop-app/)
 - [Huawei and Honor](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
-- [OnePlus and OPPO](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
+- [OnePlus, OPPO and realme](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
+- [Yandex](https://omega-destroyer.github.io/PairFree/open-source-yandex-app/)
+- [Beyerdynamic](https://omega-destroyer.github.io/PairFree/open-source-beyerdynamic-app/)
+- [Teufel](https://omega-destroyer.github.io/PairFree/open-source-teufel-app/)
+- [Motorola](https://omega-destroyer.github.io/PairFree/open-source-motorola-app/)
+- [KZ](https://omega-destroyer.github.io/PairFree/open-source-kz-app/)
+- [Xiaomi](https://omega-destroyer.github.io/PairFree/open-source-xiaomi-app/)
+- [TOZO](https://omega-destroyer.github.io/PairFree/open-source-tozo-app/)
 
 ---
 

@@ -1,0 +1,3 @@
+realme Buds Air7 (product id 064812), PairFree 0.30.0
+Issue #405, 2026-12-19, @Traggikk: checked as much as they could in the app, found no bugs, and the control of the earbuds works with no problems with sound.
+No device report text was attached beyond the issue's; this note records the confirmation only.

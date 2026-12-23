@@ -37,7 +37,8 @@ public interface BandEq {
 
     /**
      * True where the earbuds keep whatever bands they were last given, so every curve is written with all of them, the default ones too ([eqTunedFrames]).
-     * The defaults ([eqBaseBands]) are the vendor app's flat curve, never what the earbuds report.
+     * The defaults ([eqBaseBands]) are the vendor app's flat curve, never what the earbuds report; only where the app holds none (Jabra's Gnp channel, Moondrop's GAIA
+     * bands, the owner's call of 2026-12-20: anywhere the write carries a Q the equalizer is parametric) they are the bands the earbuds first reported.
      */
     public val eqWritesBands: Boolean get() = false
 

@@ -10,6 +10,7 @@ import io.github.omegadestroyer.pairfree.brands.GattSpec
 import io.github.omegadestroyer.pairfree.brands.LeTarget
 import io.github.omegadestroyer.pairfree.brands.LocalTime
 import io.github.omegadestroyer.pairfree.brands.PlatformInfo
+import io.github.omegadestroyer.pairfree.brands.PropertyGattChannel
 import io.github.omegadestroyer.pairfree.brands.QcyFound
 import io.github.omegadestroyer.pairfree.brands.Transport
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblModel
@@ -76,6 +77,9 @@ class WindowsTransport : Transport {
     override fun gatt(target: LeTarget, spec: GattSpec, log: (String) -> Unit): GattChannel = WinRtGattChannel(target.address, spec, log)
 
     override fun envelopeGatt(target: LeTarget, service: String, log: (String) -> Unit): ControlLink = WinRtEnvelopeLink(target.address, service, log)
+
+    override fun propertyGatt(target: LeTarget, aliases: Map<Int, String>, log: (String) -> Unit): PropertyGattChannel =
+        WinRtEnvelopeLink(target.address, null, log, aliases)
 
     override fun appleChannel(address: String, log: (String) -> Unit): ControlLink = throw IOException("AirPods are not supported on Windows")
 

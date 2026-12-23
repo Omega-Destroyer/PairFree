@@ -1,0 +1,1358 @@
+{
+ "_about": "Motorola (Moto Buds) tables for the Motorola MIPP PDU protocol, written from Moto Buds 2.001.01.24 and docs/motorola/: wire constants, feature ids, the 105 PDU opcodes, the eight bundled models and the app value tables. Tried on one pair: a moto buds 2's device report (issue #315, 0.30.0) shows the connection, the battery and 18 settings read.",
+ "wire": {
+  "SPP_UUID": "fc9d9fe0-4899-11ee-be56-0242ac120002",
+  "OTA_UUID": "66666666-6666-6666-6666-666666666666",
+  "HEAD_TEXT": "HEAD",
+  "TAIL_TEXT": "TAIL",
+  "TYPE_COMMAND_NO_ACK": 0,
+  "TYPE_RESPONSE_NO_ACK": 32,
+  "TYPE_NOTIFICATION_NO_ACK": 64,
+  "TYPE_COMMAND_ACK": 128,
+  "TYPE_RESPONSE_ACK": 160,
+  "TYPE_NOTIFICATION_ACK": 192,
+  "BATTERY_ABSENT": 255,
+  "BATTERY_CHARGING_BIT": 128,
+  "EQ_DEFAULT_SET": 63,
+  "EQ_DEFAULT_TYPE": 16777216,
+  "EQ_DEFAULT_GAIN": 0.0,
+  "EQ_DEFAULT_LEFT_GAIN": -8.0,
+  "EQ_DEFAULT_RIGHT_GAIN": -8.0,
+  "EQ_DEFAULT_Q": 0.75,
+  "EQ_PRESET_BALANCED": 4,
+  "CONVERSATION_OWN_TIMEOUT_MIN": 6,
+  "CONVERSATION_OWN_TIMEOUT_MAX": 9,
+  "GESTURE_RESET_UNIT": 253,
+  "GESTURE_RESET_SLOT": 4,
+  "GESTURE_TUTORIAL_UNIT": 255,
+  "GESTURE_TUTORIAL_SLOT_LONG_PRESS": 3,
+  "GESTURE_TUTORIAL_SLOT_LONG_BOTH": 6,
+  "GESTURE_SLOT_BOTH_LONG": 6,
+  "GESTURE_SLOT_HEAD_UP_DOWN": 4,
+  "GESTURE_SLOT_HEAD_SIDE": 5,
+  "PRIMARY_PROFILE_FEATURE_LIST": 393212,
+  "PROFILE_FEATURE_MIN_MAJOR": 1,
+  "PROFILE_FEATURE_MIN_MINOR": 8,
+  "CONFIG_LIST_FEATURE_ACTION": 11
+ },
+ "features": {
+  "MOTO_AI_TRIGGER": 101,
+  "CASE_RECORDING": 102,
+  "LIVE_TRANSLATION": 103,
+  "ACTIVE_NOISE_CANCELLATION": 104,
+  "ADAPTIVE_HEARING": 105,
+  "SPATIAL_AUDIO": 106,
+  "HEAD_TRACKING": 107,
+  "DEFAULT_EQUALISER": 108,
+  "HI_RES": 109,
+  "GAME_MODE": 110,
+  "AUTO_VOLUME": 111,
+  "BASS_ENHANCEMENT": 112,
+  "VOLUME_BOOST": 113,
+  "CRYSTAL_TALK": 114,
+  "FMD": 115,
+  "IN_EAR": 116,
+  "FIT_TEST": 117,
+  "DANGER_DETECTION": 118,
+  "AUDIO_SHARING": 119,
+  "DUAL_CONNECTION": 120,
+  "RING_BUDS": 121,
+  "FW_LOGGING": 122,
+  "FW_ANALYTICS": 123,
+  "LEAKAGE_COMPENSATION": 124,
+  "MAX_VOLUME_PROTECTION": 125,
+  "BOOST_VOICE_STRONGLY": 126,
+  "CONVERSATION_AWARENESS": 127,
+  "LE_AUDIO": 128,
+  "AMBIENT_SOUND": 129
+ },
+ "commands": [
+  {
+   "const": "GET_PROFILE_VERSION",
+   "value": 0,
+   "name": "get_profile_version",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_SUPPORT_FEATURES",
+   "value": 1,
+   "name": "get_support_features",
+   "direction": "read",
+   "unused_reason": "No control in controls.json references this message; it is connection setup, diagnostic, or a capability reply. Checked: all screens and DeviceClientImpl/BudsSession callers.",
+   "never_send": false
+  },
+  {
+   "const": "GET_SUPPORT_CONFIGURATIONS",
+   "value": 2,
+   "name": "get_support_configurations",
+   "direction": "read",
+   "unused_reason": "No control in controls.json references this message; it is connection setup, diagnostic, or a capability reply. Checked: all screens and DeviceClientImpl/BudsSession callers.",
+   "never_send": false
+  },
+  {
+   "const": "GET_DEVICE_NAME",
+   "value": 3,
+   "name": "get_device_name",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_HARDWARE_INFO",
+   "value": 4,
+   "name": "get_hardware_info",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_BATTERY_LEVEL",
+   "value": 5,
+   "name": "get_battery_level",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_PRIMARY_EARBUD",
+   "value": 6,
+   "name": "get_primary_earbud",
+   "direction": "read",
+   "unused_reason": "No control in controls.json references this message; it is connection setup, diagnostic, or a capability reply. Checked: all screens and DeviceClientImpl/BudsSession callers.",
+   "never_send": false
+  },
+  {
+   "const": "SET_DEVICE_NAME",
+   "value": 7,
+   "name": "set_device_name",
+   "direction": "write",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "PRIMARY_EARBUD_CHANGED",
+   "value": 8,
+   "name": "primary_earbud_changed",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "BATTERY_LEVEL_CHANGED",
+   "value": 9,
+   "name": "battery_level_changed",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_EARBUDS_COLOR",
+   "value": 10,
+   "name": "get_earbuds_color",
+   "direction": "read",
+   "unused_reason": "Connection/theme metadata; no user-facing setting control; checked: BudsProxy/BudsFeatureManager callers",
+   "never_send": false
+  },
+  {
+   "const": "LIST_SUPPORT_INFO_AND_CONFIGS",
+   "value": 11,
+   "name": "list_support_info_and_configs",
+   "direction": "write",
+   "unused_reason": "Connection capability negotiation during init; not a user setting; checked: BudsProxy.j init path",
+   "never_send": false
+  },
+  {
+   "const": "GET_CHANNEL_ID",
+   "value": 12,
+   "name": "get_channel_id",
+   "direction": "read",
+   "unused_reason": "Connection region detection used by Volume boost gating; no direct user-facing control; checked: BudsDetailedInfoViewModel line 949",
+   "never_send": false
+  },
+  {
+   "const": "READ_RANDOM_NONCE",
+   "value": 15,
+   "name": "read_random_nonce",
+   "direction": "read",
+   "unused_reason": "Security/connection helper; no caller in UI screens; checked: searched BudsProxy and DeviceClientImpl",
+   "never_send": true
+  },
+  {
+   "const": "READ_ACCOUNT_KEY",
+   "value": 16,
+   "name": "read_account_key",
+   "direction": "read",
+   "unused_reason": "Security/account helper; no caller in UI screens; checked: searched BudsProxy and DeviceClientImpl",
+   "never_send": true
+  },
+  {
+   "const": "GET_TOGGLE_CONFIGS",
+   "value": 256,
+   "name": "get_toggle_configs",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_TOGGLE_CONFIG",
+   "value": 257,
+   "name": "get_toggle_config",
+   "direction": "read",
+   "unused_reason": "Per-slot gesture read used by GestureControlsViewModel refresh; no dedicated control row; checked: GestureControlsViewModel",
+   "never_send": false
+  },
+  {
+   "const": "SET_TOGGLE_CONFIG",
+   "value": 258,
+   "name": "set_toggle_config",
+   "direction": "write",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_DEMO_STATE",
+   "value": 259,
+   "name": "get_demo_state",
+   "direction": "read",
+   "unused_reason": "Demo/tutorial state read; tutorial start is pdu:260 and pdu:258; checked: GestureTutorialsViewModel",
+   "never_send": false
+  },
+  {
+   "const": "SET_DEMO_STATE",
+   "value": 260,
+   "name": "set_demo_state",
+   "direction": "write",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "TOGGLE_CONFIG_STATUS_CHANGED",
+   "value": 261,
+   "name": "toggle_config_status_changed",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "DEMO_STATE_CHANGED",
+   "value": 262,
+   "name": "demo_state_changed",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_CURRENT_ANC_MODE",
+   "value": 512,
+   "name": "get_current_anc_mode",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "SET_CURRENT_ANC_MODE",
+   "value": 513,
+   "name": "set_current_anc_mode",
+   "direction": "write",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_ADAPTATION_STATUS",
+   "value": 514,
+   "name": "get_adaptation_status",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "SET_ADAPTATION_STATUS",
+   "value": 515,
+   "name": "set_adaptation_status",
+   "direction": "write",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "ANC_MODE_CHANGED",
+   "value": 516,
+   "name": "anc_mode_changed",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "ADAPTATION_STATUS_CHANGED",
+   "value": 517,
+   "name": "adaptation_status_changed",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "SET_EAR_CANAL_STATE",
+   "value": 518,
+   "name": "set_ear_canal_state",
+   "direction": "write",
+   "unused_reason": "No caller in this build: EarCanalConfig arrives through opcode 519 notification and test state is written via pdu:515; checked: searched DeviceClientImpl/BudsSession/BudsDetailedInfoViewModel for type 19 writes",
+   "never_send": false
+  },
+  {
+   "const": "EAR_CANAL_STATUS_INDICATION",
+   "value": 519,
+   "name": "ear_canal_status_indication",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_DANGER_DETECTION_STATE",
+   "value": 520,
+   "name": "get_danger_detection_state",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "SET_DANGER_DETECTION_STATE",
+   "value": 521,
+   "name": "set_danger_detection_state",
+   "direction": "write",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "DANGER_DETECTION_STATE_CHANGED",
+   "value": 522,
+   "name": "danger_detection_state_changed",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_MAX_VOLUME_PROTECTION_STATE",
+   "value": 523,
+   "name": "get_max_volume_protection_state",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "SET_MAX_VOLUME_PROTECTION_STATE",
+   "value": 524,
+   "name": "set_max_volume_protection_state",
+   "direction": "write",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "MAX_VOLUME_PROTECTION_STATE_CHANGED",
+   "value": 525,
+   "name": "max_volume_protection_state_changed",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_BOOST_VOICE_STRONGLY_STATE",
+   "value": 526,
+   "name": "get_boost_voice_strongly_state",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "SET_BOOST_VOICE_STRONGLY_STATE",
+   "value": 527,
+   "name": "set_boost_voice_strongly_state",
+   "direction": "write",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "BOOST_VOICE_STRONGLY_STATE_CHANGED",
+   "value": 528,
+   "name": "boost_voice_strongly_state_changed",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_CONVERSATION_AWARENESS_STATE",
+   "value": 529,
+   "name": "get_conversation_awareness_state",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "SET_CONVERSATION_AWARENESS_STATE",
+   "value": 530,
+   "name": "set_conversation_awareness_state",
+   "direction": "write",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "CONVERSATION_AWARENESS_STATE_CHANGED",
+   "value": 531,
+   "name": "conversation_awareness_state_changed",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_EQ_STATE",
+   "value": 768,
+   "name": "get_eq_state",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_AVAILABLE_EQ_SETS",
+   "value": 769,
+   "name": "get_available_eq_sets",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_EQ_SET",
+   "value": 770,
+   "name": "get_eq_set",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "SET_EQ_SET",
+   "value": 771,
+   "name": "set_eq_set",
+   "direction": "write",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_USER_EQ_NUM_OF_BANDS",
+   "value": 772,
+   "name": "get_user_eq_num_of_bands",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_USER_SET_CONFIG",
+   "value": 773,
+   "name": "get_user_set_config",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "SET_USER_SET_CONFIG",
+   "value": 774,
+   "name": "set_user_set_config",
+   "direction": "write",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "EQ_STATE_CHANGED",
+   "value": 775,
+   "name": "eq_state_changed",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "EQ_SET_CHANGED",
+   "value": 776,
+   "name": "eq_set_changed",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "EQ_USER_BANDS_CHANGED",
+   "value": 777,
+   "name": "eq_user_bands_changed",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_SPATIAL_AUDIO_STATE",
+   "value": 778,
+   "name": "get_spatial_audio_state",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "SET_SPATIAL_AUDIO_STATE",
+   "value": 779,
+   "name": "set_spatial_audio_state",
+   "direction": "write",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_HI_RES_MODE",
+   "value": 780,
+   "name": "get_hi_res_mode",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "SET_HI_RES_MODE",
+   "value": 781,
+   "name": "set_hi_res_mode",
+   "direction": "write",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_GAME_MODE",
+   "value": 782,
+   "name": "get_game_mode",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "SET_GAME_MODE",
+   "value": 783,
+   "name": "set_game_mode",
+   "direction": "write",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "SPATIAL_AUDIO_STATE_CHANGED",
+   "value": 784,
+   "name": "spatial_audio_state_changed",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "HI_RES_MODE_STATE_CHANGED",
+   "value": 785,
+   "name": "hi_res_mode_state_changed",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GAME_MODE_STATE_CHANGED",
+   "value": 786,
+   "name": "game_mode_state_changed",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_VOLUME_BOOST_STATE",
+   "value": 787,
+   "name": "get_volume_boost_state",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "SET_VOLUME_BOOST_STATE",
+   "value": 788,
+   "name": "set_volume_boost_state",
+   "direction": "write",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "VOLUME_BOOST_STATE_CHANGED",
+   "value": 789,
+   "name": "volume_boost_state_changed",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_AUTO_VOLUME_STATE",
+   "value": 790,
+   "name": "get_auto_volume_state",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "SET_AUTO_VOLUME_STATE",
+   "value": 791,
+   "name": "set_auto_volume_state",
+   "direction": "write",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_CASE_RECORDING_STATE",
+   "value": 792,
+   "name": "get_case_recording_state",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "SET_CASE_RECORDING_STATE",
+   "value": 793,
+   "name": "set_case_recording_state",
+   "direction": "write",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "AUTO_VOLUME_STATE_CHANGED",
+   "value": 794,
+   "name": "auto_volume_state_changed",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "CASE_RECORDING_STATE_CHANGED",
+   "value": 795,
+   "name": "case_recording_state_changed",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_BASS_ENHANCEMENT_STATE",
+   "value": 796,
+   "name": "get_bass_enhancement_state",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "SET_BASS_ENHANCEMENT_STATE",
+   "value": 797,
+   "name": "set_bass_enhancement_state",
+   "direction": "write",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "BASS_ENHANCEMENT_STATE_CHANGED",
+   "value": 798,
+   "name": "bass_enhancement_state_changed",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_LEAKAGE_COMPENSATION_STATE",
+   "value": 799,
+   "name": "get_leakage_compensation_state",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "SET_LEAKAGE_COMPENSATION_STATE",
+   "value": 800,
+   "name": "set_leakage_compensation_state",
+   "direction": "write",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "LEAKAGE_COMPENSATION_STATE_CHANGED",
+   "value": 801,
+   "name": "leakage_compensation_state_changed",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "SET_FIT_STATE",
+   "value": 1024,
+   "name": "set_fit_state",
+   "direction": "write",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "FIT_STATUS_CHANGED",
+   "value": 1025,
+   "name": "fit_status_changed",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_IN_EAR_DETECTION_STATE",
+   "value": 1026,
+   "name": "get_in_ear_detection_state",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "SET_IN_EAR_DETECTION_STATE",
+   "value": 1027,
+   "name": "set_in_ear_detection_state",
+   "direction": "write",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "IN_EAR_STATUS_CHANGED",
+   "value": 1028,
+   "name": "in_ear_status_changed",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "FIND_MY_DEVICE",
+   "value": 1029,
+   "name": "find_my_device",
+   "direction": "write",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_DUAL_CONNECTION_STATE",
+   "value": 1030,
+   "name": "get_dual_connection_state",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "SET_DUAL_CONNECTION_STATE",
+   "value": 1031,
+   "name": "set_dual_connection_state",
+   "direction": "write",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_DUAL_CONNECTION_DEVICE",
+   "value": 1032,
+   "name": "get_dual_connection_device",
+   "direction": "read",
+   "unused_reason": "Peer-device detail read; no user setting maps a write to it; checked: searched DeviceClientImpl/BudsDetailedInfoViewModel",
+   "never_send": false
+  },
+  {
+   "const": "DUAL_CONNECTION_DEVICE_CHANGED",
+   "value": 1033,
+   "name": "dual_connection_device_changed",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_LE_AUDIO_STATE",
+   "value": 1034,
+   "name": "get_le_audio_state",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "SET_LE_AUDIO_STATE",
+   "value": 1035,
+   "name": "set_le_audio_state",
+   "direction": "write",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "IN_CASE_STATUS_INDICATION",
+   "value": 1036,
+   "name": "in_case_status_indication",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "IN_EAR_DETECTION_STATE_NOTIFICATION",
+   "value": 1037,
+   "name": "in_ear_detection_state_notification",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "FIND_MY_DEVICE_STATE_NOTIFICATION",
+   "value": 1038,
+   "name": "find_my_device_state_notification",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "DUAL_CONNECTION_STATE_CHANGED_NOTIFICATION",
+   "value": 1039,
+   "name": "dual_connection_state_changed_notification",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "LE_AUDIO_STATE_CHANGED_NOTIFICATION",
+   "value": 1040,
+   "name": "le_audio_state_changed_notification",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "SET_CURRENT_TIME",
+   "value": 1280,
+   "name": "set_current_time",
+   "direction": "write",
+   "unused_reason": "Checkpoint-data timestamp written by diagnostics flow; no user-facing control; checked: searched BudsProxy/DeviceClientImpl screens",
+   "never_send": true
+  },
+  {
+   "const": "CHECK_POINT_DATA_CHANGED",
+   "value": 1281,
+   "name": "check_point_data_changed",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": true
+  },
+  {
+   "const": "GET_CHECK_POINT_DATA_STATUS",
+   "value": 1282,
+   "name": "get_check_point_data_status",
+   "direction": "read",
+   "unused_reason": "Diagnostics checkpoint status; no caller in UI screens; checked: searched DeviceClientImpl/BudsSession",
+   "never_send": true
+  },
+  {
+   "const": "GET_CHECK_POINT_DATA",
+   "value": 1283,
+   "name": "get_check_point_data",
+   "direction": "read",
+   "unused_reason": "Diagnostics checkpoint data; no caller in UI screens; checked: searched DeviceClientImpl/BudsSession",
+   "never_send": true
+  },
+  {
+   "const": "GET_FMD_CONFIG_VALUES",
+   "value": 1536,
+   "name": "get_fmd_config_values",
+   "direction": "read",
+   "unused_reason": "Find Hub/FMD configuration values have no UI caller in this build; FindMyDeviceFragment uses local preference and Google Find Hub only; checked: FindMyDeviceFragment, DeviceClientImpl, BudsSession",
+   "never_send": false
+  },
+  {
+   "const": "SET_FMD_CONFIG_VALUES",
+   "value": 1537,
+   "name": "set_fmd_config_values",
+   "direction": "write",
+   "unused_reason": "No UI caller in this build; checked: FindMyDeviceFragment uses local switch and Google Find Hub, no DeviceClientImpl write found",
+   "never_send": false
+  },
+  {
+   "const": "GET_LOG_COLLECT_DATA_STATUS",
+   "value": 1792,
+   "name": "get_log_collect_data_status",
+   "direction": "read",
+   "unused_reason": "Firmware diagnostic log collection status; no user setting; checked: searched UI screens",
+   "never_send": true
+  },
+  {
+   "const": "GET_LOG_COLLECT_DATA",
+   "value": 1793,
+   "name": "get_log_collect_data",
+   "direction": "read",
+   "unused_reason": "Firmware diagnostic log collection; no user setting; checked: searched UI screens",
+   "never_send": true
+  },
+  {
+   "const": "GET_LOG_DATA_TYPE",
+   "value": 1794,
+   "name": "get_log_data_type",
+   "direction": "read",
+   "unused_reason": "Firmware log data type query; no user setting; checked: searched UI screens",
+   "never_send": true
+  },
+  {
+   "const": "AUDIO_SHARING_CONTROL",
+   "value": 2560,
+   "name": "audio_sharing_control",
+   "direction": "write",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "GET_AUDIO_SHARING_STATE",
+   "value": 2561,
+   "name": "get_audio_sharing_state",
+   "direction": "read",
+   "unused_reason": "",
+   "never_send": false
+  },
+  {
+   "const": "AUDIO_SHARING_NOTIFICATION",
+   "value": 2562,
+   "name": "audio_sharing_notification",
+   "direction": "notification",
+   "unused_reason": "",
+   "never_send": false
+  }
+ ],
+ "models": [
+  {
+   "name": "moto buds loop",
+   "names": [
+    "moto buds loop",
+    "moto buds Clip",
+    "moto oboe",
+    "oboe"
+   ],
+   "product_id": "XT2545-1",
+   "internal_name": "oboe",
+   "device_type": 1,
+   "features": [
+    101,
+    102,
+    116,
+    121,
+    111,
+    110,
+    114,
+    120,
+    115,
+    122,
+    123
+   ],
+   "gesture_variant": 1,
+   "gesture_types": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "call_control_actions": [
+    0,
+    3
+   ],
+   "none_supported": true,
+   "five_band": false,
+   "colour_id": 0,
+   "transport": "Classic Bluetooth RFCOMM (SPP fc9d9fe0-4899-11ee-be56-0242ac120002); BLE GATT (kmp_ble) not built",
+   "tested": false
+  },
+  {
+   "name": "moto buds 2 plus",
+   "names": [
+    "moto buds 2 plus",
+    "moto buds 2 Pro",
+    "bass"
+   ],
+   "product_id": "XT2641-1",
+   "internal_name": "bass",
+   "device_type": 0,
+   "features": [
+    101,
+    104,
+    118,
+    119,
+    103,
+    116,
+    117,
+    121,
+    106,
+    109,
+    110,
+    112,
+    114,
+    120,
+    115,
+    122,
+    123
+   ],
+   "gesture_variant": 1,
+   "gesture_types": [
+    0,
+    1,
+    2,
+    3,
+    6
+   ],
+   "call_control_actions": [
+    0,
+    1
+   ],
+   "none_supported": false,
+   "five_band": false,
+   "colour_id": 0,
+   "transport": "Classic Bluetooth RFCOMM (SPP fc9d9fe0-4899-11ee-be56-0242ac120002); BLE GATT (kmp_ble) not built",
+   "tested": false
+  },
+  {
+   "name": "moto buds 2",
+   "names": [
+    "moto buds 2",
+    "uke"
+   ],
+   "product_id": "XT2643-1",
+   "internal_name": "uke",
+   "device_type": 0,
+   "features": [
+    101,
+    104,
+    116,
+    117,
+    121,
+    109,
+    110,
+    112,
+    113,
+    114,
+    120,
+    115,
+    122,
+    123
+   ],
+   "gesture_variant": 0,
+   "gesture_types": [
+    1,
+    2,
+    3
+   ],
+   "call_control_actions": [
+    1,
+    2
+   ],
+   "none_supported": false,
+   "five_band": false,
+   "colour_id": 0,
+   "transport": "Classic Bluetooth RFCOMM (SPP fc9d9fe0-4899-11ee-be56-0242ac120002); BLE GATT (kmp_ble) not built",
+   "tested": true
+  },
+  {
+   "name": "Moto Buds",
+   "names": [
+    "Moto Buds",
+    "guitar"
+   ],
+   "product_id": "XT2443-1",
+   "internal_name": "guitar",
+   "device_type": 0,
+   "features": [
+    104,
+    116,
+    117,
+    121,
+    109,
+    110,
+    112,
+    113,
+    114,
+    120,
+    105
+   ],
+   "gesture_variant": 0,
+   "gesture_types": [
+    1,
+    2,
+    3
+   ],
+   "call_control_actions": [
+    1,
+    3
+   ],
+   "none_supported": true,
+   "five_band": false,
+   "colour_id": 3,
+   "transport": "Classic Bluetooth RFCOMM (SPP fc9d9fe0-4899-11ee-be56-0242ac120002); BLE GATT (kmp_ble) not built",
+   "tested": false
+  },
+  {
+   "name": "moto buds bass",
+   "names": [
+    "moto buds bass",
+    "moto buds",
+    "guitar25"
+   ],
+   "product_id": "XT2443-1",
+   "internal_name": "guitar25",
+   "device_type": 0,
+   "features": [
+    104,
+    116,
+    117,
+    121,
+    109,
+    110,
+    112,
+    113,
+    114,
+    120,
+    105
+   ],
+   "gesture_variant": 0,
+   "gesture_types": [
+    1,
+    2,
+    3
+   ],
+   "call_control_actions": [
+    1,
+    3
+   ],
+   "none_supported": true,
+   "five_band": false,
+   "colour_id": 4,
+   "transport": "Classic Bluetooth RFCOMM (SPP fc9d9fe0-4899-11ee-be56-0242ac120002); BLE GATT (kmp_ble) not built",
+   "tested": false
+  },
+  {
+   "name": "Moto Buds +",
+   "names": [
+    "Moto Buds +",
+    "moto buds+",
+    "flute"
+   ],
+   "product_id": "XT2441-1",
+   "internal_name": "flute",
+   "device_type": 0,
+   "features": [
+    104,
+    116,
+    117,
+    121,
+    106,
+    109,
+    110,
+    112,
+    113,
+    114,
+    120
+   ],
+   "gesture_variant": 0,
+   "gesture_types": [
+    1,
+    2,
+    3
+   ],
+   "call_control_actions": [
+    1,
+    3
+   ],
+   "none_supported": true,
+   "five_band": false,
+   "colour_id": 0,
+   "transport": "Classic Bluetooth RFCOMM (SPP fc9d9fe0-4899-11ee-be56-0242ac120002); BLE GATT (kmp_ble) not built",
+   "tested": false
+  },
+  {
+   "name": "moto buds 2 ultra",
+   "names": [
+    "moto buds 2 ultra",
+    "violin"
+   ],
+   "product_id": "XT2645-1",
+   "internal_name": "violin",
+   "device_type": 0,
+   "features": [
+    101,
+    103,
+    104,
+    106,
+    107,
+    108,
+    109,
+    110,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    128,
+    129
+   ],
+   "gesture_variant": 1,
+   "gesture_types": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "call_control_actions": [
+    0,
+    1
+   ],
+   "none_supported": false,
+   "five_band": true,
+   "colour_id": 0,
+   "transport": "Classic Bluetooth RFCOMM (SPP fc9d9fe0-4899-11ee-be56-0242ac120002); BLE GATT (kmp_ble) not built",
+   "tested": false
+  },
+  {
+   "name": "moto buds 2 fusion",
+   "names": [
+    "moto buds 2 fusion",
+    "uke_lite"
+   ],
+   "product_id": "XT2643-2",
+   "internal_name": "uke_lite",
+   "device_type": 0,
+   "features": [
+    101,
+    104,
+    116,
+    117,
+    121,
+    109,
+    110,
+    112,
+    113,
+    114,
+    120,
+    115,
+    122,
+    123
+   ],
+   "gesture_variant": 0,
+   "gesture_types": [
+    1,
+    2,
+    3
+   ],
+   "call_control_actions": [
+    1,
+    2
+   ],
+   "none_supported": false,
+   "five_band": false,
+   "colour_id": 0,
+   "transport": "Classic Bluetooth RFCOMM (SPP fc9d9fe0-4899-11ee-be56-0242ac120002); BLE GATT (kmp_ble) not built",
+   "tested": false
+  }
+ ],
+ "tables": {
+  "GESTURE_ACTIONS": {
+   "off": 0,
+   "play_pause": 1,
+   "previous": 2,
+   "next": 3,
+   "voice_assistant": 4,
+   "none": 5,
+   "decline_call": 6,
+   "noise_anc_toggle": 7,
+   "noise_transparency_toggle": 8,
+   "noise_anc_transparency": 9,
+   "noise_all": 10,
+   "volume_up": 11,
+   "volume_down": 12,
+   "moto_ai": 15,
+   "audio_share": 17,
+   "live_translation": 18
+  },
+  "GESTURE_ACTION_NAMES": {
+   "0": "off",
+   "1": "play_pause",
+   "2": "previous",
+   "3": "next",
+   "4": "voice_assistant",
+   "5": "none",
+   "6": "decline_call",
+   "7": "noise_anc_toggle",
+   "8": "noise_transparency_toggle",
+   "9": "noise_anc_transparency",
+   "10": "noise_all",
+   "11": "volume_up",
+   "12": "volume_down",
+   "15": "moto_ai",
+   "17": "audio_share",
+   "18": "live_translation"
+  },
+  "EQ_PRESET_IDS": {
+   "Brilliant treble": 1,
+   "Bass boost": 2,
+   "Vocal boost": 3,
+   "Balanced": 4
+  },
+  "EQ_PRESET_NAMES": {
+   "1": "Brilliant treble",
+   "2": "Bass boost",
+   "3": "Vocal boost",
+   "4": "Balanced"
+  },
+  "EQ_5_BAND_HZ": [
+   100,
+   300,
+   1000,
+   3000,
+   10000
+  ],
+  "EQ_10_BAND_HZ": [
+   47,
+   234,
+   469,
+   844,
+   1313,
+   2250,
+   3750,
+   5813,
+   9000,
+   13875
+  ],
+  "ANC_PAIRS": {
+   "off": [
+    0,
+    0
+   ],
+   "transparency": [
+    2,
+    0
+   ],
+   "adaptive": [
+    1,
+    1
+   ],
+   "anc": [
+    1,
+    3
+   ]
+  },
+  "SPATIAL_PAIRS": {
+   "off": [
+    0,
+    0
+   ],
+   "on": [
+    1,
+    0
+   ],
+   "head_tracking": [
+    1,
+    1
+   ]
+  }
+ }
+}

@@ -103,10 +103,7 @@
     "class": "Earfun",
     "page": "docs/devices/earfun.md",
     "slug": "earfun",
-    "table": "gen_earfun_table",
-    "deviations": {
-      "registry_item": "predates the check (2026-12-04); not investigated"
-    }
+    "table": "gen_earfun_table"
   },
   "cambridge": {
     "maker": "CAMBRIDGE",
@@ -209,5 +206,61 @@
     "page": "docs/devices/moondrop.md",
     "slug": "moondrop",
     "table": "gen_moondrop_table"
+  },
+  "yandex": {
+    "maker": "YANDEX",
+    "name": "Yandex",
+    "class": "Yandex",
+    "page": "docs/devices/yandex.md",
+    "slug": "yandex",
+    "table": "gen_yandex_table"
+  },
+  "beyerdynamic": {
+    "maker": "BEYERDYNAMIC",
+    "name": "Beyerdynamic",
+    "class": "Beyerdynamic",
+    "page": "docs/devices/beyerdynamic.md",
+    "slug": "beyerdynamic",
+    "table": "gen_beyerdynamic_table"
+  },
+  "teufel": {
+    "maker": "TEUFEL",
+    "name": "Teufel",
+    "class": "Teufel",
+    "page": "docs/devices/teufel.md",
+    "slug": "teufel",
+    "table": "gen_teufel_table"
+  },
+  "motorola": {
+    "maker": "MOTOROLA",
+    "name": "Motorola",
+    "class": "Motorola",
+    "page": "docs/devices/motorola.md",
+    "slug": "motorola",
+    "table": "gen_motorola_table"
+  },
+  "kz": {
+    "maker": "KZ",
+    "name": "KZ",
+    "class": "Kz",
+    "page": "docs/devices/kz.md",
+    "slug": "kz",
+    "table": "gen_kz_table"
+  },
+  "xiaomi": {
+    "maker": "XIAOMI",
+    "name": "Xiaomi",
+    "class": "Xiaomi",
+    "page": "docs/devices/xiaomi.md",
+    "slug": "xiaomi",
+    "table": "gen_xiaomi_table"
+  },
+  "tozo": {
+    "maker": "TOZO",
+    "name": "TOZO",
+    "class": "Tozo",
+    "page": "docs/devices/tozo.md",
+    "slug": "tozo",
+    "table": "gen_tozo_table"
   }
 }

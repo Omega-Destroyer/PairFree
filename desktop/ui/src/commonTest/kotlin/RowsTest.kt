@@ -38,6 +38,7 @@ class RowsTest {
         confirm = { _, _, _, run -> run() },
         askText = { _, _, _, _, done -> done("code") },
         openUrl = {},
+        pickFile = { null },
         changed = {},
     )
 
@@ -94,9 +95,9 @@ class RowsTest {
         )
         state.expanded = "sound_mode"
         val (panels, _) = layout(groups, state)
-        val all = mutableListOf<Widget>()
+        val all = mutableListOf<Clickable>()
         panels.forEach { it.collect(all) }
-        val options = all.filterIsInstance<Clickable>().filter { it.key.startsWith("opt_sound_mode_") }
+        val options = all.filter { it.key.startsWith("opt_sound_mode_") }
         assertEquals(5, options.size)
         options.last().onClick()
         assertEquals(listOf<SettingChange>(SettingChange.Choice("sound_mode", "cinema_mode")), changes)
@@ -107,9 +108,9 @@ class RowsTest {
         val state = RowState()
         val groups = listOf(SettingGroup("sound", SettingTab.DEVICE, listOf(Setting.Level("balance", 3, 0, 6))))
         val (panels, _) = layout(groups, state)
-        val all = mutableListOf<Widget>()
+        val all = mutableListOf<Clickable>()
         panels.forEach { it.collect(all) }
-        val slider = all.filterIsInstance<Clickable>().first { it.key == "ls_balance" }
+        val slider = all.first { it.key == "ls_balance" }
         slider.press(slider.x + slider.w, slider.y)
         assertEquals(6, state.pending["balance"])
         state.senders.getValue("balance")(6)

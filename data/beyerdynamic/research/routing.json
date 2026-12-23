@@ -1,0 +1,910 @@
+{
+  "identification": "MIY 2.10 identifies legacy models by BdHeadphone.byName on lowercased trimmed Bluetooth name (BdHeadphone.NAME_* exact strings): \"amiron wireless\"/alias amiron -> Amiron (SPP default; BLE universal also available), \"aventho wireless\"/alias aventho -> Aventho (SPP default, SppInterface.seekStartByte true), \"blue byrd\" -> BlueByrd (SPP/BLE legacy), \"blue byrd (2nd gen.)\" -> BlueByrd2 (GAIA_BHP), \"blue byrd anc (2nd gen.)\" -> BlueByrd2Anc (GAIA_BHP), \"free byrd\" -> FreeByrd (GAIA_BHP; black or grey variant 0/1), \"lagoon anc\"/alias lagoon -> LagoonAnc (SPP/BLE legacy), \"xelento wireless\"/alias xelento -> Xelento (SPP/BLE legacy), \"xelento wireless (2nd gen.)\" -> Xelento2 (GAIA_BHP); otherwise Unknown (BLE). Address prefix 00:20:BB forces isLegacyDevice; BHP version_info model_info.sw_variant maps 0 Headset, 1 BlueByrd2, 2 BlueByrd2_ANC, 3 Xelento2_Wireless, 4 FreeByrd. MIY checks capabilities by exact model-name key in assets/capabilities.json (the asset key \"Xelento 2 wireless\" does not match the class name \"Xelento wireless (2nd gen.)\"; MetaDataRepository.capabilitiesFor ignores LedOnOff, ChooseCodec, LightGuideSystemDemonstrationMode, VPPartitionInformation; adds ASSUMED_CAPABILITIES EarPatronPercentage, MimiIntensity). Current app 3.1 probes with GET_DEVICE_TYPE (empty custom SPP query FF 04 00 00 2E 50 22 00, or same typed payload over GAIA SDK vendor 2E50 feature 11, or VERIO 200 standard SPP UUID 00001101 fallback); first payload byte is model id selecting controller. Services: MIY legacy SPP RFCOMM 00001101-0000-1000-8000-00805f9b34fb; MIY BHP GAIA RFCOMM 00001107-d102-11e1-9b23-00025b00a5a5; MIY legacy BLE Universal RX/TX write 62645278-5478-5772-6974-655365747400 and read 62645278-5478-5265-6164-536574740000; current custom SPP 54943f52-bdfd-48a0-855a-3b5471a6b4ab, GAIA SDK 54943f52-bd0d-48a0-855a-3b5471a6b4ab, VERIO fallback 00001101-0000-1000-8000-00805f9b34fb.",
+  "products": [
+    {
+      "name": "Amiron wireless",
+      "kind": "headphones",
+      "transport": [
+        "classic",
+        "ble"
+      ],
+      "protocol": "legacy-property",
+      "features": [
+        "LED brightness (high/medium/low)",
+        "Voice prompts on/off",
+        "Activated voice prompts",
+        "Personal assistant",
+        "Sidetone",
+        "Equalizer (legacy bank)",
+        "VpPartitionInformation capability (parsed flag, ignored by app)",
+        "Firmware/software revision",
+        "Serial number",
+        "Battery",
+        "Manufacturer",
+        "Sound dosage (EarPatron)",
+        "Sound Personalization (Mimi enable and intensity)",
+        "Touch controls (touch sensitivity 0..100)"
+      ],
+      "eq_route": "legacy.prop.equalizer.read / legacy.prop.equalizer.write (universal subproperty id 13; BLE payload 00 0D <state>, SPP frame 55 <len> <serviceId> 00 0D <state> AA)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "Amiron wireless"
+        ],
+        "service_uuids": [
+          "00001101-0000-1000-8000-00805f9b34fb"
+        ],
+        "ble_property_uuids": [
+          "62645278-5478-5772-6974-655365747400",
+          "62645278-5478-5265-6164-536574740000"
+        ]
+      },
+      "evidence": "bd/headphone/BdHeadphone.java byName; LegacyHeadphoneRepository.java; SppInterface.java; GATTCharacteristic.java; assets/capabilities.json",
+      "status": "read"
+    },
+    {
+      "name": "Aventho wireless",
+      "kind": "headphones",
+      "transport": [
+        "classic",
+        "ble"
+      ],
+      "protocol": "legacy-property",
+      "features": [
+        "LED brightness (high/medium/low)",
+        "Voice prompts on/off",
+        "Activated voice prompts",
+        "Personal assistant",
+        "Sidetone",
+        "Equalizer (legacy bank)",
+        "VpPartitionInformation capability (parsed flag, ignored by app)",
+        "Firmware/software revision",
+        "Serial number",
+        "Battery",
+        "Manufacturer",
+        "Leading-byte seek on SPP (seekStartByte)",
+        "Sound dosage (EarPatron)",
+        "Sound Personalization (Mimi enable and intensity)",
+        "Touch controls (touch sensitivity 0..100)"
+      ],
+      "eq_route": "legacy.prop.equalizer.read / legacy.prop.equalizer.write (universal subproperty id 13; BLE payload 00 0D <state>, SPP frame 55 <len> <serviceId> 00 0D <state> AA)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "Aventho wireless"
+        ],
+        "service_uuids": [
+          "00001101-0000-1000-8000-00805f9b34fb"
+        ],
+        "ble_property_uuids": [
+          "62645278-5478-5772-6974-655365747400",
+          "62645278-5478-5265-6164-536574740000"
+        ]
+      },
+      "evidence": "bd/headphone/BdHeadphone.java byName; LegacyHeadphoneRepository.java; SppInterface.java; GATTCharacteristic.java; assets/capabilities.json",
+      "status": "read"
+    },
+    {
+      "name": "Blue Byrd",
+      "kind": "earbuds",
+      "transport": [
+        "classic",
+        "ble"
+      ],
+      "protocol": "legacy-property",
+      "features": [
+        "LED brightness (high/medium/low)",
+        "Voice prompts on/off",
+        "Voice prompt language",
+        "Codec selection capability (ChooseCodec flag, ignored by app)",
+        "Personal assistant",
+        "Firmware/software revision",
+        "Serial number",
+        "Battery",
+        "Manufacturer",
+        "Sound dosage (EarPatron)",
+        "Sound Personalization (Mimi enable and intensity)"
+      ],
+      "eq_route": "none",
+      "identify": {
+        "via": "name",
+        "names": [
+          "Blue Byrd"
+        ],
+        "service_uuids": [
+          "00001101-0000-1000-8000-00805f9b34fb"
+        ],
+        "ble_property_uuids": [
+          "62645278-5478-5772-6974-655365747400",
+          "62645278-5478-5265-6164-536574740000"
+        ]
+      },
+      "evidence": "bd/headphone/BdHeadphone.java byName; LegacyHeadphoneRepository.java; SppInterface.java; GATTCharacteristic.java; assets/capabilities.json",
+      "status": "read"
+    },
+    {
+      "name": "Lagoon ANC",
+      "kind": "headphones",
+      "transport": [
+        "classic",
+        "ble"
+      ],
+      "protocol": "legacy-property",
+      "features": [
+        "LED brightness (high/medium/low)",
+        "LED Light Guide System default color",
+        "LED Light Guide demonstration capability (flag ignored by app)",
+        "Voice prompts on/off",
+        "Voice prompt language",
+        "Activated voice prompts",
+        "Personal assistant",
+        "Gyro tracker capability (Pause audio automatically, subproperty 10)",
+        "Sidetone",
+        "Equalizer (legacy bank)",
+        "Codec selection capability (ChooseCodec flag, ignored by app)",
+        "VpPartitionInformation capability (parsed flag, ignored by app)",
+        "Firmware/software revision",
+        "Serial number",
+        "Battery",
+        "Manufacturer",
+        "Sound dosage (EarPatron)",
+        "Sound Personalization (Mimi enable and intensity)",
+        "Touch controls (touch sensitivity 0..100)",
+        "Pause audio automatically"
+      ],
+      "eq_route": "legacy.prop.equalizer.read / legacy.prop.equalizer.write (universal subproperty id 13; BLE payload 00 0D <state>, SPP frame 55 <len> <serviceId> 00 0D <state> AA)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "Lagoon ANC"
+        ],
+        "service_uuids": [
+          "00001101-0000-1000-8000-00805f9b34fb"
+        ],
+        "ble_property_uuids": [
+          "62645278-5478-5772-6974-655365747400",
+          "62645278-5478-5265-6164-536574740000"
+        ]
+      },
+      "evidence": "bd/headphone/BdHeadphone.java byName; LegacyHeadphoneRepository.java; SppInterface.java; GATTCharacteristic.java; assets/capabilities.json",
+      "status": "read"
+    },
+    {
+      "name": "Xelento wireless",
+      "kind": "earbuds",
+      "transport": [
+        "classic",
+        "ble"
+      ],
+      "protocol": "legacy-property",
+      "features": [
+        "LED brightness (high/medium/low)",
+        "Voice prompts on/off",
+        "Activated voice prompts",
+        "Codec selection capability (ChooseCodec flag, ignored by app)",
+        "Personal assistant",
+        "Sidetone",
+        "Equalizer (legacy bank)",
+        "Firmware/software revision",
+        "Serial number",
+        "Battery",
+        "Manufacturer",
+        "Sound dosage (EarPatron)",
+        "Sound Personalization (Mimi enable and intensity)"
+      ],
+      "eq_route": "legacy.prop.equalizer.read / legacy.prop.equalizer.write (universal subproperty id 13; BLE payload 00 0D <state>, SPP frame 55 <len> <serviceId> 00 0D <state> AA)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "Xelento wireless"
+        ],
+        "service_uuids": [
+          "00001101-0000-1000-8000-00805f9b34fb"
+        ],
+        "ble_property_uuids": [
+          "62645278-5478-5772-6974-655365747400",
+          "62645278-5478-5265-6164-536574740000"
+        ]
+      },
+      "evidence": "bd/headphone/BdHeadphone.java byName; LegacyHeadphoneRepository.java; SppInterface.java; GATTCharacteristic.java; assets/capabilities.json",
+      "status": "read"
+    },
+    {
+      "name": "Blue Byrd (2nd gen.)",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "bhp-gaia",
+      "features": [
+        "ANC mode",
+        "LED brightness",
+        "Voice prompts on/off",
+        "Voice prompt language",
+        "Equalizer bank",
+        "Custom equalizer (EQ)",
+        "Gesture mapping",
+        "Settings metadata",
+        "Status/battery",
+        "Firmware/version info"
+      ],
+      "eq_route": "bhp.02.read_settings / bhp.03.write_settings field 10 eq_bank; custom EQ bhp.26.read_eq / bhp.27.write_eq (BeyerMessage field 18 BeyerCustomEq)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "Blue Byrd (2nd gen.)"
+        ],
+        "service_uuids": [
+          "00001107-d102-11e1-9b23-00025b00a5a5"
+        ],
+        "bhp_sw_variant": 1
+      },
+      "evidence": "bd/headphone/BdHeadphone.java; GaiaIO.java; GaiaV3Client.java; GaiaV3FeatureBHP.java; bhp.proto ModelInfo",
+      "status": "read"
+    },
+    {
+      "name": "Blue Byrd ANC (2nd gen.)",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "bhp-gaia",
+      "features": [
+        "ANC mode",
+        "LED brightness",
+        "Voice prompts on/off",
+        "Voice prompt language",
+        "Equalizer bank",
+        "Custom equalizer (EQ)",
+        "Gesture mapping",
+        "Settings metadata",
+        "Status/battery",
+        "Firmware/version info"
+      ],
+      "eq_route": "bhp.02.read_settings / bhp.03.write_settings field 10 eq_bank; custom EQ bhp.26.read_eq / bhp.27.write_eq (BeyerMessage field 18 BeyerCustomEq)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "Blue Byrd ANC (2nd gen.)"
+        ],
+        "service_uuids": [
+          "00001107-d102-11e1-9b23-00025b00a5a5"
+        ],
+        "bhp_sw_variant": 2
+      },
+      "evidence": "bd/headphone/BdHeadphone.java; GaiaIO.java; GaiaV3Client.java; GaiaV3FeatureBHP.java; bhp.proto ModelInfo",
+      "status": "read"
+    },
+    {
+      "name": "Xelento wireless (2nd gen.)",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "bhp-gaia",
+      "features": [
+        "ANC mode",
+        "LED brightness",
+        "Voice prompts on/off",
+        "Voice prompt language",
+        "Equalizer bank",
+        "Custom equalizer (EQ)",
+        "Gesture mapping",
+        "Settings metadata",
+        "Status/battery",
+        "Firmware/version info"
+      ],
+      "eq_route": "bhp.02.read_settings / bhp.03.write_settings field 10 eq_bank; custom EQ bhp.26.read_eq / bhp.27.write_eq (BeyerMessage field 18 BeyerCustomEq)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "Xelento wireless (2nd gen.)"
+        ],
+        "service_uuids": [
+          "00001107-d102-11e1-9b23-00025b00a5a5"
+        ],
+        "bhp_sw_variant": 3
+      },
+      "evidence": "bd/headphone/BdHeadphone.java; GaiaIO.java; GaiaV3Client.java; GaiaV3FeatureBHP.java; bhp.proto ModelInfo",
+      "status": "read"
+    },
+    {
+      "name": "Free BYRD",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "bhp-gaia",
+      "features": [
+        "LED brightness",
+        "Voice prompts on/off",
+        "Voice prompt language",
+        "Equalizer bank",
+        "Custom equalizer (EQ)",
+        "Gesture mapping",
+        "Settings metadata",
+        "Status/battery",
+        "Firmware/version info",
+        "Black or grey model variant (ModelInfo.model_variant 0/1)"
+      ],
+      "eq_route": "bhp.02.read_settings / bhp.03.write_settings field 10 eq_bank; custom EQ bhp.26.read_eq / bhp.27.write_eq (BeyerMessage field 18 BeyerCustomEq)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "Free BYRD"
+        ],
+        "service_uuids": [
+          "00001107-d102-11e1-9b23-00025b00a5a5"
+        ],
+        "bhp_sw_variant": 4
+      },
+      "evidence": "bd/headphone/BdHeadphone.java; GaiaIO.java; GaiaV3Client.java; GaiaV3FeatureBHP.java; bhp.proto ModelInfo",
+      "status": "read"
+    },
+    {
+      "name": "AMIRON 100",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "modern-beyerdynamic",
+      "features": [
+        "ANC mode",
+        "Equalizer bank",
+        "Custom equalizer (5 bands 150/250/1000/4000/8000 Hz, ±6 dB, step 1 dB, int8 whole-dB wire format)",
+        "Voice prompts on/off and prompt language",
+        "Enabled voice prompt types (v1 table)",
+        "Voice assistant selection",
+        "Touch/button mapping (V1 4-byte nibble format)",
+        "Wearing detection",
+        "Low Latency",
+        "Play status",
+        "Device name",
+        "Battery",
+        "Firmware/serial/device info",
+        "Airoha OTA (never send)"
+      ],
+      "eq_route": "modern.get_eq_mode / modern.set_eq_mode; modern.get_user_eq_configuration / modern.set_user_eq_configuration",
+      "identify": {
+        "via": "name",
+        "names": [
+          "AMIRON 100"
+        ],
+        "service_uuids": [
+          "54943f52-bdfd-48a0-855a-3b5471a6b4ab",
+          "54943f52-bd0d-48a0-855a-3b5471a6b4ab"
+        ],
+        "device_type_id": 0
+      },
+      "evidence": "p274w5.H GET_DEVICE_TYPE; controllers; p194p5.EnumC3166t; Z5.AbstractC1975m UUIDs; p044d6.l/u probe",
+      "status": "read"
+    },
+    {
+      "name": "VERIO 200",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "modern-beyerdynamic",
+      "features": [
+        "Equalizer bank (Rock/Jazz/Classical/Pop id 1-4)",
+        "Custom equalizer (5 bands 64/250/1000/4000/8000 Hz, ±6 dB, step 1 dB, int8 wire format)",
+        "Auto Shutdown",
+        "Device name",
+        "Earbuds color",
+        "Prompt language",
+        "Voice assistant selection",
+        "Touch/button mapping (V1)",
+        "Play status",
+        "Remaining battery time",
+        "Battery",
+        "Firmware/serial/MAC",
+        "Standard SPP fallback UUID 00001101 for its GAIA plugin",
+        "Beyerdynamic OTA (never send)"
+      ],
+      "eq_route": "modern.get_eq_mode / modern.set_eq_mode; modern.get_user_eq_configuration / modern.set_user_eq_configuration",
+      "identify": {
+        "via": "name",
+        "names": [
+          "VERIO 200"
+        ],
+        "service_uuids": [
+          "54943f52-bdfd-48a0-855a-3b5471a6b4ab",
+          "54943f52-bd0d-48a0-855a-3b5471a6b4ab",
+          "00001101-0000-1000-8000-00805f9b34fb"
+        ],
+        "device_type_id": 1
+      },
+      "evidence": "p274w5.H GET_DEVICE_TYPE; controllers; p194p5.EnumC3166t; Z5.AbstractC1975m UUIDs; p044d6.l/u probe",
+      "status": "read"
+    },
+    {
+      "name": "AMIRON 300",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "modern-beyerdynamic",
+      "features": [
+        "ANC mode",
+        "ANC on mode (Non Adaptive/Adaptive)",
+        "ANC Level",
+        "Transparency Level",
+        "ANC wind noise detection",
+        "Audio Codec (LDAC)",
+        "Auto Shutdown",
+        "Equalizer bank",
+        "Custom equalizer (5 bands 150/250/1000/4000/8000 Hz, ±6 dB, step 0.5 dB; wire sent as int8 whole dB)",
+        "Voice prompts on/off, language, enabled types",
+        "Sidetone mode and level",
+        "Wearing detection",
+        "Low Latency",
+        "Touch/button mapping (V2)",
+        "Device name, earbuds color",
+        "Play status, remaining battery time",
+        "Serial/MAC/firmware",
+        "Airoha OTA (never send)"
+      ],
+      "eq_route": "modern.get_eq_mode / modern.set_eq_mode; modern.get_user_eq_configuration / modern.set_user_eq_configuration",
+      "identify": {
+        "via": "name",
+        "names": [
+          "AMIRON 300"
+        ],
+        "service_uuids": [
+          "54943f52-bdfd-48a0-855a-3b5471a6b4ab",
+          "54943f52-bd0d-48a0-855a-3b5471a6b4ab"
+        ],
+        "device_type_id": 2
+      },
+      "evidence": "p274w5.H GET_DEVICE_TYPE; controllers; p194p5.EnumC3166t; Z5.AbstractC1975m UUIDs; p044d6.l/u probe",
+      "status": "read"
+    },
+    {
+      "name": "AVENTHO 300",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "modern-beyerdynamic",
+      "features": [
+        "ANC mode",
+        "Transparency Level",
+        "Dolby Atmos configuration",
+        "LED brightness",
+        "Auto Shutdown",
+        "Equalizer bank",
+        "Custom equalizer (5 bands 80/250/1000/4000/12000 Hz, ±6 dB, step 0.5 dB, int16 at 60 units/dB; separate Qualcomm Music Processing band write)",
+        "Voice prompts on/off, language, enabled types",
+        "Voice assistant selection",
+        "Sidetone mode and gain",
+        "Wearing detection",
+        "Play status, remaining battery time",
+        "Device name, earbuds color",
+        "Firmware/serial/MAC",
+        "GAIA SDK path",
+        "Beyerdynamic OTA (never send)"
+      ],
+      "eq_route": "modern.get_eq_mode / modern.set_eq_mode; modern.get_user_eq_configuration / modern.set_user_eq_configuration (AVENTHO 300 controller D6.G6/D6.C0233a3 band setter inner payload start,end,int16 BE 1/60 dB, vector 0202ffa6; not present as its own command entry)",
+      "identify": {
+        "via": "name",
+        "names": [
+          "AVENTHO 300"
+        ],
+        "service_uuids": [
+          "54943f52-bdfd-48a0-855a-3b5471a6b4ab",
+          "54943f52-bd0d-48a0-855a-3b5471a6b4ab"
+        ],
+        "device_type_id": 3
+      },
+      "evidence": "p274w5.H GET_DEVICE_TYPE; controllers; p194p5.EnumC3166t; Z5.AbstractC1975m UUIDs; p044d6.l/u probe",
+      "status": "read"
+    },
+    {
+      "name": "AVENTHO 200",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "modern-beyerdynamic",
+      "features": [
+        "ANC mode",
+        "Transparency Level",
+        "LE configuration",
+        "Bluetooth LED mode",
+        "Auto Shutdown",
+        "Equalizer bank",
+        "Custom equalizer (5 bands 63/150/500/2000/4000 Hz, ±6 dB, step 0.5 dB, int16 60 units/dB)",
+        "Voice prompts on/off, language, enabled types",
+        "Voice assistant selection",
+        "Sidetone mode",
+        "Wearing detection",
+        "Low Latency",
+        "Play status, remaining battery time",
+        "Device name, earbuds color",
+        "Serial/MAC/firmware",
+        "Beyerdynamic OTA (never send)"
+      ],
+      "eq_route": "modern.get_eq_mode / modern.set_eq_mode; modern.get_user_eq_configuration / modern.set_user_eq_configuration",
+      "identify": {
+        "via": "name",
+        "names": [
+          "AVENTHO 200"
+        ],
+        "service_uuids": [
+          "54943f52-bdfd-48a0-855a-3b5471a6b4ab",
+          "54943f52-bd0d-48a0-855a-3b5471a6b4ab"
+        ],
+        "device_type_id": 4
+      },
+      "evidence": "p274w5.H GET_DEVICE_TYPE; controllers; p194p5.EnumC3166t; Z5.AbstractC1975m UUIDs; p044d6.l/u probe",
+      "status": "read"
+    },
+    {
+      "name": "AVENTHO 100",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "modern-beyerdynamic",
+      "features": [
+        "ANC mode",
+        "Transparency Level",
+        "Bluetooth LED mode",
+        "Auto Shutdown",
+        "Equalizer bank",
+        "Custom equalizer (5 bands 62/125/500/2000/4000 Hz, ±6 dB, step 0.5 dB, int16 60 units/dB)",
+        "Voice prompts on/off, language, enabled types",
+        "Voice assistant selection",
+        "Sidetone mode",
+        "Low Latency",
+        "Touch/button mapping (MFB target, V2)",
+        "Play status, remaining battery time",
+        "Device name, earbuds color",
+        "Serial/MAC/firmware",
+        "Beyerdynamic OTA (never send)"
+      ],
+      "eq_route": "modern.get_eq_mode / modern.set_eq_mode; modern.get_user_eq_configuration / modern.set_user_eq_configuration",
+      "identify": {
+        "via": "name",
+        "names": [
+          "AVENTHO 100"
+        ],
+        "service_uuids": [
+          "54943f52-bdfd-48a0-855a-3b5471a6b4ab",
+          "54943f52-bd0d-48a0-855a-3b5471a6b4ab"
+        ],
+        "device_type_id": 5
+      },
+      "evidence": "p274w5.H GET_DEVICE_TYPE; controllers; p194p5.EnumC3166t; Z5.AbstractC1975m UUIDs; p044d6.l/u probe",
+      "status": "read"
+    },
+    {
+      "name": "AMIRON 200",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "modern-beyerdynamic",
+      "features": [
+        "Equalizer bank",
+        "Custom equalizer (5 bands 150/250/1000/4000/8000 Hz, ±6 dB, step 1 dB, int8 wire format)",
+        "Auto Shutdown",
+        "Voice prompts on/off, language, enabled types",
+        "Voice assistant selection",
+        "Touch/button mapping (V2)",
+        "Play status, remaining battery time",
+        "Device name, earbuds color",
+        "Serial/MAC/firmware",
+        "Airoha OTA (never send)"
+      ],
+      "eq_route": "modern.get_eq_mode / modern.set_eq_mode; modern.get_user_eq_configuration / modern.set_user_eq_configuration",
+      "identify": {
+        "via": "name",
+        "names": [
+          "AMIRON 200"
+        ],
+        "service_uuids": [
+          "54943f52-bdfd-48a0-855a-3b5471a6b4ab",
+          "54943f52-bd0d-48a0-855a-3b5471a6b4ab"
+        ],
+        "device_type_id": 6
+      },
+      "evidence": "p274w5.H GET_DEVICE_TYPE; controllers; p194p5.EnumC3166t; Z5.AbstractC1975m UUIDs; p044d6.l/u probe",
+      "status": "read"
+    },
+    {
+      "name": "AMIRON ZERO",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "modern-beyerdynamic",
+      "features": [
+        "Equalizer bank (includes Podcast bank 16)",
+        "Custom equalizer (5 bands 150/250/1000/4000/8000 Hz, ±6 dB, step 0.05 dB, int16 60 units/dB)",
+        "Auto Shutdown",
+        "Voice prompts on/off, language, enabled types",
+        "Voice assistant selection",
+        "Touch/button mapping (V2)",
+        "Wearing detection",
+        "Play status, remaining battery time",
+        "Device name, earbuds color",
+        "Serial/MAC/firmware",
+        "BES OTA (never send)"
+      ],
+      "eq_route": "modern.get_eq_mode / modern.set_eq_mode; modern.get_user_eq_configuration / modern.set_user_eq_configuration",
+      "identify": {
+        "via": "name",
+        "names": [
+          "AMIRON ZERO"
+        ],
+        "service_uuids": [
+          "54943f52-bdfd-48a0-855a-3b5471a6b4ab",
+          "54943f52-bd0d-48a0-855a-3b5471a6b4ab"
+        ],
+        "device_type_id": 7
+      },
+      "evidence": "p274w5.H GET_DEVICE_TYPE; controllers; p194p5.EnumC3166t; Z5.AbstractC1975m UUIDs; p044d6.l/u probe",
+      "status": "read"
+    },
+    {
+      "name": "MMX 150 wireless",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "modern-beyerdynamic",
+      "features": [
+        "Equalizer bank (Gaming/Music presets)",
+        "Custom equalizer (10 bands 32-16000 Hz, ±6 dB, step 0.5 dB, int16 60 units/dB)",
+        "Auto Shutdown",
+        "Voice prompts on/off, language, enabled types",
+        "Voice prompts volume",
+        "Sidetone mode and gain",
+        "Touch/button mapping (MFB target, V2)",
+        "Play status, remaining battery time",
+        "Device name, earbuds color",
+        "Serial/MAC/firmware",
+        "Realtek OTA (never send)"
+      ],
+      "eq_route": "modern.get_eq_mode / modern.set_eq_mode; modern.get_user_eq_configuration / modern.set_user_eq_configuration",
+      "identify": {
+        "via": "name",
+        "names": [
+          "MMX 150 wireless"
+        ],
+        "service_uuids": [
+          "54943f52-bdfd-48a0-855a-3b5471a6b4ab",
+          "54943f52-bd0d-48a0-855a-3b5471a6b4ab"
+        ],
+        "device_type_id": 8
+      },
+      "evidence": "p274w5.H GET_DEVICE_TYPE; controllers; p194p5.EnumC3166t; Z5.AbstractC1975m UUIDs; p044d6.l/u probe",
+      "status": "read"
+    },
+    {
+      "name": "MMX 230 wireless",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "modern-beyerdynamic",
+      "features": [
+        "ANC mode",
+        "Transparency Level",
+        "Bluetooth LED mode",
+        "Auto Shutdown",
+        "Equalizer bank (Gaming/Music presets)",
+        "Custom equalizer (10 bands 32-16000 Hz, ±6 dB, step 0.5 dB, int16 60 units/dB)",
+        "Voice prompts on/off, language, enabled types",
+        "Voice assistant selection",
+        "Sidetone mode",
+        "Low Latency",
+        "Touch/button mapping (MFB target, V2)",
+        "Dongle firmware read",
+        "Play status, remaining battery time",
+        "Device name, earbuds color",
+        "Serial/MAC/firmware",
+        "GAIA SDK path",
+        "Beyerdynamic OTA (never send)"
+      ],
+      "eq_route": "modern.get_eq_mode / modern.set_eq_mode; modern.get_user_eq_configuration / modern.set_user_eq_configuration",
+      "identify": {
+        "via": "name",
+        "names": [
+          "MMX 230 wireless"
+        ],
+        "service_uuids": [
+          "54943f52-bdfd-48a0-855a-3b5471a6b4ab",
+          "54943f52-bd0d-48a0-855a-3b5471a6b4ab"
+        ],
+        "device_type_id": 9
+      },
+      "evidence": "p274w5.H GET_DEVICE_TYPE; controllers; p194p5.EnumC3166t; Z5.AbstractC1975m UUIDs; p044d6.l/u probe",
+      "status": "read"
+    },
+    {
+      "name": "AVENTHO Y",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "modern-beyerdynamic",
+      "features": [
+        "ANC mode",
+        "Transparency Level",
+        "Bluetooth LED mode",
+        "Auto Shutdown",
+        "Equalizer bank",
+        "Custom equalizer (10 bands 32-16000 Hz, ±6 dB, step 0.5 dB, int16 60 units/dB)",
+        "Voice prompts on/off, language, enabled types",
+        "Voice assistant selection",
+        "Sidetone mode",
+        "Low Latency",
+        "Touch/button mapping (MFB target, V2)",
+        "Dongle firmware read",
+        "Play status, remaining battery time",
+        "Device name, earbuds color",
+        "Serial/MAC/firmware",
+        "JieLi OTA (never send)"
+      ],
+      "eq_route": "modern.get_eq_mode / modern.set_eq_mode; modern.get_user_eq_configuration / modern.set_user_eq_configuration",
+      "identify": {
+        "via": "name",
+        "names": [
+          "AVENTHO Y"
+        ],
+        "service_uuids": [
+          "54943f52-bdfd-48a0-855a-3b5471a6b4ab",
+          "54943f52-bd0d-48a0-855a-3b5471a6b4ab"
+        ],
+        "device_type_id": 12
+      },
+      "evidence": "p274w5.H GET_DEVICE_TYPE; controllers; p194p5.EnumC3166t; Z5.AbstractC1975m UUIDs; p044d6.l/u probe",
+      "status": "read"
+    },
+    {
+      "name": "MMX 100 wireless",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "modern-beyerdynamic",
+      "features": [
+        "Equalizer bank (Gaming/Music presets)",
+        "Custom equalizer (10 bands 32-16000 Hz, ±4 dB, step 0.5 dB, int16 60 units/dB)",
+        "Bluetooth LED mode",
+        "Auto Shutdown",
+        "Voice prompts on/off, language, enabled types",
+        "Voice assistant selection",
+        "Low Latency",
+        "Touch/button mapping (MFB target, V2)",
+        "Dongle firmware read",
+        "Play status, remaining battery time",
+        "Device name, earbuds color",
+        "Serial/MAC/firmware",
+        "JieLi OTA (never send)"
+      ],
+      "eq_route": "modern.get_eq_mode / modern.set_eq_mode; modern.get_user_eq_configuration / modern.set_user_eq_configuration",
+      "identify": {
+        "via": "name",
+        "names": [
+          "MMX 100 wireless"
+        ],
+        "service_uuids": [
+          "54943f52-bdfd-48a0-855a-3b5471a6b4ab",
+          "54943f52-bd0d-48a0-855a-3b5471a6b4ab"
+        ],
+        "device_type_id": 13
+      },
+      "evidence": "p274w5.H GET_DEVICE_TYPE; controllers; p194p5.EnumC3166t; Z5.AbstractC1975m UUIDs; p044d6.l/u probe",
+      "status": "read"
+    },
+    {
+      "name": "MMX 130 wireless",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "modern-beyerdynamic",
+      "features": [
+        "Equalizer bank (Gaming/Music presets)",
+        "Custom equalizer (10 bands 32-16000 Hz, ±4 dB, step 0.5 dB, int16 60 units/dB)",
+        "Bluetooth LED mode",
+        "Auto Shutdown",
+        "Voice prompts on/off, language, enabled types",
+        "Voice assistant selection",
+        "Low Latency",
+        "Touch/button mapping (MFB target, V2)",
+        "Play status, remaining battery time",
+        "Device name, earbuds color",
+        "Serial/MAC/firmware",
+        "JieLi OTA (never send)"
+      ],
+      "eq_route": "modern.get_eq_mode / modern.set_eq_mode; modern.get_user_eq_configuration / modern.set_user_eq_configuration",
+      "identify": {
+        "via": "name",
+        "names": [
+          "MMX 130 wireless"
+        ],
+        "service_uuids": [
+          "54943f52-bdfd-48a0-855a-3b5471a6b4ab",
+          "54943f52-bd0d-48a0-855a-3b5471a6b4ab"
+        ],
+        "device_type_id": 16
+      },
+      "evidence": "p274w5.H GET_DEVICE_TYPE; controllers; p194p5.EnumC3166t; Z5.AbstractC1975m UUIDs; p044d6.l/u probe",
+      "status": "read"
+    },
+    {
+      "name": "XELENTO TWS",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "modern-beyerdynamic",
+      "features": [
+        "Hidden product-id enum entry",
+        "No controller or feature factory found in app 3.1"
+      ],
+      "eq_route": "none",
+      "identify": {
+        "via": "none",
+        "device_type_id": 10,
+        "service_uuids": [
+          "54943f52-bdfd-48a0-855a-3b5471a6b4ab",
+          "54943f52-bd0d-48a0-855a-3b5471a6b4ab"
+        ]
+      },
+      "evidence": "p194p5.EnumC3166t; A5.C0074i0 controller factory; all 13 controller classes in p122j6/c7/p218r6/D6/p314z6/p263v6/p170n6/p071f6/T6/X6/H6/L6/P6 checked",
+      "status": "inferred"
+    },
+    {
+      "name": "XELENTO 1010",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "modern-beyerdynamic",
+      "features": [
+        "Hidden product-id enum entry",
+        "No controller or feature factory found in app 3.1"
+      ],
+      "eq_route": "none",
+      "identify": {
+        "via": "none",
+        "device_type_id": 11,
+        "service_uuids": [
+          "54943f52-bdfd-48a0-855a-3b5471a6b4ab",
+          "54943f52-bd0d-48a0-855a-3b5471a6b4ab"
+        ]
+      },
+      "evidence": "p194p5.EnumC3166t; A5.C0074i0 controller factory; all 13 controller classes in p122j6/c7/p218r6/D6/p314z6/p263v6/p170n6/p071f6/T6/X6/H6/L6/P6 checked",
+      "status": "inferred"
+    },
+    {
+      "name": "AVENTHO Y LEATHER",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "modern-beyerdynamic",
+      "features": [
+        "Hidden product-id enum entry",
+        "No controller or feature factory found in app 3.1"
+      ],
+      "eq_route": "none",
+      "identify": {
+        "via": "none",
+        "device_type_id": 14,
+        "service_uuids": [
+          "54943f52-bdfd-48a0-855a-3b5471a6b4ab",
+          "54943f52-bd0d-48a0-855a-3b5471a6b4ab"
+        ]
+      },
+      "evidence": "p194p5.EnumC3166t; A5.C0074i0 controller factory; all 13 controller classes in p122j6/c7/p218r6/D6/p314z6/p263v6/p170n6/p071f6/T6/X6/H6/L6/P6 checked",
+      "status": "inferred"
+    }
+  ]
+}

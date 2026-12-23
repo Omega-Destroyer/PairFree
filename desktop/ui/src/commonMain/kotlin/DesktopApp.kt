@@ -23,6 +23,7 @@ import io.github.omegadestroyer.pairfree.protocol.hearing.HearingTable
 import io.github.omegadestroyer.pairfree.protocol.hearing.HearingTables
 import io.github.omegadestroyer.pairfree.eq.EqState
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
+import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
 import io.github.omegadestroyer.pairfree.shell.SettingWords
 import io.github.omegadestroyer.pairfree.shell.APP_VERSION
@@ -57,6 +58,9 @@ interface Host {
 
     /** Lets the user pick a text file and returns its text, or null when none was picked or it cannot be read. */
     fun openTextFile(): String?
+
+    /** Lets the user pick a file of the [pattern] kind (such as "*.mp3") and returns its name and bytes, or null when none was picked or it cannot be read. */
+    fun openFile(pattern: String): Pair<String, ByteArray>?
 
     /** Lets the user choose where to save [text], suggesting [name]; false when none was chosen or it could not be written. */
     fun saveTextFile(name: String, text: String): Boolean
@@ -211,6 +215,14 @@ class DesktopApp(
     /** True while a screen shows something that moves with time. */
     val animating: Boolean get() = page?.animating == true
 
+    /** How often the platform should ask for a frame while [animating]. */
+    val frameDelayMs: Int get() = page?.frameDelayMs ?: 50
+
+    /** The window went to the tray or was minimised: stop a tone or a test that would otherwise run unseen. */
+    fun windowHidden() {
+        page?.windowHidden()
+    }
+
     private fun openPage(p: Page) {
         page?.stop()
         page = p
@@ -244,12 +256,33 @@ class DesktopApp(
             invalidate()
         },
         openUrl = { host.openUrl(it) },
+        pickFile = { pattern -> host.openFile(pattern) },
         changed = { invalidate() },
     )
 
-    /** The brand's own settings for [tab], as panels. */
-    private fun rows(tab: SettingTab, theme: Theme): List<Widget> =
-        SettingRows(connection.settings.value, tab, SettingWords(strings), strings, theme, rowState, rowCallbacks).panels()
+    private data class RowsKey(
+        val tab: SettingTab,
+        val groups: List<SettingGroup>,
+        val theme: Theme,
+        val strings: DesktopStrings,
+        val expanded: String?,
+        val pending: Map<String, Int>,
+    )
+
+    private var rowsCache: List<Widget>? = null
+    private var rowsKey: RowsKey? = null
+
+    /** The brand's own settings for [tab], as panels, rebuilt only when what they show changes. */
+    private fun rows(tab: SettingTab, theme: Theme): List<Widget> {
+        val groups = connection.settings.value
+        val key = RowsKey(tab, groups, theme, strings, rowState.expanded, rowState.pending.toMap())
+        val cached = rowsCache
+        if (cached != null && key == rowsKey) return cached
+        return SettingRows(groups, tab, SettingWords(strings), strings, theme, rowState, rowCallbacks).panels().also {
+            rowsCache = it
+            rowsKey = key
+        }
+    }
     private var eqMessage: String? = null
     private var dialog: Dialog? = null
 
@@ -278,9 +311,21 @@ class DesktopApp(
     /** Strings follow the settings. */
     private var strings = DesktopStrings(settings.language)
 
+    private var themeCache: Theme? = null
+    private var themeLook: String? = null
+    private var themeNight = false
+    private var themeAccent = 0
+
     private fun theme(): Theme {
         val sys = system()
-        return Theme(DesktopLook.byId(settings.look), sys.night, SystemTones(sys.accent))
+        val cached = themeCache
+        if (cached != null && themeLook == settings.look && themeNight == sys.night && themeAccent == sys.accent) return cached
+        return Theme(DesktopLook.byId(settings.look), sys.night, SystemTones(sys.accent)).also {
+            themeCache = it
+            themeLook = settings.look
+            themeNight = sys.night
+            themeAccent = sys.accent
+        }
     }
 
     /**
@@ -311,19 +356,35 @@ class DesktopApp(
         invalidate()
     }
 
+    /** The scale the kept widgets were measured at: they are measured again when the window moves to a display of another one. */
+    private var measuredAtScale = 1f
+
     fun render(canvas: Canvas, width: Float, height: Float) {
+        try {
+            draw(canvas, width, height)
+        } finally {
+            canvas.close()
+        }
+    }
+
+    private fun draw(canvas: Canvas, width: Float, height: Float) {
+        if (canvas.scale != measuredAtScale) {
+            measuredAtScale = canvas.scale
+            sidebarCache = null
+            rowsCache = null
+        }
         val theme = theme()
         val ctx = Ctx(canvas, theme, hover, pressed)
         canvas.fillRoundRect(0f, 0f, width, height, 0f, theme.background)
         val sideWidth = min(216f, width * 0.3f)
-        val all = mutableListOf<Widget>()
+        val clickables = mutableListOf<Clickable>()
 
         val side = sidebar(theme)
         side.place(ctx, 16f, 16f, sideWidth - 32f)
         canvas.fillRoundRect(0f, 0f, sideWidth, height, 0f, theme.panel)
         canvas.line(sideWidth - 0.5f, 0f, sideWidth - 0.5f, height, theme.outline, 1f)
         side.draw(ctx)
-        side.collect(all)
+        side.collect(clickables)
 
         val contentX = sideWidth + 24f
         val contentW = max(200f, width - contentX - 24f)
@@ -335,8 +396,9 @@ class DesktopApp(
         canvas.pushClip(sideWidth, 0f, width - sideWidth, height)
         content.draw(ctx)
         canvas.popClip()
-        content.collect(all)
-        hits = all.filterIsInstance<Clickable>().filter { it.enabled }
+        content.collect(clickables)
+        clickables.removeAll { !it.enabled }
+        hits = clickables
         if (contentHeight > viewHeight) scrollbar(canvas, theme, width, height)
         dialog?.let { hits = drawDialog(ctx, it, width, height) }
     }
@@ -353,11 +415,11 @@ class DesktopApp(
         val box = Panel(Column(parts, 14f), 20f)
         val w = min(420f, width - 48f)
         box.place(ctx, (width - w) / 2f, 0f, w)
-        box.place(ctx, (width - w) / 2f, max(24f, (height - box.h) / 2f), w)
+        box.shift(max(24f, (height - box.h) / 2f))
         box.draw(ctx)
-        val all = mutableListOf<Widget>()
-        box.collect(all)
-        return all.filterIsInstance<Clickable>()
+        val clickables = mutableListOf<Clickable>()
+        box.collect(clickables)
+        return clickables
     }
 
     private fun closeDialog() {
@@ -413,17 +475,52 @@ class DesktopApp(
         else -> strings.text("connecting")
     }
 
+    private data class SidebarKey(
+        val theme: Theme,
+        val strings: DesktopStrings,
+        val devices: List<Paired>,
+        val current: Paired?,
+        val battery: String?,
+        val status: LinkStatus,
+        val tab: Tab,
+        val update: UpdateState,
+    )
+
+    private var sidebarCache: Widget? = null
+    private var sidebarKey: SidebarKey? = null
+
+    private data class SettingsKey(
+        val theme: Theme,
+        val strings: DesktopStrings,
+        val language: String?,
+        val look: String,
+        val closeAction: CloseAction?,
+        val minimizeToTray: Boolean,
+        val startMinimized: Boolean,
+        val checkForUpdates: Boolean?,
+        val update: UpdateState,
+        val settingsPath: String,
+        val canInstallUpdates: Boolean,
+    )
+
+    private var settingsCache: Widget? = null
+    private var settingsKey: SettingsKey? = null
+
     private fun sidebar(theme: Theme): Widget {
         val s = strings
         val state = connection.state.value
         val status = connection.status.value
         val current = device
+        val battery = batteryLine(state)
+        val key = SidebarKey(theme, s, devices, current, battery, status, tab, update)
+        val cached = sidebarCache
+        if (cached != null && key == sidebarKey) return cached
         val cards = devices.map { d ->
             val selected = d.address == current?.address
             val lines = mutableListOf<Widget>(Label(d.name, theme.heading))
             if (selected) {
                 lines += Label(linkLine(status), theme.labelFont, if (status is LinkStatus.Connected) theme.label else theme.accent, caps = true)
-                batteryLine(state)?.let { lines += Label(it, theme.small, theme.secondaryText) }
+                battery?.let { lines += Label(it, theme.small, theme.secondaryText) }
             }
             Card(Column(lines, 4f), "device_${d.address}", selected) { select(d) } as Widget
         }
@@ -434,13 +531,37 @@ class DesktopApp(
             listOf(Label("PairFree", theme.title), Spacer(8f), Column(cards, 8f), Spacer(8f), Column(tabs, 6f), Spacer(8f), Label("v$APP_VERSION", theme.labelFont, theme.label)) +
                 (if (update is UpdateState.Available) listOf<Widget>(Button(s.text("desktop_update_sidebar"), "sidebar_update", primary = true) { tab = Tab.SETTINGS; scroll = 0f; invalidate() }) else emptyList()),
             6f,
-        )
+        ).also {
+            sidebarCache = it
+            sidebarKey = key
+        }
     }
 
     private fun batteryLine(state: EarbudState): String? {
         fun part(prefix: String, v: Int?) = v?.let { "$prefix ${strings.text("percent", it)}" }
         return listOfNotNull(part("L", state.batteryLeft), part("R", state.batteryRight), part("C", state.batteryCase)).takeIf { it.isNotEmpty() }?.joinToString("  ")
     }
+
+    private data class ContentKey(
+        val theme: Theme,
+        val strings: DesktopStrings,
+        val wide: Boolean,
+        val tab: Tab,
+        val device: Paired?,
+        val state: EarbudState,
+        val status: LinkStatus,
+        val extra: Any?,
+        val eq: EqState?,
+        val eqBand: Int,
+        val eqMessage: String?,
+        val eqAboutQ: Boolean,
+        val controlsSide: Side,
+        val reportCopied: Boolean,
+        val rows: List<Widget>,
+    )
+
+    private var contentCache: Widget? = null
+    private var contentKey: ContentKey? = null
 
     private fun content(theme: Theme, wide: Boolean): Widget {
         val s = strings
@@ -467,11 +588,36 @@ class DesktopApp(
         }
         if (status !is LinkStatus.Connected && status !is LinkStatus.Reconnecting) return Label(s.text("connecting"), theme.heading)
         page?.let { return it.build(state) }
+        val tabRows = when (tab) {
+            Tab.HOME -> rows(SettingTab.HOME, theme)
+            Tab.SOUND -> rows(SettingTab.SOUND, theme)
+            Tab.CONTROLS -> rows(SettingTab.CONTROLS, theme)
+            Tab.DEVICE -> rows(SettingTab.DEVICE, theme)
+            else -> emptyList()
+        }
+        val key = ContentKey(
+            theme,
+            s,
+            wide,
+            tab,
+            current,
+            state,
+            status,
+            connection.extra.value,
+            equalizer.state.value,
+            eqBand,
+            eqMessage,
+            eqAboutQ,
+            controlsSide,
+            reportCopied,
+            tabRows,
+        )
+        contentCache?.takeIf { key == contentKey }?.let { return it }
         return when (tab) {
-            Tab.HOME -> HomeScreen(::act, current, state, status is LinkStatus.Connected, s, theme).build(wide, rows(SettingTab.HOME, theme))
-            Tab.SOUND -> Column(listOf(SoundScreen(equalizer.state.value, eqActions, eqBand, eqMessage, s, theme, soundCallbacks, hearingOpener(current), eqAboutQ).build()) + rows(SettingTab.SOUND, theme), 16f)
+            Tab.HOME -> HomeScreen(::act, current, state, status is LinkStatus.Connected, s, theme).build(wide, tabRows)
+            Tab.SOUND -> Column(listOf(SoundScreen(equalizer.state.value, eqActions, eqBand, eqMessage, s, theme, soundCallbacks, hearingOpener(current), eqAboutQ).build()) + tabRows, 16f)
             Tab.CONTROLS -> ControlsTab(
-                current, state, (connection.extra.value as? SoundcoreState)?.let(SoundcoreTouch::of), rows(SettingTab.CONTROLS, theme), controlsSide, rowState, s, theme,
+                current, state, (connection.extra.value as? SoundcoreState)?.let(SoundcoreTouch::of), tabRows, controlsSide, rowState, s, theme,
                 ControlsCallbacks(
                     set = { command, payload -> act { set(command, *payload) } },
                     changeTouch = { make -> act { (driver as? SoundcoreDriver)?.changeTouch(make) } },
@@ -482,7 +628,7 @@ class DesktopApp(
                 ),
             ).build()
             Tab.DEVICE -> DeviceTab(
-                current, state, modelOf(current, state), rows(SettingTab.DEVICE, theme), reportCopied, rowState, s, theme,
+                current, state, modelOf(current, state), tabRows, reportCopied, rowState, s, theme,
                 DeviceCallbacks(
                     set = { command, payload -> act { set(command, *payload) } },
                     confirm = rowCallbacks.confirm,
@@ -494,6 +640,9 @@ class DesktopApp(
                 ),
             ).build()
             else -> Label(s.text(tab.titleKey), theme.title)
+        }.also {
+            contentCache = it
+            contentKey = key
         }
     }
 
@@ -544,6 +693,20 @@ class DesktopApp(
 
     private fun settingsScreen(theme: Theme): Widget {
         val s = strings
+        val key = SettingsKey(
+            theme,
+            s,
+            settings.language,
+            settings.look,
+            settings.closeAction,
+            settings.minimizeToTray,
+            settings.startMinimized,
+            settings.checkForUpdates,
+            update,
+            host.settingsPath,
+            host.canInstallUpdates,
+        )
+        settingsCache?.takeIf { key == settingsKey }?.let { return it }
         fun label(text: String) = Label(text, theme.labelFont, theme.label, caps = true)
         val tags = DesktopStrings.languages
         val languageNames = tags.map { s.text("language_" + it.replace('-', '_')) }
@@ -595,7 +758,10 @@ class DesktopApp(
                 Label(s.text("desktop_settings_file", host.settingsPath), theme.small, theme.secondaryText),
             ),
             16f,
-        )
+        ).also {
+            settingsCache = it
+            settingsKey = key
+        }
     }
 
     /** The report to paste into an issue: what the earbuds answered, as their brand's driver writes it. */

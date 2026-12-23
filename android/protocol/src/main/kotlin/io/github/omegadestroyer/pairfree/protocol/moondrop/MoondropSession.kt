@@ -2,8 +2,10 @@ package io.github.omegadestroyer.pairfree.protocol.moondrop
 
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.Fed
 import io.github.omegadestroyer.pairfree.protocol.Pacing
+import io.github.omegadestroyer.pairfree.protocol.PickedFiles
 import io.github.omegadestroyer.pairfree.protocol.SessionTalk
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
@@ -20,7 +22,7 @@ import io.github.omegadestroyer.pairfree.protocol.Value
  *
  * Tables that are a model's own (the Audio Curation modes and the DAC gain order of the Space Travel 2 and Golden Ages 2, from Mooncontroller's hardware
  * reports) come from [model]; the ANC V2 and V3 mode bytes are the Pudding's hardware reports. Never sent: anything that is not in the table, which leaves out
- * firmware, storage writes, the power-off timers and every setter the app does not build; [allowed] is a closed list.
+ * firmware, storage writes and every setter the app does not build; [allowed] is a closed list.
  */
 public class MoondropSession(public val model: MoondropModel?, private val ble: Boolean = true) : SessionTalk<ByteArray>() {
     private var current: EarbudState = EarbudState()
@@ -43,16 +45,38 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
     private var ancMode: String? = null
     private var ancCycle: ByteArray? = null
     private var playing: Boolean? = null
-    private val sounds = linkedSetOf<String>()
+    private val sounds = linkedMapOf<String, Int>()   // each sound's name and the storage area it is in
+    private var upload: MoondropUpload? = null
+
+    /** How the last upload ended or where it is: `uploading`, `done`, `storage_full`, `name_too_long`, `file_limit`, `name_taken`, `not_ready`, `failed`; null before any. */
+    public var uploadStatus: String? = null
+        private set
+
+    private val soundIndexes = mutableSetOf<Int>()    // the file indexes the lists named
+    private val soundIndexByName = mutableMapOf<String, Int>()   // each listed file's index, to write over it
+
+    /** The listed sound the user chose to write over, or null. */
+    public var replaceTarget: String? = null
+        private set
+    private var listedWithoutIndex = false
+    private var listed = false
+    private val listAreas = ArrayDeque<Int>()          // the areas whose file list was asked for, oldest first, to tell which one a reply is of
     private var playingName: String? = null
     private var volume: Int? = null
     private var minutes: Int? = null
     private val raw = mutableMapOf<String, Int>()
+    private val timerMinutes = mutableMapOf<String, Int>()
+
+    /** The phones the earbuds are connected to (feature 20, commands 5 and 6): address and name, by slot 1 and 2; null when the slot is empty. */
+    private val sources = arrayOfNulls<Pair<ByteArray, String>>(2)
 
     /** One equalizer band as the earbuds hold it: frequency in Hz, Q times 4096, the filter byte and the gain times 60 dB (docs/moondrop/PROTOCOL.md section 4). */
     internal class RawBand(val freq: Int, val q: Int, val filter: Int, val gain: Int)
 
     internal var eqBands: List<RawBand> = emptyList()
+
+    /** The bands as the earbuds first reported them: the frequencies and Qs an unmoved band is written with, whatever the user chose since. */
+    internal var eqBase: List<RawBand> = emptyList()
         private set
     internal var eqPresetIds: List<Int> = emptyList()
         private set
@@ -65,6 +89,9 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
 
     /** The equalizer the earbuds report, once they have said it is there ([MoondropEq.available]). */
     public val bandEq: MoondropEq by lazy { MoondropEq(this) }
+
+    /** What the Sound tab opens over: the bands and presets once the equalizer is there, so the screen opens when the replies arrive (the Pill's report, issue #108, showed no equalizer because this stayed null). */
+    override val eq: Any? get() = if (bandEq.available) bandEq.eqBandsHz to bandEq.eqPresetNames else null
 
     /** The GAIA family the negotiation reported, or null before the answer; 3 is the one that has the plugins. */
     public var family: Int? = null
@@ -99,6 +126,8 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         val packet = single(message) ?: return false
         if (packet.vendor == MoondropWire.NEGOTIATION_VENDOR) return packet.word == MoondropWire.NEGOTIATION_WORD && packet.payload.isEmpty()
         if (packet.vendor != MoondropWire.VENDOR || packet.type != MoondropPacket.TYPE_COMMAND) return false
+        // The upload's messages go out only while an upload of the user's own file is going (its abort goes after it failed), never otherwise.
+        if (packet.feature == MoondropWire.FEATURE_AUDIO_STORAGE && packet.command in MoondropUpload.COMMAND_START..MoondropUpload.COMMAND_ABORT) return upload != null || packet.command == MoondropUpload.COMMAND_ABORT
         return MoondropCommands.ALL.any { it.feature == packet.feature && (it.get == packet.command || it.set == packet.command) } ||
             MoondropSettings.ALL.any { it.feature == packet.feature && (it.get == packet.command || it.set == packet.command) }
     }
@@ -137,6 +166,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
      */
     override fun unanswered(sent: ByteArray): Boolean {
         val packet = single(sent) ?: return false
+        if (packet.feature == MoondropWire.FEATURE_AUDIO_STORAGE && packet.command in MoondropUpload.COMMAND_START..MoondropUpload.COMMAND_END && upload != null) return uploadUnanswered()
         if (packet.vendor != MoondropWire.NEGOTIATION_VENDOR || family != null) return false
         if (received == 0L) {
             silent = true
@@ -177,7 +207,13 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             }
             if (packet.vendor != MoondropWire.VENDOR) return@guarded
             if (packet.isReply || packet.isError) keys += keyOf(packet.vendor, packet.word)
-            if (packet.isError) return@guarded
+            if (packet.isError) {
+                if (packet.feature == MoondropWire.FEATURE_AUDIO_STORAGE && packet.command in MoondropUpload.COMMAND_START..MoondropUpload.COMMAND_END && upload != null) {
+                    uploadFailed(packet.payload.firstOrNull()?.toInt()?.and(0xFF))
+                    changed = true
+                }
+                return@guarded
+            }
             if (packet.isReply || packet.isNotification) changed = onPacket(packet) || changed
         }
         return Fed(changed, keys)
@@ -198,8 +234,28 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         // A setting any product with the feature has, by its read or its change notification.
         MoondropSettings.ALL.firstOrNull { it.feature == packet.feature && ((packet.isReply && it.get == packet.command) || (packet.isNotification && it.notification == packet.command)) }?.let { s ->
             if (p.isEmpty()) return false
+            if (s.kind == "timer") {
+                // Two bytes: enabled, then the minutes (kept when the timer is off, to write them back).
+                if (p.size < 2) return false
+                val minutes = p[1].toInt() and 0xFF
+                if (minutes > 0) timerMinutes[s.id] = minutes
+                raw[s.id] = if (p[0].toInt() == 1) minutes else 0
+                return true
+            }
             raw[s.id] = p[0].toInt() and 0xFF
             return true
+        }
+        if (packet.feature == MoondropWire.FEATURE_MULTIPOINT && (packet.isReply || packet.isNotification)) {
+            val slot = when (packet.command) {
+                command(MoondropCommands.MULTIPOINT_DEVICE_1).get -> 0
+                command(MoondropCommands.MULTIPOINT_DEVICE_2).get -> 1
+                else -> -1
+            }
+            if (slot >= 0) {
+                // The count, the six address bytes, then the name; a count of 0 or no address means nobody is there.
+                sources[slot] = if (p.size >= SOURCE_HEAD && p[0].toInt() > 0 && p.copyOfRange(1, SOURCE_HEAD).any { it.toInt() != 0 }) p.copyOfRange(1, SOURCE_HEAD) to p.copyOfRange(SOURCE_HEAD, p.size).decodeToString().trim('\u0000') else null
+                return true
+            }
         }
         return when {
             packet.isReply && packet.feature == MoondropWire.FEATURE_BASIC -> onBasic(packet.command, p)
@@ -214,6 +270,104 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             packet.isReply && packet.feature == MoondropWire.FEATURE_VOICE && packet.command == command(MoondropCommands.PROMPT_VOICE).get -> if (p.size >= VOICE_BYTES) { voice = p.copyOf(VOICE_BYTES); true } else false
             else -> false
         }
+    }
+
+    private fun uploadFrame(body: MoondropUpload.MoondropBody): ByteArray = feature(MoondropWire.FEATURE_AUDIO_STORAGE, body.command, *IntArray(body.payload.size) { body.payload[it].toInt() and 0xFF })
+
+    /** An answer to START, a chunk or END: the next message, or the end of the transfer and a fresh read of the lists. */
+    private fun onUpload(number: Int, p: ByteArray): Boolean {
+        val u = upload ?: return false
+        val expected = when (u.phase) {
+            0 -> MoondropUpload.COMMAND_START
+            1 -> MoondropUpload.COMMAND_CHUNK
+            else -> MoondropUpload.COMMAND_END
+        }
+        if (number != command(MoondropCommands.UPLOAD_START).get + expected - 1) return false
+        val next = u.next(p)
+        if (next != null) {
+            outbox = outbox + uploadFrame(next)
+        } else {
+            upload = null
+            uploadStatus = "done"
+            sounds.clear()
+            soundIndexes.clear()
+            soundIndexByName.clear()
+            replaceTarget = null
+            listedWithoutIndex = false
+            outbox = outbox + listReads()
+        }
+        return true
+    }
+
+    private fun abortFrame(u: MoondropUpload): ByteArray {
+        val body = u.abort().payload
+        return request(MoondropCommands.UPLOAD_ABORT, *IntArray(body.size) { body[it].toInt() and 0xFF })
+    }
+
+    private fun uploadFailed(status: Int?) {
+        val u = upload ?: return
+        upload = null
+        uploadStatus = when (status) {
+            STATUS_STORAGE_FULL -> "storage_full"
+            STATUS_NAME_TOO_LONG -> "name_too_long"
+            STATUS_FILE_LIMIT -> "file_limit"
+            else -> "failed"
+        }
+        outbox = outbox + abortFrame(u)
+    }
+
+    /**
+     * A message of the transfer went unanswered: it is sent again, up to three times as the app does, then the transfer is given up and aborted. True when the
+     * screens' state changed.
+     */
+    private fun uploadUnanswered(): Boolean {
+        val u = upload ?: return false
+        if (u.attempts >= UPLOAD_ATTEMPTS) {
+            upload = null
+            uploadStatus = "failed"
+            outbox = outbox + abortFrame(u)
+            return true
+        }
+        u.attempts++
+        outbox = outbox + uploadFrame(u.again() ?: return false)
+        return false
+    }
+
+    /**
+     * Sends the picked file to the earbuds' storage as a new file: its name must end in `.mp3` (the app's uploads are MP3) and fit 240 UTF-8 bytes, and the file index
+     * is the lowest one the lists did not name. Nothing is sent before the lists are read, with every file's index, or while another transfer goes, so no file is
+     * overwritten and the app's file count limit is the earbuds' to report.
+     */
+    private fun startUpload(fileName: String, bytes: ByteArray, replace: Boolean = false): List<ByteArray>? {
+        if (MoondropWire.FEATURE_AUDIO_STORAGE !in features) return null
+        if (upload != null) return null
+        val name = fileName.substringAfterLast('/').substringAfterLast('\\')
+        val size = bytes.size
+        val nameBytes = name.encodeToByteArray().size
+        val fail = when {
+            !listed || listedWithoutIndex -> "not_ready"
+            !name.lowercase().endsWith(".mp3") || size == 0 -> "failed"
+            nameBytes > MoondropUpload.MAX_NAME -> "name_too_long"
+            replace && replaceTarget?.let { it in soundIndexByName } != true -> "not_ready"
+            name in sounds && !(replace && name == replaceTarget) -> "name_taken"
+            else -> null
+        }
+        if (fail != null) {
+            uploadStatus = fail
+            return emptyList()
+        }
+        // A new file takes the lowest index no list names; a replacement takes the chosen file's own, so its slot is written over.
+        val index = if (replace) soundIndexByName.getValue(replaceTarget!!) else generateSequence(0) { it + 1 }.first { it !in soundIndexes && it <= MAX_FILE_INDEX }
+        val u = MoondropUpload(index, name, bytes)
+        upload = u
+        uploadStatus = "uploading"
+        return listOf(uploadFrame(u.start()))
+    }
+
+    /** The reads of both storage areas' lists, as at the start. */
+    private fun listReads(): List<ByteArray> = listOf(0, 1).map { area ->
+        listAreas.addLast(area)
+        request(MoondropCommands.PLAYBACK_LIST, area)
     }
 
     /** The on-device white noise (feature 29): the play state, the volume and the timer. */
@@ -233,9 +387,18 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
                 playing = (p[1].toInt() and 0xFF) == 1
             }
             id(MoondropCommands.PLAYBACK_STOP).get -> playing = false
+            id(MoondropCommands.UPLOAD_START).get, id(MoondropCommands.UPLOAD_CHUNK).get, id(MoondropCommands.UPLOAD_END).get -> return onUpload(number, p)
             id(MoondropCommands.PLAYBACK_LIST).get -> {
-                val list = MoondropFileList.decode(p) ?: return false
-                if (!sounds.addAll(list.map { it.name })) return false
+                val (list, header) = MoondropFileList.listing(p) ?: return false
+                val asked = listAreas.removeFirstOrNull()
+                val area = header ?: asked ?: 0
+                var added = false
+                listed = true
+                for (entry in list) {
+                    if (entry.index == null) listedWithoutIndex = true else { soundIndexes += entry.index; soundIndexByName[entry.name] = entry.index }
+                    if (sounds.put(entry.name, area) != area) added = true
+                }
+                if (!added) return false
             }
             id(MoondropCommands.PLAYBACK_VOLUME).get -> if (p.size == 1) volume = (p[0].toInt() and 0xFF).coerceAtMost(100) else return false
             id(MoondropCommands.PLAYBACK_TIME).get -> if (p.isNotEmpty()) minutes = p[0].toInt() and 0xFF else return false
@@ -301,6 +464,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             bands[start + i] = RawBand(u16(o), u16(o + 2), p[o + 4].toInt() and 0xFF, ((p[o + 5].toInt() shl 8) or (p[o + 6].toInt() and 0xFF)).toShort().toInt())
         }
         eqBands = bands
+        if (eqBase.size != bands.size && bands.none { it.freq == 0 }) eqBase = bands
         return true
     }
 
@@ -308,9 +472,13 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
      * The frames of a custom curve of [gains] (whole dB, one per band): the bands as the earbuds reported them with only their gains changed, in chunks of seven records
      * (the Bluetrum builder's limit), each with the start and end indices and the pre-gain the earbuds reported; then the reads that confirm them.
      */
-    internal fun eqWrite(gains: List<Double>): List<ByteArray>? {
-        if (eqBands.isEmpty() || gains.size != eqBands.size) return null
-        val bands = eqBands.mapIndexed { i, b -> RawBand(b.freq, b.q, b.filter, Math_round60(gains[i])) }
+    internal fun eqWrite(gains: List<Double>, tune: List<EqBandTune>? = null): List<ByteArray>? {
+        if (eqBands.isEmpty() || gains.size != eqBands.size || tune != null && tune.size != gains.size) return null
+        // Each band's frequency and Q go as the user chose them (the write carries both, 16 bits each; Q times 4096); the filter byte stays as reported.
+        val bands = eqBands.mapIndexed { i, b ->
+            val t = tune?.get(i)
+            RawBand(t?.hz?.coerceIn(0, 0xFFFF) ?: b.freq, t?.let { kotlin.math.round(it.q * EQ_Q_SCALE).toInt().coerceIn(0, 0xFFFF) } ?: b.q, b.filter, Math_round60(gains[i]))
+        }
         val frames = mutableListOf<ByteArray>()
         if (model?.eqBackend == "airoha") {
             // The Airoha products take a container of coefficients for four sample rates, then the bands for their screen (MoondropAiroha).
@@ -412,6 +580,9 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         return true
     }
 
+    /** The actions the app shows no row for on this product (data/moondrop/commands.json, tables.legacy.unavailable). */
+    private fun legacyUnavailable(): List<String> = MoondropTables.LEGACY_UNAVAILABLE[model?.name].orEmpty()
+
     private fun legacySlot(array: ByteArray, action: Int): Int = array[action + array.size - LEGACY_ACTIONS_SIZE].toInt() and 0xFF
 
     /** "left_single", "both_hold3"... for a slot's byte, or "none" when it names no ear and gesture. */
@@ -422,6 +593,8 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
     }
 
     private fun legacyByte(option: String): Int? {
+        // An action with no gesture is the byte the table names (the app's own "nothing", issue #104).
+        if (option == LEGACY_NONE_OPTION) return MoondropTables.LEGACY_NONE
         val (ear, gesture) = option.split("_").takeIf { it.size == 2 } ?: return null
         val e = MoondropTables.LEGACY_EARS.entries.firstOrNull { it.value == ear }?.key ?: return null
         val g = MoondropTables.LEGACY_GESTURES.entries.firstOrNull { it.value == gesture }?.key ?: return null
@@ -430,7 +603,9 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
 
     private fun changeLegacy(change: SettingChange.Choice): List<ByteArray>? {
         val now = legacyNow ?: return null
-        val action = MoondropTables.LEGACY_ACTIONS.indexOf(change.key.removePrefix(LEGACY_PREFIX)).takeIf { it >= 0 } ?: return null
+        val name = change.key.removePrefix(LEGACY_PREFIX)
+        if (name in legacyUnavailable()) return null
+        val action = MoondropTables.LEGACY_ACTIONS.indexOf(name).takeIf { it >= 0 } ?: return null
         val byte = legacyByte(change.option) ?: return null
         val next = now.copyOf()
         next[action + now.size - LEGACY_ACTIONS_SIZE] = byte.toByte()
@@ -446,8 +621,11 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
     private fun legacyGroups(): List<SettingGroup> {
         val now = legacyNow ?: return emptyList()
         if (touch != null) return emptyList()
-        val options = listOf("left", "right", "both").flatMap { ear -> listOf("single", "double", "triple", "hold1", "hold3").map { "${ear}_$it" } }
-        val rows = MoondropTables.LEGACY_ACTIONS.mapIndexed { i, name -> Setting.Choice(LEGACY_PREFIX + name, legacyAssignment(legacySlot(now, i)), options) }
+        val options = listOf(LEGACY_NONE_OPTION) + listOf("left", "right", "both").flatMap { ear -> listOf("single", "double", "triple", "hold1", "hold3").map { "${ear}_$it" } }
+        val off = legacyUnavailable()
+        val rows = MoondropTables.LEGACY_ACTIONS.mapIndexedNotNull { i, name ->
+            if (name in off) null else Setting.Choice(LEGACY_PREFIX + name, legacyAssignment(legacySlot(now, i)), options)
+        }
         return buildList {
             add(SettingGroup("legacy_touch", SettingTab.CONTROLS, rows))
             val default = legacyDefault
@@ -507,13 +685,20 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             add(request(MoondropCommands.PLAYBACK_STATUS))
             add(request(MoondropCommands.PLAYBACK_VOLUME))
             add(request(MoondropCommands.PLAYBACK_TIME))
-            for (area in 0..1) add(request(MoondropCommands.PLAYBACK_LIST, area))
+            for (area in 0..1) {
+                listAreas.addLast(area)
+                add(request(MoondropCommands.PLAYBACK_LIST, area))
+            }
         }
         if (MoondropWire.FEATURE_EQ in features) {
             add(request(MoondropCommands.EQ_PRESENT))
             add(request(MoondropCommands.EQ_PRESETS))
             add(request(MoondropCommands.EQ_SELECTED))
             add(request(MoondropCommands.EQ_BAND_COUNT))
+        }
+        if (MoondropWire.FEATURE_MULTIPOINT in features) {
+            add(request(MoondropCommands.MULTIPOINT_DEVICE_1))
+            add(request(MoondropCommands.MULTIPOINT_DEVICE_2))
         }
         for (s in MoondropSettings.ALL) if (s.feature in features) add(feature(s.feature, s.get))
     }
@@ -582,6 +767,13 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         if (change is SettingChange.Press && key == KEY_TOUCH_DEFAULT) return if (touch == null) legacyDefault?.let { writeLegacy(it) } else touchDefault?.let { writeTouch(it) }
         if (change is SettingChange.Choice && key.startsWith(LEGACY_PREFIX)) return changeLegacy(change)
         if (change is SettingChange.Choice && key.startsWith(TOUCH_PREFIX)) return changeTouch(change)
+        if (change is SettingChange.Choice && key == KEY_REPLACE_TARGET) {
+            if (change.option !in soundIndexByName) return null
+            replaceTarget = change.option
+            return emptyList()
+        }
+        if (change is SettingChange.Choice && key == KEY_REPLACE_UPLOAD) return PickedFiles.take(change.option)?.let { (name, bytes) -> startUpload(name, bytes, replace = true) }
+        if (change is SettingChange.Choice && key == KEY_UPLOAD) return PickedFiles.take(change.option)?.let { (name, bytes) -> startUpload(name, bytes) }
         if (key.startsWith(SLEEP_PREFIX)) return changeSleep(change)
         if (key == KEY_PROMPT || key == KEY_PROMPT_VOLUME) {
             val now = voice ?: return null
@@ -597,6 +789,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         }
         if (change is SettingChange.Press && key.startsWith(FIND_PREFIX)) return find(key.removePrefix(FIND_PREFIX))
         if (key.startsWith(CYCLE_PREFIX)) return changeCycle(change)
+        if (change is SettingChange.Press && key.startsWith(SOURCE_PREFIX) && key.endsWith(SOURCE_DISCONNECT)) return disconnectSource(key.removePrefix(SOURCE_PREFIX).removeSuffix(SOURCE_DISCONNECT).toIntOrNull())
         MoondropSettings.ALL.firstOrNull { SETTING_PREFIX + it.id == key }?.let { return changeSetting(it, change) }
         if (change !is SettingChange.Choice || key != KEY_DAC_GAIN) return null
         val table = gainTable() ?: return null
@@ -608,6 +801,15 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
 
     private fun changeSetting(s: MoondropSetting, change: SettingChange): List<ByteArray>? {
         if (s.feature !in features) return null
+        if (s.kind == "timer") {
+            if (change !is SettingChange.Choice) return null
+            val minutes = s.options.entries.firstOrNull { it.value == change.option }?.key ?: return null
+            val keep = if (minutes == 0) timerMinutes[s.id] ?: s.options.keys.filter { it > 0 }.min() else minutes
+            raw[s.id] = minutes
+            timerMinutes[s.id] = keep
+            readBacks = listOf(feature(s.feature, s.get))
+            return listOf(feature(s.feature, s.set, if (minutes == 0) 0 else 1, keep.coerceIn(1, 255)))
+        }
         val value = when {
             s.kind == "toggle" && change is SettingChange.Toggle -> if (change.on != s.invert) 1 else 0
             s.kind == "level" && change is SettingChange.Level -> change.value.coerceIn(s.min, s.max) * s.scale
@@ -628,6 +830,15 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
                 readBacks = listOf(request(MoondropCommands.PLAYBACK_STATUS))
                 listOf(request(MoondropCommands.PLAYBACK_SWITCH, if (change.on) 1 else 0))
             }
+            // PLAY_FILE as the white noise library's item sends it (docs/moondrop/PROTOCOL.md section 14): the area, the name's length, the name, the mode 1.
+            change is SettingChange.Choice && change.key == KEY_SLEEP_LIST -> {
+                val area = sounds[change.option] ?: return null
+                val name = change.option.encodeToByteArray()
+                if (name.size > MAX_SOUND_NAME) return null
+                playingName = change.option
+                readBacks = listOf(request(MoondropCommands.PLAYBACK_STATUS))
+                listOf(MoondropPacket.request(command(MoondropCommands.PLAYBACK_PLAY).feature, command(MoondropCommands.PLAYBACK_PLAY).get, byteArrayOf(area.toByte(), name.size.toByte()) + name + byteArrayOf(PLAY_MODE.toByte())).raw())
+            }
             change is SettingChange.Press && change.key == KEY_SLEEP_NEXT -> listOf(request(MoondropCommands.PLAYBACK_NEXT))
             change is SettingChange.Press && change.key == KEY_SLEEP_PREVIOUS -> listOf(request(MoondropCommands.PLAYBACK_PREVIOUS))
             change is SettingChange.Press && change.key == KEY_SLEEP_STOP -> listOf(request(MoondropCommands.PLAYBACK_STOP))
@@ -643,13 +854,39 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         }
     }
 
+    /** Disconnects one of the connected phones with its address, as the app's dialog does, and reads both slots again. */
+    private fun disconnectSource(slot: Int?): List<ByteArray>? {
+        if (MoondropWire.FEATURE_MULTIPOINT !in features) return null
+        val address = sources.getOrNull((slot ?: return null) - 1)?.first ?: return null
+        readBacks = listOf(request(MoondropCommands.MULTIPOINT_DEVICE_1), request(MoondropCommands.MULTIPOINT_DEVICE_2))
+        return listOf(request(MoondropCommands.MULTIPOINT_DISCONNECT, *IntArray(address.size) { address[it].toInt() and 0xFF }))
+    }
+
+    private fun sourcesGroup(): SettingGroup? {
+        if (MoondropWire.FEATURE_MULTIPOINT !in features) return null
+        val rows = buildList<Setting> {
+            for ((i, source) in sources.withIndex()) {
+                val (_, name) = source ?: continue
+                add(Setting.Information("${SOURCE_PREFIX}${i + 1}", name.ifEmpty { "?" }))
+                add(Setting.Action("${SOURCE_PREFIX}${i + 1}$SOURCE_DISCONNECT"))
+            }
+        }
+        return rows.takeIf { it.isNotEmpty() }?.let { SettingGroup("sources", SettingTab.DEVICE, it) }
+    }
+
     private fun sleepGroup(): SettingGroup? {
         if (MoondropWire.FEATURE_AUDIO_STORAGE !in features) return null
         val rows = buildList<Setting> {
             playing?.let { add(Setting.Toggle(KEY_SLEEP_PLAYING, it)) }
             volume?.let { add(Setting.Level(KEY_SLEEP_VOLUME, it, 0, 100)) }
             minutes?.let { add(Setting.Level(KEY_SLEEP_MINUTES, it, 0, 255)) }
-            if (sounds.isNotEmpty()) add(Setting.Information(KEY_SLEEP_LIST, sounds.joinToString(", ")))
+            if (listed && !listedWithoutIndex) add(Setting.Pick(KEY_UPLOAD, "mp3", enabled = upload == null))
+            if (listed && soundIndexByName.isNotEmpty()) {
+                add(Setting.Choice(KEY_REPLACE_TARGET, replaceTarget, soundIndexByName.keys.toList()))
+                if (replaceTarget != null) add(Setting.Pick(KEY_REPLACE_UPLOAD, "mp3", enabled = upload == null))
+            }
+            uploadStatus?.let { add(Setting.Information(KEY_UPLOAD_STATUS, it)) }
+            if (sounds.isNotEmpty()) add(Setting.Choice(KEY_SLEEP_LIST, playingName?.takeIf { it in sounds }, sounds.keys.toList()))
             playingName?.let { add(Setting.Information(KEY_SLEEP_NOW, it)) }
             if (playing != null) {
                 add(Setting.Action(KEY_SLEEP_PREVIOUS))
@@ -736,7 +973,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         return when (s.kind) {
             "toggle" -> Setting.Toggle(key, (v != 0) != s.invert)
             "level" -> Setting.Level(key, (v / s.scale).coerceIn(s.min, s.max), s.min, s.max, enabled = raw["post_gain_enable"]?.let { it != 0 } ?: true)
-            "choice" -> Setting.Choice(key, s.options[v], s.options.values.toList())
+            "choice", "timer" -> Setting.Choice(key, s.options[v], s.options.values.toList())
             else -> null
         }
     }
@@ -760,6 +997,7 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
             for ((where, rows) in byGroup) add(SettingGroup(where.second, SettingTab.valueOf(where.first), rows))
             cycleGroup()?.let { add(it) }
             sleepGroup()?.let { add(it) }
+            sourcesGroup()?.let { add(it) }
             voice?.let { v ->
                 add(SettingGroup("other", SettingTab.DEVICE, listOf(Setting.Toggle(KEY_PROMPT, (v[0].toInt() and 0xFF) == 1), Setting.Level(KEY_PROMPT_VOLUME, (v[1].toInt() and 0xFF).coerceAtMost(100), 0, 100))))
             }
@@ -774,12 +1012,15 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         public const val KEY_TOUCH_DEFAULT: String = "moondrop_touch_default"
         public const val TOUCH_PREFIX: String = "moondrop_touch_"
         public const val LEGACY_PREFIX: String = "moondrop_legacy_"
+        private const val LEGACY_NONE_OPTION = "none"
         public const val SETTING_PREFIX: String = "moondrop_"
         public const val FIND_PREFIX: String = "moondrop_find_"
         public const val CYCLE_PREFIX: String = "moondrop_anc_cycle_"
         public const val KEY_PROMPT: String = "moondrop_prompt_tone"
         public const val KEY_PROMPT_VOLUME: String = "moondrop_prompt_volume"
         public const val SLEEP_PREFIX: String = "moondrop_sleep_"
+        private const val MAX_SOUND_NAME = 240
+        private const val PLAY_MODE = 1
         public const val KEY_SLEEP_PLAYING: String = "moondrop_sleep_playing"
         public const val KEY_SLEEP_VOLUME: String = "moondrop_sleep_volume"
         public const val KEY_SLEEP_MINUTES: String = "moondrop_sleep_minutes"
@@ -788,6 +1029,18 @@ public class MoondropSession(public val model: MoondropModel?, private val ble: 
         public const val KEY_SLEEP_STOP: String = "moondrop_sleep_stop"
         public const val KEY_SLEEP_LIST: String = "moondrop_sleep_list"
         public const val KEY_SLEEP_NOW: String = "moondrop_sleep_now"
+        public const val KEY_UPLOAD: String = "moondrop_upload"
+        public const val KEY_REPLACE_TARGET: String = "moondrop_replace_target"
+        public const val KEY_REPLACE_UPLOAD: String = "moondrop_replace_upload"
+        public const val KEY_UPLOAD_STATUS: String = "moondrop_upload_status"
+        private const val UPLOAD_ATTEMPTS = 3
+        private const val MAX_FILE_INDEX = 0xFFFF
+        private const val STATUS_STORAGE_FULL = 130
+        private const val STATUS_NAME_TOO_LONG = 131
+        private const val STATUS_FILE_LIMIT = 138
+        public const val SOURCE_PREFIX: String = "moondrop_source_"
+        private const val SOURCE_DISCONNECT = "_disconnect"
+        private const val SOURCE_HEAD = 7
 
         private const val CYCLE_BYTES = 5
         private const val VOICE_BYTES = 3

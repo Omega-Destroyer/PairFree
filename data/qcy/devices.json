@@ -1,5 +1,5 @@
 {
- "_about": "QCY's earbuds and headphones by the vendor id they advertise (manufacturer data under company 0x521C, bytes 0-1), from Quicky (github.com/hui1601/Quicky, commit below, internal/product/products.json): its dump of QCY's own product list and control panels, which QCY's app downloads from its server. Quicky has no licence, so these are facts only. Only category earphones is kept (the owner's choice, 2026-10-18); watches, speakers and accessories are left out. family is the chip, from bits 4-7 of the vendor id as QCY's app reads them (Devicebind); protocol is how PairFree talks to it: qcy for QCY's own items over Bluetooth LE service A001, jieli for JieLi's RCSP, jieli_custom for QCY's items inside JieLi's custom command. kind headphones marks vendor ids QCY's app treats as not true wireless. anc lists the noise modes as QCY packs them (three bytes: mode, scene, value; one byte on older models), eq and touch what the model's control panel offers, settings the switches it has by item, sleep_timer whether its panel has the timed power off (item 14). docs/qcy/PROTOCOL.md explains them. Models the Quicky dump lacks were added from QCY's own product list and control panels as fetched on 2026-11-04 (tools/import_qcy_panels.py).",
+ "_about": "QCY's earbuds and headphones by the vendor id they advertise (manufacturer data under company 0x521C, bytes 0-1), from Quicky (github.com/hui1601/Quicky, commit below, internal/product/products.json): its dump of QCY's own product list and control panels, which QCY's app downloads from its server. Quicky has no licence, so these are facts only. Only category earphones is kept (the owner's choice, 2026-10-18); watches, speakers and accessories are left out. family is the chip, from bits 4-7 of the vendor id as QCY's app reads them (Devicebind); protocol is how PairFree talks to it: qcy for QCY's own items over Bluetooth LE service A001, jieli for JieLi's RCSP, jieli_custom for QCY's items inside JieLi's custom command. kind headphones marks vendor ids QCY's app treats as not true wireless. anc lists the noise modes as QCY packs them (three bytes: mode, scene, value; one byte on older models), eq and touch what the model's control panel offers, settings the switches it has by item, sleep_timer whether its panel has the timed power off (item 14). docs/qcy/PROTOCOL.md explains them. Models the Quicky dump lacks were added from QCY's own product list and control panels as fetched on 2026-11-04 (tools/import_qcy_panels.py). The flags head_control, ai_anc, spatial_audio, game_config, disconnect_power and find_tone are set from the panels' rows by tools/import_qcy_panels.py --flags (cmdids 80, 84, 91, 74, 31 and the Find headset row); phone_list (items 4D, 4F and 66) is set by hand on the N65 only, the one model whose user's app and capture show it (issue #190, docs/qcy/PROTOCOL.md section 3.1).",
  "quicky_commit": "d13c68f08a6c8b031083eede968fb443824c7af0",
  "devices": [
   {
@@ -136,7 +136,8 @@
      "setting": "game_mode"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "find_tone": true
   },
   {
    "vendor_id": 4578,
@@ -272,7 +273,8 @@
      "setting": "game_mode"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "find_tone": true
   },
   {
    "vendor_id": 4579,
@@ -358,7 +360,8 @@
      "setting": "game_mode"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "find_tone": true
   },
   {
    "vendor_id": 4580,
@@ -492,7 +495,8 @@
      "setting": "game_mode"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "find_tone": true
   },
   {
    "vendor_id": 4581,
@@ -626,7 +630,8 @@
      "setting": "game_mode"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "find_tone": true
   },
   {
    "vendor_id": 4583,
@@ -742,7 +747,8 @@
    "sleep_timer": true,
    "zero_off": [
     "2D"
-   ]
+   ],
+   "find_tone": true
   },
   {
    "vendor_id": 6513,
@@ -897,7 +903,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 6514,
@@ -952,26 +959,31 @@
      {
       "name": "Default",
       "bands": "20/-2.0/1.5/255 90/4.0/0.6/255 200/-5.0/0.8/255 916/-12.0/0.6/255 865/-6.0/0.7/255 2736/6.0/2.5/255 4994/-9.6/2.5/255 8408/1.4/3.0/255",
+      "id": 1,
       "master": -2.2
      },
      {
       "name": "Pop",
       "bands": "20/-6.0/1.0/255 90/-1.0/0.6/255 300/-3.0/0.8/255 800/-3.0/0.7/255 900/-8.0/0.6/255 3000/5.0/2.5/255 5000/-9.6/2.5/255 8000/1.0/3.0/255",
+      "id": 2,
       "master": -5.0
      },
      {
       "name": "Bass",
       "bands": "20/-2.0/1.5/255 90/4.0/0.6/255 300/-11.0/0.8/255 800/-5.0/0.7/255 900/-11.0/0.6/255 1500/-3.0/1.5/255 3000/2.0/2.0/255 5000/-11.0/2.5/255 8000/-5.0/2.0/255",
+      "id": 3,
       "master": -2.2
      },
      {
       "name": "Rock",
       "bands": "90/5.0/0.6/255 300/-8.0/0.8/255 800/-6.0/0.7/255 900/-11.0/0.6/255 1500/-3.0/1.5/255 3000/5.0/2.0/255 5000/-7.0/2.5/255 8000/4.0/2.0/255 16000/4.0/3.0/255",
+      "id": 4,
       "master": -5.0
      },
      {
       "name": "Soft",
       "bands": "20/-3.0/1.0/255 90/2.0/0.7/255 300/-2.0/0.8/255 800/-2.0/0.7/255 900/-8.0/0.6/255 3000/6.0/2.5/255 5000/-4.0/2.5/255 8000/5.0/3.0/255",
+      "id": 5,
       "master": -6.0
      }
     ],
@@ -1016,7 +1028,9 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 6515,
@@ -1072,26 +1086,31 @@
      {
       "name": "Default",
       "bands": "20/-2.0/1.5/255 90/4.0/0.6/255 200/-5.0/0.8/255 916/-12.0/0.6/255 865/-6.0/0.7/255 2736/6.0/2.5/255 4994/-9.6/2.5/255 8408/1.4/3.0/255",
+      "id": 1,
       "master": -2.2
      },
      {
       "name": "Pop",
       "bands": "20/-6.0/1.0/255 90/-1.0/0.6/255 300/-3.0/0.8/255 800/-3.0/0.7/255 900/-8.0/0.6/255 3000/5.0/2.5/255 5000/-9.6/2.5/255 8000/1.0/3.0/255",
+      "id": 2,
       "master": -5.0
      },
      {
       "name": "Bass",
       "bands": "20/-2.0/1.5/255 90/4.0/0.6/255 300/-11.0/0.8/255 800/-5.0/0.7/255 900/-11.0/0.6/255 1500/-3.0/1.5/255 3000/2.0/2.0/255 5000/-11.0/2.5/255 8000/-5.0/2.0/255",
+      "id": 3,
       "master": -2.2
      },
      {
       "name": "Rock",
       "bands": "90/5.0/0.6/255 300/-8.0/0.8/255 800/-6.0/0.7/255 900/-11.0/0.6/255 1500/-3.0/1.5/255 3000/5.0/2.0/255 5000/-7.0/2.5/255 8000/4.0/2.0/255 16000/4.0/3.0/255",
+      "id": 4,
       "master": -5.0
      },
      {
       "name": "Soft",
       "bands": "20/-3.0/1.0/255 90/2.0/0.7/255 300/-2.0/0.8/255 800/-2.0/0.7/255 900/-8.0/0.6/255 3000/6.0/2.5/255 5000/-4.0/2.5/255 8000/5.0/3.0/255",
+      "id": 5,
       "master": -6.0
      }
     ],
@@ -1136,7 +1155,9 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 6516,
@@ -1292,7 +1313,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 6517,
@@ -1347,26 +1369,31 @@
      {
       "name": "Default",
       "bands": "20/-2.0/1.5/255 90/4.0/0.6/255 200/-5.0/0.8/255 916/-12.0/0.6/255 865/-6.0/0.7/255 2736/6.0/2.5/255 4994/-9.6/2.5/255 8408/1.4/3.0/255",
+      "id": 1,
       "master": -2.2
      },
      {
       "name": "Pop",
       "bands": "20/-6.0/1.0/255 90/-1.0/0.6/255 300/-3.0/0.8/255 800/-3.0/0.7/255 900/-8.0/0.6/255 3000/5.0/2.5/255 5000/-9.6/2.5/255 8000/1.0/3.0/255",
+      "id": 2,
       "master": -5.0
      },
      {
       "name": "Bass",
       "bands": "20/-2.0/1.5/255 90/4.0/0.6/255 300/-11.0/0.8/255 800/-5.0/0.7/255 900/-11.0/0.6/255 1500/-3.0/1.5/255 3000/2.0/2.0/255 5000/-11.0/2.5/255 8000/-5.0/2.0/255",
+      "id": 3,
       "master": -2.2
      },
      {
       "name": "Rock",
       "bands": "90/5.0/0.6/255 300/-8.0/0.8/255 800/-6.0/0.7/255 900/-11.0/0.6/255 1500/-3.0/1.5/255 3000/5.0/2.0/255 5000/-7.0/2.5/255 8000/4.0/2.0/255 16000/4.0/3.0/255",
+      "id": 4,
       "master": -5.0
      },
      {
       "name": "Soft",
       "bands": "20/-3.0/1.0/255 90/2.0/0.7/255 300/-2.0/0.8/255 800/-2.0/0.7/255 900/-8.0/0.6/255 3000/6.0/2.5/255 5000/-4.0/2.5/255 8000/5.0/3.0/255",
+      "id": 5,
       "master": -6.0
      }
     ],
@@ -1411,7 +1438,9 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 6518,
@@ -1566,7 +1595,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 6519,
@@ -1721,7 +1751,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 6520,
@@ -1876,7 +1907,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 6577,
@@ -2019,7 +2051,8 @@
      "setting": "game_mode"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "find_tone": true
   },
   {
    "vendor_id": 16738,
@@ -2152,7 +2185,8 @@
      "setting": "game_mode"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "find_tone": true
   },
   {
    "vendor_id": 16753,
@@ -2302,7 +2336,8 @@
      "item": "09",
      "setting": "game_mode"
     }
-   ]
+   ],
+   "find_tone": true
   },
   {
    "vendor_id": 16754,
@@ -2439,7 +2474,8 @@
      "setting": "game_mode"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "find_tone": true
   },
   {
    "vendor_id": 16755,
@@ -2524,31 +2560,37 @@
      {
       "name": "Default",
       "bands": "55/2.5/0.4/255 220/-11.0/0.8/255 500/1.0/0.7/255 1800/2.5/1.0/255 2800/3.0/0.8/255 4500/2.0/1.3/255 7500/2.5/1.2/255",
+      "id": 1,
       "master": -5.5
      },
      {
       "name": "Pop",
       "bands": "55/-3.0/0.4/255 220/-12.0/1.2/255 500/1.0/1.5/255 1000/-1.0/1.5/255 1800/2.0/1.2/255 2800/3.5/0.8/255 7500/3.0/1.2/255",
+      "id": 2,
       "master": -5.5
      },
      {
       "name": "Heavy Bass",
       "bands": "55/6.0/0.4/255 220/-9.0/1.2/255 500/1.0/1.5/255 1000/-1.0/1.5/255 1800/-3.5/0.9/255 2800/0.0/0.7/255 7500/-4.0/0.5/255",
+      "id": 3,
       "master": -5.0
      },
      {
       "name": "Rock",
       "bands": "55/5.5/0.4/255 220/-10.0/0.7/255 500/0.0/0.7/255 1000/-1.0/1.5/255 1800/1.5/0.7/255 2800/4.0/0.8/255 4500/3.0/0.7/255 7500/3.0/0.7/255",
+      "id": 4,
       "master": -5.5
      },
      {
       "name": "Soft",
       "bands": "55/-1.0/0.7/255 220/-12.0/1.2/255 500/1.0/1.5/255 1000/-1.0/1.5/255 1800/2.0/1.2/255 2800/2.0/0.8/255 7500/2.0/1.2/255",
+      "id": 5,
       "master": -5.5
      },
      {
       "name": "Classic",
       "bands": "55/4.0/0.4/255 220/-5.0/1.5/255 500/1.0/1.5/255 1000/2.0/0.7/255 1800/2.0/1.2/255 2800/2.0/0.8/255 7500/3.0/1.2/255",
+      "id": 6,
       "master": -5.5
      }
     ],
@@ -2572,7 +2614,8 @@
      "setting": "game_mode"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "find_tone": true
   },
   {
    "vendor_id": 16756,
@@ -2707,7 +2750,8 @@
      "setting": "game_mode"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "find_tone": true
   },
   {
    "vendor_id": 16757,
@@ -2792,31 +2836,37 @@
      {
       "name": "Default",
       "bands": "55/2.5/0.4/255 220/-11.0/0.8/255 500/1.0/0.7/255 1800/2.5/1.0/255 2800/3.0/0.8/255 4500/2.0/1.3/255 7500/2.5/1.2/255",
+      "id": 1,
       "master": -5.5
      },
      {
       "name": "Pop",
       "bands": "55/-3.0/0.4/255 220/-12.0/1.2/255 500/1.0/1.5/255 1000/-1.0/1.5/255 1800/2.0/1.2/255 2800/3.5/0.8/255 7500/3.0/1.2/255",
+      "id": 2,
       "master": -5.5
      },
      {
       "name": "Heavy Bass",
       "bands": "55/6.0/0.4/255 220/-9.0/1.2/255 500/1.0/1.5/255 1000/-1.0/1.5/255 1800/-3.5/0.9/255 2800/0.0/0.7/255 7500/-4.0/0.5/255",
+      "id": 3,
       "master": -5.0
      },
      {
       "name": "Rock",
       "bands": "55/5.5/0.4/255 220/-10.0/0.7/255 500/0.0/0.7/255 1000/-1.0/1.5/255 1800/1.5/0.7/255 2800/4.0/0.8/255 4500/3.0/0.7/255 7500/3.0/0.7/255",
+      "id": 4,
       "master": -5.5
      },
      {
       "name": "Soft",
       "bands": "55/-1.0/0.7/255 220/-12.0/1.2/255 500/1.0/1.5/255 1000/-1.0/1.5/255 1800/2.0/1.2/255 2800/2.0/0.8/255 7500/2.0/1.2/255",
+      "id": 5,
       "master": -5.5
      },
      {
       "name": "Classic",
       "bands": "55/4.0/0.4/255 220/-5.0/1.5/255 500/1.0/1.5/255 1000/2.0/0.7/255 1800/2.0/1.2/255 2800/2.0/0.8/255 7500/3.0/1.2/255",
+      "id": 6,
       "master": -5.5
      }
     ],
@@ -2840,7 +2890,8 @@
      "setting": "game_mode"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "find_tone": true
   },
   {
    "vendor_id": 16758,
@@ -2898,31 +2949,37 @@
      {
       "name": "Default",
       "bands": "30/0.0/0.9/0 53/0.0/0.7/2 200/-5.0/0.8/2 240/0.0/0.7/2 600/2.0/1.0/2 1500/2.0/1.2/2 2299/0.0/0.7/2 3500/2.0/0.8/2 7992/0.0/1.2/2 22000/0.0/0.7/2",
+      "id": 1,
       "master": -1.5
      },
      {
       "name": "Pop",
       "bands": "30/0.0/0.7/0 55/-3.0/0.6/2 200/-6.0/0.8/2 240/0.0/0.7/2 600/2.0/1.0/2 1500/2.0/1.2/2 2299/0.0/0.7/2 3500/2.0/0.8/2 7992/0.0/1.2/2 22000/0.0/0.7/2",
+      "id": 2,
       "master": -1.5
      },
      {
       "name": "Heavy Bass",
       "bands": "30/0.0/1.0/0 50/4.0/0.6/2 200/-3.0/0.8/2 240/0.0/0.7/2 600/1.0/0.7/2 1500/0.0/0.7/2 2299/0.0/0.7/2 3500/0.0/0.7/2 8000/-3.0/0.5/2 22000/0.0/0.7/2",
+      "id": 3,
       "master": -1.5
      },
      {
       "name": "Rock",
       "bands": "30/0.0/1.0/0 55/4.0/0.7/2 200/-7.0/0.8/2 240/0.0/0.7/2 600/-1.0/0.7/2 1500/4.0/0.8/2 2299/0.0/0.7/2 3500/4.0/0.7/2 7992/0.0/1.2/2 22000/0.0/0.7/2",
+      "id": 4,
       "master": -1.5
      },
      {
       "name": "Soft",
       "bands": "30/0.0/0.7/0 55/-4.0/0.6/2 200/-6.0/0.7/2 240/0.0/0.7/2 600/2.0/1.0/2 1500/0.0/0.7/2 2299/0.0/0.7/2 3500/0.0/0.7/2 7992/0.0/1.2/2 22000/0.0/0.7/2",
+      "id": 5,
       "master": -1.5
      },
      {
       "name": "Classic",
       "bands": "30/0.0/1.0/0 50/3.0/0.6/2 200/-1.0/0.6/2 240/0.0/0.7/2 600/2.0/0.7/2 1500/1.0/0.7/2 2299/0.0/0.7/2 3500/0.0/0.7/2 8000/-2.0/0.5/2 22000/0.0/0.7/2",
+      "id": 6,
       "master": -1.5
      }
     ],
@@ -2946,7 +3003,8 @@
      "setting": "game_mode"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "find_tone": true
   },
   {
    "vendor_id": 16759,
@@ -3108,7 +3166,9 @@
     "23",
     "24"
    ],
-   "ldac_excludes_multipoint": true
+   "ldac_excludes_multipoint": true,
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 16760,
@@ -3193,31 +3253,37 @@
      {
       "name": "Default",
       "bands": "55/2.5/0.4/2 220/-11.0/0.8/2 500/1.0/0.7/2 1800/2.5/1.0/2 2800/3.0/0.8/2 4500/2.0/1.3/2 7500/2.5/1.2/2",
+      "id": 1,
       "master": -5.5
      },
      {
       "name": "Pop",
       "bands": "55/-3.0/0.4/2 220/-12.0/1.2/2 500/1.0/1.5/2 1000/-1.0/1.5/2 1800/2.0/1.2/2 2800/3.5/0.8/2 7500/3.0/1.2/2",
+      "id": 2,
       "master": -5.5
      },
      {
       "name": "Heavy Bass",
       "bands": "55/6.0/0.4/2 220/-9.0/1.2/2 500/1.0/1.5/2 1000/-1.0/1.5/2 1800/-3.5/0.9/2 2800/0.0/0.7/2 7500/-4.0/0.5/2",
+      "id": 3,
       "master": -5.0
      },
      {
       "name": "Rock",
       "bands": "55/5.5/0.4/2 220/-10.0/0.7/2 500/0.0/0.7/2 1000/-1.0/1.5/2 1800/1.5/0.7/2 2800/4.0/0.8/2 4500/3.0/0.7/2 7500/3.0/0.7/2",
+      "id": 4,
       "master": -5.5
      },
      {
       "name": "Soft",
       "bands": "55/-1.0/0.7/2 220/-12.0/1.2/2 500/1.0/1.5/2 1000/-1.0/1.5/2 1800/2.0/1.2/2 2800/2.0/0.8/2 7500/2.0/1.2/2",
+      "id": 5,
       "master": -5.5
      },
      {
       "name": "Classic",
       "bands": "55/4.0/0.4/2 220/-5.0/1.5/2 500/1.0/1.5/2 1000/2.0/0.7/2 1800/2.0/1.2/2 2800/2.0/0.8/2 7500/3.0/1.2/2",
+      "id": 6,
       "master": -5.5
      }
     ],
@@ -3241,7 +3307,8 @@
      "setting": "game_mode"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "find_tone": true
   },
   {
    "vendor_id": 16761,
@@ -3333,7 +3400,9 @@
      "setting": "game_mode"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 16762,
@@ -3391,31 +3460,37 @@
      {
       "name": "Default",
       "bands": "30/0.0/0.9/0 53/0.0/0.7/2 200/-5.0/0.8/2 240/0.0/0.7/2 600/2.0/1.0/2 1500/2.0/1.2/2 2299/0.0/0.7/2 3500/2.0/0.8/2 7992/0.0/1.2/2 22000/0.0/0.7/2",
+      "id": 1,
       "master": -1.5
      },
      {
       "name": "Pop",
       "bands": "30/0.0/0.7/0 55/-3.0/0.6/2 200/-6.0/0.8/2 240/0.0/0.7/2 600/2.0/1.0/2 1500/2.0/1.2/2 2299/0.0/0.7/2 3500/2.0/0.8/2 7992/0.0/1.2/2 22000/0.0/0.7/2",
+      "id": 2,
       "master": -1.5
      },
      {
       "name": "Heavy Bass",
       "bands": "30/0.0/1.0/0 50/4.0/0.6/2 200/-3.0/0.8/2 240/0.0/0.7/2 600/1.0/0.7/2 1500/0.0/0.7/2 2299/0.0/0.7/2 3500/0.0/0.7/2 8000/-3.0/0.5/2 22000/0.0/0.7/2",
+      "id": 3,
       "master": -1.5
      },
      {
       "name": "Rock",
       "bands": "30/0.0/1.0/0 55/4.0/0.7/2 200/-7.0/0.8/2 240/0.0/0.7/2 600/-1.0/0.7/2 1500/4.0/0.8/2 2299/0.0/0.7/2 3500/4.0/0.7/2 7992/0.0/1.2/2 22000/0.0/0.7/2",
+      "id": 4,
       "master": -1.5
      },
      {
       "name": "Soft",
       "bands": "30/0.0/0.7/0 55/-4.0/0.6/2 200/-6.0/0.7/2 240/0.0/0.7/2 600/2.0/1.0/2 1500/0.0/0.7/2 2299/0.0/0.7/2 3500/0.0/0.7/2 7992/0.0/1.2/2 22000/0.0/0.7/2",
+      "id": 5,
       "master": -1.5
      },
      {
       "name": "Classic",
       "bands": "30/0.0/1.0/0 50/3.0/0.6/2 200/-1.0/0.6/2 240/0.0/0.7/2 600/2.0/0.7/2 1500/1.0/0.7/2 2299/0.0/0.7/2 3500/0.0/0.7/2 8000/-2.0/0.5/2 22000/0.0/0.7/2",
+      "id": 6,
       "master": -1.5
      }
     ],
@@ -3439,7 +3514,8 @@
      "setting": "game_mode"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "find_tone": true
   },
   {
    "vendor_id": 16763,
@@ -3598,7 +3674,9 @@
     "23",
     "24"
    ],
-   "ldac_excludes_multipoint": true
+   "ldac_excludes_multipoint": true,
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 16764,
@@ -3771,7 +3849,9 @@
     "23",
     "24"
    ],
-   "ldac_excludes_multipoint": true
+   "ldac_excludes_multipoint": true,
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 16765,
@@ -3944,7 +4024,9 @@
     "23",
     "24"
    ],
-   "ldac_excludes_multipoint": true
+   "ldac_excludes_multipoint": true,
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 16767,
@@ -4029,31 +4111,37 @@
      {
       "name": "Default",
       "bands": "55/2.5/0.4/2 220/-11.0/0.8/2 500/1.0/0.7/2 1800/2.5/1.0/2 2800/3.0/0.8/2 4500/2.0/1.3/2 7500/2.5/1.2/2",
+      "id": 1,
       "master": -5.5
      },
      {
       "name": "Pop",
       "bands": "55/-3.0/0.4/2 220/-12.0/1.2/2 500/1.0/1.5/2 1000/-1.0/1.5/2 1800/2.0/1.2/2 2800/3.5/0.8/2 7500/3.0/1.2/2",
+      "id": 2,
       "master": -5.5
      },
      {
       "name": "Heavy Bass",
       "bands": "55/6.0/0.4/2 220/-9.0/1.2/2 500/1.0/1.5/2 1000/-1.0/1.5/2 1800/-3.5/0.9/2 2800/0.0/0.7/2 7500/-4.0/0.5/2",
+      "id": 3,
       "master": -5.0
      },
      {
       "name": "Rock",
       "bands": "55/5.5/0.4/2 220/-10.0/0.7/2 500/0.0/0.7/2 1000/-1.0/1.5/2 1800/1.5/0.7/2 2800/4.0/0.8/2 4500/3.0/0.7/2 7500/3.0/0.7/2",
+      "id": 4,
       "master": -5.5
      },
      {
       "name": "Soft",
       "bands": "55/-1.0/0.7/2 220/-12.0/1.2/2 500/1.0/1.5/2 1000/-1.0/1.5/2 1800/2.0/1.2/2 2800/2.0/0.8/2 7500/2.0/1.2/2",
+      "id": 5,
       "master": -5.5
      },
      {
       "name": "Classic",
       "bands": "55/4.0/0.4/2 220/-5.0/1.5/2 500/1.0/1.5/2 1000/2.0/0.7/2 1800/2.0/1.2/2 2800/2.0/0.8/2 7500/3.0/1.2/2",
+      "id": 6,
       "master": -5.5
      }
     ],
@@ -4077,7 +4165,8 @@
      "item": "09",
      "setting": "game_mode"
     }
-   ]
+   ],
+   "find_tone": true
   },
   {
    "vendor_id": 16818,
@@ -4236,7 +4325,9 @@
       }
      ]
     }
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 16821,
@@ -4395,7 +4486,9 @@
       }
      ]
     }
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 16822,
@@ -4490,7 +4583,9 @@
      "item": "24",
      "setting": "multipoint"
     }
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 16823,
@@ -4596,7 +4691,9 @@
      "item": "24",
      "setting": "multipoint"
     }
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 16849,
@@ -4724,7 +4821,8 @@
      "setting": "game_mode"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "find_tone": true
   },
   {
    "vendor_id": 16850,
@@ -4852,7 +4950,8 @@
      "setting": "game_mode"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "find_tone": true
   },
   {
    "vendor_id": 18289,
@@ -5035,7 +5134,8 @@
      "default": "020000"
     }
    ],
-   "jieli_noise": true
+   "jieli_noise": true,
+   "find_tone": true
   },
   {
    "vendor_id": 18290,
@@ -5218,7 +5318,8 @@
      "default": "020000"
     }
    ],
-   "jieli_noise": true
+   "jieli_noise": true,
+   "find_tone": true
   },
   {
    "vendor_id": 18293,
@@ -5373,7 +5474,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 18294,
@@ -5414,31 +5516,37 @@
      {
       "name": "Default",
       "bands": "30/-1.5/1.0/255 60/1.0/1.0/255 200/-5.5/1.5/255 300/-2.5/1.5/255 500/-1.5/1.5/255 1800/1.0/1.2/255 2600/3.7/0.7/255 6500/1.5/0.7/255 12000/2.5/0.7/255",
+      "id": 1,
       "master": -4.8
      },
      {
       "name": "Pop",
       "bands": "30/-1.5/1.0/255 60/-2.0/0.6/255 200/-8.0/1.0/255 300/-2.5/1.5/255 500/-1.5/1.5/255 1800/1.0/1.2/255 2600/3.7/0.7/255 6500/1.5/0.7/255 12000/2.5/0.7/255",
+      "id": 2,
       "master": -4.8
      },
      {
       "name": "Heavy Bass",
       "bands": "60/5.0/0.3/255 200/-4.5/1.5/255 300/-2.0/1.5/255 500/-1.5/1.5/255",
+      "id": 3,
       "master": -4.8
      },
      {
       "name": "Rock",
       "bands": "60/5.0/0.3/255 200/-6.0/1.0/255 300/-2.0/1.0/255 500/-3.0/0.7/255 2600/4.0/0.6/255 6500/2.4/0.7/255",
+      "id": 4,
       "master": -4.8
      },
      {
       "name": "Soft",
       "bands": "30/-1.5/1.0/255 200/-5.0/1.5/255 300/-2.5/1.5/255 500/-1.5/1.5/255 1800/1.0/1.2/255",
+      "id": 5,
       "master": -4.8
      },
      {
       "name": "Classic",
       "bands": "60/4.0/0.3/255 200/-3.0/1.5/255 300/-2.0/1.0/255 500/-2.0/0.7/255 2600/2.0/0.6/255 6500/1.0/0.7/255",
+      "id": 6,
       "master": -4.8
      }
     ],
@@ -5508,7 +5616,9 @@
      "default": "020000"
     }
    ],
-   "jieli_noise": true
+   "jieli_noise": true,
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 18295,
@@ -5546,31 +5656,37 @@
      {
       "name": "Default",
       "bands": "30/-1.5/1.0/255 60/1.0/1.0/255 200/-5.5/1.5/255 300/-2.5/1.5/255 500/-1.5/1.5/255 1800/1.0/1.2/255 2600/3.7/0.7/255 6500/1.5/0.7/255 12000/2.5/0.7/255",
+      "id": 1,
       "master": -4.8
      },
      {
       "name": "Pop",
       "bands": "30/-1.5/1.0/255 60/-2.0/0.6/255 200/-8.0/1.0/255 300/-2.5/1.5/255 500/-1.5/1.5/255 1800/1.0/1.2/255 2600/3.7/0.7/255 6500/1.5/0.7/255 12000/2.5/0.7/255",
+      "id": 2,
       "master": -4.8
      },
      {
       "name": "Heavy Bass",
       "bands": "60/5.0/0.3/255 200/-4.5/1.5/255 300/-2.0/1.5/255 500/-1.5/1.5/255",
+      "id": 3,
       "master": -4.8
      },
      {
       "name": "Rock",
       "bands": "60/5.0/0.3/255 200/-6.0/1.0/255 300/-2.0/1.0/255 500/-3.0/0.7/255 2600/4.0/0.6/255 6500/2.4/0.7/255",
+      "id": 4,
       "master": -4.8
      },
      {
       "name": "Soft",
       "bands": "30/-1.5/1.0/255 200/-5.0/1.5/255 300/-2.5/1.5/255 500/-1.5/1.5/255 1800/1.0/1.2/255",
+      "id": 5,
       "master": -4.8
      },
      {
       "name": "Classic",
       "bands": "60/4.0/0.3/255 200/-3.0/1.5/255 300/-2.0/1.0/255 500/-2.0/0.7/255 2600/2.0/0.6/255 6500/1.0/0.7/255",
+      "id": 6,
       "master": -4.8
      }
     ],
@@ -5640,7 +5756,9 @@
      "default": "020000"
     }
    ],
-   "jieli_noise": true
+   "jieli_noise": true,
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 18296,
@@ -5766,7 +5884,9 @@
     "23",
     "24"
    ],
-   "ldac_excludes_multipoint": true
+   "ldac_excludes_multipoint": true,
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 18297,
@@ -5907,7 +6027,9 @@
    },
    "zero_off": [
     "2A"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 18298,
@@ -5992,31 +6114,37 @@
      {
       "name": "Default",
       "bands": "25/0.0/0.5/0 220/-8.5/0.9/2 2000/0.5/1.5/2 2800/2.0/1.8/2 5200/-3.5/3.0/2",
+      "id": 1,
       "master": -7.5
      },
      {
       "name": "Pop",
       "bands": "20/-12.0/0.3/2 40/-2.0/0.5/2 220/-10.0/0.9/2 2800/2.5/1.0/2 5200/-3.0/2.0/2",
+      "id": 2,
       "master": -7.5
      },
      {
       "name": "Heavy Bass",
       "bands": "35/0.0/0.8/0 50/2.0/0.7/2 230/-9.5/1.0/2 5200/-3.0/2.0/2",
+      "id": 3,
       "master": -7.5
      },
      {
       "name": "Rock",
       "bands": "35/0.0/0.7/0 50/1.0/0.7/2 220/-11.5/1.0/2 2800/2.0/2.0/2",
+      "id": 4,
       "master": -7.5
      },
      {
       "name": "Soft",
       "bands": "40/0.0/0.7/0 50/-7.0/0.5/2 220/-10.0/1.0/2 5200/-3.0/2.0/2",
+      "id": 5,
       "master": -7.5
      },
      {
       "name": "Classic",
       "bands": "35/0.0/0.7/0 220/-7.0/1.0/2 2800/0.0/2.0/2 5200/-6.0/2.0/2",
+      "id": 6,
       "master": -7.5
      }
     ],
@@ -6068,7 +6196,9 @@
    },
    "zero_off": [
     "24"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 18299,
@@ -6188,7 +6318,9 @@
    },
    "zero_off": [
     "24"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 18300,
@@ -6273,31 +6405,37 @@
      {
       "name": "Default",
       "bands": "25/0.0/0.5/0 220/-8.5/0.9/2 2000/0.5/1.5/2 2800/2.0/1.8/2 5200/-3.5/3.0/2",
+      "id": 1,
       "master": -7.5
      },
      {
       "name": "Pop",
       "bands": "20/-12.0/0.3/2 40/-2.0/0.5/2 220/-10.0/0.9/2 2800/2.5/1.0/2 5200/-3.0/2.0/2",
+      "id": 2,
       "master": -7.5
      },
      {
       "name": "Heavy Bass",
       "bands": "35/0.0/0.8/0 50/2.0/0.7/2 230/-9.5/1.0/2 5200/-3.0/2.0/2",
+      "id": 3,
       "master": -7.5
      },
      {
       "name": "Rock",
       "bands": "35/0.0/0.7/0 50/1.0/0.7/2 220/-11.5/1.0/2 2800/2.0/2.0/2",
+      "id": 4,
       "master": -7.5
      },
      {
       "name": "Soft",
       "bands": "40/0.0/0.7/0 50/-7.0/0.5/2 220/-10.0/1.0/2 5200/-3.0/2.0/2",
+      "id": 5,
       "master": -7.5
      },
      {
       "name": "Classic",
       "bands": "35/0.0/0.7/0 220/-7.0/1.0/2 2800/0.0/2.0/2 5200/-6.0/2.0/2",
+      "id": 6,
       "master": -7.5
      }
     ],
@@ -6349,7 +6487,9 @@
    },
    "zero_off": [
     "24"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 18301,
@@ -6469,7 +6609,9 @@
    },
    "zero_off": [
     "24"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 18302,
@@ -6610,7 +6752,9 @@
    },
    "zero_off": [
     "2A"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 18303,
@@ -6736,7 +6880,9 @@
     "23",
     "24"
    ],
-   "ldac_excludes_multipoint": true
+   "ldac_excludes_multipoint": true,
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 18801,
@@ -6885,7 +7031,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 18802,
@@ -7034,7 +7181,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 18803,
@@ -7643,7 +7791,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 18808,
@@ -7797,7 +7946,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 18809,
@@ -7954,7 +8104,8 @@
     "extra_actions": {
      "8": "take_picture"
     }
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 18810,
@@ -8108,7 +8259,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 18811,
@@ -8262,7 +8414,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 18812,
@@ -8422,7 +8575,8 @@
      "volume_up",
      "volume_down"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 18814,
@@ -8587,7 +8741,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 18863,
@@ -8698,7 +8853,8 @@
      "volume_up",
      "volume_down"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 18961,
@@ -8772,7 +8928,8 @@
      "item": "09",
      "setting": "game_mode"
     }
-   ]
+   ],
+   "find_tone": true
   },
   {
    "vendor_id": 19057,
@@ -8915,7 +9072,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19058,
@@ -9058,7 +9216,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19059,
@@ -9209,7 +9368,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19060,
@@ -9358,7 +9518,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19061,
@@ -9507,7 +9668,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19063,
@@ -9650,7 +9812,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19064,
@@ -9799,7 +9962,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19065,
@@ -10097,7 +10261,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19068,
@@ -10248,7 +10413,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19069,
@@ -10399,7 +10565,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19071,
@@ -10554,7 +10721,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19218,
@@ -10703,7 +10871,8 @@
      "item": "09",
      "setting": "game_mode"
     }
-   ]
+   ],
+   "find_tone": true
   },
   {
    "vendor_id": 19219,
@@ -10854,7 +11023,8 @@
      "item": "09",
      "setting": "game_mode"
     }
-   ]
+   ],
+   "find_tone": true
   },
   {
    "vendor_id": 19220,
@@ -11166,7 +11336,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19393,
@@ -11318,7 +11489,8 @@
      "item": "09",
      "setting": "game_mode"
     }
-   ]
+   ],
+   "find_tone": true
   },
   {
    "vendor_id": 19394,
@@ -11463,7 +11635,8 @@
      "volume_down",
      "noise_control"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19396,
@@ -11615,7 +11788,8 @@
      "item": "09",
      "setting": "game_mode"
     }
-   ]
+   ],
+   "find_tone": true
   },
   {
    "vendor_id": 19397,
@@ -11760,7 +11934,8 @@
      "volume_down",
      "noise_control"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19489,
@@ -12068,7 +12243,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19570,
@@ -12211,7 +12387,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19571,
@@ -12354,7 +12531,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19572,
@@ -12503,7 +12681,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19573,
@@ -12652,7 +12831,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19574,
@@ -12801,7 +12981,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19575,
@@ -12950,7 +13131,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19576,
@@ -13099,7 +13281,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19649,
@@ -13255,7 +13438,8 @@
      "item": "09",
      "setting": "game_mode"
     }
-   ]
+   ],
+   "find_tone": true
   },
   {
    "vendor_id": 19730,
@@ -13397,7 +13581,8 @@
      "volume_up",
      "volume_down"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19732,
@@ -13508,7 +13693,8 @@
      "volume_up",
      "volume_down"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19733,
@@ -13650,7 +13836,8 @@
      "volume_up",
      "volume_down"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19735,
@@ -13805,7 +13992,8 @@
      "item": "09",
      "setting": "game_mode"
     }
-   ]
+   ],
+   "find_tone": true
   },
   {
    "vendor_id": 19745,
@@ -13948,7 +14136,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19746,
@@ -14097,7 +14286,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19747,
@@ -14239,7 +14429,8 @@
      "volume_up",
      "volume_down"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19748,
@@ -14382,7 +14573,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19749,
@@ -14525,7 +14717,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19751,
@@ -14669,7 +14862,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19761,
@@ -14811,7 +15005,8 @@
      "volume_up",
      "volume_down"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19762,
@@ -14922,7 +15117,8 @@
      "volume_up",
      "volume_down"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19763,
@@ -15064,7 +15260,8 @@
      "volume_up",
      "volume_down"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19764,
@@ -15175,7 +15372,8 @@
      "volume_up",
      "volume_down"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19765,
@@ -15318,7 +15516,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19777,
@@ -15511,7 +15710,8 @@
      "item": "10",
      "setting": "sleep_mode"
     }
-   ]
+   ],
+   "find_tone": true
   },
   {
    "vendor_id": 19778,
@@ -15704,7 +15904,8 @@
      "item": "10",
      "setting": "sleep_mode"
     }
-   ]
+   ],
+   "find_tone": true
   },
   {
    "vendor_id": 19779,
@@ -15902,7 +16103,8 @@
      "setting": "sleep_mode"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "find_tone": true
   },
   {
    "vendor_id": 19780,
@@ -15988,7 +16190,9 @@
      "setting": "game_mode"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 19782,
@@ -16144,7 +16348,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19783,
@@ -16342,7 +16547,8 @@
      "setting": "sleep_mode"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "find_tone": true
   },
   {
    "vendor_id": 19784,
@@ -16483,7 +16689,8 @@
    "sleep_timer": true,
    "zero_off": [
     "2A"
-   ]
+   ],
+   "find_tone": true
   },
   {
    "vendor_id": 19785,
@@ -16651,7 +16858,8 @@
      "setting": "multipoint"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "find_tone": true
   },
   {
    "vendor_id": 19786,
@@ -16831,7 +17039,9 @@
     }
    ],
    "sleep_timer": true,
-   "ldac_excludes_multipoint": true
+   "ldac_excludes_multipoint": true,
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 19787,
@@ -16981,7 +17191,8 @@
    "zero_off": [
     "2A"
    ],
-   "ldac_excludes_multipoint": true
+   "ldac_excludes_multipoint": true,
+   "find_tone": true
   },
   {
    "vendor_id": 19788,
@@ -17122,7 +17333,8 @@
    "sleep_timer": true,
    "zero_off": [
     "2A"
-   ]
+   ],
+   "find_tone": true
   },
   {
    "vendor_id": 19789,
@@ -17272,7 +17484,8 @@
    "zero_off": [
     "2A"
    ],
-   "ldac_excludes_multipoint": true
+   "ldac_excludes_multipoint": true,
+   "find_tone": true
   },
   {
    "vendor_id": 19790,
@@ -17449,7 +17662,9 @@
     }
    ],
    "sleep_timer": true,
-   "ldac_excludes_multipoint": true
+   "ldac_excludes_multipoint": true,
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 19791,
@@ -17578,7 +17793,8 @@
     }
    ],
    "sleep_timer": true,
-   "ldac_excludes_multipoint": true
+   "ldac_excludes_multipoint": true,
+   "find_tone": true
   },
   {
    "vendor_id": 19794,
@@ -17716,7 +17932,9 @@
    "sleep_timer": true,
    "zero_off": [
     "2D"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 19795,
@@ -17854,7 +18072,9 @@
    "sleep_timer": true,
    "zero_off": [
     "2D"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 19796,
@@ -17996,7 +18216,9 @@
    "sleep_timer": true,
    "zero_off": [
     "2D"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 19797,
@@ -18150,7 +18372,9 @@
    "zero_off": [
     "27",
     "40"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 19798,
@@ -18281,7 +18505,9 @@
    "sleep_timer": true,
    "zero_off": [
     "40"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 19799,
@@ -18435,7 +18661,9 @@
    "zero_off": [
     "27",
     "40"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 19801,
@@ -18589,7 +18817,9 @@
    "zero_off": [
     "27",
     "40"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 19802,
@@ -18713,7 +18943,9 @@
      "setting": "multipoint"
     }
    ],
-   "sleep_timer": true
+   "sleep_timer": true,
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 19803,
@@ -18872,7 +19104,9 @@
     "27",
     "40"
    ],
-   "ldac_excludes_multipoint": true
+   "ldac_excludes_multipoint": true,
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 19804,
@@ -19031,7 +19265,9 @@
     "27",
     "40"
    ],
-   "ldac_excludes_multipoint": true
+   "ldac_excludes_multipoint": true,
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 19805,
@@ -19189,7 +19425,8 @@
      "volume_up",
      "volume_down"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19826,
@@ -19337,7 +19574,8 @@
      "volume_up",
      "volume_down"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19841,
@@ -19486,7 +19724,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19842,
@@ -19635,7 +19874,8 @@
      "item": "06",
      "setting": "in_ear"
     }
-   ]
+   ],
+   "find_tone": true
   },
   {
    "vendor_id": 19846,
@@ -19778,7 +20018,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19857,
@@ -19920,7 +20161,8 @@
      "volume_up",
      "volume_down"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19858,
@@ -20069,7 +20311,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19859,
@@ -20218,7 +20461,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19860,
@@ -20329,7 +20573,8 @@
      "volume_up",
      "volume_down"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19861,
@@ -20440,7 +20685,8 @@
      "volume_up",
      "volume_down"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19862,
@@ -20582,7 +20828,8 @@
      "volume_up",
      "volume_down"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19863,
@@ -20693,7 +20940,8 @@
      "volume_up",
      "volume_down"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19865,
@@ -20836,7 +21084,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19866,
@@ -20987,7 +21236,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19873,
@@ -21027,7 +21277,8 @@
      "item": "09",
      "setting": "game_mode"
     }
-   ]
+   ],
+   "find_tone": true
   },
   {
    "vendor_id": 19889,
@@ -21175,7 +21426,8 @@
      "volume_up",
      "volume_down"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19905,
@@ -21317,7 +21569,8 @@
      "volume_up",
      "volume_down"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19906,
@@ -21466,7 +21719,8 @@
      "item": "09",
      "setting": "game_mode"
     }
-   ]
+   ],
+   "find_tone": true
   },
   {
    "vendor_id": 19908,
@@ -21609,7 +21863,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 19909,
@@ -21757,7 +22012,8 @@
      "item": "09",
      "setting": "game_mode"
     }
-   ]
+   ],
+   "find_tone": true
   },
   {
    "vendor_id": 19921,
@@ -21914,7 +22170,8 @@
      "item": "10",
      "setting": "sleep_mode"
     }
-   ]
+   ],
+   "find_tone": true
   },
   {
    "vendor_id": 22897,
@@ -22069,7 +22326,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 23153,
@@ -22107,31 +22365,37 @@
      {
       "name": "Default",
       "bands": "450/-1.7/0.9/255 155/-9.5/0.8/255 28/-3.8/1.1/255 5950/5.0/1.7/255 8500/-7.0/2.5/255 1800/3.5/1.0/255 9600/2.0/0.9/255",
+      "id": 1,
       "master": -5.5
      },
      {
       "name": "Pop",
       "bands": "20/-7.3/1.0/255 55/-5.8/0.3/255 162/-7.3/0.9/255 500/3.5/0.6/255 1890/2.5/0.8/255 6000/7.0/1.6/255 8500/-6.5/2.0/255",
+      "id": 2,
       "master": -6.5
      },
      {
       "name": "Bass",
       "bands": "20/-1.7/0.7/255 49/7.5/0.3/255 155/-12.5/0.63/255 270/4.6/0.65/255 1890/1.5/1.8/255 6000/4.0/1.2/255 8500/-7.0/2.5/255",
+      "id": 3,
       "master": -6.5
      },
      {
       "name": "Rock",
       "bands": "20/-3.2/0.7/255 49/5.5/0.3/255 155/-12.5/0.63/255 270/3.5/0.65/255 1800/1.5/1.8/255 5850/5.5/1.2/255 15200/7.0/2.0/255",
+      "id": 4,
       "master": -6.5
      },
      {
       "name": "Soft",
       "bands": "20/-6.1/0.8/255 158/-10.7/0.6/255 270/1.0/0.65/255 1800/2.9/0.9/255 5850/5.5/1.2/255 8500/-9.0/1.5/255",
+      "id": 5,
       "master": -6.5
      },
      {
       "name": "Classic",
       "bands": "20/-3.8/0.8/255 48/3.3/0.3/255 150/-10.5/0.75/255 270/-2.8/0.65/255 1800/1.5/1.2/255 5850/5.0/1.4/255 15200/7.0/2.0/255",
+      "id": 6,
       "master": -6.5
      }
     ],
@@ -22176,7 +22440,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 23154,
@@ -22296,7 +22561,9 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 23155,
@@ -22334,31 +22601,37 @@
      {
       "name": "Default",
       "bands": "20/-2.6/0.9/255 223/-10.0/0.36/255 53/1.5/1.2/255 958/2.2/0.9/255 2000/1.4/1.5/255 6300/4.0/1.3/255 4085/-3.5/2.1/255 11200/-12.5/1.9/255",
+      "id": 1,
       "master": -5.5
      },
      {
       "name": "Pop",
       "bands": "20/-5.7/0.7/255 202/-11.5/0.5/255 32/-2.5/0.4/255 466/2.5/0.7/255 2000/1.2/1.5/255 12800/-7.0/0.9/255 4085/-3.0/2.0/255",
+      "id": 2,
       "master": -6.5
      },
      {
       "name": "Heavy Bass",
       "bands": "223/-12.0/0.4/255 53/7.5/0.32/255 958/2.2/0.9/255 2000/1.4/1.5/255 12800/-10.0/0.8/255 4085/-2.0/2.3/255",
+      "id": 3,
       "master": -6.5
      },
      {
       "name": "Rock",
       "bands": "11297/-2.0/3.0/255 223/-11.0/0.4/255 53/3.5/0.32/255 958/2.2/0.9/255 2000/1.4/1.5/255 9000/6.0/0.8/255 4085/-4.0/1.2/255",
+      "id": 4,
       "master": -6.5
      },
      {
       "name": "Soft",
       "bands": "11297/-9.0/2.0/255 243/-9.5/0.4/255 53/-1.5/0.3/255 958/2.2/0.9/255 2000/1.4/1.5/255 9000/-2.0/1.0/255 4085/-2.5/1.0/255 20/-4.0/0.8/255",
+      "id": 5,
       "master": -6.5
      },
      {
       "name": "Classic",
       "bands": "11297/-2.0/3.0/255 275/-12.5/0.35/255 53/4.0/0.32/255 958/4.5/0.7/255 2000/1.4/1.2/255 9000/5.5/0.8/255 4085/-4.0/1.2/255",
+      "id": 6,
       "master": -6.5
      }
     ],
@@ -22403,7 +22676,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 23156,
@@ -22442,31 +22716,37 @@
      {
       "name": "Default",
       "bands": "450/-1.7/0.9/255 155/-9.5/0.8/255 28/-3.8/1.1/255 5950/5.0/1.7/255 8500/-7.0/2.5/255 1800/3.5/1.0/255 9600/2.0/0.9/255",
+      "id": 1,
       "master": -5.5
      },
      {
       "name": "Pop",
       "bands": "20/-7.3/1.0/255 55/-5.8/0.3/255 162/-7.3/0.9/255 500/3.5/0.6/255 1890/2.5/0.8/255 6000/7.0/1.6/255 8500/-6.5/2.0/255",
+      "id": 2,
       "master": -6.5
      },
      {
       "name": "Bass",
       "bands": "20/-1.7/0.7/255 49/7.5/0.3/255 155/-12.5/0.63/255 270/4.6/0.65/255 1890/1.5/1.8/255 6000/4.0/1.2/255 8500/-7.0/2.5/255",
+      "id": 3,
       "master": -6.5
      },
      {
       "name": "Rock",
       "bands": "20/-3.2/0.7/255 49/5.5/0.3/255 155/-12.5/0.63/255 270/3.5/0.65/255 1800/1.5/1.8/255 5850/5.5/1.2/255 15200/7.0/2.0/255",
+      "id": 4,
       "master": -6.5
      },
      {
       "name": "Soft",
       "bands": "20/-6.1/0.8/255 158/-10.7/0.6/255 270/1.0/0.65/255 1800/2.9/0.9/255 5850/5.5/1.2/255 8500/-9.0/1.5/255",
+      "id": 5,
       "master": -6.5
      },
      {
       "name": "Classic",
       "bands": "20/-3.8/0.8/255 48/3.3/0.3/255 150/-10.5/0.75/255 270/-2.8/0.65/255 1800/1.5/1.2/255 5850/5.0/1.4/255 15200/7.0/2.0/255",
+      "id": 6,
       "master": -6.5
      }
     ],
@@ -22511,7 +22791,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 23157,
@@ -22668,7 +22949,8 @@
     "extra_actions": {
      "8": "take_picture"
     }
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 23158,
@@ -22706,31 +22988,37 @@
      {
       "name": "Default",
       "bands": "450/-1.7/0.9/255 155/-9.5/0.8/255 28/-3.8/1.1/255 5950/5.0/1.7/255 8500/-7.0/2.5/255 1800/3.5/1.0/255 9600/2.0/0.9/255",
+      "id": 1,
       "master": -5.5
      },
      {
       "name": "Pop",
       "bands": "20/-7.3/1.0/255 55/-5.8/0.3/255 162/-7.3/0.9/255 500/3.5/0.6/255 1890/2.5/0.8/255 6000/7.0/1.6/255 8500/-6.5/2.0/255",
+      "id": 2,
       "master": -6.5
      },
      {
       "name": "Bass",
       "bands": "20/-1.7/0.7/255 49/7.5/0.3/255 155/-12.5/0.63/255 270/4.6/0.65/255 1890/1.5/1.8/255 6000/4.0/1.2/255 8500/-7.0/2.5/255",
+      "id": 3,
       "master": -6.5
      },
      {
       "name": "Rock",
       "bands": "20/-3.2/0.7/255 49/5.5/0.3/255 155/-12.5/0.63/255 270/3.5/0.65/255 1800/1.5/1.8/255 5850/5.5/1.2/255 15200/7.0/2.0/255",
+      "id": 4,
       "master": -6.5
      },
      {
       "name": "Soft",
       "bands": "20/-6.1/0.8/255 158/-10.7/0.6/255 270/1.0/0.65/255 1800/2.9/0.9/255 5850/5.5/1.2/255 8500/-9.0/1.5/255",
+      "id": 5,
       "master": -6.5
      },
      {
       "name": "Classic",
       "bands": "20/-3.8/0.8/255 48/3.3/0.3/255 150/-10.5/0.75/255 270/-2.8/0.65/255 1800/1.5/1.2/255 5850/5.0/1.4/255 15200/7.0/2.0/255",
+      "id": 6,
       "master": -6.5
      }
     ],
@@ -22775,7 +23063,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 23159,
@@ -22895,7 +23184,9 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 23160,
@@ -22933,31 +23224,37 @@
      {
       "name": "Default",
       "bands": "20/-2.6/0.9/255 223/-10.0/0.36/255 53/1.5/1.2/255 958/2.2/0.9/255 2000/1.4/1.5/255 6300/4.0/1.3/255 4085/-3.5/2.1/255 11200/-12.5/1.9/255",
+      "id": 1,
       "master": -5.5
      },
      {
       "name": "Pop",
       "bands": "20/-5.7/0.7/255 202/-11.5/0.5/255 32/-2.5/0.4/255 466/2.5/0.7/255 2000/1.2/1.5/255 12800/-7.0/0.9/255 4085/-3.0/2.0/255",
+      "id": 2,
       "master": -6.5
      },
      {
       "name": "Heavy Bass",
       "bands": "223/-12.0/0.4/255 53/7.5/0.32/255 958/2.2/0.9/255 2000/1.4/1.5/255 12800/-10.0/0.8/255 4085/-2.0/2.3/255",
+      "id": 3,
       "master": -6.5
      },
      {
       "name": "Rock",
       "bands": "11297/-2.0/3.0/255 223/-11.0/0.4/255 53/3.5/0.32/255 958/2.2/0.9/255 2000/1.4/1.5/255 9000/6.0/0.8/255 4085/-4.0/1.2/255",
+      "id": 4,
       "master": -6.5
      },
      {
       "name": "Soft",
       "bands": "11297/-9.0/2.0/255 243/-9.5/0.4/255 53/-1.5/0.3/255 958/2.2/0.9/255 2000/1.4/1.5/255 9000/-2.0/1.0/255 4085/-2.5/1.0/255 20/-4.0/0.8/255",
+      "id": 5,
       "master": -6.5
      },
      {
       "name": "Classic",
       "bands": "11297/-2.0/3.0/255 275/-12.5/0.35/255 53/4.0/0.32/255 958/4.5/0.7/255 2000/1.4/1.2/255 9000/5.5/0.8/255 4085/-4.0/1.2/255",
+      "id": 6,
       "master": -6.5
      }
     ],
@@ -23002,7 +23299,8 @@
      "volume_down",
      "game_mode"
     ]
-   }
+   },
+   "find_tone": true
   },
   {
    "vendor_id": 23872,
@@ -23200,7 +23498,9 @@
    "fit_test": true,
    "zero_off": [
     "2A"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 23873,
@@ -23363,7 +23663,9 @@
    "zero_off": [
     "2A",
     "2D"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 23874,
@@ -23561,7 +23863,9 @@
    "fit_test": true,
    "zero_off": [
     "2A"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 23875,
@@ -23770,7 +24074,9 @@
    "fit_test": true,
    "zero_off": [
     "2A"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 23878,
@@ -23933,7 +24239,9 @@
    "zero_off": [
     "2A",
     "2D"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 23879,
@@ -24131,7 +24439,9 @@
    "fit_test": true,
    "zero_off": [
     "2A"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 23880,
@@ -24322,7 +24632,9 @@
    "fit_test": true,
    "zero_off": [
     "2A"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 23881,
@@ -24513,7 +24825,9 @@
    "fit_test": true,
    "zero_off": [
     "2A"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 23883,
@@ -24711,7 +25025,9 @@
    "fit_test": true,
    "zero_off": [
     "2A"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 23884,
@@ -24902,7 +25218,9 @@
    "fit_test": true,
    "zero_off": [
     "2A"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 23885,
@@ -25091,7 +25409,9 @@
    },
    "zero_off": [
     "24"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 32882,
@@ -25262,7 +25582,9 @@
    },
    "zero_off": [
     "24"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 32883,
@@ -25440,7 +25762,9 @@
    },
    "zero_off": [
     "24"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 32884,
@@ -25620,7 +25944,9 @@
    "fit_test": true,
    "zero_off": [
     "24"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 32885,
@@ -25800,7 +26126,9 @@
    "fit_test": true,
    "zero_off": [
     "24"
-   ]
+   ],
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 32886,
@@ -25968,6 +26296,10 @@
     {
      "item": "27",
      "setting": "dynamic_eq"
+    },
+    {
+     "item": "53",
+     "setting": "power_saving"
     }
    ],
    "touch": {
@@ -25996,9 +26328,14 @@
     "23",
     "24",
     "27",
-    "2A"
+    "2A",
+    "53"
    ],
-   "ldac_excludes_multipoint": true
+   "ldac_excludes_multipoint": true,
+   "ai_anc": true,
+   "game_config": true,
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 32887,
@@ -26180,7 +26517,10 @@
    "fit_test": true,
    "zero_off": [
     "24"
-   ]
+   ],
+   "game_config": true,
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 32889,
@@ -26368,7 +26708,10 @@
     "23",
     "24"
    ],
-   "ldac_excludes_multipoint": true
+   "ldac_excludes_multipoint": true,
+   "game_config": true,
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 32890,
@@ -26478,6 +26821,10 @@
     {
      "item": "09",
      "setting": "game_mode"
+    },
+    {
+     "item": "57",
+     "setting": "bass_boost"
     }
    ],
    "touch": {
@@ -26501,9 +26848,12 @@
     "09",
     "23",
     "24",
-    "40"
+    "40",
+    "57"
    ],
-   "ldac_excludes_multipoint": true
+   "ldac_excludes_multipoint": true,
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 32891,
@@ -26550,7 +26900,7 @@
     },
     {
      "mode": "transparency",
-     "from": "030100",
+     "from": "030103",
      "to": "030106",
      "default": "030104"
     },
@@ -26683,6 +27033,11 @@
      "11": "noise_control"
     }
    },
+   "head_control": true,
+   "ai_anc": true,
+   "spatial_audio": true,
+   "game_config": true,
+   "disconnect_power": true,
    "reports": [
     "data/qcy/reports/N65_807B_2.0.11.txt"
    ],
@@ -26692,7 +27047,9 @@
     "24",
     "27"
    ],
-   "ldac_excludes_multipoint": true
+   "ldac_excludes_multipoint": true,
+   "find_tone": true,
+   "phone_list": true
   },
   {
    "vendor_id": 32892,
@@ -26874,7 +27231,10 @@
    "fit_test": true,
    "zero_off": [
     "24"
-   ]
+   ],
+   "game_config": true,
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 32893,
@@ -27042,6 +27402,14 @@
     {
      "item": "27",
      "setting": "dynamic_eq"
+    },
+    {
+     "item": "53",
+     "setting": "power_saving"
+    },
+    {
+     "item": "65",
+     "setting": "btn_anc_cycle"
     }
    ],
    "touch": {
@@ -27070,9 +27438,14 @@
     "23",
     "24",
     "27",
-    "2A"
+    "2A",
+    "53"
    ],
-   "ldac_excludes_multipoint": true
+   "ldac_excludes_multipoint": true,
+   "ai_anc": true,
+   "game_config": true,
+   "disconnect_power": true,
+   "find_tone": true
   },
   {
    "vendor_id": 32894,
@@ -27258,7 +27631,14 @@
     "24",
     "27"
    ],
-   "ldac_excludes_multipoint": true
+   "head_control": true,
+   "ai_anc": true,
+   "spatial_audio": true,
+   "game_config": true,
+   "disconnect_power": true,
+   "ldac_excludes_multipoint": true,
+   "find_tone": true,
+   "phone_list": true
   },
   {
    "vendor_id": 36977,
@@ -27440,7 +27820,10 @@
    "fit_test": true,
    "zero_off": [
     "24"
-   ]
+   ],
+   "game_config": true,
+   "disconnect_power": true,
+   "find_tone": true
   }
  ]
 }

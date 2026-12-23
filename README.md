@@ -31,9 +31,9 @@ does what the Android app does for the same earbuds, in a window made for a mous
 |---|---|
 | **Android** 12 or later | [F-Droid](https://f-droid.org/packages/io.github.omegadestroyer.pairfree/) or the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest) (the same signed APK) |
 | **Windows** 10 or 11, 64-bit | `PairFree.exe` from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). Put it anywhere and run it. |
-| **Linux**, 64-bit, with GTK 4 and BlueZ | `PairFree-<version>-linux-x86_64.tar.gz` from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). Unpack it and run `./PairFree`, or `./install.sh`, which checks the libraries and adds a menu entry. See [PairFree for Linux](docs/LINUX.md). |
+| **Linux**, 64-bit, with GTK 4 and BlueZ | `PairFree-<version>-linux-<x86_64 or aarch64>.AppImage` (no installation, its own GTK 4 and BlueZ) or `PairFree-<version>-linux-x86_64.tar.gz` (uses the system's libraries and has `install.sh`) from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). See [PairFree for Linux](docs/LINUX.md). |
 
-Latest release: v0.24.1. Your earbuds must be paired in the phone's or computer's Bluetooth settings first. A few brands need a newer Android:
+Latest release: v0.31.0. Your earbuds must be paired in the phone's or computer's Bluetooth settings first. A few brands need a newer Android:
 AirPods need Android 17, or one of the few phones on Android 16 that already open their settings channel
 ([AirPods and Beats](docs/devices/apple.md)); they are not on Windows or Linux.
 
@@ -43,7 +43,7 @@ AirPods need Android 17, or one of the few phones on Android 16 that already ope
 - **Nothing leaves your phone or computer** unless you share it yourself, such as a device report or an equalizer profile. No ads, no analytics, no
   crash reports. (The Windows and Linux programs ask once whether they may look for updates on GitHub, and do nothing else online.)
 - **One app instead of a drawer full of them.** Every brand gets the same screens.
-- **Light and quick.** About 8 MB on Android and 26 MB on Windows and Linux (7 MB to download on Linux), with no login and no server to wait for.
+- **Light and quick.** About 8 MB on Android and 26 MB on Windows and Linux (7 MB to download for the Linux tarball), with no login and no server to wait for.
 - **Open source** (GPL-3.0), with every protocol documented and tested, and reproducible Android builds.
 - **Your look.** Four are built in, and they follow through the screens, the device drawings and the widget (below).
 - **Your equalizer, as files.** Save your own curves, and export and share them.
@@ -95,16 +95,18 @@ On Windows, the Bose QuietComfort Ultra Headphones (2nd Gen) can also be set ove
 
 New in 0.23.0, contributed by [@YoannDev90](https://github.com/YoannDev90) ([pull request #94](https://github.com/Omega-Destroyer/PairFree/pull/94)): the same
 screens and the same earbuds' settings, drawn with GTK 4, on X11 and Wayland, with a tray icon on desktops that show one and the settings in one readable file
-under `~/.config/pairfree/`. Download `PairFree-<version>-linux-x86_64.tar.gz` from the releases, unpack it and run `./PairFree`, or run `./install.sh`, which
-checks the libraries it needs (apt, dnf and pacman are known; missing ones are installed through `sudo` after asking) and installs PairFree to `~/.local` with a menu entry (no root needed for the files). Or, in a terminal,
-the one-liner, pinned to a release's tag, which fetches that installer from this repository and, with it, that release's tarball and its signature,
-and installs only when the signature verifies against PairFree's release key:
+under `~/.config/pairfree/`. Download `PairFree-<version>-linux-x86_64.AppImage` from the releases, make it executable and run it: it carries its own
+GTK 4, BlueZ and Cairo, so there is nothing to install. Or download `PairFree-<version>-linux-x86_64.tar.gz`, unpack it and run `./PairFree`, or run
+`./install.sh`, which checks the libraries it needs (apt, dnf and pacman are known; missing ones are installed through `sudo` after asking) and installs
+PairFree to `~/.local` with a menu entry (no root needed for the files). Or, in a terminal, the one-liner, pinned to a release's tag, which fetches that
+installer from this repository and, with it, that release's tarball and its signature, and installs only when the signature verifies against PairFree's
+release key:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.24.1/tools/install_linux.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.31.0/tools/install_linux.sh | sh
 ```
 
-It needs GTK 4 and BlueZ, which every mainstream desktop has, and the earbuds paired in the system's Bluetooth settings.
+The tarball needs GTK 4 and BlueZ, which every mainstream desktop has; the AppImage brings both with it. The earbuds must be paired in the system's Bluetooth settings.
 It talks to the earbuds over BlueZ, both the classic serial channel most brands use and Bluetooth LE command services.
 
 **Left out for now:** QCY (its protocol is read one characteristic at a time, which the Linux build does not do yet), AirPods and the Beats on
@@ -132,42 +134,37 @@ comes from the brands' own apps, other open-source projects and the reports of p
 <!-- devices-summary:start (generated by tools/device_pages.py; do not edit) -->
 | Brand | Models | Tried on real earbuds |
 |-------|--------|-----------------------|
-| [SOUNDPEATS](docs/devices/soundpeats.md) | 88 | Air5 Pro+, C30, Clip1, H3, POP Clip2, T3 Pro, TRUEFREE Clip C10 |
-| [Soundcore (Anker)](docs/devices/soundcore.md) | 83 | AeroClip, Liberty 4 NC, Life Tune, Tune, Life Tune XR, P30i, R50i NC, Q20I, Sleep A20, Space A40, soundcore P42i |
+| [SOUNDPEATS](docs/devices/soundpeats.md) | 88 | Air4 Pro, Air5 Pro+, C30, Clip1, H3, POP Clip2, T3 Pro, TRUEFREE Clip C10 |
+| [Soundcore (Anker)](docs/devices/soundcore.md) | 83 | AeroClip, Liberty 4 NC, Life Tune, Tune, Life Tune XR, P30i, R50i NC, Q20I, Sleep A20, Space A40, soundcore H30i, soundcore P42i |
 | [Samsung Galaxy Buds](docs/devices/samsung.md) | 16 | Buds3 Pro |
-| [Sony](docs/devices/sony.md) | 24 | WF-1000XM5, WF-1000XM6, WF-C500 |
+| [Sony](docs/devices/sony.md) | 24 | WF-1000XM5, WF-1000XM6, WF-C500, WH-1000XM4 |
 | [Bose](docs/devices/bose.md) | 22 | QC Ultra 2 HP, QuietComfort Headphones |
-| [JBL](docs/devices/jbl.md) | 112 | Endurance Peak 4, Live Buds 3, TUNE BUDS, Tour Pro 3 |
+| [JBL](docs/devices/jbl.md) | 112 | Endurance Peak 4, Live Buds 3, TUNE BUDS, Tour Pro 3, Wave Beam 2, Wave Buds 2 |
 | [AirPods and Beats](docs/devices/apple.md) | 30 | AirPods Max 2, AirPods Pro 2 (USB-C), AirPods Pro 3 |
-| [Nothing and CMF](docs/devices/nothing.md) | 25 | Nothing Ear, Nothing Ear (open), Nothing Headphone (1), Nothing Headphone (a) |
+| [Nothing and CMF](docs/devices/nothing.md) | 26 | CMF Buds 2a, CMF Buds Neo, CMF Buds Pro 2, Nothing Ear, Nothing Ear (3) (B201), Nothing Ear (open), Nothing Headphone (1), Nothing Headphone (a) |
 | [Google Pixel Buds](docs/devices/pixel.md) | 5 | Pixel Buds Pro |
 | [QCY](docs/devices/qcy.md) | 194 | QCY H3 Pro, QCY MeloBuds N65, QCY MeloBuds Pro, QCY T13 ANC2, QCY T18 |
 | [1MORE](docs/devices/1more.md) | 48 | — |
-| [EarFun](docs/devices/earfun.md) | 26 | — |
+| [EarFun](docs/devices/earfun.md) | 27 | — |
 | [Cambridge Audio](docs/devices/cambridge.md) | 8 | — |
-| [OnePlus and OPPO](docs/devices/oneplus.md) | 53 | OPPO Enco Buds2 Pro, OnePlus Buds 4 |
+| [OnePlus, OPPO and realme](docs/devices/oneplus.md) | 119 | OPPO Enco Buds2 Pro, OnePlus Buds 4, OnePlus Nord Buds 3 Pro, realme Buds Air7, realme Buds T200 Lite, realme Buds T310 |
 | [Sennheiser](docs/devices/sennheiser.md) | 29 | Momentum 5 Wireless |
 | [Jabra](docs/devices/jabra.md) | 34 | Jabra Elite 7 Active, Jabra Elite Active 75t |
 | [Skullcandy](docs/devices/skullcandy.md) | 56 | — |
-| [Huawei and Honor](docs/devices/huawei.md) | 52 | — |
+| [Huawei and Honor](docs/devices/huawei.md) | 54 | HUAWEI Eyewear 2 |
 | [Baseus](docs/devices/baseus.md) | 140 | — |
 | [Dell Audio](docs/devices/dell.md) | 9 | EB525 |
 | [Fairphone](docs/devices/fairbuds.md) | 5 | — |
-| [Moondrop](docs/devices/moondrop.md) | 80 | — |
-| **Total: 22 brands** | **1139** | **44 tried** |
+| [Moondrop](docs/devices/moondrop.md) | 80 | Space Travel 2, MOONDROP PILL |
+| [Yandex](docs/devices/yandex.md) | 1 | — |
+| [Beyerdynamic](docs/devices/beyerdynamic.md) | 22 | — |
+| [Teufel](docs/devices/teufel.md) | 24 | — |
+| [Motorola](docs/devices/motorola.md) | 8 | moto buds 2 |
+| [KZ](docs/devices/kz.md) | 2 | — |
+| [Xiaomi](docs/devices/xiaomi.md) | 36 | — |
+| [TOZO](docs/devices/tozo.md) | 189 | — |
+| **Total: 29 brands** | **1491** | **61 tried** |
 <!-- devices-summary:end -->
-
-## Coming next
-
-Brands PairFree does not support yet, in the order they are planned:
-
-1. Motorola (Moto Buds)
-2. Technics
-3. Beyerdynamic
-4. EPOS
-5. AUKEY
-
-If you own a pair and want to help test one, [open an issue](https://github.com/Omega-Destroyer/PairFree/issues).
 
 ## Help add your model
 
@@ -227,7 +224,14 @@ Each brand also has a page on the [web site](https://omega-destroyer.github.io/P
 - [Open-source Fairbuds app alternative](https://omega-destroyer.github.io/PairFree/open-source-fairbuds-app/)
 - [Open-source Moondrop app alternative](https://omega-destroyer.github.io/PairFree/open-source-moondrop-app/)
 - [Open-source HUAWEI AI Life alternative for FreeBuds](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
-- [Open-source HeyMelody alternative for OnePlus and OPPO earbuds](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
+- [HeyMelody and realme Link alternative for earbuds](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
+- [Open-source Alice AI alternative](https://omega-destroyer.github.io/PairFree/open-source-yandex-app/)
+- [Open-source Beyerdynamic app alternative](https://omega-destroyer.github.io/PairFree/open-source-beyerdynamic-app/)
+- [Open-source Teufel Go alternative](https://omega-destroyer.github.io/PairFree/open-source-teufel-app/)
+- [Open-source Moto Buds alternative](https://omega-destroyer.github.io/PairFree/open-source-motorola-app/)
+- [Open-source KZ Audio alternative](https://omega-destroyer.github.io/PairFree/open-source-kz-app/)
+- [Open-source Xiaomi Earbuds alternative](https://omega-destroyer.github.io/PairFree/open-source-xiaomi-app/)
+- [Open-source TOZO Tech alternative](https://omega-destroyer.github.io/PairFree/open-source-tozo-app/)
 <!-- site-links:end -->
 
 ## Is this allowed?
@@ -254,7 +258,7 @@ be read promptly and anything that is your protected material will be removed. A
 PairFree will use it and credit you.
 
 PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing (and its
-CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO, Baseus, Dell, Fairphone or Moondrop.
+CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic, Teufel, Motorola, KZ, Xiaomi or TOZO.
 
 ## Credits
 
@@ -311,7 +315,8 @@ The Galaxy Buds code in `android/protocol/src/main/kotlin/io/github/omegadestroy
 is ported from GalaxyBudsClient, which is licensed under version 3 of the GPL only, so those
 files are GPL-3.0-only. The app built with them is shared under version 3.
 
-The Linux program links to GTK 4, GLib, Cairo, Pango and BlueZ's library, which your system provides; PairFree does not ship them.
+The Linux tarball links to GTK 4, GLib, Cairo, Pango and BlueZ's library, which your system provides; PairFree does not ship them. The AppImage
+bundles those libraries, each under its own license.
 
 The Android app uses one library besides AndroidX and Kotlin: [hiddenapibypass](https://github.com/LSPosed/AndroidHiddenApiBypass) by LSPosed (Apache-2.0),
 which lets it open the AirPods' Bluetooth channel on phones where Android hides the needed socket (see the note under the

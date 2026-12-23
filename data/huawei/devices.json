@@ -2015,6 +2015,9 @@
       "app_ids": [
         "ZCA1"
       ],
+      "reports": [
+        "data/huawei/reports/HUAWEI_Eyewear_2_5.0.0.178.txt"
+      ],
       "gestures": {
         "double": [
           1,
@@ -2169,6 +2172,18 @@
       }
     },
     {
+      "name": "HONOR Earbuds X9",
+      "source": "user_report",
+      "features": [
+        "report_only"
+      ],
+      "id": "HONOR-X9",
+      "form": "EARBUDS",
+      "aliases": [
+        "HONOR Earbuds X9"
+      ]
+    },
+    {
       "name": "HONOR Earbuds 2 Lite",
       "source": "audioconnect",
       "features": [
@@ -2248,6 +2263,36 @@
         "triple": [
           2,
           7,
+          255
+        ]
+      }
+    },
+    {
+      "name": "HONOR Earbuds 3 Pro",
+      "id": "IRO-T10",
+      "form": "EARBUDS",
+      "source": "user_recording",
+      "features": [
+        "modern_battery",
+        "anc",
+        "honor_levels",
+        "double",
+        "wear",
+        "fit",
+        "hold_both",
+        "multipoint_swapped",
+        "honor_find",
+        "honor_peers"
+      ],
+      "aliases": [
+        "HONOR Earbuds 3 Pro"
+      ],
+      "gestures": {
+        "double": [
+          1,
+          2,
+          7,
+          0,
           255
         ]
       }

@@ -28,7 +28,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## EarFun models
 
-PairFree knows 26 EarFun models. No model of this brand has been tried on real earbuds with PairFree yet; support comes from the brand's own app and reports.
+PairFree knows 27 EarFun models. No model of this brand has been tried on real earbuds with PairFree yet; support comes from the brand's own app and reports.
 
 EarFun support is read from EarFun's own app and checked against Gadgetbridge's EarFun support. It has not been tried with PairFree yet.
 
@@ -37,7 +37,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 ## What works on each EarFun model
 
 <div style="overflow-x:auto">
-26 models by their Bluetooth name, from EarFun's own app. 8 of them are on chips whose own protocol PairFree does not cover yet; PairFree does not list those among the paired earbuds.
+27 models by their Bluetooth name, from EarFun's own app. 9 of them are on chips whose own protocol PairFree does not cover yet; PairFree does not list those among the paired earbuds.
 
 <b>Tested</b>: tried with PairFree. <b>Not tested</b>: from EarFun's app alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
 
@@ -62,6 +62,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>EarFun Clip 2</td><td><code>CW200</code></td><td>Earbuds</td><td>—</td><td>game mode, two devices, voice prompt volume, volume limit, find the earbuds, auto power-off, 10-band EQ with presets, touch controls with call gestures (can be turned off), sound quality (LDAC), voice prompt language, power off</td><td>Not tested</td></tr>
 <tr><td>EarFun Free 1S</td><td><code>TW100</code></td><td>Earbuds</td><td>—</td><td>—</td><td>Not yet (ZhongKe)</td></tr>
 <tr><td>EarFun Free 2S</td><td><code>TW101S</code></td><td>Earbuds</td><td>—</td><td>game mode, 6-band EQ with presets, touch controls, restart</td><td>Not tested</td></tr>
+<tr><td>EarFun Free Pro 2</td><td></td><td>Earbuds</td><td>—</td><td>—</td><td>Not yet (Airoha (the serial service 0099-AABBCCDDEEFF; issue #398))</td></tr>
 <tr><td>EarFun Free Pro 3</td><td><code>TW400</code></td><td>Earbuds</td><td>ANC (standard, wind), ambient (full)</td><td>game mode, two devices, microphone, voice prompt volume, find the earbuds, 10-band EQ with presets, touch controls (can be turned off), sound quality (aptX, aptX Adaptive), restart</td><td>Not tested</td></tr>
 <tr><td>EarFun OpenJump</td><td><code>OW100</code>, <code>OW100_NEW</code></td><td>Earbuds</td><td>—</td><td>game mode, two devices, spatial audio, voice prompt volume, volume limit, find the earbuds, auto power-off, 10-band EQ with presets, touch controls (can be turned off), sound quality (LDAC), voice prompt language, power off</td><td>Not tested</td></tr>
 <tr><td>EarFun Tune Pro</td><td><code>HP220</code></td><td>Headphones</td><td>ANC (ANC 1, ANC 2, wind), ambient</td><td>game mode, two devices, spatial audio, voice prompt volume, auto power-off, 10-band EQ with presets, button controls, voice prompt language</td><td>Not tested</td></tr>
@@ -110,7 +111,14 @@ PairFree controls earbuds of other brands too:
 - [Fairphone](https://omega-destroyer.github.io/PairFree/open-source-fairbuds-app/)
 - [Moondrop](https://omega-destroyer.github.io/PairFree/open-source-moondrop-app/)
 - [Huawei and Honor](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
-- [OnePlus and OPPO](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
+- [OnePlus, OPPO and realme](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
+- [Yandex](https://omega-destroyer.github.io/PairFree/open-source-yandex-app/)
+- [Beyerdynamic](https://omega-destroyer.github.io/PairFree/open-source-beyerdynamic-app/)
+- [Teufel](https://omega-destroyer.github.io/PairFree/open-source-teufel-app/)
+- [Motorola](https://omega-destroyer.github.io/PairFree/open-source-motorola-app/)
+- [KZ](https://omega-destroyer.github.io/PairFree/open-source-kz-app/)
+- [Xiaomi](https://omega-destroyer.github.io/PairFree/open-source-xiaomi-app/)
+- [TOZO](https://omega-destroyer.github.io/PairFree/open-source-tozo-app/)
 
 ---
 

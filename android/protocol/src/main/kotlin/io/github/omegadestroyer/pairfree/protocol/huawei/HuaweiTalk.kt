@@ -39,6 +39,7 @@ public class HuaweiTalk(private val product: HuaweiProduct, clock: () -> HuaweiC
     }
     private val reportOnly = product.has("report_only")
     private val peers = HuaweiPeers()
+    private val honorPeers = HonorPeers()
     private var refreshPeers = false
     private var fit: FitResult? = null
     private var fitLeft: FitResult.Fit? = null
@@ -85,9 +86,11 @@ public class HuaweiTalk(private val product: HuaweiProduct, clock: () -> HuaweiC
             add(HuaweiScenes.SLEEP_QUERY)
         }
         if (product.has("find")) addAll((0..1).map { huaweiWrite(HuaweiCommand.RING_STATE, 1 to it) })
+        if (product.has("honor_find")) add(huaweiRead(HuaweiCommand.HONOR_FIND_STATE, 1, 2))
         if (product.has("language")) add(huaweiRead(HuaweiCommand.LANGUAGE_READ, 1, 2, 3))
         if (product.mayHaveEq && !product.has("eq_write_only")) add(huaweiRead(HuaweiCommand.EQ_READ, 2))
         if (product.has("multipoint")) add(huaweiRead(HuaweiCommand.PEER_LIST, 1))
+        if (product.has("honor_peers")) add(huaweiRead(HuaweiCommand.HONOR_PEER_LIST, 1))
     }
 
     override val pacing: Pacing = Pacing(replyMs = 650, gapMs = 35)
@@ -178,7 +181,7 @@ public class HuaweiTalk(private val product: HuaweiProduct, clock: () -> HuaweiC
             if (HuaweiCommand.PAIR_NEW_READ in reports) add(SettingGroup("other", SettingTab.DEVICE, listOf(Setting.Action(PAIR_NEW))))
             val modes = scenes?.rows().orEmpty()
             if (modes.isNotEmpty()) add(SettingGroup("hw_scenario", SettingTab.HOME, modes))
-            val hosts = peers.rows()
+            val hosts = peers.rows() + honorPeers.rows()
             if (hosts.isNotEmpty()) add(SettingGroup("hw_peers", SettingTab.DEVICE, hosts))
             val languages = languages()
             if (languages.isNotEmpty()) {
@@ -297,12 +300,23 @@ public class HuaweiTalk(private val product: HuaweiProduct, clock: () -> HuaweiC
                     pinchReports[slot] = packet
                     changed = true
                 }
+            } else if ((op == HuaweiCommand.HONOR_FIND_STATE || op == HuaweiCommand.HONOR_FIND_EVENT) && product.has("honor_find")) {
+                // Tag 1 the left earbud, tag 2 the right; 1 while it rings (the read and the push have the same layout).
+                val left = packet.scalar(1)
+                val right = packet.scalar(2)
+                if (left in 0..1 && right in 0..1) {
+                    ringing[0] = left == 1
+                    ringing[1] = right == 1
+                    changed = true
+                }
             } else if (op == HuaweiCommand.RING_STATE && product.has("find")) {
                 val data = packet.field(2)
                 if (data?.size == 2 && data[0].toInt() in 0..1 && data[1].toInt() in 0..1) {
                     ringing[data[0].toInt()] = data[1].toInt() == 0
                     changed = true
                 }
+            } else if (op == HuaweiCommand.HONOR_PEER_LIST && product.has("honor_peers")) {
+                if (honorPeers.receive(packet)) changed = true
             } else if (op == HuaweiCommand.PEER_LIST && product.has("multipoint")) {
                 if (peers.receive(packet)) changed = true
             } else if (op == HuaweiCommand.FIT_RESULT && hasFit) {
@@ -365,6 +379,8 @@ public class HuaweiTalk(private val product: HuaweiProduct, clock: () -> HuaweiC
     }
 
     private fun noiseLevels(mode: Int?): Map<Int, String> = when {
+        // HONOR AI Space's levels on the Earbuds 3 Pro (issue #443, the user's recording): Cozy 0, Moderate 1, Ultra 2, Intelligent 3.
+        mode == 1 && product.has("honor_levels") -> mapOf(0 to "hw_cozy", 1 to "hw_moderate", 2 to "hw_ultra", 3 to "hw_intelligent")
         mode == 1 && product.has("alt_levels") -> mapOf(1 to "hw_dynamic", 0 to "hw_cozy", 2 to "hw_general", 3 to "hw_ultra")
         mode == 1 && product.has("anc_levels") -> buildMap {
             if (product.has("dynamic")) put(3, if (product.name == "FreeBuds Pro 5") "hw_dual_engine" else "hw_dynamic")
@@ -414,7 +430,12 @@ public class HuaweiTalk(private val product: HuaweiProduct, clock: () -> HuaweiC
     override fun set(command: Command, value: Int): List<HuaweiPacket>? {
         val read = activeNoiseRead() ?: return null
         if (command != Command.ANC_MODE || !state.supports(command) || value !in product.noiseModes) return null
-        val data = if (read == HuaweiCommand.NOISE_READ) byteArrayOf(value.toByte(), 0xff.toByte()) else byteArrayOf(value.toByte())
+        val data = when {
+            read != HuaweiCommand.NOISE_READ -> byteArrayOf(value.toByte())
+            // HONOR's app writes the level too: the one in use for noise cancelling, and 2 for the other two modes (issue #443).
+            product.has("honor_levels") -> byteArrayOf(value.toByte(), if (value == 1) (reports[HuaweiCommand.NOISE_READ]?.field(1)?.getOrNull(0)?.toInt()?.takeIf { it in 0..3 } ?: 0).toByte() else 2)
+            else -> byteArrayOf(value.toByte(), 0xff.toByte())
+        }
         return respond(huaweiPacket(HuaweiCommand.NOISE_SET, listOf(HuaweiTlv(1, data))), read)
     }
 
@@ -452,6 +473,11 @@ public class HuaweiTalk(private val product: HuaweiProduct, clock: () -> HuaweiC
             readBacks = eqReadBack()
             return listOf(HuaweiCustomEq.delete(HuaweiCommand.EQ_SET, slot))
         }
+        if (change is SettingChange.Choice && product.has("honor_peers") && (key == HuaweiPeers.CONNECT || key == HuaweiPeers.DISCONNECT)) {
+            val write = honorPeers.change(key, change.option) ?: return null
+            readBacks = opening.filter { it.op == HuaweiCommand.HONOR_PEER_LIST }
+            return listOf(write)
+        }
         if (change is SettingChange.Choice && key in HuaweiPeers.KEYS) {
             val write = peers.change(key, change.option) ?: return null
             // The change shows in the list a moment later; the earbuds also say when it has.
@@ -482,6 +508,10 @@ public class HuaweiTalk(private val product: HuaweiProduct, clock: () -> HuaweiC
         if (change is SettingChange.Press) {
             val side = when (key) { "hw_ring_left" -> 0; "hw_ring_right" -> 1; else -> return null }
             val isRinging = ringing[side] ?: return null
+            if (product.has("honor_find")) {
+                readBacks = listOf(huaweiRead(HuaweiCommand.HONOR_FIND_STATE, 1, 2))
+                return listOf(huaweiWrite(HuaweiCommand.HONOR_FIND, 1 to side + 1, 2 to if (isRinging) 0 else 1))
+            }
             readBacks = listOf(huaweiWrite(HuaweiCommand.RING_STATE, 1 to side))
             return listOf(huaweiPacket(HuaweiCommand.RING, listOf(HuaweiTlv(1, byteArrayOf(side.toByte(), if (isRinging) 1 else 0)))))
         }
@@ -526,7 +556,7 @@ public class HuaweiTalk(private val product: HuaweiProduct, clock: () -> HuaweiC
             row is Setting.Choice && change is SettingChange.Choice -> control.options(report).entries.firstOrNull { it.value == change.option }?.key
             else -> null
         } ?: return null
-        return respond(huaweiWrite(control.write, *control.writeTags.map { it to value }.toTypedArray()), control.read)
+        return respond(huaweiWrite(control.write, *(control.writeTags.map { it to value } + control.fixedTags.toList()).toTypedArray()), control.read)
     }
 
     private fun languageWrite(locale: String): HuaweiPacket = huaweiPacket(HuaweiCommand.LANGUAGE_SET, buildList {
@@ -549,6 +579,7 @@ public class HuaweiTalk(private val product: HuaweiProduct, clock: () -> HuaweiC
         val mode = state.number(Command.ANC_MODE)
         return when (packet.op) {
             HuaweiCommand.PEER_PREFERRED, HuaweiCommand.PEER_EXECUTE -> peers.allows(packet)
+            HuaweiCommand.HONOR_PEER_EXECUTE -> product.has("honor_peers") && honorPeers.allows(packet)
             HuaweiCommand.LIGHT -> lights != null && packet.fields.size == 1 && packet.field(2)?.let {
                 it.size == 4 && it[0].toInt() == 0 && it[1].toInt() in 0..1 && it[2].toInt() == 1 && it[3].toInt() in 0..1
             } == true
@@ -562,7 +593,9 @@ public class HuaweiTalk(private val product: HuaweiProduct, clock: () -> HuaweiC
                 if (packet.fields.size != 1 || mode == null || data.isEmpty()) return false
                 val next = data[0].toInt()
                 next in product.noiseModes && when (activeNoiseRead()) {
-                    HuaweiCommand.NOISE_READ -> data.size == 2 && ((data[1].toInt() == -1) || (next == mode && data[1].toInt() in noiseLevels(mode)))
+                    HuaweiCommand.NOISE_READ -> data.size == 2 && if (product.has("honor_levels")) {
+                        if (next == 1) data[1].toInt() in noiseLevels(1) else data[1].toInt() == 2
+                    } else ((data[1].toInt() == -1) || (next == mode && data[1].toInt() in noiseLevels(mode)))
                     HuaweiCommand.LEGACY_NOISE_READ -> data.size == 1
                     else -> false
                 }
@@ -582,6 +615,8 @@ public class HuaweiTalk(private val product: HuaweiProduct, clock: () -> HuaweiC
                     HEAD_ACTIONS.values.any { tags == listOf(1, it) && report.scalar(it) != null && packet.scalar(it) in HEAD_CHOICES }
             }
             HuaweiPinch.WRITE -> pinchReports.any { (slot, report) -> slot.allows(packet, report) }
+            HuaweiCommand.HONOR_FIND -> product.has("honor_find") && packet.fields.map(HuaweiTlv::tag) == listOf(1, 2) &&
+                packet.scalar(1) in 1..2 && packet.scalar(2) in 0..1 && ringing[packet.scalar(1)!! - 1] != null
             HuaweiCommand.RING -> packet.fields.map(HuaweiTlv::tag) == listOf(1) && packet.field(1)?.let {
                 it.size == 2 && ringing[it[0].toInt()] != null && it[1].toInt() in 0..1
             } == true
@@ -592,9 +627,9 @@ public class HuaweiTalk(private val product: HuaweiProduct, clock: () -> HuaweiC
             }
             else -> controls.any { control ->
                 val report = reports[control.read] ?: return@any false
-                if (control.write != packet.op || control.row(report) == null || packet.fields.map(HuaweiTlv::tag) != control.writeTags) return@any false
+                if (control.write != packet.op || control.row(report) == null || packet.fields.map(HuaweiTlv::tag) != control.writeTags + control.fixedTags.keys) return@any false
                 val value = packet.scalar(control.writeTags.first()) ?: return@any false
-                control.writeTags.all { packet.scalar(it) == value } &&
+                control.writeTags.all { packet.scalar(it) == value } && control.fixedTags.all { (tag, fixed) -> packet.scalar(tag) == fixed } &&
                     if (control.choices.isEmpty()) value in 0..1 else value in control.options(report)
             }
         }
@@ -692,7 +727,7 @@ public class HuaweiTalk(private val product: HuaweiProduct, clock: () -> HuaweiC
         val fitEnd = huaweiRead(HuaweiCommand.FIT_SET, 3)
         val HEAD_ACTIONS = mapOf("hw_nod" to 3, "hw_shake" to 4)
         val HEAD_CHOICES = mapOf(0 to "hw_gesture_off", 1 to "hw_answer_call", 2 to "hw_reject_call")
-        val VERSION_NUMBER = Regex("^[vV]?[0-9]{1,4}(?:\\.[0-9]{1,4}){1,4}(?![.0-9])")
+        val VERSION_NUMBER = Regex("(?<![0-9.])[vV]?[0-9]{1,4}(?:\\.[0-9]{1,4}){1,4}(?![.0-9])")
         val LOCALE = Regex("[a-zA-Z]{2,3}([-_][a-zA-Z0-9]{2,8}){0,3}")
         val STANDARD_PRESETS = mapOf(1 to "Default", 2 to "Bass boost", 3 to "Treble boost", 9 to "Voices")
 

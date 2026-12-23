@@ -1,7 +1,9 @@
 # Huawei and Honor devices
 
-PairFree is a free, open-source app that controls Huawei and Honor audio devices without HUAWEI Audio Connect or AI Life. **No Huawei or Honor product has been tried with PairFree yet**: nobody on the
-project owns one, so every model relies on reports from people who do.
+PairFree is a free, open-source app that controls Huawei and Honor audio devices without HUAWEI Audio Connect or AI Life. **The HUAWEI Eyewear 2
+(firmware 5.0.0.178) has been tried with PairFree on Linux**: it connected, showed its battery, gestures and device settings, and gave the
+[device report](../../data/huawei/reports/HUAWEI_Eyewear_2_5.0.0.178.txt). Only reads were tried; no setting was changed. Every other model relies on
+reports from people who own one.
 
 The earbuds, speaker or glasses must already be paired in the phone's or PC's Bluetooth settings. A setting appears only once the device has answered
 for it, so firmware decides what you see.
@@ -74,7 +76,7 @@ addresses.
 <tr><td>FreeLace</td><td>Catalogue entry</td><td>Catalogue</td><td>Catalogue only</td></tr>
 <tr><td>FreeLace Lite</td><td>Battery, Device settings</td><td>Catalogue</td><td>Awaiting PairFree hardware test</td></tr>
 <tr><td>FreeBuds Lite</td><td>Catalogue entry</td><td>Catalogue</td><td>Catalogue only</td></tr>
-<tr><td>HUAWEI Eyewear 2</td><td>Battery, Gestures, Device settings</td><td>Catalogue</td><td>Awaiting PairFree hardware test</td></tr>
+<tr><td><a href="../../data/huawei/reports/HUAWEI_Eyewear_2_5.0.0.178.txt">HUAWEI Eyewear 2</a></td><td>Battery, Gestures, Device settings</td><td>Catalogue</td><td>Tested</td></tr>
 <tr><td>HUAWEI Eyewear 3</td><td>Catalogue entry</td><td>Catalogue</td><td>Catalogue only</td></tr>
 <tr><td>HUAWEI Sound</td><td>Catalogue entry</td><td>Catalogue</td><td>Catalogue only</td></tr>
 <tr><td>HUAWEI Sound X</td><td>Catalogue entry</td><td>Catalogue</td><td>Catalogue only</td></tr>
@@ -82,8 +84,10 @@ addresses.
 <tr><td>FreeBuds 4E (open fit)</td><td>Battery, Gestures</td><td>Public research</td><td>Awaiting PairFree hardware test</td></tr>
 <tr><td>W Buds 2</td><td>Battery, Noise control, Gestures</td><td>Public research</td><td>Awaiting PairFree hardware test</td></tr>
 <tr><td>W Buds</td><td>Battery, Noise control, Gestures</td><td>Public research</td><td>Awaiting PairFree hardware test</td></tr>
+<tr><td>HONOR Earbuds X9</td><td>Catalogue entry</td><td>Catalogue</td><td>Catalogue only</td></tr>
 <tr><td>HONOR Earbuds 2 Lite</td><td>Battery</td><td>Catalogue</td><td>Awaiting PairFree hardware test</td></tr>
 <tr><td>HUAWEI Eyewear (2022)</td><td>Battery, Gestures, Device settings</td><td>Catalogue</td><td>Awaiting PairFree hardware test</td></tr>
 <tr><td>FreeBuds A1</td><td>Battery, Gestures, Device settings</td><td>Catalogue</td><td>Awaiting PairFree hardware test</td></tr>
+<tr><td>HONOR Earbuds 3 Pro</td><td>Battery, Noise control, Gestures, Device settings</td><td>Catalogue</td><td>Awaiting PairFree hardware test</td></tr>
 </table>
 <!-- huawei-table:end -->

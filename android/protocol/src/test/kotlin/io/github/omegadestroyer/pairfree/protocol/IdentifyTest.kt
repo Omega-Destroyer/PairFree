@@ -1,6 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol
 
 import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusModels
+import io.github.omegadestroyer.pairfree.protocol.beyerdynamic.BeyerModels
 import io.github.omegadestroyer.pairfree.protocol.cambridge.CambridgeModels
 import io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserModels
 
@@ -45,11 +46,26 @@ class IdentifyTest {
                     Maker.JABRA -> assertEquals(model, JabraModels.fromName(name)?.name, name)
                     Maker.SKULLCANDY -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.skullcandy.SkullcandyModels.fromName(name)?.name, name)
                     Maker.BASEUS -> assertEquals(model, BaseusModels.fromName(name)?.name, name)
+                    Maker.BEYERDYNAMIC -> assertEquals(model, BeyerModels.fromName(name)?.name, name)
                     Maker.SENNHEISER -> assertEquals(model, SennheiserModels.fromName(name)?.name ?: io.github.omegadestroyer.pairfree.protocol.sennheiser.Gaia2Models.fromName(name)?.name ?: io.github.omegadestroyer.pairfree.protocol.sennheiser.NautilusModels.fromName(name)?.name, name)
+                    Maker.YANDEX -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.yandex.YandexModels.fromName(name)?.name, name)
+                    Maker.TEUFEL -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.teufel.TeufelModels.fromName(name)?.name, name)
+                    Maker.MOTOROLA -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.motorola.MotorolaModels.fromName(name)?.name, name)
+                    Maker.KZ -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.kz.KzModels.fromName(name)?.name, name)
+                    Maker.XIAOMI -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.xiaomi.XiaomiModels.fromName(name)?.name, name)
+                    Maker.TOZO -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.tozo.TozoModels.fromName(name)?.name, name)
                     else -> error("no model check for $want")
                 }
             }
         }
+    }
+
+    /** A brand word is a whole word of the name: one glued to other letters is no brand's, unless the table lists that word (BoseRom, issue #400). */
+    @Test
+    fun brandWordsAreWholeWords() {
+        assertEquals(Maker.BOSE, Identify.maker("LE-BoseRom", emptyList()))
+        assertEquals(Maker.BOSE, Identify.maker("Bose QC Earbuds", emptyList()))
+        for (name in listOf("Sonya", "Nothingness", "JBLX", "Boser", "QCYZ")) assertEquals(null, Identify.maker(name, emptyList()), name)
     }
 
     /** Every Skullcandy product, with the brand word in front, is Skullcandy's (its own names are too generic to stand alone: Mod, Rail, Dime). */
@@ -88,5 +104,12 @@ class IdentifyTest {
             }
         }
         assertEquals(emptyList<String>(), wrong)
+    }
+
+    /** Issue #393: a renamed T13 ANC 2 lists only the standard services and Airoha's serial alternative, so no brand claims it; the scan for renamed earbuds (AdvertPlacementTest) places it. */
+    @Test
+    fun aRenamedQcyWithOnlyStandardServicesIsNotClaimed() {
+        val services = listOf("0000110b-0000-1000-8000-00805f9b34fb", "0000111e-0000-1000-8000-00805f9b34fb", "fe010000-1234-5678-abcd-00805f9b34fb")
+        assertEquals(null, Identify.maker("French Quack", services))
     }
 }

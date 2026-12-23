@@ -1,5 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol.moondrop
 
+import io.github.omegadestroyer.pairfree.protocol.PickedFiles
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
@@ -254,6 +256,49 @@ class MoondropSessionTest {
     }
 
     @Test
+    fun headTrackingIsThreeStatesTheAppsFixedThirtyDegreeAndFullAngle() {
+        val s = with(0x12)
+        s.feed("001d2503 02".bytes())
+        val row = s.groups.flatMap { it.settings }.first { it.key == "moondrop_head_tracking" } as Setting.Choice
+        assertEquals(listOf("fixed", "track_30", "full_angle"), row.options)
+        assertEquals("full_angle", row.value)
+        assertEquals(listOf("001d240401"), s.change(SettingChange.Choice("moondrop_head_tracking", "track_30"))!!.map { it.hex() })
+        assertEquals(listOf("001d240400"), s.change(SettingChange.Choice("moondrop_head_tracking", "fixed"))!!.map { it.hex() })
+    }
+
+    @Test
+    fun theShutdownStandbyAndMultipointTimersAreReadAndWritten() {
+        val s = with(20, 25)
+        // POWER_TIMEOUT (feature 25): read 1 and 3 answer enabled then minutes; a write carries the same two bytes.
+        s.feed("001d3301 01 14".bytes())
+        s.feed("001d3303 00 0f".bytes())
+        s.feed("001d2903 02".bytes())
+        fun choice(key: String) = s.groups.flatMap { it.settings }.first { it.key == key } as Setting.Choice
+        assertEquals("min_20", choice("moondrop_power_off_timer").value)
+        assertEquals("off", choice("moondrop_standby_timer").value)
+        assertEquals("min_10", choice("moondrop_multipoint_timeout").value)
+        assertEquals(listOf("001d3204010a"), s.change(SettingChange.Choice("moondrop_standby_timer", "min_10"))!!.map { it.hex() })
+        // Off keeps the minutes the earbuds last reported.
+        assertEquals(listOf("001d32020014"), s.change(SettingChange.Choice("moondrop_power_off_timer", "off"))!!.map { it.hex() })
+        assertEquals(listOf("001d280403"), s.change(SettingChange.Choice("moondrop_multipoint_timeout", "min_30"))!!.map { it.hex() })
+    }
+
+    @Test
+    fun theConnectedPhonesAreListedAndOneCanBeDisconnectedByItsAddress() {
+        val s = with(20)
+        // Command 5: how many phones, the six address bytes, the name; command 6 the second one.
+        s.feed("001d2905 02 aabbccddeeff".bytes() + "Phone A".encodeToByteArray())
+        s.feed("001d2906 02 112233445566".bytes() + "Phone B".encodeToByteArray())
+        val rows = s.groups.first { it.key == "sources" }.settings
+        assertEquals(listOf(Setting.Information("moondrop_source_1", "Phone A"), Setting.Action("moondrop_source_1_disconnect"), Setting.Information("moondrop_source_2", "Phone B"), Setting.Action("moondrop_source_2_disconnect")), rows)
+        assertEquals(listOf("001d2807112233445566"), s.change(SettingChange.Press("moondrop_source_2_disconnect"))!!.map { it.hex() })
+        assertEquals(listOf("001d2805", "001d2806"), s.takeReadBacks().map { it.hex() })
+        // A count of zero empties the slot.
+        s.feed("001d2906 00 000000000000".bytes())
+        assertEquals(2, s.groups.first { it.key == "sources" }.settings.size)
+    }
+
+    @Test
     fun ancV2UsesItsOwnFeatureAndTheSameModeBytes() {
         val s = with(0x20)
         s.feed("001d4103 02".bytes())
@@ -322,9 +367,9 @@ class MoondropSessionTest {
         assertNull(MoondropModels.fromName("MOONDROP MM3A"))
         // The Audio Curation table is a model's own: only the Space Travel 2 and the Golden Ages 2 have one.
         assertEquals(listOf("Moondrop Golden Ages 2", "Space Travel 2"), MoondropModels.ALL.filter { it.curation.isNotEmpty() }.map { it.name }.sorted())
-        // Never sent: the power-off timers, the firmware feature, the storage feature.
+        // Never sent: the firmware feature, the storage feature. The shutdown and standby timers (feature 25) are settings the app offers, so they are allowed.
         val s = MoondropSession(null)
-        for (no in listOf("001d3201", "001d3203", "001d0c01", "001d3a01 00", "001d0c02")) assertFalse(s.allowed(no.bytes()), no)
+        for (no in listOf("001d0c01", "001d3a01 00", "001d3a02 00", "001d3a03 00", "001d0c02")) assertFalse(s.allowed(no.bytes()), no)
     }
 
     @Test
@@ -360,6 +405,27 @@ class MoondropSessionTest {
         assertEquals(listOf("001d0a050101"), s.takeOutbox().map { it.hex() })
         // A reply that is not a whole number of records is ignored.
         s.feed("001d0b05 00 01 0010 0064".bytes())
+        assertEquals(listOf(100, 1000), s.bandEq.eqBandsHz)
+    }
+
+    @Test
+    fun theEqualizersFrequencyAndQCanBeChosenAndUnmovedBandsAreWrittenAsReported() {
+        val s = with(0x05)
+        s.feed("001d0b00 01".bytes())
+        s.feed("001d0b01 03 01 02 03".bytes())
+        s.feed("001d0b02 02".bytes())
+        s.feed("001d0b04 02".bytes())
+        s.takeOutbox()
+        s.feed("001d0b05 00 01 0010 0064 1000 0d 003c 03e8 0800 0d ffc4".bytes())
+        // The bands the earbuds first reported are the defaults; a later read does not replace them.
+        assertEquals(listOf(100, 1000), s.bandEq.eqBaseBands.map { it.hz })
+        assertEquals(listOf(1.0, 0.5), s.bandEq.eqBaseBands.map { it.q })
+        assertTrue(s.bandEq.eqTuning != null)
+        val base = s.bandEq.eqBaseBands.map { EqBandTune(it.hz, it.q) }
+        assertEquals(s.bandEq.eqCustomFrames(listOf(3, -2))!!.map { it.hex() }, s.bandEq.eqTunedFrames(listOf(3.0, -2.0), base, 0)!!.map { it.hex() })
+        // Band two to 2000 Hz (07d0) and Q 2 (2000); band one, its filter and the gains stay.
+        val frames = s.bandEq.eqTunedFrames(listOf(3.0, -2.0), listOf(base[0], EqBandTune(2000, 2.0)), 0)!!.map { it.hex() }
+        assertEquals("001d0a06 00 01 0010 0064 1000 0d 00b4 07d0 2000 0d ff88".replace(" ", ""), frames[0])
         assertEquals(listOf(100, 1000), s.bandEq.eqBandsHz)
     }
 
@@ -422,8 +488,8 @@ class MoondropSessionTest {
         assertTrue((s.groups.first { it.key == "sleep_sounds" }.settings[0] as Setting.Toggle).on)
         s.feed("001d3b32 00 02 4142 0000 02".bytes())
         assertFalse((s.groups.first { it.key == "sleep_sounds" }.settings[0] as Setting.Toggle).on)
-        // Never sent: delete, format, the file upload.
-        for (no in listOf("001d3a20 00", "001d3a21", "001d3a01 00", "001d3a02 00", "001d3a03 00")) assertFalse(s.allowed(no.bytes()), no)
+        // Never sent: delete and format (the upload's commands are sent only by an upload).
+        for (no in listOf("001d3a20 00", "001d3a21")) assertFalse(s.allowed(no.bytes()), no)
     }
 
     @Test
@@ -439,23 +505,74 @@ class MoondropSessionTest {
         assertEquals("left_single", rows[0].value)
         assertEquals("none", rows[1].value)
         assertEquals("right_double", rows[2].value)
-        assertEquals(15, rows[0].options.size)
+        assertEquals(16, rows[0].options.size, "the fifteen ear and gesture pairs and nothing")
+        assertEquals("none", rows[0].options.first())
         // Giving the volume-up action the left earbud's long press of three seconds (0x15) keeps the leading byte and the other slots.
         assertEquals(listOf("001d0603 01 11 00 22 15 00 00 00 00 00 00 00".replace(" ", "").let { "001d0203" + "011100221500000000000000" }), s.change(SettingChange.Choice("moondrop_legacy_volume_up", "left_hold3"))!!.map { it.hex() })
         assertEquals(listOf("001d0202"), s.takeReadBacks().map { it.hex() })
         // Both earbuds is 0x30; an assignment that is not an ear and a gesture is refused.
         assertEquals(listOf("001d0203011100223500000000000000"), s.change(SettingChange.Choice("moondrop_legacy_volume_up", "both_hold3"))!!.map { it.hex() })
-        assertNull(s.change(SettingChange.Choice("moondrop_legacy_volume_up", "none")))
+        assertNull(s.change(SettingChange.Choice("moondrop_legacy_volume_up", "left_dance")))
         assertNull(s.change(SettingChange.Choice("moondrop_legacy_dance", "left_single")))
         // The restore button shows once the current set differs from the default and sends the default.
         assertTrue(s.groups.any { it.key == "touch_default" })
         assertEquals(listOf("001d0203011100220000000000000000"), s.change(SettingChange.Press("moondrop_touch_default"))!!.map { it.hex() })
         assertFalse(s.groups.any { it.key == "touch_default" })
+        // Nothing is the byte 0 (the app's own "nothing", issue #104): the first action loses its left single click.
+        assertEquals(listOf("001d0203010000220000000000000000"), s.change(SettingChange.Choice("moondrop_legacy_pause_play", "none"))!!.map { it.hex() })
+        assertEquals("none", (s.groups.first { it.key == "legacy_touch" }.settings.first() as Setting.Choice).value)
         // A product with Touch V2 does not get the legacy rows.
         val v2 = with(0x01, 0x16)
         v2.feed("001d2d02 12 33 00 44 75".bytes())
         v2.feed("001d0302 01 11 00 22 00 00 00 00 00 00 00 00".bytes())
         assertTrue(v2.groups.none { it.key == "legacy_touch" })
+    }
+
+    @Test
+    fun theSpaceTravel2HasNoVolumeActionsInItsLegacyTouch() {
+        // Issue #104: its owner finds no volume control in Moondrop's app and PairFree's two volume actions did nothing.
+        val s = MoondropSession(model)
+        s.feed("000a8300 00 03 03 00".bytes())
+        s.takeOutbox()
+        s.feed("001d0101 00 0101".bytes())
+        s.takeOutbox()
+        s.feed("001d0301 01 11 00 22 00 00 00 00 00 00 00 00".bytes())
+        s.feed("001d0302 01 11 00 22 00 00 00 00 00 00 00 00".bytes())
+        val keys = s.groups.first { it.key == "legacy_touch" }.settings.map { it.key }
+        assertEquals(9, keys.size)
+        assertTrue(keys.none { it.endsWith("volume_up") || it.endsWith("volume_down") })
+        assertNull(s.change(SettingChange.Choice("moondrop_legacy_volume_up", "left_single")))
+        // Another product keeps all eleven.
+        val pill = MoondropSession(MoondropModels.ALL.first { it.name == "MOONDROP PILL" })
+        pill.feed("000a8300 00 03 03 00".bytes())
+        pill.takeOutbox()
+        pill.feed("001d0101 00 0101".bytes())
+        pill.takeOutbox()
+        pill.feed("001d0301 01 11 00 22 00 00 00 00 00 00 00 00".bytes())
+        pill.feed("001d0302 01 11 00 22 00 00 00 00 00 00 00 00".bytes())
+        assertEquals(11, pill.groups.first { it.key == "legacy_touch" }.settings.size)
+    }
+
+    @Test
+    fun theSoundTabOpensWhenTheEqualizerRepliesArrive() {
+        // The Pill's report (issue #108, data/moondrop/reports/PILL_1.6.0.txt): present, six presets, five bands with a pre-gain. The session's eq key stayed null, so the Sound tab never opened.
+        val s = MoondropSession(MoondropModels.ALL.first { it.name == "MOONDROP PILL" })
+        s.feed("000a8300 00 03 03 00".bytes())
+        s.takeOutbox()
+        s.feed("001d0101 00 0501".bytes())
+        s.takeOutbox()
+        assertNull(s.eq)
+        s.feed("001d0b00 01".bytes())
+        s.feed("001d0b01 06 00 01 02 03 04 3f".bytes())
+        s.feed("001d0b02 3f".bytes())
+        s.feed("001d0b04 05".bytes())
+        assertNull(s.eq, "no bands yet")
+        s.takeOutbox()
+        s.feed("001d0b05 0004ff46002d6b330000b405dc8b3300ffbe1bbc30000000b41d700b4f0000001f400b4f000000".bytes())
+        assertTrue(s.bandEq.available)
+        assertEquals(listOf(45, 220, 1000, 3000, 8000).size, s.bandEq.eqBandsHz.size)
+        assertEquals(s.bandEq.eqBandsHz to s.bandEq.eqPresetNames, s.eq)
+        assertEquals("Preset 63", s.bandEq.eqReport!!.preset)
     }
 
     @Test
@@ -473,6 +590,109 @@ class MoondropSessionTest {
         assertEquals(listOf("001d1c01"), s.takeReadBacks().map { it.hex() })
     }
 
+    private fun upload(): MoondropSession {
+        val s = with(0x1d)
+        s.feed("001d3b32 ff 00 0000 01".bytes())
+        s.feed(("001d3b10 00 02 0000 04 " + "7261696e" + " 0100 05 " + "6f6365616e").bytes())
+        s.feed(("001d3b10 01 01 0200 04 " + "77696e64").bytes())
+        return s
+    }
+
+    private fun pick(name: String, size: Int): String = PickedFiles.hold(name, ByteArray(size) { it.toByte() })
+
+    @Test
+    fun anMp3IsUploadedToTheEarbudsInChunksWithItsCrcAndTheListsAreReadAgain() {
+        val s = upload()
+        assertTrue((s.groups.first { it.key == "sleep_sounds" }.settings.first { it.key == "moondrop_upload" } as Setting.Pick).enabled)
+        // The lowest file index no list names (0, 1 and 2 are taken), the size, the name; then the earbuds' session (9) and chunk size (32).
+        val start = s.change(SettingChange.Choice("moondrop_upload", pick("/music/My Rain.mp3", 100)))!!.map { it.hex() }
+        assertEquals(listOf("001d3a01" + "0300" + "64000000" + "0b" + "4d7920526169" + "6e2e6d7033"), start)
+        assertEquals("uploading", s.uploadStatus)
+        s.feed("001d3b01 00 00 0900 2000 00 00 00 00 00".bytes())
+        val data = ByteArray(100) { it.toByte() }
+        fun chunk(seq: Int, offset: Int, length: Int) =
+            "001d3a02" + "0300" + "0900" + "%02x00".format(seq) + "%02x000000".format(offset) + "%02x00".format(length) + data.copyOfRange(offset, offset + length).hex()
+        assertEquals(listOf(chunk(0, 0, 32)), s.takeOutbox().map { it.hex() })
+        s.feed("001d3b02 00".bytes())
+        assertEquals(listOf(chunk(1, 32, 32)), s.takeOutbox().map { it.hex() })
+        s.feed("001d3b02 00".bytes())
+        assertEquals(listOf(chunk(2, 64, 32)), s.takeOutbox().map { it.hex() })
+        s.feed("001d3b02 00".bytes())
+        assertEquals(listOf(chunk(3, 96, 4)), s.takeOutbox().map { it.hex() })
+        // The last chunk is answered: END with the file's CRC-32.
+        s.feed("001d3b02 00".bytes())
+        val crc = MoondropUpload.crc32(data)
+        val end = s.takeOutbox().map { it.hex() }
+        assertEquals(listOf("001d3a03" + "0300" + "0900" + "%02x%02x%02x%02x".format(crc and 0xFF, (crc shr 8) and 0xFF, (crc shr 16) and 0xFF, (crc shr 24) and 0xFF)), end)
+        assertFalse((s.groups.first { it.key == "sleep_sounds" }.settings.first { it.key == "moondrop_upload" } as Setting.Pick).enabled)
+        s.feed("001d3b03 00".bytes())
+        assertEquals("done", s.uploadStatus)
+        assertEquals(listOf("001d3a1000", "001d3a1001"), s.takeOutbox().map { it.hex() })
+    }
+
+    @Test
+    fun aListedSoundCanBeWrittenOverWithAnMp3ThroughItsOwnIndex() {
+        val s = upload()
+        val rows = s.groups.first { it.key == "sleep_sounds" }.settings
+        // The chosen sound is named as the earbuds list it, so the user sees what goes; no replacing before one is chosen.
+        assertEquals(listOf("rain", "ocean", "wind"), (rows.first { it.key == "moondrop_replace_target" } as Setting.Choice).options)
+        assertTrue(rows.none { it.key == "moondrop_replace_upload" })
+        assertNull(s.change(SettingChange.Choice("moondrop_replace_target", "nothing")))
+        assertEquals(emptyList<ByteArray>(), s.change(SettingChange.Choice("moondrop_replace_target", "ocean")))
+        val after = s.groups.first { it.key == "sleep_sounds" }.settings
+        assertEquals("ocean", (after.first { it.key == "moondrop_replace_target" } as Setting.Choice).value)
+        assertTrue((after.first { it.key == "moondrop_replace_upload" } as Setting.Pick).enabled)
+        // START carries the index of "ocean" (1), not a free one (3), and the new file's name.
+        val start = s.change(SettingChange.Choice("moondrop_replace_upload", pick("ocean.mp3", 10)))!!.map { it.hex() }
+        assertEquals(listOf("001d3a01" + "0100" + "0a000000" + "09" + "6f6365616e2e6d7033"), start)
+        // Another listed sound's name is still refused.
+        val t = upload()
+        t.change(SettingChange.Choice("moondrop_replace_target", "ocean"))
+        assertEquals(emptyList<ByteArray>(), t.change(SettingChange.Choice("moondrop_replace_upload", pick("rain", 10))))
+    }
+
+    @Test
+    fun theCrcIsTheStandardOne() {
+        assertEquals(0xCBF43926L, MoondropUpload.crc32("123456789".encodeToByteArray()))
+    }
+
+    @Test
+    fun anUploadWaitsForTheListsAndTakesOnlyMp3sThatAreNotThereYet() {
+        val early = with(0x1d)
+        early.feed("001d3b32 ff 00 0000 01".bytes())
+        assertEquals(emptyList<ByteArray>(), early.change(SettingChange.Choice("moondrop_upload", pick("a.mp3", 10))))
+        assertEquals("not_ready", early.uploadStatus)
+        val s = upload()
+        assertEquals(emptyList<ByteArray>(), s.change(SettingChange.Choice("moondrop_upload", pick("a.wav", 10))))
+        assertEquals("failed", s.uploadStatus)
+        assertEquals(emptyList<ByteArray>(), s.change(SettingChange.Choice("moondrop_upload", pick("rain", 10))))
+        assertEquals(emptyList<ByteArray>(), s.change(SettingChange.Choice("moondrop_upload", pick("rain.mp3", 0))))
+        assertEquals(emptyList<ByteArray>(), s.change(SettingChange.Choice("moondrop_upload", pick("x".repeat(240) + ".mp3", 10))))
+        assertEquals("name_too_long", s.uploadStatus)
+        // A name the earbuds hold is not sent over it: their list names "rain" and "ocean" without an extension, so a same-named .mp3 is a new file; a token is taken once.
+        assertNull(s.change(SettingChange.Choice("moondrop_upload", "file:99")))
+    }
+
+    @Test
+    fun anErrorAnswerEndsTheUploadWithTheAppsOwnReasonAndAbortsIt() {
+        val s = upload()
+        s.change(SettingChange.Choice("moondrop_upload", pick("a.mp3", 10)))
+        // An error packet (type 3) of the feature, its first byte the app's status: 130 is a full storage.
+        s.feed("001d3b81 82".bytes())
+        assertEquals("storage_full", s.uploadStatus)
+        assertEquals(listOf("001d3a05" + "0300" + "0000"), s.takeOutbox().map { it.hex() })
+        // A chunk that is never answered goes again twice more, then the transfer is aborted.
+        val t = upload()
+        val first = t.change(SettingChange.Choice("moondrop_upload", pick("b.mp3", 10)))!!.single()
+        assertFalse(t.unanswered(first))
+        assertEquals(listOf(first.hex()), t.takeOutbox().map { it.hex() })
+        assertFalse(t.unanswered(first))
+        assertEquals(listOf(first.hex()), t.takeOutbox().map { it.hex() })
+        t.unanswered(first)
+        assertEquals("failed", t.uploadStatus)
+        assertEquals(listOf("001d3a05" + "0300" + "0000"), t.takeOutbox().map { it.hex() })
+    }
+
     @Test
     fun theWhiteNoiseListAndTheNowPlayingNameAreShown() {
         val s = with(0x1d)
@@ -483,7 +703,15 @@ class MoondropSessionTest {
         // A name playing: area, name length, name, position, state.
         s.feed(("001d3b32 01 04 " + "7261696e" + " 0000 01").bytes())
         val rows = s.groups.first { it.key == "sleep_sounds" }.settings
-        assertEquals("rain, ocean, wind", (rows.first { it.key == "moondrop_sleep_list" } as Setting.Information).value)
+        val sounds = rows.first { it.key == "moondrop_sleep_list" } as Setting.Choice
+        assertEquals(listOf("rain", "ocean", "wind"), sounds.options)
+        assertEquals("rain", sounds.value)
+        // Playing a sound by name is the app's PLAY_FILE (feature 1d, command 30): the area it is in, the name's length, the name and the library's mode 1;
+        // the area is the header's where the reply has one, else the area that list was asked for (the second list was asked with area 1).
+        assertEquals(listOf("001d3a30 01 04 77696e64 01".replace(" ", "")), s.change(SettingChange.Choice("moondrop_sleep_list", "wind"))!!.map { it.hex() })
+        assertEquals(listOf("001d3a30 00 05 6f6365616e 01".replace(" ", "")), s.change(SettingChange.Choice("moondrop_sleep_list", "ocean"))!!.map { it.hex() })
+        assertEquals(listOf("001d3a32"), s.takeReadBacks().map { it.hex() })
+        assertNull(s.change(SettingChange.Choice("moondrop_sleep_list", "unknown")))
         assertEquals("rain", (rows.first { it.key == "moondrop_sleep_now" } as Setting.Information).value)
         // The two lists are asked for with area 0 and area 1; nothing else of the feature's file commands goes out.
         val asked = MoondropSession(MoondropModels.ALL.first()).let { f ->

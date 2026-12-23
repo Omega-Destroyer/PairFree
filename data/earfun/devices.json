@@ -1,8 +1,9 @@
 {
- "_about": "EarFun's models (docs/earfun/PROTOCOL.md section 5), from EarFun's app (EarFun Audio 20.1.61: DeviceType, each model's HeadsetConfig, parser and equalizer). One entry per Bluetooth name, which PairFree matches whole (EarFun's app matches the product id in the earbuds' LE advert instead); codes are EarFun's own model codes. protocol: qualcomm (GAIA, vendor 000A) or earfun (EarFun's own frame); the others are other chips' protocols PairFree does not cover yet (covered false: PairFree finds them and offers a device report, but no settings). noise.values are the noise mode's bytes; noise.cancelling is the cancelling sub-mode the model offers, by commands.json's values.noise_cancel_mode table; noise.ambient its transparency sub-mode (values.ambient_mode). touch: the key byte map (commands.json's values.key_actions), the actions EarFun's app offers per gesture (power off left out), and whether the touch controls can be turned off for both earbuds at once (both) or each on its own (each). eq: the bands, the band frame (index: 0E01's count-and-index byte, index_cr: the same with 0D after each band, count: count and index bytes), how a slider position becomes a gain (table: eq_presets.json's gain_db; position: the position in dB), the master gain (db: fixed; base: base minus the highest gain when it is above 0, in whole dB when whole; by_peak: by the highest position), fixed_after: bands sent after the user's, and the preset list. version: how the firmware version reads (numbers: three bytes; text). gaia_init: the GAIA v3 opening EarFun's app sends (not on the Air Pro 4). case_charge_bit: the case's battery has charging in bit 7. quality: the codecs the sound quality screen offers (the earbuds restart after a change); ldac_aptx_conflict: LDAC and aptX exclude each other; ldac_multipoint_conflict: LDAC and two devices cannot both be on; ldac_game_conflict: game mode cannot go on while LDAC is; multipoint_restart: EarFun's app restarts the earbuds 3 s after turning two devices on. restart and power_off: the actions EarFun's app has for the model. voice_languages: the prompt languages built into the earbuds (the Qualcomm models download theirs as voice packs, which PairFree does not do); prompt_volumes: the voice prompt volume steps. touch.call_map: the key byte map of the call gestures (triple_call, hold_call). buttons: the headphones' buttons (plus, minus, nc) and their gestures, by layout (head: EarFun's frame, six bytes; wave_pro_x: the Wave Pro X's own read and write). reports lists device reports under data/earfun/reports.",
+ "_about": "EarFun's models (docs/earfun/PROTOCOL.md section 5), from EarFun's app (EarFun Audio 20.1.61: DeviceType, each model's HeadsetConfig, parser and equalizer). One entry per Bluetooth name (pids: the product id bytes EarFun's app finds in the earbuds' advert after the classic address, from DeviceType.matchPid; only those the app's code gives as plain numbers and no other model shares), which PairFree matches whole (EarFun's app matches the product id in the earbuds' LE advert instead); codes are EarFun's own model codes. protocol: qualcomm (GAIA, vendor 000A) or earfun (EarFun's own frame); the others are other chips' protocols PairFree does not cover yet (covered false: PairFree finds them and offers a device report, but no settings). noise.values are the noise mode's bytes; noise.cancelling is the cancelling sub-mode the model offers, by commands.json's values.noise_cancel_mode table; noise.ambient its transparency sub-mode (values.ambient_mode). touch: the key byte map (commands.json's values.key_actions), the actions EarFun's app offers per gesture (power off left out), and whether the touch controls can be turned off for both earbuds at once (both) or each on its own (each). eq: the bands, the band frame (index: 0E01's count-and-index byte, index_cr: the same with 0D after each band, count: count and index bytes), how a slider position becomes a gain (table: eq_presets.json's gain_db; position: the position in dB), the master gain (db: fixed; base: base minus the highest gain when it is above 0, in whole dB when whole; by_peak: by the highest position), fixed_after: bands sent after the user's, and the preset list. version: how the firmware version reads (numbers: three bytes; text). gaia_init: the GAIA v3 opening EarFun's app sends (not on the Air Pro 4). case_charge_bit: the case's battery has charging in bit 7. quality: the codecs the sound quality screen offers (the earbuds restart after a change); ldac_aptx_conflict: LDAC and aptX exclude each other; ldac_multipoint_conflict: LDAC and two devices cannot both be on; ldac_game_conflict: game mode cannot go on while LDAC is; multipoint_restart: EarFun's app restarts the earbuds 3 s after turning two devices on. restart and power_off: the actions EarFun's app has for the model. voice_languages: the prompt languages built into the earbuds (the Qualcomm models download theirs as voice packs, which PairFree does not do); prompt_volumes: the voice prompt volume steps. touch.call_map: the key byte map of the call gestures (triple_call, hold_call). buttons: the headphones' buttons (plus, minus, nc) and their gestures, by layout (head: EarFun's frame, six bytes; wave_pro_x: the Wave Pro X's own read and write). reports lists device reports under data/earfun/reports.",
  "devices": [
   {
    "codes": ["TW400"],
+   "pids": [[69, 52]],
    "name": "EarFun Free Pro 3",
  "extras": ["voice_tip"],
    "names": [],
@@ -74,6 +75,7 @@
   },
   {
    "codes": ["TW500", "TW500_3072"],
+   "pids": [[69, 50], [69, 51]],
    "name": "EarFun Air Pro 3",
  "extras": ["voice_tip"],
    "names": [],
@@ -141,6 +143,7 @@
   },
   {
    "codes": ["TW600"],
+   "pids": [[69, 53]],
    "name": "EarFun Air Pro 4",
  "extras": ["voice_tip", "codec"],
    "names": [],
@@ -212,6 +215,7 @@
   },
   {
    "codes": ["TW700", "TW700AI"],
+   "pids": [[69, 56], [69, 57]],
    "name": "EarFun Air Pro 4+",
  "extras": ["balance", "voice_tip", "codec"],
    "names": ["EarFun Air Pro 4+AI"],
@@ -285,6 +289,7 @@
   },
   {
    "codes": ["TW800"],
+   "pids": [[192, 14]],
    "name": "EarFun Air Pro 5",
  "extras": ["balance", "voice_tip", "codec"],
    "names": [],
@@ -358,6 +363,7 @@
   },
   {
    "codes": ["TWA01", "TW201"],
+   "pids": [[76, 69]],
    "name": "EarFun Air S",
    "names": [],
    "protocol": "qualcomm",
@@ -494,6 +500,7 @@
   },
   {
    "codes": ["TW101S"],
+   "pids": [[69, 55]],
    "name": "EarFun Free 2S",
    "names": [],
    "protocol": "qualcomm",
@@ -556,6 +563,7 @@
   },
   {
    "codes": ["HP1000"],
+   "pids": [[69, 58]],
    "name": "EarFun Wave Pro X",
  "extras": ["balance", "usb_charge", "ambient_voice", "call_env", "voice_tip", "codec"],
    "names": [],
@@ -631,6 +639,7 @@
   },
   {
    "codes": ["TW220", "TW220_VDL"],
+   "pids": [[112, 51], [112, 52]],
    "name": "EarFun Air 2 NC",
  "extras": ["codec"],
    "names": [],
@@ -752,6 +761,7 @@
   },
   {
    "codes": ["OW100", "OW100_NEW"],
+   "pids": [[112, 54], [112, 55]],
    "name": "EarFun OpenJump",
  "extras": ["codec"],
    "names": [],
@@ -867,6 +877,7 @@
   },
   {
    "codes": ["CW200"],
+   "pids": [[194, 3]],
    "name": "EarFun Clip 2",
  "extras": ["bass", "manner", "game_eq", "dac", "balance", "codec"],
    "names": [],
@@ -927,6 +938,7 @@
   },
   {
    "codes": ["TW230"],
+   "pids": [[128, 51], [128, 52]],
    "name": "EarFun Air Pro 4i",
  "extras": ["balance", "codec"],
    "names": [],
@@ -1130,6 +1142,7 @@
   },
   {
    "codes": ["HP300"],
+   "pids": [[195, 5]],
    "name": "EarFun Wave Pro 2",
    "names": [],
    "protocol": "earfun",
@@ -1197,6 +1210,7 @@
   },
   {
    "codes": ["TW200S"],
+   "pids": [[69, 54]],
    "name": "EarFun Air",
    "names": [],
    "protocol": "airoha",
@@ -1234,6 +1248,7 @@
   },
   {
    "codes": ["TW210"],
+   "pids": [[50, 49]],
    "name": "EarFun Air 2",
    "names": [],
    "protocol": "wuqi",
@@ -1345,6 +1360,7 @@
   },
   {
    "codes": ["TW306"],
+   "pids": [[3, 3]],
    "name": "EarFun Air Pro SV",
    "names": [],
    "protocol": "tw306",
@@ -1382,6 +1398,7 @@
   },
   {
    "codes": ["TW100"],
+   "pids": [[76, 67]],
    "name": "EarFun Free 1S",
    "names": [],
    "protocol": "zhongke",
@@ -1418,7 +1435,45 @@
    "reports": []
   },
   {
+   "codes": [],
+   "name": "EarFun Free Pro 2",
+   "names": [],
+   "protocol": "airoha",
+   "chip": "Airoha (the serial service 0099-AABBCCDDEEFF; issue #398)",
+   "kind": "earbuds",
+   "case": true,
+   "covered": false,
+   "quality": [],
+   "ldac_aptx_conflict": true,
+   "ldac_multipoint_conflict": false,
+   "ldac_game_conflict": false,
+   "multipoint_restart": false,
+   "restart": false,
+   "power_off": false,
+   "voice_languages": [],
+   "prompt_volumes": [],
+   "buttons": null,
+   "game": false,
+   "multipoint": false,
+   "mic": false,
+   "prompt_volume": false,
+   "find": false,
+   "hearing_protection": false,
+   "spatial": false,
+   "in_ear": false,
+   "case_charge_bit": false,
+   "noise": null,
+   "auto_off": [],
+   "auto_off_table": null,
+   "touch": null,
+   "eq": null,
+   "version": "numbers",
+   "gaia_init": false,
+   "reports": []
+  },
+  {
    "codes": ["HP200", "HP200_BT8931H"],
+   "pids": [[204, 221]],
    "name": "EarFun Wave Pro",
    "names": [],
    "protocol": "bes",
@@ -1456,6 +1511,7 @@
   },
   {
    "codes": ["ATVEL_HP200"],
+   "pids": [[171, 171]],
    "name": "ATVEL Tune Pro Q7",
    "names": [],
    "protocol": "bes",

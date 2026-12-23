@@ -25,7 +25,7 @@ The screens, the device drawings and the widget follow the look you choose:
 
 <p><img src="https://omega-destroyer.github.io/PairFree/screenshots/look-studio-light.png" width="250" alt="The Studio Light look"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/look-material-you.png" width="250" alt="The Material You look"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/look-sketchbook.png" width="250" alt="The Sketchbook look"></p>
 
-It covers 1139 models from 22 brands. Pick yours:
+It covers 1491 models from 29 brands. Pick yours:
 
 - [Open-source SOUNDPEATS app (a PeatsAudio alternative)](https://omega-destroyer.github.io/PairFree/open-source-soundpeats-app/): 88 SOUNDPEATS models
 - [Open-source Soundcore app (for Anker Soundcore earbuds)](https://omega-destroyer.github.io/PairFree/open-source-soundcore-app/): 83 Soundcore models
@@ -34,11 +34,11 @@ It covers 1139 models from 22 brands. Pick yours:
 - [Open-source Sony headphones app (a Sound Connect alternative)](https://omega-destroyer.github.io/PairFree/open-source-sony-app/): 24 Sony models
 - [Open-source Galaxy Buds app (without Galaxy Wearable)](https://omega-destroyer.github.io/PairFree/open-source-galaxy-buds-app/): 16 Samsung Galaxy Buds models
 - [Open-source AirPods app for Android (noise control and settings)](https://omega-destroyer.github.io/PairFree/open-source-airpods-beats-app/): 30 AirPods and Beats models
-- [Open-source Nothing X app alternative (Nothing Ear and CMF Buds)](https://omega-destroyer.github.io/PairFree/open-source-nothing-app/): 25 Nothing and CMF models
+- [Open-source Nothing X app alternative (Nothing Ear and CMF Buds)](https://omega-destroyer.github.io/PairFree/open-source-nothing-app/): 26 Nothing and CMF models
 - [Open-source Pixel Buds app (for Android phones that are not Pixels)](https://omega-destroyer.github.io/PairFree/open-source-pixel-buds-app/): 5 Google Pixel Buds models
 - [Open-source QCY app alternative](https://omega-destroyer.github.io/PairFree/open-source-qcy-app/): 194 QCY models
 - [Open-source 1MORE app alternative](https://omega-destroyer.github.io/PairFree/open-source-1more-app/): 48 1MORE models
-- [Open-source EarFun app alternative (EarFun Audio)](https://omega-destroyer.github.io/PairFree/open-source-earfun-app/): 26 EarFun models
+- [Open-source EarFun app alternative (EarFun Audio)](https://omega-destroyer.github.io/PairFree/open-source-earfun-app/): 27 EarFun models
 - [Open-source Cambridge Audio Melomania app alternative](https://omega-destroyer.github.io/PairFree/open-source-cambridge-app/): 8 Cambridge Audio models
 - [Open-source Sennheiser Smart Control alternative](https://omega-destroyer.github.io/PairFree/open-source-sennheiser-app/): 29 Sennheiser models
 - [Open-source Jabra Sound+ alternative](https://omega-destroyer.github.io/PairFree/open-source-jabra-app/): 34 Jabra models
@@ -47,8 +47,15 @@ It covers 1139 models from 22 brands. Pick yours:
 - [Open-source Dell Audio app alternative](https://omega-destroyer.github.io/PairFree/open-source-dell-app/): 9 Dell Audio models
 - [Open-source Fairbuds app alternative](https://omega-destroyer.github.io/PairFree/open-source-fairbuds-app/): 5 Fairphone models
 - [Open-source Moondrop app alternative](https://omega-destroyer.github.io/PairFree/open-source-moondrop-app/): 80 Moondrop models
-- [Open-source HUAWEI AI Life alternative for FreeBuds](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/): 52 Huawei and Honor models
-- [Open-source HeyMelody alternative for OnePlus and OPPO earbuds](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/): 53 OnePlus and OPPO models
+- [Open-source HUAWEI AI Life alternative for FreeBuds](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/): 54 Huawei and Honor models
+- [HeyMelody and realme Link alternative for earbuds](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/): 119 OnePlus, OPPO and realme models
+- [Open-source Alice AI alternative](https://omega-destroyer.github.io/PairFree/open-source-yandex-app/): 1 Yandex models
+- [Open-source Beyerdynamic app alternative](https://omega-destroyer.github.io/PairFree/open-source-beyerdynamic-app/): 22 Beyerdynamic models
+- [Open-source Teufel Go alternative](https://omega-destroyer.github.io/PairFree/open-source-teufel-app/): 24 Teufel models
+- [Open-source Moto Buds alternative](https://omega-destroyer.github.io/PairFree/open-source-motorola-app/): 8 Motorola models
+- [Open-source KZ Audio alternative](https://omega-destroyer.github.io/PairFree/open-source-kz-app/): 2 KZ models
+- [Open-source Xiaomi Earbuds alternative](https://omega-destroyer.github.io/PairFree/open-source-xiaomi-app/): 36 Xiaomi models
+- [Open-source TOZO Tech alternative](https://omega-destroyer.github.io/PairFree/open-source-tozo-app/): 189 TOZO models
 
 ## What it controls
 
@@ -70,7 +77,7 @@ On Android, PairFree is on [F-Droid](https://f-droid.org/packages/io.github.omeg
 
 ### Is there an open-source app for my earbuds?
 
-Yes, for the brands above. PairFree is one open-source app (GPL-3.0) that talks directly to the earbuds over Bluetooth, so one app can replace the Soundcore, Bose Music, JBL Headphones, Sony Sound Connect, Galaxy Wearable, Nothing X, PeatsAudio, QCY, 1MORE, EarFun, Melomania, Sennheiser Smart Control, Jabra Sound+, Skullcandy, HUAWEI AI Life and HeyMelody apps, on Android, on Windows and on Linux.
+Yes, for the brands above. PairFree is one open-source app (GPL-3.0) that talks directly to the earbuds over Bluetooth, so one app can replace the Soundcore, Bose Music, JBL Headphones, Sony Sound Connect, Galaxy Wearable, Nothing X, PeatsAudio, QCY, 1MORE, EarFun, Melomania, Sennheiser Smart Control, Jabra Sound+, Skullcandy, HUAWEI AI Life and HeyMelody, beyerdynamic and MIY apps, on Android, on Windows and on Linux.
 
 ### Does it work without an account or internet?
 

@@ -383,7 +383,9 @@ public class NothingSession(private val hint: NothingModel? = null) : FitTest {
                         personalised?.takeIf { c?.personalizedAnc != false }?.let { Setting.Toggle("personalised_anc", it) },
                         advancedEq?.takeIf { c?.advancedEq != false }?.let { Setting.Toggle("advanced_eq", it) },
                         dirac?.takeIf { c?.diracOpteo != false }?.let { Setting.Choice("dirac_eq", DIRAC_MODES[it] ?: "custom", DIRAC_MODES.values.toList()) },
-                        spatial?.takeIf { c?.spatialAudio != false }?.let { Setting.Toggle("spatial_audio", it.u8(0) == 1) },
+                        spatial?.takeIf { c?.spatialAudio != false && c?.spatialModes.isNullOrEmpty() }?.let { Setting.Toggle("spatial_audio", it.u8(0) == 1) },
+                        spatial?.takeIf { c?.spatialAudio != false && !c?.spatialModes.isNullOrEmpty() }
+                            ?.let { Setting.Choice("nt_spatial_mode", SPATIAL_MODES[it.u8(0)] ?: "on", listOf("off", "on") + c!!.spatialModes) },
                         spatial?.takeIf { c?.spatialAudio != false && model?.headTracking == true && it.size > 1 }
                             ?.let { Setting.Toggle("head_tracking", it.u8(1) == 1, enabled = it.u8(0) == 1) },
                     ),
@@ -608,6 +610,15 @@ public class NothingSession(private val hint: NothingModel? = null) : FitTest {
                         readBacks += frame(NothingCommand.GET_AUTO_POWER_OFF_TIME)
                         frame(NothingCommand.SET_AUTO_POWER_OFF_TIME, mode, minutes and 0xFF, minutes shr 8)
                     }
+                    change.key == "nt_spatial_mode" -> {
+                        val mode = SPATIAL_MODES.entries.firstOrNull { it.value == change.option }?.key ?: return null
+                        val s = spatial ?: return null
+                        val next = s.copyOf().also { it[0] = mode.toByte() }
+                        spatial = next
+                        readBacks += frame(NothingCommand.GET_SPATIAL_AUDIO)
+                        val payload = if (model?.headTracking == true && next.size > 1) intArrayOf(next.u8(0), next.u8(1)) else intArrayOf(next.u8(0))
+                        frame(NothingCommand.SET_SPATIAL_AUDIO, *payload)
+                    }
                     change.key == "dirac_eq" -> {
                         val v = DIRAC_MODES.entries.firstOrNull { it.value == change.option }?.key ?: return null
                         dirac = v
@@ -797,6 +808,8 @@ public class NothingSession(private val hint: NothingModel? = null) : FitTest {
         private const val SCENARIO_NONE = 0
         private const val SCENARIO_LEAKAGE = 2
 
+        /** The first byte of `F052`/`C04F` (`NtEarSpatialAudio.obtain` and `parser` of Nothing X 3.10.5): off, on, concert, movie. */
+        private val SPATIAL_MODES = linkedMapOf(0 to "off", 1 to "on", 2 to "concert", 3 to "movie")
         private val DIRAC_MODES = linkedMapOf(0 to "dirac_opteo", 1 to "dirac_rock", 2 to "dirac_electronic", 3 to "dirac_pop", 4 to "dirac_vocals", 5 to "dirac_classical")
 
         /** Each write, and the read that shows its value again after the earbuds refused it. */

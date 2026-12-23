@@ -41,6 +41,9 @@ public class MoondropSpvSession(public val model: MoondropModel?) : SessionTalk<
 
     /** The equalizer the product reports, once every band was read ([MoondropSpvEq.available]). */
     public val bandEq: MoondropSpvEq by lazy { MoondropSpvEq(this) }
+
+    /** What the Sound tab opens over: the bands and presets once the equalizer is there, so the screen opens when the replies arrive (the Pill's report, issue #108, showed no equalizer because this stayed null). */
+    override val eq: Any? get() = if (bandEq.available) bandEq.eqBandsHz to bandEq.eqPresetNames else null
     private var readBacks = emptyList<ByteArray>()
     private val replies = mutableMapOf<Int, ByteArray>()
 

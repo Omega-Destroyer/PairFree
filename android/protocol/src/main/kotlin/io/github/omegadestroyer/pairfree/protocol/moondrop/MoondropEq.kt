@@ -2,6 +2,9 @@ package io.github.omegadestroyer.pairfree.protocol.moondrop
 
 import io.github.omegadestroyer.pairfree.protocol.BandEq
 import io.github.omegadestroyer.pairfree.protocol.BandEqReport
+import io.github.omegadestroyer.pairfree.protocol.EqBand
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
+import io.github.omegadestroyer.pairfree.protocol.EqTuning
 import kotlin.math.roundToInt
 
 /**
@@ -11,7 +14,14 @@ import kotlin.math.roundToInt
  * source route) is separate; nothing here has been tried on earbuds, so the screen says so ([eqConfirmed]).
  */
 public class MoondropEq internal constructor(private val session: MoondropSession) : BandEq {
-    override val eqBandsHz: List<Int> get() = session.eqBands.map { it.freq }
+    override val eqBandsHz: List<Int> get() = (session.eqBase.ifEmpty { session.eqBands }).map { it.freq }
+
+    /** The write carries each band's frequency and Q; the defaults are the bands the earbuds first reported (the app holds no flat curve of its own), and the user may move both. */
+    override val eqBaseBands: List<EqBand> get() = session.eqBase.map { EqBand(it.freq, it.q / 4096.0, 0.0) }
+    override val eqTuning: EqTuning? get() = EqTuning().takeIf { session.eqBase.isNotEmpty() }
+    override val eqWritesBands: Boolean get() = true
+
+    override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? = session.eqWrite(gains, tune)
 
     override val eqRangeDb: Int get() = RANGE_DB
 

@@ -5,6 +5,7 @@ package io.github.omegadestroyer.pairfree.windows
 import io.github.omegadestroyer.pairfree.shell.PathCommand
 import io.github.omegadestroyer.pairfree.ui.Canvas
 import io.github.omegadestroyer.pairfree.ui.Font
+import io.github.omegadestroyer.pairfree.ui.TextWidthCache
 import kotlinx.cinterop.COpaquePointer
 import kotlinx.cinterop.COpaquePointerVar
 import kotlinx.cinterop.FloatVar
@@ -20,7 +21,7 @@ import platform.gdiplus.*
  * The toolkit's canvas on GDI+: what the first Windows build draws with. Created for one paint, over a [graphics] whose transform
  * already holds the display's scale; the fonts live as long as the program.
  */
-internal class GdiCanvas(private val graphics: COpaquePointer?, private val scale: Float = 1f) : Canvas {
+internal class GdiCanvas(private val graphics: COpaquePointer?, override val scale: Float = 1f) : Canvas {
     private val saved = ArrayList<UInt>()
 
     init {
@@ -30,35 +31,21 @@ internal class GdiCanvas(private val graphics: COpaquePointer?, private val scal
         GdipSetPixelOffsetMode(graphics, PixelOffsetModeHalf)
     }
 
-    private fun argb(color: Int): UInt = color.toUInt()
+    private inline fun <T> withBrush(color: Int, block: (COpaquePointer?) -> T): T = block(Brushes.of(color))
 
-    private inline fun <T> withBrush(color: Int, block: (COpaquePointer?) -> T): T = memScoped {
-        val b = alloc<COpaquePointerVar>()
-        GdipCreateSolidFill(argb(color), b.ptr)
-        try {
-            block(b.value)
-        } finally {
-            GdipDeleteBrush(b.value)
-        }
-    }
+    private inline fun <T> withPen(color: Int, width: Float, block: (COpaquePointer?) -> T): T = block(Pens.of(color, width))
 
-    private inline fun <T> withPen(color: Int, width: Float, block: (COpaquePointer?) -> T): T = memScoped {
-        val p = alloc<COpaquePointerVar>()
-        GdipCreatePen1(argb(color), width, UnitWorld, p.ptr)
-        GdipSetPenLineCap197819(p.value, LineCapRound, LineCapRound, DashCapRound)
-        GdipSetPenLineJoin(p.value, LineJoinRound)
-        try {
-            block(p.value)
-        } finally {
-            GdipDeletePen(p.value)
-        }
-    }
+    /** One path for every rounded rectangle in the frame, reset between them. */
+    private var roundPath: COpaquePointer? = null
 
     /** A rounded rectangle as a path; a radius of 0 is a plain rectangle. */
-    private fun roundRect(x: Float, y: Float, w: Float, h: Float, radius: Float): COpaquePointer? = memScoped {
-        val out = alloc<COpaquePointerVar>()
-        GdipCreatePath(FillModeWinding, out.ptr)
-        val path = out.value
+    private fun roundRect(x: Float, y: Float, w: Float, h: Float, radius: Float): COpaquePointer? {
+        val path = roundPath ?: memScoped {
+            val out = alloc<COpaquePointerVar>()
+            GdipCreatePath(FillModeWinding, out.ptr)
+            out.value
+        }.also { roundPath = it }
+        GdipResetPath(path)
         val r = minOf(radius, w / 2f, h / 2f)
         if (r <= 0.5f) {
             GdipAddPathRectangle(path, x, y, w, h)
@@ -70,19 +57,20 @@ internal class GdiCanvas(private val graphics: COpaquePointer?, private val scal
             GdipAddPathArc(path, x, y + h - d, d, d, 90f, 90f)
             GdipClosePathFigure(path)
         }
-        path
+        return path
     }
 
     override fun fillRoundRect(x: Float, y: Float, w: Float, h: Float, radius: Float, color: Int) {
-        val path = roundRect(x, y, w, h, radius)
-        withBrush(color) { GdipFillPath(graphics, it, path) }
-        GdipDeletePath(path)
+        withBrush(color) { GdipFillPath(graphics, it, roundRect(x, y, w, h, radius)) }
     }
 
     override fun strokeRoundRect(x: Float, y: Float, w: Float, h: Float, radius: Float, color: Int, width: Float) {
-        val path = roundRect(x, y, w, h, radius)
-        withPen(color, width) { GdipDrawPath(graphics, it, path) }
-        GdipDeletePath(path)
+        withPen(color, width) { GdipDrawPath(graphics, it, roundRect(x, y, w, h, radius)) }
+    }
+
+    override fun close() {
+        roundPath?.let { GdipDeletePath(it) }
+        roundPath = null
     }
 
     override fun line(x1: Float, y1: Float, x2: Float, y2: Float, color: Int, width: Float) {
@@ -105,40 +93,40 @@ internal class GdiCanvas(private val graphics: COpaquePointer?, private val scal
             box.Y = kotlin.math.round(y * scale)
             box.Width = 0f
             box.Height = 0f
+            val state = alloc<UIntVar>()
+            GdipSaveGraphics(graphics, state.ptr)
             GdipResetWorldTransform(graphics)
             withBrush(color) { GdipDrawString(graphics, text.wcstr.ptr, -1, Fonts.of(font, scale), box.ptr, Fonts.format, it) }
-            GdipScaleWorldTransform(graphics, scale, scale, MatrixOrderPrepend)
+            GdipRestoreGraphics(graphics, state.value)
         }
     }
 
     override fun textWidth(text: String, font: Font): Float {
         if (text.isEmpty()) return 0f
-        return memScoped {
-            val layout = alloc<RectF>()
-            layout.X = 0f; layout.Y = 0f; layout.Width = 100000f; layout.Height = 100000f
-            val bounds = alloc<RectF>()
-            GdipResetWorldTransform(graphics)
-            GdipMeasureString(graphics, text.wcstr.ptr, -1, Fonts.of(font, scale), layout.ptr, Fonts.format, bounds.ptr, null, null)
-            GdipScaleWorldTransform(graphics, scale, scale, MatrixOrderPrepend)
-            bounds.Width / scale
+        return widths.width(text, font, scale) {
+            memScoped {
+                val layout = alloc<RectF>()
+                layout.X = 0f; layout.Y = 0f; layout.Width = 100000f; layout.Height = 100000f
+                val bounds = alloc<RectF>()
+                val state = alloc<UIntVar>()
+                GdipSaveGraphics(graphics, state.ptr)
+                GdipResetWorldTransform(graphics)
+                GdipMeasureString(graphics, text.wcstr.ptr, -1, Fonts.of(font, scale), layout.ptr, Fonts.format, bounds.ptr, null, null)
+                GdipRestoreGraphics(graphics, state.value)
+                bounds.Width / scale
+            }
         }
+    }
+
+    private companion object {
+        val widths = TextWidthCache()
     }
 
     override fun lineHeight(font: Font): Float = font.size * 1.4f
 
     override fun path(commands: List<PathCommand>, x: Float, y: Float, scale: Float, mirror: Boolean, boxWidth: Float, fill: Int?, stroke: Int?, strokeWidth: Float) {
+        val path = Paths.of(commands) ?: return
         memScoped {
-            val out = alloc<COpaquePointerVar>()
-            GdipCreatePath(FillModeWinding, out.ptr)
-            val path = out.value
-            var cx = 0f
-            var cy = 0f
-            for (c in commands) when (c) {
-                is PathCommand.MoveTo -> { GdipStartPathFigure(path); cx = c.x; cy = c.y }
-                is PathCommand.LineTo -> { GdipAddPathLine(path, cx, cy, c.x, c.y); cx = c.x; cy = c.y }
-                is PathCommand.CubicTo -> { GdipAddPathBezier(path, cx, cy, c.x1, c.y1, c.x2, c.y2, c.x, c.y); cx = c.x; cy = c.y }
-                PathCommand.Close -> GdipClosePathFigure(path)
-            }
             val state = alloc<UIntVar>()
             GdipSaveGraphics(graphics, state.ptr)
             GdipTranslateWorldTransform(graphics, if (mirror) x + boxWidth else x, y, MatrixOrderPrepend)
@@ -146,7 +134,6 @@ internal class GdiCanvas(private val graphics: COpaquePointer?, private val scal
             if (fill != null) withBrush(fill) { GdipFillPath(graphics, it, path) }
             if (stroke != null) withPen(stroke, strokeWidth / scale) { GdipDrawPath(graphics, it, path) }
             GdipRestoreGraphics(graphics, state.value)
-            GdipDeletePath(path)
         }
     }
 
@@ -161,6 +148,83 @@ internal class GdiCanvas(private val graphics: COpaquePointer?, private val scal
 
     override fun popClip() {
         if (saved.isNotEmpty()) GdipRestoreGraphics(graphics, saved.removeAt(saved.size - 1))
+    }
+}
+
+/** Paths built from the drawings' commands, kept because the same icons are drawn again on every frame. */
+private object Paths {
+    private val cache = LinkedHashMap<List<PathCommand>, COpaquePointer?>()
+
+    fun of(commands: List<PathCommand>): COpaquePointer? {
+        cache.remove(commands)?.let {
+            cache[commands] = it
+            return it
+        }
+        val path = build(commands)
+        if (cache.size >= 128) cache.remove(cache.keys.first())?.let { GdipDeletePath(it) }
+        cache[commands] = path
+        return path
+    }
+
+    private fun build(commands: List<PathCommand>): COpaquePointer? = memScoped {
+        val out = alloc<COpaquePointerVar>()
+        GdipCreatePath(FillModeWinding, out.ptr)
+        val path = out.value
+        var cx = 0f
+        var cy = 0f
+        for (c in commands) when (c) {
+            is PathCommand.MoveTo -> { GdipStartPathFigure(path); cx = c.x; cy = c.y }
+            is PathCommand.LineTo -> { GdipAddPathLine(path, cx, cy, c.x, c.y); cx = c.x; cy = c.y }
+            is PathCommand.CubicTo -> { GdipAddPathBezier(path, cx, cy, c.x1, c.y1, c.x2, c.y2, c.x, c.y); cx = c.x; cy = c.y }
+            PathCommand.Close -> GdipClosePathFigure(path)
+        }
+        path
+    }
+}
+
+/** Solid brushes, made once per colour: a frame fills the same few colours again and again. Bounded: a colour that animates would otherwise make one for every frame. */
+private object Brushes {
+    private const val LIMIT = 256
+    private val cache = HashMap<Int, COpaquePointer?>()
+
+    fun of(color: Int): COpaquePointer? {
+        cache[color]?.let { return it }
+        if (cache.size >= LIMIT) {
+            cache.values.forEach { GdipDeleteBrush(it) }
+            cache.clear()
+        }
+        return memScoped {
+            val out = alloc<COpaquePointerVar>()
+            GdipCreateSolidFill(color.toUInt(), out.ptr)
+            out.value
+        }.also { cache[color] = it }
+    }
+}
+
+/**
+ * Pens, made once per colour and width, with the toolkit's rounded ends. Bounded: a device drawing's stroke width follows its scale, which follows the
+ * window while it is dragged larger, so every width is new for a moment.
+ */
+private object Pens {
+    private const val LIMIT = 256
+    private data class Key(val color: Int, val width: Float)
+
+    private val cache = HashMap<Key, COpaquePointer?>()
+
+    fun of(color: Int, width: Float): COpaquePointer? {
+        val key = Key(color, width)
+        cache[key]?.let { return it }
+        if (cache.size >= LIMIT) {
+            cache.values.forEach { GdipDeletePen(it) }
+            cache.clear()
+        }
+        return memScoped {
+            val out = alloc<COpaquePointerVar>()
+            GdipCreatePen1(color.toUInt(), width, UnitWorld, out.ptr)
+            GdipSetPenLineCap197819(out.value, LineCapRound, LineCapRound, DashCapRound)
+            GdipSetPenLineJoin(out.value, LineJoinRound)
+            out.value
+        }.also { cache[key] = it }
     }
 }
 

@@ -35,4 +35,10 @@ interface Canvas {
     fun pushClip(x: Float, y: Float, w: Float, h: Float)
 
     fun popClip()
+
+    /** What text measures depend on besides the font: the display's scale on Windows. A screen that kept widths measured at another scale measures again. */
+    val scale: Float get() = 1f
+
+    /** Releases what the canvas kept for this frame. */
+    fun close() = Unit
 }

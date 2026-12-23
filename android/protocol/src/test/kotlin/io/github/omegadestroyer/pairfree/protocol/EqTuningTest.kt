@@ -5,6 +5,8 @@ import io.github.omegadestroyer.pairfree.protocol.earfun.EarfunSession
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblEq
 import io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreModels
 import io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreSession
+import io.github.omegadestroyer.pairfree.protocol.motorola.MotorolaModels
+import io.github.omegadestroyer.pairfree.protocol.motorola.MotorolaSession
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreNormalizedEqualizer
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotEquals
@@ -61,12 +63,25 @@ class EqTuningTest {
     }
 
     @Test
+    fun motorolasOwnBandsGiveTheSameBytes() {
+        for (model in MotorolaModels.ALL) {
+            val bands = MotorolaSession(model).eqBandsHz
+            val gains = List(bands.size) { if (it % 2 == 0) 1.0 else -2.0 }
+            val tune = MotorolaSession(model).eqBaseBands.map { EqBandTune(it.hz, it.q) }
+            val plain = hex(MotorolaSession(model).eqCustomFramesDb(gains, 0)!!)
+            assertEquals(plain, hex(MotorolaSession(model).eqTunedFrames(gains, tune, 0)!!), model.name)
+            assertNotEquals(plain, hex(MotorolaSession(model).eqTunedFrames(gains, tune.moved(), 0)!!), model.name)
+        }
+    }
+
+    @Test
     fun jblsOwnBandsAreTheCurveItsAppWrites() {
         val gains = List(JblEq.BANDS_HZ.size) { it.toFloat() / 2 }
         assertEquals(JblEq.custom(gains), JblEq.custom(gains, tune = JblEq.BANDS_HZ.map { EqBandTune(it, 1.0) }))
         assertEquals(1007f, JblEq.custom(gains, tune = JblEq.BANDS_HZ.map { EqBandTune(it + 7, 2.5) })[5].hz)
     }
 
+    /** The earbuds' own bands give the bytes the app writes; moved bands change them (issue #342, restored after 0.24.2). */
     @Test
     fun soundcoresParametricOwnBandsGiveTheSameBytes() {
         val gains = List(SoundcoreNormalizedEqualizer.CUSTOM_HZ.size) { 0.5 }
@@ -74,6 +89,21 @@ class EqTuningTest {
         val plain = SoundcoreNormalizedEqualizer.custom(gains, null).body
         assertEquals(hex(listOf(plain)), hex(listOf(SoundcoreNormalizedEqualizer.custom(gains, null, tune).body)))
         assertNotEquals(hex(listOf(plain)), hex(listOf(SoundcoreNormalizedEqualizer.custom(gains, null, tune.moved()).body)))
+    }
+
+    /**
+     * Soundcore's parametric write carries a frequency and a Q per filter, but the app's custom curve is always the eight bands at Q 0.7 and the Space 2 Pro's
+     * headphones ignore other frequencies (issue #276), so the custom curve's bands are fixed: every filter is at its own frequency and Q.
+     */
+    @Test
+    fun soundcoresParametricCustomCurveKeepsItsFixedBands() {
+        val body = SoundcoreNormalizedEqualizer.custom(List(SoundcoreNormalizedEqualizer.CUSTOM_HZ.size) { 0.5 }, null).body
+        SoundcoreNormalizedEqualizer.CUSTOM_HZ.forEachIndexed { i, hz ->
+            val at = 9 + 13 * i
+            val bits = fun(from: Int) = (0 until 4).fold(0) { acc, k -> acc or ((body[from + k].toInt() and 0xFF) shl (8 * k)) }
+            assertEquals(hz.toFloat(), Float.fromBits(bits(at + 5)))
+            assertEquals(SoundcoreNormalizedEqualizer.CUSTOM_Q.toFloat(), Float.fromBits(bits(at + 9)))
+        }
     }
 
     @Test

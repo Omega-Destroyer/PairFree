@@ -1,5 +1,6 @@
 package io.github.omegadestroyer.pairfree.brands
 
+import io.github.omegadestroyer.pairfree.bluetooth.Brand
 import io.github.omegadestroyer.pairfree.bluetooth.ControlLink
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblModel
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
@@ -12,6 +13,9 @@ import kotlinx.io.IOException
  */
 interface LeTarget {
     val address: String
+
+    /** The system's name for the address type ("public", "random", "anonymous", "unknown"), or null where it does not say. */
+    val addressTypeName: String? get() = null
 }
 
 /** A command service over GATT: its UUID, the characteristic the device notifies on, the one PairFree writes to, and the MTU asked for. */
@@ -32,6 +36,14 @@ class GattUuids(val service: String, val notify: String, val write: String, val 
 
         /** Airoha's service on JBL's Airoha models (data/jbl/commands.json), with the MTU Airoha's SDK asks for (GattLinkParam). */
         val AIROHA = GattUuids(JblRace.GATT_SERVICE, JblRace.GATT_NOTIFY, JblRace.GATT_WRITE, 517)
+
+        /** The Jieli RCSP service the Xiaomi Earbuds app uses over Bluetooth LE (`BluetoothConstant`: service AF00, write AF05, notify AF06), with the protocol's own MTU (RCSP.DEFAULT_PROTOCOL_MTU). */
+        val XIAOMI = GattUuids(
+            "0000af00-0000-1000-8000-00805f9b34fb",
+            "0000af06-0000-1000-8000-00805f9b34fb",
+            "0000af05-0000-1000-8000-00805f9b34fb",
+            512,
+        )
     }
 }
 
@@ -73,12 +85,28 @@ class GattSpec(
     val lengthCharacteristic: String? = null,
     /** Wait this long after the link comes up before asking for the MTU (Sony's app sleeps 1 s, then 50 ms). */
     val mtuDelayMs: Long = 0,
+    /**
+     * Discover the services as soon as the link is up, then ask for the high connection priority and the MTU (JBL's app, `BleDevice` for the BES models, Airoha's
+     * `GattController.init` for the Airoha ones), instead of the MTU first.
+     */
+    val discoverFirst: Boolean = false,
+    /**
+     * Open the GATT connection on the classic radio (BR/EDR) instead of Bluetooth LE: Yandex's earbuds list their state service on the classic address and the
+     * Alice AI app connects to it that way (docs/yandex/PROTOCOL.md section 2). Android only; the desktop systems open what they find on the address.
+     */
+    val classic: Boolean = false,
 )
 
 /** A GATT command channel, where each notification is one frame. */
 interface GattChannel : ControlLink {
     /** The MTU both sides agreed on; 23 (the least) until they do. */
     val mtu: Int
+}
+
+/** A GATT property channel across services, with caller-supplied aliases for full characteristic UUIDs. */
+interface PropertyGattChannel : ControlLink {
+    val readable: Set<Int>
+    val writable: Set<Int>
 }
 
 /** QCY earbuds as a scan found them: their LE side, and the advert that names the model. */
@@ -121,6 +149,9 @@ interface Transport {
     /** True when the device paired at [address] is an LE-only device (JBL's Airoha models paired over LE Audio). */
     fun isLeOnly(address: String): Boolean
 
+    /** The services the system lists for the device paired at [address] (lower case UUIDs), or null where it cannot say. */
+    fun serviceUuids(address: String): List<String>? = null
+
     /** True when the phone has the earbuds at [address] connected on the LE Audio profile, false when not, null when that cannot be told (also on systems without the profile). */
     fun leAudioConnected(address: String): Boolean? = null
 
@@ -144,11 +175,26 @@ interface Transport {
     /** QCY's kind of channel: a service whose characteristics are each read, written and notified on their own ([io.github.omegadestroyer.pairfree.protocol.GattEnvelope]). */
     fun envelopeGatt(target: LeTarget, service: String, log: (String) -> Unit): ControlLink
 
+    fun propertyGatt(target: LeTarget, aliases: Map<Int, String>, log: (String) -> Unit): PropertyGattChannel =
+        throw IOException("GATT property access is unavailable on this system")
+
     /** The AirPods' channel (classic L2CAP), where [opensAppleChannel]. */
     fun appleChannel(address: String, log: (String) -> Unit): ControlLink
 
     /** Scans for the LE side of a JBL [model] paired at [address] (docs/jbl/PROTOCOL.md section 3); null when it is not found. */
     suspend fun findJbl(model: JblModel, address: String, log: (String) -> Unit): LeTarget?
+
+    /** What the system remembers of the LE address of [brand]'s [model] paired at [address], for the connection report; null where there is no memory. */
+    fun leMemory(brand: Brand, address: String, model: String?): String? = null
+
+    /** The LE address a scan found earlier for [brand]'s [model] paired at [address], while it is still fresh; null when there is none. */
+    fun rememberedLe(brand: Brand, address: String, model: String?): LeTarget? = null
+
+    /** Keeps the LE address a scan found for [brand]'s [model] paired at [address]. */
+    fun rememberLe(brand: Brand, address: String, model: String?, target: LeTarget) {}
+
+    /** Forgets the remembered LE address for [brand]'s [model] paired at [address]. */
+    fun forgetLe(brand: Brand, address: String, model: String?) {}
 
     /** Scans for the advert of QCY earbuds paired at [address], sent under [company]'s id (docs/qcy/PROTOCOL.md section 2). */
     suspend fun findQcy(company: Int, address: String, log: (String) -> Unit): QcyFound?
@@ -158,4 +204,10 @@ interface Transport {
 
     /** Finds the paired address on LE or the single nearby device with an exact name match. */
     suspend fun findNamedLe(names: List<String>, address: String, log: (String) -> Unit): LeTarget?
+
+    /**
+     * Scans for the advert of TOZO earbuds paired at [address] and returns its product mark (docs/tozo/PROTOCOL.md section 2), or null when none was heard or the system
+     * cannot scan; only the earbuds' own advert is read and nothing is kept. The desktop systems have none yet.
+     */
+    suspend fun findTozoMark(address: String, log: (String) -> Unit): String? = null
 }

@@ -27,7 +27,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## Moondrop models
 
-PairFree knows 80 Moondrop models. No model of this brand has been tried on real earbuds with PairFree yet; support comes from the brand's own app and reports.
+PairFree knows 80 Moondrop models. Models that have been tried on real earbuds: Space Travel 2, MOONDROP PILL.
 
 Moondrop support is read from the Moondrop app 2.28.0c-261203ai and from the Mooncontroller project's hardware reports. It has not been tried with PairFree on any product yet; the equalizer and the app's other controls are researched and built one at a time.
 
@@ -38,7 +38,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <div style="overflow-x:auto">
 <table>
 <tr><th>Model</th><th>Control link</th><th>PairFree controls</th><th>Status</th></tr>
-<tr><td>Space Travel 2</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them, noise control (off, anc, transparency), DAC gain</td><td>Awaiting hardware test</td></tr>
+<tr><td>Space Travel 2</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them, noise control (off, anc, transparency), DAC gain</td><td>Hardware tested</td></tr>
 <tr><td>BIANCA:STIGMATA</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
 <tr><td>H.I.D.E.404_Klukai</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
 <tr><td>LAPLACE-OBA-Ⅱ</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
@@ -57,7 +57,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>Moondrop Nekocake</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
 <tr><td>Moondrop Nekocake Acht Acht Limited</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
 <tr><td>Moondrop Nekocake QBZ-191</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
-<tr><td>MOONDROP PILL</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
+<tr><td>MOONDROP PILL</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Hardware tested</td></tr>
 <tr><td>MOONDROP Pudding</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
 <tr><td>Moondrop PUNISHING;GRAY RAVEN</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
 <tr><td>Moondrop SINGER HEADPHONE</td><td>Bluetooth LE or serial, tried in turn</td><td>Battery, touch controls where the earbuds list them</td><td>Awaiting hardware test</td></tr>
@@ -159,7 +159,14 @@ PairFree controls earbuds of other brands too:
 - [Dell Audio](https://omega-destroyer.github.io/PairFree/open-source-dell-app/)
 - [Fairphone](https://omega-destroyer.github.io/PairFree/open-source-fairbuds-app/)
 - [Huawei and Honor](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
-- [OnePlus and OPPO](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
+- [OnePlus, OPPO and realme](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
+- [Yandex](https://omega-destroyer.github.io/PairFree/open-source-yandex-app/)
+- [Beyerdynamic](https://omega-destroyer.github.io/PairFree/open-source-beyerdynamic-app/)
+- [Teufel](https://omega-destroyer.github.io/PairFree/open-source-teufel-app/)
+- [Motorola](https://omega-destroyer.github.io/PairFree/open-source-motorola-app/)
+- [KZ](https://omega-destroyer.github.io/PairFree/open-source-kz-app/)
+- [Xiaomi](https://omega-destroyer.github.io/PairFree/open-source-xiaomi-app/)
+- [TOZO](https://omega-destroyer.github.io/PairFree/open-source-tozo-app/)
 
 ---
 

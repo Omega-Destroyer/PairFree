@@ -63,6 +63,18 @@ class DellTest {
     }
 
     @Test
+    fun theEarbudsGetThePhonesLocalTimeAsTheAppSendsIt() {
+        val clock = io.github.omegadestroyer.pairfree.protocol.jbl.JblWallClock(2026, 12, 20, 0, 9, 5, 7)
+        val talk = DellTalk(DellProduct.EB525) { clock }
+        val write = RacePacket.of(0x0cc9, 20, 26, 12, 20, 9, 5, 7, 0)
+        assertTrue(write in talk.start())
+        assertTrue(talk.allowed(write))
+        assertFalse(talk.allowed(RacePacket.of(0x0cc9, 20, 26, 12, 20, 9, 5, 7, 1)))
+        assertTrue(DellTalk(DellProduct.WL727) { clock }.start().none { it.id == 0x0cc9 })
+        assertTrue(DellTalk(DellProduct.EB525).start().none { it.id == 0x0cc9 })
+    }
+
+    @Test
     fun onlyEarbudsQueryCaseFirmwareAndOnlyAcceptTheVersionSelector() {
         val earbuds = DellTalk(DellProduct.EB525)
         val headset = DellTalk(DellProduct.WL727)
@@ -93,8 +105,8 @@ class DellTest {
             assertEquals(product in capable, talk.start().contains(read))
             assertFalse(talk.allowed(adaptive))
             assertNull(talk.set(Command.ANC_MODE, 1))
-            assertFalse(talk.feed(reply(0x46, 1, 5, 0)).changed)
-            assertEquals(product in capable, talk.feed(reply(0x46, 0, 5, 0)).changed)
+            assertEquals(product in capable, talk.feed(reply(0x46, 1, 5, 0)).changed)
+            assertFalse(talk.feed(reply(0x46, 0, 5, 0)).changed)
             if (product !in capable) continue
             val supportsAdaptive = product != DellProduct.EB525
             assertEquals(1, talk.state.number(Command.ANC_MODE))
@@ -602,20 +614,78 @@ class DellTest {
             val talk = DellTalk(product)
             talk.feed(nv("AB158x".encodeToByteArray()))
             talk.takeOutbox()
-            talk.feed(reply(0x0046, 1, 0, 0))
             talk.feed(reply(JblRace.MMI_GET, JblRace.MMI_ANC, 0, 0, 0))
-            assertNull(talk.state.number(Command.ANC_MODE))
-            assertNull(talk.set(Command.ANC_MODE, 1))
+            assertEquals(0, talk.state.number(Command.ANC_MODE))
+            assertTrue(talk.allowed(RacePacket.of(0x45, 0, 1)))
             assertFalse(talk.allowed(RacePacket.of(JblRace.ANC, 0, 0x0a, 1, 0)))
             assertTrue(RacePacket.of(0x46) in talk.poll())
             assertEquals("Noise path:      custom command 0045/0046, not answered", talk.noiseReport.first())
-            assertTrue("  read 0046: 01 00 00" in talk.noiseReport)
-
-            talk.feed(reply(0x0046, 0, 1, 0))
+            assertTrue("  standard read: 05 00 00 00" in talk.noiseReport)
+            assertEquals(RacePacket.of(0x45, 0, 1), talk.set(Command.ANC_MODE, 1)?.single())
             assertEquals(1, talk.state.number(Command.ANC_MODE))
-            assertEquals(RacePacket.of(0x45, 0, 0), talk.set(Command.ANC_MODE, 0)?.single())
+
+            talk.feed(reply(0x0046, 1, 0, 0))
+            assertEquals(0, talk.state.number(Command.ANC_MODE))
             assertEquals("Noise path:      custom command 0045/0046", talk.noiseReport.first())
+            assertTrue("  read 0046: 01 00 00" in talk.noiseReport)
+            assertEquals(RacePacket.of(0x45, 0, 0), talk.set(Command.ANC_MODE, 0)?.single())
         }
+    }
+
+    @Test
+    fun eb525OffersAndSendsCustomNoiseWhenOnlyTheStandardReadAnswered() {
+        val talk = DellTalk(DellProduct.EB525)
+        talk.feed(nv("AB158x".encodeToByteArray()))
+        talk.takeOutbox()
+        talk.feed(reply(JblRace.MMI_GET, JblRace.MMI_ANC, 0, 0, 0))
+        assertTrue(talk.state.supports(Command.ANC_MODE))
+        assertEquals(0, talk.state.number(Command.ANC_MODE))
+        assertFalse(talk.allowed(RacePacket.of(JblRace.ANC, 0, 0x0a, 1, 0)))
+        val write = talk.set(Command.ANC_MODE, 1)
+        assertEquals(listOf(RacePacket.of(0x45, 0, 1)), write)
+        assertEquals(1, talk.state.number(Command.ANC_MODE))
+        assertTrue(talk.allowed(RacePacket.of(0x45, 0, 1)))
+        assertFalse(talk.allowed(RacePacket.of(JblRace.ANC, 0, 0x0a, 1, 0)))
+        assertEquals(listOf(RacePacket.of(0x46)), talk.takeReadBacks())
+        assertEquals("Noise path:      custom command 0045/0046, not answered", talk.noiseReport.first())
+    }
+
+    @Test
+    fun customNoiseReadIgnoresStatusAndMapsShortAndOutOfRangePayloadsLikeTheApp() {
+        val eb = DellTalk(DellProduct.EB525)
+        assertTrue(eb.feed(reply(0x0046, 1, 2, 0x30)).changed)
+        assertEquals(2, eb.state.number(Command.ANC_MODE))
+        assertEquals(
+            Setting.Level("dell_transparency_level", 3, 1, 5),
+            eb.groups.flatMap { it.settings }.filterIsInstance<Setting.Level>().single(),
+        )
+        assertEquals("Noise path:      custom command 0045/0046", eb.noiseReport.first())
+        assertTrue("  read 0046: 01 02 30" in eb.noiseReport)
+
+        val short = DellTalk(DellProduct.EB525)
+        assertTrue(short.feed(reply(0x0046, 7)).changed)
+        assertEquals(0, short.state.number(Command.ANC_MODE))
+        assertTrue("  read 0046: 07" in short.noiseReport)
+
+        val invalid = DellTalk(DellProduct.WL727)
+        assertTrue(invalid.feed(reply(0x0046, 0, 2, 0x70)).changed)
+        assertEquals(2, invalid.state.number(Command.ANC_MODE))
+        assertEquals(
+            Setting.Level("dell_transparency_level", 1, 1, 5),
+            invalid.groups.flatMap { it.settings }.filterIsInstance<Setting.Level>().single(),
+        )
+    }
+
+    @Test
+    fun customModelsWithoutACustomReadStillSendTheCustomTransparencyWrite() {
+        val talk = DellTalk(DellProduct.EB525)
+        talk.feed(nv("AB158x".encodeToByteArray()))
+        talk.takeOutbox()
+        talk.feed(reply(JblRace.MMI_GET, JblRace.MMI_ANC, 0, 0, 5))
+        assertEquals(2, talk.state.number(Command.ANC_MODE))
+        val write = talk.set(Command.ANC_MODE, 2)
+        assertEquals(listOf(RacePacket.of(0x45, 0x10, 0x02)), write)
+        assertTrue(talk.allowed(write!!.single()))
     }
 
     @Test

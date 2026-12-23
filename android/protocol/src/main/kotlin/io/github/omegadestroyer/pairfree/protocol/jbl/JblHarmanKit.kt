@@ -39,7 +39,13 @@ internal class JblHarmanKit(private val model: JblModel, private val clock: () -
     internal val leAudio = if (has(LE_AUDIO)) JblLeAudio(model.family == JblModel.Family.P4, model.family == JblModel.Family.AIROHA) else null
 
     // PersoniFi's switch and the messages around its hearing test (A1, or protocol 4's features 7680 to 7684).
-    internal val personifi = if (has(PERSONIFI)) JblPersonifiMode(model.family == JblModel.Family.P4, model.family == JblModel.Family.AIROHA) else null
+    internal val personifi = if (has(PERSONIFI)) {
+        JblPersonifiMode(
+            p4 = model.family == JblModel.Family.P4,
+            race = model.family == JblModel.Family.AIROHA,
+            fileTones = model.family == JblModel.Family.DIRECT && model.personifiVersion == 2, // PersoniFi 2.0 (section 4.14)
+        )
+    } else null
 
     fun raceReads(): List<JblFrame> = kr?.reads().orEmpty() + (if (kr != null) personifi?.reads().orEmpty() + leAudio?.reads().orEmpty() else emptyList())
     fun raceHandles(id: Int): Boolean = kr?.handles(id) == true || (personifi != null && id in PERSONIFI_RACE) || (leAudio != null && id == JblRace.HM_PASSTHROUGH)
@@ -47,7 +53,10 @@ internal class JblHarmanKit(private val model: JblModel, private val clock: () -
         if (personifi != null && p.id in PERSONIFI_RACE) { if (p.status == 0) personifi.raceReply(p.data) } else if (p.id == JblRace.HM_PASSTHROUGH) { if (p.status == 0) leAudio?.passthroughReply(p.data) } else kr?.receive(p)
     }
 
-    fun p4Features(): List<Int> = k4?.features().orEmpty() + personifi?.p4Features().orEmpty() + leAudio?.p4Features().orEmpty()
+    fun p4BaseFeatures(): List<Int> = k4?.features().orEmpty()
+    fun p4PersonifiFeatures(): List<Int> = personifi?.p4Features().orEmpty()
+    fun p4LeAudioFeatures(): List<Int> = leAudio?.p4Features().orEmpty()
+    fun p4Features(): List<Int> = p4BaseFeatures() + p4PersonifiFeatures() + p4LeAudioFeatures()
     fun p4Start(): List<JblFrame> = k4?.start().orEmpty()
     fun p4(id: Int, v: ByteArray) {
         k4?.record(id, v)

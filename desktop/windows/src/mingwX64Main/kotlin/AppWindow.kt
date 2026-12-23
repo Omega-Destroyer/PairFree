@@ -35,6 +35,8 @@ import kotlinx.cinterop.toCPointer
 import kotlinx.cinterop.toLong
 import kotlinx.cinterop.value
 import kotlinx.cinterop.wcstr
+import kotlin.time.TimeMark
+import kotlin.time.TimeSource
 import platform.gdiplus.GdipCreateFromHDC
 import platform.gdiplus.GdipDeleteGraphics
 import platform.gdiplus.GdipScaleWorldTransform
@@ -60,12 +62,23 @@ private const val CLASS_NAME = "PairFreeWindow"
 private const val WM_RUN: UInt = 0x8005u
 private val pendingRuns = kotlin.concurrent.AtomicReference<List<() -> Unit>>(emptyList())
 
+/** 1 while a redraw message is waiting, so a burst of state changes asks for one frame. */
+private val redrawPending = kotlin.concurrent.AtomicInt(0)
+
+/** The animation timer, and the interval it is armed with (0 when it is off). */
+private const val TIMER_ID: ULong = 1uL
+
 private fun runOnUi(block: () -> Unit) {
     while (true) {
         val old = pendingRuns.value
         if (pendingRuns.compareAndSet(old, old + block)) break
     }
     PostMessageW(State.window, WM_RUN, 0u, 0)
+}
+
+private fun requestRedraw() {
+    if (!redrawPending.compareAndSet(0, 1)) return
+    PostMessageW(State.window, WM_REDRAW, 0u, 0)
 }
 
 /** The window's state: Windows calls back into plain functions, so what they need is kept here. */
@@ -79,6 +92,37 @@ private object State {
     var scale = 1f
     var smallIcon: HICON? = null
     var trayTip = ""
+
+    /** The frame is drawn here first, then copied over at once; kept between paints, remade when the window changes size. */
+    var buffer: HDC? = null
+    var bufferBitmap: HBITMAP? = null
+    var bufferWidth = 0
+    var bufferHeight = 0
+
+    /** The system's colours, kept between frames: reading them means two registry lookups. */
+    var colors: SystemColors? = null
+    var colorsAsked: TimeMark? = null
+
+    /** The interval the animation timer is armed with; 0 when it is off. */
+    var timerInterval = 0
+}
+
+/** Runs the animation timer only while a page moves and the window is really on screen. */
+private fun syncTimer() {
+    val window = State.window ?: return
+    val app = State.app
+    val wanted = if (app != null && app.animating && IsWindowVisible(window) != 0 && IsIconic(window) == 0) {
+        app.frameDelayMs.coerceAtLeast(16)
+    } else {
+        0
+    }
+    if (wanted == State.timerInterval) return
+    if (wanted == 0) {
+        if (State.timerInterval != 0) KillTimer(window, TIMER_ID)
+    } else {
+        SetTimer(window, TIMER_ID, wanted.toUInt(), null)
+    }
+    State.timerInterval = wanted
 }
 
 private inline fun <reified F : Function<*>> user32(name: String): CPointer<CFunction<F>>? =
@@ -86,6 +130,9 @@ private inline fun <reified F : Function<*>> user32(name: String): CPointer<CFun
 
 /** The system's accent colour and its dark or light mode, read from the registry where Windows keeps them. */
 fun windowsColors(): SystemColors {
+    val cached = State.colors
+    val asked = State.colorsAsked
+    if (cached != null && asked != null && asked.elapsedNow().inWholeMilliseconds < 2000) return cached
     fun dword(subKey: String, name: String): UInt? = memScoped {
         val data = alloc<UIntVar>()
         val size = alloc<UIntVar>()
@@ -95,7 +142,30 @@ fun windowsColors(): SystemColors {
     }
     val accent = dword("Software\\Microsoft\\Windows\\DWM", "ColorizationColor") ?: 0xFF0078D4u
     val light = dword("Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", "AppsUseLightTheme") ?: 0u
-    return SystemColors((accent or 0xFF000000u).toInt(), night = light == 0u)
+    return SystemColors((accent or 0xFF000000u).toInt(), night = light == 0u).also {
+        State.colors = it
+        State.colorsAsked = TimeSource.Monotonic.markNow()
+    }
+}
+
+private fun releaseBuffer() {
+    State.bufferBitmap?.let { DeleteObject(it) }
+    State.buffer?.let { DeleteDC(it) }
+    State.bufferBitmap = null
+    State.buffer = null
+    State.bufferWidth = 0
+    State.bufferHeight = 0
+}
+
+/** The off-screen frame for [w] by [h], remade only when the window changes size. */
+private fun bufferFor(dc: HDC?, w: Int, h: Int): HDC? {
+    if (State.buffer != null && State.bufferWidth == w && State.bufferHeight == h) return State.buffer
+    releaseBuffer()
+    State.buffer = CreateCompatibleDC(dc)
+    State.bufferBitmap = CreateCompatibleBitmap(dc, w, h)
+    State.bufferWidth = w
+    State.bufferHeight = h
+    return State.buffer
 }
 
 private fun paint(window: HWND?) = memScoped {
@@ -105,9 +175,8 @@ private fun paint(window: HWND?) = memScoped {
     val w = State.width
     val h = State.height
     // Draw into a bitmap and copy it over at once, so the window never shows a half-drawn frame.
-    val memory = CreateCompatibleDC(dc)
-    val bitmap = CreateCompatibleBitmap(dc, w, h)
-    val old = SelectObject(memory, bitmap)
+    val memory = bufferFor(dc, w, h)
+    val old = SelectObject(memory, State.bufferBitmap)
     val g = alloc<COpaquePointerVar>()
     GdipCreateFromHDC(memory, g.ptr)
     GdipScaleWorldTransform(g.value, State.scale, State.scale, MatrixOrderPrepend)
@@ -115,8 +184,6 @@ private fun paint(window: HWND?) = memScoped {
     GdipDeleteGraphics(g.value)
     BitBlt(dc, 0, 0, w, h, memory, 0, 0, SRCCOPY.convert())
     SelectObject(memory, old)
-    DeleteObject(bitmap)
-    DeleteDC(memory)
     EndPaint(window, ps.ptr)
 }
 
@@ -191,6 +258,7 @@ private fun showWindow(window: HWND?) {
     ShowWindow(window, SW_SHOW)
     if (IsIconic(window) != 0) ShowWindow(window, SW_RESTORE)
     SetForegroundWindow(window)
+    syncTimer()
 }
 
 private fun saveBounds(window: HWND?) {
@@ -210,13 +278,19 @@ private fun onClose(window: HWND?) {
     if (settings != null && settings.closeAction == null) {
         val answer = MessageBoxW(window, State.app?.closeQuestion ?: "", "PairFree", (MB_YESNOCANCEL or MB_ICONQUESTION).convert())
         when (answer) {
-            IDYES -> { action = CloseAction.TRAY; settings?.closeAction = CloseAction.TRAY }
-            IDNO -> { action = CloseAction.EXIT; settings?.closeAction = CloseAction.EXIT }
+            IDYES -> { action = CloseAction.TRAY; settings.closeAction = CloseAction.TRAY }
+            IDNO -> { action = CloseAction.EXIT; settings.closeAction = CloseAction.EXIT }
             else -> return
         }
     }
     saveBounds(window)
-    if (action == CloseAction.TRAY) ShowWindow(window, SW_HIDE) else DestroyWindow(window)
+    if (action == CloseAction.TRAY) {
+        State.app?.windowHidden()
+        ShowWindow(window, SW_HIDE)
+        syncTimer()
+    } else {
+        DestroyWindow(window)
+    }
 }
 
 private fun windowProc(window: HWND?, message: UInt, w: WPARAM, l: LPARAM): LRESULT {
@@ -224,12 +298,31 @@ private fun windowProc(window: HWND?, message: UInt, w: WPARAM, l: LPARAM): LRES
     when (message) {
         WM_PAINT.toUInt() -> { paint(window); return 0 }
         WM_ERASEBKGND.toUInt() -> return 1
-        WM_REDRAW -> { updateTray(); InvalidateRect(window, null, 0); return 0 }
+        WM_SETTINGCHANGE.toUInt(), WM_THEMECHANGED.toUInt() -> {
+            State.colorsAsked = null
+            InvalidateRect(window, null, 0)
+            return 0
+        }
+        WM_REDRAW -> {
+            redrawPending.value = 0
+            updateTray()
+            InvalidateRect(window, null, 0)
+            syncTimer()
+            return 0
+        }
         WM_SIZE.toUInt() -> {
-            if (w.toInt() == SIZE_MINIMIZED && State.settings?.minimizeToTray == true) { ShowWindow(window, SW_HIDE); return 0 }
+            if (w.toInt() == SIZE_MINIMIZED && State.settings?.minimizeToTray == true) {
+                State.app?.windowHidden()
+                ShowWindow(window, SW_HIDE)
+                syncTimer()
+                return 0
+            }
+            // Minimised without a tray: nobody sees a running test or tone either.
+            if (w.toInt() == SIZE_MINIMIZED) State.app?.windowHidden()
             State.width = (l.toInt() and 0xFFFF)
             State.height = ((l.toInt() shr 16) and 0xFFFF)
             InvalidateRect(window, null, 0)
+            syncTimer()
             return 0
         }
         WM_MOUSEMOVE.toUInt() -> {
@@ -256,13 +349,19 @@ private fun windowProc(window: HWND?, message: UInt, w: WPARAM, l: LPARAM): LRES
         }
         WM_DPICHANGED.toUInt() -> {
             State.scale = (w.toInt() and 0xFFFF) / 96f
-            val r = l.toLong().toCPointer<RECT>()?.pointed
+            val r = l.toCPointer<RECT>()?.pointed
             if (r != null) SetWindowPos(window, null, r.left, r.top, r.right - r.left, r.bottom - r.top, (SWP_NOZORDER or SWP_NOACTIVATE).convert())
             return 0
         }
         WM_TRAY -> {
             when ((l.toInt() and 0xFFFF).toUInt()) {
-                WM_LBUTTONUP.toUInt() -> if (IsWindowVisible(window) != 0 && IsIconic(window) == 0) ShowWindow(window, SW_HIDE) else showWindow(window)
+                WM_LBUTTONUP.toUInt() -> if (IsWindowVisible(window) != 0 && IsIconic(window) == 0) {
+                    State.app?.windowHidden()
+                    ShowWindow(window, SW_HIDE)
+                    syncTimer()
+                } else {
+                    showWindow(window)
+                }
                 WM_RBUTTONUP.toUInt() -> showMenu(window)
             }
             return 0
@@ -288,7 +387,11 @@ private fun windowProc(window: HWND?, message: UInt, w: WPARAM, l: LPARAM): LRES
             return 0
         }
         WM_TIMER.toUInt() -> {
-            if (app?.animating == true) InvalidateRect(window, null, 0)
+            if (app?.animating == true && IsWindowVisible(window) != 0 && IsIconic(window) == 0) {
+                InvalidateRect(window, null, 0)
+            } else {
+                syncTimer()
+            }
             return 0
         }
         WM_SHOW_APP -> { showWindow(window); return 0 }
@@ -296,6 +399,7 @@ private fun windowProc(window: HWND?, message: UInt, w: WPARAM, l: LPARAM): LRES
         WM_CLOSE.toUInt() -> { onClose(window); return 0 }
         WM_DESTROY.toUInt() -> {
             trayCall(NIM_DELETE.convert())
+            releaseBuffer()
             PostQuitMessage(0)
             return 0
         }
@@ -343,7 +447,6 @@ fun runAppWindow(settings: DesktopSettings, settingsPath: String, create: (io.gi
     val window = CreateWindowExW(0u, name, "PairFree".wcstr.ptr, WS_OVERLAPPEDWINDOW.toUInt(), wx, wy, ww, wh, null, null, instance, null)
     State.window = window
     State.settings = settings
-    SetTimer(window, 1u, 50u, null)
     trayCall(NIM_ADD.convert())
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val host = object : io.github.omegadestroyer.pairfree.ui.Host {
@@ -362,6 +465,8 @@ fun runAppWindow(settings: DesktopSettings, settingsPath: String, create: (io.gi
         override val settingsPath: String = settingsPath
 
         override fun openTextFile(): String? = FileDialogs.openText(window)
+
+        override fun openFile(pattern: String): Pair<String, ByteArray>? = FileDialogs.openBytes(window, pattern)
 
         override fun saveTextFile(name: String, text: String): Boolean = FileDialogs.saveText(window, name, text)
 
@@ -404,10 +509,11 @@ fun runAppWindow(settings: DesktopSettings, settingsPath: String, create: (io.gi
             ShellExecuteW(null, "open", url, null, null, SW_SHOWNORMAL)
         }
     }
-    State.app = create(host) { PostMessageW(window, WM_REDRAW, 0u, 0) }
+    State.app = create(host) { requestRedraw() }
     State.app?.started()
     ShowWindow(window, if (settings.startMinimized) (if (settings.minimizeToTray) SW_HIDE else SW_SHOWMINNOACTIVE) else SW_SHOW)
     UpdateWindow(window)
+    syncTimer()
     val msg = alloc<MSG>()
     while (GetMessageW(msg.ptr, null, 0u, 0u) > 0) {
         TranslateMessage(msg.ptr)

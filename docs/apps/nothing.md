@@ -28,7 +28,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## Nothing and CMF models
 
-PairFree knows 25 Nothing and CMF models. Models that have been tried on real earbuds: Nothing Ear, Nothing Ear (open), Nothing Headphone (1), Nothing Headphone (a).
+PairFree knows 26 Nothing and CMF models. Models that have been tried on real earbuds: CMF Buds 2a, CMF Buds Neo, CMF Buds Pro 2, Nothing Ear, Nothing Ear (3) (B201), Nothing Ear (open), Nothing Headphone (1), Nothing Headphone (a).
 
 Nothing support is read from Nothing X and checked against two open-source projects tried on four Nothing and CMF models. It has not been tried with PairFree yet.
 
@@ -37,9 +37,9 @@ If your model is not marked as tried, a device report from you adds it: see [how
 ## What works on each Nothing and CMF model
 
 <div style="overflow-x:auto">
-25 models, by the product ids they report. Noise control and the rest come from the feature table Nothing X bundles, for the newest firmware it lists; a model that reports a product id missing here gets whatever it answers for.
+26 models, by the product ids they report. Noise control and the rest come from the feature table Nothing X bundles, for the newest firmware it lists; a model that reports a product id missing here gets whatever it answers for.
 
-<b>Tested</b> (4): tried with PairFree. <b>nada</b>, <b>nadamas</b> (4): <a href="https://github.com/chukfinley/nada">nada</a> and <a href="https://github.com/ezvk/nadamas">nadamas</a> were used with one, sending the messages PairFree sends. <b>Not tested</b>: from Nothing X alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
+<b>Tested</b> (8): tried with PairFree. <b>nada</b>, <b>nadamas</b> (4): <a href="https://github.com/chukfinley/nada">nada</a> and <a href="https://github.com/ezvk/nadamas">nadamas</a> were used with one, sending the messages PairFree sends. <b>Not tested</b>: from Nothing X alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
 
 <table>
 <tr><th>Model</th><th>Product</th><th>Type</th><th>Noise control</th><th>Also</th><th>Status</th></tr>
@@ -52,16 +52,17 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>Nothing Ear (1)</td><td><code>B181</code></td><td>Earbuds</td><td>ANC (high, low), transparency</td><td>EQ presets, in-ear detection, low lag, touch controls</td><td>Not tested</td></tr>
 <tr><td>Nothing (project 24272)</td><td><code>B183</code></td><td>Earbuds</td><td>ANC (adaptive, high, mid, low), transparency</td><td>EQ presets, custom EQ, bass boost, LDAC, in-ear detection, low lag, touch controls</td><td>Not tested</td></tr>
 <tr><td>Nothing Ear (3a)</td><td><code>B190</code></td><td>Earbuds</td><td>ANC (adaptive, high, mid, low), transparency</td><td>EQ presets, custom EQ, spatial audio, LDAC, in-ear detection, low lag, touch controls</td><td>nadamas</td></tr>
-<tr><td>Nothing (product B201)</td><td><code>B201</code></td><td>Earbuds</td><td>ANC (adaptive, high, mid, low), transparency</td><td>EQ presets, custom EQ, bass boost, spatial audio, LDAC, in-ear detection, low lag, touch controls</td><td>Not tested</td></tr>
+<tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/nothing/reports/B201_1.0.1.68.txt">Nothing Ear (3) (B201)</a></td><td><code>B201</code></td><td>Earbuds</td><td>ANC (adaptive, high, mid, low), transparency</td><td>EQ presets, custom EQ, bass boost, spatial audio, LDAC, in-ear detection, low lag, touch controls</td><td>Tested</td></tr>
 <tr><td>CMF Buds Pro</td><td><code>B163</code></td><td>Earbuds</td><td>ANC (high, mid, low), transparency</td><td>EQ presets, custom EQ, in-ear detection, low lag, touch controls</td><td>Not tested</td></tr>
 <tr><td>CMF Buds</td><td><code>B168</code></td><td>Earbuds</td><td>ANC, transparency</td><td>custom EQ, bass boost, in-ear detection, low lag, touch controls</td><td>Not tested</td></tr>
 <tr><td>CMF Buds Pro 2</td><td><code>B172</code></td><td>Earbuds</td><td>ANC (adaptive, high, mid, low), transparency</td><td>custom EQ, bass boost, spatial audio, LDAC, in-ear detection, low lag, touch controls</td><td>Not tested</td></tr>
 <tr><td>CMF Buds 2</td><td><code>B179</code></td><td>Earbuds</td><td>ANC (adaptive, high, mid, low), transparency</td><td>EQ presets, custom EQ, bass boost, spatial audio, in-ear detection, low lag, touch controls</td><td>Not tested</td></tr>
 <tr><td>CMF Buds 2 Plus</td><td><code>B184</code></td><td>Earbuds</td><td>ANC (adaptive, high, mid, low), transparency</td><td>EQ presets, custom EQ, bass boost, spatial audio, LDAC, in-ear detection, low lag, touch controls</td><td>nada</td></tr>
-<tr><td>CMF Buds 2a</td><td><code>B185</code></td><td>Earbuds</td><td>ANC, transparency</td><td>custom EQ, bass boost, low lag, touch controls</td><td>Not tested</td></tr>
+<tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/nothing/reports/B185_1.0.1.60_0.24.2.txt">CMF Buds 2a</a></td><td><code>B185</code></td><td>Earbuds</td><td>ANC, transparency</td><td>custom EQ, bass boost, low lag, touch controls</td><td>Tested</td></tr>
 <tr><td>CMF Buds Pro 2</td><td><code>B187</code></td><td>Earbuds</td><td>ANC (adaptive, high, mid, low), transparency</td><td>custom EQ, bass boost, spatial audio, LDAC, in-ear detection, low lag, touch controls</td><td>nadamas</td></tr>
 <tr><td>CMF Clip Pro</td><td><code>B189</code></td><td>Earbuds</td><td>—</td><td>EQ presets, custom EQ, bass boost, spatial audio, LDAC, low lag, touch controls</td><td>Not tested</td></tr>
-<tr><td>CMF Buds Neo</td><td><code>B193</code></td><td>Earbuds</td><td>ANC (adaptive, high, mid, low), transparency</td><td>EQ presets, custom EQ, bass boost, spatial audio, low lag, touch controls</td><td>Not tested</td></tr>
+<tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/nothing/reports/B193_1.0.1.69_0.24.2.txt">CMF Buds Neo</a></td><td><code>B193</code></td><td>Earbuds</td><td>ANC (adaptive, high, mid, low), transparency</td><td>EQ presets, custom EQ, bass boost, spatial audio, low lag, touch controls</td><td>Tested</td></tr>
+<tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/nothing/reports/B195_1.0.1.59.txt">CMF Buds Pro 2</a></td><td><code>B195</code></td><td>Earbuds</td><td>ANC (adaptive, high, mid, low), transparency</td><td>custom EQ, bass boost, spatial audio, LDAC, in-ear detection, low lag, touch controls</td><td>Tested</td></tr>
 <tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/nothing/reports/B170_1.0.1.81.txt">Nothing Headphone (1)</a></td><td><code>B170</code></td><td>Headphones</td><td>ANC (adaptive, high, mid, low), transparency</td><td>EQ presets, custom EQ, bass boost, spatial audio, LDAC, in-ear detection, low lag, touch controls</td><td>Tested</td></tr>
 <tr><td>Nothing Headphone (a)</td><td><code>B186</code></td><td>Headphones</td><td>ANC (adaptive, high, mid, low), transparency</td><td>EQ presets, custom EQ, bass boost, spatial audio, LDAC, low lag, touch controls</td><td>Not tested</td></tr>
 <tr><td>Nothing Headphone (1) Pro</td><td><code>B192</code></td><td>Headphones</td><td>ANC (adaptive, high, mid, low), transparency</td><td>EQ presets, custom EQ, spatial audio, LDAC, in-ear detection, low lag, touch controls</td><td>Not tested</td></tr>
@@ -109,7 +110,14 @@ PairFree controls earbuds of other brands too:
 - [Fairphone](https://omega-destroyer.github.io/PairFree/open-source-fairbuds-app/)
 - [Moondrop](https://omega-destroyer.github.io/PairFree/open-source-moondrop-app/)
 - [Huawei and Honor](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
-- [OnePlus and OPPO](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
+- [OnePlus, OPPO and realme](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
+- [Yandex](https://omega-destroyer.github.io/PairFree/open-source-yandex-app/)
+- [Beyerdynamic](https://omega-destroyer.github.io/PairFree/open-source-beyerdynamic-app/)
+- [Teufel](https://omega-destroyer.github.io/PairFree/open-source-teufel-app/)
+- [Motorola](https://omega-destroyer.github.io/PairFree/open-source-motorola-app/)
+- [KZ](https://omega-destroyer.github.io/PairFree/open-source-kz-app/)
+- [Xiaomi](https://omega-destroyer.github.io/PairFree/open-source-xiaomi-app/)
+- [TOZO](https://omega-destroyer.github.io/PairFree/open-source-tozo-app/)
 
 ---
 

@@ -2,7 +2,7 @@
 
 PairFree is a free, open-source app that controls wireless earbuds and headphones of many brands from one place, on **Android, Windows and Linux**. It
 is an alternative to the Soundcore, Bose Music, JBL Headphones, Sony | Sound Connect, Galaxy Wearable, Nothing X, PeatsAudio (SOUNDPEATS), QCY,
-1MORE, EarFun, Melomania (Cambridge Audio), Sennheiser Smart Control, Jabra Sound+, Skullcandy, HUAWEI AI Life, HeyMelody (OnePlus and OPPO), Baseus,
+1MORE, EarFun, Melomania (Cambridge Audio), Sennheiser Smart Control, Jabra Sound+, Skullcandy, HUAWEI AI Life, HONOR AI Space, HeyMelody (OnePlus and OPPO), Baseus,
 Dell Audio, Fairbuds, Walker's Link and EPOS Connect apps, and a way to change AirPods and Pixel Buds settings on Android: noise cancelling, the equalizer, touch controls and more,
 with no account and no internet.
 
@@ -151,7 +151,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Sennheiser](docs/devices/sennheiser.md) | 29 | Momentum 4 Wireless, Momentum 5 Wireless |
 | [Jabra](docs/devices/jabra.md) | 34 | Jabra Elite 7 Active, Jabra Elite Active 75t |
 | [Skullcandy](docs/devices/skullcandy.md) | 56 | — |
-| [Huawei and Honor](docs/devices/huawei.md) | 55 | HUAWEI Eyewear 2 |
+| [Huawei](docs/devices/huawei.md) | 49 | HUAWEI Eyewear 2 |
 | [Baseus](docs/devices/baseus.md) | 140 | — |
 | [Dell Audio](docs/devices/dell.md) | 9 | EB525 |
 | [Fairphone](docs/devices/fairbuds.md) | 5 | — |
@@ -165,7 +165,8 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [TOZO](docs/devices/tozo.md) | 189 | — |
 | [Walker's](docs/devices/walkers.md) | 15 | — |
 | [EPOS](docs/devices/epos.md) | 22 | — |
-| **Total: 31 brands** | **1529** | **67 tried** |
+| [HONOR](docs/devices/honor.md) | 91 | — |
+| **Total: 32 brands** | **1614** | **67 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model
@@ -236,6 +237,7 @@ Each brand also has a page on the [web site](https://omega-destroyer.github.io/P
 - [Open-source TOZO Tech alternative](https://omega-destroyer.github.io/PairFree/open-source-tozo-app/)
 - [Open-source Walker's Link alternative](https://omega-destroyer.github.io/PairFree/open-source-walkers-app/)
 - [Open-source EPOS Connect alternative](https://omega-destroyer.github.io/PairFree/open-source-epos-app/)
+- [Open-source HONOR AI Space alternative](https://omega-destroyer.github.io/PairFree/open-source-honor-app/)
 <!-- site-links:end -->
 
 ## Is this allowed?

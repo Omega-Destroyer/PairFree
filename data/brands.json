@@ -278,5 +278,13 @@
     "page": "docs/devices/epos.md",
     "slug": "epos",
     "table": "gen_epos_table"
+  },
+  "honor": {
+    "maker": "HONOR",
+    "name": "HONOR",
+    "class": "Honor",
+    "page": "docs/devices/honor.md",
+    "slug": "honor",
+    "table": "gen_honor_table"
   }
 }

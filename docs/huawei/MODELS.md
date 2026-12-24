@@ -1,4 +1,6 @@
-# Huawei and Honor audio models
+# Huawei audio models
+
+HONOR's earbuds are a brand of their own ([docs/honor](../honor/PROTOCOL.md)); the two Walrus rows below are HONOR's and are built there.
 
 The supplied AI Life 11.0.2.305 APK lists eight audio products in its bundled catalogue and includes headset code for two more. The [generated device table](../devices/huawei.md) adds models identified by public protocol research and Huawei's current documentation. Neither catalogue presence nor an independent capture is a PairFree hardware test. [Huawei's AI Life availability notes](https://consumer.huawei.com/pt/support/content/pt-pt15926101/) · [Current earbud guide](https://consumer.huawei.com/au/support/content/en-gb00759656/)
 

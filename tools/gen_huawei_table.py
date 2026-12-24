@@ -18,7 +18,7 @@ def reports(product):
 
 
 def summary():
-    return {"brand": "Huawei and Honor", "models": len(products()), "tested": sorted(p["name"] for p in products() if reports(p))}
+    return {"brand": "Huawei", "models": len(products()), "tested": sorted(p["name"] for p in products() if reports(p))}
 
 
 def coverage(product):

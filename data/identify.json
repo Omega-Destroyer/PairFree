@@ -86,7 +86,8 @@
     "XIAOMI": ["Redmi Buds", "Xiaomi Buds", "POCO Buds", "POCO Pods", "Xiaomi OpenWear"],
     "TOZO": ["TOZO"],
     "WALKERS": ["Walker's", "Walkers"],
-    "EPOS": ["EPOS"]
+    "EPOS": ["EPOS"],
+    "HONOR": ["HONOR Earbuds", "HONOR CHOICE Earbuds", "HONOR CHOICE Headphones", "HONOR CHOICE FlyClip", "HONOR CHOICE CuBuds", "HONOR CHOICE Audio Glasses", "HONOR CHOICE MouseBuds", "HONOR CHOICE TiinLab", "HONOR Life FlyPods", "HONOR Life FlyClip", "HONOR Life FlyOpen", "HONOR FlyPods", "HONOR Magic Earbuds", "HONOR EarClip", "HONOR WIN Earbuds"]
   },
   "weak_brands": ["WALKERS"],
   "not_ours": [
@@ -143,15 +144,15 @@
     {"name": "Walker's Galaxy Buds2", "brand": "SAMSUNG", "note": "a person named Walker"},
     {
       "name": "HONOR Earbuds A Pro",
-      "brand": "HUAWEI",
+      "brand": "HONOR",
       "uuids": ["00001101-0000-1000-8000-00805f9b34fb", "66666666-6666-6666-6666-666666666666", "8a482a08-5507-42ac-b673-a88df48b3fc7"],
-      "note": "issue #496: the X9's services plus fd9a; read only"
+      "note": "issue #496: its services (the X9's set plus fd9a, no Huawei service) with the name HONOR AI Space lists"
     },
     {
       "name": "HONOR Earbuds X9",
-      "brand": "HUAWEI",
+      "brand": "HONOR",
       "uuids": ["00001101-0000-1000-8000-00805f9b34fb", "66666666-6666-6666-6666-666666666666", "8a482a08-5507-42ac-b673-a88df48b3fc7"],
-      "note": "issue #462: no brand word in the name, so the exact model name decides; Honor's earbuds speak Huawei's protocol (Earbuds 3 Pro, issue #443); the product is read only until a report or HONOR AI Space shows more"
+      "note": "issue #462: the exact model name, or the HONOR Earbuds words, decide"
     },
     {
       "name": "Redmi Buds 6",
@@ -370,7 +371,7 @@
     },
     {
       "name": "HONOR FlyPods 3",
-      "brand": "HUAWEI"
+      "brand": "HONOR"
     },
     {
       "name": "HUAWEI Eyewear II",
@@ -1146,6 +1147,54 @@
     {"name": "C50", "uuids": ["1DDCE62A-ECB1-4455-8153-0743C87AEC9F"], "brand": "EPOS", "model": "C50"},
     {"name": "C20", "brand": null},
     {"name": "EPOS H3PRO", "brand": "EPOS"},
-    {"name": "EPOS EXPAND 30", "brand": null}
+    {"name": "EPOS EXPAND 30", "brand": null},
+    {
+      "name": "HONOR Earbuds 3 Pro",
+      "brand": "HONOR"
+    },
+    {
+      "name": "HONOR Earbuds X10 Pro",
+      "brand": "HONOR"
+    },
+    {
+      "name": "HONOR CHOICE Earbuds X7 Pro",
+      "brand": "HONOR"
+    },
+    {
+      "name": "HONOR CHOICE Headphones 2",
+      "brand": "HONOR"
+    },
+    {
+      "name": "荣耀Earbuds X10",
+      "brand": "HONOR"
+    },
+    {
+      "name": "Earbuds X3i",
+      "brand": "HONOR"
+    },
+    {
+      "name": "HONOR Earbuds A",
+      "brand": "HONOR"
+    },
+    {
+      "name": "HONOR Life FlyPods 5i",
+      "brand": "HONOR"
+    },
+    {
+      "name": "HONOR FlyPods 4",
+      "brand": "HONOR"
+    },
+    {
+      "name": "HONOR CHOICE Speaker Pro",
+      "brand": null
+    },
+    {
+      "name": "HONOR Watch 4",
+      "brand": null
+    },
+    {
+      "name": "HONOR Magic6 Pro",
+      "brand": null
+    }
   ]
 }

@@ -1,0 +1,6820 @@
+{
+ "_about": "HONOR's earbuds and headphones, from HONOR AI Space 10.63.11.300 (com.hihonor.magichome) and the product files its content network serves it without sign-in (tools/import_honor_app.py; docs/honor/PROTOCOL.md). 'at' is the service and property index of the app's property commands (01 3A read, 01 39 write); 'features' are what the product's screens use. No product has been tried with PairFree.",
+ "products": [
+  {
+   "id": "L001",
+   "name": "HONOR Earbuds 3 Pro",
+   "aliases": [
+    "荣耀Earbuds 3 Pro"
+   ],
+   "form": "EARBUDS",
+   "source": "HONOR AI Space plugin",
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "0": "hn_cozy",
+    "1": "hn_moderate",
+    "2": "hn_ultra",
+    "3": "hn_intelligent"
+   },
+   "features": [
+    "chosen_level",
+    "cmd_wear",
+    "cmd_voice_wake",
+    "cmd_ear_health",
+    "ai_awareness",
+    "double_connect",
+    "priority",
+    "multi_switch",
+    "find",
+    "fit",
+    "cmd_double_tap",
+    "cmd_triple_tap",
+    "cmd_hold",
+    "noise_cycle"
+   ]
+  },
+  {
+   "id": "L003",
+   "name": "HONOR Earbuds 2 Lite",
+   "aliases": [
+    "HONOR Earbuds SE",
+    "荣耀 Earbuds 2 SE"
+   ],
+   "form": "EARBUDS",
+   "source": "HONOR AI Space plugin",
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "features": [
+    "cmd_wear",
+    "cmd_voice_wake",
+    "cmd_ear_health",
+    "ai_awareness",
+    "cmd_double_tap",
+    "cmd_hold",
+    "noise_cycle"
+   ]
+  },
+  {
+   "id": "L008",
+   "name": "HONOR Earbuds X3",
+   "aliases": [
+    "Earbuds X3"
+   ],
+   "form": "EARBUDS",
+   "source": "HONOR AI Space plugin",
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "0": "hn_cozy",
+    "1": "hn_moderate",
+    "2": "hn_ultra"
+   },
+   "eq": {
+    "0": "Standard",
+    "1": "Vocal",
+    "2": "Pop",
+    "3": "Super bass",
+    "4": "Default",
+    "5": "Bass boost",
+    "6": "Treble boost",
+    "7": "Classical",
+    "8": "Bass booster",
+    "9": "Warm",
+    "10": "Treble booster"
+   },
+   "features": [
+    "eq_list",
+    "cmd_game",
+    "milan_pinch"
+   ]
+  },
+  {
+   "id": "L010",
+   "name": "HONOR Earbuds X3i",
+   "aliases": [
+    "Earbuds X3i",
+    "Earbuds X3 SE",
+    "Earbuds X3 Lite",
+    "HONOR Earbuds X3 Lite",
+    "HONOR Earbuds X3 SE"
+   ],
+   "form": "EARBUDS",
+   "source": "HONOR AI Space plugin",
+   "eq": {
+    "0": "Standard",
+    "1": "Vocal",
+    "2": "Pop",
+    "3": "Super bass",
+    "4": "Default",
+    "5": "Bass boost",
+    "6": "Treble boost",
+    "7": "Classical",
+    "8": "Bass booster",
+    "9": "Warm",
+    "10": "Treble booster"
+   },
+   "features": [
+    "eq_list",
+    "cmd_double_tap",
+    "cmd_triple_tap"
+   ]
+  },
+  {
+   "id": "L012",
+   "name": "HONOR Earbuds 3i",
+   "aliases": [
+    "荣耀Earbuds 3i"
+   ],
+   "form": "EARBUDS",
+   "source": "HONOR AI Space plugin",
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Vocal",
+    "2": "Pop",
+    "3": "Super bass",
+    "4": "Default",
+    "5": "Bass boost",
+    "6": "Treble boost",
+    "7": "Classical",
+    "8": "Bass booster",
+    "9": "Warm",
+    "10": "Treble booster"
+   },
+   "features": [
+    "eq_list",
+    "cmd_wear",
+    "cmd_voice_wake",
+    "cmd_ear_health",
+    "ai_awareness",
+    "find",
+    "cmd_double_tap",
+    "cmd_hold",
+    "noise_cycle"
+   ]
+  },
+  {
+   "id": "LE7P",
+   "name": "HONOR Earbuds 3i Premium",
+   "aliases": [
+    "荣耀Earbuds 3i 尊享版"
+   ],
+   "form": "EARBUDS",
+   "source": "HONOR AI Space plugin",
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Vocal",
+    "2": "Pop",
+    "3": "Super bass",
+    "4": "Default",
+    "5": "Bass boost",
+    "6": "Treble boost",
+    "7": "Classical",
+    "8": "Bass booster",
+    "9": "Warm",
+    "10": "Treble booster"
+   },
+   "features": [
+    "eq_list",
+    "cmd_wear",
+    "cmd_voice_wake",
+    "cmd_ear_health",
+    "ai_awareness",
+    "find",
+    "cmd_double_tap",
+    "cmd_hold",
+    "noise_cycle"
+   ]
+  },
+  {
+   "id": "L013",
+   "name": "HONOR Earbuds X5",
+   "aliases": [
+    "荣耀Earbuds X5"
+   ],
+   "form": "EARBUDS",
+   "source": "HONOR AI Space plugin",
+   "eq": {
+    "0": "Standard",
+    "1": "Vocal",
+    "2": "Pop",
+    "3": "Super bass",
+    "4": "Default",
+    "5": "Bass boost",
+    "6": "Treble boost",
+    "7": "Classical",
+    "8": "Bass booster",
+    "9": "Warm",
+    "10": "Treble booster"
+   },
+   "features": [
+    "eq_list",
+    "double_connect",
+    "cmd_wear",
+    "cmd_voice_wake",
+    "cmd_ear_health",
+    "find",
+    "cmd_double_tap",
+    "side_hold"
+   ]
+  },
+  {
+   "form": "EARBUDS",
+   "id": "ZB02",
+   "name": "HONOR FlyPods 3",
+   "aliases": [
+    "FlyPods 3",
+    "HUAWEI Walrus",
+    "Walrus-AT020"
+   ],
+   "source": "HONOR AI Space config.json; HUAWEI AI Life",
+   "features": [
+    "walrus"
+   ]
+  },
+  {
+   "form": "EARBUDS",
+   "id": "ZB04",
+   "name": "HONOR Magic Earbuds",
+   "aliases": [
+    "Magic Earbuds"
+   ],
+   "source": "HUAWEI Audio Connect",
+   "features": [
+    "walrus"
+   ]
+  },
+  {
+   "id": "0603",
+   "name": "HONOR Earbuds X2",
+   "aliases": [
+    "Earbuds X2"
+   ],
+   "form": "EARBUDS",
+   "source": "server HCEP",
+   "features": [
+    "noise_cycle"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "0": "hn_intelligent",
+    "1": "hn_cozy",
+    "2": "hn_moderate",
+    "3": "hn_ultra"
+   },
+   "eq": {
+    "0": "Standard",
+    "1": "Vocal",
+    "2": "Pop",
+    "3": "Super bass"
+   },
+   "switches": {
+    "hn_game_mode": "1005.16",
+    "hn_wear": "1005.17",
+    "hn_voice_wake": "1005.18",
+    "hn_ear_health": "1005.19"
+   },
+   "gestures": [
+    {
+     "key": "hn_pinch2_right",
+     "at": "1003.11",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_next",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_pinch3",
+     "at": "1003.12",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold",
+     "at": "1004.14",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "A7YA",
+   "name": "HONOR Life FlyClip Ravel",
+   "aliases": [],
+   "form": "EARBUDS",
+   "source": "server HCEP",
+   "features": [
+    "double_connect",
+    "find"
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Voice boost",
+    "3": "Treble boost"
+   },
+   "switches": {
+    "hn_game_mode": "6.0",
+    "hn_spatial": "6.1",
+    "hn_dynamic_bass": "6.2",
+    "hn_drop_alert": "6.3",
+    "hn_wear": "6.4",
+    "hn_nod_answer": "6.5",
+    "hn_adaptive_loudness": "6.6"
+   },
+   "gestures": [
+    {
+     "key": "hn_call_tap2_left",
+     "at": "4.1",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_reject",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_call_tap2_right",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_reject",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_left",
+     "at": "4.4",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.1",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AHOH",
+   "name": "HONOR Life FlyPods Bizet",
+   "aliases": [],
+   "form": "EARBUDS",
+   "source": "server HCEP",
+   "features": [
+    "double_connect",
+    "find",
+    "noise_cycle"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "0": "hn_intelligent",
+    "1": "hn_cozy",
+    "2": "hn_moderate",
+    "3": "hn_ultra"
+   },
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost",
+    "3": "Voice boost"
+   },
+   "awareness": {
+    "at": "3.6",
+    "options": {
+     "0": "hn_ambient",
+     "1": "hn_voice_boost"
+    }
+   },
+   "switches": {
+    "hn_lhdc": "6.0",
+    "hn_spatial": "6.1",
+    "hn_wear": "6.2",
+    "hn_game_mode": "6.3"
+   },
+   "mutex": {
+    "hn_lhdc": [
+     "hn_spatial"
+    ]
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "5": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "5": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold",
+     "at": "5.1",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "AXRM",
+   "name": "HONOR CHOICE Earbuds X8i",
+   "aliases": [
+    "荣耀亲选耳机X8i",
+    "荣耀亲选耳机Voilin"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect",
+    "find",
+    "noise_cycle"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "0": "hn_intelligent",
+    "1": "hn_cozy",
+    "2": "hn_moderate",
+    "3": "hn_ultra"
+   },
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost"
+   },
+   "switches": {
+    "hn_spatial": "4.0",
+    "hn_dynamic_bass": "4.1",
+    "hn_game_mode": "4.2",
+    "hn_adaptive_anc": "4.3"
+   },
+   "mutex": {
+    "hn_spatial": [
+     "hn_adaptive_anc",
+     "hn_dynamic_bass"
+    ],
+    "hn_dynamic_bass": [
+     "hn_adaptive_anc",
+     "hn_spatial"
+    ],
+    "hn_adaptive_anc": [
+     "hn_spatial",
+     "hn_dynamic_bass"
+    ]
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.5",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.6",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold",
+     "at": "6.1",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "BDQP",
+   "name": "HONOR Earbuds X9 Collector's Edition",
+   "aliases": [
+    "HONOR Earbuds X9 典藏版"
+   ],
+   "form": "EARBUDS",
+   "source": "server HCEPBusiness",
+   "features": [
+    "find"
+   ],
+   "eq": {
+    "100": "Classical",
+    "101": "Bass booster",
+    "102": "Warm",
+    "103": "Treble booster"
+   },
+   "gestures": [
+    {
+     "key": "hn_call_tap2",
+     "at": "6.1",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_left",
+     "at": "6.0",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_next",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "6.2",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_next",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "6.4",
+     "options": {
+      "0": "hn_opt_previous",
+      "1": "hn_opt_next",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "6.5",
+     "options": {
+      "0": "hn_opt_previous",
+      "1": "hn_opt_next",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_call_hold",
+     "at": "5.0",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "BXA0",
+   "name": "HONOR CHOICE Earbuds E6i",
+   "aliases": [],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect"
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost"
+   },
+   "switches": {
+    "hn_spatial": "6.0",
+    "hn_dynamic_bass": "6.1",
+    "hn_game_mode": "6.2"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "BXA9",
+   "name": "HONOR Earbuds 5e",
+   "aliases": [
+    "荣耀Earbuds 5e"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect",
+    "find",
+    "noise_cycle"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "0": "hn_intelligent",
+    "1": "hn_cozy",
+    "2": "hn_moderate",
+    "3": "hn_ultra"
+   },
+   "eq": {
+    "0": "Classical",
+    "1": "Rich bass",
+    "2": "Treble booster",
+    "3": "Enhance voices"
+   },
+   "awareness": {
+    "at": "8.0",
+    "options": {
+     "0": "hn_ambient",
+     "1": "hn_voice_boost"
+    }
+   },
+   "switches": {
+    "hn_spatial": "7.0",
+    "hn_ear_health": "7.1"
+   },
+   "gestures": [
+    {
+     "key": "hn_call_tap2",
+     "at": "4.0",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "5": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "5": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_swipe",
+     "at": "6.0",
+     "options": {
+      "0": "hn_opt_volume",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_call_hold",
+     "at": "5.0",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold",
+     "at": "5.1",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_noise",
+      "3": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C0JC",
+   "name": "HONOR Life FlyClip 3 Wallet Edition",
+   "aliases": [
+    "HONOR Life FlyClip 3钱包款"
+   ],
+   "form": "EARBUDS",
+   "source": "server HCEP",
+   "features": [
+    "double_connect",
+    "find"
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Voice boost",
+    "3": "Treble boost"
+   },
+   "switches": {
+    "hn_game_mode": "6.0",
+    "hn_spatial": "6.1",
+    "hn_dynamic_bass": "6.2",
+    "hn_drop_alert": "6.3",
+    "hn_wear": "6.4",
+    "hn_nod_answer": "6.5"
+   },
+   "gestures": [
+    {
+     "key": "hn_call_tap2_left",
+     "at": "4.1",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_reject",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_call_tap2_right",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_reject",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_left",
+     "at": "4.4",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.1",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C52Y",
+   "name": "HONOR CHOICE Earbuds Clip 2 Pro",
+   "aliases": [
+    "Earbuds Clip 2 Pro",
+    "荣耀亲选耳夹式耳机2 Pro",
+    "荣耀亲选耳机Marklevin",
+    "荣耀亲选耳夹耳机2 Pro"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect",
+    "find"
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Voice boost",
+    "3": "Treble boost"
+   },
+   "switches": {
+    "hn_game_mode": "6.0",
+    "hn_spatial": "6.1",
+    "hn_dynamic_bass": "6.2",
+    "hn_drop_alert": "6.3",
+    "hn_wear": "6.4"
+   },
+   "gestures": [
+    {
+     "key": "hn_call_tap2_left",
+     "at": "4.1",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_reject",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_call_tap2_right",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_reject",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_left",
+     "at": "4.4",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.1",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CBUO",
+   "name": "HONOR CHOICE Earbuds X7e",
+   "aliases": [
+    "荣耀亲选耳机 Austin",
+    "荣耀亲选耳机X7e"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "find"
+   ],
+   "noise": [
+    0,
+    1
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost"
+   },
+   "switches": {
+    "hn_voice_wake": "4.1",
+    "hn_game_mode": "4.0",
+    "hn_ear_health": "4.2"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.5",
+     "options": {
+      "0": "hn_opt_switch_device",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.6",
+     "options": {
+      "0": "hn_opt_switch_device",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_left",
+     "at": "6.4",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_volume_up",
+      "2": "hn_opt_volume_down",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_right",
+     "at": "6.5",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_volume_up",
+      "2": "hn_opt_volume_down",
+      "3": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CFS0",
+   "name": "HONOR WIN Earbuds",
+   "aliases": [
+    "荣耀WIN耳机",
+    "荣耀 Earbuds X10 Win"
+   ],
+   "form": "EARBUDS",
+   "source": "server HCEPBusiness",
+   "features": [
+    "double_connect",
+    "find",
+    "noise_cycle"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "0": "hn_cozy",
+    "1": "hn_moderate",
+    "2": "hn_ultra",
+    "3": "hn_intelligent"
+   },
+   "eq": {
+    "0": "Classical",
+    "1": "Rich bass",
+    "2": "Enhance voices",
+    "3": "Treble booster"
+   },
+   "awareness": {
+    "at": "3.6",
+    "options": {
+     "0": "hn_ambient",
+     "1": "hn_voice_boost"
+    }
+   },
+   "switches": {
+    "hn_spatial": "6.0",
+    "hn_wear": "6.1"
+   },
+   "gestures": [
+    {
+     "key": "hn_call_tap2",
+     "at": "4.0",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_ai_recording",
+      "5": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_ai_recording",
+      "5": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_call_hold",
+     "at": "5.0",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_assistant",
+      "2": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CW1M",
+   "name": "HONOR CHOICE Earbuds X7 Play",
+   "aliases": [],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect"
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost"
+   },
+   "switches": {
+    "hn_spatial": "6.0",
+    "hn_dynamic_bass": "6.1",
+    "hn_game_mode": "6.2"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "DILZ",
+   "name": "HONOR CHOICE CuBuds",
+   "aliases": [
+    "荣耀亲选智趣屏耳机",
+    "荣耀亲选耳机Liszt"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect",
+    "case"
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost"
+   },
+   "switches": {
+    "hn_spatial": "6.0",
+    "hn_dynamic_bass": "6.1",
+    "hn_game_mode": "6.2"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "DKYK",
+   "name": "HONOR Earbuds A2 Premium",
+   "aliases": [
+    "荣耀Earbuds A2 尊享版"
+   ],
+   "form": "EARBUDS",
+   "source": "server HCEPBusiness",
+   "features": [
+    "double_connect",
+    "find",
+    "noise_cycle"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "0": "hn_cozy",
+    "1": "hn_moderate",
+    "2": "hn_ultra",
+    "3": "hn_intelligent"
+   },
+   "eq": {
+    "0": "Classical",
+    "1": "Rich bass",
+    "2": "Enhance voices",
+    "3": "Treble booster"
+   },
+   "awareness": {
+    "at": "3.6",
+    "options": {
+     "0": "hn_ambient",
+     "1": "hn_voice_boost"
+    }
+   },
+   "switches": {
+    "hn_spatial": "6.0"
+   },
+   "gestures": [
+    {
+     "key": "hn_call_tap2",
+     "at": "4.0",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_ai_recording",
+      "5": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_ai_recording",
+      "5": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_call_hold",
+     "at": "5.0",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_assistant",
+      "2": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "DN6S",
+   "name": "HONOR CHOICE MouseBuds Pro",
+   "aliases": [
+    "荣耀亲选无线耳鼠Pro"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "find"
+   ],
+   "noise": [
+    0,
+    1
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost"
+   },
+   "switches": {
+    "hn_voice_wake": "4.1",
+    "hn_game_mode": "4.0",
+    "hn_ear_health": "4.2"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.5",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.6",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_left",
+     "at": "6.4",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_volume_up",
+      "2": "hn_opt_volume_down",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_right",
+     "at": "6.5",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_volume_up",
+      "2": "hn_opt_volume_down",
+      "3": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "E8FC",
+   "name": "HONOR Life FlyClip Orth",
+   "aliases": [
+    "HONOR Life FlyClip 3"
+   ],
+   "form": "EARBUDS",
+   "source": "server HCEP",
+   "features": [
+    "double_connect",
+    "find"
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Voice boost",
+    "3": "Treble boost"
+   },
+   "switches": {
+    "hn_game_mode": "6.0",
+    "hn_spatial": "6.1",
+    "hn_dynamic_bass": "6.2",
+    "hn_drop_alert": "6.3",
+    "hn_wear": "6.4",
+    "hn_adaptive_loudness": "6.5",
+    "hn_nod_answer": "6.6"
+   },
+   "gestures": [
+    {
+     "key": "hn_call_tap2_left",
+     "at": "4.1",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_reject",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_call_tap2_right",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_reject",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_left",
+     "at": "4.4",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.1",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "EPAT",
+   "name": "HONOR CHOICE Earbuds S7",
+   "aliases": [
+    "荣耀亲选耳机S7",
+    "荣耀亲选耳机 Chopin"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "find"
+   ],
+   "noise": [
+    0,
+    1
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Voice boost"
+   },
+   "switches": {
+    "hn_ldac": "6.0",
+    "hn_spatial": "6.1",
+    "hn_dynamic_eq": "6.2",
+    "hn_wear": "6.3",
+    "hn_dual": "6.4",
+    "hn_save_anc": "6.5"
+   },
+   "mutex": {
+    "hn_ldac": [
+     "hn_dual"
+    ]
+   },
+   "gestures": [
+    {
+     "key": "hn_pinch2_left",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_assistant",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_pinch2_right",
+     "at": "4.4",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_assistant",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_pinch3_left",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_previous",
+      "1": "hn_opt_game_mode",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_pinch3_right",
+     "at": "4.7",
+     "options": {
+      "0": "hn_opt_previous",
+      "1": "hn_opt_game_mode",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_pinch_hold_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_volume_up",
+      "2": "hn_opt_volume_down",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_pinch_hold_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_volume_up",
+      "2": "hn_opt_volume_down",
+      "3": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "EPNX",
+   "name": "HONOR Life FlyClip Melotti B",
+   "aliases": [],
+   "form": "EARBUDS",
+   "source": "server HCEP",
+   "features": [
+    "double_connect",
+    "find"
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost",
+    "3": "Voice boost"
+   },
+   "switches": {
+    "hn_game_mode": "6.0",
+    "hn_spatial": "6.1",
+    "hn_dynamic_bass": "6.2",
+    "hn_adaptive_loudness": "6.3"
+   },
+   "mutex": {
+    "hn_spatial": [
+     "hn_adaptive_loudness"
+    ],
+    "hn_adaptive_loudness": [
+     "hn_spatial"
+    ]
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_assistant",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_assistant",
+      "3": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "F37U",
+   "name": "HONOR CHOICE Headphones 3",
+   "aliases": [
+    "HONOR Life头戴耳机Holst"
+   ],
+   "form": "HEADPHONES",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect"
+   ],
+   "eq": {
+    "0": "Default",
+    "1": "Voice boost",
+    "2": "Bass boost",
+    "3": "Treble boost"
+   },
+   "switches": {
+    "hn_game_mode": "7.0",
+    "hn_dynamic_bass": "7.1",
+    "hn_spatial": "7.2"
+   }
+  },
+  {
+   "id": "FNX9",
+   "name": "HONOR CHOICE Earbuds clip",
+   "aliases": [
+    "荣耀亲选耳夹式耳机2",
+    "荣耀亲选 耳夹式耳机"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Voice boost",
+    "3": "Treble boost"
+   },
+   "switches": {
+    "hn_game_mode": "4.0",
+    "hn_voice_wake": "4.1",
+    "hn_ear_health": "4.2"
+   },
+   "gestures": [
+    {
+     "key": "hn_call_tap2_left",
+     "at": "5.1",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_reject",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_call_tap2_right",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_reject",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_left",
+     "at": "5.4",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "5.5",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "6.1",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "6.2",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_sensitivity_left",
+     "at": "7.1",
+     "options": {
+      "0": "hn_opt_level_1",
+      "1": "hn_opt_level_2",
+      "2": "hn_opt_level_3",
+      "3": "hn_opt_level_4",
+      "4": "hn_opt_level_5"
+     }
+    },
+    {
+     "key": "hn_sensitivity_right",
+     "at": "7.2",
+     "options": {
+      "0": "hn_opt_level_1",
+      "1": "hn_opt_level_2",
+      "2": "hn_opt_level_3",
+      "3": "hn_opt_level_4",
+      "4": "hn_opt_level_5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FUFX",
+   "name": "HONOR Earbuds A",
+   "aliases": [],
+   "form": "EARBUDS",
+   "source": "server HCEPBusiness",
+   "features": [
+    "find"
+   ],
+   "eq": {
+    "100": "Classical",
+    "101": "Bass booster",
+    "102": "Warm",
+    "103": "Treble booster"
+   },
+   "gestures": [
+    {
+     "key": "hn_call_tap2",
+     "at": "6.1",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_left",
+     "at": "6.0",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_next",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "6.2",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_next",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_call_hold",
+     "at": "5.0",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "FYTZ",
+   "name": "HONOR CHOICE Mousebuds2 Pro AI",
+   "aliases": [
+    "Mousebuds2 Pro AI"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "find"
+   ],
+   "noise": [
+    0,
+    1
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost"
+   },
+   "switches": {
+    "hn_voice_wake": "4.1",
+    "hn_game_mode": "4.0",
+    "hn_ear_health": "4.2"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.5",
+     "options": {
+      "0": "hn_opt_voice_input",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.6",
+     "options": {
+      "0": "hn_opt_voice_input",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_left",
+     "at": "6.4",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_volume_up",
+      "2": "hn_opt_volume_down",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_right",
+     "at": "6.5",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_volume_up",
+      "2": "hn_opt_volume_down",
+      "3": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "G4NE",
+   "name": "HONOR CHOICE Earbuds S8 Pro",
+   "aliases": [
+    "荣耀亲选耳机S8 Pro"
+   ],
+   "form": "EARBUDS",
+   "source": "server HCEPBusiness",
+   "features": [
+    "double_connect"
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost"
+   },
+   "switches": {
+    "hn_spatial": "6.0",
+    "hn_dynamic_bass": "6.1",
+    "hn_game_mode": "6.2"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GE2J",
+   "name": "HONOR Earbuds S3",
+   "aliases": [],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect",
+    "find"
+   ],
+   "eq": {
+    "0": "Classical",
+    "1": "Rich bass",
+    "2": "Treble booster",
+    "3": "Enhance voices"
+   },
+   "switches": {
+    "hn_spatial": "6.0"
+   },
+   "gestures": [
+    {
+     "key": "hn_call_tap2",
+     "at": "4.0",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "5": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "5": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_call_hold",
+     "at": "5.0",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "2": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "GJ3T",
+   "name": "HONOR Earbuds Open",
+   "aliases": [
+    "HONOR Loki",
+    "荣耀Earbuds开放式耳机"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect",
+    "find",
+    "priority",
+    "multi_switch",
+    "noise_cycle"
+   ],
+   "eq": {
+    "0": "Classical",
+    "1": "Workout boost"
+   },
+   "gestures": [
+    {
+     "key": "hn_call_tap2",
+     "at": "5.1",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_left",
+     "at": "5.0",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.4",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_call_hold",
+     "at": "4.0",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold",
+     "at": "4.1",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_swipe",
+     "at": "6.0",
+     "options": {
+      "0": "hn_opt_volume",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "H1XG",
+   "name": "HONOR CHOICE Headphones 2",
+   "aliases": [
+    "荣耀亲选头戴式耳机2"
+   ],
+   "form": "HEADPHONES",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "0": "hn_intelligent",
+    "1": "hn_cozy",
+    "2": "hn_moderate",
+    "3": "hn_ultra"
+   },
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost",
+    "3": "Head-tracking spatial audio",
+    "4": "Fixed spatial audio"
+   },
+   "switches": {
+    "hn_ldac": "4.0",
+    "hn_dual": "4.1",
+    "hn_game_mode": "4.2",
+    "hn_dynamic_bass": "4.3"
+   },
+   "mutex": {
+    "hn_ldac": [
+     "hn_dual",
+     "hn_game_mode"
+    ]
+   }
+  },
+  {
+   "id": "HDTK",
+   "name": "HONOR CHOICE Earbuds X7 Pro",
+   "aliases": [
+    "HONOR CHOICE Earbuds X7 pro",
+    "荣耀亲选耳机Kissin",
+    "荣耀Earbuds 4i"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect",
+    "find"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "0": "hn_intelligent",
+    "1": "hn_cozy",
+    "2": "hn_moderate",
+    "3": "hn_ultra"
+   },
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Voice boost",
+    "3": "Treble boost"
+   },
+   "switches": {
+    "hn_ldac": "6.0",
+    "hn_spatial": "6.1",
+    "hn_dynamic_eq": "6.2",
+    "hn_wear": "6.3",
+    "hn_dual": "6.4"
+   },
+   "gestures": [
+    {
+     "key": "hn_pinch2_left",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_assistant",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_pinch2_right",
+     "at": "4.4",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_assistant",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_pinch3_left",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_previous",
+      "1": "hn_opt_game_mode",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_pinch3_right",
+     "at": "4.7",
+     "options": {
+      "0": "hn_opt_previous",
+      "1": "hn_opt_game_mode",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_pinch_hold",
+     "at": "5.1",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "HEJ0",
+   "name": "HONOR CHOICE Earbuds Open 3",
+   "aliases": [
+    "荣耀亲选开放式耳机3",
+    "荣耀亲选耳机Vienna"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect",
+    "find"
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost"
+   },
+   "switches": {
+    "hn_spatial": "6.0",
+    "hn_dynamic_bass": "6.1",
+    "hn_game_mode": "6.2",
+    "hn_adaptive_loudness": "6.3",
+    "hn_night_run": "6.4"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_volume_down",
+      "1": "hn_opt_volume_up",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_volume_down",
+      "1": "hn_opt_volume_up",
+      "2": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "HJPZ",
+   "name": "HONOR Earbuds A Pro",
+   "aliases": [
+    "荣耀Earbuds A Pro"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "find",
+    "noise_cycle"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "1": "hn_cozy",
+    "2": "hn_moderate",
+    "3": "hn_ultra"
+   },
+   "eq": {
+    "0": "Classical",
+    "1": "Rich bass",
+    "2": "Treble booster",
+    "3": "Enhance voices"
+   },
+   "awareness": {
+    "at": "7.0",
+    "options": {
+     "1": "hn_voice_boost",
+     "2": "hn_ambient"
+    }
+   },
+   "switches": {
+    "hn_voice_wake": "4.1",
+    "hn_game_mode": "4.0"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.5",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.6",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold",
+     "at": "6.1",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IXIL",
+   "name": "HONOR CHOICE Earbuds H7 Active",
+   "aliases": [
+    "荣耀亲选耳机X7Lite"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost"
+   },
+   "switches": {
+    "hn_game_mode": "4.0",
+    "hn_voice_wake": "4.1",
+    "hn_ear_health": "4.2"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.5",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.6",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_left",
+     "at": "6.4",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_right",
+     "at": "6.5",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "J4G9",
+   "name": "HONOR CHOICE Earbuds X5 Pro LE",
+   "aliases": [
+    "荣耀亲选耳机X5s Pro LE"
+   ],
+   "form": "EARBUDS",
+   "source": "server HCEP",
+   "features": [
+    "find"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "0": "hn_intelligent",
+    "1": "hn_cozy",
+    "2": "hn_moderate",
+    "3": "hn_ultra"
+   },
+   "eq": {
+    "0": "Standard",
+    "2": "Bass boost",
+    "100": "Treble boost"
+   },
+   "switches": {
+    "hn_spatial": "6.0"
+   },
+   "gestures": [
+    {
+     "key": "hn_pinch2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_assistant",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_pinch2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_assistant",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_pinch3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_previous",
+      "1": "hn_opt_game_mode",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_pinch3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_previous",
+      "1": "hn_opt_game_mode",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_pinch_hold",
+     "at": "5.1",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "JJBK",
+   "name": "HONOR Earbuds X9",
+   "aliases": [],
+   "form": "EARBUDS",
+   "source": "server HCEPBusiness",
+   "features": [
+    "find",
+    "noise_cycle"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "1": "hn_cozy",
+    "2": "hn_moderate",
+    "3": "hn_ultra"
+   },
+   "eq": {
+    "0": "Classical",
+    "1": "Rich bass",
+    "2": "Treble booster",
+    "3": "Enhance voices"
+   },
+   "awareness": {
+    "at": "7.0",
+    "options": {
+     "1": "hn_voice_boost",
+     "2": "hn_ambient"
+    }
+   },
+   "switches": {
+    "hn_voice_wake": "4.1",
+    "hn_game_mode": "4.0"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.5",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.6",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold",
+     "at": "6.1",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "JK29",
+   "name": "HONOR Earbuds 4",
+   "aliases": [
+    "荣耀Earbuds 4"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "find",
+    "noise_cycle"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "1": "hn_cozy",
+    "2": "hn_moderate",
+    "3": "hn_ultra"
+   },
+   "eq": {
+    "0": "Classical",
+    "1": "Rich bass",
+    "2": "Treble booster",
+    "3": "Enhance voices"
+   },
+   "awareness": {
+    "at": "7.0",
+    "options": {
+     "1": "hn_voice_boost",
+     "2": "hn_ambient"
+    }
+   },
+   "switches": {
+    "hn_voice_wake": "4.1",
+    "hn_game_mode": "4.0",
+    "hn_ear_health": "4.2"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.5",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.6",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold",
+     "at": "6.1",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_swipe",
+     "at": "8.0",
+     "options": {
+      "0": "hn_opt_volume",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "JL7R",
+   "name": "HONOR CHOICE AI 4G Earbuds",
+   "aliases": [
+    "荣耀亲选AI 4G耳机"
+   ],
+   "form": "EARBUDS",
+   "source": "server HCEPBusiness",
+   "features": [
+    "double_connect"
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost"
+   },
+   "switches": {
+    "hn_spatial": "6.0",
+    "hn_dynamic_bass": "6.1",
+    "hn_game_mode": "6.2"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "JLJU",
+   "name": "HONOR CHOICE Mousebuds Pro AI",
+   "aliases": [],
+   "form": "EARBUDS",
+   "source": "server HCEPBusiness",
+   "features": [
+    "find"
+   ],
+   "noise": [
+    0,
+    1
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost"
+   },
+   "switches": {
+    "hn_voice_wake": "4.1",
+    "hn_game_mode": "4.0",
+    "hn_ear_health": "4.2"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.5",
+     "options": {
+      "0": "hn_opt_voice_input",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.6",
+     "options": {
+      "0": "hn_opt_voice_input",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_left",
+     "at": "6.4",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_volume_up",
+      "2": "hn_opt_volume_down",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_right",
+     "at": "6.5",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_volume_up",
+      "2": "hn_opt_volume_down",
+      "3": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "KMGL",
+   "name": "HONOR Earbuds X10",
+   "aliases": [
+    "荣耀Earbuds X10"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect",
+    "find",
+    "noise_cycle"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "0": "hn_cozy",
+    "1": "hn_moderate",
+    "2": "hn_ultra",
+    "3": "hn_intelligent"
+   },
+   "eq": {
+    "0": "Classical",
+    "1": "Rich bass",
+    "2": "Enhance voices",
+    "3": "Treble booster"
+   },
+   "awareness": {
+    "at": "3.6",
+    "options": {
+     "0": "hn_voice_boost",
+     "1": "hn_ambient"
+    }
+   },
+   "switches": {
+    "hn_spatial": "6.0"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_ai_recording",
+      "5": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_ai_recording",
+      "5": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_assistant",
+      "2": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "KYR1",
+   "name": "HONOR CHOICE Earbuds Clip (KYR1)",
+   "aliases": [
+    "荣耀亲选耳夹式耳机",
+    "荣耀亲选耳机 Maksim"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Voice boost",
+    "3": "Treble boost"
+   },
+   "switches": {
+    "hn_game_mode": "4.0",
+    "hn_voice_wake": "4.1",
+    "hn_ear_health": "4.2"
+   },
+   "gestures": [
+    {
+     "key": "hn_call_tap2_left",
+     "at": "5.1",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_reject",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_call_tap2_right",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_reject",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_left",
+     "at": "5.4",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "5.5",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "6.1",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "6.2",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_sensitivity_left",
+     "at": "7.1",
+     "options": {
+      "0": "hn_opt_level_1",
+      "1": "hn_opt_level_2",
+      "2": "hn_opt_level_3",
+      "3": "hn_opt_level_4",
+      "4": "hn_opt_level_5"
+     }
+    },
+    {
+     "key": "hn_sensitivity_right",
+     "at": "7.2",
+     "options": {
+      "0": "hn_opt_level_1",
+      "1": "hn_opt_level_2",
+      "2": "hn_opt_level_3",
+      "3": "hn_opt_level_4",
+      "4": "hn_opt_level_5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "L521",
+   "name": "HONOR CHOICE AM61 Pro",
+   "aliases": [
+    "Hi-Fi Sport AM68",
+    "AM68"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "1": "hn_cozy",
+    "2": "hn_moderate",
+    "3": "hn_ultra"
+   },
+   "eq": {
+    "0": "Standard",
+    "100": "Bass boost",
+    "200": "Treble boost"
+   },
+   "gestures": [
+    {
+     "key": "hn_power_key",
+     "at": "4.0",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "LLAA",
+   "name": "HONOR Earbuds S3 Collector's Edition",
+   "aliases": [
+    "荣耀Earbuds S3 典藏版"
+   ],
+   "form": "EARBUDS",
+   "source": "server HCEPBusiness",
+   "features": [
+    "double_connect",
+    "find",
+    "noise_cycle"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "0": "hn_cozy",
+    "1": "hn_moderate",
+    "2": "hn_ultra"
+   },
+   "eq": {
+    "0": "Classical",
+    "1": "Rich bass",
+    "2": "Enhance voices",
+    "3": "Treble booster"
+   },
+   "awareness": {
+    "at": "3.6",
+    "options": {
+     "0": "hn_voice_boost",
+     "1": "hn_ambient"
+    }
+   },
+   "switches": {
+    "hn_spatial": "6.0"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_ai_recording",
+      "5": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_ai_recording",
+      "5": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_assistant",
+      "2": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "LR6W",
+   "name": "HONOR CHOICE Earbuds X7 Lite",
+   "aliases": [
+    "荣耀亲选耳机X7 Lite",
+    "荣耀亲选耳机Mozart A"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "noise_cycle"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost"
+   },
+   "switches": {
+    "hn_voice_wake": "4.1",
+    "hn_ear_health": "4.2",
+    "hn_game_mode": "4.0"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.5",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.6",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold",
+     "at": "6.1",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "LZ8P",
+   "name": "HONOR EarClip X5",
+   "aliases": [
+    "HONOR Earbuds Clip X5"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect",
+    "find"
+   ],
+   "eq": {
+    "0": "Classical",
+    "1": "Rich bass",
+    "2": "Voice boost",
+    "3": "Treble booster"
+   },
+   "switches": {
+    "hn_spatial": "4.0"
+   },
+   "gestures": [
+    {
+     "key": "hn_call_tap2",
+     "at": "5.1",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_volume_up",
+      "5": "hn_opt_volume_down",
+      "6": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_volume_up",
+      "5": "hn_opt_volume_down",
+      "6": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "6.1",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "5": "hn_opt_volume_up",
+      "6": "hn_opt_volume_down",
+      "7": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "6.2",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "5": "hn_opt_volume_up",
+      "6": "hn_opt_volume_down",
+      "7": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "M2H9",
+   "name": "HONOR Earbuds X10 Play",
+   "aliases": [
+    "HONOR Earbuds A2"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect",
+    "find"
+   ],
+   "eq": {
+    "0": "Classical",
+    "1": "Rich bass",
+    "2": "Treble booster",
+    "3": "Enhance voices"
+   },
+   "switches": {
+    "hn_spatial": "6.0"
+   },
+   "gestures": [
+    {
+     "key": "hn_call_tap2",
+     "at": "4.0",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "5": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "5": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_call_hold",
+     "at": "5.0",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "2": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "MEFD",
+   "name": "HONOR CHOICE Earbuds S8",
+   "aliases": [
+    "荣耀亲选耳机S8"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect",
+    "find"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "0": "hn_intelligent",
+    "1": "hn_cozy",
+    "2": "hn_moderate",
+    "3": "hn_ultra"
+   },
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Voice boost",
+    "3": "Treble boost"
+   },
+   "switches": {
+    "hn_ldac": "6.0",
+    "hn_spatial": "6.1",
+    "hn_dynamic_eq": "6.2",
+    "hn_wear": "6.3",
+    "hn_dual": "6.4"
+   },
+   "gestures": [
+    {
+     "key": "hn_pinch2_left",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_assistant",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_pinch2_right",
+     "at": "4.4",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_assistant",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_pinch3_left",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_previous",
+      "1": "hn_opt_game_mode",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_pinch3_right",
+     "at": "4.7",
+     "options": {
+      "0": "hn_opt_previous",
+      "1": "hn_opt_game_mode",
+      "2": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "N0Z9",
+   "name": "HONOR Life FlyPods Couperin",
+   "aliases": [],
+   "form": "EARBUDS",
+   "source": "server HCEP",
+   "features": [
+    "double_connect",
+    "find",
+    "noise_cycle"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "0": "hn_intelligent",
+    "1": "hn_cozy",
+    "2": "hn_moderate",
+    "3": "hn_ultra"
+   },
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost",
+    "3": "Voice boost"
+   },
+   "switches": {
+    "hn_spatial": "4.0",
+    "hn_dynamic_bass": "4.1",
+    "hn_game_mode": "4.2",
+    "hn_adaptive_anc": "4.3"
+   },
+   "mutex": {
+    "hn_spatial": [
+     "hn_adaptive_anc"
+    ],
+    "hn_adaptive_anc": [
+     "hn_spatial"
+    ]
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.5",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.6",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold",
+     "at": "6.1",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "N4ZX",
+   "name": "HONOR Life FlyPods X10i",
+   "aliases": [
+    "HONOR Life FlyPods X10 Lite"
+   ],
+   "form": "EARBUDS",
+   "source": "server HCEP",
+   "features": [
+    "double_connect",
+    "find",
+    "noise_cycle"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost",
+    "3": "Voice boost"
+   },
+   "switches": {
+    "hn_spatial": "6.0",
+    "hn_game_mode": "6.1"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold",
+     "at": "5.1",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "N77W",
+   "name": "HONOR CHOICE Headphones Lite",
+   "aliases": [
+    "荣耀亲选头戴耳机Schubert",
+    "HONOR CHOICE Headphones 2i"
+   ],
+   "form": "HEADPHONES",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect"
+   ],
+   "eq": {
+    "0": "Default",
+    "1": "Bass boost",
+    "2": "Treble boost"
+   },
+   "switches": {
+    "hn_game_mode": "4.0",
+    "hn_dynamic_bass": "4.1",
+    "hn_spatial": "4.2"
+   }
+  },
+  {
+   "id": "NQAE",
+   "name": "HONOR CHOICE EarBuds 10 Pro",
+   "aliases": [
+    "HONOR Life FlyPods 5i",
+    "荣耀亲选耳机Pearl"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect",
+    "find",
+    "noise_cycle"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "0": "hn_intelligent",
+    "1": "hn_cozy",
+    "2": "hn_moderate",
+    "3": "hn_ultra",
+    "4": "hn_ultimate"
+   },
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost",
+    "3": "Voice boost"
+   },
+   "awareness": {
+    "at": "3.6",
+    "options": {
+     "0": "hn_ambient",
+     "1": "hn_voice_boost"
+    }
+   },
+   "switches": {
+    "hn_lhdc": "6.0",
+    "hn_spatial": "6.1",
+    "hn_wear": "6.2",
+    "hn_game_mode": "6.3"
+   },
+   "mutex": {
+    "hn_lhdc": [
+     "hn_spatial"
+    ]
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold",
+     "at": "5.1",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "PTL8",
+   "name": "HONOR Earbuds X8",
+   "aliases": [],
+   "form": "EARBUDS",
+   "source": "server HCEPBusiness",
+   "features": [
+    "find"
+   ],
+   "eq": {
+    "100": "Classical",
+    "101": "Bass booster",
+    "102": "Warm",
+    "103": "Treble booster"
+   },
+   "gestures": [
+    {
+     "key": "hn_call_tap2",
+     "at": "6.1",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_left",
+     "at": "6.0",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_next",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "6.2",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_next",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "6.4",
+     "options": {
+      "0": "hn_opt_previous",
+      "1": "hn_opt_next",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "6.5",
+     "options": {
+      "0": "hn_opt_previous",
+      "1": "hn_opt_next",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_call_hold",
+     "at": "5.0",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "PWR0",
+   "name": "HONOR Earbuds Clip",
+   "aliases": [],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect",
+    "find"
+   ],
+   "eq": {
+    "0": "Classical",
+    "1": "Rich bass",
+    "2": "Enhance voices",
+    "3": "Treble booster"
+   },
+   "switches": {
+    "hn_surround": "5.4",
+    "hn_wear": "5.1",
+    "hn_drop_alert": "5.2",
+    "hn_ear_adapt": "5.3"
+   },
+   "gestures": [
+    {
+     "key": "hn_call_tap2",
+     "at": "4.1",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.4",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_next",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_volume_up",
+      "5": "hn_opt_volume_down",
+      "6": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_left",
+     "at": "4.0",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_next",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_volume_up",
+      "5": "hn_opt_volume_down",
+      "6": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_previous",
+      "1": "hn_opt_next",
+      "2": "hn_opt_play_pause",
+      "3": "hn_opt_assistant",
+      "5": "hn_opt_volume_up",
+      "6": "hn_opt_volume_down",
+      "7": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_previous",
+      "1": "hn_opt_next",
+      "2": "hn_opt_play_pause",
+      "3": "hn_opt_assistant",
+      "5": "hn_opt_volume_up",
+      "6": "hn_opt_volume_down",
+      "7": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q51W",
+   "name": "HONOR Life FlyClip Pro",
+   "aliases": [],
+   "form": "EARBUDS",
+   "source": "server HCEPBusiness",
+   "features": [
+    "double_connect",
+    "find"
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Voice boost",
+    "3": "Treble boost"
+   },
+   "switches": {
+    "hn_game_mode": "6.0",
+    "hn_spatial": "6.1",
+    "hn_dynamic_bass": "6.2",
+    "hn_drop_alert": "6.3",
+    "hn_wear": "6.4",
+    "hn_nod_answer": "6.5"
+   },
+   "gestures": [
+    {
+     "key": "hn_call_tap2_left",
+     "at": "4.1",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_reject",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_call_tap2_right",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_reject",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_left",
+     "at": "4.4",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.1",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q69Q",
+   "name": "HONOR Earbuds A2 Collector's Edition",
+   "aliases": [
+    "荣耀Earbuds A2典藏版"
+   ],
+   "form": "EARBUDS",
+   "source": "server HCEPBusiness",
+   "features": [
+    "find",
+    "noise_cycle"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "1": "hn_cozy",
+    "2": "hn_moderate",
+    "3": "hn_ultra"
+   },
+   "eq": {
+    "0": "Classical",
+    "1": "Rich bass",
+    "2": "Treble booster",
+    "3": "Enhance voices"
+   },
+   "awareness": {
+    "at": "7.0",
+    "options": {
+     "1": "hn_voice_boost",
+     "2": "hn_ambient"
+    }
+   },
+   "switches": {
+    "hn_voice_wake": "4.1",
+    "hn_game_mode": "4.0"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.5",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.6",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold",
+     "at": "6.1",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "QJOE",
+   "name": "HONOR Earbuds S",
+   "aliases": [],
+   "form": "EARBUDS",
+   "source": "server HCEPBusiness",
+   "features": [
+    "find",
+    "noise_cycle"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "1": "hn_cozy",
+    "2": "hn_moderate",
+    "3": "hn_ultra"
+   },
+   "eq": {
+    "0": "Classical",
+    "1": "Rich bass",
+    "2": "Treble booster",
+    "3": "Enhance voices"
+   },
+   "awareness": {
+    "at": "7.0",
+    "options": {
+     "1": "hn_voice_boost",
+     "2": "hn_ambient"
+    }
+   },
+   "switches": {
+    "hn_voice_wake": "4.1",
+    "hn_game_mode": "4.0"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.5",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.6",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold",
+     "at": "6.1",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "QNLV",
+   "name": "HONOR Earbuds X7",
+   "aliases": [],
+   "form": "EARBUDS",
+   "source": "server HCEPBusiness",
+   "features": [
+    "find"
+   ],
+   "eq": {
+    "100": "Classical",
+    "101": "Bass booster",
+    "102": "Warm",
+    "103": "Treble booster"
+   },
+   "gestures": [
+    {
+     "key": "hn_call_tap2",
+     "at": "6.1",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_left",
+     "at": "6.0",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_next",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "6.2",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_next",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_call_hold",
+     "at": "5.0",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "RD7W",
+   "name": "HONOR CHOICE Earbuds X5 Lite",
+   "aliases": [
+    "荣耀亲选耳机X5i"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_game_mode",
+      "1": "hn_opt_switch_device",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_game_mode",
+      "1": "hn_opt_switch_device",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_left",
+     "at": "5.4",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_right",
+     "at": "5.5",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_case_hold",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_pair",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "RFZ4",
+   "name": "HONOR Earbuds Clip Pro",
+   "aliases": [],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect",
+    "find"
+   ],
+   "eq": {
+    "0": "Classical",
+    "1": "Rich bass",
+    "2": "Enhance voices",
+    "3": "Treble booster"
+   },
+   "switches": {
+    "hn_high_quality": "7.2",
+    "hn_surround": "7.1",
+    "hn_drop_alert": "6.1",
+    "hn_ear_adapt": "6.2",
+    "hn_ear_health": "6.3"
+   },
+   "gestures": [
+    {
+     "key": "hn_call_tap2",
+     "at": "4.0",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.1",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "5": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "5": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "RHUK",
+   "name": "HONOR CHOICE Headphones 3 Pro",
+   "aliases": [
+    "HONOR Life Corelli"
+   ],
+   "form": "HEADPHONES",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "0": "hn_intelligent",
+    "1": "hn_cozy",
+    "2": "hn_moderate",
+    "3": "hn_ultra"
+   },
+   "eq": {
+    "0": "Default",
+    "1": "Voice boost",
+    "2": "Bass boost",
+    "3": "Treble boost"
+   },
+   "switches": {
+    "hn_game_mode": "7.0",
+    "hn_dynamic_bass": "7.1",
+    "hn_spatial": "7.2"
+   }
+  },
+  {
+   "id": "RNET",
+   "name": "HONOR CHOICE Headphones Brahms",
+   "aliases": [
+    "荣耀亲选头戴耳机Brahm"
+   ],
+   "form": "HEADPHONES",
+   "source": "server HCEP",
+   "features": [
+    "double_connect"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "0": "hn_intelligent",
+    "1": "hn_cozy",
+    "2": "hn_moderate",
+    "3": "hn_ultra"
+   },
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost"
+   },
+   "switches": {
+    "hn_ldac": "4.0",
+    "hn_dual": "4.1",
+    "hn_spatial": "4.2",
+    "hn_head_tracking": "4.3",
+    "hn_dynamic_bass": "4.4",
+    "hn_adaptive_anc": "4.5",
+    "hn_game_mode": "4.6"
+   },
+   "mutex": {
+    "hn_ldac": [
+     "hn_dual",
+     "hn_game_mode",
+     "hn_spatial"
+    ],
+    "hn_dual": [
+     "hn_ldac"
+    ],
+    "hn_spatial": [
+     "hn_ldac"
+    ],
+    "hn_head_tracking": [
+     "hn_ldac"
+    ],
+    "hn_game_mode": [
+     "hn_ldac"
+    ]
+   }
+  },
+  {
+   "id": "S4AC",
+   "name": "HONOR CHOICE Earbuds E6",
+   "aliases": [],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "noise_cycle"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost"
+   },
+   "switches": {
+    "hn_voice_wake": "4.1",
+    "hn_ear_health": "4.2",
+    "hn_game_mode": "4.0"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.5",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.6",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold",
+     "at": "6.1",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SLWD",
+   "name": "HONOR CHOICE FlyClip 2i",
+   "aliases": [
+    "HONOR Life FlyClip 3s",
+    "荣耀亲选耳机Puccini"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect",
+    "find"
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost",
+    "3": "Voice boost"
+   },
+   "switches": {
+    "hn_spatial": "6.0",
+    "hn_game_mode": "6.1",
+    "hn_dynamic_bass": "6.2"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_assistant",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_assistant",
+      "3": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SO9I",
+   "name": "HONOR CHOICE Earbuds X7e Active",
+   "aliases": [
+    "荣耀亲选耳机X7e Active",
+    "Earbuds X7e Active",
+    "荣耀亲选耳机Orff"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect"
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost"
+   },
+   "switches": {
+    "hn_spatial": "6.0",
+    "hn_dynamic_bass": "6.1",
+    "hn_game_mode": "6.2"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "SWKC",
+   "name": "HONOR CHOICE Headphones",
+   "aliases": [],
+   "form": "HEADPHONES",
+   "source": "server magichomeoversea",
+   "features": [],
+   "eq": {
+    "0": "Default",
+    "1": "Bass boost"
+   },
+   "switches": {
+    "hn_game_mode": "4.0"
+   }
+  },
+  {
+   "id": "SZ4Z",
+   "name": "HONOR CHOICE Earbuds X7i (SZ4Z)",
+   "aliases": [
+    "Earbuds X7i",
+    "荣耀亲选耳机Mozart B"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost"
+   },
+   "switches": {
+    "hn_game_mode": "4.0",
+    "hn_voice_wake": "4.1",
+    "hn_ear_health": "4.2"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.5",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.6",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_left",
+     "at": "6.4",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_right",
+     "at": "6.5",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "T19C",
+   "name": "HONOR Earbuds X10 Pro",
+   "aliases": [
+    "荣耀Earbuds X10 Pro"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect",
+    "find",
+    "noise_cycle"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "0": "hn_cozy",
+    "1": "hn_moderate",
+    "2": "hn_ultra",
+    "3": "hn_intelligent"
+   },
+   "eq": {
+    "0": "Classical",
+    "1": "Rich bass",
+    "2": "Enhance voices",
+    "3": "Treble booster"
+   },
+   "awareness": {
+    "at": "3.6",
+    "options": {
+     "0": "hn_ambient",
+     "1": "hn_voice_boost"
+    }
+   },
+   "switches": {
+    "hn_spatial": "6.0",
+    "hn_wear": "6.1"
+   },
+   "gestures": [
+    {
+     "key": "hn_call_tap2",
+     "at": "4.0",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "5": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "5": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_call_hold",
+     "at": "5.0",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_assistant",
+      "2": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "TJJO",
+   "name": "HONOR CHOICE Audio Glasses",
+   "aliases": [
+    "荣耀亲选音频墨镜"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect",
+    "find"
+   ],
+   "eq": {
+    "0": "Natural",
+    "1": "Rock",
+    "2": "Pop"
+   }
+  },
+  {
+   "id": "TK62",
+   "name": "HONOR CHOICE Earbuds X5e",
+   "aliases": [
+    "Earbuds X5e",
+    "荣耀亲选耳机X5e"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [],
+   "eq": {
+    "0": "Jazz",
+    "1": "Country",
+    "2": "Dance",
+    "100": "Vocal",
+    "200": "Standard",
+    "201": "Natural",
+    "202": "Classical",
+    "203": "Pop"
+   },
+   "switches": {
+    "hn_game_mode": "4.0"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.5",
+     "options": {
+      "0": "hn_opt_game_mode",
+      "1": "hn_opt_switch_device",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.6",
+     "options": {
+      "0": "hn_opt_game_mode",
+      "1": "hn_opt_switch_device",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_left",
+     "at": "6.2",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_right",
+     "at": "6.3",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "U9EO",
+   "name": "HONOR CHOICE Open-Ear Earbuds",
+   "aliases": [
+    "荣耀亲选开放式耳机"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Voice boost"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_assistant",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_assistant",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_game_mode",
+      "5": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_game_mode",
+      "5": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "USFY",
+   "name": "HONOR CHOICE Earbuds X5 Pro",
+   "aliases": [
+    "荣耀亲选耳机X5s Pro"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "find"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "0": "hn_intelligent",
+    "1": "hn_cozy",
+    "2": "hn_moderate",
+    "3": "hn_ultra"
+   },
+   "eq": {
+    "0": "Standard",
+    "2": "Bass boost",
+    "100": "Treble boost"
+   },
+   "switches": {
+    "hn_ldac": "6.0",
+    "hn_spatial": "6.1"
+   },
+   "gestures": [
+    {
+     "key": "hn_pinch2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_assistant",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_pinch2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_assistant",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_pinch3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_previous",
+      "1": "hn_opt_game_mode",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_pinch3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_previous",
+      "1": "hn_opt_game_mode",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_pinch_hold",
+     "at": "5.1",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "V2A4",
+   "name": "HONOR CHOICE TiinLab Open Earbuds 2",
+   "aliases": [
+    "荣耀亲选开放式耳机2"
+   ],
+   "form": "EARBUDS",
+   "source": "server HCEPBusiness",
+   "features": [],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Voice boost"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_assistant",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_assistant",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_game_mode",
+      "5": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_game_mode",
+      "5": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "VNEH",
+   "name": "HONOR CHOICE FlyClip 2s",
+   "aliases": [
+    "HONOR Life FlyClip 3i"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect",
+    "find"
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost",
+    "3": "Voice boost"
+   },
+   "switches": {
+    "hn_game_mode": "6.1",
+    "hn_spatial": "6.0",
+    "hn_dynamic_bass": "6.2",
+    "hn_adaptive_loudness": "6.3"
+   },
+   "mutex": {
+    "hn_spatial": [
+     "hn_adaptive_loudness"
+    ],
+    "hn_adaptive_loudness": [
+     "hn_spatial"
+    ]
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_assistant",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_assistant",
+      "3": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "VNMG",
+   "name": "HONOR CHOICE Earbuds X8",
+   "aliases": [],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect",
+    "find",
+    "noise_cycle"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "0": "hn_intelligent",
+    "1": "hn_cozy",
+    "2": "hn_moderate",
+    "3": "hn_ultra"
+   },
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost"
+   },
+   "switches": {
+    "hn_spatial": "4.0",
+    "hn_dynamic_bass": "4.1",
+    "hn_game_mode": "4.2",
+    "hn_adaptive_anc": "4.3"
+   },
+   "mutex": {
+    "hn_spatial": [
+     "hn_adaptive_anc",
+     "hn_dynamic_bass"
+    ],
+    "hn_dynamic_bass": [
+     "hn_adaptive_anc",
+     "hn_spatial"
+    ],
+    "hn_adaptive_anc": [
+     "hn_spatial",
+     "hn_dynamic_bass"
+    ]
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.5",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.6",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold",
+     "at": "6.1",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "VP3M",
+   "name": "HONOR CHOICE Headphones Max",
+   "aliases": [],
+   "form": "HEADPHONES",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "0": "hn_intelligent",
+    "1": "hn_cozy",
+    "2": "hn_moderate",
+    "3": "hn_ultra"
+   },
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost",
+    "3": "Head-tracking spatial audio",
+    "4": "Fixed spatial audio"
+   },
+   "switches": {
+    "hn_ldac": "4.0",
+    "hn_dual": "4.1",
+    "hn_game_mode": "4.2",
+    "hn_dynamic_bass": "4.3"
+   },
+   "mutex": {
+    "hn_ldac": [
+     "hn_dual",
+     "hn_game_mode"
+    ]
+   }
+  },
+  {
+   "id": "VS7K",
+   "name": "HONOR Life FlyOpen 3",
+   "aliases": [],
+   "form": "EARBUDS",
+   "source": "server HCEPBusiness",
+   "features": [
+    "double_connect",
+    "find"
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost"
+   },
+   "switches": {
+    "hn_spatial": "6.0",
+    "hn_dynamic_bass": "6.1",
+    "hn_game_mode": "6.2",
+    "hn_adaptive_loudness": "6.3",
+    "hn_night_run": "6.4"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_volume_down",
+      "1": "hn_opt_volume_up",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_volume_down",
+      "1": "hn_opt_volume_up",
+      "2": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "W2M2",
+   "name": "HONOR CHOICE Earbuds X7i",
+   "aliases": [
+    "HONOR CHOICE Earbuds X7",
+    "荣耀亲选耳机X7i"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "noise_cycle"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "1": "hn_cozy",
+    "2": "hn_moderate",
+    "3": "hn_ultra"
+   },
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost"
+   },
+   "switches": {
+    "hn_game_mode": "4.0",
+    "hn_voice_wake": "4.1"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.5",
+     "options": {
+      "0": "hn_opt_switch_device",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.6",
+     "options": {
+      "0": "hn_opt_switch_device",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold",
+     "at": "6.1",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "WG9Y",
+   "name": "HONOR CHOICE Headphones Pro",
+   "aliases": [],
+   "form": "HEADPHONES",
+   "source": "server magichomeoversea",
+   "features": [],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "0": "hn_intelligent",
+    "1": "hn_cozy",
+    "2": "hn_moderate",
+    "3": "hn_ultra"
+   },
+   "eq": {
+    "0": "Default",
+    "1": "Voice boost",
+    "2": "Bass boost",
+    "3": "Treble boost"
+   },
+   "switches": {
+    "hn_game_mode": "4.0"
+   }
+  },
+  {
+   "id": "WZDN",
+   "name": "HONOR Life FlyPods Biezt-H",
+   "aliases": [],
+   "form": "EARBUDS",
+   "source": "HONOR product list",
+   "features": [
+    "report_only"
+   ]
+  },
+  {
+   "id": "WZN2",
+   "name": "HONOR Life FlyClip Melotti A",
+   "aliases": [],
+   "form": "EARBUDS",
+   "source": "server HCEP",
+   "features": [
+    "double_connect",
+    "find"
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost",
+    "3": "Voice boost"
+   },
+   "switches": {
+    "hn_game_mode": "6.0",
+    "hn_spatial": "6.1",
+    "hn_dynamic_bass": "6.2",
+    "hn_adaptive_loudness": "6.3"
+   },
+   "mutex": {
+    "hn_spatial": [
+     "hn_adaptive_loudness"
+    ],
+    "hn_adaptive_loudness": [
+     "hn_spatial"
+    ]
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_assistant",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_volume_up",
+      "1": "hn_opt_volume_down",
+      "2": "hn_opt_assistant",
+      "3": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "XBSG",
+   "name": "HONOR Earbuds X10 Lite",
+   "aliases": [
+    "荣耀Earbuds S2"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect",
+    "find",
+    "noise_cycle"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "0": "hn_cozy",
+    "1": "hn_moderate",
+    "2": "hn_ultra"
+   },
+   "eq": {
+    "0": "Classical",
+    "1": "Rich bass",
+    "2": "Enhance voices",
+    "3": "Treble booster"
+   },
+   "awareness": {
+    "at": "3.6",
+    "options": {
+     "0": "hn_voice_boost",
+     "1": "hn_ambient"
+    }
+   },
+   "switches": {
+    "hn_spatial": "6.0"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_ai_recording",
+      "5": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_ai_recording",
+      "5": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_assistant",
+      "2": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "XC8L",
+   "name": "HONOR CHOICE Earbuds Perfume",
+   "aliases": [
+    "荣耀亲选香水耳机",
+    "荣耀亲选耳机Venus"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect",
+    "find"
+   ],
+   "noise": [
+    0,
+    1
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost"
+   },
+   "switches": {
+    "hn_ldac": "4.0",
+    "hn_spatial": "4.1",
+    "hn_dynamic_bass": "4.2",
+    "hn_wear": "4.3",
+    "hn_save_anc": "4.5",
+    "hn_game_mode": "4.6"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.5",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.6",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_left",
+     "at": "6.2",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_volume_up",
+      "2": "hn_opt_volume_down",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_music_hold_right",
+     "at": "6.3",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_volume_up",
+      "2": "hn_opt_volume_down",
+      "3": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "XDER",
+   "name": "HONOR CHOICE Earbuds X5",
+   "aliases": [
+    "Earbuds X5i",
+    "荣耀亲选耳机X5s"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "noise_cycle"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Treble boost"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.3",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_game_mode",
+      "1": "hn_opt_switch_device",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "4.6",
+     "options": {
+      "0": "hn_opt_game_mode",
+      "1": "hn_opt_switch_device",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold",
+     "at": "5.1",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_case_hold",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_pair",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Y3DR",
+   "name": "HONOR Earbuds X6",
+   "aliases": [
+    "荣耀Earbuds X6"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "find"
+   ],
+   "eq": {
+    "100": "Classical",
+    "101": "Bass booster",
+    "102": "Warm",
+    "103": "Treble booster"
+   },
+   "gestures": [
+    {
+     "key": "hn_call_tap2",
+     "at": "6.1",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_left",
+     "at": "6.0",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_next",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "6.2",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_next",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_call_hold",
+     "at": "5.0",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "YCE1",
+   "name": "HONOR Life FlyClip Vivaldi",
+   "aliases": [
+    "HONOR Life FlyClip S Pro"
+   ],
+   "form": "EARBUDS",
+   "source": "server HCEPBusiness",
+   "features": [
+    "double_connect",
+    "find"
+   ],
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Voice boost",
+    "3": "Treble boost"
+   },
+   "switches": {
+    "hn_game_mode": "6.0",
+    "hn_spatial": "6.1",
+    "hn_dynamic_bass": "6.2",
+    "hn_drop_alert": "6.3",
+    "hn_wear": "6.4",
+    "hn_nod_answer": "6.5",
+    "hn_adaptive_loudness": "6.6"
+   },
+   "gestures": [
+    {
+     "key": "hn_call_tap2_left",
+     "at": "4.1",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_reject",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_call_tap2_right",
+     "at": "4.2",
+     "options": {
+      "0": "hn_opt_answer",
+      "1": "hn_opt_reject",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_left",
+     "at": "4.4",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "4.5",
+     "options": {
+      "0": "hn_opt_assistant",
+      "1": "hn_opt_play_pause",
+      "2": "hn_opt_next",
+      "3": "hn_opt_previous",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.1",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_reject",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "YPMF",
+   "name": "HONOR CHOICE EarBuds S10",
+   "aliases": [
+    "HONOR Life FlyPods X10 Pro"
+   ],
+   "form": "EARBUDS",
+   "source": "server magichomeoversea",
+   "features": [
+    "double_connect",
+    "find",
+    "noise_cycle"
+   ],
+   "noise": [
+    0,
+    1,
+    2
+   ],
+   "levels": {
+    "0": "hn_intelligent",
+    "1": "hn_cozy",
+    "2": "hn_moderate",
+    "3": "hn_ultra"
+   },
+   "eq": {
+    "0": "Standard",
+    "1": "Bass boost",
+    "2": "Voice boost",
+    "3": "Treble boost"
+   },
+   "switches": {
+    "hn_spatial": "4.0",
+    "hn_wear": "4.1",
+    "hn_game_mode": "4.2"
+   },
+   "gestures": [
+    {
+     "key": "hn_tap2_left",
+     "at": "5.2",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap2_right",
+     "at": "5.3",
+     "options": {
+      "0": "hn_opt_play_pause",
+      "1": "hn_opt_next",
+      "2": "hn_opt_previous",
+      "3": "hn_opt_assistant",
+      "4": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_left",
+     "at": "5.5",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_tap3_right",
+     "at": "5.6",
+     "options": {
+      "0": "hn_opt_next",
+      "1": "hn_opt_previous",
+      "2": "hn_opt_none"
+     }
+    },
+    {
+     "key": "hn_hold",
+     "at": "6.1",
+     "options": {
+      "0": "hn_opt_noise",
+      "1": "hn_opt_none"
+     }
+    }
+   ]
+  }
+ ]
+}

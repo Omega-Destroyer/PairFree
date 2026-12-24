@@ -18,7 +18,7 @@ DEVICES = ROOT / "data/huawei/devices.json"
 # The app's product ids by PairFree's model names. Several ids are one model on sale (two firmware or colour lines).
 MODELS = {
     "FreeBuds 3": ["004O"], "FreeBuds 3i": ["ZA02"], "FreeLace Pro": ["ZA04"], "FreeBuds Studio": ["ZA06"], "FreeBuds Pro": ["ZA07"],
-    "FreeBuds 4i": ["ZA08"], "HONOR Earbuds 2 Lite": ["ZB05"], "FreeBuds 4": ["ZA09"], "FreeBuds Lipstick": ["ZAA0"], "FreeBuds SE": ["ZAA1"],
+    "FreeBuds 4i": ["ZA08"], "FreeBuds 4": ["ZA09"], "FreeBuds Lipstick": ["ZAA0"], "FreeBuds SE": ["ZAA1"],
     "FreeLace Lite": ["ZAA2"], "FreeBuds 4E": ["ZAA4"], "FreeBuds Pro 2+": ["ZAA6"], "FreeBuds Pro 2": ["ZAA7"], "FreeBuds 5i": ["ZAA9", "ZAAD"],
     "W Buds": ["ZAAA"], "FreeBuds 5": ["ZAAB"], "FreeBuds SE 2": ["ZAAF"], "FreeBuds Pro 3": ["ZAAG"], "FreeLace Pro 2": ["ZAAH"],
     "FreeClip": ["ZAAI"], "FreeBuds Lipstick 2": ["ZAAJ"], "FreeBuds 6i": ["ZAAK"], "FreeBuds 6": ["ZAAL", "ZAAQ"], "FreeBuds Pro 4": ["ZAAM"],
@@ -29,10 +29,9 @@ MODELS = {
 }
 
 # The eight products AI Life's plugin gives: their layouts differ (docs/huawei/PROTOCOL.md section 3), so their entries are left alone.
-PLUGIN = {"004O", "ZA02", "ZA04", "ZA06", "ZA07", "ZB02", "ZB04", "ZC01", "ZC02"}
+PLUGIN = {"004O", "ZA02", "ZA04", "ZA06", "ZA07", "ZC01", "ZC02"}
 
 NEW = {
-    "HONOR Earbuds 2 Lite": dict(id="ZB05", form="EARBUDS", aliases=["HONOR Earbuds 2 Lite"]),
     "HUAWEI Eyewear (2022)": dict(id="ZCA0", form="EARBUDS", aliases=[]),
     "FreeBuds A1": dict(id="2SO9", form="EARBUDS", aliases=[]),
 }

@@ -38,6 +38,13 @@ import io.github.omegadestroyer.pairfree.rows.Word
 import io.github.omegadestroyer.pairfree.ui.theme.Look
 import kotlinx.coroutines.delay
 
+/** What the file chooser offers for a [Setting.Pick]'s pattern: pictures (GIF where the pattern names it), else MP3. */
+private fun chooserTypes(pattern: String): Array<String> = when {
+    !pattern.startsWith("png") -> arrayOf("audio/mpeg", "application/octet-stream")
+    "gif" in pattern -> arrayOf("image/png", "image/jpeg", "image/gif")
+    else -> arrayOf("image/png", "image/jpeg")
+}
+
 /**
  * A brand's own settings for [tab] ([SettingGroup]), one panel per group: switches, choices that
  * open a picker, levels as steps or a slider, and buttons. Each change goes out through [onChange];
@@ -105,7 +112,7 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
                         settingTitle(setting.key),
                         {
                             choosing = setting.key
-                            chooser.launch(if (setting.extension.startsWith("png")) arrayOf("image/png", "image/jpeg") else arrayOf("audio/mpeg", "application/octet-stream"))
+                            chooser.launch(chooserTypes(setting.extension))
                         },
                         Modifier.fillMaxWidth(),
                         enabled = setting.enabled,

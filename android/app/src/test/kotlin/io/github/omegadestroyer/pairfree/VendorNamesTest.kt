@@ -81,6 +81,7 @@ class VendorNamesTest {
         vendor.add("beyerdynamic", io.github.omegadestroyer.pairfree.protocol.beyerdynamic.BeyerModels.presetNames)
         vendor.add("KZ", io.github.omegadestroyer.pairfree.protocol.kz.KzTables.EQ_PRESET_NAMES)
         vendor.add("TOZO", io.github.omegadestroyer.pairfree.protocol.tozo.TozoTables.eq_preset_names)
+        vendor.add("HONOR", io.github.omegadestroyer.pairfree.protocol.honor.HonorModels.eqNames)
         vendor.keys.removeAll(own.keys)
     }
 

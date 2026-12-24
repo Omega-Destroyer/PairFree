@@ -39,8 +39,18 @@ WAIVERS = os.path.join(ROOT, "data", "release_waivers.json")
 
 # The Kotlin package of a brand where it differs from its folder name.
 PACKAGE = {"1more": "onemore"}
-BRANDS = ["soundpeats", "soundcore", "samsung", "sony", "bose", "jbl", "apple", "nothing", "pixel", "qcy", "1more", "earfun",
-          "cambridge", "oneplus", "sennheiser", "jabra", "skullcandy"]
+
+def _registered_brands():
+    """Every brand PairFree controls: the keys of data/brands.json (owner, 2026-12-04). The list used to be written here and lacked huawei, baseus, dell, fairbuds and moondrop; tools/new_brand.py adds a new brand to the registry."""
+    try:
+        with open(os.path.join(ROOT, "data", "brands.json"), encoding="utf-8") as f:
+            return list(json.load(f))
+    except (FileNotFoundError, ValueError):
+        return ["soundpeats", "soundcore", "samsung", "sony", "bose", "jbl", "apple", "nothing", "pixel", "qcy", "1more", "earfun",
+                "cambridge", "oneplus", "sennheiser", "jabra", "skullcandy"]
+
+
+BRANDS = _registered_brands()
 
 HARD_RULES = ("keys or credentials", "firmware", "factory reset", "server authentication", "permission the owner has not allowed", "decision the owner has reserved")
 PROTECTED = ("data/release_waivers.json", "tools/release_gate.py", ".claude/settings.json", "data/completeness_rules.json")

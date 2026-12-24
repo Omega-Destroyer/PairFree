@@ -114,6 +114,8 @@ class EqGraph(
     private val positions: List<Float>? = null,
     /** The stretch of the plot the picked band mostly acts on, from 0 to 1. */
     private val reach: Pair<Float, Float>? = null,
+    /** The lowest gain the points may be dragged to, when the range is not symmetric (minus [limit] by default). */
+    private val lowest: Int = -limit,
 ) : Clickable(key, editable, {}) {
     private val left = 32f
     private val top = 10f
@@ -143,11 +145,11 @@ class EqGraph(
     override fun press(px: Float, py: Float) {
         val b = bandAt(px)
         onSelect(b)
-        onGain(b, dbAt(py).coerceIn(-limit.toDouble(), limit.toDouble()))
+        onGain(b, dbAt(py).coerceIn(lowest.toDouble(), limit.toDouble()))
     }
 
     override fun drag(px: Float, py: Float) {
-        onGain(selected, dbAt(py).coerceIn(-limit.toDouble(), limit.toDouble()))
+        onGain(selected, dbAt(py).coerceIn(lowest.toDouble(), limit.toDouble()))
     }
 
     override fun draw(ctx: Ctx) {

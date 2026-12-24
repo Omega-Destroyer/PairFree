@@ -24,6 +24,7 @@ public class MoondropEq internal constructor(private val session: MoondropSessio
     override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? = session.eqWrite(gains, tune)
 
     override val eqRangeDb: Int get() = RANGE_DB
+    override val eqHighestDb: Int get() = HIGHEST_DB
 
     override val eqPresetNames: List<String> get() = session.eqPresetIds.map(::presetName)
 
@@ -51,7 +52,9 @@ public class MoondropEq internal constructor(private val session: MoondropSessio
     private fun presetName(id: Int): String = "Preset $id"
 
     private companion object {
+        // The app's range for earbuds (Moondrop 2.28.0c, the range function at libapp 0x82c3d0): -12 to +3 dB, unless the product's catalogue entry says otherwise.
         const val RANGE_DB = 12
+        const val HIGHEST_DB = 3
         const val GAIN_SCALE = 60.0
     }
 }

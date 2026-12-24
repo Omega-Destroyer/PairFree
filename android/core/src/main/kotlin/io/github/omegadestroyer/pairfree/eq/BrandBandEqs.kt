@@ -270,13 +270,15 @@ class SamsungBandEq(private val model: SamsungModel, private val curves: List<Li
 /**
  * Melomania Connect's equalizer (docs/cambridge/PROTOCOL.md section 9): Qualcomm's music processing user set, whose bands the earbuds report (frequency and
  * gain, in tenths of a dB on the wire). The app's presets are band gains it writes to that set, so they are curves here, and so is the user's own. The range is
- * the app's: down to -9 dB, up to +3 dB; the screen offers 9 either way and the session clamps what goes out. The models whose curve the app does not let
+ * the app's: down to -9 dB, up to +3 dB, which the screen offers as it is (the layout's lowest and highest gain). The models whose curve the app does not let
  * the user edit (the X100) take presets only.
  */
 class CambridgeBandEq(private val session: CambridgeConnectSession) : BandEq {
     private val presets: List<Pair<String, List<Double>>> = session.eqPresets
     override val eqBandsHz: List<Int> = session.eqBands?.map { it.first }.orEmpty()
     override val eqRangeDb: Int = maxOf(abs(session.eqMinDb), abs(session.eqMaxDb)).roundToInt()
+    override val eqLowestDb: Int = kotlin.math.ceil(session.eqMinDb).toInt()
+    override val eqHighestDb: Int = kotlin.math.floor(session.eqMaxDb).toInt()
     override val eqPresetNames: List<String> = presets.map { it.first }
     override val eqPresetGains: Map<String, List<Double>> = if (eqBandsHz.isEmpty()) emptyMap() else presets.toMap()
     override val eqReport: BandEqReport? = null

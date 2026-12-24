@@ -55,7 +55,9 @@ internal class DellEq(private val isEarbud: Boolean, hiRes: Boolean = false) : B
 
     override val eqPresetNames: List<String> get() = NAMES.filterKeys { it in presets }.values.toList()
     override val eqBandsHz: List<Int> get() = if (presets.isEmpty()) emptyList() else BANDS
+    // The app's slider runs from -6 to +4 dB (Dell Audio 1.2.0, libapp closures 0x4f0ed0 and 0x4f12dc: ten steps, the slider's 6 is the flat line).
     override val eqRangeDb: Int get() = 6
+    override val eqHighestDb: Int get() = 4
     override val eqGainStepDb: Double get() = 1.0
     override val eqRestoresOnConnect: Boolean get() = false
     override val eqConfirmed: Boolean get() = false
@@ -131,7 +133,7 @@ internal class DellEq(private val isEarbud: Boolean, hiRes: Boolean = false) : B
         } ?: firstCustom?.let { CUSTOM_SLOTS.first to it }
         // A stored curve's bands come in the order written: the user may have moved them.
         val own = held.bands.takeIf { held.custom && it.size == BANDS.size }
-        val gains = own?.map { it.gainDb.toDouble() }?.takeIf { it.all { gain -> gain.isFinite() && gain in -6.0..6.0 } }
+        val gains = own?.map { it.gainDb.toDouble() }?.takeIf { it.all { gain -> gain.isFinite() && gain in -6.0..4.0 } }
         val tune = own?.takeIf { gains != null }?.map { EqBandTune(it.hz.roundToInt(), it.q.toString().toDouble()) }
         eqReport = BandEqReport(NAMES[held.category], gains?.map(Double::roundToInt), gains, tune)
         return presets.isNotEmpty()
@@ -205,7 +207,7 @@ internal class DellEq(private val isEarbud: Boolean, hiRes: Boolean = false) : B
 
     private fun curve(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? {
         if (saving != null || presets.isEmpty() || preampDb != 0 || gains.size != BANDS.size || tune.size != BANDS.size ||
-            gains.any { !it.isFinite() || it !in -6.0..6.0 } || tune.any { it.hz !in 20..20_000 || it.q !in 0.1..10.0 }
+            gains.any { !it.isFinite() || it !in -6.0..4.0 } || tune.any { it.hz !in 20..20_000 || it.q !in 0.1..10.0 }
         ) return null
         // This library takes a band's width as its bandwidth in Hz: frequency over Q.
         val bands = tune.zip(gains) { band, gain -> AirohaPeqBand(band.hz.toDouble(), gain, band.hz / band.q) }

@@ -42,6 +42,7 @@ def brands():
     import gen_jabra_table
     import gen_jbl_table
     import gen_models_table
+    import gen_walkers_table
     import gen_tozo_table
     import gen_xiaomi_table
     import gen_kz_table
@@ -55,7 +56,7 @@ def brands():
     import gen_samsung_table
     import gen_sony_table
     import gen_soundcore_table
-    return [gen_models_table, gen_soundcore_table, gen_samsung_table, gen_sony_table, gen_bose_table, gen_jbl_table, gen_apple_table, gen_nothing_table, gen_pixel_table, gen_qcy_table, gen_1more_table, gen_earfun_table, gen_cambridge_table, gen_oneplus_table, gen_sennheiser_table, gen_jabra_table, gen_skullcandy_table, gen_huawei_table, gen_baseus_table, gen_dell_table, gen_fairbuds_table, gen_moondrop_table, gen_yandex_table, gen_beyerdynamic_table, gen_teufel_table, gen_motorola_table, gen_kz_table, gen_xiaomi_table, gen_tozo_table]
+    return [gen_models_table, gen_soundcore_table, gen_samsung_table, gen_sony_table, gen_bose_table, gen_jbl_table, gen_apple_table, gen_nothing_table, gen_pixel_table, gen_qcy_table, gen_1more_table, gen_earfun_table, gen_cambridge_table, gen_oneplus_table, gen_sennheiser_table, gen_jabra_table, gen_skullcandy_table, gen_huawei_table, gen_baseus_table, gen_dell_table, gen_fairbuds_table, gen_moondrop_table, gen_yandex_table, gen_beyerdynamic_table, gen_teufel_table, gen_motorola_table, gen_kz_table, gen_xiaomi_table, gen_tozo_table, gen_walkers_table]
 
 
 def summary():

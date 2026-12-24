@@ -548,6 +548,7 @@ PairFree decides the **brand** of each paired audio device first, then lets that
    offer them.
 3. Else a whole word of the name that names one brand (`brand_words`: "JBL", "Galaxy", "soundcore", ...).
 4. Else the name is exactly one brand's model name (Sony's, whose names hold no brand word, as Sony matches them).
+5. Else a brand word that is also a person's name (`weak_brands`: "Walker's"), so that "Walker's AirPods" stays Apple's.
 
 Two brands claiming a device leave it out rather than guess. The **model** comes from the earbuds once
 connected wherever their protocol reports one (product ids, model ids, firmware codes); the name only gives the

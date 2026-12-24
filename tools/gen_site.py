@@ -357,6 +357,18 @@ BRANDS = [
         ],
         notes="TOZO support is read from the TOZO Tech app (5.5.2), for the 189 earbuds on its unified Bluetooth LE protocol. The speakers, the smart charging case's screen, the products on the app's Airoha serial and JuXin stacks, the ear fit test and the voice assistants (they need TOZO's servers) are not built; firmware update, factory reset and power off are never sent. It has not been tried with PairFree on any product yet.",
     ),
+    dict(
+        slug="walkers", page="walkers", name="Walker's", app="Walker's Link",
+        title="Open-source Walker's Link alternative",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Walker's electronic earmuffs and earbuds without the Walker's Link app: no account, no internet access.",
+        does=[
+            "Battery, the ambient volume and, on the models that have it, the balance between the left and right ear.",
+            "Listening Mode (Universal, Clear Voice, HF Boost, Power Boost) and Auto Off.",
+            "On the Disrupter: Listening Focus, Max Protection or Life Style with noise cancelling, and a ten-band equalizer with preamp.",
+            "On the walkie-talkie muffs: main, sub and priority channel, VOX sensitivity and saved channel presets. The radio itself is not touched.",
+        ],
+        notes="Walker's support is read from the Walker's Link app (6.0.4): the Razor, Firemax BT, Recon BT and XCel muffs, the walkie-talkie muffs, the Silencer BT, Silencer BT 2.0, Razor XV 3.0, ATACS, Raptor, Restrictor BT, Disrupter and Suppressor earbuds. The Shotsync wristband, the Bullseye cameras and the walkie-talkie radio are not covered, and firmware update and restore defaults are never sent. It has not been tried with PairFree on any product yet.",
+    ),
 ]
 
 QUESTIONS = [

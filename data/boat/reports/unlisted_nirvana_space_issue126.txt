@@ -1,0 +1,10 @@
+Issue #126: a paired device PairFree did not list (2026-12).
+
+Bluetooth name:  Nirvana Space
+Address:         90:A0:BE:XX:XX:XX
+Android class:   audio/video (0x0404)
+Type:            classic and LE
+Its services:    00000000-0000-0000-0099-aabbccddeeff, 00001108-0000-1000-8000-00805f9b34fb, 0000110b-0000-1000-8000-00805f9b34fb, 0000110e-0000-1000-8000-00805f9b34fb, 0000111e-0000-1000-8000-00805f9b34fb, df21fe2c-2515-4fdb-8886-f12c4d67927c
+Why not listed:  no brand recognised from its name or services
+App:             PairFree 0.23.0
+Phone:           realme RMX3771, Android 15 (API 35)

@@ -170,6 +170,12 @@ A language is one file ([docs/TRANSLATING.md](docs/TRANSLATING.md)). Translators
 | [@YoannDev90](https://github.com/YoannDev90) | A research package for Xiaomi, Redmi and POCO earbuds (the product list, routing, frame vectors and hardware-capture findings; [pull request #296](https://github.com/Omega-Destroyer/PairFree/pull/296)) |
 | [@Speedy-Cuber](https://github.com/Speedy-Cuber) | Walker's Suppressor | The device report that asked for Walker's ([#297](https://github.com/Omega-Destroyer/PairFree/issues/297)) and a research package for the Walker's Link app with frames recorded between it and the earbuds ([pull request #345](https://github.com/Omega-Destroyer/PairFree/pull/345)): how the app writes to them, the Auto Off reply and the earbuds' own notifications |
 | [@YoannDev90](https://github.com/YoannDev90) | EPOS (research) | A research package for EPOS Connect 2.5.0 ([pull request #295](https://github.com/Omega-Destroyer/PairFree/pull/295), merged): the product list and the app's command names, a start that PairFree then checked and corrected against the app and its native library (differences in docs/UPSTREAM.md) |
+| [@Anshuman1030](https://github.com/Anshuman1030) | Nirvana Space | The report that showed its Airoha service ([#126](https://github.com/Omega-Destroyer/PairFree/issues/126)) |
+| [@Coolgye42](https://github.com/Coolgye42) | Airdopes 800 | Two reports with its services ([#144](https://github.com/Omega-Destroyer/PairFree/issues/144), [#226](https://github.com/Omega-Destroyer/PairFree/issues/226)) |
+| [@AnandhuSathees](https://github.com/AnandhuSathees) | Airdopes Flex 454 ANC | The report that showed its services ([#146](https://github.com/Omega-Destroyer/PairFree/issues/146)) |
+| [@anaynair-crypto](https://github.com/anaynair-crypto) | Rockerz 512 ANC | The report that showed its services ([#204](https://github.com/Omega-Destroyer/PairFree/issues/204)) |
+| [@hhharrrshhh](https://github.com/hhharrrshhh) | Nirvana Ion | The report that showed its services ([#336](https://github.com/Omega-Destroyer/PairFree/issues/336)) |
+| [@tushar2002varshney](https://github.com/tushar2002varshney) | Rockerz 551 ANC Pro | The report that showed its services ([#491](https://github.com/Omega-Destroyer/PairFree/issues/491)) |
 
 ## And the projects PairFree learns from
 

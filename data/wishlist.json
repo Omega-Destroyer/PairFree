@@ -128,12 +128,6 @@
       "reported": "issue #132"
     },
     {
-      "id": "boat-earbuds",
-      "brand": "all",
-      "what": "boAt Airdopes and Nirvana earbuds (Airdopes 800, Flex 454 ANC, Nirvana Space): not a brand PairFree has. Two show Airoha's RACE service. Nirvana Ion (issue #336, 2026-12-10, lists only standard services and df21fe2c-2515-4fdb-8886-f12c4d67927c).",
-      "reported": "issues #126 #144 #146; issue #226 (Airdopes 800, lists Airoha 0099-AABBCCDDEEFF and Bluetrum-like services) and #204; boAt hearables 1.8.4 is in the Reference APKs folder; issue #336"
-    },
-    {
       "id": "mivi-hoco-acwo-onn-generic",
       "brand": "all",
       "what": "Mivi DuoPods D3, HOCO ES78, EQ10 Plus and EQ22 ANC, Borofone BW93, REMAX TWS-28, ACwO DwOTS 717 Pro and Muze, onn. True Wireless ENC, QS-T41, BW-CXR: not brands PairFree has; most show only the standard audio services (the HOCO EQ22 ANC and Borofone BW93 add the service fe010000-1234-5678-abcd-00805f9b34fb), so probably no vendor app or protocol to read. N35 (TWSN35, issue #339) and GOBOULT Buds Z40 Pro V2.0 (issue #326) list only standard audio services; Pthyrin J6PRO (issue #340) lists the standard ones and fe010000-1234-5678-abcd-00805f9b34fb.",
@@ -446,12 +440,6 @@
       "reported": "issue #486, 2026-12-23; other Lenovo requests #449 #461"
     },
     {
-      "id": "boat-rockerz-551-anc-pro",
-      "brand": "all",
-      "what": "boAt Rockerz 551 ANC Pro (headphones; lists 1101, the standard audio services and fe010000-1234-5678-abcd-00805f9b34fb): same family as the other boAt requests (registry wishlist boat-earbuds); the boAt Hearables app is in the Reference APKs folder but boAt is not built.",
-      "reported": "issue #491, 2026-12-23"
-    },
-    {
       "id": "honor-earbuds-a-a-pro",
       "brand": "huawei",
       "what": "HONOR Earbuds A and A Pro (PAK-B10): not listed; see the registry item honor-earbuds-a-a-pro-not-listed.",
@@ -504,6 +492,12 @@
       "brand": "epos",
       "what": "Drawings of the EPOS headsets and earbuds: the screens show the generic drawings until they are traced from product pictures.",
       "reported": "integration of the brand (2026-12-24)"
+    },
+    {
+      "id": "boat-speakers",
+      "brand": "boat",
+      "what": "boAt Stone and Aavante speakers and soundbars in boAt Hearables: held with every brand's speakers.",
+      "reported": "boAt integration, 2026-12-24"
     }
   ]
 }

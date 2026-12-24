@@ -11270,6 +11270,226 @@
           "expect": "some"
         }
       ]
+    },
+    {
+      "id": "boat-brand-build",
+      "brand": "boat",
+      "models": [
+        "All boAt products"
+      ],
+      "status": "built",
+      "what": "boAt: WuQi, BES, Airoha, JieLi and Bluetrum earbuds, headphones and neckbands from boAt Hearables 1.8.4 (docs/boat/PROTOCOL.md).",
+      "reported": "owner request; issues #126 #144 #146 #204 #226 #336 #491",
+      "read": [],
+      "evidence": []
+    },
+    {
+      "id": "boat-crown-case",
+      "brand": "boat",
+      "models": [
+        "Nirvana Crown"
+      ],
+      "status": "open",
+      "what": "Nirvana Crown's charging case with a screen: its own Bluetooth LE service (fae0) with case taps, lights, haptics, wallpaper and settings (the app's bluetrumCase classes). Only the earbuds' Bluetrum settings are built.",
+      "reported": "boAt integration, 2026-12-24",
+      "needs": "Reading and building; no user input.",
+      "read": [
+        {
+          "path": "com/boAt/hearables/bluetrumCase",
+          "what": "BleManager's fae0 service, CCCommand/CCProtocol and BTCaseManager were found; their frames were not ported."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/boat-2026-12-24/jadx/sources",
+          "glob": ".java",
+          "pattern": "0000fae0-0000-1000-8000-00805f9b34fb",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "boat-hardware-confirmation",
+      "brand": "boat",
+      "models": [
+        "All boAt products"
+      ],
+      "status": "needs-report",
+      "what": "No boAt product has been tried with PairFree: which service each model opens, whether the answers are laid out as the app parses them and whether each setting changes the earbuds.",
+      "reported": "boAt integration, 2026-12-24; issues #126 #144 #146 #204 #226 #336 #491",
+      "needs": "A device report (and the connection report if it does not connect) from owners of any boAt product, naming which settings changed the earbuds; most wanted: Nirvana Ion (#336), Airdopes 800, Nirvana Space, Flex 454 ANC, Rockerz 512 ANC and 551 ANC Pro.",
+      "read": [
+        {
+          "path": "docs/boat/PROTOCOL.md",
+          "what": "Every frame is from the app's code; section 9 lists what rests on the code alone."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/boat-2026-12-24/jadx/sources",
+          "glob": ".java",
+          "pattern": "00007034-0000-1000-8000-00805F9B34FB",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "boat-server-model-list",
+      "brand": "boat",
+      "models": [
+        "All boAt products"
+      ],
+      "status": "blocked",
+      "what": "boAt's product list and the features each model has are on boAt's server, behind a sign-in; PairFree names the models the app's code names and shows the rows the earbuds answer for.",
+      "reported": "boAt integration, 2026-12-24",
+      "rule": "server authentication",
+      "read": [
+        {
+          "path": "defpackage/rya.java, defpackage/f96.java",
+          "what": "The product request (hearables) sends a signed-in user's bearer token; the requests without sign-in send a key the app embeds, which PairFree does not use. Nothing was requested."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/boat-2026-12-24/jadx/sources",
+          "glob": ".java",
+          "pattern": "\"Bearer \" \\+",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "boat-jieli-authentication",
+      "brand": "boat",
+      "models": [
+        "Rockerz 301 ANC",
+        "Rockerz 512 ANC",
+        "Rockerz 551 ANC Pro",
+        "Rockerz Plus 550 ANC",
+        "Rockerz Zen ANC"
+      ],
+      "status": "blocked",
+      "what": "The JieLi models' library authenticates with a key in its native code before the app talks; PairFree sends the frames without it, and a model that insists will not answer.",
+      "reported": "boAt integration, 2026-12-24",
+      "rule": "keys or credentials",
+      "read": [
+        {
+          "path": "com/boAt/hearables/ui/main/home/b.java",
+          "what": "BluetoothOption with setUseDeviceAuth(true); the handshake is libjl_bluetooth/jl auth native code with its key."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/boat-2026-12-24/jadx/sources",
+          "glob": ".java",
+          "pattern": "setUseDeviceAuth\\(true\\)",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "boat-mimi-profile",
+      "brand": "boat",
+      "models": [
+        "All boAt products"
+      ],
+      "status": "blocked",
+      "what": "Mimi's hearing test and the profile it writes come from Mimi's servers behind an account; PairFree offers only the on and off switch.",
+      "reported": "boAt integration, 2026-12-24",
+      "rule": "server authentication",
+      "read": [
+        {
+          "path": "com/boAt/hearables/ui/mimi/MimiActivity.java, defpackage/zd4.java",
+          "what": "The preset written to the earbuds is what Mimi's SDK returns for a signed-in user."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/boat-2026-12-24/jadx/sources",
+          "glob": ".java",
+          "pattern": "MimiUser",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "boat-ceva-head-tracking",
+      "brand": "boat",
+      "models": [
+        "All boAt products"
+      ],
+      "status": "blocked",
+      "what": "The app's CEVA models (head tracking over Beken vendor commands) are told apart only by the stack named in the server's product list, so PairFree cannot know which earbuds may be sent them.",
+      "reported": "boAt integration, 2026-12-24",
+      "rule": "server authentication",
+      "read": [
+        {
+          "path": "com/boAt/hearables/lcd3d/a.java, defpackage/lt1.java",
+          "what": "The commands are 01 E0 FC frames; no model name in the app's code is tied to CEVA_SDK (type 6)."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/boat-2026-12-24/jadx/sources",
+          "glob": ".java",
+          "pattern": "CEVA_SDK",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "boat-gaia-and-phone-only",
+      "brand": "boat",
+      "models": [
+        "All boAt products"
+      ],
+      "status": "not-applicable",
+      "what": "The app's GAIA models have no settings screen (only the connection and updates), and its NON_SDK models have no control channel: their equalizer runs on the phone.",
+      "reported": "boAt integration, 2026-12-24",
+      "read": [
+        {
+          "path": "com/boAt/hearables/ui/main/equalizer/EqRepository.java, device/a.java",
+          "what": "No equalizer or setting branch for SDK type 5; type 9 applies the phone's own audio effect."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/boat-2026-12-24/jadx/sources",
+          "glob": ".java",
+          "pattern": "GAIA_SDK",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/boat-2026-12-24/jadx/sources",
+          "glob": ".java",
+          "pattern": "NON_SDK",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "boat-speakers",
+      "brand": "boat",
+      "models": [
+        "All boAt products"
+      ],
+      "status": "not-applicable",
+      "what": "Speakers and soundbars in the app (Stone, Aavante, PartyPal) are held, as for every brand (docs/ADDING_A_VENDOR.md).",
+      "reported": "boAt integration, 2026-12-24",
+      "read": [
+        {
+          "path": "com/boAt/hearables/ui/utils/Constants.java",
+          "what": "STONE_LUMOS_SDK and PARTY_PAL_SDK are speakers."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/boat-2026-12-24/jadx/sources",
+          "glob": ".java",
+          "pattern": "PARTY_PAL_SDK",
+          "expect": "some"
+        }
+      ]
     }
   ]
 }

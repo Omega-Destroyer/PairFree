@@ -286,5 +286,13 @@
     "page": "docs/devices/honor.md",
     "slug": "honor",
     "table": "gen_honor_table"
+  },
+  "boat": {
+    "maker": "BOAT",
+    "name": "boAt",
+    "class": "Boat",
+    "page": "docs/devices/boat.md",
+    "slug": "boat",
+    "table": "gen_boat_table"
   }
 }

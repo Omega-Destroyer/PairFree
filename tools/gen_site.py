@@ -391,6 +391,17 @@ BRANDS = [
         ],
         notes="HONOR support is read from the HONOR AI Space app (10.63.11.300) and the product files its own content network serves, for 91 earbuds and headphones; speakers are not covered. It has not been tried with PairFree on any product yet.",
     ),
+    dict(
+        slug="boat", page="boat", name="boAt", app="boAt Hearables",
+        title="Open-source boAt Hearables alternative",
+        lead="PairFree is a free, open-source Android and Windows app that controls boAt earbuds and headphones without the boAt Hearables app: no account, no internet access.",
+        does=[
+            "Battery for each earbud and the case, firmware, noise cancelling and ambient sound with the profiles or strength a model has.",
+            "The equalizer with boAt's presets and your own curve, and tap, hold and swipe controls.",
+            "Beast Mode, in-ear detection, two devices at once, spatial audio, Dolby, head tracking and Mimi's switch, where the model has them.",
+        ],
+        notes="boAt support is read from the boAt Hearables app. It has not been tried with PairFree on any product yet.",
+    ),
 ]
 
 QUESTIONS = [

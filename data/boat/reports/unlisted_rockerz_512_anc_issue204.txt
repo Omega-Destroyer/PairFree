@@ -1,0 +1,10 @@
+Issue #204: a paired device PairFree did not list (2026-12).
+
+Bluetooth name:  Rockerz 512 ANC
+Address:         B6:09:63:XX:XX:XX
+Android class:   audio/video (0x0404)
+Type:            classic
+Its services:    00001101-0000-1000-8000-00805f9b34fb, 0000110b-0000-1000-8000-00805f9b34fb, 0000110e-0000-1000-8000-00805f9b34fb, 0000111e-0000-1000-8000-00805f9b34fb, fe010000-1234-5678-abcd-00805f9b34fb
+Why not listed:  no brand recognised from its name or services
+App:             PairFree 0.23.1
+Phone:           samsung SM-M176B, Android 17 (API 37)

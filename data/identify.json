@@ -87,7 +87,8 @@
     "TOZO": ["TOZO"],
     "WALKERS": ["Walker's", "Walkers"],
     "EPOS": ["EPOS"],
-    "HONOR": ["HONOR Earbuds", "HONOR CHOICE Earbuds", "HONOR CHOICE Headphones", "HONOR CHOICE FlyClip", "HONOR CHOICE CuBuds", "HONOR CHOICE Audio Glasses", "HONOR CHOICE MouseBuds", "HONOR CHOICE TiinLab", "HONOR Life FlyPods", "HONOR Life FlyClip", "HONOR Life FlyOpen", "HONOR FlyPods", "HONOR Magic Earbuds", "HONOR EarClip", "HONOR WIN Earbuds"]
+    "HONOR": ["HONOR Earbuds", "HONOR CHOICE Earbuds", "HONOR CHOICE Headphones", "HONOR CHOICE FlyClip", "HONOR CHOICE CuBuds", "HONOR CHOICE Audio Glasses", "HONOR CHOICE MouseBuds", "HONOR CHOICE TiinLab", "HONOR Life FlyPods", "HONOR Life FlyClip", "HONOR Life FlyOpen", "HONOR FlyPods", "HONOR Magic Earbuds", "HONOR EarClip", "HONOR WIN Earbuds"],
+    "BOAT": ["boAt"]
   },
   "weak_brands": ["WALKERS"],
   "not_ours": [

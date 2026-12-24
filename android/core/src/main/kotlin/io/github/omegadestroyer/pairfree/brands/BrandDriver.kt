@@ -557,6 +557,7 @@ object Brands {
             WalkersSpec,
             EposSpec,
             HonorSpec,
+            BoatSpec,
         )
     }
 

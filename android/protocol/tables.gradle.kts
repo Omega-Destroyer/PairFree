@@ -4239,3 +4239,10 @@ val generateHonorTables = tasks.register<GenerateHonorTables>("generateHonorTabl
     devicesJson = rootProject.layout.projectDirectory.file("../data/honor/devices.json")
     outputDir = layout.buildDirectory.dir("generated/honor")
 }
+
+val generateBoatTables = tasks.register<GenerateBrandTables>("generateBoatTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/boat/commands.json")
+    brandClass = "Boat"
+    packageName = "io.github.omegadestroyer.pairfree.protocol.boat"
+    outputDir = layout.buildDirectory.dir("generated/boat")
+}
